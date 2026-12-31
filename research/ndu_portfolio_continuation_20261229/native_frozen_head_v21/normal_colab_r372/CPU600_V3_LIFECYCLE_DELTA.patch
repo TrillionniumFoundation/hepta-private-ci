@@ -1,0 +1,78 @@
+--- NORMAL_CPU600_WRAPPER_V2.py
++++ NORMAL_CPU600_WRAPPER_V3.py
+@@ -21,7 +21,13 @@
+  s=p.lstat()
+  if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_size>limit:raise ValueError("regular bounded single-link file "+str(p))
+  return p.read_bytes()
+-def error(stage,e):return {"stage":stage,"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()}
++def error(stage,e):
++ item={"stage":stage,"type":type(e).__name__}
++ try:item["message"]=str(e)
++ except BaseException as failed:item["message_format_error_type"]=type(failed).__name__
++ try:item["traceback"]="".join(traceback.format_exception(type(e),e,e.__traceback__))
++ except BaseException as failed:item["traceback_format_error_type"]=type(failed).__name__
++ return item
+ def limits():
+  resource.setrlimit(resource.RLIMIT_CPU,(500,505))
+  resource.setrlimit(resource.RLIMIT_AS,(8*1024**3,8*1024**3))
+@@ -84,8 +90,8 @@
+  receipt=work/"HEAD_OUTER_RECEIPT.json"
+  buildcopy=work/"HEAD_BUILD_RECEIPT.json"
+  for p in slots+[stdout,stderr,receipt,buildcopy]:write(p,b"",True)
+- rec={"schema":"hepta.native-head-v21.normal-colab-cpu600.owner.v2","status":"STARTED","candidate_start_attempted":False,"candidate_started":False,"candidate_returncode":None,"candidate_timed_out":False,"candidate_timeout_seconds":540,"compiler_calls":0,"provider_calls_inside_candidate":0,"artifact_parts_limit":SLOTS,"artifact_part_bytes":PART,"runtime_release_status":"external_runtime_receipt_required","errors":[],"input_archive_pin":INPUT_PIN}
+- archive=None;child=None;good=False;start=time.monotonic()
++ rec={"schema":"hepta.native-head-v21.normal-colab-cpu600.owner.v3","status":"STARTED","candidate_start_attempted":False,"candidate_started":False,"candidate_returncode":None,"candidate_timed_out":False,"candidate_timeout_seconds":540,"compiler_calls":0,"provider_calls_inside_candidate":0,"artifact_parts_limit":SLOTS,"artifact_part_bytes":PART,"child_log_acceptance_bytes":MAX_LOG,"inherited_file_hard_limit_bytes":4*1024**2,"runtime_release_status":"external_runtime_receipt_required","errors":[],"input_archive_pin":INPUT_PIN}
++ archive=None;child=None;streams=[];good=False;start=time.monotonic()
+  try:
+   archive=Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"])/INPUT_NAME
+   stage(archive,source)
+@@ -98,19 +104,37 @@
+    "--build-receipt",str(source/"BUILD_RECEIPT.json"),"--build-receipt-bytes",str(rp["bytes"]),"--build-receipt-sha256",rp["sha256"],"--output",str(output)]
+   rec["argv"]=command
+   dump(receipt,rec)
+-  with stdout.open("wb") as out,stderr.open("wb") as err:
+-   rec["candidate_start_attempted"]=True
+-   child=subprocess.Popen(command,cwd=work,stdout=out,stderr=err,start_new_session=True,preexec_fn=limits)
+-   rec["candidate_started"]=True;rec["child_pid"]=child.pid
+-   try:rec["candidate_returncode"]=child.wait(timeout=540)
+-   except subprocess.TimeoutExpired:
+-    rec["candidate_timed_out"]=True
++  out=stdout.open("wb");streams.append(("stdout",out))
++  err=stderr.open("wb");streams.append(("stderr",err))
++  rec["candidate_start_attempted"]=True
++  child=subprocess.Popen(command,cwd=work,stdout=out,stderr=err,start_new_session=True,preexec_fn=limits)
++  rec["candidate_started"]=True;rec["child_pid"]=child.pid
++  rec["candidate_returncode"]=child.wait(timeout=540)
++ except BaseException as e:
++  rec["errors"].append(error("stage_or_execute",e))
++  rec["candidate_timed_out"]=isinstance(e,subprocess.TimeoutExpired)
++ finally:
++  if child is not None:
++   polled=None
++   rec["cleanup_poll_attempted"]=True
++   try:
++    polled=child.poll();rec["cleanup_poll_returncode"]=polled;rec["cleanup_poll_completed"]=True
++   except BaseException as e:rec["errors"].append(error("cleanup_poll",e))
++   if polled is None:
++    rec["owned_group_kill_attempted"]=True
+     try:os.killpg(child.pid,signal.SIGKILL);rec["owned_group_kill_sent"]=True
+-    except ProcessLookupError:rec["owned_group_already_absent"]=True
+-    rec["candidate_returncode"]=child.wait(timeout=20)
+-    raise
+- except BaseException as e:rec["errors"].append(error("stage_or_execute",e))
+- finally:
++    except ProcessLookupError:rec["owned_group_absent_at_kill"]=True
++    except BaseException as e:rec["errors"].append(error("cleanup_kill",e))
++   rec["cleanup_wait_attempted"]=True
++   try:
++    rec["candidate_returncode"]=child.wait(timeout=20);rec["cleanup_wait_completed"]=True
++   except BaseException as e:rec["errors"].append(error("cleanup_wait",e))
++  elif rec["candidate_start_attempted"]:
++   rec["launch_outcome_unobserved_after_attempt"]=True
++  rec["group_quiescence_not_inferred_from_pid_poll"]=True
++  for label,stream in streams:
++   try:stream.close()
++   except BaseException as e:rec["errors"].append(error("child_"+label+"_close",e))
+   rec["elapsed_seconds"]=time.monotonic()-start
+   try:
+    rec["input_after"]={n:pin(filebytes(source/n,16*1024**2)) for n in EXPECTED}
