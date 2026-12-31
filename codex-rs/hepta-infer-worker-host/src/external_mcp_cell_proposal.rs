@@ -11,6 +11,10 @@ use codex_hepta_types::{AuthorityPosture, Digest32};
 use crate::native_app_server::NativeCellEncoderAttemptV1;
 use super::{E, ExternalMcpCellObservationV1, unix_seconds};
 
+#[path = "external_mcp_cell_adoption.rs"]
+mod adoption;
+pub use adoption::{ExternalMcpAdoptedCellHeadV1, ExternalMcpCellAdoptionErrorV1};
+
 pub struct ExternalMcpCellProposalV1 {
     replay: ExternalReplayMcpTurnV1,
     proposal: CellHeadObservedProposalV1,
