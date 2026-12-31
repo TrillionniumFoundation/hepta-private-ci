@@ -1,0 +1,239 @@
+{
+  "artifacts": {
+    "CONTROLS.json": {
+      "bytes": 30597,
+      "sha256": "5ad1cb8092b792b7fcea338e8247f508e7ffd468959b6dd39ff855c0dcd794c2"
+    },
+    "child.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "child": {
+    "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+    "child_exit_code": 0,
+    "child_handle_available": true,
+    "child_terminal_received": true,
+    "cleanup_attempted": true,
+    "cleanup_completed": true,
+    "cleanup_errors": [],
+    "cleanup_kill_attempted": 0,
+    "cleanup_kill_sent": 0,
+    "cleanup_poll_attempted": 0,
+    "cleanup_poll_cap": 1000,
+    "cleanup_poll_completed": 0,
+    "cleanup_process_group_missing": false,
+    "cleanup_reap_completed": 0,
+    "cleanup_timeout_seconds": 5.0,
+    "cleanup_wait4_attempted": 0,
+    "cleanup_wait4_returned": 0,
+    "complete_child_cost_available": true,
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 0.078508,
+      "cpu_user_seconds": 0.185669,
+      "cumulative_reaped_child_peak_rss_kib": 13564
+    },
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 0.078507,
+      "cpu_user_seconds": 0.185669,
+      "peak_rss_kib": 13564
+    },
+    "selected_cpu": 0,
+    "spawn_attempted": 1,
+    "spawn_returned": 1,
+    "terminal_observed_stage": "ordinary_poll",
+    "terminal_unknown": false,
+    "wait4_attempted": 19,
+    "wait4_returned": 19,
+    "waited_process_peak_rss_kib": 13564,
+    "wall_budget_exhausted": false,
+    "whole_child_tree_cpu_seconds": 0.26417599999999997,
+    "whole_child_tree_wall_seconds": 0.5309381939987361
+  },
+  "controls_summary": {
+    "counts": {
+      "expected_rejections_observed": 21,
+      "helper_attempts": 5,
+      "public_attempts": 33,
+      "returned": 17,
+      "traced_entries": 37
+    },
+    "groups": [
+      {
+        "group": "g1",
+        "passed": true
+      },
+      {
+        "group": "g2",
+        "passed": true
+      },
+      {
+        "group": "g3",
+        "passed": true
+      },
+      {
+        "group": "g4",
+        "passed": true
+      },
+      {
+        "group": "g5",
+        "passed": true
+      },
+      {
+        "group": "g6",
+        "passed": true
+      },
+      {
+        "group": "g7",
+        "passed": true
+      },
+      {
+        "group": "g8",
+        "passed": true
+      }
+    ],
+    "guard_observations": {
+      "forbidden_import_attempts": 0,
+      "npz_open_attempts": 0,
+      "process_or_network_attempts": 0
+    },
+    "oracle": {
+      "active_subsets": 14,
+      "direct_dot_terms": 33
+    }
+  },
+  "freeze_identity": {
+    "bytes": 1904,
+    "sha256": "3776345ec5737f6baf53f394ce456f795e3c2c92f0c719bc65112dba163b5764"
+  },
+  "interpreter": {
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "io": {
+    "failed_read_partial_bytes_unknown": false,
+    "reads_attempted": 27,
+    "reads_completed": 27,
+    "returned_read_bytes": 13551374
+  },
+  "limits": {
+    "cleanup_seconds": 5,
+    "cpu_count": 1,
+    "cpu_hard_seconds": 16,
+    "cpu_soft_seconds": 15,
+    "file_size_bytes": 1048576,
+    "max_artifacts_bytes": 1048576,
+    "memory_mib": 256,
+    "wall_seconds": 30
+  },
+  "operator_snapshot": {
+    "cpu_seconds": 0.10388825799999998,
+    "scope": "parent through validation, before receipt encoding/write; child wait4 cost separate",
+    "wall_seconds": 0.6010987640001986
+  },
+  "projection": {
+    "original": {
+      "bytes": 5806,
+      "sha256": "93b6b28833e6a9ac6ede70cae5a89ce7f4433b314d279dd4124710eb3a315ed9"
+    },
+    "removed": [
+      "child.command",
+      "child.pid",
+      "interpreter.path",
+      "freeze_identity.path"
+    ]
+  },
+  "qualification_dispatches": 1,
+  "schema": "sparse-head-reference-operator-v1",
+  "source_after": {
+    "API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 7933,
+      "sha256": "8c739145ac551a5d7196ddb7e3a39b41796a071c61b69a840cfb189285aaadd9"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 2425,
+      "sha256": "389dc216b9b523d210c246ab61e1f6769804c813a1d8ffc63a03e094c37af32d"
+    },
+    "probability_projection.py": {
+      "bytes": 6039,
+      "sha256": "793e28156add975ab833594aff810cc6b169fb04c86a170b15dbddbc1bcd3da0"
+    },
+    "protected_recovery.py": {
+      "bytes": 7510,
+      "sha256": "2475b721eebb45a771bcf8ecfbcc2dfc55951c81b98464c2d5375d685c06e141"
+    },
+    "qualification_cases.py": {
+      "bytes": 12314,
+      "sha256": "521b3c891bdd1757722b0b9ef0abbcde86a958db33de2f7e95f01eb9249ad7bb"
+    },
+    "qualify_reference.py": {
+      "bytes": 14177,
+      "sha256": "2225c53e411ce5826e50a4eaffcc429c1fad7539726790898ea44583dccc2cf3"
+    },
+    "rational_arithmetic.py": {
+      "bytes": 7576,
+      "sha256": "318bf220001a50703db4bb716b143de19f920034df6fbf21591a458dfaa27c7d"
+    },
+    "rational_records.py": {
+      "bytes": 7119,
+      "sha256": "910bd3cfb1f78204d1abef7b81310a66b34d6b23429dcba47367edb102bde430"
+    },
+    "reference_qualification.py": {
+      "bytes": 3509,
+      "sha256": "cebe9f3ef915162e72dc128b169abec02d9e04e6f817581a52576915a429f1b8"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_before": {
+    "API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 7933,
+      "sha256": "8c739145ac551a5d7196ddb7e3a39b41796a071c61b69a840cfb189285aaadd9"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 2425,
+      "sha256": "389dc216b9b523d210c246ab61e1f6769804c813a1d8ffc63a03e094c37af32d"
+    },
+    "probability_projection.py": {
+      "bytes": 6039,
+      "sha256": "793e28156add975ab833594aff810cc6b169fb04c86a170b15dbddbc1bcd3da0"
+    },
+    "protected_recovery.py": {
+      "bytes": 7510,
+      "sha256": "2475b721eebb45a771bcf8ecfbcc2dfc55951c81b98464c2d5375d685c06e141"
+    },
+    "qualification_cases.py": {
+      "bytes": 12314,
+      "sha256": "521b3c891bdd1757722b0b9ef0abbcde86a958db33de2f7e95f01eb9249ad7bb"
+    },
+    "qualify_reference.py": {
+      "bytes": 14177,
+      "sha256": "2225c53e411ce5826e50a4eaffcc429c1fad7539726790898ea44583dccc2cf3"
+    },
+    "rational_arithmetic.py": {
+      "bytes": 7576,
+      "sha256": "318bf220001a50703db4bb716b143de19f920034df6fbf21591a458dfaa27c7d"
+    },
+    "rational_records.py": {
+      "bytes": 7119,
+      "sha256": "910bd3cfb1f78204d1abef7b81310a66b34d6b23429dcba47367edb102bde430"
+    },
+    "reference_qualification.py": {
+      "bytes": 3509,
+      "sha256": "cebe9f3ef915162e72dc128b169abec02d9e04e6f817581a52576915a429f1b8"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "status": "passed",
+  "validation_errors": []
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "sparse-head-rational-reference-protocol-v1",
+  "status_at_source_preparation": "not_imported_not_executed",
+  "purpose": "one finite standard-library rational reference qualification; no model edit",
+  "limits": {
+    "cpu_soft_seconds": 15,
+    "cpu_hard_seconds": 16,
+    "wall_seconds": 30,
+    "cleanup_seconds": 5,
+    "memory_mib": 256,
+    "cpu_count": 1,
+    "file_size_bytes": 1048576,
+    "max_artifacts_bytes": 1048576
+  },
+  "reference_caps": {
+    "matrix_axis": 32,
+    "small_parent_vocabulary": 32,
+    "edited_rows": 3,
+    "owners": 4,
+    "local_coordinates": 32,
+    "total_coordinate_roster": 128,
+    "canonical_fraction_bits": 512,
+    "work_per_entry": 100000,
+    "message_bytes": 65536,
+    "aggregate_or_result_bytes": 262144
+  },
+  "expected_counts_if_all_pass": {
+    "public_attempts": 33,
+    "helper_attempts": 5,
+    "returned": 17,
+    "expected_rejections_observed": 21,
+    "traced_entries": 37
+  },
+  "groups": [
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8"
+  ],
+  "expected_independent_subset_candidates": 14,
+  "dispatch_contract": {
+    "child_count": 1,
+    "old_suites": 0,
+    "model_forwards": 0,
+    "real_npz_reads": 0,
+    "cloud_calls": 0,
+    "automatic_retries": 0,
+    "automatic_precision_or_cap_changes": 0
+  },
+  "cleanup_helper": {
+    "path": "wire_process_cleanup_v2.py",
+    "bytes": 5292,
+    "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+  },
+  "artifacts": [
+    "CONTROLS.json",
+    "child.stdout",
+    "child.stderr",
+    "REFERENCE_OPERATOR_RECEIPT.json"
+  ],
+  "stdout_fallback": {
+    "independent_bytes_cap": 262144,
+    "successful_exit_allowed": false,
+    "overwrite_partial_file": false
+  },
+  "scope_changes_from_design": [
+    "No external wire decoder or production network interface.",
+    "Exact int convenience input normalized to Fraction; bool/float scalars rejected.",
+    "m>=1; a zero K column represents a zero protection span, no empty-matrix API.",
+    "Owner recovery revalidates common coefficients; all cost retained.",
+    "8 groups fixed at 33 public plus 5 helper attempts if all pass."
+  ],
+  "theory_sources": [
+    {
+      "bytes": 10932,
+      "sha256": "6ff0a3d12c2a98c2469fc3a7161b1bc0737efeb1429e6d24dbb1d5c848befa3a"
+    },
+    {
+      "bytes": 5546,
+      "sha256": "4e86bd6b85380e68e313b63f446f648589ed4c4ddc81eb4fb71ba5b5941d1ffe"
+    }
+  ]
+}
