@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.hia-controlled-drift.source-freeze.v1",
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_root": "/workspace/scratch/ca8ebade3ce1/root_followup_artifacts_v1/hia_drift_accumulate_v1",
+  "payload_files": 14,
+  "payload_bytes": 163990,
+  "files": [
+    {
+      "path": "drift_accumulate.core.json",
+      "role": "new_core",
+      "bytes": 8472,
+      "sha256": "7f9fb4e5ad160ab6e19d65cad8c381bcdd9197c0bb2120748e482a80a7e7a352",
+      "lines": 364
+    },
+    {
+      "path": "METHOD_AND_BOUNDS_V1_ZH.md",
+      "role": "new_proof",
+      "bytes": 9713,
+      "sha256": "89bc10c74bac7b63d0b09f7ac547b58192f341bedf0f774b55c2c341fb0362e6",
+      "lines": 116
+    },
+    {
+      "path": "FIXED_CASES_V1.json",
+      "role": "new_fixed_plan",
+      "bytes": 7729,
+      "sha256": "7ae61a8528d63ef2664224ac151cddec5fd3c29dca75f28e6b9f0ca886bfa8c0",
+      "lines": 324
+    },
+    {
+      "path": "BASIS_IDENTITIES_V1.json",
+      "role": "new_metadata",
+      "bytes": 4580,
+      "sha256": "31b391ac04bff418a0c7b5d40a27d8798987d32b118cb635940bf91035824f1b",
+      "lines": 82
+    },
+    {
+      "path": "README.md",
+      "role": "new_readme",
+      "bytes": 1505,
+      "sha256": "26065995e36e10677870f18ee27e91ebbf4fcefbf1f5d4abff8595dd45588de2",
+      "lines": 18
+    },
+    {
+      "path": "SOURCE_SCOPE_V1.json",
+      "role": "new_scope",
+      "bytes": 1828,
+      "sha256": "fff899fecf3bd04c86d2cfd0b463bd6ef652abdd46199006c4f3cf104022930b",
+      "lines": 60
+    },
+    {
+      "path": "basis/hepta/hia_safe_core.py",
+      "role": "unchanged_upstream_basis",
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+      "lines": 969
+    },
+    {
+      "path": "basis/hepta/hia_program_runtime.py",
+      "role": "unchanged_upstream_basis",
+      "bytes": 30899,
+      "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+      "lines": 612
+    },
+    {
+      "path": "basis/hepta/build_hia_safe_core.py",
+      "role": "unchanged_upstream_basis",
+      "bytes": 4296,
+      "sha256": "b1d3e79e452bb47c5873d8d786c91f710248627058c88e0f71631b57d1d168eb",
+      "lines": 85
+    },
+    {
+      "path": "basis/hcsn/MAC32_README.md",
+      "role": "unchanged_upstream_basis",
+      "bytes": 5680,
+      "sha256": "34fab3e93d69915389253f12c9c226727c716128992084377bf2321904d3cb21",
+      "lines": 99
+    },
+    {
+      "path": "basis/hcsn/mac32.core.json",
+      "role": "unchanged_upstream_basis",
+      "bytes": 3720,
+      "sha256": "2d94c3c51323ad64f967d3b7dfb4499ce103d9dfcda5d081f99f06655a0b86cf",
+      "lines": 176
+    },
+    {
+      "path": "basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+      "role": "unchanged_math_basis",
+      "bytes": 13207,
+      "sha256": "a138312154d80f51ea55dbcc0c473123252a149b46e1d16a288ad94c95c26b68",
+      "lines": 188
+    },
+    {
+      "path": "basis/CONTROLLED_DRIFT_INDEPENDENT_REVIEW_V1.json",
+      "role": "unchanged_peer_basis",
+      "bytes": 11824,
+      "sha256": "7e89e0a1dc2c4844ab13139668cd08bb0caa0e6e7a3d0115743abf85388c6142",
+      "lines": 276
+    },
+    {
+      "path": "basis/CONTROLLED_DRIFT_ROOT_ACCEPTANCE_V1.json",
+      "role": "unchanged_acceptance_basis",
+      "bytes": 2634,
+      "sha256": "c7648cfcc00e783e58e6d6b09a5ac9cf36ffd3b36fd77124cdd0f26bdbe99430",
+      "lines": 58
+    }
+  ],
+  "new_source_groups": [
+    {
+      "name": "core",
+      "paths": [
+        "drift_accumulate.core.json"
+      ],
+      "lines": 364
+    },
+    {
+      "name": "proof_and_fixed_cases",
+      "paths": [
+        "METHOD_AND_BOUNDS_V1_ZH.md",
+        "FIXED_CASES_V1.json"
+      ],
+      "lines": 440
+    },
+    {
+      "name": "scope_and_basis_identity",
+      "paths": [
+        "BASIS_IDENTITIES_V1.json",
+        "README.md",
+        "SOURCE_SCOPE_V1.json"
+      ],
+      "lines": 160
+    }
+  ],
+  "inherited_basis": "Eight full source/theory/review bodies copied unchanged; Python basis is read-only provenance and is not a complete runnable HIA installation.",
+  "controls_excluded_from_payload": [
+    "SOURCE_FREEZE_V1.json",
+    "SOURCE_CANDIDATE_V1.json",
+    "SOURCE_READBACK_V1.json"
+  ],
+  "actual": {
+    "verifier": 0,
+    "compiler": 0,
+    "smt": 0,
+    "source_interpreter": 0,
+    "native_calls": 0
+  },
+  "execution_authority": "DENY_ALL"
+}

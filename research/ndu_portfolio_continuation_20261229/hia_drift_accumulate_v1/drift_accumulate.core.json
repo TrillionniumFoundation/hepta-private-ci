@@ -1,0 +1,364 @@
+{
+  "schema": "hepta.hia.program.v8",
+  "module": "ndu_controlled_drift_u64_v1",
+  "functions": [
+    {
+      "name": "drift_accumulate",
+      "params": [
+        {
+          "name": "n_old",
+          "type": "u64"
+        },
+        {
+          "name": "n_new",
+          "type": "u64"
+        },
+        {
+          "name": "u_old",
+          "type": "u64"
+        },
+        {
+          "name": "drift_numerator",
+          "type": "u64"
+        },
+        {
+          "name": "denominator",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "n_old",
+              "type": "u64"
+            },
+            {
+              "name": "n_new",
+              "type": "u64"
+            },
+            {
+              "name": "u_old",
+              "type": "u64"
+            },
+            {
+              "name": "drift_numerator",
+              "type": "u64"
+            },
+            {
+              "name": "denominator",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "count_cap",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1000000000
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "denominator_cap",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1048576
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "one",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "count_cap",
+                "n_old"
+              ],
+              "out": [
+                {
+                  "name": "guard_old_count",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "count_cap",
+                "n_new"
+              ],
+              "out": [
+                {
+                  "name": "guard_new_count",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "n_old",
+                "one"
+              ],
+              "out": [
+                {
+                  "name": "next_count_limit",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "next_count_limit",
+                "n_new"
+              ],
+              "out": [
+                {
+                  "name": "guard_at_most_one_visit",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "n_new",
+                "n_old"
+              ],
+              "out": [
+                {
+                  "name": "guard_nondecreasing_count",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "denominator",
+                "one"
+              ],
+              "out": [
+                {
+                  "name": "denominator_minus_one",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "denominator_cap",
+                "denominator"
+              ],
+              "out": [
+                {
+                  "name": "guard_denominator_cap",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "denominator",
+                "denominator_minus_one"
+              ],
+              "out": [
+                {
+                  "name": "nonpower_bits",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "zero",
+                "nonpower_bits"
+              ],
+              "out": [
+                {
+                  "name": "guard_dyadic_denominator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "denominator",
+                "drift_numerator"
+              ],
+              "out": [
+                {
+                  "name": "guard_drift_range",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "n_old",
+                "denominator"
+              ],
+              "out": [
+                {
+                  "name": "old_capacity",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "old_capacity",
+                "u_old"
+              ],
+              "out": [
+                {
+                  "name": "guard_old_ledger",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "n_new",
+                "denominator"
+              ],
+              "out": [
+                {
+                  "name": "new_capacity",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "n_new",
+                "drift_numerator"
+              ],
+              "out": [
+                {
+                  "name": "drift_increment",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "u_old",
+                "drift_increment"
+              ],
+              "out": [
+                {
+                  "name": "unclipped",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "unclipped",
+                "new_capacity"
+              ],
+              "out": [
+                {
+                  "name": "below_capacity",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "below_capacity",
+                "unclipped",
+                "new_capacity"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

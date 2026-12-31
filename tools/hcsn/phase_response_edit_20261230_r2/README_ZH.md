@@ -35,7 +35,9 @@ python3 -B tools/hcsn/phase_response_edit_20261230_r2/qualify.py \
 
 ## 状态与限制
 
-源码冻结时尚未运行任何实际编辑；两片周期梯度资格尚待计算队列完成。此处没有提前发布通过结果。以后发布的每次实际结果应保存自己的执行ID、云环境、源哈希及两份前置资格证据的原始文件哈希。
+实际 Colab 资格已完成：固定 ff769c3 源，执行 ID `95ecf8c5-f4a5-4593-8bf8-56722be9e3c8`，九个汇总门通过。三个独立目标的绝对误差约为 1.750e-6、4.381e-7、1.097e-7；下层四相位与周期保护均通过，其他上层相位仍改变。无保护对照有更小的参数修正和目标误差，但下层漂移约 0.002105、周期改变约 -0.001921。完整结果、所有上层变化、负对照、成本与来源见 [results/README_ZH.md](results/README_ZH.md)，原始数据见 [results/RESULTS.json](results/RESULTS.json)。
+
+结果算术复核 [results/RESULT_REVIEW.json](results/RESULT_REVIEW.json) 的 12 项汇总检查全部通过，新增 ODE 积分为 0。它和 [INDEPENDENT_REVIEW.json](INDEPENDENT_REVIEW.json) 的独立源码静审分别记录，不互相替代。`SOURCE_MANIFEST.json` 保留 ff769c3 冻结时的历史快照，包含当时 README 的哈希；此处的结果导航更新不冒充该历史字节。
 
 整个编辑资格上限为60次完整流积分、240秒预调用检查；外部600秒硬限额另行执行。失败、拒绝和预算耗尽均保留，不自动放宽条件。
 

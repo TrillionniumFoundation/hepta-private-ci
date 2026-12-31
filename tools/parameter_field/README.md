@@ -68,3 +68,11 @@ holdout or executing a model.
 R17's held-out quality failure remains unchanged. Numerical inversion,
 population quality, efficient decentralized training and activation are
 distinct properties.
+
+## Joint hard-target edits
+
+For fixed features and several requested target margins, use the bounded
+[joint margin solver](JOINT_MARGIN_READOUT_ZH.md). It minimizes the combined
+weight displacement while preserving a supplied feature subspace. The solver
+reports numerical convergence and actual stored-weight gates separately;
+full model execution and retention evaluation remain explicit caller tasks.

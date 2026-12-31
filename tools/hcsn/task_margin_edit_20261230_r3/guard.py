@@ -42,7 +42,7 @@ def certify(field, prior, design, signs, required, rms, budget):
     Binary64 evaluation uses a conservative dot/subtraction forward error bound.
     This is not an enclosure of feature generation or unseen-task behavior.
     """
-    if any(np.iscomplexobj(value) for value in (field, prior, design, signs, required, rms)):
+    if any(np.iscomplexobj(value) for value in (field, prior, design, signs, required, rms, budget)):
         raise ValueError("Real stored inputs required")
     if isinstance(budget, (bool, np.bool_)) or not math.isfinite(float(budget)) or budget <= 0:
         raise ValueError("Positive finite stored metric budget required")
