@@ -1,0 +1,26 @@
+test_build_or_zero_test_receipts_cannot_admit_named_test_stages (test_hepta_cell_components_ubuntu_qualification.ComponentAdmissionTests.test_build_or_zero_test_receipts_cannot_admit_named_test_stages) ... ok
+test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results (test_hepta_cell_components_ubuntu_qualification.ComponentAdmissionTests.test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results) ... ok
+test_production_changes_cannot_enter_the_ci_only_source_delta (test_hepta_cell_components_ubuntu_qualification.ComponentAdmissionTests.test_production_changes_cannot_enter_the_ci_only_source_delta) ... ok
+test_wrong_context_and_mismatched_source_are_refused (test_hepta_cell_components_ubuntu_qualification.ComponentAdmissionTests.test_wrong_context_and_mismatched_source_are_refused) ... ok
+test_all_actual_admissions_precede_fix_fmt_and_no_later_test (test_hepta_cell_components_ubuntu_qualification.ComponentOrchestrationTests.test_all_actual_admissions_precede_fix_fmt_and_no_later_test) ... {"stage": "01-observed-turn-client", "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"], "remaining_seconds": 6599.997446094001}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.9962525890005}
+{"stage": "03-adoption-next-request", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/agent/hepta-component-qualification-42ca-b949/test-temporary/tmpiflao31v/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "adoption_tests::", "--test-threads=1"], "remaining_seconds": 6599.995434616001}
+ok
+test_client_failure_keeps_independent_build_and_adoption_but_blocks_fix (test_hepta_cell_components_ubuntu_qualification.ComponentOrchestrationTests.test_client_failure_keeps_independent_build_and_adoption_but_blocks_fix) ... {"stage": "01-observed-turn-client", "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"], "remaining_seconds": 6599.9978051120015}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.997121837001}
+{"stage": "03-adoption-next-request", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/agent/hepta-component-qualification-42ca-b949/test-temporary/tmpst3vfq6s/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "adoption_tests::", "--test-threads=1"], "remaining_seconds": 6599.996709441}
+ok
+test_equal_counts_with_wrong_names_do_not_enable_postprocess (test_hepta_cell_components_ubuntu_qualification.ComponentOrchestrationTests.test_equal_counts_with_wrong_names_do_not_enable_postprocess) ... {"stage": "01-observed-turn-client", "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"], "remaining_seconds": 6599.996131620999}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.99506999}
+{"stage": "03-adoption-next-request", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/agent/hepta-component-qualification-42ca-b949/test-temporary/tmp72mtw8jm/target/debug/codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "native_q24_encoder", "adoption_tests::", "--test-threads=1"], "remaining_seconds": 6599.994678433999}
+ok
+test_failed_or_replaced_cli_blocks_only_adoption (test_hepta_cell_components_ubuntu_qualification.ComponentOrchestrationTests.test_failed_or_replaced_cli_blocks_only_adoption) ... {"stage": "01-observed-turn-client", "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"], "remaining_seconds": 6599.9942450260005}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.993307998}
+{"stage": "01-observed-turn-client", "command": ["just", "test", "--locked", "-p", "codex-app-server-client", "--lib", "observed_turn_start::tests::", "--test-threads=1"], "remaining_seconds": 6599.997583205}
+{"stage": "02-same-source-cli-build", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.99689977}
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.041s
+
+OK
