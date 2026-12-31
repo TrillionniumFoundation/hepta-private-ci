@@ -118,6 +118,13 @@ impl<'a> CellHeadObservationHostV1<'a> {
 
     pub fn config(&self) -> &CellHeadObservationHostConfigV1 { &self.config }
 
+    /// Report this host's explicit mode; this does not grant any source or
+    /// Cell authority. New bounded adapters can require both actual gates.
+    pub fn requires_dual_q24(&self) -> bool {
+        self.require_strict_q24_decrease && self.require_runtime_q24_decrease
+    }
+
+
     /// Revalidate the actual owners before a caller performs an Encoder forward.
     /// No old batch or generation is manufactured to satisfy this contract.
     pub fn current_contract(&mut self) -> Result<HeadLearningContractV1, E> {

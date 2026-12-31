@@ -71,6 +71,7 @@ mod trajectory_head;
 mod trajectory_head_campaign;
 mod trajectory_head_mcp;
 mod trajectory_native_mcp;
+mod trajectory_external_mcp;
 mod weight_edit;
 mod witness;
 
@@ -92,6 +93,10 @@ pub use trajectory_native_mcp::NativeMcpProjectionFailureV1;
 pub use trajectory_native_mcp::NativeMcpSingleCallLabelV1;
 pub use trajectory_native_mcp::native_mcp_single_call_label_v1;
 pub use trajectory_native_mcp::native_mcp_single_call_schema_v1;
+pub use trajectory_external_mcp::ExternalMcpParseAttemptV1;
+pub use trajectory_external_mcp::ExternalMcpParseErrorV1;
+pub use trajectory_external_mcp::ExternalMcpSingleCallLabelV1;
+pub use trajectory_external_mcp::external_mcp_single_call_schema_v1;
 
 pub use anchored_head_campaign::AnchoredCellHeadCampaignV1;
 pub use anchored_head_campaign::AnchoredHeadCampaignErrorV1;

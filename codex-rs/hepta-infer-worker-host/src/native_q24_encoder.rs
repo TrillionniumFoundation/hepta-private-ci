@@ -8,7 +8,7 @@ use codex_hepta_types::Digest32;
 use crate::neuron_microbatch::{NeuronHostResourceSampleV1, NeuronMicrobatchExecutionV1,
     NeuronMicrobatchPlanV1, NeuronMicrobatchWorkerV1};
 use crate::sequence_reader_runtime_v1::{sample_process_rss, unix_ms};
-use super::super::NativeReplayTurnV1;
+use codex_hepta_memory::SharedExperienceUseV1;
 
 #[path = "native_q24_encoder_error.rs"]
 mod error;
@@ -56,7 +56,7 @@ impl<'a> PreparedNativeQ24EncoderV1<'a> {
 impl NativeQ24EncoderDriverV1<'_, '_> {
     pub fn plan(&self) -> &NeuronMicrobatchPlanV1 { &self.prepared.plan }
     pub fn weight_binding(&self) -> &NativeQ24EncoderBindingV1 { self.prepared.material.binding() }
-    pub fn source_binding_digest(&self) -> Digest32 { self.prepared.replay.binding_digest() }
+    pub fn source_binding_digest(&self) -> Digest32 { self.prepared.source_binding }
     pub fn work(&self) -> &NativeQ24EncoderWorkV1 { &self.work }
     pub fn last_failure(&self) -> Option<&E> { self.failure.as_ref() }
     /// Historical actual worker ACK only; a later current/source failure can
@@ -64,14 +64,14 @@ impl NativeQ24EncoderDriverV1<'_, '_> {
     pub fn execution_receipt(&self) -> Option<&NeuronMicrobatchExecutionV1> { self.execution.as_ref() }
 
     fn verify_current(&mut self, deadline: u64) -> Result<(), E> {
-        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)?;
+        source::revalidate(&self.prepared.source_owner, &self.prepared.source, deadline, &mut self.work)?;
         if self.prepared.session.current_binding(unix_ms()?)? != *self.prepared.material.binding() {
             return Err(E::Binding("actual current weights/bundle/head changed"));
         }
-        source::revalidate(&self.prepared.source_owner, &self.prepared.replay, deadline, &mut self.work)?;
+        source::revalidate(&self.prepared.source_owner, &self.prepared.source, deadline, &mut self.work)?;
         let now = unix_ms()?;
         self.prepared.session.revalidate_readback(now)?;
-        require_live_source(&self.prepared.replay, deadline, now)
+        require_live_source(&self.prepared.source, deadline, now)
     }
 
     fn execute(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, E> {
@@ -87,7 +87,7 @@ impl NativeQ24EncoderDriverV1<'_, '_> {
         let (attempted, backend_failure) = {
             let p = &mut self.prepared;
             let mut backend = backend::Backend {
-                session: &mut p.session, expected: p.material.binding(), replay: &p.replay,
+                session: &mut p.session, expected: p.material.binding(), source: &p.source,
                 source_owner: &p.source_owner,
                 request: &p.request, kernel: &p.kernel, identity: &p.identity,
                 snapshot_digest: p.snapshot_digest, deadline, work: &mut self.work, failure: None,
@@ -124,9 +124,9 @@ impl SharedEncoderDriver for NativeQ24EncoderDriverV1<'_, '_> {
     }
 }
 
-fn require_live_source(replay: &NativeReplayTurnV1, deadline: u64, now: u64) -> Result<(), E> {
+fn require_live_source(source: &SharedExperienceUseV1, deadline: u64, now: u64) -> Result<(), E> {
     if now >= deadline { return Err(E::Binding("physical execution deadline")); }
     let seconds = i64::try_from(now / 1000).map_err(|_| E::Binding("source clock conversion"))?;
-    replay.source_use().revalidate_time_window(seconds)?;
+    source.revalidate_time_window(seconds)?;
     Ok(())
 }
