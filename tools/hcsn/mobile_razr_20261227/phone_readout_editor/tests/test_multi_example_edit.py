@@ -42,7 +42,8 @@ def case(rows=None):
       "expected_head":21,"candidate_heads":[20,21,22,23],
       "minimum_score":.9,"minimum_margin":.5,"protected_heads":[22,23,0]}]
     return m.as_f32(before)[1],x,y,mask,protection,{
-      "training_episode_ids":["train"]*(len(x)-1)+["retention"],"validation":heldout}
+      "training_episode_ids":["train"]*(len(x)-1)+["retention"],"validation":heldout,
+      "max_stored_update_norm":1000000.0}
 
 
 def run(c,**kwargs):

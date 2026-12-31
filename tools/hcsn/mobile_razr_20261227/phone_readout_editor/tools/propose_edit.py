@@ -67,7 +67,7 @@ def main():
     outputs=[a.candidate.resolve(),a.report.resolve()]
     if len(set(inputs+outputs))!=4:
         print("INPUT_AND_OUTPUT_PATHS_MUST_BE_DISTINCT",file=sys.stderr);return 3
-    result={"schema":"hepta.phone-stem.frozen-edit-cli.v1","accepted":False,
+    result={"schema":"hepta.phone-stem.frozen-edit-cli.v2","accepted":False,
       "candidate_written":False,"original_written":False,"business_adoption_allowed":False,
       "request_sha256":None,"original_sha256":None,"candidate_sha256":None}
     selected=None;code=2
@@ -80,10 +80,10 @@ def main():
         request=json.loads(request_bytes,object_pairs_hook=unique_object,
                            parse_constant=reject_constant)
         required={"schema","original_sha256","features","targets","mask","protection",
-                  "training_episode_ids","validation"}
+                  "training_episode_ids","validation","max_stored_update_norm"}
         if type(request) is not dict or not required<=request.keys() or request.keys()-required-{"ridge"}:
             raise EditRefused("FROZEN_REQUEST_FIELDS")
-        if request["schema"]!="hepta.phone-stem.frozen-edit-request.v1":
+        if request["schema"]!="hepta.phone-stem.frozen-edit-request.v2":
             raise EditRefused("FROZEN_REQUEST_SCHEMA")
         original=read_bounded(a.original,7952)
         result["original_sha256"]=hashlib.sha256(original).hexdigest()
@@ -91,7 +91,8 @@ def main():
             raise EditRefused("ORIGINAL_SHA256_MISMATCH")
         selected,proposal=propose_edit(original,request["features"],request["targets"],
           request["mask"],request["protection"],training_episode_ids=request["training_episode_ids"],
-          validation=request["validation"],ridge=request.get("ridge",RIDGE))
+          validation=request["validation"],max_stored_update_norm=request["max_stored_update_norm"],
+          ridge=request.get("ridge",RIDGE))
         result["proposal"]=proposal
         result["accepted"]=proposal["accepted"]
         result["rejection_code"]=proposal["rejection_code"]

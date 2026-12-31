@@ -13,7 +13,7 @@ import masked_readout as m
 
 
 def propose_edit(original, features, targets, mask, protection, *,
-                 training_episode_ids, validation, ridge=m.RIDGE):
+                 training_episode_ids, validation, max_stored_update_norm, ridge=m.RIDGE):
     """Return (selected_bytes, report); rejection selects original byte-for-byte.
 
     Each validation row has episode_id, features (71), expected_head,
@@ -26,13 +26,17 @@ def propose_edit(original, features, targets, mask, protection, *,
     m.need(all(math.isfinite(v) for v in flat),"ORIGINAL_READOUT_FINITE_F32")
     before=[list(flat[i*m.FEATURES:(i+1)*m.FEATURES]) for i in range(m.HEADS)]
     original_sha=hashlib.sha256(original).hexdigest()
-    report={"schema":"hepta.phone-stem.checked-host-edit.v1",
+    report={"schema":"hepta.phone-stem.checked-host-edit.v2",
       "accepted":False,"original_sha256":original_sha,
       "selected_sha256":original_sha,"candidate_sha256":None,
       "business_adoption_allowed":False,"device_validated":False,
       "phone_calls":0,"writes_applied":0,"heldout_rows_used_for_fit":0,
-      "generalization_claimed":False}
+      "generalization_claimed":False,"max_stored_update_norm":None,
+      "stored_update_norm":None,"update_budget_basis":"actual-f32-byte-readback-delta-l2"}
     try:
+        m.need(m.finite(max_stored_update_norm) and max_stored_update_norm>0,
+               "POSITIVE_FINITE_STORED_UPDATE_BUDGET")
+        report["max_stored_update_norm"]=float(max_stored_update_norm)
         m.need(type(training_episode_ids) in (list,tuple)
                and len(training_episode_ids)==len(features)
                and all(type(v) is str and 0<len(v)<=128 for v in training_episode_ids),
@@ -69,6 +73,13 @@ def propose_edit(original, features, targets, mask, protection, *,
         report["fit"]=fit
         m.need(fit["f32_local_fit_pass"],"LOCAL_F32_FIT_OR_PROTECTION_FAILED")
         m.need(m.as_f32(after)[1]==raw,"CANDIDATE_F32_READBACK")
+        stored=struct.unpack("<1988f",raw)
+        m.need(all(math.isfinite(value) for value in stored),"CANDIDATE_STORED_FINITE_F32")
+        # The actual deployed byte delta after F32 rounding is the budget basis.
+        stored_update_norm=math.hypot(*(new-old for new,old in zip(stored,flat)))
+        m.need(math.isfinite(stored_update_norm),"FINITE_STORED_UPDATE_NORM")
+        report["stored_update_norm"]=stored_update_norm
+        m.need(stored_update_norm<=max_stored_update_norm,"STORED_UPDATE_NORM_EXCEEDED")
         for h in range(m.HEADS):
             if h not in m.TRAINABLE_HEADS:
                 start=h*m.FEATURES*4

@@ -19,7 +19,7 @@ class CommandLine(unittest.TestCase):
         self.original,self.request,self.candidate,self.report=[self.folder/name for name in
             ("original.f32le","request.json","candidate.f32le","report.json")]
         self.fixture=case();self.original.write_bytes(self.fixture[0])
-        self.data={"schema":"hepta.phone-stem.frozen-edit-request.v1",
+        self.data={"schema":"hepta.phone-stem.frozen-edit-request.v2",
           "original_sha256":hashlib.sha256(self.fixture[0]).hexdigest(),
           **dict(zip(("features","targets","mask","protection"),self.fixture[1:5])),
           **self.fixture[5]}

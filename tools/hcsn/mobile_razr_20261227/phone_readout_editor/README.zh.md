@@ -25,13 +25,26 @@
 保持门全部满足时返回候选字节；拒绝时返回传入的原始 `bytes`，且从不写文件。
 这提供写回前的拒绝语义，没有执行部署回滚。
 
+v2 增加必须在拟合前冻结的 `max_stored_update_norm`。编辑器从最终 7,952 字节
+FP32 候选重新解包，对候选减原始 FP32 权重的全部 1,988 个元素计算 L2 范数。
+实际存储字节的范数必须有限且不大于预算；精确边界允许，FP64 提议在预算内
+但 FP32 舍入后超限也拒绝。没有缺省无限预算，bool、零、负值和非有限预算
+均拒绝。拒绝时纯函数仍返回原始 bytes，CLI 不创建候选。
+
+这同步了 main `704586985798ce8d989f6f45a8a1e1dfe78b6246` 的实际存储值检查原则。
+本工具此前没有 max-norm 合同，因此这是明确的新合同，而非宣称修复已存在的
+限额绕过。底层 masked_readout.py、原一／两目标算术路径、冻结 R2 源码和旧权重
+均保持原字节；没有把该测试当作真实手机训练或模型部署。
+
 留出 episode ID 必须与训练及保护样本分离，其特征不会进入求解。ID 不相交
 只能检查调用合同；真实效果标签、来源完整性和独立 episode 分区仍需上游
 已审核的轨迹适配器提供。已有 UNKNOWN 不能被转换成负标签。
 
 ## 验证
 
-本次实际环境为 Python 3.12.16 / NumPy 2.3.5。依赖固定在 requirements.txt。
+当前 stored-F32 预算 v2 的实际环境为 Python 3.14.4 / NumPy 2.4.1，依赖固定在 requirements.txt。
+旧 QUALIFICATION.json 及历史 qualification/ 记录保持原字节，只证明其原源码与环境；
+本次新增合同的结果见 QUALIFICATION-budget-v2.json 与 qualification/stored-budget-v2.json。
 从正式源码目录安装依赖并执行全部测试：
 
 ```sh
@@ -48,13 +61,17 @@ OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s tests -v
 舍入后的保护泄漏与不可表示权重、留出 veto、episode 重叠、原字节保持和
 原一／两目标输出字节兼容。另一条增广最小二乘路径独立核对 SVD 增量。
 CLI 测试另以真实子进程检查接受、拒绝、原文件保护、已有输出和摘要不匹配。
+当前共 27 个独立测试，无重复 discovery、无跳过；新增 5 个预算回归覆盖
+FP64/F32 边界差异、精确边界、非法预算、实际 CLI 超限拒绝和缺少预算拒绝。
+重复 JSON key 的原拒绝检查继续运行。可运行 `python3 qualify_budget.py` 生成
+当前源码摘要绑定的 HOST 结果；所有测试数据均为明确构造的合成样本。
 
 ## 冻结请求与 CLI
 
 `tools/propose_edit.py` 读取一个已固定 SHA256 的 JSON 和原 7,952 字节 FP32
-读出。请求 schema 为 `hepta.phone-stem.frozen-edit-request.v1`，必填字段是
+读出。请求 schema 为 `hepta.phone-stem.frozen-edit-request.v2`，必填字段是
 `schema`、`original_sha256`、`features`、`targets`、`mask`、`protection`、
-`training_episode_ids` 和 `validation`；`ridge` 为唯一可选字段。
+`training_episode_ids`、`validation` 和正有限数 `max_stored_update_norm`；`ridge` 为唯一可选字段。
 这些数值字段与 `checked_edit.propose_edit` 一致。JSON 重复 key、非有限常数、
 未知字段、错误输入摘要均被拒绝。
 
