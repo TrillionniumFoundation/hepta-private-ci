@@ -180,6 +180,8 @@ def provider_evidence(args,parent):
     payload_path=Path(args.payload_path).resolve(strict=True)
     payload=stable_read(payload_path,262144)
     bootstrap_path=Path(args.bootstrap_receipt).resolve(strict=True)
+    require(bootstrap_path==Path(args.artifacts).resolve(strict=True)/"R17_BOOTSTRAP_RECEIPT.json",
+        "Bootstrap receipt is the same declared returned artifact")
     bootstrap_raw=stable_read(bootstrap_path,128<<10);boot=strict(bootstrap_raw)
     require(boot["schema"]=="hepta.hcsn.r17.same-pid-bootstrap.v1"
         and boot["request_id"]==REQUEST and boot["provider"]==args.provider
@@ -504,6 +506,11 @@ def main():
                 require(proc_start_ticks()==status["runtime"]["proc_start_ticks"],"Original process identity")
                 current_payload=stable_read(Path(args.payload_path).resolve(strict=True),262144)
                 require(identity(current_payload)==status["provider_evidence"]["payload"],"Payload unchanged")
+                current_bootstrap=stable_read(Path(args.bootstrap_receipt).resolve(strict=True),128<<10)
+                require(identity(current_bootstrap)==status["provider_evidence"]["bootstrap_receipt"],
+                        "Original bootstrap receipt unchanged")
+                require(stable_read(root/"BOOTSTRAP_BEFORE_EXEC.json",128<<10)==current_bootstrap,
+                        "Archived pre-exec receipt equals the returned original receipt")
             except BaseException as error:
                 status["postflight_failures"].append({"kind":"resources_or_payload","error":repr(error)})
             status["gates"]["wrapper_postflight"]=not status["postflight_failures"]

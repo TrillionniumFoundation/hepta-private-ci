@@ -30,7 +30,7 @@ ROG只在当前账户home/work/hcsn-audit-3c210f35677b建立排他目录，实�
 
 ## 全部原件和失败
 
-wrapper源门前无r17_qualified_*模块/NumPy。科学只加载固定R17 core与R5 arithmetic两个显式文件；结束时实际sys.modules路径必须指向本次复制目录。原六件/manifest和原runner三件、执行副本以及实际payload均前后全读比较。
+wrapper源门前无r17_qualified_*模块/NumPy。科学只加载固定R17 core与R5 arithmetic两个显式文件；结束时实际sys.modules路径必须指向本次复制目录。原六件/manifest和原runner三件、执行副本以及实际payload均前后全读比较。bootstrap路径必须就是14件返回产物中的R17_BOOTSTRAP_RECEIPT.json；postflight将其与preflight身份及归档BOOTSTRAP_BEFORE_EXEC逐字比较，拒绝收据变化。
 
 科学原件每文件≤3MiB−8192，总≤30MiB，最多157件；完整数字JSON和实际向量不能切断。外包连源码、原payload、bootstrap、日志和前置收据最多192个原成员，总≤31MiB。这是科学157件之外包装成员的显式上限，不改科学157门。固定12卷ZIP_STORED，每卷≤3MiB，合计≤31MiB。逐卷和逐成员全读校验名称、长度和SHA；禁止只看总ZIP hash。
 
