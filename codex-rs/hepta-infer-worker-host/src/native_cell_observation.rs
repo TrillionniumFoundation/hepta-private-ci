@@ -34,6 +34,7 @@ mod error;
 #[path = "native_cell_head_proposal.rs"]
 mod proposal;
 pub use proposal::NativeReplayCellProposalV1;
+pub use proposal::NativeAdoptedCellHeadV1;
 pub use proposal::NativeCellHeadAdoptionErrorV1;
 #[path = "native_cell_head_prediction.rs"]
 mod prediction;

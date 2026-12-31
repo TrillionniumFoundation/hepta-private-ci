@@ -25,6 +25,7 @@ use super::super::NativeReplayTurnV1;
 
 #[path = "native_cell_head_adoption.rs"]
 mod adoption;
+pub use adoption::NativeAdoptedCellHeadV1;
 pub use adoption::NativeCellHeadAdoptionErrorV1;
 
 pub struct NativeReplayCellProposalV1 {

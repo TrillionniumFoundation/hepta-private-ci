@@ -8,7 +8,7 @@ use codex_hepta_memory::CognitiveStore;
 use codex_hepta_neuron::{CellHeadOutputV1, SharedEncoderRequestV1,
     canonical_shared_encoder_input_digest_v1};
 use codex_hepta_types::{AuthorityPosture, Digest32, StableId};
-use super::{E, NativeCellReplayProfileV1, NativeReplayCellObservationV1, binding};
+use super::{E, NativeAdoptedCellHeadV1, NativeCellReplayProfileV1, NativeReplayCellObservationV1, binding};
 
 /// Counts this owner API attempt, not completed head arithmetic or past Encoder
 /// work. Elapsed time includes the final source/current admission checks.
@@ -66,15 +66,18 @@ impl NativeReplayCellObservationV1 {
         store: &CognitiveStore,
         control: &DurableInferenceControl,
         profile: &NativeCellReplayProfileV1,
+        adopted: &NativeAdoptedCellHeadV1,
         current: &mut CurrentAdoptedCellHeadV1<'_>,
     ) -> Result<NativeCellHeadPredictionV1, NativeCellHeadPredictionErrorV1> {
         if self.source_use().consumer() != profile.consumer()
             || self.source_use().purpose() != profile.purpose()
             || current.scope().agent_id.as_str() != profile.consumer().agent_id().as_str()
+            || current.receipt() != adopted.receipt()
         {
             return Err(E::Binding("next original Replay consumer and scope").into());
         }
         self.revalidate_source(store).await?;
+        adopted.revalidate_source(store).await?;
         let observed = self.replay.read_observation(store).await.map_err(E::from)?;
         let (record, _) = binding::original_record(&observed, control)?;
         let input = binding::complete_request_input(&observed)?;
@@ -86,14 +89,18 @@ impl NativeReplayCellObservationV1 {
             input_features_q24: input,
         };
         self.source_use().revalidate_time_window(binding::unix_seconds()?).map_err(E::from)?;
+        adopted.require_live_window()?;
         let began = Instant::now();
-        let result = current.predict(&request, &self.features);
+        let result = current.predict_with_source_windows(&request, &self.features,
+            &[self.source_use(), adopted.training_source_use()]);
         let returned = result.is_ok();
         let finish = async {
             let output = result?;
             self.revalidate_source(store).await?;
+            adopted.revalidate_source(store).await?;
             current.revalidate()?;
             self.source_use().revalidate_time_window(binding::unix_seconds()?).map_err(E::from)?;
+            adopted.require_live_window()?;
             Ok::<_, NativeCellHeadPredictionErrorV1>(output)
         }.await;
         let attempt = NativeCellHeadPredictionAttemptV1 {

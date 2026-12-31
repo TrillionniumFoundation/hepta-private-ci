@@ -1,10 +1,11 @@
 //! Current use of an actually adopted head; a historical receipt is insufficient.
 use codex_hepta_learning_artifacts::{ArtifactSelectionVerifierV1, CellParameterBundleOwnerV1,
     LearningArtifactOwnerService, SignedArtifactSelectionV1};
+use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_neuron::{CellHeadOutputV1, CellPartitionOwnerV1, CellScopeV1, CellStateOwnerV1,
     MAX_SHARED_ENCODER_FEATURES_V1, SharedEncoderRequestV1, SharedFeatureBatchV1,
     canonical_shared_encoder_input_digest_v1};
-use crate::LoadedPublishedCellHeadV1;
+use crate::{CellHeadPublicationErrorV1, LoadedPublishedCellHeadV1};
 use super::{CellHeadAdoptionErrorV1 as E, CellHeadAdoptionReceiptV1, binding, now_ms};
 
 /// Holds the same actual local owners across source-owner waits. No Memory or
@@ -27,6 +28,7 @@ impl CellHeadAdoptionReceiptV1 {
 }
 
 impl CurrentAdoptedCellHeadV1<'_> {
+    pub fn receipt(&self) -> &CellHeadAdoptionReceiptV1 { self.receipt }
     pub fn scope(&self) -> &CellScopeV1 { self.receipt.state_receipt.scope() }
     /// Consume the original request-bound batch through the current numeric
     /// head. The Native source adapter must revalidate its opaque Replay before
@@ -36,6 +38,18 @@ impl CurrentAdoptedCellHeadV1<'_> {
         &mut self,
         request: &SharedEncoderRequestV1,
         features: &SharedFeatureBatchV1,
+    ) -> Result<CellHeadOutputV1, E> {
+        self.predict_with_source_windows(request, features, &[])
+    }
+
+    /// Source adapters first perform actual owner permission reads. These
+    /// retained opaque capabilities then close the expiry window between
+    /// current-artifact I/O and the numeric head call; they are not DB rechecks.
+    pub fn predict_with_source_windows(
+        &mut self,
+        request: &SharedEncoderRequestV1,
+        features: &SharedFeatureBatchV1,
+        sources: &[&SharedExperienceUseV1],
     ) -> Result<CellHeadOutputV1, E> {
         if !(1..=MAX_SHARED_ENCODER_FEATURES_V1).contains(&request.input_features_q24.len())
             || canonical_shared_encoder_input_digest_v1(&request.input_features_q24) != request.input_digest
@@ -48,8 +62,18 @@ impl CurrentAdoptedCellHeadV1<'_> {
         {
             return Err(E::Binding("exact next request and actual new-generation batch"));
         }
-        self.revalidate()?;
-        let output = self.head.predict(self.owners.0, features, now_ms()?)?;
+        let retained = self.read_current()?;
+        let artifacts = self.owners.0;
+        let selection = self.selection;
+        let output = self.head.with_current_head(artifacts, now_ms()?, |head, _, _| {
+            let now = now_ms()?;
+            retained.revalidate(artifacts, selection, now)?;
+            let seconds = i64::try_from(now / 1000).map_err(|_| E::Clock)?;
+            for source in sources {
+                source.revalidate_time_window(seconds)?;
+            }
+            head.evaluate(features).map_err(CellHeadPublicationErrorV1::from).map_err(E::from)
+        })??;
         self.revalidate()?;
         Ok(output)
     }
@@ -57,6 +81,10 @@ impl CurrentAdoptedCellHeadV1<'_> {
     /// Also used after a source-owner wait. This rereads actual CURRENT and
     /// checks the real current state/epoch; it is not merely receipt validation.
     pub fn revalidate(&mut self) -> Result<(), E> {
+        self.read_current().map(|_| ())
+    }
+
+    fn read_current(&mut self) -> Result<binding::Readback, E> {
         let (artifacts, bundles, state) = self.owners;
         let receipt = &self.receipt.state_receipt;
         state.require_writable(receipt.scope())?;
@@ -90,6 +118,6 @@ impl CurrentAdoptedCellHeadV1<'_> {
             return Err(E::Binding("artifact-owner identity changed"));
         }
         readback.revalidate(artifacts, self.selection, now_ms()?)?;
-        Ok(())
+        Ok(readback)
     }
 }
