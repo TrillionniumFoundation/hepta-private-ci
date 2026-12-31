@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.r381.g002.fixed-role-reference-saved-metadata-check.v1",
+  "input": {
+    "bytes": 418086,
+    "sha256": "d0e7fccde07db2cf059440f21fd4272ffe1850cd37454e826701bdeddbe86d25"
+  },
+  "scope": "Six literal file-role comparisons only; no PT parse, forward, backward, isqrt, H or QP",
+  "checks": [
+    {
+      "arm": "stratified_global_only",
+      "kind": "initial_current",
+      "actual_ref": {
+        "bytes": 7802,
+        "file": "CURRENT.stratified_global_only.g001.json",
+        "sha256": "6b2d0a01c181dd850dfc7327c0195c1a9db5976fb04471c8caa53568b0de9b44"
+      },
+      "expected_file": "CURRENT.stratified_global_only.g001.json",
+      "equal": true
+    },
+    {
+      "arm": "stratified_global_only",
+      "kind": "gradient_point",
+      "actual_ref": {
+        "bytes": 7809,
+        "file": "GRADIENT_POINT.stratified_global_only.g001.json",
+        "sha256": "22e5e70d3bad29cccc9ff082c06856407e16e31ff75d2dae34721fe99c414af0"
+      },
+      "expected_file": "GRADIENT_POINT.stratified_global_only.g001.json",
+      "equal": true
+    },
+    {
+      "arm": "stratified_global_only",
+      "kind": "current_binding",
+      "actual_ref": {
+        "bytes": 7802,
+        "file": "CURRENT.stratified_global_only.g002.json",
+        "sha256": "1f474e4aa7292ef01805a585200f5089a39a5ed94bd000c99c560164defa23fb"
+      },
+      "expected_file": "CURRENT.stratified_global_only.g002.json",
+      "equal": true
+    },
+    {
+      "arm": "stratified_stratified_qp",
+      "kind": "initial_current",
+      "actual_ref": {
+        "bytes": 7806,
+        "file": "CURRENT.stratified_stratified_qp.g001.json",
+        "sha256": "0e9c52f3d47655073b232e1e0a925c686ac60a29da0d373098c88c2a71fac2dc"
+      },
+      "expected_file": "CURRENT.stratified_stratified_qp.g001.json",
+      "equal": true
+    },
+    {
+      "arm": "stratified_stratified_qp",
+      "kind": "gradient_point",
+      "actual_ref": {
+        "bytes": 7813,
+        "file": "GRADIENT_POINT.stratified_stratified_qp.g001.json",
+        "sha256": "c998a7a5cbdfae8754661da9bfb50b6e1806718ece70762a8f619503562c3880"
+      },
+      "expected_file": "GRADIENT_POINT.stratified_stratified_qp.g001.json",
+      "equal": true
+    },
+    {
+      "arm": "stratified_stratified_qp",
+      "kind": "current_binding",
+      "actual_ref": {
+        "bytes": 7806,
+        "file": "CURRENT.stratified_stratified_qp.g002.json",
+        "sha256": "014c4271deb6cb8bfd9e81b4b13dcf53eed0d4aa0d6fd24bafe8fb00247496ac"
+      },
+      "expected_file": "CURRENT.stratified_stratified_qp.g002.json",
+      "equal": true
+    }
+  ],
+  "all_passed": true,
+  "does_not_change_original_actual_check_count": true
+}

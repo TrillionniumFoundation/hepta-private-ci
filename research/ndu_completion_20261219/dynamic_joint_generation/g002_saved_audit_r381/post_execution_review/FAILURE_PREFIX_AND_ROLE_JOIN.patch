@@ -1,0 +1,72 @@
+--- a/verify_saved_g002.py
++++ b/verify_saved_g002.py
+@@ -323,8 +323,12 @@
+         docs[arm] = {"current": current, "final": final, "point": point}
+         check(detail["gradient_point"] == gradients["gradient_point"] == a["gradient_point"],
+               "complete shared recorded gradient point")
+-        for ref in (a["initial_current"], a["gradient_point"], a["update"]["current_binding"],
+-                    detail["gradient_f_file"], detail["actual_direction_file"],
++        for ref, expected in (
++                (a["initial_current"], "science/CURRENT." + arm + ".g001.json"),
++                (a["gradient_point"], "science/GRADIENT_POINT." + arm + ".g001.json"),
++                (a["update"]["current_binding"], "science/CURRENT." + arm + ".g002.json")):
++            check(reference(ref) == expected, "saved role is the fixed document: " + expected)
++        for ref in (detail["gradient_f_file"], detail["actual_direction_file"],
+                     gradients["files"]["global_u"], *gradients["files"]["strata"]):
+             reference(ref)
+         check(gradients["complete"] is True and gradients["arm"] == arm
+@@ -497,8 +501,9 @@
+         fd = os.open(contract["original_zip"]["path"], os.O_RDONLY | os.O_NOFOLLOW)
+         try:
+             archive_handle = os.fdopen(fd, "rb")
+-        except BaseException:
+-            os.close(fd)
++        except BaseException as error:
++            IO_STATE.error("archive_fdopen", error)
++            IO_STATE.close(fd, "archive_fdopen.close", primary=True)
+             raise
+         check(stat_value(os.fstat(archive_handle.fileno())) == ORIGINAL_BEFORE["stat"],
+               "parsing descriptor is the fully hashed original ZIP")
+--- a/OWNER.py
++++ b/OWNER.py
+@@ -25,6 +25,7 @@
+      "child_started": False, "child_pid": None, "child_exit_code": None,
+      "direct_child_terminal_known": False, "launch_outcome_unknown": False,
+      "timeout": False, "signals": [], "worker_result_accepted": False,
++     "cleanup_attempted": False, "cleanup_deadline_from_start": None,
+      "child_dispatches_returned": 0, "child_retries": 0,
+      "aggregate_cgroup_limit_claim": False, "process_tree_quiescence_claim": False,
+      "new_model_calls": 0, "new_risk_H_sqrt_calls": 0, "new_provider_calls": 0,
+@@ -56,6 +57,11 @@
+ 
+ 
+ def end_child(child, reason):
++    if S["cleanup_attempted"]:
++        return
++    S["cleanup_attempted"] = True
++    deadline = min(STARTED + 238., time.monotonic() + 10.)
++    S["cleanup_deadline_from_start"] = deadline - STARTED
+     if child.poll() is not None:
+         S["child_exit_code"] = child.returncode
+         S["direct_child_terminal_known"] = True
+@@ -71,7 +77,9 @@
+         except BaseException as error:
+             IO_STATE.error("signal_direct_child_group", error)
+         try:
+-            S["child_exit_code"] = child.wait(timeout=seconds)
++            wait_seconds = min(seconds, max(0., deadline - time.monotonic()))
++            record["wait_timeout_seconds"] = wait_seconds
++            S["child_exit_code"] = child.wait(timeout=wait_seconds)
+             S["direct_child_terminal_known"] = True
+             return
+         except subprocess.TimeoutExpired:
+@@ -146,7 +154,8 @@
+     finally:
+         if S["child_dispatch_attempted"] and child is None:
+             S["launch_outcome_unknown"] = True
+-        if child is not None and not S["direct_child_terminal_known"]:
++        if (child is not None and not S["direct_child_terminal_known"]
++                and not S["cleanup_attempted"]):
+             try:
+                 end_child(child, "postspawn_failure_cleanup")
+             except BaseException as error:
