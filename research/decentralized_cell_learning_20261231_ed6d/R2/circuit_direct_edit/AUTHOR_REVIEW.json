@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.circuit-direct-edit.authoring-receipt.v1",
+  "status": "source_only_pending_root_independent_review",
+  "scientific_control_executions": 0,
+  "scientific_module_imports": 0,
+  "model_executions": 0,
+  "real_users": 0,
+  "native_executions": 0,
+  "production_changes": 0,
+  "git_ref_movements": 0,
+  "groups_planned": 8,
+  "groups_executed": 0,
+  "actual_solver_and_operator_counts": null,
+  "actual_counts_reason": "No scientific source execution has occurred. Future actual calls will be recorded by the frozen candidate.",
+  "source_files": [
+    {
+      "path": "CIRCUIT_DIRECT_EDIT_ZH.md",
+      "sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813",
+      "bytes": 18653
+    },
+    {
+      "path": "fraction_controls.py",
+      "sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c",
+      "bytes": 31783
+    },
+    {
+      "path": "PROTOCOL.json",
+      "sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4",
+      "bytes": 4135
+    },
+    {
+      "path": "SOURCE_CROSSCHECK.json",
+      "sha256": "8ead02b67fbe55c57fd531b8c64b0165126b7d69ad3aadc7af1be256f084afc6",
+      "bytes": 2963
+    }
+  ],
+  "initial_paper_draft": {
+    "blob": "cc6a06788c1def9a684f6bdab6eb34cb57392f26",
+    "sha256": "7db49d6bea7365639020d478144d8175154a7f0a8f3f66d56d0f45aa048d31c0",
+    "bytes": 16823,
+    "reason_for_final_append": "Read-only R18/R19 scope comparison and explicit Markov Q*1=1 incompatibility."
+  },
+  "peer_formula_review": {
+    "reviewer": "/root/weight_editing_research",
+    "scope": "Formula-only independent review, not full code review and not execution",
+    "conditions_incorporated": [
+      "compatible induced 2-norm bounds and true residual including assembly rounding",
+      "unconstrained quadratic optimum only",
+      "common nonempty complete invariant domain and explicit base-Jacobian bound",
+      "joint-segment remainder coverage",
+      "fixed linear C and identical penalty",
+      "explicit weighted-state/output norm conversions"
+    ]
+  },
+  "pending": [
+    "root independent full source review",
+    "one separately authorized finite run if approved",
+    "any real operator, native, owner, deployment, training, usefulness, or foundation-model qualification"
+  ]
+}
