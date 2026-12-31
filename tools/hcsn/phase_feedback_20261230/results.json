@@ -1,0 +1,268 @@
+{
+  "acceptance": true,
+  "financial_theta": [
+    ".08",
+    ".02",
+    ".23",
+    ".6",
+    ".27",
+    ".01",
+    "1",
+    "6.39",
+    "61.68"
+  ],
+  "provider": "Hepta runtime rog CPU replay after local host loss; no training-speed benchmark",
+  "boundary": 67.44151539060373,
+  "reference_asset": 91.03652354627901,
+  "guaranteed_log_distance_interval": [
+    0.21999999999999997,
+    0.38
+  ],
+  "interval_inclusion": {
+    "q1": {
+      "enclosure": "[0.18039156847285425319989527733612745699215100114262864586046560653, 0.18039156847285425319989527733612745699215100114262864586158018746]",
+      "containing_rational_bounds": [
+        ".18039",
+        ".18040"
+      ],
+      "passed": true
+    },
+    "q2": {
+      "enclosure": "[0.065053554943702639459733363881374428547495701026460676400638337839, 0.065053554943702639459733363881374428547495701026460676401117082183]",
+      "containing_rational_bounds": [
+        ".06505",
+        ".06506"
+      ],
+      "passed": true
+    },
+    "q3": {
+      "enclosure": "[-0.34533121778458347652282145561729165173413621384709592221433458911, -0.34533121778458347652282145561729165173413621384709592221182422475]",
+      "containing_rational_bounds": [
+        "-.34534",
+        "-.34532"
+      ],
+      "passed": true
+    },
+    "hopf_gain": {
+      "enclosure": "[6.0978459764627557019279163737041908236374983134766221566677281485, 6.0978459764627557019279163737041908236374983134766221567054066391]",
+      "containing_rational_bounds": [
+        "6.097",
+        "6.099"
+      ],
+      "passed": true
+    },
+    "radial_cubic": {
+      "enclosure": "[-0.12068324261893608549199465490202583072125494781677197229601727896, -0.12068324261893608549199465490202583072125494781677197229395139346]",
+      "containing_rational_bounds": [
+        "-.121",
+        "-.120"
+      ],
+      "passed": true
+    },
+    "stopping_margins_positive": true
+  },
+  "high_precision": [
+    {
+      "dps": 70,
+      "q_derivatives": [
+        "0.180391568472854253199895277336127456992151001",
+        "0.065053554943702639459733363881374428547495701",
+        "-0.345331217784583476522821455617291651734136214"
+      ],
+      "gain": "6.09784597646275570192791637370419082363749831",
+      "radial_cubic": "-0.120683242618936085491994654902025830721254948"
+    },
+    {
+      "dps": 100,
+      "q_derivatives": [
+        "0.180391568472854253199895277336127456992151001",
+        "0.065053554943702639459733363881374428547495701",
+        "-0.345331217784583476522821455617291651734136214"
+      ],
+      "gain": "6.09784597646275570192791637370419082363749831",
+      "radial_cubic": "-0.120683242618936085491994654902025830721254948"
+    }
+  ],
+  "r11_comparison": {
+    "source_git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+    "points": 33,
+    "max_value_abs_error": 3.588240815588506e-13,
+    "max_qx_derivative_abs_error": 3.4638958368304884e-14
+  },
+  "cycles": [
+    {
+      "gain_ratio": 1.002,
+      "gain": 6.110041668415681,
+      "tolerance": 1e-09,
+      "a_at_upcrossing": -0.02745596869197962,
+      "period": 20.95927302947352,
+      "shooting_residual": 1.077957167971988e-14,
+      "z_half_range": 0.09552399521078407,
+      "predicted_leading_radius": 0.09547130461864724,
+      "floquet_divergence": 0.9549394760260447,
+      "poincare_derivative": 0.954939483192403,
+      "multiplier_agreement": 7.166358284571572e-09,
+      "min_log_distance": 0.2923276292581863,
+      "call_range": [
+        0.2604825865476529,
+        0.27559198888192143
+      ],
+      "risk_range": [
+        0.1400511521573749,
+        0.15931348787190366
+      ]
+    },
+    {
+      "gain_ratio": 1.002,
+      "gain": 6.110041668415681,
+      "tolerance": 1e-11,
+      "a_at_upcrossing": -0.02745596869215708,
+      "period": 20.959273029474154,
+      "shooting_residual": 2.608330218478727e-14,
+      "z_half_range": 0.09552399521138569,
+      "predicted_leading_radius": 0.09547130461864724,
+      "floquet_divergence": 0.9549394760249839,
+      "poincare_derivative": 0.9549394929162613,
+      "multiplier_agreement": 1.689127748782937e-08,
+      "min_log_distance": 0.2923276292581327,
+      "call_range": [
+        0.2604825865475986,
+        0.27559198888196024
+      ],
+      "risk_range": [
+        0.14005115215732455,
+        0.15931348787197486
+      ]
+    },
+    {
+      "gain_ratio": 1.01,
+      "gain": 6.158824436227383,
+      "tolerance": 1e-09,
+      "a_at_upcrossing": -0.05828972931670646,
+      "period": 21.017991370791552,
+      "shooting_residual": 9.443834603217738e-15,
+      "z_half_range": 0.21402730491871474,
+      "predicted_leading_radius": 0.2134803270278849,
+      "floquet_divergence": 0.7937904743274159,
+      "poincare_derivative": 0.7937904953123807,
+      "multiplier_agreement": 2.0984964765879965e-08,
+      "min_log_distance": 0.2828666559472504,
+      "call_range": [
+        0.25089694174153726,
+        0.2843521884881466
+      ],
+      "risk_range": [
+        0.12953288392549606,
+        0.17227638853192068
+      ]
+    },
+    {
+      "gain_ratio": 1.01,
+      "gain": 6.158824436227383,
+      "tolerance": 1e-11,
+      "a_at_upcrossing": -0.05828972931685105,
+      "period": 21.017991370790742,
+      "shooting_residual": 1.772887392448297e-14,
+      "z_half_range": 0.2140273049192461,
+      "predicted_leading_radius": 0.2134803270278849,
+      "floquet_divergence": 0.7937904743254769,
+      "poincare_derivative": 0.7937904739156871,
+      "multiplier_agreement": 4.097897576826881e-10,
+      "min_log_distance": 0.28286665594721194,
+      "call_range": [
+        0.2508969417414946,
+        0.2843521884881875
+      ],
+      "risk_range": [
+        0.12953288392544787,
+        0.1722763885319749
+      ]
+    },
+    {
+      "gain_ratio": 1.04,
+      "gain": 6.341759815521266,
+      "tolerance": 1e-09,
+      "a_at_upcrossing": -0.1068468863561423,
+      "period": 21.205773051588583,
+      "shooting_residual": 8.384959393481495e-14,
+      "z_half_range": 0.4302199627880986,
+      "predicted_leading_radius": 0.4269606540557698,
+      "floquet_divergence": 0.3991004367300967,
+      "poincare_derivative": 0.39910042009270086,
+      "multiplier_agreement": 1.6637395849894432e-08,
+      "min_log_distance": 0.266536013735425,
+      "call_range": [
+        0.23399841308858335,
+        0.2983934722805971
+      ],
+      "risk_range": [
+        0.11365931727070046,
+        0.19655345955316122
+      ]
+    },
+    {
+      "gain_ratio": 1.04,
+      "gain": 6.341759815521266,
+      "tolerance": 1e-11,
+      "a_at_upcrossing": -0.10684688635599976,
+      "period": 21.205773051590203,
+      "shooting_residual": 4.546363285840016e-14,
+      "z_half_range": 0.4302199627878596,
+      "predicted_leading_radius": 0.4269606540557698,
+      "floquet_divergence": 0.39910043673147244,
+      "poincare_derivative": 0.3991004262043137,
+      "multiplier_agreement": 1.0527158755824217e-08,
+      "min_log_distance": 0.2665360137354158,
+      "call_range": [
+        0.23399841308857522,
+        0.2983934722805582
+      ],
+      "risk_range": [
+        0.11365931727074295,
+        0.19655345955317563
+      ]
+    }
+  ],
+  "tolerance_refinement": {
+    "period": 1.6200374375330284e-12,
+    "z_half_range": 6.016159792565645e-13,
+    "floquet_divergence": 1.939004512507836e-12
+  },
+  "negative_controls": [
+    {
+      "name": "below_hopf",
+      "gain": 5.9758890569335,
+      "horizon": 1800.0,
+      "success": true,
+      "maximum_equilibrium_eigenvalue_real": -0.011000000000002515,
+      "final_norm": 1.8910436393888294e-10
+    },
+    {
+      "name": "opposite_chart",
+      "gain": 6.341759815521266,
+      "horizon": 180.0,
+      "success": true,
+      "maximum_equilibrium_eigenvalue_real": -0.15015433324009736,
+      "final_norm": 8.227248668493718e-14
+    },
+    {
+      "name": "frozen_financial_feedback",
+      "gain": 0.0,
+      "horizon": 120.0,
+      "success": true,
+      "maximum_equilibrium_eigenvalue_real": -0.22984378812835757,
+      "final_norm": 2.6901075036661323e-14
+    }
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0"
+  },
+  "source_sha256": {
+    "model.py": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+    "qualify.py": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2",
+    "kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+  },
+  "scope": "Local supercritical Hopf with interval coefficient signs and numerical stable cycles. No global-cycle, biological-spike, moving-boundary first-passage, training or multimodal-performance claim."
+}

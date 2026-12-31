@@ -1,0 +1,61 @@
+{
+  "source_sha256": "cc83b938920e386653a0fe8d34b802370b02cd3b2fd5eebecb1297077f2aca5e",
+  "same_source_at_end": true,
+  "seed": 301267,
+  "provider": "local CPU independent review",
+  "passed": true,
+  "rows": [
+    {
+      "dt": 0.07,
+      "length": 7,
+      "loss": 0.007871452313942694,
+      "min_distance": 0.16479594499527006,
+      "parameters_fd_error": 2.675240064198281e-11,
+      "inputs_fd_error": 8.873516071233878e-13,
+      "initial_fd_error": 1.0174736053691902e-11,
+      "frozen_boundary_error": 0.005501569693563579,
+      "time_unit_controls": [
+        {
+          "direction": -1.381346951407468e-17,
+          "output_error": 2.220446049250313e-16
+        },
+        {
+          "direction": -9.5108526232475e-17,
+          "output_error": 2.275957200481571e-15
+        }
+      ]
+    },
+    {
+      "dt": 0.41,
+      "length": 11,
+      "loss": 0.031055222737866397,
+      "min_distance": 0.17139588778571105,
+      "parameters_fd_error": 4.1689309773426664e-11,
+      "inputs_fd_error": 2.0345770424326504e-12,
+      "initial_fd_error": 8.391668436524835e-13,
+      "frozen_boundary_error": 0.009922029627191605,
+      "time_unit_controls": [
+        {
+          "direction": 1.1807831181661652e-16,
+          "output_error": 5.551115123125783e-16
+        },
+        {
+          "direction": -4.776312745909075e-17,
+          "output_error": 5.551115123125783e-16
+        }
+      ]
+    }
+  ],
+  "final_admission_review": {
+    "reviewed_model_sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "scope": "New admission-only diff inspected; previous numerical run remains bound to its original source_sha256",
+    "checks": {
+      "global_stopping_rejected": true,
+      "negative_channel": true,
+      "nonfinite_channel": true,
+      "outside_state": true,
+      "zero_duration": true,
+      "at_boundary_rejected": true
+    }
+  }
+}

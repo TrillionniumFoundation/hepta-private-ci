@@ -78,11 +78,13 @@ impl RuntimeTopologySuccessorV1 {
             .into_iter()
             .find(|status| status.state != HostedOrganStateV1::Registered)
         {
-            return Err(CnsHierarchyError::Runtime(OrganRuntimeError::InvalidStartState {
-                organ: status.id,
-                state: status.state,
-            })
-            .into());
+            return Err(
+                CnsHierarchyError::Runtime(OrganRuntimeError::InvalidStartState {
+                    organ: status.id,
+                    state: status.state,
+                })
+                .into(),
+            );
         }
         Ok(Self { host, route })
     }

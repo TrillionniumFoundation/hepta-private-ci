@@ -49,6 +49,8 @@
 - 20 项 owner/migration 集成测试与 4 项配置/数值边界测试全部通过，包括 Owner 在事件哈希前拒绝复数，且非法请求不改变完整数据库状态。
 - 独立 HIA 算术测试执行 41,248 次正常原生调用，另有 16 项原生非有限输入拒绝控制。
 - 1,972 组系数域检查全部通过；165 组 100 位矩阵指数最大误差 1.11e-16；630 组原 ODE RK4 最大误差 5.56e-15。
+- 另执行 12,480 次真实 NumPy 前向审查整网状态依赖与长期轨迹。人工有限权重压力例普通最大范数首步放大 2.595408 倍，默认模型两条 768 步轨迹的 renewal 差降至约 2.22e-15 和 4.22e-15。
+- 同一合法首层通道存在相邻 F64 固定点，差为 2^-54；NumPy 与 HIA 均保持该差，否定将理想实数收缩直接等同于浮点实现的严格遗忘。
 
 optimizer_steps=0 和 gpu_calls=0 是由执行源码支持的方法声明，不是独立运行时计数器。按 AGENTS.md 在 codex-rs 执行 just fmt 的尝试因部分快照缺少该目录而返回 FileNotFoundError，收据明确未通过该门。本目录没有修改 Rust 文件。
 
@@ -72,6 +74,9 @@ OPENBLAS_NUM_THREADS=1 python3 -m unittest \
   tools.hcsn.leased_stem_20261230.test_migration \
   tools.hcsn.leased_stem_20261230.test_profile -v
 OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.independent_numeric_review
+OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.network_stability_bounds
+OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.network_stability_check \
+  --output /tmp/hepta-hcsn-network-stability.json
 python3 tools/hcsn/leased_stem_20261230/test_hia_kernel.py \
   --compiler-root /path/to/Hepta --output /tmp/hepta-hcsn-native-fresh
 OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.qualify \
@@ -87,10 +92,47 @@ OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.qualify \
   --native-build /tmp/hepta-hcsn-native-fresh --result /tmp/hepta-hcsn-artifact-result.json
 ```
 
+独立复跑相邻 F64 固定点的 HIA 原生见证：
+
+```bash
+python3 -m tools.hcsn.leased_stem_20261230.native_f64_witness \
+  --build-directory /tmp/hepta-hcsn-native-fresh \
+  --output /tmp/hepta-hcsn-native-fixed-points.json
+```
+
+该见证实际执行两条通道轨迹各 100 步、400 次原生导出函数调用；它不代替完整模型的原生化。
+
+显式核心编辑预算的独立小面板：
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.core_edit_bounds \
+  --output /tmp/hepta-hcsn-core-edit-bounds.json \
+  --proof-source tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS_ZH.md \
+  --execution-context 'local independent rerun'
+```
+
+`CORE_EDIT_BOUNDS_ZH.md` 将单步状态差异 D 展开为实际存储矩阵与偏置差，
+使用两版共同的乘权范数和收缩常数。`CORE_EDIT_BOUNDS.json` 的新增运行实际在
+desktop 隔离目录执行 25 对、50 次完整 NumPy 前向，5 项检查通过；执行回执见
+`CORE_EDIT_EXECUTION.json`。该次 Python 3.12.3、NumPy 1.26.4、SciPy 1.17.0 的
+运行身份与此前 NumPy 2.3.5 的权重身份不同，不能混用旧状态或旧身份。
+
+计算结果保留松界：拟议 1e-8 微改的第二层未截断界约 1.28331，单位盒截断后为 1；
+换回普通坐标的长期表达式约 7963.58，已比盒直径更松。公式有效性不等于实用精度。
+最后层仅改 out.bias 的负对照，全部连续状态差为 0，实际读出最大差约 0.01451315；
+因此状态漂移与旧行为保持必须分别验收。这里的普通 F64 公式评估和有限前向样本
+不构成全域向外舍入界，也不覆盖改变 theta 谱或外部环境反馈的任意编辑。
+
 ## 数学与后续接入
 
-MATHEMATICS_ZH.md 给出单元不变域、同驱动收缩、正记忆与有限保护条件。Renewal 的内部事件时长与 theta 外部 elapsed 是不同的时钟；elapsed=0 仍推进 renewal。局部条件不自动推出整个网络闭环稳定或所有未来任务保留。
+MATHEMATICS_ZH.md 给出单元不变域、同驱动收缩、正记忆与有限保护条件。NETWORK_STABILITY_ZH.md 进一步利用层块下三角依赖，给出交叉增益的显式上界和有限 renewal 整网的实数加权收缩证明，并分析统一受限编辑族、核心改变的条件性状态漂移预算及浮点误差条件。
+
+Renewal 的内部事件时长与 theta 外部 elapsed 是不同的时钟；elapsed=0 仍推进 renewal。Theta 加入逐事件严格收缩需要 elapsed 的统一正下界；累计 elapsed 发散则足以得到同驱动的渐近遗忘。精确事实槽、元数据、环境反馈和任意自编辑不包含在该收缩结论中。
+
+默认两层模型的保守符号界用普通 F64 估算得到 rho≈0.97531、K≈1270.02、epsilon≈9.72e-6、q≈0.987655；换回普通范数的前置常数约为 102,877。这不是向外舍入的数值证明，也不是实测恢复速度。完整证明、独立审阅、有限诊断和实际 F64 反例均已保留。
 
 HIA 原生范围为状态仿射算术，指数、矩阵投影、读出、事实规则与事务仍在 Python/NumPy/SQLite。日志随事件增长，递归状态固定大小不意味着整个系统恒定存储。
+
+当前 Owner 为每个模型身份保存一个完整 NPZ BLOB，head-only 版本也会重复存储核心。本次 SQLite 3.55.0 连接的 SQLITE_LIMIT_LENGTH 为 1,000,000,000 字节；尚未实现大权重的内容寻址分片、共享核心和增量存储。0.5B/1B F32 的全量快照不能据此宣称已接入该消费者。
 
 下一项能力实验应让 HCSN 连续状态对未见组合任务具有可测因果贡献，并与冻结/删除连续状态、精确状态机、键值表及其他序列模型对照。之后仍需真实观测、独立未来任务、生产 CellKernel、实际执行器及部署系统自身的候选生成与验证。当前 evaluator 是可信研究协议，owner 提供版本与状态基础设施。

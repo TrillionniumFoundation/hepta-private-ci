@@ -163,7 +163,7 @@ stem 应首先指一套可分化、可恢复、可观测的生命周期合同。
 
 ## Framework 重构与生产接线
 
-[IMPLEMENTATION_PLAN_ZH.md](IMPLEMENTATION_PLAN_ZH.md)逐族列出研究问题、最小HIA实现、生产源文件落点和独立关闭条件。最新leased stem的完整动态/版本路径优先用于生产接线；本轮IntegratedHX/raw-memory路径作为不同语义的候选，最终stem选择由同预算任务比较决定。
+[IMPLEMENTATION_PLAN_ZH.md](../../docs/modules/neuron.runtime/TECHNICAL.md#18-cell-kernels-and-hia-integration)逐族列出研究问题、最小HIA实现、生产源文件落点和独立关闭条件。最新leased stem的完整动态/版本路径优先用于生产接线；本轮IntegratedHX/raw-memory路径作为不同语义的候选，最终stem选择由同预算任务比较决定。
 
 当前应保留 typed checkpoint/journal、独占状态 owner、generation fencing、RuntimeTasks 的 cancellation/drain/quarantine、既有 supervisor 和 artifact/ledger。新计算图需要成为这些 owner 的真实消费者。[FRAMEWORK_ZH.md](FRAMEWORK_ZH.md)保存逐调用链、实际副作用、迁移时序及两次主线增量的完整审查。
 

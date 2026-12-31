@@ -167,7 +167,9 @@ async fn queued_proposals_recheck_time_and_clock_failure_leaves_both_owners_unch
             .expect("owner task join");
         match scenario {
             ProcessingClock::Expired => owner_result.expect("owner remains available"),
-            ProcessingClock::Failed => assert!(matches!(owner_result, Err(AgentdError::Protocol(_)))),
+            ProcessingClock::Failed => {
+                assert!(matches!(owner_result, Err(AgentdError::Protocol(_))))
+            }
         }
         assert_eq!(proposal_file_bytes(&files), before);
     }

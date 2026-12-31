@@ -69,14 +69,17 @@ fn topology_successor_rejects_started_stopped_and_quarantined_hosts() -> Result<
             }
             HostedOrganStateV1::Quarantined => {
                 assert_eq!(
-                    next.host.dispatch_once(&next.route, b"invalid-status-payload"),
-                    Err(CnsHierarchyError::Runtime(OrganRuntimeError::HandleFailed {
-                        fault: OrganFaultRecordV1 {
-                            organ: adapter.clone(),
-                            code: adapter.clone(),
-                        },
-                        delivered: 0,
-                    }))
+                    next.host
+                        .dispatch_once(&next.route, b"invalid-status-payload"),
+                    Err(CnsHierarchyError::Runtime(
+                        OrganRuntimeError::HandleFailed {
+                            fault: OrganFaultRecordV1 {
+                                organ: adapter.clone(),
+                                code: adapter.clone(),
+                            },
+                            delivered: 0,
+                        }
+                    ))
                 );
                 HostedOrganStateV1::Ready
             }

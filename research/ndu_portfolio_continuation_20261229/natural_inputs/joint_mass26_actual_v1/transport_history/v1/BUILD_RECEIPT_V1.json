@@ -1,0 +1,916 @@
+{
+  "AST_only": [
+    {
+      "imports": [
+        "joint_mass_qualification_v1.qualify",
+        "pathlib",
+        "sys"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/RUN_QUALIFICATION.py"
+    },
+    {
+      "imports": [
+        "fractions",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/polynomial_reference.py"
+    },
+    {
+      "imports": [
+        "fractions"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/fixtures.py"
+    },
+    {
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "q_clock",
+        "q_contract",
+        "q_evidence",
+        "q_run",
+        "q_wire",
+        "resource",
+        "sys",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/qualify.py"
+    },
+    {
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "json",
+        "q_contract"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_wire.py"
+    },
+    {
+      "imports": [
+        "hashlib",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "q_contract",
+        "q_evidence",
+        "q_wire",
+        "re",
+        "sys",
+        "types"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_admission.py"
+    },
+    {
+      "imports": [
+        "q_checks",
+        "q_contract",
+        "q_evidence",
+        "q_wire",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_collect.py"
+    },
+    {
+      "imports": [
+        "q_admission",
+        "q_collect",
+        "q_contract",
+        "q_oracle",
+        "q_wire",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_run.py"
+    },
+    {
+      "imports": [
+        "q_contract",
+        "signal",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_clock.py"
+    },
+    {
+      "imports": [],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/__init__.py"
+    },
+    {
+      "imports": [
+        "q_checks",
+        "q_contract",
+        "q_evidence",
+        "q_wire",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_oracle.py"
+    },
+    {
+      "imports": [
+        "hashlib",
+        "os",
+        "pathlib",
+        "q_contract",
+        "q_wire",
+        "re",
+        "stat",
+        "traceback"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_evidence.py"
+    },
+    {
+      "imports": [],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_contract.py"
+    },
+    {
+      "imports": [
+        "fractions",
+        "q_contract"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_checks.py"
+    },
+    {
+      "imports": [
+        "contract",
+        "core",
+        "work"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/__init__.py"
+    },
+    {
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "fractions",
+        "math",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/work.py"
+    },
+    {
+      "imports": [
+        "__future__",
+        "contract",
+        "fractions",
+        "work"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/core.py"
+    },
+    {
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "fractions",
+        "work"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/contract.py"
+    },
+    {
+      "imports": [
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "resource",
+        "sys",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/BUILD_RUN.py"
+    },
+    {
+      "imports": [
+        "local_driver",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/RUN_LOCAL.py"
+    },
+    {
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "stat",
+        "time",
+        "traceback"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/actions_io.py"
+    },
+    {
+      "imports": [
+        "argparse",
+        "ctypes",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/completion_supervisor.py"
+    },
+    {
+      "imports": [
+        "actions_io",
+        "argparse",
+        "ast",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "resource",
+        "sys"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_binding.py"
+    },
+    {
+      "imports": [
+        "actions_io",
+        "completion_supervisor",
+        "json",
+        "local_binding",
+        "pathlib",
+        "result_checks",
+        "signal",
+        "sys",
+        "time"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_driver.py"
+    },
+    {
+      "imports": [
+        "actions_io",
+        "json"
+      ],
+      "parsed_only": true,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/result_checks.py"
+    }
+  ],
+  "actual_directory_created": false,
+  "after": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": {
+      "bytes": 13363368,
+      "git_blob_sha1": "fc1b02c448b9d7b4e425bb1b33437054a674e437",
+      "lines": 58122,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "/usr/bin/timeout": {
+      "bytes": 47984,
+      "git_blob_sha1": "f64c5721a60b5061d44f90afadba5b554e6f5b56",
+      "lines": 286,
+      "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 3797,
+      "git_blob_sha1": "239ff4613ef2ebf222b40df7f60d133c0d5378cb",
+      "lines": 49,
+      "sha256": "03950be802b4e3fe967397063f7e85a44d41e2999707b2e3f3a77502e0f947b9"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/AUTHOR_BIT_GATE_REVISION_V2.md": {
+      "bytes": 1398,
+      "git_blob_sha1": "aa9cee8bbb51c1afd8a0369d153b5af8246344d4",
+      "lines": 14,
+      "sha256": "7f2cbcc7bb7289e9e23bee4c7c81dcb0c48f1f680bbcda5e5eff94d93403bf77"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/AUTHOR_LOCAL_READBACK_V1.json": {
+      "bytes": 10065,
+      "git_blob_sha1": "253c658e295f6b3c4616f20d48f30ead5227df3b",
+      "lines": 282,
+      "sha256": "836f4311441bc051d46cdc72dcd182615e765858b7f274199c2a8aaf042bdeec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/BASIS_REFERENCE_V1.json": {
+      "bytes": 1937,
+      "git_blob_sha1": "d807667cff2af168fb7e2824d641297beb8bea63",
+      "lines": 49,
+      "sha256": "97a6a6404941a07e2f54319fea0b4ac4c04d3c042d0d9890b0ecee70784c6fde"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/CALL_AND_ARTIFACT_BUDGET_V1.json": {
+      "bytes": 7338,
+      "git_blob_sha1": "04b67d031e314a71bddae84894e928ade55c50f5",
+      "lines": 199,
+      "sha256": "9b88b61282b0a1b92af560c1f3fd9f66f3d5ffa662eb77562a2d16d7a84f4226"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/DEPENDENCY_GRAPH_V1.json": {
+      "bytes": 2452,
+      "git_blob_sha1": "014b943a2f906682207ca8349aa79df2a002aae0",
+      "lines": 123,
+      "sha256": "3bed425ae32a44b57e9a6365ee77e6974190d280d75eac2ce3e48ad56af9a4ea"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/METHOD_AND_BOUNDS_V1_ZH.md": {
+      "bytes": 11208,
+      "git_blob_sha1": "fcbe73a6044ae3e6483f306618287852f977d5f2",
+      "lines": 125,
+      "sha256": "47ab0fa213f89e43a48bcd3a43d26a0a201a8ad590856c26f9bab1b71030d673"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 7249,
+      "git_blob_sha1": "603e34f47e0e49ab45ba17fb47b7025d7cffdfa7",
+      "lines": 78,
+      "sha256": "80c01a189f0af365c1f94f8089e8b8177a95f85e61b4edff3b76c451dbc20d22"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/QUALIFICATION_PROTOCOL_V1_ZH.md": {
+      "bytes": 8842,
+      "git_blob_sha1": "0043adefe1356957e75e81b95a2a0c72d74e7f15",
+      "lines": 71,
+      "sha256": "578e78161119c72448ea41d11c41e2fbc61972401d70dfd4bddfb2c9366ded47"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/REVISION_V2.patch": {
+      "bytes": 1447,
+      "git_blob_sha1": "f297d75c26a0e1d3a9aa48259cfdd826d95c99fc",
+      "lines": 25,
+      "sha256": "fd9bb4bed178bd879945ffb77dd45185ad62cf0a27f8cec8256811bcb368a672"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/RUN_QUALIFICATION.py": {
+      "bytes": 771,
+      "git_blob_sha1": "e328b49a789bfff93b95f1ddbbc137a39112772a",
+      "lines": 17,
+      "sha256": "e425f1e6cc7711b531a7fb6c7774e2c4a55de551c137406ff255880ca5ab5675"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_CANDIDATE_V1.json": {
+      "bytes": 4728,
+      "git_blob_sha1": "1bb0c13d2917d41a3da8c4dae12a8fbb9ae3dd48",
+      "lines": 145,
+      "sha256": "84c7ca2ec379c480a3a51ab72a913a19decc1c9a07b33352df512006ba725e6c"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_FREEZE_V1.json": {
+      "bytes": 9946,
+      "git_blob_sha1": "1c13618eea54bea78e494ec4c67a4618fe0356f4",
+      "lines": 301,
+      "sha256": "376d4c9f337ced6e75d0b82d4acb05a67dec6e462f6c2e0c63669f6ae29160cc"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_LOCATIONS_V1.json": {
+      "bytes": 14074,
+      "git_blob_sha1": "7d94905e3a81b5930d5eabfcd0a65fb207b14fdf",
+      "lines": 242,
+      "sha256": "c626a956d81077ad5182f5847437e4051ce297856a0f5ea1bb89f969df3fb514"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/fixtures.py": {
+      "bytes": 6279,
+      "git_blob_sha1": "d3845efde47a0337b8afa4a89294cc3c531126a3",
+      "lines": 169,
+      "sha256": "ddadca6860c2ba0207d14da87413cc1ffcaa4af37543d6cf0c3634332a5d0920"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/polynomial_reference.py": {
+      "bytes": 7313,
+      "git_blob_sha1": "5789a2116190d4481173f5cdd7eda018d5c2a4cd",
+      "lines": 186,
+      "sha256": "6a8b18f03e113f86ed23fd5d497636fa38f455c546173a236e89a2d239ef8416"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/__init__.py": {
+      "bytes": 78,
+      "git_blob_sha1": "e9cceecabc9c8920ed863624bfda08cc94f024c7",
+      "lines": 1,
+      "sha256": "aa24a7f3790903d644cfa3af74efc30f7dd179d715cd3355b6b27d4c54f86250"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_admission.py": {
+      "bytes": 8292,
+      "git_blob_sha1": "346f9b8fbdb0fa570ea5363636b349a221e23506",
+      "lines": 182,
+      "sha256": "47ed958578101348c39b46433a5641c51048444a14b1a3d5ff6074e4fd55bad8"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_checks.py": {
+      "bytes": 9770,
+      "git_blob_sha1": "deec176bd6d33752f9f233e0ae6bfb8810508844",
+      "lines": 156,
+      "sha256": "22384bab2532693db8fd1fe163b9acd047eb7d1de108a86b33e499a1cf7f1c23"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_clock.py": {
+      "bytes": 1870,
+      "git_blob_sha1": "288ce8b931925df5bb27b4e067775a0ecf45e9ad",
+      "lines": 55,
+      "sha256": "9441da28336ccaf55332611eeeb37c78b07ab8995ac62bbe6aefdecc028260f8"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_collect.py": {
+      "bytes": 8260,
+      "git_blob_sha1": "8c5150ce873cacc9e824feefe64031486c6732c4",
+      "lines": 164,
+      "sha256": "a3e16587b0e4a33fc858be467d72b69bf18f7df8aa54cfbb9fbc9bfc796d1e80"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_contract.py": {
+      "bytes": 3594,
+      "git_blob_sha1": "3f5c0314b26fe4e7c4b91fc79869cdea8414ded8",
+      "lines": 83,
+      "sha256": "cf218c8fca6eee1184d70c9a6634717f07323c39116affbf931cd71c5429d7bc"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_evidence.py": {
+      "bytes": 7240,
+      "git_blob_sha1": "74a992a4c50ec1c50a83bccf1c5f7850122cf535",
+      "lines": 195,
+      "sha256": "abed1797f5859af53124a06b4a25534dfae35c5984e44f166f39f03a9da1e56a"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_oracle.py": {
+      "bytes": 5372,
+      "git_blob_sha1": "d38aca8d9c5ebdfd1ffad36233e2d157693428ee",
+      "lines": 107,
+      "sha256": "b938d07ff1f1b91d3f22ee0b428fb06f0d3aabc8a862a89b522d3c1a2977e049"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_run.py": {
+      "bytes": 6738,
+      "git_blob_sha1": "0ced609f8d6af737fdf408bd1e3201988f3b5131",
+      "lines": 131,
+      "sha256": "e60ae91333eae3d4e0a3dcd93273f0e03cc818b35505fcc4d53201de573278ec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_wire.py": {
+      "bytes": 2718,
+      "git_blob_sha1": "536d0b58f94f86c9168aa25ee8d74bbbdb899e5b",
+      "lines": 69,
+      "sha256": "5e387afbb871c67b8505639bfcdc647402026415a36c1e2b9021a4ba9dfa009c"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/qualify.py": {
+      "bytes": 7417,
+      "git_blob_sha1": "255e47a1d84aa205fb52d99b18e31e6f0dd3e052",
+      "lines": 148,
+      "sha256": "d76dfef2b420941f2f11e367a84387880731013db9c428e99987c59f5dba3a44"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/__init__.py": {
+      "bytes": 423,
+      "git_blob_sha1": "6ec259818786151741f50f0d3879f873e59ada49",
+      "lines": 11,
+      "sha256": "3a3ba80380d2ce22f58a18cef3eb8314cf0340509e7357a2f154d2c1df5a94ec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/contract.py": {
+      "bytes": 5480,
+      "git_blob_sha1": "940725427776dad1cb0b6b52fb5d4bb66dbe1347",
+      "lines": 154,
+      "sha256": "6031653e56680ca99c3d6b909fc92fc2494ad90c04a400e20ee962980a64166e"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/core.py": {
+      "bytes": 6233,
+      "git_blob_sha1": "1b2aecdae00a9d3f622b1f7d0034cd2843d3a06d",
+      "lines": 148,
+      "sha256": "81cb45b76df53a4bcd9fd978c7b0a554583b3ce86f8f7feedce7d2b305bf6737"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/work.py": {
+      "bytes": 6341,
+      "git_blob_sha1": "302562d2671259817830f56ac7cef10559d193b5",
+      "lines": 172,
+      "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_CANDIDATE_V2.json": {
+      "bytes": 5107,
+      "git_blob_sha1": "103609a2d7e3682f7f70dae2b55f5a674ec3e161",
+      "lines": 138,
+      "sha256": "a8d560a5eec1a325b67eb38df5d63ec6cbd5215291d0c044cff332f748133e37"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_FREEZE_V2.json": {
+      "bytes": 6329,
+      "git_blob_sha1": "cba8d5731c2e335a436e4d5048d8592a55f56c49",
+      "lines": 188,
+      "sha256": "20c5f549e5c37a47eb6ce416d0be246681c626b6460d928312dab06509c08018"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_LOCATIONS_V2.json": {
+      "bytes": 4711,
+      "git_blob_sha1": "427c090a45fbe86b037162d8d0aa5cbd49fc7db2",
+      "lines": 141,
+      "sha256": "a59d53b898822bb4b91469effab55903327592758815c1a9bebe164d60017b4f"
+    },
+    "/workspace/scratch/ca8ebade3ce1/natural_persistent/belief28_local_transport_review_v1/INDEPENDENT_SOURCE_REVIEW_V1.json": {
+      "bytes": 13059,
+      "git_blob_sha1": "7f704df660221b7f5514276d02343c4a3851589c",
+      "lines": 301,
+      "sha256": "b433d390dbdea1c2df7d0b9813dd21516a992022c946f50b4ef98ad507a5f98a"
+    },
+    "/workspace/scratch/ca8ebade3ce1/root_reviews/belief28_actual_v1/ROOT_ACTUAL_READBACK_V1.json": {
+      "bytes": 28277,
+      "git_blob_sha1": "a1214b45726b807516845c2e73ea08194a2588b8",
+      "lines": 889,
+      "sha256": "fe92a48934a09b60b96a9f7e0c1c5545cdf16fdd35ebf4da7529e91d35b54407"
+    },
+    "/workspace/scratch/ca8ebade3ce1/root_reviews/joint26_source_v1/ROOT_INDEPENDENT_QUALIFICATION_REVIEW_V1.json": {
+      "bytes": 54407,
+      "git_blob_sha1": "f598fe27d6ae5d756c38d06c572bf303bcd16724",
+      "lines": 1818,
+      "sha256": "406e4d3ac361f9311d83ab80bfd109e890f0da96d990b2839e37cc603a52dd39"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/BUILD_RUN.py": {
+      "bytes": 14058,
+      "git_blob_sha1": "e910e5c6edc4701e2b18c7b7d806b32cbf3123ce",
+      "lines": 218,
+      "sha256": "b8f966740891329a657ec1782e1f4b0703d58ce02b2e0cecb2ccccdbe493993e"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/INHERITED_FILES_V1.json": {
+      "bytes": 588,
+      "git_blob_sha1": "93fe47c5dbde2a73128bb5e1052c358dae4b773f",
+      "lines": 16,
+      "sha256": "b26fe912f9e1feb5e03628a781eed480da2d72d6c10c35a27763ecc7b0439773"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/PROTOCOL_V1_ZH.md": {
+      "bytes": 5503,
+      "git_blob_sha1": "5a93daa950892d926f2699a8bb679866f896bfa3",
+      "lines": 39,
+      "sha256": "fcb323aa3a5bb0570e7df10368d4d0d1b23baa4df3ee4765216eb31d6b9e9e51"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/RUN_LOCAL.py": {
+      "bytes": 427,
+      "git_blob_sha1": "f7d38ea5668c651fea1d5b37d04d77c61fa4c274",
+      "lines": 13,
+      "sha256": "7689fa60eabaa1a7f35b3f1b68f458d2d251fda16b17109ec9f775f364ceb0d2"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/actions_io.py": {
+      "bytes": 7843,
+      "git_blob_sha1": "20b949bc0c4c559c5cf5af6e1e70965f72130e67",
+      "lines": 212,
+      "sha256": "d607e13ae3231423ee744aa30e2a4276fd15d7a72881f95c6e85560736da6c1d"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/completion_supervisor.py": {
+      "bytes": 10622,
+      "git_blob_sha1": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "lines": 272,
+      "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_binding.py": {
+      "bytes": 8468,
+      "git_blob_sha1": "447d4949e7b8bf326bb8dd2981f97bc4d8be34e5",
+      "lines": 183,
+      "sha256": "8062b6d34673289e133b8e14ab522167a3777c51faef82fb238240c63a87d893"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_driver.py": {
+      "bytes": 9018,
+      "git_blob_sha1": "5853de9e754a52fabb841e1cf332cc2581a5c448",
+      "lines": 176,
+      "sha256": "2e783e481ba88783839ed29120bce5a07e4f1072dfa775262a98c51ec37e55c3"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/result_checks.py": {
+      "bytes": 7974,
+      "git_blob_sha1": "dab471003ec782e3c55dc8f733d6a774da741084",
+      "lines": 132,
+      "sha256": "33c6aa2128ef78130b2125caae467443460a66e86abf91205444979d800eef69"
+    }
+  },
+  "before": {
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12": {
+      "bytes": 13363368,
+      "git_blob_sha1": "fc1b02c448b9d7b4e425bb1b33437054a674e437",
+      "lines": 58122,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "/usr/bin/timeout": {
+      "bytes": 47984,
+      "git_blob_sha1": "f64c5721a60b5061d44f90afadba5b554e6f5b56",
+      "lines": 286,
+      "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 3797,
+      "git_blob_sha1": "239ff4613ef2ebf222b40df7f60d133c0d5378cb",
+      "lines": 49,
+      "sha256": "03950be802b4e3fe967397063f7e85a44d41e2999707b2e3f3a77502e0f947b9"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/AUTHOR_BIT_GATE_REVISION_V2.md": {
+      "bytes": 1398,
+      "git_blob_sha1": "aa9cee8bbb51c1afd8a0369d153b5af8246344d4",
+      "lines": 14,
+      "sha256": "7f2cbcc7bb7289e9e23bee4c7c81dcb0c48f1f680bbcda5e5eff94d93403bf77"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/AUTHOR_LOCAL_READBACK_V1.json": {
+      "bytes": 10065,
+      "git_blob_sha1": "253c658e295f6b3c4616f20d48f30ead5227df3b",
+      "lines": 282,
+      "sha256": "836f4311441bc051d46cdc72dcd182615e765858b7f274199c2a8aaf042bdeec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/BASIS_REFERENCE_V1.json": {
+      "bytes": 1937,
+      "git_blob_sha1": "d807667cff2af168fb7e2824d641297beb8bea63",
+      "lines": 49,
+      "sha256": "97a6a6404941a07e2f54319fea0b4ac4c04d3c042d0d9890b0ecee70784c6fde"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/CALL_AND_ARTIFACT_BUDGET_V1.json": {
+      "bytes": 7338,
+      "git_blob_sha1": "04b67d031e314a71bddae84894e928ade55c50f5",
+      "lines": 199,
+      "sha256": "9b88b61282b0a1b92af560c1f3fd9f66f3d5ffa662eb77562a2d16d7a84f4226"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/DEPENDENCY_GRAPH_V1.json": {
+      "bytes": 2452,
+      "git_blob_sha1": "014b943a2f906682207ca8349aa79df2a002aae0",
+      "lines": 123,
+      "sha256": "3bed425ae32a44b57e9a6365ee77e6974190d280d75eac2ce3e48ad56af9a4ea"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/METHOD_AND_BOUNDS_V1_ZH.md": {
+      "bytes": 11208,
+      "git_blob_sha1": "fcbe73a6044ae3e6483f306618287852f977d5f2",
+      "lines": 125,
+      "sha256": "47ab0fa213f89e43a48bcd3a43d26a0a201a8ad590856c26f9bab1b71030d673"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 7249,
+      "git_blob_sha1": "603e34f47e0e49ab45ba17fb47b7025d7cffdfa7",
+      "lines": 78,
+      "sha256": "80c01a189f0af365c1f94f8089e8b8177a95f85e61b4edff3b76c451dbc20d22"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/QUALIFICATION_PROTOCOL_V1_ZH.md": {
+      "bytes": 8842,
+      "git_blob_sha1": "0043adefe1356957e75e81b95a2a0c72d74e7f15",
+      "lines": 71,
+      "sha256": "578e78161119c72448ea41d11c41e2fbc61972401d70dfd4bddfb2c9366ded47"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/REVISION_V2.patch": {
+      "bytes": 1447,
+      "git_blob_sha1": "f297d75c26a0e1d3a9aa48259cfdd826d95c99fc",
+      "lines": 25,
+      "sha256": "fd9bb4bed178bd879945ffb77dd45185ad62cf0a27f8cec8256811bcb368a672"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/RUN_QUALIFICATION.py": {
+      "bytes": 771,
+      "git_blob_sha1": "e328b49a789bfff93b95f1ddbbc137a39112772a",
+      "lines": 17,
+      "sha256": "e425f1e6cc7711b531a7fb6c7774e2c4a55de551c137406ff255880ca5ab5675"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_CANDIDATE_V1.json": {
+      "bytes": 4728,
+      "git_blob_sha1": "1bb0c13d2917d41a3da8c4dae12a8fbb9ae3dd48",
+      "lines": 145,
+      "sha256": "84c7ca2ec379c480a3a51ab72a913a19decc1c9a07b33352df512006ba725e6c"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_FREEZE_V1.json": {
+      "bytes": 9946,
+      "git_blob_sha1": "1c13618eea54bea78e494ec4c67a4618fe0356f4",
+      "lines": 301,
+      "sha256": "376d4c9f337ced6e75d0b82d4acb05a67dec6e462f6c2e0c63669f6ae29160cc"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/SOURCE_LOCATIONS_V1.json": {
+      "bytes": 14074,
+      "git_blob_sha1": "7d94905e3a81b5930d5eabfcd0a65fb207b14fdf",
+      "lines": 242,
+      "sha256": "c626a956d81077ad5182f5847437e4051ce297856a0f5ea1bb89f969df3fb514"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/fixtures.py": {
+      "bytes": 6279,
+      "git_blob_sha1": "d3845efde47a0337b8afa4a89294cc3c531126a3",
+      "lines": 169,
+      "sha256": "ddadca6860c2ba0207d14da87413cc1ffcaa4af37543d6cf0c3634332a5d0920"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/qualification_reference/polynomial_reference.py": {
+      "bytes": 7313,
+      "git_blob_sha1": "5789a2116190d4481173f5cdd7eda018d5c2a4cd",
+      "lines": 186,
+      "sha256": "6a8b18f03e113f86ed23fd5d497636fa38f455c546173a236e89a2d239ef8416"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/__init__.py": {
+      "bytes": 78,
+      "git_blob_sha1": "e9cceecabc9c8920ed863624bfda08cc94f024c7",
+      "lines": 1,
+      "sha256": "aa24a7f3790903d644cfa3af74efc30f7dd179d715cd3355b6b27d4c54f86250"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_admission.py": {
+      "bytes": 8292,
+      "git_blob_sha1": "346f9b8fbdb0fa570ea5363636b349a221e23506",
+      "lines": 182,
+      "sha256": "47ed958578101348c39b46433a5641c51048444a14b1a3d5ff6074e4fd55bad8"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_checks.py": {
+      "bytes": 9770,
+      "git_blob_sha1": "deec176bd6d33752f9f233e0ae6bfb8810508844",
+      "lines": 156,
+      "sha256": "22384bab2532693db8fd1fe163b9acd047eb7d1de108a86b33e499a1cf7f1c23"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_clock.py": {
+      "bytes": 1870,
+      "git_blob_sha1": "288ce8b931925df5bb27b4e067775a0ecf45e9ad",
+      "lines": 55,
+      "sha256": "9441da28336ccaf55332611eeeb37c78b07ab8995ac62bbe6aefdecc028260f8"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_collect.py": {
+      "bytes": 8260,
+      "git_blob_sha1": "8c5150ce873cacc9e824feefe64031486c6732c4",
+      "lines": 164,
+      "sha256": "a3e16587b0e4a33fc858be467d72b69bf18f7df8aa54cfbb9fbc9bfc796d1e80"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_contract.py": {
+      "bytes": 3594,
+      "git_blob_sha1": "3f5c0314b26fe4e7c4b91fc79869cdea8414ded8",
+      "lines": 83,
+      "sha256": "cf218c8fca6eee1184d70c9a6634717f07323c39116affbf931cd71c5429d7bc"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_evidence.py": {
+      "bytes": 7240,
+      "git_blob_sha1": "74a992a4c50ec1c50a83bccf1c5f7850122cf535",
+      "lines": 195,
+      "sha256": "abed1797f5859af53124a06b4a25534dfae35c5984e44f166f39f03a9da1e56a"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_oracle.py": {
+      "bytes": 5372,
+      "git_blob_sha1": "d38aca8d9c5ebdfd1ffad36233e2d157693428ee",
+      "lines": 107,
+      "sha256": "b938d07ff1f1b91d3f22ee0b428fb06f0d3aabc8a862a89b522d3c1a2977e049"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_run.py": {
+      "bytes": 6738,
+      "git_blob_sha1": "0ced609f8d6af737fdf408bd1e3201988f3b5131",
+      "lines": 131,
+      "sha256": "e60ae91333eae3d4e0a3dcd93273f0e03cc818b35505fcc4d53201de573278ec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/q_wire.py": {
+      "bytes": 2718,
+      "git_blob_sha1": "536d0b58f94f86c9168aa25ee8d74bbbdb899e5b",
+      "lines": 69,
+      "sha256": "5e387afbb871c67b8505639bfcdc647402026415a36c1e2b9021a4ba9dfa009c"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_qualification_v1/qualify.py": {
+      "bytes": 7417,
+      "git_blob_sha1": "255e47a1d84aa205fb52d99b18e31e6f0dd3e052",
+      "lines": 148,
+      "sha256": "d76dfef2b420941f2f11e367a84387880731013db9c428e99987c59f5dba3a44"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/__init__.py": {
+      "bytes": 423,
+      "git_blob_sha1": "6ec259818786151741f50f0d3879f873e59ada49",
+      "lines": 11,
+      "sha256": "3a3ba80380d2ce22f58a18cef3eb8314cf0340509e7357a2f154d2c1df5a94ec"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/contract.py": {
+      "bytes": 5480,
+      "git_blob_sha1": "940725427776dad1cb0b6b52fb5d4bb66dbe1347",
+      "lines": 154,
+      "sha256": "6031653e56680ca99c3d6b909fc92fc2494ad90c04a400e20ee962980a64166e"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/core.py": {
+      "bytes": 6233,
+      "git_blob_sha1": "1b2aecdae00a9d3f622b1f7d0034cd2843d3a06d",
+      "lines": 148,
+      "sha256": "81cb45b76df53a4bcd9fd978c7b0a554583b3ce86f8f7feedce7d2b305bf6737"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/science_repo/joint_mass_sensitivity_v1/work.py": {
+      "bytes": 6341,
+      "git_blob_sha1": "302562d2671259817830f56ac7cef10559d193b5",
+      "lines": 172,
+      "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_CANDIDATE_V2.json": {
+      "bytes": 5107,
+      "git_blob_sha1": "103609a2d7e3682f7f70dae2b55f5a674ec3e161",
+      "lines": 138,
+      "sha256": "a8d560a5eec1a325b67eb38df5d63ec6cbd5215291d0c044cff332f748133e37"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_FREEZE_V2.json": {
+      "bytes": 6329,
+      "git_blob_sha1": "cba8d5731c2e335a436e4d5048d8592a55f56c49",
+      "lines": 188,
+      "sha256": "20c5f549e5c37a47eb6ce416d0be246681c626b6460d928312dab06509c08018"
+    },
+    "/workspace/scratch/ca8ebade3ce1/general_persistent/joint_mass_sensitivity_qualification_source_v1/source_history/core_v2_metadata/SOURCE_LOCATIONS_V2.json": {
+      "bytes": 4711,
+      "git_blob_sha1": "427c090a45fbe86b037162d8d0aa5cbd49fc7db2",
+      "lines": 141,
+      "sha256": "a59d53b898822bb4b91469effab55903327592758815c1a9bebe164d60017b4f"
+    },
+    "/workspace/scratch/ca8ebade3ce1/natural_persistent/belief28_local_transport_review_v1/INDEPENDENT_SOURCE_REVIEW_V1.json": {
+      "bytes": 13059,
+      "git_blob_sha1": "7f704df660221b7f5514276d02343c4a3851589c",
+      "lines": 301,
+      "sha256": "b433d390dbdea1c2df7d0b9813dd21516a992022c946f50b4ef98ad507a5f98a"
+    },
+    "/workspace/scratch/ca8ebade3ce1/root_reviews/belief28_actual_v1/ROOT_ACTUAL_READBACK_V1.json": {
+      "bytes": 28277,
+      "git_blob_sha1": "a1214b45726b807516845c2e73ea08194a2588b8",
+      "lines": 889,
+      "sha256": "fe92a48934a09b60b96a9f7e0c1c5545cdf16fdd35ebf4da7529e91d35b54407"
+    },
+    "/workspace/scratch/ca8ebade3ce1/root_reviews/joint26_source_v1/ROOT_INDEPENDENT_QUALIFICATION_REVIEW_V1.json": {
+      "bytes": 54407,
+      "git_blob_sha1": "f598fe27d6ae5d756c38d06c572bf303bcd16724",
+      "lines": 1818,
+      "sha256": "406e4d3ac361f9311d83ab80bfd109e890f0da96d990b2839e37cc603a52dd39"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/BUILD_RUN.py": {
+      "bytes": 14058,
+      "git_blob_sha1": "e910e5c6edc4701e2b18c7b7d806b32cbf3123ce",
+      "lines": 218,
+      "sha256": "b8f966740891329a657ec1782e1f4b0703d58ce02b2e0cecb2ccccdbe493993e"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/INHERITED_FILES_V1.json": {
+      "bytes": 588,
+      "git_blob_sha1": "93fe47c5dbde2a73128bb5e1052c358dae4b773f",
+      "lines": 16,
+      "sha256": "b26fe912f9e1feb5e03628a781eed480da2d72d6c10c35a27763ecc7b0439773"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/PROTOCOL_V1_ZH.md": {
+      "bytes": 5503,
+      "git_blob_sha1": "5a93daa950892d926f2699a8bb679866f896bfa3",
+      "lines": 39,
+      "sha256": "fcb323aa3a5bb0570e7df10368d4d0d1b23baa4df3ee4765216eb31d6b9e9e51"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/RUN_LOCAL.py": {
+      "bytes": 427,
+      "git_blob_sha1": "f7d38ea5668c651fea1d5b37d04d77c61fa4c274",
+      "lines": 13,
+      "sha256": "7689fa60eabaa1a7f35b3f1b68f458d2d251fda16b17109ec9f775f364ceb0d2"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/actions_io.py": {
+      "bytes": 7843,
+      "git_blob_sha1": "20b949bc0c4c559c5cf5af6e1e70965f72130e67",
+      "lines": 212,
+      "sha256": "d607e13ae3231423ee744aa30e2a4276fd15d7a72881f95c6e85560736da6c1d"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/completion_supervisor.py": {
+      "bytes": 10622,
+      "git_blob_sha1": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "lines": 272,
+      "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_binding.py": {
+      "bytes": 8468,
+      "git_blob_sha1": "447d4949e7b8bf326bb8dd2981f97bc4d8be34e5",
+      "lines": 183,
+      "sha256": "8062b6d34673289e133b8e14ab522167a3777c51faef82fb238240c63a87d893"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/local_driver.py": {
+      "bytes": 9018,
+      "git_blob_sha1": "5853de9e754a52fabb841e1cf332cc2581a5c448",
+      "lines": 176,
+      "sha256": "2e783e481ba88783839ed29120bce5a07e4f1072dfa775262a98c51ec37e55c3"
+    },
+    "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/result_checks.py": {
+      "bytes": 7974,
+      "git_blob_sha1": "dab471003ec782e3c55dc8f733d6a774da741084",
+      "lines": 132,
+      "sha256": "33c6aa2128ef78130b2125caae467443460a66e86abf91205444979d800eef69"
+    }
+  },
+  "candidate": {
+    "bytes": 2419,
+    "git_blob_sha1": "9a167505469f4e89c7396dc811de73fadcc2b4cc",
+    "lines": 48,
+    "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/SOURCE_CANDIDATE_V1.json",
+    "sha256": "1f862a3bcd49aab6208147f088dc05bec5bea50e1f0ef4ff5a57b2fa7a65991b"
+  },
+  "candidate_calls": 0,
+  "candidate_imports": 0,
+  "elapsed_before_receipt_seconds": 1.421132838999256,
+  "generated_before_receipt": [
+    {
+      "bytes": 3147,
+      "git_blob_sha1": "e1f530b644f29c20c1720ed7bb60658378dbbe94",
+      "lines": 96,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/SOURCE_FREEZE_V1.json",
+      "sha256": "2f2afc31dc6b8a5b798467dbff6840f707dd6a4d5cdc10c800384c5306d534b3"
+    },
+    {
+      "bytes": 17465,
+      "git_blob_sha1": "aead605f750897cf9e567a8b4059fa8233545025",
+      "lines": 484,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/LOCAL_RUN_V1.json",
+      "sha256": "d7bd952226cded43d9180a058c12f419d2a57c3acadff521067162269c39b69f"
+    },
+    {
+      "bytes": 1747,
+      "git_blob_sha1": "cc71b683803dcf6f9760a5cdb0ac7bf1d2732c70",
+      "lines": 39,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/LOCAL_INVOCATION_V1.json",
+      "sha256": "0996cdbcf10beda131c227cd810b4b3cbaf945cb71a3bcc8fa6699e1a610248d"
+    },
+    {
+      "bytes": 2419,
+      "git_blob_sha1": "9a167505469f4e89c7396dc811de73fadcc2b4cc",
+      "lines": 48,
+      "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/SOURCE_CANDIDATE_V1.json",
+      "sha256": "1f862a3bcd49aab6208147f088dc05bec5bea50e1f0ef4ff5a57b2fa7a65991b"
+    }
+  ],
+  "host_log_root_created": false,
+  "literal_names_match": true,
+  "passed": true,
+  "provider_calls": 0,
+  "reference_calls": 0,
+  "run": {
+    "bytes": 17465,
+    "git_blob_sha1": "aead605f750897cf9e567a8b4059fa8233545025",
+    "lines": 484,
+    "path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/joint_mass26_local_transport_source_v1/LOCAL_RUN_V1.json",
+    "sha256": "d7bd952226cded43d9180a058c12f419d2a57c3acadff521067162269c39b69f"
+  },
+  "schema": "hepta.joint26.local-metadata-build-receipt.v1",
+  "static_source_bytes_plus_max_auth": 441209
+}
