@@ -1,5 +1,6 @@
-//! Actual manager/HTTP MCP calls captured by the original Native driver.
-//! Explicit nonsecret fixtures; no raw event injection or reconstructed Replay.
+//! Real model-only Native turns reject model-proposed MCP effects.
+//! The configured HTTP fixture remains available, but no proposal is execution.
+//! Capture and Memory/Replay still come from the original physical Native turn.
 use std::sync::Arc;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -18,13 +19,16 @@ impl Live {
     pub async fn start_mcp(scenario: McpScenario)
         -> TestResult<(Self, wiremock::MockServer, mcp_support::McpFixture)>
     {
-        let calls = match scenario {
-            McpScenario::Single => vec![call("single", /*left*/ 3)],
-            McpScenario::Empty => vec![],
-            McpScenario::Multiple => vec![call("first", /*left*/ 3), call("second", /*left*/ 5)],
-            McpScenario::Failed => vec![call("failed", /*left*/ -1)],
+        // Failed preserves the original scenario's negative service argument;
+        // the model-only worker must reject it before any service can fail.
+        let proposals: &[(&str, i64)] = match scenario {
+            McpScenario::Single => &[("single", 3)],
+            McpScenario::Empty => &[],
+            McpScenario::Multiple => &[("first", 3), ("second", 5)],
+            McpScenario::Failed => &[("failed", -1)],
         };
-        let expected_calls = calls.len();
+        let calls = proposals.iter().map(|(id, left)| call(id, *left)).collect::<Vec<_>>();
+        let expected_model_requests = if proposals.is_empty() { 1 } else { 2 };
         let server = responses::start_mock_server().await;
         let (mcp, service) = mcp_support::McpFixture::start().await;
         let mut sequence = Vec::new();
@@ -61,14 +65,27 @@ impl Live {
         }, "Use the configured nonsecret addition fixture.".into(), /*context_query*/ None,
             &CancellationToken::new()).await?;
         assert!(output.succeeded(), "{output:?}");
-        std::assert_eq!(response.requests().len(), if expected_calls == 0 { 1 } else { 2 });
-        std::assert_eq!(service.calls().len(), expected_calls);
+        let requests = response.requests();
+        std::assert_eq!(requests.len(), expected_model_requests);
+        for request in &requests {
+            std::assert_eq!(request.body_json()["tools"], json!([]));
+        }
+        for (call_id, _) in proposals {
+            let (text, success) = requests.last().ok_or("missing model request")?
+                .function_call_output_content_and_success(call_id)
+                .ok_or("the actual follow-up omitted the unsupported call")?;
+            std::assert_eq!(text.as_deref(),
+                Some("unsupported call: mcp__native_projectionvisible_add"));
+            std::assert_ne!(success, Some(true));
+        }
+        std::assert_eq!(service.calls().len(), 0);
         let observed = capture.get(request_id)?.ok_or("actual MCP Native capture missing")?;
         std::assert_eq!(serde_json::from_slice::<NativeRunOutput>(observed.output_payload())?, output);
         let projection = observed.mcp_projection().ok_or("actual public projection missing")?;
-        std::assert_eq!(projection.call_count(), expected_calls);
-        std::assert_eq!(projection.failed_call_count(), usize::from(matches!(scenario, McpScenario::Failed)));
-        std::assert_eq!(projection.event_count(), 2 * expected_calls);
+        std::assert_eq!(projection.call_count(), 0);
+        std::assert_eq!(projection.failed_call_count(), 0);
+        std::assert_eq!(projection.event_count(), 0);
+        std::assert_eq!(serde_json::from_slice::<Value>(projection.payload())?["events"], json!([]));
         let store = CognitiveStore::open(&host.identity.layout).await?;
         let owner = CognitiveAccess::agent_private(host.identity.agent_id.clone());
         let saved = observed.save_for_replay(&store, &owner, seconds()?).await?;
