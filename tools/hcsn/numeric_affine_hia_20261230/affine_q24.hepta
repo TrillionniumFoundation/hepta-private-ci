@@ -1,0 +1,62 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_numeric_affine_q24_v1
+exports(q24_affine_bias,q24_affine_mac,q24_affine_round)
+fn signed_magnitude(v:u64) -> (u64) effects(trap) entry(entry)
+block entry(v:u64)
+  zero:u64 = const() {"value":0}
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(v,sign)
+  negated:u64 = int.sub.wrap(zero,v)
+  magnitude:u64 = select(negative,negated,v)
+  ret(magnitude)
+end
+fn bounded_signed(v:u64,limit:u64) -> (u64) effects(trap) entry(entry)
+block entry(v:u64,limit:u64)
+  magnitude:u64 = call(v) {"function":"signed_magnitude"}
+  guard:u64 = int.sub.checked(limit,magnitude)
+  ret(v)
+end
+fn q24_affine_bias(bias:u64) -> (u64) effects(trap) entry(entry)
+block entry(bias:u64)
+  scale:u64 = const() {"value":16777216}
+  valid:u64 = call(bias,scale) {"function":"bounded_signed"}
+  numerator:u64 = int.mul.wrap(valid,scale)
+  ret(numerator)
+end
+fn q24_affine_mac(acc:u64,weight:u64,input:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64,weight:u64,input:u64)
+  scale:u64 = const() {"value":16777216}
+  limit:u64 = const() {"value":281474976710656}
+  valid_acc:u64 = call(acc,limit) {"function":"bounded_signed"}
+  valid_weight:u64 = call(weight,scale) {"function":"bounded_signed"}
+  valid_input:u64 = call(input,scale) {"function":"bounded_signed"}
+  product:u64 = int.mul.wrap(valid_weight,valid_input)
+  total:u64 = int.add.wrap(valid_acc,product)
+  valid_total:u64 = call(total,limit) {"function":"bounded_signed"}
+  ret(valid_total)
+end
+fn q24_affine_round(acc:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  sign:u64 = const() {"value":9223372036854775808}
+  limit:u64 = const() {"value":281474976710656}
+  shift:u64 = const() {"value":24}
+  mask:u64 = const() {"value":16777215}
+  half:u64 = const() {"value":8388608}
+  valid:u64 = call(acc,limit) {"function":"bounded_signed"}
+  negative:bool = compare.ge(valid,sign)
+  magnitude:u64 = call(valid) {"function":"signed_magnitude"}
+  whole:u64 = int.shr.checked(magnitude,shift)
+  fraction:u64 = bit.and(magnitude,mask)
+  greater:bool = compare.gt(fraction,half)
+  equal:bool = compare.eq(fraction,half)
+  parity:u64 = bit.and(whole,one)
+  odd:bool = compare.ne(parity,zero)
+  tie_odd:bool = bool.and(equal,odd)
+  increment:bool = bool.or(greater,tie_odd)
+  extra:u64 = select(increment,one,zero)
+  rounded:u64 = int.add.checked(whole,extra)
+  negated:u64 = int.sub.wrap(zero,rounded)
+  answer:u64 = select(negative,negated,rounded)
+  ret(answer)
+end

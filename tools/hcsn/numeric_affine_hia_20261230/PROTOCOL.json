@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.hcsn.numeric-affine-q24.native-protocol.v1",
+  "compiler_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "platform": "Linux x86_64",
+  "abi": "u64 carries the exact two's-complement bits of a signed integer",
+  "scale": 16777216,
+  "accumulator_absolute_limit": 281474976710656,
+  "rounding": "One nearest-ties-even division by scale after the complete row including bias",
+  "matrix_shape": [
+    32,
+    32
+  ],
+  "row_admission": "abs(bias) + sum(abs(weight)) <= scale; abs(input) <= scale",
+  "random_seed": 2026123005,
+  "random_mac_cases": 12000,
+  "random_round_cases": 12000,
+  "dense_matrix_cases": 128,
+  "sparse_boundary_matrix_cases": 6,
+  "native_exports": [
+    "q24_affine_bias",
+    "q24_affine_mac",
+    "q24_affine_round"
+  ],
+  "invalid_subprocesses": 12,
+  "required_invalid_returncode": -6,
+  "oracle": "Python unbounded signed integers; explicit quotient/remainder nearest-even; no floating arithmetic",
+  "success": "Every accepted native call and complete projected vector exactly matches the integer oracle; every named invalid child terminates with SIGABRT; compiler and sources unchanged",
+  "host_work": [
+    "matrix/row iteration",
+    "row L1 admission",
+    "array storage and ABI transport"
+  ],
+  "not_established": [
+    "whole matrix loop native",
+    "installed provider or Cell owner uses this ELF",
+    "whole HCSN native",
+    "self-hosted compiler",
+    "backend refinement proof",
+    "RSI task improvement"
+  ]
+}
