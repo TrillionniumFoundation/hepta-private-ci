@@ -1,0 +1,7 @@
+# G002 完整归档成员计数澄清
+
+原ZIP保持417,273 bytes，SHA256 bbb486a3600c5c00373e6fb721776f32cfb47ed92e288e4b018f587690e41cb4，Git blob b6710e1e07466e0cab8524876f31ff50cbb1bd92。完整解压和CRC核对均通过。
+
+17个payload文件解压合计2,635,581 bytes；再加PACK_MANIFEST.json的4,366 bytes，ZIP实际共有18个成员，解压总计2,639,947 bytes。此前把payload合计称为全archive合计的措辞应按此区分。原archive和实验结果没有修改。
+
+ROOT_ARCHIVE_READBACK.json保存逐成员内容pin及完整manifest接合。Library已保存同一ZIP为Hepta_NDU_R383_G002_Strict_Node_Complete_Actual.zip；本次没有重复创建该Library文件。局部工作区环境变化后仅从原Git字节恢复归档并核对，没有执行归档中的任何程序。
