@@ -74,7 +74,7 @@ def encode_table(coordinates, endpoints, coefficients):
             + struct.pack("<" + str(N*(DEGREE+1)) + "q", *coefficients))
 
 
-def construct(raw, record, checkpoint=None, seconds=180):
+def construct(raw, record, checkpoint=None, seconds=60):
     started = time.monotonic()
     record.update(schema="hepta.hcsn.financial-feedback.q58-construction.v1",
                   scope="compact_representation_only_no_native_qualification",
@@ -84,6 +84,8 @@ def construct(raw, record, checkpoint=None, seconds=180):
                   counts={"patches": 0, "unique_endpoint_roundings": 0,
                           "q_roundings": 0, "bernstein_terms": 0,
                           "derivative_majorant_terms": 0})
+    require(not isinstance(seconds, bool) and isinstance(seconds, (int, float))
+            and math.isfinite(seconds) and 0 < seconds <= 60, "Construction time contract")
     require(len(raw) == FIELD_BYTES and digest(raw) == FIELD_SHA,
             "Frozen FIELD bytes and identity required")
     data = json.loads(raw, parse_constant=lambda x: (_ for _ in ()).throw(
@@ -184,6 +186,7 @@ def construct(raw, record, checkpoint=None, seconds=180):
     require(additional <= ADDITIONAL_ERROR_GATE, "Fixed extra-error gate failed")
     table = encode_table(coordinates, endpoints, coefficients)
     require(len(table) == TABLE_BYTES == 26456, "Fixed table length")
+    require(time.monotonic()-started <= seconds, "Construction time gate")
     record.update(status="accepted", table_sha256=digest(table), table_bytes=len(table),
                   header_u64=list(map(str, HEADER)),
                   mathematical_polynomial_C0=True,
