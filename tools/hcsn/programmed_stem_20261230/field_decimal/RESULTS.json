@@ -1,0 +1,440 @@
+[
+ {
+  "aggregate": {
+   "answers": 1980,
+   "by_reason": {
+    "capacity": 14,
+    "fault": 0,
+    "invalid": 22,
+    "remainder": 412,
+    "upstream": 41,
+    "zero": 75
+   },
+   "calls": 2544,
+   "digit_calls": {
+    "add": 125075,
+    "mul": 4509,
+    "sub": 595441
+   },
+   "last_batch": {
+    "answers": 0,
+    "by_reason": {
+     "capacity": 0,
+     "fault": 0,
+     "invalid": 20,
+     "remainder": 0,
+     "upstream": 0,
+     "zero": 0
+    },
+    "calls": 20,
+    "digit_calls": {
+     "add": 0,
+     "mul": 0,
+     "sub": 0
+    },
+    "native_calls": 0,
+    "rejected": 20
+   },
+   "last_status": "upstream",
+   "native_calls": 2481,
+   "rejected": 564
+  },
+  "batch": {
+   "answers": 1694,
+   "by_reason": {
+    "capacity": 13,
+    "fault": 0,
+    "invalid": 0,
+    "remainder": 359,
+    "upstream": 0,
+    "zero": 74
+   },
+   "calls": 2140,
+   "digit_calls": {
+    "add": 106443,
+    "mul": 4231,
+    "sub": 523694
+   },
+   "native_calls": 2140,
+   "rejected": 446
+  },
+  "cases": {
+   "boundary": 24,
+   "generated": 80,
+   "grid": 324
+  },
+  "categories": {
+   "add": {
+    "exact": 424,
+    "finite_width": 4
+   },
+   "diff": {
+    "exact": 425,
+    "finite_width": 3
+   },
+   "div": {
+    "exact": 209,
+    "finite_scale": 3,
+    "finite_width": 2,
+    "recurring": 178,
+    "zero": 36
+   },
+   "mul": {
+    "exact": 425,
+    "finite_scale": 3
+   },
+   "rdiv": {
+    "exact": 211,
+    "finite_scale": 1,
+    "finite_width": 1,
+    "recurring": 177,
+    "zero": 38
+   }
+  },
+  "expressions": 2140,
+  "identity": {
+   "asm": "c08cf0e64f92e8fc3a66af02ef340745adc412ecc1fc1fd703934b50be2bd190",
+   "core": "1c5675a06a5d221b25a16d29462b15c409fce57719c7ac0d72241f5f542b6b5d",
+   "elf": "d0bc3378f710d0d5c2a0a61982a469d67cd7b8b56a78de78332c3e690a4e6ba8",
+   "kind": "cell",
+   "model": "3ce20f360358aec03eac1b00556a44e71a38da3977ecba4c9bef9826664b7287",
+   "object": "b795a94505609913b353702e7ef08a11efa05e390d6f3702bfeefdfc9cc74b8b",
+   "source": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d"
+  },
+  "invalid": {
+   "invalid_text": 20,
+   "invalid_tree": 2,
+   "invalid_wire": 13
+  },
+  "nested": {
+   "examples": [
+    {
+     "result": "12.5",
+     "tree": [
+      "mul",
+      [
+       "div",
+       "1.25",
+       "0.5"
+      ],
+      [
+       "add",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "result": "6",
+     "tree": [
+      "div",
+      [
+       "diff",
+       [
+        "add",
+        "0.125",
+        "3.375"
+       ],
+       "2"
+      ],
+      "0.25"
+     ]
+    },
+    {
+     "result": "8",
+     "tree": [
+      "rdiv",
+      [
+       "mul",
+       [
+        "diff",
+        "3.00",
+        "2.25"
+       ],
+       "0.50"
+      ],
+      [
+       "add",
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "add",
+      [
+       "div",
+       "1",
+       "3"
+      ],
+      "2"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "mul",
+      [
+       "div",
+       "1",
+       "3"
+      ],
+      "3"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "diff",
+      [
+       "add",
+       "9999999999999999999999999999999999999999999999999999999999999999",
+       "1"
+      ],
+      "9999999999999999999999999999999999999999999999999999999999999999"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "rdiv",
+      [
+       "diff",
+       "7.00",
+       "7"
+      ],
+      "3"
+     ]
+    }
+   ],
+   "n": 132,
+   "outcomes": {
+    "ok": 77,
+    "refused": 55
+   }
+  },
+  "results_digest": "4dda23e4816d11e2fb1ab9515615efebf0bfa9c96277212308e6c7c6a458074f"
+ },
+ {
+  "aggregate": {
+   "answers": 1980,
+   "by_reason": {
+    "capacity": 14,
+    "fault": 0,
+    "invalid": 22,
+    "remainder": 412,
+    "upstream": 41,
+    "zero": 75
+   },
+   "calls": 2544,
+   "digit_calls": {
+    "add": 125075,
+    "mul": 4509,
+    "sub": 595441
+   },
+   "last_batch": {
+    "answers": 0,
+    "by_reason": {
+     "capacity": 0,
+     "fault": 0,
+     "invalid": 20,
+     "remainder": 0,
+     "upstream": 0,
+     "zero": 0
+    },
+    "calls": 20,
+    "digit_calls": {
+     "add": 0,
+     "mul": 0,
+     "sub": 0
+    },
+    "native_calls": 0,
+    "rejected": 20
+   },
+   "last_status": "upstream",
+   "native_calls": 2481,
+   "rejected": 564
+  },
+  "batch": {
+   "answers": 1694,
+   "by_reason": {
+    "capacity": 13,
+    "fault": 0,
+    "invalid": 0,
+    "remainder": 359,
+    "upstream": 0,
+    "zero": 74
+   },
+   "calls": 2140,
+   "digit_calls": {
+    "add": 106443,
+    "mul": 4231,
+    "sub": 523694
+   },
+   "native_calls": 2140,
+   "rejected": 446
+  },
+  "cases": {
+   "boundary": 24,
+   "generated": 80,
+   "grid": 324
+  },
+  "categories": {
+   "add": {
+    "exact": 424,
+    "finite_width": 4
+   },
+   "diff": {
+    "exact": 425,
+    "finite_width": 3
+   },
+   "div": {
+    "exact": 209,
+    "finite_scale": 3,
+    "finite_width": 2,
+    "recurring": 178,
+    "zero": 36
+   },
+   "mul": {
+    "exact": 425,
+    "finite_scale": 3
+   },
+   "rdiv": {
+    "exact": 211,
+    "finite_scale": 1,
+    "finite_width": 1,
+    "recurring": 177,
+    "zero": 38
+   }
+  },
+  "expressions": 2140,
+  "identity": {
+   "asm": "526e9ab9a610719af4097d0cd327806f355389a81eb1e2bfaadd0b01fa6bae90",
+   "core": "4a8f6ae3fabbec8623604e305b483f18ae18467fb6580e161a858aff94d3bad3",
+   "elf": "7f062c40e821aadedc8d24a443bdc149f4adc3bb03eef6aea5c5e8f6bc18527a",
+   "full_plane": "de90d0f5a7edd5b366a5abcec19084e83d7270b4a184617316d6a45301502e28",
+   "kind": "1B",
+   "manifest": "24ea2d34195a44b4524bafd63c3a0740d0b7772347a6060d379bc0aabd093be2",
+   "model": "43e4f47962a74ddc242de4a40e6e1c5cee22ac4d61274f8e72d925982243a9e6",
+   "object": "089ccd135b39fffc648755aa04f77902a79c6606b8c41ba8bdda7ee077f3fad7",
+   "source": "60437e0e5d8850d970ee7ef82bf723be78a18f2c812a3290e4c2a025cd413bb7"
+  },
+  "invalid": {
+   "invalid_text": 20,
+   "invalid_tree": 2,
+   "invalid_wire": 13
+  },
+  "nested": {
+   "examples": [
+    {
+     "result": "12.5",
+     "tree": [
+      "mul",
+      [
+       "div",
+       "1.25",
+       "0.5"
+      ],
+      [
+       "add",
+       "2",
+       "3"
+      ]
+     ]
+    },
+    {
+     "result": "6",
+     "tree": [
+      "div",
+      [
+       "diff",
+       [
+        "add",
+        "0.125",
+        "3.375"
+       ],
+       "2"
+      ],
+      "0.25"
+     ]
+    },
+    {
+     "result": "8",
+     "tree": [
+      "rdiv",
+      [
+       "mul",
+       [
+        "diff",
+        "3.00",
+        "2.25"
+       ],
+       "0.50"
+      ],
+      [
+       "add",
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "add",
+      [
+       "div",
+       "1",
+       "3"
+      ],
+      "2"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "mul",
+      [
+       "div",
+       "1",
+       "3"
+      ],
+      "3"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "diff",
+      [
+       "add",
+       "9999999999999999999999999999999999999999999999999999999999999999",
+       "1"
+      ],
+      "9999999999999999999999999999999999999999999999999999999999999999"
+     ]
+    },
+    {
+     "result": null,
+     "tree": [
+      "rdiv",
+      [
+       "diff",
+       "7.00",
+       "7"
+      ],
+      "3"
+     ]
+    }
+   ],
+   "n": 132,
+   "outcomes": {
+    "ok": 77,
+    "refused": 55
+   }
+  },
+  "results_digest": "4dda23e4816d11e2fb1ab9515615efebf0bfa9c96277212308e6c7c6a458074f"
+ }
+]

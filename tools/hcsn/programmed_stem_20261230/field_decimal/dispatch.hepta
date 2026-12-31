@@ -1,0 +1,45 @@
+block decide(ds:readbuf,dd:mutbuf,dk:usize,dx:usize,dy:usize,dc:usize)
+  z:u8 = const 0
+  _ = buffer.fill(dd,z)
+  nil:usize = const 0
+  pair:usize = const 2
+  normal:bool = compare.eq(dc,nil)
+  mul:bool = compare.eq(dk,pair)
+  limit:usize = const 64
+  aok:bool = compare.le(dx,limit)
+  bok:bool = compare.le(dy,limit)
+  narrow:bool = bool.and(aok,bok)
+  other:bool = bool.not(mul)
+  acceptable:bool = bool.or(other,narrow)
+  allowedinput:bool = bool.and(normal,acceptable)
+  branch allowedinput route(ds,dd,dk,dx,dy) bad()
+block route(ts:readbuf,td:mutbuf,tk:usize,tx:usize,ty:usize)
+  two:usize = const 2
+  product:bool = compare.eq(tk,two)
+  branch product times(ts,td,tx,ty) linear(ts,td,tk,tx,ty)
+block times(ms:readbuf,md:mutbuf,mx:usize,my:usize)
+  ans:u32 = call multiply(ms,md,mx,my)
+  ret(ans)
+block linear(ls:readbuf,ld:mutbuf,lk:usize,lx:usize,ly:usize)
+  width:bool = compare.ge(lx,ly)
+  length:usize = select(width,lx,ly)
+  three:usize = const 3
+  division:bool = compare.ge(lk,three)
+  branch division quotient(ls,ld,lk,lx,ly) columns(ls,ld,lk,length)
+block quotient(qs:readbuf,qd:mutbuf,qk:usize,qx:usize,qy:usize)
+  four:usize = const 4
+  directx:usize = const 12
+  directy:usize = const 204
+  reverse:bool = compare.eq(qk,four)
+  numerator:usize = select(reverse,directy,directx)
+  denominator:usize = select(reverse,directx,directy)
+  digits:usize = select(reverse,qy,qx)
+  returned:u32 = call divide(qs,qd,numerator,denominator,digits)
+  ret(returned)
+block columns(asrc:readbuf,ad:mutbuf,ak:usize,an:usize)
+  result:u32 = call addsub(asrc,ad,ak,an)
+  ret(result)
+block bad()
+  rejected:u32 = const 1
+  ret(rejected)
+end
