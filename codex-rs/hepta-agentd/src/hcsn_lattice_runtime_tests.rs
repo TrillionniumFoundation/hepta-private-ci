@@ -184,3 +184,6 @@ mod cli;
 #[cfg(unix)]
 #[path = "hcsn_lattice_lifecycle_tests.rs"]
 mod lifecycle;
+
+#[path = "hcsn_stopping_pair_tests.rs"]
+mod comparison;
