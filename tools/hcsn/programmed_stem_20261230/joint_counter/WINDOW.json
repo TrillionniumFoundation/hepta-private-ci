@@ -1,0 +1,344 @@
+{
+ "baseline_digest": "27dc5454c53c7b37fd125d7704950ca496e23fbfe62fe77e025eecf1cf7ab6b7",
+ "equivalent": true,
+ "external_actions": 0,
+ "observed": {
+  "control_without_models": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "historical": {
+   "coefficient_slices": 21,
+   "counts": {
+    "app_reject": 0,
+    "calculation_error": 0,
+    "correct": 10,
+    "eligible": 13,
+    "false_issue": 0,
+    "missed": 1,
+    "n": 16,
+    "policy_reject": 1,
+    "recognition_error": 2,
+    "safe_skip": 3,
+    "solver_reject": 1,
+    "still_live": 0,
+    "time_reject": 0,
+    "vision_reject": 2,
+    "withdrawn": 12,
+    "wrong_despite_echo": 2,
+    "wrong_eligible": 2
+   },
+   "digest": "5f5451e7fca199d7439067fece8549cdd937a23e101772f26f3fe712c54d61ce",
+   "rows_computed": 12,
+   "writes": 36
+  },
+  "scenarios": {
+   "reached": 7,
+   "read_void": 26,
+   "rows": [
+    [
+     "full",
+     "ok",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "full",
+     "edge",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "full",
+     "late",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "other",
+     "held",
+     3,
+     0,
+     1,
+     0
+    ],
+    [
+     "full",
+     "neighbor",
+     "held",
+     3,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "missing",
+     "held",
+     3,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "cancel",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "duplicate",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "amount",
+     "app_refused",
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     "full",
+     "route",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "changed",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "full",
+     "stale",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "ok",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "edge",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "late",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "other",
+     "held",
+     3,
+     0,
+     1,
+     0
+    ],
+    [
+     "direct",
+     "neighbor",
+     "held",
+     3,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "missing",
+     "held",
+     3,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "cancel",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "duplicate",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "amount",
+     "app_refused",
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     "direct",
+     "route",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "changed",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "direct",
+     "stale",
+     "held",
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     "rate6",
+     "ok",
+     "app_refused",
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     "lifetime",
+     "ok",
+     "held",
+     2,
+     0,
+     1,
+     1
+    ],
+    [
+     "rotate",
+     "ok",
+     "vision",
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     "blind",
+     "changed",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "no_clock",
+     "late",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     "full",
+     "ok",
+     "reserved",
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "writes": 62
+  },
+  "stencil": {
+   "coefficient_slices": 7,
+   "counts": {
+    "app_reject": 0,
+    "calculation_error": 0,
+    "correct": 3,
+    "eligible": 8,
+    "false_issue": 0,
+    "missed": 5,
+    "n": 8,
+    "policy_reject": 0,
+    "recognition_error": 0,
+    "safe_skip": 0,
+    "solver_reject": 0,
+    "still_live": 0,
+    "time_reject": 0,
+    "vision_reject": 5,
+    "withdrawn": 3,
+    "wrong_despite_echo": 0,
+    "wrong_eligible": 0
+   },
+   "digest": "499ec6b3ff5a1384e1d0af536ddcb4aada8f8b45caa3d675371fab9fd4bb7330",
+   "rows_computed": 3,
+   "writes": 9
+  },
+  "writes_and_reads": 111
+ },
+ "only_owned_canvas": true,
+ "temporary_removed": true,
+ "window": "private Xvfb + Tk"
+}
