@@ -36,8 +36,8 @@ fn fixture() -> (TrajectorySourceV1, Value) {
     }]).to_string();
     let document = json!({
         "schema":"hepta.external.public-mcp-replay-document.v1",
-        "observation_digest":Digest32::of_bytes(b"fixture-not-a-capture"),
-        "namespace":source.namespace_digest,"owner":source.teacher_id.as_str(),
+        "observation_digest":Digest32::of_bytes(b"fixture-not-a-capture").to_string(),
+        "namespace":source.namespace_digest.to_string(),"owner":source.teacher_id.as_str(),
         "request_id":source.occurrence_id.as_str(),"thread_id":source.episode_id.as_str(),
         "turn_id":"fixture-turn","server_version":"fixture-server-version",
         "model":source.teacher_model.as_str(),"provider":source.teacher_provider.as_str(),
@@ -81,6 +81,13 @@ fn external_source_request_and_effect_identity_mismatches_are_refused() {
     let error = ExternalMcpSingleCallLabelV1::parse(&wrong, &bytes(&document)).expect_err("namespace mismatch");
     pretty_assertions::assert_eq!((error.failure, error.attempt.decode_attempts),
         (TrajectoryHeadErrorV1::SourceBindingMismatch, 1));
+    for field in ["observation_digest", "namespace"] {
+        let mut zero = document.clone();
+        zero[field] = json!(Digest32::ZERO.to_string());
+        let error = ExternalMcpSingleCallLabelV1::parse(&source, &bytes(&zero)).expect_err("zero source identity");
+        pretty_assertions::assert_eq!((error.failure, error.attempt.decode_attempts),
+            (TrajectoryHeadErrorV1::SourceBindingMismatch, 1));
+    }
     let mut changed = document.clone();
     mutate_inner(&mut changed, "request_params_json", |v| v["clientUserMessageId"] = json!("different-request"));
     let error = ExternalMcpSingleCallLabelV1::parse(&source, &bytes(&changed)).expect_err("original request mismatch");
@@ -111,7 +118,25 @@ fn external_parser_refuses_failed_changed_or_extra_lifecycle_records() {
 
 #[test]
 fn external_parser_capacity_and_json_failures_keep_attempt_cost() {
-    let (source, _) = fixture();
+    let (source, document) = fixture();
+    // Neither a JSON type coercion nor a noncanonical digest spelling may pass.
+    // The same original Display/FromStr contract governs the real Store writer.
+    let invalid = [
+        Value::Null, json!(0), json!(false), json!([]), json!({}),
+        json!("a".repeat(/*n*/ 63)), json!("a".repeat(/*n*/ 65)),
+        json!("A".repeat(/*n*/ 64)), json!("g".repeat(/*n*/ 64)),
+    ];
+    for field in ["observation_digest", "namespace"] {
+        for value in &invalid {
+            let mut changed = document.clone();
+            changed[field] = value.clone();
+            let payload = bytes(&changed);
+            let error = ExternalMcpSingleCallLabelV1::parse(&source, &payload).expect_err("invalid digest wire form");
+            pretty_assertions::assert_eq!((error.failure, error.attempt.payload_bytes,
+                error.attempt.decode_attempts, error.attempt.lifecycle_records_checked),
+                (TrajectoryHeadErrorV1::InvalidWire, payload.len() as u64, 1, 0));
+        }
+    }
     let large = vec![b' '; 64 * 1024 + 1];
     let error = ExternalMcpSingleCallLabelV1::parse(&source, &large).expect_err("capacity");
     pretty_assertions::assert_eq!((error.failure, error.attempt.payload_bytes, error.attempt.decode_attempts),

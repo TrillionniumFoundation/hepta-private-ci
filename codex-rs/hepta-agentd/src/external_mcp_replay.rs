@@ -128,8 +128,10 @@ impl ExternalReplayMcpTurnV1 {
 #[derive(Serialize)]
 struct Document<'a> {
     schema: &'static str,
-    observation_digest: Digest32,
-    namespace: Digest32,
+    // Digest32 remains authority-free and has no blanket Serde implementation.
+    // Its existing Display/FromStr contract is exactly 64 lowercase hex digits.
+    observation_digest: String,
+    namespace: String,
     owner: &'a str,
     request_id: &'a str,
     thread_id: &'a str,
@@ -146,8 +148,8 @@ struct Document<'a> {
 
 fn document(observation: &ExternalObservedMcpTurnV1) -> Result<String, ExternalMcpReplayErrorV1> {
     let document = Document {
-        schema: "hepta.external.public-mcp-replay-document.v1", observation_digest: observation.digest(),
-        namespace: observation.namespace(), owner: observation.owner().as_str(), request_id: observation.request_id(),
+        schema: "hepta.external.public-mcp-replay-document.v1", observation_digest: observation.digest().to_string(),
+        namespace: observation.namespace().to_string(), owner: observation.owner().as_str(), request_id: observation.request_id(),
         thread_id: observation.thread_id(), turn_id: observation.turn_id(), server_version: observation.server_version(),
         model: observation.model(), provider: observation.provider(), server: observation.server(), tool: observation.tool(),
         request_params_json: original_json(observation.request_payload())?,
