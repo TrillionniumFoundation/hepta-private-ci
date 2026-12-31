@@ -14,6 +14,8 @@ use codex_hepta_contracts::FinalUseError;
 use codex_hepta_control_plane::CnsHierarchyError;
 use codex_hepta_control_plane::CnsOrganHostV1;
 use codex_hepta_control_plane::CnsRouteV1;
+use codex_hepta_control_plane::HostedOrganStateV1;
+use codex_hepta_control_plane::OrganRuntimeError;
 use codex_hepta_control_plane::OrganStateMigrationV1;
 use codex_hepta_plasticity::GovernedTopologyProposalV1;
 use codex_hepta_plasticity::TopologyCandidateKindV2;
@@ -55,6 +57,9 @@ pub struct RuntimeTopologySuccessorV1 {
 }
 
 impl RuntimeTopologySuccessorV1 {
+    /// Retain an admitted host whose handlers have not started. Both replacement
+    /// and recovery own candidate startup after claiming final-use authority;
+    /// reject an invalid lifecycle state before that claim can be consumed.
     pub fn new(
         host: CnsOrganHostV1,
         route: CnsRouteV1,
@@ -67,6 +72,17 @@ impl RuntimeTopologySuccessorV1 {
             .map_err(RuntimeTopologyExecutionError::Runtime)?;
         if expected != route {
             return Err(RuntimeTopologyExecutionError::Binding);
+        }
+        if let Some(status) = host
+            .statuses()
+            .into_iter()
+            .find(|status| status.state != HostedOrganStateV1::Registered)
+        {
+            return Err(CnsHierarchyError::Runtime(OrganRuntimeError::InvalidStartState {
+                organ: status.id,
+                state: status.state,
+            })
+            .into());
         }
         Ok(Self { host, route })
     }

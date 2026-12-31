@@ -18,6 +18,9 @@ use codex_hepta_control_plane::OrganMigrationError;
 #[cfg(unix)]
 use codex_hepta_control_plane::OrganStateMigrationV1;
 
+#[path = "topology_successor_readiness_tests.rs"]
+mod topology_successor_readiness;
+
 #[derive(Debug)]
 struct ObservedAdapter(Arc<AtomicUsize>);
 
