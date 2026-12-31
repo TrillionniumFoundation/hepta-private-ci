@@ -10,7 +10,7 @@ if [ "${hepta_dispatch_digest%% *}" != '52e0a13e60a981d8c4b6478be2ba5176f69da079
   exit 2
 fi
 hepta_dispatch_digest=$(/usr/bin/sha256sum -- "$hepta_dispatch_entry") || exit 2
-if [ "${hepta_dispatch_digest%% *}" != 'f7458c2b191df88e3faeb684cfe31ea7b9fd103e41152aa199da86a1a4551c2c' ]; then
+if [ "${hepta_dispatch_digest%% *}" != 'a628ddc9b042e7cd1dc247d66d92618f8fe8a964270b8067d0b353b4d818c5af' ]; then
   printf '%s\n' '{"status":"blocked","error_code":"DISPATCH_ENTRY_HASH_MISMATCH"}' >&2
   exit 2
 fi

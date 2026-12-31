@@ -12,3 +12,5 @@ proposed/ 包含完整10份源码；registration/ 包含34-file control和29-mem
 - 71269a13d2c28ead5f25c9873eaa12df0f05faad：四份adapter/runner原文及精确版本差量。
 
 原当前科学结论仍为未知。新候选的零执行计数不能用来把原未知科学次数填成零。
+
+325d 后的限定修订见 ROUTING_REVISION_ZH.md：原 R14 的旧生命周期入口须在外层精确隔离，其余请求仍原样委托。当前仍未激活或执行。

@@ -39,7 +39,7 @@
 
 manager 必须读到这个确切 fence。它在原 manager 锁及原 jobs SQLite writer reservation 下重新检查原证据，先持久化 manager 的同一 fence，之后才进行当前资源观测。manager 不写原科学 jobs/events 内容。
 
-fence 绑定 plan SHA、原 normal snapshot SHA、原 scope SHA、request 和创建时间；正常和 manager 两处一旦存在就不可变。新正常 execute/inspect/collect 和资源自动退役分支识别该 envelope 并只返回保留状态；manager 的 reconcile/release 同样只返回保留状态。原 adapter 的 submit_attempts=1、state=unknown 及已结束 worker 仍保持，不构造新的 submit key，不写 stage continuation。
+fence 绑定 plan SHA、原 normal snapshot SHA、原 scope SHA、request 和创建时间；正常和 manager 两处一旦存在就不可变。新正常 execute/inspect/collect 和资源自动退役分支识别该 envelope 并只返回保留状态。最外层独立 scoped 入口从激活开始隔离原 R14 的精确 key/job/request：除三个新维护命令外，携带这些标识的原账户 manage/run 请求直接拒绝，不能进入不认识新 phase 的旧 manager。候选 manager 内保留分支只作额外防护，不能替代真实 dispatcher 的隔离。原 adapter 的 submit_attempts=1、state=unknown 及已结束 worker 仍保持，不构造新的 submit key，不写 stage continuation。
 
 若 manager 调用在写入前后成为未知，正常 fence 已存在。后续只有相同 envelope 的 inspect 可以完成本地 manager fence 并只读观察，不重新发起退役请求、更不执行云 mutation。失败和当前资源仍存在时仍保留 reservation/custody。
 
@@ -53,7 +53,7 @@ fence 绑定 plan SHA、原 normal snapshot SHA、原 scope SHA、request 和创
 
 每个箭头由源代码的顺序、现有 fsync/SQLite commit、写前预算与 CAS 保证；未完成的箭头不由“调用已发出”替代。最终 normal 状态还要求 manager 的独立最终收据存在，并再次验证 proof、F 和 P 的完全相等关系。
 
-由 A 和 B 的真实类型化判据可得记录时刻的当前资源缺席。由 S 的前后相等及 worker 身份检查，原本地已结束执行不能在本序列中复活；由两个持久 F 和正常入口保留分支，本恢复操作也不重放原请求。最终 proof 明确记录 provider_mutation_attempts=0 和历史 UNKNOWN。结论只为当前资源退役。
+由 A 和 B 的真实类型化判据可得记录时刻的当前资源缺席。由 S 的前后相等及 worker 身份检查，原本地已结束执行不能在本序列中复活；由两个持久 F、正常入口保留分支和从激活开始的精确身份入口隔离，本恢复操作也不重放原请求。最终 proof 明确记录 provider_mutation_attempts=0 和历史 UNKNOWN。结论只为当前资源退役。
 
 该论证完全不使用原 IntegrityError 的 message，不使用“本地 PID 消失所以云停止”的推理，也不依赖将旧 TAIL 扩展为成功。
 
@@ -67,7 +67,9 @@ fence 绑定 plan SHA、原 normal snapshot SHA、原 scope SHA、request 和创
 
 全局 release-map、全部旧科学 registry、旧 dispatcher、旧 observation allowlist 和它们的字节保持原样。原其他 scoped policy 已绑定旧配置字节，因此本候选不通过重算全局 hash 改写它们。
 
-新的外层仅在命令位置精确匹配三个新 manager 命令时检查独立私有 policy；账户、原 R14 request/key/job 及参数顺序必须完全相等。其它 argv 原样交给原 5f70b04f… dispatcher 的 dispatch_plan。新 scope 仍执行正常 account_launcher 的授权和正常 manager 代码。
+新的外层在命令位置精确匹配三个新 manager 命令时检查独立私有 policy；账户、原 R14 request/key/job 及参数顺序必须完全相等。另有该 policy 明确绑定的身份隔离：原账户的 manage/run 只要某一实际 argv 值精确等于原 key/job/request（包括 --option=value），即拒绝旧生命周期入口。识别账户/action 使用原固定 parser，因而前置 --provision-key、等号写法与 manager 短选项不会绕过范围。其它账户或其它请求的 argv 原样交给原 5f70b04f… dispatcher 的 dispatch_plan。新维护命令仍执行正常 account_launcher 的授权和完整 manager 准入。
+
+隔离从此候选入口实际激活起成立，不依赖先读当前 phase 后再委托，所以没有 PLANNED→FENCED 或 PENDING 阶段的检查后使用竞态。当前没有激活，不能把该候选当作现存 fence。它也不声称能停止激活前已经进入旧代码的任意进程；正式准入仍要单独核原 worker 终态、既有管理请求身份及未来入口边界。未获批准不得直接调用旧绝对入口绕过隔离。
 
 新的完整 control closure 为 34 个 Python 文件，复用 29 个旧文件，仅 1 个 manager 候选及 4 个新模块。新的正常 compute manifest 为 29 个成员，复用 24 个，另外是 2 个 hook 副本及 3 个新模块；bootstrap 固定新目录和完整 required 集。旧 release 均不覆盖。原解释器/runner/核心授权依赖和旧控制模块逐项保留。
 

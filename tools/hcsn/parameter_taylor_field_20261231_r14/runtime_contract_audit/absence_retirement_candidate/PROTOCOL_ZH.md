@@ -15,7 +15,7 @@
 先准备标准库 source-only 检查和带假 provider 的 model 检查；不得读取实际账户会话、调用真实网络或修改实际 ledger。检查内容需包括：
 
 - 全十源码 AST、hook 原文重建、全 manifest 与 policy 的精确身份。
-- 非新命令的 dispatcher 默认委托不变；新命令错参数拒绝；不改变旧 registry/global-map/allowlist。
+- dispatcher 必须覆盖真实旧调用链：其它请求默认委托原样；原 R14 的 create/bind/reconcile/release/close-unstarted、stage continuation 及 run key/job 操作均被精确身份隔离拒绝。包括 --option=value 和前置 --provision-key。新维护命令错参数拒绝；不改变旧 registry/global-map/allowlist。
 - 有效两次缺席通过，present→present、absent→present、异常/类型错/时间不足/worker未结束都不能生成终态。
 - normal 与 manager fence 在第一资源观察前均已持久；此前未知只允许同 fence 的 inspect。
 - 缺失最终收据不能释放 reservation；原 UNKNOWN 与原 source/input 字段逐字保持。
@@ -27,7 +27,7 @@
 
 仅在源审通过后创建新的自有 immutable 目录，29/34 复用文件先对原 manifest hash 核验再复制；所有候选、复制品及解释器身份逐字回读。原全局 release-map 原字节必须相等；其余 scoped policy 不变。
 
-不得就地修改旧 release。需要激活时，新的 scope policy 文件必须独占创建；两 launcher 更新使用实际旧 SHA/版本 CAS 并留原件。全局 release-map 与既有观察授权不允许改写。此候选未提供/执行自动安装器；根审阅的是待激活内容，不是已获授权运行的维护结果。
+不得就地修改旧 release。需要激活时，新的 scope policy 文件必须独占创建；两 launcher 更新使用实际旧 SHA/版本 CAS 并留原件；账户入口一经激活即隔离原 R14 的旧生命周期动作，不能待 fence 写入之后才检查。全局 release-map 与既有观察授权不允许改写。此候选未提供/执行自动安装器；根审阅的是待激活内容，不是已获授权运行的维护结果。
 
 ## 后续正式管理操作
 

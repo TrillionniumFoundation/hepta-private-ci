@@ -1,4 +1,9 @@
-"""One exact R14 maintenance scope; all existing routes delegate unchanged."""
+"""One exact R14 maintenance scope and fail-closed legacy-identity quarantine.
+
+Other requests delegate unchanged. The fixed original key/job/request cannot
+enter legacy lifecycle code after this scoped entry is activated. This is an
+entry restriction, not evidence of cloud absence or of historical science.
+"""
 from __future__ import annotations
 import hashlib
 import importlib.util
@@ -14,10 +19,32 @@ OLD_OUTER_SHA = "5f70b04f3a5f496878cff28299e7c777e5c10323fad2341075526ebfc3f648f
 OLD_ROUTER = ".hepta-colab-releases/current-contract-control-stage-cpu600-9356-v1/release_dispatcher.py"
 OLD_ROUTER_SHA = "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264"
 POLICY = ".config/hepta-colab/scoped-r14-resource-absence-v1.json"
-POLICY_SHA = "59ee2fe31897a2508f30af3c18eb437fda672e8713dc7bb6907a7babb54e61d0"
+POLICY_SHA = "4b46a20f28f8cb3bd81d751e19e10f824d6c145ac60b8183c02d2380f30c11ed"
 COMMANDS = ("stage-plan-absent-history-retire", "stage-absent-history-retire",
             "stage-inspect-absent-history-retire")
 SCOPE = {"account":"sunfo","request_id":"hcsn-r14-parameter-field-20261231-v1","provision_key":"hc-06bf090da676bcccc8609d960b8ccb52eb4706c0","job_id":"60f30406-ec4f-4070-8691-46d137aa3cba","intent_sha256":"fd2357e12d0251556060bd3f551e3b49f206ab27af576a272955652ce9bc8c68","source_sha256":"6e0c3548322c146809b4decd906b84a20e9e322a4c9f61c2213cf8ce0ff379c5","runner_sha256":"2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3"}
+QUARANTINE = {
+    "account": SCOPE["account"],
+    "exact_values": [SCOPE["provision_key"], SCOPE["job_id"], SCOPE["request_id"]],
+    "legacy_actions": ["manage", "run"],
+    "effect": "reject_before_legacy_dispatch",
+    "active_from": "scoped_entry_activation",
+    "current_resource_absence_asserted": False,
+}
+
+
+def protected_reference(argv):
+    """Recognize exact identity values, including --option=value forms.
+
+    This deliberately does not parse a mutable phase and then delegate: the
+    scope is quarantined throughout activation, planning, custody and retirement.
+    The retained parser determines the account/action for referenced argv.
+    """
+    values = QUARANTINE["exact_values"]
+    return any(type(token) is str and (token in values or
+        (token.startswith("--") and "=" in token and token.split("=", 1)[1] in values))
+        for token in argv)
+
 
 def source(path, expected):
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -75,27 +102,37 @@ def dispatch_plan(argv):
     argv = tuple(argv)
     home = Path(pwd.getpwuid(os.geteuid()).pw_dir)
     original = load(home / OLD_OUTER, "_retirement_retained_outer", OLD_OUTER_SHA)
-    if not (len(argv) >= 3 and argv[1] == "manage" and argv[2] in COMMANDS):
+    maintenance = len(argv) >= 3 and argv[1] == "manage" and argv[2] in COMMANDS
+    if not maintenance and not protected_reference(argv):
         return original.dispatch_plan(argv)
-    command = argv[2]
-    expected = (SCOPE["account"], "manage", command, "--key", SCOPE["provision_key"],
-                "--job-id", SCOPE["job_id"], "--request-id", SCOPE["request_id"])
-    if command == COMMANDS[0]:
-        need(argv == expected, "RETIREMENT_EXACT_ARGUMENTS")
-    else:
-        need(len(argv) == 11 and argv[:9] == expected and argv[9] == "--plan-sha256"
-             and len(argv[10]) == 64 and all(ch in "0123456789abcdef" for ch in argv[10]),
-             "RETIREMENT_EXACT_ARGUMENTS")
     router = load(home / OLD_ROUTER, "_retirement_retained_router", OLD_ROUTER_SHA)
+    if not maintenance:
+        # Use the unchanged parser so account options before the account/action
+        # and --key=value spellings cannot bypass the fixed identity scope.
+        parsed, _, _ = router._parse(argv)
+        if (parsed.account != QUARANTINE["account"]
+                or parsed.action not in QUARANTINE["legacy_actions"]):
+            return original.dispatch_plan(argv)
+    else:
+        command = argv[2]
+        expected = (SCOPE["account"], "manage", command, "--key", SCOPE["provision_key"],
+                    "--job-id", SCOPE["job_id"], "--request-id", SCOPE["request_id"])
+        if command == COMMANDS[0]:
+            need(argv == expected, "RETIREMENT_EXACT_ARGUMENTS")
+        else:
+            need(len(argv) == 11 and argv[:9] == expected and argv[9] == "--plan-sha256"
+                 and len(argv[10]) == 64 and all(ch in "0123456789abcdef" for ch in argv[10]),
+                 "RETIREMENT_EXACT_ARGUMENTS")
     raw_policy = router._read_file(home / POLICY, private=True, limit=65536)
     need(hashlib.sha256(raw_policy).hexdigest() == POLICY_SHA, "RETIREMENT_POLICY_CHANGED")
     policy = json.loads(raw_policy, object_pairs_hook=router._unique_object)
     need(set(policy) == {"schema", "scope", "retained_release_map_sha256",
          "retained_outer_source_sha256", "retained_router_source_sha256",
-         "control_release", "commands", "provider_mutation_allowed",
+         "control_release", "commands", "legacy_identity_quarantine", "provider_mutation_allowed",
          "historical_scientific_result", "sha256"}, "RETIREMENT_POLICY_FIELDS")
     need(policy["schema"] == "hepta.colab.scoped-current-absence-retirement.v1"
          and policy["scope"] == SCOPE and policy["commands"] == list(COMMANDS)
+         and policy["legacy_identity_quarantine"] == QUARANTINE
          and policy["provider_mutation_allowed"] is False
          and policy["historical_scientific_result"] == "unknown"
          and policy["retained_outer_source_sha256"] == OLD_OUTER_SHA
@@ -138,6 +175,9 @@ def dispatch_plan(argv):
          "RETIREMENT_CONFIG_CHANGED")
     need(router._ledger_runner(state, "job_id", SCOPE["job_id"]) == SCOPE["runner_sha256"],
          "RETIREMENT_LEDGER_ROUTE_CHANGED")
+    # Even PLANNED/PENDING custody must never enter a legacy manager which does
+    # not understand the new phase. No read-check-delegate race is introduced.
+    need(maintenance, "RETIREMENT_ORIGINAL_SCOPE_QUARANTINED")
     return router.DispatchPlan(control["label"], "exact_scoped_current_absence_retirement",
                                command_argv, str(home))
 
