@@ -1,0 +1,99 @@
+{
+  "kind": "pure_math_and_frozen_source_review",
+  "status": "theory_and_next_protocol_only",
+  "source_commit": "d2c678e6e66b398bc44331cd86955f18296f04b5",
+  "source_files": [
+    {
+      "path": "tools/hcsn/state_projection_20261230_r3/model.py",
+      "git_blob_sha": "46de75f015765d99edabd40525c9e2bc4ba6524d",
+      "read_scope": "complete file"
+    },
+    {
+      "path": "tools/hcsn/state_projection_20261230_r3/arith.py",
+      "git_blob_sha": "5e555ffdf866ed4195f3b9ed58a66f0a0ed36bf6",
+      "read_scope": "complete file"
+    },
+    {
+      "path": "tools/hcsn/state_projection_20261230_r3/primitive.py",
+      "git_blob_sha": "79bf4336148ce381eb2b5f273e91fb78a508f56e",
+      "read_scope": "complete file"
+    },
+    {
+      "path": "tools/hcsn/state_projection_20261230_r3/PROTOCOL_ZH.md",
+      "git_blob_sha": "f6ddff8fd1248008fe76db325c794a679a89ccfd",
+      "read_scope": "complete file"
+    }
+  ],
+  "fixed_results_commit": "350db50c88f81ab46a8998ef5c41f98a95199f1f",
+  "fixed_results_path": "tools/hcsn/state_projection_20261230_r3/RESULTS_ZH.md",
+  "original_result_findings": {
+    "checkpoints": 36,
+    "selected_total_nodal_defect": 36,
+    "split_bound_passes": 0,
+    "coarse_max_qualified_bound": 0.008339318258066528,
+    "fine_max_qualified_bound": 0.005239891348347053,
+    "nonmonotone_example": {
+      "mu": "-1/5",
+      "initial": "fresh",
+      "T": "6/5",
+      "coarse_bound": 0.00204841161168862,
+      "fine_bound": 0.002068824909086798
+    },
+    "dominant_open_item": "Accumulated first-order cell/age oscillation bound; no cheap universal qualification yet."
+  },
+  "mathematical_scope": [
+    "Positive first-moment-preserving interpolation on interior activity and age cells only.",
+    "Killed Gaussian truncated moments and positive hat weights.",
+    "Truncated hit-time first moment with an independent zero-drift branch.",
+    "Separate lower-boundary clipping error; real positive activity node at R; absorbing tail after R.",
+    "Conditional second-order local weak defect, exact reset/initial anchors, and cumulative stored-chain inequality.",
+    "Stored dyadic rounding preserves mass but only bounds the resulting first-moment defect.",
+    "No assertion of global second-order convergence, pointwise monotone refinement, or achieved error/budget gates."
+  ],
+  "independent_formula_review": {
+    "reviewer": "/root/theta_interface",
+    "method": "Pure formula review, no tool use or experiments.",
+    "confirmed": [
+      "killed Gaussian image term",
+      "truncated Gaussian T1/T2",
+      "hit-time first-moment formulas",
+      "R0/RDelta weight orientation and positivity",
+      "age interpolation error bound"
+    ],
+    "required_limits": [
+      "R_h is the active reset boundary, not a refractory node.",
+      "Age cost uses the projected chain's cumulative hit count, not probability one or the unproved true-chain count.",
+      "Nonzero-drift formula cancellation near zero remains a separate numerical issue."
+    ]
+  },
+  "newly_executed": {
+    "finance": 0,
+    "ode": 0,
+    "first_passage": 0,
+    "matrix_builds": 0,
+    "scientific_panel_runs": 0,
+    "point_probes": 0
+  },
+  "existing_sources_modified": [],
+  "proposed_new_panel": {
+    "models": 6,
+    "cases": 12,
+    "checkpoints": 36,
+    "activity_nodes": [
+      37,
+      69
+    ],
+    "state_dimensions": [
+      42,
+      78
+    ],
+    "direct_count_value_top_level_request_cap": 39,
+    "main_gate": "The new split curvature/boundary/age/tail/storage/arithmetic bound alone; no full nodal-value table fallback.",
+    "execution_status": "not implemented and not executed"
+  },
+  "remaining_blockers": [
+    "Actual tightness of the new bound at the unchanged thresholds.",
+    "Actual total construction, range-bound, propagation, reference, and archival cost.",
+    "Independent static review of any future implementation before its unique execution."
+  ]
+}
