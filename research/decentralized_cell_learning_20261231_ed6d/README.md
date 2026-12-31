@@ -2,16 +2,19 @@
 
 The current [Chinese audit](Hepta_Decentralized_Learning_Audit_20261231_ZH.md) and [R2 status](R2/CURRENT_STATUS.json) distinguish actual source changes, executed tests, saved-result review and open system goals. The older sections below remain a record of their original stages.
 
+- [Useful-work power](R2/sequential_usefulness/SEQUENTIAL_USEFULNESS_POWER_ZH.md): conditional error control, uncapped adaptive growth, finite-sample power limits and six exact controls; local-ledger authority is not network-wide.
+- [Circuit growth](R2/circuit_growth/CIRCUIT_GROWTH_V2_ZH.md): exact comparison-matrix edge/new-Cell/tissue feedback conditions and eight controls; reviewed positive-weight boundary retained with frozen V1.
+- [Saved/direct fields](R2/saved_vs_direct_fields/RESULTS.json): 30 exact checks compare R13 saved compilation against the original directly solved intervals, with zero new solves or parameter writes.
 - [Participant scaling](R2/participant_scaling/PARTICIPANT_SCALING_THEOREM_ZH.md): conditional Gaussian information/risk proof and 18 exact arithmetic controls. More independent informative observations can reduce a specified Bayesian risk; more copies or Cell names do not supply information.
 - [Moving Circuit targets](R2/circuit_audit/MOVING_TARGET_TRACKING_ZH.md): complete transient and asymptotic bounds with separate message age, parameter age and full-map drift; exact finite controls and a separate mathematical review.
 - [Selective action feedback](R2/masked_value/METHOD_ZH.md): masked per-action sufficient statistics, exact shard merge and missing-versus-zero controls. No real-policy benefit is claimed.
 - [Joint rate/Fano geometry](R2/joint_target_geometry/JOINT_TARGET_GEOMETRY_ZH.md): Jacobian, branchwise exact inverse and reachable image, safe rational inner domain, encoded-point error propagation; 11 exact controls and rechecks of two saved domains/two saved points.
 - [Actual Newton completion](R2/newton_completion/README_ZH.md): PR #8910, fixed F64/F32 two-point run, 18 execution checks, 31 independent saved-run checks; all 42 remote objects read back. Complete science is on its own published branch, not duplicated as a new run here.
-- MCP projection PR #8909 passed 43 native tests. Same-owner HTTP integration and historical-parameter query are separate ongoing changes and are not predeclared as passed.
+- MCP projection PR #8909 passed 43 native tests. The original inference driver is model-only and correctly refuses MCP; an ordinary Agent observer integration and historical-parameter query remain separate qualifications.
 - Cell operation provenance PR #8907 and ordinary scorer provenance PR #8908 retain exact native tests and final source identities. Chain C29 source/metadata pair is published with 287 functional controls and scoped Clippy; production remains disabled.
 - [CI raw readback](R2/ci_readback/STATUS_ZH.md) retains actual successful source-head execution and the distinct merge-base identity rejection; queued/skipped work is not a pass.
 
-[Publication manifest](R2/AUDIT_UPDATE_MANIFEST.json) binds every file in this update. [Evidence locations](R2/EVIDENCE_LOCATIONS.json) links full original archives kept in Library and their published source. Current complete Hepta inventory is the fixed 8bf tree; a later moving-main identity is separately recorded without claiming its contents were all audited.
+[Publication manifest](R2/AUDIT_UPDATE_MANIFEST.json) binds every file in this update. [Evidence locations](R2/EVIDENCE_LOCATIONS.json) links full original archives kept in Library and their published source. Current complete Hepta inventory is fixed at d532d363; 54 specifically selected new source/result files are separately identified for semantic review. Tree inventory is not an all-lines review. CI identity repair is published as be599e56 with 43 local controls; remote required runs are tracked separately.
 
 ## Earlier delivery record
 

@@ -1,0 +1,17 @@
+{
+  "source_ref": "b2e4f4340975a5fce2855752779f0abf408b49c5",
+  "path": "codex-rs/core/src/tools/spec_plan.rs",
+  "line_range": [
+    95,
+    150
+  ],
+  "read": {
+    "content": "use std::collections::HashMap;\nuse std::collections::HashSet;\nuse std::collections::btree_map::Entry;\nuse std::sync::Arc;\nuse tracing::instrument;\n\nconst MULTI_AGENT_V2_NAMESPACE_DESCRIPTION: &str = \"Tools for spawning and managing sub-agents.\";\nconst IMAGE_GEN_NAMESPACE: &str = \"image_gen\";\nconst IMAGEGEN_TOOL_NAME: &str = \"imagegen\";\n\n#[derive(Clone, Copy)]\nstruct CoreToolPlanContext<'a> {\n    turn_context: &'a TurnContext,\n    environments: &'a TurnEnvironmentSnapshot,\n    mcp: &'a codex_mcp::McpBinding,\n    tool_suggest_candidates: Option<&'a crate::tools::router::ToolSuggestCandidates>,\n    wait_for_environment_tool_config: Option<&'a Arc<crate::WaitForEnvironmentToolConfig>>,\n    default_agent_type_description: &'a str,\n    wait_agent_timeouts: WaitAgentTimeoutOptions,\n}\n\n/// The dedicated Hepta inference worker is a model-only App Server client.\n///\n/// This is deliberately a deny-only identity: any client may claim the name,\n/// but doing so can only remove tool capability. It never grants authority.\npub(crate) const HEPTA_INFER_WORKER_CLIENT_NAME: &str = \"hepta-infer-worker\";\n\npub(crate) fn hepta_model_only_tool_router(turn_context: &TurnContext) -> Option<ToolRouter> {\n    (turn_context.app_server_client_name.as_deref() == Some(HEPTA_INFER_WORKER_CLIENT_NAME))\n        .then(|| ToolRouter::from_parts(ToolRegistry::default(), Vec::new()))\n}\n\n#[instrument(level = \"trace\", skip_all)]\npub(crate) fn build_tool_router(\n    session: &Session,\n    turn_context: &TurnContext,\n    environments: &TurnEnvironmentSnapshot,\n    mcp: &Arc<codex_mcp::McpBinding>,\n    apps_enabled: bool,\n    step_store: &ExtensionData,\n    tool_suggest_candidates: Option<&crate::tools::router::ToolSuggestCandidates>,\n) -> CodexResult<ToolRouter> {\n    let default_agent_type_description =\n        crate::agent::role::spawn_tool_spec::build(&std::collections::BTreeMap::new());\n    let wait_for_environment_tool_config = session\n        .services\n        .thread_extension_data\n        .get::<crate::WaitForEnvironmentToolConfig>();\n    let context = CoreToolPlanContext {\n        turn_context,\n        environments,\n        mcp,\n        tool_suggest_candidates,\n        wait_for_environment_tool_config: wait_for_environment_tool_config.as_ref(),\n        default_agent_type_description: &default_agent_type_description,\n        wait_agent_timeouts: wait_agent_timeout_options(turn_context),",
+    "encoding": "utf-8",
+    "sha": "7ed58cec717f3ecf531a8b79c32c3604ede30b4a",
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b2e4f4340975a5fce2855752779f0abf408b49c5/codex-rs/core/src/tools/spec_plan.rs",
+    "display_title": "spec_plan.rs"
+  },
+  "scope": "A selected original source excerpt; no role or tool capability was modified."
+}
+

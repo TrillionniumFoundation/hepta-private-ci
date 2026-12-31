@@ -1,0 +1,309 @@
+{
+  "schema": "pr8906-event-merge-identity-publication-v1",
+  "observed_utc": "2026-12-31 17:54:09 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pr": 8906,
+  "branch": "fix/hepta-ci-artifact-scope-20261231-ed6d",
+  "commit_sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+  "tree_sha": "4178aa64004cf8e671a752b0f8def770e240de87",
+  "parents": [
+    "d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc",
+    "d532d363df85d02505830fe5dc215fbbf6f97ca9"
+  ],
+  "create_tree": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "4178aa64004cf8e671a752b0f8def770e240de87"
+    },
+    "isError": false
+  },
+  "create_commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "be599e560f470963cfc46d4157b75a823cd1e082"
+    },
+    "isError": false
+  },
+  "commit_readback": {
+    "sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+    "node_id": "C_kwDOTrgxoNoAKGJlNTk5ZTU2MGY0NzA5NjNjZmM0NmQ0MTU3Yjc1YTgyM2NkMWUwODI",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/be599e560f470963cfc46d4157b75a823cd1e082",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/be599e560f470963cfc46d4157b75a823cd1e082",
+    "author": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-31T17:53:19Z"
+    },
+    "committer": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-31T17:53:19Z"
+    },
+    "tree": {
+      "sha": "4178aa64004cf8e671a752b0f8def770e240de87",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4178aa64004cf8e671a752b0f8def770e240de87"
+    },
+    "message": "Merge current main and bind architecture CI to immutable PR events\n\nThe base-merge lane now reads the exact pull_request event github.sha object and checks its ordered base/source parents and recomputed merge tree. Synthetic and checked-out trees must match that event tree; missing event objects fail without consulting a moving pull merge ref.\n\nThe final Architecture required job separately checks the live base ref against the event base after both matrix lanes succeed. Native scope and identical-tree reuse cannot bypass freshness. Old reruns retain their original event identity and cannot adopt a newer base. Permissions remain contents: read.\n\nPreserve the seven existing PR changes and all other files from main d532d363df85d02505830fe5dc215fbbf6f97ca9. The three new/modified identity paths are covered by 15 new controls and 28 existing candidate, execution and transport regressions: 43/43 passed with unchanged final sources. Lock-pinned Ruff 0.15.13 and git diff --check passed. A preceding Mac temporary-directory alias failure is retained separately; no assertion was weakened. No native builds or runtime/production qualification are claimed.",
+    "parents": [
+      {
+        "sha": "d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc"
+      },
+      {
+        "sha": "d532d363df85d02505830fe5dc215fbbf6f97ca9",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/d532d363df85d02505830fe5dc215fbbf6f97ca9",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d532d363df85d02505830fe5dc215fbbf6f97ca9"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref_update_request": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "branch_name": "fix/hepta-ci-artifact-scope-20261231-ed6d",
+    "sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+    "expected_sha": "d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc",
+    "force": false
+  },
+  "ref_update_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "success": true
+    },
+    "isError": false
+  },
+  "ref_readback": {
+    "ref": "refs/heads/fix/hepta-ci-artifact-scope-20261231-ed6d",
+    "node_id": "REF_kwDOTrgxoNoANHJlZnMvaGVhZHMvZml4L2hlcHRhLWNpLWFydGlmYWN0LXNjb3BlLTIwMjYxMjMxLWVkNmQ",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/hepta-ci-artifact-scope-20261231-ed6d",
+    "object": {
+      "sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/be599e560f470963cfc46d4157b75a823cd1e082"
+    }
+  },
+  "remote_diff_files": [
+    {
+      "path": ".github/workflows/bazel.yml",
+      "sha": "37e41f2a97ea334e461a4d577fc418751824cda8",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "sha": "a2564d2955de941e511b2b3dcdf78f2e4291913c",
+      "status": "modified",
+      "additions": 48,
+      "deletions": 43
+    },
+    {
+      "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+      "sha": "7455c91dc76a03791c89a76bd1e7f0ef2e334fae",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "sha": "2de4a5bbe4fd9cae3540548c934e446886267ed3",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/format.py",
+      "sha": "712120dadb3fc830c22d4561107732f0dc3255e1",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 17
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "sha": "a329aead9eabb1335603fb5b344cecfc2a72e92b",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/hepta_ci_merge_identity.py",
+      "sha": "8c347bd34c319681f429595873df3532c3094a62",
+      "status": "added",
+      "additions": 185,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/test_format_starlark.py",
+      "sha": "c829c63aa7bee2b9455473c542eee508e4ba15df",
+      "status": "added",
+      "additions": 121,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/test_hepta_ci_merge_identity.py",
+      "sha": "013227157a221f96fd81fe966084f00d4dc0d9d9",
+      "status": "added",
+      "additions": 340,
+      "deletions": 0
+    },
+    {
+      "path": "scripts/tests/test_hepta_ci_dependencies.py",
+      "sha": "61df9d9691a59a0a073947db676b64c1a8427bf4",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0
+    }
+  ],
+  "new_ci_runs": [
+    {
+      "id": 53012069978,
+      "name": "Hepta architecture convergence",
+      "head_sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+      "event": "pull_request",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53012069978"
+    },
+    {
+      "id": 53012070040,
+      "name": "v8-canary",
+      "head_sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+      "event": "pull_request",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53012070040"
+    },
+    {
+      "id": 53012069992,
+      "name": "blocking-ci",
+      "head_sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+      "event": "pull_request",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53012069992"
+    },
+    {
+      "id": 53012064736,
+      "name": "PR #8906",
+      "head_sha": "be599e560f470963cfc46d4157b75a823cd1e082",
+      "event": "dynamic",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53012064736"
+    }
+  ],
+  "pull_request_readback": {
+    "head": "be599e560f470963cfc46d4157b75a823cd1e082",
+    "base": "d532d363df85d02505830fe5dc215fbbf6f97ca9",
+    "merge_commit_sha": "a18ac665e7c967f98a5425a2232b8dbdcc64b2b6",
+    "merged": false
+  },
+  "final_tests": {
+    "argv": [
+      "/opt/homebrew/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.test_hepta_ci_merge_identity",
+      "scripts.tests.test_hepta_ci_candidate",
+      "scripts.test_hepta_ci_exec",
+      "scripts.test_hepta_candidate_transport_workflow"
+    ],
+    "cwd": "/Users/qianqi/hepta-decentral-ed6d-publish/pr8906-event-identity-formatter-ed6d-v1/execution-repo",
+    "source_ref": "d2ab3bfd541bb2c07c84a686a71428ed0ec1c7dc plus reviewed final overlay",
+    "main_context_snapshot": "0aa20185788088dba53bd7395cab30dab742953c",
+    "exit": 0,
+    "wall_seconds": 23.612453167,
+    "user_cpu_seconds": 3.325562,
+    "system_cpu_seconds": 4.104197,
+    "child_peak_rss_bytes_macos": 31064064,
+    "before": {
+      ".github/workflows/hepta-architecture-convergence.yml": "9ffeab4984dec7e378ecd77f8fde23aa65f24aeaefa1517a95aff89be39761f8",
+      ".github/workflows/hepta-consolidated-source.yml": "769b27482d6466d2bbf2a8a82b8f2945df9576f0098a8a8324d416906c598593",
+      "scripts/hepta_ci_candidate.py": "6c7e0f44440adee500ff29e9197d59f8a06f0e88c7577c5b0936c9e37a35fb6d",
+      "scripts/hepta_ci_dependencies.py": "e2f36559f182dc8330967110bee03740efd750617a578c91d72afef6938bf901",
+      "scripts/hepta_ci_exec.py": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "scripts/hepta_ci_merge_identity.py": "8d2ac275e288444bf2d8ad271d3132cf1ea0e3e59359338364584c7a2f1369b9",
+      "scripts/hepta_ci_runtime_binaries.py": "63d83ce7fcd76c3c1a25de8ac2828b725a89a47da3281f22a2d85c16c86a3035",
+      "scripts/hepta_repository_controls.py": "9031f6a82f5c8a510ac4d69cd12be9eb64d64a977af4eaf19c69badd7226f4aa",
+      "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "scripts/test_hepta_candidate_transport_workflow.py": "938bade0fd9047b923da9b2f3e167498ef654df6bba2d420a76892860343d057",
+      "scripts/test_hepta_ci_exec.py": "f745fd5543283c915182df51755eeb046be37267ad0b08b7157be5de46a7222d",
+      "scripts/test_hepta_ci_merge_identity.py": "75dfae00ed2e01ac3723f313832b905e92b02dafca50ae958af7580046689c92",
+      "scripts/tests/test_hepta_ci_candidate.py": "61dc6900ef194668f874e99fb90b2df9639ef426e420fbcc3b000e17608ee9c5",
+      "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c"
+    },
+    "after": {
+      ".github/workflows/hepta-architecture-convergence.yml": "9ffeab4984dec7e378ecd77f8fde23aa65f24aeaefa1517a95aff89be39761f8",
+      ".github/workflows/hepta-consolidated-source.yml": "769b27482d6466d2bbf2a8a82b8f2945df9576f0098a8a8324d416906c598593",
+      "scripts/hepta_ci_candidate.py": "6c7e0f44440adee500ff29e9197d59f8a06f0e88c7577c5b0936c9e37a35fb6d",
+      "scripts/hepta_ci_dependencies.py": "e2f36559f182dc8330967110bee03740efd750617a578c91d72afef6938bf901",
+      "scripts/hepta_ci_exec.py": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "scripts/hepta_ci_merge_identity.py": "8d2ac275e288444bf2d8ad271d3132cf1ea0e3e59359338364584c7a2f1369b9",
+      "scripts/hepta_ci_runtime_binaries.py": "63d83ce7fcd76c3c1a25de8ac2828b725a89a47da3281f22a2d85c16c86a3035",
+      "scripts/hepta_repository_controls.py": "9031f6a82f5c8a510ac4d69cd12be9eb64d64a977af4eaf19c69badd7226f4aa",
+      "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "scripts/test_hepta_candidate_transport_workflow.py": "938bade0fd9047b923da9b2f3e167498ef654df6bba2d420a76892860343d057",
+      "scripts/test_hepta_ci_exec.py": "f745fd5543283c915182df51755eeb046be37267ad0b08b7157be5de46a7222d",
+      "scripts/test_hepta_ci_merge_identity.py": "75dfae00ed2e01ac3723f313832b905e92b02dafca50ae958af7580046689c92",
+      "scripts/tests/test_hepta_ci_candidate.py": "61dc6900ef194668f874e99fb90b2df9639ef426e420fbcc3b000e17608ee9c5",
+      "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c"
+    },
+    "native_compilation": false,
+    "temporary_directory": "/Users/qianqi/hepta-decentral-ed6d-publish/pr8906-event-identity-formatter-ed6d-v1/canonical-test-tmp",
+    "previous_attempt": "final-source-verification/TEST_RECEIPT.json",
+    "environment_correction": "Use a canonical task-owned TMPDIR; original Mac /var -> /private/var alias mismatch in unchanged existing fixture is retained, no source/test assertion changes",
+    "source_unchanged": true,
+    "tests.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests.stderr.log": {
+      "bytes": 7818,
+      "sha256": "d9c161c4b0eccda15f6d6dbe873b610dc17393b11a16d13d430a3c732cad8e71"
+    },
+    "test_count_43": true,
+    "no_skips": true,
+    "diff_check_exit": 0,
+    "patch_sha256": "f6153ec034444ac57fb14026e1ded56e6630f55f43a3bfa50c7b4ef67f0fe57c",
+    "patch_bytes": 30465,
+    "python_version": "Python 3.14.3"
+  },
+  "formatter": {
+    "version": "0.15.13",
+    "wheel_sha256": "1c26d2f66163deeb6e08d8b39fbbe983ce3c71cea06a6d7591cfd1421793c629",
+    "binary_sha256": "58f61268baf396661ebd0867d411d067f878b250dd69f99666e5de7fe8a4176e",
+    "status": "passed"
+  },
+  "limitations": [
+    "Final freshness is a point-in-time check and cannot certify later base changes.",
+    "Branch protection strict setting remained unavailable; explicit final freshness is retained.",
+    "Old run 52981120701 event GITHUB_SHA was not preserved, so no retrospective pass is claimed.",
+    "No native builds, runtime selection, deployment, credential independence or production qualification is claimed.",
+    "First Linux raw /tmp test logs were lost during executor restart; observed counters and log digests are retained separately, not reconstructed."
+  ],
+  "qualified_controls_only": true,
+  "production_qualification": false
+}
