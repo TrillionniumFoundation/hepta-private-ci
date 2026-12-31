@@ -1,0 +1,114 @@
+{
+  "schema": "pft.kl.actual-derived-summary.v1",
+  "source_results_sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e",
+  "source_results_bytes": 509760,
+  "input_scope": "one fixed parent, one stored KL patch and unchanged V3 patch; 32 new synthetic comparison prefixes only",
+  "scientific_gates": {
+    "free_exact_four_sequences_including_eos": true,
+    "new32_used_for_fit": false,
+    "original_32_protection": true,
+    "teacher_native_margin": true
+  },
+  "teacher": {
+    "count": 12,
+    "all_native_margin_at_least_one": true,
+    "margin": {
+      "count": 12,
+      "min": 1.0001935958862305,
+      "median": 1.0002012252807617,
+      "max": 1.0002059936523438,
+      "mean": 1.000200907389323
+    },
+    "prior_approx_KL": {
+      "count": 12,
+      "min": 0.10338886814442808,
+      "median": 0.45603435490007455,
+      "max": 0.8257332277389355,
+      "mean": 0.45357573726217143
+    },
+    "new_approx_KL": {
+      "count": 12,
+      "min": 0.10338443218423293,
+      "median": 0.3783177049072544,
+      "max": 0.8247374234655546,
+      "mean": 0.4070619657318089
+    },
+    "new_approx_KL_lower_count": 12
+  },
+  "fitted_protection": {
+    "count": 32,
+    "passed": 32,
+    "argmax_unchanged": 32,
+    "max_abs_difference": {
+      "count": 32,
+      "min": 4.76837158203125e-7,
+      "median": 0.000001430511474609375,
+      "max": 0.000003814697265625,
+      "mean": 0.0000015944242477416992
+    },
+    "upper_KL": {
+      "count": 32,
+      "min": 2.842170943040401e-14,
+      "median": 4.014566457044566e-13,
+      "max": 2.8421709430404007e-12,
+      "mean": 6.249445405615006e-13
+    }
+  },
+  "heldout": {
+    "contract": {
+      "adaptive_selection": false,
+      "count": 32,
+      "general_knowledge_or_iid_claim": false,
+      "is_candidate_acceptance_gate": false,
+      "kl_threshold_count": 0,
+      "v3_threshold_count": 0
+    },
+    "kl": {
+      "passed": 0,
+      "argmax_unchanged": 31,
+      "max_abs_difference": {
+        "count": 32,
+        "min": 0.34301477670669556,
+        "median": 2.145230770111084,
+        "max": 6.377424240112305,
+        "mean": 2.281420409679413
+      },
+      "approx_KL": {
+        "count": 32,
+        "min": 0.0000011836633872342652,
+        "median": 0.00023794507020580367,
+        "max": 0.207903448429611,
+        "mean": 0.009522679415152972
+      }
+    },
+    "v3": {
+      "passed": 0,
+      "argmax_unchanged": 31,
+      "max_abs_difference": {
+        "count": 32,
+        "min": 0.3082597255706787,
+        "median": 1.886399507522583,
+        "max": 6.756592750549316,
+        "mean": 2.3204933125525713
+      },
+      "approx_KL": {
+        "count": 32,
+        "min": 0.0000012375587052949333,
+        "median": 0.00019907708446311815,
+        "max": 0.29172651201498384,
+        "mean": 0.013334589768814896
+      }
+    },
+    "new_KL_lower_count": 17
+  },
+  "update": {
+    "coordinates": 384,
+    "new_squared": 0.554879661327489,
+    "old_squared": 0.6072433927659364,
+    "new_norm": 0.7449024508803076,
+    "old_norm": 0.7792582324017735,
+    "relative_squared_reduction": 0.08623186692890239,
+    "relative_norm_reduction": 0.044087800542802036
+  },
+  "scope_note": "Source-reported metrics with independent JSON identity and rational threshold aggregation; native NPZ arrays not yet independently decoded."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "pft.kl.normal-service-projection.v1",
+  "status": "science_completed_collected_released",
+  "standard_route_used": true,
+  "provider": "colab",
+  "accelerator": "cpu",
+  "normal_profile": "public-ml-600s-work1g-art32m-v1",
+  "source": {
+    "bytes": 156157,
+    "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097"
+  },
+  "profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "plan": {
+    "state": "PLANNED",
+    "ready_accounts": 2,
+    "authenticated_accounts": 3,
+    "capacity_conflicts": 1
+  },
+  "execute": {
+    "state": "REMOTE_TERMINAL",
+    "compute_succeeded": true,
+    "provider_terminal": "succeeded",
+    "run_submit_attempts": 1,
+    "cloud_execution_stopped": true
+  },
+  "collect": {
+    "state": "COLLECTED",
+    "release_confirmed": true,
+    "missing_artifacts": []
+  },
+  "outer_processes": {
+    "plan": "succeeded/exit0",
+    "execute": "succeeded/exit0",
+    "collect": "succeeded/exit0",
+    "all_outputs_complete_durable": true
+  },
+  "artifact_identity": {
+    "operator": {
+      "bytes": 37824,
+      "sha256": "d04f93e91cb406d2e3b3a8b13682062b22816d863129624a6346ef13b3c86def"
+    },
+    "archive": {
+      "bytes": 31448929,
+      "sha256": "5ccc579ee8c3f1600025108fe8cd1739d1971b5d7203a48047c1420b42f6ed2b"
+    },
+    "science_json": {
+      "bytes": 509760,
+      "sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e"
+    }
+  },
+  "historical_unknown_jobs_untouched": true,
+  "independent_raw_npz_audit_at_this_publication": "pending",
+  "archive_library_upload_at_this_publication": "not_completed_local_executor_offline",
+  "private_transport_records_omitted": true
+}
