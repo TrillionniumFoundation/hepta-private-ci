@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [150d867](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/150d86734f323326bdee2cc64099614ad49a31c8)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [221562eb](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/221562eb2de129fc513cae91e96b9c840f1ee4aa)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第十三小时核验](CHECKPOINT_13H_ZH.md)覆盖[原生 HIA 时序记忆](bind_native_zh.md)、[三档直接赋权](bind_interval_zh.md)、[跨语言复验](cross_score_zh.md)和[图声任务封存](kcycle_input_zh.md)。后续另审至 [221562eb](clock_audit_zh.md)，对齐尺度的平滑对照在终点略好。新增[观测误放下界](kscope_zh.md)与[延迟校正器](redial_guard_zh.md)。
 
 [中文测试复跑勘误](cross_replay_zh.md)给出正确的审查摘要。[双语物理分化](timed_transfer_zh.md)和[双机撤销实验](kroute_pair_live_zh.md)已验证限定场景。原评分结论保持拒绝。
 
