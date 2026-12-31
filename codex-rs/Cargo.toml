@@ -706,9 +706,6 @@ starlark = { path = "third_party/starlark-0.14.2-blake3-backport" }
 oauth2 = { path = "third_party/oauth2-5.0.0-time" }
 rmcp = { path = "third_party/rmcp-3.9.0-time" }
 zip = { path = "third_party/zip-9.1.3" }
-# Matrix SDK/eyeball-im still require imbl 6.x. Backport the upstream 7.0.2
-# bitmap import and patched chunk dependency without changing their public API.
-imbl = { path = "third_party/imbl-6.1.0" }
 # Keep SQLx on libsqlite3-sys 0.39.1 with the existing compatibility patch.
 # Matrix 0.20.1 selects the published SQLite crate; verify the resolved lock.
 # The SQLx vendor also carries formatting and import-order changes; its Rust
