@@ -1,0 +1,15 @@
+'use strict';
+const a=require('node:assert/strict'),r=require('./packet_physical.json');
+const p=require('./packet_vm.json'),src=require('./meta_routes.json'),code=require('./packet_distance.json');
+a.equal(src.full,r.checkpoint);a.equal(src.new_digest,r.body);
+a.equal(p.program,r.vm.program);a.equal(p.good,1248);a.equal(p.repairs,1240);a.equal(p.denied,1960);
+a.equal(r.cities,26);a.equal(r.normal,code.core.clean);a.equal(r.repaired,r.normal);a.equal(r.blocked,r.normal);
+a.equal(r.single_types*r.normal,code.core.single);a.equal(r.pairs*r.normal*31*31,code.core.double);
+a.equal(r.wrong_address_at_three,code.limits.threeSubstitutions.to.address);
+a.equal(r.vm.good,r.normal+r.repaired+r.cities+1);
+a.equal(r.vm.repairs,r.repaired+r.cities+1);a.equal(r.vm.denied,r.blocked+r.cold_rejections);
+a.equal(r.lookup.reads,r.repaired+2*r.cities);a.equal(r.lookup.graph,src.read.graph);
+a.equal(r.continuous.delayed,5*r.cities);a.equal(r.batch.delayed,5*(3*r.normal+1));
+for(const v of [r.batch,r.continuous])a(v.minimum>=10486&&v.ready_min>0&&v.cold_max<0);
+a.equal(r.effects,0);
+console.log(JSON.stringify({normal:r.normal,corrected:r.repaired,rejected:r.blocked,continuous:r.cities,negative:r.wrong_address_at_three}));
