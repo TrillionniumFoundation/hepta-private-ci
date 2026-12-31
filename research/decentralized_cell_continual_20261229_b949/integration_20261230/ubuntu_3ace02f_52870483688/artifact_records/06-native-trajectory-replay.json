@@ -1,0 +1,66 @@
+{
+  "after": {
+    "commit": "3ace02f432189cd09e35619469708c59909ab342",
+    "dirty": false,
+    "parents": [
+      "a9d1cc37978fd6b38c943aa351f830ae3586c2b8",
+      "cd55c24f7dc2b0ebffcc5a06545f9c4086ab9460",
+      "050bcb57723f4d13230f158e849b55854911824b",
+      "fbec8c360563b4b4e1e597b289fab9cab9cf1f0e"
+    ],
+    "tree": "b35d6166765054c8a7d9a3855ddab08d383f8028"
+  },
+  "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+  "before": {
+    "commit": "3ace02f432189cd09e35619469708c59909ab342",
+    "dirty": false,
+    "parents": [
+      "a9d1cc37978fd6b38c943aa351f830ae3586c2b8",
+      "cd55c24f7dc2b0ebffcc5a06545f9c4086ab9460",
+      "050bcb57723f4d13230f158e849b55854911824b",
+      "fbec8c360563b4b4e1e597b289fab9cab9cf1f0e"
+    ],
+    "tree": "b35d6166765054c8a7d9a3855ddab08d383f8028"
+  },
+  "command": [
+    "env",
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-target/debug/codex",
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "cell_head_native_trajectory",
+    "--test",
+    "native_turn_replay",
+    "--test",
+    "native_replay_cell_head",
+    "--test",
+    "native_q24_encoder",
+    "--test-threads=1"
+  ],
+  "command_exit_code": 0,
+  "elapsed_seconds": 52.37936044200001,
+  "exit_code": 0,
+  "finished_at": "2026-12-31T00:49:57.593997+00:00",
+  "job": "exact-source",
+  "lane": "source-head",
+  "log_bytes": 47700,
+  "log_file": "06-native-trajectory-replay.json.31ba371acbd743f19d00fb8ec802e352.log",
+  "log_sha256": "8efa7a2dba9557e4b6a75e4da981d2d04d3e803d20ed8b64e832e0266a9d9f5a",
+  "minimum_tests": 15,
+  "observed_failed_tests": 0,
+  "observed_passed_tests": 15,
+  "output_limit_exceeded": false,
+  "returncode": 0,
+  "run_attempt": "1",
+  "run_id": "52870483688",
+  "schema_version": 1,
+  "source_sha": "3ace02f432189cd09e35619469708c59909ab342",
+  "started_at": "2026-12-31T00:49:05.214145+00:00",
+  "status": "passed",
+  "tested_sha": "3ace02f432189cd09e35619469708c59909ab342",
+  "timed_out": false,
+  "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+}

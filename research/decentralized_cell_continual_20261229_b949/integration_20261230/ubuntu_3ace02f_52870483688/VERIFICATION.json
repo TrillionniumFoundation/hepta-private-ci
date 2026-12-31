@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.native.ubuntu.qualification.independent-readback.v1",
+  "source_commit": "3ace02f432189cd09e35619469708c59909ab342",
+  "source_tree": "b35d6166765054c8a7d9a3855ddab08d383f8028",
+  "run_id": 52870483688,
+  "job_id": 163674417225,
+  "run_attempt": 1,
+  "event": "push",
+  "status": "passed",
+  "original_artifact_id": 18292086741,
+  "zip_sha256": "3a9a9b60186bed98414b81c849e65335fcf0958c750b861f8cb593ee7367e049",
+  "zip_git_blob": "b22eda712d20928323418075603da326166a462d",
+  "crc_and_safe_paths_checked": true,
+  "zip_members": 31,
+  "expanded_bytes": 1463473,
+  "stdout_summary_equals_original_zip_summary": true,
+  "stdout_stage_receipts": [
+    {
+      "file": "00-controls.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "file": "01-semantic-publication.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "file": "02-neuron.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 472,
+      "failed": 0
+    },
+    {
+      "file": "03-artifacts.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 219,
+      "failed": 0
+    },
+    {
+      "file": "04-agentd-lib.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 330,
+      "failed": 0
+    },
+    {
+      "file": "05-cli-build.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "file": "06-native-trajectory-replay.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "file": "07-worker-capture.json",
+      "stdout_exact": true,
+      "status": "passed",
+      "returncode": 0,
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "rust_passed": 1070,
+  "rust_failed": 0,
+  "python_orchestration_controls_passed": 12,
+  "test_skips": {
+    "learning_artifacts_existing_ignored": 2,
+    "worker_capture_filter_excluded": 176
+  },
+  "native_expected_and_observed": 15,
+  "source_built_cli": true,
+  "cli_binary_body_retained": false,
+  "fix_exit_code": 0,
+  "fmt_exit_code": 0,
+  "postprocess_changed_files": 89,
+  "postprocess_changes_retested": false,
+  "postprocess_patch_automatically_applied_to_successors": false,
+  "locks_unchanged": true,
+  "no_junit_xml_retained": true,
+  "no_mac_unknown_job_receipt_claim": true,
+  "no_rerun_or_manual_dispatch": true,
+  "limitations": [
+    "Exact-source Linux qualification only; later MCP projection/adoption drafts are not included.",
+    "Source and artifact readback are not natural-task quality or useful-work adoption proof.",
+    "89-file postprocess derivative is original evidence, not retested source.",
+    "Raw stdout includes mocked command text from 12 orchestration controls; these are not extra native executions."
+  ]
+}
