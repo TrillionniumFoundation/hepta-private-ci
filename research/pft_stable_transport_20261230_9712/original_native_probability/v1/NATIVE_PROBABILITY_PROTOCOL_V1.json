@@ -1,0 +1,110 @@
+{
+  "array_key": "candidate_logits",
+  "bound_files": {
+    "native_arrays": {
+      "bytes": 671213,
+      "name": "JOINT_SCALE_NATIVE_ARRAYS.private.npz",
+      "sha256": "e1faeab83256719964abc16194786adfc59f8c2697781ed2ebe02d0a789a0879"
+    },
+    "native_result": {
+      "bytes": 9860,
+      "name": "JOINT_SCALE_NATIVE_RESULTS.json",
+      "sha256": "31211c31f9b30c8bf1b4e949ccd29068eaeb257398e184b90172fda0a84b1efa"
+    },
+    "original_input": {
+      "bytes": 2284766,
+      "name": "LAYA_GELU_INPUTS.private.npz",
+      "sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592"
+    }
+  },
+  "claim": "Every reported interval is for real softmax of the sealed binary32 output values; no additional model execution, correction, or weight write.",
+  "data_previously_exposed": true,
+  "historical_groups": 6,
+  "historical_unique_samples": 3,
+  "holdout_generalization_claim": false,
+  "method": {
+    "groups": 6,
+    "max_difference": 64,
+    "max_fraction_bits": 8192,
+    "max_reduced_argument": "1/2",
+    "precision_bits": 128,
+    "slots": 7,
+    "taylor_lower_degree": 33,
+    "taylor_upper_degree": 32,
+    "threshold": "9/10"
+  },
+  "native_forward_source_sha256": "d70d372f1f7491d262440bfe432ad59031736d5603a7b78b6d8255190af5489a",
+  "native_logits_array_sha256": "6036a6071b244819a3d6c02553d1a75478e6b3f2fda17654b8e21d8ec798e6c3",
+  "native_parent_binding": {
+    "all_native_structural_gates_passed": true,
+    "baseline_all_bitwise_equal": true,
+    "calls": {
+      "baseline_scorer_forwards": 6,
+      "candidate_scorer_forwards": 6
+    },
+    "construction_seal_sha256": "1b0b2b811e6233bab1b5ab0abba6c6554f945c7be254edb66c1805087d3164f3",
+    "encoder_forwards": 0,
+    "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "original_parameter_buffers_unchanged": true,
+    "production_writes": 0,
+    "protocol_sha256": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239",
+    "schema": "hepta.joint_scale.native.v1",
+    "source_manifest_sha256": "ee21f45ea84ede19bf63448487365e7158e3fdf54a838f6bbae4f562c1cd483d"
+  },
+  "operator_caps": {
+    "address_space_bytes": 536870912,
+    "affinity_cpus": 1,
+    "cpu_seconds": 30,
+    "per_file_bytes": 16777216,
+    "wall_seconds": 40
+  },
+  "original_candidate_npz_sha256": "45c1ea6c5aaa838b2c709e85dbbaab25ccd04129b92a3d514248bf82ea48e80c",
+  "planned_real_audit_executions": 1,
+  "qualification": {
+    "all_passed": true,
+    "controls": {
+      "bytes": 33147,
+      "name": "SYNTHETIC_CONTROLS.json",
+      "sha256": "43f4fe1fea4bb902856a74cdf0ea00376d5cd5b9ad4da76dea4df05ef3f0e34c"
+    },
+    "operator": {
+      "bytes": 1481,
+      "name": "OPERATOR_RECEIPT.json",
+      "sha256": "082b875b071673afe3d6e61f70fc9008888ce670f35c9bfde837d58a8d3d26d1"
+    },
+    "passed": 31,
+    "real_input_arrays_deserialized": 0,
+    "total": 31
+  },
+  "real_audit_executions_at_freeze": 0,
+  "schema": "hepta.original_native_probability.protocol.v1",
+  "scientific_forwards": 0,
+  "scientific_retry": false,
+  "scope": "real_softmax_of_exactly_promoted_sealed_native_F32_logits",
+  "source_files": {
+    "controls": {
+      "bytes": 15984,
+      "name": "test_native_probability.py",
+      "sha256": "c880f13112a8a9f3861747e5e24812e972353bc0121d47f91be551090a37e53b"
+    },
+    "core": {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    "operator": {
+      "bytes": 5315,
+      "name": "native_probability_operator.py",
+      "sha256": "254e9be4cb681f5a597efd94f969d9aaa91ed40afcf81ab881051dbdba40de45"
+    },
+    "runner": {
+      "bytes": 13359,
+      "name": "native_probability_audit.py",
+      "sha256": "f628dd149fdcad7967da7be2d65b9f321ec835f2bdbe41f12f2ab72bdd9b8ac5"
+    }
+  },
+  "strict_complete_floating_point_graph_bound": false,
+  "target_key": "target_slots",
+  "target_slots_array_sha256": "9c158171383b8ccdc20401036c6ebfcc5116b855d85111362d5f5f564fd818e6",
+  "weight_writes": 0
+}

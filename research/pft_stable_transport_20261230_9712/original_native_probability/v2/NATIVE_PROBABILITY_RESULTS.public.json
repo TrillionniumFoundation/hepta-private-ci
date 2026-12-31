@@ -1,0 +1,216 @@
+{
+  "all_groups_passed": true,
+  "all_targets_strict_argmax": true,
+  "cost": {
+    "cpu_system_seconds": 0.040274,
+    "cpu_user_seconds": 0.17882399999999998,
+    "excludes_final_artifact_serialization": true,
+    "includes_lazy_numpy_import": true,
+    "monetary_cost": null,
+    "peak_rss_kib": 26664,
+    "wall_seconds": 0.21925424300025043
+  },
+  "exact_promotion": true,
+  "group_count": 6,
+  "holdout_generalization_claim": false,
+  "input_snapshots": {
+    "native_arrays": {
+      "bytes": 671213,
+      "name": "JOINT_SCALE_NATIVE_ARRAYS.private.npz",
+      "sha256": "e1faeab83256719964abc16194786adfc59f8c2697781ed2ebe02d0a789a0879"
+    },
+    "native_result": {
+      "bytes": 9860,
+      "name": "JOINT_SCALE_NATIVE_RESULTS.json",
+      "sha256": "31211c31f9b30c8bf1b4e949ccd29068eaeb257398e184b90172fda0a84b1efa"
+    },
+    "original_input": {
+      "bytes": 2284766,
+      "name": "LAYA_GELU_INPUTS.private.npz",
+      "sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592"
+    }
+  },
+  "logits_dtype": "float32",
+  "method": {
+    "groups": 6,
+    "max_difference": 64,
+    "max_fraction_bits": 8192,
+    "max_reduced_argument": "1/2",
+    "precision_bits": 128,
+    "slots": 7,
+    "taylor_lower_degree": 33,
+    "taylor_upper_degree": 32,
+    "threshold": "9/10"
+  },
+  "model_parameter_arrays_loaded": 0,
+  "native_parent_binding": {
+    "all_native_structural_gates_passed": true,
+    "baseline_all_bitwise_equal": true,
+    "calls": {
+      "baseline_scorer_forwards": 6,
+      "candidate_scorer_forwards": 6
+    },
+    "construction_seal_sha256": "1b0b2b811e6233bab1b5ab0abba6c6554f945c7be254edb66c1805087d3164f3",
+    "encoder_forwards": 0,
+    "input_sha256": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "original_parameter_buffers_unchanged": true,
+    "production_writes": 0,
+    "protocol_sha256": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239",
+    "schema": "hepta.joint_scale.native.v1",
+    "source_manifest_sha256": "ee21f45ea84ede19bf63448487365e7158e3fdf54a838f6bbae4f562c1cd483d"
+  },
+  "numpy": "2.3.5",
+  "probability_bounds": [
+    {
+      "group": 0,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "188842835448785311336570236558698412501",
+        "numerator": "170141183460469231731687303715884105728"
+      },
+      "probability_upper": {
+        "denominator": "188842835448785311336570236558698412495",
+        "numerator": "170141183460469231731687303715884105728"
+      }
+    },
+    {
+      "group": 1,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377684148829450672639488170583826607959",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "94421037207362668159872042645956651987",
+        "numerator": "85070591730234615865843651857942052864"
+      }
+    },
+    {
+      "group": 2,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377668933256003835202946086465991948547",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "377668933256003835202946086465991948535",
+        "numerator": "340282366920938463463374607431768211456"
+      }
+    },
+    {
+      "group": 3,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "377672736476113626816256482184829829939",
+        "numerator": "340282366920938463463374607431768211456"
+      },
+      "probability_upper": {
+        "denominator": "377672736476113626816256482184829829927",
+        "numerator": "340282366920938463463374607431768211456"
+      }
+    },
+    {
+      "group": 4,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "94421798264680161050670994093201497051",
+        "numerator": "85070591730234615865843651857942052864"
+      },
+      "probability_upper": {
+        "denominator": "377687193058720644202683976372805988193",
+        "numerator": "340282366920938463463374607431768211456"
+      }
+    },
+    {
+      "group": 5,
+      "lower_ge_9_over_10": true,
+      "probability_lower": {
+        "denominator": "47207856064049530934818881618245997193",
+        "numerator": "42535295865117307932921825928971026432"
+      },
+      "probability_upper": {
+        "denominator": "94415712128099061869637763236491994383",
+        "numerator": "85070591730234615865843651857942052864"
+      }
+    }
+  ],
+  "protocol_identity": {
+    "bytes": 5851,
+    "name": "NATIVE_PROBABILITY_PROTOCOL_V2.json",
+    "sha256": "49452b1d4484ed38433dfcc07838248a08070d108221e2832dc4f46644de54f5"
+  },
+  "schema": "hepta.original_native_probability.audit.v1",
+  "scientific_forwards": 0,
+  "scientific_retry": false,
+  "scope": "real_softmax_of_exactly_promoted_sealed_native_F32_logits",
+  "source_bindings_verified_after_execution": true,
+  "source_bindings_verified_before_execution": true,
+  "source_files": {
+    "controls": {
+      "bytes": 15984,
+      "name": "test_native_probability.py",
+      "sha256": "c880f13112a8a9f3861747e5e24812e972353bc0121d47f91be551090a37e53b"
+    },
+    "core": {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    "operator": {
+      "bytes": 5365,
+      "name": "native_probability_operator.py",
+      "sha256": "912110a6defb6f990f75442151d764bf9f05cfe4cf63a800cf8078b2986b613d"
+    },
+    "runner": {
+      "bytes": 13359,
+      "name": "native_probability_audit.py",
+      "sha256": "f628dd149fdcad7967da7be2d65b9f321ec835f2bdbe41f12f2ab72bdd9b8ac5"
+    }
+  },
+  "status": "passed",
+  "strict_bound_for_complete_floating_point_graph": false,
+  "trace": {
+    "cost": {
+      "cpu_system_seconds": 0.040274,
+      "cpu_user_seconds": 0.17882399999999998,
+      "excludes_final_artifact_serialization": true,
+      "includes_lazy_numpy_import": true,
+      "monetary_cost": null,
+      "peak_rss_kib": 26664,
+      "wall_seconds": 0.21925424300025043
+    },
+    "phase": "completed",
+    "status": "completed",
+    "work": {
+      "array_loads_attempted": 2,
+      "array_loads_completed": 2,
+      "canonical_fraction_checks_attempted": 3586,
+      "canonical_fraction_checks_completed": 3586,
+      "differences_attempted": 36,
+      "differences_completed": 36,
+      "exp_attempted": 36,
+      "exp_completed": 36,
+      "file_bytes_read": 3054264,
+      "file_reads_attempted": 12,
+      "file_reads_completed": 12,
+      "groups_attempted": 6,
+      "groups_completed": 6,
+      "logits_promoted_attempted": 42,
+      "logits_promoted_completed": 42,
+      "max_canonical_fraction_bits_accepted": 684,
+      "max_canonical_fraction_bits_observed": 684,
+      "range_halves_attempted": 124,
+      "range_halves_completed": 124,
+      "series_terms_attempted": 1188,
+      "series_terms_completed": 1188,
+      "squares_attempted": 124,
+      "squares_completed": 124
+    }
+  },
+  "weight_writes": 0,
+  "witness": {
+    "bytes": 114502,
+    "name": "NATIVE_PROBABILITY_WITNESS.private.json",
+    "sha256": "df34a0dbe540b26ce708875982c57a450d7791458167933c43eaddde3b3e2424"
+  }
+}

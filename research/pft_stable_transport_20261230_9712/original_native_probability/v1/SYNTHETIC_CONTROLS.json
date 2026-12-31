@@ -1,0 +1,1051 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "detail": {
+        "cases": 15,
+        "decimal_precision": 180,
+        "oracle_is_numeric_not_proof": true,
+        "rows": [
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "1",
+              "numerator": "0"
+            }
+          },
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "713623846352979940529142984724747568191373312",
+              "numerator": "1"
+            }
+          },
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "713623846352979940529142984724747568191373312",
+              "numerator": "75"
+            }
+          },
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "1024",
+              "numerator": "1"
+            }
+          },
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "3",
+              "numerator": "1"
+            }
+          },
+          {
+            "range_reductions": 0,
+            "x": {
+              "denominator": "2",
+              "numerator": "1"
+            }
+          },
+          {
+            "range_reductions": 1,
+            "x": {
+              "denominator": "16777216",
+              "numerator": "8388609"
+            }
+          },
+          {
+            "range_reductions": 1,
+            "x": {
+              "denominator": "1",
+              "numerator": "1"
+            }
+          },
+          {
+            "range_reductions": 2,
+            "x": {
+              "denominator": "1",
+              "numerator": "2"
+            }
+          },
+          {
+            "range_reductions": 3,
+            "x": {
+              "denominator": "1",
+              "numerator": "4"
+            }
+          },
+          {
+            "range_reductions": 4,
+            "x": {
+              "denominator": "1",
+              "numerator": "8"
+            }
+          },
+          {
+            "range_reductions": 5,
+            "x": {
+              "denominator": "1",
+              "numerator": "16"
+            }
+          },
+          {
+            "range_reductions": 6,
+            "x": {
+              "denominator": "1",
+              "numerator": "32"
+            }
+          },
+          {
+            "range_reductions": 7,
+            "x": {
+              "denominator": "32768",
+              "numerator": "2097151"
+            }
+          },
+          {
+            "range_reductions": 7,
+            "x": {
+              "denominator": "1",
+              "numerator": "64"
+            }
+          }
+        ]
+      },
+      "name": "Decimal_exp_independent_oracle",
+      "passed": true
+    },
+    {
+      "detail": {
+        "groups": 6,
+        "trace": {
+          "status": "completed",
+          "work": {
+            "canonical_fraction_checks_attempted": 3964,
+            "canonical_fraction_checks_completed": 3964,
+            "differences_attempted": 36,
+            "differences_completed": 36,
+            "exp_attempted": 36,
+            "exp_completed": 36,
+            "groups_attempted": 6,
+            "groups_completed": 6,
+            "max_canonical_fraction_bits_accepted": 552,
+            "max_canonical_fraction_bits_observed": 552,
+            "range_halves_attempted": 178,
+            "range_halves_completed": 178,
+            "series_terms_attempted": 1188,
+            "series_terms_completed": 1188,
+            "squares_attempted": 178,
+            "squares_completed": 178
+          }
+        },
+        "translation_invariance": true
+      },
+      "name": "Decimal_softmax_and_translation",
+      "passed": true
+    },
+    {
+      "detail": {
+        "work": {
+          "logits_promoted_attempted": 7,
+          "logits_promoted_completed": 7
+        }
+      },
+      "name": "exact_binary32_promotion",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": {
+          "message": "canonical_fraction_bit_cap_exceeded",
+          "type": "ValueError"
+        },
+        "trace": {
+          "status": "running",
+          "work": {
+            "canonical_fraction_checks_attempted": 6,
+            "canonical_fraction_checks_completed": 5,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 1,
+            "exp_completed": 0,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 6002,
+            "max_canonical_fraction_bits_observed": 9003,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 3,
+            "series_terms_completed": 2,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "late_fraction_bit_cap_trace",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "target_not_strict_argmax",
+        "error_type": "ValueError",
+        "status": "failed",
+        "work": {
+          "canonical_fraction_checks_attempted": 1250,
+          "canonical_fraction_checks_completed": 1250,
+          "differences_attempted": 13,
+          "differences_completed": 12,
+          "exp_attempted": 12,
+          "exp_completed": 12,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "max_canonical_fraction_bits_accepted": 257,
+          "max_canonical_fraction_bits_observed": 257,
+          "range_halves_attempted": 48,
+          "range_halves_completed": 48,
+          "series_terms_attempted": 396,
+          "series_terms_completed": 396,
+          "squares_attempted": 48,
+          "squares_completed": 48
+        }
+      },
+      "name": "group_failure_tie",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "target_not_strict_argmax",
+        "error_type": "ValueError",
+        "status": "failed",
+        "work": {
+          "canonical_fraction_checks_attempted": 1250,
+          "canonical_fraction_checks_completed": 1250,
+          "differences_attempted": 13,
+          "differences_completed": 12,
+          "exp_attempted": 12,
+          "exp_completed": 12,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "max_canonical_fraction_bits_accepted": 257,
+          "max_canonical_fraction_bits_observed": 257,
+          "range_halves_attempted": 48,
+          "range_halves_completed": 48,
+          "series_terms_attempted": 396,
+          "series_terms_completed": 396,
+          "squares_attempted": 48,
+          "squares_completed": 48
+        }
+      },
+      "name": "group_failure_wrong_argmax",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "target_difference_exceeds_64",
+        "error_type": "ValueError",
+        "status": "failed",
+        "work": {
+          "canonical_fraction_checks_attempted": 1250,
+          "canonical_fraction_checks_completed": 1250,
+          "differences_attempted": 13,
+          "differences_completed": 12,
+          "exp_attempted": 12,
+          "exp_completed": 12,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "max_canonical_fraction_bits_accepted": 257,
+          "max_canonical_fraction_bits_observed": 257,
+          "range_halves_attempted": 48,
+          "range_halves_completed": 48,
+          "series_terms_attempted": 396,
+          "series_terms_completed": 396,
+          "squares_attempted": 48,
+          "squares_completed": 48
+        }
+      },
+      "name": "group_failure_difference_cap",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "row_or_target_invalid",
+        "error_type": "ValueError",
+        "status": "failed",
+        "work": {
+          "canonical_fraction_checks_attempted": 1242,
+          "canonical_fraction_checks_completed": 1242,
+          "differences_attempted": 12,
+          "differences_completed": 12,
+          "exp_attempted": 12,
+          "exp_completed": 12,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "max_canonical_fraction_bits_accepted": 257,
+          "max_canonical_fraction_bits_observed": 257,
+          "range_halves_attempted": 48,
+          "range_halves_completed": 48,
+          "series_terms_attempted": 396,
+          "series_terms_completed": 396,
+          "squares_attempted": 48,
+          "squares_completed": 48
+        }
+      },
+      "name": "group_failure_boolean_target",
+      "passed": true
+    },
+    {
+      "detail": {
+        "error": "row_or_target_invalid",
+        "error_type": "ValueError",
+        "status": "failed",
+        "work": {
+          "canonical_fraction_checks_attempted": 1242,
+          "canonical_fraction_checks_completed": 1242,
+          "differences_attempted": 12,
+          "differences_completed": 12,
+          "exp_attempted": 12,
+          "exp_completed": 12,
+          "groups_attempted": 3,
+          "groups_completed": 2,
+          "max_canonical_fraction_bits_accepted": 257,
+          "max_canonical_fraction_bits_observed": 257,
+          "range_halves_attempted": 48,
+          "range_halves_completed": 48,
+          "series_terms_attempted": 396,
+          "series_terms_completed": 396,
+          "squares_attempted": 48,
+          "squares_completed": 48
+        }
+      },
+      "name": "group_failure_shape",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "exp_argument_outside_0_64",
+        "type": "ValueError"
+      },
+      "name": "exp_reject_-1",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "exp_argument_outside_0_64",
+        "type": "ValueError"
+      },
+      "name": "exp_reject_65",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "exact_Fraction_required",
+        "type": "TypeError"
+      },
+      "name": "exp_reject_0.5",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "duplicate_JSON_key",
+        "type": "ValueError"
+      },
+      "name": "duplicate_JSON_reject",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "nonfinite_JSON_literal",
+        "type": "ValueError"
+      },
+      "name": "NaN_JSON_reject",
+      "passed": true
+    },
+    {
+      "detail": {
+        "work": {
+          "array_loads_attempted": 1
+        }
+      },
+      "name": "duplicate_NPZ_member_reject",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 0,
+        "source_after": true,
+        "status": "passed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.020967999999999987,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25572,
+            "wall_seconds": 0.02104503200007457
+          },
+          "phase": "completed",
+          "status": "completed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 3726,
+            "canonical_fraction_checks_completed": 3726,
+            "differences_attempted": 36,
+            "differences_completed": 36,
+            "exp_attempted": 36,
+            "exp_completed": 36,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 6,
+            "groups_completed": 6,
+            "logits_promoted_attempted": 42,
+            "logits_promoted_completed": 42,
+            "max_canonical_fraction_bits_accepted": 257,
+            "max_canonical_fraction_bits_observed": 257,
+            "range_halves_attempted": 144,
+            "range_halves_completed": 144,
+            "series_terms_attempted": 1188,
+            "series_terms_completed": 1188,
+            "squares_attempted": 144,
+            "squares_completed": 144
+          }
+        }
+      },
+      "name": "pipeline_success",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "bounded_below_threshold",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.01187500000000008,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.013243590999991284
+          },
+          "phase": "completed",
+          "status": "completed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 2970,
+            "canonical_fraction_checks_completed": 2970,
+            "differences_attempted": 36,
+            "differences_completed": 36,
+            "exp_attempted": 36,
+            "exp_completed": 36,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 6,
+            "groups_completed": 6,
+            "logits_promoted_attempted": 42,
+            "logits_promoted_completed": 42,
+            "max_canonical_fraction_bits_accepted": 257,
+            "max_canonical_fraction_bits_observed": 257,
+            "range_halves_attempted": 36,
+            "range_halves_completed": 36,
+            "series_terms_attempted": 1188,
+            "series_terms_completed": 1188,
+            "squares_attempted": 36,
+            "squares_completed": 36
+          }
+        }
+      },
+      "name": "pipeline_low_probability",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.019042000000000003,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.0204027079998923
+          },
+          "error_type": "ValueError",
+          "phase": "rational_probability_bounds",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 1250,
+            "canonical_fraction_checks_completed": 1250,
+            "differences_attempted": 13,
+            "differences_completed": 12,
+            "exp_attempted": 12,
+            "exp_completed": 12,
+            "file_bytes_read": 86269,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 3,
+            "groups_completed": 2,
+            "logits_promoted_attempted": 42,
+            "logits_promoted_completed": 42,
+            "max_canonical_fraction_bits_accepted": 257,
+            "max_canonical_fraction_bits_observed": 257,
+            "range_halves_attempted": 48,
+            "range_halves_completed": 48,
+            "series_terms_attempted": 396,
+            "series_terms_completed": 396,
+            "squares_attempted": 48,
+            "squares_completed": 48
+          }
+        }
+      },
+      "name": "pipeline_late_tie",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0016380000000000006,
+            "cpu_user_seconds": 0.0046920000000000295,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.006335244000183593
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 1,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_wrong_shape",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0047760000000000025,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.004888383999968937
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 1,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86264,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_wrong_dtype",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0024489999999999235,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.002456356000038795
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 1,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86265,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_nonfinite",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.007780000000000009,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.010865431000638637
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 1,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_target_dtype",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0008900000000000019,
+            "cpu_user_seconds": 0.003622000000000014,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.005297687000165752
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86264,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_target_range",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0026329999999999965,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.004288009999982023
+          },
+          "error_type": "ValueError",
+          "phase": "identity_validation",
+          "status": "failed",
+          "work": {
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 11,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_input_digest",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.01459100000000002,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.04153223999946931
+          },
+          "error_type": "ValueError",
+          "phase": "identity_validation",
+          "status": "failed",
+          "work": {
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86264,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_parent_binding",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": false,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0006109999999999172,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.0006199930003276677
+          },
+          "error_type": "ValueError",
+          "phase": "identity_validation",
+          "status": "failed",
+          "work": {
+            "file_bytes_read": 24955,
+            "file_reads_attempted": 3,
+            "file_reads_completed": 2
+          }
+        }
+      },
+      "name": "pipeline_source_digest",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": false,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0022289999999999255,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.00847199800045928
+          },
+          "error_type": "ValueError",
+          "phase": "identity_validation",
+          "status": "failed",
+          "work": {
+            "file_bytes_read": 2392,
+            "file_reads_attempted": 1,
+            "file_reads_completed": 1
+          }
+        }
+      },
+      "name": "pipeline_method",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": false,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.005334999999999979,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.026429497000208357
+          },
+          "error_type": "ValueError",
+          "phase": "identity_validation",
+          "status": "failed",
+          "work": {
+            "file_bytes_read": 2396,
+            "file_reads_attempted": 1,
+            "file_reads_completed": 1
+          }
+        }
+      },
+      "name": "pipeline_boolean_forward_count",
+      "passed": true
+    },
+    {
+      "detail": {
+        "returncode": 1,
+        "source_after": true,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.026726999999999945,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.02998376899995492
+          },
+          "error_type": "ValueError",
+          "phase": "selected_array_loading",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 0,
+            "canonical_fraction_checks_completed": 0,
+            "differences_attempted": 0,
+            "differences_completed": 0,
+            "exp_attempted": 0,
+            "exp_completed": 0,
+            "file_bytes_read": 86263,
+            "file_reads_attempted": 12,
+            "file_reads_completed": 12,
+            "groups_attempted": 0,
+            "groups_completed": 0,
+            "max_canonical_fraction_bits_accepted": 0,
+            "max_canonical_fraction_bits_observed": 0,
+            "range_halves_attempted": 0,
+            "range_halves_completed": 0,
+            "series_terms_attempted": 0,
+            "series_terms_completed": 0,
+            "squares_attempted": 0,
+            "squares_completed": 0
+          }
+        }
+      },
+      "name": "pipeline_target_digest",
+      "passed": true
+    },
+    {
+      "detail": {
+        "source_after": false,
+        "status": "failed",
+        "trace": {
+          "cost": {
+            "cpu_system_seconds": 0.016174999999999995,
+            "cpu_user_seconds": 0.053020999999999985,
+            "excludes_final_artifact_serialization": true,
+            "includes_lazy_numpy_import": true,
+            "monetary_cost": null,
+            "peak_rss_kib": 25700,
+            "wall_seconds": 0.07037711600059993
+          },
+          "final_source_error_type": "ValueError",
+          "phase": "completed",
+          "status": "failed",
+          "work": {
+            "array_loads_attempted": 2,
+            "array_loads_completed": 2,
+            "canonical_fraction_checks_attempted": 3726,
+            "canonical_fraction_checks_completed": 3726,
+            "differences_attempted": 36,
+            "differences_completed": 36,
+            "exp_attempted": 36,
+            "exp_completed": 36,
+            "file_bytes_read": 61247,
+            "file_reads_attempted": 10,
+            "file_reads_completed": 9,
+            "groups_attempted": 6,
+            "groups_completed": 6,
+            "logits_promoted_attempted": 42,
+            "logits_promoted_completed": 42,
+            "max_canonical_fraction_bits_accepted": 257,
+            "max_canonical_fraction_bits_observed": 257,
+            "range_halves_attempted": 144,
+            "range_halves_completed": 144,
+            "series_terms_attempted": 1188,
+            "series_terms_completed": 1188,
+            "squares_attempted": 144,
+            "squares_completed": 144
+          }
+        }
+      },
+      "name": "source_after_mutation_reject",
+      "passed": true
+    },
+    {
+      "detail": {
+        "message": "caller_trace_must_be_empty_plain_dict",
+        "type": "ValueError"
+      },
+      "name": "nonempty_trace_reject",
+      "passed": true
+    }
+  ],
+  "cost": {
+    "cpu_system_seconds": 0.04000099999999998,
+    "cpu_user_seconds": 0.5175620000000001,
+    "peak_rss_kib": 25828,
+    "wall_seconds_after_imports": 0.6720262379994892
+  },
+  "passed": 31,
+  "real_NPZ_inputs_read": 0,
+  "real_audit_executions": 0,
+  "schema": "hepta.native_probability.synthetic_controls.v1",
+  "scientific_forwards": 0,
+  "source_identities": [
+    {
+      "bytes": 13359,
+      "name": "native_probability_audit.py",
+      "sha256": "f628dd149fdcad7967da7be2d65b9f321ec835f2bdbe41f12f2ab72bdd9b8ac5"
+    },
+    {
+      "bytes": 6579,
+      "name": "native_probability_core.py",
+      "sha256": "42910e77f792efb4fd58ea82c6be95989be87309bf2ecccc4dfea756d5ce9f60"
+    },
+    {
+      "bytes": 5315,
+      "name": "native_probability_operator.py",
+      "sha256": "254e9be4cb681f5a597efd94f969d9aaa91ed40afcf81ab881051dbdba40de45"
+    },
+    {
+      "bytes": 15984,
+      "name": "test_native_probability.py",
+      "sha256": "c880f13112a8a9f3861747e5e24812e972353bc0121d47f91be551090a37e53b"
+    }
+  ],
+  "total": 31
+}

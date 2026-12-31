@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.native_probability.operator_public_projection.v1",
+  "projection_is_not_raw_receipt": true,
+  "raw_source": {
+    "name": "OPERATOR_RECEIPT.json",
+    "bytes": 1316,
+    "sha256": "9029415c68a88b02164048048e4c8a8785e6946cb11b45bf3816c48d408853f5"
+  },
+  "receipt": {
+    "artifacts": [
+      {
+        "bytes": 283,
+        "name": "CHILD_RESOURCE.json",
+        "sha256": "4ecaf6f5f486262bccfba8ac1f37251630f3b799b31b64cbddb9dc11ede97282"
+      },
+      {
+        "bytes": 401,
+        "name": "operator.stderr",
+        "sha256": "be5989df2483cb874bfc9907a3d3a8301fc643bf7218782962aba111e4825be3"
+      },
+      {
+        "bytes": 0,
+        "name": "operator.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "cost": {
+      "child_cpu_system_seconds": 0.028598,
+      "child_cpu_user_seconds": 0.102501,
+      "child_peak_rss_kib": 12544,
+      "excludes_operator_final_serialization": true,
+      "includes_child_imports_and_final_artifacts": true,
+      "wall_seconds": 0.16998265300026105
+    },
+    "entry_sha256": "f628dd149fdcad7967da7be2d65b9f321ec835f2bdbe41f12f2ab72bdd9b8ac5",
+    "entry_unchanged_after_execution": true,
+    "mode": "audit",
+    "monetary_cost": null,
+    "returncode": 1,
+    "schema": "hepta.native_probability.operator.v1",
+    "scientific_forwards": 0,
+    "scientific_retry": false,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "timed_out": false,
+    "timeout_seconds": 40,
+    "weight_writes": 0
+  }
+}
