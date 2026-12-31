@@ -17,7 +17,13 @@ from service import FIELD, ServiceFeedback, TABLE_BYTES
 BUILD_FILES = ("SERVICE_BUILD.json", "financial_feedback_g64.hepta",
     "FIELD_Q58.bin", "financial_feedback_g64.so", "CONSTRUCTION.json",
     "INDEPENDENT_CHECK.json", "HIA_BUILD_RECEIPT.json",
-    "HIA_ENCODING_RECEIPT.json", "HIA_EVALUATION_RECEIPT.json")
+    "HIA_ENCODING_RECEIPT.json", "HIA_EVALUATION_RECEIPT.json",
+    "HIA_CORE_RECEIPT.json", "HIA_BINDING.json", "WORKLOAD.json",
+    "PREPARATION_RESULTS.json", "PREPARATION_FINAL_RECEIPT.json")
+
+
+def rational_hex(number):
+    return dict(numerator_hex=hex(number.numerator), denominator_hex=hex(number.denominator))
 
 
 def deadline_check(deadline):
@@ -125,7 +131,10 @@ def run(field, build, manifest_sha, output, execution_id, source_commit, cpu, de
         build_manifest_sha256=manifest_sha, accepted=False, checks={}, failures=[],
         scope="Finite native evidence plus exact mathematical table-error bounds; no universal compiler refinement.",
         new_financial_calls=0, new_ode_calls=0, new_lp_calls=0,
-        valid_calls_attempted=0, valid_calls_completed=0, raw_guards=[],
+        valid_calls_attempted=0, valid_calls_completed=0,
+        integer_reference_attempted=0, integer_reference_completed=0,
+        original_saved_polynomial_attempted=0, original_saved_polynomial_completed=0,
+        raw_guards=[],
         service_hia_native_calls="separate retained HIA evaluation receipt",
         source_sha256=sha(Path(__file__)))
     native = None
@@ -162,8 +171,12 @@ def run(field, build, manifest_sha, output, execution_id, source_commit, cpu, de
             result["valid_calls_completed"] += 1
             row.update(status="native_returned", actual_word=str(actual))
             append(output/"VALID_CASES.jsonl", row)
+            result["integer_reference_attempted"] += 1
             reference = integer_reference(table, word)
+            result["integer_reference_completed"] += 1
+            result["original_saved_polynomial_attempted"] += 1
             exact = original_reference(patches, coordinates, value(word))
+            result["original_saved_polynomial_completed"] += 1
             error = abs(F(value(actual))-exact)
             same = actual == reference["word"]
             mismatch += not same
@@ -173,11 +186,13 @@ def run(field, build, manifest_sha, output, execution_id, source_commit, cpu, de
                 reference_word=str(reference["word"]), reference_q58=str(reference["q58"]),
                 leaf=reference["leaf"],
                 argument_q58=None if reference["argument_q58"] is None else str(reference["argument_q58"]),
-                bits_identical=same, error_from_original_saved_polynomial=str(error),
+                bits_identical=same, error_from_original_saved_polynomial=rational_hex(error),
+                error_float_for_display=float(error),
                 within_derived_global_bound=error <= bound)
             append(output/"VALID_CASES.jsonl", row)
             result.update(valid_bit_mismatches=mismatch,
-                          maximum_sample_error=str(worst),
+                          maximum_sample_error=rational_hex(worst),
+                          maximum_sample_error_float_for_display=float(worst),
                           worst_input_word=None if worst_word is None else str(worst_word))
             save(output/"RESULTS.json", result)
             require(same and error <= bound, "Native bit equality or exact error gate")

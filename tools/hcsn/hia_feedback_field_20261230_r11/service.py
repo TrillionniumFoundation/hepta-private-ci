@@ -119,6 +119,11 @@ class ServiceFeedback:
             for name, key in (("CONSTRUCTION.json", "construction_sha256"),
                               ("INDEPENDENT_CHECK.json", "independent_check_sha256"),
                               ("HIA_BUILD_RECEIPT.json", "build_receipt_sha256"),
+                              ("HIA_CORE_RECEIPT.json", "core_verification_sha256"),
+                              ("HIA_BINDING.json", "binding_sha256"),
+                              ("WORKLOAD.json", "workload_sha256"),
+                              ("PREPARATION_RESULTS.json", "preparation_results_sha256"),
+                              ("PREPARATION_FINAL_RECEIPT.json", "preparation_final_receipt_sha256"),
                               ("HIA_ENCODING_RECEIPT.json", "encoding_receipt_sha256"),
                               ("HIA_EVALUATION_RECEIPT.json", "evaluation_receipt_sha256")):
                 require(sha((directory/name).read_bytes()) == m[key], "Bound receipt: "+name)
