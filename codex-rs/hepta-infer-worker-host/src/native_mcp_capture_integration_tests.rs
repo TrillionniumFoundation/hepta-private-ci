@@ -212,7 +212,7 @@ async fn native_model_only_worker_rejects_mcp_and_preserves_empty_settled_captur
 /// against the same owner's private collector; no native row is published.
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_publication()
+async fn ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication()
 -> Result<()> {
     const REQUEST_ID: &str = "ordinary-client-visible-mcp";
     let temporary = tempfile::tempdir()?;
@@ -259,8 +259,8 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
         .server_version()
         .ok_or("missing observed version")?
         .to_string();
-    let started: ThreadStartResponse = client
-        .request_typed(ClientRequest::ThreadStart {
+    let started = client
+        .request_typed_observed_response::<ThreadStartResponse>(ClientRequest::ThreadStart {
             request_id: RequestId::Integer(1),
             params: ThreadStartParams {
                 model: Some(MODEL.into()),
@@ -274,7 +274,7 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
         })
         .await?;
     let params = TurnStartParams {
-        thread_id: started.thread.id.clone(),
+        thread_id: started.response().thread.id.clone(),
         client_user_message_id: Some(REQUEST_ID.into()),
         input: vec![UserInput::Text {
             text: "Call the configured read-only echo tool once.".into(),
@@ -287,7 +287,7 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
     let payload_digest = Digest32::of_bytes(&payload);
     let intent = CodexOperationIntent {
         operation_id: StableId::new(REQUEST_ID)?,
-        thread_id: StableId::new(started.thread.id.clone())?,
+        thread_id: StableId::new(started.response().thread.id.clone())?,
         method_id: StableId::new(TURN_START_METHOD_ID)?,
         payload_digest,
         lease_payload_digest: payload_digest,
@@ -298,7 +298,7 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
             // A test caller declaration, not a native admission or authority grant.
             source_admission_digest: Digest32::of_bytes(b"ordinary-client-transport-fixture.v1"),
             agent_generation: Generation::new(1)?,
-            session_id: StableId::new(started.thread.session_id)?,
+            session_id: StableId::new(started.response().thread.session_id.clone())?,
             client_user_message_id: StableId::new(REQUEST_ID)?,
             user_input_digest: Digest32::of_bytes(&serde_json::to_vec(&params.input)?),
             protocol_id: StableId::new(APP_SERVER_V2_PROTOCOL_ID)?,
@@ -312,12 +312,20 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
         .begin_mcp_capture(&intent, &payload)
         .ok_or("missing scoped collector")?;
     assert!(owner.get(REQUEST_ID)?.is_none());
-    let response = client
-        .request_typed_observed_response::<TurnStartResponse>(ClientRequest::TurnStart {
-            request_id: RequestId::Integer(2),
-            params,
-        })
-        .await?;
+    let mut trace = codex_hepta_codex_adapter::OrdinaryMcpTraceCaptureV1::freeze(
+        codex_hepta_codex_adapter::OrdinaryMcpTraceScopeV1 {
+            maximum_request_bytes: 64 * 1024,
+            maximum_calls: 4,
+            maximum_capture_bytes: 64 * 1024,
+            maximum_duration: Duration::from_secs(30),
+        },
+        intent.clone(),
+        &started,
+        params,
+        RequestId::Integer(2),
+        codex_hepta_codex_adapter::OrdinaryMcpTraceRevocationV1::default(),
+    )?;
+    let response = trace.dispatch(&client).await?;
     assert_eq!(response.connection_id(), client.connection_id());
     let binding = CodexTurnBinding {
         intent,
@@ -331,6 +339,7 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
             .await?
             .ok_or("ordinary client stream ended")?;
         pending.observe(&binding, &event);
+        trace.observe(&event)?;
         match event.event() {
             AppServerEvent::ServerNotification(notification) => match notification.as_ref() {
                 ServerNotification::ItemStarted(item)
@@ -386,6 +395,15 @@ async fn ordinary_app_server_events_reach_private_mcp_collector_without_native_p
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
     let selected_payload: serde_json::Value = serde_json::from_slice(selected.payload())?;
+    let ordinary_artifact = trace.finish()?;
+    assert_eq!(ordinary_artifact.call_count(), 1);
+    assert_eq!(ordinary_artifact.source_terminal(), codex_hepta_codex_adapter::TerminalOutcome::Completed);
+    assert_eq!(ordinary_artifact.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
+    assert!(owner.get(REQUEST_ID)?.is_none());
+    let ordinary_payload: serde_json::Value = serde_json::from_slice(ordinary_artifact.payload())?;
+    assert_eq!(ordinary_payload["observedMcp"], selected_payload);
+    assert_eq!(ordinary_payload["contextDigest"], payload_digest.to_string());
+    assert_eq!(ordinary_payload["turnId"], binding.turn_id.as_str());
     let call = &selected_payload["calls"][0];
     assert_eq!(
         call["preAction"]["threadId"],

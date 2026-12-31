@@ -439,3 +439,46 @@ fn final_owner_budget_can_refuse_mcp_without_refusing_the_terminal_record() {
     assert_eq!(bounded.capacity_refusals().unwrap(), 0);
     assert_eq!(bounded.mcp_capture_refusals().unwrap(), 1);
 }
+
+
+#[test]
+fn shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest() {
+    let owner = scoped_owner();
+    let (mut pending, output) = pending();
+    let source = pending.binding.intent.app_server_binding.clone().unwrap();
+    let context_digest = Digest32::of_bytes(&pending.payload);
+    let request_digest = codex_hepta_codex_adapter::request_digest(&pending.binding.intent);
+    // Frozen V3 wire contract, independent of the newly shared pairing code.
+    let selected = json!({
+        "source": {
+            "sourceAdmissionDigest": source.source_admission_digest.to_string(),
+            "agentGeneration": source.agent_generation.get(),
+            "sessionId": source.session_id.as_str(),
+            "clientUserMessageId": source.client_user_message_id.as_str(),
+            "userInputDigest": source.user_input_digest.to_string(),
+            "protocolId": source.protocol_id.as_str(),
+            "appServerVersion": source.app_server_version,
+            "codexHomeDigest": source.codex_home_digest.to_string(),
+            "connectionId": source.connection_id,
+        },
+        "preAction": {
+            "requestDigest": request_digest.to_string(), "contextDigest": context_digest.to_string(),
+            "threadId": "thread-a", "turnId": "turn-a", "callId": "call-a",
+        },
+        "startedAtMs": 10,
+        "action": {"server":"files","tool":"read","argumentsJson":"{\"path\":\"README.md\"}"},
+        "outcome": {"status":"completed","resultPresent":true,"resultText":["visible"],
+            "resultFieldsOmitted":true,"error":null,"completedAtMs":20,"durationMs":10},
+    });
+    let expected = format!("{{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[{selected}]}}").into_bytes();
+    capture_events(&owner, &mut pending, vec![start(), complete()]);
+    assert!(owner.get("message-a").unwrap().is_none());
+    owner.publish(&config(), "message-a", pending, &output).unwrap();
+    let native = owner.get("message-a").unwrap().unwrap();
+    let sidecar = native.mcp_observation().unwrap();
+    assert_eq!(sidecar.payload(), expected);
+    assert_eq!(sidecar.digest(), Digest32::of_parts(&[
+        b"hepta.native.observed-mcp.v1", native.digest().as_array(),
+        context_digest.as_array(), Digest32::of_bytes(&expected).as_array(),
+    ]));
+}
