@@ -47,8 +47,8 @@ Duhamel及其空间导数给
 \]
 (t-s)^(-1/2)与s^(-1/2)的乘积可积，支持积分下空间微分；实际积分不能忽略这两端奇性。
 
-设α=B/sqrt(D)，支配核k(t)=α t^(-1/2)/Gamma(1/2)。Beta积分给
-k^{*n}(t)=α^n t^{n/2-1}/Gamma(n/2)。因此对q_n=K_b^n v0，
+设α=B/sqrt(D)，支配核k(t)=α t^(-1/2)/Gamma(1/2)。对n≥1，Beta积分给
+k^{*n}(t)=α^n t^{n/2-1}/Gamma(n/2)。n=0时直接使用K_b^0=I及q_0=v0，不将普通函数公式代入Gamma(0)。因此对q_n=K_b^n v0，
 \[
  \|q_n(t)\|_\infty\le Q_n(t):=
  {1\over L}{\alpha^n t^{n/2}\over\Gamma(n/2+1)}
@@ -88,7 +88,7 @@ N≥1时两尾在0<t≤T由T处界统一控制，时间幂均非负。这只控�
 
 ## 4. 完全有理的 Gamma 尾
 
-A_n=z^n/Gamma(n/2+β)满足A_(n+2)/A_n=z²/(n/2+β)。分奇偶，对n=N,N+1和r_n=z²/(n/2+β)<1，
+A_n=z^n/Gamma(n/2+β)在n/2+β>0时满足A_(n+2)/A_n=z²/(n/2+β)。分奇偶，对n=N,N+1和0≤r_n=z²/(n/2+β)<1，
 \[
  \sum_{j\ge0}A_{n+2j}\le {A_n\over1-r_n},
 \quad
@@ -117,13 +117,18 @@ B_*²T/D<1/25，故z<1/5，且1/sqrt(DT)<2。以z上界1/5、BT/L=303/40000代(9
  \le{\delta_b\over B_*}\sum_{j\ge1}jV_j(t).
 \tag{12}
 \]
-delta_b=|epsilon|delta_g，Q、V使用共同B_*。式(10)加权尾加前16项给固定合同的保守门：
+delta_b=|epsilon|delta_g，Q、V使用共同B_*。对本固定合同的半整数/整数Gamma分母用1/Gamma≤2，并取z≤1/5、delta_b=(1/10)delta_g，可直接得到明确的保守界：
 \[
- \|F_b-F_{\tilde b}\|_\infty<\delta_g,\quad
- \|\partial_xF_b-\partial_xF_{\tilde b}\|_\infty<2\delta_g.
+ \|F_b-F_{\tilde b}\|_\infty\le{8303\over12928}\delta_g,\quad
+ \|\partial_xF_b-\partial_xF_{\tilde b}\|_\infty\le{65\over64}\delta_g.
 \tag{13}
 \]
-两式在0<t≤T统一成立，精确系数另存算术记录。可保守使用原FIELD total误差；无需由13点诊断外推。
+两式对delta_g≥0在0<t≤T统一成立。delta_g>0时分别严格小于delta_g和2delta_g；delta_g=0时两侧均为0。
+由Σ_(n≥1)n z^n=z/(1-z)^2，值的系数可取
+C_F=[2(1/10)/(1-1/5)^2][T/L+(1/5)/B_*]=8303/12928；
+导数系数可取
+C_v=[2(1/10)/(1-1/5)^2][2/L+1/D]=65/64，其中sqrt(T/D)<2。
+这些粗有理界无需数值积分或重跑原预算程序。可保守使用原FIELD total误差；无需由13点诊断外推。
 
 同一有序乘积求导给固定D/L下有界C1漂移参数方向的敏感度级数。不覆盖D、边界位置或非光滑参数化，也未资格数值梯度。实数解析可微与离散浮点映射可微分开。
 
@@ -144,6 +149,12 @@ kh<T才可能非零。T≤6/5、h=1/5时最多k=0,...,5共6项。一般反馈g�
 \tag{15}
 \]
 同一δ时21δ。这是累计事件数界，瞬时current另需时间导数资格。
+
+最终累计计数门必须分配总误差。若目标为eta，则至少要求
+E_total≤6 delta_0+15 delta_a+E_convolution+E_upper≤eta，
+其中每个delta_x需计入C_F delta_g、级数尾、热核、求积、求值舍入及任何测度修复误差；各项应定义为互不重复的来源。
+在相同CDF预算delta下，必须满足delta≤(eta-E_convolution-E_upper)/21，再向各来源分配。
+两个CDF各通过1e-12只给renewal部分≤21e-12，不能直接宣布最终1e-12；既有金融场的单项门也不能自动继承为最终门。
 
 有限Volterra截断不保证正性/单调性，不能自动套(15)。合法后续方案是独立资格非负首达测度；或对有界变差有号近似证明总变差≤M≥1，此时保守替换为
 Σ_(k=0)^K(δ0+kδa)M^k。
@@ -177,3 +188,5 @@ d≥16、t≤6/5、σ=4/5时指数绝对值>160，因此
 - ../continuous_feedback_shooting_20261230_r5/THEORY_ZH.md
 - ../continuous_feedback_resolvent_20261230_r4/THEOREM_ZH.md
 - ../free_boundary_renewal_network_20261230_r2/STATE_FLOW_ZH.md
+
+2026-12-31 独立推导复审见 [独立审查](../../../research/hcsn_stem_weight_programming_20261231/FINITE_TIME_THEORY_INDEPENDENT_REVIEW_20261231.md)。本次补充了零误差、卷积索引、Gamma尾条件与最终误差分配；原冻结算术输出保持原身份，未新增模型、求积或solver执行。
