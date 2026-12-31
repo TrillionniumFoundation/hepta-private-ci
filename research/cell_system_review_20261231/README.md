@@ -125,3 +125,9 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 
 [NDU V5 / Approximate Inner Gap 增量审计](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)固定 8774b736，确认有符号支持上界必须保留内层误差 U0−L；新核消费已给定的可靠界，不产生完整模型可行性、NDU 值或梯度。22+8 科学资格仍未执行，原成功 job 仅核 metadata/AST/身份。普通 Cell 仍为 one-hot 激活决策，research portfolio 仍 opt-in；Value/Decision/Action 的具体接线和真实费用闭环在报告中分别列明。
 
+## 有限剩余观察额度：实际新增 CPU 资格
+
+[有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)已完成首次冻结执行：6,328/6,328 检查、53 个原头、536 个状态及全部 536 次保额度重基；独立完整策略树在 H≤3 上求值 21,790 次，H=6 另用旧标量 oracle 逐行核对。完整 1,146 原件、3,061,310 字节已核 manifest，原 ZIP 和 exit0 回执随源码保存。
+
+同一后验必须和剩余 h 一起作为数学状态：正负各一次可以回到原后验，却消耗两次观察。新 head 严格继承原行 h；观察 Q 在 h=0 时为 None 且 mask=false。当前 owner 的真实计数、已付费用和绝对 deadline 仍由原执行历史提供；本次没有 HIA/native 或生产写入。它与同期终端效用/多通道工作是不同能力轴，没有借更大观察预算宣称同预算性能提升。
+

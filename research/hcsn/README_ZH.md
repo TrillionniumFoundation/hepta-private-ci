@@ -61,3 +61,8 @@ R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回
 | foundation | 多任务多源强基线和部署消费，不能由参数数量代替 |
 
 数学性质、有限数值、原生执行、真实任务和采用状态分别记录。
+## 追加能力：有限剩余观察额度
+
+[有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
+
+这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)目前为另一理论方向；本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。

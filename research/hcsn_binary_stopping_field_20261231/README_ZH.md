@@ -93,3 +93,27 @@ rebased = LoadedArbitraryPriorHead(proposal.new_head)
 
 重基完整检查两份 canonical 头与条件未来允许转移图。它不修改真实 owner 当前状态、已付费用、总观察数或原绝对 deadline，也不签发原任务权限。尤其净索引是正负符号数之差，不能用它恢复总计数；改变先验通常改变 task identity。唯一冻结 CPU 资格含 16 原头、121 重基、2,357 项检查和 672 个独立穷举策略，原始结果与使用边界见[EXACT_REBASE_ZH.md](EXACT_REBASE_ZH.md)。
 
+## 显式剩余观察额度
+
+有限额度头将状态扩展为后验净位置 k 与剩余观察数 h，保存完整三角形的 Q/V/T/S 和反事实后继。H=0 时观察 Q 为 None，mask=false；只允许最优观察行消费符号，每次 h 严格减1。重基保留原行的 h，不提供额度覆盖参数。
+
+```python
+from fractions import Fraction as F
+from tools.hcsn.binary_stopping_field_20261231.finite_observation import (
+    FiniteObservationField, LoadedFiniteObservationHead,
+    propose_finite_rebase, verify_finite_rebase,
+)
+
+finite_payload = FiniteObservationField(F(1, 2), F(3, 4), F(1, 64), 3).dumps()
+finite_head = LoadedFiniteObservationHead(finite_payload)
+current = finite_head.observe(finite_head.initial_state, "positive")
+current = finite_head.observe(current, "negative")
+assert finite_head.forward(current)["remaining"] == 1
+proposal = propose_finite_rebase(finite_payload, current)
+assert verify_finite_rebase(finite_payload, current, proposal.new_head, proposal.statement)
+```
+
+首次冻结CPU资格6,328项通过，53原头/536行，所有536旧行的条件未来均完成重基验证。原三步8态与新三角形10行按真实posterior+h对齐，V3=413/512不变；更大H带来的值变化不能称同预算改进。实际边界、459预期拒绝和完整原件见[有限额度结果](FINITE_OBSERVATION_RESULTS_ZH.md)，证明和真实owner接入合同见[理论](FINITE_OBSERVATION_THEORY_ZH.md)。
+
+该模块不读真实owner历史；合法旧行仍可能被调用者回用。真实余额、已付费用、ACK/重试与原deadline必须另行绑定。新schema尚无HIA/native或生产采用，不能继承其他停止头的资格。
+

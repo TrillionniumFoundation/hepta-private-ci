@@ -340,3 +340,15 @@ Markov、高hazard相对原fast分别−4.6875、−3.90625个百分点，旧门
 
 Gap22 的候选22/参考8尚未执行。原 metadata job 的实际成功范围是16旧核字节、13 Python AST及清单；candidate/reference/import/fixture/model/training均0。固定 Cell 与 research_joint_portfolio 源码仍为原 one-hot 决策和 opt-in entropic 研究接口。报告没有重跑其他线程任务，也没有据此关闭普通全局 NDU、物理 effect-clock 或 RSI。
 
+## 27. 有限观察额度头的唯一实际资格
+
+固定7600依赖，新增 finite_observation.py / qualify_finite_observation.py；协议 SHA256 2a463b616a3092dc4d5fef8eb5ca8d9f5f2b41b28b54bc1641c24c66f364ec0c。唯一 Python3.12.16/Linux 原执行 exit0，6,328项全部通过。53原头/536原行、536保存重基，3,119映射行与3,498反事实边；H≤3完整树2,984条，41根查询/21,790策略值，旧标量参照1,244调用；459预期拒绝分为424终止观察和35独立负例。
+
+RESULT 526,100字节，SHA256 1081392d74cdd8817a65b96d3eb9fa031d6c2dd390cc397d1d0e5e66bc44da2c。模块入口至RESULT写前17.136601303秒、读回17.150988345秒，非含启动/收据/stdout的端到端时间。显式构造70/60返回、加载595/590、proposal542/541、verify546/536；内部重复构造成本不冒充零。10输入执行前后SHA相同。
+
+全部1,145 manifest成员及manifest自身共1,146文件/3,061,310字节。root在执行器再次离线前独立读取每个原文件，核全部大小、SHA、无额外成员、RESULT收据和全部保存通过项，未重新导入候选或求解。ZIP1,049,963字节，SHA256 5fdcd48d313a4f3d726dea4945bde4831ebb695c6f2d7cd85e758befd2f105e2，完整原件保留。
+
+H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举最大域。保存头重读发生在同一个Python进程，不是OS或Cell冷恢复。原8态三步基线按posterior+h精确映射到新10行，另2行是反事实末层，V3=413/512保持相等。正负两次后k=0但h=1、已付1/32，重基不能重置；超过新输入64bit的派生posterior明确拒绝。真实owner当前性、实际额度账、物理时钟、HIA/native、训练和生产采用均未由本实验取得。
+
+完整源码、协议、结果、原件与一般归纳见[结果报告](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)和[理论/owner合同](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)。
+
