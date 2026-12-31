@@ -1,0 +1,521 @@
+{
+  "modes": {
+    "table": {
+      "kind": "table"
+    },
+    "nearest": {
+      "kind": "nearest"
+    },
+    "hcsn": {
+      "kind": "hcsn"
+    },
+    "scaled": {
+      "kind": "softmax",
+      "beta": 5.656854249492381
+    },
+    "edge": {
+      "kind": "softmax",
+      "beta": 8.5
+    },
+    "roundOnly": {
+      "kind": "softmax",
+      "beta": 10
+    },
+    "mid": {
+      "kind": "softmax",
+      "beta": 12
+    },
+    "sharp": {
+      "kind": "softmax",
+      "beta": 24
+    },
+    "u8mid": {
+      "kind": "softmax",
+      "beta": 12,
+      "quant": true
+    },
+    "u8sharp": {
+      "kind": "softmax",
+      "beta": 24,
+      "quant": true
+    },
+    "f32": {
+      "kind": "softmax",
+      "beta": 24,
+      "float32": true
+    }
+  },
+  "measurements": {
+    "table": {
+      "parentMax": 0,
+      "childMax": 0,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 1,
+      "maxOff": 0,
+      "maxL1": 0,
+      "minSupport": 1,
+      "maxSupport": 1,
+      "maxProtectedDrift": 0,
+      "driftAbove1eMinus12": 0,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 1,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "nearest": {
+      "parentMax": 0,
+      "childMax": 0,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 1,
+      "maxOff": 0,
+      "maxL1": 0,
+      "minSupport": 1,
+      "maxSupport": 1,
+      "maxProtectedDrift": 0,
+      "driftAbove1eMinus12": 0,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 1,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "hcsn": {
+      "parentMax": 0.00007321340393,
+      "childMax": 0.00008092007803,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 1,
+      "maxOff": 0.000003853337048,
+      "maxL1": 0.000231200223,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.00004624004459,
+      "driftAbove1eMinus12": 36030,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 1.00003468,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "scaled": {
+      "parentMax": 1.045552157,
+      "childMax": 1.078731863,
+      "childRoundingErrors": 16467,
+      "childAmbiguousCells": 778,
+      "childGate": false,
+      "minDiagonal": 0.1300576104,
+      "maxOff": 0.007909418339,
+      "maxL1": 1.739884779,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.12934883,
+      "driftAbove1eMinus12": 41283,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 0,
+      "targetRejected": 315,
+      "oldSingle": 1158,
+      "oldRight": 0,
+      "oldRefused": 1158,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.2373025716,
+      "task": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "taskPerWordVeto": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "edge": {
+      "parentMax": 0.6222252923,
+      "childMax": 0.6454233019,
+      "childRoundingErrors": 8752,
+      "childAmbiguousCells": 16467,
+      "childGate": false,
+      "minDiagonal": 0.4905962914,
+      "maxOff": 0.007195106364,
+      "maxL1": 1.018807417,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.09208325484,
+      "driftAbove1eMinus12": 41283,
+      "protectedChanges": 1878,
+      "targetWords": 315,
+      "targetCorrect": 9,
+      "targetRejected": 306,
+      "oldSingle": 1158,
+      "oldRight": 6,
+      "oldRefused": 1152,
+      "editChangesOld": 1,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.5631401333,
+      "task": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "taskPerWordVeto": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "roundOnly": {
+      "parentMax": 0.3801342932,
+      "childMax": 0.3925737756,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 16051,
+      "childGate": false,
+      "minDiagonal": 0.6920542088,
+      "maxOff": 0.004750743334,
+      "maxL1": 0.6158915824,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.05850499457,
+      "driftAbove1eMinus12": 41283,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.7389695302,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "mid": {
+      "parentMax": 0.1662143793,
+      "childMax": 0.1710366311,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 0.8663775067,
+      "maxOff": 0.002166072904,
+      "maxL1": 0.2672449867,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.02620185959,
+      "driftAbove1eMinus12": 41283,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.8878301351,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "sharp": {
+      "parentMax": 0.0004606825846,
+      "childMax": 0.0004729702164,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 0.9996314493,
+      "maxOff": 0.000006142098796,
+      "maxL1": 0.0007371013735,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.00007370643153,
+      "driftAbove1eMinus12": 41017,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.9996928683,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "u8mid": {
+      "parentMax": 0.2669039146,
+      "childMax": 0.2740213523,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 189,
+      "childGate": false,
+      "minDiagonal": 0.7864768683,
+      "maxOff": 0.003584229391,
+      "maxL1": 0.4270462633,
+      "minSupport": 57,
+      "maxSupport": 61,
+      "maxProtectedDrift": 0.04285714286,
+      "driftAbove1eMinus12": 36030,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.8214285714,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        60,
+        53,
+        57,
+        52
+      ]
+    },
+    "u8sharp": {
+      "parentMax": 0,
+      "childMax": 0,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 1,
+      "maxOff": 0,
+      "maxL1": 0,
+      "minSupport": 1,
+      "maxSupport": 1,
+      "maxProtectedDrift": 0,
+      "driftAbove1eMinus12": 0,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 1,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    },
+    "f32": {
+      "parentMax": 0.0004607439041,
+      "childMax": 0.0004730224609,
+      "childRoundingErrors": 0,
+      "childAmbiguousCells": 0,
+      "childGate": true,
+      "minDiagonal": 0.9996281862,
+      "maxOff": 0.000006142098755,
+      "maxL1": 0.0007403632425,
+      "minSupport": 1017,
+      "maxSupport": 1017,
+      "maxProtectedDrift": 0.00007370626827,
+      "driftAbove1eMinus12": 40072,
+      "protectedChanges": 0,
+      "targetWords": 315,
+      "targetCorrect": 315,
+      "targetRejected": 0,
+      "oldSingle": 1158,
+      "oldRight": 1158,
+      "oldRefused": 0,
+      "editChangesOld": 0,
+      "ambiguousOrEmpty": 34,
+      "falseActivation": 0,
+      "maxAllDrift": 0.9996920769,
+      "task": [
+        63,
+        63,
+        63,
+        63
+      ],
+      "taskPerWordVeto": [
+        63,
+        63,
+        63,
+        63
+      ]
+    }
+  },
+  "outside": {
+    "rows": [
+      1009,
+      768,
+      645,
+      1008
+    ],
+    "result": {
+      "table": {
+        "flips": 128,
+        "flipsRecovered": 0,
+        "flipWordsEmitted": 0,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0
+      },
+      "nearest": {
+        "flips": 128,
+        "flipsRecovered": 128,
+        "flipWordsEmitted": 448,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0
+      },
+      "hcsn": {
+        "flips": 128,
+        "flipsRecovered": 128,
+        "flipWordsEmitted": 448,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0.00005394671869
+      },
+      "scaled": {
+        "flips": 128,
+        "flipsRecovered": 0,
+        "flipWordsEmitted": 0,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0.2371215593
+      },
+      "sharp": {
+        "flips": 128,
+        "flipsRecovered": 128,
+        "flipWordsEmitted": 448,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0.6078892594
+      },
+      "u8sharp": {
+        "flips": 128,
+        "flipsRecovered": 128,
+        "flipWordsEmitted": 448,
+        "alien": 32,
+        "alienWordsEmitted": 0,
+        "alienRowsNonzero": 0,
+        "maxAlienRaw": 0.625
+      }
+    }
+  }
+}
