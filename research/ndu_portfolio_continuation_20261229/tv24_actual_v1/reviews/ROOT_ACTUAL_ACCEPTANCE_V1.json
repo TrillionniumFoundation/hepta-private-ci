@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.root-tv24-actual-acceptance.v1",
+  "status": "ACCEPTED_ACTUAL_FINITE_CDF_AND_RETENTION_SCOPE",
+  "reviewer": "root",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "complete_bound_packet": "fa08d61079506f9a54c00366b4960ceb744aa69f",
+    "original_science_packet": "80ecc108f98c03b6c0b21205a49bb48f2994ef6d",
+    "source_acceptance": "836fc364c9c2b242c64494e289af7447062681f5",
+    "execution_authorization": "f48b970c3ad286be6ffab205b1a8cdcd80237229",
+    "authorization_sha256": "47aa43acc6db06f5a7d72c74de6f43d3d09655bab0d7fe1b171c9ea841bfe91e",
+    "source_generation": "a30785d1d907b075e2bdcd2af7c41d8111414e5fa0fba52f0fdb54369c9d48d3"
+  },
+  "actual": {
+    "authoritative_terminal_chunk": "1b0bf4",
+    "authoritative_exit_code": 0,
+    "delivery_carrier": "f54e3f543c1b9e424ec1055a6819eecfdd4c5281",
+    "scientific_dispatches_all_routes": 1,
+    "replays": 0,
+    "archive": {
+      "bytes": 578295,
+      "sha256": "059c043b7a62300ac09db313e3735b45db3b297d89b8daed7f0a774267640ecd",
+      "members": 189,
+      "expanded_bytes": 2935934
+    },
+    "science_files": 122,
+    "science_bytes": 1751458,
+    "actual_files": 137,
+    "static_files_including_authorization": 48,
+    "candidate_public_calls": 24,
+    "candidate_returns": 10,
+    "candidate_refusals": 14,
+    "independent_reference_calls": 10,
+    "retained_active_set_groups": 2501,
+    "retained_vertex_batches": 45,
+    "retained_mass_transfer_moves": 510,
+    "candidate_actual_work": {
+      "public_calls": 24,
+      "checkpoint_attempts": 402,
+      "cdf_coordinates": 284,
+      "sort_assignments": 2094,
+      "sort_pair_decisions": 1048,
+      "verification_coordinates": 284
+    },
+    "reference_actual_work": {
+      "groups_completed": 2501,
+      "batches_emitted": 45,
+      "constraint_evaluations": 26012,
+      "eliminated_rows": 12687,
+      "pivot_attempts": 7432,
+      "public_calls": 10,
+      "checkpoint_attempts": 10534,
+      "completed_moves": 510
+    },
+    "source_report_elapsed_ns": 1972873564,
+    "supervised_scientific_seconds": 2.1459729270000025,
+    "complete_tree_quiescent": true,
+    "all_scientific_children_reaped": true,
+    "scientific_timeout": false,
+    "scientific_memory_scope": "Per-process RLIMIT_AS=512 MiB, not aggregate cgroup memory.",
+    "aggregate_memory_claim": false
+  },
+  "delivery": {
+    "archive_filename": "TV24_COMPLETE_ORIGINALS_V1.zip",
+    "archive_library_file_id": "libfile_fde3_f-815b2a094db081919e46222a68674c3c_8da960a3c0b48191a74898256d846263",
+    "archive_library_version": 0,
+    "archive_library_size": 578295,
+    "receipt_filename": "ARCHIVE_RECEIPT_V1(3).json",
+    "receipt_library_file_id": "libfile_fde3_f-b5c233abf62c8191bcd74a42331278f5_8da960a3c0b48191a74898256d846263",
+    "receipt_library_version": 0,
+    "receipt_library_size": 886,
+    "scope": "The original same-invocation carrier contains both successful Library create responses and subsequent local identity readbacks. ROOT separately read the delivered archive's exact local bytes, sizes, CRCs, hashes and retained originals."
+  },
+  "independent_readback": {
+    "full_report_blob": "a556b7628855c2f0bcbed313f27318f7963ba967",
+    "full_report_bytes": 85958,
+    "full_report_sha256": "35a1648f3721a5660594dea90ac44ad760ecf8608e934022e970d5df1f99b687",
+    "reader_v2_blob": "5bd9f3f6f2c218684fad8dade3ca1b1d3b0b8091",
+    "reader_terminal_chunk": "d9932a",
+    "reader_exit_code": 0,
+    "root_checks": 740,
+    "failed_checks": [],
+    "original_transport_reader_checks": 1040,
+    "root_candidate_or_reference_calls": 0,
+    "root_project_imports": 0,
+    "what_was_checked": [
+      "189 regular relative members and all CRCs; all 188 manifest originals",
+      "47 static source blobs by complete bytes/SHA256/Git identity plus exact positive ROOT authorization",
+      "43 outer and 10 active-science source snapshots, before/after unchanged",
+      "122 scientific files; 120 pre-self originals and completed writes",
+      "All 48 candidate intent/outcome records sealed before any reference intent",
+      "All 24 original outcomes and actual counters; all 10 original reference records",
+      "Only comparison of retained rational CDF endpoints; all 2501 retained active-set groups, 45 batches and 510 transfer moves accounted for",
+      "R09 and R10 injected checkpoints retain partial results; R14 occupied work stays occupied with zero checkpoint callbacks",
+      "Original qualification scope, actual exit-zero, ECHILD, cleanup, final deadline gates and per-process memory scope"
+    ],
+    "metadata_reader_correction": {
+      "failed_reader_v1_blob": "06ffdeba5777f823f177815ae67c34195535842a",
+      "failed_terminal": {
+        "chunk_id": "9e6073",
+        "wall_time_seconds": 0.583662061,
+        "exit_code": 1,
+        "original_token_count": 172,
+        "output": "Traceback (most recent call last):\n  File \"/tmp/ndu-tv24-root-review-ca8ebade3ce1-v1/review.py\", line 147, in <module>\n    best = tuple(Fraction(x, d) for x in candidate[\"best_cdf_numerators\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/ndu-tv24-root-review-ca8ebade3ce1-v1/review.py\", line 147, in <genexpr>\n    best = tuple(Fraction(x, d) for x in candidate[\"best_cdf_numerators\"])\n                 ^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py\", line 277, in __new__\n    raise TypeError(\"both arguments should be \"\nTypeError: both arguments should be Rational instances\n"
+      },
+      "correction": "The first metadata reader omitted the retained $integer JSON tag used by P08. V2 only decodes that stored integer representation before comparing stored rational values. The original archive, candidate, reference computations, and execution count were unchanged."
+    }
+  },
+  "remaining_scope": {
+    "global_coupled_row_extrema": null,
+    "natural_calibration": null,
+    "net_natural_utility_improvement": null,
+    "inverse_h_numeric_enclosure": null,
+    "future_drift": null,
+    "legacy_32bit_consumer_admission": false,
+    "model_forward_calls": 0,
+    "training_updates": 0,
+    "external_native_calls": 0,
+    "claim": "The frozen synthetic exact-law/CDF, error and retention qualification passed. This acceptance is not a coupled nonlinear NDU global optimum, decoder integration, natural-data calibration, or model-quality result."
+  },
+  "publication_authorization": "Runtime may publish the original immutable source, complete actual bytes and original Library identities plus this review. Preserve the V1 metadata-reader failure as a separate data-only review event; do not rerun science."
+}
