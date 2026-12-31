@@ -1,0 +1,57 @@
+hia-asm.v2 hepta.hia.program.v9 readslot
+fn readslot(a:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(*)
+  q3:usize = const 0
+  q4:u64 = buffer.load.u64.le(a,q3)
+  q5:i64 = int.cast(q4) {"mode":"wrap"}
+  q6:i64 = const 4602678819172646912
+  q7:bool = compare.ge(q5,q6)
+  q8:i64 = const 4607182418800017407
+  q9:bool = compare.ge(q8,q5)
+  q10:bool = bool.and(q7,q9)
+  q11:i64 = const 4602678819172646912
+  q12:i64 = select(q10,q5,q11)
+  q13:i64 = const 4602678819172646912
+  q14:i64 = int.sub.checked(q12,q13)
+  q15:i64 = const 35184372088832
+  q16:i64 = int.div.checked(q14,q15)
+  q17:i64 = const 128
+  q18:i64 = int.add.checked(q17,q16)
+  q19:i64 = const 144
+  q20:bool = compare.ge(q18,q19)
+  q21:i64 = const 1
+  q22:i64 = const 0
+  q23:i64 = select(q20,q21,q22)
+  q24:i64 = const 154
+  q25:bool = compare.ge(q18,q24)
+  q26:i64 = const 3
+  q27:i64 = select(q25,q26,q23)
+  q28:i64 = const 161
+  q29:bool = compare.ge(q18,q28)
+  q30:i64 = const 1
+  q31:i64 = select(q29,q30,q27)
+  q32:i64 = const 170
+  q33:bool = compare.ge(q18,q32)
+  q34:i64 = const 0
+  q35:i64 = select(q33,q34,q31)
+  q36:i64 = const 178
+  q37:bool = compare.ge(q18,q36)
+  q38:i64 = const 2
+  q39:i64 = select(q37,q38,q35)
+  q40:i64 = const 189
+  q41:bool = compare.ge(q18,q40)
+  q42:i64 = const 0
+  q43:i64 = select(q41,q42,q39)
+  q44:i64 = const -1
+  q45:i64 = select(q10,q18,q44)
+  q46:usize = const 0
+  q47:u64 = int.cast(q45) {"mode":"wrap"}
+  _ = buffer.store.u64.le(o,q46,q47)
+  q49:i64 = const -1
+  q50:i64 = select(q10,q43,q49)
+  q51:usize = const 8
+  q52:u64 = int.cast(q50) {"mode":"wrap"}
+  _ = buffer.store.u64.le(o,q51,q52)
+  q54:u32 = const 0
+  ret(q54)
+end
