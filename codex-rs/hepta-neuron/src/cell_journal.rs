@@ -49,6 +49,7 @@ pub use composite::CellSparseMemWitnessedReadSetV1;
 mod history;
 pub use history::CellHistoricalCheckpointQueryV1;
 pub use history::CellHistoricalCheckpointV1;
+pub use history::CellHistoricalOperationQueryV1;
 pub use history::CellWitnessedHistoryV1;
 
 #[path = "cell_journal_readback.rs"]

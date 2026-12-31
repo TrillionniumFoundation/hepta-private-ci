@@ -126,7 +126,7 @@ pub(in crate::intelligence_product::tests) fn stage_with_scorer(
     fixture: &Fixture,
     observation: u8,
     control: Arc<Mutex<ControlState>>,
-    scorer: impl AgentdCellScoringPortV1 + Send + 'static,
+    scorer: impl AgentdCellScoringPortV1 + 'static,
     agent_id: &str,
 ) -> Box<dyn AgentdCellStageV1> {
     let (step, definition, file, witness) = components(path, fixture, observation, agent_id);
@@ -254,3 +254,6 @@ fn components(
 
 #[path = "intelligence_cell_role_tests.rs"]
 pub(in crate::intelligence_product::tests) mod role;
+
+#[path = "intelligence_cell_history_tests.rs"]
+mod history;
