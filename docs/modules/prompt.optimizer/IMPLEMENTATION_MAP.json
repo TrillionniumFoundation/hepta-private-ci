@@ -65,7 +65,8 @@
           "symbol": "f0"
         }
       ],
-      "sourceSemantics": "With hia-native selected, the existing optimize entry delegates original request-header admission to prompt_request_admission and complete candidate/graph portfolio execution to prompt_portfolio_selection through the real typed borrowed-buffer bridge. The typed owner transports original identities and graph pairs, validates returned frames and records, and constructs the original receipt and digest. The original default validation, ordering and selection branch remains. portfolio_step_native is retained only under test plus hia-oracle-components, rather than being the current production selection path. Existing factor-graph validation and receipt construction remain in Rust. This authority-free computation introduces no writer, configured-product qualification, activation or release claim."
+      "sourceSemantics": "With hia-native selected, the existing optimize entry delegates original request-header admission to prompt_request_admission and complete candidate/graph portfolio execution to prompt_portfolio_selection through the real typed borrowed-buffer bridge. The typed owner transports original identities and graph pairs, validates returned frames and records, and constructs the original receipt and digest. The original default validation, ordering and selection branch remains. portfolio_step_native is retained only under test plus hia-oracle-components, rather than being the current production selection path. Existing factor-graph validation and receipt construction remain in Rust. This authority-free computation introduces no writer, configured-product qualification, activation or release claim.",
+      "sourceBlob": "7bcf55f680d275be1f190e33bb975a88699665a1"
     },
     {
       "operation": "calculate_local_shadow",
@@ -106,7 +107,8 @@
           "symbol": "f0"
         }
       ],
-      "sourceSemantics": "With hia-native selected, the existing public calculate_local_shadow entry executes complete ordered input validation, pair completeness, Conflict/Requires decisions and all greedy marginal rounds in prompt_local_shadow.hepta. The original 127-factor, 16-selected, 512-pair, 512-hard-constraint and 1000000-token domains remain; u64 costs and limits and every i64 gain bit pattern are retained. HIA preserves canonical candidate order, selected-peer order for each checked addition, gain/cost/ID tie breaking and the original first-error sequence. Typed Rust checks full source echo, original-domain consistency, selected-index uniqueness, accounting, every supplied candidate/constraint/pair witness and winner/stop constraints before constructing a proposal from original objects. It does not sort, choose an alternative or use a host selection fallback. All four canonical digest byte streams are encoded by prompt_local_shadow_encoding.hepta through the existing digest helpers and independent typed inverse validation. Digest32Builder retains the original hashing operations and exact domains. The default implementation preserves the original Rust encoding. The complete original default implementation, types, tests and historical Git identity are retained as the differential oracle. The existing Intelligence lane_f_shadow_vertical integration test calls this public API; no configured Agentd runtime call is claimed for this separate LocalShadow path. No persistence, authority, activation or whole-owner qualification is introduced."
+      "sourceSemantics": "With hia-native selected, the existing public calculate_local_shadow entry executes complete ordered input validation, pair completeness, Conflict/Requires decisions and all greedy marginal rounds in prompt_local_shadow.hepta. The original 127-factor, 16-selected, 512-pair, 512-hard-constraint and 1000000-token domains remain; u64 costs and limits and every i64 gain bit pattern are retained. HIA preserves canonical candidate order, selected-peer order for each checked addition, gain/cost/ID tie breaking and the original first-error sequence. Typed Rust checks full source echo, original-domain consistency, selected-index uniqueness, accounting, every supplied candidate/constraint/pair witness and winner/stop constraints before constructing a proposal from original objects. It does not sort, choose an alternative or use a host selection fallback. All four canonical digest byte streams are encoded by prompt_local_shadow_encoding.hepta through the existing digest helpers and independent typed inverse validation. Digest32Builder retains the original hashing operations and exact domains. The default implementation preserves the original Rust encoding. The complete original default implementation, types, tests and historical Git identity are retained as the differential oracle. The existing Intelligence lane_f_shadow_vertical integration test calls this public API; no configured Agentd runtime call is claimed for this separate LocalShadow path. No persistence, authority, activation or whole-owner qualification is introduced.",
+      "sourceBlob": "5e7149b103ceef5deb9ff28e73490c48f3b3f8fa"
     }
   ],
   "repositoryControlledGaps": [
@@ -134,8 +136,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "9a879ed39d178187bc15685d3472781256971b05",
-    "tree": "439b0d2d84afd7ee0c6093ecd185f8e93c62e180"
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -144,10 +146,21 @@
     "codex-rs/hepta-intelligence/Cargo.toml",
     "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
     "codex-rs/hepta-prompt-optimizer",
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+    "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
     "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding.rs",
     "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_inverse.rs",
     "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
     "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_transport.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+    "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+    "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/borrowed.rs",
@@ -157,6 +170,7 @@
     "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
     "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
     "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+    "docs/modules/prompt.optimizer/TECHNICAL.md",
     "hia/BUILD.bazel",
     "hia/joint_module_roles.json",
     "hia/oracles/prompt_local_shadow_encoding",
@@ -191,5 +205,268 @@
     "hia/tests/test_prompt_request_admission_abi.py",
     "hia/toolchain.json",
     "hia/validate.py"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "b5176e262ec24a92896f758c08ea7655121c689a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "object": "a75ef54329ae0dca0b5a9c247b31031fe41040f9"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+      "object": "817bd968c343c7841562e12a3a3497e92bf96aff"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer",
+      "object": "0c77faf75abd896dbd8811261629f8f597f0c0b9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+      "object": "e9e6d9cb5d5628cedb15d7e7b69eea0de59d1fa9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "object": "7bcf55f680d275be1f190e33bb975a88699665a1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+      "object": "7a61264c37f9941b8ca0d057b48daef236cece88"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+      "object": "5e7149b103ceef5deb9ff28e73490c48f3b3f8fa"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding.rs",
+      "object": "c88788568b618f897b4f89c92a4f3815b1c94d81"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_inverse.rs",
+      "object": "7e4921058d53a6bb1abbd59040023775a0a3b4a9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+      "object": "213adf958d36e86abcdb7106f0a1fc24c4c860d3"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_transport.rs",
+      "object": "2d75ced711ce21bec1e6672625543af8626b663a"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+      "object": "9619166813bc770ec84043c844ff1771ed3de891"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+      "object": "8a6856ecedf9cfc83f13f65ae4c5fd6c51ced4ef"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+      "object": "9ff91efc880f331648c0363d605c41e92e8fd532"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+      "object": "4bf03036b86e8154e961818dbdd69b4c4dccc1ee"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+      "object": "558b1ac4d16b5e334a62f821a249368604bacbe1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+      "object": "2ebbcf6341ce1242e20c307352b6c36c36664baf"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+      "object": "5d7979feee4cac836bf5960de0504ea7591a3edd"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "ecc17f45b9b8583b00ce9834526197fdc8b5e727"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "72b90938062ae1ce926e447beecbc0cb600ad79a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "object": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "c9852e87dc9d9ed19f021edaa51dfb669171a6af"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+      "object": "f14e8080f0d8b92338dd08a2a74f496352753495"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+      "object": "4a21168ed64ef2e1e6447d74af66584cd90b5c64"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+      "object": "52ad63e7b02dedc901692857f887c0dcae081216"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+      "object": "30cb21f9360c758df777c7e1ca4fcbc6ddbd26ea"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+      "object": "fabf0cbe4d47303320edd97d7bfcc951f385b8ab"
+    },
+    {
+      "path": "docs/modules/prompt.optimizer/TECHNICAL.md",
+      "object": "6bdfd082e404dc5cd00ba73b33ab201712308853"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "object": "e6a82b6518008054c5ef6e4ba653d24aa09cdaca"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "fda33defb0a90c081f503ff60b52fc16c1b106ae"
+    },
+    {
+      "path": "hia/oracles/prompt_local_shadow_encoding",
+      "object": "8df3a0ba21d80827864dffa5c0b506abcf0b3491"
+    },
+    {
+      "path": "hia/prompt_local_shadow.buffer_contract.json",
+      "object": "6814b7ee4ea399063c7bcec90fd77a40f56b4281"
+    },
+    {
+      "path": "hia/prompt_local_shadow.hepta",
+      "object": "ace54f1c599fb19ebe3a123d06e353ba936443bf"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "object": "0d35d0c8a91ab0ca8be76ae8c987d165d1c68be7"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.hepta",
+      "object": "2ee5d6360c1028f3866ad2be5d91c088502043fb"
+    },
+    {
+      "path": "hia/prompt_portfolio_selection.buffer_contract.json",
+      "object": "1829ed2199261d1f754d59e9f5e1aa311e68c189"
+    },
+    {
+      "path": "hia/prompt_portfolio_selection.hepta",
+      "object": "879ccf037c10b8da1b4005724d567a4e05ea93be"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.buffer_contract.json",
+      "object": "1f54766e81a937e11cc0c02ed92946c5389eb987"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.hepta",
+      "object": "8cb988466800ea480ddd9b7dbc77f0bc87ff86b0"
+    },
+    {
+      "path": "hia/prompt_request_admission.buffer_contract.json",
+      "object": "d992bd7f3c41898e972ad325b72f309c8b55dd27"
+    },
+    {
+      "path": "hia/prompt_request_admission.hepta",
+      "object": "00fddc900fd5000edb481713a3ad995a2737b054"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_local_shadow",
+      "object": "90fcc31a89bb84e8cd245b4aff09a1ed3c7246af"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+      "object": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+      "object": "3b97c8d141246be91fbf2c45c8843b4728bd9024"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_cases.py",
+      "object": "b345161db44cd93c38bf79cbc9e4e64f22e7a515"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_dependencies.py",
+      "object": "53a977cd5a755eb8a35994b2b1c8a495361fab06"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_oracle.py",
+      "object": "70b73395a674ea6fe89cdabdadd2d2ac61b7468b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_cases.py",
+      "object": "f83636c55b76c272d9e675acd49c8b2b9ee5d6cf"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_cases.py",
+      "object": "2a3c6b9ec601432732c745333e95478b73c1531d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+      "object": "f348f0636ed5553531e56865a0629f54215a187d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+      "object": "699fedd4f8382e74d8e918a5267d9926f0bc6ba0"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_oracle.py",
+      "object": "aed248325ca590623070a6a17deda7e6027e263d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_protocol.py",
+      "object": "45e3b70427fda335f494e99a3767ad91bd5f7e6b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_repo.py",
+      "object": "ed88e375fb2197a442e7ecc1a6bdfa28fad15a53"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_step_oracle.py",
+      "object": "b83ce3147b448cfa742ce35147c40750a835af12"
+    },
+    {
+      "path": "hia/tests/test_prompt_local_shadow_abi.py",
+      "object": "f1d9139e4f1ad954bdac278d8277a28423df40b7"
+    },
+    {
+      "path": "hia/tests/test_prompt_local_shadow_encoding_abi.py",
+      "object": "c4310ed36951ec6055a59de8262a7e2e1d0e2799"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_selection_abi.py",
+      "object": "eadacca705cec641b1d5890681948fde69d28b03"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_step_abi.py",
+      "object": "3d14ed92400b6798057bc45e9e4ba209b024c0ca"
+    },
+    {
+      "path": "hia/tests/test_prompt_request_admission_abi.py",
+      "object": "5d40c3b2ec4de0972dc46ad1c26b74785a77c318"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "7c5a66c709673f09197a8696e650710fc21b85f2"
+    },
+    {
+      "path": "hia/validate.py",
+      "object": "8ecefc822dc9d45ce11bd6a1b8fec28f516ac769"
+    }
   ]
 }

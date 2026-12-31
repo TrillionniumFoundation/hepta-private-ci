@@ -63,7 +63,7 @@
           "ownerModule": "runtime.agentd"
         }
       ],
-      "sourceBlob": "efd8ce9d853b5fc17f7f71b639aea3f778c0fc6e"
+      "sourceBlob": "6e54689efb3bb9233bd9f42ec72aad70d113d84f"
     },
     {
       "designOperation": "materialize_due",
@@ -136,7 +136,7 @@
       "nativeSymbol": "pub async fn tick(",
       "sourcePath": "codex-rs/hepta-automation/src/scheduler.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4cd695be9113d4e8cd0d4100fa7451ef95be2351"
+      "sourceBlob": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde"
     },
     {
       "designOperation": "claim_occurrence",
@@ -173,7 +173,7 @@
       "nativeSymbol": "pub async fn materialize_occurrence(",
       "sourcePath": "codex-rs/hepta-automation/src/lifecycle.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4fd34632b554984ed193fa58ffa78a99efd937d2"
+      "sourceBlob": "ca4f6f8d211407863ef39ea41d4b75927dfb40f8"
     },
     {
       "designOperation": "execute_step",
@@ -229,7 +229,7 @@
       "sourcePathExists": true,
       "productCallers": [],
       "productCompositionState": "async_bridge_source_composed_named_independent_authority_provider_host_pending",
-      "sourceBlob": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+      "sourceBlob": "7a34e096893b859ebd20496af360c1c7ff87def4"
     }
   ],
   "repositoryControlledGaps": [],
@@ -275,8 +275,8 @@
     "codex-rs/hepta-automation"
   ],
   "observedAtHead": {
-    "commit": "9a879ed39d178187bc15685d3472781256971b05",
-    "tree": "439b0d2d84afd7ee0c6093ecd185f8e93c62e180"
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "exactSourceEvidence": {
@@ -310,6 +310,7 @@
     "codex-rs/hepta-agentd/Cargo.toml",
     "codex-rs/hepta-agentd/src/automation.rs",
     "codex-rs/hepta-agentd/src/automation_recovery.rs",
+    "codex-rs/hepta-agentd/src/automation_service.rs",
     "codex-rs/hepta-agentd/src/client.rs",
     "codex-rs/hepta-agentd/src/lib.rs",
     "codex-rs/hepta-agentd/src/runtime.rs",
@@ -317,6 +318,19 @@
     "codex-rs/hepta-agentd/src/state_control.rs",
     "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
     "codex-rs/hepta-automation",
+    "codex-rs/hepta-automation/src/authorized_effect.rs",
+    "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+    "codex-rs/hepta-automation/src/interval_math.rs",
+    "codex-rs/hepta-automation/src/interval_math_native.rs",
+    "codex-rs/hepta-automation/src/interval_math_tests.rs",
+    "codex-rs/hepta-automation/src/lifecycle.rs",
+    "codex-rs/hepta-automation/src/schedule_v2.rs",
+    "codex-rs/hepta-automation/src/scheduler.rs",
+    "codex-rs/hepta-automation/src/store.rs",
+    "codex-rs/hepta-automation/src/taskflow_step.rs",
+    "codex-rs/hepta-automation/tests/authorized_effect.rs",
+    "codex-rs/hepta-automation/tests/automation.rs",
+    "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
     "codex-rs/hepta-contracts",
     "codex-rs/hepta-operations",
     "codex-rs/hepta-types",
@@ -324,6 +338,7 @@
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/automation_interval_math.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
+    "docs/modules/automation.taskflow/TECHNICAL.md",
     "hia/automation_interval_math.buffer_contract.json",
     "hia/automation_interval_math.hepta",
     "hia/joint_module_roles.json",
@@ -357,12 +372,64 @@
   ],
   "sourceObjects": [
     {
+      "path": "CALLERS.toml",
+      "object": "03603bdea12ba44302d9f4d7b540fc836fd2902f"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
+      "object": "61ea73a23c2f3ccbdde2dabb31e088eadea9eb76"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "object": "5d5f5167f74069236a40de2ff535d577361f034e"
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol",
+      "object": "48d1967c21998d7063c1e6b74c0bd65ae79ba2d9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "b5176e262ec24a92896f758c08ea7655121c689a"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/automation.rs",
       "object": "3ad02059094137917a6e32eafbd2598a242ef3d7"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/automation_recovery.rs",
+      "object": "673d105ad999af8ef9dac4abe0c9a664701df656"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/automation_service.rs",
       "object": "2232cca24396190e924e73e032b713bcbfd49ddd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client.rs",
+      "object": "88b57bd297cb28d54b172e8a2cefa4c6e9543ae7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "object": "03fb7a3840d65b69871fe66feb600bad09013cfe"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "ffe106deb7289a38d4e5a48abe161c4db7f8a03e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+      "object": "e68c4b071f77911fb3225e644763109bad28e178"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "object": "3cd973cfff1b2dba6d40defdf5b9e310c0f7b0d0"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
@@ -370,7 +437,7 @@
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "3639319098bb87ee512b64cced2bc4cefa2bba1e"
+      "object": "68ae924ffb9375eb3392d387a3e183bdcef55114"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
@@ -425,20 +492,57 @@
       "object": "0192004c362cdc5db12a1e5971786ed0bd1d4ffb"
     },
     {
+      "path": "codex-rs/hepta-contracts",
+      "object": "6388ec3343787da081e4084a0d3196f52fcdb590"
+    },
+    {
+      "path": "codex-rs/hepta-operations",
+      "object": "c34071e19d3d1ba4d7b9488aef4de441a36850a8"
+    },
+    {
+      "path": "codex-rs/hepta-types",
+      "object": "166aca646c08895f53011ef18af7f502d8367067"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "ecc17f45b9b8583b00ce9834526197fdc8b5e727"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "72b90938062ae1ce926e447beecbc0cb600ad79a"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/automation_interval_math.rs",
       "object": "fe7f7b5f410e6e46572f88cce4d6189c5997d9ce"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "c9852e87dc9d9ed19f021edaa51dfb669171a6af"
     },
     {
       "path": "docs/modules/automation.taskflow/TECHNICAL.md",
       "object": "62c4f3c0e64ea211be44eb8eff55a9db63d643e8"
     },
     {
+      "path": "hia/automation_interval_math.buffer_contract.json",
+      "object": "697fdfeb9e57d0454f209db0b60141cc977d3821"
+    },
+    {
       "path": "hia/automation_interval_math.hepta",
       "object": "dfdcfb37e1097a5fa10d0b6c0fa2e6e8291f744b"
     },
     {
+      "path": "hia/joint_module_roles.json",
+      "object": "fda33defb0a90c081f503ff60b52fc16c1b106ae"
+    },
+    {
       "path": "hia/tests/test_automation_interval_math_abi.py",
       "object": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "7c5a66c709673f09197a8696e650710fc21b85f2"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

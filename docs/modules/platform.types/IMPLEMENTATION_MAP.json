@@ -39,27 +39,46 @@
       "publicSymbols": [
         "BoundedText",
         "BoundedBytes"
-      ]
+      ],
+      "sourceBlob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
     },
     {
       "operation": "validate_id",
       "nativeSymbol": "validate_id",
       "sourcePath": "codex-rs/hepta-types/src/identity.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_api_not_additional_product_composition",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-types/src/identity_tests.rs"
+        "codex-rs/hepta-types/src/identity_tests.rs",
+        "codex-rs/hepta-types/src/identity_profile_tests.rs",
+        "codex-rs/hepta-types/src/identity_native_tests.rs",
+        "hia/tests/test_types_identity_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "validate_id",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-types/src/identity_native.rs",
+          "symbol": "validate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/identity.rs",
+          "symbol": "types_identity"
+        },
+        {
+          "path": "hia/types_identity.hepta",
+          "symbol": "f0"
+        }
+      ],
       "publicSymbols": [
         "StableId",
         "IdProfileV1",
         "IdNamespaceV1",
         "validate_id"
-      ]
+      ],
+      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af",
+      "sourceSemantics": "The native feature selects the eight existing identifier grammars and preserves Empty, TooLarge, Nul and profile-specific error order. The host binds reply profile, length, status and bound-error ordering to the borrowed input; the public constructor result and disabled-feature path retain their existing semantics."
     },
     {
       "operation": "raw_authority_ingress",
@@ -78,7 +97,8 @@
         "AuthorityFlagsV1",
         "AuthorityPosture",
         "NonAuthorizingPosture"
-      ]
+      ],
+      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
     {
       "operation": "canonical_digest_v1",
@@ -98,7 +118,8 @@
       "publicSymbols": [
         "canonical_encode_v1",
         "canonical_digest_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "canonical_validate_v1",
@@ -117,7 +138,8 @@
       "delegatedCallees": [],
       "publicSymbols": [
         "canonical_validate_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "fixed_q32",
@@ -153,7 +175,8 @@
         "ProbabilityQ32",
         "FIXED_Q32_ARITHMETIC_PROFILE_V1"
       ],
-      "sourceSemantics": "Existing fixed Q32 add, subtract, multiply, divide, clamp and probability APIs use their original HIA operations 0 through 5 under the native feature. Multiply and divide remain toward-zero. NDU's separately typed nearest-ties-even multiplication uses operation 6 of the same native component and does not change FixedQ32's public arithmetic profile."
+      "sourceSemantics": "Existing fixed Q32 add, subtract, multiply, divide, clamp and probability APIs use their original HIA operations 0 through 5 under the native feature. Multiply and divide remain toward-zero. NDU's separately typed nearest-ties-even multiplication uses operation 6 of the same native component and does not change FixedQ32's public arithmetic profile.",
+      "sourceBlob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
     },
     {
       "operation": "contract_registry_v1",
@@ -172,7 +195,8 @@
         "ContractRegistryV1",
         "RegistryDefinitionV1",
         "RegistryKindV1"
-      ]
+      ],
+      "sourceBlob": "54e86afe44e7844bf3e7399a01759c7f494f0774"
     },
     {
       "operation": "numeric_profile_definition_v1",
@@ -190,7 +214,8 @@
       "publicSymbols": [
         "NumericProfileV1",
         "NumericProfileDefinitionV1"
-      ]
+      ],
+      "sourceBlob": "fd5036a7f1bd7360ba82767e6b8caf317540a37d"
     },
     {
       "operation": "rescale_signal",
@@ -225,7 +250,8 @@
         "NumericConversionReceiptV1",
         "rescale_signal"
       ],
-      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator."
+      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator.",
+      "sourceBlob": "f0f7ababdacf1fd7c5e8363a788faef13c9fdaaf"
     },
     {
       "operation": "rescale_signal_registered",
@@ -258,7 +284,8 @@
       "publicSymbols": [
         "rescale_signal_registered"
       ],
-      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator."
+      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator.",
+      "sourceBlob": "f0f7ababdacf1fd7c5e8363a788faef13c9fdaaf"
     },
     {
       "operation": "generated_bindings_v1",
@@ -278,7 +305,8 @@
         "generated/python/hepta_platform_types_v1.py",
         "generated/javascript/hepta_platform_types_v1.mjs",
         "generated/typescript/hepta_platform_types_v1.d.ts"
-      ]
+      ],
+      "sourceBlob": "f8f2d0ceb0d84d79cbf0121a727259b140f7b2f2"
     }
   ],
   "ownedTargetProtocols": [
@@ -326,18 +354,86 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "9a879ed39d178187bc15685d3472781256971b05",
-    "tree": "439b0d2d84afd7ee0c6093ecd185f8e93c62e180"
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-types"
+    "codex-rs/hepta-types",
+    "codex-rs/hepta-types/Cargo.toml",
+    "codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md",
+    "codex-rs/hepta-types/bindings/generate_bindings.py",
+    "codex-rs/hepta-types/bindings/verify_generated.mjs",
+    "codex-rs/hepta-types/bindings/verify_generated.py",
+    "codex-rs/hepta-types/conformance/verify_rejections.mjs",
+    "codex-rs/hepta-types/conformance/verify_rejections.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.ts",
+    "codex-rs/hepta-types/src/bounded.rs",
+    "codex-rs/hepta-types/src/bounded_tests.rs",
+    "codex-rs/hepta-types/src/canonical_digest.rs",
+    "codex-rs/hepta-types/src/canonical_digest_tests.rs",
+    "codex-rs/hepta-types/src/fixed.rs",
+    "codex-rs/hepta-types/src/fixed_tests.rs",
+    "codex-rs/hepta-types/src/hia_native_fixed.rs",
+    "codex-rs/hepta-types/src/hia_native_fixed_tests.rs",
+    "codex-rs/hepta-types/src/identity.rs",
+    "codex-rs/hepta-types/src/identity_native.rs",
+    "codex-rs/hepta-types/src/identity_native_tests.rs",
+    "codex-rs/hepta-types/src/identity_profile_tests.rs",
+    "codex-rs/hepta-types/src/identity_tests.rs",
+    "codex-rs/hepta-types/src/numeric_conversion.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_native.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_native_tests.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+    "codex-rs/hepta-types/src/numeric_profile.rs",
+    "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+    "codex-rs/hepta-types/src/registry.rs",
+    "codex-rs/hepta-types/src/registry_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/fixed.rs",
+    "codex-rs/utils/hia-native/src/identity.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+    "docs/modules/platform.types/TECHNICAL.md",
+    "hia/joint_module_roles.json",
+    "hia/numeric_rescale.hepta",
+    "hia/tests/fixtures/ndu_pareto",
+    "hia/tests/fixtures/numeric_rescale",
+    "hia/tests/fixtures/types_identity_bounded_original.rs.gz",
+    "hia/tests/fixtures/types_identity_identity_original.rs.gz",
+    "hia/tests/numeric_rescale_consumer_cases.py",
+    "hia/tests/numeric_rescale_consumer_oracle.py",
+    "hia/tests/numeric_rescale_original.py",
+    "hia/tests/test_ndu_fixed_abi.py",
+    "hia/tests/test_numeric_rescale_abi.py",
+    "hia/tests/test_types_fixed_abi.py",
+    "hia/tests/test_types_identity_abi.py",
+    "hia/tests/types_identity_oracle.py",
+    "hia/toolchain.json",
+    "hia/types_fixed.buffer_contract.json",
+    "hia/types_fixed.hepta",
+    "hia/types_identity.buffer_contract.json",
+    "hia/types_identity.hepta"
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
       "path": "codex-rs/hepta-types",
       "object": "166aca646c08895f53011ef18af7f502d8367067"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "object": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
     },
     {
       "path": "codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md",
@@ -408,6 +504,18 @@
       "object": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
     {
+      "path": "codex-rs/hepta-types/src/identity_native.rs",
+      "object": "1a3c351b6beb95c20d8acdbc5b5b29c592cef794"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity_native_tests.rs",
+      "object": "7e640dd7252250138c712aa9a34ebce79dbd6a47"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity_profile_tests.rs",
+      "object": "dd889ec3566f705acf73bbfa4244404f6b89faa7"
+    },
+    {
       "path": "codex-rs/hepta-types/src/identity_tests.rs",
       "object": "a51092759c8ac8da9d494f920637a291ef1a38a1"
     },
@@ -445,19 +553,23 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "e0a1268e326a4ce1034628e14b2987dd33aecf2a"
+      "object": "ecc17f45b9b8583b00ce9834526197fdc8b5e727"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "b9d6b95e2d239c4ee7998546a47228da6c26f55a"
+      "object": "72b90938062ae1ce926e447beecbc0cb600ad79a"
     },
     {
       "path": "codex-rs/utils/hia-native/src/fixed.rs",
       "object": "171ffbd009f2a00d87a71203e50404e12e5e6e9d"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/identity.rs",
+      "object": "74d341d340f8e9636a3579d1081c335f7e1a8e5a"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "595e8737733069b89d3e6dcabebc3f294d99ba36"
+      "object": "c9852e87dc9d9ed19f021edaa51dfb669171a6af"
     },
     {
       "path": "codex-rs/utils/hia-native/src/numeric_rescale.rs",
@@ -469,7 +581,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "23cd5ebb2c388fd45879cb9e8b58c0316b6efa64"
+      "object": "fda33defb0a90c081f503ff60b52fc16c1b106ae"
     },
     {
       "path": "hia/numeric_rescale.hepta",
@@ -482,6 +594,14 @@
     {
       "path": "hia/tests/fixtures/numeric_rescale",
       "object": "297798b4abe942f166fd9015e1ba83f384ae0716"
+    },
+    {
+      "path": "hia/tests/fixtures/types_identity_bounded_original.rs.gz",
+      "object": "a9ecd88dc44b9fee7cbcab36947d26ae10071a6b"
+    },
+    {
+      "path": "hia/tests/fixtures/types_identity_identity_original.rs.gz",
+      "object": "fe84ef154f6c140ee38c455840b65e964ad12f2f"
     },
     {
       "path": "hia/tests/numeric_rescale_consumer_cases.py",
@@ -508,8 +628,16 @@
       "object": "914a8a896c82f98f80d681d115a1882dd867f435"
     },
     {
+      "path": "hia/tests/test_types_identity_abi.py",
+      "object": "c0b63d65f847d5317689e1fe52739bc67e99b607"
+    },
+    {
+      "path": "hia/tests/types_identity_oracle.py",
+      "object": "747c244064655f1e9a3d7ea549943cdc83e40788"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "4c56d1678c6b6e8f6bba9fab84a10916d7868082"
+      "object": "7c5a66c709673f09197a8696e650710fc21b85f2"
     },
     {
       "path": "hia/types_fixed.buffer_contract.json",
@@ -518,6 +646,15 @@
     {
       "path": "hia/types_fixed.hepta",
       "object": "f34a51fb2ff2b01e41c369b4225ec8ccfce94d68"
+    },
+    {
+      "path": "hia/types_identity.buffer_contract.json",
+      "object": "1c1f4c828012fb4d3d055e1265fab54b0f55fc75"
+    },
+    {
+      "path": "hia/types_identity.hepta",
+      "object": "d34ca9ecbd5169490d54448f902c8fefb5588903"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

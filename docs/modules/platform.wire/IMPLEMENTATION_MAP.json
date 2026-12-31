@@ -36,7 +36,8 @@
       "sourcePathExists": true,
       "designOperation": "wire_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1706aa1381426775e311c517d1673e03dccf01b3"
     },
     {
       "operation": "wire_v2",
@@ -60,7 +61,8 @@
         "codex-rs/hepta-native-gateway/src/lib.rs",
         "codex-rs/hepta-context-compiler/src/wire.rs",
         "codex-rs/hepta-codex-adapter/src/wire.rs"
-      ]
+      ],
+      "sourceBlob": "0a2c382f04adf2286b29f83a07f739795fde959b"
     },
     {
       "operation": "negotiate",
@@ -75,7 +77,8 @@
       "sourcePathExists": true,
       "designOperation": "negotiate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "ee70ba7052c32c0fd90aed41eef3df260d003bc3"
     },
     {
       "operation": "schema_admission",
@@ -92,7 +95,8 @@
       "sourcePathExists": true,
       "designOperation": "schema_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
     },
     {
       "operation": "stream_decode",
@@ -110,7 +114,8 @@
       "sourcePathExists": true,
       "designOperation": "stream_decode",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "00e12631b152bc2eac8156cff39c63dcd101195f"
     }
   ],
   "repositoryControlledGaps": [
@@ -249,5 +254,37 @@
       "path": "hia/tests/test_wire_frame_abi.py",
       "object": "c843c771a6a967f3fc1f6d1c4d3811028fa8a830"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-codex-adapter/src/wire.rs",
+    "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+    "codex-rs/hepta-context-compiler/src/wire.rs",
+    "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+    "codex-rs/hepta-native-gateway/src/lib.rs",
+    "codex-rs/hepta-runtime/src/lib.rs",
+    "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+    "codex-rs/hepta-wire",
+    "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+    "codex-rs/hepta-wire/src/boundary_tests.rs",
+    "codex-rs/hepta-wire/src/envelope.rs",
+    "codex-rs/hepta-wire/src/envelope_tests.rs",
+    "codex-rs/hepta-wire/src/envelope_v2.rs",
+    "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+    "codex-rs/hepta-wire/src/hia_native_frame_tests.rs",
+    "codex-rs/hepta-wire/src/hia_native_header_profile_tests.rs",
+    "codex-rs/hepta-wire/src/property_tests.rs",
+    "codex-rs/hepta-wire/src/schema.rs",
+    "codex-rs/hepta-wire/src/schema_tests.rs",
+    "codex-rs/hepta-wire/src/stream.rs",
+    "codex-rs/hepta-wire/src/stream_tests.rs",
+    "codex-rs/hepta-wire/src/version.rs",
+    "codex-rs/hepta-wire/src/version_tests.rs",
+    "docs/modules/platform.wire/TECHNICAL.md",
+    "hia/tests/test_wire_frame_abi.py"
   ]
 }

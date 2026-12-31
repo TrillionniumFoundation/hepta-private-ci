@@ -40,7 +40,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "canonical_generation_from_projection"
         }
-      ]
+      ],
+      "sourceBlob": "2b289bdaf446ad75bc01a4c2f4d0cc96273a1bad"
     },
     {
       "operation": "apply_incremental_delta",
@@ -55,7 +56,8 @@
       "sourcePathExists": true,
       "designOperation": "apply_incremental_delta",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2b289bdaf446ad75bc01a4c2f4d0cc96273a1bad"
     },
     {
       "operation": "publish_generation",
@@ -84,7 +86,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "refresh_scope_projection_tx"
         }
-      ]
+      ],
+      "sourceBlob": "2b289bdaf446ad75bc01a4c2f4d0cc96273a1bad"
     },
     {
       "operation": "query_relations",
@@ -166,7 +169,8 @@
           "symbol": "fn f0("
         }
       ],
-      "sourceSemantics": "The original full and indexed query paths retain traversal, deterministic ordering, generation verification and their existing state owners. With hia-native, KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charging, and external query shape use knowledge_query_rules at their existing call sites. The adapter validates a complete native reply before mutating used; an unsuccessful charge or malformed reply preserves the prior budget. Memory forwards this feature for the existing runtime-dependent Agentd CognitiveContext path. Prompt Optimizer retains its separate library/test graph consumer. The unchanged knowledge_query_rules source retains its recorded source_revision 0de081171a881fda46db909b7c275421fe45459d. Full and indexed query call sites use the typed try_visible_at boundary. The default feature wraps the original visible_at predicate; the HIA route propagates invocation or malformed-reply failures as NativeBoundary through query admission before returning a result. Component and consumer qualification remains bound to the final integrated source."
+      "sourceSemantics": "The original full and indexed query paths retain traversal, deterministic ordering, generation verification and their existing state owners. With hia-native, KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charging, and external query shape use knowledge_query_rules at their existing call sites. The adapter validates a complete native reply before mutating used; an unsuccessful charge or malformed reply preserves the prior budget. Memory forwards this feature for the existing runtime-dependent Agentd CognitiveContext path. Prompt Optimizer retains its separate library/test graph consumer. The unchanged knowledge_query_rules source retains its recorded source_revision 0de081171a881fda46db909b7c275421fe45459d. Full and indexed query call sites use the typed try_visible_at boundary. The default feature wraps the original visible_at predicate; the HIA route propagates invocation or malformed-reply failures as NativeBoundary through query admission before returning a result. Component and consumer qualification remains bound to the final integrated source.",
+      "sourceBlob": "2b289bdaf446ad75bc01a4c2f4d0cc96273a1bad"
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -194,7 +198,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
     }
   ],
   "repositoryControlledGaps": [
@@ -275,8 +280,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "9a879ed39d178187bc15685d3472781256971b05",
-    "tree": "439b0d2d84afd7ee0c6093ecd185f8e93c62e180"
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -294,6 +299,12 @@
     "codex-rs/hepta-contracts/CALLERS.toml",
     "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
     "codex-rs/hepta-kg",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/generation_tests.rs",
+    "codex-rs/hepta-kg/src/prompt_factor.rs",
+    "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+    "codex-rs/hepta-kg/src/query_rules.rs",
+    "codex-rs/hepta-kg/src/query_rules_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
@@ -310,7 +321,11 @@
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-registry/Cargo.toml",
     "codex-rs/hepta-prompt-registry/src/lib.rs",
-    "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
+    "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+    "codex-rs/utils/hia-native/src/knowledge_query_rules.rs",
+    "docs/modules/knowledge.graph/TECHNICAL.md",
+    "hia/knowledge_query_rules.hepta",
+    "hia/tests/test_knowledge_query_rules_abi.py"
   ],
   "productCallers": [
     {
@@ -326,8 +341,60 @@
   ],
   "sourceObjects": [
     {
+      "path": ".github/workflows/hepta-knowledge-graph-qualification.yml",
+      "object": "08147efcdd975e662e6268add84af966c5c6ae1d"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "object": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+      "object": "c6a99923c9e099db0e1c603d1e7da22d1f7aaf35"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+      "object": "5e38587ea8d0a41e936f6d4e771abc151571981c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "b5176e262ec24a92896f758c08ea7655121c689a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "object": "c8c1eb33cbcb42d870ee7a616bf3057d2b6ca0f8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/error.rs",
+      "object": "74d6047cb5b782f300cf0dfc053dbe1c3738011e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "ffe106deb7289a38d4e5a48abe161c4db7f8a03e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+      "object": "e68c4b071f77911fb3225e644763109bad28e178"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
       "object": "9e05d61181b39833e489c005bd065f063bbafd1c"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/CALLERS.toml",
+      "object": "e09190e6bd64e48ba254c5aa00cacbe8c86fb9c4"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+      "object": "70254349e2cbb25597f4fdbca50e3e7ae001d94d"
     },
     {
       "path": "codex-rs/hepta-kg",
@@ -358,6 +425,14 @@
       "object": "fc605ae592dacb1a47cf055a357ee3b3ba7743e5"
     },
     {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "object": "067ad54b991d8737466385f8d2463d251a1e9489"
+    },
+    {
+      "path": "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+      "object": "17fb37aafb2d8576a1d298b1ee6b43c29d94ebc1"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
       "object": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
     },
@@ -370,12 +445,28 @@
       "object": "044cbf45d69de5a73b40c7c73b9872d6b389d916"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_model.rs",
+      "object": "38f87484a8e07da934ceb429ff73f9104d9241a0"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
       "object": "a395345358effda98729e7b037f7091a6b7eda17"
     },
     {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "object": "6b6aae13c98d6939f13066caafcf8c17c12fbfb7"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
       "object": "5b6993b778883d1bc2f5e3e7bfcaa6e4c26360e3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "object": "803422a9299c48d42fe2da8f01a4d5486edcebcf"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "object": "cb171b5fdc1f39bcdfdeebecafc9d64cffb53487"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
@@ -384,6 +475,14 @@
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
       "object": "e9e6d9cb5d5628cedb15d7e7b69eea0de59d1fa9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "object": "7bcf55f680d275be1f190e33bb975a88699665a1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+      "object": "4ceafbb8cc0370ab10729c9417ea7b3e27d36380"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
@@ -409,5 +508,6 @@
       "path": "hia/tests/test_knowledge_query_rules_abi.py",
       "object": "13ac1ae0e4a6463a5cc3e8f1a8d8045254fdf450"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

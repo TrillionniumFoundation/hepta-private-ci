@@ -84,7 +84,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834"
     },
     {
       "operation": "admit_and_compile_objective_v1",
@@ -125,7 +125,7 @@
       "delegatedCallees": [],
       "sourcePathExists": true,
       "productRole": "compatibility_not_canonical_product_path",
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834"
     },
     {
       "operation": "check_feasibility_v1",
@@ -232,7 +232,7 @@
       "sourcePathExists": true,
       "publicCompatibilityEntrypoint": "compile_prevalidated_legacy_objective_v1",
       "publicCompatibilityFeature": "qualification-legacy-compile",
-      "sourceBlob": "74d3da0017f74320ac47839e46988f8cd051c587",
+      "sourceBlob": "0b61ff3e29cb15eeb56d1b7db4168faff4746e15",
       "sourceSemantics": "Under hia-native, compile_with_published_conflict first executes the unchanged validate_source checks, then delegates stable ordering of all five original collections, forbidden-ID deduplication, the complete ordered action-overlap sequence, intrinsic abstain insertion and compile disposition to objective_compile_plan. The typed adapter checks complete permutations, stable adjacent order, dedup bits, lower-bound predecessor/successor witnesses, counts, echoes and abstain boundaries before moving any original objects. It does not sort or compute a replacement plan. All original 256/128/128/128/64 collection bounds, the 127 caller slots without abstain, 128-byte IDs and complete numeric/evidence/confirmation payloads remain intact. The existing scalar-conflict call remains before action-conflict publication, and the full overlap sequence preserves legacy published_conflict_digest replay. Native failure returns OBJ-E010 with no Rust fallback. Default Rust compilation, validation, canonical hashes, admission, journals and authority remain with their existing owners. This is a source-wired canonical-plan slice, not whole-owner migration or target activation."
     },
     {
@@ -272,7 +272,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "f094bef888dd30b7e314a30fbf9ae4eb1b312f06"
     },
     {
       "operation": "admit_objective_v1",
@@ -352,7 +352,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f",
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834",
       "sourceSemantics": "Under the hia-native feature, the existing UTC parser uses the bounded objective_timestamp HIA kernel for Gregorian calendar validation and exact microsecond conversion. Observation parsing still precedes clock, future and stale checks; deadline parsing remains at its original later callsite. Epoch zero, years 1970 through 9999 and optional one-to-six fractional digits preserve the original behavior. Invalid text retains its original semantic rejection and field-specific OBJ-E001 mapping; native invocation or reply failure propagates as OBJ-E010 without executing the Rust parser as a fallback. Other admission checks, destination journal ownership and product activation remain unchanged. The separate compile operation documents its feature-gated canonical-plan delegation."
     },
     {
@@ -395,7 +395,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f",
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834",
       "sourceSemantics": "The opaque admitted-objective product entry reaches compiler::compile and, under hia-native, the objective_compile_plan canonical-plan kernel. Authenticated replay continues through compile_admitted_objective_for_replay_v1 and compile_with_published_conflict with the original published digest. Admission, scalar feasibility, canonical digest construction and destination-owned publication retain their existing behavior; source wiring grants no deployment or whole-owner qualification."
     },
     {
@@ -421,7 +421,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "f094bef888dd30b7e314a30fbf9ae4eb1b312f06"
     }
   ],
   "canonicalReadinessProtocols": [
@@ -661,5 +661,42 @@
       "path": "hia/tests/test_objective_timestamp_abi.py",
       "object": "2fc9ea673f79190b538ff2df16b72623a22b0376"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+    "codex-rs/hepta-objective",
+    "codex-rs/hepta-objective/src/compiler.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_codec.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_reply.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+    "codex-rs/hepta-objective/src/compiler_tests.rs",
+    "codex-rs/hepta-objective/src/feasibility.rs",
+    "codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs",
+    "codex-rs/hepta-objective/src/feasibility_tests.rs",
+    "codex-rs/hepta-objective/src/objective_admission.rs",
+    "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+    "codex-rs/hepta-objective/src/objective_function_v1.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_json.rs",
+    "codex-rs/hepta-objective/src/source_envelope_json_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_v1_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_validation.rs",
+    "codex-rs/utils/hia-native/src/objective_compile_plan.rs",
+    "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+    "docs/modules/objective.compiler/TECHNICAL.md",
+    "hia/objective_compile_plan.hepta",
+    "hia/objective_timestamp.hepta",
+    "hia/tests/test_objective_compile_plan_abi.py",
+    "hia/tests/test_objective_timestamp_abi.py"
   ]
 }

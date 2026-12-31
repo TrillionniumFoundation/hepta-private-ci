@@ -66,7 +66,7 @@
           "symbol": "f0"
         }
       ],
-      "sourceBlob": "e723e3cf7c8e53ef59405bf71aa8cd4f5dc95f42",
+      "sourceBlob": "1ced8c5a4804a0b9742822422a5f416ad189aaeb",
       "sourceSemantics": "The existing ArtifactRegistry::append keeps identifier and idempotence, event and record limits, sequence, hash and state checks in their original order. With hia-native enabled, validate_state_change delegates the complete Candidate/Quarantined/Revoked relation and producer-versus-actor decision to the bounded artifact lifecycle HIA kernel. Producer self-evaluation, already revoked and repeated-state errors retain their original priority and artifact identifiers. Public registry events remain Quarantine and Revoke. Invalid transport or cross-domain status replies return InternalInvariant before registry mutation. The existing registry remains the sole writer; record construction, snapshots, persistence and recovery retain their original owners. Authorization and authority-epoch enforcement remain the responsibility of the existing outer owners; this in-memory append does not introduce either check."
     },
     {
@@ -93,7 +93,7 @@
       "designOperation": "write_candidate_payload",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "d25f9e2a3070b3cf13aebfd5259611c4d66e1956"
+      "sourceBlob": "83c8c7ac939d059e024728343a9bb728ac7fa23f"
     },
     {
       "operation": "load_pinned_candidate",
@@ -106,7 +106,7 @@
       "designOperation": "load_pinned_candidate",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "3ff1450b5111706d737643351fb5692ee657726c"
+      "sourceBlob": "9966dcdf6e8281921a519f18c6db47b1f7919be0"
     },
     {
       "operation": "revalidate_pinned_candidate",
@@ -119,7 +119,7 @@
       "designOperation": "revalidate_pinned_candidate",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "3ff1450b5111706d737643351fb5692ee657726c"
+      "sourceBlob": "9966dcdf6e8281921a519f18c6db47b1f7919be0"
     },
     {
       "operation": "validate_manifest_v2",
@@ -132,7 +132,7 @@
       "designOperation": "validate_manifest_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "49af2232566bf4c38380d88b7cf63e9b7975537a"
+      "sourceBlob": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
     },
     {
       "operation": "withdrawal_append",
@@ -145,7 +145,7 @@
       "designOperation": "withdrawal_append",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "49af2232566bf4c38380d88b7cf63e9b7975537a"
+      "sourceBlob": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
     },
     {
       "operation": "admit_manifest_at_withdrawal_head_v3",
@@ -158,7 +158,7 @@
       "designOperation": "admit_manifest_at_withdrawal_head_v3",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "8e4f8830dbda3f387b54992f297c8d1f8baa329f"
+      "sourceBlob": "b15e17032b4c3db58e7dc0ebd66ec4ae8a502b30"
     },
     {
       "operation": "publication_begin",
@@ -171,7 +171,7 @@
       "designOperation": "publication_begin",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "eef46b0ab4d27214cad511ac2b0152a5b05a24b3"
+      "sourceBlob": "aa4c5ddf61967715220d08d29389043e2f9de7e8"
     },
     {
       "operation": "publication_checkpoint",
@@ -184,7 +184,7 @@
       "designOperation": "publication_checkpoint",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "authenticated_current_head",
@@ -197,7 +197,7 @@
       "designOperation": "authenticated_current_head",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "authenticated_current_registry_view",
@@ -210,7 +210,7 @@
       "designOperation": "authenticated_current_registry_view",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b"
+      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef"
     },
     {
       "operation": "owner_writer_fence",
@@ -223,7 +223,7 @@
       "designOperation": "owner_writer_fence",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "lifecycle_journal_append",
@@ -270,7 +270,7 @@
           "symbol": "f0"
         }
       ],
-      "sourceBlob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+      "sourceBlob": "ceeddc93e1476c3aec2930c741aebc6dfc3ff247",
       "sourceSemantics": "ArtifactLifecycleJournalV2::append retains its original head, actor, producer and event validation before invoking the lifecycle predicate. validate_artifact_lifecycle_transition keeps exact event-digest and identity checks, then uses the opt-in HIA predicate for the complete ten-state edge relation and producer self-decision restriction. The native typed boundary preserves the original error priority and rejects malformed or cross-domain replies as InternalInvariant. The journal still performs its original append only after validation; event hashes, authoritative writer, snapshot encoding and recovery are unchanged, with no duplicate append for comparison."
     },
     {
@@ -344,7 +344,7 @@
           "symbol": "f0"
         }
       ],
-      "sourceBlob": "a0b1fd3db118cba0498209e38ad650850270c807",
+      "sourceBlob": "774dd0060de75835ed5331bbc8d193d1675f9102",
       "sourceSemantics": "IterationLedgerV1::transition retains the event budget, candidate lookup, evidence validation and cloned-candidate update order. The candidate's validate_iteration_transition delegates the complete twelve-state transition predicate to HIA when hia-native is enabled, including terminal-state refusal before invalid-edge reporting. Original transition error strings remain exact. Malformed transport or cross-domain replies fail before candidate mutation. Evidence identifiers, rollback admission, event construction, ledger append, snapshot recovery and the single authoritative writer retain their existing implementation and ordering."
     },
     {
@@ -365,7 +365,7 @@
           "symbol": "pub(crate) fn require_publication_capacity("
         }
       ],
-      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
       "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
@@ -386,7 +386,7 @@
           "symbol": "pub(crate) fn require_publication_capacity("
         }
       ],
-      "sourceBlob": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
       "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
@@ -400,7 +400,7 @@
       "designOperation": "recover_current_registry",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "recover_registry_by_head",
@@ -413,7 +413,7 @@
       "designOperation": "recover_registry_by_head",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "current_head_restart_anchor",
@@ -426,7 +426,7 @@
       "designOperation": "current_head_restart_anchor",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b"
+      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
     },
     {
       "operation": "independent_selection_verify",
@@ -442,7 +442,7 @@
       "designOperation": "independent_selection_verify",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "83bfc190f930409df01d099668370ad2d7578f7f"
+      "sourceBlob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2"
     },
     {
       "operation": "record_verified_selection",
@@ -457,7 +457,7 @@
       "designOperation": "record_verified_selection",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "83bfc190f930409df01d099668370ad2d7578f7f"
+      "sourceBlob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2"
     },
     {
       "operation": "load_selected_candidate",
@@ -472,7 +472,7 @@
       "designOperation": "load_selected_candidate",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "83bfc190f930409df01d099668370ad2d7578f7f"
+      "sourceBlob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2"
     },
     {
       "operation": "anchored_current_registry_view_for_recovery",
@@ -501,7 +501,8 @@
       "tests": [
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
-      "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility."
+      "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility.",
+      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef"
     },
     {
       "operation": "retain_artifact_publication_history_material",
@@ -528,7 +529,8 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs"
       ],
-      "sourceSemantics": "The existing artifact writer service validates drain state, monotonic time, recovery scope, exact request/checkpoint identity, current authenticated head, withdrawal and writer lease before reserving history. The host retains one immutable bounded material record per operation and exact agent/policy binding under the existing writer fence. Complete staged bytes and directories are synchronized before the no-overwrite publication link is admitted; interrupted namespaces retain their capacity charge. Same-operation retries require identical complete bytes. This historical-material operation does not create a publication checkpoint, receipt, CURRENT head or activation."
+      "sourceSemantics": "The existing artifact writer service validates drain state, monotonic time, recovery scope, exact request/checkpoint identity, current authenticated head, withdrawal and writer lease before reserving history. The host retains one immutable bounded material record per operation and exact agent/policy binding under the existing writer fence. Complete staged bytes and directories are synchronized before the no-overwrite publication link is admitted; interrupted namespaces retain their capacity charge. Same-operation retries require identical complete bytes. This historical-material operation does not create a publication checkpoint, receipt, CURRENT head or activation.",
+      "sourceBlob": "b5ef659082fad0e74b6c3df9775f6c1bfc4f8e7c"
     },
     {
       "operation": "read_artifact_publication_history_material",
@@ -551,7 +553,8 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs"
       ],
-      "sourceSemantics": "The existing owner reads the bounded original historical material and its operation, agent and policy binding, including retained material that has no publication ACK. The caller must independently obtain the original acknowledged publication receipt and run current consumer checks. Reading historical bytes neither replays publication nor supplies current authority or payload eligibility."
+      "sourceSemantics": "The existing owner reads the bounded original historical material and its operation, agent and policy binding, including retained material that has no publication ACK. The caller must independently obtain the original acknowledged publication receipt and run current consumer checks. Reading historical bytes neither replays publication nor supplies current authority or payload eligibility.",
+      "sourceBlob": "b5ef659082fad0e74b6c3df9775f6c1bfc4f8e7c"
     }
   ],
   "currentNativeState": "immutable registry/storage, scoped withdrawal, V3 admission, durable lifecycle/withdrawal snapshots, ordered host-visible publication, one physical sensor-core writer, bounded iteration, explicit Agentd read consumption, and one CALLERS.toml-closed LearningArtifactOwnerService over the fenced Ed25519-authenticated owner host are source implemented; activation, target-host durability and independently governed selection/release remain separate",
@@ -665,7 +668,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs",
-      "object": "e29f96fafcad0a65d272721d8b52ccbb8447132a"
+      "object": "3d680980c3fb4486ced25cfc0947615240f3ec9f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
@@ -673,7 +676,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
-      "object": "3656064a5abc3efc274c976371b021a4cf1765f5"
+      "object": "be13478f59db8cc3133b6ee4767daeae9f1fe6b7"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts",
@@ -791,5 +794,46 @@
       "path": "hia/tests/test_artifact_lifecycle_abi.py",
       "object": "2abd2ef3028012822f6047e07499832cd9b57455"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_publish_tests.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
+    "codex-rs/hepta-learning-artifacts",
+    "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
+    "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+    "codex-rs/hepta-learning-artifacts/src/durable_snapshots.rs",
+    "codex-rs/hepta-learning-artifacts/src/iteration.rs",
+    "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
+    "codex-rs/hepta-learning-artifacts/src/iteration_native_tests.rs",
+    "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
+    "codex-rs/hepta-learning-artifacts/src/lifecycle_native_tests.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_publication_capacity.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_publication_history.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+    "codex-rs/hepta-learning-artifacts/src/owner_service_history.rs",
+    "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+    "codex-rs/hepta-learning-artifacts/src/publication.rs",
+    "codex-rs/hepta-learning-artifacts/src/registry.rs",
+    "codex-rs/hepta-learning-artifacts/src/registry_native_tests.rs",
+    "codex-rs/hepta-learning-artifacts/src/selection.rs",
+    "codex-rs/hepta-learning-artifacts/src/sensor_core_registry.rs",
+    "codex-rs/hepta-learning-artifacts/src/storage.rs",
+    "codex-rs/hepta-learning-artifacts/src/transition_native.rs",
+    "codex-rs/hepta-learning-artifacts/src/transition_native_tests.rs",
+    "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+    "codex-rs/utils/hia-native/src/artifact_lifecycle.rs",
+    "docs/modules/learning.artifacts/TECHNICAL.md",
+    "hia/artifact_lifecycle.hepta",
+    "hia/tests/test_artifact_lifecycle_abi.py"
   ]
 }
