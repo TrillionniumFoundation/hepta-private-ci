@@ -1,0 +1,385 @@
+{
+  "schema": "pft.checkpoint-public-projection.v1",
+  "audit_date": "2026-12-31",
+  "display_timezone": "America/New_York",
+  "scope": {
+    "kind": "read_only_config_source_metadata_and_header_audit",
+    "scientific_model_forward_executed": false,
+    "production_changes": false,
+    "training_jobs_started": 0,
+    "large_weights_downloaded": false,
+    "large_base_full_file_hash_recomputed": false,
+    "memory_image_inspected": false,
+    "atomic_cross_service_snapshot": false
+  },
+  "loaded_bindings": {
+    "read_method": "systemctl --user show; filtered unit metadata",
+    "base_unit_fragment_is_not_effective_configuration": true,
+    "trainer_guard_release_id": "d0cd7ea3c18b9eaef9c28559a812785830c042f0fa829b7b29db67895890d9e1",
+    "trainer_guard_configuration_sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0",
+    "trainer_original_configuration_sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527",
+    "trainer_guard_original_configuration_hash_matches": true,
+    "evaluator_original_configuration_sha256": "eba10ebcc1abdfa047144bc9cf252c7a9720c9fc4b2f44d99b9d1787fdf59bb1",
+    "evaluator_guard_original_configuration_hash_matches": true,
+    "resident_runtime_release_id": "08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+    "guard_files_verified": [
+      {
+        "module": "common.py",
+        "sha256": "d936d9778ebc9597803ae9900926f625ec4f644c0ce0a0736eec615863e44eb9",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "resident_comgr_cache.py",
+        "sha256": "1c0fae029b16b34bc80e344fe5d194654dcfc6a256b76bed7654e0aa1835f372",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "resident_live_source.py",
+        "sha256": "ab2b6760b5bcc2614724161c84908e79c637f3c2ff88322d5886dab4946924c8",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "resident_resource_guard.py",
+        "sha256": "2eb29494f25e7c94c7d9b109e36479e01044c5d5e846aee252634f97ebea1cc7",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "value_priority_admission.py",
+        "sha256": "edabc16fa2c048b2a42cb67d4b2672503eb1eadde02fb10d7afad9e269a58cb7",
+        "matches_pinned_configuration": true
+      }
+    ],
+    "resident_sources_verified": [
+      {
+        "module": "model.py",
+        "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "resident_model.py",
+        "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "integrity.py",
+        "sha256": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694",
+        "matches_pinned_configuration": true
+      },
+      {
+        "module": "resident.py",
+        "sha256": "d22c7401fc4f22e350eb38f2334f1f8f7db690e2ebd3d9091e2adb80c8a546c7",
+        "matches_pinned_configuration": true
+      }
+    ],
+    "canonical_owner_state": "NOT_ENROLLED_NOT_IMPERSONATED",
+    "canonical_owner_registration_present": false,
+    "canonical_owner_endpoint_present": false
+  },
+  "base_checkpoint": {
+    "manifest_schema": "heptatrader.laya-base.v1",
+    "manifest_identity_digest": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+    "manifest_file_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+    "manifest_upstream_repository": "convaiinnovations/laya-multilingual",
+    "manifest_upstream_revision": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+    "upstream_provenance_scope": "AS_RECORDED_IN_LOCAL_MANIFEST; NOT_INDEPENDENTLY_FETCHED_THIS_AUDIT",
+    "file_bytes": 643835514,
+    "file_mtime_utc": "2026-10-07T00:34:48.314559+00:00",
+    "header_bytes": 17504,
+    "header_sha256": "c7f5fde31fc0216a4c6535a19d99f791f8e88dbabc8e504a5ad568f63c43d04a",
+    "tensor_count": 170,
+    "dtype_tensor_counts": {
+      "F32": 1,
+      "F16": 169
+    },
+    "header_scalar_element_count": 321908998,
+    "parameter_count_measurement": "sum(product(tensor.shape)) from safetensors header; not a loaded named_parameters count",
+    "header_offsets_within_payload_size": true,
+    "file_metadata_unchanged_during_header_read": true,
+    "tensor_payload_read": false,
+    "full_file_sha256": null,
+    "full_file_sha256_verified": false,
+    "encoder_config": {
+      "model_type": "modernbert",
+      "hidden_size": 768,
+      "num_hidden_layers": 22,
+      "num_attention_heads": 12,
+      "vocab_size": 256000
+    },
+    "selected_tensor_shapes": {
+      "act_head.0.bias": {
+        "dtype": "F16",
+        "shape": [
+          256
+        ]
+      },
+      "act_head.0.weight": {
+        "dtype": "F16",
+        "shape": [
+          256,
+          772
+        ]
+      },
+      "act_head.2.bias": {
+        "dtype": "F16",
+        "shape": [
+          2
+        ]
+      },
+      "act_head.2.weight": {
+        "dtype": "F16",
+        "shape": [
+          2,
+          256
+        ]
+      },
+      "scorer.0.bias": {
+        "dtype": "F16",
+        "shape": [
+          768
+        ]
+      },
+      "scorer.0.weight": {
+        "dtype": "F16",
+        "shape": [
+          768
+        ]
+      },
+      "scorer.1.bias": {
+        "dtype": "F16",
+        "shape": [
+          768
+        ]
+      },
+      "scorer.1.weight": {
+        "dtype": "F16",
+        "shape": [
+          768,
+          768
+        ]
+      },
+      "scorer.3.bias": {
+        "dtype": "F16",
+        "shape": [
+          1
+        ]
+      },
+      "scorer.3.weight": {
+        "dtype": "F16",
+        "shape": [
+          1,
+          768
+        ]
+      }
+    }
+  },
+  "configured_parent": {
+    "candidate_schema": "heptatrader.laya-cell-candidate.v1",
+    "candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "candidate_id_verified": true,
+    "candidate_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904",
+    "base_identity_matches": true,
+    "adapter_file_bytes": 9572,
+    "adapter_mtime_utc": "2026-10-07T02:11:42.126176+00:00",
+    "adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "adapter_full_file_sha256_verified": true,
+    "adapter_tensor_count": 4,
+    "adapter_scalar_element_count": 2313,
+    "adapter_dtype_counts": {
+      "F32": 4
+    },
+    "adapter_tensor_shapes": {
+      "model.scorer.1.A": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          768
+        ]
+      },
+      "model.scorer.1.B": {
+        "dtype": "F32",
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "model.scorer.3.A": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          768
+        ]
+      },
+      "model.scorer.3.B": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "retained_job_metadata": {
+    "regular_json_entries": 116,
+    "successfully_parsed": 116,
+    "total_bytes_read": 2678118,
+    "skipped_count": 0,
+    "parent_id_counts": {
+      "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6": 116
+    },
+    "all_use_configured_parent": true,
+    "job_generation_field_counts": {
+      "2": 116
+    },
+    "job_generation_semantics": "inherited parent generation (default 2 in scheduler), candidate output generation is job generation + 1",
+    "inventory_sha256": "df5ad6736904c9941cb9b76e554e8453ddec73a66db3274e993c8832c0e47682",
+    "coverage": "all regular JSON entries encountered in this one retained jobs directory; no claim about other archives"
+  },
+  "observed_scheduler": {
+    "schema": "heptatrader.laya-resident-status.v1",
+    "at_unix_ms": 1798708888638,
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "current_blockers": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+    ],
+    "training_lineage": {
+      "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+      "optimizer_reset_each_job": true,
+      "optimizer_reset_between_epochs": false,
+      "completed_jobs_are_cumulative_updates": false,
+      "episode_profile": {
+        "batch_order": "FROZEN_CAUSAL_PARENT_BALANCED_ORDER_REPEATED",
+        "batch_rows": 2,
+        "checkpoint_epochs": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "checkpoint_selection": "FIXED_BUDGET_FINAL",
+        "epochs": 4,
+        "max_optimizer_steps": 64,
+        "max_unique_rows": 32,
+        "measurement_scope": "TRAINING_ONLY_NOT_FORWARD_EFFICACY",
+        "optimizer_state": "CONTINUOUS_WITHIN_EPISODE",
+        "schema": "heptatrader.laya-training-episode-profile.v1"
+      }
+    },
+    "worker_lease_acquired": false,
+    "canonical_agentd_owner_connected": false
+  },
+  "resource_admission": {
+    "at_unix_ms": 1798708888431,
+    "admit_new_worker": false,
+    "reasons": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB"
+    ],
+    "available_memory_bytes": 3640549376,
+    "required_available_memory_bytes": 8589934592,
+    "existing_workers_interrupted": false,
+    "maximum_new_heavy_workers_across_roles": 1,
+    "interpretation": "service active state does not imply an admitted training worker; no attempt to bypass resource gate"
+  },
+  "latest_completed_candidate": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "candidate_schema": "heptatrader.laya-resident-candidate.v1",
+    "candidate_id_verified": true,
+    "candidate_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "candidate_mtime_utc": "2026-11-04T22:17:07.846965+00:00",
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "candidate_generation": 3,
+    "adapter_file_bytes": 9988,
+    "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "adapter_full_file_sha256_verified": true,
+    "adapter_tensor_count": 6,
+    "adapter_scalar_element_count": 2379,
+    "adapter_tensor_shapes": {
+      "model.act_head.2.A": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          64
+        ]
+      },
+      "model.act_head.2.B": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "model.scorer.1.A": {
+        "dtype": "F32",
+        "shape": [
+          2,
+          768
+        ]
+      },
+      "model.scorer.1.B": {
+        "dtype": "F32",
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "model.scorer.3.A": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          768
+        ]
+      },
+      "model.scorer.3.B": {
+        "dtype": "F32",
+        "shape": [
+          1,
+          1
+        ]
+      }
+    },
+    "status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION",
+    "effective_changed_coordinates_reported_by_candidate": 3968,
+    "changed_factor_parameters_reported_by_candidate": 2251,
+    "pretrained_base_unchanged_claim_in_historical_candidate": true,
+    "pretrained_base_unchanged_revalidated_this_audit": false,
+    "automatic_cutover": false,
+    "future_registration": {
+      "state": "NO_FORWARD_TRIAL",
+      "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+      "future_observations": 0,
+      "trial_allocated": false,
+      "registration_is_performance_result": false,
+      "training_state": "COMPLETED",
+      "interpretation": "no forward trial is neither measured success nor measured performance rejection"
+    }
+  },
+  "evaluation_boundary": {
+    "metadata_and_header_read_completed": true,
+    "parent_and_latest_small_adapter_identity_verified": true,
+    "source_loader_has_explicit_cpu_path": true,
+    "production_training_source_requires_gpu": true,
+    "whole_checkpoint_inference_run": false,
+    "entire_base_bytes_reverified": false,
+    "fresh_holdout_result": false,
+    "conclusion": "configured checkpoint is locatable and its small artifacts are verifiable; complete model evaluation still needs an independently admitted bounded run and baseline/holdout binding"
+  },
+  "privacy": {
+    "account_identifiers_included": false,
+    "host_addresses_included": false,
+    "absolute_install_paths_included": false,
+    "unverified_large_weight_hash_included": false,
+    "tensor_values_included": false
+  },
+  "evidence_commitment": {
+    "private_manifest_filename": "CHECKPOINT_PRIVATE_MANIFEST.json",
+    "private_manifest_sha256": "8fd7f25858fb1da81cc621a5da8f2fb82d87ffba5e6e9b0317afe80b04d4aa62",
+    "receipt_count": 62,
+    "receipt_bytes": 476790
+  }
+}
