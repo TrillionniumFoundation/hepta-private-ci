@@ -668,5 +668,5 @@ fn campaign_cold_load_refuses_missing_multi_parent_bodies_while_retaining_all_so
     assert_eq!(owner.registry().records().len(), 1);
 }
 
-#[path = "cell_head_campaign_dependency_tests.rs"]
+#[path = "support/cell_head_campaign_dependency_tests.rs"]
 mod dependency;
