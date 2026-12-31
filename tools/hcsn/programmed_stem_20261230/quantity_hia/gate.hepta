@@ -1,0 +1,141 @@
+# Decode 8 bits. 0..4 output exponent plus 8. 5 permitted. 6..7 operation.
+fn decode(s:readbuf,x:usize,j:usize) -> (usize) effects(read,trap) entry(init)
+block init(*)
+  nil:usize = const 0
+  jump read(s,x,j,nil,nil)
+block read(src:readbuf,row:usize,col:usize,p:usize,acc:usize)
+  z:u64 = call score(src,p,row,col)
+  lo:u64 = const MINIMUM
+  hi:u64 = const MAXIMUM
+  neg:bool = compare.le(z,lo)
+  pos:bool = compare.ge(z,hi)
+  live:bool = bool.or(neg,pos)
+  one:usize = const 1
+  mask:usize = int.shl.checked(one,p)
+  set:usize = bit.or(mask,acc)
+  added:usize = select(pos,set,acc)
+  next:usize = int.add.checked(p,one)
+  branch live more(src,row,col,next,added) bad()
+block more(ms:readbuf,mx:usize,mj:usize,k:usize,a:usize)
+  width:usize = const 8
+  again:bool = compare.lt(k,width)
+  branch again read(ms,mx,mj,k,a) done(a)
+block done(value:usize)
+  ret(value)
+block bad()
+  reject:usize = const 256
+  ret(reject)
+end
+
+fn unitgate(s:readbuf,d:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  n:usize = buffer.len(s)
+  m:usize = buffer.len(d)
+  expected:usize = const FRAME
+  count:usize = const 8
+  out:bool = compare.eq(m,count)
+  ok:bool = compare.eq(n,expected)
+  branch out clear(s,d,ok) malformed()
+block clear(cs:readbuf,cd:mutbuf,pass:bool)
+  zero:u8 = const 0
+  _ = buffer.fill(cd,zero)
+  branch pass header(cs,cd) malformed()
+block header(hs:readbuf,hd:mutbuf)
+  first:usize = const 0
+  shift:usize = const 8
+  magic:u64 = buffer.load.u64.le(hs,first)
+  wanted:u64 = const MAGIC
+  prefix:bool = compare.eq(magic,wanted)
+  operation:u8 = buffer.load(hs,shift)
+  op:usize = int.cast(operation) {"mode":"checked"}
+  four:usize = const 4
+  allowed:bool = compare.lt(op,four)
+  gt:bool = bool.and(prefix,allowed)
+  a:usize = const 21
+  b:usize = const 22
+  c:usize = const 23
+  ra:u8 = buffer.load(hs,a)
+  rb:u8 = buffer.load(hs,b)
+  rc:u8 = buffer.load(hs,c)
+  rab:u8 = bit.or(ra,rb)
+  all:u8 = bit.or(rab,rc)
+  empty:u8 = const 0
+  pad:bool = compare.eq(all,empty)
+  accepted:bool = bool.and(pad,gt)
+  branch accepted pair(hs,hd,op,first) malformed()
+block pair(ps:readbuf,pd:mutbuf,kind:usize,i:usize)
+  left:usize = const 9
+  right:usize = const 15
+  ax:usize = int.add.checked(i,left)
+  ay:usize = int.add.checked(i,right)
+  x:u8 = buffer.load(ps,ax)
+  y:u8 = buffer.load(ps,ay)
+  row:usize = int.cast(x) {"mode":"checked"}
+  val:usize = int.cast(y) {"mode":"checked"}
+  limit:usize = const 17
+  validx:bool = compare.lt(row,limit)
+  validy:bool = compare.lt(val,limit)
+  valid:bool = bool.and(validx,validy)
+  base:usize = int.mul.checked(kind,limit)
+  col:usize = int.add.checked(base,val)
+  branch valid read(ps,pd,kind,i,row,col) invalid(pd)
+block read(ts:readbuf,td:mutbuf,tk:usize,ti:usize,tx:usize,tq:usize)
+  word:usize = call decode(ts,tx,tq)
+  six:usize = const 6
+  mask:usize = const 31
+  live:usize = const 32
+  stop:usize = const 17
+  operationid:usize = int.shr.checked(word,six)
+  binding:bool = compare.eq(operationid,tk)
+  flag:usize = bit.and(word,live)
+  permit:bool = compare.eq(flag,live)
+  result:usize = bit.and(word,mask)
+  safe:bool = compare.lt(result,stop)
+  sentinel:bool = compare.eq(result,mask)
+  refuseflag:bool = compare.ne(flag,live)
+  correct:bool = bool.and(safe,permit)
+  denied:bool = bool.and(sentinel,refuseflag)
+  agrees:bool = bool.or(correct,denied)
+  normal:bool = bool.and(binding,agrees)
+  branch normal act(ts,td,operationid,ti,result,permit) fault(td)
+block act(asrc:readbuf,ad:mutbuf,ak:usize,ai:usize,av:usize,go:bool)
+  branch go write(asrc,ad,ak,ai,av) refuse(ad,ak)
+block write(ws:readbuf,wd:mutbuf,wk:usize,wi:usize,wv:usize)
+  byte:u8 = int.cast(wv) {"mode":"checked"}
+  _ = buffer.store(wd,wi,byte)
+  unit:usize = const 1
+  next:usize = int.add.checked(wi,unit)
+  axes:usize = const 6
+  more:bool = compare.lt(next,axes)
+  branch more pair(ws,wd,wk,next) done(wd,wk)
+block done(end:mutbuf,code:usize)
+  where:usize = const 6
+  value:u8 = int.cast(code) {"mode":"checked"}
+  _ = buffer.store(end,where,value)
+  last:usize = const 7
+  version:u8 = const 9
+  _ = buffer.store(end,last,version)
+  success:u32 = const 0
+  ret(success)
+block refuse(rd:mutbuf,rk:usize)
+  blank:u8 = const 0
+  _ = buffer.fill(rd,blank)
+  two:usize = const 2
+  additive:bool = compare.lt(rk,two)
+  notsame:u32 = const 2
+  exceeds:u32 = const 3
+  reason:u32 = select(additive,notsame,exceeds)
+  ret(reason)
+block fault(fd:mutbuf)
+  clearbyte:u8 = const 0
+  _ = buffer.fill(fd,clearbyte)
+  failure:u32 = const 4
+  ret(failure)
+block invalid(id:mutbuf)
+  reset:u8 = const 0
+  _ = buffer.fill(id,reset)
+  jump malformed()
+block malformed()
+  status:u32 = const 1
+  ret(status)
+end
