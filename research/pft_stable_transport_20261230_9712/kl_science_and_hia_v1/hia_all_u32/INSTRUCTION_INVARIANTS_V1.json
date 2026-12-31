@@ -1,0 +1,803 @@
+{
+  "schema": "pft.hia-unit-margin.instruction-invariants.v1",
+  "core_sha256": "10d468740291025b8175175c95c4f0e68c6d2de7947d7e18800eb51730209500",
+  "numbering": "1-based ordinal in each original entry block ops array; ret is separate",
+  "invariants_source": "Manually derived symbolic invariants, not dynamic execution or sampled tests",
+  "helper": [
+    {
+      "index": 1,
+      "result": "raw64",
+      "semantic": "r (exact u32 to u64 promotion)",
+      "bound": "0 <= r <= 2^32-1",
+      "reason": "Checked cast uses destination range; source is typed u32.",
+      "opcode": "int.cast",
+      "args": [
+        "raw"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"mode\":\"checked\"}"
+    },
+    {
+      "index": 2,
+      "result": "magnitude_mask",
+      "semantic": "2^31-1",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":2147483647}"
+    },
+    {
+      "index": 3,
+      "result": "magnitude",
+      "semantic": "m = r & (2^31-1)",
+      "bound": "0 <= m <= 2^31-1",
+      "reason": "Unsigned AND removes only the sign bit.",
+      "opcode": "bit.and",
+      "args": [
+        "raw64",
+        "magnitude_mask"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 4,
+      "result": "sign_boundary",
+      "semantic": "2^31",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":2147483648}"
+    },
+    {
+      "index": 5,
+      "result": "negative",
+      "semantic": "n = (r >= 2^31)",
+      "bound": "bool",
+      "reason": "Typed unsigned comparison recovers the sign bit.",
+      "opcode": "compare.ge",
+      "args": [
+        "raw64",
+        "sign_boundary"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 6,
+      "result": "clip_word",
+      "semantic": "C = 0x4b000000 = 150*2^23",
+      "bound": "0 < C < 2^31",
+      "reason": "Literal is exact.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":1258291200}"
+    },
+    {
+      "index": 7,
+      "result": "below_clip",
+      "semantic": "m < C",
+      "bound": "bool",
+      "reason": "This is a value predicate, not control-flow short circuit.",
+      "opcode": "compare.lt",
+      "args": [
+        "magnitude",
+        "clip_word"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 8,
+      "result": "clipped",
+      "semantic": "mc = min(m,C)",
+      "bound": "0 <= mc <= C",
+      "reason": "Select chooses m iff m<C, otherwise C.",
+      "opcode": "select",
+      "args": [
+        "below_clip",
+        "magnitude",
+        "clip_word"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 9,
+      "result": "excess_words",
+      "semantic": "D = m-mc",
+      "bound": "0 <= D <= 0x34ffffff < 2^30",
+      "reason": "mc<=m; wrap subtraction has no underflow on either input partition.",
+      "opcode": "int.sub.wrap",
+      "args": [
+        "magnitude",
+        "clipped"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 10,
+      "result": "shift23",
+      "semantic": "23",
+      "bound": "0 <= 23 < 64",
+      "reason": "Exact u64 shift count.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":23}"
+    },
+    {
+      "index": 11,
+      "result": "exponent",
+      "semantic": "E = floor(mc/2^23)",
+      "bound": "0 <= E <= 150",
+      "reason": "Logical checked right shift; E=150 implies mc=C and M=0.",
+      "opcode": "int.shr.checked",
+      "args": [
+        "clipped",
+        "shift23"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 12,
+      "result": "fraction_mask",
+      "semantic": "2^23-1",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":8388607}"
+    },
+    {
+      "index": 13,
+      "result": "fraction",
+      "semantic": "M = mc & (2^23-1)",
+      "bound": "0 <= M < 2^23",
+      "reason": "Exact low 23 bits.",
+      "opcode": "bit.and",
+      "args": [
+        "clipped",
+        "fraction_mask"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 14,
+      "result": "zero",
+      "semantic": "0",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":0}"
+    },
+    {
+      "index": 15,
+      "result": "normal",
+      "semantic": "E != 0",
+      "bound": "bool",
+      "reason": "Normal/subnormal clipped encoding partition.",
+      "opcode": "compare.ne",
+      "args": [
+        "exponent",
+        "zero"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 16,
+      "result": "one",
+      "semantic": "1",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":1}"
+    },
+    {
+      "index": 17,
+      "result": "hidden_bit",
+      "semantic": "H = 2^23",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":8388608}"
+    },
+    {
+      "index": 18,
+      "result": "normal_hidden",
+      "semantic": "H if E!=0 else 0",
+      "bound": "0 or H",
+      "reason": "Both select operands have exact u64 values.",
+      "opcode": "select",
+      "args": [
+        "normal",
+        "hidden_bit",
+        "zero"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 19,
+      "result": "significand",
+      "semantic": "T = M + H*[E!=0]",
+      "bound": "0 <= T < 2^24",
+      "reason": "Addition is below 2^24, hence wrap equals ordinary addition.",
+      "opcode": "int.add.wrap",
+      "args": [
+        "fraction",
+        "normal_hidden"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 20,
+      "result": "effective_exponent",
+      "semantic": "e = max(E,1)",
+      "bound": "1 <= e <= 150",
+      "reason": "For E=0 choose 1; otherwise choose E.",
+      "opcode": "select",
+      "args": [
+        "normal",
+        "exponent",
+        "one"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 21,
+      "result": "grid_exponent",
+      "semantic": "126",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":126}"
+    },
+    {
+      "index": 22,
+      "result": "below_grid",
+      "semantic": "e < 126",
+      "bound": "bool",
+      "reason": "This separates right and left scaling.",
+      "opcode": "compare.lt",
+      "args": [
+        "effective_exponent",
+        "grid_exponent"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 23,
+      "result": "minimum_exponent",
+      "semantic": "z = min(e,126)",
+      "bound": "1 <= z <= 126",
+      "reason": "Select implements minimum, including e=126.",
+      "opcode": "select",
+      "args": [
+        "below_grid",
+        "effective_exponent",
+        "grid_exponent"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 24,
+      "result": "left_shift",
+      "semantic": "l = e-z",
+      "bound": "0 <= l <= 24",
+      "reason": "No subtraction underflow; l*R=0 where R=126-z.",
+      "opcode": "int.sub.wrap",
+      "args": [
+        "effective_exponent",
+        "minimum_exponent"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 25,
+      "result": "right_distance",
+      "semantic": "R = 126-z",
+      "bound": "0 <= R <= 125",
+      "reason": "No underflow; this uncapped value is not used as a shift count.",
+      "opcode": "int.sub.wrap",
+      "args": [
+        "grid_exponent",
+        "minimum_exponent"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 26,
+      "result": "shift24",
+      "semantic": "24",
+      "bound": "0 <= 24 < 64",
+      "reason": "Exact u64 shift count and cap.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":24}"
+    },
+    {
+      "index": 27,
+      "result": "short_right",
+      "semantic": "R < 24",
+      "bound": "bool",
+      "reason": "Equality R=24 takes the cap branch with the same numerical count.",
+      "opcode": "compare.lt",
+      "args": [
+        "right_distance",
+        "shift24"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 28,
+      "result": "right_shift",
+      "semantic": "s = min(R,24)",
+      "bound": "0 <= s <= 24",
+      "reason": "The actual checked shift count is bounded even when R>63.",
+      "opcode": "select",
+      "args": [
+        "short_right",
+        "right_distance",
+        "shift24"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 29,
+      "result": "right_floor",
+      "semantic": "q = floor(T/2^s)",
+      "bound": "0 <= q <= T < 2^24",
+      "reason": "Checked logical right shift permits discarded low bits.",
+      "opcode": "int.shr.checked",
+      "args": [
+        "significand",
+        "right_shift"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 30,
+      "result": "right_restored",
+      "semantic": "J = q*2^s",
+      "bound": "0 <= J <= T < 2^24",
+      "reason": "Count valid and mathematical left-shift result fits; wrap has no effect.",
+      "opcode": "int.shl.checked",
+      "args": [
+        "right_floor",
+        "right_shift"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 31,
+      "result": "has_remainder",
+      "semantic": "rho = (T != J)",
+      "bound": "bool",
+      "reason": "For R<=24 detects the true remainder; for R>24 detects T!=0.",
+      "opcode": "compare.ne",
+      "args": [
+        "significand",
+        "right_restored"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 32,
+      "result": "floor_magnitude",
+      "semantic": "f = q*2^l",
+      "bound": "0 <= f <= 2^47",
+      "reason": "Three exponent partitions prove f=floor(Q*vc); E=150 forces T=2^23.",
+      "opcode": "int.shl.checked",
+      "args": [
+        "right_floor",
+        "left_shift"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 33,
+      "result": "round_magnitude_up",
+      "semantic": "ceil_mode != n",
+      "bound": "bool",
+      "reason": "Boolean inequality is XOR, including both negative-zero modes.",
+      "opcode": "compare.ne",
+      "args": [
+        "ceil_mode",
+        "negative"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 34,
+      "result": "increment_needed",
+      "semantic": "(ceil_mode != n) and rho",
+      "bound": "bool",
+      "reason": "Both operands are strict bool values.",
+      "opcode": "bool.and",
+      "args": [
+        "round_magnitude_up",
+        "has_remainder"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 35,
+      "result": "increment",
+      "semantic": "i = 1 if increment_needed else 0",
+      "bound": "i in {0,1}",
+      "reason": "Select is a u64 0/1 conversion.",
+      "opcode": "select",
+      "args": [
+        "increment_needed",
+        "one",
+        "zero"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 36,
+      "result": "rounded_magnitude",
+      "semantic": "A = f+i",
+      "bound": "0 <= A <= 2^47",
+      "reason": "An increment can occur only in the right-scaling region; at maximum f=2^47, rho=false.",
+      "opcode": "int.add.wrap",
+      "args": [
+        "floor_magnitude",
+        "increment"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 37,
+      "result": "extension",
+      "semantic": "Q*D with Q=2^24",
+      "bound": "0 <= Q*D < 2^54",
+      "reason": "Count 24 is valid; D<2^30 so no left-shift wrap.",
+      "opcode": "int.shl.checked",
+      "args": [
+        "excess_words",
+        "shift24"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 38,
+      "result": "extended_magnitude",
+      "semantic": "X = A+Q*D",
+      "bound": "0 <= X <= 2^47+Q*Dmax < 2^55",
+      "reason": "Sum fits u64; the upper bound holds for all nonfinite raw words too.",
+      "opcode": "int.add.wrap",
+      "args": [
+        "rounded_magnitude",
+        "extension"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 39,
+      "result": "bias",
+      "semantic": "B = 36028797018963968 = 2^55",
+      "bound": "u64 exact integer constant",
+      "reason": "Original UTF-8 decimal token preserved; no binary64 round trip.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":36028797018963968}"
+    },
+    {
+      "index": 40,
+      "result": "positive_biased",
+      "semantic": "B+X",
+      "bound": "0 < B+X < 2^56",
+      "reason": "Both branches are evaluated; this addition does not wrap.",
+      "opcode": "int.add.wrap",
+      "args": [
+        "bias",
+        "extended_magnitude"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 41,
+      "result": "negative_biased",
+      "semantic": "B-X",
+      "bound": "0 < B-X <= B",
+      "reason": "X<B, so the unselected negative branch is safe for positive inputs too.",
+      "opcode": "int.sub.wrap",
+      "args": [
+        "bias",
+        "extended_magnitude"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 42,
+      "result": "biased_value",
+      "semantic": "B-X if n else B+X",
+      "bound": "0 < value < 2^56",
+      "reason": "Equals B+Fext in floor mode and B+Cext in ceil mode; signed zeros both return B.",
+      "opcode": "select",
+      "args": [
+        "negative",
+        "negative_biased",
+        "positive_biased"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    }
+  ],
+  "main": [
+    {
+      "index": 1,
+      "result": "floor_mode",
+      "semantic": "false",
+      "bound": "bool",
+      "reason": "Exact bool literal.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "bool",
+      "attributes_exact_json": "{\"value\":false}"
+    },
+    {
+      "index": 2,
+      "result": "ceil_mode",
+      "semantic": "true",
+      "bound": "bool",
+      "reason": "Exact bool literal.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "bool",
+      "attributes_exact_json": "{\"value\":true}"
+    },
+    {
+      "index": 3,
+      "result": "a_floor_biased",
+      "semantic": "B+Fext(a)",
+      "bound": "0 < value < 2^56",
+      "reason": "Fresh lexical helper call with typed (u32,bool); all 42 operations covered.",
+      "opcode": "call",
+      "args": [
+        "a",
+        "floor_mode"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"function\":\"f32_unit_margin_biased\"}"
+    },
+    {
+      "index": 4,
+      "result": "b_ceil_biased",
+      "semantic": "B+Cext(b)",
+      "bound": "0 < value < 2^56",
+      "reason": "A separate fresh lexical helper invocation; no name capture.",
+      "opcode": "call",
+      "args": [
+        "b",
+        "ceil_mode"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"function\":\"f32_unit_margin_biased\"}"
+    },
+    {
+      "index": 5,
+      "result": "unit_grid",
+      "semantic": "Q=2^24",
+      "bound": "u64 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u64",
+      "attributes_exact_json": "{\"value\":16777216}"
+    },
+    {
+      "index": 6,
+      "result": "required_biased",
+      "semantic": "B+Cext(b)+Q",
+      "bound": "0 < value < 2^56",
+      "reason": "Upper bound B+2^47+Q*(Dmax+1)<2^56; wrap has no effect.",
+      "opcode": "int.add.wrap",
+      "args": [
+        "b_ceil_biased",
+        "unit_grid"
+      ],
+      "output_type": "u64",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 7,
+      "result": "unit_margin",
+      "semantic": "Fext(a) >= Cext(b)+Q",
+      "bound": "bool",
+      "reason": "Ordinary unsigned comparison; common bias cancels in mathematical integers.",
+      "opcode": "compare.ge",
+      "args": [
+        "a_floor_biased",
+        "required_biased"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 8,
+      "result": "magnitude_mask",
+      "semantic": "2^31-1",
+      "bound": "u32 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u32",
+      "attributes_exact_json": "{\"value\":2147483647}"
+    },
+    {
+      "index": 9,
+      "result": "magnitude_a",
+      "semantic": "ma = a & (2^31-1)",
+      "bound": "0 <= ma <= 2^31-1",
+      "reason": "Unsigned AND.",
+      "opcode": "bit.and",
+      "args": [
+        "a",
+        "magnitude_mask"
+      ],
+      "output_type": "u32",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 10,
+      "result": "magnitude_b",
+      "semantic": "mb = b & (2^31-1)",
+      "bound": "0 <= mb <= 2^31-1",
+      "reason": "Unsigned AND.",
+      "opcode": "bit.and",
+      "args": [
+        "b",
+        "magnitude_mask"
+      ],
+      "output_type": "u32",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 11,
+      "result": "infinity_magnitude",
+      "semantic": "0x7f800000 = 255*2^23",
+      "bound": "u32 exact constant",
+      "reason": "First exponent-255 positive magnitude encoding.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u32",
+      "attributes_exact_json": "{\"value\":2139095040}"
+    },
+    {
+      "index": 12,
+      "result": "finite_a",
+      "semantic": "ma < 0x7f800000",
+      "bound": "bool",
+      "reason": "Equivalent to exponent(a)<255 for all signs and payloads.",
+      "opcode": "compare.lt",
+      "args": [
+        "magnitude_a",
+        "infinity_magnitude"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 13,
+      "result": "finite_b",
+      "semantic": "mb < 0x7f800000",
+      "bound": "bool",
+      "reason": "Equivalent to exponent(b)<255 for all signs and payloads.",
+      "opcode": "compare.lt",
+      "args": [
+        "magnitude_b",
+        "infinity_magnitude"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 14,
+      "result": "both_finite",
+      "semantic": "finite_a and finite_b",
+      "bound": "bool",
+      "reason": "No nonfinite raw pair is accepted.",
+      "opcode": "bool.and",
+      "args": [
+        "finite_a",
+        "finite_b"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 15,
+      "result": "accept",
+      "semantic": "both_finite and unit_margin",
+      "bound": "bool",
+      "reason": "Helper safety was proved before this final gate; no lazy-gate assumption.",
+      "opcode": "bool.and",
+      "args": [
+        "both_finite",
+        "unit_margin"
+      ],
+      "output_type": "bool",
+      "attributes_exact_json": "{}"
+    },
+    {
+      "index": 16,
+      "result": "reject_code",
+      "semantic": "0",
+      "bound": "u32 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u32",
+      "attributes_exact_json": "{\"value\":0}"
+    },
+    {
+      "index": 17,
+      "result": "accept_code",
+      "semantic": "1",
+      "bound": "u32 exact constant",
+      "reason": "Literal is representable.",
+      "opcode": "const",
+      "args": [],
+      "output_type": "u32",
+      "attributes_exact_json": "{\"value\":1}"
+    },
+    {
+      "index": 18,
+      "result": "answer",
+      "semantic": "1 if accept else 0",
+      "bound": "answer in {0,1}",
+      "reason": "Finite pairs accept iff exact-real a-b>=1; all other pairs return 0.",
+      "opcode": "select",
+      "args": [
+        "accept",
+        "accept_code",
+        "reject_code"
+      ],
+      "output_type": "u32",
+      "attributes_exact_json": "{}"
+    }
+  ]
+}

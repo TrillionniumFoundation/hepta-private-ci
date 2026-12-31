@@ -1,0 +1,75 @@
+{
+  "schema": "pft.hia-unit-margin.all-input-proof-scope.v1",
+  "proof_kind": "Manual per-instruction mathematical refinement against one immutable public reference interpreter; not a machine-checked theorem",
+  "core_sha256": "10d468740291025b8175175c95c4f0e68c6d2de7947d7e18800eb51730209500",
+  "reference_repository": "TrillionniumFoundation/Hepta",
+  "reference_commit": "4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05",
+  "full_u32_pair_domain_cardinality_decimal": "18446744073709551616",
+  "conclusions": {
+    "specified_arithmetic_trap_impossible_for_all_raw_inputs": true,
+    "all_wrap_ops_equal_integer_arithmetic": true,
+    "shift_counts_at_most": 24,
+    "all_biased_values_below_power_of_two": 56,
+    "negative_and_positive_zero_equal_as_real_values": true,
+    "all_exponent_255_inputs_return_zero": true,
+    "finite_acceptance_iff_exact_real_difference_ge_one": true,
+    "return_values": [
+      0,
+      1
+    ]
+  },
+  "counts": {
+    "unique_source_ops": 60,
+    "helper_source_ops": 42,
+    "main_source_ops": 18,
+    "static_call_sites": 2,
+    "expanded_noncall_ops": 100,
+    "reference_dynamic_opcodes": 102,
+    "reference_vm_ticks": 108,
+    "reference_max_live_call_frames": 2
+  },
+  "semantic_evidence": {
+    "opcode_values_match_previously_observed_v8_catalog": true,
+    "shift_semantics_from_actual_pinned_reference_source": true,
+    "checked_shifts_trap_on_invalid_count_only": true,
+    "reference_left_shift_wraps_but_this_core_never_loses_high_bits": true
+  },
+  "execution_limits_scope": "Reference no-budget-stop claim requires max_steps >= 108 and max_call_depth >= 2; host/resource/admission failures are separate from arithmetic traps.",
+  "gates_still_open": [
+    {
+      "id": "G1",
+      "description": "No binding from the pinned reference interpreter SHA to any current deployed HIA invocation or old UNKNOWN request."
+    },
+    {
+      "id": "G2",
+      "description": "No actual Core admission/canonical shared emit/supplied ELF lowering refinement/ABI/native execution of this Core in this task."
+    },
+    {
+      "id": "G3",
+      "description": "Manual mathematical proof; no Lean/SMT/QF_BV checker invocation or whole-language checker correctness proof."
+    }
+  ],
+  "new_executions": {
+    "core": 0,
+    "oracle_workload": 0,
+    "solver": 0,
+    "model": 0,
+    "cloud": 0,
+    "old_tests": 0
+  },
+  "allowed_work_performed": [
+    "Read-only immutable GitHub source fetches",
+    "Static source/contract reading",
+    "Byte hashes and structural metadata binding",
+    "Authoring proof and archives"
+  ],
+  "original_artifacts_mutated": false,
+  "historical_unknown_jobs_modified": false,
+  "incidental_retention_event": {
+    "event": "First proof AddFile failed; local proof file observed at 0 bytes, invariants absent; full proof and invariants retained in agent store before call.",
+    "observed_workspace_free_bytes_after_failure": 2097152,
+    "explicit_errno_observed": false,
+    "recovery": "Write report in exclusive tmpfs path, save Library, copy exact final small artifacts into own persistent workspace directory if capacity allows.",
+    "scientific_attempts": 0
+  }
+}

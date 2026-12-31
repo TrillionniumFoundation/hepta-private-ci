@@ -1,0 +1,61 @@
+--- before/audit_runtime.py
++++ after/audit_runtime.py
+@@ -1,4 +1,5 @@
+ """Fixed local audit resource contract, source inventory, and process restrictions."""
++import encodings.cp437
+ import math
+ import os
+ from pathlib import Path
+@@ -86,10 +87,12 @@
+     return result,errors
+ 
+ 
+-def install_readonly_guard(reads, output):
++def install_readonly_guard(reads, output, qualification=False):
+     """Trusted same-process Python guard; not a hostile interpreter sandbox."""
+     allowed = {str(Path(p).resolve()) for p in reads}
+     output = Path(output).resolve()
++    require(type(qualification) is bool,"guard_mode")
++    write_names = ("CONTROLS.json",) if qualification else ("AUDIT_PRIVATE.json","AUDIT_PUBLIC.json")
+     def audit(event,args):
+         if event in ("subprocess.Popen","os.system","os.posix_spawn","os.posix_spawnp","os.fork","os.forkpty") \
+                 or event.startswith("socket."):
+@@ -100,7 +103,7 @@
+             writing = (isinstance(mode,str) and any(c in mode for c in "wax+")) or \
+                       (isinstance(flags,int) and bool(flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND)))
+             if writing:
+-                require(path.parent == output and path.name in ("AUDIT_PRIVATE.json","AUDIT_PUBLIC.json"),
++                require(path.parent == output and path.name in write_names,
+                         "independent_audit_write_roster")
+             else:
+                 require(str(path) in allowed,"independent_audit_read_roster")
+--- before/new_audit_test_helpers.py
++++ after/new_audit_test_helpers.py
+@@ -10,6 +10,7 @@
+ from audit_contract import FILES, PROTOCOL_PIN, TOKEN_COUNTS, request_contract, new_inputs_contract
+ from audit_wire import NPZ_CAPS, read_new_archive, read_arrays
+ from audit_evidence import record_plan
++from audit_runtime import install_readonly_guard
+ 
+ 
+ class Checks:
+@@ -103,6 +104,8 @@
+ 
+ 
+ def outer_shell(checks,out,details):
++    checks.yes("real_guard_before_first_zip",lambda:install_readonly_guard([],out,qualification=True))
++    details["real_guard_before_first_zip"] = True
+     files = {n:b"synthetic opaque shell payload, not an NPZ" for n in NPZ_CAPS}
+     roster = [{"name":n,"observed_bytes":len(b),"included":True,"identity":identity(b)} for n,b in files.items()]
+     manifest = encoded({"schema":"pft.kl-archive-contents.v1","files":roster,"complete_evidence_archive":True,"artifact_errors":[]})
+--- before/test_new_audit.py
++++ after/test_new_audit.py
+@@ -92,7 +92,7 @@
+     checks = Checks()
+     result["helper_calls"],result["helper_counts"] = checks.records,checks.counts
+     wall,cpu = time.monotonic(),time.process_time()
+-    functions = (profile,path_identity,request_pins,outer_shell,new_npz_layout,three_row_geometry,partial_record_counter,greedy_chain)
++    functions = (profile,path_identity,request_pins,partial_record_counter,outer_shell,new_npz_layout,three_row_geometry,greedy_chain)
+     for function in functions:
+         row = {"name":function.__name__,"status":"entered"}
+         result["groups"].append(row)

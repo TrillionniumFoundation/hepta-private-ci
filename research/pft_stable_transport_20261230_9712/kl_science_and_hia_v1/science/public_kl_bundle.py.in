@@ -1,0 +1,591 @@
+"""One normal public-ML request; fixed assets, bounded owned children, complete evidence gates."""
+import base64
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import stat
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+
+PAYLOAD = "__PAYLOAD_B85__"
+PAYLOAD_BYTES = "__PAYLOAD_BYTES__"
+PAYLOAD_SHA = "__PAYLOAD_SHA__"
+FREEZE_SHA = "__FREEZE_SHA__"
+TASK_DIRECTORY = "pft971240_pythia_kl_compare_v1"
+NORMAL_PROFILE = "public-ml-600s-work1g-art32m-v1"
+NORMAL_RESOURCE_SHA = "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+TOTAL_ADMISSION_WALL = 565
+PHASE_WALL = {"fetch":60,"science":480}
+SOURCE_BYTES_CAP = 262144
+SOURCE_MEMBER_CAP = 48
+SOURCE_UNPACKED_CAP = 524288
+FILE_CAP = 33554432
+META_SINGLE_CAP = 1048576
+META_TOTAL_CAP = 1572864
+INVENTORY_RESERVE = 65536
+ARCHIVE_CAP = 32252300
+OPERATOR_CAP = 262144
+NORMAL_ARTIFACT_CAP = 33554432
+ARTIFACT_MEMBER_CAP = 32
+STAGE_CAPS = {"PARENT_NEW32":32,"V3_NEW32":32,"KL_TEACHER":12,
+              "KL_PROTECT":32,"KL_FREE":12,"KL_NEW32":32}
+NPZ_CAPS = {"science/science/"+s+".npz":n*201736+698 for s,n in STAGE_CAPS.items()}
+NPZ_CAPS["science/science/KL_PATCH.npz"] = 3802
+ASSETS = {
+ "config.json":{"bytes":698,"sha256":"f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"},
+ "tokenizer.json":{"bytes":2114042,"sha256":"870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"},
+ "tokenizer_config.json":{"bytes":4834,"sha256":"eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"},
+ "model.safetensors":{"bytes":28143920,"sha256":"116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"}}
+META_NAMES = {"OPERATOR_EXCEPTION.private.json"}
+for _phase in ("fetch","science"):
+    META_NAMES.update(_phase+"/"+n for n in
+        ("STDOUT.private.txt","STDERR.private.txt","PROCESS_LIMITS.json","BOOTSTRAP_RESULT.json"))
+META_NAMES.update(("fetch/FETCH_RESULT.json","fetch/FETCH_EVENTS.jsonl","science/OFFLINE_GUARD.json"))
+META_NAMES.update("science/science/"+n for n in
+    ("RETENTION_INPUTS.json","CONSTRUCTION.private.json","KL_PATCH_MANIFEST.json","LOAD_SCHEMA.private.json",
+     "RESULTS.json","OUTPUT_MANIFEST.json","EXCEPTION.private.json","FORWARD_EVENTS.jsonl"))
+
+
+def require(value, code):
+    if not value:
+        raise ValueError(code)
+
+
+def identity(raw):
+    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for key,value in items:
+            require(key not in out,"OPERATOR_DUPLICATE_JSON_KEY")
+            out[key] = value
+        return out
+    return json.loads(raw,object_pairs_hook=pairs,
+        parse_constant=lambda _:require(False,"OPERATOR_NONFINITE_JSON"))
+
+
+def read(path, cap, receipt, stage):
+    counts = receipt["file_io"].setdefault(stage,{"attempted":0,"returned":0,"bytes_returned":0,"validated":0})
+    counts["attempted"] += 1
+    with Path(path).open("rb") as stream:
+        raw = stream.read(cap+1)
+    counts["returned"] += 1
+    counts["bytes_returned"] += len(raw)
+    require(len(raw) <= cap,"OPERATOR_READ_CAP")
+    counts["validated"] += 1
+    return raw
+
+
+def encoded(value):
+    return (json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
+
+
+def create(path, raw):
+    with Path(path).open("xb") as stream:
+        require(stream.write(raw) == len(raw),"OPERATOR_SHORT_WRITE")
+        stream.flush()
+    return identity(raw)
+
+
+def error_record(error):
+    message = str(error).encode("utf-8","backslashreplace")
+    return {"type":type(error).__name__,"message_prefix":message[:4096].decode("utf-8","replace"),
+        "message_bytes":len(message),"message_sha256":hashlib.sha256(message).hexdigest(),
+        "truncated":len(message)>4096}
+
+
+def admit(source, receipt):
+    require(type(PAYLOAD_BYTES) is int and 0 < PAYLOAD_BYTES <= SOURCE_BYTES_CAP and
+            len(PAYLOAD) <= 2*SOURCE_BYTES_CAP,"OPERATOR_SOURCE_ARCHIVE_SIZE_DECLARATION")
+    raw = base64.b85decode(PAYLOAD.encode("ascii"))
+    require(identity(raw) == {"bytes":PAYLOAD_BYTES,"sha256":PAYLOAD_SHA},"OPERATOR_SOURCE_ZIP_IDENTITY")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = archive.infolist()
+        names = [i.filename for i in infos]
+        require(0 < len(infos) <= SOURCE_MEMBER_CAP and len(set(names)) == len(names),"OPERATOR_SOURCE_ROSTER")
+        require(sum(i.file_size for i in infos) <= SOURCE_UNPACKED_CAP,"OPERATOR_SOURCE_UNPACKED_CAP")
+        for info in infos:
+            p = Path(info.filename)
+            require(info.filename.isascii() and len(info.filename.encode()) <= 80 and not p.is_absolute()
+                and ".." not in p.parts and not info.is_dir() and stat.S_ISREG(info.external_attr >> 16)
+                and not info.flag_bits & 1 and not info.extra and not info.comment
+                and info.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED),"OPERATOR_SOURCE_MEMBER")
+        freeze_raw = archive.read("SOURCE_FREEZE.json")
+        require(len(freeze_raw) <= 65536 and identity(freeze_raw)["sha256"] == FREEZE_SHA,
+                "OPERATOR_SOURCE_FREEZE_PIN")
+        freeze = parse(freeze_raw)
+        require(freeze["schema"] == "pft.pythia-kl-source-freeze.v1" and
+                set(names) == set(freeze["files"]) | {"SOURCE_FREEZE.json"},"OPERATOR_SOURCE_EXACT_ROSTER")
+        for name in names:
+            data = archive.read(name)
+            if name != "SOURCE_FREEZE.json":
+                require(identity(data) == freeze["files"][name],"OPERATOR_SOURCE_MEMBER_PIN")
+            p = source/name
+            p.parent.mkdir(parents=True,exist_ok=True)
+            create(p,data)
+    receipt["source_archive"],receipt["source_freeze"] = identity(raw),identity(freeze_raw)
+    return freeze
+
+
+def snapshot(source, freeze, receipt, stage):
+    require({p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()} ==
+            set(freeze["files"]) | {"SOURCE_FREEZE.json"},"OPERATOR_SOURCE_FINAL_ROSTER")
+    result = {}
+    for name,pin in freeze["files"].items():
+        p = source/name
+        require(not p.is_symlink() and stat.S_ISREG(p.lstat().st_mode),"OPERATOR_SOURCE_REGULAR_FILE")
+        result[name] = identity(read(p,SOURCE_UNPACKED_CAP,receipt,stage))
+        require(result[name] == pin,"OPERATOR_SOURCE_CHANGED")
+    result["SOURCE_FREEZE.json"] = identity(read(source/"SOURCE_FREEZE.json",65536,receipt,stage))
+    require(result["SOURCE_FREEZE.json"] == receipt["source_freeze"],"OPERATOR_SOURCE_FREEZE_CHANGED")
+    return result
+
+
+def artifact_paths(task, receipt):
+    counts = receipt["artifact_scan"]
+    counts["directory_scans_attempted"] += 1
+    paths = []
+    for group in ("fetch","science"):
+        root = task/group
+        if root.exists():
+            for p in sorted(root.rglob("*")):
+                counts["lstat_attempted"] += 1
+                st = p.lstat()
+                counts["lstat_returned"] += 1
+                require(not stat.S_ISLNK(st.st_mode),"OPERATOR_ARTIFACT_SYMLINK")
+                if stat.S_ISREG(st.st_mode):
+                    paths.append((p,st.st_size))
+                else:
+                    require(stat.S_ISDIR(st.st_mode),"OPERATOR_ARTIFACT_FILE_TYPE")
+    p = task/"OPERATOR_EXCEPTION.private.json"
+    if p.exists():
+        counts["lstat_attempted"] += 1
+        st = p.lstat()
+        counts["lstat_returned"] += 1
+        require(stat.S_ISREG(st.st_mode),"OPERATOR_EXCEPTION_FILE_TYPE")
+        paths.append((p,st.st_size))
+    counts["directory_scans_completed"] += 1
+    return paths
+
+
+def monitor_sizes(task, receipt):
+    paths = artifact_paths(task,receipt)
+    require(len(paths)+1 <= ARTIFACT_MEMBER_CAP,"OPERATOR_ARTIFACT_MEMBER_CAP")
+    meta, arrays = 0, 0
+    for p,size in paths:
+        name = p.relative_to(task).as_posix()
+        require(name.isascii() and len(name.encode()) <= 80,"OPERATOR_ARTIFACT_NAME_CAP")
+        if name in NPZ_CAPS:
+            require(size <= NPZ_CAPS[name],"OPERATOR_NPZ_BYTE_CAP")
+            arrays += size
+        else:
+            require(name in META_NAMES and size <= META_SINGLE_CAP,"OPERATOR_METADATA_FILE_CAP_OR_NAME")
+            meta += size
+    require(meta <= META_TOTAL_CAP-INVENTORY_RESERVE,"OPERATOR_METADATA_AGGREGATE_CAP")
+    require(arrays <= 30671862,"OPERATOR_ARRAY_AGGREGATE_CAP")
+    receipt["latest_artifact_size_observation"] = {"metadata_without_inventory":meta,"npz":arrays,
+        "files":len(paths),"inventory_reserve":INVENTORY_RESERVE,
+        "scope":"logical file sizes; not physical I/O or wire bytes"}
+    return paths
+
+
+def run_phase(phase, source, cache, output, deadline, receipt, helper):
+    wall = PHASE_WALL[phase]
+    record = {"phase":phase,"wall_limit_seconds":wall,"process_start_attempted":0,"process_started":0,
+        "child_terminal_received":False,"child_exit_code":None,"terminal_unknown":False,
+        "timed_out":False,"errors":[],"automatic_retry":False}
+    receipt["phases"][phase] = record
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    started, process = time.monotonic(), None
+    try:
+        require(started+wall+5 <= deadline,"OPERATOR_INSUFFICIENT_PHASE_WALL")
+        output.mkdir(mode=0o700,exist_ok=False)
+        environment = os.environ.copy()
+        environment["PYTHONDONTWRITEBYTECODE"] = "1"
+        with (output/"STDOUT.private.txt").open("xb") as stdout, (output/"STDERR.private.txt").open("xb") as stderr:
+            record["process_start_attempted"] = 1
+            process = subprocess.Popen([sys.executable,"-I","-B",str(source/"phase_bootstrap.py"),
+                "--phase",phase,"--source",str(source),"--cache",str(cache),"--out",str(output),
+                "--freeze-sha256",FREEZE_SHA],cwd=source,env=environment,
+                stdout=stdout,stderr=stderr,start_new_session=True)
+            record["process_started"] = 1
+            next_scan = started
+            while True:
+                if time.monotonic()-started >= wall:
+                    record["timed_out"] = True
+                    raise TimeoutError("OPERATOR_OWNED_PHASE_WALL")
+                waited = os.wait4(process.pid,os.WNOHANG)
+                terminal = helper.observe_terminal(process,record,waited,"normal_wait")
+                elapsed = time.monotonic()-started
+                if elapsed >= wall:
+                    record["timed_out"] = True
+                    raise TimeoutError("OPERATOR_TERMINAL_OBSERVED_AFTER_WALL")
+                if terminal:
+                    break
+                if time.monotonic() >= next_scan:
+                    monitor_sizes(output.parent,receipt)
+                    next_scan = time.monotonic()+0.1
+                time.sleep(min(0.02,max(0,wall-elapsed)))
+    except BaseException as error:
+        record["errors"].append(error_record(error))
+    finally:
+        try:
+            helper.cleanup_child(process,record)
+        except BaseException as error:
+            record["errors"].append({"cleanup_wrapper_error":error_record(error)})
+            record["terminal_unknown"] = not record.get("child_terminal_received",False)
+        try:
+            helper.finalize_cost(process,record,before,resource.getrusage(resource.RUSAGE_CHILDREN),
+                                 time.monotonic()-started)
+        except BaseException as error:
+            record["errors"].append({"cost_wrapper_error":error_record(error)})
+            record.update(complete_child_cost_available=False,whole_child_tree_cpu_seconds=None,
+                          waited_process_peak_rss_kib=None)
+        if process is None:
+            record["waited_process_peak_rss_kib"] = None
+            if record["process_start_attempted"]:
+                record.update(launch_outcome_unknown=True,terminal_unknown=True,
+                    complete_child_cost_available=False,whole_child_tree_cpu_seconds=None,
+                    partial_child_work_may_be_unknown=True)
+            else:
+                record["launch_outcome_unknown"] = False
+            record["no_handle_cost_scope"] = "Reaped-child delta is separate; no per-child peak is inferred."
+    return record
+
+
+def phase_success(phase, task, source, freeze, receipt):
+    observed = receipt["phases"][phase]
+    require(observed["child_terminal_received"] and observed["child_exit_code"] == 0
+            and not observed["timed_out"] and not observed["errors"]
+            and observed.get("cleanup_completed") is True
+            and not observed.get("cleanup_errors"),"OPERATOR_PHASE_TERMINAL_NOT_SUCCESSFUL")
+    raw = read(task/phase/"BOOTSTRAP_RESULT.json",65536,receipt,"bootstrap_"+phase)
+    result = parse(raw)
+    require(result["phase"] == phase and result["status"] == "entry_completed"
+        and result["entry_exit_code"] == 0 and result["bootstrap_exit_code"] == 0
+        and result["entry_exception"] is None and not result["errors"] and not result["receipt_errors"]
+        and result["source_before"] == result["source_after"] == freeze["files"]["phase_bootstrap.py"],
+        "OPERATOR_BOOTSTRAP_NOT_SUCCESSFUL")
+    limits = result["limits"]
+    expected = parse(read(source/"EXECUTION_PROTOCOL.json",65536,receipt,"phase_resource_contract"))["phase_resources"][phase]
+    require(limits["profile"] == expected and len(limits["affinity"]) == 1 and limits["nice"] >= 15,
+            "OPERATOR_ACTUAL_PHASE_PROFILE")
+    caps = {"CPU":[expected["cpu_soft_seconds"],expected["cpu_hard_seconds"]],
+            "AS":[expected["address_space_bytes"]]*2,"FSIZE":[expected["file_bytes"]]*2,
+            "CORE":[0,0],"NOFILE":[128,128]}
+    require(set(limits["actual_rlimits"]) == set(caps) and all(
+        type(value) is int and 0 <= value <= cap
+        for key,pair in caps.items() for value,cap in zip(limits["actual_rlimits"][key],pair))
+        and all(len(limits["actual_rlimits"][key]) == 2 for key in caps),
+        "OPERATOR_ACTUAL_RLIMITS")
+    observed["bootstrap_result_identity"] = identity(raw)
+    observed["bootstrap_result"] = result
+    monitor_sizes(task,receipt)
+    return result
+
+
+def check_fetch(task, source, freeze, receipt):
+    path = task/"fetch/FETCH_RESULT.json"
+    raw = read(path,65536,receipt,"fetch_result")
+    result = parse(raw)
+    receipt["fetch_result"],receipt["fetch_result_identity"] = result,identity(raw)
+    phase_success("fetch",task,source,freeze,receipt)
+    require(result["status"] == "completed_fixed_public_assets" and result["automatic_retry"] is False
+        and not result["errors"] and result["source_unchanged"] is True
+        and result["source_before"] == result["source_after"] == freeze["files"]["public_asset_fetch.py"],
+        "OPERATOR_FETCH_RESULT")
+    expected_order = ("tokenizer.json","tokenizer_config.json","model.safetensors")
+    require(type(result["assets"]) is list and len(result["assets"]) == 3,"OPERATOR_FETCH_ASSET_ROSTER")
+    for name,row in zip(expected_order,result["assets"]):
+        pin = ASSETS[name]
+        require(row["name"] == name and row["expected"] == {"name":name,**pin}
+            and row["status"] == "completed" and row["committed"] is True
+            and row["rehash_verified"] is True and row["acquisition_attempted"] == 1
+            and row["body_bytes_returned"] == row["disk_bytes_reported_written"] == pin["bytes"]
+            and 1 <= row["http_open_attempted"] <= 5 and 0 <= row["redirect_admitted"] <= 4,
+            "OPERATOR_FETCH_ASSET_IDENTITY_OR_COUNTS")
+    config = result["local_config_copy"]
+    require(config["source_read_attempted"] == config["source_read_returned"] ==
+        config["source_identity_validated"] == config["write_attempted"] == config["write_completed"] == 1
+        and config["source_bytes_read"] == config["disk_bytes_reported_written"] == 698,
+        "OPERATOR_CONFIG_COPY_COUNTS")
+    require({p.name for p in (task/"cache").iterdir()} == set(ASSETS),"OPERATOR_CACHE_EXACT_ROSTER")
+    return result
+
+
+def check_science(task, source, freeze, receipt, result):
+    phase_success("science",task,source,freeze,receipt)
+    require(result is not None,"OPERATOR_SCIENCE_RESULT_MISSING")
+    guard_raw = read(task/"science/OFFLINE_GUARD.json",65536,receipt,"offline_guard")
+    guard = parse(guard_raw)
+    receipt["offline_guard"] = guard
+    require(guard["installed"] is True and guard["entry_exit_code"] == 0 and guard["entry_exception"] is None
+        and guard["source_before"] == guard["source_after"] == freeze["files"]["phase_bootstrap.py"]
+        and all(guard["observed_counts"][k] == 0 for k in
+            ("network_attempts","subprocess_attempts","unexpected_weight_open_attempts","input_write_attempts")),
+        "OPERATOR_OFFLINE_GUARD")
+    require(result["completed"] is True and result["all_new_model_stages_completed"] is True
+        and not result["cleanup_errors"] and result["parent_restored_bitwise"] is True
+        and result["source_before"] == result["source_after"] == freeze["files"]
+        and result["new_patch_unchanged_after"] is True
+        and result["candidate_fixed_before_any_new_prefix_output"] is True
+        and result["new_patch_reloads_attempted"] == result["new_patch_reloads_completed"] == 1
+        and result["source_freeze_sha256"] == FREEZE_SHA,"OPERATOR_SCIENCE_COMPLETENESS")
+    require(type(result["finite_target_and_fitted_protection_passed"]) is bool
+        and result["new32_results_used_for_refit"] is False and result["automatic_retry"] is False
+        and result["new32_comparison"]["is_candidate_acceptance_gate"] is False
+        and result["new32_comparison"]["adaptive_selection"] is False
+        and result["original_npz_decodes"] == result["model_optimizer_or_backprop_calls"] ==
+            result["old_parent_or_v3_teacher_protect_free_calls_repeated"] == 0,"OPERATOR_SCIENCE_SCOPE")
+    require(len(result["load_counts"]) == 10 and all(type(x) is int and x == 1 for x in result["load_counts"].values()),
+            "OPERATOR_SINGLE_LOAD_COUNTS")
+    tc = result["tokenizer_counts"]
+    require(set(tc) == {a+"_"+b for a in ("init","encode","decode") for b in ("attempted","returned","validated")}
+        and all(type(tc[a+"_"+b]) is int and tc[a+"_"+b] == (1 if a == "init" else 32)
+                for a in ("init","encode","decode") for b in ("attempted","returned","validated")),
+        "OPERATOR_TOKENIZER_COUNTS")
+    counts = result["forward_counts"]
+    n = counts["attempted"]
+    require(type(n) is int and 144 <= n <= 152 and
+        n == counts["model_invocations"] == counts["returned_before_validation"] == counts["validated"]
+        and 0 < counts["processed_token_positions"] <= counts["position_cap"] <= 6594,
+        "OPERATOR_FORWARD_COUNTS")
+    raw = read(task/"science/science/RETENTION_INPUTS.json",65536,receipt,"retention_inputs")
+    inputs = parse(raw)
+    input_pin = result["new_inputs_before_model"]["identity"]
+    require(type(input_pin) is dict and set(input_pin) == {"path","bytes","sha256"}
+        and input_pin["path"] == "RETENTION_INPUTS.json"
+        and identity(raw) == {k:input_pin[k] for k in ("bytes","sha256")}
+        and inputs["S"] == result["new_inputs_before_model"]["S"] and
+        inputs["exact_forward_position_upper_bound"] == counts["position_cap"] == 450+3*inputs["S"]
+        and inputs["model_instances_before_freeze"] == inputs["forwards_before_freeze"] == 0,
+        "OPERATOR_NEW_INPUT_FREEZE")
+    for stage,cap in STAGE_CAPS.items():
+        row = counts["by_stage"][stage.lower()]
+        require(set(row) == {"attempted","returned","invocations","validated"}
+            and len(set(row.values())) == 1 and
+            (4 <= row["attempted"] <= cap if stage == "KL_FREE" else row["attempted"] == cap),
+            "OPERATOR_STAGE_COUNTS")
+        artifact = result["native_stage_artifacts"][stage.lower()]
+        p = task/"science/science"/(stage+".npz")
+        require(identity(read(p,NPZ_CAPS[p.relative_to(task).as_posix()],receipt,"stage_artifact_binding")) ==
+            {k:artifact[k] for k in ("bytes","sha256")},"OPERATOR_STAGE_FILE_BINDING")
+    require(identity(read(task/"science/science/KL_PATCH.npz",3802,receipt,"patch_artifact_binding")) ==
+        {k:result["new_patch"][k] for k in ("bytes","sha256")},"OPERATOR_PATCH_FILE_BINDING")
+    receipt["scientific_completed"] = True
+    receipt["scientific_gates_passed"] = result["finite_target_and_fitted_protection_passed"]
+
+
+def pack_results(task, receipt):
+    paths = artifact_paths(task,receipt)
+    inventory, bodies, meta_bytes, npz_bytes = [], [], 0, 0
+    for path,size in paths:
+        name = path.relative_to(task).as_posix()
+        record = {"name":name,"observed_bytes":size,"included":False,"identity":None}
+        inventory.append(record)
+        try:
+            require(len(bodies)+2 <= ARTIFACT_MEMBER_CAP,"OPERATOR_PACK_MEMBER_CAP")
+            require(name.isascii() and len(name.encode()) <= 80,"OPERATOR_PACK_NAME_CAP")
+            require(name in NPZ_CAPS or name in META_NAMES,"OPERATOR_PACK_FILE_NOT_DECLARED")
+            cap = NPZ_CAPS[name] if name in NPZ_CAPS else META_SINGLE_CAP
+            require(size <= cap,"OPERATOR_PACK_FILE_CAP")
+            raw = read(path,cap,receipt,"artifact_pack_reads")
+            record["identity"] = identity(raw)
+            require(len(raw) == size,"OPERATOR_ARTIFACT_CHANGED_DURING_PACK")
+            if name in NPZ_CAPS:
+                require(npz_bytes+len(raw) <= 30671862,"OPERATOR_PACK_ARRAY_TOTAL")
+                npz_bytes += len(raw)
+            else:
+                require(meta_bytes+len(raw) <= META_TOTAL_CAP-INVENTORY_RESERVE,"OPERATOR_PACK_METADATA_TOTAL")
+                meta_bytes += len(raw)
+            bodies.append((name,raw))
+            record["included"] = True
+        except BaseException as error:
+            record["error"] = {"type":type(error).__name__,"message_prefix":str(error)[:160]}
+            receipt["artifact_errors"].append({"name":name,**record["error"]})
+    receipt["artifact_inventory"] = inventory
+    receipt["artifact_npz_bytes"] = npz_bytes
+    receipt["artifact_metadata_bytes_without_inventory"] = meta_bytes
+    receipt["complete_evidence_archive"] = not receipt["artifact_errors"] and all(x["included"] for x in inventory)
+    manifest = encoded({"schema":"pft.kl-archive-contents.v1","files":inventory,
+        "complete_evidence_archive":receipt["complete_evidence_archive"],
+        "artifact_errors":receipt["artifact_errors"],"missing_science_is_not_zero_work":True,
+        "omitted_files_if_any_remain_unmodified_in_owned_task_directory":True})
+    require(len(manifest) <= INVENTORY_RESERVE and meta_bytes+len(manifest) <= META_TOTAL_CAP,
+            "OPERATOR_INVENTORY_METADATA_CAP")
+    bodies.append(("ARCHIVE_CONTENTS.json",manifest))
+    target = task/"RESULTS_ARCHIVE.zip"
+    with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_STORED,allowZip64=False) as archive:
+        for name,raw in bodies:
+            info = zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+            info.compress_type = zipfile.ZIP_STORED
+            info.extra,info.comment = b"",b""
+            archive.writestr(info,raw)
+    size = target.stat().st_size
+    require(size <= ARCHIVE_CAP and size <= npz_bytes+meta_bytes+len(manifest)+7574,
+            "OPERATOR_ARCHIVE_RAW_OVERHEAD_BOUND")
+    receipt["artifact_metadata_bytes_with_inventory"] = meta_bytes+len(manifest)
+    receipt["results_archive"] = identity(read(target,ARCHIVE_CAP,receipt,"archive_hash"))
+    receipt["archive_format"] = {"compression":"ZIP_STORED","members":len(bodies),
+        "npz_decodes":0,"outer_zip_overhead_bytes":size-sum(len(raw) for _,raw in bodies),
+        "raw_plus_headers_budget_verified":True}
+
+
+def main():
+    started, cpu = time.monotonic(),time.process_time()
+    deadline = started+TOTAL_ADMISSION_WALL
+    task = Path.cwd()/TASK_DIRECTORY
+    source, cache = task/"source", task/"cache"
+    receipt = {"schema":"pft.kl-public-supervisor.v1","status":"not_started",
+        "normal_route":NORMAL_PROFILE,"private_input_manifest_used":False,
+        "provider_stopped_or_released":"only authoritative normal execute/collect receipts can establish this",
+        "phases":{},"errors":[],"artifact_errors":[],"file_io":{},
+        "artifact_scan":{"directory_scans_attempted":0,"directory_scans_completed":0,
+                         "lstat_attempted":0,"lstat_returned":0},
+        "scientific_completed":False,"scientific_gates_passed":None,
+        "source_before":None,"source_after":None,"source_unchanged":False,
+        "science_forward_counts":None,"science_load_counts":None,"science_tokenizer_counts":None,
+        "checkpoint_in_result_archive":False,"automatic_retry":False,
+        "old_fetch_status":"UNKNOWN unchanged","possible_duplicate_old_acquisition_cost":True,
+        "normal_provider_or_monetary_cost":None,"physical_network_bytes":None}
+    task_created, freeze, fetch_ok, science_result = False,None,False,None
+    sys.dont_write_bytecode = True
+    try:
+        task.mkdir(mode=0o700,exist_ok=False)
+        task_created = True
+        source.mkdir(mode=0o700)
+        cache.mkdir(mode=0o700)
+        receipt["actual_source_before"] = identity(read(Path(__file__),SOURCE_BYTES_CAP,receipt,"actual_source_before"))
+        freeze = admit(source,receipt)
+        receipt["source_before"] = snapshot(source,freeze,receipt,"source_before")
+        protocol_raw = read(source/"EXECUTION_PROTOCOL.json",65536,receipt,"execution_protocol")
+        protocol = parse(protocol_raw)
+        receipt["execution_protocol"] = identity(protocol_raw)
+        normal = protocol["normal_route"]
+        require(normal["profile"] == NORMAL_PROFILE and normal["contract_sha256"] == NORMAL_RESOURCE_SHA
+            and normal["provider"] == "colab" and normal["accelerator"] == "cpu"
+            and normal["private_input_manifest"] is False and normal["package_installation"] is False
+            and normal["source_bytes_cap"] == SOURCE_BYTES_CAP
+            and normal["limits"] == {"max_artifact_bytes":NORMAL_ARTIFACT_CAP,"max_output_bytes":8388608,
+                "max_wall_seconds":600,"max_work_file_bytes":1073741824},"OPERATOR_NORMAL_ROUTE_BINDING")
+        require(protocol["phase_wall_seconds"] == PHASE_WALL and protocol["assets"] == ASSETS
+            and protocol["supervisor"]["phase_admission_wall_seconds"] == TOTAL_ADMISSION_WALL
+            and protocol["supervisor"]["metadata_total_bytes"] == META_TOTAL_CAP
+            and protocol["supervisor"]["result_archive_bytes"] == ARCHIVE_CAP
+            and protocol["supervisor"]["operator_result_bytes"] == OPERATOR_CAP
+            and protocol["supervisor"]["source_unpacked_bytes"] == SOURCE_UNPACKED_CAP,
+            "OPERATOR_EXECUTION_BUDGET_BINDING")
+        sys.path.insert(0,str(source))
+        import wire_process_cleanup_v2 as helper
+        import pre_fetch_environment
+        for module,name in ((helper,"wire_process_cleanup_v2.py"),(pre_fetch_environment,"pre_fetch_environment.py")):
+            require(Path(module.__file__).resolve() == source/name and
+                identity(read(source/name,65536,receipt,"parent_helper_pin")) == freeze["files"][name],
+                "OPERATOR_PARENT_HELPER_BINDING")
+        pre_fetch_environment.verify_environment(source,freeze,receipt)
+        run_phase("fetch",source,cache,task/"fetch",deadline,receipt,helper)
+        check_fetch(task,source,freeze,receipt)
+        fetch_ok = True
+        run_phase("science",source,cache,task/"science",deadline,receipt,helper)
+        path = task/"science/science/RESULTS.json"
+        if path.is_file():
+            raw = read(path,META_SINGLE_CAP,receipt,"science_result")
+            receipt["science_result_identity"] = identity(raw)
+            science_result = parse(raw)
+            receipt["science_forward_counts"] = science_result.get("forward_counts")
+            receipt["science_load_counts"] = science_result.get("load_counts")
+            receipt["science_tokenizer_counts"] = science_result.get("tokenizer_counts")
+            receipt["science_reported_status"] = science_result.get("status")
+            receipt["science_failure_if_reported"] = science_result.get("failure")
+        check_science(task,source,freeze,receipt,science_result)
+        receipt["status"] = "completed_passed" if receipt["scientific_gates_passed"] else "completed_with_failed_scientific_gates"
+    except BaseException as error:
+        receipt["status"] = "execution_failed"
+        receipt["errors"].append(error_record(error))
+        if task_created:
+            try:
+                tb = "".join(traceback.format_exception(type(error),error,error.__traceback__)).encode("utf-8","backslashreplace")
+                details = {"error":error_record(error),"traceback_prefix":tb[:98304].decode("utf-8","replace"),
+                    "traceback_bytes":len(tb),"traceback_sha256":hashlib.sha256(tb).hexdigest(),"truncated":len(tb)>98304}
+                raw = encoded(details)
+                require(len(raw) <= 131072,"OPERATOR_EXCEPTION_RECORD_CAP")
+                receipt["operator_exception"] = create(task/"OPERATOR_EXCEPTION.private.json",raw)
+            except BaseException as error2:
+                receipt["errors"].append({"operator_exception_write_failed":error_record(error2)})
+    finally:
+        receipt["fetch_completed_before_science_admission"] = fetch_ok
+        receipt["task_directory_created_by_this_invocation"] = task_created
+        science_phase = receipt["phases"].get("science")
+        possible_science = bool(science_phase and science_phase["process_start_attempted"])
+        receipt["science_child_start_attempted"] = possible_science
+        receipt["science_child_handle_returned"] = bool(science_phase and science_phase["process_started"])
+        receipt["science_partial_work_may_be_unknown"] = possible_science and receipt["science_forward_counts"] is None
+        if not possible_science:
+            receipt["science_forward_counts"] = {"attempted":0,"reason":"no science Popen attempt"}
+            receipt["science_load_counts"] = {"attempted":0,"reason":"no science Popen attempt"}
+            receipt["science_tokenizer_counts"] = {"attempted":0,"reason":"no science Popen attempt"}
+        try:
+            if freeze is not None:
+                receipt["source_after"] = snapshot(source,freeze,receipt,"source_after")
+                require(receipt["source_after"] == receipt["source_before"],"OPERATOR_SOURCE_PREPOST")
+                receipt["source_unchanged"] = True
+            if task_created and receipt.get("actual_source_before") is not None:
+                receipt["actual_source_after"] = identity(read(Path(__file__),SOURCE_BYTES_CAP,receipt,"actual_source_after"))
+                require(receipt["actual_source_after"] == receipt["actual_source_before"],"OPERATOR_ACTUAL_SOURCE_PREPOST")
+        except BaseException as error:
+            receipt["source_unchanged"] = False
+            receipt["status"] = "execution_failed"
+            receipt["errors"].append({"source_after_failure":error_record(error)})
+        if fetch_ok:
+            receipt["assets_final"] = {}
+            for name,pin in ASSETS.items():
+                try:
+                    receipt["assets_final"][name] = identity(read(cache/name,FILE_CAP,receipt,"assets_final"))
+                    require(receipt["assets_final"][name] == pin,"OPERATOR_ASSET_FINAL_PIN")
+                except BaseException as error:
+                    receipt["status"] = "execution_failed"
+                    receipt["errors"].append({"asset":name,"final_identity_failure":error_record(error)})
+        try:
+            if task_created:
+                pack_results(task,receipt)
+        except BaseException as error:
+            receipt["status"] = "execution_failed"
+            receipt["complete_evidence_archive"] = False
+            receipt["errors"].append({"archive_failure":error_record(error)})
+        if receipt["artifact_errors"] or not receipt.get("complete_evidence_archive",False):
+            receipt["status"] = "execution_failed"
+        receipt["operator_wall_seconds_before_receipt"] = time.monotonic()-started
+        receipt["operator_self_cpu_seconds_before_receipt"] = time.process_time()-cpu
+        receipt["operator_self_peak_rss_kib_before_receipt"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        receipt["cost_scope"] = (
+            "Each child wait4 CPU/RSS and wall includes its bootstrap, imports, work and exit; "
+            "known terminal is required for complete child costs, unknown CPU/RSS remain null. "
+            "Parent metadata, explicit hash reads, directory scans and packing are separate self costs. "
+            "Nested runner/bootstrap/fetch clocks are subsets, not additive. File counts are instrumented "
+            "logical reads, not complete Python/OS physical I/O; historical failures and original V3 are separate.")
+        receipt["wall_scope"] = "565s admission deadline, each phase timed independently including parent observation; final packing is under the normal 600s profile."
+        raw = encoded(receipt)
+        try:
+            require(task_created,"OPERATOR_TASK_NOT_OWNED")
+            require(len(raw) <= OPERATOR_CAP,"OPERATOR_RECEIPT_CAP")
+            require(len(raw)+receipt.get("results_archive",{}).get("bytes",0) <= NORMAL_ARTIFACT_CAP,
+                    "OPERATOR_NORMAL_ARTIFACT_TOTAL")
+            create(task/"OPERATOR_RESULT.json",raw)
+        except BaseException as error:
+            receipt["status"] = "execution_failed"
+            receipt["receipt_write_error"] = error_record(error)
+            raw = encoded(receipt)
+        print(raw.decode(),end="",flush=True)
+    return 0 if receipt["status"].startswith("completed_") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

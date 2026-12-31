@@ -1,0 +1,47 @@
+{
+  "schema": "pft.kl-array-audit.static-interface-peer.v1",
+  "freeze_sha256": "721460133a4e69c5a2ebb62e19291e361033d1fc266e98aa5ce9e85dae5e377d",
+  "outcome": "No remaining specific static blocker in requested three interfaces after codec R1 fix; no execution approval implied.",
+  "discovered": [
+    {
+      "id": "R1",
+      "status": "closed_in_source_not_executed",
+      "cause": "Guard precedes first ZIP; CP437 codec may load a stdlib file not in the read whitelist.",
+      "fix": "Explicit cp437 import before guard; actual write roster unchanged; finite qualification now enters real guard before first ZIP."
+    }
+  ],
+  "reviewed": {
+    "audit_python_full": 13,
+    "old_cleanup": "SHA-only this pass; no full source review",
+    "producer_science_full": 4,
+    "producer_outer": "selected full function/range review only",
+    "old_reader_source_bytes_match": true,
+    "old_core_source_bytes_match": true
+  },
+  "planned_only": {
+    "qualification_groups": 8,
+    "helper_entries": 30,
+    "helper_returns": 11,
+    "expected_rejections": 19,
+    "new_npz": 7,
+    "new_npy": 21,
+    "pointwise_Q_bound_calls": 64
+  },
+  "scope_limits": [
+    "old44 hidden raw plus outside SHA; no old full logits reread",
+    "new32 raw complete outside/hidden comparison",
+    "full parameter state is producer metadata, not fresh tensor hashing",
+    "exact pointwise softmax upper bounds, no population or all-prefix claim",
+    "producer approximate KL not recomputed and not acceptance gate"
+  ],
+  "executed": {
+    "audit_imports": 0,
+    "qualification": 0,
+    "npz_decodes": 0,
+    "scientific_array_reads": 0,
+    "model": 0,
+    "cloud": 0,
+    "old_tests": 0
+  },
+  "source_mutations": 0
+}

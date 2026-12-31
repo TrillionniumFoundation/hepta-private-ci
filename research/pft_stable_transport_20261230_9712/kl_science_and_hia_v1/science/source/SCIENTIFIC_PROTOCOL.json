@@ -1,0 +1,137 @@
+{
+  "capsule_preparation": {
+    "actual_archive_bytes": 91023,
+    "actual_archive_sha256": "c7ecd51626bc53bac9cd48a8639d4edbb05956967e87d3637fb3613ef42053bc",
+    "original_npz_reads_in_that_prior_preparation": 4,
+    "original_npz_reads_in_this_science": 0,
+    "prior_preparation_cpu_seconds": 1.907662,
+    "prior_preparation_is_not_repeated": true,
+    "prior_preparation_wall_seconds": 2.067109,
+    "source_freeze_sha256": "6fd816ad3f8b90b038a0e835ff57d11138193f55b475e07d09a727dd6c1e9b05",
+    "unique_completed_readonly_preparation": true
+  },
+  "inputs": {
+    "data/CAPSULE.json": {
+      "bytes": 92818,
+      "sha256": "6b6521724f1cad28789ba4e4a43894345287fd4e627b006f8db697b69054d923"
+    },
+    "data/CAPSULE_DATA.bin": {
+      "bytes": 26296,
+      "sha256": "de23f8c17c26b7106183dba4110c37f463654532dacfbc55ded68e7cfb8ccdce"
+    },
+    "data/ORIGINAL_ASSETS_MANIFEST.json": {
+      "bytes": 984,
+      "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+    },
+    "data/RETENTION_TEXTS_V1.json": {
+      "bytes": 3079,
+      "sha256": "ee27508a9bf432dfa451ad00ed9348456c8eacb59778e203fb19903ef5b37af4"
+    },
+    "data/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    }
+  },
+  "loader_compatibility": {
+    "accepted_modes": [
+      "identity",
+      "unique_legacy_head_rename"
+    ],
+    "all_tensor_finiteness_checked_by_this_helper": false,
+    "allowed_legacy_head_key": "embed_out.weight",
+    "checkpoint_dtypes": [
+      "torch.float16",
+      "torch.float32"
+    ],
+    "expected_head_key": "lm_head.weight",
+    "expected_state_dtype": "torch.float32",
+    "key_character_cap": 256,
+    "official_conversion_mapping_sha256": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c",
+    "official_model_source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+    "only_key_renaming": true,
+    "raw_header_duplicate_keys_checked_by_this_helper": false,
+    "raw_header_parser": "fixed safetensors.load_file, not reimplemented",
+    "schema": "hepta.pythia14m.strict-head-schema-policy.v2",
+    "strict_state_load": true,
+    "tensor_count_cap": 256,
+    "tensor_objects_preserved": true
+  },
+  "policy": {
+    "adaptive_selection": false,
+    "attention": "eager",
+    "batch_size": 1,
+    "cached_hidden_mismatch_action": "stop_without_extra_parent_forward",
+    "candidate_count": 1,
+    "capsule_binary_bytes": 26296,
+    "checkpoint": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "completed_negative_result_is_valid_measurement": true,
+    "device": "cpu",
+    "edited_rows": [
+      0,
+      2502,
+      4797
+    ],
+    "eos_id": 0,
+    "exact_positions_formula": "450+3*S",
+    "fitted_protection_count": 32,
+    "gamma": "5001/5000",
+    "lambda": "0",
+    "logit_processors": false,
+    "maximum_forwards": 152,
+    "maximum_positions_before_tokenization": 6594,
+    "model_instances": 1,
+    "model_revision": "f1545025bb394553a7f4e547db0874886f05ef9c",
+    "native_margin": "1",
+    "new_prefix_count": 32,
+    "new_prefix_maximum_tokens": 64,
+    "new_prefix_minimum_tokens": 1,
+    "new_retention_comparison_threshold": "1/5000",
+    "new_retention_used_for_fit": false,
+    "old_archive_sha256": "d229f2aef6c4417fc213a426ccbe70aeae3494fc6c5068fb02470dc0e34f7484",
+    "old_baseline_patch_unchanged": true,
+    "old_input_sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065",
+    "old_patch_sha256": "ed5a7dc75a30a0f5fbd14bf0381b60fcca9f66ffd910ff08c421d8d364500426",
+    "old_protection_logit_difference": "1/5000",
+    "old_unique_prefix_count": 44,
+    "optimizer_steps": 0,
+    "parent_head_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "safetensors_loads": 1,
+    "sampling": false,
+    "schema": "pft.pythia-kl-comparison-policy.v1",
+    "stored_candidate_frozen_before_first_new_prefix_output": true,
+    "strict_loads": 1,
+    "teacher_prefix_count": 12,
+    "threads": 1,
+    "tokenizer_decode": 32,
+    "tokenizer_encode": 32,
+    "tokenizer_init": 1,
+    "use_cache": false
+  },
+  "schema": "pft.pythia-kl-comparison-protocol.v1",
+  "scope": {
+    "cached_hidden_mismatch": "stop; no extra parent forward",
+    "f64_approximations": [
+      "exp/fsum in prior capsule",
+      "alpha",
+      "log",
+      "two SVDs",
+      "F32 storage"
+    ],
+    "fixed_surrogate": "lambda=0, four F64-derived masses represented as exact rationals",
+    "native_acceptance": [
+      "teacher margin at least 1",
+      "32 fitted protections at most 1/5000 with same argmax",
+      "four exact greedy sequences including EOS"
+    ],
+    "native_f32_global_KL_optimum_claimed": false,
+    "new32": "fixed synthetic comparison only; no method/threshold/lambda refit; not an iid or general-knowledge sample",
+    "new_candidate_freeze": "actual patch bytes read back before first parent_new32 forward",
+    "old_v3_patch": "fixed stored patch, never reconstructed",
+    "one_completed_negative_result": "valid completed experiment, not a successful candidate",
+    "pre_numeric_metadata": "full stdlib source/protocol/capsule contract before first NumPy import",
+    "tokenizer": "one exact local tokenizer after official class/version resolution, before model init/decode"
+  }
+}

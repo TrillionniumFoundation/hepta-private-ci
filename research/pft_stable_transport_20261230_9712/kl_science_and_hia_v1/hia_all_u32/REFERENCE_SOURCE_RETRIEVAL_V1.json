@@ -1,0 +1,140 @@
+{
+  "schema": "pft.hia-unit-margin.reference-source-retrieval.v1",
+  "repository": "TrillionniumFoundation/Hepta",
+  "ref": "4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05",
+  "core_sha256": "10d468740291025b8175175c95c4f0e68c6d2de7947d7e18800eb51730209500",
+  "read_method": "Normal read-only GitHub connector; no branch/ref/tree/file mutation; no source import or execution.",
+  "source_entries": [
+    {
+      "path": "hepta/hia_program.py",
+      "git_blob_sha": "1b6d74cd96378ee5a5c229cf9aef22a9df2113f8",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05/hepta/hia_program.py",
+      "full_snapshot_saved": true,
+      "reviewed_line_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          475,
+          916
+        ],
+        [
+          987,
+          1032
+        ]
+      ],
+      "review_scope": "Only listed ranges fully read; full file supplied for provenance. Keyword inventory scan is not full-file review."
+    },
+    {
+      "path": "hepta/hia_program_runtime.py",
+      "git_blob_sha": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05/hepta/hia_program_runtime.py",
+      "full_snapshot_saved": true,
+      "reviewed_line_ranges": [
+        [
+          1,
+          282
+        ],
+        [
+          439,
+          613
+        ]
+      ],
+      "review_scope": "Only listed ranges fully read; full file supplied for provenance. Keyword inventory scan is not full-file review."
+    },
+    {
+      "path": "hepta/hia_opcodes.py",
+      "git_blob_sha": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05/hepta/hia_opcodes.py",
+      "full_snapshot_saved": true,
+      "reviewed_line_ranges": [
+        [
+          1,
+          48
+        ],
+        [
+          126,
+          176
+        ],
+        [
+          223,
+          270
+        ],
+        [
+          310,
+          353
+        ]
+      ],
+      "review_scope": "Only listed ranges fully read; full file supplied for provenance. Keyword inventory scan is not full-file review."
+    },
+    {
+      "path": "docs/hia-opcode-catalog.v8.json",
+      "git_blob_sha": "eb8b173c13e0bc05fb0e390d8b3ce9c7a982174e",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05/docs/hia-opcode-catalog.v8.json",
+      "full_snapshot_saved": true,
+      "reviewed_line_ranges": [],
+      "review_scope": "Full JSON-value identity comparison with previously observed catalog; all 13 used instruction rows reviewed."
+    }
+  ],
+  "opcode_comparison": {
+    "old_sha_field": "94a65db4653777596572c8ceafe5a49448697c92077d2fe5ff6ddae29703362a",
+    "new_sha_field": "94a65db4653777596572c8ceafe5a49448697c92077d2fe5ff6ddae29703362a",
+    "old_core_schema": "hepta.hia.program.v8",
+    "new_core_schema": "hepta.hia.program.v8",
+    "old_keys": [
+      "admission_authority",
+      "authoring",
+      "backend_scope",
+      "catalog_sha256",
+      "conditional_effects",
+      "core_schema",
+      "function_contract",
+      "generated_checker_scope",
+      "instructions",
+      "not_generated_or_proved",
+      "profile",
+      "resource_checks",
+      "safety_certificate",
+      "schema",
+      "signature_rules",
+      "terminators",
+      "type_groups",
+      "types",
+      "word_bits"
+    ],
+    "new_keys": [
+      "admission_authority",
+      "authoring",
+      "backend_scope",
+      "catalog_sha256",
+      "conditional_effects",
+      "core_schema",
+      "function_contract",
+      "generated_checker_scope",
+      "instructions",
+      "not_generated_or_proved",
+      "profile",
+      "resource_checks",
+      "safety_certificate",
+      "schema",
+      "signature_rules",
+      "terminators",
+      "type_groups",
+      "types",
+      "word_bits"
+    ],
+    "used_opcode_entries_identical": true,
+    "differences": [],
+    "full_json_value_equal": true
+  },
+  "claims": {
+    "whole_repository_review": false,
+    "whole_interpreter_audit": false,
+    "core_executed": false,
+    "formal_solver_invoked": false,
+    "tests_rerun": false,
+    "remote_hia_runtime_queried": false,
+    "live_deployment_identity_bound": false
+  }
+}
