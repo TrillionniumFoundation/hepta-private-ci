@@ -1,0 +1,340 @@
+{
+  "runs": {
+    "actual_v1": {
+      "all_successfully_read_input_pins_after_matched": true,
+      "capsule_work": {
+        "exp_attempted": 603649,
+        "exp_returned": 603649,
+        "exp_validated": 603649,
+        "exp_zero_observed": 0,
+        "fsum_attempted": 12,
+        "fsum_returned": 12,
+        "fsum_validated": 12,
+        "hidden_words_inspected": 7936,
+        "native_f32_words_inspected": 2817024,
+        "npy_member_bytes_read": 11301848,
+        "npy_members_attempted": 12,
+        "npy_members_completed": 12,
+        "npz_archives_attempted": 4,
+        "npz_archives_completed": 4,
+        "outer_archives_attempted": 1,
+        "outer_archives_completed": 1,
+        "selected_member_bytes_returned": 11599577,
+        "selected_members_attempted": 9,
+        "selected_members_completed": 9
+      },
+      "child_exit_code": 0,
+      "forwards": 0,
+      "guard": {
+        "checkpoint_open_attempts": 0,
+        "forbidden_import_attempts": 0,
+        "network_or_process_attempts": 0
+      },
+      "model_loads": 0,
+      "operator_self_cpu_seconds_before_receipt": 0.014475371,
+      "outputs": [
+        {
+          "bytes": 26296,
+          "path": "CAPSULE_DATA.bin",
+          "sha256": "de23f8c17c26b7106183dba4110c37f463654532dacfbc55ded68e7cfb8ccdce"
+        },
+        {
+          "bytes": 92818,
+          "path": "CAPSULE.json",
+          "sha256": "6b6521724f1cad28789ba4e4a43894345287fd4e627b006f8db697b69054d923"
+        }
+      ],
+      "requested_resources": {
+        "address_space_bytes": 536870912,
+        "affinity_cpus": 1,
+        "automatic_retry": false,
+        "cpu_hard_seconds": 55,
+        "cpu_soft_seconds": 50,
+        "file_bytes": 4194304,
+        "kill_grace_seconds": 3,
+        "nice_at_least": 15,
+        "open_files": 64,
+        "outer_child_seconds": 60,
+        "term_grace_seconds": 2
+      },
+      "source_unchanged": true,
+      "status": "completed_passed",
+      "terminal_received": true,
+      "terminal_unknown": false,
+      "timeout": false,
+      "wait4_usage": {
+        "peak_rss_kib": 65728,
+        "system_seconds": 0.319411,
+        "user_seconds": 1.588251
+      },
+      "whole_child_cpu_seconds": 1.9076620000000002,
+      "whole_child_wall_seconds": 2.0671087419977994
+    },
+    "qualification_v1": {
+      "assertions": [
+        {
+          "label": "zero_lowest_argmax",
+          "passed": true
+        },
+        {
+          "label": "four_equal_hand_masses",
+          "passed": true
+        },
+        {
+          "label": "tiny_probability_counts",
+          "passed": true
+        },
+        {
+          "label": "signed_zero_tie_lowest_index",
+          "passed": true
+        },
+        {
+          "label": "outside_exact_signed_zero_bytes",
+          "passed": true
+        },
+        {
+          "label": "no_exp_in_baseline_summary",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_0x7f800000",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_rejected_before_exp_0x7f800000",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_0xff800000",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_rejected_before_exp_0xff800000",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_0x7fc00001",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_rejected_before_exp_0x7fc00001",
+          "passed": true
+        },
+        {
+          "label": "underflow_is_failure",
+          "passed": true
+        },
+        {
+          "label": "underflow_partial_cost",
+          "passed": true
+        },
+        {
+          "label": "injected_exp_counter_cap",
+          "passed": true
+        },
+        {
+          "label": "cap_before_libm_call",
+          "passed": true
+        },
+        {
+          "label": "injected_fsum_counter_cap",
+          "passed": true
+        },
+        {
+          "label": "late_cap_retains_completed_exp",
+          "passed": true
+        },
+        {
+          "label": "synthetic_panel_call_identity",
+          "passed": true
+        },
+        {
+          "label": "synthetic_panel_counts",
+          "passed": true
+        },
+        {
+          "label": "reject_call_id",
+          "passed": true
+        },
+        {
+          "label": "decode_count_call_id",
+          "passed": true
+        },
+        {
+          "label": "reject_prefix",
+          "passed": true
+        },
+        {
+          "label": "decode_count_prefix",
+          "passed": true
+        },
+        {
+          "label": "reject_completion",
+          "passed": true
+        },
+        {
+          "label": "decode_count_completion",
+          "passed": true
+        },
+        {
+          "label": "reject_capture_sha",
+          "passed": true
+        },
+        {
+          "label": "decode_count_capture_sha",
+          "passed": true
+        },
+        {
+          "label": "reject_dtype",
+          "passed": true
+        },
+        {
+          "label": "decode_count_dtype",
+          "passed": true
+        },
+        {
+          "label": "reject_archive_sha",
+          "passed": true
+        },
+        {
+          "label": "decode_count_archive_sha",
+          "passed": true
+        },
+        {
+          "label": "exact_nine_selected_members",
+          "passed": true
+        },
+        {
+          "label": "outer_selection_is_not_npz_decode",
+          "passed": true
+        },
+        {
+          "label": "selected_member_hash_refused",
+          "passed": true
+        },
+        {
+          "label": "archive_name_mapping_refused",
+          "passed": true
+        },
+        {
+          "label": "operator_roster_refused",
+          "passed": true
+        },
+        {
+          "label": "duplicate_json",
+          "passed": true
+        },
+        {
+          "label": "nonfinite_json",
+          "passed": true
+        },
+        {
+          "label": "bool_size",
+          "passed": true
+        },
+        {
+          "label": "relative_pin",
+          "passed": true
+        },
+        {
+          "label": "fixed_identity_before_open",
+          "passed": true
+        },
+        {
+          "label": "wrong_pin_zero_read",
+          "passed": true
+        },
+        {
+          "label": "real_cli_expected_failure_terminal",
+          "passed": true
+        },
+        {
+          "label": "real_cli_reaches_perform_schema",
+          "passed": true
+        },
+        {
+          "label": "real_cli_no_original_data_or_arrays",
+          "passed": true
+        },
+        {
+          "label": "real_cli_full_source_and_request_after_binding",
+          "passed": true
+        },
+        {
+          "label": "real_cli_guard_zero",
+          "passed": true
+        }
+      ],
+      "child_exit_code": 0,
+      "forwards": 0,
+      "groups": [
+        {
+          "name": "hand_computable_equal_masses",
+          "status": "passed"
+        },
+        {
+          "name": "signed_zero_and_byte_selection",
+          "status": "passed"
+        },
+        {
+          "name": "finite_and_underflow_rejection",
+          "status": "passed"
+        },
+        {
+          "name": "partial_work_caps_with_labelled_fault_injection",
+          "status": "passed"
+        },
+        {
+          "name": "new_stage_source_label_binding",
+          "status": "passed"
+        },
+        {
+          "name": "full_roster_selected_member_identity",
+          "status": "passed"
+        },
+        {
+          "name": "strict_metadata_and_fixed_pin_gate",
+          "status": "passed"
+        },
+        {
+          "name": "actual_subprocess_cli_rejection_before_original_input",
+          "status": "passed"
+        }
+      ],
+      "guard": {
+        "checkpoint_open_attempts": 0,
+        "forbidden_import_attempts": 0,
+        "network_or_extra_process_attempts": 0
+      },
+      "model_loads": 0,
+      "operator_self_cpu_seconds_before_receipt": 0.09826148500000001,
+      "original_npz_decodes": 0,
+      "requested_resources": {
+        "address_space_bytes": 536870912,
+        "affinity_cpus": 1,
+        "automatic_retry": false,
+        "cpu_hard_seconds": 55,
+        "cpu_soft_seconds": 50,
+        "file_bytes": 4194304,
+        "kill_grace_seconds": 3,
+        "nice_at_least": 15,
+        "open_files": 64,
+        "outer_child_seconds": 60,
+        "term_grace_seconds": 2
+      },
+      "source_unchanged": true,
+      "status": "completed_passed",
+      "terminal_received": true,
+      "terminal_unknown": false,
+      "timeout": false,
+      "wait4_usage": {
+        "peak_rss_kib": 17664,
+        "system_seconds": 0.209696,
+        "user_seconds": 0.811148
+      },
+      "whole_child_cpu_seconds": 1.0208439999999999,
+      "whole_child_wall_seconds": 1.502699283999391
+    }
+  },
+  "schema": "pft.kl.capsule-completed.public.v1"
+}
