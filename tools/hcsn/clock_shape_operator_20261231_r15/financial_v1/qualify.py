@@ -8,7 +8,7 @@ ENTRY_STARTED=time.monotonic()
 from fractions import Fraction as Q
 from pathlib import Path
 from types import MappingProxyType,ModuleType
-import argparse,hashlib,importlib.util,json,os,platform,resource,stat,struct,sys,traceback,uuid
+import argparse,hashlib,importlib.util,json,os,resource,stat,struct,sys,traceback,uuid
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[3]
 R14="tools/hcsn/parameter_taylor_field_20261231_r14"
@@ -223,7 +223,8 @@ class Run:
         self.phase("preflight")
         raw=self.manifest_path.read_bytes();manifest=strict(raw)
         self.result["manifest_identity"]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
-        self.result["environment"]={"python":sys.version,"platform":platform.platform(),
+        self.result["environment"]={"python":sys.version,"platform":sys.platform,
+            "uname":dict(zip(("sysname","nodename","release","version","machine"),os.uname())),
             "affinity":sorted(os.sched_getaffinity(0)),"rlimit_as":resource.getrlimit(resource.RLIMIT_AS),
             "rlimit_fsize":resource.getrlimit(resource.RLIMIT_FSIZE),"float_mant_dig":sys.float_info.mant_dig}
         before=self.source_identities();self.result["source_before"]=before
