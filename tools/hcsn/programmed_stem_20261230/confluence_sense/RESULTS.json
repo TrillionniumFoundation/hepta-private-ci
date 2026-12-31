@@ -1,0 +1,861 @@
+{
+  "decoded": "d9b63714e4ea083b0638e5ed3245ed94ce811b06365f3bfbd462361aec75cfb5",
+  "sensor": "6dd962963523185dff7df265f5bd8010b5bdcfa0f280f92f393b49bc9e6ab18b",
+  "parent": "9ed739d908da806c021146b0e6eff25644555d5ca663f5b27ef481e04b884ab5",
+  "augmented": "f6d45c98d9f94c4b711b518eb1031de75ff20710550a60d4734ec0355f80e2fd",
+  "inputs": {
+    "pen": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+    "optical": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+    "pcm": "a05abdf3d5263412abc96bf4ee8d422e88038dab9f87b64d7e7abf5af0a3a9bc",
+    "lengths": "597fcb6a2450806ce162247727e9e294b11e6a837e32f168d38a834aa4a647ae",
+    "ordered_names": "3c78844ade69e49d7e0911ade3ffd2a52b0fe09d2c34a2b43afe1cf7bf37a6d5",
+    "labels": "eb7a66d7b8d933ace8e4991c970691d81eb2e55044ea7e6f86294ed57a389706",
+    "q24": [
+      "34e2415494669f704b16cb456c5c9c6adb13fc1086e4f7fd8028f4ca5a3f3f6f",
+      "142d7aaa03e2d74e34f85fbd3ef24e318b458349098600f8916a7fc15d6211ac",
+      "02a93bffe8b36fddd072c2c6be0e5f0ca0bafe291c5d43ffd11c8d8713a4a6f5"
+    ],
+    "hia48_native_lerp": 36737280
+  },
+  "weights": {
+    "pen": {
+      "count": 58,
+      "step": 29536,
+      "threshold": 1586722074992,
+      "peakCoordinateError": 14768,
+      "maxSquaredNormDeviation": 26786494,
+      "reconstructedSHA256": "da0fb7f6993da9bfb153634772a687f5bad90dadf019c6e7e2fb05f69aaac29a"
+    },
+    "optical": {
+      "count": 51,
+      "step": 24465,
+      "threshold": 175489700280,
+      "peakCoordinateError": 12232,
+      "maxSquaredNormDeviation": 34070026,
+      "reconstructedSHA256": "ce973413ad1f99a0c309a222e8b8f9a9f67026c553ff3a3cd48dbfc982c60c43"
+    },
+    "voice": {
+      "count": 40,
+      "step": 60910,
+      "threshold": 24617109840798,
+      "peakCoordinateError": 30455,
+      "maxSquaredNormDeviation": 25033619,
+      "reconstructedSHA256": "b8124f5d3b1c64e8bc492ccc3f76de472a053a880e05e25a9ef7379328174064"
+    }
+  },
+  "faults": {
+    "invalidRejected": 7,
+    "tie": "refusal",
+    "domainEdges": 3
+  },
+  "real": {
+    "pen": {
+      "parent": {
+        "n": 3498,
+        "original": {
+          "correct": 2463,
+          "wrong": 1035,
+          "refused": 0
+        },
+        "scoreCount": 34980,
+        "maxScoreError": 462357959601,
+        "maxPairGapError": 752614108760,
+        "maxTopGapError": 705448501104,
+        "point": {
+          "correct": 2464,
+          "wrong": 1034,
+          "refused": 0,
+          "changed": 3,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 3,
+          "lostCorrect": 1,
+          "gainedCorrect": 2,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 2304,
+          "wrong": 801,
+          "refused": 393,
+          "changed": 393,
+          "lost": 393,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 159,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 393
+        },
+        "shell": {
+          "correct": 2392,
+          "wrong": 901,
+          "refused": 205,
+          "changed": 205,
+          "lost": 205,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 71,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 205
+        }
+      },
+      "augmented": {
+        "n": 3498,
+        "original": {
+          "correct": 2706,
+          "wrong": 792,
+          "refused": 0
+        },
+        "scoreCount": 34980,
+        "maxScoreError": 465580985726,
+        "maxPairGapError": 790551306335,
+        "maxTopGapError": 790551306335,
+        "point": {
+          "correct": 2707,
+          "wrong": 791,
+          "refused": 0,
+          "changed": 7,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 7,
+          "lostCorrect": 3,
+          "gainedCorrect": 4,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 2527,
+          "wrong": 560,
+          "refused": 411,
+          "changed": 411,
+          "lost": 411,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 179,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 411
+        },
+        "shell": {
+          "correct": 2635,
+          "wrong": 659,
+          "refused": 204,
+          "changed": 204,
+          "lost": 204,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 71,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 204
+        },
+        "refined": {
+          "revisited": 204,
+          "correct": 2636,
+          "wrong": 662,
+          "refused": 200,
+          "changed": 200,
+          "lost": 200,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 70,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 200
+        }
+      }
+    },
+    "optical": {
+      "parent": {
+        "n": 1797,
+        "original": {
+          "correct": 1195,
+          "wrong": 602,
+          "refused": 0
+        },
+        "scoreCount": 17970,
+        "maxScoreError": 638869691827,
+        "maxPairGapError": 1072993810726,
+        "maxTopGapError": 833271200136,
+        "point": {
+          "correct": 1198,
+          "wrong": 599,
+          "refused": 0,
+          "changed": 7,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 7,
+          "lostCorrect": 0,
+          "gainedCorrect": 3,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 1037,
+          "wrong": 358,
+          "refused": 402,
+          "changed": 402,
+          "lost": 402,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 158,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 402
+        },
+        "shell": {
+          "correct": 1105,
+          "wrong": 461,
+          "refused": 231,
+          "changed": 231,
+          "lost": 231,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 90,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 231
+        }
+      },
+      "augmented": {
+        "n": 1797,
+        "original": {
+          "correct": 1154,
+          "wrong": 643,
+          "refused": 0
+        },
+        "scoreCount": 17970,
+        "maxScoreError": 638869691827,
+        "maxPairGapError": 1072993810726,
+        "maxTopGapError": 833271200136,
+        "point": {
+          "correct": 1158,
+          "wrong": 639,
+          "refused": 0,
+          "changed": 7,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 7,
+          "lostCorrect": 0,
+          "gainedCorrect": 4,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 990,
+          "wrong": 365,
+          "refused": 442,
+          "changed": 442,
+          "lost": 442,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 164,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 442
+        },
+        "shell": {
+          "correct": 1069,
+          "wrong": 476,
+          "refused": 252,
+          "changed": 252,
+          "lost": 252,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 85,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 252
+        },
+        "refined": {
+          "revisited": 252,
+          "correct": 1072,
+          "wrong": 477,
+          "refused": 248,
+          "changed": 248,
+          "lost": 248,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 82,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 248
+        }
+      }
+    },
+    "voice": {
+      "parent": {
+        "n": 20,
+        "original": {
+          "correct": 9,
+          "wrong": 11,
+          "refused": 0
+        },
+        "scoreCount": 200,
+        "maxScoreError": 767817493970,
+        "maxPairGapError": 1348034878326,
+        "maxTopGapError": 899633402822,
+        "point": {
+          "correct": 9,
+          "wrong": 11,
+          "refused": 0,
+          "changed": 0,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 0,
+          "gainedCorrect": 0,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 8,
+          "wrong": 7,
+          "refused": 5,
+          "changed": 5,
+          "lost": 5,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 1,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 5
+        },
+        "shell": {
+          "correct": 8,
+          "wrong": 7,
+          "refused": 5,
+          "changed": 5,
+          "lost": 5,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 1,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 5
+        }
+      },
+      "augmented": {
+        "n": 20,
+        "original": {
+          "correct": 9,
+          "wrong": 11,
+          "refused": 0
+        },
+        "scoreCount": 200,
+        "maxScoreError": 767817493970,
+        "maxPairGapError": 1348034878326,
+        "maxTopGapError": 899633402822,
+        "point": {
+          "correct": 9,
+          "wrong": 11,
+          "refused": 0,
+          "changed": 0,
+          "lost": 0,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 0,
+          "gainedCorrect": 0,
+          "certainRefusal": null,
+          "uncertain": null
+        },
+        "box": {
+          "correct": 8,
+          "wrong": 7,
+          "refused": 5,
+          "changed": 5,
+          "lost": 5,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 1,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 5
+        },
+        "shell": {
+          "correct": 8,
+          "wrong": 7,
+          "refused": 5,
+          "changed": 5,
+          "lost": 5,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 1,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 5
+        },
+        "refined": {
+          "revisited": 5,
+          "correct": 8,
+          "wrong": 8,
+          "refused": 4,
+          "changed": 4,
+          "lost": 4,
+          "newlyAccepted": 0,
+          "switched": 0,
+          "lostCorrect": 1,
+          "gainedCorrect": 0,
+          "certainRefusal": 0,
+          "uncertain": 4
+        }
+      }
+    }
+  },
+  "recombined": {
+    "matched": {
+      "n": 2000,
+      "parent": {
+        "correct": 482,
+        "wrong": 9,
+        "refused": 1509
+      },
+      "original": {
+        "correct": 602,
+        "wrong": 9,
+        "refused": 1389
+      },
+      "point": {
+        "correct": 602,
+        "wrong": 9,
+        "refused": 1389,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "correct": 523,
+        "wrong": 0,
+        "refused": 1477,
+        "changed": 88,
+        "lost": 88,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 79,
+        "gainedCorrect": 0,
+        "certainRefusal": 1274,
+        "uncertain": 203
+      },
+      "shell": {
+        "correct": 540,
+        "wrong": 0,
+        "refused": 1460,
+        "changed": 71,
+        "lost": 71,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 62,
+        "gainedCorrect": 0,
+        "certainRefusal": 1314,
+        "uncertain": 146
+      }
+    },
+    "wrong_pen": {
+      "n": 2000,
+      "parent": {
+        "accepted": 24,
+        "refused": 1976
+      },
+      "original": {
+        "accepted": 40,
+        "refused": 1960
+      },
+      "point": {
+        "accepted": 40,
+        "refused": 1960,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "accepted": 24,
+        "refused": 1976,
+        "changed": 16,
+        "lost": 16,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 1916,
+        "uncertain": 60
+      },
+      "shell": {
+        "accepted": 24,
+        "refused": 1976,
+        "changed": 16,
+        "lost": 16,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 1940,
+        "uncertain": 36
+      }
+    },
+    "wrong_optical": {
+      "n": 2000,
+      "parent": {
+        "accepted": 0,
+        "refused": 2000
+      },
+      "original": {
+        "accepted": 18,
+        "refused": 1982
+      },
+      "point": {
+        "accepted": 18,
+        "refused": 1982,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "accepted": 0,
+        "refused": 2000,
+        "changed": 18,
+        "lost": 18,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 1974,
+        "uncertain": 26
+      },
+      "shell": {
+        "accepted": 18,
+        "refused": 1982,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 1981,
+        "uncertain": 1
+      }
+    },
+    "wrong_voice": {
+      "n": 2000,
+      "parent": {
+        "accepted": 0,
+        "refused": 2000
+      },
+      "original": {
+        "accepted": 0,
+        "refused": 2000
+      },
+      "point": {
+        "accepted": 0,
+        "refused": 2000,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "accepted": 0,
+        "refused": 2000,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 2000,
+        "uncertain": 0
+      },
+      "shell": {
+        "accepted": 0,
+        "refused": 2000,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "certainRefusal": 2000,
+        "uncertain": 0
+      }
+    }
+  },
+  "cycled": {
+    "n": 3498,
+    "parent": {
+      "correct": 803,
+      "wrong": 2,
+      "refused": 2693
+    },
+    "original": {
+      "correct": 996,
+      "wrong": 2,
+      "refused": 2500
+    },
+    "point": {
+      "correct": 999,
+      "wrong": 1,
+      "refused": 2498,
+      "changed": 6,
+      "lost": 2,
+      "newlyAccepted": 4,
+      "switched": 0,
+      "lostCorrect": 1,
+      "gainedCorrect": 4,
+      "certainRefusal": null,
+      "uncertain": null
+    },
+    "box": {
+      "correct": 765,
+      "wrong": 0,
+      "refused": 2733,
+      "changed": 233,
+      "lost": 233,
+      "newlyAccepted": 0,
+      "switched": 0,
+      "lostCorrect": 231,
+      "gainedCorrect": 0,
+      "certainRefusal": 2268,
+      "uncertain": 465
+    },
+    "shell": {
+      "correct": 827,
+      "wrong": 0,
+      "refused": 2671,
+      "changed": 171,
+      "lost": 171,
+      "newlyAccepted": 0,
+      "switched": 0,
+      "lostCorrect": 169,
+      "gainedCorrect": 0,
+      "certainRefusal": 2337,
+      "uncertain": 334
+    }
+  },
+  "fixtures": {
+    "authored": {
+      "n": 10,
+      "parent": {
+        "correct": 9,
+        "wrong": 0,
+        "refused": 1
+      },
+      "original": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0
+      },
+      "point": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      },
+      "shell": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      }
+    },
+    "seed0": {
+      "n": 10,
+      "parent": {
+        "correct": 9,
+        "wrong": 0,
+        "refused": 1
+      },
+      "original": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0
+      },
+      "point": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      },
+      "shell": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      }
+    },
+    "seed1": {
+      "n": 10,
+      "parent": {
+        "correct": 9,
+        "wrong": 0,
+        "refused": 1
+      },
+      "original": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0
+      },
+      "point": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": null,
+        "uncertain": null
+      },
+      "box": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      },
+      "shell": {
+        "correct": 10,
+        "wrong": 0,
+        "refused": 0,
+        "changed": 0,
+        "lost": 0,
+        "newlyAccepted": 0,
+        "switched": 0,
+        "lostCorrect": 0,
+        "gainedCorrect": 0,
+        "certainRefusal": 0,
+        "uncertain": 0
+      }
+    }
+  },
+  "nearTies": {
+    "pen": {
+      "n": 405,
+      "switched": 1,
+      "refused": 66,
+      "first": {
+        "left": 1,
+        "right": 2,
+        "right256": 128,
+        "old": 2,
+        "point": 1,
+        "guarded": -1
+      }
+    },
+    "optical": {
+      "n": 405,
+      "switched": 7,
+      "refused": 63,
+      "first": {
+        "left": 0,
+        "right": 3,
+        "right256": 132,
+        "old": 8,
+        "point": 3,
+        "guarded": -1
+      }
+    },
+    "voice": {
+      "n": 405,
+      "switched": 9,
+      "refused": 279,
+      "first": {
+        "left": 0,
+        "right": 3,
+        "right256": 128,
+        "old": 3,
+        "point": 0,
+        "guarded": -1
+      }
+    }
+  },
+  "bridge": [
+    {
+      "status": "hypothesis",
+      "answer": "0.38+0.67=1.05",
+      "wav": "b05366c8eef80369e5d2ef31f03b98d6f796ac407663fea1b52a8599a94c3447",
+      "poster": "b61e818c719c31d6538acd8ef8025ca20516a610eba84202c3f1497a8b4bedab",
+      "samples": 152080,
+      "cues": 16
+    },
+    {
+      "status": "rejected",
+      "answer": null,
+      "wav": "192172ac62487060b2e81b1da73982cdae00e526832a23e05bc84ec623a7710e",
+      "poster": "afea2b087654bffb05a8eb8fe0ac8249af86fefcd4af6a707374faaeb6cb5da6",
+      "samples": 9360,
+      "cues": 1
+    },
+    {
+      "status": "rejected",
+      "answer": null,
+      "wav": "192172ac62487060b2e81b1da73982cdae00e526832a23e05bc84ec623a7710e",
+      "poster": "afea2b087654bffb05a8eb8fe0ac8249af86fefcd4af6a707374faaeb6cb5da6",
+      "samples": 9360,
+      "cues": 1
+    }
+  ]
+}
