@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.g002.strict-H-fixed-inputs.source-only.v1",
+  "status": "SOURCE_ONLY_WAIT_EXACT_TWO_LOG_STREAMS",
+  "new_scientific_execution": 0,
+  "metadata": {
+    "git_blob": "bd9e9091c7fcab1ef5b6b01e24279ba951282d94",
+    "bytes": 418086,
+    "sha256": "d0e7fccde07db2cf059440f21fd4272ffe1850cd37454e826701bdeddbe86d25",
+    "child_full_read": true
+  },
+  "events": {
+    "original_archive_member": "science/EVENTS.000.jsonl",
+    "bytes": 875583,
+    "sha256": "4bfdc14bffa036e35fbdf0a1dac5d6f2f835fbdeea8739c4f12de20a17712632",
+    "child_full_read": false,
+    "expected_rows": 741
+  },
+  "risk": {
+    "original_archive_member": "science/RISK_CERTIFICATES.jsonl",
+    "bytes": 868567,
+    "sha256": "e3aa1bd2a87d7509b3b34d8c8741a6919018828cecf6ddb354de5de92d972cbb",
+    "child_full_read": false,
+    "expected_rows": 21
+  },
+  "selection": {
+    "arm": "stratified_global_only",
+    "label": "stratified_global_only.g001.trial.1",
+    "logical_generation": 2,
+    "current_member": "science/CURRENT.stratified_global_only.g002.json",
+    "value_identity": "950e38c5a9ed82da1082a51b07aa9b9ead7bfdb6852ca4c4f291ee3c867de4b9",
+    "atoms": 128
+  },
+  "probabilities": {
+    "kind": "fixed exact nominal uniform128",
+    "each": [
+      "1",
+      "128"
+    ],
+    "not_cotangents": true
+  },
+  "inverse_menu": [
+    {
+      "id": "G01",
+      "target": "SOURCE_COEFFICIENT_REAL_LIFT",
+      "rhs": "exact lift of retained training_law.summary rhs word",
+      "output_bits": 80
+    },
+    {
+      "id": "G02",
+      "target": "SOURCE_COEFFICIENT_REAL_LIFT",
+      "rhs": "exact lower endpoint of selected saved risk F interval",
+      "output_bits": 80
+    },
+    {
+      "id": "G03",
+      "target": "SOURCE_COEFFICIENT_REAL_LIFT",
+      "rhs": "exact upper endpoint of selected saved risk F interval",
+      "output_bits": 80
+    }
+  ],
+  "planned_new_calls": {
+    "H_inverse": 3,
+    "isqrt": 0,
+    "model_forward": 0,
+    "model_backward": 0,
+    "parameter_update": 0,
+    "provider": 0
+  },
+  "scope": {
+    "task_mixture": true,
+    "simultaneous_joint_law": false,
+    "machine_internal_rhs_observed": false,
+    "unrounded_waveform_error_qualified": false,
+    "full_DAG_evaluated": false
+  }
+}
