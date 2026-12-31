@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.hcsn.latest-six-directory.independent-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "head": "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+  "tree": "8e4d053d74029189756fb016fe97ea411ef9835c",
+  "baseline": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "scope": {
+    "ahead_commits": 88,
+    "compare_returned_files": 300,
+    "compare_used_as_complete_roster": false,
+    "directory_count": 6,
+    "full_tree_files": 89,
+    "full_tree_bytes": 2502648,
+    "materialized_verified_files": 87,
+    "not_fetched": [
+      "tools/hcsn/phase_network_20261230/gradient_and_loss.svg",
+      "tools/hcsn/phase_feedback_20261230/phase_feedback.svg"
+    ],
+    "dependencies_verified": 10,
+    "source_hash_comparisons": 108,
+    "leased_manifest_verified": 38
+  },
+  "claims": [
+    {
+      "id": "PF_REVERSE_MODE",
+      "kind": "source",
+      "paths": [
+        "tools/hcsn/parameter_flow_20261230/model.py",
+        "tools/hcsn/parameter_flow_20261230/results.json"
+      ],
+      "finding": "loss traverses reversed tape; reported synthetic fitting does not establish BP replacement"
+    },
+    {
+      "id": "PN_FORWARD_VARIATIONAL",
+      "kind": "source_and_reported_execution",
+      "paths": [
+        "tools/hcsn/phase_network_20261230/model.py",
+        "tools/hcsn/phase_network_20261230/results.json",
+        "tools/hcsn/phase_network_20261230/RUN_CONTEXT.json"
+      ],
+      "finding": "forward sensitivities plus gradient descent, two-cell conditional coupling; no broad-task speed or quality comparison"
+    },
+    {
+      "id": "HOPF_LOCAL",
+      "kind": "math_and_reported_execution",
+      "paths": [
+        "tools/hcsn/phase_feedback_20261230/model.py",
+        "tools/hcsn/phase_feedback_20261230/qualify.py",
+        "tools/hcsn/phase_feedback_20261230/results.json"
+      ],
+      "finding": "interval local Hopf coefficients; finite numerical cycles are not validated global or network-wide cycles"
+    },
+    {
+      "id": "GAUGE_SEVEN",
+      "kind": "math_and_reported_execution",
+      "paths": [
+        "tools/hcsn/feature_gauge_20261230/gauge.py",
+        "tools/hcsn/feature_gauge_20261230/results.json"
+      ],
+      "finding": "two observational redundancies; seven-coordinate local panel, not global identifiable semantics"
+    },
+    {
+      "id": "EDIT_FINITE_EXACT_ONLY",
+      "kind": "source_and_reported_execution",
+      "paths": [
+        "tools/hcsn/replayed_feature_edit_20261230/editor.py",
+        "tools/hcsn/replayed_feature_edit_20261230/QUALIFICATION.json",
+        "tools/hcsn/replayed_feature_edit_20261230/PAIRED_GUARD_QUALIFICATION.json"
+      ],
+      "findings": {
+        "holdout_rows": 102,
+        "holdout_max_drift": 0.05762412121937036,
+        "original_candidate_fallback_rows": 102,
+        "post_failure_guard_budget": 0.001,
+        "optimizer_or_model_reruns_in_audit": 0
+      }
+    },
+    {
+      "id": "ACT_AUTHORED_RECEIPT_ONLY",
+      "kind": "actual_artifact_bytes_and_source",
+      "paths": [
+        "tools/hcsn/leased_stem_20261230/model.py",
+        "tools/hcsn/leased_stem_20261230/task.py",
+        "tools/hcsn/leased_stem_20261230/JOINT_RESULTS.json"
+      ],
+      "finding": "all ACT continuous-state and theta columns are zero; exact receipt/missing/constant columns implement action rules"
+    },
+    {
+      "id": "COMMON_NORM_CONDITIONS",
+      "kind": "math_and_reported_execution",
+      "paths": [
+        "tools/hcsn/leased_stem_20261230/NETWORK_STABILITY_ZH.md",
+        "tools/hcsn/leased_stem_20261230/NATIVE_F64_WITNESS.json",
+        "tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS_ZH.md"
+      ],
+      "finding": "finite feedforward triangular recurrence, same inputs, common domain/norm/time conditions; real contraction is not strict F64 contraction or semantic preservation"
+    }
+  ],
+  "complex_admission": {
+    "fixed_main_has_no_precast_real_guard": [
+      "parameter_flow_20261230/model.py::renewal_step",
+      "parameter_flow_20261230/model.py::ParameterFlow.forward",
+      "parameter_flow_20261230/model.py::ParameterFlow.loss",
+      "parameter_flow_20261230/model.py::ParameterFlow.__init__"
+    ],
+    "inherited_by": "feature_gauge_20261230/gauge.py::FeatureFlow.forward/loss",
+    "scope": "static call-path review; root subsequently reported a distinct reproduction/fix; not executed in this audit"
+  },
+  "provenance_qualifications": [
+    "parameter_flow independent numerical record remains bound to old model hash; final admission inspection is separate",
+    "phase_network ORIGINAL and packaged independent receipt differ only in three execution fields; not a second reviewer",
+    "replayed drift guard budget followed the original holdout failure; not original preregistration",
+    "reported HIA and stability execution counts are existing receipts, not new executions"
+  ],
+  "actions": {
+    "scientific_executions": 0,
+    "model_imports": 0,
+    "numpy_imports": 0,
+    "optimizer_steps": 0,
+    "tests_run": 0,
+    "ci_submissions": 0,
+    "original_science_retries": 0,
+    "source_changes": 0,
+    "artifact_reads_and_hashes_only": true
+  },
+  "report": "LATEST_RESEARCH_AUDIT_ZH.md"
+}
