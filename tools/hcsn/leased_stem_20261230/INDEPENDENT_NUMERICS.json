@@ -1,0 +1,82 @@
+{
+  "coefficients": {
+    "cases": 1972,
+    "drives": 116,
+    "duration_max": 1e+300,
+    "duration_min": 5e-324,
+    "max_row_sum_excess": {
+      "boundary": 0.0,
+      "ready": 0.0
+    },
+    "minimum": {
+      "da": 0.0,
+      "db": 0.0,
+      "g": 0.0,
+      "ra": 0.0,
+      "rb": 0.0
+    }
+  },
+  "environment": {
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "high_precision_matrix_exponential": {
+    "cases": 165,
+    "decimal_digits": 100,
+    "worst": {
+      "absolute_error": 1.1102230246251565e-16,
+      "actual": [
+        0.9999999999999999,
+        0.0,
+        1.40625e-17,
+        0.9999999999999999,
+        5e-17
+      ],
+      "drive": -1000.0,
+      "duration": 1e-16,
+      "high_precision": [
+        0.9999999999999999,
+        0.0,
+        1.40625e-17,
+        1.0,
+        5e-17
+      ]
+    }
+  },
+  "independent_rk4": {
+    "cases": 630,
+    "max_absolute_error": 5.551115123125783e-15,
+    "substeps": 4096
+  },
+  "passed": true,
+  "review_source_sha256": "55f972ac8fe5e2c4b1ddfae13fea3df0c0f09096ff6ffd649ead6012c57d06cf",
+  "reviewed_model_sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+  "schema": "hepta.hcsn.affine-independent-numerics.v1",
+  "scipy_diagnostic": {
+    "cases": 928,
+    "limitation": "near-repeated-root SciPy result requires high-precision arbitration",
+    "used_as_acceptance_oracle": false,
+    "worst": {
+      "absolute_error": 0.00011022226730350582,
+      "actual": [
+        2.6786369618080778e-33,
+        1.255611075847547e-32,
+        0.3248908800964625,
+        2.678636961808116e-33,
+        0.6666666666666667
+      ],
+      "drive": 0.15130162448432952,
+      "duration": 100.0,
+      "scipy": [
+        2.6786369618080778e-33,
+        1.2638915260041227e-32,
+        0.325001102363766,
+        2.678636961808116e-33,
+        0.6666666666666667
+      ]
+    }
+  },
+  "scope": "frozen scalar gates; finite samples; no global network or universal FP theorem",
+  "wall_seconds": 10.435054807000142
+}

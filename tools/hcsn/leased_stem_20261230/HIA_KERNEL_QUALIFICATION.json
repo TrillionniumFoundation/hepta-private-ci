@@ -1,0 +1,343 @@
+{
+  "schema": "hepta.hcsn.triangular-affine-qualification.v1",
+  "checks": [
+    {
+      "name": "independent_hardware_bit_parity",
+      "cases": 4240,
+      "outputs": 8480,
+      "passed": true
+    },
+    {
+      "name": "independent_fraction_rounding",
+      "cases": 512,
+      "outputs": 1024,
+      "passed": true
+    },
+    {
+      "name": "matrix_exponential_renewal_trajectories",
+      "channels": 32,
+      "steps": 512,
+      "native_outputs": 32768,
+      "maximum_absolute_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "preexecution_host_input_rejections",
+      "cases": 6,
+      "passed": true
+    },
+    {
+      "name": "native_nonfinite_abort",
+      "cases": 16,
+      "passed": true
+    }
+  ],
+  "native_calls": 41248,
+  "native_abort_controls": [
+    {
+      "export": "renewal_boundary64",
+      "index": 0,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 0,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 1,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 1,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 2,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 2,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 3,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 3,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 4,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_boundary64",
+      "index": 4,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 0,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 0,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 1,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 1,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 2,
+      "bits": "9221120237041090560",
+      "returncode": -6
+    },
+    {
+      "export": "renewal_ready64",
+      "index": 2,
+      "bits": "9218868437227405312",
+      "returncode": -6
+    }
+  ],
+  "build": {
+    "schema": "hepta.hcsn.triangular-affine-software-binary64.v1",
+    "compiler_repository": "TrillionniumFoundation/Hepta",
+    "compiler_commit": "809f3523b585a33f2229db941de052cce9b35be8",
+    "compiler_implementation_sha256": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+    "binary64_reference_sha256": "84d11836231c5d07eed4fb1ccd029e48d4c9b8d7981f9503511b8b7626b637ae",
+    "source_sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+    "kernel_python_sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+    "abi": "u64 arguments and u64 result carrying IEEE-754 binary64 bits",
+    "rounding": "binary64 round-to-nearest ties-to-even after each multiply/add; no FMA",
+    "boundary_order": "add64(add64(mul64(db,b),mul64(g,a)),rb)",
+    "ready_order": "add64(mul64(da,a),ra)",
+    "domain": "finite inputs and finite result; violations abort in native code",
+    "host_adapter_domain": "each input absolute value <= 8, preventing intermediate overflow",
+    "claims": {
+      "direct_native_arithmetic": true,
+      "whole_model_hia_native": false,
+      "selfhost_compiler_used": false,
+      "sse2_specialization_used": false,
+      "q24_quantization_used": false,
+      "backend_refinement_proved": false
+    },
+    "build": {
+      "schema": "hepta.hia.program.direct-native.v1",
+      "ok": true,
+      "status": "native_emitted_not_executed",
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "shared",
+      "output": "/workspace/scratch/127ab2eff1ed/hia-local-qualification/affine64-qualified-v1/affine_step.so",
+      "supported_core_schemas": [
+        "hepta.hia.program.v1",
+        "hepta.hia.program.v2",
+        "hepta.hia.program.v3",
+        "hepta.hia.program.v4",
+        "hepta.hia.program.v5",
+        "hepta.hia.program.v6",
+        "hepta.hia.program.v7",
+        "hepta.hia.program.v8",
+        "hepta.hia.program.v9"
+      ],
+      "supported_opcodes": [
+        "bit.and",
+        "bit.not",
+        "bit.or",
+        "bit.xor",
+        "bool.and",
+        "bool.not",
+        "bool.or",
+        "borrow.mut",
+        "borrow.read",
+        "buffer.copy",
+        "buffer.copy_range",
+        "buffer.fill",
+        "buffer.fill_range",
+        "buffer.len",
+        "buffer.load",
+        "buffer.load.u64.be",
+        "buffer.load.u64.le",
+        "buffer.move_within",
+        "buffer.new",
+        "buffer.store",
+        "buffer.store.u64.be",
+        "buffer.store.u64.le",
+        "buffer.swap",
+        "buffer.try_new",
+        "call",
+        "chain.empty",
+        "chain.head_mut",
+        "chain.head_read",
+        "chain.is_empty",
+        "chain.pop",
+        "chain.try_push",
+        "compare.eq",
+        "compare.ge",
+        "compare.gt",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.add.wrap",
+        "int.cast",
+        "int.div.checked",
+        "int.mul.checked",
+        "int.mul.wrap",
+        "int.neg.checked",
+        "int.rem.checked",
+        "int.shl.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "int.sub.wrap",
+        "loan.end",
+        "owner.drop",
+        "owner.move",
+        "select"
+      ],
+      "input_sha256": "fb0802a42a95bdac1f559d4c8fa8c9f2e1cfc4fb082a309342d39748aa7de350",
+      "core_sha256": "fb0802a42a95bdac1f559d4c8fa8c9f2e1cfc4fb082a309342d39748aa7de350",
+      "implementation_sha256": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+      "machine_text_sha256": "edf2242ffb8905041510e6e94226e92ee14e0d8835ffd6690c252e7d59ab1f05",
+      "object_sha256": "dd5844a11a9cb53fc73f86e1431c66c4b0b8776927eaeeafde0b4608c2553307",
+      "artifact_sha256": "b904368062925df70beee2f3d72a45f7308986298a0a6b179fc8948987ed25b1",
+      "artifact_bytes": 31896,
+      "machine_text_bytes": 16356,
+      "exports": [
+        "renewal_boundary64",
+        "renewal_ready64"
+      ],
+      "binary_inventory": {
+        "schema": "hepta.elf-shared-abi.v1",
+        "format": "ELF64",
+        "machine": 62,
+        "kind": "ET_DYN",
+        "dynamic_exports": [
+          "renewal_boundary64",
+          "renewal_ready64"
+        ],
+        "unresolved_imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "abort"
+        ],
+        "source_exports_rechecked": true,
+        "claims": {
+          "binary_abi_observed": true,
+          "native_execution_proven": false,
+          "whole_language_memory_safety_proven": false,
+          "backend_refinement_proven": false
+        }
+      },
+      "build_host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "byteorder": "little",
+        "pointer_bits": 64,
+        "long_bits": 64,
+        "size_t_bits": 64
+      },
+      "toolchain": {
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+        "default_target": "x86_64-linux-gnu",
+        "mode": "c-driver",
+        "role": "link_generated_object_only"
+      },
+      "flags": [
+        "-shared",
+        "-Wl,-z,defs",
+        "-Wl,-z,noexecstack",
+        "-Wl,-z,relro",
+        "-Wl,-z,now",
+        "-Wl,--build-id=none",
+        "-Wl,--hash-style=both"
+      ],
+      "function_frames": {
+        "add64": 1312,
+        "mish_log32_shrjam_r46_v1": 272,
+        "mul64": 1312,
+        "multiply_high": 256,
+        "pack64": 832,
+        "shrjam": 112,
+        "finite64": 112,
+        "renewal_boundary64": 224,
+        "renewal_ready64": 160
+      },
+      "machine_plan_sha256": null,
+      "foreign_buffer_exports": [],
+      "implicit_profitability_optimizer_used": false,
+      "parent_death_guarded_linker": false,
+      "external_abi": "SysV AMD64 scalar C functions; resources and multiple results are internal",
+      "runtime_assumptions": [
+        "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+        "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+        "free releases a live allocation; libc memory functions implement their standard byte semantics",
+        "abort terminates execution; traps do not promise cleanup",
+        "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas"
+      ],
+      "claims": {
+        "standalone_core_reverified": true,
+        "direct_machine_code": true,
+        "llvm_ir_used": false,
+        "llvm_codegen_used": false,
+        "assembler_used": false,
+        "source_ast_required": false,
+        "rust_reference_required": false,
+        "rust_codegen_used": false,
+        "c_codegen_used": false,
+        "fallback_used": false,
+        "external_linker_used": true,
+        "native_execution_qualified": false,
+        "backend_refinement_proved": false,
+        "whole_language_soundness_proved": false,
+        "self_hosted": false,
+        "foreign_buffer_entrypoints_exposed": false
+      }
+    }
+  },
+  "compiler_root": "/workspace/scratch/127ab2eff1ed/upstream/Hepta",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "test_source_sha256": "7ff8c4600bef0016d5c7caa6a9db6468ddbdc919df46b78f1b809adbcfbf0995",
+  "elapsed_seconds": 2.6089694599997983,
+  "all_checks_passed": true,
+  "scope": "software binary64 state arithmetic; host arrays and coefficients; no full-model or throughput claim"
+}
