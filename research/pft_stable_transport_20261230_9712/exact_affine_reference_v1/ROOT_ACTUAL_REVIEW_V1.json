@@ -1,0 +1,166 @@
+{
+  "schema": "pft.exact-affine.root-actual-review.v1",
+  "status": "single_synthetic_qualification_passed",
+  "prepared_source_tree": "a1e1fb467f9308c0137596bb3cf3685ef8be1d91",
+  "source_unchanged": true,
+  "source_freeze": {
+    "bytes": 1688,
+    "sha256": "77601e98cfe681aa39145ca6567e1b3de9a15eba763ad445b2703576035b878b"
+  },
+  "operator_receipt": {
+    "bytes": 4864,
+    "sha256": "18c12f1a5654198f13697fd63278aad43850e0e08e25414d4c327032267d4e27"
+  },
+  "controls": {
+    "bytes": 65654,
+    "sha256": "72d8ad28d61a4258c1f53f60de525602583ffbf92a3d58598ed526e99752ef4a"
+  },
+  "authoritative_process": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 127,
+    "stderr_bytes": 0,
+    "automatic_retry": false
+  },
+  "root_original_bytes_verified": true,
+  "root_counts": {
+    "actual_major_operation_totals": {
+      "work_attempted": 1934,
+      "work_admitted": 1933,
+      "work_returned": 1930,
+      "work_validated": 1928
+    },
+    "totals_match": true,
+    "returns": 10,
+    "rejections": 24,
+    "sources_match": true,
+    "groups": [
+      {
+        "name": "general_prior",
+        "status": "passed",
+        "public_calls": 1,
+        "helper_calls": 0
+      },
+      {
+        "name": "dual_and_physical_axes",
+        "status": "passed",
+        "public_calls": 2,
+        "helper_calls": 0
+      },
+      {
+        "name": "exact_unreachable",
+        "status": "passed",
+        "public_calls": 1,
+        "helper_calls": 0
+      },
+      {
+        "name": "rank_zero",
+        "status": "passed",
+        "public_calls": 2,
+        "helper_calls": 0
+      },
+      {
+        "name": "stale_null_component",
+        "status": "passed",
+        "public_calls": 1,
+        "helper_calls": 0
+      },
+      {
+        "name": "six_rhs",
+        "status": "passed",
+        "public_calls": 2,
+        "helper_calls": 0
+      },
+      {
+        "name": "explicit_dyadic",
+        "status": "passed",
+        "public_calls": 1,
+        "helper_calls": 0
+      },
+      {
+        "name": "stored_finite",
+        "status": "passed",
+        "public_calls": 3,
+        "helper_calls": 0
+      },
+      {
+        "name": "input_and_context_rejections",
+        "status": "passed",
+        "public_calls": 14,
+        "helper_calls": 0
+      },
+      {
+        "name": "stored_rejections",
+        "status": "passed",
+        "public_calls": 4,
+        "helper_calls": 0
+      },
+      {
+        "name": "late_bit_cap_and_trace",
+        "status": "passed",
+        "public_calls": 2,
+        "helper_calls": 0
+      },
+      {
+        "name": "work_cap_fault",
+        "status": "passed",
+        "public_calls": 0,
+        "helper_calls": 1
+      }
+    ],
+    "max_fraction_bits_in_successful_public_returns": 256,
+    "late_bitcap_result_rejected": true
+  },
+  "cost": {
+    "complete_child_cpu_seconds": 0.054495,
+    "complete_child_wall_seconds": 0.06248335199779831,
+    "complete_child_peak_rss_kib": 22608,
+    "parent_self_cpu_before_final_serialization_seconds": 0.003841667,
+    "parent_wall_including_child_before_final_serialization_seconds": 0.06599817602545954,
+    "disjoint_cpu_seconds": 0.058336667,
+    "body_cpu_seconds_subset_only": 0.0050094840000000015,
+    "body_wall_seconds_subset_only": 0.004991971014533192,
+    "provider_or_currency_cost": null
+  },
+  "scope": {
+    "synthetic_only": true,
+    "model_calls": 0,
+    "real_parameter_reads": 0,
+    "npz_reads": 0,
+    "old_suite_reruns": 0,
+    "cloud_scientific_calls": 0,
+    "full_128_44_3_numerical_instance_executed": false,
+    "maximum_supported_contract": {
+      "d": 128,
+      "m": 44,
+      "k": 3
+    },
+    "bit_cap_checks_intermediate_result_after_arithmetic_return": true,
+    "production_constant_changed": false,
+    "internal_work_limit_fixture_uses_injected_counter_baseline": true,
+    "injected_counter_baseline_in_actual_totals": false,
+    "distributed_physical_execution_tested": false,
+    "native_F32_model_outputs_verified": false
+  },
+  "storage": {
+    "original_prepared_library_archive_retained": true,
+    "git_project_storage_exception_used": true,
+    "new_actual_library_upload_claimed": false,
+    "source_relocated_due_offline_workspace": true,
+    "own_completed_duplicate_staging_cleaned": true,
+    "canonical_compute_artifacts_preserved": true
+  },
+  "unknowns": {
+    "historical_greedy_fetch": "unchanged",
+    "historical_HIA_source_job": "unchanged"
+  },
+  "remaining": [
+    "exact affine solve on actual full 128x44 features",
+    "native storage installation and full model acceptance for this exact solver",
+    "physical multioperator communication/aggregation/recovery measurements",
+    "heldout and distributional retention"
+  ]
+}
