@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.hcsn.r7r2-replica.discovery.v1",
+  "scope": "pre-scientific discovery only",
+  "requests": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "colab",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "360",
+        "--json"
+      ],
+      "idempotency_key": "hcsn-ctmc-uniform-r7r2-replica-v2-colab-discovery-20261231",
+      "timeout_seconds": 60,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 10
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "360",
+        "--json"
+      ],
+      "idempotency_key": "hcsn-ctmc-uniform-r7r2-replica-v2-kaggle-discovery-20261231",
+      "timeout_seconds": 60,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 10
+    }
+  ],
+  "colab_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"evaluate\",\n      \"--provider\",\n      \"colab\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"360\",\n      \"--json\"\n    ],\n    \"created_unix_ms\": 1798733145644,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ccd9a62c-13a23-501d\",\n    \"idempotency_key\": \"hcsn-ctmc-uniform-r7r2-replica-v2-colab-discovery-20261231\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ccd9a62c-13a23-501d\",\n    \"request_digest\": \"e90839d4a7e2b1a70763aceef3b17e63a8e77ac430d30becfd6fc0c7de6b3aaf\",\n    \"request_fingerprint\": 16791734796163396007,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ccd9a62c-13a23-501d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ccd9a62c-13a23-501d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "colab_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ccd9a62c-13a23-501d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22424f4f5453545241505f4f5045524154494f4e5f4641494c4544225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a35312e3730383238362b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226b696e64223a22646570656e64656e63795f6d697373696e67222c2270726f7669646572223a22636f6c6162222c22736368656d61223a2268657074612e72656164696e6573732e6661696c7572652e7631222c227374616765223a226261636b656e645f636f6e737472756374696f6e227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a34362e3430313230352b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22424f4f5453545241505f4f5045524154494f4e5f4641494c4544225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a35332e3934383336362b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226b696e64223a22646570656e64656e63795f6d697373696e67222c2270726f7669646572223a22636f6c6162222c22736368656d61223a2268657074612e72656164696e6573732e6661696c7572652e7631222c227374616765223a226261636b656e645f636f6e737472756374696f6e227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a34362e3430313335302b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22424f4f5453545241505f4f5045524154494f4e5f4641494c4544225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a35312e3534323233362b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226b696e64223a22646570656e64656e63795f6d697373696e67222c2270726f7669646572223a22636f6c6162222c22736368656d61223a2268657074612e72656164696e6573732e6661696c7572652e7631222c227374616765223a226261636b656e645f636f6e737472756374696f6e227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a34362e3430313438392b30303a3030222c2270726f7669646572223a22636f6c6162222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a372e3534382c226f627365727665645f6174223a22323032362d31322d33315431363a30353a35332e3934383730342b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1388,\n    \"offset\": 0,\n    \"size\": 1388,\n    \"text\": \"{\\\"ok\\\":true,\\\"result\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"BOOTSTRAP_OPERATION_FAILED\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:51.708286+00:00\\\",\\\"failure_diagnostic\\\":{\\\"kind\\\":\\\"dependency_missing\\\",\\\"provider\\\":\\\"colab\\\",\\\"schema\\\":\\\"hepta.readiness.failure.v1\\\",\\\"stage\\\":\\\"backend_construction\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:46.401205+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"sunfo\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"BOOTSTRAP_OPERATION_FAILED\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:53.948366+00:00\\\",\\\"failure_diagnostic\\\":{\\\"kind\\\":\\\"dependency_missing\\\",\\\"provider\\\":\\\"colab\\\",\\\"schema\\\":\\\"hepta.readiness.failure.v1\\\",\\\"stage\\\":\\\"backend_construction\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:46.401350+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"tomas\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"BOOTSTRAP_OPERATION_FAILED\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:51.542236+00:00\\\",\\\"failure_diagnostic\\\":{\\\"kind\\\":\\\"dependency_missing\\\",\\\"provider\\\":\\\"colab\\\",\\\"schema\\\":\\\"hepta.readiness.failure.v1\\\",\\\"stage\\\":\\\"backend_construction\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:46.401489+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}}],\\\"elapsed_seconds\\\":7.548,\\\"observed_at\\\":\\\"2026-12-31T16:05:53.948704+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "kaggle_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"evaluate\",\n      \"--provider\",\n      \"kaggle\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"360\",\n      \"--json\"\n    ],\n    \"created_unix_ms\": 1798733129566,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2ccd9675e-13a23-501a\",\n    \"idempotency_key\": \"hcsn-ctmc-uniform-r7r2-replica-v2-kaggle-discovery-20261231\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ccd9675e-13a23-501a\",\n    \"request_digest\": \"4236743026d7a2932f6fa69ddf8dbe6b8e3225337f4f4e08b1f21cda4e88af37\",\n    \"request_fingerprint\": 4771128605404537491,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2ccd9675e-13a23-501a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2ccd9675e-13a23-501a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "kaggle_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2ccd9675e-13a23-501a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a33392e3231303336392b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a33302e3335303334372b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a2273756e666f222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a33382e3938353530382b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a33302e3335303635372b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d2c7b226163636f756e74223a22746f6d6173222c2261757468656e74696361746564223a66616c73652c22626c6f636b657273223a5b22485454505f4552524f52225d2c22636f6d706c657465645f6174223a22323032362d31322d33315431363a30353a34302e3437313139362b30303a3030222c226661696c7572655f646961676e6f73746963223a7b226170695f6572726f725f636f6465223a3430312c226170695f6572726f725f737461747573223a22554e41555448454e54494341544544222c22687474705f737461747573223a3430312c2272656d6f74655f6566666563745f756e6b6e6f776e223a747275652c227270635f616374696f6e223a2272656672657368227d2c226f627365727665645f6174223a22323032362d31322d33315431363a30353a33302e3335303832342b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a66616c73652c227265736f75726365223a7b22616363656c657261746f72223a22637075227d7d5d2c22656c61707365645f7365636f6e6473223a31302e3132312c226f627365727665645f6174223a22323032362d31322d33315431363a30353a34302e3437313438352b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1380,\n    \"offset\": 0,\n    \"size\": 1380,\n    \"text\": \"{\\\"ok\\\":true,\\\"result\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:39.210369+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:30.350347+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"sunfo\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:38.985508+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:30.350657+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}},{\\\"account\\\":\\\"tomas\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"HTTP_ERROR\\\"],\\\"completed_at\\\":\\\"2026-12-31T16:05:40.471196+00:00\\\",\\\"failure_diagnostic\\\":{\\\"api_error_code\\\":401,\\\"api_error_status\\\":\\\"UNAUTHENTICATED\\\",\\\"http_status\\\":401,\\\"remote_effect_unknown\\\":true,\\\"rpc_action\\\":\\\"refresh\\\"},\\\"observed_at\\\":\\\"2026-12-31T16:05:30.350824+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}}],\\\"elapsed_seconds\\\":10.121,\\\"observed_at\\\":\\\"2026-12-31T16:05:40.471485+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "scientific_submissions": 0
+}
