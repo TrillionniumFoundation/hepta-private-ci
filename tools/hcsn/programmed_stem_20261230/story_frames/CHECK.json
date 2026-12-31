@@ -1,0 +1,272 @@
+{
+ "items": [
+  {
+   "expected": "27",
+   "guess": [
+    "27",
+    "pair",
+    [
+     [
+      0,
+      9,
+      "add"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "13",
+   "guess": [
+    "13",
+    "pair",
+    [
+     [
+      0,
+      11,
+      "diff"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "17.5",
+   "guess": [
+    "17.5",
+    "pair",
+    [
+     [
+      6,
+      1,
+      "mul"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "12",
+   "guess": [
+    "12",
+    "pair",
+    [
+     [
+      7,
+      4,
+      "div"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "14",
+   "guess": [
+    "14",
+    "collect_spend",
+    [
+     [
+      0,
+      65,
+      "add"
+     ],
+     [
+      1,
+      66,
+      "diff"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "16",
+   "guess": [
+    "16",
+    "price_after",
+    [
+     [
+      0,
+      65,
+      "add"
+     ],
+     [
+      6,
+      65,
+      "mul"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": null,
+   "guess": [
+    null,
+    "arity",
+    []
+   ],
+   "match": true
+  },
+  {
+   "expected": "3.35",
+   "guess": [
+    "3.35",
+    "pair",
+    [
+     [
+      0,
+      1,
+      "add"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "16",
+   "guess": [
+    "16",
+    "parallel",
+    [
+     [
+      0,
+      73,
+      "add"
+     ],
+     [
+      0,
+      73,
+      "add"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": "62",
+   "guess": [
+    "62",
+    "two_outflows",
+    [
+     [
+      0,
+      65,
+      "add"
+     ],
+     [
+      1,
+      66,
+      "diff"
+     ]
+    ]
+   ],
+   "match": true
+  },
+  {
+   "expected": null,
+   "guess": [
+    null,
+    "conversion",
+    []
+   ],
+   "match": true
+  }
+ ],
+ "report": {
+  "arms": {
+   "direct": {
+    "count": 9,
+    "distinct_numeric": 13,
+    "multi": 4,
+    "readouts": 13,
+    "stream": "deb4422c076a99615b83995bce665804fcb49dd24ff554de1940f5532b525237"
+   },
+   "early": {
+    "count": 10,
+    "distinct_numeric": 14,
+    "multi": 4,
+    "readouts": 14,
+    "stream": "40c88bed8a99aa2f8065bfab7821f9140a1d680ee12549fb6723b775f819d095"
+   },
+   "main": {
+    "count": 9,
+    "distinct_numeric": 13,
+    "multi": 4,
+    "readouts": 13,
+    "stream": "deb4422c076a99615b83995bce665804fcb49dd24ff554de1940f5532b525237"
+   },
+   "no_mask": {
+    "count": 9,
+    "distinct_numeric": 13,
+    "multi": 4,
+    "readouts": 13,
+    "stream": "deb4422c076a99615b83995bce665804fcb49dd24ff554de1940f5532b525237"
+   },
+   "no_secondary": {
+    "count": 9,
+    "distinct_numeric": 13,
+    "multi": 4,
+    "readouts": 13,
+    "stream": "deb4422c076a99615b83995bce665804fcb49dd24ff554de1940f5532b525237"
+   },
+   "parent": {
+    "count": 4,
+    "distinct_numeric": 4,
+    "multi": 0,
+    "readouts": 4,
+    "stream": "d6e9f0789074bab9f87edd1b6ab0e57d344d87465becd445f2dac148c6c7f177"
+   },
+   "revised": {
+    "count": 7,
+    "distinct_numeric": 9,
+    "multi": 2,
+    "readouts": 9,
+    "stream": "241bad00065f955a3d59dae247a007cc4821768af1eaefc4e957368c320eff21"
+   },
+   "single": {
+    "count": 5,
+    "distinct_numeric": 5,
+    "multi": 0,
+    "readouts": 5,
+    "stream": "1c4943755e1b4ef369645f4869f6bfe78c97910690687258dcd6c6006e0e67e7"
+   }
+  },
+  "cell": {
+   "asm": "526e9ab9a610719af4097d0cd327806f355389a81eb1e2bfaadd0b01fa6bae90",
+   "core": "4a8f6ae3fabbec8623604e305b483f18ae18467fb6580e161a858aff94d3bad3",
+   "elf": "7f062c40e821aadedc8d24a443bdc149f4adc3bb03eef6aea5c5e8f6bc18527a",
+   "full_plane": "de90d0f5a7edd5b366a5abcec19084e83d7270b4a184617316d6a45301502e28",
+   "kind": "1B",
+   "manifest": "24ea2d34195a44b4524bafd63c3a0740d0b7772347a6060d379bc0aabd093be2",
+   "model": "43e4f47962a74ddc242de4a40e6e1c5cee22ac4d61274f8e72d925982243a9e6",
+   "object": "089ccd135b39fffc648755aa04f77902a79c6606b8c41ba8bdda7ee077f3fad7",
+   "source": "60437e0e5d8850d970ee7ef82bf723be78a18f2c812a3290e4c2a025cd413bb7"
+  },
+  "input": "99ff722315e0fc29ec7bf169d6c826daf859b651a202821df7409bb75332183f",
+  "native_clock": 243,
+  "numeric": {
+   "answers": 84,
+   "by_reason": {
+    "capacity": 0,
+    "fault": 0,
+    "invalid": 0,
+    "remainder": 0,
+    "upstream": 0,
+    "zero": 0
+   },
+   "calls": 84,
+   "digit_calls": {
+    "add": 148,
+    "mul": 20,
+    "sub": 68
+   },
+   "last_batch": null,
+   "last_status": "ok",
+   "native_calls": 84,
+   "rejected": 0
+  },
+  "size": 11
+ }
+}
