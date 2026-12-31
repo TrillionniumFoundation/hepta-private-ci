@@ -1,0 +1,268 @@
+{
+  "archived": {
+    "child_anchor": {
+      "reason": "CommitUncertain",
+      "rejected": "child"
+    },
+    "child_journal": {
+      "reason": "AcknowledgedHistoryMissing",
+      "rejected": "child"
+    },
+    "child_pair": {
+      "long_sequence": 17,
+      "parent_writable": false
+    },
+    "parent_anchor": {
+      "reason": "CommitUncertain",
+      "rejected": "parent"
+    },
+    "parent_journal": {
+      "reason": "AcknowledgedHistoryMissing",
+      "rejected": "parent"
+    },
+    "parent_pair": {
+      "parent_writable": true
+    }
+  },
+  "created": {
+    "kernels": {
+      "decisions": [
+        [
+          "slot-12",
+          "slot-12"
+        ],
+        [
+          "slot-12",
+          "slot-31"
+        ],
+        [
+          "slot-12",
+          "slot-5"
+        ],
+        [
+          "slot-12",
+          "slot-24"
+        ]
+      ],
+      "different_decisions": 3,
+      "mixed_steps": 8,
+      "separate": {
+        "child_shape": [
+          16,
+          8
+        ],
+        "cross_child_edges": 16,
+        "drop_cross_edges": {
+          "config_rejected": true,
+          "uncovered": 8
+        },
+        "projection_edges": 32,
+        "publishes_checkpoint": false,
+        "shape": [
+          32,
+          16
+        ],
+        "shared_partition_refused": true,
+        "topology_control": {
+          "coordinates_per_arm": 1632,
+          "cross_edges": 0,
+          "decoupled": {
+            "differences": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "divergent_steps": 0,
+            "first_divergence": null,
+            "global_top_k": 2,
+            "local_budget": 1,
+            "peak_aggregate_local_eligibility_q24": 42442836,
+            "pulse_period": 4
+          },
+          "global_competition": {
+            "differences": [
+              0,
+              67,
+              129,
+              127,
+              129
+            ],
+            "divergent_steps": 17,
+            "first_divergence": 0,
+            "global_top_k": 3,
+            "local_budget": 2,
+            "peak_aggregate_local_eligibility_q24": 42442836,
+            "pulse_period": 4
+          },
+          "global_l1": {
+            "differences": [
+              0,
+              0,
+              0,
+              0,
+              117
+            ],
+            "divergent_steps": 16,
+            "first_divergence": 1,
+            "global_top_k": 2,
+            "local_budget": 1,
+            "peak_aggregate_local_eligibility_q24": 134217726,
+            "pulse_period": 1
+          },
+          "planes": [
+            "temporal",
+            "activation",
+            "activity",
+            "threshold",
+            "eligibility"
+          ],
+          "sequence_length": 17
+        }
+      },
+      "shared": {
+        "accepted_by_raw_projection": [
+          "different_parent_cell_label",
+          "different_consecutive_generations"
+        ],
+        "child_shape": [
+          18,
+          18
+        ],
+        "invalid": 8,
+        "planes_checked": 5,
+        "shape": [
+          36,
+          36
+        ],
+        "sibling_preserved": true,
+        "tamper_refused": true,
+        "two_projections_consistent": true
+      },
+      "wrong_type_refused": 2
+    },
+    "temporal": {
+      "advice_available_ages_3_to_16": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "isolation_checks": {
+        "host_binding_rejected": true,
+        "invalid": 9,
+        "misaligned_but_complete_accepted_by_native": true,
+        "misaligned_sign_errors": 2,
+        "reset_erased_unfenced_child": true,
+        "reset_sign_errors": 12,
+        "sibling_superseded_prior_anchor": true,
+        "superseded_operation_rejected": true,
+        "unfenced_shadow_can_open": true
+      },
+      "lost_if_q24": [
+        32,
+        16
+      ],
+      "other_partition_unmodified": 14,
+      "parent_fenced": true,
+      "reset_after_fence_refused": true,
+      "routed_steps": 46,
+      "second_parent_fenced": true,
+      "sibling_after_fence": true,
+      "time_regression_refused": true,
+      "trace_digest": "24c74b9d6857cff9baa8f26bea1a9b5a78cab479e6481cadac0ba027794c5084",
+      "verified_context_ages": 544
+    }
+  },
+  "current": {
+    "long_sequence": 18,
+    "parent_writable": false
+  },
+  "event_slice": "196a6a95bfc000c8a4b97036a5d5a296c3aca3d9a76fe67a18cf4245c67ed0af",
+  "exact_bindings": 11,
+  "page": "018d5b94b365ae728e9582def8473a66d1ff3da140821ab12efb05f9a60f85cf",
+  "resumed": {
+    "kernels": {
+      "mixed_readback": 2
+    },
+    "temporal": {
+      "continued": 3,
+      "fences_confirmed": 2,
+      "readback_coordinates": 80,
+      "reopened": 3,
+      "target_order_refused": true,
+      "trace_after": "c63bab2ff070863a98ada6ada3f38d2993fec81b6d47715e3daef6cbe1afc3da",
+      "wrong_codec_refused": true,
+      "wrong_genesis_refused": true
+    }
+  },
+  "source": "6b1c5f943748344b708a6752b5294dde3cdde307",
+  "source_count": 97
+}
