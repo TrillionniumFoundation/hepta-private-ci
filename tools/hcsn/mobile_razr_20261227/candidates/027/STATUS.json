@@ -5,10 +5,10 @@
   "installed_version_last_observed": 568766026,
   "source_scope": {
     "java_candidate_files": 6,
-    "native_candidate_files": 6,
+    "native_candidate_files": 11,
     "original_java_recurrence_preserved": true,
     "actual_app_holder_artifact_config_integration_complete": false,
-    "derived_r4_runtime_bank_interfaces_present": false,
+    "derived_r4_runtime_bank_interfaces_present": true,
     "complete_buildable_app": false
   },
   "qualification": {
@@ -20,7 +20,10 @@
     "app_npu316_qualified": false,
     "gpu316_business_qualified": false,
     "all_apps_qualified": false,
-    "full_rsi_qualified": false
+    "full_rsi_qualified": false,
+    "native_jni_bridge_scope_host_syntax_compiled": true,
+    "original_r4_four_source_derivation_replayed": true,
+    "original_task_owner_survival_and_reconciliation_qualified": false
   },
   "execution_limits": {
     "new_phone_operations_in_this_checkpoint": 0,
@@ -38,11 +41,12 @@
   },
   "source_recovery": {
     "java": "java/SOURCE-RECOVERY.json",
-    "native": "Six complete acknowledged source edits recovered to immutable Git blobs; no post-disconnection local readback; complete native build not performed"
+    "native": "Six native bridge sources plus four exact R4 derived interfaces and JNI source. Actual HOST syntax and derivation replay passed; QNN/NDK linking and Android execution not performed."
   },
   "remaining": [
-    "Finish exact R4 runtime/bank derivation without changing frozen parents",
+    "Execute current HOST native/JNI concurrency and Java failure-boundary tests, retaining original results",
     "Finish actual App holder, library pins, profile/configuration and shared native admission",
+    "Keep the original task owner alive for pending cleanup and wire actual Stop/reconciliation without releasing unknown resources",
     "Build and inspect with the original Android/NDK/QNN toolchain",
     "Exercise actual App UID lifecycle and numerical parity within original deadlines",
     "Reconcile and release the pending original virtual-display setup before a new phone session",
@@ -61,8 +65,30 @@
   },
   "host_ci": {
     "workflow": ".github/workflows/hepta-razr-htp-host.yml",
-    "scope": "GitHub-hosted original constants/components and exact original stem reproduction",
-    "status": "CONFIGURED_NOT_YET_OBSERVED",
+    "scope": "GitHub HOST only; original constants/components, exact original stem, native C/JNI contracts and Java failure contracts",
+    "jobs": [
+      "original-constant-components",
+      "original-stem-reproduction",
+      "native-owner-contracts",
+      "java-failure-contracts"
+    ],
+    "status": "CURRENT_FOUR_JOB_REVISION_CONFIGURED_NOT_EXECUTED",
+    "previous_two_job_run": {
+      "run_id": 53052539814,
+      "head_sha": "fa7fba78336e98fc22cf77858afac5dc781799cb",
+      "observed_status": "queued",
+      "observed_conclusion": null,
+      "observed_at_utc": "2026-12-31T23:17:52Z"
+    },
     "phone_or_android_qualification": false
+  },
+  "host_contracts": {
+    "native_source_manifest": "native/host-tests/HOST-SOURCE-MANIFEST.json",
+    "java_source_manifest": "java/host-tests/HOST-TEST-SOURCES-r2.json",
+    "java_case_count_expected": 46,
+    "native_backend_fixture": "explicit synthetic backend; production registry and actual kernel UID in HOST child",
+    "java_backend_fixture": "failure-only JNI, separate explicit android.os HOST ports",
+    "actual_new_tests_executed": false,
+    "full_app_owner_recovery_qualified": false
   }
 }

@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: hepta-razr-htp-host-${{ github.ref }}
+  group: hepta-razr-htp-host-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -36,11 +36,17 @@ jobs:
         env:
           EXPECTED_SOURCE_SHA: ${{ github.sha }}
         run: test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Prepare the original editor numerical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/razr-editor-python"
+          "$RUNNER_TEMP/razr-editor-python/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r source/tools/hcsn/mobile_razr_20261227/phone_readout_editor/requirements.txt
       - name: Compile original constants and exercise scoped editor components
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/run_host_components_from_checkout.py \
+          "$RUNNER_TEMP/razr-editor-python/bin/python" -I source/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/run_host_components_from_checkout.py \
             --repo-root "$GITHUB_WORKSPACE/source" \
             --output-dir "$RUNNER_TEMP/razr-host-components"
       - name: Retain original HOST results
@@ -115,5 +121,113 @@ jobs:
           path: |
             ${{ runner.temp }}/razr-original-stem/RESULT.json
             ${{ runner.temp }}/razr-original-stem/leased-stem-java-f64.original-reproduced.bin
+          if-no-files-found: error
+          retention-days: 7
+
+  native-owner-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Replay original R4 derivation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/native/drafts/replay_r4_derivation.draft.py \
+            --original-r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --recipe "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native/R4-DERIVATION-MANIFEST.json" \
+            --output "$RUNNER_TEMP/razr-native-derivation"
+      - name: Compile and run C and JNI contracts with explicit synthetic backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/native/host-tests/run_host_contracts.py \
+            --native-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native" \
+            --native-java "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java" \
+            --r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --parameters "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c" \
+            --output "$RUNNER_TEMP/razr-native-host" --allow-sudo-test-child
+      - name: Retain original HOST results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-native-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-native-host/RESULT.json
+            ${{ runner.temp }}/razr-native-host/*.stdout
+            ${{ runner.temp }}/razr-native-host/*.stderr
+            ${{ runner.temp }}/razr-native-derivation/DERIVATION-RESULT.json
+          if-no-files-found: error
+          retention-days: 7
+
+  java-failure-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/java
+            tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_phone_gles/source
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: google/j2objc
+          ref: e8dcaceb23d5dc74f74d7c204b9a444942cbb801
+          path: aosp-json
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            jre_emul/android/platform/libcore/json/src/main/java/org/json
+      - name: Bind current and original AOSP commits
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C aosp-json rev-parse HEAD)" = e8dcaceb23d5dc74f74d7c204b9a444942cbb801
+      - name: Compile production wrapper and exercise failure-only JNI
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/run_host_java_tests.py \
+            --source-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/source" \
+            --json-root "$GITHUB_WORKSPACE/aosp-json/jre_emul/android/platform/libcore/json/src/main/java/org/json" \
+            --json-identities "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/AOSP-JSON-SOURCE-IDENTITIES.json" \
+            --dense-kernel "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_phone_gles/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel.java" \
+            --out "$RUNNER_TEMP/razr-java-host"
+      - name: Retain original HOST results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-java-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-java-host/RESULT.json
+            ${{ runner.temp }}/razr-java-host/RUN-STARTED.json
+            ${{ runner.temp }}/razr-java-host/*.stdout
+            ${{ runner.temp }}/razr-java-host/*.stderr
           if-no-files-found: error
           retention-days: 7
