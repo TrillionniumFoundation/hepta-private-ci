@@ -1,0 +1,5500 @@
+{
+ "gates": {
+  "all": false,
+  "attribution": false,
+  "joint_time": false,
+  "retention": true
+ },
+ "panels": {
+  "all": {
+   "bad_annotations": 0,
+   "comparison": {
+    "chart": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 62,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 24,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 39,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 17,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1240,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 76,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 30,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 49,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1454,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 83,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1374,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 75,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 48,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "ewma": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 63,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 40,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1240,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 79,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 33,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 52,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1454,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 83,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1374,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "reset": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 63,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 40,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1240,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 79,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 33,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 52,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1454,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 83,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1374,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 3,
+       "n": 162,
+       "old": 43,
+       "one_sided": 4.398822784423828e-05,
+       "win": 23
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 1,
+       "n": 68,
+       "old": 4,
+       "one_sided": 2.86102294921875e-06,
+       "win": 22
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 3,
+       "n": 119,
+       "old": 20,
+       "one_sided": 4.398822784423828e-05,
+       "win": 23
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 6,
+       "one_sided": 0.000244140625,
+       "win": 12
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 5,
+       "n": 162,
+       "old": 79,
+       "one_sided": 0.623046875,
+       "win": 5
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 1,
+       "n": 68,
+       "old": 30,
+       "one_sided": 0.1875,
+       "win": 4
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 5,
+       "n": 119,
+       "old": 52,
+       "one_sided": 0.623046875,
+       "win": 5
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 1,
+       "n": 119,
+       "old": 19,
+       "one_sided": 0.3125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 5,
+       "n": 162,
+       "old": 61,
+       "one_sided": 5.653710104525089e-05,
+       "win": 27
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 5,
+       "n": 68,
+       "old": 8,
+       "one_sided": 9.609758853912354e-05,
+       "win": 26
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 5,
+       "n": 119,
+       "old": 33,
+       "one_sided": 5.653710104525089e-05,
+       "win": 27
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 3,
+       "n": 119,
+       "old": 9,
+       "one_sided": 0.0063629150390625,
+       "win": 14
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    }
+   },
+   "n": 2033,
+   "reports": {
+    "all": {
+     "both": {
+      "any_schedule": {
+       "correct": 73,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.0001220703125,
+       "win": 13
+      },
+      "clock": {
+       "correct": 28,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "exact_time": {
+       "correct": 48,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.00048828125,
+       "win": 11
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1243,
+       "loss": 20,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.15616340373663462,
+       "win": 28
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 91,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.0001220703125,
+       "win": 13
+      },
+      "chosen": 171,
+      "clock": {
+       "correct": 38,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "emit": 108,
+      "exact_time": {
+       "correct": 61,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "false": 37,
+      "false_timed": 47,
+      "fixed_wrong": 1,
+      "full_slots": {
+       "correct": 22,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1459,
+       "loss": 13,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.11474050651304424,
+       "win": 21
+      },
+      "new_false": 16,
+      "new_wrong": 18,
+      "wrong": 39
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 97,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 1.9073486328125e-06,
+       "win": 19
+      },
+      "chosen": 198,
+      "clock": {
+       "correct": 36,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.00048828125,
+       "win": 11
+      },
+      "emit": 133,
+      "exact_time": {
+       "correct": 68,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 3.814697265625e-06,
+       "win": 18
+      },
+      "false": 68,
+      "false_timed": 65,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 20,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.2757421649012599,
+       "win": 25
+      },
+      "new_false": 35,
+      "new_wrong": 35,
+      "wrong": 71
+     }
+    },
+    "base": {
+     "both": {
+      "any_schedule": {
+       "correct": 60,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 22,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 37,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 16,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1235,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 133,
+      "clock": {
+       "correct": 32,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 82,
+      "exact_time": {
+       "correct": 51,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 31,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1451,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 138,
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 50,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1369,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "both": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "clock": {
+       "correct": 24,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "exact_time": {
+       "correct": 39,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "full_slots": {
+       "correct": 17,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 76,
+       "loss": 3,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 30,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 49,
+       "loss": 3,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 35,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 60,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 22,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 37,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 16,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1235,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 75,
+       "loss": 3,
+       "n": 162,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 133,
+      "clock": {
+       "correct": 29,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 81,
+      "exact_time": {
+       "correct": 48,
+       "loss": 3,
+       "n": 119,
+       "old": 51,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1451,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 138,
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 50,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1369,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_0.1B": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1243,
+       "loss": 1,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.0107421875,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1457,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1376,
+       "loss": 1,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_0.5B": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1243,
+       "loss": 1,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.0107421875,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1457,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1376,
+       "loss": 1,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_1B": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1242,
+       "loss": 2,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03271484375,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1456,
+       "loss": 1,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.0625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1376,
+       "loss": 1,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "english": {
+     "both": {
+      "any_schedule": {
+       "correct": 64,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1237,
+       "loss": 6,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.395263671875,
+       "win": 8
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 81,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "chosen": 138,
+      "clock": {
+       "correct": 34,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 53,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 1,
+      "full_slots": {
+       "correct": 22,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1457,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 21
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 88,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "chosen": 158,
+      "clock": {
+       "correct": 32,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "emit": 103,
+      "exact_time": {
+       "correct": 59,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.001953125,
+       "win": 9
+      },
+      "false": 42,
+      "false_timed": 44,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1372,
+       "loss": 8,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.3238029479980469,
+       "win": 11
+      },
+      "new_false": 9,
+      "new_wrong": 9,
+      "wrong": 45
+     }
+    },
+    "ewma": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "loose": {
+     "both": {
+      "any_schedule": {
+       "correct": 67,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "clock": {
+       "correct": 27,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "exact_time": {
+       "correct": 43,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1247,
+       "loss": 4,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.005908966064453125,
+       "win": 16
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 86,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.00390625,
+       "win": 8
+      },
+      "chosen": 151,
+      "clock": {
+       "correct": 37,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "emit": 97,
+      "exact_time": {
+       "correct": 58,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "false": 23,
+      "false_timed": 39,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1464,
+       "loss": 1,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.00048828125,
+       "win": 14
+      },
+      "new_false": 2,
+      "new_wrong": 4,
+      "wrong": 26
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 88,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "chosen": 163,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.00390625,
+       "win": 8
+      },
+      "emit": 106,
+      "exact_time": {
+       "correct": 60,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "false": 45,
+      "false_timed": 46,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1378,
+       "loss": 4,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.0245208740234375,
+       "win": 13
+      },
+      "new_false": 12,
+      "new_wrong": 12,
+      "wrong": 48
+     }
+    },
+    "reset": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 83,
+       "loss": 0,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple": {
+     "both": {
+      "any_schedule": {
+       "correct": 44,
+       "loss": 20,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.9998614192008972,
+       "win": 4
+      },
+      "clock": {
+       "correct": 5,
+       "loss": 19,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.9999895095825195,
+       "win": 2
+      },
+      "exact_time": {
+       "correct": 21,
+       "loss": 20,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.9998614192008972,
+       "win": 4
+      },
+      "full_slots": {
+       "correct": 7,
+       "loss": 10,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.99951171875,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1240,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 80,
+       "loss": 4,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.376953125,
+       "win": 6
+      },
+      "chosen": 136,
+      "clock": {
+       "correct": 31,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.8125,
+       "win": 2
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 53,
+       "loss": 4,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.376953125,
+       "win": 6
+      },
+      "false": 21,
+      "false_timed": 31,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 19,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1454,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 64,
+       "loss": 22,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.9973885603249073,
+       "win": 8
+      },
+      "chosen": 143,
+      "clock": {
+       "correct": 10,
+       "loss": 22,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.9988421499729156,
+       "win": 7
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 36,
+       "loss": 22,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.9973885603249073,
+       "win": 8
+      },
+      "false": 33,
+      "false_timed": 55,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 11,
+       "loss": 12,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.9754791259765625,
+       "win": 5
+      },
+      "intent": {
+       "correct": 1374,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 43,
+       "loss": 20,
+       "n": 162,
+       "old": 60,
+       "one_sided": 0.9999669790267944,
+       "win": 3
+      },
+      "clock": {
+       "correct": 4,
+       "loss": 19,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.9999990463256836,
+       "win": 1
+      },
+      "exact_time": {
+       "correct": 20,
+       "loss": 20,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.9999669790267944,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 6,
+       "loss": 10,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1235,
+       "loss": 0,
+       "n": 2033,
+       "old": 1235,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 4,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.5,
+       "win": 5
+      },
+      "chosen": 133,
+      "clock": {
+       "correct": 30,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "emit": 81,
+      "exact_time": {
+       "correct": 52,
+       "loss": 4,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 5
+      },
+      "false": 21,
+      "false_timed": 29,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 19,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1451,
+       "loss": 0,
+       "n": 2033,
+       "old": 1451,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 61,
+       "loss": 22,
+       "n": 162,
+       "old": 78,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "chosen": 138,
+      "clock": {
+       "correct": 8,
+       "loss": 22,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 33,
+       "loss": 22,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 53,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 9,
+       "loss": 12,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.996307373046875,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1369,
+       "loss": 0,
+       "n": 2033,
+       "old": 1369,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    }
+   }
+  },
+  "strict": {
+   "bad_annotations": 0,
+   "comparison": {
+    "chart": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 61,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 24,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 39,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 17,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1222,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 75,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 30,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 49,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1436,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 82,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1356,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 74,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 48,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "ewma": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 62,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 40,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1222,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 33,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 52,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1436,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 82,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1356,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "reset": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 62,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 40,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1222,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 78,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 33,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 52,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1436,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 82,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 29,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 55,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 20,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1356,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 3,
+       "n": 161,
+       "old": 42,
+       "one_sided": 4.398822784423828e-05,
+       "win": 23
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 1,
+       "n": 68,
+       "old": 4,
+       "one_sided": 2.86102294921875e-06,
+       "win": 22
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 3,
+       "n": 119,
+       "old": 20,
+       "one_sided": 4.398822784423828e-05,
+       "win": 23
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 6,
+       "one_sided": 0.000244140625,
+       "win": 12
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 5,
+       "n": 161,
+       "old": 78,
+       "one_sided": 0.623046875,
+       "win": 5
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 1,
+       "n": 68,
+       "old": 30,
+       "one_sided": 0.1875,
+       "win": 4
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 5,
+       "n": 119,
+       "old": 52,
+       "one_sided": 0.623046875,
+       "win": 5
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 1,
+       "n": 119,
+       "old": 19,
+       "one_sided": 0.3125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 5,
+       "n": 161,
+       "old": 60,
+       "one_sided": 5.653710104525089e-05,
+       "win": 27
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 5,
+       "n": 68,
+       "old": 8,
+       "one_sided": 9.609758853912354e-05,
+       "win": 26
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 5,
+       "n": 119,
+       "old": 33,
+       "one_sided": 5.653710104525089e-05,
+       "win": 27
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 3,
+       "n": 119,
+       "old": 9,
+       "one_sided": 0.0063629150390625,
+       "win": 14
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    }
+   },
+   "n": 2014,
+   "reports": {
+    "all": {
+     "both": {
+      "any_schedule": {
+       "correct": 72,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.0001220703125,
+       "win": 13
+      },
+      "clock": {
+       "correct": 28,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "exact_time": {
+       "correct": 48,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.00048828125,
+       "win": 11
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1225,
+       "loss": 20,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.15616340373663462,
+       "win": 28
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 90,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.0001220703125,
+       "win": 13
+      },
+      "chosen": 170,
+      "clock": {
+       "correct": 38,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "emit": 108,
+      "exact_time": {
+       "correct": 61,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "false": 37,
+      "false_timed": 47,
+      "fixed_wrong": 1,
+      "full_slots": {
+       "correct": 22,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1441,
+       "loss": 13,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.11474050651304424,
+       "win": 21
+      },
+      "new_false": 16,
+      "new_wrong": 18,
+      "wrong": 39
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 96,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 1.9073486328125e-06,
+       "win": 19
+      },
+      "chosen": 197,
+      "clock": {
+       "correct": 36,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.00048828125,
+       "win": 11
+      },
+      "emit": 133,
+      "exact_time": {
+       "correct": 68,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 3.814697265625e-06,
+       "win": 18
+      },
+      "false": 68,
+      "false_timed": 65,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 20,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.2757421649012599,
+       "win": 25
+      },
+      "new_false": 35,
+      "new_wrong": 35,
+      "wrong": 71
+     }
+    },
+    "base": {
+     "both": {
+      "any_schedule": {
+       "correct": 59,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 22,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 37,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 16,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1217,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 77,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 132,
+      "clock": {
+       "correct": 32,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 82,
+      "exact_time": {
+       "correct": 51,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 31,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1433,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 77,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 137,
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 50,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1351,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "both": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart": {
+     "both": {
+      "any_schedule": {
+       "correct": 61,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "clock": {
+       "correct": 24,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "exact_time": {
+       "correct": 39,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "full_slots": {
+       "correct": 17,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 75,
+       "loss": 3,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 30,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 49,
+       "loss": 3,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 35,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "chart_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 59,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "clock": {
+       "correct": 22,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "exact_time": {
+       "correct": 37,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "full_slots": {
+       "correct": 16,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1217,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 74,
+       "loss": 3,
+       "n": 161,
+       "old": 77,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 132,
+      "clock": {
+       "correct": 29,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 81,
+      "exact_time": {
+       "correct": 48,
+       "loss": 3,
+       "n": 119,
+       "old": 51,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1433,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 77,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "chosen": 137,
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 50,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1351,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_0.1B": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1225,
+       "loss": 1,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.0107421875,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 134,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1439,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1358,
+       "loss": 1,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_0.5B": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1225,
+       "loss": 1,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.0107421875,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 134,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1439,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1358,
+       "loss": 1,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "dense_1B": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1224,
+       "loss": 2,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03271484375,
+       "win": 9
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 134,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 32,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1438,
+       "loss": 1,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.0625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1358,
+       "loss": 1,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.01953125,
+       "win": 8
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "english": {
+     "both": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1219,
+       "loss": 6,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.395263671875,
+       "win": 8
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 80,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "chosen": 137,
+      "clock": {
+       "correct": 34,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 53,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 1,
+      "full_slots": {
+       "correct": 22,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1439,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 21
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 87,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "chosen": 157,
+      "clock": {
+       "correct": 32,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "emit": 103,
+      "exact_time": {
+       "correct": 59,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.001953125,
+       "win": 9
+      },
+      "false": 42,
+      "false_timed": 44,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1354,
+       "loss": 8,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.3238029479980469,
+       "win": 11
+      },
+      "new_false": 9,
+      "new_wrong": 9,
+      "wrong": 45
+     }
+    },
+    "ewma": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "loose": {
+     "both": {
+      "any_schedule": {
+       "correct": 66,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "clock": {
+       "correct": 27,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "exact_time": {
+       "correct": 43,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.015625,
+       "win": 6
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1229,
+       "loss": 4,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.005908966064453125,
+       "win": 16
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 85,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.00390625,
+       "win": 8
+      },
+      "chosen": 150,
+      "clock": {
+       "correct": 37,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "emit": 97,
+      "exact_time": {
+       "correct": 58,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.0078125,
+       "win": 7
+      },
+      "false": 23,
+      "false_timed": 39,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1446,
+       "loss": 1,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.00048828125,
+       "win": 14
+      },
+      "new_false": 2,
+      "new_wrong": 4,
+      "wrong": 26
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 87,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "chosen": 162,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.00390625,
+       "win": 8
+      },
+      "emit": 106,
+      "exact_time": {
+       "correct": 60,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.0009765625,
+       "win": 10
+      },
+      "false": 45,
+      "false_timed": 46,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1360,
+       "loss": 4,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.0245208740234375,
+       "win": 13
+      },
+      "new_false": 12,
+      "new_wrong": 12,
+      "wrong": 48
+     }
+    },
+    "reset": {
+     "both": {
+      "any_schedule": {
+       "correct": 62,
+       "loss": 0,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "clock": {
+       "correct": 25,
+       "loss": 0,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "exact_time": {
+       "correct": 40,
+       "loss": 0,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 18,
+       "loss": 0,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 33,
+       "loss": 0,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "emit": 85,
+      "exact_time": {
+       "correct": 52,
+       "loss": 0,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 1
+      },
+      "false": 21,
+      "false_timed": 33,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 21,
+       "loss": 0,
+       "n": 119,
+       "old": 21,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 82,
+       "loss": 0,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 29,
+       "loss": 0,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.0625,
+       "win": 4
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 55,
+       "loss": 0,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 36,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 20,
+       "loss": 0,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.25,
+       "win": 2
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple": {
+     "both": {
+      "any_schedule": {
+       "correct": 43,
+       "loss": 20,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.9998614192008972,
+       "win": 4
+      },
+      "clock": {
+       "correct": 5,
+       "loss": 19,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.9999895095825195,
+       "win": 2
+      },
+      "exact_time": {
+       "correct": 21,
+       "loss": 20,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.9998614192008972,
+       "win": 4
+      },
+      "full_slots": {
+       "correct": 7,
+       "loss": 10,
+       "n": 119,
+       "old": 16,
+       "one_sided": 0.99951171875,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1222,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 0.03125,
+       "win": 5
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 79,
+       "loss": 4,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.376953125,
+       "win": 6
+      },
+      "chosen": 135,
+      "clock": {
+       "correct": 31,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.8125,
+       "win": 2
+      },
+      "emit": 84,
+      "exact_time": {
+       "correct": 53,
+       "loss": 4,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.376953125,
+       "win": 6
+      },
+      "false": 21,
+      "false_timed": 31,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 19,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1436,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 0.125,
+       "win": 3
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 63,
+       "loss": 22,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.9973885603249073,
+       "win": 8
+      },
+      "chosen": 142,
+      "clock": {
+       "correct": 10,
+       "loss": 22,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.9988421499729156,
+       "win": 7
+      },
+      "emit": 91,
+      "exact_time": {
+       "correct": 36,
+       "loss": 22,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.9973885603249073,
+       "win": 8
+      },
+      "false": 33,
+      "false_timed": 55,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 11,
+       "loss": 12,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.9754791259765625,
+       "win": 5
+      },
+      "intent": {
+       "correct": 1356,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 0.03125,
+       "win": 5
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    },
+    "simple_base": {
+     "both": {
+      "any_schedule": {
+       "correct": 42,
+       "loss": 20,
+       "n": 161,
+       "old": 59,
+       "one_sided": 0.9999669790267944,
+       "win": 3
+      },
+      "clock": {
+       "correct": 4,
+       "loss": 19,
+       "n": 68,
+       "old": 22,
+       "one_sided": 0.9999990463256836,
+       "win": 1
+      },
+      "exact_time": {
+       "correct": 20,
+       "loss": 20,
+       "n": 119,
+       "old": 37,
+       "one_sided": 0.9999669790267944,
+       "win": 3
+      },
+      "full_slots": {
+       "correct": 6,
+       "loss": 10,
+       "n": 119,
+       "old": 16,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "intent": {
+       "correct": 1217,
+       "loss": 0,
+       "n": 2014,
+       "old": 1217,
+       "one_sided": 1.0,
+       "win": 0
+      }
+     },
+     "en": {
+      "any_schedule": {
+       "correct": 78,
+       "loss": 4,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.5,
+       "win": 5
+      },
+      "chosen": 132,
+      "clock": {
+       "correct": 30,
+       "loss": 3,
+       "n": 68,
+       "old": 32,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "emit": 81,
+      "exact_time": {
+       "correct": 52,
+       "loss": 4,
+       "n": 119,
+       "old": 51,
+       "one_sided": 0.5,
+       "win": 5
+      },
+      "false": 21,
+      "false_timed": 29,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 19,
+       "loss": 3,
+       "n": 119,
+       "old": 21,
+       "one_sided": 0.9375,
+       "win": 1
+      },
+      "intent": {
+       "correct": 1433,
+       "loss": 0,
+       "n": 2014,
+       "old": 1433,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 22
+     },
+     "zh": {
+      "any_schedule": {
+       "correct": 60,
+       "loss": 22,
+       "n": 161,
+       "old": 77,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "chosen": 137,
+      "clock": {
+       "correct": 8,
+       "loss": 22,
+       "n": 68,
+       "old": 25,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "emit": 86,
+      "exact_time": {
+       "correct": 33,
+       "loss": 22,
+       "n": 119,
+       "old": 50,
+       "one_sided": 0.9998446255922318,
+       "win": 5
+      },
+      "false": 33,
+      "false_timed": 53,
+      "fixed_wrong": 0,
+      "full_slots": {
+       "correct": 9,
+       "loss": 12,
+       "n": 119,
+       "old": 18,
+       "one_sided": 0.996307373046875,
+       "win": 3
+      },
+      "intent": {
+       "correct": 1351,
+       "loss": 0,
+       "n": 2014,
+       "old": 1351,
+       "one_sided": 1.0,
+       "win": 0
+      },
+      "new_false": 0,
+      "new_wrong": 0,
+      "wrong": 36
+     }
+    }
+   }
+  }
+ },
+ "part": "dev",
+ "pin": "e387e3379cd043039bf08f9c439412bedae3a484d58cdc3cda9daee225474845"
+}
