@@ -1,0 +1,231 @@
+--- ffcf/extract_features.py
++++ receipt_repair_v1_r2/extract_features.py
+@@ -16,6 +16,7 @@
+ import importlib.util
+ import io
+ import json
++import math
+ import os
+ from pathlib import Path
+ import resource
+@@ -26,6 +27,8 @@
+ 
+ sys.dont_write_bytecode = True
+ MIB = 1024*1024
++DEPENDENCY_NAMES = ("torch", "laya", "transformers", "tokenizers", "safetensors", "numpy")
++FALLBACK_MAX_BYTES = 64*1024
+ SOURCE_PINS = {
+     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "integrity.py": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694",
+@@ -65,6 +68,36 @@
+                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+ 
+ 
++def required_package_versions(execution):
++    expected = execution.get("expected_package_versions")
++    if type(expected) is not dict or set(expected) != set(DEPENDENCY_NAMES):
++        raise ValueError("A complete six-package version lock is required")
++    for name, value in expected.items():
++        if type(value) is not str or not 1 <= len(value) <= 128 or any(ord(c) <= 32 or ord(c) == 127 for c in value):
++            raise ValueError("Invalid frozen package version: "+name)
++    return dict(expected)
++
++
++def admit_package_versions(expected, receipt):
++    expected = required_package_versions({"expected_package_versions": expected})
++    observed = {}
++    receipt.data["dependency_admission"] = {"expected": dict(expected), "observed": observed,
++                                             "status": "IN_PROGRESS", "scientific_imports_started": False}
++    try:
++        for name in DEPENDENCY_NAMES:
++            observed[name] = importlib.metadata.version(name)
++    except BaseException as error:
++        receipt.data["dependency_admission"].update(status="METADATA_UNAVAILABLE", error_type=type(error).__name__)
++        raise
++    mismatched = [name for name in DEPENDENCY_NAMES if observed[name] != expected[name]]
++    if mismatched:
++        receipt.data["dependency_admission"].update(status="REJECTED", mismatched=mismatched)
++        raise ValueError("Frozen package versions differ: "+",".join(mismatched))
++    receipt.data["dependency_admission"]["status"] = "ADMITTED"
++    receipt.data["dependency_versions_validated"] = True
++    return observed
++
++
+ def pinned_read(path, expected, limit=8*MIB):
+     path = Path(path)
+     if path.is_symlink():
+@@ -89,6 +122,11 @@
+         self.data = {"schema": "pft.actual-row-feature-extraction.v1", "status": "RUNNING",
+                      "stages": [], "artifacts": [], "model_loads": 0, "full_forwards": 0,
+                      "model_load_attempts": 0, "full_forward_attempts": 0,
++                      "validated_model_loads": 0, "validated_full_forwards": 0,
++                      "returned_counter_fields": ["model_loads", "full_forwards"],
++                      "counter_contract": "attempted, API-returned, and validated are distinct cumulative observations",
++                      "dependency_versions_validated": False,
++                      "terminal_recording_failed": False, "terminal_fallback_attempted": False,
+                      "production_mutated": False, "optimizer_created": False,
+                      "development_labels_read": False, "independent_evaluation_qualified": False,
+                      "device_contract": "explicit original CPU scientific inference path"}
+@@ -123,6 +161,8 @@
+         return entry
+ 
+     def terminal(self, status, error=None):
++        if self.data["terminal_recording_failed"] or self.data["terminal_fallback_attempted"]:
++            return False
+         self.data["status"] = status
+         if error:
+             self.data["error"] = error
+@@ -130,18 +170,79 @@
+         self.data["cost"] = {"process_cpu_seconds": usage.ru_utime+usage.ru_stime,
+                              "entry_to_terminal_wall_seconds": time.perf_counter()-ENTRY_WALL,
+                              "process_peak_rss_bytes": int(usage.ru_maxrss)*1024,
+-                             "wall_scope": "script entry through terminal creation; parent receipt supplies interpreter startup wall"}
+-        raw = canonical(self.data)+b"\n"
+-        if len(raw) > 256*1024 or sum(a["bytes"] for a in self.data["artifacts"])+len(raw) > 8*MIB:
+-            raise ValueError("Terminal receipt exceeds total artifact budget")
+-        with (self.output/"terminal.private.json").open("xb") as stream:
+-            stream.write(raw)
++                              "wall_scope": "script entry through terminal snapshot, before encoding/write; parent receipt supplies whole-child startup and shutdown"}
++        try:
++            raw = canonical(self.data)+b"\n"
++            if len(raw) > 256*1024 or sum(a["bytes"] for a in self.data["artifacts"])+len(raw) > 8*MIB:
++                raise ValueError("Terminal receipt exceeds total artifact budget")
++            with (self.output/"terminal.private.json").open("xb") as stream:
++                if stream.write(raw) != len(raw):
++                    raise OSError("Short terminal receipt write")
++            return True
++        except BaseException as write_error:
++            self.data["status"] = "TERMINAL_RECORDING_FAILED"
++            self.data["terminal_recording_failed"] = True
++            self.data["terminal_requested_status"] = status
++            self.data["terminal_write_error"] = {"type": type(write_error).__name__, "message": str(write_error)[:512]}
++            self.terminal_fallback(status, write_error)
++            return False
++
++    def terminal_fallback(self, requested_status, write_error):
++        # This transport has a separate bound and does not rewrite a partial file.
++        # If stderr also fails, the outer process receipt must retain unknown fields.
++        if self.data["terminal_fallback_attempted"]:
++            raise RuntimeError("Terminal fallback was already attempted")
++        self.data["terminal_fallback_attempted"] = True
++        def observed_int(value):
++            return value if type(value) is int and 0 <= value < 2**63 else None
++        def observed_seconds(value):
++            return value if type(value) in (int, float) and math.isfinite(value) and value >= 0 else None
++        counter_names = ("model_load_attempts", "model_loads", "validated_model_loads",
++                         "full_forward_attempts", "full_forwards", "validated_full_forwards")
++        stages = self.data.get("stages", [])
++        records = []
++        for event in stages[-64:]:
++            records.append({"name": str(event.get("name", ""))[:160],
++                            "status": str(event.get("status", ""))[:32],
++                            "wall_seconds": observed_seconds(event.get("wall_seconds")),
++                            "cpu_seconds": observed_seconds(event.get("cpu_seconds"))})
++        cost = self.data.get("cost", {})
++        fallback = {"schema": "pft.feature-extraction-terminal-fallback.v1",
++                    "status": "TERMINAL_RECORDING_FAILED", "requested_status": str(requested_status)[:128],
++                    "terminal_file_success": False,
++                    "write_error": {"type": type(write_error).__name__[:128], "message": str(write_error)[:512]},
++                    "observed_counters": {name: observed_int(self.data.get(name)) for name in counter_names},
++                    "cost_snapshot": {"process_cpu_seconds": observed_seconds(cost.get("process_cpu_seconds")),
++                                      "entry_to_terminal_wall_seconds": observed_seconds(cost.get("entry_to_terminal_wall_seconds")),
++                                      "process_peak_rss_bytes": observed_int(cost.get("process_peak_rss_bytes"))},
++                    "stage_count": len(stages), "last_stages": records,
++                    "stage_records_omitted": max(0, len(stages)-len(records)),
++                    "completed_artifact_count": len(self.data.get("artifacts", [])),
++                    "artifact_scope": "completed source-recorded writes only; unrecorded partial files may exist",
++                    "observed_extraction_error": {"type": str(self.data.get("error", {}).get("type", ""))[:128],
++                                                  "message": str(self.data.get("error", {}).get("message", ""))[:512]},
++                    "source_sha256": str(self.data.get("extractor_sha256", ""))[:64],
++                    "plan_sha256": str(self.data.get("plan_sha256", ""))[:64],
++                    "quality_or_execution_success_claimed": False}
++        raw = canonical(fallback)+b"\n"
++        while len(raw) > FALLBACK_MAX_BYTES and fallback["last_stages"]:
++            fallback["last_stages"] = fallback["last_stages"][len(fallback["last_stages"])//2+1:]
++            fallback["stage_records_omitted"] = len(stages)-len(fallback["last_stages"])
++            raw = canonical(fallback)+b"\n"
++        if len(raw) > FALLBACK_MAX_BYTES:
++            raise ValueError("Bounded terminal fallback exceeded its independent limit")
++        text = raw.decode("utf-8")
++        written = sys.stderr.write(text)
++        if written != len(text):
++            raise OSError("Short terminal fallback write")
++        sys.stderr.flush()
+ 
+ 
+ def preflight(plan, receipt):
+     if plan.get("schema") != "pft.row-feature-extraction-plan.v1":
+         raise ValueError("Unknown extraction plan")
+     execution = plan["execution"]
++    receipt.data["expected_package_versions"] = required_package_versions(execution)
+     if execution["device"] != "cpu" or execution["dtype"] != "float32" or execution["batch_size"] != 1:
+         raise ValueError("Only batch-one FP32 CPU scientific extraction is implemented")
+     if type(execution["threads"]) is not int or execution["threads"] != 1:
+@@ -245,6 +346,7 @@
+                           pooled=captures["action_input"][0, :width].numpy().copy(), marker_pos=batch["marker_pos"][0].numpy().copy(),
+                           marker_mask=batch["marker_mask"][0].numpy().copy(), qtype=batch["qtype"][0].numpy().copy())
+             records.append(record)
++            receipt.data["validated_full_forwards"] += 1
+     arrays = {role+"_"+key: np.stack([record[key] for record in records]) for key in records[0]}
+     arrays.update({role+"_token_ids_flat": np.concatenate(encoded), role+"_token_offsets": np.asarray(offsets, dtype=np.int64),
+                    role+"_row_id": np.asarray([str(row["sample_id"])+":"+str(row["horizon_sec"]) for row in rows])})
+@@ -270,6 +372,7 @@
+             if integrity.git_blob(code) != expected:
+                 raise ValueError("Installed Laya code changed")
+             package_code[filename] = {"bytes": len(code), "git_blob": expected, "sha256": hashlib.sha256(code).hexdigest()}
++        receipt.data["validated_model_loads"] += 1
+     with receipt.stage(name+".fresh_resident_parent_restore"):
+         cell = resident.ResidentDecisionCell(model, base_id)
+         actual = integrity.validate_candidate_artifact(Path(plan["baselines"][name]["directory"]))
+@@ -377,8 +480,7 @@
+             manifest, rows, raw_inputs, candidates = preflight(plan, receipt)
+         if args.validate_only:
+             receipt.data.update(torch_imported="torch" in sys.modules, full_base_payload_verified=False)
+-            receipt.terminal("METADATA_VALIDATED_MODEL_NOT_EXECUTED")
+-            return 0
++            return 0 if receipt.terminal("METADATA_VALIDATED_MODEL_NOT_EXECUTED") else 1
+         def stopped(signum, frame):
+             raise RuntimeError("Extraction interrupted by signal "+str(signum))
+         for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGALRM, signal.SIGXCPU):
+@@ -394,17 +496,16 @@
+             if remaining <= 0:
+                 raise ValueError("External admission deadline expired before model import")
+             signal.setitimer(signal.ITIMER_REAL, remaining)
++        with receipt.stage("dependency_metadata_admission_before_scientific_import"):
++            versions = admit_package_versions(receipt.data["expected_package_versions"], receipt)
+         with receipt.stage("dependency_import_and_environment"):
++            receipt.data["dependency_admission"]["scientific_imports_started"] = True
+             import numpy as np
+             import torch
+             torch.set_num_threads(plan["execution"]["threads"])
+             torch.set_num_interop_threads(1)
+             torch.set_float32_matmul_precision("highest")
+             torch.set_grad_enabled(False)
+-            versions = {name: importlib.metadata.version(name) for name in ("torch", "laya", "transformers", "tokenizers", "safetensors", "numpy")}
+-            for name, expected in plan["execution"].get("expected_package_versions", {}).items():
+-                if versions.get(name) != expected:
+-                    raise ValueError("Frozen package version differs: "+name)
+             receipt.data["environment"] = {"packages": versions, "python": sys.version, "threads": torch.get_num_threads(), "interop_threads": torch.get_num_interop_threads(),
+                                            "torch_config": torch.__config__.show(), "cuda_build": torch.version.cuda, "hip_build": torch.version.hip,
+                                            "cuda_initialized": torch.cuda.is_initialized(), "grad_enabled": torch.is_grad_enabled()}
+@@ -438,15 +539,16 @@
+             preflight(plan, receipt)
+             if hashlib.sha256(Path(__file__).read_bytes()).hexdigest() != receipt.data["extractor_sha256"]:
+                 raise ValueError("Extractor source changed")
+-        receipt.data["complete_snapshot_checks_inside_original_loader"] = receipt.data["model_loads"]
++        receipt.data["complete_snapshot_checks_inside_original_loader"] = receipt.data["validated_model_loads"]
+         receipt.data["torch_cuda_initialized_at_end"] = torch.cuda.is_initialized()
+-        if receipt.data["full_forwards"] != 98 or receipt.data["model_loads"] != 2:
++        if any(receipt.data[name] != 98 for name in ("full_forward_attempts", "full_forwards", "validated_full_forwards")) or any(receipt.data[name] != 2 for name in ("model_load_attempts", "model_loads", "validated_model_loads")):
+             raise ValueError("Incomplete required baseline coverage")
+         signal.alarm(0)
+-        receipt.terminal("COMPLETED_FULL_BASELINE_FEATURE_EXTRACTION")
+-        return 0
++        return 0 if receipt.terminal("COMPLETED_FULL_BASELINE_FEATURE_EXTRACTION") else 1
+     except BaseException as error:
+         signal.alarm(0)
++        if receipt.data["terminal_fallback_attempted"]:
++            return 1
+         receipt.terminal("FAILED", {"type": type(error).__name__, "message": str(error)[:4096], "traceback": traceback.format_exc()[-8192:]})
+         return 1
+ 

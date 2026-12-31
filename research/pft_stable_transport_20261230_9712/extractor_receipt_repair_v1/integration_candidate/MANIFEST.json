@@ -1,0 +1,62 @@
+{
+  "schema": "pft.feature-extractor-public-manifest.v1",
+  "generation": 4,
+  "files": [
+    {
+      "path": "extract_features.py",
+      "bytes": 35476,
+      "sha256": "a71e425c7db438b4e1dca0b0f8409ee38dc152626b2d63663dc9696ea8231563"
+    },
+    {
+      "path": "verify_admission.py",
+      "bytes": 10025,
+      "sha256": "51d226be75c4caae3942d1b5be8a2d759eaf232c2485c6713daf73997f327736"
+    },
+    {
+      "path": "admit_extract.py",
+      "bytes": 10212,
+      "sha256": "e7c66c5910c9d4ef867343d048862d66cba94c6dc3a4e29b2e1d1effd3749384"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 7934,
+      "sha256": "d6b41878c5bfd765a67145c8e3658576b9db10f475a7c9a059754dad4d9f38e0"
+    },
+    {
+      "path": "ARTIFACT_BUDGET.json",
+      "bytes": 13255,
+      "sha256": "56957488d3504f9afbb1add78c48b59754a4e716621e7da62e29ece1ee5e2a44"
+    },
+    {
+      "path": "VALIDATION_SUMMARY.json",
+      "bytes": 731,
+      "sha256": "49d8420b60fba2e659b05ce4a5596011339af5c93ceb45a79321f6a0c4afbfb8"
+    },
+    {
+      "path": "RECEIPT_REPAIR_QUALIFICATION_V1.json",
+      "bytes": 3404,
+      "sha256": "6593209c03cf4d8fc4d86c9291d6f63a5f3459064eaeedd96132882e2884c6a1"
+    }
+  ],
+  "scientific_model_executed": false,
+  "private_inputs_or_adapters_included": false,
+  "required_full_execution": {
+    "model_loads": 2,
+    "full_forward_calls": 98,
+    "wall_limit_seconds": 900,
+    "outer_process_timeout_seconds": 960,
+    "validated_model_loads": 2,
+    "validated_full_forwards": 98
+  },
+  "scientific_model_executed_scope": "Current repaired extractor revision; historical V3 execution is separately retained in live_checkpoint.",
+  "historical_validation_summary_scope": "Generation-3 metadata-only report preserved verbatim; not re-executed for the R2 repair.",
+  "repair_qualification": {
+    "source_sha256": "a71e425c7db438b4e1dca0b0f8409ee38dc152626b2d63663dc9696ea8231563",
+    "case_count": 22,
+    "assertions": 108,
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "actual_environment_versions_admitted": false,
+    "result": "RECEIPT_REPAIR_QUALIFICATION_V1.json"
+  }
+}
