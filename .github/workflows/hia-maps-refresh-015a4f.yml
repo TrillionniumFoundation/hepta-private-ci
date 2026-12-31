@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd"
-      SOURCE_TREE: "1c3bc0e36cc33ae0cef26989916cd381b42fdcdf"
+      SOURCE_SHA: "59e681534f3446e086b3a9e95092afbbf442fb60"
+      SOURCE_TREE: "6e7660ded1fe9461256feebe26dcb2a11d742306"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: 19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd
+          ref: 59e681534f3446e086b3a9e95092afbbf442fb60
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -111,6 +111,7 @@ jobs:
           from pathlib import Path
           import re
           import signal
+          import stat
           import shutil
           import shlex
           import subprocess
@@ -120,15 +121,20 @@ jobs:
           import time
           import traceback
           
-          SOURCE = "19a2c06e1a6fa6cd52ec80f1f9b9b224184133cd"
-          TREE = "1c3bc0e36cc33ae0cef26989916cd381b42fdcdf"
+          SOURCE = "59e681534f3446e086b3a9e95092afbbf442fb60"
+          TREE = "6e7660ded1fe9461256feebe26dcb2a11d742306"
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
-          RESULT_REF = "refs/heads/work/hia-maps-result-v6-015a4f"
+          RESULT_REF = "refs/heads/work/hia-maps-result-union-015a4f"
           ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
           REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
           RECEIPT = REPORTS / "receipt.json"
           ALLOW = {
+              "hia/cargo_build.rs",
+              "hia/cargo_native_producer.rs",
+              "hia/cargo_native_source_batches.rs",
+              "hia/cargo_native_source_transport.rs",
+              "hia/cargo_native_link_receipt.rs",
               "codex-rs/utils/hia-native/src/lib.rs",
               "codex-rs/utils/hia-native/tests/sqlite_durable_session_v6_public_api.rs",
               "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_observer_tests.rs",
@@ -351,7 +357,7 @@ jobs:
               plan = validation_matrix.plan(
                   actual, "native", compiler_prepared=True, native_archive=True,
                   native_elf_naming=True, native_source_preparation=True, native_elf_shared=True,
-                  complete_consumers=True, native_source_layout=True,
+                  complete_consumers=True, native_source_layout=True, native_link_receipt=True,
               )
               roles = json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())
               lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
@@ -376,8 +382,28 @@ jobs:
               if native_junit_count != 58 or plan["junit"].get(sqlite_v6_runtime.RUNTIME) != {
                   "package": sqlite_v6_runtime.PACKAGE, "mode": "native",
                   "features": [sqlite_v6_runtime.FEATURE], "v6_resource": True,
+              } or plan["junit"].get("native-sqlite-owned-resource-v7-runtime") != {
+                  "package": "codex-utils-hia-native", "mode": "native",
+                  "features": ["sqlite-owned-resource-v7"], "v7_resource": True,
               }:
-                  raise RuntimeError("complete native JUnit plan or actual V6 runtime obligation differs")
+                  raise RuntimeError("complete native JUnit plan or actual V6/V7 runtime obligation differs")
+              stages = plan["stages"]
+              stage_digest = hashlib.sha256(json.dumps(stages, separators=(",", ":")).encode()).hexdigest()
+              junit_digest = hashlib.sha256(json.dumps(plan["junit"], sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+              required_stages = {
+                  "native-link-receipt-abi", "native-source-layout-abi",
+                  "fd-build-receipt", "fd-sync-build-receipt", "fd_sync-abi", "fd_transfer-abi",
+              }
+              if (
+                  len(stages) != 398 or len(set(stages)) != 398
+                  or stage_digest != "0c512422a85a046cd02db3f2216acb06c1afa343217e73258116ed85f47ba277"
+                  or junit_digest != "a8667249ee25c3067b130ea90b9c6ed5c57ed10cf3a40c4b8b173113f3961af8"
+                  or not required_stages <= set(stages)
+                  or plan.get("native_link_receipt") is not True
+                  or plan.get("sqlite_durable_session_v6") is not True
+                  or plan.get("sqlite_owned_resource_v7") is not True
+              ):
+                  raise RuntimeError("complete native stage, receipt, V6/V7 or FD plan differs")
               value = {
                   "identity": identity(), "runtime_executed": False,
                   "complete_owner_count": len(owners), "explicit_consumer_package_count": len(explicit),
@@ -385,6 +411,8 @@ jobs:
                   "distinct_production_link_site_count": len(link_sites),
                   "native_junit_stage_count": sum(row["mode"] == "native" for row in plan["junit"].values()),
                   "native_junit_package_count": len(native_junit),
+                  "complete_stage_count": len(stages), "complete_stage_sha256": stage_digest,
+                  "native_junit_inventory_sha256": junit_digest,
                   "role_counts": {role: sum(row["role"] == role for row in rows)
                                   for role in sorted({row["role"] for row in rows})},
                   "platform_component_count": len(lock["platform_components"]),
@@ -462,6 +490,1054 @@ jobs:
                   save()
           
           
+          CURRENT_SOURCE_MODULES = (
+              "agent_run_context", "agent_run_transition", "binary64_affine",
+              "cognitive_learned_order", "example_validation", "fleet_lease",
+              "memory_compact_replay", "memory_engram_active_confidence",
+              "memory_engram_path_compare", "model_cache_freshness", "model_metadata_lookup",
+              "ndu_aggregation", "ndu_candidate_admission", "neuron_temporal_trace",
+              "operations_owner_handoff", "production_authority_validation",
+              "production_cognitive_receipt_validation", "production_final_use_dispatch_binding",
+              "production_lease_head", "production_queued_receipt_binding",
+              "production_reconciliation_batch", "sqlite_reconcile_transaction",
+              "timestamp_arithmetic", "timestamp_calendar", "timestamp_deadline",
+              "timestamp_epoch", "timestamp_format", "timestamp_validation",
+          )
+          CURRENT_INPUT_MODULES = (
+              "compact_loss_accounting", "control_candidate_digest", "control_collect_snapshot",
+              "control_finalize", "control_grant_request_digest", "control_grant_requests",
+              "control_journal_anchor", "control_ndu_binding", "control_ndu_evaluation_digest",
+              "control_owner_set_digest", "control_plan_receipt_digest", "control_planner_journal",
+              "control_prepare_plan", "control_prepared_plan_digest", "control_snapshot_digest",
+              "control_state_apply", "prompt_local_shadow", "prompt_local_shadow_encoding",
+              "intuition_assignment", "intuition_distribution", "intuition_request_admission",
+              "intuition_selection",
+          )
+          ORIGINAL_REFRESH_MODULES = (
+              "memory_engram_confidence", "memory_engram_resource_budget",
+              "memory_engram_sparse_select", "prompt_portfolio_step",
+          )
+          CURRENT_CONTRACTS = {
+              **{"hia/" + name + ".buffer_contract.json": "qualification_sources"
+                 for name in (*CURRENT_SOURCE_MODULES, *ORIGINAL_REFRESH_MODULES)},
+              **{"hia/" + name + ".buffer_contract.json": "qualification_inputs"
+                 for name in CURRENT_INPUT_MODULES},
+          }
+          BUILDER_PIN_PATH = "hia/consumer_manifest.py"
+          BUILDER_SOURCE_PATH = "hia/cargo_build.rs"
+          
+          
+          def exact_json(left, right):
+              if type(left) is not type(right):
+                  return False
+              if type(left) is dict:
+                  return set(left) == set(right) and all(exact_json(left[key], value) for key, value in right.items())
+              if type(left) is list:
+                  return len(left) == len(right) and all(exact_json(a, b) for a, b in zip(left, right))
+              return left == right
+          
+          
+          def current_binding_bytes(relative):
+              name = Path(relative)
+              if type(relative) is not str or name.is_absolute() or name.as_posix() != relative or any(
+                  part in ("", ".", "..", ".git") for part in name.parts
+              ):
+                  raise RuntimeError("invalid current binding path")
+              path = ROOT / relative
+              before = path.lstat()
+              if not stat.S_ISREG(before.st_mode) or path.resolve(strict=True) != path:
+                  raise RuntimeError("current binding is not a physical regular source: " + relative)
+              raw = path.read_bytes()
+              after = path.lstat()
+              fields = ("st_dev", "st_ino", "st_mode", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
+              if any(getattr(before, field) != getattr(after, field) for field in fields):
+                  raise RuntimeError("current binding changed while reading: " + relative)
+              return raw
+          
+          
+          def current_binding_row(row):
+              if type(row) is not dict or set(row) not in (
+                  {"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"}
+              ):
+                  raise RuntimeError("current binding row fields differ")
+              if type(row["bytes"]) is not int or row["bytes"] < 0 or not re.fullmatch(
+                  r"[0-9a-f]{64}", row["sha256"]
+              ) or ("git_blob" in row and not re.fullmatch(r"[0-9a-f]{40}", row["git_blob"])):
+                  raise RuntimeError("current binding row identity type differs")
+              raw = current_binding_bytes(row["path"])
+              result = dict(row)
+              result.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+              if "git_blob" in result:
+                  result["git_blob"] = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              return result
+          
+          
+          def same_binding_semantics(original, candidate, field):
+              if not exact_json(
+                  {key: value for key, value in original.items() if key != field},
+                  {key: value for key, value in candidate.items() if key != field},
+              ):
+                  raise RuntimeError("current rebinding changed a historical, ABI, obligation or claim field")
+              old, new = original[field], candidate.get(field)
+              if type(old) is not list or type(new) is not list or len(old) != len(new):
+                  raise RuntimeError("current binding inventory differs")
+              old_paths = [row["path"] for row in old]
+              if len(old_paths) != len(set(old_paths)) or [row["path"] for row in new] != old_paths:
+                  raise RuntimeError("current rebinding added, removed or reordered source paths")
+              if any(set(a) != set(b) for a, b in zip(old, new)):
+                  raise RuntimeError("current rebinding changed existing row fields")
+          
+          
+          def capture_current_bindings():
+              if len(CURRENT_CONTRACTS) != 54:
+                  raise RuntimeError("reviewed current contract inventory differs")
+              lock = json.loads(current_binding_bytes("hia/toolchain.json"))
+              if lock.get("revision") != "dc7c2d68440cc030426054e19665b6f20a85290a":
+                  raise RuntimeError("formatting may not change the fixed compiler")
+              captured = {}
+              for relative, field in CURRENT_CONTRACTS.items():
+                  raw = current_binding_bytes(relative)
+                  document = json.loads(raw)
+                  same_binding_semantics(document, document, field)
+                  if any(not exact_json(current_binding_row(row), row) for row in document[field]):
+                      raise RuntimeError("source has a stale binding before formatting: " + relative)
+                  captured[relative] = {"raw": raw, "document": document}
+              manifest = current_binding_bytes(BUILDER_PIN_PATH)
+              source_hash = hashlib.sha256(current_binding_bytes(BUILDER_SOURCE_PATH)).hexdigest()
+              matches = list(re.finditer(
+                  rb'^DIRECT_UTILITY_BUILDER_SHA256 = "([0-9a-f]{64})"$', manifest, re.MULTILINE
+              ))
+              if len(matches) != 1 or matches[0].group(1).decode() != source_hash:
+                  raise RuntimeError("source builder pin differs before formatting")
+              receipt["current_binding_baseline"] = {
+                  "source": identity(), "contract_count": len(captured),
+                  "contracts": {path: hashlib.sha256(row["raw"]).hexdigest() for path, row in captured.items()},
+                  "builder_sha256": source_hash,
+                  "builder_pin_source_sha256": hashlib.sha256(manifest).hexdigest(),
+                  "all_current_rows_match": True, "qualification_executed": False,
+              }
+              save()
+              return captured, manifest, source_hash
+          
+          
+          def rebind_formatted_current_inputs(captured, manifest_before, builder_before, format_paths):
+              if identity() != receipt.get("format_source"):
+                  raise RuntimeError("current rebinding lacks its exact formatting commit")
+              clean()
+              allowed_causes = set(format_paths)
+              changes = []
+              pin_change = None
+              if current_binding_bytes(BUILDER_PIN_PATH) != manifest_before:
+                  raise RuntimeError("builder pin changed outside current rebinding")
+              builder_after = hashlib.sha256(current_binding_bytes(BUILDER_SOURCE_PATH)).hexdigest()
+              if builder_after != builder_before:
+                  if BUILDER_SOURCE_PATH not in allowed_causes:
+                      raise RuntimeError("builder source changed outside reviewed formatting")
+                  match = re.search(rb'^DIRECT_UTILITY_BUILDER_SHA256 = "([0-9a-f]{64})"$', manifest_before, re.MULTILINE)
+                  if match is None or match.group(1).decode() != builder_before:
+                      raise RuntimeError("builder pin baseline differs")
+                  manifest_after = manifest_before[:match.start(1)] + builder_after.encode() + manifest_before[match.end(1):]
+                  before_ast, after_ast = ast.parse(manifest_before), ast.parse(manifest_after)
+                  assignments = [
+                      node for node in after_ast.body if isinstance(node, ast.Assign)
+                      and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                      and node.targets[0].id == "DIRECT_UTILITY_BUILDER_SHA256"
+                  ]
+                  if len(assignments) != 1 or not isinstance(assignments[0].value, ast.Constant) or assignments[0].value.value != builder_after:
+                      raise RuntimeError("builder pin assignment shape changed")
+                  assignments[0].value.value = builder_before
+                  if ast.dump(before_ast, include_attributes=False) != ast.dump(after_ast, include_attributes=False):
+                      raise RuntimeError("builder pin update changed other Python semantics")
+                  (ROOT / BUILDER_PIN_PATH).write_bytes(manifest_after)
+                  allowed_causes.add(BUILDER_PIN_PATH)
+                  pin_change = {"path": BUILDER_PIN_PATH, "source": BUILDER_SOURCE_PATH,
+                                "before": builder_before, "after": builder_after,
+                                "only_one_constant_changed": True}
+              official = ["hia/" + name + ".buffer_contract.json" for name in ORIGINAL_REFRESH_MODULES]
+              pending = set(CURRENT_CONTRACTS) - set(official)
+              order = list(official)
+              for relative in official:
+                  if any(row["path"] in CURRENT_CONTRACTS for row in captured[relative]["document"][CURRENT_CONTRACTS[relative]]):
+                      raise RuntimeError("original refresh contracts unexpectedly depend on another current contract")
+              while pending:
+                  ready = sorted(relative for relative in pending if not {
+                      row["path"] for row in captured[relative]["document"][CURRENT_CONTRACTS[relative]]
+                      if row["path"] in CURRENT_CONTRACTS
+                  } & pending)
+                  if not ready:
+                      raise RuntimeError("current binding dependency cycle")
+                  order.extend(ready)
+                  pending.difference_update(ready)
+              run("current-bindings-original-write", [
+                  sys.executable, "-B", "hia/tests/refresh_qualification_contracts.py", "--write",
+              ])
+              for relative in order:
+                  field = CURRENT_CONTRACTS[relative]
+                  original = captured[relative]["document"]
+                  current_raw = current_binding_bytes(relative)
+                  current = json.loads(current_raw)
+                  same_binding_semantics(original, current, field)
+                  if relative not in official and current_raw != captured[relative]["raw"]:
+                      raise RuntimeError("non-registered contract changed before its ordered rebind")
+                  updated, rows = dict(original), []
+                  row_changes = []
+                  for row in original[field]:
+                      refreshed = current_binding_row(row)
+                      if not exact_json(refreshed, row):
+                          if row["path"] not in allowed_causes or "/fixtures/" in row["path"]:
+                              raise RuntimeError("binding change is not caused by the reviewed format/binding chain: " + row["path"])
+                          row_changes.append({"old": row, "new": refreshed})
+                      rows.append(refreshed)
+                  updated[field] = rows
+                  same_binding_semantics(original, updated, field)
+                  if relative in official:
+                      if not exact_json(current, updated):
+                          raise RuntimeError("original refresh wrote unexpected fields or identities")
+                  elif row_changes:
+                      raw = (json.dumps(updated, indent=2) + "\n").encode()
+                      if current_binding_bytes(relative) != current_raw:
+                          raise RuntimeError("contract changed before ordered publication")
+                      (ROOT / relative).write_bytes(raw)
+                  after = current_binding_bytes(relative)
+                  if after != captured[relative]["raw"]:
+                      if not row_changes:
+                          raise RuntimeError("contract changed without an existing identity row change")
+                      allowed_causes.add(relative)
+                      changes.append({"contract": relative, "field": field, "changed_rows": row_changes,
+                                      "before_sha256": hashlib.sha256(captured[relative]["raw"]).hexdigest(),
+                                      "after_sha256": hashlib.sha256(after).hexdigest()})
+              for relative in order:
+                  field = CURRENT_CONTRACTS[relative]
+                  current = json.loads(current_binding_bytes(relative))
+                  same_binding_semantics(captured[relative]["document"], current, field)
+                  if any(not exact_json(current_binding_row(row), row) for row in current[field]):
+                      raise RuntimeError("current binding fixed point did not close: " + relative)
+              run("current-bindings-original-check", [
+                  sys.executable, "-B", "hia/tests/refresh_qualification_contracts.py", "--check",
+              ])
+              paths = changed(set(CURRENT_CONTRACTS) | {BUILDER_PIN_PATH})
+              expected_paths = {row["contract"] for row in changes}
+              if pin_change is not None:
+                  expected_paths.add(BUILDER_PIN_PATH)
+              if set(paths) != expected_paths:
+                  raise RuntimeError("current binding diff differs from exact recorded updates")
+              write_patch("current-input-bindings.patch")
+              report = {
+                  "source_before": receipt["format_source"], "contract_catalog_count": 54,
+                  "format_changed_paths": format_paths, "builder_pin": pin_change,
+                  "contract_changes": changes, "dependency_order": order,
+                  "all_existing_paths_and_historical_fields_preserved": True,
+                  "all_current_rows_match": True, "qualification_executed": False,
+              }
+              (REPORTS / "current-input-rebinding.json").write_text(json.dumps(report, indent=2) + "\n")
+              receipt["current_input_rebinding"] = report
+              receipt["binding_changed_paths"] = paths
+              receipt["binding_source"] = commit_paths(
+                  paths, "build: rebind current qualification inputs after pinned formatting"
+              )
+              receipt["gate_source"] = receipt["binding_source"]
+              receipt["generated_commit_stages"] = {
+                  "format": receipt["format_source"], "bindings": receipt["binding_source"],
+              }
+              save()
+          
+          
+          # Fixed read-only scope from the independently checked 66-contract catalog.
+          # The separate 54-contract write allowlist is unchanged.
+          ALL_CURRENT_CATALOG_SOURCE = '573ffe185ce289e8bdc8756f5f946fe5df3f8fe5'
+          ALL_CURRENT_CATALOG_TREE = '59f9b04b372f0beb7c9d942f8b1de84801508d2b'
+          ALL_CURRENT_CATALOG = (('hia/agent_run_context.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            50,
+            50,
+            50,
+            3,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '6ee7e436aa04c8b3dc2134d29ebe3b8b9b6998cbb3751b822c9cd9869da516ec',
+            'fe4d49810369be53ea56c4429a5b73493636365123362af00b8614dc70659331'),
+           ('hia/agent_run_transition.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            13,
+            13,
+            13,
+            13,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '8ace32506062f22445e0907b557a0189ac1039d07b907b782f5898d217a34b93',
+            '0dda20ca3b9dc926af655d345592922be2c6e3c0ffef065e3dfe8cf767b00f09'),
+           ('hia/automation_interval_math.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            15,
+            15,
+            15,
+            15,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '7aff70e8d3881e045b216639d394968ad2ae6f64b28758a6bc1bc7054d9ef6e7',
+            '49953bbac0e6ef21ae662e7fd76b7c8c583cbee4cf29b93b3b66c84965a85864'),
+           ('hia/binary64_affine.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            28,
+            28,
+            28,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '49b665571d362fd8cf79c8f66de30c49c7d97a0db99d8baae08f804079958a2f',
+            '284f5ef9b3d834b398efe265601e64fa8b60390386efe305540dd25b768c6ead'),
+           ('hia/cognitive_learned_order.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            56,
+            56,
+            56,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            'dacd9029acd9fe372947d1103434417f1d7bb7eb6e80110a02f370001e57c233',
+            'd6c0cc7bde2045701100828571c046dabeebb7e6a81876bc987aff87e2a3d401'),
+           ('hia/compact_loss_accounting.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            92,
+            92,
+            92,
+            92,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '176c538f5593576f7b4d469545ce4743ac8b1845bab33ef8f3c00f689ed78a53',
+            'ccd755b0fe5d22f104b6e2de20a41d7c2023c1e4d21177d761cfecc8cb88eb21'),
+           ('hia/control_candidate_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            264,
+            264,
+            264,
+            264,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '155bd4ef5b82b4df9429834df5130c84020dec24505d57c067be48b76edd93d3',
+            '9250daed874c8cbd5e999e29cfcbadcbab9464dfde21fb9aa8c838956fdc07e7'),
+           ('hia/control_collect_snapshot.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            135,
+            135,
+            135,
+            135,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '5bdf578fea09eb56206b7f554a290ce693da7066c0c5793a40348d55585031b8',
+            '61d5a28739b585b308ca35892033054dd126abe73fc13740b02d0c3a9fc1a471'),
+           ('hia/control_finalize.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            180,
+            180,
+            180,
+            180,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'a552f5419c7a89e619232d04a4918bcc6d6c7758bf1c1557c573c1d89def5abf',
+            '9c07a2d5c79295b735ef62d923b70ea2b3c4cd3768b2a9f03508ebfe80637831'),
+           ('hia/control_grant_request_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            258,
+            258,
+            258,
+            258,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '77b65cbdec213878743ff696809d66cc1b1be943cb36dfcb71b1f79e733b6e74',
+            '0748a15cc9f8cf24e918df8c31153d07ad49b0b697ee9b090cc5dee62fa836ed'),
+           ('hia/control_grant_requests.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            184,
+            184,
+            184,
+            184,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'b2b9d5703f0b66cf8af51966403f8e03a21177bbbef50529651698ae6367c77d',
+            'b6c9575a6187a57155511d9726299e9daf0e88ab18cd7fc4246909709e8590c1'),
+           ('hia/control_journal_anchor.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            315,
+            315,
+            315,
+            315,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'f3542039df2435eb82909540c0a32d2d7685c77c438bfae32f2d00d594c4cced',
+            '9c597daa16e8a356495b812780ff041538d0441a4c291631c8a9c98dc39a77b4'),
+           ('hia/control_ndu_binding.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            153,
+            153,
+            153,
+            153,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '4b073ead89e23ba9d7d424838672c3a0dfd8fa12f13debfee03b6ef606a77f9c',
+            '3d9edac2537207c63450ef2e585b5e6097f1bd56a26a16ea5977dd2f3bb7d880'),
+           ('hia/control_ndu_evaluation_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            261,
+            261,
+            261,
+            261,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '00738688e57887b974184dbd71328b076a1b8fdb197c96e6716b98711ec5139f',
+            'bad96c49b762fea07fd30867c3cdbedee90ad6ad85e2ee59b462380b5919284a'),
+           ('hia/control_owner_set_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            253,
+            253,
+            253,
+            253,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '3a14a96e1e9c9c2ea0f0842299f57d78182873f32c6f1a626c77d4b7c5836f30',
+            '5383c2034b2ade99def33ed0d3e9fd81c8e0fb903573ea3e4b84ba04c845532d'),
+           ('hia/control_plan_receipt_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            265,
+            265,
+            265,
+            265,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '76265c0e37ca5adf533755dedb226fb238f98dccbeb0b2658e0cb41a063f49fc',
+            'ca136a0d41fd88f82e10552b610ae8f805470895e2906335589472465ea989e1'),
+           ('hia/control_planner_journal.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            282,
+            282,
+            282,
+            282,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '9127501c6b05fbd3884f5d950e5d1df0f557b6ceb79b3d6c288dbf205f2ce698',
+            '81bd03318d23372bd262eeeed3b7c548bef93bb49cd4e3b02367758260836615'),
+           ('hia/control_prepare_plan.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            144,
+            144,
+            144,
+            144,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '4c0d1f0f9ae76db0706b04a71fdbb1661b0b7cd82b3341fc517c04f51f5e084f',
+            '08ebc2e27a1346f8f8b3759c2a6170b0e778e61ed6bf55827906351d0d2cc751'),
+           ('hia/control_prepared_plan_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            261,
+            261,
+            261,
+            261,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'fb05e5519de439e8db55a2e4cd80a0e60f7a2544c0e82b05dc013f90703f9e12',
+            '019cab7161b7c9a3a1eca391161cc492bd4b8daa8d745e252681cd231d9b4a7e'),
+           ('hia/control_snapshot_digest.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            262,
+            262,
+            262,
+            262,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '3d634eeb78a25fa2d63b6ea2b88b2983fb46202ebe58831797cfb2d16d672bda',
+            '27e1aae47181f8f4a38616ad380d1129c8b834da69f0c7ddd09a8e5aed8bd80f'),
+           ('hia/control_state_apply.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            86,
+            86,
+            86,
+            86,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '7ef99f971528772b005ede02cd20ae7d1adb24719c0e3923490592b61b4c45fd',
+            '184a249009655a37a10a91100957efe213f69123e90876152c069b59c6dafd41'),
+           ('hia/example_validation.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            58,
+            58,
+            58,
+            58,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '4a94cc5bc8a5960a3571c925487b329eb84655f3b3cf7ed72b6c1316ed843ce6',
+            '85b8f325e419bda335844a3ff2062a2a09f528d43379761756c96981861530a9'),
+           ('hia/fleet_lease.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            29,
+            29,
+            29,
+            29,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '1cace22799f54c4070972d03fa3283fc1cbb068d7a668c1910b969a90cf1dcb9',
+            'd4368b3bbe135192e1c9441e2d970ed35e41b91a4a75090ceec5df4a920bcdc2'),
+           ('hia/intuition_assignment.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            39,
+            39,
+            39,
+            39,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '405a82a9827a08195ce85f3ecfadca159c8439b98a55d5d6c93bba14230b131f',
+            '7f9be5da29cf9163fa3fe85d7baa179e18418d2835f8064f73d53e1f8e95cd39'),
+           ('hia/intuition_distribution.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            41,
+            41,
+            41,
+            41,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'f2f9496d37eee66395a942238feddeee214ecf3ba5c61ccc55d4285a8d07d7c1',
+            'cf0dc19a63fc9eb9608289a47a6349c416941a455a8750421abc589ea1c95886'),
+           ('hia/intuition_request_admission.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            49,
+            49,
+            49,
+            49,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '7ffa489dde56dcdc25b69e046e2ad137d9cbd841bf6bcf7eb53a5a10b065cc78',
+            '89213d1539f2cd22093539977edb5bbddf4944468cbc8218128eb4b5090d5b31'),
+           ('hia/intuition_selection.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            38,
+            38,
+            38,
+            38,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '5588fb444d7f70b82798f039b88f8cc2884ad07e792156aaabed58b8e6b62eab',
+            'a231cd3be6433ca3938b3e04cde3371806fc500e5514384509d31b44c0227ac2'),
+           ('hia/knowledge_query_rules.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            25,
+            25,
+            25,
+            25,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '68821882813cd3256803dafefb0d9cb5ca11a97bfca86d895d8056152782d438',
+            '8402d7909f331f4f631bf5cc76f8fe7354d0cf64b80411cd8dff8d53a7cfda31'),
+           ('hia/memory_compact_replay.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            28,
+            28,
+            28,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '8b91bcb89562fb68c4112bc6e97ba39a98fa2bd9f918757facbadcfccca88679',
+            'bc2a9a093466fc4c90d0d272bd22a92fb23d967a9e00134eee7f9423963f665b'),
+           ('hia/memory_engram_active_confidence.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            30,
+            30,
+            30,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '72c51fcde68833b9f47db41924d7e24148a3933c2a37275f5a235c6e8c2f6a0b',
+            '47b26b134a4a3b9ad4c608045e01eeaa7e8d7363b312f3595915da8be75341a9'),
+           ('hia/memory_engram_confidence.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            19,
+            19,
+            19,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '04e513c0b3c443e4b0b470fbd390f9d82ef7400f7e686a9233f915969fb53d2f',
+            'b483c8ef9e074a5f0a5dd5401af08d3430f4a3d593a356fee243478033902a95'),
+           ('hia/memory_engram_path_compare.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            34,
+            34,
+            34,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '509d42f146a1da00cef94bf5bd41f700c1ce2ecf74228940da2f76b8d44cc98e',
+            '1d3b7a6f9fd40ae0f0b21e4498a72f7b8d69a605e660e6f109debeb65faeed10'),
+           ('hia/memory_engram_resource_budget.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            30,
+            30,
+            30,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '3ff2dc19cc52723649f849c7673421786ede9988a5bfc3cd134adc3624a59cc4',
+            '26cb6184f523db45fd06bfec6dc96e90c653c7f27b21587fc4879cdf7ea43e1b'),
+           ('hia/memory_engram_sparse_select.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            15,
+            15,
+            15,
+            2,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '18ab0a3bf6412d2743be2742f940f7389bd6737544f00240dc61d5ca1d0d0b7d',
+            '64c0fde8fce0e755c39a27c50a908a63fa9831ffe6ab3cdfe03cbc61d3c8580a'),
+           ('hia/model_cache_freshness.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            152,
+            152,
+            152,
+            152,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '25d32728b8c8718f07ba8694808829185a16391fc905f1a25889b4063e968d7f',
+            'b23978a28a5b1393e5496a21a98d8fe25d866174bbb3aa34e9bdc44b19dbda55'),
+           ('hia/model_metadata_lookup.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            296,
+            296,
+            296,
+            296,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'ab2e75ebc2d5c06dd686ac771bce190e8ed2c3ab67f377aff7d3ee2ac02d0c0c',
+            'f4f5117b7d53bb64eda8f4724cde04d1e953e1912a908236aafa353c4f762e3b'),
+           ('hia/native_observation_admission.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            23,
+            23,
+            23,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            'bcb325c788766eadd0f4f8e2e26b6b6a95f6559b06f77f408287e70b41479cf8',
+            '8300984de85268c2d05aaaa02d83c725c787cc55cffe1256837dc666aea64405'),
+           ('hia/ndu_aggregation.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            52,
+            52,
+            52,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            'd163d7a954efe4745cdd6d4ca3ffd82d362b2d0a8203f28513ad3d470d0833bc',
+            'de9650e41b3d846abd4e03d2764218724275bdccf9a480f0d59531ac681a7edc'),
+           ('hia/ndu_candidate_admission.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            21,
+            21,
+            21,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '68f2db00debc2837ea4fa02dc549fc0f39d6f931950665dcc8efc8d269928e8a',
+            '6636fb087a4c0e46df724b747848fb7c6c5901b68605bf467b6eb321110a7908'),
+           ('hia/ndu_preference.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            30,
+            30,
+            30,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            'c5c4a158bce6cdb1dc8aa3353f7de33a336fb13a644fe817eafcc77337c69417',
+            'fdbb6e89263a76422192d6d216afc2957bba5e1af48182a0fb5c61ab23928458'),
+           ('hia/ndu_recursive.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            22,
+            22,
+            22,
+            22,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '05398efdd3f21a23b22a1cd1f3432cec724fb3fb3886f2794617762ed8f78716',
+            '02ce4a0aed73251b8885e084ee5d159c963d42222f1e2f1a22d976e3765120c3'),
+           ('hia/neuron_temporal_trace.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            38,
+            38,
+            38,
+            38,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'aa87e51006accfe0cb705e4124b7662b0896c33d50ffb083830decca59f33507',
+            'd29c1d2e5053d212000fbafefbb7bffbf4f667cfafedb876c974b9cc8a28fb88'),
+           ('hia/objective_timestamp.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            11,
+            11,
+            11,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            '72854a7bdf41222e3ef9c3b864a0a6d83e7270283189408a8421baf44ee75280',
+            '21b6392d088ab12fb1f65586180e53d2ce34a376e95c5aee305c220fe533e586'),
+           ('hia/operations_owner_handoff.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            29,
+            29,
+            29,
+            29,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '30c01e357c9e2b22101a0093c0ccebf49de0ca3ee12285c4cd7720f96c950e25',
+            '2ffa956aaf0fad3400c97c1a276d785eb10c5d18503b16fc6a9c2bcc9b2e396f'),
+           ('hia/operations_terminal_transition.buffer_contract.json',
+            'qualification_inputs',
+            'path_to_sha256_dict',
+            14,
+            0,
+            14,
+            0,
+            (('path', 'sha256'),),
+            'cf138deeb31234c002c3c61d9c25bc06093699e3fbe36f4c4d8a6b05f1cf6f09',
+            '79cf4e2d7d626f201965e0a902c8219a331d1e38393646d77afee4100b17d776'),
+           ('hia/production_authority_validation.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            33,
+            33,
+            33,
+            33,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '13706c5332bbf967a4fd3558e1741eb545ea1ec8971a0ab1fd6a8ad34ddd1933',
+            '6c2afae46c8ffa6a441c2f991bf00eb742a39eb314906d5727f7c6a72b2759a4'),
+           ('hia/production_cognitive_receipt_validation.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            33,
+            33,
+            33,
+            33,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'a2d9248ab41373e493694ee77b2b5c871a1526a25b38d1c9aaa756977785b4c3',
+            '077c5e09783a6a3381443c66703ff023100f4327361208e750a54f668a8627bd'),
+           ('hia/production_final_use_dispatch_binding.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            28,
+            28,
+            28,
+            28,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            'b1a07fce996a459277bd24692dcb131f9fbb3595cd89ec9b966fe8b624f36c76',
+            '73559ff1f67277fe2290512c6b6a776b9b41d420245bae4872679fcfcb5ecf9c'),
+           ('hia/production_lease_head.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            24,
+            24,
+            24,
+            24,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '1c5b6069b199f7c627ee1f7cf38a51e94c410d213d75806e56fc562373ddf345',
+            '0cd9cef510f06e936f75b5495e3145ef0a2210ca6ed4a8bb16e9335c44407802'),
+           ('hia/production_queued_receipt_binding.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            26,
+            26,
+            26,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            'f6a1b34e36ecb9768a2513b7c86928e553b15f915a5953960142f4b730ee9386',
+            'd4a805866812e3705d59a9e7bd9fe2cccaa9460c37dcc6146fb1f6b3ca9d4b0b'),
+           ('hia/production_reconciliation_batch.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            32,
+            32,
+            32,
+            32,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '15f435a861c4d22278bb834157919dc6331f2c8c21bcf61e5991304b499b9b46',
+            '43b0b739d68897a5a77d2e2c85fea712c017a6a272a5ff4612fbffe279fd22c8'),
+           ('hia/prompt_local_shadow.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            70,
+            70,
+            70,
+            70,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '3cfaf045ecf4b7735d19d47ef5dfdfa21d8cbd9a3ecd577b4227488d801690b4',
+            '45e8ae5961951bbeb516d7c02ef701a1617510af16fa63e2ad6771888085009d'),
+           ('hia/prompt_local_shadow_encoding.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            78,
+            78,
+            78,
+            78,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '5d2a516163f5be46528a6964dd5187b2a94d298b56306801d5c267670abfe402',
+            '1b43c157c48abd43ccd24666374038fe2ff527a23fc9e22004171fdd0fae0c79'),
+           ('hia/prompt_portfolio_selection.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            36,
+            36,
+            36,
+            36,
+            (('bytes', 'git_blob', 'mode', 'path', 'sha256'),),
+            '2719c284af7992813281fb78b7706510cfe9d9503a44ec65a4955e15cbb1d891',
+            '4b1ffaa2081ca429686ec328eb8ffe02cf8f4fc970062e99c6a91759303bf40f'),
+           ('hia/prompt_portfolio_step.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            20,
+            20,
+            20,
+            3,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '4b3e9d1a960d57bc5a7a0962942fff623da5147c35bc788a34772b0af7a13a92',
+            'd2c01df053232e533ba9d35fd42adb4dc6bd84623b0b9100bf79b706baf2288d'),
+           ('hia/prompt_request_admission.buffer_contract.json',
+            'qualification_inputs',
+            'ordered_identity_rows',
+            15,
+            15,
+            15,
+            15,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '1d3c80b3fb136f3fcb0cbe4fff5717c2c68b51115f2849278669433f18ac795b',
+            'fb82ee5529d8acabce5d46c7c89c7b121ce42e2225f9ee68e3b011b9e09d1522'),
+           ('hia/sqlite_reconcile_transaction.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            32,
+            32,
+            32,
+            1,
+            (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
+            '651f0490b0f3d5c5e0e1b97eacee9d8524e6c3e18757a9674b6210f08a0e456e',
+            '77d1165de6fe12834e9afd376df9d0e5c7ca29b1d20444b85fde33e44221dde9'),
+           ('hia/tabular_cell_bounds.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            13,
+            13,
+            13,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            '8b9fd297b889de035abb845ebac0b6b7359333aa884c11bbb49fdd104e37650d',
+            '64135844777774401cb4c0940738b0eb263a3f7e2dc0eca5360ead0ccbf2eaf0'),
+           ('hia/tabular_grid_lookup.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            25,
+            25,
+            25,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            '00d38d2e7e197625c358a5711a89a16c68e3f56da3a2b588e2d21d57ce2c772b',
+            '8f81d3bdd542f5092c957dc598c8979dc595724f5aac601594c9e0ef18ab814b'),
+           ('hia/tabular_statistics.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            15,
+            15,
+            15,
+            0,
+            (('bytes', 'path', 'sha256'),),
+            '48d3654817c38333bf65b58f4e6445ef16b7bf925a47b0a2531bf7d42fc1cc1c',
+            '0fa8f794242022155ffb280bd451432fec85eb1888a0309eb033ab4d3a1ebd58'),
+           ('hia/timestamp_arithmetic.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            76,
+            76,
+            76,
+            76,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '82f2612736fe1f4aad602473e352f1ffcba6a0df18fd021a92daeac66743fdfa',
+            'e45d46b364246e2ba8f49f6f2e9161627190d311603a8349b4af45feff045423'),
+           ('hia/timestamp_calendar.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            79,
+            79,
+            79,
+            79,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '366bcc8c8ed302a08bb9a9b55889962aeccd07d09570ba9d1cd83a98a95db8d1',
+            '086e16f87acee7eb3d228d1aed1246159a87affaba500b72b30fabe1fac2a3e4'),
+           ('hia/timestamp_deadline.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            79,
+            79,
+            79,
+            79,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '95e8913d91ffdf8b46387d73a598a5fc82e8359e1fe19873a76b55cc2080f989',
+            'd32946cb67413c536a61383780fed765d51d1743f996ae9ab052264be2e70555'),
+           ('hia/timestamp_epoch.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            76,
+            76,
+            76,
+            76,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '361f27a5011d43de97fb8d115a7f9946e97a2388d7d7c76833e68a5cd8d4a82e',
+            'ba39ef883f34fcedb846cb5d0bb6d7e1d701978934a871cfbfe010133a9c23f8'),
+           ('hia/timestamp_format.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            79,
+            79,
+            79,
+            79,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '781652312340ed67e07fefa85656ea776e6e72e21661c99d3eec21db36bcd9cf',
+            '13b689601ecbe7eb593f6346997ad35b9941d95ce8d5b43c8f0e209e63fd82d9'),
+           ('hia/timestamp_validation.buffer_contract.json',
+            'qualification_sources',
+            'ordered_identity_rows',
+            72,
+            72,
+            72,
+            72,
+            (('bytes', 'git_blob', 'path', 'sha256'),),
+            '25955ef6480371c809475a7ae265ea709e4b6d8b4c3579fba3ea4ec7c2e9d1eb',
+            'a4204f3f0bf10b9595d5f06c3bb82ffc34026f6919aa8439f600e88c4df59b6d'))
+
+
+          def audit_all_current_bindings(phase):
+              if phase not in ("before-formatting", "after-current-bindings", "after-maps"):
+                  raise RuntimeError("unknown full current-binding audit phase")
+              source = identity()
+              clean()
+              expected_counts = {"bytes": 5607, "sha256": 5621, "git_blob": 5073}
+              report = {
+                  "schema": "hepta.hia.all-current-bindings-read-only.v1",
+                  "phase": phase, "source": source,
+                  "catalog_source": ALL_CURRENT_CATALOG_SOURCE,
+                  "catalog_tree": ALL_CURRENT_CATALOG_TREE,
+                  "expected_contract_count": 66, "expected_row_count": 5621,
+                  "expected_declared_field_counts": expected_counts,
+                  "checked_contract_count": 0, "checked_row_count": 0,
+                  "checked_declared_field_counts": {key: 0 for key in expected_counts},
+                  "contracts": [], "mismatches": [], "status": "running",
+                  "write_authorized": False, "native_execution_qualified": False,
+              }
+              observed = {}
+              try:
+                  if len(ALL_CURRENT_CATALOG) != 66 or len({item[0] for item in ALL_CURRENT_CATALOG}) != 66:
+                      raise RuntimeError("fixed full current-binding contract catalog differs")
+                  for specification in ALL_CURRENT_CATALOG:
+                      (relative, field, shape, count, byte_count, sha_count, git_count,
+                       key_sets, inventory_digest, initial_contract_digest) = specification
+                      raw = current_binding_bytes(relative)
+                      contract_digest = hashlib.sha256(raw).hexdigest()
+                      if phase == "before-formatting" and contract_digest != initial_contract_digest:
+                          raise RuntimeError("full current-binding source contract differs: " + relative)
+                      document = json.loads(raw)
+                      if type(document) is not dict or [name for name in (
+                          "qualification_sources", "qualification_inputs"
+                      ) if name in document] != [field]:
+                          raise RuntimeError("full current-binding fields differ: " + relative)
+                      collection = document[field]
+                      if shape == "ordered_identity_rows":
+                          if type(collection) is not list:
+                              raise RuntimeError("full current-binding row-list shape differs: " + relative)
+                          rows = collection
+                      elif shape == "path_to_sha256_dict":
+                          if type(collection) is not dict:
+                              raise RuntimeError("full current-binding dictionary shape differs: " + relative)
+                          rows = [{"path": path, "sha256": value} for path, value in collection.items()]
+                      else:
+                          raise RuntimeError("unrecognized fixed current-binding shape")
+                      if len(rows) != count or any(type(row) is not dict for row in rows):
+                          raise RuntimeError("full current-binding row count differs: " + relative)
+                      if any(type(row.get("path")) is not str for row in rows):
+                          raise RuntimeError("full current-binding path type differs: " + relative)
+                      paths = [row["path"] for row in rows]
+                      if len(paths) != len(set(paths)):
+                          raise RuntimeError("full current-binding duplicate source path: " + relative)
+                      actual_key_sets = tuple(sorted({tuple(sorted(row)) for row in rows}))
+                      if actual_key_sets != key_sets:
+                          raise RuntimeError("full current-binding existing fields differ: " + relative)
+                      inventory = [[row["path"], sorted(row)] for row in rows]
+                      actual_inventory = hashlib.sha256(json.dumps(
+                          inventory, ensure_ascii=False, separators=(",", ":")
+                      ).encode()).hexdigest()
+                      if actual_inventory != inventory_digest:
+                          raise RuntimeError("full current-binding paths, order or fields differ: " + relative)
+                      local_counts = {key: sum(key in row for row in rows) for key in expected_counts}
+                      if local_counts != {"bytes": byte_count, "sha256": sha_count, "git_blob": git_count}:
+                          raise RuntimeError("full current-binding declared checks differ: " + relative)
+                      for index, row in enumerate(rows):
+                          if type(row["sha256"]) is not str or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
+                              raise RuntimeError("full current-binding SHA type differs: " + relative)
+                          if "bytes" in row and (type(row["bytes"]) is not int or row["bytes"] < 0):
+                              raise RuntimeError("full current-binding byte-count type differs: " + relative)
+                          if "git_blob" in row and (type(row["git_blob"]) is not str or not re.fullmatch(
+                              r"[0-9a-f]{40}", row["git_blob"]
+                          )):
+                              raise RuntimeError("full current-binding Git identity type differs: " + relative)
+                          if "mode" in row and (type(row["mode"]) is not str or row["mode"] not in ("100644", "100755")):
+                              raise RuntimeError("full current-binding mode type differs: " + relative)
+                          path = row["path"]
+                          if path not in observed:
+                              source_raw = current_binding_bytes(path)
+                              source_mode = (ROOT / path).lstat().st_mode
+                              if not stat.S_ISREG(source_mode):
+                                  raise RuntimeError("full current-binding source mode differs: " + path)
+                              observed[path] = {
+                                  "bytes": len(source_raw), "sha256": hashlib.sha256(source_raw).hexdigest(),
+                                  "git_blob": hashlib.sha1(b"blob " + str(len(source_raw)).encode() + b"\0" + source_raw).hexdigest(),
+                                  "mode": "100755" if source_mode & 0o111 else "100644",
+                              }
+                          actual = observed[path]
+                          failed_fields = [key for key in (*expected_counts, "mode")
+                                           if key in row and (type(row[key]) is not type(actual[key]) or row[key] != actual[key])]
+                          if failed_fields:
+                              report["mismatches"].append({
+                                  "contract": relative, "field": field, "row": index, "path": path,
+                                  "fields": failed_fields, "expected": row,
+                                  "observed": {key: actual[key] for key in row if key != "path"},
+                              })
+                      report["checked_contract_count"] += 1
+                      report["checked_row_count"] += len(rows)
+                      for key in expected_counts:
+                          report["checked_declared_field_counts"][key] += local_counts[key]
+                      report["contracts"].append({
+                          "path": relative, "field": field, "shape": shape, "rows": len(rows),
+                          "sha256": contract_digest, "inventory_sha256": actual_inventory,
+                          "declared_field_counts": local_counts,
+                      })
+                  if (report["checked_contract_count"] != 66 or report["checked_row_count"] != 5621
+                          or report["checked_declared_field_counts"] != expected_counts):
+                      raise RuntimeError("full current-binding catalog totals differ")
+                  if identity() != source:
+                      raise RuntimeError("source changed during full current-binding read-only audit")
+                  clean()
+                  if report["mismatches"]:
+                      raise RuntimeError("full current-binding byte identities differ")
+                  report["status"] = "PASS_CURRENT_BINDING_BYTES"
+              except Exception as error:
+                  report["status"] = "FAIL_CURRENT_BINDING_BYTES"
+                  report["error"] = {"type": type(error).__name__, "message": str(error)}
+                  raise
+              finally:
+                  report["unique_source_paths_read"] = len(observed)
+                  filename = "all-current-bindings-" + phase + ".json"
+                  (REPORTS / filename).write_text(json.dumps(report, indent=2) + "\n")
+                  receipt.setdefault("all_current_binding_audits", {})[phase] = {
+                      "report": filename, "source": source, "status": report["status"],
+                      "contracts": report["checked_contract_count"], "rows": report["checked_row_count"],
+                      "declared_field_counts": report["checked_declared_field_counts"],
+                      "mismatches": len(report["mismatches"]), "write_authorized": False,
+                  }
+                  save()
+
+
           def prepare_original_orchestration():
               workflow_path = ROOT / ".github/workflows/hia-native.yml"
               workflow = workflow_path.read_text()
@@ -475,20 +1551,23 @@ jobs:
               script = "\n".join(line[10:] if line else "" for line in lines)
               commands = [line for line in script.splitlines() if line]
               digest = hashlib.sha256(script.encode()).hexdigest()
-              if len(commands) != 51 or digest != "82a5b336d405ffb746b1da60cc9626f772467d62d5e6be9eea9416bcc6c4b717":
-                  raise RuntimeError("complete original 51-command orchestration differs")
-              if git("rev-parse", "HEAD:.github/workflows/hia-native.yml") != "8d0663b5340dd184dc11206bd4284a9d19e43180":
+              if len(commands) != 53 or digest != "3724957eedb32d5128b058681fc98425d42fe23fab1fc6eb3f721d3c7a733589":
+                  raise RuntimeError("complete original 53-command orchestration differs")
+              if git("rev-parse", "HEAD:.github/workflows/hia-native.yml") != "780b23701c8427857308f99624809a7948f8075c":
                   raise RuntimeError("original orchestration workflow blob differs")
               script_path = REPORTS / "original-validation-orchestration.sh"
               script_path.write_text(script)
-              runtime = Path(tempfile.mkdtemp(prefix="hia-51-", dir="/tmp"))
+              runtime = Path(tempfile.mkdtemp(prefix="hia-53-", dir="/tmp"))
               runner = runtime / "runner"
               temporary = runtime / "temporary"
+              sockets = runtime / "s"
               runner.mkdir(mode=0o700)
               temporary.mkdir(mode=0o700)
+              sockets.mkdir(mode=0o700)
               environment = {
                   "RUNNER_TEMP": str(runner), "HIA_VALIDATION_TMP_ROOT": str(temporary),
                   "TMPDIR": str(temporary), "TMP": str(temporary), "TEMP": str(temporary),
+                  "HEPTA_TEST_SOCKET_TMPDIR": str(sockets),
               }
               argv = ["bash", "-e", "-o", "pipefail", str(script_path)]
               launcher = REPORTS / "original-validation-orchestration-launcher.sh"
@@ -500,9 +1579,9 @@ jobs:
               owned = runtime.lstat()
               receipt["original_orchestration"] = {
                   "source": identity(), "workflow_path": ".github/workflows/hia-native.yml",
-                  "workflow_blob": "8d0663b5340dd184dc11206bd4284a9d19e43180",
+                  "workflow_blob": "780b23701c8427857308f99624809a7948f8075c",
                   "script": str(script_path), "script_sha256": digest,
-                  "script_size_bytes": len(script.encode()), "original_command_count": 51,
+                  "script_size_bytes": len(script.encode()), "original_command_count": 53,
                   "launcher": str(launcher),
                   "launcher_sha256": hashlib.sha256(launcher.read_bytes()).hexdigest(),
                   "argv": argv, "cwd": str(ROOT), "environment": environment,
@@ -533,13 +1612,13 @@ jobs:
                   "exit_code": code, "log_capture_exit_code": capture_code,
                   "elapsed_seconds": elapsed, "timeout_seconds": None, "timed_out": False,
                   "deadline_source": record["deadline_source"], "log": log.name,
-                  "original_command_count": 51, "script_sha256": record["script_sha256"],
+                  "original_command_count": 53, "script_sha256": record["script_sha256"],
               }
               receipt["commands"].append(row)
               record["execution"] = row
               # Preserve the actual command and capture statuses before admission and archival work.
               save()
-              if identity() != record.get("source") or identity() != receipt.get("format_source"):
+              if identity() != record.get("source") or identity() != receipt.get("gate_source"):
                   raise RuntimeError("orchestration source changed")
               clean()
               for role in ("script", "launcher"):
@@ -583,8 +1662,9 @@ jobs:
               receipt["status"] = "running"
               receipt["format_allowlist"] = sorted(ALLOW)
               receipt["source_inventory"] = inventory("source-inventory")
-              receipt["owner_inventory"] = owner_inventory()
               save()
+              audit_all_current_bindings("before-formatting")
+              binding_baseline = capture_current_bindings()
               for label, argv in [
                   ("python-version", [sys.executable, "--version"]),
                   ("git-version", ["git", "--version"]),
@@ -638,6 +1718,10 @@ jobs:
                   format_paths, "style: apply pinned formatters to HIA closure source"
               )
               save()
+              rebind_formatted_current_inputs(*binding_baseline, format_paths=format_paths)
+              audit_all_current_bindings("after-current-bindings")
+              receipt["owner_inventory"] = owner_inventory()
+              save()
               codespell_dir = Path(os.environ["RUNNER_TEMP"]) / "hia-codespell-015a4f"
               requirements = REPORTS / "codespell-requirements.txt"
               requirements.write_text(
@@ -668,7 +1752,7 @@ jobs:
                   ("qualification-custody-tests", sys.executable, "hia/tests", "test_qualification_custody.py", 4, False),
                   ("qualification-transport-tests", sys.executable, "hia/tests", "test_qualification_transport.py", 5, False),
                   ("validate-tests", sys.executable, "hia/tests", "test_validate.py", 53, False),
-                  ("validation-matrix-tests", sys.executable, "hia/tests", "test_validation_matrix.py", 53, False),
+                  ("validation-matrix-tests", sys.executable, "hia/tests", "test_validation_matrix.py", 55, False),
               ]:
                   passed.append(tests(*spec[:5], isolated=spec[5]))
               scan, _ = run(
@@ -688,7 +1772,7 @@ jobs:
               record = receipt.get("original_orchestration", {})
               if receipt.get("status") != "original_orchestration_passed":
                   raise RuntimeError("complete original validation orchestration has not passed")
-              if identity() != record.get("source") or identity() != receipt.get("format_source"):
+              if identity() != record.get("source") or identity() != receipt.get("gate_source"):
                   raise RuntimeError("tested orchestration source changed")
               execution = record.get("execution", {})
               if (
@@ -697,7 +1781,7 @@ jobs:
                   or execution["log_capture_exit_code"] != 0
               ):
                   raise RuntimeError("original orchestration execution or log capture failed")
-              if execution.get("original_command_count") != 51:
+              if execution.get("original_command_count") != 53:
                   raise RuntimeError("original command inventory changed")
               for role in ("script", "launcher"):
                   if hashlib.sha256(Path(record[role]).read_bytes()).hexdigest() != record[role + "_sha256"]:
@@ -781,14 +1865,26 @@ jobs:
               clean()
               git("merge-base", "--is-ancestor", SOURCE, result["commit"])
               paths = set(filter(None, git("diff", "--name-only", "-z", SOURCE, result["commit"], "--").split("\0")))
-              if paths - (ALLOW | derived_allow):
+              if paths - (ALLOW | set(receipt["binding_changed_paths"]) | derived_allow):
                   raise RuntimeError("final diff escaped approved paths")
               commits = git("rev-list", "--parents", SOURCE + ".." + result["commit"]).splitlines()
-              if len(commits) > 2 or any(len(row.split()) != 2 for row in commits):
+              if len(commits) > 3 or any(len(row.split()) != 2 for row in commits):
                   raise RuntimeError("unexpected generated commit ancestry")
+              receipt["generated_commit_stages"]["maps"] = result
+              expected_commits, previous = [], SOURCE
+              for stage in ("format", "bindings", "maps"):
+                  head = receipt["generated_commit_stages"][stage]["commit"]
+                  if head != previous:
+                      if git("rev-parse", head + "^") != previous:
+                          raise RuntimeError("generated format/bindings/maps chain differs")
+                      expected_commits.append(head)
+                      previous = head
+              if [row.split()[0] for row in reversed(commits)] != expected_commits:
+                  raise RuntimeError("generated commit list differs from recorded stages")
               receipt["generated_commits"] = commits
               receipt["qualification"] = qualification
               receipt["result_inventory"] = inventory("result-inventory")
+              audit_all_current_bindings("after-maps")
               receipt["status"] = "qualified_pending_publication"
               save()
           
@@ -866,7 +1962,7 @@ jobs:
           PY
           cp "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" "$RUNNER_TEMP/hia-maps-refresh-015a4f/driver.py"
           python3 -B -m py_compile "$RUNNER_TEMP/hia-maps-refresh-015a4f.py"
-      - name: Run source gates and commit allowed formatting
+      - name: Format, rebind current inputs and run source gates
         shell: bash
         run: python3 -B "$RUNNER_TEMP/hia-maps-refresh-015a4f.py" prepare
       - name: Execute the complete original validation orchestration
