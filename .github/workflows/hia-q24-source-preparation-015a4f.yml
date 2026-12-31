@@ -1,0 +1,3523 @@
+name: HIA Q24 parity source preparation 015a4f
+'on':
+  push:
+    branches:
+    - work/hia-maps-runner-015a4f
+    paths:
+    - .github/workflows/hia-q24-source-preparation-015a4f.yml
+permissions:
+  contents: read
+concurrency:
+  group: hia-q24-source-preparation-015a4f
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'push' && github.ref == 'refs/heads/work/hia-maps-runner-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      SOURCE_SHA: a84eccaa8d4cfccd9d1e3b79f47ae6b6aaf6f5f0
+      SOURCE_TREE: 4ff2b679455cb806605a0bd8bbc21c284f7818ad
+      PYTHONDONTWRITEBYTECODE: '1'
+      RUSTUP_TOOLCHAIN: 1.96.0
+      CARGO_TERM_COLOR: never
+      CARGO_BUILD_JOBS: '2'
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_NO_LAZY_FETCH: '1'
+      GIT_NO_REPLACE_OBJECTS: '1'
+      SOURCE_PARENT: c691b1e6ca581dff562c726b1cbd3b195e17a1f0
+    steps:
+    - name: Preserve the immutable preparation request
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p "$RUNNER_TEMP/hia-q24-source-preparation-015a4f"
+        python3 - <<'PY'
+        import json, os
+        from pathlib import Path
+        names = ("GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_RUN_ID",
+                 "GITHUB_RUN_ATTEMPT", "SOURCE_SHA", "SOURCE_TREE", "SOURCE_PARENT")
+        Path(os.environ["RUNNER_TEMP"], "hia-q24-source-preparation-015a4f", "request.json").write_text(
+            json.dumps({key: os.environ[key] for key in names}, indent=2) + "\n")
+        PY
+    - name: Check out the exact Q24 preparation source and parent
+      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      with:
+        repository: TrillionniumFoundation/hepta-private-ci
+        ref: a84eccaa8d4cfccd9d1e3b79f47ae6b6aaf6f5f0
+        path: source
+        fetch-depth: 2
+        fetch-tags: false
+        persist-credentials: false
+    - name: Install Python
+      uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+      with:
+        python-version: '3.12'
+    - name: Install the source-pinned Rust formatter and Cargo
+      uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+      with:
+        toolchain: 1.96.0
+        components: rustfmt
+    - name: Install DotSlash
+      uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+    - name: Install the repository-pinned just and nextest
+      uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
+      with:
+        tool: just@1.51.0,nextest@0.9.154
+    - name: Install the repository-pinned uv
+      uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+      with:
+        version: 0.11.3
+    - name: Materialize reviewed preparation code outside the checkout
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/hia-q24-source-preparation-015a4f"
+        cat > prepare_source.py <<'HIA_PREP_0_015A4F'
+        #!/usr/bin/env python3
+        """Prepare a reviewable source tree; no publication or native qualification."""
+        import ast
+        import copy
+        import hashlib
+        import json
+        import os
+        from pathlib import Path, PurePosixPath
+        import re
+        import signal
+        import stat
+        import subprocess
+        import sys
+        import tempfile
+        import time
+        import traceback
+
+        OFFICIAL = (
+            "memory_engram_confidence", "memory_engram_resource_budget",
+            "memory_engram_sparse_select", "prompt_portfolio_step",
+        )
+        BUILDER = "hia/cargo_build.rs"
+        BUILDER_PIN = "hia/consumer_manifest.py"
+        FIELDS = ("bytes", "sha256", "git_blob", "mode")
+        DECODER = json.JSONDecoder()
+
+
+        def require(ok, message):
+            if not ok:
+                raise RuntimeError(message)
+
+
+        def digest(raw):
+            return hashlib.sha256(raw).hexdigest()
+
+
+        def blob(raw):
+            return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+        def check_relative(path):
+            require(type(path) is str and path and "\0" not in path, "invalid path")
+            name = PurePosixPath(path)
+            require(not name.is_absolute() and str(name) == path and
+                    not any(part in (".", "..", ".git") for part in name.parts),
+                    "path is not a canonical repository path: " + path)
+            return path
+
+
+        def stat_identity(path):
+            s = path.lstat()
+            return (s.st_dev, s.st_ino, s.st_mode, s.st_nlink,
+                    s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+
+        class Reads:
+            def __init__(self, root):
+                self.root = root
+                self.observed = {}
+
+            def read(self, relative):
+                check_relative(relative)
+                path = self.root / relative
+                require(path.resolve(strict=True) == path, "nonphysical path: " + relative)
+                before = stat_identity(path)
+                require(stat.S_ISREG(before[2]), "not a regular file: " + relative)
+                raw = path.read_bytes()
+                require(stat_identity(path) == before, "input changed while reading: " + relative)
+                value = (before, raw)
+                require(relative not in self.observed or self.observed[relative] == value,
+                        "input changed during stage: " + relative)
+                self.observed[relative] = value
+                return raw
+
+            def actual(self, relative):
+                raw = self.read(relative)
+                return {
+                    "bytes": len(raw), "sha256": digest(raw), "git_blob": blob(raw),
+                    "mode": "100755" if self.observed[relative][0][2] & 0o111 else "100644",
+                }
+
+            def unchanged(self):
+                for relative, (identity, raw) in self.observed.items():
+                    path = self.root / relative
+                    require(stat_identity(path) == identity and path.read_bytes() == raw
+                            and stat_identity(path) == identity,
+                            "input changed before stage completion: " + relative)
+
+
+        def whitespace(text, position):
+            while position < len(text) and text[position] in " \r\n\t":
+                position += 1
+            return position
+
+
+        def member_spans(text, start=0):
+            """Return exact scalar/container spans without reserializing history."""
+            pos = whitespace(text, start)
+            require(text[pos] == "{", "object span expected")
+            pos = whitespace(text, pos + 1)
+            result = {}
+            if text[pos] == "}":
+                return result
+            while True:
+                key, end = DECODER.raw_decode(text, pos)
+                require(type(key) is str and key not in result, "duplicate/nonstring object key")
+                pos = whitespace(text, end)
+                require(text[pos] == ":", "missing object colon")
+                begin = whitespace(text, pos + 1)
+                _, end = DECODER.raw_decode(text, begin)
+                result[key] = (begin, end)
+                pos = whitespace(text, end)
+                if text[pos] == "}":
+                    return result
+                require(text[pos] == ",", "missing object comma")
+                pos = whitespace(text, pos + 1)
+
+
+        def row_spans(text, start):
+            pos = whitespace(text, start)
+            require(text[pos] == "[", "identity rows must remain a list")
+            pos = whitespace(text, pos + 1)
+            result = []
+            if text[pos] == "]":
+                return result
+            while True:
+                begin = pos
+                value, end = DECODER.raw_decode(text, begin)
+                require(type(value) is dict, "identity row is not an object")
+                result.append((begin, end))
+                pos = whitespace(text, end)
+                if text[pos] == "]":
+                    return result
+                require(text[pos] == ",", "missing identity-row comma")
+                pos = whitespace(text, pos + 1)
+
+
+        def replace_identity_tokens(raw, field, before, after):
+            require(len(before) == len(after), "identity row count changed")
+            text = raw.decode("utf-8")
+            members = member_spans(text)
+            require(field in members, "current field missing")
+            spans = row_spans(text, members[field][0])
+            require(len(spans) == len(before), "raw row span count differs")
+            edits = []
+            for index, (old, new) in enumerate(zip(before, after)):
+                require(type(old) is dict and type(new) is dict and
+                        list(old) == list(new) and old.get("path") == new.get("path"),
+                        "existing row path/keys/order changed")
+                for key in old:
+                    if old[key] == new[key] and type(old[key]) is type(new[key]):
+                        continue
+                    require(key in ("bytes", "sha256", "git_blob"),
+                            "attempt to alter a nonidentity value")
+                    row_members = member_spans(text, spans[index][0])
+                    begin, end = row_members[key]
+                    require(DECODER.raw_decode(text, begin)[0] == old[key],
+                            "identity token differs from parsed value")
+                    edits.append((begin, end, json.dumps(new[key])))
+            for begin, end, replacement in sorted(edits, reverse=True):
+                text = text[:begin] + replacement + text[end:]
+            result = text.encode("utf-8")
+            expected = json.loads(raw)
+            expected[field] = after
+            require(json.loads(result) == expected, "token update changed other semantics")
+            return result
+
+
+        def contract_rows(raw, specification, *, initial=False):
+            (relative, field, shape, count, byte_count, sha_count, git_count,
+             key_sets, inventory_sha, initial_sha) = specification
+            if initial:
+                require(digest(raw) == initial_sha, "fixed contract preimage differs: " + relative)
+            document = json.loads(raw)
+            require(type(document) is dict and [k for k in
+                    ("qualification_sources", "qualification_inputs") if k in document] == [field],
+                    "current field inventory differs: " + relative)
+            collection = document[field]
+            if shape == "ordered_identity_rows":
+                require(type(collection) is list, "row-list shape changed")
+                rows = collection
+            else:
+                require(shape == "path_to_sha256_dict" and type(collection) is dict,
+                        "unrecognized current field shape")
+                rows = [{"path": path, "sha256": sha} for path, sha in collection.items()]
+            require(len(rows) == count and all(type(row) is dict for row in rows),
+                    "current row count/type differs: " + relative)
+            require(all(type(row.get("path")) is str for row in rows), "row path type differs")
+            require(len({row["path"] for row in rows}) == len(rows), "duplicate current paths")
+            require(sorted({tuple(sorted(row)) for row in rows}) ==
+                    [tuple(keys) for keys in key_sets], "existing current keys differ")
+            inventory = [[row["path"], sorted(row)] for row in rows]
+            require(digest(json.dumps(inventory, ensure_ascii=False,
+                                      separators=(",", ":")).encode()) == inventory_sha,
+                    "current paths/order/keys differ: " + relative)
+            require([sum(key in row for row in rows) for key in FIELDS[:3]] ==
+                    [byte_count, sha_count, git_count], "declared identity counts differ")
+            for row in rows:
+                check_relative(row["path"])
+                require(type(row["sha256"]) is str and
+                        re.fullmatch(r"[0-9a-f]{64}", row["sha256"]), "bad SHA-256 declaration")
+                if "bytes" in row:
+                    require(type(row["bytes"]) is int and row["bytes"] >= 0, "bad length")
+                if "git_blob" in row:
+                    require(type(row["git_blob"]) is str and
+                            re.fullmatch(r"[0-9a-f]{40}", row["git_blob"]), "bad blob")
+                if "mode" in row:
+                    require(type(row["mode"]) is str and row["mode"] in ("100644", "100755"),
+                            "bad declared file mode")
+            return document, rows
+
+
+        def mismatch_key(row):
+            return (row["contract"], row["field"], row["row"], row["path"],
+                    tuple(sorted(row["fields"])))
+
+
+        def binding_order(captured, writable):
+            official = ["hia/" + module + ".buffer_contract.json" for module in OFFICIAL]
+            require(set(official) <= writable, "original writer scope missing")
+            for path in official:
+                require(not {row["path"] for row in captured[path]["rows"]} & writable,
+                        "original four unexpectedly depend on another writable contract")
+            result = list(official)
+            pending = writable - set(result)
+            while pending:
+                ready = sorted(path for path in pending
+                               if not {row["path"] for row in captured[path]["rows"]} & pending)
+                require(ready, "current contract dependency cycle")
+                result.extend(ready)
+                pending.difference_update(ready)
+            return result
+
+
+        class Preparation:
+            def __init__(self, root, reports, config):
+                self.root = root.resolve(strict=True)
+                self.reports = reports.resolve(strict=True)
+                self.config = config
+                self.specs = {row[0]: row for row in config["catalog"]}
+                self.commands = []
+                self.receipt = {
+                    "schema": "hepta.hia.q24-parity-source-preparation.v1",
+                    "source": config["source"], "source_tree": config["source_tree"],
+                    "base": config["base"], "base_tree": config["base_tree"],
+                    "status": "running", "commands": self.commands,
+                    "formal_qualifier_allowlist_modified": False,
+                    "native_execution_qualified": False, "whole_hia_complete": False,
+                    "default_product_dispatch_qualified": False,
+                    "remote_refs_written": 0, "merges_performed": 0, "branches_deleted": 0,
+                    "original_full_source_qualifier_required": True,
+                }
+
+            def save(self):
+                (self.reports / "execution.json").write_text(
+                    json.dumps(self.receipt, indent=2) + "\n")
+
+            def run(self, label, argv, *, timeout=300, required=True, input=None):
+                require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", label), "invalid command label")
+                require(timeout in (60, 120, 300, 900), "unreviewed command timeout")
+                index = len(self.commands)
+                out_path = self.reports / f"{index:03d}-{label}.stdout"
+                err_path = self.reports / f"{index:03d}-{label}.stderr"
+                row = {"label": label, "argv": list(map(str, argv)), "cwd": str(self.root),
+                       "timeout_seconds": timeout, "timed_out": False,
+                       "stdout": out_path.name, "stderr": err_path.name, "exit_code": None}
+                self.commands.append(row)
+                self.save()
+                started = time.monotonic()
+                with out_path.open("xb") as out, err_path.open("xb") as err:
+                    process = subprocess.Popen(
+                        list(map(str, argv)), cwd=self.root, stdout=out, stderr=err,
+                        stdin=subprocess.PIPE if input is not None else subprocess.DEVNULL,
+                        start_new_session=True,
+                    )
+                    try:
+                        process.communicate(input=input, timeout=timeout)
+                    except subprocess.TimeoutExpired:
+                        row["timed_out"] = True
+                        os.killpg(process.pid, signal.SIGKILL)
+                        process.wait(timeout=10)
+                row["elapsed_seconds"] = time.monotonic() - started
+                row["exit_code"] = process.returncode
+                row["stdout_sha256"] = digest(out_path.read_bytes())
+                row["stderr_sha256"] = digest(err_path.read_bytes())
+                self.save()
+                if required:
+                    require(not row["timed_out"] and process.returncode == 0,
+                            "command failed: " + label)
+                return row, out_path.read_bytes()
+
+            def git(self, *args, input=None):
+                return self.run("git", ["git", "-c", "core.hooksPath=/dev/null", *args],
+                                timeout=120, input=input)[1]
+
+            def clean(self):
+                require(not self.git("status", "--porcelain=v1", "-z").strip(),
+                        "source tree is not clean")
+
+            def identity(self):
+                return {
+                    "commit": self.git("rev-parse", "HEAD").decode().strip(),
+                    "tree": self.git("rev-parse", "HEAD^{tree}").decode().strip(),
+                }
+
+            def changed(self, allowed):
+                raw = self.git("diff", "--name-only", "-z", "--no-ext-diff", "HEAD", "--")
+                paths = [item.decode() for item in raw.split(b"\0") if item]
+                require(set(paths) <= set(allowed),
+                        "changed path outside preparation scope: " +
+                        repr(sorted(set(paths) - set(allowed))))
+                require(not self.git("ls-files", "--others", "--exclude-standard", "-z").strip(),
+                        "unexpected untracked source input")
+                return paths
+
+            def commit(self, paths, message):
+                if paths:
+                    self.git("add", "--", *sorted(paths))
+                    self.git("commit", "--no-gpg-sign", "-m", message)
+                self.clean()
+                return self.identity()
+
+            def audit(self, phase, *, initial=False, expected=None, allowed_causes=None):
+                reads = Reads(self.root)
+                mismatches = []
+                captured = {}
+                counts = {"contracts": 0, "rows": 0, "bytes": 0, "sha256": 0, "git_blob": 0}
+                for path, spec in self.specs.items():
+                    raw = reads.read(path)
+                    document, rows = contract_rows(raw, spec, initial=initial)
+                    captured[path] = {"raw": raw, "document": document, "rows": rows,
+                                      "field": spec[1]}
+                    for index, row in enumerate(rows):
+                        actual = reads.actual(row["path"])
+                        failed = [key for key in FIELDS
+                                  if key in row and
+                                  (type(row[key]) is not type(actual[key]) or row[key] != actual[key])]
+                        if failed:
+                            mismatches.append({
+                                "contract": path, "field": spec[1], "row": index,
+                                "path": row["path"], "fields": failed,
+                                "expected": row, "actual": actual,
+                            })
+                        for key in FIELDS[:3]:
+                            counts[key] += key in row
+                    counts["contracts"] += 1
+                    counts["rows"] += len(rows)
+                reads.unchanged()
+                require(counts == {"contracts": 67, "rows": 5698, "bytes": 5684,
+                                   "sha256": 5698, "git_blob": 5150}, "full catalog totals differ")
+                report = {
+                    "phase": phase, "head_identity": self.identity(), "counts": counts,
+                    "working_tree_clean": not bool(self.git("status", "--porcelain=v1", "-z").strip()),
+                    "unique_actual_inputs": len(reads.observed), "mismatches": mismatches,
+                    "all_declared_fields_read_from_actual_bytes": True,
+                    "native_execution_qualified": False,
+                }
+                (self.reports / (phase + ".json")).write_text(json.dumps(report, indent=2) + "\n")
+                if expected is not None:
+                    require({mismatch_key(row) for row in mismatches} ==
+                            {mismatch_key(row) for row in expected},
+                            "baseline mismatch set differs from reviewed inherited defect")
+                    for row in mismatches:
+                        require(row["path"] == "hia/BUILD.bazel", "unexpected inherited input")
+                        for key in FIELDS[:3]:
+                            if key in row["expected"]:
+                                require(row["expected"][key] == self.config["old_build_identity"][key],
+                                        "inherited old BUILD identity differs")
+                                require(row["actual"][key] == self.config["current_build_identity"][key],
+                                        "inherited current BUILD identity differs")
+                elif allowed_causes is not None:
+                    require(all(row["path"] in allowed_causes for row in mismatches),
+                            "unreviewed source mismatch before causal rebinding")
+                else:
+                    require(not mismatches, "current identity audit failed")
+                return captured
+
+            def atomic_write(self, path, original, candidate):
+                target = self.root / path
+                reads = Reads(self.root)
+                require(reads.read(path) == original, "contract changed before writing")
+                mode = stat.S_IMODE(target.lstat().st_mode)
+                descriptor, name = tempfile.mkstemp(prefix=target.name + ".prep-", dir=target.parent)
+                temporary = Path(name)
+                try:
+                    with os.fdopen(descriptor, "wb") as output:
+                        output.write(candidate)
+                        output.flush()
+                        os.fsync(output.fileno())
+                    os.chmod(temporary, mode)
+                    reads.unchanged()
+                    os.replace(temporary, target)
+                finally:
+                    temporary.unlink(missing_ok=True)
+                require(target.read_bytes() == candidate, "written contract differs")
+
+            def repair(self, stage, captured, causes, *, expected_rows=None):
+                writable = set(self.config["write_contracts"])
+                require(len(writable) == 55 and writable <= set(captured), "write scope differs")
+                order = binding_order(captured, writable)
+                causes = set(causes)
+                changes = []
+                official = order[:4]
+                expected_official = {}
+                for position, path in enumerate(order):
+                    before = captured[path]
+                    reads = Reads(self.root)
+                    if position >= 4:
+                        require(reads.read(path) == before["raw"], "contract changed out of order")
+                    else:
+                        require(reads.read(path) == before["raw"], "official preimage changed")
+                    new_rows = copy.deepcopy(before["rows"])
+                    local = []
+                    for index, (old, new) in enumerate(zip(before["rows"], new_rows)):
+                        require(set(old) in ({"path", "bytes", "sha256"},
+                                             {"path", "bytes", "sha256", "git_blob"}),
+                                "writable current row shape changed")
+                        actual = reads.actual(old["path"])
+                        failed = [key for key in FIELDS[:3] if key in old and old[key] != actual[key]]
+                        if failed:
+                            require(old["path"] in causes and "/fixtures/" not in old["path"],
+                                    "binding lacks a reviewed current-input cause: " + old["path"])
+                            for key in failed:
+                                new[key] = actual[key]
+                            local.append({
+                                "contract": path, "field": before["field"], "row": index,
+                                "path": old["path"], "fields": failed,
+                                "before": {key: old[key] for key in failed},
+                                "after": {key: new[key] for key in failed},
+                            })
+                    candidate = replace_identity_tokens(
+                        before["raw"], before["field"], before["rows"], new_rows)
+                    reads.unchanged()
+                    if position < 4:
+                        expected_official[path] = candidate
+                        if position == 3:
+                            self.run(stage + "-official-write", [
+                                sys.executable, "-B", "hia/tests/refresh_qualification_contracts.py", "--write"])
+                            for item in official:
+                                require((self.root / item).read_bytes() == expected_official[item],
+                                        "original writer changed anything beyond exact current identities: " + item)
+                    elif candidate != before["raw"]:
+                        self.atomic_write(path, before["raw"], candidate)
+                    if candidate != before["raw"]:
+                        causes.add(path)
+                    changes.extend(local)
+                if expected_rows is not None:
+                    require({mismatch_key(row) for row in changes} ==
+                            {mismatch_key(row) for row in expected_rows},
+                            "inherited repair did not match the exact reviewed 42 rows")
+                for path in self.config["readonly_contracts"]:
+                    require((self.root / path).read_bytes() == captured[path]["raw"],
+                            "read-only current contract changed")
+                self.run(stage + "-official-check", [
+                    sys.executable, "-B", "hia/tests/refresh_qualification_contracts.py", "--check"])
+                self.audit(stage + "-all67-fixed-point")
+                report = {
+                    "stage": stage, "changed_rows": changes,
+                    "changed_contracts": sorted({row["contract"] for row in changes}),
+                    "dependency_order": order, "write_scope": sorted(writable),
+                    "historical_bytes_outside_identity_tokens_preserved": True,
+                    "official_four_writer_and_check_executed": True,
+                    "native_execution_qualified": False,
+                }
+                (self.reports / (stage + "-binding-resolution.json")).write_text(
+                    json.dumps(report, indent=2) + "\n")
+                return report
+
+            def builder_pin(self, manifest_before, builder_before, format_paths):
+                require((self.root / BUILDER_PIN).read_bytes() == manifest_before,
+                        "builder manifest changed outside exact pin update")
+                builder_after = digest((self.root / BUILDER).read_bytes())
+                match = re.search(rb'^DIRECT_UTILITY_BUILDER_SHA256 = "([0-9a-f]{64})"$',
+                                  manifest_before, re.MULTILINE)
+                require(match is not None and match.group(1).decode() == builder_before,
+                        "builder pin baseline differs")
+                if builder_after == builder_before:
+                    return None
+                require(BUILDER in format_paths, "builder changed without a formatting cause")
+                after = (manifest_before[:match.start(1)] + builder_after.encode() +
+                         manifest_before[match.end(1):])
+                old_ast, new_ast = ast.parse(manifest_before), ast.parse(after)
+                assignments = [
+                    node for node in new_ast.body if isinstance(node, ast.Assign)
+                    and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id == "DIRECT_UTILITY_BUILDER_SHA256"
+                ]
+                require(len(assignments) == 1 and isinstance(assignments[0].value, ast.Constant)
+                        and assignments[0].value.value == builder_after, "builder pin AST shape differs")
+                assignments[0].value.value = builder_before
+                require(ast.dump(old_ast, include_attributes=False) ==
+                        ast.dump(new_ast, include_attributes=False), "builder pin altered other AST")
+                self.atomic_write(BUILDER_PIN, manifest_before, after)
+                return {"path": BUILDER_PIN, "source": BUILDER, "before": builder_before,
+                        "after": builder_after, "only_one_constant_changed": True}
+
+            def export(self, reference, label):
+                raw = self.git("diff", "--binary", "--full-index", "--no-ext-diff",
+                               reference, "HEAD", "--")
+                (self.reports / (label + ".patch")).write_bytes(raw)
+                records = self.git("diff", "--raw", "--no-abbrev", "--no-renames", "-z",
+                                   "--no-ext-diff", reference, "HEAD", "--").split(b"\0")
+                delta = []
+                for index in range(0, len(records) - 1, 2):
+                    meta, encoded_path = records[index:index + 2]
+                    if not meta:
+                        continue
+                    oldmode, newmode, oldoid, newoid, status_code = meta.decode().split()
+                    path = encoded_path.decode()
+                    check_relative(path)
+                    require(status_code in ("A", "M") and newmode in ("100644", "100755"),
+                            "unexpected deletion/type/rename in preparation output")
+                    source = self.root / path
+                    raw = Reads(self.root).read(path)
+                    require(blob(raw) == newoid, "postimage differs from final Git tree")
+                    target = self.reports / label / "postimages" / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(raw)
+                    os.chmod(target, int(newmode, 8) & 0o777)
+                    delta.append({
+                        "path": path, "status": status_code, "old_mode": oldmode[1:],
+                        "new_mode": newmode, "old_blob": oldoid, "new_blob": newoid,
+                        "bytes": len(raw), "sha256": digest(raw),
+                    })
+                (self.reports / (label + "-delta.json")).write_text(
+                    json.dumps(delta, indent=2) + "\n")
+                return delta
+
+            def main(self):
+                cfg = self.config
+                require(os.environ.get("GITHUB_REPOSITORY") == "TrillionniumFoundation/hepta-private-ci"
+                        and os.environ.get("GITHUB_EVENT_NAME") == "push"
+                        and os.environ.get("GITHUB_REF") == "refs/heads/work/hia-maps-runner-015a4f",
+                        "workflow context differs")
+                require(not sys.flags.optimize, "preparation requires normal Python assertions")
+                self.clean()
+                require(self.identity() == {"commit": cfg["source"], "tree": cfg["source_tree"]},
+                        "prepared input SHA/tree differs")
+                parents = [line[7:] for line in self.git("cat-file", "commit", cfg["source"]).decode().splitlines()
+                           if line.startswith("parent ")]
+                require(parents == [cfg["base"]], "prepared source parent differs")
+                require(self.git("rev-parse", cfg["base"] + "^{tree}").decode().strip() == cfg["base_tree"],
+                        "base tree differs")
+                contribution = self.git("diff", "--name-only", "-z", cfg["base"], cfg["source"], "--")
+                paths = {entry.decode() for entry in contribution.split(b"\0") if entry}
+                require(paths == {row["path"] for row in cfg["contribution"]} and len(paths) == 21,
+                        "Q24 exact contribution path set differs")
+                original_patch = self.git("diff", "--binary", "--full-index", "--no-ext-diff",
+                                          cfg["base"], cfg["source"], "--")
+                (self.reports / "fixed-q24-contribution.patch").write_bytes(original_patch)
+                for row in cfg["contribution"]:
+                    require(blob(Reads(self.root).read(row["path"])) == row["sha"],
+                            "Q24 contribution postimage differs: " + row["path"])
+                self.git("config", "user.name", "github-actions[bot]")
+                self.git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+                self.git("switch", "--detach", cfg["base"])
+                baseline = self.audit("c691-inherited-baseline", initial=True,
+                                      expected=cfg["inherited_direct_mismatches"])
+                inherited = self.repair("inherited-build", baseline, {"hia/BUILD.bazel"},
+                                        expected_rows=cfg["inherited_repair_rows"])
+                require(len(inherited["changed_rows"]) == 42 and
+                        len(inherited["changed_contracts"]) == 29,
+                        "inherited repair extent differs")
+                self.receipt["inherited_fixed_source"] = self.commit(
+                    inherited["changed_contracts"], "fix: bind current BUILD and dependent timestamp inputs")
+                self.export(cfg["base"], "inherited-build-fix")
+                self.run("original-base-source-plan", [
+                    sys.executable, "-B", str(self.reports.parent / "source-plan.py"),
+                    str(self.root), str(self.reports / "base-plan"), "179",
+                ])
+                clean_baseline = self.audit("before-q24-contribution")
+                self.git("apply", "--index", "--whitespace=nowarn", "-", input=original_patch)
+                for row in cfg["contribution"]:
+                    require(blob(Reads(self.root).read(row["path"])) == row["sha"],
+                            "applying original contribution changed a reviewed postimage")
+                self.receipt["q24_overlay_source"] = self.commit(
+                    paths, "feat: preserve reviewed Q24 affine contribution over fixed current bindings")
+                self.audit("q24-pending-current-bindings", allowed_causes=paths)
+                lock = json.loads((self.root / "hia/toolchain.json").read_bytes())
+                roles = json.loads((self.root / "hia/joint_module_roles.json").read_bytes())
+                require(len(lock["modules"]) == 180 and len(set(lock["modules"])) == 180 and
+                        len(roles["modules"]) == 180 and
+                        {row["module"] for row in roles["modules"]} == set(lock["modules"]),
+                        "180-module source inventory differs")
+                require(lock["revision"] == cfg["compiler_revision"] and
+                        lock["bootstrap_sha256"] == cfg["compiler_bootstrap_sha256"],
+                        "compiler identity changed")
+                require({"neuron_multimodal_affine", "agentd_intuition_parity", "binary64_affine",
+                         "event_buffer_batch"} <= set(lock["modules"]), "existing/new owner missing")
+                for name in ("scripts/.venv", "sdk/python/.venv"):
+                    require(not os.path.lexists(self.root / name), "formatter environment is not fresh")
+                before = {path: Reads(self.root).read(path) for path in cfg["preparation_format_paths"]}
+                manifest_before = Reads(self.root).read(BUILDER_PIN)
+                builder_before = digest(Reads(self.root).read(BUILDER))
+                for label, argv in [
+                    ("python-version", [sys.executable, "--version"]),
+                    ("cargo-version", ["cargo", "+1.96.0", "--version"]),
+                    ("rustc-version", ["rustc", "+1.96.0", "--version"]),
+                    ("rustfmt-version", ["rustfmt", "+1.96.0", "--version"]),
+                    ("uv-version", ["uv", "--version"]),
+                    ("just-version", ["just", "--version"]),
+                ]:
+                    _, version = self.run(label, argv)
+                    expected_versions = {
+                        "cargo-version": rb"^cargo 1\.96\.0(?:\s|$)",
+                        "rustc-version": rb"^rustc 1\.96\.0(?:\s|$)",
+                        "uv-version": rb"^uv 0\.11\.3(?:\s|$)",
+                        "just-version": rb"^just 1\.51\.0(?:\s|$)",
+                    }
+                    if label in expected_versions:
+                        require(re.match(expected_versions[label], version),
+                                "formatter dependency version differs: " + label)
+                for label, argv in [
+                    ("original-scoped-format", ["just", "fmt", "--base", cfg["base"]]),
+                    ("original-hia-ruff-format", ["uv", "run", "--frozen", "--project", "scripts",
+                                                "ruff", "format", *cfg["original_ruff_paths"]]),
+                    ("original-full-format", ["just", "fmt", "--all"]),
+                ]:
+                    self.run(label, argv, timeout=900)
+                format_paths = self.changed(cfg["preparation_format_paths"])
+                (self.reports / "formatting.patch").write_bytes(
+                    self.git("diff", "--binary", "--full-index", "--no-ext-diff", "HEAD", "--"))
+                for path in format_paths:
+                    require("/fixtures/" not in path and not path.endswith(".hepta"),
+                            "formatter touched immutable authority/HIA")
+                    if path.endswith(".py"):
+                        require(ast.dump(ast.parse(before[path]), include_attributes=False) ==
+                                ast.dump(ast.parse((self.root / path).read_bytes()), include_attributes=False),
+                                "formatter changed Python AST: " + path)
+                self.run("original-scoped-format-check", [
+                    "just", "fmt", "--check", "--base", cfg["base"]], timeout=900)
+                self.run("original-hia-ruff-check", [
+                    "uv", "run", "--frozen", "--project", "scripts", "ruff", "format", "--check",
+                    *cfg["original_ruff_paths"]], timeout=900)
+                self.run("original-full-format-check", ["just", "fmt-check"], timeout=900)
+                require(self.changed(cfg["preparation_format_paths"]) == format_paths,
+                        "formatter check changed product source")
+                self.receipt["formatting_source"] = self.commit(
+                    format_paths, "style: run pinned source formatters for reviewed owner inputs")
+                self.receipt["format_paths"] = format_paths
+                pin = self.builder_pin(manifest_before, builder_before, format_paths)
+                causes = paths | set(format_paths)
+                if pin:
+                    causes.add(BUILDER_PIN)
+                self.receipt["builder_pin_change"] = pin
+                prepared = self.repair("q24-parity", clean_baseline, causes)
+                final_paths = set(prepared["changed_contracts"]) | ({BUILDER_PIN} if pin else set())
+                self.changed(final_paths)
+                self.receipt["bound_source"] = self.commit(
+                    final_paths, "fix: bind exact Q24 and parity current source inputs")
+                self.audit("prepared-final-all67")
+                self.run("original-q24-default-source-admission", [
+                    sys.executable, "-B", "-c",
+                    "import json,sys; from pathlib import Path; "
+                    "sys.path.insert(0,str(Path('hia/tests').resolve())); "
+                    "import neuron_multimodal_affine_oracle as oracle; "
+                    "report={'inputs':{},'native_execution_qualified':False}; "
+                    "oracle.admit_default(report); print(json.dumps(report,sort_keys=True))",
+                ])
+                self.run("original-source-plan", [
+                    sys.executable, "-B", str(self.reports.parent / "source-plan.py"),
+                    str(self.root), str(self.reports / "prepared-plan"), "180",
+                ])
+                self.clean()
+                tree = self.identity()["tree"]
+                final = self.git("commit-tree", tree, "-p", cfg["source"],
+                                 "-m", "Prepare Q24/parity source: pinned format and exact current identity fixes").decode().strip()
+                self.git("switch", "--detach", final)
+                self.clean()
+                require(self.identity()["tree"] == tree, "final tree changed during export")
+                self.receipt["final_source"] = self.identity()
+                delta = self.export(cfg["source"], "a84-to-prepared")
+                allowed = (set(cfg["preparation_format_paths"]) |
+                           set(cfg["write_contracts"]) | {BUILDER_PIN})
+                require({row["path"] for row in delta} <= allowed, "unexpected final path")
+                require(all(row["status"] == "M" for row in delta), "preparation added/deleted source")
+                self.receipt["final_changed_paths"] = len(delta)
+                self.receipt["status"] = "source_preparation_complete_not_qualified"
+                self.save()
+
+
+        def main():
+            base = Path(__file__).resolve().parent
+            config = json.loads((base / "source-prep-config.json").read_text())
+            root = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
+            reports = base / "reports"
+            reports.mkdir(exist_ok=False)
+            prep = Preparation(root, reports, config)
+            try:
+                prep.main()
+            except BaseException as error:
+                prep.receipt["status"] = "failed_not_qualified"
+                prep.receipt["error"] = f"{type(error).__name__}: {error}"
+                prep.receipt["traceback"] = traceback.format_exc()
+                try:
+                    (reports / "failure-working-tree.patch").write_bytes(
+                        prep.git("diff", "--binary", "--full-index", "--no-ext-diff", "HEAD", "--"))
+                except BaseException as collection_error:
+                    prep.receipt["failure_collection_error"] = str(collection_error)
+                prep.save()
+                raise
+            finally:
+                prep.save()
+                print(json.dumps({key: prep.receipt[key] for key in (
+                    "status", "native_execution_qualified", "whole_hia_complete",
+                    "remote_refs_written", "branches_deleted")}, sort_keys=True))
+
+
+        if __name__ == "__main__":
+            main()
+        HIA_PREP_0_015A4F
+        cat > source-plan.py <<'HIA_PREP_1_015A4F'
+        #!/usr/bin/env python3
+        """Derive original plans without executing native or claiming qualification."""
+        import hashlib
+        import json
+        from pathlib import Path
+        import subprocess
+        import sys
+
+        root = Path(sys.argv[1]).resolve(strict=True)
+        output = Path(sys.argv[2])
+        expected_modules = int(sys.argv[3])
+        assert expected_modules in (179, 180)
+        output.mkdir(parents=True, exist_ok=False)
+        sys.path.insert(0, str(root / "hia"))
+        import validate
+        import validation_matrix
+
+        manifest = validate.manifest(root)
+        lock = json.loads((root / "hia/toolchain.json").read_bytes())
+        roles = json.loads((root / "hia/joint_module_roles.json").read_bytes())
+        assert len(lock["modules"]) == expected_modules
+        assert len(set(lock["modules"])) == expected_modules
+        assert {row["module"] for row in roles["modules"]} == set(lock["modules"])
+        assert lock["revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
+        assert lock["bootstrap_sha256"] == "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+        native = validation_matrix.plan(
+            manifest, "native", compiler_prepared=True, native_archive=True,
+            native_elf_naming=True, native_source_preparation=True, native_elf_shared=True,
+            complete_consumers=True, native_source_layout=True, native_link_receipt=True,
+        )
+        default = validation_matrix.plan(manifest, "default", complete_consumers=True)
+        required = {
+            "agentd_intuition_parity-abi", "native-link-receipt-abi",
+            "native-source-layout-abi", "fd-build-receipt", "fd-sync-build-receipt",
+            "fd_sync-abi", "fd_transfer-abi",
+        }
+        if expected_modules == 180:
+            required.add("neuron_multimodal_affine-abi")
+        assert required <= set(native["stages"])
+        assert native.get("native_link_receipt") is True
+        assert native.get("native_fd_link_receipt") is not True
+        assert native.get("sqlite_durable_session_v6") is True
+        assert native.get("sqlite_owned_resource_v7") is True
+        assert len(set(native["stages"])) == len(native["stages"])
+        owners = [row["package"] for row in manifest["owners"]]
+        link_owners = [row["package"] for row in manifest["link_owners"]]
+        assert native["owner_packages"] == owners
+        assert len(owners) == len(set(owners)) == 52
+        assert len(link_owners) == len(set(link_owners)) == 11
+        assert sum(row["mode"] == "native" for row in native["junit"].values()) == 58
+        identity = {
+            "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+            "tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=root, text=True).strip(),
+        }
+        payload = {
+            "schema": "hepta.hia.q24-parity-original-plan.v1",
+            "identity": identity, "module_count": expected_modules,
+            "manifest": manifest, "default": default, "native": native,
+            "runtime_executed": False, "native_execution_qualified": False,
+            "whole_hia_complete": False, "fd_link_receipt_enabled": False,
+            "plan_options_are_requested_coverage_not_completed_preparation": True,
+        }
+        raw = (json.dumps(payload, indent=2) + "\n").encode()
+        (output / "full-original-manifest-and-plans.json").write_bytes(raw)
+        summary = {
+            "module_count": expected_modules, "complete_owner_count": len(owners),
+            "link_owner_count": len(link_owners), "default_stages": len(default["stages"]),
+            "native_stages": len(native["stages"]), "native_junit": len(native["junit"]),
+            "native_stage_sha256": hashlib.sha256(
+                json.dumps(native["stages"], separators=(",", ":")).encode()).hexdigest(),
+            "native_junit_sha256": hashlib.sha256(
+                json.dumps(native["junit"], sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+            "full_payload_sha256": hashlib.sha256(raw).hexdigest(),
+            "runtime_executed": False, "native_execution_qualified": False,
+        }
+        (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        print(json.dumps(summary, sort_keys=True))
+        HIA_PREP_1_015A4F
+        cat > test_prepare_source.py <<'HIA_PREP_2_015A4F'
+        #!/usr/bin/env python3
+        """Regression tests for preparation safeguards, never native qualification."""
+        import copy
+        import hashlib
+        import json
+        from pathlib import Path
+        import tempfile
+        import unittest
+
+        import prepare_source as prep
+
+        OLD = "a" * 64
+        NEW = "b" * 64
+
+
+        def sample_row(path="source.rs", sha=OLD):
+            return {"path": path, "bytes": 3, "sha256": sha, "git_blob": "c" * 40}
+
+
+        def specification(document, relative="hia/test.buffer_contract.json"):
+            field = "qualification_sources"
+            rows = document[field]
+            inventory = [[row["path"], sorted(row)] for row in rows]
+            return [
+                relative, field, "ordered_identity_rows", len(rows),
+                sum("bytes" in row for row in rows), len(rows),
+                sum("git_blob" in row for row in rows),
+                [list(keys) for keys in sorted({tuple(sorted(row)) for row in rows})],
+                prep.digest(json.dumps(inventory, ensure_ascii=False, separators=(",", ":")).encode()),
+                prep.digest((json.dumps(document, indent=2) + "\n").encode()),
+            ]
+
+
+        class TokenPreservation(unittest.TestCase):
+            def test_large_historical_integer_and_lexical_float_preserved(self):
+                raw = ('{\n "history":{"u128":340282366920938463463374607431768211455,'
+                       '"float":1e+18,"binding":"'+OLD+'"},\n'
+                       ' "qualification_sources":[{"path":"source.rs","bytes":3,"sha256":"'
+                       +OLD+'"}], "qualified":false\n}\n').encode()
+                before = json.loads(raw)["qualification_sources"]
+                after = copy.deepcopy(before)
+                after[0]["sha256"] = NEW
+                changed = prep.replace_identity_tokens(raw, "qualification_sources", before, after)
+                self.assertIn(b"340282366920938463463374607431768211455", changed)
+                self.assertIn(b'"float":1e+18', changed)
+                self.assertIn(('"binding":"'+OLD+'"').encode(), changed)
+                self.assertEqual(changed.replace(NEW.encode(), OLD.encode()), raw)
+
+            def test_equal_hashes_only_selected_row_changes(self):
+                doc = {"qualification_sources": [sample_row("a.rs"), sample_row("b.rs")]}
+                raw = (json.dumps(doc, indent=3) + "\n").encode()
+                before = doc["qualification_sources"]
+                after = copy.deepcopy(before)
+                after[1]["sha256"] = NEW
+                changed = prep.replace_identity_tokens(raw, "qualification_sources", before, after)
+                rows = json.loads(changed)["qualification_sources"]
+                self.assertEqual(rows[0]["sha256"], OLD)
+                self.assertEqual(rows[1]["sha256"], NEW)
+                self.assertEqual(changed.count(NEW.encode()), 1)
+
+            def test_no_change_is_byte_identical(self):
+                raw = b'{"qualification_sources" : [ { "path":"x", "bytes":3, "sha256":"' + OLD.encode() + b'"} ] }\n'
+                rows = json.loads(raw)["qualification_sources"]
+                self.assertEqual(prep.replace_identity_tokens(raw, "qualification_sources", rows, rows), raw)
+
+            def test_nested_historical_current_field_is_not_targeted(self):
+                doc = {"history": {"qualification_sources": [sample_row()]},
+                       "qualification_sources": [sample_row()]}
+                raw = (json.dumps(doc, indent=2) + "\n").encode()
+                after = copy.deepcopy(doc["qualification_sources"])
+                after[0]["sha256"] = NEW
+                changed = prep.replace_identity_tokens(raw, "qualification_sources",
+                                                       doc["qualification_sources"], after)
+                self.assertEqual(json.loads(changed)["history"], doc["history"])
+                self.assertEqual(changed.count(NEW.encode()), 1)
+
+            def test_changed_row_path_rejected(self):
+                doc = {"qualification_sources": [sample_row()]}
+                after = copy.deepcopy(doc["qualification_sources"])
+                after[0]["path"] = "other.rs"
+                with self.assertRaises(RuntimeError):
+                    prep.replace_identity_tokens(json.dumps(doc).encode(), "qualification_sources",
+                                                 doc["qualification_sources"], after)
+
+            def test_changed_key_order_rejected(self):
+                doc = {"qualification_sources": [sample_row()]}
+                after = [dict(reversed(list(doc["qualification_sources"][0].items())))]
+                with self.assertRaises(RuntimeError):
+                    prep.replace_identity_tokens(json.dumps(doc).encode(), "qualification_sources",
+                                                 doc["qualification_sources"], after)
+
+            def test_nonidentity_value_rejected(self):
+                row = {**sample_row(), "qualified": False}
+                doc = {"qualification_sources": [row]}
+                after = copy.deepcopy(doc["qualification_sources"])
+                after[0]["qualified"] = True
+                with self.assertRaises(RuntimeError):
+                    prep.replace_identity_tokens(json.dumps(doc).encode(), "qualification_sources",
+                                                 doc["qualification_sources"], after)
+
+            def test_duplicate_json_keys_rejected(self):
+                with self.assertRaises(RuntimeError):
+                    prep.member_spans('{"x":1,"x":2}')
+
+
+        class PhysicalSourceGuards(unittest.TestCase):
+            def test_noncanonical_paths_rejected(self):
+                for path in ("../x", "/x", "a//b", "a/./b", "a/../b", ".git/config", "a\0b"):
+                    with self.subTest(path=path), self.assertRaises(RuntimeError):
+                        prep.check_relative(path)
+
+            def test_symlink_rejected(self):
+                with tempfile.TemporaryDirectory() as name:
+                    root = Path(name).resolve()
+                    (root / "real").write_bytes(b"abc")
+                    (root / "alias").symlink_to("real")
+                    with self.assertRaises(RuntimeError):
+                        prep.Reads(root).read("alias")
+
+            def test_late_source_mutation_rejected(self):
+                with tempfile.TemporaryDirectory() as name:
+                    root = Path(name).resolve()
+                    source = root / "source.rs"
+                    source.write_bytes(b"abc")
+                    reads = prep.Reads(root)
+                    reads.read("source.rs")
+                    source.write_bytes(b"xyz")
+                    with self.assertRaises(RuntimeError):
+                        reads.unchanged()
+
+            def test_real_bytes_and_executable_mode_recorded(self):
+                with tempfile.TemporaryDirectory() as name:
+                    root = Path(name).resolve()
+                    source = root / "source.rs"
+                    source.write_bytes(b"abc")
+                    source.chmod(0o755)
+                    actual = prep.Reads(root).actual("source.rs")
+                    self.assertEqual(actual["bytes"], 3)
+                    self.assertEqual(actual["sha256"], hashlib.sha256(b"abc").hexdigest())
+                    self.assertEqual(actual["git_blob"], hashlib.sha1(b"blob 3\0abc").hexdigest())
+                    self.assertEqual(actual["mode"], "100755")
+
+
+        class CatalogGuards(unittest.TestCase):
+            def test_current_boolean_length_rejected(self):
+                doc = {"qualification_sources": [sample_row()]}
+                spec = specification(doc)
+                doc["qualification_sources"][0]["bytes"] = True
+                with self.assertRaises(RuntimeError):
+                    prep.contract_rows(json.dumps(doc).encode(), spec)
+
+            def test_inventory_path_change_rejected(self):
+                doc = {"qualification_sources": [sample_row()]}
+                spec = specification(doc)
+                doc["qualification_sources"][0]["path"] = "unreviewed.rs"
+                with self.assertRaises(RuntimeError):
+                    prep.contract_rows(json.dumps(doc).encode(), spec)
+
+            def test_added_identity_field_rejected(self):
+                doc = {"qualification_sources": [{"path": "x", "sha256": OLD}]}
+                spec = specification(doc)
+                doc["qualification_sources"][0]["bytes"] = 3
+                with self.assertRaises(RuntimeError):
+                    prep.contract_rows(json.dumps(doc).encode(), spec)
+
+            def test_initial_contract_bytes_pinned(self):
+                doc = {"qualification_sources": [sample_row()], "history": 2**100}
+                spec = specification(doc)
+                raw = (json.dumps(doc, indent=2) + "\n").encode()
+                prep.contract_rows(raw, spec, initial=True)
+                with self.assertRaises(RuntimeError):
+                    prep.contract_rows(raw + b" ", spec, initial=True)
+
+
+        class DependencyGuards(unittest.TestCase):
+            def captured(self, extra):
+                data = {"hia/" + module + ".buffer_contract.json": {"rows": [sample_row("source.rs")]}
+                        for module in prep.OFFICIAL}
+                data.update(extra)
+                return data
+
+            def test_dependency_chain_orders_real_inputs_first(self):
+                data = self.captured({
+                    "deadline": {"rows": [sample_row("source.rs")]},
+                    "epoch": {"rows": [sample_row("deadline")]},
+                    "format": {"rows": [sample_row("epoch")]},
+                    "calendar": {"rows": [sample_row("format"), sample_row("deadline")]},
+                })
+                order = prep.binding_order(data, set(data))
+                self.assertLess(order.index("deadline"), order.index("epoch"))
+                self.assertLess(order.index("epoch"), order.index("format"))
+                self.assertLess(order.index("format"), order.index("calendar"))
+
+            def test_dependency_cycle_rejected(self):
+                data = self.captured({"a": {"rows": [sample_row("b")]},
+                                      "b": {"rows": [sample_row("a")]}})
+                with self.assertRaises(RuntimeError):
+                    prep.binding_order(data, set(data))
+
+            def test_original_writer_cannot_ignore_new_dependency(self):
+                data = self.captured({"dependency": {"rows": [sample_row("source.rs")]}})
+                data["hia/" + prep.OFFICIAL[0] + ".buffer_contract.json"]["rows"] = [sample_row("dependency")]
+                with self.assertRaises(RuntimeError):
+                    prep.binding_order(data, set(data))
+
+
+        class FixedSourceScope(unittest.TestCase):
+            @classmethod
+            def setUpClass(cls):
+                cls.config = json.loads(Path(__file__).with_name("source-prep-config.json").read_text())
+
+            def test_fixed_catalog_and_current_fields(self):
+                cfg = self.config
+                self.assertEqual(len(cfg["catalog"]), 67)
+                self.assertEqual([sum(row[i] for row in cfg["catalog"]) for i in (3,4,5,6)],
+                                 [5698,5684,5698,5150])
+                self.assertEqual(len(set(cfg["write_contracts"])), 55)
+                self.assertEqual(len(set(cfg["readonly_contracts"])), 12)
+                self.assertFalse(set(cfg["write_contracts"]) & set(cfg["readonly_contracts"]))
+
+            def test_inherited_direct_and_dependency_extent(self):
+                cfg = self.config
+                direct = cfg["inherited_direct_mismatches"]
+                rows = cfg["inherited_repair_rows"]
+                self.assertEqual(len(direct), 29)
+                self.assertEqual(len(rows), 42)
+                indirect = [row for row in rows if row["path"] != "hia/BUILD.bazel"]
+                self.assertEqual(len(indirect), 13)
+                self.assertTrue(all(row["contract"].startswith("hia/timestamp_") for row in indirect))
+                self.assertTrue(all(row["path"].startswith("hia/timestamp_") for row in indirect))
+
+            def test_formal_formatter_scope_is_still_eighteen(self):
+                cfg = self.config
+                self.assertEqual(len(cfg["formal_format_allowlist"]), 18)
+                self.assertNotIn("hia/BUILD.bazel", cfg["formal_format_allowlist"])
+                self.assertNotIn("codex-rs/hepta-neuron/src/multimodal_stem.rs",
+                                 cfg["formal_format_allowlist"])
+                self.assertTrue(all("/fixtures/" not in path and not path.endswith(".hepta")
+                                    for path in cfg["preparation_format_paths"]))
+
+            def test_no_completion_or_remote_write_authority(self):
+                cfg = self.config
+                self.assertFalse(cfg["whole_hia_complete"])
+                self.assertFalse(cfg["native_qualified"])
+                self.assertFalse(cfg["remote_ref_write_authorized"])
+                self.assertEqual(len(cfg["contribution"]), 21)
+                self.assertEqual(sum(row["status"] == "added" for row in cfg["contribution"]), 12)
+                self.assertEqual(sum(row["status"] == "modified" for row in cfg["contribution"]), 9)
+
+
+        if __name__ == "__main__":
+            unittest.main(verbosity=2)
+        HIA_PREP_2_015A4F
+        cat > source-prep-config.json <<'HIA_PREP_3_015A4F'
+        {
+          "source": "a84eccaa8d4cfccd9d1e3b79f47ae6b6aaf6f5f0",
+          "source_tree": "4ff2b679455cb806605a0bd8bbc21c284f7818ad",
+          "base": "c691b1e6ca581dff562c726b1cbd3b195e17a1f0",
+          "base_tree": "ebf921970c75879a946dcd22f910c01fe4c11b5d",
+          "catalog": [
+            [
+              "hia/agent_run_context.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              50,
+              50,
+              50,
+              3,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "6ee7e436aa04c8b3dc2134d29ebe3b8b9b6998cbb3751b822c9cd9869da516ec",
+              "791969e16ddb8be6feb7b80009e53577923b8bfb7c3f8785164f90ebd26803a3"
+            ],
+            [
+              "hia/agent_run_transition.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              13,
+              13,
+              13,
+              13,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "8ace32506062f22445e0907b557a0189ac1039d07b907b782f5898d217a34b93",
+              "a808faf3dd8d4968fffc86c6966987bb236005fdeb7bddd44e54a7fb9612fe4b"
+            ],
+            [
+              "hia/agentd_intuition_parity.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              59,
+              59,
+              59,
+              59,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "ddb104260d8659e245b8d30a1469fd42470e916473799dce18e15d57a6ee30dc",
+              "f50573de590cfc3ebce340e89a64246594861785b6b902c0a9dad871033f2564"
+            ],
+            [
+              "hia/automation_interval_math.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              15,
+              15,
+              15,
+              15,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "7aff70e8d3881e045b216639d394968ad2ae6f64b28758a6bc1bc7054d9ef6e7",
+              "49953bbac0e6ef21ae662e7fd76b7c8c583cbee4cf29b93b3b66c84965a85864"
+            ],
+            [
+              "hia/binary64_affine.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              28,
+              28,
+              28,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "49b665571d362fd8cf79c8f66de30c49c7d97a0db99d8baae08f804079958a2f",
+              "8e284da963b5dcb669a5b45071b00658303bcac986b5465b20cd9d79b3de0f81"
+            ],
+            [
+              "hia/cognitive_learned_order.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              56,
+              56,
+              56,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "dacd9029acd9fe372947d1103434417f1d7bb7eb6e80110a02f370001e57c233",
+              "5caf83d9a8dff4665c62f76fc329b8adfb416fd350d2a501a179338e8a0d3ad6"
+            ],
+            [
+              "hia/compact_loss_accounting.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              98,
+              98,
+              98,
+              98,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "1160a912db20c20d32e61e7ba21acd0067f9bc184b026e54b915bb3745796f1f",
+              "a53d057969b40255bbd2a276a7d19b5ff9b523fcb73dd5cdb7cb9d14965204d5"
+            ],
+            [
+              "hia/control_candidate_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              264,
+              264,
+              264,
+              264,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "155bd4ef5b82b4df9429834df5130c84020dec24505d57c067be48b76edd93d3",
+              "64754a5c06a8f501307517ac4e63d133e79abdbe8045ce97fe1d3f42b08d8c41"
+            ],
+            [
+              "hia/control_collect_snapshot.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              135,
+              135,
+              135,
+              135,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "5bdf578fea09eb56206b7f554a290ce693da7066c0c5793a40348d55585031b8",
+              "f913460efd4f85711f99a8545085ccdbdc42e6bc25880b85490b52099a85930e"
+            ],
+            [
+              "hia/control_finalize.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              180,
+              180,
+              180,
+              180,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "a552f5419c7a89e619232d04a4918bcc6d6c7758bf1c1557c573c1d89def5abf",
+              "3942a8cee750e06e09e4c79f93776d3164136fb4472f185b34d9110ea46c5fac"
+            ],
+            [
+              "hia/control_grant_request_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              258,
+              258,
+              258,
+              258,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "77b65cbdec213878743ff696809d66cc1b1be943cb36dfcb71b1f79e733b6e74",
+              "d4049ce1fd764469ba156c14154e7b82c4e5e361efbf89a7e955d28cbc165ee5"
+            ],
+            [
+              "hia/control_grant_requests.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              184,
+              184,
+              184,
+              184,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "b2b9d5703f0b66cf8af51966403f8e03a21177bbbef50529651698ae6367c77d",
+              "39c72be30b9296de4222126739dfd2c0a71243b42de351f128bd436b4f5307c5"
+            ],
+            [
+              "hia/control_journal_anchor.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              315,
+              315,
+              315,
+              315,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "f3542039df2435eb82909540c0a32d2d7685c77c438bfae32f2d00d594c4cced",
+              "4ef44979a1fe47666a8c3ea6525a9f5dddd92426d602faa042b7d9b006d15f00"
+            ],
+            [
+              "hia/control_ndu_binding.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              153,
+              153,
+              153,
+              153,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "4b073ead89e23ba9d7d424838672c3a0dfd8fa12f13debfee03b6ef606a77f9c",
+              "3f1f2397b4c70309258f2f6dbe7a1b4adcf92acf670fbd13f997e16304618834"
+            ],
+            [
+              "hia/control_ndu_evaluation_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              261,
+              261,
+              261,
+              261,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "00738688e57887b974184dbd71328b076a1b8fdb197c96e6716b98711ec5139f",
+              "a54c2895f282ec2ce7ce18fc4d673acf4b232eec989abcea96a4c11b46a55cc6"
+            ],
+            [
+              "hia/control_owner_set_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              253,
+              253,
+              253,
+              253,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "3a14a96e1e9c9c2ea0f0842299f57d78182873f32c6f1a626c77d4b7c5836f30",
+              "c14b3191e45efbc9f5fb56ffc83f65a5855de6088ee064106449c9d950fce8e0"
+            ],
+            [
+              "hia/control_plan_receipt_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              265,
+              265,
+              265,
+              265,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "76265c0e37ca5adf533755dedb226fb238f98dccbeb0b2658e0cb41a063f49fc",
+              "b5fc2e1a8b7a6c2dc78f64a0f5943f7895017f09671299fcd31b79ccad4eeccb"
+            ],
+            [
+              "hia/control_planner_journal.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              282,
+              282,
+              282,
+              282,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "9127501c6b05fbd3884f5d950e5d1df0f557b6ceb79b3d6c288dbf205f2ce698",
+              "f71f4bf44863afab407299758f781b72c230104690a776585ec1735610f816e7"
+            ],
+            [
+              "hia/control_prepare_plan.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              144,
+              144,
+              144,
+              144,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "4c0d1f0f9ae76db0706b04a71fdbb1661b0b7cd82b3341fc517c04f51f5e084f",
+              "66cea55cc965ab542f38f93caf77e7de9b5d6d8cfc95bd4ee875d3f762e24da3"
+            ],
+            [
+              "hia/control_prepared_plan_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              261,
+              261,
+              261,
+              261,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "fb05e5519de439e8db55a2e4cd80a0e60f7a2544c0e82b05dc013f90703f9e12",
+              "3e873a688bc5ddf32ab5425fad1236eb5b8a57acddd211703619f8e35e30ef1f"
+            ],
+            [
+              "hia/control_snapshot_digest.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              262,
+              262,
+              262,
+              262,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "3d634eeb78a25fa2d63b6ea2b88b2983fb46202ebe58831797cfb2d16d672bda",
+              "10a2c670d0d5ab232193e8fdd384d71d633bcb58037cfbbd706545c7271c5a12"
+            ],
+            [
+              "hia/control_state_apply.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              92,
+              92,
+              92,
+              92,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "7a6a28cef6dab6fdecd6d3f1b44a9d6df68f2135c44c0932cb0c3f9e87b75489",
+              "2ff25c465543835df0fe63a321bdc58c6002cb1d055d8468fdae531969183ed0"
+            ],
+            [
+              "hia/example_validation.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              58,
+              58,
+              58,
+              58,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "4a94cc5bc8a5960a3571c925487b329eb84655f3b3cf7ed72b6c1316ed843ce6",
+              "1c9fa44ea80d1cd805a0ec49a458eb315592d0f8ee0e6f20680f8fda9e937e92"
+            ],
+            [
+              "hia/fleet_lease.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              29,
+              29,
+              29,
+              29,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "1cace22799f54c4070972d03fa3283fc1cbb068d7a668c1910b969a90cf1dcb9",
+              "6d2f4603c5c24117108280b7c90f2c1c5cbb5cb5728d92f4c3f7745741e4adfc"
+            ],
+            [
+              "hia/intuition_assignment.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              39,
+              39,
+              39,
+              39,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "405a82a9827a08195ce85f3ecfadca159c8439b98a55d5d6c93bba14230b131f",
+              "f95b8fb83035406a95da4ab94cb27c2a6f99a9b80bfee8ce36f43382d5a65b9c"
+            ],
+            [
+              "hia/intuition_distribution.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              41,
+              41,
+              41,
+              41,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "f2f9496d37eee66395a942238feddeee214ecf3ba5c61ccc55d4285a8d07d7c1",
+              "3a7b4f96f39541cf405bb8cd29ec42419d220b4bc553ff8b3f9d710fc981044e"
+            ],
+            [
+              "hia/intuition_request_admission.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              49,
+              49,
+              49,
+              49,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "7ffa489dde56dcdc25b69e046e2ad137d9cbd841bf6bcf7eb53a5a10b065cc78",
+              "6435ce02f8579df5a472e9f09bd4d60336a152fda0c2d58f9f6dc0a4b8dd301d"
+            ],
+            [
+              "hia/intuition_selection.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              38,
+              38,
+              38,
+              38,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "5588fb444d7f70b82798f039b88f8cc2884ad07e792156aaabed58b8e6b62eab",
+              "261a1a0356098d30a1aee23dbe482af68f2540144cff3a2322c5481a8288bc84"
+            ],
+            [
+              "hia/knowledge_query_rules.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              25,
+              25,
+              25,
+              25,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "68821882813cd3256803dafefb0d9cb5ca11a97bfca86d895d8056152782d438",
+              "8402d7909f331f4f631bf5cc76f8fe7354d0cf64b80411cd8dff8d53a7cfda31"
+            ],
+            [
+              "hia/memory_compact_replay.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              28,
+              28,
+              28,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "8b91bcb89562fb68c4112bc6e97ba39a98fa2bd9f918757facbadcfccca88679",
+              "5e14f97bf79e326aba271d2fca14fb11d0ed712342f5638244271f9c3885c07a"
+            ],
+            [
+              "hia/memory_engram_active_confidence.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              30,
+              30,
+              30,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "72c51fcde68833b9f47db41924d7e24148a3933c2a37275f5a235c6e8c2f6a0b",
+              "cb2cde9cfcf25e7ac3d1b8635fb55174f4d55afd2799c775cb2fab2da96bdc90"
+            ],
+            [
+              "hia/memory_engram_confidence.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              19,
+              19,
+              19,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "04e513c0b3c443e4b0b470fbd390f9d82ef7400f7e686a9233f915969fb53d2f",
+              "cba9fc6561ab1d633a1fdba8865c50eb5a9d34f58abbc8a7e71d3a54bcbcfeec"
+            ],
+            [
+              "hia/memory_engram_path_compare.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              34,
+              34,
+              34,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "509d42f146a1da00cef94bf5bd41f700c1ce2ecf74228940da2f76b8d44cc98e",
+              "31afb6711488ac0efeb003ba75e40e8bceeb1a1e766ba48607e0aa31fd941b73"
+            ],
+            [
+              "hia/memory_engram_resource_budget.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              30,
+              30,
+              30,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "3ff2dc19cc52723649f849c7673421786ede9988a5bfc3cd134adc3624a59cc4",
+              "106c87e0c5c5ad7baa884020785b1695861897063b18895a54aeab2790a4b943"
+            ],
+            [
+              "hia/memory_engram_sparse_select.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              15,
+              15,
+              15,
+              2,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "18ab0a3bf6412d2743be2742f940f7389bd6737544f00240dc61d5ca1d0d0b7d",
+              "0e3c68c7da07fe5e79056a7a83c0c27dad17fd8fe2f8ffd9262fbd6f7fea057a"
+            ],
+            [
+              "hia/model_cache_freshness.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              152,
+              152,
+              152,
+              152,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "25d32728b8c8718f07ba8694808829185a16391fc905f1a25889b4063e968d7f",
+              "ad3a840fd49cc06a86cc5909b85aef3f42cbba30a35576a58b80570c1d93ccf0"
+            ],
+            [
+              "hia/model_metadata_lookup.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              302,
+              302,
+              302,
+              302,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "3fc2533b81208c82243113730748ebcd7f29a2ae70278738a774825272673222",
+              "84ce615bccde94e2ee04710d7d32c562e21fbcfea3ee1a35bd5b15d50b89463c"
+            ],
+            [
+              "hia/native_observation_admission.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              23,
+              23,
+              23,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "bcb325c788766eadd0f4f8e2e26b6b6a95f6559b06f77f408287e70b41479cf8",
+              "8300984de85268c2d05aaaa02d83c725c787cc55cffe1256837dc666aea64405"
+            ],
+            [
+              "hia/ndu_aggregation.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              52,
+              52,
+              52,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "d163d7a954efe4745cdd6d4ca3ffd82d362b2d0a8203f28513ad3d470d0833bc",
+              "3d25b71a84bbbf91d3219ab2e42f11d2a1141fee9be40c6b2e49718a34ddd083"
+            ],
+            [
+              "hia/ndu_candidate_admission.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              21,
+              21,
+              21,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "68f2db00debc2837ea4fa02dc549fc0f39d6f931950665dcc8efc8d269928e8a",
+              "922acde5de9876b469c4a11b2c524623f52337c651fddb6de00e9a1f53f31974"
+            ],
+            [
+              "hia/ndu_preference.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              30,
+              30,
+              30,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "c5c4a158bce6cdb1dc8aa3353f7de33a336fb13a644fe817eafcc77337c69417",
+              "fdbb6e89263a76422192d6d216afc2957bba5e1af48182a0fb5c61ab23928458"
+            ],
+            [
+              "hia/ndu_recursive.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              22,
+              22,
+              22,
+              22,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "05398efdd3f21a23b22a1cd1f3432cec724fb3fb3886f2794617762ed8f78716",
+              "02ce4a0aed73251b8885e084ee5d159c963d42222f1e2f1a22d976e3765120c3"
+            ],
+            [
+              "hia/neuron_temporal_trace.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              38,
+              38,
+              38,
+              38,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "aa87e51006accfe0cb705e4124b7662b0896c33d50ffb083830decca59f33507",
+              "d4b45bd30f9828b81d3f404281e861a86f5aaa4f867af948329f653392eeae8a"
+            ],
+            [
+              "hia/objective_timestamp.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              11,
+              11,
+              11,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "72854a7bdf41222e3ef9c3b864a0a6d83e7270283189408a8421baf44ee75280",
+              "21b6392d088ab12fb1f65586180e53d2ce34a376e95c5aee305c220fe533e586"
+            ],
+            [
+              "hia/operations_owner_handoff.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              29,
+              29,
+              29,
+              29,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "30c01e357c9e2b22101a0093c0ccebf49de0ca3ee12285c4cd7720f96c950e25",
+              "852a4c3259b7a7e588ee914899e4708af4ec433c9e7573ebbb1d6dd9de53b4a7"
+            ],
+            [
+              "hia/operations_terminal_transition.buffer_contract.json",
+              "qualification_inputs",
+              "path_to_sha256_dict",
+              14,
+              0,
+              14,
+              0,
+              [
+                [
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "cf138deeb31234c002c3c61d9c25bc06093699e3fbe36f4c4d8a6b05f1cf6f09",
+              "79cf4e2d7d626f201965e0a902c8219a331d1e38393646d77afee4100b17d776"
+            ],
+            [
+              "hia/production_authority_validation.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              33,
+              33,
+              33,
+              33,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "13706c5332bbf967a4fd3558e1741eb545ea1ec8971a0ab1fd6a8ad34ddd1933",
+              "2e589247909ca05a0b757b2cae10bf8ca039c31757e0bafd2d9d18920e40c974"
+            ],
+            [
+              "hia/production_cognitive_receipt_validation.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              33,
+              33,
+              33,
+              33,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "a2d9248ab41373e493694ee77b2b5c871a1526a25b38d1c9aaa756977785b4c3",
+              "0a93070f7a6fbba7f4254f6be4f6bd3350e37f663a1650a0c58ae8112d680c1a"
+            ],
+            [
+              "hia/production_final_use_dispatch_binding.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              28,
+              28,
+              28,
+              28,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "b1a07fce996a459277bd24692dcb131f9fbb3595cd89ec9b966fe8b624f36c76",
+              "5427ba751d18ecf56eaa1e2be58b022a423a6d6b1dcc63dbda66cbfe4bfb4e19"
+            ],
+            [
+              "hia/production_lease_head.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              24,
+              24,
+              24,
+              24,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "1c5b6069b199f7c627ee1f7cf38a51e94c410d213d75806e56fc562373ddf345",
+              "e7c9d8df511dc2ee17c171f5bdb54cb95326180a79038c9efc3ee1301ee06135"
+            ],
+            [
+              "hia/production_queued_receipt_binding.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              26,
+              26,
+              26,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "f6a1b34e36ecb9768a2513b7c86928e553b15f915a5953960142f4b730ee9386",
+              "49acafd9d56ce433bf460a13140558a99f808133d1db8d2b02898717b8dda1a1"
+            ],
+            [
+              "hia/production_reconciliation_batch.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              32,
+              32,
+              32,
+              32,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "15f435a861c4d22278bb834157919dc6331f2c8c21bcf61e5991304b499b9b46",
+              "3e6bd0ca7251ee76d38eab5ce7bfa38b133fb3ac4e67e09ae7356840136c4577"
+            ],
+            [
+              "hia/prompt_local_shadow.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              70,
+              70,
+              70,
+              70,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "3cfaf045ecf4b7735d19d47ef5dfdfa21d8cbd9a3ecd577b4227488d801690b4",
+              "097481d9bf895bcb21c2b4e3f16c07111eb98926393033599016600c5a44283c"
+            ],
+            [
+              "hia/prompt_local_shadow_encoding.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              78,
+              78,
+              78,
+              78,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "5d2a516163f5be46528a6964dd5187b2a94d298b56306801d5c267670abfe402",
+              "bb3cb3f13d3dcf71c6526b525519454ba6480143bad9d019c1d8af07f976e72c"
+            ],
+            [
+              "hia/prompt_portfolio_selection.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              36,
+              36,
+              36,
+              36,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "mode",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "2719c284af7992813281fb78b7706510cfe9d9503a44ec65a4955e15cbb1d891",
+              "4b1ffaa2081ca429686ec328eb8ffe02cf8f4fc970062e99c6a91759303bf40f"
+            ],
+            [
+              "hia/prompt_portfolio_step.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              20,
+              20,
+              20,
+              3,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "4b3e9d1a960d57bc5a7a0962942fff623da5147c35bc788a34772b0af7a13a92",
+              "d9d96c785bfc8bee68ccb64996fb33813a1bd2a60f26993758ce9807c8982062"
+            ],
+            [
+              "hia/prompt_request_admission.buffer_contract.json",
+              "qualification_inputs",
+              "ordered_identity_rows",
+              15,
+              15,
+              15,
+              15,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "1d3c80b3fb136f3fcb0cbe4fff5717c2c68b51115f2849278669433f18ac795b",
+              "fb82ee5529d8acabce5d46c7c89c7b121ce42e2225f9ee68e3b011b9e09d1522"
+            ],
+            [
+              "hia/sqlite_reconcile_transaction.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              32,
+              32,
+              32,
+              1,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ],
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "651f0490b0f3d5c5e0e1b97eacee9d8524e6c3e18757a9674b6210f08a0e456e",
+              "ef98117b99a61b150d33ab8a2d48e7e567e2c0d86521aaf1f49852f7d81ebbb2"
+            ],
+            [
+              "hia/tabular_cell_bounds.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              13,
+              13,
+              13,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "8b9fd297b889de035abb845ebac0b6b7359333aa884c11bbb49fdd104e37650d",
+              "64135844777774401cb4c0940738b0eb263a3f7e2dc0eca5360ead0ccbf2eaf0"
+            ],
+            [
+              "hia/tabular_grid_lookup.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              25,
+              25,
+              25,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "00d38d2e7e197625c358a5711a89a16c68e3f56da3a2b588e2d21d57ce2c772b",
+              "8f81d3bdd542f5092c957dc598c8979dc595724f5aac601594c9e0ef18ab814b"
+            ],
+            [
+              "hia/tabular_statistics.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              15,
+              15,
+              15,
+              0,
+              [
+                [
+                  "bytes",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "48d3654817c38333bf65b58f4e6445ef16b7bf925a47b0a2531bf7d42fc1cc1c",
+              "0fa8f794242022155ffb280bd451432fec85eb1888a0309eb033ab4d3a1ebd58"
+            ],
+            [
+              "hia/timestamp_arithmetic.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              76,
+              76,
+              76,
+              76,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "82f2612736fe1f4aad602473e352f1ffcba6a0df18fd021a92daeac66743fdfa",
+              "022dabf1fa21a98e67beef2c8f0abcaa51f9afbca02cda2f12b1d5f191240aa0"
+            ],
+            [
+              "hia/timestamp_calendar.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              79,
+              79,
+              79,
+              79,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "366bcc8c8ed302a08bb9a9b55889962aeccd07d09570ba9d1cd83a98a95db8d1",
+              "6f9f936eb3f339925977c6e512b6fddab0ce3cd0e5dff7ea7774caaaa993ed23"
+            ],
+            [
+              "hia/timestamp_deadline.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              79,
+              79,
+              79,
+              79,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "95e8913d91ffdf8b46387d73a598a5fc82e8359e1fe19873a76b55cc2080f989",
+              "afe7aec7bb222be12e111f0a33fa5245283af50f2fa6300d706663e930e528d0"
+            ],
+            [
+              "hia/timestamp_epoch.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              76,
+              76,
+              76,
+              76,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "361f27a5011d43de97fb8d115a7f9946e97a2388d7d7c76833e68a5cd8d4a82e",
+              "52f21031d72c7703f1385d19576c1d153ba2866e3787ac3ba56e01de1d374cb3"
+            ],
+            [
+              "hia/timestamp_format.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              79,
+              79,
+              79,
+              79,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "781652312340ed67e07fefa85656ea776e6e72e21661c99d3eec21db36bcd9cf",
+              "c59e652c188210e4a5a0dc196de0cf95f38272d47262dd6936d754c06a687c07"
+            ],
+            [
+              "hia/timestamp_validation.buffer_contract.json",
+              "qualification_sources",
+              "ordered_identity_rows",
+              72,
+              72,
+              72,
+              72,
+              [
+                [
+                  "bytes",
+                  "git_blob",
+                  "path",
+                  "sha256"
+                ]
+              ],
+              "25955ef6480371c809475a7ae265ea709e4b6d8b4c3579fba3ea4ec7c2e9d1eb",
+              "65019902ad358cfda90f35770c8a96b3c5264592302284dcf3b62f1f58c75bcb"
+            ]
+          ],
+          "write_contracts": [
+            "hia/agent_run_context.buffer_contract.json",
+            "hia/agent_run_transition.buffer_contract.json",
+            "hia/agentd_intuition_parity.buffer_contract.json",
+            "hia/binary64_affine.buffer_contract.json",
+            "hia/cognitive_learned_order.buffer_contract.json",
+            "hia/compact_loss_accounting.buffer_contract.json",
+            "hia/control_candidate_digest.buffer_contract.json",
+            "hia/control_collect_snapshot.buffer_contract.json",
+            "hia/control_finalize.buffer_contract.json",
+            "hia/control_grant_request_digest.buffer_contract.json",
+            "hia/control_grant_requests.buffer_contract.json",
+            "hia/control_journal_anchor.buffer_contract.json",
+            "hia/control_ndu_binding.buffer_contract.json",
+            "hia/control_ndu_evaluation_digest.buffer_contract.json",
+            "hia/control_owner_set_digest.buffer_contract.json",
+            "hia/control_plan_receipt_digest.buffer_contract.json",
+            "hia/control_planner_journal.buffer_contract.json",
+            "hia/control_prepare_plan.buffer_contract.json",
+            "hia/control_prepared_plan_digest.buffer_contract.json",
+            "hia/control_snapshot_digest.buffer_contract.json",
+            "hia/control_state_apply.buffer_contract.json",
+            "hia/example_validation.buffer_contract.json",
+            "hia/fleet_lease.buffer_contract.json",
+            "hia/intuition_assignment.buffer_contract.json",
+            "hia/intuition_distribution.buffer_contract.json",
+            "hia/intuition_request_admission.buffer_contract.json",
+            "hia/intuition_selection.buffer_contract.json",
+            "hia/memory_compact_replay.buffer_contract.json",
+            "hia/memory_engram_active_confidence.buffer_contract.json",
+            "hia/memory_engram_confidence.buffer_contract.json",
+            "hia/memory_engram_path_compare.buffer_contract.json",
+            "hia/memory_engram_resource_budget.buffer_contract.json",
+            "hia/memory_engram_sparse_select.buffer_contract.json",
+            "hia/model_cache_freshness.buffer_contract.json",
+            "hia/model_metadata_lookup.buffer_contract.json",
+            "hia/ndu_aggregation.buffer_contract.json",
+            "hia/ndu_candidate_admission.buffer_contract.json",
+            "hia/neuron_temporal_trace.buffer_contract.json",
+            "hia/operations_owner_handoff.buffer_contract.json",
+            "hia/production_authority_validation.buffer_contract.json",
+            "hia/production_cognitive_receipt_validation.buffer_contract.json",
+            "hia/production_final_use_dispatch_binding.buffer_contract.json",
+            "hia/production_lease_head.buffer_contract.json",
+            "hia/production_queued_receipt_binding.buffer_contract.json",
+            "hia/production_reconciliation_batch.buffer_contract.json",
+            "hia/prompt_local_shadow.buffer_contract.json",
+            "hia/prompt_local_shadow_encoding.buffer_contract.json",
+            "hia/prompt_portfolio_step.buffer_contract.json",
+            "hia/sqlite_reconcile_transaction.buffer_contract.json",
+            "hia/timestamp_arithmetic.buffer_contract.json",
+            "hia/timestamp_calendar.buffer_contract.json",
+            "hia/timestamp_deadline.buffer_contract.json",
+            "hia/timestamp_epoch.buffer_contract.json",
+            "hia/timestamp_format.buffer_contract.json",
+            "hia/timestamp_validation.buffer_contract.json"
+          ],
+          "readonly_contracts": [
+            "hia/automation_interval_math.buffer_contract.json",
+            "hia/knowledge_query_rules.buffer_contract.json",
+            "hia/native_observation_admission.buffer_contract.json",
+            "hia/ndu_preference.buffer_contract.json",
+            "hia/ndu_recursive.buffer_contract.json",
+            "hia/objective_timestamp.buffer_contract.json",
+            "hia/operations_terminal_transition.buffer_contract.json",
+            "hia/prompt_portfolio_selection.buffer_contract.json",
+            "hia/prompt_request_admission.buffer_contract.json",
+            "hia/tabular_cell_bounds.buffer_contract.json",
+            "hia/tabular_grid_lookup.buffer_contract.json",
+            "hia/tabular_statistics.buffer_contract.json"
+          ],
+          "contribution": [
+            {
+              "path": "codex-rs/hepta-neuron/Cargo.toml",
+              "sha": "014469bec9216b0a9441137b56eb10e5c0e6daa7",
+              "status": "modified",
+              "additions": 1,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/hepta-neuron/src/multimodal_affine_tests.rs",
+              "sha": "5e6e26631ed07216511bf87fd5306d5e355418ab",
+              "status": "added",
+              "additions": 134,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+              "sha": "6278e36bf76430a19a3a91a9097afdcc3a4ce9a2",
+              "status": "modified",
+              "additions": 41,
+              "deletions": 25
+            },
+            {
+              "path": "codex-rs/hepta-neuron/src/multimodal_stem_native.rs",
+              "sha": "cd320955516be15fbd22ca69e191aeac4c7346f8",
+              "status": "added",
+              "additions": 85,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/hepta-neuron/src/multimodal_stem_native_tests.rs",
+              "sha": "d8311b30dbd6d90dd784248a738f8a36df783979",
+              "status": "added",
+              "additions": 76,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/utils/hia-native/Cargo.toml",
+              "sha": "ec0131aad237cf9a526f152b89156e4c14a7f5dc",
+              "status": "modified",
+              "additions": 1,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/utils/hia-native/build.rs",
+              "sha": "720896e0d6b38d90f1d8ee2d354b933a93987ec6",
+              "status": "modified",
+              "additions": 3,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/utils/hia-native/src/lib.rs",
+              "sha": "557bbc51f062e0fd84de607f5a184bdff43acc79",
+              "status": "modified",
+              "additions": 5,
+              "deletions": 0
+            },
+            {
+              "path": "codex-rs/utils/hia-native/src/neuron_multimodal_affine.rs",
+              "sha": "8b707f07fc4726b375b7ee94621c642a1ebbaa51",
+              "status": "added",
+              "additions": 26,
+              "deletions": 0
+            },
+            {
+              "path": "hia/joint_module_roles.json",
+              "sha": "6c05c89d7ae0d6ae98addb394f5d6016d2ad292e",
+              "status": "modified",
+              "additions": 23,
+              "deletions": 0
+            },
+            {
+              "path": "hia/neuron_multimodal_affine.buffer_contract.json",
+              "sha": "137167d9cbe4af520ad902545def410db9981756",
+              "status": "added",
+              "additions": 81,
+              "deletions": 0
+            },
+            {
+              "path": "hia/neuron_multimodal_affine.hepta",
+              "sha": "494937edf4be918fb7dace50034ae12b7766c729",
+              "status": "added",
+              "additions": 158,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_multimodal_affine_cases.py",
+              "sha": "9201b1678f6f851da070ebfabc1726aa2f16739e",
+              "status": "added",
+              "additions": 85,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_multimodal_affine_driver.rs.txt",
+              "sha": "fa4f58c9e147bc872e5d2247100054594422382f",
+              "status": "added",
+              "additions": 93,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_multimodal_affine_main.rs.txt",
+              "sha": "822ec51aa69ed6f6980c85c2ea6b9d9aff326d67",
+              "status": "added",
+              "additions": 57,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_multimodal_affine_oracle.py",
+              "sha": "bc9e5c2061a71eac3521d939ab57e3a931cf2664",
+              "status": "added",
+              "additions": 86,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_multimodal_affine_root.rs.txt",
+              "sha": "f7a730c066517d24aea8553b025c147a9c1b3c8d",
+              "status": "added",
+              "additions": 3,
+              "deletions": 0
+            },
+            {
+              "path": "hia/tests/neuron_temporal_trace_oracle.py",
+              "sha": "0b3464c0d8d61dc6607b07bf8ecdf2f9ceb3afd8",
+              "status": "modified",
+              "additions": 21,
+              "deletions": 19
+            },
+            {
+              "path": "hia/tests/test_neuron_multimodal_affine_abi.py",
+              "sha": "5a4ac1d495322c2b5e5b2793d3a105098a705d3b",
+              "status": "added",
+              "additions": 225,
+              "deletions": 0
+            },
+            {
+              "path": "hia/toolchain.json",
+              "sha": "358c1eaa61c09f91b2e6c128be48df94ae41e35e",
+              "status": "modified",
+              "additions": 2,
+              "deletions": 1
+            },
+            {
+              "path": "hia/validate.py",
+              "sha": "0c46768dd69efd5316fcdb38dac2366ac68ba04f",
+              "status": "modified",
+              "additions": 2,
+              "deletions": 1
+            }
+          ],
+          "inherited_direct_mismatches": [
+            {
+              "contract": "hia/agent_run_transition.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 3,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_candidate_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 139,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_collect_snapshot.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 44,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_finalize.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 159,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_grant_request_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_grant_requests.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 58,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_journal_anchor.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 144,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_ndu_binding.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 53,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_owner_set_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 113,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_plan_receipt_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 132,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_planner_journal.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 137,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_prepare_plan.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 48,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_prepared_plan_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_snapshot_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 132,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_state_apply.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 15,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/example_validation.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 36,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/fleet_lease.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 18,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/model_cache_freshness.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 104,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/model_metadata_lookup.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 129,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/neuron_temporal_trace.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 23,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 23,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/prompt_portfolio_step.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 11,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_arithmetic.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 38,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 44,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_deadline.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 34,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_epoch.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 38,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 41,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_validation.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 31,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            }
+          ],
+          "inherited_repair_rows": [
+            {
+              "contract": "hia/agent_run_transition.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 3,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_candidate_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 139,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_collect_snapshot.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 44,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_finalize.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 159,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_grant_request_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_grant_requests.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 58,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_journal_anchor.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 144,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_ndu_binding.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 53,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_owner_set_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 113,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_plan_receipt_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 132,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_planner_journal.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 137,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_prepare_plan.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 48,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_prepared_plan_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 122,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_snapshot_digest.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 132,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/control_state_apply.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 15,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/example_validation.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 36,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/fleet_lease.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 18,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/model_cache_freshness.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 104,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/model_metadata_lookup.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 129,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/neuron_temporal_trace.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 23,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+              "field": "qualification_inputs",
+              "row": 23,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/prompt_portfolio_step.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 11,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_deadline.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 34,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_validation.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 31,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_arithmetic.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 38,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_arithmetic.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 61,
+              "path": "hia/timestamp_deadline.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_arithmetic.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 64,
+              "path": "hia/timestamp_validation.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_epoch.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 38,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_epoch.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 61,
+              "path": "hia/timestamp_deadline.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_epoch.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 64,
+              "path": "hia/timestamp_validation.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 41,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 64,
+              "path": "hia/timestamp_arithmetic.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 66,
+              "path": "hia/timestamp_deadline.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 68,
+              "path": "hia/timestamp_epoch.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_format.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 71,
+              "path": "hia/timestamp_validation.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 44,
+              "path": "hia/BUILD.bazel",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 66,
+              "path": "hia/timestamp_arithmetic.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 69,
+              "path": "hia/timestamp_deadline.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 71,
+              "path": "hia/timestamp_epoch.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 73,
+              "path": "hia/timestamp_format.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            },
+            {
+              "contract": "hia/timestamp_calendar.buffer_contract.json",
+              "field": "qualification_sources",
+              "row": 75,
+              "path": "hia/timestamp_validation.buffer_contract.json",
+              "fields": [
+                "sha256",
+                "git_blob"
+              ]
+            }
+          ],
+          "current_build_identity": {
+            "bytes": 24455,
+            "sha256": "f1c2cf7fdb3e99e2aed48799c294438cd17445c8eb9a9e0709ecf47b77a4908e",
+            "git_blob": "e6a82b6518008054c5ef6e4ba653d24aa09cdaca"
+          },
+          "old_build_identity": {
+            "bytes": 24455,
+            "sha256": "17516e911b5c885696e66835702580af8ddef6f0a0a56850c84f730283d6eb56",
+            "git_blob": "0472892be84ba4601d56a8ac6bc67eab9aea1d6e"
+          },
+          "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+          "module_count": 180,
+          "base_module_count": 179,
+          "whole_hia_complete": false,
+          "native_qualified": false,
+          "remote_ref_write_authorized": false,
+          "formal_format_allowlist": [
+            "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_observer_tests.rs",
+            "codex-rs/utils/hia-native/src/lib.rs",
+            "codex-rs/utils/hia-native/tests/sqlite_durable_session_v6_public_api.rs",
+            "hia/app_server_test_support.py",
+            "hia/cargo_build.rs",
+            "hia/cargo_native_link_receipt.rs",
+            "hia/cargo_native_producer.rs",
+            "hia/cargo_native_source_batches.rs",
+            "hia/cargo_native_source_transport.rs",
+            "hia/core_test_support.py",
+            "hia/sqlite_durable_session_v6_runtime.py",
+            "hia/supervisor_test_support.py",
+            "hia/tests/test_consumer_manifest_routes.py",
+            "hia/tests/test_sqlite_durable_session_v6_runtime.py",
+            "scripts/check_codespell_evidence.py",
+            "scripts/format.py",
+            "scripts/test_codespell_evidence.py",
+            "scripts/tests/test_hepta_ci_candidate.py"
+          ],
+          "original_ruff_paths": [
+            "hia/tests/test_consumer_manifest_routes.py",
+            "hia/core_test_support.py",
+            "hia/app_server_test_support.py",
+            "hia/supervisor_test_support.py",
+            "hia/sqlite_durable_session_v6_runtime.py",
+            "hia/tests/test_sqlite_durable_session_v6_runtime.py"
+          ],
+          "preparation_format_paths": [
+            "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_observer_tests.rs",
+            "codex-rs/hepta-agentd/BUILD.bazel",
+            "codex-rs/hepta-agentd/examples/agentd_intuition_parity_oracle.rs",
+            "codex-rs/hepta-agentd/src/intelligence_parity_admission_fixture.rs",
+            "codex-rs/hepta-agentd/src/intelligence_product.rs",
+            "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_parity_admission_fixture.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_parity_admission_signing.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_parity_admission_tests.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_parity_native.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_parity_native_tests.rs",
+            "codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+            "codex-rs/hepta-neuron/src/multimodal_affine_tests.rs",
+            "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+            "codex-rs/hepta-neuron/src/multimodal_stem_native.rs",
+            "codex-rs/hepta-neuron/src/multimodal_stem_native_tests.rs",
+            "codex-rs/utils/hia-native/build.rs",
+            "codex-rs/utils/hia-native/src/agentd_intuition_parity.rs",
+            "codex-rs/utils/hia-native/src/agentd_intuition_parity_tests.rs",
+            "codex-rs/utils/hia-native/src/lib.rs",
+            "codex-rs/utils/hia-native/src/neuron_multimodal_affine.rs",
+            "codex-rs/utils/hia-native/tests/sqlite_durable_session_v6_public_api.rs",
+            "hia/BUILD.bazel",
+            "hia/app_server_test_support.py",
+            "hia/cargo_build.rs",
+            "hia/cargo_native_link_receipt.rs",
+            "hia/cargo_native_producer.rs",
+            "hia/cargo_native_source_batches.rs",
+            "hia/cargo_native_source_transport.rs",
+            "hia/core_test_support.py",
+            "hia/sqlite_durable_session_v6_runtime.py",
+            "hia/supervisor_test_support.py",
+            "hia/tests/agentd_intuition_parity_oracle.py",
+            "hia/tests/agentd_intuition_parity_wire.py",
+            "hia/tests/neuron_multimodal_affine_cases.py",
+            "hia/tests/neuron_multimodal_affine_oracle.py",
+            "hia/tests/neuron_temporal_trace_oracle.py",
+            "hia/tests/test_agentd_intuition_parity_abi.py",
+            "hia/tests/test_consumer_manifest_routes.py",
+            "hia/tests/test_neuron_multimodal_affine_abi.py",
+            "hia/tests/test_sqlite_durable_session_v6_runtime.py",
+            "hia/validate.py",
+            "scripts/check_codespell_evidence.py",
+            "scripts/format.py",
+            "scripts/test_codespell_evidence.py",
+            "scripts/tests/test_hepta_ci_candidate.py"
+          ],
+          "compiler_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+        }
+        HIA_PREP_3_015A4F
+        cat > driver-sha256.txt <<'HIA_PREP_SHA256_015A4F'
+        8fb9749ab68757ec4eed5002c9dee77ad42d6b4387f8f51953c5f486af80769e  prepare_source.py
+        f42a142d1af9ea61ee3591afd12c4980c4bc6740f71e47c8b62887748c00e171  source-plan.py
+        8efd22f36f3f7ebe24bf32528391b5e53d70c5145d4bbc65bd96875ae495a0df  test_prepare_source.py
+        a8316e911f415cf6ed7e233978755eae17b7ed732dc9106f1ab316bb0728b2a5  source-prep-config.json
+        HIA_PREP_SHA256_015A4F
+        sha256sum --check driver-sha256.txt
+    - name: Check preparation safeguards
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/hia-q24-source-preparation-015a4f"
+        python -B -m py_compile prepare_source.py source-plan.py test_prepare_source.py
+        python -B test_prepare_source.py > safeguard-tests.stdout 2> safeguard-tests.stderr
+    - name: Execute original formatters and exact current-input repairs
+      shell: bash
+      run: |
+        set -euo pipefail
+        python -B "$RUNNER_TEMP/hia-q24-source-preparation-015a4f/prepare_source.py"
+    - name: Preserve complete source preparation evidence
+      if: always()
+      uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+      with:
+        name: hia-q24-parity-source-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/hia-q24-source-preparation-015a4f
+        if-no-files-found: error
+        retention-days: 30
+        compression-level: 6
