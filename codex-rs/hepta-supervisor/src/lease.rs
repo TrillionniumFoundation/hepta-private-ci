@@ -254,7 +254,7 @@ pub(crate) fn remove_matrix_lease(
 #[cfg(unix)]
 fn sync_directory(path: &Path, component: &str) -> Result<(), SupervisorError> {
     crate::durability::check(component, "directory_sync")?;
-    File::open(path)?.sync_all()?;
+    crate::durability::sync_descriptor(&File::open(path)?)?;
     Ok(())
 }
 

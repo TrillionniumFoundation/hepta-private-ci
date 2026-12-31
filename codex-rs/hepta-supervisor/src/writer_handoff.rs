@@ -281,7 +281,7 @@ impl DurableWriterHandoffJournalV1 {
         file.write_all(MAGIC)
             .and_then(|()| file.write_all(&record))
             .and_then(|()| file.write_all(b"\n"))
-            .and_then(|()| file.sync_all())
+            .and_then(|()| crate::durability::sync_descriptor(&file))
             .map_err(|_| WriterHandoffErrorV1::Indeterminate)?;
         Ok(Self {
             file,
@@ -352,10 +352,10 @@ impl DurableWriterHandoffJournalV1 {
         }
         if cursor != bytes.len() {
             file.set_len(cursor as u64)
-                .and_then(|()| file.sync_all())
+                .and_then(|()| crate::durability::sync_descriptor(&file))
                 .map_err(|_| WriterHandoffErrorV1::Indeterminate)?;
         }
-        file.sync_all()
+        crate::durability::sync_descriptor(&file)
             .map_err(|_| WriterHandoffErrorV1::Indeterminate)?;
         file.seek(SeekFrom::Start(cursor as u64))?;
         Ok(Self {
@@ -404,7 +404,7 @@ impl DurableWriterHandoffJournalV1 {
         self.file
             .write_all(&record)
             .and_then(|()| self.file.write_all(b"\n"))
-            .and_then(|()| self.file.sync_all())
+            .and_then(|()| crate::durability::sync_descriptor(&self.file))
             .map_err(|_| WriterHandoffErrorV1::Indeterminate)?;
         self.durable_length = next_length;
         self.checkpoint = next.clone();

@@ -67,7 +67,12 @@ fn validate_parent(staging: &Path, destination: &Path) -> io::Result<()> {
 
 #[cfg(unix)]
 fn publish_same_directory(staging: &Path, destination: &Path, component: &str) -> io::Result<()> {
-    publish_same_directory_with_sync(staging, destination, component, std::fs::File::sync_all)
+    publish_same_directory_with_sync(
+        staging,
+        destination,
+        component,
+        crate::durability::sync_descriptor,
+    )
 }
 
 #[cfg(unix)]

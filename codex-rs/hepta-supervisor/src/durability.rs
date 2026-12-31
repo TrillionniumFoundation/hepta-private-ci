@@ -32,7 +32,18 @@ pub(crate) fn write_all(file: &mut File, bytes: &[u8], component: &str) -> io::R
 
 pub(crate) fn sync_all(file: &File, component: &str) -> io::Result<()> {
     check(component, "file_sync")?;
-    file.sync_all()
+    sync_descriptor(file)
+}
+
+pub(crate) fn sync_descriptor(file: &File) -> io::Result<()> {
+    #[cfg(feature = "hia-native")]
+    {
+        codex_utils_hia_native::fd_sync::sync_all(file)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        file.sync_all()
+    }
 }
 
 pub(crate) fn check(component: &str, operation: &str) -> io::Result<()> {
