@@ -20,6 +20,13 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+mod hcsn_numeric_provider_v1;
+pub use hcsn_numeric_provider_v1::HcsnNumeric32ProviderV1;
+pub use hcsn_numeric_provider_v1::HcsnNumeric32SourceV1;
+
+mod hcsn_numeric_runtime_v1;
+pub use hcsn_numeric_runtime_v1::HcsnNumeric32RuntimeV1;
+
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
 pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;
@@ -39,6 +46,8 @@ pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
 
 pub use neuron_microbatch::CellSequenceBridgeErrorV1;
 pub use neuron_microbatch::CellSequenceDispatchV1;
+pub use neuron_microbatch::HcsnNumeric32BridgeErrorV1;
+pub use neuron_microbatch::HcsnNumeric32DispatchV1;
 pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;

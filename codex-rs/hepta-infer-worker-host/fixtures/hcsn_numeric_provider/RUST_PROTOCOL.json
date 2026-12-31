@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.hcsn.numeric32-affine-provider.qualification.v1",
+  "status_when_frozen": "not_run",
+  "baseline_head": "995b8928f27d51a05ace1cfd6d0f97861e640618",
+  "scope": "Explicit library composition: registered numeric32 -> actual fixed affine -> leased HCSN; no Agentd startup or production authority claim",
+  "arithmetic": {
+    "scale": 16777216,
+    "input_dimension": 32,
+    "weights_count": 1024,
+    "bias_count": 32,
+    "per_row_bound": "abs(bias) + sum(abs(weight)) <= Q",
+    "formula": "RNE((bias*Q + sum(weight*input))/Q), one nearest-even rounding of the complete signed i128 sum",
+    "maximum_numerator_magnitude": 281474976710656,
+    "prediction": "32 fixed zeros, declared baseline; not learned PRED",
+    "numeric_comparison": "exact integer arrays and complete checkpoint state equality; no tolerance relaxation"
+  },
+  "neuron_tests": [
+    "affine_half_ties_round_the_complete_sum_including_bias",
+    "dense_1024_weight_box_extremes_remain_exact_without_clipping",
+    "malformed_tensors_and_l1_violations_reject_before_arithmetic",
+    "actual_tensors_and_both_registered_profiles_are_independently_bound"
+  ],
+  "worker_tests": [
+    "actual_affine_and_recurrent_states_commit_then_cold_retry_never_contacts_issuer",
+    "wrong_source_or_unassigned_control_fails_before_pending_or_issuer_contact",
+    "completed_projection_readback_never_reexecutes_provider_or_loses_original_cost",
+    "expired_cell_clock_after_real_grant_keeps_pending_without_numeric_observation",
+    "cancellation_during_actual_issuer_wait_keeps_original_fence_and_never_executes"
+  ],
+  "commands": [
+    "just test -p codex-hepta-neuron -E 'test(hcsn_numeric_projected::tests::)' --success-output immediate",
+    "just test -p codex-hepta-infer-worker-host -E 'test(hcsn_numeric_cell::tests::)' --success-output immediate",
+    "just fix -p codex-hepta-neuron -p codex-hepta-infer-worker-host",
+    "just fmt"
+  ],
+  "execution_policy": {
+    "expected_tests": {"neuron": 4, "worker_host": 5},
+    "rerun_old_hcsn_or_ingress_suites": false,
+    "preserve_first_compile_and_runtime_failures": true,
+    "hash_all_frozen_sources_before_and_after_run": true,
+    "record_actual_backend_latency_rss_and_worker_execution_count": true,
+    "performance_pass_threshold": null,
+    "scoped_fix_and_fmt_after_pass": true,
+    "rerun_after_final_normalization": false
+  },
+  "owner_contract": {
+    "input_event_bytes": 361,
+    "registry": "Separate immutable input/output profile registries; original fixed schema id/version unchanged",
+    "authority": "Existing Assigned control plus Unix FinalUse issuer and original sole worker claim; fixture issuer in tests",
+    "prior_fact_check": "Original control/worker readback before Cell pending, acquire or dispatch",
+    "clock": "Original Cell u64 monotonic epoch; independent Unix lease time; no epoch reset on recovery",
+    "missing_queue_cost": "UnmeasuredQueueCost, never substitute zero",
+    "completed_cell_retry": "Return original Cell receipt before clock or issuer",
+    "pending_completed_external_retry": "Read original external receipt, then existing local HCSN decide/commit; no affine, acquire or claim repetition"
+  },
+  "measurement_boundaries": {
+    "latency": "Actual affine + output Vec allocation + RSS sampling, microsecond truncation permitted",
+    "resident_bytes": "Actual process RSS sample, not incremental or peak memory",
+    "transient_allocation_bytes": "512 known bytes of two numeric Vec payloads only; excludes headers, sampler and generic host/WAL allocations",
+    "local_hcsn_commit_and_replay_cost": "unmeasured, not replaced by zero",
+    "total_wal_issuer_and_host_cost": "not fully measured by backend observation"
+  },
+  "excluded_claims": [
+    "Agentd automatically activates this provider or Cell owner",
+    "source facts, selected image or registry digests confer authority",
+    "permissive fixture calibration is production calibration",
+    "cold reopen in one test process proves independent-process recovery",
+    "known numeric payload certifies total transient allocation or process peak",
+    "fixed zero prediction is a learned PRED cell",
+    "the full model is HIA or proves RSI"
+  ]
+}
