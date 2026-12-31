@@ -1,0 +1,39 @@
+{
+ "changes": {
+  "binding.py": [
+   "x.shape[1] in (64,128)",
+   "x.shape[1] in (64,96,128)"
+  ],
+  "compute.py": [
+   "shape[1] in (70,134)",
+   "shape[1] in (70,102,134)"
+  ],
+  "emit.py": [
+   "r.OR(eq(lu,560),eq(lu,1072))",
+   "r.OR(eq(lu,560),r.OR(eq(lu,816),eq(lu,1072)))"
+  ],
+  "proof.py": [
+   "n not in (64,128)",
+   "n not in (64,96,128)"
+  ]
+ },
+ "exit": 1,
+ "failure": "binding.py panels rejected sixth horizon 96 before scoring",
+ "pin": "7d6ce17c01a953acd90d5ba808850b9b2bb9932338b238914001844d2be9891b",
+ "source": "fe860f199600f3d0d2c213758bb6894c6ac2eb6f5d2328c9f0b5b4417b7313d2  PLAN_ZH.md\neea092d51d5f8a7b57ba8c33fc222ec1af211eeff8dcea8f96b17fcfce75db61  binding.py\n6ec284973439c745a40d047eddb2ad054883b859ac7fa6b7c8d75d5f631265f0  compute.py\n1fcedc43db5ec949079e8f0f7688b576dc242c2d8850a379a3a1c3a99734bc32  emit.py\n2e440abbb5f4267db95ba61c863d1fc8145138c526e2babf45af77322b55201e  integer.py\nab52b03c4df352374f3d426ddb4f663075e1ad0cd60dd12582aa4be2b9865414  measure.py\n340adc3e2674802037977a53cee0a12cee0d3f7bfda0be5be9c34c90196258a6  proof.py\n",
+ "stdout": [
+  "frozen 7d6ce17c01a953acd90d5ba808850b9b2bb9932338b238914001844d2be9891b",
+  "0 4.0745185003743245e-14 {'affected_rows': 12508, 'affected_models': 13936, 'static_state_force': 13936, 'max_abs_diff': 3.0309088572266774e-14, 'sign_mismatch': 0, 'max_conditional_error': 0.0008282051700863047, 'conditional_sign': 208, 'above_one': 0}",
+  "[('28', 0, 0, 5.074747220059142e-08), ('10', 302, 8596, 0.013704811028829783)]",
+  "1 5.6066262743570405e-14 {'affected_rows': 7350, 'affected_models': 7992, 'static_state_force': 7992, 'max_abs_diff': 3.697042672001771e-14, 'sign_mismatch': 0, 'max_conditional_error': 1.9999999994264055, 'conditional_sign': 2794, 'above_one': 106}",
+  "[('28', 0, 0, 5.471829878089807e-08), ('10', 134, 3928, 0.01476091368673349)]",
+  "2 5.573319583618286e-14 {'affected_rows': 16270, 'affected_models': 23764, 'static_state_force': 23764, 'max_abs_diff': 3.758104938356155e-14, 'sign_mismatch': 0, 'max_conditional_error': 1.975609756097561, 'conditional_sign': 86, 'above_one': 2}",
+  "[('28', 0, 0, 5.517145873490392e-08), ('10', 18, 1038, 0.01506378141610426)]",
+  "3 5.3512749786932545e-14 {'affected_rows': 14422, 'affected_models': 21270, 'static_state_force': 21270, 'max_abs_diff': 1.0366707492437399e-13, 'sign_mismatch': 0, 'max_conditional_error': 2.0, 'conditional_sign': 298, 'above_one': 10}",
+  "[('28', 0, 0, 4.947919291821423e-08), ('10', 814, 13678, 0.013216584344051124)]",
+  "4 4.574118861455645e-14 {'affected_rows': 3882, 'affected_models': 3968, 'static_state_force': 3968, 'max_abs_diff': 3.042011087472929e-14, 'sign_mismatch': 0, 'max_conditional_error': 1.9999962366542352, 'conditional_sign': 3600, 'above_one': 20}",
+  "[('28', 0, 0, 5.4557224737905585e-08), ('10', 320, 8000, 0.013990493084089839)]",
+  "status 1",
+  ""
+ ]
+}
