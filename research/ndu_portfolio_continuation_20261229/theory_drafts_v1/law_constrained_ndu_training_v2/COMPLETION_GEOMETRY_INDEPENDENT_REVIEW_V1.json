@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.completion-geometry-independent-clarification-review.v1",
+  "reviewer": "/root/general_ndu_solver",
+  "verdict": "PASS_MATHEMATICAL_CLARIFICATION_WITH_SCOPE",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source": {
+    "filename": "COMPLETION_GEOMETRY_CLARIFICATION_V1_ZH.md",
+    "bytes": 2284,
+    "lines": 39,
+    "sha256": "ba0ecb0e32c7b6fd0ae1d72315d6a14d4e16921251ae44d1960db5cdcb594ccc",
+    "git_blob_sha1": "2aa51de3e1b9fb10c4563ecc785ec1205b27bc09"
+  },
+  "associated_law_v2": {
+    "version": "v2",
+    "bytes": 22808,
+    "lines": 307,
+    "sha256": "1190436ffdcf26e257107f4c28de362539901bd3e0691b0eed89c132307421fe",
+    "identity_match": true,
+    "git_blob_sha1": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e"
+  },
+  "preserved_prior_peer": {
+    "filename": "INDEPENDENT_MATHEMATICAL_REVIEW_V2.json",
+    "bytes": 22917,
+    "sha256": "1c375987a2a500a4ee0664dfe2fade665cab6e27a70dbeb06b049b60bb4c5728",
+    "git_blob_sha1": "59230369ec0fe9c7f09d8d6877f21c69de7022f6",
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "readback_exact": true,
+    "refs_updated": false,
+    "tree_or_commit_created": false
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "verdict": "PASS",
+      "statement": "Confirmed integer n>=1 and nonnegative integer revealed counts define the feasible discrete empirical completion D. Unknown sampling membership cannot be added to n."
+    },
+    {
+      "id": "C02",
+      "verdict": "PASS",
+      "statement": "For m=0 both D and C are the singleton k/n. For m>0 every vertex k/n+(m/n)e_i is an integer completion and D is contained in C, proving conv(D)=C."
+    },
+    {
+      "id": "C03",
+      "verdict": "PASS",
+      "statement": "For normalized q, the total deficit sum_i(k_i/n-q_i)_+ is a TV lower bound to C and is attained by moving that total mass from surplus coordinates. The formula is not asserted for discrete D."
+    },
+    {
+      "id": "C04",
+      "verdict": "PASS",
+      "statement": "At n=1 with all labels missing and q=(1/2,1/2), D has only the two vertices: distance to D is 1/2 while distance to C is zero."
+    },
+    {
+      "id": "C05",
+      "verdict": "PASS",
+      "statement": "The real completed empirical distribution lies in D subset C. Hence its original epsilon-TV coverage implies coverage by the convex completion neighborhood regardless of outcome-dependent missingness."
+    },
+    {
+      "id": "C06",
+      "verdict": "PASS",
+      "statement": "Writing every C element as k/n+(m/n)w gives TV diameter at most m/n. Triangle inequality through a true empirical completion and a closest C point yields min(1,epsilon+m/n+d(q,C))."
+    },
+    {
+      "id": "C07",
+      "verdict": "PASS",
+      "statement": "Membership d(q,C)<=epsilon yields the unchanged min(1,2epsilon+m/n) bound. Enlarging the uncertainty set conservatively lowers robust lower values and raises optimistic upper values; the existing monotone NDU propagation and strict-gain implication remain valid."
+    },
+    {
+      "id": "C08",
+      "verdict": "PASS_WITH_SCOPE",
+      "statement": "The n=0 simplex is an explicit no-data convention. The clarification changes neither the published Law body nor the prior peer and does not assert any new actual sampling or execution."
+    }
+  ],
+  "review_scope": {
+    "entire_39_line_source_read": true,
+    "source_utf8_sha256_git_blob_verified": true,
+    "original_law_body_and_peer_unmodified": true,
+    "referenced_commit_membership_independently_requeried": false,
+    "original_14_file_package_fresh_identity": false,
+    "inference": "The statement is a geometry/terminology clarification, not an additional empirical coverage theorem or implementation gate."
+  },
+  "execution": {
+    "candidate_imports": 0,
+    "numerical_evaluations": 0,
+    "roots": 0,
+    "models": 0,
+    "provider_calls": 0,
+    "refs_updated": false
+  }
+}

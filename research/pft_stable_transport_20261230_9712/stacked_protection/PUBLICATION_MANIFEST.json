@@ -1,0 +1,81 @@
+{
+  "schema": "pft_stacked_protection_public_manifest_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "path": "stacked_protection/THEORY_ZH.md",
+      "bytes": 12569,
+      "sha256": "b29b4e7427469a235cae4e3588e05f75b52fae00b264cd3eef38be27db7cf1a2",
+      "git_blob_sha": "b2263161e714e8901149d6f3ba18b057c229b7ad"
+    },
+    {
+      "path": "stacked_protection/protection_exact_controls.js",
+      "bytes": 14090,
+      "sha256": "9c1d178f4660075f3c87b3f0f1d40ce4b4bda25e4f832da752ec3b9692ad4d78",
+      "git_blob_sha": "8556313d30fdc30d03e9ba42c23cac0ac610e4b8"
+    },
+    {
+      "path": "stacked_protection/SYNTHETIC_RESULTS.json",
+      "bytes": 2839,
+      "sha256": "d868ed00330c24285d43d3b3bc9004100bd6c2ae688a0e72db60c5ded26bf3db",
+      "git_blob_sha": "e92f1f2dba5e5b7bab24fc127ba848ac01df9011"
+    }
+  ],
+  "git_readback_checks": [
+    {
+      "path": "stacked_protection/THEORY_ZH.md",
+      "bytes": 12569,
+      "sha256": "b29b4e7427469a235cae4e3588e05f75b52fae00b264cd3eef38be27db7cf1a2",
+      "passed": true
+    },
+    {
+      "path": "stacked_protection/protection_exact_controls.js",
+      "bytes": 14090,
+      "sha256": "9c1d178f4660075f3c87b3f0f1d40ce4b4bda25e4f832da752ec3b9692ad4d78",
+      "passed": true
+    },
+    {
+      "path": "stacked_protection/SYNTHETIC_RESULTS.json",
+      "bytes": 2839,
+      "sha256": "d868ed00330c24285d43d3b3bc9004100bd6c2ae688a0e72db60c5ded26bf3db",
+      "passed": true
+    }
+  ],
+  "tree_or_ref_mutations": 0,
+  "paths_are_suggestions_for_root_integration": true,
+  "read_only_review": {
+    "reviewer": "root",
+    "scope": "Frozen theory sections 1-6 only",
+    "reviewed_git_blob_sha": "1efb42785fd761e66b93e970a7e91c17441a175e",
+    "reviewed_sha256": "55d9baf760d71f0df93417e993f75e1de5f6c3129bf4fb3e9812c7c4d256770d",
+    "model_execution": false
+  },
+  "result": {
+    "passed": 16,
+    "total": 16,
+    "wall_ms": 2,
+    "execution": "One Cloud V8 execution with exact BigInt rational arithmetic",
+    "actual_model_input_reads": 0,
+    "private_witness_reads": 0,
+    "model_forwards": 0,
+    "gelu_numeric_evaluations": 0,
+    "exponential_numeric_evaluations": 0,
+    "real_candidate_optimizations": 0
+  },
+  "conclusions": [
+    "CH image/left-kernel compatibility is necessary and sufficient for known finite ideal linear constraints, with no full-row-rank assumption.",
+    "Absolute logits, zero-sum logit contrasts and complete strictly positive softmax probability targets have distinct constraint operators and gauges.",
+    "A strictly positive vector in range(H) plus a mixed-sign nonzero head makes linear compatibility sufficient for a rank-two positive-preactivation construction.",
+    "For fixed initial feasible rank-one field and lift direction, interval-box/head-null conditions are necessary and sufficient for that rank-two family.",
+    "Unrestricted positive-phase feasibility is a linear program with a stated Farkas alternative; it is not identical to rank-two feasibility.",
+    "A full-output protection instance with head scale 2 is feasible but forces a rank-three update.",
+    "Sign-aware GELU tail intervals yield separate absolute-logit, contrast and probability-protection tolerance bounds."
+  ],
+  "limits": [
+    "Only the known finite captured-feature/shared-scalar-head model is treated.",
+    "Complete probability targets with zeros require separate limiting treatment and are not finite-logit equality targets.",
+    "No native storage/rounding or unseen-quality admission is inferred.",
+    "No actual candidate protocol was changed or executed."
+  ],
+  "privacy": "No private execution paths, host names, input arrays, model weights or private witnesses included."
+}

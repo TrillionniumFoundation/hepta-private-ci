@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.source-review-storage-history.v1",
+  "scope": "source-only math review persistence; no scientific execution",
+  "observed_failures": [
+    {
+      "operation": "apply_patch create writer",
+      "result": "failed to create parent directories",
+      "file_created": false
+    },
+    {
+      "operation": "stdlib mkdir",
+      "errno": 28,
+      "error": "No space left on device",
+      "file_created": false
+    }
+  ],
+  "subsequent_read_only_statvfs": {
+    "available_bytes": 58687488,
+    "available_inodes": 878210
+  },
+  "action": "create absent review directory after positive storage metadata",
+  "source_originals_modified": false,
+  "remote_write_attempted": false
+}

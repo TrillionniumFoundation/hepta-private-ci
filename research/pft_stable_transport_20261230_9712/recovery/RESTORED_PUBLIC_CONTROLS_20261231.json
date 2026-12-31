@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.restored_public_controls.v1",
+  "node_version": "v24.24.0",
+  "reason": "Verify restored exact Git blobs after executor replacement",
+  "controls": {
+    "closed_scale": {
+      "schema": "hepta.closed_scale.exact_controls.v1",
+      "passed": 19,
+      "total": 19,
+      "checks": [
+        {
+          "id": "head_only_right_boundary",
+          "passed": true
+        },
+        {
+          "id": "known_smooth_interior_minimum",
+          "passed": true
+        },
+        {
+          "id": "probability_gate_clamps_interior_optimum",
+          "passed": true
+        },
+        {
+          "id": "singleton_domain",
+          "passed": true
+        },
+        {
+          "id": "nonsmooth_global_minimum",
+          "passed": true
+        },
+        {
+          "id": "nonsmooth_one_sided_derivatives",
+          "passed": true
+        },
+        {
+          "id": "nonsmooth_left_endpoint_is_admitted",
+          "passed": true
+        },
+        {
+          "id": "zero_branch_prevents_negative_hinge_square",
+          "passed": true
+        },
+        {
+          "id": "nonrational_quartic_root_enclosure",
+          "passed": true
+        },
+        {
+          "id": "zero_derivative_at_right_endpoint",
+          "passed": true
+        },
+        {
+          "id": "conditional_probability_gate_includes_scale_66",
+          "passed": true
+        },
+        {
+          "id": "empty_sufficient_gate_is_not_global_impossibility",
+          "passed": true
+        },
+        {
+          "id": "reject_indefinite_quadratic",
+          "passed": true
+        },
+        {
+          "id": "reject_nonpositive_head_penalty",
+          "passed": true
+        },
+        {
+          "id": "reject_negative_hinge_weight",
+          "passed": true
+        },
+        {
+          "id": "reject_implicit_float",
+          "passed": true
+        },
+        {
+          "id": "reject_zero_lower_endpoint",
+          "passed": true
+        },
+        {
+          "id": "reject_invalid_iteration_budget",
+          "passed": true
+        },
+        {
+          "id": "physics_and_model_scope_are_explicit",
+          "passed": true
+        }
+      ],
+      "wall_ms": 21,
+      "private_data_reads": 0,
+      "candidate_constructions": 0,
+      "model_forwards": 0,
+      "transcendental_numeric_evaluations": 0,
+      "real_physical_mapping_qualified": false
+    },
+    "f32_gamma": {
+      "schema": "hepta.f32_gamma_arithmetic_controls.v1",
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "id": "IEEE_F32_exact_promotion_including_subnormals_and_signed_zero",
+          "passed": true
+        },
+        {
+          "id": "all_edge_pair_products_are_exact_F64",
+          "passed": true
+        },
+        {
+          "id": "cancellation_with_nonzero_roundoff_is_not_reported_exact",
+          "passed": true
+        },
+        {
+          "id": "alternating_maxima_and_minimal_subnormals_768_terms",
+          "passed": true
+        },
+        {
+          "id": "all_selected_fixed_widths_and_bias_signs",
+          "passed": true
+        },
+        {
+          "id": "F32_product_lattice_and_global_magnitude_bounds",
+          "passed": true
+        },
+        {
+          "id": "gamma768_is_positive_and_below_one_in_trillion",
+          "passed": true
+        },
+        {
+          "id": "nonfinite_F32_inputs_are_rejected",
+          "passed": true
+        }
+      ],
+      "wall_ms": 138,
+      "exact_product_comparisons": 3738,
+      "sequential_F64_additions": 3594,
+      "synthetic_dot_products": 23,
+      "private_array_reads": 0,
+      "real_scorer_evaluations": 0,
+      "native_model_forwards": 0,
+      "python_interval_scorer_executed": false,
+      "scope": "Cloud V8 arithmetic controls for F32 promotion/product and sequential gamma bounds; not Python implementation qualification."
+    },
+    "stacked_protection": {
+      "schema": "pft_stacked_protection_exact_controls_v1",
+      "execution": "Cloud V8 JavaScript; exact BigInt rational arithmetic",
+      "checks": [
+        {
+          "name": "rank_deficient_stacked_operator_is_compatible",
+          "passed": true
+        },
+        {
+          "name": "incompatible_duplicate_protection_is_rejected",
+          "passed": true
+        },
+        {
+          "name": "mixed_sign_head_preserves_full_protected_logits_with_rank_two",
+          "passed": true
+        },
+        {
+          "name": "body_projection_minimum_norm_identity",
+          "passed": true
+        },
+        {
+          "name": "probability_gauge_can_restore_rank_deficient_compatibility",
+          "passed": true
+        },
+        {
+          "name": "conflicting_edit_and_protection_differences_are_rejected",
+          "passed": true
+        },
+        {
+          "name": "farkas_obstruction_separates_linear_and_positive_feasibility",
+          "passed": true
+        },
+        {
+          "name": "full_output_protection_can_require_rank_three",
+          "passed": true
+        },
+        {
+          "name": "fixed_positive_lift_failure_does_not_prove_global_failure",
+          "passed": true
+        },
+        {
+          "name": "allowed_gauge_lift_preserves_differences_but_not_absolute_outputs",
+          "passed": true
+        },
+        {
+          "name": "one_sign_head_and_zero_direction_boundaries",
+          "passed": true
+        },
+        {
+          "name": "zero_head_cannot_edit_linear_output",
+          "passed": true
+        },
+        {
+          "name": "sign_tail_bounds_distinguish_absolute_and_contrast_protection",
+          "passed": true
+        },
+        {
+          "name": "common_softmax_multiplier_preserves_all_probabilities",
+          "passed": true
+        },
+        {
+          "name": "sharp_total_variation_R_four_and_coordinate_bounds",
+          "passed": true
+        },
+        {
+          "name": "incorrect_half_exponent_TV_constant_fails",
+          "passed": true
+        }
+      ],
+      "passed": 16,
+      "total": 16,
+      "example": {
+        "stacked_rows": 3,
+        "feature_dimension": 2,
+        "operator_rank": 2,
+        "scale": "2",
+        "floor": "1",
+        "field": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1/2",
+            "3/2"
+          ]
+        ],
+        "linear_outputs": [
+          "4",
+          "2",
+          "2"
+        ],
+        "body_norm_squared": "9/2",
+        "rank_three_obstruction_determinant": "-3"
+      },
+      "wall_ms": 7,
+      "actual_model_input_reads": 0,
+      "model_forwards": 0,
+      "private_witness_reads": 0,
+      "gelu_numeric_evaluations": 0,
+      "exponential_numeric_evaluations": 0,
+      "real_candidate_optimizations": 0,
+      "scope": "Exact finite linear compatibility, rank-two sufficient constructions, rank-three and Farkas negative controls, rational probability reweighting. No native/model or unseen-quality conclusion."
+    }
+  },
+  "private_inputs_read": 0,
+  "real_candidates_constructed": 0,
+  "native_model_forwards": 0
+}

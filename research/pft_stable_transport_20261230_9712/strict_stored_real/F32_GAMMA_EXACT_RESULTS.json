@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.f32_gamma_arithmetic_controls.v1",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "id": "IEEE_F32_exact_promotion_including_subnormals_and_signed_zero",
+      "passed": true
+    },
+    {
+      "id": "all_edge_pair_products_are_exact_F64",
+      "passed": true
+    },
+    {
+      "id": "cancellation_with_nonzero_roundoff_is_not_reported_exact",
+      "passed": true
+    },
+    {
+      "id": "alternating_maxima_and_minimal_subnormals_768_terms",
+      "passed": true
+    },
+    {
+      "id": "all_selected_fixed_widths_and_bias_signs",
+      "passed": true
+    },
+    {
+      "id": "F32_product_lattice_and_global_magnitude_bounds",
+      "passed": true
+    },
+    {
+      "id": "gamma768_is_positive_and_below_one_in_trillion",
+      "passed": true
+    },
+    {
+      "id": "nonfinite_F32_inputs_are_rejected",
+      "passed": true
+    }
+  ],
+  "wall_ms": 39,
+  "exact_product_comparisons": 3738,
+  "sequential_F64_additions": 3594,
+  "synthetic_dot_products": 23,
+  "private_array_reads": 0,
+  "real_scorer_evaluations": 0,
+  "native_model_forwards": 0,
+  "python_interval_scorer_executed": false,
+  "scope": "Cloud V8 arithmetic controls for F32 promotion/product and sequential gamma bounds; not Python implementation qualification.",
+  "source_git_blob_sha": "0f0e7eeba12a981c7b8ff171b7f351f1688421a1",
+  "rational_dependency_git_blob_sha": "b2656465b49135259727da41d34a423383095163",
+  "execution_engine": "functions Cloud V8"
+}

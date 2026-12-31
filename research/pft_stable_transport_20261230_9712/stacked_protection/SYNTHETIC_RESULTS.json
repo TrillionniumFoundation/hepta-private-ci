@@ -1,0 +1,107 @@
+{
+  "source_sha256_before": "9c1d178f4660075f3c87b3f0f1d40ce4b4bda25e4f832da752ec3b9692ad4d78",
+  "source_sha256_after": "9c1d178f4660075f3c87b3f0f1d40ce4b4bda25e4f832da752ec3b9692ad4d78",
+  "sources_unchanged": true,
+  "schema": "pft_stacked_protection_exact_controls_v1",
+  "execution": "Cloud V8 JavaScript; exact BigInt rational arithmetic",
+  "checks": [
+    {
+      "name": "rank_deficient_stacked_operator_is_compatible",
+      "passed": true
+    },
+    {
+      "name": "incompatible_duplicate_protection_is_rejected",
+      "passed": true
+    },
+    {
+      "name": "mixed_sign_head_preserves_full_protected_logits_with_rank_two",
+      "passed": true
+    },
+    {
+      "name": "body_projection_minimum_norm_identity",
+      "passed": true
+    },
+    {
+      "name": "probability_gauge_can_restore_rank_deficient_compatibility",
+      "passed": true
+    },
+    {
+      "name": "conflicting_edit_and_protection_differences_are_rejected",
+      "passed": true
+    },
+    {
+      "name": "farkas_obstruction_separates_linear_and_positive_feasibility",
+      "passed": true
+    },
+    {
+      "name": "full_output_protection_can_require_rank_three",
+      "passed": true
+    },
+    {
+      "name": "fixed_positive_lift_failure_does_not_prove_global_failure",
+      "passed": true
+    },
+    {
+      "name": "allowed_gauge_lift_preserves_differences_but_not_absolute_outputs",
+      "passed": true
+    },
+    {
+      "name": "one_sign_head_and_zero_direction_boundaries",
+      "passed": true
+    },
+    {
+      "name": "zero_head_cannot_edit_linear_output",
+      "passed": true
+    },
+    {
+      "name": "sign_tail_bounds_distinguish_absolute_and_contrast_protection",
+      "passed": true
+    },
+    {
+      "name": "common_softmax_multiplier_preserves_all_probabilities",
+      "passed": true
+    },
+    {
+      "name": "sharp_total_variation_R_four_and_coordinate_bounds",
+      "passed": true
+    },
+    {
+      "name": "incorrect_half_exponent_TV_constant_fails",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "example": {
+    "stacked_rows": 3,
+    "feature_dimension": 2,
+    "operator_rank": 2,
+    "scale": "2",
+    "floor": "1",
+    "field": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1/2",
+        "3/2"
+      ]
+    ],
+    "linear_outputs": [
+      "4",
+      "2",
+      "2"
+    ],
+    "body_norm_squared": "9/2",
+    "rank_three_obstruction_determinant": "-3"
+  },
+  "wall_ms": 2,
+  "actual_model_input_reads": 0,
+  "model_forwards": 0,
+  "private_witness_reads": 0,
+  "gelu_numeric_evaluations": 0,
+  "exponential_numeric_evaluations": 0,
+  "real_candidate_optimizations": 0,
+  "scope": "Exact finite linear compatibility, rank-two sufficient constructions, rank-three and Farkas negative controls, rational probability reweighting. No native/model or unseen-quality conclusion."
+}
