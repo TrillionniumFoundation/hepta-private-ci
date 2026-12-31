@@ -769,9 +769,7 @@ pub fn sync_directory_handle(directory: &File) -> Result<(), DurableLedgerError>
     if !directory.metadata()?.is_dir() {
         return Err(DurableLedgerError::NotDirectory);
     }
-    directory
-        .sync_all()
-        .map_err(|error| DurableLedgerError::Io(error.kind()))
+    crate::durable_io::sync_all(directory).map_err(|error| DurableLedgerError::Io(error.kind()))
 }
 
 pub fn candidate_ids_digest_v2(candidate_ids: &[StableId]) -> Digest32 {

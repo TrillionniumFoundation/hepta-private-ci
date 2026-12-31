@@ -266,7 +266,7 @@ impl DurableRunStartJournal {
         header.extend_from_slice(checksum.as_array());
         file.0.seek(SeekFrom::Start(0))?;
         crate::durable_io::write_all(&mut file.0, &header)
-            .and_then(|()| file.0.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&file.0))
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         Ok(Self {
             file,
@@ -361,7 +361,7 @@ impl DurableRunStartJournal {
             return Err(RunStartStoreError::Corrupt);
         }
         crate::durable_io::write_all(&mut self.file.0, &frame)
-            .and_then(|()| self.file.0.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&self.file.0))
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         let index = self.records.len();
         self.by_run.insert(run_id, index);

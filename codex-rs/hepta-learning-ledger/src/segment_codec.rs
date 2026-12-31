@@ -94,7 +94,7 @@ pub(crate) fn initialize(
     let bytes = header(binding, limits, index, prior)?;
     file.seek(SeekFrom::Start(0))?;
     crate::durable_io::write_all(file, &bytes)
-        .and_then(|()| file.sync_all())
+        .and_then(|()| crate::durable_io::sync_all(file))
         .map_err(|_| DurableLedgerError::Indeterminate)
 }
 

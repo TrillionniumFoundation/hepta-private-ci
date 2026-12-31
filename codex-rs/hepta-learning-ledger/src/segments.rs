@@ -176,9 +176,7 @@ impl SegmentedLedger {
                 .set_len(parsed.cursor)
                 .map_err(|_| DurableLedgerError::Indeterminate)?;
         }
-        active
-            .sync_all()
-            .map_err(|_| DurableLedgerError::Indeterminate)?;
+        crate::durable_io::sync_all(&active).map_err(|_| DurableLedgerError::Indeterminate)?;
         active.seek(SeekFrom::Start(parsed.cursor))?;
         Ok(Self {
             _owner: owner,
@@ -228,7 +226,7 @@ impl SegmentedLedger {
             return Err(DurableLedgerError::Corrupt);
         }
         crate::durable_io::write_all(&mut self.active, &frame)
-            .and_then(|()| self.active.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&self.active))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         let receipt = self
             .core
@@ -258,7 +256,7 @@ impl SegmentedLedger {
             return Err(DurableLedgerError::Corrupt);
         }
         crate::durable_io::write_all(&mut self.active, &footer)
-            .and_then(|()| self.active.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&self.active))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += footer.len() as u64;
         self.sealed = true;

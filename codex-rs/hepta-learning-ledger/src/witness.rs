@@ -76,7 +76,7 @@ impl LedgerWitnessStore {
         header.extend_from_slice(checksum.as_array());
         file.seek(SeekFrom::Start(0))?;
         crate::durable_io::write_all(&mut file, &header)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&file))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
             file,
@@ -95,7 +95,7 @@ impl LedgerWitnessStore {
     /// frame can be truncated; complete invalid history is corruption. Sync
     /// recovered bytes before exposing a frontier, even without truncation.
     pub fn recover(file: File, binding: Digest32) -> Result<Self, DurableLedgerError> {
-        Self::recover_with_sync(file, binding, File::sync_all)
+        Self::recover_with_sync(file, binding, crate::durable_io::sync_all)
     }
 
     fn recover_with_sync(
@@ -211,7 +211,7 @@ impl LedgerWitnessStore {
             return Err(DurableLedgerError::Corrupt);
         }
         crate::durable_io::write_all(file, &frame)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(file))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
         self.history_digest = extend_history_digest(self.history_digest, &frame);

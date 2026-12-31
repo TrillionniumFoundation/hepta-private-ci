@@ -6018,7 +6018,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "ExecServer descriptor forwarding, Supervisor restart-journal staging writes, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, run-start journal reads and writes, and durable inference-control journal reads and appends call the strict inherited-fd-transfer-v1 HIA implementation. The explicit LedgerWriter::read_current_durable_snapshot entry revalidates the retained ledger and independent witness through those same original handles. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization ordering, poisoning, publication and lifecycle; feature-gated nonce reservation I/O remains separate migration work.",
+      "production_entry": "ExecServer descriptor forwarding, Supervisor restart-journal staging writes, ordinary and segmented Ledger journal plus independent witness exact reads and encoded writes, run-start journal reads and writes, and durable inference-control journal reads and appends call the strict inherited-fd-transfer-v1 HIA implementation. Feature-gated Ledger recovery nonce reservations use the same native write implementation at the original target-before-nonce points. The explicit LedgerWriter::read_current_durable_snapshot entry revalidates the retained ledger and independent witness through those same original handles. Rust retains descriptor admission, locking, leases, seek, replay validation, synchronization ordering, poisoning, publication and lifecycle.",
       "consumer_packages": [
         {
           "package": "codex-exec-server",
@@ -6061,8 +6061,13 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Supervisor restart journal staging file sync, unchanged-record file/parent confirmation and post-rename directory acknowledgement, plus durable inference-control parent-directory creation acknowledgement and encoded-record synchronization; HIA owns fsync outcome and EINTR retry. Descriptor lifetime, locking, serialization, synchronization ordering, poisoning, publication, rename, recovery and clock remain with the existing Rust owners.",
+      "production_entry": "Supervisor restart journal staging file sync, unchanged-record file/parent confirmation and post-rename directory acknowledgement, durable inference-control parent-directory creation acknowledgement and encoded-record synchronization; and ordinary/segmented Ledger initialization, append, seal, recovery, independent witness, run-start journal, authorized parent-directory acknowledgement and feature-gated recovery nonce reservation synchronization. HIA owns fsync outcome and EINTR retry. Descriptor lifetime, locking, serialization, synchronization ordering, poisoning, publication, rename, recovery and clock remain with the existing Rust owners.",
       "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger",
+          "link_feature": "fd-sync"
+        },
         {
           "package": "codex-hepta-supervisor",
           "path": "codex-rs/hepta-supervisor",

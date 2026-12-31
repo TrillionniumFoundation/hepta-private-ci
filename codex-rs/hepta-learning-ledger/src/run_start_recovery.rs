@@ -23,7 +23,13 @@ impl DurableRunStartJournal {
         max_records: usize,
         recovery: RunStartRecovery,
     ) -> Result<Self, RunStartStoreError> {
-        Self::recover_with_sync(file, binding, max_records, recovery, File::sync_all)
+        Self::recover_with_sync(
+            file,
+            binding,
+            max_records,
+            recovery,
+            crate::durable_io::sync_all,
+        )
     }
 
     pub(super) fn recover_with_sync(

@@ -136,7 +136,7 @@ impl DurableLedger {
         };
         file.seek(SeekFrom::Start(0))?;
         crate::durable_io::write_all(&mut file, &header)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&file))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
             file,
@@ -165,8 +165,7 @@ impl DurableLedger {
             file.set_len(cursor)
                 .map_err(|_| DurableLedgerError::Indeterminate)?;
         }
-        file.sync_all()
-            .map_err(|_| DurableLedgerError::Indeterminate)?;
+        crate::durable_io::sync_all(&file).map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
             file,
             core,
@@ -219,7 +218,7 @@ impl DurableLedger {
             return Err(DurableLedgerError::Corrupt);
         }
         crate::durable_io::write_all(&mut self.file, &frame)
-            .and_then(|()| self.file.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&self.file))
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         let receipt = self
             .core
