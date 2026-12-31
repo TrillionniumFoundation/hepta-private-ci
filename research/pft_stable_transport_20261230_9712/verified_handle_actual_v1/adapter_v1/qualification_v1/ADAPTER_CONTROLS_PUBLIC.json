@@ -1,0 +1,128 @@
+{
+  "attempted": 8,
+  "cases": [
+    {
+      "attempted": true,
+      "completed": false,
+      "cpu_seconds": 0.0,
+      "error": "'file_reads_completed'",
+      "error_type": "KeyError",
+      "name": "pinned_profile_and_capacity",
+      "passed": false,
+      "wall_seconds": 0.0011105829998996342
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.003993748000000019,
+      "name": "public_Context_seal_qualification",
+      "passed": true,
+      "wall_seconds": 0.0026793700017151423
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "name": "fixed_private_document_plan",
+      "passed": true,
+      "wall_seconds": 0.002212143001088407
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.008077079999999959,
+      "name": "metadata_before_private_bytes",
+      "passed": true,
+      "wall_seconds": 0.008063749000939424
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.006327036000000008,
+      "name": "mock_fixed_12_13_10_sequence",
+      "passed": true,
+      "wall_seconds": 0.011109782000858104
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0027950820000000043,
+      "name": "late_callback_partial_counts",
+      "passed": true,
+      "wall_seconds": 0.0038277589992503636
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.009284108000000013,
+      "name": "multiple_final_identity_errors",
+      "passed": true,
+      "wall_seconds": 0.007679102998736198
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.010747298999999988,
+      "name": "real_isolated_CLI_rejection_and_no_clobber",
+      "passed": true,
+      "wall_seconds": 0.25972568199904345
+    }
+  ],
+  "controls_original_identity": {
+    "bytes": 103902,
+    "sha256": "bcb9ec7d31663a2312ad099616f7a292d28a14d256d9d0f2ae023de8da75912d"
+  },
+  "costs": {
+    "internal_controls_scope": {
+      "self_cpu_seconds": 0.04122435299999999,
+      "self_peak_rss_kib": 22772,
+      "wall_seconds": 0.29708602800019435
+    },
+    "nested_CLI_subsets_do_not_add_again": [
+      {
+        "child_exit_code": 1,
+        "waited_process_peak_rss_kib": 17256,
+        "whole_child_tree_cpu_seconds": 0.131579,
+        "whole_child_tree_wall_seconds": 0.1495224300015252
+      },
+      {
+        "child_exit_code": 1,
+        "waited_process_peak_rss_kib": 17260,
+        "whole_child_tree_cpu_seconds": 0.09401999999999999,
+        "whole_child_tree_wall_seconds": 0.10582513400004245
+      }
+    ],
+    "operator_self_cpu_seconds": 0.042169661,
+    "operator_wall_seconds": 0.7429631079994579,
+    "whole_qualification_child_tree": {
+      "child_exit_code": 1,
+      "cleanup_kill_sent": 0,
+      "waited_process_peak_rss_kib": 23156,
+      "wall_timed_out": false,
+      "whole_child_tree_cpu_seconds": 0.584055,
+      "whole_child_tree_wall_seconds": 0.7134762419991603
+    }
+  },
+  "derived_from_original_bytes": {
+    "bytes": 103902,
+    "sha256": "bcb9ec7d31663a2312ad099616f7a292d28a14d256d9d0f2ae023de8da75912d"
+  },
+  "full_original_record_retained_privately": true,
+  "old_qualification_suites_rerun": 0,
+  "omitted": [
+    "mock/engine full API traces",
+    "synthetic State content",
+    "nested raw CLI outputs"
+  ],
+  "operator_original_identity": {
+    "bytes": 46545,
+    "sha256": "92ab0532db1219f34251b7fd5c45a36412af3163be0ee6b2328bd9389037c0dd"
+  },
+  "passed": 7,
+  "real_Arena_API_calls": 0,
+  "revision": "adapter_v1",
+  "schema": "hepta.handle-adapter.qualification-public-projection.v1",
+  "scope": "new adapter qualification, mock APIs and two real negative CLIs; zero real Arena",
+  "source_review_sha256": "4adff3d2894dd6e5065488dda50c368cb9d9f71018d143f13d778582eb209c4a",
+  "status": "failed"
+}

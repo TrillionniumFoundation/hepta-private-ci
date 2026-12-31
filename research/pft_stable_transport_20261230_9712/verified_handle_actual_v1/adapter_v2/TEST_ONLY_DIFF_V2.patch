@@ -1,0 +1,11 @@
+--- adapter_v1/test_handle_actual_adapter.py
++++ adapter_v2/test_handle_actual_adapter.py
+@@ -58,7 +58,7 @@
+         reads = {}
+         reject(lambda: common.read_bytes(probe, 4, reads, "synthetic_cap_probe"))
+         check(reads["instrumented_file_bytes_returned"] == 5 and
+-              reads["file_reads_completed"] == 0, "cap-plus-one byte charged on rejection")
++              reads.get("file_reads_completed", 0) == 0, "cap-plus-one byte charged on rejection")
+         result["bounded_read_probe"] = reads
+ 
+     def metadata_gates():

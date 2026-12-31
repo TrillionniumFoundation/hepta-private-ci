@@ -1,0 +1,1235 @@
+{
+  "JSON_parses": {
+    "qualification_metadata": {
+      "attempted": 2,
+      "completed": 2
+    }
+  },
+  "NPZ_reads": 0,
+  "actual_private_JSON_parses": 0,
+  "artifacts": [],
+  "binding_scans": [
+    {
+      "attempted": true,
+      "bound_keys": 41,
+      "completed": true,
+      "cpu_seconds": 0.010445310000000013,
+      "errors": 0,
+      "label": "before",
+      "matches": 41,
+      "wall_seconds": 0.010448576998896897
+    },
+    {
+      "attempted": true,
+      "bound_keys": 41,
+      "completed": true,
+      "cpu_seconds": 0.0039294119999999655,
+      "errors": 0,
+      "label": "after",
+      "matches": 41,
+      "wall_seconds": 0.00393863300087105
+    }
+  ],
+  "child": {
+    "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+    "child_exit_code": 0,
+    "child_handle_available": true,
+    "child_terminal_received": true,
+    "cleanup_attempted": true,
+    "cleanup_completed": true,
+    "cleanup_errors": [],
+    "cleanup_kill_attempted": 0,
+    "cleanup_kill_sent": 0,
+    "cleanup_poll_attempted": 0,
+    "cleanup_poll_cap": 1000,
+    "cleanup_poll_completed": 0,
+    "cleanup_process_group_missing": false,
+    "cleanup_reap_completed": 0,
+    "cleanup_timeout_seconds": 5.0,
+    "cleanup_wait4_attempted": 0,
+    "cleanup_wait4_returned": 0,
+    "complete_child_cost_available": true,
+    "cpu_affinity": [
+      0
+    ],
+    "errors": [],
+    "limits": {
+      "address_space_bytes": 536870912,
+      "cpu_hard_seconds": 31,
+      "cpu_soft_seconds": 30,
+      "file_bytes": 8388608,
+      "nice_increment": 15,
+      "wall_seconds": 60.0
+    },
+    "normal_success": true,
+    "normal_terminal_received": true,
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 0.159186,
+      "cpu_user_seconds": 0.602336,
+      "cumulative_reaped_child_peak_rss_kib": 23152
+    },
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 0.159185,
+      "cpu_user_seconds": 0.602336,
+      "peak_rss_kib": 23152
+    },
+    "pid": 5,
+    "process_start_attempted": 1,
+    "process_started": 1,
+    "terminal_observed_stage": "normal_loop",
+    "terminal_unknown": false,
+    "wait4_attempted": 40,
+    "wait4_returned": 40,
+    "waited_process_peak_rss_kib": 23152,
+    "wall_timed_out": false,
+    "whole_child_tree_cpu_seconds": 0.761521,
+    "whole_child_tree_wall_seconds": 0.8581493769997905
+  },
+  "controls": {
+    "bytes": 104444,
+    "sha256": "69042801ced645045804a978bd56a56837e6802524f542941211ed9027437756"
+  },
+  "cost_scope": "source checks, one qualifier child and two known nested negative CLIs, postchecks; excludes receipt serialization",
+  "file_events": [
+    {
+      "attempted": true,
+      "bytes_returned": 12399,
+      "completed": true,
+      "cpu_seconds": 0.00017306699999999897,
+      "label": "review_freeze_before",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/SOURCE_REVIEW_MANIFEST_V1.json",
+      "wall_seconds": 0.00017268400006287266
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5056,
+      "completed": true,
+      "cpu_seconds": 7.628299999998256e-05,
+      "label": "before:ADAPTER_API_AND_SCOPE_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/ADAPTER_API_AND_SCOPE_V1_ZH.md",
+      "wall_seconds": 7.632199958607089e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3997,
+      "completed": true,
+      "cpu_seconds": 2.4325999999991188e-05,
+      "label": "before:ADAPTER_QUALIFICATION_PLAN_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/ADAPTER_QUALIFICATION_PLAN_V1_ZH.md",
+      "wall_seconds": 2.4435999876004644e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4793,
+      "completed": true,
+      "cpu_seconds": 1.832800000001189e-05,
+      "label": "before:INPUT_BINDINGS_V1.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/INPUT_BINDINGS_V1.json",
+      "wall_seconds": 1.8356000509811565e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3730,
+      "completed": true,
+      "cpu_seconds": 1.6855000000010056e-05,
+      "label": "before:PREPARATION_STATUS_V1.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/PREPARATION_STATUS_V1.json",
+      "wall_seconds": 1.684500057308469e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 1041,
+      "completed": true,
+      "cpu_seconds": 8.025899999999919e-05,
+      "label": "before:QUALIFICATION_REVISION_V2.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/QUALIFICATION_REVISION_V2.json",
+      "wall_seconds": 8.024799899430946e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 6362,
+      "completed": true,
+      "cpu_seconds": 1.7566000000024395e-05,
+      "label": "before:READONLY_ACTUAL_PROTOCOL_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/READONLY_ACTUAL_PROTOCOL_V1_ZH.md",
+      "wall_seconds": 1.758500002324581e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 545,
+      "completed": true,
+      "cpu_seconds": 7.581199999998067e-05,
+      "label": "before:TEST_ONLY_DIFF_V2.patch",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/TEST_ONLY_DIFF_V2.patch",
+      "wall_seconds": 7.574099981866311e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 9175,
+      "completed": true,
+      "cpu_seconds": 1.7065000000010544e-05,
+      "label": "before:handle_actual_bindings.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_bindings.py",
+      "wall_seconds": 1.707599949440919e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7607,
+      "completed": true,
+      "cpu_seconds": 1.6794999999986127e-05,
+      "label": "before:handle_actual_common.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_common.py",
+      "wall_seconds": 1.6803998732939363e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3265,
+      "completed": true,
+      "cpu_seconds": 0.0030174209999999924,
+      "label": "before:handle_actual_contract.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_contract.py",
+      "wall_seconds": 0.003016446000401629
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5278,
+      "completed": true,
+      "cpu_seconds": 3.645399999999133e-05,
+      "label": "before:handle_actual_documents.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_documents.py",
+      "wall_seconds": 3.661399932752829e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4975,
+      "completed": true,
+      "cpu_seconds": 1.90780000000057e-05,
+      "label": "before:handle_actual_engine.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_engine.py",
+      "wall_seconds": 1.925799915625248e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4454,
+      "completed": true,
+      "cpu_seconds": 1.5323000000011522e-05,
+      "label": "before:handle_actual_freeze.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_freeze.py",
+      "wall_seconds": 1.5322000763262622e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8547,
+      "completed": true,
+      "cpu_seconds": 1.6303999999994767e-05,
+      "label": "before:handle_actual_operations.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_operations.py",
+      "wall_seconds": 1.6293999578920193e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4309,
+      "completed": true,
+      "cpu_seconds": 1.4462000000020625e-05,
+      "label": "before:handle_actual_process.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_process.py",
+      "wall_seconds": 1.4462000763160177e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2009,
+      "completed": true,
+      "cpu_seconds": 1.5102999999988542e-05,
+      "label": "before:handle_actual_runtime.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_runtime.py",
+      "wall_seconds": 1.5101999451871961e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10813,
+      "completed": true,
+      "cpu_seconds": 1.5583000000013447e-05,
+      "label": "before:handle_actual_test_support.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_test_support.py",
+      "wall_seconds": 1.5583000276819803e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3256,
+      "completed": true,
+      "cpu_seconds": 1.2928999999994861e-05,
+      "label": "before:prepare_handle_actual_freeze.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/prepare_handle_actual_freeze.py",
+      "wall_seconds": 1.2918999345856719e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 6890,
+      "completed": true,
+      "cpu_seconds": 1.638400000000817e-05,
+      "label": "before:qualified_wrapper/API_SCOPE_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/API_SCOPE_V1_ZH.md",
+      "wall_seconds": 1.631399936741218e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4973,
+      "completed": true,
+      "cpu_seconds": 1.4681999999988093e-05,
+      "label": "before:qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "wall_seconds": 1.4650999219156802e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 1235,
+      "completed": true,
+      "cpu_seconds": 1.3790999999985232e-05,
+      "label": "before:qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md",
+      "wall_seconds": 1.3910001143813133e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2643,
+      "completed": true,
+      "cpu_seconds": 1.413100000000056e-05,
+      "label": "before:qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json",
+      "wall_seconds": 1.404999966325704e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5728,
+      "completed": true,
+      "cpu_seconds": 4.095099999998353e-05,
+      "label": "before:qualified_wrapper/handle_cli.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_cli.py",
+      "wall_seconds": 4.24129993916722e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4093,
+      "completed": true,
+      "cpu_seconds": 4.508699999999921e-05,
+      "label": "before:qualified_wrapper/handle_records.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_records.py",
+      "wall_seconds": 4.491600157052744e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7479,
+      "completed": true,
+      "cpu_seconds": 2.3725000000002217e-05,
+      "label": "before:qualified_wrapper/handle_test_support.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_test_support.py",
+      "wall_seconds": 2.374500036239624e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7685,
+      "completed": true,
+      "cpu_seconds": 1.8817000000004303e-05,
+      "label": "before:qualified_wrapper/legacy/affine_exact.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/affine_exact.py",
+      "wall_seconds": 1.8818000171449967e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8646,
+      "completed": true,
+      "cpu_seconds": 2.0099999999995122e-05,
+      "label": "before:qualified_wrapper/legacy/envelope_ledger.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/envelope_ledger.py",
+      "wall_seconds": 2.014900019275956e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5855,
+      "completed": true,
+      "cpu_seconds": 1.8928000000001388e-05,
+      "label": "before:qualified_wrapper/legacy/ledger_codec.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/ledger_codec.py",
+      "wall_seconds": 1.8978000298375264e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4884,
+      "completed": true,
+      "cpu_seconds": 1.6794999999986127e-05,
+      "label": "before:qualified_wrapper/legacy/ledger_model.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/ledger_model.py",
+      "wall_seconds": 1.6773999959696084e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2868,
+      "completed": true,
+      "cpu_seconds": 1.4751999999979004e-05,
+      "label": "before:qualified_wrapper/legacy_bindings.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy_bindings.py",
+      "wall_seconds": 1.4741999621037394e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 345984,
+      "completed": true,
+      "cpu_seconds": 0.0003989620000000027,
+      "label": "before:qualified_wrapper/qualification_v2/CONTROLS.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/CONTROLS.json",
+      "wall_seconds": 0.00039827500040701125
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8313,
+      "completed": true,
+      "cpu_seconds": 4.104099999999167e-05,
+      "label": "before:qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json",
+      "wall_seconds": 4.2412000766489655e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10664,
+      "completed": true,
+      "cpu_seconds": 2.6519000000002624e-05,
+      "label": "before:qualified_wrapper/qualify_verified_handles_v1.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualify_verified_handles_v1.py",
+      "wall_seconds": 2.6609000997268595e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10931,
+      "completed": true,
+      "cpu_seconds": 1.8548000000007114e-05,
+      "label": "before:qualified_wrapper/qualify_verified_handles_v2.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualify_verified_handles_v2.py",
+      "wall_seconds": 1.8536999050411396e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 14831,
+      "completed": true,
+      "cpu_seconds": 1.628399999997754e-05,
+      "label": "before:qualified_wrapper/test_verified_handles_v1.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/test_verified_handles_v1.py",
+      "wall_seconds": 1.62029991770396e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 18429,
+      "completed": true,
+      "cpu_seconds": 1.7947000000018143e-05,
+      "label": "before:qualified_wrapper/verified_handles.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/verified_handles.py",
+      "wall_seconds": 1.7936999938683584e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5292,
+      "completed": true,
+      "cpu_seconds": 1.4361000000018276e-05,
+      "label": "before:qualified_wrapper/wire_process_cleanup_v2.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/wire_process_cleanup_v2.py",
+      "wall_seconds": 1.438100116502028e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7986,
+      "completed": true,
+      "cpu_seconds": 1.5453000000026362e-05,
+      "label": "before:qualify_handle_actual_adapter.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualify_handle_actual_adapter.py",
+      "wall_seconds": 1.5442999938386492e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5953,
+      "completed": true,
+      "cpu_seconds": 1.5052000000015386e-05,
+      "label": "before:run_handle_actual.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/run_handle_actual.py",
+      "wall_seconds": 1.4982000720920041e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 9208,
+      "completed": true,
+      "cpu_seconds": 1.564300000000962e-05,
+      "label": "before:run_handle_actual_operator.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/run_handle_actual_operator.py",
+      "wall_seconds": 1.5563000488327816e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 14166,
+      "completed": true,
+      "cpu_seconds": 1.759700000000808e-05,
+      "label": "before:test_handle_actual_adapter.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/test_handle_actual_adapter.py",
+      "wall_seconds": 1.755599987518508e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5292,
+      "completed": true,
+      "cpu_seconds": 1.6333999999978976e-05,
+      "label": "unchanged_cleanup_helper",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/wire_process_cleanup_v2.py",
+      "wall_seconds": 1.6304000382660888e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5056,
+      "completed": true,
+      "cpu_seconds": 8.576699999995885e-05,
+      "label": "after:ADAPTER_API_AND_SCOPE_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/ADAPTER_API_AND_SCOPE_V1_ZH.md",
+      "wall_seconds": 8.63170007505687e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3997,
+      "completed": true,
+      "cpu_seconds": 0.00010702900000003623,
+      "label": "after:ADAPTER_QUALIFICATION_PLAN_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/ADAPTER_QUALIFICATION_PLAN_V1_ZH.md",
+      "wall_seconds": 0.00010688799920899328
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4793,
+      "completed": true,
+      "cpu_seconds": 2.0420000000020977e-05,
+      "label": "after:INPUT_BINDINGS_V1.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/INPUT_BINDINGS_V1.json",
+      "wall_seconds": 2.040999970631674e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3730,
+      "completed": true,
+      "cpu_seconds": 1.7314999999962222e-05,
+      "label": "after:PREPARATION_STATUS_V1.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/PREPARATION_STATUS_V1.json",
+      "wall_seconds": 1.730599979055114e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 1041,
+      "completed": true,
+      "cpu_seconds": 3.580300000000092e-05,
+      "label": "after:QUALIFICATION_REVISION_V2.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/QUALIFICATION_REVISION_V2.json",
+      "wall_seconds": 0.0001799849997041747
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 6362,
+      "completed": true,
+      "cpu_seconds": 2.096099999998602e-05,
+      "label": "after:READONLY_ACTUAL_PROTOCOL_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/READONLY_ACTUAL_PROTOCOL_V1_ZH.md",
+      "wall_seconds": 2.095099989674054e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 545,
+      "completed": true,
+      "cpu_seconds": 2.485699999998925e-05,
+      "label": "after:TEST_ONLY_DIFF_V2.patch",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/TEST_ONLY_DIFF_V2.patch",
+      "wall_seconds": 2.5027000447153114e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 9175,
+      "completed": true,
+      "cpu_seconds": 1.9269000000043945e-05,
+      "label": "after:handle_actual_bindings.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_bindings.py",
+      "wall_seconds": 1.9269000404165126e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7607,
+      "completed": true,
+      "cpu_seconds": 2.081100000000946e-05,
+      "label": "after:handle_actual_common.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_common.py",
+      "wall_seconds": 2.080100057355594e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3265,
+      "completed": true,
+      "cpu_seconds": 1.5613000000025412e-05,
+      "label": "after:handle_actual_contract.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_contract.py",
+      "wall_seconds": 1.560300006531179e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5278,
+      "completed": true,
+      "cpu_seconds": 1.6124000000006244e-05,
+      "label": "after:handle_actual_documents.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_documents.py",
+      "wall_seconds": 1.611399966350291e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4975,
+      "completed": true,
+      "cpu_seconds": 1.7015000000009106e-05,
+      "label": "after:handle_actual_engine.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_engine.py",
+      "wall_seconds": 1.7005000700009987e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4454,
+      "completed": true,
+      "cpu_seconds": 1.5843000000015373e-05,
+      "label": "after:handle_actual_freeze.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_freeze.py",
+      "wall_seconds": 1.5842999346205033e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8547,
+      "completed": true,
+      "cpu_seconds": 1.6624000000020622e-05,
+      "label": "after:handle_actual_operations.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_operations.py",
+      "wall_seconds": 1.6575000699958764e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4309,
+      "completed": true,
+      "cpu_seconds": 1.818599999997561e-05,
+      "label": "after:handle_actual_process.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_process.py",
+      "wall_seconds": 1.8167000234825537e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2009,
+      "completed": true,
+      "cpu_seconds": 1.4862000000004372e-05,
+      "label": "after:handle_actual_runtime.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_runtime.py",
+      "wall_seconds": 1.4901999747962691e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10813,
+      "completed": true,
+      "cpu_seconds": 1.9388000000009065e-05,
+      "label": "after:handle_actual_test_support.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/handle_actual_test_support.py",
+      "wall_seconds": 1.9348000932950526e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 3256,
+      "completed": true,
+      "cpu_seconds": 1.665499999997655e-05,
+      "label": "after:prepare_handle_actual_freeze.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/prepare_handle_actual_freeze.py",
+      "wall_seconds": 1.6613999832770787e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 6890,
+      "completed": true,
+      "cpu_seconds": 1.8176999999952592e-05,
+      "label": "after:qualified_wrapper/API_SCOPE_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/API_SCOPE_V1_ZH.md",
+      "wall_seconds": 1.820699981180951e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4973,
+      "completed": true,
+      "cpu_seconds": 1.6994999999964122e-05,
+      "label": "after:qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "wall_seconds": 1.6904001313378103e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 1235,
+      "completed": true,
+      "cpu_seconds": 1.5892999999989055e-05,
+      "label": "after:qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md",
+      "wall_seconds": 1.585300014994573e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2643,
+      "completed": true,
+      "cpu_seconds": 1.51830000000297e-05,
+      "label": "after:qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json",
+      "wall_seconds": 1.5203000657493249e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5728,
+      "completed": true,
+      "cpu_seconds": 1.818599999997561e-05,
+      "label": "after:qualified_wrapper/handle_cli.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_cli.py",
+      "wall_seconds": 1.8196000382886268e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4093,
+      "completed": true,
+      "cpu_seconds": 1.6083999999971788e-05,
+      "label": "after:qualified_wrapper/handle_records.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_records.py",
+      "wall_seconds": 1.6164000044227578e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7479,
+      "completed": true,
+      "cpu_seconds": 1.8757000000035884e-05,
+      "label": "after:qualified_wrapper/handle_test_support.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/handle_test_support.py",
+      "wall_seconds": 1.8726999769569375e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7685,
+      "completed": true,
+      "cpu_seconds": 1.8287000000005715e-05,
+      "label": "after:qualified_wrapper/legacy/affine_exact.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/affine_exact.py",
+      "wall_seconds": 1.8327000361750834e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8646,
+      "completed": true,
+      "cpu_seconds": 1.890799999998416e-05,
+      "label": "after:qualified_wrapper/legacy/envelope_ledger.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/envelope_ledger.py",
+      "wall_seconds": 1.8937998902401887e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5855,
+      "completed": true,
+      "cpu_seconds": 1.660400000003115e-05,
+      "label": "after:qualified_wrapper/legacy/ledger_codec.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/ledger_codec.py",
+      "wall_seconds": 1.6584999684710056e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 4884,
+      "completed": true,
+      "cpu_seconds": 6.822099999997944e-05,
+      "label": "after:qualified_wrapper/legacy/ledger_model.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy/ledger_model.py",
+      "wall_seconds": 6.804999975429382e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 2868,
+      "completed": true,
+      "cpu_seconds": 2.375499999995867e-05,
+      "label": "after:qualified_wrapper/legacy_bindings.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/legacy_bindings.py",
+      "wall_seconds": 2.3824999516364187e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 345984,
+      "completed": true,
+      "cpu_seconds": 0.00021584000000002268,
+      "label": "after:qualified_wrapper/qualification_v2/CONTROLS.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/CONTROLS.json",
+      "wall_seconds": 0.0002156570008082781
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 8313,
+      "completed": true,
+      "cpu_seconds": 2.34739999999678e-05,
+      "label": "after:qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json",
+      "wall_seconds": 2.3624999812454917e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10664,
+      "completed": true,
+      "cpu_seconds": 1.934800000003012e-05,
+      "label": "after:qualified_wrapper/qualify_verified_handles_v1.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualify_verified_handles_v1.py",
+      "wall_seconds": 1.933900057338178e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 10931,
+      "completed": true,
+      "cpu_seconds": 2.3574999999997903e-05,
+      "label": "after:qualified_wrapper/qualify_verified_handles_v2.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualify_verified_handles_v2.py",
+      "wall_seconds": 2.3454000256606378e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 14831,
+      "completed": true,
+      "cpu_seconds": 2.7069999999962402e-05,
+      "label": "after:qualified_wrapper/test_verified_handles_v1.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/test_verified_handles_v1.py",
+      "wall_seconds": 2.7030000637751073e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 18429,
+      "completed": true,
+      "cpu_seconds": 4.166199999999787e-05,
+      "label": "after:qualified_wrapper/verified_handles.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/verified_handles.py",
+      "wall_seconds": 4.232200080878101e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5292,
+      "completed": true,
+      "cpu_seconds": 0.0002578020000000292,
+      "label": "after:qualified_wrapper/wire_process_cleanup_v2.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/wire_process_cleanup_v2.py",
+      "wall_seconds": 0.00025727800129971
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 7986,
+      "completed": true,
+      "cpu_seconds": 3.063500000000108e-05,
+      "label": "after:qualify_handle_actual_adapter.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualify_handle_actual_adapter.py",
+      "wall_seconds": 3.0634999347967096e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 5953,
+      "completed": true,
+      "cpu_seconds": 3.458200000000522e-05,
+      "label": "after:run_handle_actual.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/run_handle_actual.py",
+      "wall_seconds": 3.50520003848942e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 9208,
+      "completed": true,
+      "cpu_seconds": 2.611899999999112e-05,
+      "label": "after:run_handle_actual_operator.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/run_handle_actual_operator.py",
+      "wall_seconds": 2.6128000172320753e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 14166,
+      "completed": true,
+      "cpu_seconds": 2.260299999995441e-05,
+      "label": "after:test_handle_actual_adapter.py",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/test_handle_actual_adapter.py",
+      "wall_seconds": 2.269300057378132e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 12399,
+      "completed": true,
+      "cpu_seconds": 3.8407000000018066e-05,
+      "label": "review_freeze_after",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/SOURCE_REVIEW_MANIFEST_V1.json",
+      "wall_seconds": 3.8435999158537015e-05
+    },
+    {
+      "attempted": true,
+      "bytes_returned": 104444,
+      "completed": true,
+      "cpu_seconds": 0.0001220809999999961,
+      "label": "new_controls",
+      "path": "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualification_v1/ADAPTER_CONTROLS.json",
+      "wall_seconds": 0.00012192999929538928
+    }
+  ],
+  "file_reads_attempted": 86,
+  "file_reads_completed": 86,
+  "freeze_unchanged": true,
+  "instrumented_file_bytes_returned": 1342430,
+  "model_forwards": 0,
+  "old_qualification_suites_rerun": 0,
+  "operator_self_cpu_seconds": 0.070298011,
+  "operator_wall_seconds": 0.9064008309997007,
+  "optimizer_calls": 0,
+  "phases": [
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.00036191700000001714,
+      "label": "parse:review_freeze",
+      "wall_seconds": 0.0003609810009947978
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0014714809999999967,
+      "label": "parse:new_controls",
+      "wall_seconds": 0.0014704230015922803
+    }
+  ],
+  "real_Arena_API_calls": 0,
+  "retries": 0,
+  "schema": "hepta.verified-handles.actual-adapter-qualification.v1",
+  "source_after": {
+    "ADAPTER_API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 5056,
+      "sha256": "365f18528fd2cfeb5ae0b6af09c1e328a246f32efd039f32dcad8a5c43b5daed"
+    },
+    "ADAPTER_QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 3997,
+      "sha256": "f43a1f63de409c7fa4b8f2c63469199509d2eb813571f90a0e524fc1d5bbf09e"
+    },
+    "INPUT_BINDINGS_V1.json": {
+      "bytes": 4793,
+      "sha256": "a69b88bdf58be27dbe94df91a25081b93dd44bb916ecc8df533632d8b3943e26"
+    },
+    "PREPARATION_STATUS_V1.json": {
+      "bytes": 3730,
+      "sha256": "9e0deee506a4e8763dfa024a584b3e423957046f7c0a1890344602075fb7197d"
+    },
+    "QUALIFICATION_REVISION_V2.json": {
+      "bytes": 1041,
+      "sha256": "7a593db5c029fff70d7968e49741432867a6a3b2e0803a053ddccef26b2fc5a8"
+    },
+    "READONLY_ACTUAL_PROTOCOL_V1_ZH.md": {
+      "bytes": 6362,
+      "sha256": "9077e5f5aecd480a84307dce1fee4d86e312f0c60278cf8d80f51ef4ac053638"
+    },
+    "TEST_ONLY_DIFF_V2.patch": {
+      "bytes": 545,
+      "sha256": "5735b165075e1951f651841c672139f84ed781fcd48aeffd78082b695614942a"
+    },
+    "handle_actual_bindings.py": {
+      "bytes": 9175,
+      "sha256": "5deb8dd6b2d9fe59009447caf197cce2af0b05003085ee47c20e7ced4f309cb2"
+    },
+    "handle_actual_common.py": {
+      "bytes": 7607,
+      "sha256": "dae5c5593c4305b3d3c02d1a629abf8a902a0049f3db176ca5734f955b1912d0"
+    },
+    "handle_actual_contract.py": {
+      "bytes": 3265,
+      "sha256": "b265ea51fe4708bbce2aac58838be0c83706251d31f7140a059b5ef5cb165c2d"
+    },
+    "handle_actual_documents.py": {
+      "bytes": 5278,
+      "sha256": "b06fba62b755db49695865acceb9e91da1cb71ef45bd5312855f26384ca4f7f7"
+    },
+    "handle_actual_engine.py": {
+      "bytes": 4975,
+      "sha256": "a7ce1caa91982c4f76742aaeb02e686d7170833da71c55813193f941fdef2ab4"
+    },
+    "handle_actual_freeze.py": {
+      "bytes": 4454,
+      "sha256": "da922e2291b0da3e333cc2600bb84a497442200fe34465fc0bb0f7946c4ad126"
+    },
+    "handle_actual_operations.py": {
+      "bytes": 8547,
+      "sha256": "ef6d992cf0d458be3a1f3d695618eb4749264378f7172e83902c344ad86b6294"
+    },
+    "handle_actual_process.py": {
+      "bytes": 4309,
+      "sha256": "383926816fefe3c383ab50d924f210535d526fdbc10873495d38f1b1f2d84cec"
+    },
+    "handle_actual_runtime.py": {
+      "bytes": 2009,
+      "sha256": "3a90f3f7ae94959acc3de446e6a35494321df19d3f874b8b5c45561e08f38b3f"
+    },
+    "handle_actual_test_support.py": {
+      "bytes": 10813,
+      "sha256": "ef700abc4459e3a2b1dd34619a43bb28e59c5a02081c58e56cb95bd8a7d2b9cf"
+    },
+    "prepare_handle_actual_freeze.py": {
+      "bytes": 3256,
+      "sha256": "9861e3c249b86c72421097210d77253866b09fb4175b3bca4e467725dc0af86c"
+    },
+    "qualified_wrapper/API_SCOPE_V1_ZH.md": {
+      "bytes": 6890,
+      "sha256": "c0473371fd2b42fc2f919d1fb93c65143a7538becd71484e05db8756297af4f3"
+    },
+    "qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md": {
+      "bytes": 4973,
+      "sha256": "3cc8facee4632c8eec2a144d7806b7877728b5515779e83e7ff89b0edec6e64e"
+    },
+    "qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md": {
+      "bytes": 1235,
+      "sha256": "76b4c507fc134aaa3c70b8a937d30f3e8718430f2fc95dec70d16667b3033988"
+    },
+    "qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json": {
+      "bytes": 2643,
+      "sha256": "99835d6fcc4b8e3738a885a70a1f33b16a54cd0c9e132c033c3d1e6afb19c66c"
+    },
+    "qualified_wrapper/handle_cli.py": {
+      "bytes": 5728,
+      "sha256": "e1153c02e7f03018a2848f429e1fef725165f87cd350857b7bd33d3a513e6a23"
+    },
+    "qualified_wrapper/handle_records.py": {
+      "bytes": 4093,
+      "sha256": "d9ce181530f1ed764b590d32e05c98fe466632bd8d99bd8b071472474cb0a928"
+    },
+    "qualified_wrapper/handle_test_support.py": {
+      "bytes": 7479,
+      "sha256": "43b570e3b265bb9b2703d866b17191f0abc8f3524e6d2f9e31fe0b0ae2f7d6c3"
+    },
+    "qualified_wrapper/legacy/affine_exact.py": {
+      "bytes": 7685,
+      "sha256": "993d980422dd903380a654ebafd932e20d6808f232cbad532af42d814c019692"
+    },
+    "qualified_wrapper/legacy/envelope_ledger.py": {
+      "bytes": 8646,
+      "sha256": "b50bc496a263332717fd8f613b48620d02b92673491c72053cfb30b97916e043"
+    },
+    "qualified_wrapper/legacy/ledger_codec.py": {
+      "bytes": 5855,
+      "sha256": "ded6566bfcfac067a0c74b884db8c9f14fa4c6acbb93a3aba13e0e8cf76b26c2"
+    },
+    "qualified_wrapper/legacy/ledger_model.py": {
+      "bytes": 4884,
+      "sha256": "0eed8666483fe313225a2fa1110e36f94a18831016255058d2b40c1bb6deaba5"
+    },
+    "qualified_wrapper/legacy_bindings.py": {
+      "bytes": 2868,
+      "sha256": "50898eea1f630a219b25dc7fac6047ec6795ec0cb1c499e4cd0b5106b93e2751"
+    },
+    "qualified_wrapper/qualification_v2/CONTROLS.json": {
+      "bytes": 345984,
+      "sha256": "429eb6f7f20952e7d3efe13afd41b3d75945a44ad15f3eecfe1b9af3aa66cd5f"
+    },
+    "qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json": {
+      "bytes": 8313,
+      "sha256": "61aed62fb66e725264350284bdcacac620ae52a8871d5e16dff43f7bc116bdb4"
+    },
+    "qualified_wrapper/qualify_verified_handles_v1.py": {
+      "bytes": 10664,
+      "sha256": "98cba2687c4c8b8d62aec19fe7d441c609c850d324dc580c545578c1ce3685eb"
+    },
+    "qualified_wrapper/qualify_verified_handles_v2.py": {
+      "bytes": 10931,
+      "sha256": "776588560c6463f36c840b0e3f9c5bfcd52f77e241a3055694061fc2ab367de2"
+    },
+    "qualified_wrapper/test_verified_handles_v1.py": {
+      "bytes": 14831,
+      "sha256": "ac7f7fffcb5196547ec576c49b2db49219b9393563c71a05ad9cef5c97b483b0"
+    },
+    "qualified_wrapper/verified_handles.py": {
+      "bytes": 18429,
+      "sha256": "611c32519ad79de95a85fdeffd6e01e3bbe0782fc228ae81d91158f487c815e6"
+    },
+    "qualified_wrapper/wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    },
+    "qualify_handle_actual_adapter.py": {
+      "bytes": 7986,
+      "sha256": "1bd1c2179c78b5777f41c153229fb3aa36e9a0b9ba464cea44a999d6a5b27378"
+    },
+    "run_handle_actual.py": {
+      "bytes": 5953,
+      "sha256": "c2cee49d387fc99de3908cccbf9d96f31a9222311c98a1f44fac6f1a942b5b8b"
+    },
+    "run_handle_actual_operator.py": {
+      "bytes": 9208,
+      "sha256": "32b2fb060e2e410be42eb7e9c3f5f48ba74a672e3309912c6dfdf57dc799abaa"
+    },
+    "test_handle_actual_adapter.py": {
+      "bytes": 14166,
+      "sha256": "55450d003f9c69bd48af7b8f5267bf549ecf29aea2a7fa6ffcd19bcff0d97149"
+    }
+  },
+  "source_before": {
+    "ADAPTER_API_AND_SCOPE_V1_ZH.md": {
+      "bytes": 5056,
+      "sha256": "365f18528fd2cfeb5ae0b6af09c1e328a246f32efd039f32dcad8a5c43b5daed"
+    },
+    "ADAPTER_QUALIFICATION_PLAN_V1_ZH.md": {
+      "bytes": 3997,
+      "sha256": "f43a1f63de409c7fa4b8f2c63469199509d2eb813571f90a0e524fc1d5bbf09e"
+    },
+    "INPUT_BINDINGS_V1.json": {
+      "bytes": 4793,
+      "sha256": "a69b88bdf58be27dbe94df91a25081b93dd44bb916ecc8df533632d8b3943e26"
+    },
+    "PREPARATION_STATUS_V1.json": {
+      "bytes": 3730,
+      "sha256": "9e0deee506a4e8763dfa024a584b3e423957046f7c0a1890344602075fb7197d"
+    },
+    "QUALIFICATION_REVISION_V2.json": {
+      "bytes": 1041,
+      "sha256": "7a593db5c029fff70d7968e49741432867a6a3b2e0803a053ddccef26b2fc5a8"
+    },
+    "READONLY_ACTUAL_PROTOCOL_V1_ZH.md": {
+      "bytes": 6362,
+      "sha256": "9077e5f5aecd480a84307dce1fee4d86e312f0c60278cf8d80f51ef4ac053638"
+    },
+    "TEST_ONLY_DIFF_V2.patch": {
+      "bytes": 545,
+      "sha256": "5735b165075e1951f651841c672139f84ed781fcd48aeffd78082b695614942a"
+    },
+    "handle_actual_bindings.py": {
+      "bytes": 9175,
+      "sha256": "5deb8dd6b2d9fe59009447caf197cce2af0b05003085ee47c20e7ced4f309cb2"
+    },
+    "handle_actual_common.py": {
+      "bytes": 7607,
+      "sha256": "dae5c5593c4305b3d3c02d1a629abf8a902a0049f3db176ca5734f955b1912d0"
+    },
+    "handle_actual_contract.py": {
+      "bytes": 3265,
+      "sha256": "b265ea51fe4708bbce2aac58838be0c83706251d31f7140a059b5ef5cb165c2d"
+    },
+    "handle_actual_documents.py": {
+      "bytes": 5278,
+      "sha256": "b06fba62b755db49695865acceb9e91da1cb71ef45bd5312855f26384ca4f7f7"
+    },
+    "handle_actual_engine.py": {
+      "bytes": 4975,
+      "sha256": "a7ce1caa91982c4f76742aaeb02e686d7170833da71c55813193f941fdef2ab4"
+    },
+    "handle_actual_freeze.py": {
+      "bytes": 4454,
+      "sha256": "da922e2291b0da3e333cc2600bb84a497442200fe34465fc0bb0f7946c4ad126"
+    },
+    "handle_actual_operations.py": {
+      "bytes": 8547,
+      "sha256": "ef6d992cf0d458be3a1f3d695618eb4749264378f7172e83902c344ad86b6294"
+    },
+    "handle_actual_process.py": {
+      "bytes": 4309,
+      "sha256": "383926816fefe3c383ab50d924f210535d526fdbc10873495d38f1b1f2d84cec"
+    },
+    "handle_actual_runtime.py": {
+      "bytes": 2009,
+      "sha256": "3a90f3f7ae94959acc3de446e6a35494321df19d3f874b8b5c45561e08f38b3f"
+    },
+    "handle_actual_test_support.py": {
+      "bytes": 10813,
+      "sha256": "ef700abc4459e3a2b1dd34619a43bb28e59c5a02081c58e56cb95bd8a7d2b9cf"
+    },
+    "prepare_handle_actual_freeze.py": {
+      "bytes": 3256,
+      "sha256": "9861e3c249b86c72421097210d77253866b09fb4175b3bca4e467725dc0af86c"
+    },
+    "qualified_wrapper/API_SCOPE_V1_ZH.md": {
+      "bytes": 6890,
+      "sha256": "c0473371fd2b42fc2f919d1fb93c65143a7538becd71484e05db8756297af4f3"
+    },
+    "qualified_wrapper/QUALIFICATION_PROTOCOL_V1_ZH.md": {
+      "bytes": 4973,
+      "sha256": "3cc8facee4632c8eec2a144d7806b7877728b5515779e83e7ff89b0edec6e64e"
+    },
+    "qualified_wrapper/QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md": {
+      "bytes": 1235,
+      "sha256": "76b4c507fc134aaa3c70b8a937d30f3e8718430f2fc95dec70d16667b3033988"
+    },
+    "qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json": {
+      "bytes": 2643,
+      "sha256": "99835d6fcc4b8e3738a885a70a1f33b16a54cd0c9e132c033c3d1e6afb19c66c"
+    },
+    "qualified_wrapper/handle_cli.py": {
+      "bytes": 5728,
+      "sha256": "e1153c02e7f03018a2848f429e1fef725165f87cd350857b7bd33d3a513e6a23"
+    },
+    "qualified_wrapper/handle_records.py": {
+      "bytes": 4093,
+      "sha256": "d9ce181530f1ed764b590d32e05c98fe466632bd8d99bd8b071472474cb0a928"
+    },
+    "qualified_wrapper/handle_test_support.py": {
+      "bytes": 7479,
+      "sha256": "43b570e3b265bb9b2703d866b17191f0abc8f3524e6d2f9e31fe0b0ae2f7d6c3"
+    },
+    "qualified_wrapper/legacy/affine_exact.py": {
+      "bytes": 7685,
+      "sha256": "993d980422dd903380a654ebafd932e20d6808f232cbad532af42d814c019692"
+    },
+    "qualified_wrapper/legacy/envelope_ledger.py": {
+      "bytes": 8646,
+      "sha256": "b50bc496a263332717fd8f613b48620d02b92673491c72053cfb30b97916e043"
+    },
+    "qualified_wrapper/legacy/ledger_codec.py": {
+      "bytes": 5855,
+      "sha256": "ded6566bfcfac067a0c74b884db8c9f14fa4c6acbb93a3aba13e0e8cf76b26c2"
+    },
+    "qualified_wrapper/legacy/ledger_model.py": {
+      "bytes": 4884,
+      "sha256": "0eed8666483fe313225a2fa1110e36f94a18831016255058d2b40c1bb6deaba5"
+    },
+    "qualified_wrapper/legacy_bindings.py": {
+      "bytes": 2868,
+      "sha256": "50898eea1f630a219b25dc7fac6047ec6795ec0cb1c499e4cd0b5106b93e2751"
+    },
+    "qualified_wrapper/qualification_v2/CONTROLS.json": {
+      "bytes": 345984,
+      "sha256": "429eb6f7f20952e7d3efe13afd41b3d75945a44ad15f3eecfe1b9af3aa66cd5f"
+    },
+    "qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json": {
+      "bytes": 8313,
+      "sha256": "61aed62fb66e725264350284bdcacac620ae52a8871d5e16dff43f7bc116bdb4"
+    },
+    "qualified_wrapper/qualify_verified_handles_v1.py": {
+      "bytes": 10664,
+      "sha256": "98cba2687c4c8b8d62aec19fe7d441c609c850d324dc580c545578c1ce3685eb"
+    },
+    "qualified_wrapper/qualify_verified_handles_v2.py": {
+      "bytes": 10931,
+      "sha256": "776588560c6463f36c840b0e3f9c5bfcd52f77e241a3055694061fc2ab367de2"
+    },
+    "qualified_wrapper/test_verified_handles_v1.py": {
+      "bytes": 14831,
+      "sha256": "ac7f7fffcb5196547ec576c49b2db49219b9393563c71a05ad9cef5c97b483b0"
+    },
+    "qualified_wrapper/verified_handles.py": {
+      "bytes": 18429,
+      "sha256": "611c32519ad79de95a85fdeffd6e01e3bbe0782fc228ae81d91158f487c815e6"
+    },
+    "qualified_wrapper/wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    },
+    "qualify_handle_actual_adapter.py": {
+      "bytes": 7986,
+      "sha256": "1bd1c2179c78b5777f41c153229fb3aa36e9a0b9ba464cea44a999d6a5b27378"
+    },
+    "run_handle_actual.py": {
+      "bytes": 5953,
+      "sha256": "c2cee49d387fc99de3908cccbf9d96f31a9222311c98a1f44fac6f1a942b5b8b"
+    },
+    "run_handle_actual_operator.py": {
+      "bytes": 9208,
+      "sha256": "32b2fb060e2e410be42eb7e9c3f5f48ba74a672e3309912c6dfdf57dc799abaa"
+    },
+    "test_handle_actual_adapter.py": {
+      "bytes": 14166,
+      "sha256": "55450d003f9c69bd48af7b8f5267bf549ecf29aea2a7fa6ffcd19bcff0d97149"
+    }
+  },
+  "source_errors_after": {},
+  "source_errors_before": {},
+  "source_review_sha256": "977dd37ea2bf820619da6be2a859a7f3f8783e863c72357d7c4c7823b06fb6bc",
+  "source_unchanged": true,
+  "status": "passed",
+  "validation_errors": []
+}

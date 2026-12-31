@@ -1,0 +1,1717 @@
+{
+  "API_cost_by_family": {
+    "admit_message": {
+      "calls": 5,
+      "cpu_seconds": 1.646032774,
+      "wall_seconds": 1.6681272220012033
+    },
+    "admit_state": {
+      "calls": 1,
+      "cpu_seconds": 0.05597320800000016,
+      "wall_seconds": 0.0575020600008429
+    },
+    "apply": {
+      "calls": 12,
+      "cpu_seconds": 3.2861403100000004,
+      "wall_seconds": 3.2946760009999707
+    },
+    "close": {
+      "calls": 1,
+      "cpu_seconds": 0.027306326000000603,
+      "wall_seconds": 0.029550896999353427
+    },
+    "export": {
+      "calls": 10,
+      "cpu_seconds": 0.7919951460000001,
+      "wall_seconds": 0.8002039550010522
+    },
+    "open": {
+      "calls": 1,
+      "cpu_seconds": 0.0029280689999999776,
+      "wall_seconds": 0.000872642998729134
+    },
+    "usage": {
+      "calls": 1,
+      "cpu_seconds": 0.0,
+      "wall_seconds": 0.0008564400013710838
+    }
+  },
+  "api_counts_independently_counted": {
+    "admit_message": 5,
+    "admit_state": 1,
+    "apply": 12,
+    "close": 1,
+    "export": 10,
+    "open": 1,
+    "usage": 1
+  },
+  "apply_records": [
+    {
+      "cpu_seconds": 0.14795099199999973,
+      "duplicate": false,
+      "label": "forward:0",
+      "legacy_calls": 1,
+      "wall_seconds": 0.14604568799950357,
+      "wrapper_units_completed": 9
+    },
+    {
+      "cpu_seconds": 0.4256219490000004,
+      "duplicate": false,
+      "label": "forward:1",
+      "legacy_calls": 1,
+      "wall_seconds": 0.4280163610001182,
+      "wrapper_units_completed": 15
+    },
+    {
+      "cpu_seconds": 0.568294684,
+      "duplicate": false,
+      "label": "forward:2",
+      "legacy_calls": 1,
+      "wall_seconds": 0.5711069080007292,
+      "wrapper_units_completed": 19
+    },
+    {
+      "cpu_seconds": 0.3954236469999999,
+      "duplicate": false,
+      "label": "forward:3",
+      "legacy_calls": 1,
+      "wall_seconds": 0.3953456559993356,
+      "wrapper_units_completed": 25
+    },
+    {
+      "cpu_seconds": 0.0,
+      "duplicate": true,
+      "label": "forward:4",
+      "legacy_calls": 0,
+      "wall_seconds": 4.086999979335815e-05,
+      "wrapper_units_completed": 4
+    },
+    {
+      "cpu_seconds": 0.1116265520000006,
+      "duplicate": false,
+      "label": "reverse:0",
+      "legacy_calls": 1,
+      "wall_seconds": 0.11219921600059024,
+      "wrapper_units_completed": 13
+    },
+    {
+      "cpu_seconds": 0.8472603749999994,
+      "duplicate": false,
+      "label": "reverse:1",
+      "legacy_calls": 1,
+      "wall_seconds": 0.8469304370009922,
+      "wrapper_units_completed": 19
+    },
+    {
+      "cpu_seconds": 0.2702249210000005,
+      "duplicate": false,
+      "label": "reverse:2",
+      "legacy_calls": 1,
+      "wall_seconds": 0.27417768300074385,
+      "wrapper_units_completed": 25
+    },
+    {
+      "cpu_seconds": 0.2879644199999998,
+      "duplicate": false,
+      "label": "reverse:3",
+      "legacy_calls": 1,
+      "wall_seconds": 0.28660019999915676,
+      "wrapper_units_completed": 29
+    },
+    {
+      "cpu_seconds": 0.23177277000000007,
+      "duplicate": false,
+      "label": "withdrawal:0",
+      "legacy_calls": 1,
+      "wall_seconds": 0.23413774099935836,
+      "wrapper_units_completed": 27
+    },
+    {
+      "cpu_seconds": 0.0,
+      "duplicate": true,
+      "label": "withdrawal:1",
+      "legacy_calls": 0,
+      "wall_seconds": 3.658400055428501e-05,
+      "wrapper_units_completed": 6
+    },
+    {
+      "cpu_seconds": 0.0,
+      "duplicate": true,
+      "label": "withdrawal:2",
+      "legacy_calls": 0,
+      "wall_seconds": 3.865699909511022e-05,
+      "wrapper_units_completed": 4
+    }
+  ],
+  "arena_usage": {
+    "additions": 4,
+    "empty_registered": false,
+    "payload_cache_bytes": 595915,
+    "removals": 1,
+    "state_byte_charge": 5204308,
+    "states": 10
+  },
+  "binding_counts": {
+    "aliases": {
+      "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json": [
+        "qualified_source_freeze",
+        "source:qualified_wrapper/SOURCE_REVIEW_MANIFEST_V2.json"
+      ],
+      "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/CONTROLS.json": [
+        "qualified_controls",
+        "source:qualified_wrapper/qualification_v2/CONTROLS.json"
+      ],
+      "/workspace/scratch/9712401570d1/verified_handle_actual_design_v1/adapter_v2/qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json": [
+        "qualified_operator",
+        "source:qualified_wrapper/qualification_v2/OPERATOR_RECEIPT.json"
+      ]
+    },
+    "distinct_pathnames": 57,
+    "keys": 60,
+    "operator_source_keys": 45
+  },
+  "checks": [
+    {
+      "check": "root_observed_public_identity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "known_normal_terminal",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "single_original_actual",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "public_operator_identity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "private_audit_identity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "freeze_identity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "complete_public_projection",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "artifact_lifecycle_before_audit_write",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "31_exact_API_roster",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "attempt_and_completion",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_open",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_admit_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_admit_state",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_apply",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_export",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_usage",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "API_cost_close",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_open_fixed_context_read_context",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_message_0_restore_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_message_1_restore_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_message_2_restore_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_message_3_restore_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_message_4_restore_message",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_admit_state_original_empty_restore_state",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_admit_state_original_empty",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_initial_before_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_forward:0_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_forward:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_forward:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_forward:1_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_forward:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_forward:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_forward:2_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_forward:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_forward:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_forward:3_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_forward:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_forward:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_forward:3_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_forward:4",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_forward:4_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_reverse:0_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_reverse:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_reverse:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_reverse:1_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_reverse:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_reverse:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_reverse:2_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_reverse:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_reverse:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_reverse:3_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_reverse:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_reverse:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_reverse:3_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_apply_withdrawal:0_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nonduplicated_assembly_meter_apply_withdrawal:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_withdrawal:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_withdrawal:0_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_withdrawal:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_withdrawal:1_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_semantics_withdrawal:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_withdrawal:2_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_initial_after_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_forward_final_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "legacy_terminal_export_withdrawal_final_checked_state_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_9_changes_3_duplicates",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "full_sequence_10_state_assemblies",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_cost_changed_original_assemble",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "apply_cost_same_parent_duplicate",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "13_named_comparisons",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "comparison_methods",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "10_exports_initial_immutable",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_forward:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_forward:4",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_reverse:3",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_forward_final",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_withdrawal:0",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_withdrawal:1",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_withdrawal:2",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "export_identity_withdrawal_final",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "60_bindings_57_pathnames",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all_input_source_current_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "45_operator_source_bindings",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "no_binding_errors",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "sealed_artifact_FORWARD_STATE.private.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "sealed_artifact_WITHDRAWAL_STATE.private.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "sealed_artifact_HANDLE_AUDIT.private.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "sealed_artifact_HANDLE_PUBLIC_RESULTS.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "sealed_roster",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "independent_final_bytes_forward",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "independent_final_bytes_withdrawal",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_explicit_read_accounting",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_NPZ_reads",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_model_forwards",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_optimizer_calls",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_candidate_constructions",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_binary_encodes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_binary_decodes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_child_zero_physical_network_experiments",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_explicit_read_accounting",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_NPZ_reads",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_model_forwards",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_optimizer_calls",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_candidate_constructions",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_binary_encodes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_binary_decodes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "actual_operator_zero_physical_network_experiments",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "no_optimizer_batches_or_old_suites",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "adapter_v1_qualification_history",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "V1_failure_exactly_test_KeyError",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "adapter_v2_qualification_history",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "V2_all_eight_passed",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "15_top_python_14_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "only_test_counter_fix",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "profile_only_path_relocation",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "all_copied_qualified_wrapper_bytes_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "exact_known_child_CPU_components",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "internal_not_reported_as_full_child",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "read_evidence_unchanged_after_review",
+      "detail": [],
+      "passed": true
+    },
+    {
+      "check": "review_imported_no_experiment_module",
+      "detail": [],
+      "passed": true
+    }
+  ],
+  "checks_passed": 120,
+  "checks_total": 120,
+  "comparisons": [
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "S0",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0010006410011556
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.003935572000000498,
+      "equal": true,
+      "label": "S1",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0017482210005255183
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "S2",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0010757220006780699
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "S3",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0008830179995129583
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "S4",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0005878840001969365
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.003986428000000153,
+      "equal": true,
+      "label": "S5",
+      "method": "sealed_state_canonical_bytes_and_SHA",
+      "wall_seconds": 0.0011118949987576343
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "C0",
+      "method": "canonical_State_bytes",
+      "wall_seconds": 0.00011178400018252432
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "C1",
+      "method": "initial_State_bytes",
+      "wall_seconds": 1.2559001334011555e-05
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.023724086999999727,
+      "equal": true,
+      "label": "M0",
+      "method": "state_projection",
+      "wall_seconds": 0.02468200600014825
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.01610043000000072,
+      "equal": true,
+      "label": "M1",
+      "method": "state_projection",
+      "wall_seconds": 0.015141506999498233
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.008078070999999909,
+      "equal": true,
+      "label": "M2",
+      "method": "state_projection",
+      "wall_seconds": 0.00789107399941713
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.011442856999999584,
+      "equal": true,
+      "label": "M3",
+      "method": "state_projection",
+      "wall_seconds": 0.015474887000891613
+    },
+    {
+      "attempted": true,
+      "completed": true,
+      "cpu_seconds": 0.0,
+      "equal": true,
+      "label": "M4",
+      "method": "state_projection",
+      "wall_seconds": 0.00027441400015959516
+    }
+  ],
+  "costs": {
+    "actual_internal_scope": {
+      "scope": "all work after CLI parsing through final binding scans; excludes startup and final audit/public/seal serialization; complete process cost is in outer operator",
+      "self_cpu_seconds": 6.651553258,
+      "self_peak_rss_kib": 70568,
+      "wall_seconds": 6.727255742000125
+    },
+    "actual_operator_plus_child_cpu_seconds": 7.259344922,
+    "actual_operator_self_cpu_seconds": 0.356818922,
+    "actual_operator_wall_seconds": 7.048045060999357,
+    "actual_wait4_peak_rss_kib": 70568,
+    "actual_whole_child_cpu_seconds": 6.902526,
+    "actual_whole_child_wall_seconds": 6.999198670999249,
+    "all_31_API_outer_intervals": {
+      "cpu_seconds": 5.810375833000001,
+      "wall_seconds": 5.851789218002523
+    },
+    "physical_IO_bytes": null,
+    "same_process_only": true,
+    "sum_scope": "recorded intervals only; excludes their final operator receipt serialization and preparation/recovery/review; nested phases/CLIs not added twice",
+    "three_operator_self_cpu_seconds": 0.46928659399999995,
+    "three_recorded_operator_wall_intervals_sum_seconds": 8.697408999998515,
+    "three_recorded_operators_and_child_trees_cpu_seconds": 8.717388593999999,
+    "two_new_qualification_child_trees_cpu_seconds": 1.3455759999999999,
+    "two_qualifications_plus_one_actual_child_trees_cpu_seconds": 8.248102
+  },
+  "evidence_index_identity": {
+    "bytes": 29008,
+    "sha256": "7386dbb2101148f33545bf94e4c5b122f9ca602aa61252482a2091ba39ad5cfc"
+  },
+  "explicit_original_read_accounting": {
+    "actual_child": {
+      "file_reads_attempted": 127,
+      "file_reads_completed": 127,
+      "instrumented_file_bytes_returned": 9836435
+    },
+    "operator": {
+      "file_reads_attempted": 99,
+      "file_reads_completed": 99,
+      "instrumented_file_bytes_returned": 3567189
+    },
+    "scope": "explicit bounded file reads including cap probes; excludes Python-import reads and physical/OS-cache IO"
+  },
+  "export_identities": {
+    "forward:3": {
+      "bytes": 800573,
+      "sha256": "20c6d2a24fcf521ceb0fb07d9adfface375ccb26d3f586ff81ce474b5db41d18"
+    },
+    "forward:4": {
+      "bytes": 800573,
+      "sha256": "20c6d2a24fcf521ceb0fb07d9adfface375ccb26d3f586ff81ce474b5db41d18"
+    },
+    "forward_final": {
+      "bytes": 800573,
+      "sha256": "20c6d2a24fcf521ceb0fb07d9adfface375ccb26d3f586ff81ce474b5db41d18"
+    },
+    "initial_after": {
+      "bytes": 37975,
+      "sha256": "fa88a91fb59dfe3f5ba8cd64950d37098648a4bf5925492e072db1cd63a13081"
+    },
+    "initial_before": {
+      "bytes": 37975,
+      "sha256": "fa88a91fb59dfe3f5ba8cd64950d37098648a4bf5925492e072db1cd63a13081"
+    },
+    "reverse:3": {
+      "bytes": 800573,
+      "sha256": "20c6d2a24fcf521ceb0fb07d9adfface375ccb26d3f586ff81ce474b5db41d18"
+    },
+    "withdrawal:0": {
+      "bytes": 790089,
+      "sha256": "37a8cfebb14d6aef47639c26b58e65de62d93ac29da7dedcddb72d479ad7cdd9"
+    },
+    "withdrawal:1": {
+      "bytes": 790089,
+      "sha256": "37a8cfebb14d6aef47639c26b58e65de62d93ac29da7dedcddb72d479ad7cdd9"
+    },
+    "withdrawal:2": {
+      "bytes": 790089,
+      "sha256": "37a8cfebb14d6aef47639c26b58e65de62d93ac29da7dedcddb72d479ad7cdd9"
+    },
+    "withdrawal_final": {
+      "bytes": 790089,
+      "sha256": "37a8cfebb14d6aef47639c26b58e65de62d93ac29da7dedcddb72d479ad7cdd9"
+    }
+  },
+  "final_State_opaque_byte_comparisons": {
+    "forward": {
+      "equal_bytes": true,
+      "identity": {
+        "bytes": 800573,
+        "sha256": "20c6d2a24fcf521ceb0fb07d9adfface375ccb26d3f586ff81ce474b5db41d18"
+      }
+    },
+    "withdrawal": {
+      "equal_bytes": true,
+      "identity": {
+        "bytes": 790089,
+        "sha256": "37a8cfebb14d6aef47639c26b58e65de62d93ac29da7dedcddb72d479ad7cdd9"
+      }
+    }
+  },
+  "legacy_calls_by_entrypoint": {
+    "assemble": 9,
+    "checked_state_bytes": 10,
+    "read_context": 1,
+    "restore_message": 5,
+    "restore_state": 1
+  },
+  "new_adapter_qualification_history": {
+    "failed_attempts": 1,
+    "revisions": [
+      {
+        "attempted": 8,
+        "cases": [
+          {
+            "attempted": true,
+            "completed": false,
+            "cpu_seconds": 0.0,
+            "error": "'file_reads_completed'",
+            "error_type": "KeyError",
+            "name": "pinned_profile_and_capacity",
+            "passed": false,
+            "wall_seconds": 0.0011105829998996342
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.003993748000000019,
+            "name": "public_Context_seal_qualification",
+            "passed": true,
+            "wall_seconds": 0.0026793700017151423
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.0,
+            "name": "fixed_private_document_plan",
+            "passed": true,
+            "wall_seconds": 0.002212143001088407
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.008077079999999959,
+            "name": "metadata_before_private_bytes",
+            "passed": true,
+            "wall_seconds": 0.008063749000939424
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.006327036000000008,
+            "name": "mock_fixed_12_13_10_sequence",
+            "passed": true,
+            "wall_seconds": 0.011109782000858104
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.0027950820000000043,
+            "name": "late_callback_partial_counts",
+            "passed": true,
+            "wall_seconds": 0.0038277589992503636
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.009284108000000013,
+            "name": "multiple_final_identity_errors",
+            "passed": true,
+            "wall_seconds": 0.007679102998736198
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.010747298999999988,
+            "name": "real_isolated_CLI_rejection_and_no_clobber",
+            "passed": true,
+            "wall_seconds": 0.25972568199904345
+          }
+        ],
+        "controls_original_identity": {
+          "bytes": 103902,
+          "sha256": "bcb9ec7d31663a2312ad099616f7a292d28a14d256d9d0f2ae023de8da75912d"
+        },
+        "costs": {
+          "internal_controls_scope": {
+            "self_cpu_seconds": 0.04122435299999999,
+            "self_peak_rss_kib": 22772,
+            "wall_seconds": 0.29708602800019435
+          },
+          "nested_CLI_subsets_do_not_add_again": [
+            {
+              "child_exit_code": 1,
+              "waited_process_peak_rss_kib": 17256,
+              "whole_child_tree_cpu_seconds": 0.131579,
+              "whole_child_tree_wall_seconds": 0.1495224300015252
+            },
+            {
+              "child_exit_code": 1,
+              "waited_process_peak_rss_kib": 17260,
+              "whole_child_tree_cpu_seconds": 0.09401999999999999,
+              "whole_child_tree_wall_seconds": 0.10582513400004245
+            }
+          ],
+          "operator_self_cpu_seconds": 0.042169661,
+          "operator_wall_seconds": 0.7429631079994579,
+          "whole_qualification_child_tree": {
+            "child_exit_code": 1,
+            "cleanup_kill_sent": 0,
+            "waited_process_peak_rss_kib": 23156,
+            "wall_timed_out": false,
+            "whole_child_tree_cpu_seconds": 0.584055,
+            "whole_child_tree_wall_seconds": 0.7134762419991603
+          }
+        },
+        "old_qualification_suites_rerun": 0,
+        "operator_original_identity": {
+          "bytes": 46545,
+          "sha256": "92ab0532db1219f34251b7fd5c45a36412af3163be0ee6b2328bd9389037c0dd"
+        },
+        "passed": 7,
+        "real_Arena_API_calls": 0,
+        "revision": "adapter_v1",
+        "scope": "new adapter qualification, mock APIs and two real negative CLIs; zero real Arena",
+        "source_review_sha256": "4adff3d2894dd6e5065488dda50c368cb9d9f71018d143f13d778582eb209c4a",
+        "status": "failed"
+      },
+      {
+        "attempted": 8,
+        "cases": [
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.0,
+            "name": "pinned_profile_and_capacity",
+            "passed": true,
+            "wall_seconds": 0.001555808001285186
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.008031432000000005,
+            "name": "public_Context_seal_qualification",
+            "passed": true,
+            "wall_seconds": 0.006774032000976149
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.0036851609999999924,
+            "name": "fixed_private_document_plan",
+            "passed": true,
+            "wall_seconds": 0.003687092999825836
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.012210294999999982,
+            "name": "metadata_before_private_bytes",
+            "passed": true,
+            "wall_seconds": 0.011838619999252842
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.006512975000000032,
+            "name": "mock_fixed_12_13_10_sequence",
+            "passed": true,
+            "wall_seconds": 0.01290612500088173
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.003431323999999958,
+            "name": "late_callback_partial_counts",
+            "passed": true,
+            "wall_seconds": 0.0046514019995811395
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.012511170000000016,
+            "name": "multiple_final_identity_errors",
+            "passed": true,
+            "wall_seconds": 0.011950445999900694
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "cpu_seconds": 0.009572107999999968,
+            "name": "real_isolated_CLI_rejection_and_no_clobber",
+            "passed": true,
+            "wall_seconds": 0.25507716900028754
+          }
+        ],
+        "controls_original_identity": {
+          "bytes": 104444,
+          "sha256": "69042801ced645045804a978bd56a56837e6802524f542941211ed9027437756"
+        },
+        "costs": {
+          "internal_controls_scope": {
+            "self_cpu_seconds": 0.05595446499999995,
+            "self_peak_rss_kib": 22768,
+            "wall_seconds": 0.30854331699993054
+          },
+          "nested_CLI_subsets_do_not_add_again": [
+            {
+              "child_exit_code": 1,
+              "waited_process_peak_rss_kib": 17256,
+              "whole_child_tree_cpu_seconds": 0.114844,
+              "whole_child_tree_wall_seconds": 0.14497289799874125
+            },
+            {
+              "child_exit_code": 1,
+              "waited_process_peak_rss_kib": 17260,
+              "whole_child_tree_cpu_seconds": 0.08725,
+              "whole_child_tree_wall_seconds": 0.10493181499987259
+            }
+          ],
+          "operator_self_cpu_seconds": 0.070298011,
+          "operator_wall_seconds": 0.9064008309997007,
+          "whole_qualification_child_tree": {
+            "child_exit_code": 0,
+            "cleanup_kill_sent": 0,
+            "waited_process_peak_rss_kib": 23152,
+            "wall_timed_out": false,
+            "whole_child_tree_cpu_seconds": 0.761521,
+            "whole_child_tree_wall_seconds": 0.8581493769997905
+          }
+        },
+        "old_qualification_suites_rerun": 0,
+        "operator_original_identity": {
+          "bytes": 48406,
+          "sha256": "2b8bb9233552eac6fb5bc19fc83e4d3c261780a9d5d4e0acb28041e91e773e6b"
+        },
+        "passed": 8,
+        "real_Arena_API_calls": 0,
+        "revision": "adapter_v2",
+        "scope": "new adapter qualification, mock APIs and two real negative CLIs; zero real Arena",
+        "source_review_sha256": "977dd37ea2bf820619da6be2a859a7f3f8783e863c72357d7c4c7823b06fb6bc",
+        "status": "passed"
+      }
+    ],
+    "successful_attempts": 1,
+    "total_attempts": 2
+  },
+  "original_actual_audit_identity": {
+    "bytes": 163343,
+    "sha256": "58e4eb55224ff0d82223d5c412d9e3a010529429ce86de7735a91eab71a92a7e"
+  },
+  "original_actual_freeze_identity": {
+    "bytes": 13590,
+    "sha256": "af0fe716513ce7cb4648360d4e89520e831c237c8fdadeb44da1bb5773c73e89"
+  },
+  "original_actual_operator_identity": {
+    "bytes": 55909,
+    "sha256": "43629eacea4f0481e79891d6cd3ea74c5331cd6d68ef57068beb5513a8c0ed15"
+  },
+  "original_actual_public_identity": {
+    "bytes": 119822,
+    "sha256": "683e7e11979287c61ac84fd1c7bec102467b5d9438ee3243df1aef72441d3433"
+  },
+  "readonly_script_cost": {
+    "peak_rss_kib": 22328,
+    "process_cpu_seconds": 0.17224449200000003,
+    "scope": "this metadata-only script before final JSON write; prior reading and packaging excluded",
+    "wall_seconds": 0.20642928599954757
+  },
+  "review_actions": {
+    "NPZ_reads": 0,
+    "new_Arena_calls": 0,
+    "new_ledger_calls": 0,
+    "new_model_forwards": 0,
+    "new_optimizer_calls": 0,
+    "old_suites_rerun": 0,
+    "private_State_JSON_decodes": 0,
+    "qualification_reruns": 0
+  },
+  "review_source_identity": {
+    "bytes": 28031,
+    "sha256": "ace6e511c76a591db9e51e4ea97d731d95abbb592138fe02b605344a365d25b9"
+  },
+  "schema": "hepta.handle-actual.independent-readonly-review.v1",
+  "scope_clarifications": [
+    "9 direct apply assemble calls is not the complete process assembly count; initial restore adds one.",
+    "15 adapter top-level Python files: 14 unchanged, only the test file changed; production paths unchanged.",
+    "Actual freeze qualification.attempts=1 is revision-local; total new adapter qualification attempts is 2 with 1 preserved failure.",
+    "A 0.0 per-call CPU delta does not mean zero work; duplicate wrapper units are still recorded.",
+    "Historical strict apply CPU is an unpaired prior observation, not a repeated speed benchmark.",
+    "The 13 comparison outcomes are verified against original source and traces; two retained final State byte strings were independently compared, without re-executing state projections.",
+    "Trusted serial same-process handles; no physical network, cross-process transfer, full-model training or solver claim."
+  ],
+  "source_revision_check": {
+    "same_qualified_wrapper_files": [
+      {
+        "equal": true,
+        "path": "API_SCOPE_V1_ZH.md"
+      },
+      {
+        "equal": true,
+        "path": "QUALIFICATION_PROTOCOL_V1_ZH.md"
+      },
+      {
+        "equal": true,
+        "path": "QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md"
+      },
+      {
+        "equal": true,
+        "path": "SOURCE_REVIEW_MANIFEST_V2.json"
+      },
+      {
+        "equal": true,
+        "path": "handle_cli.py"
+      },
+      {
+        "equal": true,
+        "path": "handle_records.py"
+      },
+      {
+        "equal": true,
+        "path": "handle_test_support.py"
+      },
+      {
+        "equal": true,
+        "path": "legacy/affine_exact.py"
+      },
+      {
+        "equal": true,
+        "path": "legacy/envelope_ledger.py"
+      },
+      {
+        "equal": true,
+        "path": "legacy/ledger_codec.py"
+      },
+      {
+        "equal": true,
+        "path": "legacy/ledger_model.py"
+      },
+      {
+        "equal": true,
+        "path": "legacy_bindings.py"
+      },
+      {
+        "equal": true,
+        "path": "qualification_v2/CONTROLS.json"
+      },
+      {
+        "equal": true,
+        "path": "qualification_v2/OPERATOR_RECEIPT.json"
+      },
+      {
+        "equal": true,
+        "path": "qualify_verified_handles_v1.py"
+      },
+      {
+        "equal": true,
+        "path": "qualify_verified_handles_v2.py"
+      },
+      {
+        "equal": true,
+        "path": "test_verified_handles_v1.py"
+      },
+      {
+        "equal": true,
+        "path": "verified_handles.py"
+      },
+      {
+        "equal": true,
+        "path": "wire_process_cleanup_v2.py"
+      }
+    ],
+    "top_level_Python_files": [
+      {
+        "equal": true,
+        "path": "handle_actual_bindings.py",
+        "v1": {
+          "bytes": 9175,
+          "sha256": "5deb8dd6b2d9fe59009447caf197cce2af0b05003085ee47c20e7ced4f309cb2"
+        },
+        "v2": {
+          "bytes": 9175,
+          "sha256": "5deb8dd6b2d9fe59009447caf197cce2af0b05003085ee47c20e7ced4f309cb2"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_common.py",
+        "v1": {
+          "bytes": 7607,
+          "sha256": "dae5c5593c4305b3d3c02d1a629abf8a902a0049f3db176ca5734f955b1912d0"
+        },
+        "v2": {
+          "bytes": 7607,
+          "sha256": "dae5c5593c4305b3d3c02d1a629abf8a902a0049f3db176ca5734f955b1912d0"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_contract.py",
+        "v1": {
+          "bytes": 3265,
+          "sha256": "b265ea51fe4708bbce2aac58838be0c83706251d31f7140a059b5ef5cb165c2d"
+        },
+        "v2": {
+          "bytes": 3265,
+          "sha256": "b265ea51fe4708bbce2aac58838be0c83706251d31f7140a059b5ef5cb165c2d"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_documents.py",
+        "v1": {
+          "bytes": 5278,
+          "sha256": "b06fba62b755db49695865acceb9e91da1cb71ef45bd5312855f26384ca4f7f7"
+        },
+        "v2": {
+          "bytes": 5278,
+          "sha256": "b06fba62b755db49695865acceb9e91da1cb71ef45bd5312855f26384ca4f7f7"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_engine.py",
+        "v1": {
+          "bytes": 4975,
+          "sha256": "a7ce1caa91982c4f76742aaeb02e686d7170833da71c55813193f941fdef2ab4"
+        },
+        "v2": {
+          "bytes": 4975,
+          "sha256": "a7ce1caa91982c4f76742aaeb02e686d7170833da71c55813193f941fdef2ab4"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_freeze.py",
+        "v1": {
+          "bytes": 4454,
+          "sha256": "da922e2291b0da3e333cc2600bb84a497442200fe34465fc0bb0f7946c4ad126"
+        },
+        "v2": {
+          "bytes": 4454,
+          "sha256": "da922e2291b0da3e333cc2600bb84a497442200fe34465fc0bb0f7946c4ad126"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_operations.py",
+        "v1": {
+          "bytes": 8547,
+          "sha256": "ef6d992cf0d458be3a1f3d695618eb4749264378f7172e83902c344ad86b6294"
+        },
+        "v2": {
+          "bytes": 8547,
+          "sha256": "ef6d992cf0d458be3a1f3d695618eb4749264378f7172e83902c344ad86b6294"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_process.py",
+        "v1": {
+          "bytes": 4309,
+          "sha256": "383926816fefe3c383ab50d924f210535d526fdbc10873495d38f1b1f2d84cec"
+        },
+        "v2": {
+          "bytes": 4309,
+          "sha256": "383926816fefe3c383ab50d924f210535d526fdbc10873495d38f1b1f2d84cec"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_runtime.py",
+        "v1": {
+          "bytes": 2009,
+          "sha256": "3a90f3f7ae94959acc3de446e6a35494321df19d3f874b8b5c45561e08f38b3f"
+        },
+        "v2": {
+          "bytes": 2009,
+          "sha256": "3a90f3f7ae94959acc3de446e6a35494321df19d3f874b8b5c45561e08f38b3f"
+        }
+      },
+      {
+        "equal": true,
+        "path": "handle_actual_test_support.py",
+        "v1": {
+          "bytes": 10813,
+          "sha256": "ef700abc4459e3a2b1dd34619a43bb28e59c5a02081c58e56cb95bd8a7d2b9cf"
+        },
+        "v2": {
+          "bytes": 10813,
+          "sha256": "ef700abc4459e3a2b1dd34619a43bb28e59c5a02081c58e56cb95bd8a7d2b9cf"
+        }
+      },
+      {
+        "equal": true,
+        "path": "prepare_handle_actual_freeze.py",
+        "v1": {
+          "bytes": 3256,
+          "sha256": "9861e3c249b86c72421097210d77253866b09fb4175b3bca4e467725dc0af86c"
+        },
+        "v2": {
+          "bytes": 3256,
+          "sha256": "9861e3c249b86c72421097210d77253866b09fb4175b3bca4e467725dc0af86c"
+        }
+      },
+      {
+        "equal": true,
+        "path": "qualify_handle_actual_adapter.py",
+        "v1": {
+          "bytes": 7986,
+          "sha256": "1bd1c2179c78b5777f41c153229fb3aa36e9a0b9ba464cea44a999d6a5b27378"
+        },
+        "v2": {
+          "bytes": 7986,
+          "sha256": "1bd1c2179c78b5777f41c153229fb3aa36e9a0b9ba464cea44a999d6a5b27378"
+        }
+      },
+      {
+        "equal": true,
+        "path": "run_handle_actual.py",
+        "v1": {
+          "bytes": 5953,
+          "sha256": "c2cee49d387fc99de3908cccbf9d96f31a9222311c98a1f44fac6f1a942b5b8b"
+        },
+        "v2": {
+          "bytes": 5953,
+          "sha256": "c2cee49d387fc99de3908cccbf9d96f31a9222311c98a1f44fac6f1a942b5b8b"
+        }
+      },
+      {
+        "equal": true,
+        "path": "run_handle_actual_operator.py",
+        "v1": {
+          "bytes": 9208,
+          "sha256": "32b2fb060e2e410be42eb7e9c3f5f48ba74a672e3309912c6dfdf57dc799abaa"
+        },
+        "v2": {
+          "bytes": 9208,
+          "sha256": "32b2fb060e2e410be42eb7e9c3f5f48ba74a672e3309912c6dfdf57dc799abaa"
+        }
+      },
+      {
+        "equal": false,
+        "path": "test_handle_actual_adapter.py",
+        "v1": {
+          "bytes": 14159,
+          "sha256": "c29e454ad6da4744b931863edfa4cbe4a615c63003fd075b9d6a9de84276618c"
+        },
+        "v2": {
+          "bytes": 14166,
+          "sha256": "55450d003f9c69bd48af7b8f5267bf549ecf29aea2a7fa6ffcd19bcff0d97149"
+        }
+      }
+    ]
+  },
+  "source_semantic_read_scope": [
+    {
+      "bytes": 7607,
+      "path": "handle_actual_common.py",
+      "read_scope": "full source: explicit reads, API clocks, comparison and write scopes",
+      "sha256": "dae5c5593c4305b3d3c02d1a629abf8a902a0049f3db176ca5734f955b1912d0"
+    },
+    {
+      "bytes": 8547,
+      "path": "handle_actual_operations.py",
+      "read_scope": "full source: fixed 31 API / 12 transitions / 13 comparisons / 10 exports",
+      "sha256": "ef6d992cf0d458be3a1f3d695618eb4749264378f7172e83902c344ad86b6294"
+    },
+    {
+      "bytes": 4975,
+      "path": "handle_actual_engine.py",
+      "read_scope": "full source: metadata-first gate and final binding scans",
+      "sha256": "a7ce1caa91982c4f76742aaeb02e686d7170833da71c55813193f941fdef2ab4"
+    },
+    {
+      "bytes": 5953,
+      "path": "run_handle_actual.py",
+      "read_scope": "full source: full-trace/public projection and output lifecycle",
+      "sha256": "c2cee49d387fc99de3908cccbf9d96f31a9222311c98a1f44fac6f1a942b5b8b"
+    },
+    {
+      "bytes": 9208,
+      "path": "run_handle_actual_operator.py",
+      "read_scope": "full source: normal terminal, source/seal acceptance and cost boundary",
+      "sha256": "32b2fb060e2e410be42eb7e9c3f5f48ba74a672e3309912c6dfdf57dc799abaa"
+    },
+    {
+      "bytes": 4309,
+      "path": "handle_actual_process.py",
+      "read_scope": "full source: bounded child and wait4 cost delegation",
+      "sha256": "383926816fefe3c383ab50d924f210535d526fdbc10873495d38f1b1f2d84cec"
+    },
+    {
+      "bytes": 18429,
+      "path": "qualified_wrapper/verified_handles.py",
+      "read_scope": "selected methods: _perform, admit_state_json, apply, export_state_json",
+      "sha256": "611c32519ad79de95a85fdeffd6e01e3bbe0782fc228ae81d91158f487c815e6"
+    },
+    {
+      "bytes": 8646,
+      "path": "qualified_wrapper/legacy/envelope_ledger.py",
+      "read_scope": "selected definitions: assemble and validate_state",
+      "sha256": "b50bc496a263332717fd8f613b48620d02b92673491c72053cfb30b97916e043"
+    },
+    {
+      "bytes": 5855,
+      "path": "qualified_wrapper/legacy/ledger_codec.py",
+      "read_scope": "restore_state call chain",
+      "sha256": "ded6566bfcfac067a0c74b884db8c9f14fa4c6acbb93a3aba13e0e8cf76b26c2"
+    },
+    {
+      "bytes": 6362,
+      "path": "READONLY_ACTUAL_PROTOCOL_V1_ZH.md",
+      "read_scope": "full protocol; immutable preparation snapshot",
+      "sha256": "9077e5f5aecd480a84307dce1fee4d86e312f0c60278cf8d80f51ef4ac053638"
+    },
+    {
+      "bytes": 5056,
+      "path": "ADAPTER_API_AND_SCOPE_V1_ZH.md",
+      "read_scope": "full API/scope document",
+      "sha256": "365f18528fd2cfeb5ae0b6af09c1e328a246f32efd039f32dcad8a5c43b5daed"
+    },
+    {
+      "bytes": 1041,
+      "path": "QUALIFICATION_REVISION_V2.json",
+      "read_scope": "full immutable revision and preserved failure metadata",
+      "sha256": "7a593db5c029fff70d7968e49741432867a6a3b2e0803a053ddccef26b2fc5a8"
+    },
+    {
+      "bytes": 545,
+      "path": "TEST_ONLY_DIFF_V2.patch",
+      "read_scope": "full one-line test-only difference",
+      "sha256": "5735b165075e1951f651841c672139f84ed781fcd48aeffd78082b695614942a"
+    }
+  ],
+  "state_assembly_records": [
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "admit_state",
+      "label": "original_empty",
+      "legacy_api": "restore_state",
+      "where": "detail.work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "forward:0",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "forward:1",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "forward:2",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "forward:3",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "reverse:0",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "reverse:1",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "reverse:2",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "reverse:3",
+      "legacy_api": "assemble",
+      "where": "work"
+    },
+    {
+      "attempted": 1,
+      "completed": 1,
+      "family": "apply",
+      "label": "withdrawal:0",
+      "legacy_api": "assemble",
+      "where": "work"
+    }
+  ],
+  "state_assembly_scope": "9 changed applies plus 1 initial-state admission",
+  "state_assembly_total_attempted": 10,
+  "state_assembly_total_completed": 10,
+  "status": "accepted_with_scope_clarifications"
+}
