@@ -1,0 +1,7 @@
+# 第11批统一原生验证
+
+固定源码整合原Cell采用、下一原请求消费、MCP原观察与单调用分类到训练，以及CI10两个Worker错误类型的最小编译修复。SOURCE_SNAPSHOT.json的39个源码Git身份全部读回相同。EXPECTED_ROSTER.json固定预期1087项；它不是执行回执。
+
+本地13项编排控制的子进程实际退出0，完整stdout/stderr和源码摘要保留。观察包装器误将正则两次转义，原报告未识别Ran/OK而退出1；CONTROLS_EXECUTION_ORIGINAL.txt保留原字节，CONTROLS_LOG_READBACK.json只读核实子进程成功，没有重跑。GitHub仍独立执行这些控制。
+
+沿用原6600秒共享预算、固定just test及同源CLI；全部阶段通过后才运行scoped just fix/just fmt，之后不再测试同一后处理批次。工作流和依赖不变。旧18/19项Native结果不满足新的20项下限；Worker capture至少6项。CI10失败原件位于integration/native_head_adoption_ci10_20261230。
