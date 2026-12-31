@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_analytic_growth
+fn append28(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(data:readbuf,out:mutbuf)
+  srcsize:usize = buffer.len(data)
+  dstsize:usize = buffer.len(out)
+  needin:usize = const() {"value":9152}
+  needout:usize = const() {"value":9856}
+  len1:bool = compare.eq(srcsize,needin)
+  len2:bool = compare.eq(dstsize,needout)
+  valid:bool = bool.and(len1,len2)
+  zero:usize = const() {"value":0}
+  first:u64 = const() {"value":0}
+  branch valid copy(data,out,zero,zero,first,first) decline()
+block copy(a:readbuf,b:mutbuf,r:usize,w:usize,row:u64,col:u64)
+  word:u64 = buffer.load.u64.le(a,r)
+  _ = buffer.store.u64.le(b,w,word)
+  stride:usize = const() {"value":8}
+  rn:usize = int.add.checked(r,stride)
+  wn:usize = int.add.checked(w,stride)
+  lastcol:u64 = const() {"value":25}
+  one:u64 = const() {"value":1}
+  nextcol:u64 = int.add.checked(col,one)
+  done:bool = compare.eq(col,lastcol)
+  branch done extend(a,b,rn,wn,row) copy(a,b,rn,wn,row,nextcol)
+block extend(src:readbuf,dst:mutbuf,x:usize,y:usize,line:u64)
+  step:usize = const() {"value":8}
+  second:usize = int.add.checked(y,step)
+  offset:usize = int.add.checked(second,step)
+  decision2:u64 = const() {"value":18}
+  proposal2:u64 = const() {"value":34}
+  decision1:u64 = const() {"value":17}
+  proposal1:u64 = const() {"value":33}
+  a1:bool = compare.eq(line,decision2)
+  a2:bool = compare.eq(line,proposal2)
+  b1:bool = compare.eq(line,decision1)
+  b2:bool = compare.eq(line,proposal1)
+  stale:bool = bool.or(a1,a2)
+  low:bool = bool.or(b1,b2)
+  gain1:u64 = const() {"value":4609265333788737536}
+  gain2:u64 = const() {"value":4613994113451163648}
+  clear:u64 = const() {"value":0}
+  firstword:u64 = select(stale,gain1,clear)
+  lastword:u64 = select(low,gain2,clear)
+  _ = buffer.store.u64.le(dst,y,firstword)
+  _ = buffer.store.u64.le(dst,second,lastword)
+  incr:u64 = const() {"value":1}
+  nextrow:u64 = int.add.checked(line,incr)
+  endrow:u64 = const() {"value":43}
+  complete:bool = compare.eq(line,endrow)
+  branch complete stop() copy(src,dst,x,offset,nextrow,clear)
+block stop()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block decline()
+  no:u32 = const() {"value":1}
+  ret(no)
+end
