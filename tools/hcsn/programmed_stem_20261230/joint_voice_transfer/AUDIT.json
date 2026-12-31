@@ -1,0 +1,385 @@
+{
+ "cold_compact": {
+  "counts": {
+   "digit_string": 6,
+   "edits": 90,
+   "empty": 0,
+   "exact": 1,
+   "first": 5,
+   "homophone_exact": 1,
+   "n": 32,
+   "tokens": 88
+  },
+  "versus_short_gaps": {
+   "changed": 28,
+   "outcomes": [
+    0,
+    0,
+    1,
+    31
+   ],
+   "tokens_after": 106,
+   "tokens_before": 126
+  }
+ },
+ "days": {
+  "exact_references": {
+   "flow_sum": [
+    "wait two days",
+    "four days",
+    "wait seven days"
+   ],
+   "page": [
+    "three days",
+    "four days",
+    "seven days"
+   ],
+   "release": [
+    "two days",
+    "wait two days",
+    "three days",
+    "wait seven days",
+    "nine days"
+   ]
+  },
+  "full_split": {
+   "flow_sum": {
+    "digit_first": [
+     1,
+     2,
+     2,
+     7
+    ],
+    "wait_first": [
+     2,
+     4,
+     2,
+     7
+    ]
+   },
+   "page": {
+    "digit_first": [
+     3,
+     3,
+     3,
+     7
+    ],
+    "wait_first": [
+     0,
+     0,
+     3,
+     7
+    ]
+   },
+   "release": {
+    "digit_first": [
+     3,
+     3,
+     3,
+     7
+    ],
+    "wait_first": [
+     2,
+     5,
+     2,
+     7
+    ]
+   }
+  },
+  "transitions": {
+   "page_to_flow_sum": {
+    "changed": 12,
+    "outcomes": [
+     1,
+     2,
+     2,
+     9
+    ],
+    "tokens_after": 37,
+    "tokens_before": 51
+   },
+   "page_to_page": {
+    "changed": 0,
+    "outcomes": [
+     3,
+     0,
+     0,
+     11
+    ],
+    "tokens_after": 51,
+    "tokens_before": 51
+   },
+   "page_to_release": {
+    "changed": 13,
+    "outcomes": [
+     1,
+     2,
+     4,
+     7
+    ],
+    "tokens_after": 34,
+    "tokens_before": 51
+   },
+   "release_full_to_light": {
+    "changed": 14,
+    "outcomes": [
+     0,
+     5,
+     0,
+     9
+    ],
+    "tokens_after": 68,
+    "tokens_before": 34
+   }
+  }
+ },
+ "status": {
+  "exact_references": {
+   "compact": [],
+   "flow": [
+    "denied zero",
+    "denied one zero"
+   ],
+   "flow_sum": [
+    "wait three four"
+   ],
+   "page": [],
+   "release": [
+    "denied zero"
+   ]
+  },
+  "full_split": {
+   "compact": {
+    "denied": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "held": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "void": [
+     0,
+     0,
+     0,
+     8
+    ],
+    "wait": [
+     0,
+     1,
+     2,
+     8
+    ]
+   },
+   "flow": {
+    "denied": [
+     2,
+     2,
+     2,
+     8
+    ],
+    "held": [
+     0,
+     0,
+     2,
+     8
+    ],
+    "void": [
+     0,
+     0,
+     2,
+     8
+    ],
+    "wait": [
+     0,
+     1,
+     2,
+     8
+    ]
+   },
+   "flow_sum": {
+    "denied": [
+     0,
+     0,
+     2,
+     8
+    ],
+    "held": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "void": [
+     0,
+     0,
+     3,
+     8
+    ],
+    "wait": [
+     1,
+     4,
+     3,
+     8
+    ]
+   },
+   "page": {
+    "denied": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "held": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "void": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "wait": [
+     0,
+     0,
+     2,
+     8
+    ]
+   },
+   "release": {
+    "denied": [
+     1,
+     2,
+     1,
+     8
+    ],
+    "held": [
+     0,
+     0,
+     1,
+     8
+    ],
+    "void": [
+     0,
+     0,
+     2,
+     8
+    ],
+    "wait": [
+     0,
+     1,
+     0,
+     8
+    ]
+   }
+  },
+  "transitions": {
+   "flow_sum_full_to_light": {
+    "changed": 32,
+    "outcomes": [
+     0,
+     1,
+     0,
+     31
+    ],
+    "tokens_after": 178,
+    "tokens_before": 111
+   },
+   "flow_sum_full_to_narrow": {
+    "changed": 31,
+    "outcomes": [
+     1,
+     0,
+     14,
+     17
+    ],
+    "tokens_after": 95,
+    "tokens_before": 111
+   },
+   "page_full_to_narrow": {
+    "changed": 32,
+    "outcomes": [
+     0,
+     0,
+     25,
+     7
+    ],
+    "tokens_after": 97,
+    "tokens_before": 140
+   },
+   "page_to_compact": {
+    "changed": 27,
+    "outcomes": [
+     0,
+     0,
+     0,
+     32
+    ],
+    "tokens_after": 126,
+    "tokens_before": 140
+   },
+   "page_to_flow": {
+    "changed": 32,
+    "outcomes": [
+     0,
+     0,
+     2,
+     30
+    ],
+    "tokens_after": 102,
+    "tokens_before": 140
+   },
+   "page_to_flow_sum": {
+    "changed": 32,
+    "outcomes": [
+     0,
+     0,
+     1,
+     31
+    ],
+    "tokens_after": 111,
+    "tokens_before": 140
+   },
+   "page_to_page": {
+    "changed": 0,
+    "outcomes": [
+     0,
+     0,
+     0,
+     32
+    ],
+    "tokens_after": 140,
+    "tokens_before": 140
+   },
+   "page_to_release": {
+    "changed": 32,
+    "outcomes": [
+     0,
+     0,
+     1,
+     31
+    ],
+    "tokens_after": 103,
+    "tokens_before": 140
+   },
+   "release_full_to_narrow": {
+    "changed": 31,
+    "outcomes": [
+     1,
+     0,
+     6,
+     25
+    ],
+    "tokens_after": 119,
+    "tokens_before": 103
+   }
+  }
+ }
+}
