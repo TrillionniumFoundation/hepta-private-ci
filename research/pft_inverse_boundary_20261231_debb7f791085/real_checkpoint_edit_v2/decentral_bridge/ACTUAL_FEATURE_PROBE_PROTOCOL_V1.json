@@ -1,0 +1,68 @@
+{
+  "schema": "pft.actual-feature-reduction-typed-probe.v1",
+  "parents": [
+    "configured_parent",
+    "latest_retained"
+  ],
+  "dimensions": {
+    "physical": 768,
+    "training_rows": 32,
+    "choices": 7,
+    "observations": 224,
+    "protection_rows": 16,
+    "protection_columns": 112
+  },
+  "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+  "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+  "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+  "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+  "regularizer": 1.0,
+  "physical_prior": "zero",
+  "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+  "rank_atol": 1e-12,
+  "rank_rtol": 1e-12,
+  "typed_slice": {
+    "first_rows": 28,
+    "first_coordinates_at_most": 32,
+    "records_per_parent": 1,
+    "local_prior_applications": 0
+  },
+  "independent_comparison": "Full null basis from SVD(K.T), then augmented least squares without reduced Gram or reduced coordinates",
+  "resources": {
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 31,
+    "wall_seconds": 60,
+    "address_space_bytes": 2147483648,
+    "file_size_bytes": 8388608,
+    "threads": 1
+  },
+  "new_model_loads": 0,
+  "new_model_forwards": 0,
+  "training_steps": 0,
+  "physical_distributed_workers": 0,
+  "strict_margin_acceptance": false,
+  "deployment_accepted": false,
+  "all_840_records_executed": false,
+  "terminal": {
+    "bytes": 61947,
+    "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+  },
+  "frozen_cloud_protocol": {
+    "bytes": 3342,
+    "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+  },
+  "artifacts": {
+    "configured_parent.features.private.npz": {
+      "bytes": 2209173,
+      "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+    },
+    "latest_retained.features.private.npz": {
+      "bytes": 2209187,
+      "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+    },
+    "head_weights.private.npz": {
+      "bytes": 506815,
+      "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "pft.actual-feature-probe-derived-readout.v1",
+  "source_result_sha256": "c5ecd29c3142af4c8fb5c4ddad1007bcfe1356a446f51bcd6eb83c8e4705c439",
+  "source_failure_result_sha256": "cdda5245896060c50e0204e1efd013f96f0aaf7752928279b74f05b2f6a40f4e",
+  "derivation": "Arithmetic on already persisted results only; no numerical solver, Typed construction, model, or retry executed",
+  "naming_correction": {
+    "original_field": "physical_delta_relative_l2_difference",
+    "actual_formula": "norm(delta_reduced - delta_full) / max(1, norm(delta_full))",
+    "reason": "The unit floor means this is not the relative error to the small physical solution. Original RESULT remains byte-for-byte unchanged.",
+    "correct_true_relative_field": "true_relative_l2_to_full_delta"
+  },
+  "parents": {
+    "configured_parent": {
+      "numerical_reduced_width": 224,
+      "protection_rank": 112,
+      "full_nullity": 656,
+      "physical_delta_l2_difference": 2.1792284471705236e-06,
+      "true_relative_l2_to_full_delta": 0.010548452181160885,
+      "true_relative_l2_percent": 1.0548452181160883,
+      "objective_improvement_from_zero": 2.1342625416975736e-08,
+      "context_and_statistic_bytes": 119768,
+      "raw_f64_payload_bytes": 7616,
+      "observed_wire_to_raw_payload_ratio": 15.725840336134453,
+      "maximum_arithmetic_attempts_in_one_operation": 123466,
+      "maximum_validation_checks_in_one_operation": 878778,
+      "maximum_hash_input_bytes_in_one_operation": 57254,
+      "sum_arithmetic_attempts_over_observed_operations": 150302,
+      "sum_validation_checks_over_observed_operations": 1101941,
+      "verifier_completed": false,
+      "blocker": "original 4096-bit rational cap exceeded during check_stat/psd before raw source reconstruction"
+    },
+    "latest_retained": {
+      "numerical_reduced_width": 224,
+      "protection_rank": 112,
+      "full_nullity": 656,
+      "physical_delta_l2_difference": 1.6833180823630504e-06,
+      "true_relative_l2_to_full_delta": 0.00817627292712604,
+      "true_relative_l2_percent": 0.8176272927126038,
+      "objective_improvement_from_zero": 2.11944555794652e-08,
+      "context_and_statistic_bytes": 120117,
+      "raw_f64_payload_bytes": 7616,
+      "observed_wire_to_raw_payload_ratio": 15.771664915966387,
+      "maximum_arithmetic_attempts_in_one_operation": 123466,
+      "maximum_validation_checks_in_one_operation": 878778,
+      "maximum_hash_input_bytes_in_one_operation": 57198,
+      "sum_arithmetic_attempts_over_observed_operations": 150302,
+      "sum_validation_checks_over_observed_operations": 1101941,
+      "verifier_completed": false,
+      "blocker": "original 4096-bit rational cap exceeded during check_stat/psd before raw source reconstruction"
+    }
+  },
+  "total_observed_process_cpu_seconds_including_preserved_preflight_failure": 5.16664,
+  "sum_entry_to_result_wall_seconds_including_preflight_failure": 4.898194926001452,
+  "physical_model_calls": 0,
+  "typed_records_constructed": 2,
+  "typed_records_source_verified": 0,
+  "strict_margin_or_F32_model_acceptance": false,
+  "physical_distributed_workers": 0,
+  "whole_model_quality_evaluation": false,
+  "q40_outputs_modified": false
+}

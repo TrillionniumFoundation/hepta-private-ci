@@ -1,0 +1,451 @@
+{
+  "schema": "pft.actual-feature-reduction-typed-probe-result.v1",
+  "status": "COMPLETED_WITH_TYPED_INTERFACE_BLOCKER",
+  "scope": "Two real frozen parent feature sets, one soft-L2 comparison and one raw Typed block each; no model or physical distributed execution",
+  "parents": {
+    "configured_parent": {
+      "status": "NUMERICAL_DIAGNOSTIC_COMPLETED",
+      "reduction": {
+        "exact_real_arithmetic_claim": false,
+        "original_shape": {
+          "H": [
+            768,
+            224
+          ],
+          "K": [
+            768,
+            112
+          ]
+        },
+        "numerical_protection_rank": 112,
+        "numerical_reduced_width": 224,
+        "protection_rank_threshold": 7.756308275069566e-10,
+        "feature_rank_threshold": 1.057973049223804e-12,
+        "largest_discarded_protection_singular": 0.0,
+        "largest_discarded_feature_singular": 0.0,
+        "projection_feature_residual_frobenius": 1.952706472158527e-16,
+        "basis_protection_max_abs": 4.203861213667587e-06,
+        "offset_protection_max_abs": 0.0,
+        "prior_outside_retained_feature_span_norm": 0.0,
+        "orthogonal_projected_prior_error": 0.0,
+        "global_weight_sum": 0.9999999999999997,
+        "direct_zero_rank_solution": false,
+        "physical_model_calls": 0,
+        "deployment_accepted": false
+      },
+      "independent_protection_rank": 112,
+      "independent_nullity": 656,
+      "independent_augmented_rank": 656,
+      "rank_decisions_agree": true,
+      "comparison": {
+        "physical_delta_max_abs_difference": 3.610962578729544e-07,
+        "physical_delta_relative_l2_difference": 2.1792284471705236e-06,
+        "reduced_physical_objective": 0.14314160666272893,
+        "full_nullspace_physical_objective": 0.14314160666514894,
+        "objective_abs_difference": 2.420008637926685e-12,
+        "zero_delta_objective": 0.14314162800535435,
+        "reduced_original_projected_gradient_max_abs": 3.6108342031313264e-07,
+        "full_original_projected_gradient_max_abs": 7.177418381854039e-16,
+        "reduced_normal_residual_max_abs": 6.776263578034403e-20,
+        "reduced_protection_max_abs": 2.8636529521915317e-11,
+        "full_protection_max_abs": 2.019326546254252e-18,
+        "full_null_basis_protection_max_abs": 2.4091839634365897e-14,
+        "full_null_basis_orthogonality_max_abs": 2.55351295663786e-15,
+        "reduced_delta_l2": 0.00020660396144226098,
+        "full_delta_l2": 0.00020659224782404938,
+        "weighted_equality_residual_rms": 0.5350543623224289,
+        "original_ideal_vs_frozen_actual_logit_max_abs": 1.9908783985833622e-06,
+        "stored_global_weight_sum": 0.9999999999999997
+      },
+      "cost": {
+        "reduced": {
+          "wall_seconds": 0.1791414020008233,
+          "cpu_seconds": 0.179329163
+        },
+        "full_nullspace_augmented_lstsq": {
+          "wall_seconds": 0.2231082399994193,
+          "cpu_seconds": 0.22363000700000002
+        }
+      },
+      "strict_margin_acceptance": false,
+      "F32_model_acceptance_checked": false,
+      "deployment_accepted": false,
+      "physical_distributed_workers": 0,
+      "typed_probe": {
+        "status": "TYPED_INTERFACE_REJECTED",
+        "rows": 28,
+        "coordinates": 32,
+        "raw_f64_payload_bytes": 7616,
+        "local_prior_applications": 0,
+        "records_constructed": 1,
+        "source_verification_completed": false,
+        "physical_distributed_workers": 0,
+        "stored_weight": 0.004464285714285714,
+        "stored_weight_hex": "0x1.2492492492492p-8",
+        "local_weight_sum": 0.12499999999999999,
+        "full_global_weight_sum": 0.9999999999999997,
+        "canonical_context_bytes": 14275,
+        "canonical_statistic_bytes": 105493,
+        "context_and_stat_to_raw_payload_ratio": 15.725840336134453,
+        "failure": {
+          "type": "ContractError",
+          "message": "canonical rational bit cap"
+        },
+        "cost": {
+          "wall_seconds": 1.8245724650005286,
+          "cpu_seconds": 1.7857740950000003
+        },
+        "rational_operands_and_results_observed": 466295,
+        "maximum_attempted_numerator_bits": 4053,
+        "maximum_attempted_denominator_bits": 4122,
+        "maximum_attempted_numerator_decimal_digits": 1220,
+        "maximum_attempted_denominator_decimal_digits": 1241,
+        "rational_peak_scope": "All values offered to Work.rational, including a rejected over-cap value; instrumentation delegates every call to the unchanged original validator and limits.",
+        "per_operation_work": [
+          {
+            "path": "typed/raw_reference/upstream_source_trace",
+            "operation": "data_source_digest",
+            "status": "completed",
+            "arithmetic_attempts": 10962,
+            "hash_input_bytes": 42680,
+            "validation_checks": 85869,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/context_encoding",
+            "operation": "context_bytes",
+            "status": "completed",
+            "arithmetic_attempts": 0,
+            "hash_input_bytes": 14574,
+            "validation_checks": 5376,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/attachment/context_trace",
+            "operation": "context_bytes",
+            "status": "completed",
+            "arithmetic_attempts": 0,
+            "hash_input_bytes": 14574,
+            "validation_checks": 5376,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/attachment/upstream_builder_trace",
+            "operation": "make_data_stat",
+            "status": "completed",
+            "arithmetic_attempts": 123466,
+            "hash_input_bytes": 57254,
+            "validation_checks": 878778,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/source_verification",
+            "operation": "verify_data_stat_source",
+            "status": "failed",
+            "arithmetic_attempts": 15874,
+            "hash_input_bytes": 14574,
+            "validation_checks": 126542,
+            "error_type": "ContractError",
+            "error": "canonical rational bit cap"
+          }
+        ]
+      }
+    },
+    "latest_retained": {
+      "status": "NUMERICAL_DIAGNOSTIC_COMPLETED",
+      "reduction": {
+        "exact_real_arithmetic_claim": false,
+        "original_shape": {
+          "H": [
+            768,
+            224
+          ],
+          "K": [
+            768,
+            112
+          ]
+        },
+        "numerical_protection_rank": 112,
+        "numerical_reduced_width": 224,
+        "protection_rank_threshold": 7.75636595077536e-10,
+        "feature_rank_threshold": 1.057975122015308e-12,
+        "largest_discarded_protection_singular": 0.0,
+        "largest_discarded_feature_singular": 0.0,
+        "projection_feature_residual_frobenius": 1.6196820246260849e-16,
+        "basis_protection_max_abs": 3.0074659557463926e-06,
+        "offset_protection_max_abs": 0.0,
+        "prior_outside_retained_feature_span_norm": 0.0,
+        "orthogonal_projected_prior_error": 0.0,
+        "global_weight_sum": 0.9999999999999997,
+        "direct_zero_rank_solution": false,
+        "physical_model_calls": 0,
+        "deployment_accepted": false
+      },
+      "independent_protection_rank": 112,
+      "independent_nullity": 656,
+      "independent_augmented_rank": 656,
+      "rank_decisions_agree": true,
+      "comparison": {
+        "physical_delta_max_abs_difference": 2.513993745734898e-07,
+        "physical_delta_relative_l2_difference": 1.6833180823630504e-06,
+        "reduced_physical_objective": 0.14208807265645004,
+        "full_nullspace_physical_objective": 0.14208807265791865,
+        "objective_abs_difference": 1.468603016974157e-12,
+        "zero_delta_objective": 0.14208809385090562,
+        "reduced_original_projected_gradient_max_abs": 2.5008594260193675e-07,
+        "full_original_projected_gradient_max_abs": 6.626643678231403e-16,
+        "reduced_normal_residual_max_abs": 5.421010862427522e-20,
+        "reduced_protection_max_abs": 1.73086724532083e-11,
+        "full_protection_max_abs": 1.6805133673525319e-18,
+        "full_null_basis_protection_max_abs": 1.7319479184152442e-14,
+        "full_null_basis_orthogonality_max_abs": 2.3314683517128287e-15,
+        "reduced_delta_l2": 0.00020588554460571095,
+        "full_delta_l2": 0.00020587841151661958,
+        "weighted_equality_residual_rms": 0.5330817037978725,
+        "original_ideal_vs_frozen_actual_logit_max_abs": 1.9885209416869998e-06,
+        "stored_global_weight_sum": 0.9999999999999997
+      },
+      "cost": {
+        "reduced": {
+          "wall_seconds": 0.06445151200023247,
+          "cpu_seconds": 0.06399313200000012
+        },
+        "full_nullspace_augmented_lstsq": {
+          "wall_seconds": 0.22940816600021208,
+          "cpu_seconds": 0.23239287499999994
+        }
+      },
+      "strict_margin_acceptance": false,
+      "F32_model_acceptance_checked": false,
+      "deployment_accepted": false,
+      "physical_distributed_workers": 0,
+      "typed_probe": {
+        "status": "TYPED_INTERFACE_REJECTED",
+        "rows": 28,
+        "coordinates": 32,
+        "raw_f64_payload_bytes": 7616,
+        "local_prior_applications": 0,
+        "records_constructed": 1,
+        "source_verification_completed": false,
+        "physical_distributed_workers": 0,
+        "stored_weight": 0.004464285714285714,
+        "stored_weight_hex": "0x1.2492492492492p-8",
+        "local_weight_sum": 0.12499999999999999,
+        "full_global_weight_sum": 0.9999999999999997,
+        "canonical_context_bytes": 14275,
+        "canonical_statistic_bytes": 105842,
+        "context_and_stat_to_raw_payload_ratio": 15.771664915966387,
+        "failure": {
+          "type": "ContractError",
+          "message": "canonical rational bit cap"
+        },
+        "cost": {
+          "wall_seconds": 1.8506500879993837,
+          "cpu_seconds": 1.8411538969999994
+        },
+        "rational_operands_and_results_observed": 466295,
+        "maximum_attempted_numerator_bits": 4067,
+        "maximum_attempted_denominator_bits": 4136,
+        "maximum_attempted_numerator_decimal_digits": 1225,
+        "maximum_attempted_denominator_decimal_digits": 1245,
+        "rational_peak_scope": "All values offered to Work.rational, including a rejected over-cap value; instrumentation delegates every call to the unchanged original validator and limits.",
+        "per_operation_work": [
+          {
+            "path": "typed/raw_reference/upstream_source_trace",
+            "operation": "data_source_digest",
+            "status": "completed",
+            "arithmetic_attempts": 10962,
+            "hash_input_bytes": 42624,
+            "validation_checks": 85869,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/context_encoding",
+            "operation": "context_bytes",
+            "status": "completed",
+            "arithmetic_attempts": 0,
+            "hash_input_bytes": 14574,
+            "validation_checks": 5376,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/attachment/context_trace",
+            "operation": "context_bytes",
+            "status": "completed",
+            "arithmetic_attempts": 0,
+            "hash_input_bytes": 14574,
+            "validation_checks": 5376,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/attachment/upstream_builder_trace",
+            "operation": "make_data_stat",
+            "status": "completed",
+            "arithmetic_attempts": 123466,
+            "hash_input_bytes": 57198,
+            "validation_checks": 878778,
+            "error_type": null,
+            "error": null
+          },
+          {
+            "path": "typed/source_verification",
+            "operation": "verify_data_stat_source",
+            "status": "failed",
+            "arithmetic_attempts": 15874,
+            "hash_input_bytes": 14574,
+            "validation_checks": 126542,
+            "error_type": "ContractError",
+            "error": "canonical rational bit cap"
+          }
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "schema": "pft.actual-feature-reduction-typed-probe.v1",
+    "parents": [
+      "configured_parent",
+      "latest_retained"
+    ],
+    "dimensions": {
+      "physical": 768,
+      "training_rows": 32,
+      "choices": 7,
+      "observations": 224,
+      "protection_rows": 16,
+      "protection_columns": 112
+    },
+    "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+    "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+    "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+    "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+    "regularizer": 1.0,
+    "physical_prior": "zero",
+    "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+    "rank_atol": 1e-12,
+    "rank_rtol": 1e-12,
+    "typed_slice": {
+      "first_rows": 28,
+      "first_coordinates_at_most": 32,
+      "records_per_parent": 1,
+      "local_prior_applications": 0
+    },
+    "independent_comparison": "Full null basis from SVD(K.T), then augmented least squares without reduced Gram or reduced coordinates",
+    "resources": {
+      "cpu_soft_seconds": 30,
+      "cpu_hard_seconds": 31,
+      "wall_seconds": 60,
+      "address_space_bytes": 2147483648,
+      "file_size_bytes": 8388608,
+      "threads": 1
+    },
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "training_steps": 0,
+    "physical_distributed_workers": 0,
+    "strict_margin_acceptance": false,
+    "deployment_accepted": false,
+    "all_840_records_executed": false,
+    "terminal": {
+      "bytes": 61947,
+      "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+    },
+    "frozen_cloud_protocol": {
+      "bytes": 3342,
+      "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+    },
+    "artifacts": {
+      "configured_parent.features.private.npz": {
+        "bytes": 2209173,
+        "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+      },
+      "latest_retained.features.private.npz": {
+        "bytes": 2209187,
+        "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+      },
+      "head_weights.private.npz": {
+        "bytes": 506815,
+        "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+      }
+    }
+  },
+  "torch_imported": false,
+  "physical_model_calls": 0,
+  "physical_distributed_workers": 0,
+  "strict_margin_acceptance": false,
+  "deployment_accepted": false,
+  "actual_resource_limits": {
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": [
+      2147483648,
+      2147483648
+    ],
+    "RLIMIT_FSIZE": [
+      8388608,
+      8388608
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ]
+  },
+  "cpu_affinity_count": 1,
+  "source_manifest_sha256": "00a0393f55b8d3c83f4dd83e6c45b5d156a827ee7869e5229753e3136b362042",
+  "executed_source_sha256": "6bc02803fb7dd40aed7e222428f708ee74557a212ce62bb3cd02662469be4443",
+  "protocol_sha256": "026515514a33afa9af35dbb61aaa3ce9c65287ed9db0fc0f019f044dda9c357a",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.6.0"
+  },
+  "numeric_thread_pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "num_threads": 1
+    }
+  ],
+  "typed_limits": {
+    "MAX_DIM": 32,
+    "MAX_PARTS": 16,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "input_admission": {
+    "terminal_sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d",
+    "three_npz_bytes_and_sha256_verified": true,
+    "original_4_and_6_tensor_masks_verified": true,
+    "terminal_bindings_equal_npz_bindings": true,
+    "training_labels_bound_to_raw_input": true,
+    "protection_and_development_labels_absent": true,
+    "prior_full_model_loads": 2,
+    "prior_full_forwards": 98,
+    "new_full_model_loads": 0,
+    "new_full_forwards": 0,
+    "independent_evaluation_qualified": false
+  },
+  "cost": {
+    "entry_to_result_wall_seconds": 4.772144927999761,
+    "entry_to_result_cpu_seconds": 4.717257846,
+    "process_cpu_user_seconds": 4.475804,
+    "process_cpu_system_seconds": 0.436042,
+    "peak_rss_bytes": 79183872,
+    "scope": "New process entry through result construction, including numeric/Typed imports and instrumentation; excludes final serialization/write and controller overhead"
+  }
+}

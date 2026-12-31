@@ -1,0 +1,138 @@
+{
+  "schema": "pft.actual-feature-reduction-typed-probe-result.v1",
+  "status": "FAILED",
+  "scope": "Two real frozen parent feature sets, one soft-L2 comparison and one raw Typed block each; no model or physical distributed execution",
+  "parents": {},
+  "protocol": {
+    "schema": "pft.actual-feature-reduction-typed-probe.v1",
+    "parents": [
+      "configured_parent",
+      "latest_retained"
+    ],
+    "dimensions": {
+      "physical": 768,
+      "training_rows": 32,
+      "choices": 7,
+      "observations": 224,
+      "protection_rows": 16,
+      "protection_columns": 112
+    },
+    "target_rule": "Copy frozen actual FP32 logits as F64; only the true class is raised to max(its old value, maximum competitor + 0.01).",
+    "target_reference": "Frozen actual full-forward logits; no new Torch head replay.",
+    "residual_rule": "target minus ideal F64 (base + B @ A) parent logit, including frozen base bias",
+    "objective": "0.5 * sum_i w_i * (H.T @ delta - r)_i**2 + 0.5 * ||delta||_2**2, K.T @ delta = 0",
+    "regularizer": 1.0,
+    "physical_prior": "zero",
+    "global_weights": "224 individually stored F64 values from float(1.0 / 224); no local renormalization",
+    "rank_atol": 1e-12,
+    "rank_rtol": 1e-12,
+    "typed_slice": {
+      "first_rows": 28,
+      "first_coordinates_at_most": 32,
+      "records_per_parent": 1,
+      "local_prior_applications": 0
+    },
+    "independent_comparison": "Full null basis from SVD(K.T), then augmented least squares without reduced Gram or reduced coordinates",
+    "resources": {
+      "cpu_soft_seconds": 30,
+      "cpu_hard_seconds": 31,
+      "wall_seconds": 60,
+      "address_space_bytes": 2147483648,
+      "file_size_bytes": 8388608,
+      "threads": 1
+    },
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "training_steps": 0,
+    "physical_distributed_workers": 0,
+    "strict_margin_acceptance": false,
+    "deployment_accepted": false,
+    "all_840_records_executed": false,
+    "terminal": {
+      "bytes": 61947,
+      "sha256": "3c270700a5d33253a0e73667903158cec51cea0d390ab69e3d238dc71faf356d"
+    },
+    "frozen_cloud_protocol": {
+      "bytes": 3342,
+      "sha256": "7f8e9cc3c615cf63086088a2b1a9fc9b780e6fc0e64c94757fc703d931c7d567"
+    },
+    "artifacts": {
+      "configured_parent.features.private.npz": {
+        "bytes": 2209173,
+        "sha256": "71a79fd8f8c56c5127c59f29964d8c4275e49453319a107669e860e32fc859a2"
+      },
+      "latest_retained.features.private.npz": {
+        "bytes": 2209187,
+        "sha256": "a0a8155f6782415d4b25e9e5ebb84b360d63600be843330af080897a46c17080"
+      },
+      "head_weights.private.npz": {
+        "bytes": 506815,
+        "sha256": "b953dcddc847f4d3e8ac6f8e78e02ce6b9cd91c46a3b7498324a83369c808a73"
+      }
+    }
+  },
+  "torch_imported": false,
+  "physical_model_calls": 0,
+  "physical_distributed_workers": 0,
+  "strict_margin_acceptance": false,
+  "deployment_accepted": false,
+  "actual_resource_limits": {
+    "RLIMIT_CPU": [
+      30,
+      31
+    ],
+    "RLIMIT_AS": [
+      2147483648,
+      2147483648
+    ],
+    "RLIMIT_FSIZE": [
+      8388608,
+      8388608
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ]
+  },
+  "cpu_affinity_count": 1,
+  "source_manifest_sha256": "03a1be80d7095f51c00123a5dc534311967ac8a410eb0a64d18a6fc153ffa7f7",
+  "executed_source_sha256": "514b996516271fedab4b15b72cb8b81a66f5784c65a3684a9f9136e7b5b6ebd0",
+  "protocol_sha256": "026515514a33afa9af35dbb61aaa3ce9c65287ed9db0fc0f019f044dda9c357a",
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "threadpoolctl": "3.6.0"
+  },
+  "numeric_thread_pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "num_threads": 1
+    }
+  ],
+  "typed_limits": {
+    "MAX_DIM": 32,
+    "MAX_PARTS": 16,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "failure": {
+    "type": "ValueError",
+    "phase": "frozen_terminal_and_three_npz_admission",
+    "message": "Prior runner or admission source differs"
+  },
+  "cost": {
+    "entry_to_result_wall_seconds": 0.12604999800169026,
+    "entry_to_result_cpu_seconds": 0.12423382699999999,
+    "process_cpu_user_seconds": 0.19749,
+    "process_cpu_system_seconds": 0.057304,
+    "peak_rss_bytes": 30625792,
+    "scope": "New process entry through result construction, including numeric/Typed imports and instrumentation; excludes final serialization/write and controller overhead"
+  }
+}

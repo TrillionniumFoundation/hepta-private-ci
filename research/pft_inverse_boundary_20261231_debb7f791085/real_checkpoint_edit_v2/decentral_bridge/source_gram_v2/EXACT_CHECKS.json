@@ -1,0 +1,213 @@
+{
+  "check_source_sha256": "ade6e4f7cd7c8f10269bf6e77925f76683a29c2f1983c755f04054337f49951e",
+  "checks": [
+    {
+      "case": "first_exact_v1_construction_and_wire_equality",
+      "passed": true
+    },
+    {
+      "case": "second_exact_v1_construction_and_wire_equality",
+      "passed": true
+    },
+    {
+      "case": "all_cross_terms_and_nonzero_prior_added_once",
+      "passed": true
+    },
+    {
+      "case": "non_psd_fabricated_normal",
+      "passed": true,
+      "rejection": "data statistic does not match diagonal raw source"
+    },
+    {
+      "case": "normal_vector_tamper",
+      "passed": true,
+      "rejection": "data statistic does not match diagonal raw source"
+    },
+    {
+      "case": "negative_augmented_constant",
+      "passed": true,
+      "rejection": "data statistic does not match diagonal raw source"
+    },
+    {
+      "case": "negative_weight",
+      "passed": true,
+      "rejection": "negative diagonal source weight"
+    },
+    {
+      "case": "raw_target_changed",
+      "passed": true,
+      "rejection": "data source binding"
+    },
+    {
+      "case": "raw_coordinate_changed",
+      "passed": true,
+      "rejection": "data source binding"
+    },
+    {
+      "case": "foreign_context",
+      "passed": true,
+      "rejection": "data context/axis mismatch"
+    },
+    {
+      "case": "boolean_sample_count",
+      "passed": true,
+      "rejection": "sample coverage"
+    },
+    {
+      "case": "non_fraction_value",
+      "passed": true,
+      "rejection": "exact Fraction required"
+    },
+    {
+      "case": "missing_shard",
+      "passed": true,
+      "rejection": "complete contribution tuple required"
+    },
+    {
+      "case": "duplicate_shard",
+      "passed": true,
+      "rejection": "duplicate contribution"
+    },
+    {
+      "case": "missing_raw_block",
+      "passed": true,
+      "rejection": "complete raw-source tuple required"
+    },
+    {
+      "case": "wrong_wire_identity",
+      "passed": true,
+      "rejection": "admitted statistic identity"
+    },
+    {
+      "case": "noncanonical_wire",
+      "passed": true,
+      "rejection": "noncanonical wire spelling"
+    },
+    {
+      "case": "self_consistent_wire_hash_with_false_statistic",
+      "passed": true,
+      "rejection": "data statistic does not match diagonal raw source"
+    },
+    {
+      "case": "input_fraction_above_4096_bits",
+      "passed": true,
+      "rejection": "canonical rational bit cap"
+    },
+    {
+      "case": "over_cap_intermediate_still_rejected",
+      "passed": true,
+      "rejection": "canonical rational bit cap"
+    }
+  ],
+  "cpu_seconds": 0.006095096999999994,
+  "limits": {
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_DIM": 32,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_PARTS": 16,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "new_forwards": 0,
+  "new_model_loads": 0,
+  "passed": true,
+  "peak_rss_bytes": 14811136,
+  "physical_workers": 0,
+  "positive_traces": {
+    "aggregate": {
+      "arithmetic_attempts": 71,
+      "counts": {
+        "add_attempted": 36,
+        "add_completed": 36,
+        "augmented_gram_psd_by_exact_source": 2,
+        "common_prior_applications": 1,
+        "context_validations_attempted": 1,
+        "context_validations_completed": 1,
+        "diagonal_data_statistic_sources_verified": 2,
+        "diagonal_gram_reconstructions_completed": 2,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "hash_calls_attempted": 6,
+        "hash_calls_completed": 6,
+        "hash_input_bytes": 2975,
+        "multiply_attempted": 33,
+        "multiply_completed": 33,
+        "nonnegative_diagonal_weights_verified": 2,
+        "source_gram_aggregations_completed": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "validation_checks": 679
+      },
+      "cpu_seconds": 0.0,
+      "hash_input_bytes": 2975,
+      "operation": "aggregate_diagonal_sources_v2",
+      "status": "completed",
+      "validation_checks": 679,
+      "wall_seconds": 0.00043630100117297843
+    },
+    "first": {
+      "arithmetic_attempts": 18,
+      "counts": {
+        "add_attempted": 6,
+        "add_completed": 6,
+        "augmented_gram_psd_by_exact_source": 1,
+        "context_validations_attempted": 1,
+        "context_validations_completed": 1,
+        "diagonal_data_statistic_sources_verified": 1,
+        "diagonal_gram_reconstructions_completed": 1,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "hash_calls_attempted": 3,
+        "hash_calls_completed": 3,
+        "hash_input_bytes": 1894,
+        "multiply_attempted": 10,
+        "multiply_completed": 10,
+        "nonnegative_diagonal_weights_verified": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "validation_checks": 248
+      },
+      "cpu_seconds": 0.0,
+      "hash_input_bytes": 1894,
+      "operation": "verify_diagonal_stat_v2",
+      "status": "completed",
+      "validation_checks": 248,
+      "wall_seconds": 0.000348202000168385
+    },
+    "second": {
+      "arithmetic_attempts": 18,
+      "counts": {
+        "add_attempted": 6,
+        "add_completed": 6,
+        "augmented_gram_psd_by_exact_source": 1,
+        "context_validations_attempted": 1,
+        "context_validations_completed": 1,
+        "diagonal_data_statistic_sources_verified": 1,
+        "diagonal_gram_reconstructions_completed": 1,
+        "divide_attempted": 1,
+        "divide_completed": 1,
+        "hash_calls_attempted": 3,
+        "hash_calls_completed": 3,
+        "hash_input_bytes": 1896,
+        "multiply_attempted": 10,
+        "multiply_completed": 10,
+        "nonnegative_diagonal_weights_verified": 1,
+        "subtract_attempted": 1,
+        "subtract_completed": 1,
+        "validation_checks": 248
+      },
+      "cpu_seconds": 0.0,
+      "hash_input_bytes": 1896,
+      "operation": "verify_diagonal_stat_v2",
+      "status": "completed",
+      "validation_checks": 248,
+      "wall_seconds": 0.00012969100134796463
+    }
+  },
+  "schema": "pft.source-gram-v2-checks.v1",
+  "source_sha256": "7157f2052604fa3fbe2a4be6941b3e59d5b55c23e20563769c8d2393ba3a5ef3",
+  "torch_imported": false,
+  "wall_seconds": 0.00908273800087045
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "pft.cloud-row-source-freeze.v2",
+  "schema": "pft.cloud-row-source-freeze.v3",
   "actual_feature_extraction_completed": true,
   "actual_model_event_completed": false,
   "actual_model_event_definition": "candidate row editing and FP32 suffix acceptance, distinct from full feature extraction",
@@ -21,6 +21,16 @@
       "name": "JOINT_PORT_ENVELOPE_ZH.md",
       "bytes": 4300,
       "sha256": "e775e0a671774570197ec08e6c82658afa4eb57e3cf202b607b3ccb7f955d0f9"
+    },
+    {
+      "name": "MAIN_PATH_PROTECTION_GATE_CHECK_R4.json",
+      "bytes": 2159,
+      "sha256": "5f6e71ee8462658b7435d63784e80d438e6f5dbddd7af75279bb17916826014c"
+    },
+    {
+      "name": "MAIN_PATH_PROTECTION_GATE_ZH.md",
+      "bytes": 1301,
+      "sha256": "053e64067688e88b07b995577e775b94f437bbb1b30a84c27a99db535fc949b6"
     },
     {
       "name": "NONLINEAR_SUFFIX_AND_OBSTRUCTION_ZH.md",
@@ -51,6 +61,11 @@
       "name": "SCALAR_GELU_INVERSE_ZH.md",
       "bytes": 4066,
       "sha256": "69d00aa5921afeaf25b145175c5ecff355d35f9ab6b759a4608df79f5106f33d"
+    },
+    {
+      "name": "check_main_path_protection_gate.py",
+      "bytes": 4247,
+      "sha256": "efa77bf7f3827e10a7626e1ed007d1076c00415a52ce61f6b05c34af97453292"
     },
     {
       "name": "evaluate_joint_port_envelope.py",
@@ -104,8 +119,10 @@
     },
     {
       "name": "runner_body.py",
-      "bytes": 17150,
-      "sha256": "e51a47710e4cf2b1b1f3757f62be182a15a0e23fb2761dca314b67ab74523f52"
+      "bytes": 17900,
+      "sha256": "70e06f158445eaa4bc20743bf62ea0e9e2e787ddef408fa958011aab1d04a27d"
     }
-  ]
+  ],
+  "main_path_protection_gate": "explicit PRICE drift <=1e-5 plus all existing gates",
+  "frozen_running_request_modified": false
 }

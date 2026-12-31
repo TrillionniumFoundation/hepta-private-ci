@@ -1,0 +1,331 @@
+{
+  "all_six_raw_files_match_historical_sha256": true,
+  "deployment_accepted": false,
+  "full_q224_problem_solved": false,
+  "limits": {
+    "MAX_ARITHMETIC": 1000000,
+    "MAX_AXIS": 512,
+    "MAX_BITS": 4096,
+    "MAX_BYTES": 2097152,
+    "MAX_DIM": 32,
+    "MAX_HASH_BYTES": 33554432,
+    "MAX_PARTS": 16,
+    "MAX_VALIDATIONS": 2000000
+  },
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "numpy_version": "2.3.5",
+  "original_probe_result_sha256": "c5ecd29c3142af4c8fb5c4ddad1007bcfe1356a446f51bcd6eb83c8e4705c439",
+  "parents": {
+    "configured_parent": {
+      "columns": 32,
+      "context_and_stat_to_raw_ratio": 15.725840336134453,
+      "context_bytes": 14275,
+      "new_source_v2": {
+        "aggregate_reverify": {
+          "arithmetic_attempts": 38581,
+          "counts": {
+            "add_attempted": 18845,
+            "add_completed": 18845,
+            "augmented_gram_psd_by_exact_source": 1,
+            "common_prior_applications": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 162747,
+            "multiply_attempted": 19736,
+            "multiply_completed": 19736,
+            "nonnegative_diagonal_weights_verified": 28,
+            "source_gram_aggregations_completed": 1,
+            "validation_checks": 279580
+          },
+          "cpu_seconds": 0.416223711,
+          "hash_input_bytes": 162747,
+          "operation": "aggregate_diagonal_sources_v2",
+          "status": "completed",
+          "validation_checks": 279580,
+          "wall_seconds": 0.49972596999941743
+        },
+        "canonical_stat_bytes_unchanged": true,
+        "cpu_seconds": 1.166205984,
+        "decode_verify": {
+          "arithmetic_attempts": 32340,
+          "counts": {
+            "add_attempted": 15708,
+            "add_completed": 15708,
+            "augmented_gram_psd_by_exact_source": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 162747,
+            "multiply_attempted": 16632,
+            "multiply_completed": 16632,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 241212,
+            "wire_input_bytes": 105493,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.401408128,
+          "hash_input_bytes": 162747,
+          "operation": "decode_verify_diagonal_stat_v2",
+          "status": "completed",
+          "validation_checks": 241212,
+          "wall_seconds": 0.4079878109987476
+        },
+        "encode_reverify": {
+          "arithmetic_attempts": 32340,
+          "counts": {
+            "add_attempted": 15708,
+            "add_completed": 15708,
+            "augmented_gram_psd_by_exact_source": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 3,
+            "hash_calls_completed": 3,
+            "hash_input_bytes": 57254,
+            "multiply_attempted": 16632,
+            "multiply_completed": 16632,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 235885,
+            "wire_output_bytes": 105493
+          },
+          "cpu_seconds": 0.34057411000000004,
+          "hash_input_bytes": 57254,
+          "operation": "encode_verified_diagonal_stat_v2",
+          "status": "completed",
+          "validation_checks": 235885,
+          "wall_seconds": 0.35063270699902205
+        },
+        "rational_peak": {
+          "calls": 322053,
+          "denominator_bits": 184,
+          "numerator_bits": 160
+        },
+        "same_global_weights": true,
+        "status": "PASSED_SOURCE_VERIFICATION_WIRE_AND_AGGREGATION",
+        "wall_seconds": 1.2592032180000388
+      },
+      "old_v1": {
+        "error": "canonical rational bit cap",
+        "rational_peak": {
+          "calls": 51784,
+          "denominator_bits": 4122,
+          "numerator_bits": 4053
+        },
+        "status": "REJECTED_BY_UNCHANGED_V1",
+        "trace": {
+          "arithmetic_attempts": 15874,
+          "counts": {
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "divide_attempted": 5291,
+            "divide_completed": 5291,
+            "hash_calls_attempted": 2,
+            "hash_calls_completed": 2,
+            "hash_input_bytes": 14574,
+            "multiply_attempted": 5292,
+            "multiply_completed": 5291,
+            "subtract_attempted": 5291,
+            "subtract_completed": 5291,
+            "validation_checks": 126542
+          },
+          "cpu_seconds": 0.35512137999999993,
+          "error": "canonical rational bit cap",
+          "error_type": "ContractError",
+          "hash_input_bytes": 14574,
+          "operation": "verify_data_stat_source",
+          "status": "failed",
+          "validation_checks": 126542,
+          "wall_seconds": 0.531955607002601
+        }
+      },
+      "projection_quality_asserted_by_this_check": false,
+      "raw_f64_payload_bytes": 7616,
+      "rows": 28,
+      "source_admission": {
+        "context.private.json": [
+          14275,
+          "00e346f7b4aa8baaec1de4e3013b7219cd338d920009f733534558231436d72a"
+        ],
+        "projected_raw.private.npz": [
+          8396,
+          "f81988240561ce4b7b8a45c8efba8f67485eaa220fc035a0307ee069ced57f7f"
+        ],
+        "stat.private.json": [
+          105493,
+          "80d47756591484bb61c64a4a0e6a835bc2691be7f6d81329073f6d691cf093f1"
+        ]
+      },
+      "stat_bytes": 105493
+    },
+    "latest_retained": {
+      "columns": 32,
+      "context_and_stat_to_raw_ratio": 15.771664915966387,
+      "context_bytes": 14275,
+      "new_source_v2": {
+        "aggregate_reverify": {
+          "arithmetic_attempts": 38581,
+          "counts": {
+            "add_attempted": 18845,
+            "add_completed": 18845,
+            "augmented_gram_psd_by_exact_source": 1,
+            "common_prior_applications": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 163040,
+            "multiply_attempted": 19736,
+            "multiply_completed": 19736,
+            "nonnegative_diagonal_weights_verified": 28,
+            "source_gram_aggregations_completed": 1,
+            "validation_checks": 279580
+          },
+          "cpu_seconds": 0.2431958569999999,
+          "hash_input_bytes": 163040,
+          "operation": "aggregate_diagonal_sources_v2",
+          "status": "completed",
+          "validation_checks": 279580,
+          "wall_seconds": 0.24393019499984803
+        },
+        "canonical_stat_bytes_unchanged": true,
+        "cpu_seconds": 0.781342781,
+        "decode_verify": {
+          "arithmetic_attempts": 32340,
+          "counts": {
+            "add_attempted": 15708,
+            "add_completed": 15708,
+            "augmented_gram_psd_by_exact_source": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 4,
+            "hash_calls_completed": 4,
+            "hash_input_bytes": 163040,
+            "multiply_attempted": 16632,
+            "multiply_completed": 16632,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 241212,
+            "wire_input_bytes": 105842,
+            "wire_parse_attempted": 1,
+            "wire_parse_completed": 1
+          },
+          "cpu_seconds": 0.30251689900000023,
+          "hash_input_bytes": 163040,
+          "operation": "decode_verify_diagonal_stat_v2",
+          "status": "completed",
+          "validation_checks": 241212,
+          "wall_seconds": 0.36826114599898574
+        },
+        "encode_reverify": {
+          "arithmetic_attempts": 32340,
+          "counts": {
+            "add_attempted": 15708,
+            "add_completed": 15708,
+            "augmented_gram_psd_by_exact_source": 1,
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "diagonal_data_statistic_sources_verified": 1,
+            "diagonal_gram_reconstructions_completed": 1,
+            "hash_calls_attempted": 3,
+            "hash_calls_completed": 3,
+            "hash_input_bytes": 57198,
+            "multiply_attempted": 16632,
+            "multiply_completed": 16632,
+            "nonnegative_diagonal_weights_verified": 28,
+            "validation_checks": 235885,
+            "wire_output_bytes": 105842
+          },
+          "cpu_seconds": 0.23563002499999985,
+          "hash_input_bytes": 57198,
+          "operation": "encode_verified_diagonal_stat_v2",
+          "status": "completed",
+          "validation_checks": 235885,
+          "wall_seconds": 0.259488429997873
+        },
+        "rational_peak": {
+          "calls": 322053,
+          "denominator_bits": 188,
+          "numerator_bits": 164
+        },
+        "same_global_weights": true,
+        "status": "PASSED_SOURCE_VERIFICATION_WIRE_AND_AGGREGATION",
+        "wall_seconds": 0.872794470997178
+      },
+      "old_v1": {
+        "error": "canonical rational bit cap",
+        "rational_peak": {
+          "calls": 51784,
+          "denominator_bits": 4136,
+          "numerator_bits": 4067
+        },
+        "status": "REJECTED_BY_UNCHANGED_V1",
+        "trace": {
+          "arithmetic_attempts": 15874,
+          "counts": {
+            "context_validations_attempted": 1,
+            "context_validations_completed": 1,
+            "divide_attempted": 5291,
+            "divide_completed": 5291,
+            "hash_calls_attempted": 2,
+            "hash_calls_completed": 2,
+            "hash_input_bytes": 14574,
+            "multiply_attempted": 5292,
+            "multiply_completed": 5291,
+            "subtract_attempted": 5291,
+            "subtract_completed": 5291,
+            "validation_checks": 126542
+          },
+          "cpu_seconds": 0.30747882000000004,
+          "error": "canonical rational bit cap",
+          "error_type": "ContractError",
+          "hash_input_bytes": 14574,
+          "operation": "verify_data_stat_source",
+          "status": "failed",
+          "validation_checks": 126542,
+          "wall_seconds": 0.308121106998442
+        }
+      },
+      "projection_quality_asserted_by_this_check": false,
+      "raw_f64_payload_bytes": 7616,
+      "rows": 28,
+      "source_admission": {
+        "context.private.json": [
+          14275,
+          "1b5dc89f198bee0a7511105db3944926812bc749afff2a02051de637bc64b7ba"
+        ],
+        "projected_raw.private.npz": [
+          8396,
+          "318da5c6e7aacc96762a241042c1a00ec04f7c04551a8a97fdd7ba6b60344df7"
+        ],
+        "stat.private.json": [
+          105842,
+          "d3c6010e6d57f6e54a72b605533b67e082e75ba06fcd772cdb7eb48cb654634f"
+        ]
+      },
+      "stat_bytes": 105842
+    }
+  },
+  "passed": true,
+  "peak_rss_bytes": 27762688,
+  "physical_distributed_workers": 0,
+  "profile": "hepta.cell-stats.diagonal-source-gram.v2",
+  "python_version": "3.12.16",
+  "schema": "pft.actual-source-gram-v2-check.v1",
+  "source_manifest_sha256": "1d6306a21e8ea20a63a0b34e590f1f9a489905026e45f247a8d0bfc03f7c2c27",
+  "torch_imported": false,
+  "total_cpu_seconds": 2.8037490629999997,
+  "total_wall_seconds": 3.1737790080005652
+}

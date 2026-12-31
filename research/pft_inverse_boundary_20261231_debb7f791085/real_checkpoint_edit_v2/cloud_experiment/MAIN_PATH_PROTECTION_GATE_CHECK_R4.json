@@ -1,0 +1,87 @@
+{
+  "check_source_sha256": "efa77bf7f3827e10a7626e1ed007d1076c00415a52ce61f6b05c34af97453292",
+  "checks": [
+    {
+      "accepted": true,
+      "case": "zero",
+      "passed": true
+    },
+    {
+      "accepted": true,
+      "case": "exact_boundary",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "case": "above_boundary",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "case": "nan",
+      "passed": true
+    },
+    {
+      "accepted": false,
+      "case": "infinity",
+      "passed": true
+    },
+    {
+      "case": "missing_main_path_metric",
+      "passed": true,
+      "rejected": true
+    },
+    {
+      "case": "accepted_stored_effective_row_still_required",
+      "passed": true
+    },
+    {
+      "case": "accepted_cpu_torch_row_path_still_required",
+      "passed": true
+    },
+    {
+      "case": "original_profile_accepted_still_required",
+      "passed": true
+    },
+    {
+      "case": "action_change_max_abs_still_required",
+      "passed": true
+    },
+    {
+      "case": "price_argmax_flip_count_still_required",
+      "passed": true
+    },
+    {
+      "case": "action_argmax_flip_count_still_required",
+      "passed": true
+    },
+    {
+      "case": "proposal_still_required",
+      "passed": true
+    },
+    {
+      "case": "margin_still_required",
+      "passed": true
+    }
+  ],
+  "cpu_seconds": 0.050620467,
+  "frozen_science_sources_unchanged": {
+    "cloud_frozen_v3": {
+      "bytes": 64059,
+      "sha256": "d165f1a5a7cfe1ec21893f5f5a7dfcc19732f2b71436ef5c3e74bf579d8289f7"
+    },
+    "cloud_frozen_v3_identity": {
+      "bytes": 64059,
+      "sha256": "d165f1a5a7cfe1ec21893f5f5a7dfcc19732f2b71436ef5c3e74bf579d8289f7"
+    }
+  },
+  "model_calls": 0,
+  "numpy_imported": false,
+  "passed": true,
+  "recovery": "Fresh check after workspace reconstruction; does not impersonate the lost interim check",
+  "runner_sha256": "70e06f158445eaa4bc20743bf62ea0e9e2e787ddef408fa958011aab1d04a27d",
+  "schema": "pft.main-path-protection-gate-check.v2",
+  "scope": "Acceptance-function regression only; no new cross-shape FP32 experiment",
+  "torch_imported": false,
+  "wall_seconds": 0.06300250200001756
+}

@@ -27,6 +27,23 @@ def tensor(array):
     return torch.from_numpy(np.array(array, dtype=np.float32, copy=True))
 
 
+def port_acceptance(source_ok, independent, torch_check, original_norm, partitions, margin_ok):
+    """Require the actual main-path protection drift as well as independent checks."""
+    protection = partitions['protection']
+    gates = {
+        'proposal_accepted': source_ok is True,
+        'stored_effective_row_accepted': independent['accepted_stored_effective_row'] is True,
+        'independent_torch_row_accepted': torch_check['accepted_cpu_torch_row_path'] is True,
+        'training_margin_accepted': margin_ok is True,
+        'original_norm_accepted': original_norm['original_profile_accepted'] is True,
+        'main_path_scorer_protection': protection['scorer_change_max_abs'] <= 1e-5,
+        'main_path_action_protection': protection['action_change_max_abs'] <= 1e-5,
+        'main_path_price_argmax_preserved': protection['price_argmax_flip_count'] == 0,
+        'main_path_action_argmax_preserved': protection['action_argmax_flip_count'] == 0,
+    }
+    return all(gates.values()), gates
+
+
 def f32_logits(features, base, bias, a, b):
     h, w, bias, a, b = map(tensor, (features, base, bias, a, b))
     with torch.no_grad(), torch.autocast(device_type="cpu", enabled=False):
@@ -243,15 +260,12 @@ def run():
                     margin_ok = bool(min(margins) >= .01-1e-5)
             source_ok = (proposal.get('accepted_float64_proposal') is True if method == 'equality'
                 else proposal.get('status') in ('NUMERICALLY_VERIFIED_CANDIDATE', 'ALREADY_SATISFIED'))
-            accepted = bool(source_ok and independent['accepted_stored_effective_row']
-                and torch_check['accepted_cpu_torch_row_path'] and margin_ok
-                and original_norm['original_profile_accepted']
-                and partitions['protection']['action_change_max_abs'] <= 1e-5
-                and partitions['protection']['price_argmax_flip_count'] == 0
-                and partitions['protection']['action_argmax_flip_count'] == 0)
+            accepted, acceptance_gates = port_acceptance(source_ok, independent, torch_check,
+                original_norm, partitions, margin_ok)
             parent_report['methods'][method] = {'proposal': proposal, 'independent': independent,
                 'torch': torch_check, 'original_norm_gate': original_norm,
                 'partitions': partitions, 'accepted_port': accepted,
+                'acceptance_gates': acceptance_gates,
                 'candidate_constructed': True, 'solve_wall_seconds': solve_seconds,
                 'production_adopted': False, 'independent_utility_qualified': False}
             for short, source_name in (
