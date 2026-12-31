@@ -50,6 +50,9 @@ jobs:
       - name: Verify V8 range selection regressions
         run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_canary_changes.py' -v
 
+      - name: Verify V8 action-cache identity regressions
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_v8_action_cache.py' -v
+
       - name: Detect V8 canary changes
         id: changes
         env:
@@ -235,8 +238,30 @@ jobs:
               ;;
           esac
 
+      - name: Bind V8 action-cache inputs
+        id: v8_cache_identity
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+        run: python3 .github/scripts/v8_action_cache.py prepare
+
+      - name: Restore V8 action cache for these exact inputs
+        id: v8_cache_restore
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.v8_cache_identity.outputs.cache_path }}
+          key: ${{ steps.v8_cache_identity.outputs.key }}
+          restore-keys: ${{ steps.v8_cache_identity.outputs.restore_prefix }}
+
+      - name: Admit restored V8 compilation inputs
+        id: v8_cache_admit
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+          V8_CACHE_MATCHED_KEY: ${{ steps.v8_cache_restore.outputs.cache-matched-key }}
+        run: python3 .github/scripts/v8_action_cache.py admit
+
       - name: Build Bazel V8 release pair
         env:
+          V8_ACTION_CACHE: ${{ steps.v8_cache_identity.outputs.cache_path }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -272,7 +297,8 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${{ matrix.bazel_config }}" \
+              "--disk_cache=${V8_ACTION_CACHE}"
           }
 
           set +e
@@ -291,6 +317,21 @@ jobs:
             --noexperimental_remote_repo_contents_cache \
             shutdown || true
           run_v8_bazel
+
+      - name: Verify V8 cache inputs before saving
+        id: v8_cache_check
+        if: always() && steps.v8_cache_admit.outcome == 'success'
+        env:
+          V8_CACHE_MATRIX: ${{ toJSON(matrix) }}
+        run: python3 .github/scripts/v8_action_cache.py check
+
+      - name: Save V8 action cache after this attempt
+        if: always() && steps.v8_cache_check.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.v8_cache_identity.outputs.cache_path }}
+          key: ${{ steps.v8_cache_restore.outputs.cache-primary-key }}
 
       - name: Stage release pair
         env:
