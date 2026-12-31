@@ -1,0 +1,106 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+#!/usr/bin/env python3
+"""HOST-only bind: consumes exact completed task and original shadow Start receipts."""
+import argparse
+import sys
+from pathlib import Path
+
+# Executed with -I -B. Only this owned directory supplies the sibling module.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from collection_common import *
+
+
+def prepare(task_raw,stage_raw,selector_raw,task_id,worker,nonce,owner,authorization=None):
+    task,stage,selector=obj(task_raw),obj(stage_raw),obj(selector_raw)
+    need(task["schema"]=="hepta.general-app-task-terminal.v1" and task["task_id"]==task_id
+         and task["owner_sha256"]==owner and task["model_profile"]=="hepta-hcsn-razr-edit1-gles"
+         and task["goal_verified"] is True and task["tool_workflow_complete"] is True and task["error"] is None,
+         "exact original general task required")
+    cleanup=task["model_cleanup"]
+    need(task["cleanup_known"] is True and cleanup["cleanup_known"] is True
+         and cleanup["receipt_valid"] is True and cleanup["generation"]==worker,
+         "original worker terminal cleanup required")
+    need(stage["schema"]=="hepta018.retire-drain-selector-and-reviewed-notes-start.v1"
+         and stage["passed"] is True and stage["npu_mode"]=="shadow" and stage["business_provider"]=="gpu"
+         and stage["normal_notes_business_authorized"] is True and stage["review_start_invocations"]==1
+         and stage["review_start_returncode"]==0 and stage["review_start_result"]["start_dispatched"] is True
+         and stage["selector_stage_returned_exact"] is True and stage["selector_readback_verified"] is True
+         and stage["nonce"]==nonce and stage["automatic_retry"] is False and stage["deadline_extended"] is False,
+         "original single reviewed shadow Start required")
+    a,b=stage["identity_before"],stage["identity_after"]
+    for key in ("pid","uid","start_ticks","phone_boot"):
+        need(a[key]==b[key],"App identity changed during original stage")
+    need(stage["installed_before"]==stage["installed_after"]
+         and stage["installed_after"]["uid"]==UID and stage["installed_after"]["apk_sha256"]==APK,
+         "original installed 018 identity")
+    need(stage["config_before"]==stage["config_after"] and stage["config_after"]["sha256"]==CONFIG
+         and stage["config_after"]["bytes"]==366,"original GPU configuration")
+    sel=stage["selector"]
+    need(sel["mode"]=="shadow" and sel["nonce"]==nonce and sel["sha256"]==sha(selector_raw)
+         and sel["bytes"]==len(selector_raw) and sel["private_relative"]==
+         f"files/hcsn-npu-app-diagnostic-v2/{owner}.selector.json","original selector readback binding")
+    need(selector["schema"]=="hepta.hcsn-qnn-app-diagnostic-selector.v2"
+         and selector["mode"]=="shadow" and selector["cancel_mode"]=="retire-and-drain"
+         and selector["owner_sha256"]==owner and selector["nonce"]==nonce
+         and selector["expected_app_apk_sha256"]==APK and selector["runtime_config_sha256"]==CONFIG
+         and selector["selected_for_business"] is False and selector["grants_action_authority"] is False,
+         "explicit original v2 shadow selector")
+    for key,value in dict(provider="qnn-htp-private-2.37-retire-drain",
+        provider_profile="hepta-hcsn-razr-edit1-qnn237-htp-fp16-retire-drain-diagnostic",
+        native_receipt_schema="hepta.hcsn-qnn-native-retire-drain.v1",native_library_sha256=JNI,
+        model_sha256=CHECKPOINT,edit_epoch=1).items():
+        need(type(selector[key]) is type(value) and selector[key]==value,"original selector provider tuple: "+key)
+    need(task["runtime_generation"]==selector["runtime_generation"]==stage["runtime_generation_from_original_evidence"],
+         "same original App runtime")
+    need(type(selector["created_elapsed_ms"]) is int and type(selector["expires_elapsed_ms"]) is int
+         and 0<selector["expires_elapsed_ms"]-selector["created_elapsed_ms"]<=120000
+         and selector["created_elapsed_ms"]<=b["elapsed_ms"]<selector["expires_elapsed_ms"],
+         "original stage interval; no archival TTL extension")
+    workflow=task["notally_tool_workflow"]
+    policy=workflow["hcsn_policy"]
+    need(policy["schema"]=="hepta.hcsn-note-workflow-policy.v1","original Notes policy required")
+    binding=dict(schema="hepta018.shadow-originals-collection-binding.v1",bound=True,
+        task_id=task_id,worker_generation=worker,nonce=nonce,owner_sha256=owner,
+        background_generation=task["generation"],runtime_generation=task["runtime_generation"],
+        package_name=selector["package_name"],target_sha256=task["target_sha256"],
+        authorization_sha256=auth_sha(task,authorization),model_run_id=policy["model_run_id"],
+        workflow_id=workflow["workflow_id"],uid=b["uid"],pid=b["pid"],start_ticks=b["start_ticks"],
+        phone_boot=b["phone_boot"],apk_path=stage["installed_after"]["apk_path"],
+        apk_sha256=APK,apk_bytes=APK_BYTES,config_sha256=CONFIG,selector_sha256=sha(selector_raw),
+        gpu_cleanup_sha256=cleanup["receipt_sha256"],validator_freeze_sha256=VALIDATOR_FREEZE,
+        read_only=True,phone_writes_allowed=False,ui_inputs_allowed=False,
+        original_goal_verified=task["goal_verified"],original_tool_workflow_complete=task["tool_workflow_complete"],
+        source_task_sha256=sha(task_raw),source_stage_sha256=sha(stage_raw),
+        source_selector_sha256=sha(selector_raw),capture_input_is_not_action_authority=True)
+    require_binding(binding)
+    return binding
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    for key in ("task-result","task-result-sha256","stage-result","stage-result-sha256",
+                "task-id","worker-generation","nonce","owner-sha256","output"):
+        ap.add_argument("--"+key,required=True)
+    ap.add_argument("--authorization-sha256")
+    a=ap.parse_args()
+    need(sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize,"python3 -I -B required")
+    task_path,stage_path=host_path(a.task_result),host_path(a.stage_result)
+    out=host_path(a.output)
+    need(out.parent==ROOT and re.fullmatch(r"npu018-shadow-collection-binding-[A-Za-z0-9._-]+\.json",out.name)
+         and not out.exists(),"new direct project binding file")
+    task=pinned(task_path,a.task_result_sha256)
+    stage=pinned(stage_path,a.stage_result_sha256)
+    selector_path=stage_path.parent/"SELECTOR-READBACK.json"
+    selector=regular(selector_path,8192)
+    value=prepare(task,stage,selector,a.task_id,a.worker_generation,a.nonce,a.owner_sha256,a.authorization_sha256)
+    value["source_task"]=dict(path=str(task_path),bytes=len(task),sha256=sha(task))
+    value["source_stage"]=dict(path=str(stage_path),bytes=len(stage),sha256=sha(stage))
+    value["source_selector"]=dict(path=str(selector_path),bytes=len(selector),sha256=sha(selector))
+    ref=save(out,value)
+    print(json.dumps(dict(passed=True,phone_operations=0,binding=ref,
+                          collector_entry=str(Path(__file__).resolve().parent/"collect_originals.py"))))
+
+
+if __name__=="__main__":
+    main()

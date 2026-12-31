@@ -8,25 +8,27 @@
 
 | 目标 | 实际取得的证据 | 状态 |
 | --- | --- | --- |
-| 手机本地 GPU 后台备忘录 | 两次独立 018 Notes 任务均完成写入与重新打开回读；每次 5 个逻辑操作，物理屏输入 0，外部模型调用为 false；原业务及控制虚拟屏均释放 | 这两个指定任务通过 |
+| 手机本地 GPU 后台备忘录 | 三次独立 018 Notes 任务完成写入与重新打开回读；第三次含 12 次真实 NPU 业务输入 shadow；实际状态仍来自 GPU，物理屏输入 0，外部模型调用为 false；原资源释放已确认 | 这三个指定任务通过 |
 | 普通 App 权限下的 Hexagon NPU | 真实 QNN HTP 图创建、执行与释放，原生回执及最终 018 JAR decoder 核对通过 | probe 通过 |
-| NPU 对真实业务输入的 shadow | 018 已有比较入口，HOST staging wrapper 73 项资格通过；尚未运行新的实机业务 shadow | 未闭合 |
+| NPU 对真实业务输入的 shadow | 58 份原件、12 次业务比较、1 次 readiness probe，原校验器和 CPU 13 对复算通过 | 该次真实 shadow 通过 |
 | NPU 作为业务状态提供者 | 当前业务输出仍来自 GPU；NPU 回执 selected_for_business=false、state_committed=false | 未启用 |
 | 京东搜索 | 登录浮层关闭成功；随后搜索入口的实时观测连续性变化导致第二个动作拒绝，没有提交搜索 | 未闭合 |
-| 携程航班查询 | 最近一次启动在业务模型开始之前后台响应提前结束；原业务资源已由原恢复链确认不存在 | 未闭合 |
-| 原控制虚拟屏最终释放回执 | 释放请求已提交，通道断线前未取得最终返回 | UNKNOWN，必须协调原请求 |
+| 携程航班查询 | 已定位为初始 prepare 剩余预算 9494 ms、返回 9521 ms，晚 27 ms；019 已完成预算修复及 HOST 资格 | 未闭合 |
+| 原控制虚拟屏最终释放回执 | 原携程及新增 shadow 控制 release 均已读回原请求的完成回执 | 原释放已确认 |
 | 通用手机 RSI foundation | 当前仍为 4092 参数、32 输入特征、64 状态、28 输出头、epoch 1；没有新语义编码器或预训练 checkpoint | 未闭合 |
 | 全 App、主屏任意并发及断开开发主机使用 | 尚未取得覆盖这些条件的完整验收 | 未闭合 |
 
-当前执行环境报告 offline；最后一次主机连接健康检查返回 MCP request timed out。此前隧道还明确返回过 tunnel_client_not_connected / tunnel_client_not_seen。该连接问题不改写已取得的历史手机结果，也不能被解释为新手机测试成功或失败。
+AI MAX 的持久 HeptaRuntime 通道当前可用，本地工作环境也已恢复。原请求结果已协调，019 构建和 HOST 回归在 AI MAX 上完成。没有因断线重新发起原手机 Start，也没有把连接恢复当作业务成功。
 
-## 1. 两次 Notes 任务
+## 1. 三次 Notes 任务
 
 第一项任务使用手机 GLES HCSN 业务路径完成新建、标题、正文、离开、重新打开及精确回读。原任务回执包含 goal_verified=true、tool_workflow_complete=true、cleanup_known=true；12 次 GPU forward、6 次模型决定，另有一次 readiness。每次任务的 5 个逻辑操作均绑定拥有的业务虚拟显示，物理屏输入计数为 0。
 
 该原始任务的独立历史审计读取 43 份原始文件，完成 312 项检查与 5 个跨文件连接核对。清理阶段的 control 观察不再满足新的 live/currentness 准入，因此严格 consumer 仍拒绝把清理观察当作新的运行授权。历史业务成功与新的动作授权分别处理。
 
 第二项 Notes 任务带有显式 NPU probe selector，笔记业务仍由 GPU 完成，同样取得成功及原资源释放回执。它不是 NPU 业务任务。
+
+第三项 Notes 使用显式 shadow selector，取得 12 次业务 GPU/NPU 同输入比较，完成保存、重新打开、内容回读和原资源释放。业务账本包含 6 个策略决定、5 个已接受动作和 5 次 GPU 状态提交。NPU 没有提交状态。
 
 这些结果不包含锁屏长期运行、用户主屏持续手动操作压力测试，或任意备忘录应用的通用保证。
 
@@ -57,13 +59,17 @@ NPU 原始回执审计完成 130 项检查；最终 018 JAR 上的真实 decoder
 
 该结果证明小型现有 HCSN 图能够在此设备的 NPU 上执行。它不代表大规模 LLM 的 token/s、INT4 吞吐、长上下文容量或持续功耗表现。
 
-### 业务 shadow 的下一道验收
+### 真实业务 shadow 已完成
 
-现有 018 代码先执行 GPU forward，再以相同 features 和父状态比较 NPU 输出。业务状态仍只能采用 GPU 返回值。实际 shadow 验收必须取得同一 task/worker/nonce 下的原始 forward、NPU step 和清理链，并至少包含一个 probe=false 的非单 bias 业务输入。单次 probe 不能替代此项。
+新增任务包含 58 份完整原件，原冻结校验器接受 12 次 probe=false 的业务比较和 1 次 readiness probe。独立审计重新运行校验器，得到与原结果相同的完整对象，并核验 66 条纯读取命令、前后目录清单及记录的普通应用身份。
 
-已取得 staging wrapper 的 73 项 HOST 资格及 26 项本地字节/AST 检查。额外 HOST deriver 资格请求结果尚未知，最终 HOST shadow freeze 未生成，新的手机 shadow 未开始。这些状态不能合并为“shadow 已通过”。
+实际 NPU/GPU 最大绝对误差为状态 0.00046819448471069336、输出头 0.009125709533691406，均在原 0.005/0.02 阈值内。ROOT 另用原权重和 CPU 参考实现复算同一 13 对输入与父状态：GPU/CPU 最大误差为 5.960464477539063e-8 和 9.5367431640625e-7；NPU/CPU 为 0.00046813488006591797 和 0.009125471115112305。复算没有新增手机执行、训练或权重修改。
 
-执行环境离线后，验收器在 functions 的纯 JavaScript 环境完成了一条合成完整链正例和一条真实 probe 负例。合成正例包含 60 份明确标注的协议格式回执，对应 12 次 GPU forward、12 次 NPU shadow 和 1 次 readiness probe；它明确记录 actual_phone_business_shadow_accepted=false。原 13 份真实 probe 文件的字节与摘要保持不变，并以 MODE_NOT_SHADOW 拒绝。全套变异负例、本地 Node/Python CLI 执行和本地文件落盘尚未完成，未调用原 Java decoder，也没有新增手机操作。
+12 次业务 QNN graphExecute 的最小/中位/最大值为 2.530157/2.780599/5.761979 ms；独立 HTP 事件为 1908/1965.5/3088 微秒，未累加嵌套指标。native open/close 分别 473/242 ms。这些是一次任务中的观测值，不代表端到端延迟或稳定性能上界。
+
+第一次原件读取因 Android shell 不向外部 stat 继承 FD3 而失败，原失败保留。r2 只把两个描述符元数据读取改为通过 stdin 继承已打开 FD，原路径/UID/大小/摘要和前后身份检查不变。新增原 shell 回归后，私有 collector 的本地及 HOST 各 178 项检查通过；随后 ROOT 对同一已完成任务进行一次成功读取，没有重放任务。
+
+业务状态仍来自 GPU。全部 shadow 以该轮 GPU parent 为输入，尚未验证 NPU 状态连续递推。正式 NPU provider、取消时序和完整业务验收仍待闭合。公开的 [collector 说明与模板](evidence/npu-shadow-collection-r3/README.md) 区分真实结果与经过脱敏、需要重新绑定和验证的源码模板。
 
 ## 3. 京东失败与 019 候选
 
@@ -73,15 +79,19 @@ NPU 原始回执审计完成 130 项检查；最终 018 JAR 上的真实 decoder
 
 019 r2 源候选选择退役旧提案、重新观察并生成新提案。原 600 秒任务预算、模型轮次预算、task/runtime/resource/gate、原 1500 ms 准入及每个新动作的原 16 秒 preparation 约束保留。旧 NODE/FRAME 恢复路径不变。新分支限定精确的未 claim TARGET_STATE_CHANGED，最多一次；新的完整观察产生新 UUID 和新模型轮次，第二次失败结束。
 
-该候选及配套 consumer 首稿已在断线前保存；完整独立审阅、实际 JAR 编译、正负资格、签名安装与真机复测均未完成。没有把候选作为已安装版本，也没有将其列为 PASS。
+019 r2 候选及配套 consumer 已完成独立审查、实际组合 JAR 构建和正负资格。组合 JAR 为 1771d5f9fe7c3f283cd60e6f6a65ba602d837919aac095a111fa02ea6cb16d65；未签名 APK 为 2e7f4c1966642f31b23667292f374c8340c7b95b6098969706ff805b1673a324。实际 HOST 资格去重为 2091 项当前断言、96 项旧版对照，配置 98 项另列。四项旧结构断言的失败回执保留，对应行为和019精确差分另行验证；没有改写旧失败或声称旧套件全部原样通过。
+
+本记录更新时019尚未完成签名安装和真机复测。JD consumer 仍区分新轮次数值链成立与真实商品结果面资格，不把 HOST 通过改写为查询成功。
 
 ## 4. 携程与主屏任务的关系
 
 稳定存在的无关主屏任务不是一律拒绝后台任务的条件。018 发布源码仍检查目标 App 的拥有关系、显示、用户、真实窗口 token、当前任务历史和读取期间的物理状态一致性；用户旋转主屏、改变显示状态或让 AM/WM/Recents 快照失去一致性，仍可能触发拒绝。没有将这些拒绝改成对主屏任务的自动清除或迁移。
 
-017 曾在 PROFILE_PHYSICAL_AFTER_LAUNCH 阶段触发 PROFILE_MONITOR_READ_DEADLINE。018 最近一次真实携程任务则在模型轮次和输入尝试均为 0 时收到“后台响应提前结束”。当前已读取的记录没有证明它是主屏已有任务冲突。底层原因需要读取该原 broker 输出流和 permission 回执，不能仅凭顶层 EOF 文案判断。
+018 原 broker 与 permission 记录已取得并交叉核对。其初始 prepare 请求剩余 9494 ms，实际返回耗时 9521 ms，晚 27 ms；失败链为 PROFILE_PHYSICAL_AFTER_LAUNCH / PROFILE_MONITOR_READ_DEADLINE / TASK_LOCATION_CENSUS，模型轮次和业务输入均为 0。该记录证明请求时限耗尽，没有证明主屏已有任务冲突。
 
-018 原终态接合路径已对该失败任务取得 process exit=0、真实 output EOF、原 worker 已退出、原 journal 退役和当前资源 absence 的证据；这证明业务资源清理，不证明航班查询成功。最后一次控制虚拟屏 release 请求在断线前提交，其返回仍未知。恢复后必须先协调原请求，不以新身份重放 Start 或 release。
+019 保留物理显示和真实 owner 检查，对新建的 user10 携程 prepare 请求在原 21500 ms 总准备预算内重新分配：初始 cap 为 12000 ms，仍预留至少 6000 ms 后续预算，socket 仍被实际请求 deadline 截断。其余 App 的 9500 ms cap 与原后续 7000 ms cap 不变；没有延长原失败任务或跳过初始化 owner 验证。
+
+018 原终态接合路径已对该失败任务取得 process exit=0、真实 output EOF、原 worker 已退出、原 journal 退役和当前资源 absence 的证据；这证明业务资源清理，不证明航班查询成功。该原控制虚拟屏 release 已从原持久请求读回完成结果，未重复执行。新增 Notes shadow 的控制屏释放也已确认。
 
 ## 5. Foundation / Cell / Neuron / HIA 的实际缺口
 
@@ -95,7 +105,11 @@ NPU 原始回执审计完成 130 项检查；最终 018 JAR 上的真实 decoder
 
 本轮先核对 main `fc44989916a2832869db235845924ad403825b2d`：相对 `8f76f94205906ce70aeb6d8c558cb5b1524d609b` 增加 36 个提交、145 个文件，集中在 encoder/control reduction、belief、continuation 和 HCSN cost/reset 理论；tools tree 与 hcsn_foundation_20261227 tree 未变化。随后进一步核对 main `ecbec8d2b56780f706d6e0d5b44fc528086f6700`，仅新增 3 个提交、6 个真实生成分布约束下 NDU 训练的理论文件，没有修改手机源码或 foundation 权重。
 
-已阅读全文的 LAW_CONSTRAINED_NDU_TRAINING_V2_ZH.md 区分真实生成条件分布 P 与学习的预测分布 Q：Q 变得更乐观不等于真实生成能力提升。其 WSP 接口要求冻结新旧候选身份、真实轨迹及评价/成本定义，再用有效误差界下的正收益间隔决定采用更新。该稿没有新采样、改变模型权重或执行 provider；当前仍没有新的手机训练权重可直接部署。
+进一步检查 main `a344ea8e4c45f4105bd9aa1bc7ac6109be872c24`，相对已审计的 `150d86734f323326bdee2cc64099614ad49a31c8` 新增 50 个提交和 262 个文件，包含新研究权重及消费者。ROOT 已阅读全文和源码：[leased_stem](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a344ea8e4c45f4105bd9aa1bc7ac6109be872c24/tools/hcsn/leased_stem_20261230) 与 [完整重放编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a344ea8e4c45f4105bd9aa1bc7ac6109be872c24/tools/hcsn/replayed_feature_edit_20261230)。
+
+新研究基座为两层、宽64，37380个F32参数与30个F64记忆参数，316个连续状态；NPZ为156746字节，摘要 a6033e935f82dbb06b7c54c66f9ec9e7103404314e0f5670a09ebcc216f5614e。它具有b/ready/theta状态、事实槽、固定版本、采纳、回退和跨核心全历史重放。输入仍是已有字段语义的numeric32；实验的最终动作依赖已识别回执的事实槽，不能当作语言或多模态foundation能力。该权重尚未部署到razr。正在建立独立Android参考消费者，不把旧64状态模型或现有NPU图重新标为此模型。
+
+已阅读全文的 LAW_CONSTRAINED_NDU_TRAINING_V2_ZH.md 区分真实生成条件分布 P 与学习的预测分布 Q：Q 变得更乐观不等于真实生成能力提升。其 WSP 接口要求冻结新旧候选身份、真实轨迹及评价/成本定义，再用有效误差界下的正收益间隔决定采用更新。该稿没有新采样、改变模型权重或执行 provider；该理论稿本身没有新的手机训练权重可直接部署；随后新增的研究权重及其尚未完成的手机接入已在上文单列。
 
 新理论要求表示保留动作合法性、条件转移、成本和终值等控制信息，并为近似误差给出条件；它没有把未测量的表示误差置零。当前成本/reset 文稿也区分确定性 frozen-rate mean-flow、预期事件积分和真实随机 spike/reset，不能将不同机制的“事件”混作一次实机证据。
 
@@ -131,4 +145,4 @@ HIA 目前提供真实的本地 ARM64 张量边界程序，包括维度、有限
 | 携程原 completed broker origin | b88a5ac0e5ab1eda8dbcbcb2be1b176db2c692483f8fa7a44e89be6247e74287 |
 | 携程原资源 absence proof | 38874b068e0217687c8db685784027b3681fdc2bfc44b69cbfdfd2c05c07a40d |
 
-恢复顺序是先核对断线前原请求和真实当前资源，再完成 019 与 shadow 的 HOST 资格、后台实机业务验收及最终依赖清理。当前状态为部分任务通过、关键目标仍未闭合。
+原未知请求和真实业务 shadow 已完成核对。后续继续019签名安装与后台真机验收、独立NPU业务状态递推、最新研究基座的手机移植及最终依赖清理。当前状态为指定备忘录任务和真实NPU影子推理通过，通用foundation与其余业务目标仍未闭合。

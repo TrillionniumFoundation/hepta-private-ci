@@ -1,0 +1,308 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+#!/usr/bin/env python3
+"""Local/HOST qualification with explicit synthetic originals; no ADB is run."""
+import argparse
+import ast
+import base64
+import copy
+import json
+import os
+import subprocess
+import sys
+import types
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import collection_common as cc
+import bind_collection as bc
+import collect_originals as co
+import phone_readback as pr
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--validator-dir",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    a=p.parse_args()
+    cc.need(sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize,"run with -I -B")
+    a.out.mkdir(parents=False,mode=0o700)
+    checks=[]
+    def ck(name,ok=True):
+        if not ok:
+            raise AssertionError(name)
+        checks.append(dict(name=name,passed=True))
+    def no(name,fn,contains=None):
+        try:
+            fn()
+        except (ValueError,KeyError,TypeError,OSError,RuntimeError) as error:
+            ck(name,contains is None or contains in str(error))
+            return
+        raise AssertionError("accepted negative: "+name)
+
+    validator=co.load_validator(a.validator_dir)
+    ck("frozen validator modules pinned before use")
+    freeze=cc.obj(cc.pinned(a.validator_dir/"FREEZE.json",cc.VALIDATOR_FREEZE))
+    fixture_ref=next(r for r in freeze["artifacts"] if r["relative_path"]=="synthetic_shadow_fixture.py")
+    fixture_raw=cc.pinned(a.validator_dir/"synthetic_shadow_fixture.py",fixture_ref["sha256"])
+    fixture=types.ModuleType("collection_explicit_synthetic_fixture")
+    exec(compile(fixture_raw,str(a.validator_dir/"synthetic_shadow_fixture.py"),"exec"),fixture.__dict__)
+    e,original=fixture.fixture()
+    _,raws=fixture.pack(e,original)
+    objects={k:cc.obj(v) for k,v in raws.items()}
+    sel=objects["selector"]
+    boot="00000000-0000-4000-8000-000000000000"
+    ident=dict(pid=e["pid"],uid=10001,start_ticks=123456789,phone_boot=boot,elapsed_ms=1002)
+    installed=dict(uid=10001,apk_sha256=cc.APK,apk_path="/data/app/synthetic018/base.apk")
+    stage=dict(schema="hepta018.retire-drain-selector-and-reviewed-notes-start.v1",passed=True,
+        npu_mode="shadow",business_provider="gpu",normal_notes_business_authorized=True,
+        review_start_invocations=1,review_start_returncode=0,review_start_result=dict(start_dispatched=True),
+        selector_stage_returned_exact=True,selector_readback_verified=True,nonce=e["selector_nonce"],
+        automatic_retry=False,deadline_extended=False,identity_before=copy.deepcopy(ident),identity_after=copy.deepcopy(ident),
+        installed_before=copy.deepcopy(installed),installed_after=copy.deepcopy(installed),
+        config_before=dict(sha256=cc.CONFIG,bytes=366),config_after=dict(sha256=cc.CONFIG,bytes=366),
+        selector=dict(mode="shadow",nonce=e["selector_nonce"],sha256=cc.sha(raws["selector"]),bytes=len(raws["selector"]),
+                      private_relative=f"files/hcsn-npu-app-diagnostic-v2/{e['owner_sha256']}.selector.json"),
+        runtime_generation_from_original_evidence=e["runtime_generation"])
+
+    def binding(task=None,st=None,selection=None,worker=None,nonce=None,owner=None,authorization=e["authorization_sha256"]):
+        s=stage if st is None else st
+        t=raws["task"] if task is None else cc.encoded(task)
+        ss=raws["selector"] if selection is None else cc.encoded(selection)
+        return bc.prepare(t,cc.encoded(s),ss,e["task_id"],worker or e["worker_generation"],
+                          nonce or e["selector_nonce"],owner or e["owner_sha256"],authorization)
+    bound=binding()
+    ck("same original completed task, stage, selector creates archival binding",bound["bound"])
+    task_with_auth=copy.deepcopy(objects["task"])
+    task_with_auth["original_authorization_evidence"]={"authorization_sha256":e["authorization_sha256"]}
+    ck("authorization may derive from exact original task",binding(task=task_with_auth,authorization=None)["authorization_sha256"]==e["authorization_sha256"])
+    no("authorization cannot be invented when missing",lambda:binding(authorization=None))
+    task_two=copy.deepcopy(task_with_auth)
+    task_two["unrelated_authorization"]={"authorization_sha256":"4"*64}
+    no("ambiguous task authorization rejected",lambda:binding(task=task_two,authorization=None))
+    no("explicit authorization conflict rejected",lambda:binding(task=task_with_auth,authorization="5"*64))
+    for name,path,value in (
+        ("failed original Start",("passed",),False),
+        ("non-shadow stage",("npu_mode",),"probe"),
+        ("retry",("automatic_retry",),True),
+        ("deadline extension",("deadline_extended",),True),
+        ("two Start calls",("review_start_invocations",),2),
+        ("Start not dispatched",("review_start_result","start_dispatched"),False),
+        ("missing readback",("selector_readback_verified",),False),
+        ("new App pid",("identity_after","pid"),71235),
+        ("new App lifetime",("identity_after","start_ticks"),123456790),
+        ("changed UID",("identity_after","uid"),10002),
+        ("changed installed APK",("installed_after","apk_sha256"),"0"*64),
+        ("changed configuration",("config_after","sha256"),"0"*64),
+        ("expired original admission",("identity_after","elapsed_ms"),1100),
+        ("selector hash mismatch",("selector","sha256"),"0"*64)):
+        altered=copy.deepcopy(stage)
+        current=altered
+        for key in path[:-1]:
+            current=current[key]
+        current[path[-1]]=value
+        no("binding rejects "+name,lambda altered=altered:binding(st=altered))
+    for key,value in (("task_id","9"*32),("owner_sha256","9"*64),("runtime_generation","9"*32),
+                      ("cleanup_known",False),("goal_verified",False),("error","failure")):
+        altered=copy.deepcopy(objects["task"]);altered[key]=value
+        no("task binding rejects "+key,lambda altered=altered:binding(task=altered))
+    no("foreign worker",lambda:binding(worker="9"*32))
+    no("foreign nonce",lambda:binding(nonce="9"*32))
+    for key,value in (("mode","probe"),("native_library_sha256","1"*64),("provider","other"),
+                      ("cancel_mode","abort-signal"),("selected_for_business",True),("edit_epoch",True)):
+        altered=copy.deepcopy(sel);altered[key]=value
+        st=copy.deepcopy(stage);sr=cc.encoded(altered)
+        st["selector"].update(bytes=len(sr),sha256=cc.sha(sr))
+        no("selector exact tuple rejects "+key,lambda altered=altered,st=st:binding(st=st,selection=altered))
+
+    def identity_wire(change=None):
+        proc=f"{bound['pid']} ({cc.APP}) S "+" ".join(["0"]*18+[str(bound["start_ticks"])])+"\n"
+        status=f"Name:\thepta\nPid:\t{bound['pid']}\nTgid:\t{bound['pid']}\nUid:\t10001\t10001\t10001\t10001\n"
+        parts=[b"HEPTA_SHADOW_READBACK_IDENTITY_V1",boot.encode(),str(bound["pid"]).encode(),
+               base64.b64encode(proc.encode()),base64.b64encode(status.encode()),base64.b64encode((cc.APP+"\0").encode()),
+               (cc.APK+"  "+bound["apk_path"]).encode(),str(cc.APK_BYTES).encode(),
+               (cc.CONFIG+"  files/model/runtime-config.json").encode()]
+        if change:
+            change(parts)
+        return b"\n".join(parts)+b"\n"
+    wire=identity_wire()
+    identity=pr.parse_identity(wire,bound)
+    ck("ordinary App PID/start/UID/boot/APK/config identity parser",identity["pid"]==71234)
+    for name,index,value in (
+        ("boot",1,b"0"*36),("multiple PIDs",2,b"71234 71235"),("wrong PID",2,b"71235"),
+        ("other process",5,base64.b64encode(b"other.app\0")),("APK",6,b"0"*64+b"  /data/app/synthetic018/base.apk"),
+        ("APK size",7,b"1"),("config",8,b"0"*64+b"  files/model/runtime-config.json")):
+        no("identity rejects "+name,lambda i=index,v=value:pr.parse_identity(identity_wire(lambda rows:rows.__setitem__(i,v)),bound))
+    for name,index,old,new in (("UID",4,b"10001",b"10002"),("start ticks",3,b"123456789",b"123456790"),
+                                ("zombie",3,b") S ",b") Z ")):
+        no("identity rejects "+name,lambda i=index,o=old,n=new:pr.parse_identity(identity_wire(
+            lambda rows:rows.__setitem__(i,base64.b64encode(base64.b64decode(rows[i]).replace(o,n)))),bound))
+    no("truncated proc rejected",lambda:pr.parse_identity(identity_wire(lambda r:r.__setitem__(3,base64.b64encode(b"71234 (x) S"))),bound))
+
+    paths=dict(task=f"files/general-app-v1/{e['task_id']}",gpu=f"files/hcsn-model-runs-v1/{e['worker_generation']}",
+               npu=f"files/hcsn-npu-app-runs-v2/{e['worker_generation']}")
+    role_paths={"task":paths["task"]+"/RESULT.json",
+        "macro":paths["task"]+"/hcsn-note-macro-"+bound["model_run_id"]+".json",
+        "plan":paths["task"]+"/notally-plan-"+bound["workflow_id"]+".json",
+        "workflow":paths["task"]+"/notally-workflow-"+bound["workflow_id"]+".json",
+        "request":f"files/hcsn-npu-app-diagnostic-v2/{e['task_id']}.json",
+        "claim":f"files/hcsn-npu-app-selector-claims-v1/{e['selector_nonce']}.json",
+        "owner_selector":f"files/hcsn-npu-app-diagnostic-v2/{e['owner_sha256']}.selector.json"}
+    for role,name in (("gpu_ready","READY.json"),("gpu_cleanup","GPU-CLEANUP.json")):
+        role_paths[role]=paths["gpu"]+"/"+name
+    for role,name in (("selector","SELECTOR.original.json"),("admission","SELECTOR-ADMISSION.json"),
+        ("npu_open","OPEN.json"),("npu_open_native","OPEN.native.json"),
+        ("npu_cleanup","CLEANUP.json"),("npu_cleanup_native","CLEANUP.native.json")):
+        role_paths[role]=paths["npu"]+"/"+name
+    for role in raws:
+        if role.startswith("action_"):
+            role_paths[role]=paths["task"]+"/original-action-"+role[-1]+".json"
+        elif role.startswith("gpu_forward_"):
+            role_paths[role]=paths["gpu"]+"/FORWARD-"+role[-6:]+".json"
+        elif role.startswith("npu_forward_"):
+            seq=role.split("_")[2]
+            role_paths[role]=paths["npu"]+"/FORWARD-"+seq+(".native" if role.endswith("_native") else "")+".json"
+    ck("explicit synthetic original role map contains all 58 files",set(role_paths)==set(raws) and len(raws)==58)
+
+    class FakePhone:
+        def __init__(self,changes=None,fail_read=None,inventory_change=False,identity_change=False):
+            self.binding=copy.deepcopy(bound)
+            self.files={role_paths[k]:v for k,v in raws.items()}
+            self.files.update(changes or {})
+            self.fail_read=fail_read;self.inventory_change=inventory_change;self.identity_change=identity_change
+            self.calls=[];self.scripts=[];self.current_path=None
+        def command(self,label,script):
+            self.calls.append(label);self.scripts.append(script)
+            if label==self.fail_read:
+                raise RuntimeError("synthetic read outcome uncertain")
+            return self.files[self.current_path]
+        def identity(self,label):
+            self.calls.append(label);self.scripts.append(pr.identity_script(self.binding))
+            sample=wire
+            if self.identity_change and label.endswith("after"):
+                sample=identity_wire(lambda rows:rows.__setitem__(2,b"71235"))
+            return pr.parse_identity(sample,self.binding)
+        def inventory(self,label,directory):
+            self.calls.append(label);self.scripts.append(pr.inventory_script(self.binding,directory))
+            lines=[]
+            for index,(path,raw) in enumerate(sorted(self.files.items())):
+                if str(Path(path).parent)!=directory or raw is None:
+                    continue
+                name=Path(path).name
+                metadata=f"5:{index+100}:10001:10001:600:1:{len(raw)}:100:100"
+                if self.inventory_change and label.endswith("after"):
+                    metadata=metadata.replace(":100:100",":100:101")
+                lines.append(name+"\tfile\t"+metadata+"\t"+cc.sha(raw))
+            return pr.parse_inventory(("\n".join(lines)+"\n").encode())
+        def read(self,label,path,entry=None):
+            self.current_path=path
+            return pr.Phone.read(self,label,path,entry)
+
+    success=a.out/"synthetic-complete";success.mkdir()
+    fp=FakePhone()
+    complete=co.collect(bound,fp,success,validator,fixture_kind="synthetic")
+    ck("actual collector + frozen validator complete synthetic 58 originals",complete["validation_passed"] and complete["raw_file_count"]==58)
+    manifest=cc.obj(cc.regular(success/"MANIFEST.json"))
+    ck("all original bytes unchanged through collector",all(cc.regular(success/ref["path"])==raws[role] for role,ref in manifest["files"].items()))
+    ck("one worker inventory before and after",all(fp.calls.count(k+"-inventory-"+side)==1 for k in paths for side in ("before","after")))
+    ck("archival read does not renew original selector claim expiry",cc.obj(cc.regular(success/"raw/selector.json"))["expires_elapsed_ms"]==1100)
+    validation=cc.obj(cc.regular(success/"VALIDATOR-RESULT.json"))
+    ck("12 business shadows preserve GPU-only commit ownership",validation["business_shadows"]==12 and validation["numeric_state_committed_by_npu"] is False)
+    ck("synthetic capture remains explicitly synthetic",validation["fixture_kind"]=="synthetic" and validation["device_execution_performed"] is False)
+
+    negatives=[("missing-native",dict(changes={role_paths["npu_forward_000005_native"]:None}),None),
+        ("missing-gpu",dict(changes={role_paths["gpu_forward_000005"]:None}),None),
+        ("task-changed",dict(changes={role_paths["task"]:raws["task"]+b"\n"}),"task SHA"),
+        ("workflow-changed",dict(changes={role_paths["workflow"]:b'{"workflow_id":"other"}'}),"workflow file"),
+        ("action-changed",dict(changes={role_paths["action_3"]:raws["action_3"]+b"\n"}),"one exact original action"),
+        ("owner-selector-changed",dict(changes={role_paths["owner_selector"]:raws["owner_selector"]+b"\n"}),"staged selector"),
+        ("inventory-changed",dict(inventory_change=True),"directories changed"),
+        ("process-changed",dict(identity_change=True),"one App process"),
+        ("uncertain-read",dict(fail_read="npu_forward_000005_native"),"outcome uncertain")]
+    for name,kwargs,message in negatives:
+        directory=a.out/name;directory.mkdir()
+        fake=FakePhone(**kwargs)
+        try:
+            result=co.collect(bound,fake,directory,validator,fixture_kind="synthetic")
+        except (ValueError,KeyError,TypeError,OSError,RuntimeError) as error:
+            ck("capture refuses "+name,message is None or message in str(error))
+        else:
+            ck("validator refuses "+name,result["validation_passed"] is False)
+        ck(name+" no read retry",len(fake.calls)==len(set(fake.calls)))
+        ck(name+" partial raw evidence retained",(directory/"raw/task.json").exists())
+    directory=a.out/"extra-failure";directory.mkdir()
+    fake=FakePhone(changes={paths["npu"]+"/FAILURE.native.json":b'{"error":"synthetic failure"}'})
+    result=co.collect(bound,fake,directory,validator,fixture_kind="synthetic")
+    ck("failure file preserved and exact validator inventory rejects it",result["validation_passed"] is False)
+    ck("failure bytes remain original",any(p.read_bytes()==b'{"error":"synthetic failure"}' for p in (directory/"raw").glob("extra_npu_*.json")))
+    directory=a.out/"duplicate-action-sha";directory.mkdir()
+    fake=FakePhone(changes={paths["task"]+"/duplicate-action.json":raws["action_1"]})
+    no("ambiguous action original refused",lambda:co.collect(bound,fake,directory,validator,"synthetic"),"one exact original action")
+    directory=a.out/"no-current-action-file";directory.mkdir()
+    fake=FakePhone(changes={role_paths["action_2"]:None})
+    no("missing child receipt refused",lambda:co.collect(bound,fake,directory,validator,"synthetic"),"one exact original action")
+
+    scripts=sorted(set(fp.scripts))
+    for index,script in enumerate(scripts):
+        completed=subprocess.run(["/bin/sh","-n"],input=script.encode(),capture_output=True)
+        ck(f"generated read-only shell syntax {index}",completed.returncode==0)
+    forbidden=("su -c","rm ","mv ","mkdir ","am start","force-stop","input tap","setprop ","chmod ","chown ","tee ")
+    ck("all generated device scripts omit mutation and elevated shell",not any(x in script for script in scripts for x in forbidden))
+    ck("all device scripts require active pointer absence",all("[ ! -e files/general-app.active.v1.json ]" in s for s in scripts))
+    ck("all device scripts require ordinary App UID",all("[ \"$(id -u)\" = '10001' ]" in s for s in scripts))
+    no("traversal path rejected",lambda:pr.read_script(bound,"files/../other.json"))
+    no("shell path injection rejected",lambda:pr.read_script(bound,"files/a;id.json"))
+    no("foreign absolute private path rejected",lambda:pr.read_script(bound,"/data/user/0/other/a.json"))
+    inv=b"a.json\tfile\t5:1:10001:10001:600:1:2:100:100\t"+cc.sha(b"{}").encode()+b"\n"
+    ck("exact inventory parses",pr.parse_inventory(inv)["a.json"]["bytes"]==2)
+    for name,bad in (("wrong UID",inv.replace(b"10001",b"10002")),("hardlink",inv.replace(b":600:1:2:",b":600:2:2:")),
+                     ("mode",inv.replace(b":600:",b":644:")),("duplicate",inv+inv),("truncation",inv[:-10])):
+        no("inventory rejects "+name,lambda bad=bad:pr.parse_inventory(bad))
+    for name,raw in (("duplicate keys",b'{"a":1,"a":2}'),("nonfinite",b'{"a":1e999}'),
+                     ("trailing partial",b'{"a":1}junk'),("surrogate",b'{"a":"\\ud800"}')):
+        no("raw parser rejects "+name,lambda raw=raw:cc.obj(raw))
+
+    # Exercise production transport timeout exactly once against a stub subprocess, never ADB.
+    transport_dir=a.out/"transport-timeout";transport_dir.mkdir()
+    transport=pr.Phone(bound,transport_dir,-1,None)
+    with patch.object(pr,"lock_identity",lambda *_:None),patch.object(pr.subprocess,"run",side_effect=subprocess.TimeoutExpired("synthetic",1,output=b"partial",stderr=b"")) as mocked:
+        no("uncertain transport stops",lambda:transport.command("test-read",pr.read_script(bound,role_paths["selector"])),"uncertain")
+        ck("uncertain transport invoked only once",mocked.call_count==1)
+    ck("uncertain original partial stdout archived",(transport_dir/"commands/000-test-read.stdout").read_bytes()==b"partial")
+    ck("uncertain result not converted to a successful read",cc.obj(cc.regular(transport_dir/"commands/000-test-read.RESULT.json"))["outcome_known"] is False)
+    lockfile=a.out/"synthetic-operation.lock";lockfile.write_bytes(b"");lockfile.chmod(0o600)
+    held=os.open(lockfile,os.O_RDWR)
+    pr.fcntl.flock(held,pr.fcntl.LOCK_EX|pr.fcntl.LOCK_NB)
+    try:
+        with patch.object(pr,"LOCK",lockfile),patch.object(pr,"lock_identity",lambda *_:None):
+            no("pending release mutex is not waited out or disturbed",pr.acquire_read_lock)
+    finally:
+        pr.fcntl.flock(held,pr.fcntl.LOCK_UN);os.close(held)
+    with patch.object(pr,"LOCK",lockfile),patch.object(pr,"lock_identity",lambda *_:None):
+        fd,_=pr.acquire_read_lock()
+        ck("free mutex acquired once after synthetic release",fd>=0)
+        pr.fcntl.flock(fd,pr.fcntl.LOCK_UN);os.close(fd)
+    tree=ast.parse((Path(__file__).parent/"collect_originals.py").read_text())
+    function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
+    calls=[n for n in ast.walk(function) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name)]
+    lock_line=next(n.lineno for n in calls if n.func.id=="acquire_read_lock")
+    phone_line=next(n.lineno for n in calls if n.func.id=="Phone")
+    ck("production main acquires canonical lock before constructing transport",lock_line<phone_line)
+    ck("collector has no retry loop around collection",sum(n.func.id=="collect" for n in calls)==1)
+    from qualify_fd_inheritance import qualify_fd_inheritance
+    qualify_fd_inheritance(pr,bound,a.out/"actual-shell-fd-regression",ck)
+    result=dict(schema="hepta018.shadow-originals-collector-qualification.v1",passed=True,
+        checks=len(checks),results=checks,fixture_kind="synthetic",synthetic_original_files=58,
+        actual_frozen_validator_used=True,validator_freeze_sha256=cc.VALIDATOR_FREEZE,
+        adb_executions=0,device_scripts_executed=0,shell_syntax_only=False,
+        actual_host_shell_fd_fixture_checks=8,Android_shell_execution_claimed=False,
+        phone_writes=0,ui_inputs=0,real_shadow_raw_collected=False,real_shadow_verified=False,
+        qualification_execution="Python with FakePhone plus actual host shell/FD fixtures; native runtime and phone were not executed",
+        complete_synthetic_bundle=complete)
+    ref=cc.save(a.out/"RESULT.json",result)
+    print(json.dumps(dict(passed=True,checks=len(checks),result=ref,adb_executions=0)))
+
+
+if __name__=="__main__":
+    main()

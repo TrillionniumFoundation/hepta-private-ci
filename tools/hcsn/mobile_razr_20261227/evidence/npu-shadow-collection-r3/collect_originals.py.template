@@ -1,0 +1,217 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+#!/usr/bin/env python3
+"""ROOT-only readback of one completed 018 Notes shadow, with zero phone writes."""
+import argparse
+import sys
+import traceback
+import types
+from pathlib import Path
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from collection_common import *
+from phone_readback import Phone,acquire_read_lock,fcntl
+
+
+def load_validator(root=VALIDATOR_ROOT):
+    root=Path(root)
+    freeze=obj(pinned(root/"FREEZE.json",VALIDATOR_FREEZE))
+    refs={r["relative_path"]:r for r in freeze["artifacts"]}
+    modules=("shadow_core","shadow_note_ledger","validate_business_shadow")
+    raws={}
+    for name in modules:
+        ref=refs[name+".py"]
+        raw=pinned(root/(name+".py"),ref["sha256"])
+        need(len(raw)==ref["bytes"] and name not in sys.modules,"frozen validator bytes and clean import namespace")
+        raws[name]=raw
+    for name in modules:
+        module=types.ModuleType(name)
+        module.__file__=str(root/(name+".py"))
+        sys.modules[name]=module
+        exec(compile(raws[name],module.__file__,"exec"),module.__dict__)
+    return sys.modules["validate_business_shadow"]
+
+
+def file_role(name,kind,index):
+    if kind=="gpu":
+        fixed={"READY.json":"gpu_ready","GPU-CLEANUP.json":"gpu_cleanup"}
+        if name in fixed:
+            return fixed[name]
+        match=re.fullmatch(r"FORWARD-([0-9]{6})\.json",name)
+        if match:
+            return "gpu_forward_"+match[1]
+    else:
+        fixed={"OPEN.json":"npu_open","OPEN.native.json":"npu_open_native",
+               "CLEANUP.json":"npu_cleanup","CLEANUP.native.json":"npu_cleanup_native",
+               "SELECTOR.original.json":"selector","SELECTOR-ADMISSION.json":"admission"}
+        if name in fixed:
+            return fixed[name]
+        match=re.fullmatch(r"FORWARD-([0-9]{6})(\.native)?\.json",name)
+        if match:
+            return "npu_forward_"+match[1]+("_native" if match[2] else "")
+    # Preserve unknown original JSON such as FAILURE; the frozen exact-inventory gate rejects it.
+    return f"extra_{kind}_{index:04d}"
+
+
+def collect(binding,phone,out,validator,fixture_kind="device-original"):
+    require_binding(binding)
+    need(fixture_kind in ("device-original","synthetic"),"explicit capture provenance")
+    out=Path(out)
+    paths=dict(task=f"files/general-app-v1/{binding['task_id']}",
+               gpu=f"files/hcsn-model-runs-v1/{binding['worker_generation']}",
+               npu=f"files/hcsn-npu-app-runs-v2/{binding['worker_generation']}")
+    before=phone.identity("identity-before")
+    inventories={k:phone.inventory(k+"-inventory-before",p) for k,p in paths.items()}
+    save(out/"INVENTORY-BEFORE.json",inventories)
+    raws,refs,objects={},{},{}
+
+    def read(role,path,entry=None,limit=CAP):
+        need(role not in raws,"one original raw per role")
+        raw=phone.read(role,path,entry)
+        # Preserve actual returned bytes before any semantic rejection, without creating substitute JSON.
+        ref=put(out/"raw"/(role+".json"),raw)
+        need(0<len(raw)<=limit and sum(map(len,raws.values()))+len(raw)<=64*1024*1024,"original raw extent")
+        value=obj(raw)
+        raws[role]=raw
+        refs[role]=dict(path="raw/"+role+".json",bytes=ref["bytes"],sha256=ref["sha256"],original_private_path=path)
+        objects[role]=value
+        return value
+
+    def task_file(role,name):
+        need(NAME.fullmatch(name) and name in inventories["task"],"original task file missing: "+name)
+        return read(role,paths["task"]+"/"+name,inventories["task"][name])
+
+    task=task_file("task","RESULT.json")
+    need(sha(raws["task"])==binding["source_task_sha256"],"original general task SHA changed")
+    need(task["task_id"]==binding["task_id"] and task["owner_sha256"]==binding["owner_sha256"]
+         and task["runtime_generation"]==binding["runtime_generation"]
+         and task["generation"]==binding["background_generation"],"original general task scope changed")
+    need(task["cleanup_known"] is True and task["model_cleanup"]["generation"]==binding["worker_generation"]
+         and task["model_cleanup"]["cleanup_known"] is True and task["model_cleanup"]["receipt_valid"] is True,
+         "original completed worker required")
+    for kind in ("gpu","npu"):
+        entries=inventories[kind]
+        need(0<len(entries)<=512,"bounded complete worker inventory")
+        for index,(name,entry) in enumerate(sorted(entries.items())):
+            need(entry["kind"]=="file" and name.endswith(".json"),"unexpected worker non-JSON or directory: "+name)
+            role=file_role(name,kind,index)
+            read(role,paths[kind]+"/"+name,entry,65536 if kind=="gpu" else 1024*1024)
+    need("gpu_cleanup" in raws and sha(raws["gpu_cleanup"])==binding["gpu_cleanup_sha256"],"original task to GPU cleanup SHA")
+    for role,path in (
+        ("request",f"files/hcsn-npu-app-diagnostic-v2/{binding['task_id']}.json"),
+        ("claim",f"files/hcsn-npu-app-selector-claims-v1/{binding['nonce']}.json"),
+        ("owner_selector",f"files/hcsn-npu-app-diagnostic-v2/{binding['owner_sha256']}.selector.json")):
+        read(role,path,limit=8192)
+    need("selector" in raws and sha(raws["selector"])==sha(raws["owner_selector"])==binding["selector_sha256"],
+         "same original staged selector")
+    task_file("macro","hcsn-note-macro-"+binding["model_run_id"]+".json")
+    task_file("plan","notally-plan-"+binding["workflow_id"]+".json")
+    workflow=task_file("workflow","notally-workflow-"+binding["workflow_id"]+".json")
+    need(workflow==task["notally_tool_workflow"] and workflow["workflow_id"]==binding["workflow_id"],
+         "original complete workflow file differs from task")
+    policy=workflow["hcsn_policy"]
+    need(policy["model_run_id"]==binding["model_run_id"],"same Notes model run")
+    effects=[e for e in policy["events"] if e.get("kind")=="independent_effect_readback"]
+    need(len(effects)==5 and {e["child_index"] for e in effects}==set(range(1,6)),"five original Notes effect receipts")
+    for effect in sorted(effects,key=lambda e:e["child_index"]):
+        digest=effect["accepted_dispatch_sha256"]
+        need(type(digest) is str and SHA.fullmatch(digest),"original dispatch SHA")
+        matches=[name for name,entry in inventories["task"].items()
+                 if entry["kind"]=="file" and name.endswith(".json") and entry["sha256"]==digest]
+        need(len(matches)==1,"one exact original action file for effect SHA")
+        action=task_file("action_"+str(effect["child_index"]),matches[0])
+        need(action["authorization_sha256"]==binding["authorization_sha256"],"original action authorization SHA")
+    after_inventories={k:phone.inventory(k+"-inventory-after",p) for k,p in paths.items()}
+    save(out/"INVENTORY-AFTER.json",after_inventories)
+    need(after_inventories==inventories,"original directories changed during capture")
+    after=phone.identity("identity-after")
+    need(after==before,"App process or installed identity changed during capture")
+    ready=objects["gpu_ready"]
+    for key in ("task_id","worker_generation","runtime_generation","owner_sha256","background_generation","package_name"):
+        need(ready[key]==binding[key],"READY binding differs: "+key)
+    opened=objects["npu_open"]
+    need(opened["uid"]==binding["uid"] and opened["pid"]==binding["pid"],"native wrapper is not the bound ordinary App")
+    native=objects["npu_open_native"]
+    loaded=native["loaded_paths"]
+    need(type(loaded) is list and len(loaded)==4 and all(type(p) is str and p.startswith("/") for p in loaded),"complete native library origins")
+    parents={str(PurePosixPath(p).parent) for p in loaded}
+    need(len(parents)==1,"one original private native directory")
+    expected={key:binding[key] for key in ("task_id","worker_generation","runtime_generation","owner_sha256",
+        "background_generation","package_name","authorization_sha256","target_sha256","uid","pid")}
+    for key in ("display_id","display_lease_sha256","original_task_deadline_elapsed_ms","owner_thread_id"):
+        expected[key]=ready[key]
+    expected.update(owner_tid=opened["owner_tid"],selector_nonce=binding["nonce"],native_directory=next(iter(parents)))
+    manifest=dict(schema="hepta.host-business-shadow-evidence-bundle.v2",source_commit=validator.COMMIT,
+        fixture_kind=fixture_kind,expectation=expected,files=refs,
+        collection_binding_sha256=binding.get("binding_sha256"),
+        provenance_note="Complete original readback; no reserialization of raw receipts. Device provenance and C18 input authority remain separate checks.")
+    manifest_ref=save(out/"MANIFEST.json",manifest)
+    try:
+        result=validator.validate(validator.Bundle.load(manifest_ref["path"],manifest_ref["sha256"]))
+    except validator.Rejected as error:
+        result=dict(schema="hepta.host-business-shadow-validation.v2",passed=False,
+                    code=error.code,detail=error.detail,phone_operations=0,device_business_shadow_verified=False)
+    validation_ref=save(out/"VALIDATOR-RESULT.json",result)
+    return dict(readback_complete=True,validation_passed=result["passed"],manifest=manifest_ref,
+                validation=validation_ref,raw_file_count=len(refs),raw_bytes=sum(map(len,raws.values())),
+                identity_before=before,identity_after=after,inventory_unchanged=True,
+                fixture_kind=fixture_kind,npu_business_backend_qualified=False,
+                selector_claim_TTL_not_reinterpreted_as_archival_read_deadline=True)
+
+
+def validate_source_refs(binding):
+    require_binding(binding)
+    for role,digest_key in (("source_task","source_task_sha256"),("source_stage","source_stage_sha256"),
+                            ("source_selector","source_selector_sha256")):
+        ref=binding[role]
+        raw=pinned(host_path(ref["path"]),ref["sha256"])
+        need(len(raw)==ref["bytes"] and ref["sha256"]==binding[digest_key],"original HOST input ref differs")
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binding",required=True)
+    parser.add_argument("--binding-sha256",required=True)
+    parser.add_argument("--out",required=True)
+    args=parser.parse_args()
+    need(sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize,"python3 -I -B required")
+    binding=obj(pinned(host_path(args.binding),args.binding_sha256))
+    validate_source_refs(binding)
+    binding["binding_sha256"]=args.binding_sha256
+    out=host_path(args.out)
+    need(out.parent==ROOT and re.fullmatch(r"npu018-shadow-raw-[A-Za-z0-9._-]+",out.name)
+         and not out.exists(),"new direct project output required")
+    validator=load_validator()
+    out.mkdir(mode=0o700)
+    summary=dict(schema="hepta018.original-shadow-readback.v1",passed=False,binding_sha256=args.binding_sha256,
+        task_id=binding["task_id"],worker_generation=binding["worker_generation"],nonce=binding["nonce"],
+        phone_writes=0,ui_inputs=0,automatic_retry=False,selector_changed=False,
+        historical_readback_only=True,real_business_NPU_backend_claimed=False)
+    save(out/"INTENT.json",summary)
+    fd=None
+    locked=False
+    phone=None
+    try:
+        # A pending original controller release is not disturbed or waited out by this collector.
+        fd,original=acquire_read_lock()
+        locked=True
+        phone=Phone(binding,out,fd,original)
+        summary.update(collect(binding,phone,out,validator))
+        summary["passed"]=summary["readback_complete"] and summary["validation_passed"]
+    except Exception as error:
+        summary.update(error=type(error).__name__+": "+str(error),traceback=traceback.format_exc(),
+                       outcome="STOPPED_NO_RETRY_OR_REPLACEMENT")
+    finally:
+        if phone is not None:
+            summary["read_commands"]=phone.commands
+        if fd is not None:
+            if locked:
+                fcntl.flock(fd,fcntl.LOCK_UN)
+            os.close(fd)
+        ref=save(out/"SUMMARY.json",summary)
+    print(json.dumps(dict(passed=summary["passed"],summary=ref,phone_writes=0,ui_inputs=0)))
+    return 0 if summary["passed"] else 2
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

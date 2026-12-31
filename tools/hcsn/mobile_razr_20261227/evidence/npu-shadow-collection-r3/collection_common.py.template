@@ -1,0 +1,161 @@
+# PUBLIC REVIEW TEMPLATE. Device-specific values are redacted or synthetic.
+# Not the qualified executable; do not rename and run without explicit rebinding and requalification.
+"""018 shadow readback support. No phone operations on import."""
+import hashlib
+import json
+import math
+import os
+import re
+import stat
+from pathlib import Path, PurePosixPath
+
+ROOT=Path("/PRIVATE_HOST_ROOT")
+APP="org.trillionnium.hepta.local"
+SERIAL="PRIVATE_DEVICE_SERIAL"
+UID=10001
+APK="b2f8513babddc9590f272314638afe919429db92fda0bf3e58477a36130a7e83"
+APK_BYTES=58761056
+CONFIG="57e92118b1b55d8d35067a71588ed207d855edabff7003fb16f5ba79aa9ad7ea"
+JNI="05cec491f47f9ea0b40090825d9560ce8dd1ac8ecb1d8176593d54356955a922"
+CHECKPOINT="cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced"
+VALIDATOR_FREEZE="6c3c77edf8a828a75dcde1d7a4a46dd6180281a4a1074b982cf3a7cb681ce3ed"
+VALIDATOR_ROOT=ROOT/"npu018-business-shadow-validator-r2"
+LOCK=Path("/PRIVATE_OPERATION_MUTEX")
+ADB=["/usr/lib/android-sdk/platform-tools/adb","-H","127.0.0.1","-P","5037","-s",SERIAL]
+SHA=re.compile(r"[0-9a-f]{64}\Z")
+TOKEN=re.compile(r"[0-9a-f]{32}\Z")
+NAME=re.compile(r"[A-Za-z0-9_.-]{1,192}\Z")
+CAP=4*1024*1024
+
+
+def need(ok,why):
+    if not ok:
+        raise ValueError(why)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def obj(raw):
+    def pairs(items):
+        value={}
+        for key,item in items:
+            need(key not in value,"duplicate JSON key")
+            value[key]=item
+        return value
+    def constant(value):
+        raise ValueError("nonfinite JSON")
+    need(type(raw) is bytes and 0<len(raw)<=8*1024*1024,"complete bounded JSON bytes")
+    value=json.loads(raw.decode("utf-8","strict"),object_pairs_hook=pairs,parse_constant=constant)
+    need(type(value) is dict,"JSON object")
+    def complete(item,depth=0):
+        need(depth<=96,"bounded JSON depth")
+        if type(item) is float:
+            need(math.isfinite(item),"finite JSON number")
+        elif type(item) is str:
+            need(not any(0xd800<=ord(c)<=0xdfff for c in item),"complete Unicode scalar text")
+        elif type(item) is list:
+            for child in item:
+                complete(child,depth+1)
+        elif type(item) is dict:
+            for key,child in item.items():
+                complete(key,depth+1)
+                complete(child,depth+1)
+    complete(value)
+    return value
+
+
+def encoded(value):
+    return (json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+
+
+def regular(path,limit=8*1024*1024):
+    path=Path(path)
+    before=path.lstat()
+    need(path.is_absolute() and path.resolve()==path and stat.S_ISREG(before.st_mode)
+         and before.st_nlink==1 and before.st_size<=limit,"bounded regular unaliased file")
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    with os.fdopen(fd,"rb") as stream:
+        opened=os.fstat(stream.fileno())
+        raw=stream.read(limit+1)
+        after=os.fstat(stream.fileno())
+    now=path.lstat()
+    need(all(getattr(before,k)==getattr(opened,k)==getattr(after,k)==getattr(now,k)
+             for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns","st_mode","st_nlink"))
+         and len(raw)==before.st_size,"file changed")
+    return raw
+
+
+def pinned(path,digest):
+    need(type(digest) is str and SHA.fullmatch(digest),"explicit SHA required")
+    raw=regular(path)
+    need(sha(raw)==digest,"original HOST SHA changed")
+    return raw
+
+
+def put(path,raw):
+    path=Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,"wb") as out:
+        out.write(raw);out.flush();os.fsync(out.fileno())
+    return dict(path=str(path),bytes=len(raw),sha256=sha(raw))
+
+
+def save(path,value):
+    return put(path,encoded(value))
+
+
+def host_path(path):
+    path=Path(path)
+    need(path.is_absolute() and path.resolve()==path and path.is_relative_to(ROOT),"original project HOST path required")
+    return path
+
+
+def walk_values(value,key):
+    found=[]
+    if type(value) is dict:
+        for k,v in value.items():
+            if k==key:
+                found.append(v)
+            found.extend(walk_values(v,key))
+    elif type(value) is list:
+        for v in value:
+            found.extend(walk_values(v,key))
+    return found
+
+
+def auth_sha(task,explicit=None):
+    candidates={v for v in walk_values(task,"authorization_sha256") if type(v) is str and SHA.fullmatch(v)}
+    if explicit is not None:
+        need(SHA.fullmatch(explicit) and (not candidates or candidates=={explicit}),"explicit authorization differs")
+        return explicit
+    need(len(candidates)==1,"one original task authorization SHA required; no inference from an unrelated task")
+    return next(iter(candidates))
+
+
+def require_binding(binding):
+    need(binding["schema"]=="hepta018.shadow-originals-collection-binding.v1" and binding["bound"] is True,
+         "actual bound collection input required")
+    for key in ("task_id","worker_generation","nonce"):
+        need(type(binding[key]) is str and TOKEN.fullmatch(binding[key]),"binding token "+key)
+    for key in ("owner_sha256","authorization_sha256","target_sha256","selector_sha256","gpu_cleanup_sha256"):
+        need(type(binding[key]) is str and SHA.fullmatch(binding[key]),"binding SHA "+key)
+    need(binding["uid"]==UID and type(binding["uid"]) is int,"ordinary App UID required")
+    for key in ("pid","start_ticks"):
+        need(type(binding[key]) is int and binding[key]>0,"positive process identity")
+    need(re.fullmatch(r"[0-9a-f-]{36}",binding["phone_boot"]),"boot UUID")
+    for key in ("runtime_generation","background_generation"):
+        need(type(binding[key]) is str and re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}",binding[key]),"binding generation")
+    need(type(binding["package_name"]) is str and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+",binding["package_name"]),"target package")
+    need(binding["apk_sha256"]==APK and binding["apk_bytes"]==APK_BYTES and binding["config_sha256"]==CONFIG,
+         "018 installed artifact binding")
+    need(type(binding["apk_path"]) is str and re.fullmatch(r"/data/app/[A-Za-z0-9_./=+~-]+/base\.apk",binding["apk_path"])
+         and ".." not in PurePosixPath(binding["apk_path"]).parts,"original installed APK path")
+    for key in ("model_run_id","workflow_id"):
+        need(type(binding[key]) is str and NAME.fullmatch(binding[key]),"bounded original workflow identity")
+    need(binding["validator_freeze_sha256"]==VALIDATOR_FREEZE,"frozen validator identity")
+    need(binding["read_only"] is True and binding["phone_writes_allowed"] is False and binding["ui_inputs_allowed"] is False,
+         "read-only contract")
+    return binding
