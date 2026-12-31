@@ -1,0 +1,604 @@
+{
+  "artifact_errors": [],
+  "artifact_inventory": [
+    {
+      "bytes": 3521,
+      "name": "fetch/FETCH_EVENTS.jsonl",
+      "sha256": "a2fb9216f1941f42c85dd8c6f9bb7be7161040194ffc0d1176d2cde9e25daf09"
+    },
+    {
+      "bytes": 2660,
+      "name": "fetch/FETCH_RESULT.json",
+      "sha256": "b0cb35e5eea874ceadb3dc166ccc47134c76b581c3683346c467863d90392cba"
+    },
+    {
+      "bytes": 848,
+      "name": "fetch/PROCESS_LIMITS.json",
+      "sha256": "a422275adc607a4605d0b5004162877d852ec604ca076fbc8b39f1dcbd139679"
+    },
+    {
+      "bytes": 0,
+      "name": "fetch/STDERR.private.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2660,
+      "name": "fetch/STDOUT.private.txt",
+      "sha256": "b0cb35e5eea874ceadb3dc166ccc47134c76b581c3683346c467863d90392cba"
+    },
+    {
+      "bytes": 904,
+      "name": "science/OFFLINE_GUARD.json",
+      "sha256": "2119f9f7cb4fce0294462f64e766ac76e3040d50b7c0b9e41ca710c453f21023"
+    },
+    {
+      "bytes": 858,
+      "name": "science/PROCESS_LIMITS.json",
+      "sha256": "41065f9fd1b44bf8ec3d6c20a41875231754fa7d6b49804e461375d6fc198a45"
+    },
+    {
+      "bytes": 0,
+      "name": "science/STDERR.private.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 929,
+      "name": "science/STDOUT.private.txt",
+      "sha256": "413f9028eeaaf4e7d431548e8bde51e858259cd89275ecfa21ad46ab5fa876ab"
+    },
+    {
+      "bytes": 1830,
+      "name": "science/science/EXCEPTION.private.json",
+      "sha256": "7bff7550f08368fcb737d38bc2c5befe610ba0114fc10f638e7521d6ba296ff3"
+    },
+    {
+      "bytes": 435,
+      "name": "science/science/OUTPUT_MANIFEST.json",
+      "sha256": "89e326788b40449a5a98926cec90dbccce0e5d6187b5638bb1d6ed9a5bfd8ee0"
+    },
+    {
+      "bytes": 2631,
+      "name": "science/science/RESULTS.json",
+      "sha256": "b43b5112907af2e101f5ef3e3fe8efb6642702b0fff504f578ff30bc1f3bd9bd"
+    }
+  ],
+  "artifact_payload_bytes": 17276,
+  "checkpoint_file_in_result_archive": false,
+  "checkpoint_final_identity": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+  },
+  "cost_scope": "Each child has separate owned wait4 CPU/RSS and wall; parent source admission/hash/packing is separate. No unavailable cloud billing or controller cost is set to zero.",
+  "errors": [
+    {
+      "reason": "bundle_science_terminal_not_successful",
+      "type": "ValueError"
+    }
+  ],
+  "execution_protocol": {
+    "bytes": 7923,
+    "sha256": "70c1350a27f353d645ebccacdb64267eb1d88a34336166ddeef4c724cfce58ce"
+  },
+  "fetch_completed_before_science_admission": true,
+  "fetch_result": {
+    "acquisition_attempted": 1,
+    "automatic_retry": false,
+    "body_byte_scope": "Only returned final-response read buffers. Intermediate bodies are closed without read; transport buffering/header/TLS/DNS bytes are unmeasured.",
+    "canonical_public_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors",
+    "checkpoint_committed": true,
+    "checkpoint_rehash_verified": true,
+    "completed_write_prefix_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "content_length": "28143920",
+    "cost_scope": "One independent acquisition attempt; HTTP redirects separately counted. No model work; parent must retain complete wait4 cost and unknown terminal cases.",
+    "disk_bytes_scope": "Bytes reported by completed write calls; an interrupted failing write may have an unreported tail.",
+    "disk_bytes_written": 28143920,
+    "downloaded_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "errors": [],
+    "expected": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "final_body_application_bytes_read": 28143920,
+    "final_host": "us.gcp.cdn.hf.co",
+    "forwards": 0,
+    "http_open_attempted": 2,
+    "http_response_headers_observed": 2,
+    "http_status": 200,
+    "last_http_status": 200,
+    "model_instances": 0,
+    "model_or_tokenizer_imports": 0,
+    "old_fetch_state": "UNKNOWN unchanged",
+    "package_installations": 0,
+    "possible_duplicate_cost_relative_to_old_unknown_fetch": true,
+    "read_attempted": 28,
+    "read_completed": 28,
+    "redirect_body_application_bytes_read": 0,
+    "redirects": [
+      {
+        "body_application_bytes_read": 0,
+        "host": "us.gcp.cdn.hf.co",
+        "path_sha256": "02c860e4c7b0fd353810e7daf847b05a20e3285e1e898ff5571381ad2a6faeef",
+        "query_recorded": false,
+        "status": 302
+      }
+    ],
+    "redirects_admitted": 1,
+    "redirects_attempted": 1,
+    "rehash_bytes_read": 28143920,
+    "resume_or_range_requests": false,
+    "schema": "hepta.greedy-model.public-checkpoint-fetch.v1",
+    "self_observed_cost_before_receipt": {
+      "cpu_seconds": 0.364157165,
+      "peak_rss_kib": 26040,
+      "wall_seconds": 0.7187282930000265
+    },
+    "source_after": {
+      "bytes": 12643,
+      "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+    },
+    "source_before": {
+      "bytes": 12643,
+      "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+    },
+    "source_unchanged": true,
+    "status": "completed_fixed_public_checkpoint_acquisition",
+    "wire_bytes_including_headers_tls": null,
+    "write_attempted": 27,
+    "write_completed": 27
+  },
+  "file_io": {
+    "checkpoint_final_hash": {
+      "attempted": 1,
+      "bytes_read": 28143920,
+      "completed": 1
+    },
+    "config": {
+      "attempted": 1,
+      "bytes_read": 698,
+      "completed": 1
+    },
+    "execution_protocol": {
+      "attempted": 1,
+      "bytes_read": 7923,
+      "completed": 1
+    },
+    "fetch_result": {
+      "attempted": 1,
+      "bytes_read": 2660,
+      "completed": 1
+    },
+    "helper": {
+      "attempted": 1,
+      "bytes_read": 5292,
+      "completed": 1
+    },
+    "result_archive_hash": {
+      "attempted": 1,
+      "bytes_read": 21007,
+      "completed": 1
+    },
+    "result_artifacts": {
+      "attempted": 12,
+      "bytes_read": 17276,
+      "completed": 12
+    },
+    "science_result": {
+      "attempted": 1,
+      "bytes_read": 2631,
+      "completed": 1
+    },
+    "source_after": {
+      "attempted": 25,
+      "bytes_read": 162192,
+      "completed": 25
+    },
+    "source_before": {
+      "attempted": 25,
+      "bytes_read": 162192,
+      "completed": 25
+    }
+  },
+  "normal_route": "public-ml-600s-work1g-art32m-v1",
+  "old_fetch_status": "UNKNOWN unchanged",
+  "operator_self_cpu_seconds_before_receipt": 0.228850587,
+  "operator_self_peak_rss_kib_before_receipt": 111808,
+  "operator_wall_seconds_before_receipt": 1.3216989339999827,
+  "phases": {
+    "fetch": {
+      "automatic_retry": false,
+      "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+      "child_exit_code": 0,
+      "child_handle_available": true,
+      "child_terminal_received": true,
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cleanup_errors": [],
+      "cleanup_kill_attempted": 0,
+      "cleanup_kill_sent": 0,
+      "cleanup_poll_attempted": 0,
+      "cleanup_poll_cap": 1000,
+      "cleanup_poll_completed": 0,
+      "cleanup_process_group_missing": false,
+      "cleanup_reap_completed": 0,
+      "cleanup_timeout_seconds": 5.0,
+      "cleanup_wait4_attempted": 0,
+      "cleanup_wait4_returned": 0,
+      "complete_child_cost_available": true,
+      "errors": [],
+      "observed_reaped_child_usage": {
+        "cpu_system_seconds": 0.055945999999999996,
+        "cpu_user_seconds": 0.422542,
+        "cumulative_reaped_child_peak_rss_kib": 26040
+      },
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.055945999999999996,
+        "cpu_user_seconds": 0.422542,
+        "peak_rss_kib": 26040
+      },
+      "phase": "fetch",
+      "process_start_attempted": 1,
+      "process_started": 1,
+      "terminal_observed_stage": "normal_wait",
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 26040,
+      "whole_child_tree_cpu_seconds": 0.47848799999999997,
+      "whole_child_tree_wall_seconds": 0.8505851270000448
+    },
+    "science": {
+      "automatic_retry": false,
+      "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+      "child_exit_code": 1,
+      "child_handle_available": true,
+      "child_terminal_received": true,
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cleanup_errors": [],
+      "cleanup_kill_attempted": 0,
+      "cleanup_kill_sent": 0,
+      "cleanup_poll_attempted": 0,
+      "cleanup_poll_cap": 1000,
+      "cleanup_poll_completed": 0,
+      "cleanup_process_group_missing": false,
+      "cleanup_reap_completed": 0,
+      "cleanup_timeout_seconds": 5.0,
+      "cleanup_wait4_attempted": 0,
+      "cleanup_wait4_returned": 0,
+      "complete_child_cost_available": true,
+      "errors": [],
+      "observed_reaped_child_usage": {
+        "cpu_system_seconds": 0.027992000000000003,
+        "cpu_user_seconds": 0.20794199999999996,
+        "cumulative_reaped_child_peak_rss_kib": 35956
+      },
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.027992,
+        "cpu_user_seconds": 0.207942,
+        "peak_rss_kib": 35956
+      },
+      "phase": "science",
+      "process_start_attempted": 1,
+      "process_started": 1,
+      "terminal_observed_stage": "normal_wait",
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 35956,
+      "whole_child_tree_cpu_seconds": 0.23593399999999998,
+      "whole_child_tree_wall_seconds": 0.24273089300004358
+    }
+  },
+  "possible_duplicate_acquisition_cost": true,
+  "pre_fetch_environment": {
+    "machine": "x86_64",
+    "official_source_files": {
+      "GPTNeoXConfig": {
+        "bytes": 4079,
+        "sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "GPTNeoXForCausalLM": {
+        "bytes": 26557,
+        "sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "GPTNeoXTokenizerFast": {
+        "bytes": 6550,
+        "sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "scientific_module_imports_by_this_helper": 0,
+    "scope": "Distribution metadata, Python/machine and exact already known Transformers file bytes only; actual resolved classes are checked again inside scientific runner.",
+    "status": "matched_readonly_environment_envelope",
+    "tokenizer_or_model_calls": 0,
+    "wall_seconds_before_return": 0.03972584200005258
+  },
+  "private_input_manifest_used": false,
+  "provider_execution_requires_external_receipt": true,
+  "results_archive": {
+    "bytes": 21007,
+    "sha256": "2e3d457c012156ecd0fe9b666e0325ab4d7533fa5da0dc3d0f594035432debe8"
+  },
+  "schema": "hepta.greedy-model.public-supervisor.v1",
+  "science_child_started": true,
+  "science_forward_counts": {
+    "attempted": 0,
+    "by_stage": {
+      "candidate_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_teacher": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_target": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      }
+    },
+    "completed": 0,
+    "model_invocation_attempted": 0,
+    "processed_token_positions": 0,
+    "returned_before_validation": 0,
+    "validated": 0
+  },
+  "science_load_counts": {
+    "config_attempted": 0,
+    "config_completed": 0,
+    "model_init_attempted": 0,
+    "model_init_completed": 0,
+    "model_to_f32_cpu_attempted": 0,
+    "model_to_f32_cpu_completed": 0,
+    "safetensors_load_attempted": 0,
+    "safetensors_load_completed": 0,
+    "strict_state_load_attempted": 0,
+    "strict_state_load_completed": 0
+  },
+  "science_partial_work_may_be_unknown": false,
+  "scientific_completed": false,
+  "scientific_gates_passed": null,
+  "scientific_retry_performed": false,
+  "source_after": {
+    "EXECUTION_PROTOCOL.json": {
+      "bytes": 7923,
+      "sha256": "70c1350a27f353d645ebccacdb64267eb1d88a34336166ddeef4c724cfce58ce"
+    },
+    "MODEL_LOAD_ASSETS.json": {
+      "bytes": 583,
+      "sha256": "954f60c9cb0c1d51e453a04c6123580c47f984bc5a718874e53dc087e72c4bdc"
+    },
+    "SCIENTIFIC_PROTOCOL.json": {
+      "bytes": 4163,
+      "sha256": "fc21440e1be62172b4473489f54bfcdb728ac46c169c26a801af2c7ffa57cec8"
+    },
+    "SOURCE_PACK_FREEZE.json": {
+      "bytes": 3848,
+      "sha256": "698992c1814f6030e610949204fb64d8c8d517f42ffc84dd4037ecade58d7751"
+    },
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "phase_bootstrap.py": {
+      "bytes": 6931,
+      "sha256": "54dce0b5d2f8053be62dbe973fee4a2d69a82c0368ba716d7b2471d825baeb8c"
+    },
+    "pre_fetch_environment.py": {
+      "bytes": 2703,
+      "sha256": "775bbb0b258e8889ed2be5028527a03fe6d2c3ea05357976d792d7899f587325"
+    },
+    "prepared/INPUTS.json": {
+      "bytes": 12060,
+      "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+    },
+    "prepared/ORIGINAL_ASSETS_MANIFEST.json": {
+      "bytes": 984,
+      "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+    },
+    "prepared/ORIGINAL_SCIENTIFIC_PROTOCOL.json": {
+      "bytes": 1636,
+      "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+    },
+    "prepared/ORIGINAL_SOURCE_MANIFEST.json": {
+      "bytes": 1238,
+      "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+    },
+    "prepared/PREFLIGHT_REPORT.json": {
+      "bytes": 15275,
+      "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+    },
+    "prepared/PREPARATION_STATUS.json": {
+      "bytes": 889,
+      "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+    },
+    "prepared/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "public_checkpoint_fetch.py": {
+      "bytes": 12643,
+      "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+    },
+    "science/SOURCE_MANIFEST.json": {
+      "bytes": 1750,
+      "sha256": "d01c3dae7714278ca2681e4c1b3bf1b69bd9ee8532efdd6b25d44217793f40f8"
+    },
+    "science/greedy_core.py": {
+      "bytes": 9209,
+      "sha256": "9949f35f41c309e5b442b449dbd05e2fa3396099950efa28cdcae44490426a73"
+    },
+    "science/greedy_io.py": {
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+    },
+    "science/greedy_lineage.py": {
+      "bytes": 5977,
+      "sha256": "8a4303fe32977f7c4ff3347b0838ac58eb1c599a8367e7d7bd44db404459aa53"
+    },
+    "science/greedy_loader_compat.py": {
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+    },
+    "science/prepare_public_inputs.py": {
+      "bytes": 9995,
+      "sha256": "5b15551f21512db58c43e8808b19eb6a04f36659e675a366542968d1ec0fe85d"
+    },
+    "science/run_greedy_replay.py": {
+      "bytes": 28636,
+      "sha256": "60573c26a6f25164afcf607067931ce8ffd4f0eef00574c4c1da976d93867ba6"
+    },
+    "science/test_replay_contract.py": {
+      "bytes": 7180,
+      "sha256": "7eaf43d5649194f3cb28e9a2302b5924a9b5da2652a763708805eb33e60479ef"
+    },
+    "science/test_v2_binding.py": {
+      "bytes": 8077,
+      "sha256": "c6ad5b819db0cae0169e48fe6d2691b20af1093e4fd3acfd66e6853fe3ed7900"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_archive": {
+    "bytes": 54240,
+    "sha256": "35f243a09dea6e83dd3e3594f5c00fb678747049e8602d6ce9362610e9a38d3d"
+  },
+  "source_before": {
+    "EXECUTION_PROTOCOL.json": {
+      "bytes": 7923,
+      "sha256": "70c1350a27f353d645ebccacdb64267eb1d88a34336166ddeef4c724cfce58ce"
+    },
+    "MODEL_LOAD_ASSETS.json": {
+      "bytes": 583,
+      "sha256": "954f60c9cb0c1d51e453a04c6123580c47f984bc5a718874e53dc087e72c4bdc"
+    },
+    "SCIENTIFIC_PROTOCOL.json": {
+      "bytes": 4163,
+      "sha256": "fc21440e1be62172b4473489f54bfcdb728ac46c169c26a801af2c7ffa57cec8"
+    },
+    "SOURCE_PACK_FREEZE.json": {
+      "bytes": 3848,
+      "sha256": "698992c1814f6030e610949204fb64d8c8d517f42ffc84dd4037ecade58d7751"
+    },
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "phase_bootstrap.py": {
+      "bytes": 6931,
+      "sha256": "54dce0b5d2f8053be62dbe973fee4a2d69a82c0368ba716d7b2471d825baeb8c"
+    },
+    "pre_fetch_environment.py": {
+      "bytes": 2703,
+      "sha256": "775bbb0b258e8889ed2be5028527a03fe6d2c3ea05357976d792d7899f587325"
+    },
+    "prepared/INPUTS.json": {
+      "bytes": 12060,
+      "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+    },
+    "prepared/ORIGINAL_ASSETS_MANIFEST.json": {
+      "bytes": 984,
+      "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+    },
+    "prepared/ORIGINAL_SCIENTIFIC_PROTOCOL.json": {
+      "bytes": 1636,
+      "sha256": "3fc7e2cc775dd21703548ac6e0788c81f3a799bde6f2bac6171aeabf0c2663a8"
+    },
+    "prepared/ORIGINAL_SOURCE_MANIFEST.json": {
+      "bytes": 1238,
+      "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+    },
+    "prepared/PREFLIGHT_REPORT.json": {
+      "bytes": 15275,
+      "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+    },
+    "prepared/PREPARATION_STATUS.json": {
+      "bytes": 889,
+      "sha256": "da3ae7dbb647a2944e574e05528fbcf7d3eedddabe4eb6af9dbc1cb04ae36e15"
+    },
+    "prepared/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "public_checkpoint_fetch.py": {
+      "bytes": 12643,
+      "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+    },
+    "science/SOURCE_MANIFEST.json": {
+      "bytes": 1750,
+      "sha256": "d01c3dae7714278ca2681e4c1b3bf1b69bd9ee8532efdd6b25d44217793f40f8"
+    },
+    "science/greedy_core.py": {
+      "bytes": 9209,
+      "sha256": "9949f35f41c309e5b442b449dbd05e2fa3396099950efa28cdcae44490426a73"
+    },
+    "science/greedy_io.py": {
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+    },
+    "science/greedy_lineage.py": {
+      "bytes": 5977,
+      "sha256": "8a4303fe32977f7c4ff3347b0838ac58eb1c599a8367e7d7bd44db404459aa53"
+    },
+    "science/greedy_loader_compat.py": {
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+    },
+    "science/prepare_public_inputs.py": {
+      "bytes": 9995,
+      "sha256": "5b15551f21512db58c43e8808b19eb6a04f36659e675a366542968d1ec0fe85d"
+    },
+    "science/run_greedy_replay.py": {
+      "bytes": 28636,
+      "sha256": "60573c26a6f25164afcf607067931ce8ffd4f0eef00574c4c1da976d93867ba6"
+    },
+    "science/test_replay_contract.py": {
+      "bytes": 7180,
+      "sha256": "7eaf43d5649194f3cb28e9a2302b5924a9b5da2652a763708805eb33e60479ef"
+    },
+    "science/test_v2_binding.py": {
+      "bytes": 8077,
+      "sha256": "c6ad5b819db0cae0169e48fe6d2691b20af1093e4fd3acfd66e6853fe3ed7900"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_freeze": {
+    "bytes": 3848,
+    "sha256": "698992c1814f6030e610949204fb64d8c8d517f42ffc84dd4037ecade58d7751"
+  },
+  "source_unchanged": true,
+  "status": "execution_failed",
+  "task_directory_created_by_this_invocation": true
+}
