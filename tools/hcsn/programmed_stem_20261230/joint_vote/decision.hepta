@@ -1,0 +1,62 @@
+hia-asm.v2 hepta.hia.program.v9 three_sources
+
+fn agreement(a:u64,b:u64,c:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  k0:u64 = const 0
+  k1:u64 = const 1
+  k2:u64 = const 2
+  k3:u64 = const 4
+  v4:bool = compare.gt(a,k0)
+  v5:bool = compare.gt(b,k0)
+  v6:bool = compare.eq(a,b)
+  v7:bool = compare.eq(a,c)
+  v8:bool = compare.eq(b,c)
+  v9:bool = bool.and(v4,v6)
+  v10:bool = bool.and(v4,v7)
+  v11:bool = bool.and(v5,v8)
+  v12:u64 = select(v9,k1,k0)
+  v13:u64 = select(v10,k2,k0)
+  v14:u64 = select(v11,k3,k0)
+  v15:u64 = int.add.checked(v12,v13)
+  v16:u64 = int.add.checked(v15,v14)
+  ret(v16)
+end
+
+fn winner(key:u64,s:readbuf) -> (u32) effects(read,trap) entry(init)
+block init(*)
+  k0:u64 = const 8
+  v1:bool = compare.lt(key,k0)
+  v2:usize = buffer.len(s)
+  v3:u64 = int.cast(v2) {"mode":"checked"}
+  k4:u64 = const 192
+  v5:bool = compare.eq(v3,k4)
+  v6:bool = bool.and(v1,v5)
+  k7:u32 = const 99
+  branch v6 known(key,s) bad(k7)
+block known(i:u64,t:readbuf)
+  k8:u64 = const 8
+  v9:u64 = int.mul.checked(i,k8)
+  k10:u64 = const 64
+  v11:u64 = int.add.checked(v9,k10)
+  v12:u64 = int.add.checked(v11,k10)
+  v13:usize = int.cast(v9) {"mode":"checked"}
+  v14:usize = int.cast(v11) {"mode":"checked"}
+  v15:usize = int.cast(v12) {"mode":"checked"}
+  v16:u64 = buffer.load.u64.le(t,v13)
+  v17:u64 = buffer.load.u64.le(t,v14)
+  v18:u64 = buffer.load.u64.le(t,v15)
+  v19:bool = compare.gt(v17,v16)
+  v20:bool = compare.gt(v17,v18)
+  v21:bool = compare.gt(v18,v16)
+  v22:bool = compare.gt(v18,v17)
+  v23:bool = bool.and(v19,v20)
+  v24:bool = bool.and(v21,v22)
+  k25:u32 = const 0
+  k26:u32 = const 1
+  k27:u32 = const 2
+  v28:u32 = select(v23,k26,k25)
+  v29:u32 = select(v24,k27,v28)
+  ret(v29)
+block bad(code:u32)
+  ret(code)
+end
