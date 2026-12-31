@@ -2,6 +2,7 @@
 """Exact-source qualification of two named components, never the full Cell gate."""
 
 import argparse
+from fractions import Fraction
 import hashlib
 import json
 import os
@@ -111,9 +112,9 @@ def validate_scope(root, frozen):
 def named_cases(output, record, binary, expected):
     """Admit exact runner lines bound to this command's retained raw log.
 
-    This is diagnostic evidence of the fixed command and source, not an
-    authentication scheme for arbitrary text. Retried/failed cases stay visible
-    in the raw log and cannot admit this narrower component scope.
+    First-attempt SLOW progress is not a retry. Its exact case, ordering,
+    increasing positive thresholds and Summary count must agree. Failed,
+    retried or flaky results remain in the raw log and are never admitted.
     """
     try:
         name = record["log_file"]
@@ -134,22 +135,48 @@ def named_cases(output, record, binary, expected):
         if (re.fullmatch(r"\s*Nextest run ID [0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12} with nextest profile: local", lines[runs[0]]) is None
                 or re.fullmatch(rf"\s*Starting {len(expected)} tests across 1 binary(?: \(\d+ tests? skipped\))?", lines[starts[0]]) is None):
             raise ValueError("local profile, count or single binary differs")
-        duration = r"\[\s*\d+(?:\.\d+)?s\]"
-        if re.fullmatch(rf"\s*Summary {duration} {len(expected)} tests run: {len(expected)} passed, \d+ skipped", lines[summaries[0]]) is None:
+        seconds = r"\d+(?:\.\d+)?"
+        duration = rf"\[\s*{seconds}s\]"
+        summary = re.fullmatch(
+            rf"\s*Summary {duration} {len(expected)} tests run: {len(expected)} passed"
+            r"(?: \(([1-9]\d*) slow\))?, \d+ skipped",
+            lines[summaries[0]],
+        )
+        if summary is None:
             raise ValueError("component summary contains failures, retries or different counts")
+        slow_count = int(summary[1]) if summary[1] else 0
+        if slow_count > len(expected):
+            raise ValueError("slow count exceeds the actual passing case count")
         matched = []
+        slow_thresholds = {}
+        slow_progress_events = 0
         for index, line in enumerate(lines):
-            row = re.fullmatch(rf"\s*PASS {duration} (\S+) (\S+)", line)
-            if row:
-                if not starts[0] < index < summaries[0] or row[1] != binary:
-                    raise ValueError("PASS result outside the actual run or from another binary")
-                matched.append(row[2])
-            elif re.match(r"\s*(?:PASS|FAIL|TRY|FLAKY|RETRY|TIMEOUT|EXECFAIL|LEAK|SKIP)\b", line):
+            slow = re.fullmatch(rf"\s*TRY 1 SLOW \[>\s*({seconds})s\] (\S+) (\S+)", line)
+            row = re.fullmatch(rf"\s*PASS \[\s*({seconds})s\] (\S+) (\S+)", line)
+            if slow:
+                elapsed = Fraction(slow[1])
+                if (not starts[0] < index < summaries[0] or slow[2] != binary
+                        or slow[3] not in expected or slow[3] in matched
+                        or elapsed <= slow_thresholds.get(slow[3], Fraction(0))):
+                    raise ValueError("first-attempt slow progress differs from its pending exact case")
+                slow_thresholds[slow[3]] = elapsed
+                slow_progress_events += 1
+            elif row:
+                if (not starts[0] < index < summaries[0] or row[2] != binary
+                        or row[3] not in expected or row[3] in matched
+                        or Fraction(row[1]) < slow_thresholds.get(row[3], Fraction(0))):
+                    raise ValueError("PASS result differs from its exact original case or progress")
+                matched.append(row[3])
+            elif re.match(r"\s*(?:PASS|SLOW|FAIL|TRY|FLAKY|RETRY|TIMEOUT|EXECFAIL|LEAK|SKIP)\b", line):
                 raise ValueError("non-success or unrecognized runner result retained")
+        if slow_count != len(slow_thresholds):
+            raise ValueError("Summary slow count differs from actual first-attempt slow cases")
         return {"passed": len(matched) == len(expected) and set(matched) == set(expected),
                 "expected_binary": binary, "expected": list(expected), "observed": matched,
                 "log_file": name, "log_bytes": len(raw), "log_sha256": record["log_sha256"],
-                "run": lines[runs[0]], "summary": lines[summaries[0]]}
+                "run": lines[runs[0]], "summary": lines[summaries[0]],
+                "slow_count": slow_count, "slow_progress_events": slow_progress_events,
+                "slow_cases": sorted(slow_thresholds)}
     except (OSError, ValueError, KeyError, UnicodeError) as error:
         return {"passed": False, "reason": str(error)}
 
