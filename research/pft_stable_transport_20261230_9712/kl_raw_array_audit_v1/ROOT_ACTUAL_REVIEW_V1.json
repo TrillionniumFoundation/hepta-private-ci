@@ -1,0 +1,173 @@
+{
+  "schema": "pft.kl.raw-audit.root-actual-review.v1",
+  "status": "passed_actual_single_readonly_audit",
+  "source_tree": "7dc9951ff3ffccf70923da1a2d5b660c6e709683",
+  "peer_tree": "fd8663faecd28644e7047222c2a1d367457093e1",
+  "source_sha256": "594f0957cc8b2e4769f95df80bf48ba3005b83248161576e48e50866d55d30c3",
+  "stdin": {
+    "bytes": 312,
+    "sha256": "be2ac42bc0b17b0e6a9d8df6ff0315a63dfe7fe30bb87cd5d8e55c63cced1d57"
+  },
+  "root_source_and_protocol_full_read": true,
+  "independent_static_review": true,
+  "owning_process": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 75459,
+    "stderr_bytes": 256,
+    "automatic_retry": false
+  },
+  "terminal_gate": {
+    "unique_final_passed_json": true,
+    "python_exit_zero": true,
+    "time_footer_present": true,
+    "source_dispatch_sha_match": true,
+    "all_output_bytes_reassembled_and_hex_verified": true
+  },
+  "complete_child_usage": {
+    "schema": "pft.kl.audit-complete-child-usage.v1",
+    "scope": "complete unchanged Python audit child through wait; GNU time/service own cost excluded",
+    "user_cpu_seconds": 2,
+    "system_cpu_seconds": 0.04,
+    "elapsed_seconds": 2.09,
+    "max_rss_kib": 86180,
+    "exit_status": 0
+  },
+  "time_format_resolution_seconds": 0.01,
+  "observer_and_H_service_cost": null,
+  "internal_pre_final_cost": {
+    "scope": "one process through this checkpoint; dispatcher must report full lifetime/exit",
+    "self_peak_rss_kib": 86180,
+    "self_system_cpu_seconds": 0.040025,
+    "self_user_cpu_seconds": 1.999298,
+    "wall_since_post_import_start_seconds": 2.0507589579792693
+  },
+  "installed_limits": {
+    "address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "core_bytes": [
+      0,
+      0
+    ],
+    "cpu_seconds": [
+      29,
+      30
+    ],
+    "open_fds": [
+      32,
+      32
+    ]
+  },
+  "outer_timeout_seconds": 75,
+  "outer_headroom_scope": "terminal and cost observation after unchanged child wall60/CPU29,30/AS512MiB",
+  "work": {
+    "allowed_open_audit_events": 2,
+    "capsule_base64_encodings_attempted": 1,
+    "capsule_base64_encodings_returned": 1,
+    "capsule_raw_bytes_exported": 42008,
+    "capsule_segments": 6,
+    "f32_logit_words_inspected": 7646208,
+    "file_bytes_returned": 31486753,
+    "file_opens_attempted": 2,
+    "file_opens_returned": 2,
+    "file_read_calls_attempted": 33,
+    "file_read_calls_returned": 33,
+    "files_closed": 2,
+    "files_identity_validated": 2,
+    "forward_rows_validated": 152,
+    "hidden_words_inspected": 19456,
+    "integer_isqrt_attempted": 1,
+    "integer_isqrt_returned": 1,
+    "member_hash_attempted": 47,
+    "member_hash_returned": 47,
+    "new32_pairs_validated": 64,
+    "npy_decoder_returned": 21,
+    "npy_members_attempted": 21,
+    "npy_members_validated": 21,
+    "npz_archives_attempted": 7,
+    "npz_archives_validated": 7,
+    "outer_member_identity_validated": 25,
+    "paired_logit_coordinates_inspected": 3219456,
+    "stdin_bytes_returned": 312,
+    "stored_write_coordinates_inspected": 384,
+    "zip_containers_attempted": 8,
+    "zip_containers_validated": 8,
+    "zip_crc_attempted": 47,
+    "zip_crc_returned": 47,
+    "zip_crc_validated": 47,
+    "zip_members_attempted": 47,
+    "zip_members_validated": 47
+  },
+  "scope": {
+    "approximate_kl_recomputed": false,
+    "checkpoint_reads": 0,
+    "forward_records_validated": 152,
+    "model_code_imports": 0,
+    "model_forwards": 0,
+    "new_candidates": 0,
+    "new_npy_decodes": 21,
+    "new_npz_decodes": 7,
+    "old_capsule_payload_reads": 0,
+    "old_npz_decodes": 0,
+    "old_parent_protection_differences_recomputed": false,
+    "optimizer_calls": 0,
+    "population_or_iid_claim": false,
+    "scientific_source_hashes": "pinned producer records, not current source-file rereads",
+    "security": "trusted serial Python; read-roster guard is not a hostile-code sandbox"
+  },
+  "capsule": {
+    "bytes": 42008,
+    "sha256": "77123e39b9c719feade371e0182c0c6e18ced7ede7f1312236c71673b7aeb8d8",
+    "segments": 6,
+    "parent_new32_role": "already exposed development/calibration features; never a fresh holdout"
+  },
+  "scientific_result": {
+    "teacher_margins_recomputed": 12,
+    "free_steps_recomputed": 12,
+    "exact_eos_sequences": 4,
+    "new32_candidates": 2,
+    "new32_pairs": 64,
+    "both_candidates_strict_passes": 0,
+    "both_candidates_argmax_kept": 31,
+    "stored_update_squared": {
+      "denominator": "1180591620717411303424",
+      "numerator": "655086278669748542289"
+    },
+    "stored_changed_bit_patterns": 384
+  },
+  "historical_parent_scope": {
+    "baseline_arrays_read": 0,
+    "new_rows_scanned": 32,
+    "old_cached_hidden_equality": "producer assertion; historical hidden payload not read",
+    "parent_differences_independently_recomputed": false,
+    "referenced_summary_consistent": 32,
+    "reported_max_difference_exact": {
+      "denominator": "262144",
+      "numerator": "1"
+    },
+    "scope": "new outside SHA/current argmax checked; historical deltas and old argmax are pinned summaries only"
+  },
+  "original_science_stderr": {
+    "identity": {
+      "bytes": 85,
+      "sha256": "692167e9b1bebf597ed399773bdad7a7b33a1498aaf39f6c6c1c04a1ff05c516"
+    },
+    "scope": "literal text only, never executed",
+    "text": "[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.\n"
+  },
+  "library_new_upload_claimed": false,
+  "git_project_storage_exception": true,
+  "previous_results_commit": "cd22ed74ebb6943f146a3e62225a9d8e825d9a96",
+  "historical_UNKNOWN_jobs": "unchanged and untouched",
+  "next_affine_experiment": {
+    "input_file": "actual/AFFINE_INPUT_V1.json",
+    "input_sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316",
+    "source_status": "under preparation; not yet run by this audit",
+    "model_calls": 0
+  }
+}

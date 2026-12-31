@@ -1,0 +1,92 @@
+{
+  "schema": "pft.kl.collected-array-audit-source-status.v1",
+  "status": "prepared_for_static_review_only",
+  "scientific_execution": {
+    "python_imports": 0,
+    "python_ast_executions": 0,
+    "qualification_suites": 0,
+    "actual_npz_decodes": 0,
+    "models": 0,
+    "solvers": 0,
+    "cloud_operations": 0
+  },
+  "source_identity": {
+    "bytes": 48246,
+    "sha256": "594f0957cc8b2e4769f95df80bf48ba3005b83248161576e48e50866d55d30c3",
+    "lines": 655
+  },
+  "fixed_data_tree": "6b967f9b8cb9e573a967980592b9417affb40a08",
+  "fixed_science_tree": "6b1bbf95d8510b32e6c5cae254f88f337400e99a",
+  "metadata_only_reads": {
+    "OPERATOR_RESULT": {
+      "bytes": 37824,
+      "sha256": "d04f93e91cb406d2e3b3a8b13682062b22816d863129624a6346ef13b3c86def"
+    },
+    "RESULTS": {
+      "bytes": 509760,
+      "sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e"
+    },
+    "RESULT_ARCHIVE_INDEX": {
+      "bytes": 5672,
+      "sha256": "91f29b3cd40e0ba7c48f1a6333f72910b4452425f7fea2fa6d45810b2267ec09"
+    }
+  },
+  "producer_sources_read": {
+    "kl_io": {
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    },
+    "kl_native": {
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    "kl_metrics": {
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    "run_kl_comparison": {
+      "bytes": 24059,
+      "sha256": "4a2cf750e27d5e936a5546cb90099619afcdb437be4f5f5a549292641794e46d"
+    },
+    "kl_metadata": {
+      "bytes": 13348,
+      "sha256": "deeb900e9a85cbcede3003ee471190906ae1f2feb939d331cceb2c9d3007a913"
+    }
+  },
+  "reused_embedded_sources": {
+    "f32_exact": {
+      "bytes": 5863,
+      "sha256": "0ddf729de6acf7ff4dad8db5c977c39a7c6ffabaa736a21cfdc1e525a9783d04",
+      "git_blob": "ec417e2eae0dc4908de2a71d04bc5c9079c172d2"
+    },
+    "npz_reader": {
+      "bytes": 4732,
+      "sha256": "2c19d6244ecd6d1b9970b4deb052053c4270004727cdf501724c131a96da04d2",
+      "git_blob": "795ec7c4349938e5f93b2d989a5a53df2cc3f62f"
+    }
+  },
+  "expected_success_counts": {
+    "external_file_opens": 2,
+    "external_logical_bytes": 31486753,
+    "outer_members": 26,
+    "zip_containers": 8,
+    "zip_members_and_crcs": 47,
+    "npz": 7,
+    "npy": 21,
+    "forward_rows": 152,
+    "native_logit_words": 7646208,
+    "paired_logit_coordinates": 3219456,
+    "hidden_words": 19456,
+    "actual_stored_weight_coordinates": 384,
+    "new32_pairs": 64,
+    "capsule_segments": 6,
+    "capsule_raw_bytes": 42008,
+    "capsule_base64_bytes": 56012
+  },
+  "stdout_limit_bytes": 98304,
+  "declared_scope_final": "No further expansion; PARENT_NEW32 hidden is exposed development/calibration data, not a new holdout.",
+  "actual_readiness": "Root static review and unique owned dispatch still required. No local executor probe or source execution.",
+  "persistence": "Functions store plus unreferenced Git payload; Library upload pending restored materialization.",
+  "ownership": "Root alone may execute, commit, or update refs; this payload creates no commit/ref.",
+  "source_scope": "Trusted fixed read-only artefact audit; scientific producer metadata is provenance, not a new source/model/checkpoint reread."
+}
