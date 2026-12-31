@@ -1,0 +1,11 @@
+# Runtime 生命周期全文审计与 timer 修复原件
+
+本组保存固定85快照的10件完整原始源，共99101字节。这十件在会话重置前已全文作语义审阅，本次仅恢复其相同Git blob并持久归档；不是把下载或AST当作全文审计。
+
+核心发现是定时器等待线程的生命周期脱离cell：旧ScheduledTimeout仅拥有V8回调，clearTimeout或RuntimeState退出不能结束thread::sleep。候选修复把取消发送端和JoinHandle放入拥有者，Drop先断开唯一发送端，再join等待线程。已入队的TimeoutFired可发生在clear竞争之前，原invoke对已删除id保持no-op；不声称撤回已入队消息。
+
+完整候选和原生试验保存在TIMER_SOURCE_AND_PRIMITIVE.packet.json。纯std原生3项测试真实通过，来源rustc1.100.0，耗时约0.64秒；它们覆盖删除timer、丢弃全部timer拥有者、正常到时id。未把这次primitive测试计作项目固定工具链的正常package/V8集成门。
+
+候选仍待正常just test -p codex-code-mode-runtime及最终just fmt，生产源码未在本审计提交中替换。每个活动timer仍占一个等待线程，容量和id饱和不是本修复已解决的目标。
+
+累计固定快照语义覆盖1519/3898，剩余2379；完整全仓与当前main审计均未完成。新增10行与完整原件一一接合，8件动态理论映射源已在既有覆盖内，本次不重复加分。
