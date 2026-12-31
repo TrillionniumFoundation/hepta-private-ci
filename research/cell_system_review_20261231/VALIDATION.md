@@ -234,3 +234,13 @@ UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UN
 隔离合并预检已覆盖Stage1 formatted→RootV4/CellR1→Stage3→Stage4，共41源码文件。Stage5在此后加入真实canonical prefix→原Cell checkpoint→原finish/trace接口，三新文件、四父补丁、六项authored测试；独审完成，实际编译门待运行。它限定默认Sparse、非late、allowed正概率Action，不接普通Agentd runner/原permit/RunStart/Generator后置签名。
 
 严格冷恢复另有18文件生产/测试候选，四项Ledger回归和四项Agentd真实文件close/reopen回归已写好，独审完成，尚未编译执行。恢复查询限制1MiB payload、16,384历史记录与4,096来源/签名关系，完整历史receipt从原writer重导，当前Arc只由新runtime签发。RecoverPublication校验原ACK、签名manifest和query字节，返回待加载publication；磁盘模型字节仍须经过后续原Load/load_pinned_candidate及Predict。成功测试实际关闭并销毁旧Learning/Memory owner，再从原独立witness文件和原Artifact签名头重开；负例区分无ACK与认证后原ACK保留。测试的同进程组件重开不等于OS重启、外部独立双回滚检测或已有耐久intent wire协议。以上新增源码不继承前述410项投影资格。
+
+## 15. R8完整原始ZIP与日志：独立只读核验
+
+固定审计截止93e72da7、原产物19785260。完整ZIP 6,534,664字节，SHA256 `f57ae51bcf4e887640937ca42a256f5db497deefcbf37b8d1c2bb4cc9d8085c3`，Git blob `b1fc3c218f51e246e7c43032dec06b358df53cc9`。原未完成传输确认终态后，按同一不可变URL续取剩余HTTP 206范围；先核保留前缀，再核完整原件。
+
+独立核验器实际exit 0，253,291个保存结构/算术断言通过。覆盖31个ZIP成员及CRC、30项manifest精确集合、12份外部固定Git源码实际字节、157个FIELD patch、完整1,253事件/1,006步骤、106,636项残差系数恒等式、64,384项最近网格舍入条件、全部状态/误差连续关系、10条查询和原操作计数。8字节F64和4字节F32原件均已从ZIP打开并解码，与各自原查询吻合。字段生成、金融oracle、ODE、模型和provider科学调用均为0。
+
+资源检查核的是原保存记录：原科学10.261038691秒、worker10.279567876秒、归档前wrapper10.496776513秒，原parent/worker限制与身份链、单次science gate、worker正常退出/reap一致。独立只读复核自身约12.51秒，单列为材料核验成本。原归档 `allocation_release_claimed=false`，历史UNKNOWN请求不由该ZIP改判。
+
+报告见[R8_RAW_ARTIFACT_INDEPENDENT_REVIEW_ZH.md](R8_RAW_ARTIFACT_INDEPENDENT_REVIEW_ZH.md)，原机器结果见[r8_raw_readonly/R8_RAW_READONLY_RECHECK.json](r8_raw_readonly/R8_RAW_READONLY_RECHECK.json)。核验器不导入原solver；其结论是保存字节、有限系数代数及记录一致性，解析残差包围、理想HX场和模型假设仍按原理论单独审查。新增源码读取辅助程序只按12条固定来源身份重建输入，不重复复制上游代码到审计目录。
