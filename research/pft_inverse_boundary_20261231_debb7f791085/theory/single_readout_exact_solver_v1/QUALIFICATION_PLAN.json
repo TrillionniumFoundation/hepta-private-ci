@@ -1,0 +1,297 @@
+{
+  "schema": "pft.single-readout-exact-qualification-plan.v1",
+  "status": "SOURCE_ONLY_COMPLETE_CHECKER_SUPERVISOR_HOST_UNBOUND",
+  "scientific_execution_dispatched": false,
+  "source_directory": "single_readout_exact_solver_v1",
+  "families": {
+    "positive_solves": [
+      {
+        "id": "P01_toy_d3",
+        "problem": "A=[e1;(3/2,-1/2,0)], b=(0,1), Q=3I-11T, beta=e1",
+        "expected": "w=(0,-2,-1); R^2=6; R>0"
+      },
+      {
+        "id": "P02_kernel_mean_cancel",
+        "problem": "A=(1,0),b=1,Q=diag(1,0),beta=(1,1)",
+        "expected": "w=(1,-1); R=1"
+      },
+      {
+        "id": "P03_constant_mean",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(1,0)",
+        "expected": "w=(1,0); R=2"
+      },
+      {
+        "id": "P04_rho_gt_one",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(1,2)",
+        "expected": "w=(1,-1/2); R^2=5/4; R>0"
+      },
+      {
+        "id": "P05_rho_one_q0_positive",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(1,1)",
+        "expected": "w=(1,-1); R^2=2; R>0"
+      },
+      {
+        "id": "P06_rho_one_q0_zero",
+        "problem": "A=(1,0),b=1,Q=diag(0,1),beta=(1,1)",
+        "expected": "w=(1,-1); R=1; flat optimum allowed"
+      },
+      {
+        "id": "P07_rho_lt_one_clamped",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(1/4,1/2)",
+        "expected": "w=(1,-1/2); R^2=5/4; R>0"
+      },
+      {
+        "id": "P08_threshold_equality",
+        "problem": "A=(1,0),b=1,Q=diag(3,1),beta=(1/2,1/2)",
+        "expected": "w=(1,-1); R=2"
+      },
+      {
+        "id": "P09_interior_positive",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(1,1/2)",
+        "expected": "w1=1; 3*w2^2=1; w2<0; (R-1)^2=3/4; R>1"
+      },
+      {
+        "id": "P10_interior_negative",
+        "problem": "A=(1,0),b=1,Q=I2,beta=(-1,1/2)",
+        "expected": "w1=1; 3*w2^2=1; w2>0; (R-1)^2=3/4; R>1"
+      },
+      {
+        "id": "P11_qstar_zero_nonzero_risk_interior",
+        "problem": "A=(1,0),b=1,Q=diag(0,1),beta=(1,1/2)",
+        "expected": "w=(1,0); R=1; dual_energy=1/4"
+      },
+      {
+        "id": "P12_zero_risk_kernel",
+        "problem": "A=(1,0),b=1,Q=0,beta=(1,1)",
+        "expected": "w=(1,-1); R=0"
+      },
+      {
+        "id": "P13_zero_q_constant_nonzero_risk",
+        "problem": "A=(1,0),b=1,Q=0,beta=(1,0)",
+        "expected": "w=(1,0); R=1"
+      },
+      {
+        "id": "P14_nonorthogonal_null_basis",
+        "problem": "A=(1,1,1),b=1,Q=I3,beta=(1,1,1)",
+        "expected": "w=(1/3,1/3,1/3); (R-1)^2=1/3; R>1"
+      },
+      {
+        "id": "P15_singular_H_annihilated_kernel",
+        "problem": "A=(1,0,0),b=1,Q=diag(1,1,0),beta=(1,1,0)",
+        "expected": "w=(1,-1,0); R^2=2; R>0"
+      },
+      {
+        "id": "P16_redundant_consistent_A",
+        "problem": "A=[(1,0);(2,0)],b=(1,2),Q=I2,beta=(1,0)",
+        "expected": "w=(1,0); R=2"
+      },
+      {
+        "id": "P17_no_constraints",
+        "problem": "m=0,d=2,Q=I2,beta=(0,0)",
+        "expected": "w=(0,0); R=0"
+      },
+      {
+        "id": "P18_unique_weight",
+        "problem": "A=I2,b=(1,-2),Q=I2,beta=(0,1)",
+        "expected": "w=(1,-2); (R-2)^2=5; R>2"
+      },
+      {
+        "id": "P19_max_dimensions",
+        "problem": "d=16,m=32,A=[I16;I16],b=0,Q=I16,beta=ones",
+        "expected": "w=0; R=0"
+      },
+      {
+        "id": "P20_max_input_denominator_bits",
+        "problem": "d=m=1,A=Q=1,b=1/2^127,beta=0",
+        "expected": "w=R=1/2^127"
+      },
+      {
+        "id": "P21_max_input_numerator_bits",
+        "problem": "d=m=1,A=Q=1,b=2^128-1,beta=0",
+        "expected": "w=R=2^128-1"
+      }
+    ],
+    "arithmetic_identities": [
+      {
+        "id": "A01_known_surd_signs",
+        "check": "D=2: 1-sqrt(2)<0 and 3-2sqrt(2)>0"
+      },
+      {
+        "id": "A02_known_inverse",
+        "check": "D=2: (1+sqrt(2))^-1=-1+sqrt(2)"
+      },
+      {
+        "id": "A03_rational_square_fold",
+        "check": "D=9/4 folds to field D=0 with root 3/2"
+      },
+      {
+        "id": "A04_known_product",
+        "check": "D=5: (2+3sqrt(5))(2-3sqrt(5))=-41"
+      }
+    ],
+    "input_and_capacity_rejections": [
+      {
+        "id": "R01_inconsistent_A",
+        "check": "duplicate left rows with inconsistent b; InfeasibleConstraints"
+      },
+      {
+        "id": "R02_negative_PSD_diagonal",
+        "check": "Q diagonal negative"
+      },
+      {
+        "id": "R03_zero_diagonal_nonzero_cross",
+        "check": "Q=[[0,1],[1,0]]"
+      },
+      {
+        "id": "R04_asymmetric_Q",
+        "check": "Q asymmetric"
+      },
+      {
+        "id": "R05_zero_denominator",
+        "check": "fraction denominator string zero"
+      },
+      {
+        "id": "R06_unreduced_fraction",
+        "check": "2/4"
+      },
+      {
+        "id": "R07_JSON_float",
+        "check": "float coefficient rather than fraction object"
+      },
+      {
+        "id": "R08_JSON_NaN",
+        "check": "NaN lexical constant"
+      },
+      {
+        "id": "R09_d17",
+        "check": "dimension exceeds 16"
+      },
+      {
+        "id": "R10_m33",
+        "check": "constraint count exceeds 32"
+      },
+      {
+        "id": "R11_input_129_bits",
+        "check": "numerator 2^128"
+      },
+      {
+        "id": "R12_input_byte_cap_plus_one",
+        "check": "131073 bytes; JSON/SHA sentinel zero calls"
+      },
+      {
+        "id": "R13_duplicate_JSON_key",
+        "check": "same top-level key twice"
+      },
+      {
+        "id": "R14_bool_dimension",
+        "check": "d=true"
+      },
+      {
+        "id": "R15_low_operation_budget",
+        "check": "valid P01 with max_operations=1; capacity, never infeasible"
+      },
+      {
+        "id": "R16_intermediate_bit_capacity",
+        "check": "Arithmetic.mul((2^8192)-1,2); capacity"
+      }
+    ],
+    "witness_rejections": [
+      {
+        "id": "C01_wrong_problem_SHA",
+        "check": "bound problem SHA differs"
+      },
+      {
+        "id": "C02_exact_constraint_violation",
+        "check": "modify a constrained weight in P03"
+      },
+      {
+        "id": "C03_negative_reported_risk",
+        "check": "negate P03 risk"
+      },
+      {
+        "id": "C04_dual_scalar_bound",
+        "check": "set s=2"
+      },
+      {
+        "id": "C05_h_outside_range_Q",
+        "check": "P02 h gains a nonzero coordinate in ker Q"
+      },
+      {
+        "id": "C06_dual_energy_exceeds_one",
+        "check": "P03 h=(2,0)"
+      },
+      {
+        "id": "C07_g_decomposition",
+        "check": "modify g only"
+      },
+      {
+        "id": "C08_multiplier_identity",
+        "check": "modify lambda only"
+      },
+      {
+        "id": "C09_valid_but_loose_dual",
+        "check": "P03 keeps valid primal; s=h=g=lambda=0; equal-value check rejects"
+      },
+      {
+        "id": "C10_negative_D",
+        "check": "negative radicand"
+      },
+      {
+        "id": "C11_noncanonical_square_D",
+        "check": "positive square D=1"
+      },
+      {
+        "id": "C12_radical_coefficient_in_D0",
+        "check": "nonzero radical coefficient in rational field"
+      },
+      {
+        "id": "C13_witness_byte_cap_plus_one",
+        "check": "1048577 candidate bytes; original problem parses once, candidate JSON parser zero calls"
+      },
+      {
+        "id": "C14_witness_coefficient_8193_bits",
+        "check": "oversized exact numerator in one coefficient"
+      },
+      {
+        "id": "C15_incorrect_shared_RREF_preimage",
+        "check": "Temporarily replace validator quadratic_system by a same-shape zero preimage on P03; direct original Q matvec must reject, restore helper in finally."
+      }
+    ]
+  },
+  "declared_counts": {
+    "families": 56,
+    "positive_solver_calls": 21,
+    "positive_validator_calls": 21,
+    "arithmetic_families": 4,
+    "input_capacity_rejection_families": 16,
+    "case_ledger_events": 112,
+    "witness_rejection_calls": 15
+  },
+  "validation": "Each positive passes the independent original-primal/feasible-dual predicate and its separately stated exact identities. No optimization formula is used as the expected-value oracle.",
+  "resources": {
+    "inner_cpu_soft_seconds": 10,
+    "inner_cpu_hard_seconds": 12,
+    "inner_as_bytes": 134217728,
+    "inner_wall_seconds": 15,
+    "outer_wall_seconds": 20,
+    "outer_memory_bytes": 268435456,
+    "cpu_cores": 1,
+    "nice": 15,
+    "python_and_host_binding": null
+  },
+  "forbidden": [
+    "model_forward",
+    "native_calls",
+    "real_checkpoint_matrix",
+    "old_4096_step_replay",
+    "cloud_scientific_request",
+    "before_source_and_protocol_review_execution"
+  ],
+  "actual_results": {
+    "passed": 0,
+    "failed": 0,
+    "executed": 0
+  },
+  "required_shared_helper_check": "After Q preimage solve, independently check original matrix Q times preimage equals h before dual energy.",
+  "operation_counter_scope": "Only Arithmetic method calls; not Fraction construction/normalization, isqrt, JSON/hash, direct comparisons, machine instructions, CPU, or RSS."
+}

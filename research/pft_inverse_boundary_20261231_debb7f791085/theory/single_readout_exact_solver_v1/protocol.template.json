@@ -1,0 +1,142 @@
+{
+  "schema": "pft.single-readout-exact-qualified-run.v1",
+  "preparation_status": "SOURCE_ONLY_HOST_UNBOUND_NOT_EXECUTABLE",
+  "task_root": null,
+  "host": null,
+  "affinity": null,
+  "limits": {
+    "CPU": [
+      10,
+      12
+    ],
+    "AS": [
+      134217728,
+      134217728
+    ],
+    "FSIZE": [
+      2097152,
+      2097152
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ]
+  },
+  "child_wall_seconds": 15,
+  "external_wall_seconds": 20,
+  "outer_memory_bytes": 268435456,
+  "nice": 15,
+  "sources": {
+    "optimality_validator.py": {
+      "bytes": 3567,
+      "sha256": "58be0f55811f409ccabfd5d2af17547e3c3481a1fe175dd6c3e8c8454bc5c63f"
+    },
+    "closed_form_solver.py": {
+      "bytes": 6259,
+      "sha256": "d11d2bb156a094d6f7db8290dd5e83a4f869817077dc2717f4fc9272c49332eb"
+    },
+    "exact_arithmetic.py": {
+      "bytes": 10324,
+      "sha256": "8727b242e319622a875f7d8f7fc8c7ac64798650326c0370a9740ddebc92ba23"
+    },
+    "exact_problem.py": {
+      "bytes": 6676,
+      "sha256": "70e7a2ee120b5b853d63d5fc3feeb42370b8a1523daec1125a8a995ceadb2718"
+    },
+    "qualify_exact.py": {
+      "bytes": 27563,
+      "sha256": "f5110f2bca8811c89d127775deccfcb2c7fec36a4a0ccb874d1bb924b68c625b"
+    },
+    "run_once.py": {
+      "bytes": 13853,
+      "sha256": "183df56375a972ce05eb70571027684568f123a92901fa2f0db8a80c9eb7791e"
+    }
+  },
+  "qualification_plan_identity": {
+    "bytes": 8880,
+    "sha256": "80854a3b9bb9a687ebbb419812ea42553e14d76e1d6851398fa07101e10e43ad"
+  },
+  "case_ids": [
+    "P01_toy_d3",
+    "P02_kernel_mean_cancel",
+    "P03_constant_mean",
+    "P04_rho_gt_one",
+    "P05_rho_one_q0_positive",
+    "P06_rho_one_q0_zero",
+    "P07_rho_lt_one_clamped",
+    "P08_threshold_equality",
+    "P09_interior_positive",
+    "P10_interior_negative",
+    "P11_qstar_zero_nonzero_risk_interior",
+    "P12_zero_risk_kernel",
+    "P13_zero_q_constant_nonzero_risk",
+    "P14_nonorthogonal_null_basis",
+    "P15_singular_H_annihilated_kernel",
+    "P16_redundant_consistent_A",
+    "P17_no_constraints",
+    "P18_unique_weight",
+    "P19_max_dimensions",
+    "P20_max_input_denominator_bits",
+    "P21_max_input_numerator_bits",
+    "A01_known_surd_signs",
+    "A02_known_inverse",
+    "A03_rational_square_fold",
+    "A04_known_product",
+    "R01_inconsistent_A",
+    "R02_negative_PSD_diagonal",
+    "R03_zero_diagonal_nonzero_cross",
+    "R04_asymmetric_Q",
+    "R05_zero_denominator",
+    "R06_unreduced_fraction",
+    "R07_JSON_float",
+    "R08_JSON_NaN",
+    "R09_d17",
+    "R10_m33",
+    "R11_input_129_bits",
+    "R12_input_byte_cap_plus_one",
+    "R13_duplicate_JSON_key",
+    "R14_bool_dimension",
+    "R15_low_operation_budget",
+    "R16_intermediate_bit_capacity",
+    "C01_wrong_problem_SHA",
+    "C02_exact_constraint_violation",
+    "C03_negative_reported_risk",
+    "C04_dual_scalar_bound",
+    "C05_h_outside_range_Q",
+    "C06_dual_energy_exceeds_one",
+    "C07_g_decomposition",
+    "C08_multiplier_identity",
+    "C09_valid_but_loose_dual",
+    "C10_negative_D",
+    "C11_noncanonical_square_D",
+    "C12_radical_coefficient_in_D0",
+    "C13_witness_byte_cap_plus_one",
+    "C14_witness_coefficient_8193_bits",
+    "C15_incorrect_shared_RREF_preimage"
+  ],
+  "expected_counts": {
+    "cases_attempted": 56,
+    "cases_returned": 56,
+    "cases_validated": 56,
+    "positive_solves_validated": 21,
+    "arithmetic_cases_validated": 4,
+    "input_rejection_cases_validated": 16,
+    "witness_rejection_cases_validated": 15,
+    "solver_attempts": 36,
+    "solver_returns": 21,
+    "solver_raises": 15,
+    "validator_attempts": 36,
+    "validator_returns": 21,
+    "validator_raises": 15,
+    "primitive_attempts": 5,
+    "primitive_returns": 4,
+    "primitive_raises": 1,
+    "expected_rejections_validated": 31,
+    "events_fsynced": 112
+  },
+  "normal_execution_required": "A separately fixed actual host/executable/affinity/task-root and reviewed external protocol SHA. No execution has been dispatched."
+}

@@ -1,0 +1,226 @@
+--- r0/certificate_validator.py
++++ r1/optimality_validator.py
+@@ -7,13 +7,13 @@
+ import hashlib
+ from exact_arithmetic import (Arithmetic, MAX_RATIONAL_OPERATIONS, dot_quad,
+                               matvec_quad, quadratic_system)
++from exact_problem import read_problem, read_witness, quad_wire, fraction_wire
+-from exact_problem import read_problem, read_certificate, quad_wire, fraction_wire
+ 
+ 
+ def validate_exact(problem_bytes, candidate_bytes, max_operations=MAX_RATIONAL_OPERATIONS):
+     arithmetic = Arithmetic(max_operations)
+     problem = read_problem(problem_bytes, arithmetic)
++    candidate = read_witness(candidate_bytes, problem, arithmetic)
+-    candidate = read_certificate(candidate_bytes, problem, arithmetic)
+     field = candidate["field"]
+     d, m = problem["d"], problem["m"]
+     A, b, Q, beta = (problem[k] for k in ("A", "b", "Q", "beta"))
+@@ -54,7 +54,7 @@
+         "schema": "pft.single-readout-exact-validation.v1",
+         "accepted": True,
+         "problem_sha256": problem["sha256"],
++        "witness_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
+-        "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
+         "d": d, "m": m,
+         "D": fraction_wire(field.D, arithmetic),
+         "risk": quad_wire(risk), "dual_value": quad_wire(dual_value),
+--- r0/closed_form_solver.py
++++ r1/closed_form_solver.py
+@@ -3,7 +3,7 @@
+ from exact_arithmetic import (Arithmetic, Field, MAX_RATIONAL_OPERATIONS,
+                               rational_system, quadratic_system,
+                               matvec_fraction, matvec_quad, combine_columns)
++from exact_problem import InfeasibleConstraints, read_problem, witness_bytes
+-from exact_problem import InfeasibleConstraints, read_problem, certificate_bytes
+ 
+ 
+ def solve_exact(problem_bytes, max_operations=MAX_RATIONAL_OPERATIONS):
+@@ -121,7 +121,7 @@
+     multiplier = quadratic_system(At, g, m, field)
+     if multiplier is None:
+         raise ArithmeticError("constructed dual is not in range A transpose")
++    result = witness_bytes(problem, field, branch, weight, risk, s, h, g, multiplier)
+-    result = certificate_bytes(problem, field, branch, weight, risk, s, h, g, multiplier)
+     return result, {
+         "schema": "pft.single-readout-exact-solve-cost.v1",
+         "problem_sha256": problem["sha256"],
+@@ -129,6 +129,6 @@
+         "rank_A": constrained["rank"], "rank_H": centered["rank"],
+         "branch": branch, "rational_operations": arithmetic.operations,
+         "operation_capacity": arithmetic.max_operations,
++        "witness_bytes": len(result),
+-        "certificate_bytes": len(result),
+         "orthogonal_kernel_assumed": False,
+     }
+--- r0/exact_arithmetic.py
++++ r1/exact_arithmetic.py
+@@ -70,7 +70,7 @@
+ class Field:
+     """Q(sqrt(D)); positive rational squares fold to the rational field.
+ 
++    canonical=True is for an untrusted witness: its D must be zero or
+-    canonical=True is for an untrusted certificate: its D must be zero or
+     positive nonsquare. It is not required to be square-free.
+     """
+     def __init__(self, radicand, arithmetic, canonical=False):
+--- r0/exact_problem.py
++++ r1/exact_problem.py
+@@ -1,4 +1,4 @@
++"""Strict bounded codecs for the exact single-readout problem and witness."""
+-"""Strict bounded codecs for the exact single-readout problem and certificate."""
+ import hashlib
+ import json
+ import re
+@@ -7,12 +7,12 @@
+ from exact_arithmetic import Arithmetic, CapacityError, Field, MAX_WORK_BITS, require_psd
+ 
+ PROBLEM_SCHEMA = "pft.single-readout-rational-problem.v1"
++WITNESS_SCHEMA = "pft.single-readout-primal-dual-witness.v1"
+-CERTIFICATE_SCHEMA = "pft.single-readout-quadratic-certificate.v1"
+ MAX_INPUT_BYTES = 128 * 1024
++MAX_WITNESS_BYTES = 1024 * 1024
+-MAX_CERTIFICATE_BYTES = 1024 * 1024
+ MAX_INPUT_BITS = 128
+ PROBLEM_KEYS = {"schema", "d", "m", "A", "b", "Q", "beta"}
++WITNESS_KEYS = {"schema", "problem_sha256", "d", "m", "D", "branch",
+-CERTIFICATE_KEYS = {"schema", "problem_sha256", "d", "m", "D", "branch",
+                     "weight", "risk", "s", "h", "g", "lambda"}
+ BRANCHES = {"kernel_mean_cancel", "constant_mean", "clamped_zero_mean", "interior"}
+ 
+@@ -122,16 +122,16 @@
+     return [_read_quad(x, field) for x in value]
+ 
+ 
++def read_witness(raw, problem, arithmetic):
++    value = bounded_json(raw, MAX_WITNESS_BYTES)
++    if type(value) is not dict or set(value) != WITNESS_KEYS or value["schema"] != WITNESS_SCHEMA:
++        raise ValueError("witness schema or keys")
+-def read_certificate(raw, problem, arithmetic):
+-    value = bounded_json(raw, MAX_CERTIFICATE_BYTES)
+-    if type(value) is not dict or set(value) != CERTIFICATE_KEYS or value["schema"] != CERTIFICATE_SCHEMA:
+-        raise ValueError("certificate schema or keys")
+     if type(value["d"]) is not int or type(value["m"]) is not int:
++        raise ValueError("witness dimensions must be integers")
+-        raise ValueError("certificate dimensions must be integers")
+     if (value["d"], value["m"]) != (problem["d"], problem["m"]):
++        raise ValueError("witness dimensions differ from problem")
+-        raise ValueError("certificate dimensions differ from problem")
+     if value["problem_sha256"] != problem["sha256"]:
++        raise ValueError("witness is bound to different problem bytes")
+-        raise ValueError("certificate is bound to different problem bytes")
+     if type(value["branch"]) is not str or value["branch"] not in BRANCHES:
+         raise ValueError("unknown solver branch label")
+     field = Field(parse_fraction(value["D"], MAX_WORK_BITS, arithmetic), arithmetic, canonical=True)
+@@ -145,14 +145,14 @@
+             "lambda": _read_quad_vector(value["lambda"], m, field)}
+ 
+ 
++def witness_bytes(problem, field, branch, weight, risk, s, h, g, multiplier):
++    value = {"schema": WITNESS_SCHEMA, "problem_sha256": problem["sha256"],
+-def certificate_bytes(problem, field, branch, weight, risk, s, h, g, multiplier):
+-    value = {"schema": CERTIFICATE_SCHEMA, "problem_sha256": problem["sha256"],
+              "d": problem["d"], "m": problem["m"],
+              "D": fraction_wire(field.D, field.arithmetic), "branch": branch,
+              "weight": [quad_wire(x) for x in weight], "risk": quad_wire(risk),
+              "s": quad_wire(s), "h": [quad_wire(x) for x in h],
+              "g": [quad_wire(x) for x in g], "lambda": [quad_wire(x) for x in multiplier]}
+     raw = (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
++    if len(raw) > MAX_WITNESS_BYTES:
++        raise CapacityError("serialized witness exceeds byte capacity")
+-    if len(raw) > MAX_CERTIFICATE_BYTES:
+-        raise CapacityError("serialized certificate exceeds byte capacity")
+     return raw
+--- r0/THEORY_AND_SOURCE_CONTRACT_ZH.md
++++ r1/THEORY_AND_SOURCE_CONTRACT_ZH.md
+@@ -1,6 +1,6 @@
+ # 精确单读出闭式求解器：来源、算术及验证合同
+ 
++状态：R1 源码与有限资格设计；未运行求解器或资格，0 模型、native、真实矩阵/特征计算。原 4096 步 PDHG 与全部旧模型结果均保持原样。
+-状态：仅源码与有限资格设计；未运行求解器或资格，0 模型、native、真实矩阵/特征计算。原 4096 步 PDHG 与全部旧模型结果均保持原样。
+ 
+ ## 1. 数学目标与有理核基
+ 
+@@ -39,7 +39,7 @@
+ 
+ ## 3. 独立接受谓词
+ 
++optimality_validator.py 不导入 closed_form_solver.py，不读 rho、H、N 或分支结果作为最优性依据。它共享严格 codec、有理/二次域算术和通用线性方程消元，独立核：
+-certificate_validator.py 不导入 closed_form_solver.py，不读 rho、H、N 或分支结果作为最优性依据。它共享严格 codec、有理/二次域算术和通用线性方程消元，独立核：
+ 
+ 1. Q 对称半正定、实际候选 Aw=b。
+ 2. 令 t=betaᵀw、u=R−|t|，要求 u≥0 且 u²=wᵀQw。因此 R 是实际候选风险。
+@@ -75,7 +75,7 @@
+ - exact_arithmetic.py：受限 Fraction、共同二次域、精确符号、RREF 与 PSD Schur 检验。
+ - exact_problem.py：严格输入/输出 codec、字节与位宽门、问题原字节绑定。
+ - closed_form_solver.py：有理核基、二次中心化、ker H 均值消除、精确 rho 分支、显式对偶。
++- optimality_validator.py：从原问题独立验证实际候选和同值上下界，不导入求解器。
+-- certificate_validator.py：从原问题独立验证实际候选和同值上下界，不导入求解器。
+ 
+ 所有模块 import 时不求解、不生成数据、不访问模型或 native。PSD 检验对零 Schur 对角必须同时要求剩余行全零；仅检查对角非负不足。
+ 
+@@ -86,3 +86,7 @@
+ 正例既须通过独立接受谓词，也核独立写定的权重/风险等式，不只断言 solver 能验自己。证据拒绝在一份已验正证据上作明确修改；其中一项保留合法候选和合法但不紧的零对偶，验证器必须拒绝同值不成立。
+ 
+ 预案内层 CPU10/12 s、AS128 MiB、wall15 s、1 CPU、nice15；外层20 s/256 MiB。最终执行须另冻结具体 checker、监督器、完整源SHA、host/Python身份和 create-only attempt。当前未创建执行终态，实际55项通过数为0。没有模型、native、旧资格、真实768维矩阵或任何云科学请求。
++
++## R1 差量状态
++
++R0 已仅作语法编译，未求解。R1 按作者指示统一 optimality validator / primal-dual witness 名称；数学路径不变。P12 明确覆盖 q0=0 且非零 t0 的核方向消均值，P17 明确 beta=0。R1 写定时执行环境 offline，因此未声称已编译 R1，更未运行资格。完整 checker、监督器与 host 合同仍待补齐后审阅。
+--- r0/QUALIFICATION_PLAN.json
++++ r1/QUALIFICATION_PLAN.json
+@@ -62,8 +62,8 @@
+       },
+       {
+         "id": "P12_zero_risk_kernel",
++        "problem": "A=(1,0),b=1,Q=0,beta=(1,1)",
++        "expected": "w=(1,-1); R=0"
+-        "problem": "A=(1,0),b=1,Q=0,beta=(0,1)",
+-        "expected": "w=(1,0); R=0"
+       },
+       {
+         "id": "P13_zero_q_constant_nonzero_risk",
+@@ -87,7 +87,7 @@
+       },
+       {
+         "id": "P17_no_constraints",
++        "problem": "m=0,d=2,Q=I2,beta=(0,0)",
+-        "problem": "m=0,d=2,Q=I2,beta=(1,0)",
+         "expected": "w=(0,0); R=0"
+       },
+       {
+@@ -195,7 +195,7 @@
+         "check": "Arithmetic.mul((2^8192)-1,2); capacity"
+       }
+     ],
++    "witness_rejections": [
+-    "certificate_rejections": [
+       {
+         "id": "C01_wrong_problem_SHA",
+         "check": "bound problem SHA differs"
+@@ -245,11 +245,11 @@
+         "check": "nonzero radical coefficient in rational field"
+       },
+       {
++        "id": "C13_witness_byte_cap_plus_one",
++        "check": "1048577 candidate bytes; original problem parses once, candidate JSON parser zero calls"
+-        "id": "C13_certificate_byte_cap_plus_one",
+-        "check": "1048577 bytes; JSON sentinel zero calls"
+       },
+       {
++        "id": "C14_witness_coefficient_8193_bits",
+-        "id": "C14_certificate_coefficient_8193_bits",
+         "check": "oversized exact numerator in one coefficient"
+       }
+     ]
+@@ -260,8 +260,8 @@
+     "positive_validator_calls": 21,
+     "arithmetic_families": 4,
+     "input_capacity_rejection_families": 16,
++    "case_ledger_events": 110,
++    "witness_rejection_calls": 14
+-    "certificate_rejection_calls": 14,
+-    "case_ledger_events": 110
+   },
+   "validation": "Each positive passes the independent original-primal/feasible-dual predicate and its separately stated exact identities. No optimization formula is used as the expected-value oracle.",
+   "resources": {

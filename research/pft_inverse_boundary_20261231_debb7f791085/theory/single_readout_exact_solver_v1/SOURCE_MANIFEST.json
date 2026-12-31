@@ -1,0 +1,97 @@
+{
+  "schema": "pft.single-readout-exact-source-freeze.v1",
+  "revision": "R2",
+  "status": "SOURCE_ONLY_HOST_UNBOUND_NO_EXECUTION",
+  "source_compile": {
+    "R0": true,
+    "R1": false,
+    "R2": false,
+    "reason": "executor offline; only original R0 was syntax compiled"
+  },
+  "execution_counts": {
+    "solver": 0,
+    "validator": 0,
+    "qualification": 0,
+    "model": 0,
+    "native": 0
+  },
+  "checker_and_supervisor_complete": true,
+  "actual_host_protocol_frozen": false,
+  "qualification_families": 56,
+  "qualification_plan_is_not_admission": true,
+  "files": [
+    {
+      "name": "optimality_validator.py",
+      "bytes": 3567,
+      "sha256": "58be0f55811f409ccabfd5d2af17547e3c3481a1fe175dd6c3e8c8454bc5c63f"
+    },
+    {
+      "name": "closed_form_solver.py",
+      "bytes": 6259,
+      "sha256": "d11d2bb156a094d6f7db8290dd5e83a4f869817077dc2717f4fc9272c49332eb"
+    },
+    {
+      "name": "exact_arithmetic.py",
+      "bytes": 10324,
+      "sha256": "8727b242e319622a875f7d8f7fc8c7ac64798650326c0370a9740ddebc92ba23"
+    },
+    {
+      "name": "exact_problem.py",
+      "bytes": 6676,
+      "sha256": "70e7a2ee120b5b853d63d5fc3feeb42370b8a1523daec1125a8a995ceadb2718"
+    },
+    {
+      "name": "qualify_exact.py",
+      "bytes": 27563,
+      "sha256": "f5110f2bca8811c89d127775deccfcb2c7fec36a4a0ccb874d1bb924b68c625b"
+    },
+    {
+      "name": "run_once.py",
+      "bytes": 13853,
+      "sha256": "183df56375a972ce05eb70571027684568f123a92901fa2f0db8a80c9eb7791e"
+    },
+    {
+      "name": "THEORY_AND_SOURCE_CONTRACT_ZH.md",
+      "bytes": 8868,
+      "sha256": "c655033ac011f23cba1c56b51473e97429ca005f2da90f381b965d9cdb0019a7"
+    },
+    {
+      "name": "QUALIFICATION_PLAN.json",
+      "bytes": 8880,
+      "sha256": "80854a3b9bb9a687ebbb419812ea42553e14d76e1d6851398fa07101e10e43ad"
+    },
+    {
+      "name": "protocol.template.json",
+      "bytes": 3986,
+      "sha256": "142f23796e25927ec2b3a02b9f41286c36705461cc481b877438fac6eec5fe64"
+    },
+    {
+      "name": "REVISION_FROM_R1.json",
+      "bytes": 1001,
+      "sha256": "9ae7689a43630ffce804d0b9686fe46cc9f0a47f19cb6bb4bb2d95fbdb46540e"
+    },
+    {
+      "name": "REVISION_FROM_R0.json",
+      "bytes": 2939,
+      "sha256": "afce0ea8ad452694dc4db57f127c9fd7b197525d1c7658bc5591c0c24c3605b7"
+    },
+    {
+      "name": "REVISION_FROM_R0.patch",
+      "bytes": 11630,
+      "sha256": "43c22508d52b1d45fc273900857034bc3460ac62040608699587b1375708e5e4"
+    }
+  ],
+  "arithmetic_counter": {
+    "definition": "Calls to Arithmetic.add/sub/mul/div/neg/compare; dot delegates to these. Not a bound on all work.",
+    "per_solve_or_validation_max_method_calls": 1000000,
+    "excluded": [
+      "Fraction construction and normalization",
+      "isqrt",
+      "JSON encoding and parsing",
+      "hashing",
+      "direct comparisons",
+      "Python runtime and other work"
+    ],
+    "whole_process_limits_separate": true
+  }
+}

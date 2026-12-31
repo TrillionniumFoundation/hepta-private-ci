@@ -1,0 +1,89 @@
+{
+  "schema": "pft.single-readout-source-revision.v1",
+  "from": "R0 source-only, syntax compiled; zero solver/validator/qualification",
+  "to": "R1 source-only; no compile/execution due offline executor",
+  "mathematical_algorithm_changed": false,
+  "source_changes": [
+    "rename certificate_validator.py to optimality_validator.py",
+    "rename output/codec terminology to primal-dual witness",
+    "positive P12 uses beta=(1,1) to exercise nonzero mean cancellation at q0=0",
+    "positive P17 uses beta=0"
+  ],
+  "files": [
+    {
+      "old_name": "certificate_validator.py",
+      "old_identity": {
+        "bytes": 3434,
+        "sha256": "bc2a9f5a09c26af2659584c6130c313f788ec8d0b787305a1101e5f1b462e5a3"
+      },
+      "new_name": "optimality_validator.py",
+      "new_identity": {
+        "bytes": 3424,
+        "sha256": "6d8ded79709adca45f362aa2eae5eac4dbf274c367634aa4fc8e26c09b9376e3"
+      }
+    },
+    {
+      "old_name": "closed_form_solver.py",
+      "old_identity": {
+        "bytes": 6271,
+        "sha256": "5cfd9469a1221a86440984e38b608d7b71e585183bdef0650f583a35921f1412"
+      },
+      "new_name": "closed_form_solver.py",
+      "new_identity": {
+        "bytes": 6259,
+        "sha256": "d11d2bb156a094d6f7db8290dd5e83a4f869817077dc2717f4fc9272c49332eb"
+      }
+    },
+    {
+      "old_name": "exact_arithmetic.py",
+      "old_identity": {
+        "bytes": 10328,
+        "sha256": "252293b75a7a5d63d4a6f78d2c94d3aaaa8c414fc7c5ee19d063961d22afcd98"
+      },
+      "new_name": "exact_arithmetic.py",
+      "new_identity": {
+        "bytes": 10324,
+        "sha256": "8727b242e319622a875f7d8f7fc8c7ac64798650326c0370a9740ddebc92ba23"
+      }
+    },
+    {
+      "old_name": "exact_problem.py",
+      "old_identity": {
+        "bytes": 6742,
+        "sha256": "de07b14ea69918ad37401ba9e43e930030e52da9c81746b37bf415935a711259"
+      },
+      "new_name": "exact_problem.py",
+      "new_identity": {
+        "bytes": 6676,
+        "sha256": "70e7a2ee120b5b853d63d5fc3feeb42370b8a1523daec1125a8a995ceadb2718"
+      }
+    },
+    {
+      "old_name": "THEORY_AND_SOURCE_CONTRACT_ZH.md",
+      "old_identity": {
+        "bytes": 6996,
+        "sha256": "ee0d9b416e90304c203ad1323ba1468dfe942fd60789e2e04e7a873f71584dad"
+      },
+      "new_name": "THEORY_AND_SOURCE_CONTRACT_ZH.md",
+      "new_identity": {
+        "bytes": 7383,
+        "sha256": "d921690ac0b5c3a5373f0b87cbdd05dd52d534c6a4ea124b0073447bc16cd95d"
+      }
+    },
+    {
+      "old_name": "QUALIFICATION_PLAN.json",
+      "old_identity": {
+        "bytes": 8289,
+        "sha256": "a8067f389ffe5d5fd13bea2381364523490c74331baa7cbf86a0f1673e0fb674"
+      },
+      "new_name": "QUALIFICATION_PLAN.json",
+      "new_identity": {
+        "bytes": 8322,
+        "sha256": "0bc6347900e81e8a59ef92fb9c7fbdc60a7e78a599d5f793159d8219cb707672"
+      }
+    }
+  ],
+  "qualification_count_changed": false,
+  "qualification_families": 55,
+  "execution_dispatched": false
+}
