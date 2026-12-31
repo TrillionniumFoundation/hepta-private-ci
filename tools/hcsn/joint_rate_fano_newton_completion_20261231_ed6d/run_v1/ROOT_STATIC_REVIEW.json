@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.hcsn.newton-completion.root-static-review.v1",
+  "reviewed_at_utc": "2026-12-31T16:25:36Z",
+  "upstream_commit": "e06730e5416b708598fc3e6968afcb005a75b6a5",
+  "scientific_executions": 0,
+  "scientific_module_imports": 0,
+  "reviewed_files": [
+    "completion_contract.py",
+    "qualify_newton.py",
+    "verify_completion.py",
+    "run_owned_newton.py"
+  ],
+  "worker_driver_review": {
+    "actual_original_store_format_twice": true,
+    "unchanged_target_and_small_domain": true,
+    "no_bisection_or_neighbor_search": true,
+    "actual_decoded_clock_and_rate_fano_recomputed": true,
+    "original_global_limits_preserved": true,
+    "exact_two_point_operation_cap": true,
+    "qualified_prefix_rejected_on_outer_failure": true
+  },
+  "wrapper_independent_review": {
+    "reviewer": "hepta_audit",
+    "prior_sha256": "4ec1b5fdbf5ace2205872d35c6ab97c20ed222aac12d151f221715f836a7d99c",
+    "four_issues_closed": [
+      "atomic exclusive READY/GO publication",
+      "bind exact accepted RESULTS and exit/source identity",
+      "include final status bytes",
+      "actual 360-second parent alarm"
+    ],
+    "remaining_issue": "deadline gates must also execute after READY/worker completion",
+    "root_correction": "Recheck readiness deadline after wait; record and enforce worker_elapsed_at_exit before success",
+    "corrected_sha256": "56455364f876d84a3e2c88f2da628ffc3a1bbe41093e3f9709fd7aec44755d5b",
+    "corrected_bytes": 18326
+  },
+  "scope": "Static source review only. Actual resource and scientific gates remain to execute."
+}
