@@ -1,3 +1,11 @@
+# Cold-start dependency regression found after 023 upgrade
+
+The 143-file cleanup removed a historical `mobi048-app-owned/.../app-receipt.json` still referenced by the surviving terminal session. The running 022 process had not re-read it. On 023 cold start, the unchanged diagnostic recovery code detected the missing receipt and correctly blocked Start. The prior live FD/maps and idle checks were insufficient to qualify cold-start dependencies.
+
+The original deletion and uninstall counts remain accurate. They must not be read as evidence of a successful cold-start retirement. See [COLD-START-REGRESSION.json](COLD-START-REGRESSION.json) for the exact missing file, original hashes and observed state.
+
+Root is repairing access to the existing native recovery confirmation. The original busy guards, archive transaction and repeated process-inventory checks remain in force. No replacement receipt or success flag has been fabricated. Further cleanup of diagnostic-owned files requires both reference closure and an observed cold start. The 023 Notes attempt did not Start or execute NPU inference; its unused owned display was released.
+
 # Exact legacy experiment retirement
 
 The installed 022 HCSN package, active runtime configuration, OCR and QNN DSP libraries were retained. 143 previously inventoried regular files (2,360,115 logical bytes) were removed and their absence checked. Three separately installed old probes/runtimes were uninstalled once; Package Manager returned Success and absence was verified for users 0 and 10. No Activity launch, task deletion or phone input was used by the retirement scripts.

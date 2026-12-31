@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.legacy-retirement.cold-start-regression.v1",
+  "observed_date": "2026-12-31",
+  "status": "OPEN_NATIVE_RECOVERY_UI_REPAIR_IN_PROGRESS",
+  "cleanup_counts_remain_historical": true,
+  "cold_start_dependency_qualification_passed": false,
+  "cause": "The exact 143-file retirement removed a terminal diagnostic receipt that Mobi048AppModelEngine.recover still verifies on cold start. Live FD/maps and idle checks did not establish cold-start dependency closure.",
+  "removed_required_file": {
+    "relative_path": "files/mobi048-app-owned/45f05eb245cf429992a4fb9816b88e4b/app-receipt.json",
+    "bytes": 8949,
+    "sha256": "01fb0791fad291c185f18e645746079c749d5feb73d9bf5dc03b47ca76dace66"
+  },
+  "remaining_terminal_session": {
+    "relative_path": "files/mobi048-app-session.json",
+    "bytes": 475,
+    "sha256": "4d0ea06329108e072cd457c0feeddeddbca652a84efcaecd0a8c294fd6faa67a",
+    "request_id": "45f05eb245cf429992a4fb9816b88e4b"
+  },
+  "observed_interruption": {
+    "relative_path": "files/mobi048-app-interrupted.json",
+    "bytes": 175,
+    "sha256": "37f3b391c6cebc69e4cfa491c1fdcf6236bce6ba282c376a3ccbdea9b341cfd4",
+    "blocked": true,
+    "cleanup_known": false,
+    "reason": "ErrnoException"
+  },
+  "read_only_evidence": [
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/npu023-diagnostic-busy-readonly-r1/RESULT.json",
+      "bytes": 8212,
+      "sha256": "2a100849cb96c9d0b4be0fa61c1f6c57a6ef6aea152634becfd844653723ee01"
+    },
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/npu023-mobi048-recovery-path-readonly-r1/RESULT.json",
+      "bytes": 1055,
+      "sha256": "dde59d7d6151f82931b0d29e534cbc70034b6189d565ee53cae8880895124d92"
+    }
+  ],
+  "observed_product": {
+    "version_code": 568766023,
+    "apk_sha256": "b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816",
+    "start_enabled": false,
+    "readiness_reason": "本地模型诊断仍在运行或等待退出确认，请查看高级诊断记录。",
+    "business_start_attempted": false,
+    "new_npu_business_inference_observed": false
+  },
+  "blocked_recovery_navigation": {
+    "existing_diagnostics_target": "diagnostics container top",
+    "existing_confirmation_button": "确认048诊断中断",
+    "button_offscreen": true,
+    "original_scroll_requires_start_enabled_and_stop_disabled": true,
+    "guard_bypass_performed": false,
+    "planned_fix": "024 native navigation-only change selects the existing visible+enabled recovery button as the target; original confirmation and process/receipt checks remain required."
+  },
+  "recovery_session_release": {
+    "returncode": 0,
+    "raw_stdout": {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/mobi048-recovery023-unstarted-release.stdout.json",
+      "bytes": 1553,
+      "sha256": "144e4d8089cd7fb49b42c62fe27b0a863b9c63dc67a82153ed5c2c8e5c3da4f1"
+    },
+    "passed": true,
+    "state": {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/source/sessions/mobi048-recovery023-a1/entry-1798716532121019708-release/STATE-AFTER.json",
+      "bytes": 18380,
+      "sha256": "d0dfb3b0c75e3649be03d2ed9b93d4c8bdce353bbbe8d8da9b694d86b5e907a8"
+    },
+    "released": null,
+    "error": null,
+    "stderr": ""
+  },
+  "constraints": {
+    "no_fabricated_missing_receipt": true,
+    "no_direct_latch_deletion": true,
+    "no_legacy_model_reload": true,
+    "old_cleanup_must_remain_unknown_until_original_protocol_determines_outcome": true,
+    "future_cleanup_requires_cold_start_dependency_review": true
+  },
+  "scope": "This follow-up corrects cleanup qualification, not the previously observed 022 GPU Notes business result. Native recovery, cold-start verification and current-build business acceptance are still pending."
+}
