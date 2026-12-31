@@ -1,0 +1,212 @@
+{
+ "build": {
+  "core": "461e34676991af21240391526c482c00beca31c0237b4aa522c007b5c3f62227",
+  "elf": "0d0ee2e45edc3b2dc4428174fc9e11f958b93022c2a233b9313f6ae98ba9174d",
+  "elf_bytes": 38592,
+  "machine": "ccfd70a0ebe51fcb166fb39e26892195b3edb4de8bd1cac2400ae78a989a246c",
+  "object_bytes": 29976,
+  "source": "c7661503f35f380989cf3abf969c6b1083b74b709a1a32a0dc60fa9f0c4aec6f"
+ },
+ "contenders": {
+  "checked": {
+   "commit_cancel": 16,
+   "two_commits": 16
+  },
+  "nonexclusive": 0,
+  "unexpected_page": 0
+ },
+ "controls": {
+  "matched_after_undo": true,
+  "rejected": [
+   "duplicate_binding",
+   "fake_session",
+   "duplicate_query",
+   "wrong_station",
+   "fake_station",
+   "copied_ticket",
+   "relabelled_ticket",
+   "integer_answer",
+   "duplicate_observation",
+   "other_task",
+   "fake_reply",
+   "copied_reply",
+   "changed_bit",
+   "mislabelled_reply",
+   "duplicate_delivery",
+   "incomplete_batch",
+   "unpublished_cancelled",
+   "cancelled_source",
+   "cancelled_task",
+   "same_name_new_session",
+   "old_answer_after_rebind",
+   "same_bytes_old_draft",
+   "recreated_page",
+   "duplicate_commit",
+   "old_query_after_commit",
+   "earlier_undo_handle",
+   "draft_rolled_back",
+   "undo_twice",
+   "old_owner_read",
+   "old_owner_write",
+   "foreign_era",
+   "foreign_undo",
+   "pre_restart_handle",
+   "pre_restart_answer",
+   "crossed_event_source",
+   "event_duplicate",
+   "event_gap"
+  ],
+  "undo_epoch": 7
+ },
+ "deployed": false,
+ "interleavings": {
+  "legal": 1680,
+  "wrong_page": 0
+ },
+ "interruptions": [
+  {
+   "action": "publish",
+   "at": "staged",
+   "changed": false,
+   "epoch": 5
+  },
+  {
+   "action": "publish",
+   "at": "written",
+   "changed": false,
+   "epoch": 5
+  },
+  {
+   "action": "publish",
+   "at": "committed",
+   "changed": true,
+   "epoch": 6
+  },
+  {
+   "action": "undo",
+   "at": "staged",
+   "changed": true,
+   "epoch": 6
+  },
+  {
+   "action": "undo",
+   "at": "written",
+   "changed": true,
+   "epoch": 6
+  },
+  {
+   "action": "undo",
+   "at": "committed",
+   "changed": false,
+   "epoch": 7
+  }
+ ],
+ "limitations": {
+  "new_epoch": 6,
+  "observations": [
+   [
+    8,
+    true
+   ],
+   [
+    11,
+    true
+   ],
+   [
+    13,
+    false
+   ],
+   [
+    12,
+    false
+   ],
+   [
+    11,
+    false
+   ],
+   [
+    10,
+    false
+   ],
+   [
+    9,
+    false
+   ]
+  ],
+  "old_database_accepted": true,
+  "old_epoch": 5,
+  "same_model_history": true,
+  "worlds": [
+   {
+    "at_age": 1,
+    "expected": "expired_or_missing",
+    "returned": "done",
+    "true_limit": 0
+   },
+   {
+    "at_age": 1,
+    "expected": "done",
+    "returned": "done",
+    "true_limit": 8
+   }
+  ]
+ },
+ "replay": {
+  "decisions": 2048,
+  "restored_last": true,
+  "rounds": [
+   {
+    "epoch": 6,
+    "errors": 6,
+    "feedback": 32
+   },
+   {
+    "epoch": 7,
+    "errors": 6,
+    "feedback": 32
+   },
+   {
+    "epoch": 8,
+    "errors": 5,
+    "feedback": 32
+   },
+   {
+    "epoch": 9,
+    "errors": 5,
+    "feedback": 32
+   },
+   {
+    "epoch": 10,
+    "errors": 5,
+    "feedback": 32
+   },
+   {
+    "epoch": 11,
+    "errors": 5,
+    "feedback": 32
+   },
+   {
+    "epoch": 12,
+    "errors": 0,
+    "feedback": 28
+   },
+   {
+    "epoch": 13,
+    "errors": 0,
+    "feedback": 2
+   }
+  ],
+  "wrong": 0
+ },
+ "routes": {
+  "blocked_batches": 1260,
+  "label_only_accepted": 1296,
+  "label_only_wrong_page": 864,
+  "matched_batches": 36,
+  "rejected_replies": 864,
+  "rejected_sources": 2592,
+  "schedules": 1296,
+  "static_matched_batches": 36,
+  "violations": 1260
+ }
+}
