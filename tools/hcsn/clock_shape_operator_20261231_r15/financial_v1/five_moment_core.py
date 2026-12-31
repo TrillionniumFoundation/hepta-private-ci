@@ -308,7 +308,10 @@ def solve(field,field_budget,c0,budget):
             "budget":budget,
         })
         run.update(status="constructed",end_counts=dict(budget.counts))
-        budget.emit("solve_completed",{"run":run,"five_moment_table":record_solution(solution)})
+        budget.progress={"phase":"solve_computed","run":run["index"],
+                         "five_moment_table":record_solution(solution)}
+        budget.emit("solve_completed",{"run":run,
+                    "five_moment_table":budget.progress["five_moment_table"]})
         budget._solutions.append(solution)
         return solution
 
