@@ -1,0 +1,20 @@
+hia-asm.v1 hepta.hia.program.v9 signed_wire
+fn wire(acc:u64,x:u64,floor:u64) -> (u64,u64) effects(trap) entry(start)
+block start(acc:u64,x:u64,floor:u64)
+  mask:u64 = const() {"value":9223372036854775807}
+  infinity:u64 = const() {"value":9218868437227405312}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  signbit:u64 = const() {"value":63}
+  mag:u64 = bit.and(x,mask)
+  s:u64 = int.shr.checked(x,signbit)
+  bad:bool = compare.ge(mag,infinity)
+  near:bool = compare.ge(floor,mag)
+  pos:bool = compare.eq(s,zero)
+  ok:u64 = select(near,zero,one)
+  valid:u64 = select(bad,zero,ok)
+  digit:u64 = select(pos,one,zero)
+  twice:u64 = int.add.checked(acc,acc)
+  out:u64 = int.add.checked(twice,digit)
+  ret(out,valid)
+end
