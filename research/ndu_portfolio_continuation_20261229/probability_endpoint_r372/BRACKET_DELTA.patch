@@ -1,0 +1,36 @@
+--- probability_interval.py (frozen R372 v1)
++++ probability_interval_v2.py
+@@ -1,4 +1,4 @@
+-"""Exact rational enclosures for the probability-simplex NDU extension.
++"""Exact rational enclosures with a proved moment bracket and feasible shortcut.
+ 
+ No floating point, sampling, model execution, or third-party solver.
+ """
+@@ -74,12 +74,14 @@
+         first, second, _ = root_terms(p, values, threshold)
+         return second + delta - constant * first * first
+ 
+-    lower, upper = min(values), max(values) + 1
++    lower = min(values) + 1 / beta
++    upper = mean + old_sqrt[1] / beta
++    if original_feasible:
++        lower = max(lower, mean + old_sqrt[0] / beta)
++    need(lower <= upper and residual(lower) >= 0 >= residual(upper),
++         "proved moment bracket endpoints")
++    initial_bracket = (lower, upper)
+     expansions = 0
+-    while residual(upper) > 0:
+-        need(expansions < maximum_iterations, "bracket budget exhausted")
+-        upper = lower + 2 * (upper - lower)
+-        expansions += 1
+     tolerance = F(1, 1 << root_bits)
+     iterations = 0
+     while upper - lower > tolerance:
+@@ -118,6 +120,7 @@
+     unresolved = tuple(i for i in range(len(p)) if i not in zero and i not in positive)
+     return {**common, "root": (lower, upper), "root_residuals": (residual(lower), residual(upper)),
+             "iterations": iterations, "bracket_expansions": expansions,
++            "root_initial_bracket": initial_bracket, "root_strategy": "moment-bracket-v2",
+             "value": (lower_value, upper_value), "feasible_q": q, "q_bounds": q_bounds,
+             "primal_value": primal, "inner_gap_upper": primal[1] - lower_value,
+             "chi_square": divergence, "guaranteed_zero": zero,
