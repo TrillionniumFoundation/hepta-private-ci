@@ -17,6 +17,15 @@ codex_rust_crate(
     },
 )
 
+# Share only the fixture constructors with Agentd's unit test compilation.
+# The production state target retains its original feature set.
+filegroup(
+    name = "sqlite-test-fixture-source",
+    testonly = True,
+    srcs = ["src/sqlite_test_fixture.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
 # Caller evidence inspected by the Hepta contracts tests.
 exports_files(
     [

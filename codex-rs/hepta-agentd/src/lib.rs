@@ -84,6 +84,9 @@ mod shared_terminal_clock;
 mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
+#[cfg(test)]
+#[path = "../../state/src/sqlite_test_fixture.rs"]
+mod sqlite_test_fixture;
 mod state;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
