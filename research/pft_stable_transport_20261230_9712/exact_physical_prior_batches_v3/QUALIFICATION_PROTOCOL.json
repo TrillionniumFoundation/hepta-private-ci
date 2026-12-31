@@ -1,0 +1,132 @@
+{
+  "affinity": [
+    0
+  ],
+  "artifact_contract": {
+    "create_only": true,
+    "files": [
+      "RESULT.json",
+      "CASE_EVENTS.jsonl",
+      "PROCESS_START.private.json",
+      "PROCESS_STATUS.private.json",
+      "STDOUT.txt",
+      "STDERR.txt"
+    ],
+    "ledger_line_max_bytes": 4096,
+    "ledger_max_bytes": 131072,
+    "result_max_bytes": 131072,
+    "success_ledger_lines": 24
+  },
+  "case_ids": [
+    "genuine_653_multiset_and_import_values",
+    "normalization_and_record_order",
+    "reject_missing_identical_tuple",
+    "reject_extra_identical_tuple",
+    "reject_changed_inventory_version",
+    "reject_required_metadata_version",
+    "reject_numpy_import_version",
+    "reject_threadpool_import_version",
+    "reject_python_full_same_patch",
+    "reject_python_patch",
+    "reject_inventory_digest",
+    "reject_duplicate_group_count"
+  ],
+  "child_wall_seconds": 10,
+  "expected_counts": {
+    "cases_attempted": 12,
+    "cases_validated": 12,
+    "events_fsynced": 24,
+    "expected_rejections_validated": 10,
+    "import_attempts": 3,
+    "import_rejected": 2,
+    "import_returned": 1,
+    "metadata_attempts": 10,
+    "metadata_rejected": 8,
+    "metadata_returned": 2,
+    "positive_cases": 2
+  },
+  "external_wall_seconds": 15,
+  "host": {
+    "executable_identity": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "machine": "x86_64",
+    "machine_id_sha256": "c67efd30ee6bcef9fbbdedce3e127151262d01a4ee23068cdf9c4136d9b9421b",
+    "python_full": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "python_version": "3.14.4",
+    "resolved_executable": "/usr/bin/python3.14",
+    "uid": 1000
+  },
+  "inputs": {
+    "EXPECTED_RUNTIME.private.json": {
+      "bytes": 27577,
+      "sha256": "e2332e3eff7825cde8c6077af6b61735b6fc25db325d92a4fd5a010be30ee7e9"
+    },
+    "RUNTIME_METADATA.private.json": {
+      "bytes": 47402,
+      "sha256": "3b4d4693aa5e7d5edf2ec0d006f48cd104ed04b6d167504a84fe4401ac10f7bd"
+    }
+  },
+  "limits": {
+    "AS": [
+      134217728,
+      134217728
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      5,
+      6
+    ],
+    "FSIZE": [
+      2097152,
+      2097152
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "nice": 15,
+  "observed_inventory_sha256": "095cfb8ca500a84386d7da402ed7ae915f247d2cb4008352705302542665c834",
+  "purpose": "One finite comparison-only qualification using immutable metadata fixture; no NumPy/threadpoolctl import, no physical-prior batch execution.",
+  "requested_outer": {
+    "colab_profile": false,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "provider": "normal HeptaRuntime H on rog",
+    "timeout_seconds": 15
+  },
+  "retry_policy": "Do not replay unknown or failed qualification. Preserve terminal and prefixes; revisions require separately frozen source/protocol.",
+  "schema": "pft.runtime-multiset-qualified-run.v3",
+  "scope_exclusions": [
+    "No actual dependency imports in this comparator qualification",
+    "No repeated owner fifteen-case qualification",
+    "No Gram, SVD, model, optimizer, or four physical-prior batch"
+  ],
+  "sources": {
+    "qualify_runtime_multiset.py": {
+      "bytes": 9701,
+      "sha256": "c4a15b636734b44b24daedc0ba47f7367090bfab00035275b66ff278b602be6f"
+    },
+    "run_real_prior_batch.py": {
+      "bytes": 15181,
+      "sha256": "6967edf9c87a5dfe3162f7a63b87966e988d559a65b97699f4001c63d236eafd"
+    },
+    "run_runtime_once.py": {
+      "bytes": 12495,
+      "sha256": "6b8c0dffaa296775d7c58f6ddfc1584aa2aab52a00bc4535ddda65be518206ec"
+    }
+  },
+  "success_requirements": [
+    "All twelve ordered case boundaries validated and fsynced",
+    "All source and input bookends match",
+    "Owned child uniquely reaped with exit zero and no timeout",
+    "Independent normal H durable terminal exit zero"
+  ],
+  "task_root": "/home/qian-qi/.local/state/hepta-scoped-deployments/pft-prior-runtime-multiset-v3-debb7f791085-20261231-r1"
+}

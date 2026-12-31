@@ -1,0 +1,158 @@
+{
+  "schema": "pft.layernorm-geometry-qualified-run.v1",
+  "purpose": "One finite synthetic qualification of exact stored-F32 LayerNorm/head geometry; prepared contract, no claim of an executed qualification.",
+  "task_root": "/home/qian-qi/.local/state/hepta-scoped-deployments/pft-layernorm-geometry-v1-debb7f791085-20261231-r1",
+  "host": {
+    "resolved_executable": "/usr/bin/python3.14",
+    "executable_identity": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "python_version": "3.14.4",
+    "python_full": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "machine": "x86_64",
+    "uid": 1000,
+    "machine_id_sha256": "c67efd30ee6bcef9fbbdedce3e127151262d01a4ee23068cdf9c4136d9b9421b"
+  },
+  "host_metadata_job": "1a2cdf8db62-13a23-5c13",
+  "sources": {
+    "exact_layernorm_geometry.py": {
+      "bytes": 12217,
+      "sha256": "b53159c3fff26e44508026ba5b529be04c354e0b30647d60f8699804a8f09bfb"
+    },
+    "qualify_geometry.py": {
+      "bytes": 25019,
+      "sha256": "3cb37994af44cf150b02baa6ac2869d1be17203920ab19b430133231fda55394"
+    },
+    "run_once.py": {
+      "bytes": 12873,
+      "sha256": "42a9c4a5efa2125347c85ff49b1ddf69faeddda5c3dbb6c321c27f4c1370fbf1"
+    }
+  },
+  "limits": {
+    "CPU": [
+      10,
+      12
+    ],
+    "AS": [
+      134217728,
+      134217728
+    ],
+    "FSIZE": [
+      2097152,
+      2097152
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "nice": 15,
+  "child_wall_seconds": 15,
+  "external_wall_seconds": 20,
+  "requested_outer": {
+    "provider": "normal HeptaRuntime H on rog",
+    "timeout_seconds": 20,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "colab_profile": false
+  },
+  "case_ids": [
+    "protected_t_zero",
+    "protected_t_minus_one",
+    "projection_gamma_order",
+    "outside_pair_maximum",
+    "edited_pair_maximum",
+    "external_error_envelope",
+    "zero_error_not_native_proof",
+    "largest_f32_exact_difference",
+    "smallest_subnormal_precision_128",
+    "new_minus_old_not_requantized",
+    "little_endian_and_signed_zero",
+    "maximum_shape_one_case",
+    "zero_fractional_bits",
+    "one_dimensional_centered_space",
+    "reject_nan",
+    "reject_both_infinities",
+    "reject_dimension_domain",
+    "reject_exact_byte_lengths",
+    "reject_mutable_byte_input",
+    "reject_obvious_row_identity_aliases",
+    "reject_precision_domain",
+    "reject_inexact_rational_inputs",
+    "reject_nonpositive_temperature",
+    "reject_error_sign_and_rational_budget"
+  ],
+  "expected_counts": {
+    "cases_attempted": 24,
+    "cases_validated": 24,
+    "positive_cases": 14,
+    "rejection_families": 10,
+    "geometry_attempts": 36,
+    "geometry_results_returned": 13,
+    "geometry_rejections_returned": 23,
+    "expected_rejections_validated": 23,
+    "standalone_decoder_attempts": 1,
+    "standalone_decoder_results_returned": 1,
+    "pair_records_returned": 52,
+    "coordinate_pair_visits_returned": 4642,
+    "isqrt_calls_returned": 53,
+    "events_fsynced": 48
+  },
+  "input_domain": {
+    "d": [
+      1,
+      128
+    ],
+    "k": [
+      1,
+      8
+    ],
+    "fractional_bits": [
+      0,
+      128
+    ],
+    "external_rational_numerator_and_denominator_bits": 512,
+    "f32_encoding": "little-endian finite, immutable bytes",
+    "maximum_input_f32_values": 2304,
+    "maximum_input_raw_bytes": 9216
+  },
+  "artifact_contract": {
+    "create_only": true,
+    "maximum_json_file_bytes": 1048576,
+    "maximum_ledger_line_bytes": 4096,
+    "success_ledger_lines": 48,
+    "files": [
+      "RESULT.json",
+      "GEOMETRY_RESULTS.json",
+      "CASE_EVENTS.jsonl",
+      "PROCESS_START.private.json",
+      "PROCESS_STATUS.private.json",
+      "STDOUT.txt",
+      "STDERR.txt"
+    ]
+  },
+  "success_requirements": [
+    "all 24 case families validated with the 23 specific expected refusals",
+    "all 13 returned geometry outputs persisted and source/result/ledger identities joined",
+    "exact source/protocol bookends",
+    "owned child terminal reaped with exit 0 and no timeout",
+    "independent normal H terminal exit 0 with durable complete output"
+  ],
+  "scope_exclusions": [
+    "No actual model checkpoint or dataset",
+    "No model or native kernel calls",
+    "No SOCP solve or optimizer",
+    "No native-error proof from None or zero",
+    "No proof of parent/body/alias/outside external model identities"
+  ],
+  "retry_policy": "Do not replay unknown or failed runs. Preserve the original terminal and observed prefixes; any revised source requires a separately reviewed contract."
+}
