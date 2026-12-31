@@ -1,0 +1,197 @@
+{
+  "audit_root": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/guard",
+  "dependency_installation": false,
+  "environment": {
+    "manifest": {
+      "bytes": 3324810,
+      "path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/receipts/ENVIRONMENT_FILES.json",
+      "sha256": "c1c71247ebfc5bd8741efc2d846af4be21bf61f3387d491d984628bd1c3b4fd1"
+    },
+    "venv": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv"
+  },
+  "environment_delta_from_colab_r1": {
+    "affinity_count_before": 1,
+    "affinity_count_now": 2,
+    "new_H_cpu_quota_percent": 200,
+    "new_H_memory_max_bytes": 17179869184,
+    "new_host_and_new_object": true,
+    "old_profile_mutated": false,
+    "original_scientific_bytes_and_tolerances_changed": false
+  },
+  "environment_evidence_commit": "0ebaa2198d37880caf6920058c17ae74bd09b617",
+  "environment_reader_qualification": {
+    "bytes": 3560,
+    "driver_bytes": 4890,
+    "driver_path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/staging/environment_reader_qualification.py",
+    "driver_sha256": "0f0ecfa51986f34012c21cdcc2bb9ecb868f0218421cdc7d4ec639b75fa10acf",
+    "path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/reader-qualification-r1/ENVIRONMENT_READER_QUALIFICATION.json",
+    "runtime_job_id": "1a2ca831bd7-13a23-186a",
+    "sha256": "91f288f59e09fd212104d207c28bb7df378c31df4a0dbe62ebb7777a3956757a"
+  },
+  "execution_object": "b949-quadratic-independent-rog-20261230-r3",
+  "full_attempts": 1,
+  "guard_controls": [
+    {
+      "bytes": 5985,
+      "case": "normal",
+      "path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/control-normal-r1/ROG_GUARD_FINAL.json",
+      "runtime_job_id": "1a2ca835b96-13a23-186d",
+      "sha256": "57f9edaa28ac7b37bf3661d700019b816875d084aab1c88ede57c46e676a118f"
+    },
+    {
+      "bytes": 6035,
+      "case": "deadline",
+      "path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/control-deadline-r1/ROG_GUARD_FINAL.json",
+      "runtime_job_id": "1a2ca83c9c7-13a23-187a",
+      "sha256": "2ba26060a97b7afadf20a4d1021387d4b65d8aa19f377b8bcd2453e3699ac7a9"
+    }
+  ],
+  "host": "rog",
+  "input_root": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/staging/inputs",
+  "inputs": [
+    {
+      "bytes": 1098016,
+      "name": "original_whitelist.tar.gz",
+      "sha256": "50bf6b6b8ef7161bf80dae32786bd80b0b2b6d4fe31f75cca3551f4f43ed8b24"
+    },
+    {
+      "bytes": 35463,
+      "name": "quadratic_executor.tar.gz",
+      "sha256": "0ab552a2c3216c8aef1c2fb9cb81543e6ab71400ee0dd61a4d83a4e80346b534"
+    }
+  ],
+  "interpreter": {
+    "bytes": 7477160,
+    "path": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "mode": "science",
+  "old_requests_retried": false,
+  "output_root": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/output",
+  "prior_attempt_evidence": {
+    "H_exit_code": 2,
+    "cause": "Path-component vs complete-path-string sequence comparison; no file changes",
+    "commit": "63ba827f7bd51d509576cba471b060b26d2607cb",
+    "execution_object": "b949-quadratic-independent-rog-20261230-r2",
+    "job_id": "1a2ca78117c-13a23-16e1",
+    "scientific_child_launches": 0
+  },
+  "provider": "hepta-runtime/operator-rog",
+  "resources": {
+    "address_space_bytes": 17179869184,
+    "affinity": [
+      0,
+      1
+    ],
+    "blas_threads": 2,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_quota_percent": 200,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "internal_work_deadline_seconds": 570,
+    "max_final_artifact_bytes": 33554432,
+    "max_numeric_bytes": 134217728,
+    "max_process_rss_bytes": 1073741824,
+    "max_working_files_bytes": 134217728,
+    "memory_max_bytes": 17179869184,
+    "nice": 15,
+    "nofile": 64,
+    "torch_interop_threads": 1,
+    "torch_threads": 2,
+    "wall_seconds": 600
+  },
+  "resume_partial": false,
+  "retained_cleanup_fault_evidence": {
+    "cases": [
+      "first_identity",
+      "survivor_read",
+      "reap_error",
+      "wait_to_generic_reap",
+      "final_kill",
+      "final_receipt"
+    ],
+    "commit": "ca820f8eea25bf324ac34a0297508684429c7456",
+    "held_child_source_unchanged_sha256": "b0ce7d8bd120d046f84844277fcc18a62b70ab6bfd9acad4ee24b68f9a930cd8",
+    "new_fault_controls_executed": false
+  },
+  "review_status": "ROOT_FINAL_RUN_REVIEW_PASSED",
+  "run_admitted": true,
+  "schema": "hepta.quadratic.rog-frozen-attempt.v1",
+  "scientific_artifacts": [
+    "quadratic_BOOTSTRAP.json",
+    "quadratic_QUALIFICATION.json",
+    "quadratic_PREFLIGHT.json",
+    "quadratic_RESULTS.json",
+    "quadratic_PROGRESS.json",
+    "quadratic_SUPERVISOR.json",
+    "quadratic_ARTIFACTS.json",
+    "quadratic_qualification.stdout.txt",
+    "quadratic_qualification.stderr.txt",
+    "quadratic_worker.stdout.txt",
+    "quadratic_worker.stderr.txt",
+    "quadratic_2941_STATUS.json",
+    "quadratic_2941_moments.npz",
+    "quadratic_2941_readout.npz",
+    "quadratic_2941_validation.npz",
+    "quadratic_2942_STATUS.json",
+    "quadratic_2942_moments.npz",
+    "quadratic_2942_readout.npz",
+    "quadratic_2942_validation.npz",
+    "quadratic_2943_STATUS.json",
+    "quadratic_2943_moments.npz",
+    "quadratic_2943_readout.npz",
+    "quadratic_2943_validation.npz",
+    "quadratic_2944_STATUS.json",
+    "quadratic_2944_moments.npz",
+    "quadratic_2944_readout.npz",
+    "quadratic_2944_validation.npz"
+  ],
+  "seeds": [
+    2941,
+    2942,
+    2943,
+    2944
+  ],
+  "source_embedded_request_id": "b949-quadratic-frozen-four-seed-20261230-v1",
+  "source_provenance": {
+    "complete_driver_commit": "67bb141d8ba2049f3b9130535650645fb44ac616",
+    "executor_manifest_sha256": "1b2d357e736aea103dc08115e708a7b5c70700636390198cceefac2e5880928e",
+    "original_execution_plan_sha256": "5690c10a5ae111a9f32ae8efac48ca11216cef9463f97ed20f05f94856aee4fb",
+    "original_executor_archive_members": 14,
+    "original_file_identity_gate_count": 28,
+    "original_private_archive_members": 29,
+    "protocol_commit": "56d6dd015981a7cd8b6dc2c55d5ddce32e25646d"
+  },
+  "sources": {
+    "cloud_entry.py": {
+      "bytes": 5235,
+      "sha256": "9249d347012d2a13a6cea0a94344ed1ecdc1836331ef8c11da87d27ca63cf88a"
+    },
+    "rog_contract.py": {
+      "bytes": 3126,
+      "sha256": "b064f1b877e5ce17ee8ffa582ccdaaa31b4a439c144e4177cc9b9f455672ab1c"
+    },
+    "rog_guard_control_fixture.py": {
+      "bytes": 1771,
+      "sha256": "06e886a4e44400c3fd3064b2238d21d46e1336bb6ddb20b78d007e2809efe3ca"
+    },
+    "rog_process_guard.py": {
+      "bytes": 9637,
+      "sha256": "b0ce7d8bd120d046f84844277fcc18a62b70ab6bfd9acad4ee24b68f9a930cd8"
+    },
+    "rog_runtime_common.py": {
+      "bytes": 6533,
+      "sha256": "d326eb77c2caaa3bae735c93b369ebfad3bac09c7666afe152324305faa6881f"
+    },
+    "rog_runtime_guard.py": {
+      "bytes": 19092,
+      "sha256": "2332b2bd249191783fe35bcc49e9aa9b5328b16b077d5ac570e7362485f827d0"
+    },
+    "rog_science_child.py": {
+      "bytes": 4864,
+      "sha256": "56feeec7d134ad807a4fe963a96f87547ab34a26003ef40bd06c4243c656cda3"
+    }
+  },
+  "staging_root": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r3/staging"
+}

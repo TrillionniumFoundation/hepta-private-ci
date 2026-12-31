@@ -1,0 +1,11 @@
+{
+  "initial_transport_decode_failure": {
+    "chunk_id": "ee9242",
+    "exit_code": 1,
+    "original_token_count": 137,
+    "output": "Traceback (most recent call last):\n  File \"/home/agent/hepta-continuation-20261230/provider/quadratic_rog_science_r3/materialize_outcome.py\", line 55, in <module>\n    body=base64.b64decode(v[\"content\"],validate=True)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/base64.py\", line 88, in b64decode\n    return binascii.a2b_base64(s, strict_mode=validate)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbinascii.Error: Only base64 data is allowed\n",
+    "wall_time_seconds": 0.157507744
+  },
+  "resolution": "Strip only GitHub base64 transport whitespace, then verify the original Git blob and SHA256; original bytes unchanged.",
+  "scientific_execution_repeated": false
+}
