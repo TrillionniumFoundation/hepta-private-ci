@@ -1,0 +1,11 @@
+# 完整状态与模型可见 diff 的源码边界
+
+本批全文读取固定85f快照下4件world-state/context源，共47728 B。累计canonical语义覆盖1380/3898，剩2518；0生产改动、0编译/测试。
+
+WorldStateSection原合同明确Snapshot只需包含决定下一次应告知模型什么的比较值。JSON merge-patch、已保留history识别和恢复失败转Unknown均已接线，但并未构造完整forward执行checkpoint。
+
+一个直接的静态区分：保持所有environment、date、timezone、network、filesystem不变，仅改变subagents文本。EnvironmentsSnapshot中的subagents会改变，但render_diff判定不引用它，因此该section不产生新可见片段。这说明可见片段序列不是每一份typed snapshot的一一表示；其它agent通知通道是否补齐，仍须按其实际caller合同确定。
+
+同样，shell的None/Some差异本身在当前比较规则下不触发变更。这些选择适用于提示上下文，不能未经接合直接充当NDU控制器的权重代际、缓存、剩余物理预算或可行动作状态。应从实际执行owner取得这些状态，再按已证明的受控聚合条件判断encoder的表示是否充分。
+
+此批未把指纹或文本标记当作权限/费用真实性证明，也未把模块re-export扩张成其它文件的覆盖。完整源码和逐项范围附在同目录。
