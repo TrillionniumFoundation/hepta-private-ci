@@ -13,6 +13,7 @@ pub mod composition;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+pub mod authored_stopping;
 pub mod final_use_authorizer;
 pub mod lattice_query;
 pub mod native_app_server;
