@@ -1,0 +1,1047 @@
+{
+  "schema": "hcsn.controlled-belief.validation.v1",
+  "status": "passed",
+  "source_hashes_before": {
+    "qualify.py": "bd8916b69afdfba04358c531c20d16ff27ea3f06646357479811f1330f950734",
+    "model.py": "d2830e4b21420b3f432e9ecfe3baa4715f9458d6619b33c1c87b5802ea91cdab",
+    "CONTROLLED_BELIEF_PROTOCOL.json": "c7e505710d224c1ce9b524a6c853e45e48a9b5dfd07ce4a125ccc307dca70b13"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "device": "local_cpu"
+  },
+  "cases": [
+    {
+      "name": "interior_rate",
+      "parameters": {
+        "mu": 0.5,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 0.5000000000000001,
+        "information_cost": 0.045000000000000005,
+        "k_squared": 1.0,
+        "alpha": 0.09000000000000001,
+        "lower": 0.12079311034619877,
+        "upper": 0.8792068896538012,
+        "threshold_residual": 4.440892098500626e-16
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.7437202959072426,
+        "success_probability": 0.8792068896538012,
+        "rate": 0.5000000000000001,
+        "expected_time": 6.021626388735937,
+        "expected_effort": 3.0108131943679695,
+        "time_cost": 0.06021626388735937,
+        "linear_cost": 0.015054065971839848,
+        "quadratic_cost": 0.0602162638873594,
+        "expected_cost": 0.1354865937465586,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 50,
+          "value_max_error": 4.828434665493653e-05,
+          "time_normalized_error": 0.02696867989820732,
+          "success_max_error": 0.003605610346198329,
+          "cost_max_error": 0.003653894692853249,
+          "boundary_grid_error": 0.46151812431344297,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.1435297153639112e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 98,
+          "value_max_error": 7.909296152575074e-06,
+          "time_normalized_error": 0.002277354143115692,
+          "success_max_error": 0.00030063965381388336,
+          "cost_max_error": 0.0003085489499587424,
+          "boundary_grid_error": 0.07696375137311406,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 1.354472090042691e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 195,
+          "value_max_error": 1.707741770995419e-06,
+          "time_normalized_error": 0.0022315816856529947,
+          "success_max_error": 0.00030063965380677793,
+          "cost_max_error": 0.0003023473955177103,
+          "boundary_grid_error": 0.15392750274622813,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 6.328271240363392e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 389,
+          "value_max_error": 3.600954399107792e-07,
+          "time_normalized_error": 0.002220135186253872,
+          "success_max_error": 0.00030063965407067794,
+          "cost_max_error": 0.00030079654828077396,
+          "boundary_grid_error": 0.30785500549245626,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 3.0531133177191805e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "upper_rate_bound",
+      "parameters": {
+        "mu": 0.5,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 0.2
+      },
+      "plan": {
+        "rate": 0.2,
+        "information_cost": 0.063,
+        "k_squared": 1.0,
+        "alpha": 0.126,
+        "lower": 0.16826774476119866,
+        "upper": 0.8317322552388013,
+        "threshold_residual": 3.3306690738754696e-16
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.6981488358150378,
+        "success_probability": 0.8317322552388013,
+        "rate": 0.2,
+        "expected_time": 10.601858684425675,
+        "expected_effort": 2.120371736885135,
+        "time_cost": 0.10601858684425676,
+        "linear_cost": 0.010601858684425676,
+        "quadratic_cost": 0.01696297389508108,
+        "expected_cost": 0.1335834194237635,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 43,
+          "value_max_error": 4.1383047363674486e-05,
+          "time_normalized_error": 0.02685391387159122,
+          "success_max_error": 0.003607255238809892,
+          "cost_max_error": 0.0035872376398783934,
+          "boundary_grid_error": 0.46172867056657196,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.0325074129013956e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 86,
+          "value_max_error": 5.350723310537653e-06,
+          "time_normalized_error": 0.002238212791332247,
+          "success_max_error": 0.00029899476120331947,
+          "cost_max_error": 0.0002989881180641683,
+          "boundary_grid_error": 0.07654265886685607,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.4654943925052066e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 171,
+          "value_max_error": 1.1220081022056405e-06,
+          "time_normalized_error": 0.0022401368830175837,
+          "success_max_error": 0.00029899476124095603,
+          "cost_max_error": 0.0002992451448107802,
+          "boundary_grid_error": 0.15308531773371215,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 5.417888360170764e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 341,
+          "value_max_error": 2.830943683918008e-07,
+          "time_normalized_error": 0.0022403817543900474,
+          "success_max_error": 0.00029899476120465174,
+          "cost_max_error": 0.00029927785556603287,
+          "boundary_grid_error": 0.3061706354674243,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.0983215165415459e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "lower_rate_bound",
+      "parameters": {
+        "mu": 0.5,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 1.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 1.0,
+        "information_cost": 0.055,
+        "k_squared": 1.0,
+        "alpha": 0.11,
+        "lower": 0.147886977243596,
+        "upper": 0.852113022756404,
+        "threshold_residual": 1.1102230246251565e-16
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.7164510620665677,
+        "success_probability": 0.852113022756404,
+        "rate": 1.0,
+        "expected_time": 2.466581103451569,
+        "expected_effort": 2.466581103451569,
+        "time_cost": 0.024665811034515688,
+        "linear_cost": 0.012332905517257844,
+        "quadratic_cost": 0.09866324413806275,
+        "expected_cost": 0.1356619606898363,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 46,
+          "value_max_error": 2.4994279433587785e-05,
+          "time_normalized_error": 0.0042422874689209905,
+          "success_max_error": 0.0005505227564137627,
+          "cost_max_error": 0.00057551703584377,
+          "boundary_grid_error": 0.07046691281971107,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 1.0547118733938987e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 91,
+          "value_max_error": 5.467176913631633e-06,
+          "time_normalized_error": 0.0040983480593968094,
+          "success_max_error": 0.0005505227564168713,
+          "cost_max_error": 0.0005559899333271723,
+          "boundary_grid_error": 0.14093382563942214,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 1.4432899320127035e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 181,
+          "value_max_error": 1.0475378237062571e-06,
+          "time_normalized_error": 0.004062333768945383,
+          "success_max_error": 0.000550522756410321,
+          "cost_max_error": 0.0005511041640716696,
+          "boundary_grid_error": 0.2818676512788443,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 5.839773109528323e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 362,
+          "value_max_error": 6.236482832377988e-07,
+          "time_normalized_error": 0.003145048101239393,
+          "success_max_error": 0.00042603974359534114,
+          "cost_max_error": 0.00042666339187798273,
+          "boundary_grid_error": 0.43626469744231144,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.58792987040124e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "zero_linear_cost",
+      "parameters": {
+        "mu": 0.5,
+        "sigma": 1.0,
+        "c": 0.0,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 0.5000000000000001,
+        "information_cost": 0.04,
+        "k_squared": 1.0,
+        "alpha": 0.08,
+        "lower": 0.10672207229487596,
+        "upper": 0.893277927705124,
+        "threshold_residual": 0.0
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.7595842123577872,
+        "success_probability": 0.893277927705124,
+        "rate": 0.5000000000000001,
+        "expected_time": 6.684685767366843,
+        "expected_effort": 3.3423428836834224,
+        "time_cost": 0.06684685767366844,
+        "linear_cost": 0.0,
+        "quadratic_cost": 0.06684685767366846,
+        "expected_cost": 0.1336937153473369,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 51,
+          "value_max_error": 3.053228148941489e-05,
+          "time_normalized_error": 0.019886577872164173,
+          "success_max_error": 0.002652927705135033,
+          "cost_max_error": 0.0026587104692271657,
+          "boundary_grid_error": 0.33957474625587736,
+          "rate_relative_error": 4.596711900006767e-11,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 1.199040866595169e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 102,
+          "value_max_error": 6.253877404494013e-06,
+          "time_normalized_error": 0.0094213566333371,
+          "success_max_error": 0.0012533222948880596,
+          "cost_max_error": 0.0012595761722800007,
+          "boundary_grid_error": 0.3208505074882453,
+          "rate_relative_error": 4.596711900006767e-11,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.6653345369377348e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 202,
+          "value_max_error": 2.147150914844076e-06,
+          "time_normalized_error": 0.0052359580038495255,
+          "success_max_error": 0.0006998027051287048,
+          "cost_max_error": 0.0007000146667106022,
+          "boundary_grid_error": 0.35829898502350943,
+          "rate_relative_error": 4.596711900006767e-11,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 6.639133687258436e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 404,
+          "value_max_error": 3.2642574532282254e-07,
+          "time_normalized_error": 0.0020725448448412035,
+          "success_max_error": 0.0002767597948758471,
+          "cost_max_error": 0.00027708622062040254,
+          "boundary_grid_error": 0.28340202995298114,
+          "rate_relative_error": 4.596711900006767e-11,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 3.135269821541442e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "weak_signal",
+      "parameters": {
+        "mu": 0.2,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 0.5000000000000001,
+        "information_cost": 0.045000000000000005,
+        "k_squared": 0.16000000000000003,
+        "alpha": 0.5625,
+        "lower": 0.3923597931535602,
+        "upper": 0.6076402068464398,
+        "threshold_residual": 4.440892098500626e-16
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.5546727060398806,
+        "success_probability": 0.6076402068464398,
+        "rate": 0.5000000000000001,
+        "expected_time": 2.354111146958187,
+        "expected_effort": 1.1770555734790937,
+        "time_cost": 0.02354111146958187,
+        "linear_cost": 0.005885277867395469,
+        "quadratic_cost": 0.02354111146958188,
+        "expected_cost": 0.05296750080655922,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 15,
+          "value_max_error": 1.4214940375789631e-05,
+          "time_normalized_error": 0.03302039843072397,
+          "success_max_error": 0.0017347931535601768,
+          "cost_max_error": 0.0017490080939357635,
+          "boundary_grid_error": 0.22205352365570263,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 2.55351295663786e-15
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 29,
+          "value_max_error": 1.4818166924945864e-05,
+          "time_normalized_error": 0.033031788096686054,
+          "success_max_error": 0.0017347931535600658,
+          "cost_max_error": 0.0017496113204847753,
+          "boundary_grid_error": 0.44410704731140527,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 8.770761894538737e-15
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 56,
+          "value_max_error": 2.3583467512189316e-07,
+          "time_normalized_error": 0.004122912821597244,
+          "success_max_error": 0.00021833184644770576,
+          "cost_max_error": 0.00021837960556073122,
+          "boundary_grid_error": 0.11178590537718947,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.354472090042691e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 111,
+          "value_max_error": 2.3583467512189316e-07,
+          "time_normalized_error": 0.004118897254618323,
+          "success_max_error": 0.0002183318464469286,
+          "cost_max_error": 0.00021816691101037705,
+          "boundary_grid_error": 0.22357181075437893,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.1094237467877974e-14
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "strong_signal",
+      "parameters": {
+        "mu": 1.0,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 0.5000000000000001,
+        "information_cost": 0.045000000000000005,
+        "k_squared": 4.0,
+        "alpha": 0.022500000000000003,
+        "lower": 0.026152878044172323,
+        "upper": 0.9738471219558277,
+        "threshold_residual": 2.3314683517128287e-15
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.8967151029357942,
+        "success_probability": 0.9738471219558277,
+        "rate": 0.5000000000000001,
+        "expected_time": 3.4280897342237093,
+        "expected_effort": 1.714044867111855,
+        "time_cost": 0.0342808973422371,
+        "linear_cost": 0.008570224335559276,
+        "quadratic_cost": 0.03428089734223711,
+        "expected_cost": 0.07713201902003348,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 62,
+          "value_max_error": 7.289022415257751e-05,
+          "time_normalized_error": 0.03582669219070488,
+          "success_max_error": 0.002715378044171768,
+          "cost_max_error": 0.0027633852141589962,
+          "boundary_grid_error": 0.34756838965405734,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.4654943925052066e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 122,
+          "value_max_error": 2.3893012529141444e-05,
+          "time_normalized_error": 0.015645052674429682,
+          "success_max_error": 0.001190871955837891,
+          "cost_max_error": 0.001206733373944488,
+          "boundary_grid_error": 0.3048632206918853,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.9531932455029164e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 244,
+          "value_max_error": 8.708305073934497e-06,
+          "time_normalized_error": 0.009995347331598526,
+          "success_max_error": 0.0007622530442493725,
+          "cost_max_error": 0.0007709613492460612,
+          "boundary_grid_error": 0.39027355861622937,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 7.72715225139109e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 486,
+          "value_max_error": 1.8911793462361715e-06,
+          "time_normalized_error": 0.002803009429927157,
+          "success_max_error": 0.00021430945611544683,
+          "cost_max_error": 0.0002162006354568119,
+          "boundary_grid_error": 0.21945288276754127,
+          "rate_relative_error": 7.418536895897887e-09,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.927658115936538e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "fixed_rate",
+      "parameters": {
+        "mu": 0.5,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.75,
+        "u_max": 0.75
+      },
+      "plan": {
+        "rate": 0.75,
+        "information_cost": 0.04833333333333333,
+        "k_squared": 1.0,
+        "alpha": 0.09666666666666666,
+        "lower": 0.12999964619934823,
+        "upper": 0.8700003538006518,
+        "threshold_residual": 3.3306690738754696e-16
+      },
+      "at_half": {
+        "action": "observe",
+        "value": 0.7340180832831303,
+        "success_probability": 0.8700003538006518,
+        "rate": 0.75,
+        "expected_time": 3.7512350487592117,
+        "expected_effort": 2.813426286569409,
+        "time_cost": 0.03751235048759212,
+        "linear_cost": 0.014067131432847045,
+        "quadratic_cost": 0.08440278859708226,
+        "expected_cost": 0.13598227051752143,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 48,
+          "value_max_error": 2.95351810516431e-05,
+          "time_normalized_error": 0.020682743803101353,
+          "success_max_error": 0.002812853800661874,
+          "cost_max_error": 0.0028124864628779334,
+          "boundary_grid_error": 0.3600452864834267,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.0547118733938987e-14
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 96,
+          "value_max_error": 4.0571304252834395e-06,
+          "time_normalized_error": 0.008070561887194806,
+          "success_max_error": 0.0010933961993572217,
+          "cost_max_error": 0.001097453329772922,
+          "boundary_grid_error": 0.2799094270331466,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 1.1102230246251565e-16,
+          "absorption_probability_error": 1.3766765505351941e-14
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 190,
+          "value_max_error": 2.7824194750447617e-06,
+          "time_normalized_error": 0.006315750837829204,
+          "success_max_error": 0.0008597288006572112,
+          "cost_max_error": 0.0008588301389509667,
+          "boundary_grid_error": 0.44018114593370683,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 6.061817714453355e-14
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 380,
+          "value_max_error": 4.2697129520874455e-07,
+          "time_normalized_error": 0.0008595068393310667,
+          "success_max_error": 0.00011683369934756271,
+          "cost_max_error": 0.00011687769153757681,
+          "boundary_grid_error": 0.11963770813258634,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 2.220446049250313e-16,
+          "absorption_probability_error": 2.936539900133539e-13
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    },
+    {
+      "name": "no_signal",
+      "parameters": {
+        "mu": 0.0,
+        "sigma": 1.0,
+        "c": 0.005,
+        "eta": 0.01,
+        "r": 0.08,
+        "u_min": 0.0,
+        "u_max": 4.0
+      },
+      "plan": {
+        "rate": 0.0,
+        "information_cost": 0.0,
+        "k_squared": 0.0,
+        "alpha": 0.0,
+        "lower": 0.5,
+        "upper": 0.5,
+        "threshold_residual": 0.0
+      },
+      "at_half": {
+        "action": "stop_minus",
+        "value": 0.5,
+        "success_probability": 0.5,
+        "rate": 0.0,
+        "expected_time": 0.0,
+        "expected_effort": 0.0,
+        "time_cost": 0.0,
+        "linear_cost": 0.0,
+        "quadratic_cost": 0.0,
+        "expected_cost": 0.0,
+        "value_derivative": null,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "grids": [
+        {
+          "intervals": 128,
+          "reference_iterations": 0,
+          "value_max_error": 0.0,
+          "time_normalized_error": 0.0,
+          "success_max_error": 0.0,
+          "cost_max_error": 0.0,
+          "boundary_grid_error": 0.0,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 0.0,
+          "absorption_probability_error": 0.0
+        },
+        {
+          "intervals": 256,
+          "reference_iterations": 0,
+          "value_max_error": 0.0,
+          "time_normalized_error": 0.0,
+          "success_max_error": 0.0,
+          "cost_max_error": 0.0,
+          "boundary_grid_error": 0.0,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 0.0,
+          "absorption_probability_error": 0.0
+        },
+        {
+          "intervals": 512,
+          "reference_iterations": 0,
+          "value_max_error": 0.0,
+          "time_normalized_error": 0.0,
+          "success_max_error": 0.0,
+          "cost_max_error": 0.0,
+          "boundary_grid_error": 0.0,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 0.0,
+          "absorption_probability_error": 0.0
+        },
+        {
+          "intervals": 1024,
+          "reference_iterations": 0,
+          "value_max_error": 0.0,
+          "time_normalized_error": 0.0,
+          "success_max_error": 0.0,
+          "cost_max_error": 0.0,
+          "boundary_grid_error": 0.0,
+          "rate_relative_error": 0.0,
+          "bellman_value_residual": 0.0,
+          "absorption_probability_error": 0.0
+        }
+      ],
+      "checks": {
+        "value": true,
+        "time": true,
+        "success": true,
+        "cost": true,
+        "boundary": true,
+        "rate": true,
+        "bellman": true,
+        "absorption": true,
+        "refinement": true,
+        "endpoints": true
+      },
+      "passed": true
+    }
+  ],
+  "rejections": [
+    {
+      "input": {
+        "mu": "-1"
+      },
+      "rejected": true,
+      "reason": "mu and c must be nonnegative"
+    },
+    {
+      "input": {
+        "sigma": "0"
+      },
+      "rejected": true,
+      "reason": "sigma, eta and r must be strictly positive"
+    },
+    {
+      "input": {
+        "eta": "0"
+      },
+      "rejected": true,
+      "reason": "sigma, eta and r must be strictly positive"
+    },
+    {
+      "input": {
+        "r": "0"
+      },
+      "rejected": true,
+      "reason": "sigma, eta and r must be strictly positive"
+    },
+    {
+      "input": {
+        "c": "-1"
+      },
+      "rejected": true,
+      "reason": "mu and c must be nonnegative"
+    },
+    {
+      "input": {
+        "u_min": "-1"
+      },
+      "rejected": true,
+      "reason": "require 0 <= u_min <= u_max and u_max > 0"
+    },
+    {
+      "input": {
+        "u_max": "0"
+      },
+      "rejected": true,
+      "reason": "require 0 <= u_min <= u_max and u_max > 0"
+    },
+    {
+      "input": {
+        "u_min": "5"
+      },
+      "rejected": true,
+      "reason": "require 0 <= u_min <= u_max and u_max > 0"
+    },
+    {
+      "input": {
+        "mu": "True"
+      },
+      "rejected": true,
+      "reason": "mu must be a finite real number, not bool"
+    },
+    {
+      "input": {
+        "sigma": "nan"
+      },
+      "rejected": true,
+      "reason": "sigma must be finite"
+    },
+    {
+      "input": {
+        "eta": "inf"
+      },
+      "rejected": true,
+      "reason": "eta must be finite"
+    },
+    {
+      "input": {
+        "mu": "1e+300",
+        "sigma": "1e-300"
+      },
+      "rejected": true,
+      "reason": "signal-to-noise scale is not representable"
+    },
+    {
+      "input": {
+        "mu": "1e-300"
+      },
+      "rejected": true,
+      "reason": "signal-to-noise scale is not representable"
+    },
+    {
+      "input": {
+        "mu": "1000000.0",
+        "eta": "1e-15",
+        "r": "1e-15",
+        "c": "0"
+      },
+      "rejected": true,
+      "reason": "threshold is beyond the representable belief interval"
+    },
+    {
+      "prior": "-0.01",
+      "rejected": true,
+      "reason": "prior must lie in [0,1]"
+    },
+    {
+      "prior": "1.01",
+      "rejected": true,
+      "reason": "prior must lie in [0,1]"
+    },
+    {
+      "prior": "True",
+      "rejected": true,
+      "reason": "prior must be a finite real number, not bool"
+    },
+    {
+      "prior": "nan",
+      "rejected": true,
+      "reason": "prior must be finite"
+    },
+    {
+      "prior": "inf",
+      "rejected": true,
+      "reason": "prior must be finite"
+    }
+  ],
+  "fixed_rate_comparisons": [
+    {
+      "rate": 0.1,
+      "own_optimal_threshold": 0.7400154120528818,
+      "at_half": {
+        "action": "observe",
+        "value": 0.6305498510851383,
+        "success_probability": 0.7400154120528818,
+        "rate": 0.1,
+        "expected_time": 10.042712015389311,
+        "expected_effort": 1.0042712015389312,
+        "time_cost": 0.10042712015389312,
+        "linear_cost": 0.005021356007694656,
+        "quadratic_cost": 0.004017084806155725,
+        "expected_cost": 0.1094655609677435,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "value_gap_to_optimum": 0.11317044482210437
+    },
+    {
+      "rate": 0.5,
+      "own_optimal_threshold": 0.8792068896538012,
+      "at_half": {
+        "action": "observe",
+        "value": 0.7437202959072426,
+        "success_probability": 0.8792068896538012,
+        "rate": 0.5,
+        "expected_time": 6.021626388735939,
+        "expected_effort": 3.0108131943679695,
+        "time_cost": 0.06021626388735939,
+        "linear_cost": 0.015054065971839848,
+        "quadratic_cost": 0.06021626388735939,
+        "expected_cost": 0.13548659374655864,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "value_gap_to_optimum": 0.0
+    },
+    {
+      "rate": 1.0,
+      "own_optimal_threshold": 0.852113022756404,
+      "at_half": {
+        "action": "observe",
+        "value": 0.7164510620665677,
+        "success_probability": 0.852113022756404,
+        "rate": 1.0,
+        "expected_time": 2.466581103451569,
+        "expected_effort": 2.466581103451569,
+        "time_cost": 0.024665811034515688,
+        "linear_cost": 0.012332905517257844,
+        "quadratic_cost": 0.09866324413806275,
+        "expected_cost": 0.1356619606898363,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "value_gap_to_optimum": 0.027269233840674922
+    },
+    {
+      "rate": 2.0,
+      "own_optimal_threshold": 0.7727927173044987,
+      "at_half": {
+        "action": "observe",
+        "value": 0.6525747883058255,
+        "success_probability": 0.7727927173044987,
+        "rate": 2.0,
+        "expected_time": 0.6678773833259622,
+        "expected_effort": 1.3357547666519245,
+        "time_cost": 0.006678773833259623,
+        "linear_cost": 0.006678773833259623,
+        "quadratic_cost": 0.10686038133215396,
+        "expected_cost": 0.1202179289986732,
+        "value_derivative": 0.0,
+        "bsde_z": 0.0,
+        "qualification": "binary64_research"
+      },
+      "value_gap_to_optimum": 0.09114550760141715
+    }
+  ],
+  "elapsed_seconds": 0.39144953100003477,
+  "cpu_seconds": 0.38415816699999994,
+  "source_hashes_after": {
+    "qualify.py": "bd8916b69afdfba04358c531c20d16ff27ea3f06646357479811f1330f950734",
+    "model.py": "d2830e4b21420b3f432e9ecfe3baa4715f9458d6619b33c1c87b5802ea91cdab",
+    "CONTROLLED_BELIEF_PROTOCOL.json": "c7e505710d224c1ce9b524a6c853e45e48a9b5dfd07ce4a125ccc307dca70b13"
+  },
+  "counts": {
+    "model_training": 0,
+    "external_sensor_trajectories": 0,
+    "hia_executions": 0,
+    "ctmc_grid_solves": 28,
+    "no_signal_grid_checks": 4
+  },
+  "arrays": {
+    "filename": "results.npz",
+    "sha256": "e84bc7c6079f1df76bc60dfcd3d906bf3974693544ccfcbeed1cfec476e7b4ff",
+    "columns": [
+      "prior",
+      "candidate_value",
+      "ctmc_value",
+      "candidate_time",
+      "ctmc_time",
+      "candidate_cost",
+      "ctmc_cost"
+    ]
+  }
+}

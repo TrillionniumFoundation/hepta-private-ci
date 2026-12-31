@@ -18,16 +18,29 @@ use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedHcsnLatticeModelV1;
 use crate::PublishedHcsnPenPhaseModelV1;
+use crate::PublishedHcsnThreeStepModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_lattice_runtime.rs"]
+mod lattice;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_stopping_runtime.rs"]
+mod stopping;
+
+#[path = "hcsn_authored_stopping.rs"]
+mod authored;
+pub use authored::HcsnAuthoredStoppingIntentV1;
+pub use authored::HcsnAuthoredStoppingReceiptV1;
+pub use authored::HcsnAuthoredStoppingRequestV1;
+pub use authored::hcsn_authored_stopping_intent_digest_v1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -50,6 +63,10 @@ const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 #[cfg(test)]
 #[path = "hcsn_pen_runtime_tests.rs"]
 mod pen_tests;
+
+#[cfg(test)]
+#[path = "hcsn_lattice_runtime_tests.rs"]
+mod lattice_tests;
 
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
@@ -157,6 +174,8 @@ struct ResidentModel {
 enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
+    Lattice(Box<PublishedHcsnLatticeModelV1>),
+    ThreeStep(Box<PublishedHcsnThreeStepModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -232,6 +251,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     publication.receipt().clone(),
                                 ))
                             }
+                            SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => {
+                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                ))
+                            }
+                            SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(
+                                receipt,
+                            ) => receipt.map(|receipt| {
+                                SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                )
+                            }),
                             SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
                                 receipt.map(|receipt| {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
@@ -243,7 +274,10 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
+                            | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -569,6 +603,34 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.predict_pen_phase(&model, &points, state, cancellation)
                     .await?
             }
+            Request::PublishAuthoredStopping { request } => {
+                self.publish_authored_stopping(*request, state, cancellation)?
+            }
+            Request::HistoricalAuthoredStopping { intent } => {
+                self.historical_authored_stopping(*intent, state, cancellation)?
+            }
+            Request::LoadThreeStep {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_three_step(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictThreeStep {
+                model,
+                clocked_state,
+            } => self.predict_three_step(&model, clocked_state, state, cancellation)?,
+            Request::CompareStopping {
+                candidate,
+                baseline,
+            } => self.compare_stopping(&candidate, &baseline, state, cancellation)?,
+            Request::LoadLattice {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_lattice(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictLattice {
+                model,
+                belief_state,
+            } => self.predict_lattice(&model, belief_state, state, cancellation)?,
         })
     }
 }

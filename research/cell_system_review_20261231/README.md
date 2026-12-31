@@ -82,3 +82,28 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 固定 `e5f6da5` 已有两份原成功执行回执：R9 两 cell 耦合字段与 R10 物理时钟字段均经过一次实际写入及读回，不能继续记作早期 source-only 状态。新的独立标准库检查重新读取八份固定输入，按各自 F64/F32 的真实 R8 查询核对字段 hex、原 manifest、一次舍入、全盒顶点和精确分数界，实际 282 项检查通过；没有重跑原 compiler、ODE 或网络。
 
 R9 的分量固定点误差界分别约 `1.059e−12`、`1.260e−6`；R10 保留原 c 和物理 h，按 `1/(h+s*mean)` 重算后误差界约 `7.230e−13`、`5.826e−9`，全部满足各自原门。这是保存字段与条件推导的一致性，尚无耦合轨迹或 Agentd 采用。完整报告、原执行身份、计时范围与可复核脚本见 [R9/R10 保存结果审查](r9_r10_saved_review/R9_R10_SAVED_RESULT_REVIEW_ZH.md)。
+
+## Regime HIA 原始调用归档的独立复核
+
+固定 `0dd9807` 的完整原始 ZIP 已按原 SHA256 恢复。新的标准库 V2 检查器实际 **2,084/2,084 项通过**，读取 330 个成员和 329 项 manifest，核对 12 份固定 Git 文件、105 次原主进程与 1 次原冷进程调用的全部返回缓冲区，并用两份实际 F32 模型的 64 步保存观察建立独立整数和精确有理参照。最大分量误差约 `6.205e−8`，小于原 `2e−6` 门。
+
+V2 首次因模型记录顺序关联错误而失败的源码和结果保留；修正只影响检查器，不改变原科学输入。此前 1,977 项未发布检查器的原文件未恢复，故本次使用新的明确身份。新增 native、provider 和独立科学样本均为 0；12 个安装 admission 观测另列，不与 106 次 owned 调用混计。完整报告、检查器和实际结果见 [Regime 原始归档审查](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_REVIEW_ZH.md)。
+
+这一结果支持 PRED/Belief 某个解析 kernel 的有限原生正确性。它不关闭原逐族任务保持失败、全部成本净收益、真实采用或系统 RSI 的独立义务。第14节原工作区门是其当时快照，后续阶段以各自原测试回执验收。
+
+## CTMC、任务质量与后续状态
+
+[CTMC原始归档复核](CTMC_RAW_INDEPENDENT_REVIEW_ZH.md) 已完整读取8,350,220字节原ZIP，63,101项字节/结构/保存算术检查通过，36个固定点均保留原过门结果。没有重新生成矩阵幂或轨迹；旧state_barycentric R4与posterior-validation R4分别记录。
+
+[Regime完整面板复核](REGIME_PANEL_INDEPENDENT_REVIEW_ZH.md) 重聚合2,560记录、1,280镜像pairs和14个方法，31,019项检查通过。新四族有限均值改善仍未消除Markov和高hazard门失败；原失败prefix/恢复batch不在completed ZIP内，原件比较缺口明确保留。
+
+[固定b648研究矩阵](CURRENT_RESEARCH_STATE_MATRIX_ZH.md) 区分Dense64/renewal实际退化、Integer Bellman 526原生+6VM、Stopping 115原生+12VM、CTMC R16已执行和R17 science0。矩阵不追随之后的新头，也不是本次重跑全部资格。
+
+其后，本任务已发布[任意先验参数编译](../hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)：140个保存头、60独立穷举条件/398策略，6,581项检查通过；同目标7先验另核1,408策略，57项通过；从全停止出发最多N+1次策略求值。这是实际新增CPU参数构造，与前述只读复核分别计账，新schema尚无HIA或生产采用资格。
+
+## 精确条件重基：已完成的独立 CPU 实现
+
+任意先验停止场新增 `propose_exact_rebase` / `verify_exact_rebase`：以保存当前行的精确 posterior 重建轨道，并逐项验证可达 Q/V/T、成功率、动作及两符号转移。同一冻结协议的 16 个原头、121 个当前行共 2,357 项检查通过，121 个新头均已保存重开；另有 21 次独立稠密全策略求解、672 个策略作对照。完整原件、所有拒绝与一次真实退出记录见[精确条件重基报告](../hcsn_binary_stopping_field_20261231/EXACT_REBASE_ZH.md)。
+
+这闭合了静态二元 IID 模型中“条件未来如何精确改写先验”的数学与 CPU 实现缺口。`current_state` 只验证保存头内的有效行，原 owner 的真实当前性仍须独立证明；105 个 case 的 task identity 改变，不能沿用旧 objective-class 权限。净索引归零不重置观察次数、已付费用或绝对截止。可达图限定于 Loaded head 允许的最优策略转移；没有新增实际 Cell journal 迁移或 HIA 执行资格。原 N+1 策略求值界另经[独立静审](../hcsn_binary_stopping_field_20261231/STATIC_REVIEW_ZH.md)。
+

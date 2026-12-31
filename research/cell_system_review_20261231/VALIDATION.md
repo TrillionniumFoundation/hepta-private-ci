@@ -259,3 +259,46 @@ UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UN
 原R9 compiler/wrapper部分窗口为0.089397820/0.252706039秒；R10为0.023611217/0.071088804秒。wrapper计时在imports、配置读取、目录创建之后开始，在最终manifest及receipt写入之前结束；RUSAGE_SELF是累计CPU，不能除以上述窗口解释并行度。原R8求解成本另记，新增ODE调用0不等于基础包围免费。
 
 只读检查器首版因CORE_SHA转录为59字符在身份检查拒绝，未进入字段检查；恢复原64字符固定身份后，以新结果文件取得282项通过。首版失败源码/JSON保留在执行证据，不改写为成功。最终检查器 SHA256 `57b6ca556af3df43cb4b8dce5488d5c61330619c8a90913fd92eaaff3231dc0e`，结果 SHA256 `13734eb1126ee304a25d440d66fdee84284a71fb09d6fa1db6e1c8a8f3791359`。完整范围和原UUID见 [R9/R10报告](r9_r10_saved_review/R9_R10_SAVED_RESULT_REVIEW_ZH.md)、[282项结果](r9_r10_saved_review/R9_R10_SAVED_RESULT_RECHECK_V2.json)和[只读检查器](r9_r10_saved_review/recheck_saved_r9_r10.py)。
+
+## 17. Regime HIA 原始调用归档与 V2 独立复核
+
+原科学实现固定于 `0dd9807fb9c952073545444ebdaa62d13532c4fd`；归档 1,222,262 字节，SHA256 `27840da4ffa4ad624433a55308ed9085e7aa2241fe647541d97a737a1bc21120`。恢复时旧临时工作目录及尚未发布的 1,977 项检查器原文件已不存在。本次重新从保存文件恢复原科学 ZIP，编写独立 V2，保留两者身份，不从历史摘要声称恢复旧源码。
+
+V2 实际第二次运行 exit 0，2,084/2,084 项检查通过。覆盖 ZIP 完整身份、330 个唯一安全成员/CRC、329 项 manifest、12 份固定 Git 来源、完整两份 181 个 F32 模型、实际 Q16 字段、105 次主进程与 1 次冷进程调用、全部两个缓冲区的输入/返回身份与独立整数公式、17 个拒绝的状态不变，以及冷 checkpoint 继续和最终身份。12 个安装 admission workload 观测单列，检查完成数、图像及终止状态，不被混入 106 次 owned 算术核对。
+
+独立 Fraction 参照仅使用两模型各32步的保存观察与原 F32 字节，不导入上游模型或求解器。最大分量误差 `6.204850290106185e−8`，最大 L1 误差 `5.308319139881658e−7`；最大质量缺失15个Q30单位，满足原K=12解析上界23。有限步骤小误差不代替全历史一致误差或机器码 lowering 证明。原主/冷 admission 子进程 wall 分别为1,111,341,995和454,866,972 ns；原完整资格79.619秒和外部成本缺失另记，净收益与采用仍未证明。
+
+首轮 V2 实际exit 1，在 `main-call-42/trace-link` 处失败（1,623/1,624）。原 JSON 排序顺序不同于实际 control→candidate 执行；修正固定顺序及严格 `>` 符号比较后通过。两份失败原件已保留于本任务设备备份，待同原执行材料归档；没有修改原数据或科学模型。最终检查器 SHA256 `3e5c3bf49312d202736a5b36e8e856cb67b9b8441976d647c5f0b2aed81f6f9f`；实际结果 SHA256 `f11b46207a867a5977104b954c993521812bc9d098a1f1cf590542ab0fe2799d`。检查器0.624929秒计时截止结果写出前，不是原生性能。
+
+新增科学样本、native 和 provider 调用均为0。原 regime panel 的逐族保持失败、真实观察来源、同目标任务提升、发布/采用/下一任务收益和全系统RSI分别验收。见 [完整报告](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_REVIEW_ZH.md)、[2,084项实际结果](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_RECHECK_V2.json)、[只读检查器](regime_native_saved_review/recheck_native_archive_v2.py)及[实际失败与修订身份](regime_native_saved_review/EXECUTION_HISTORY.json)。
+
+## 18. CTMC R5 完整归档复核
+
+原结果ba65f02c、科学源91a95f43。外层ZIP8,350,220字节、SHA256 `029d2916828923c54cb472af6d80d0c8535f1af075f58fc9afed289fee973188`；内层8,341,086字节。V3实际exit0、63,101项通过，覆盖9/8成员、18份固定文本来源、4,980日志事件、6生成元/1,704行、24表/8,472权重、693,672已存power值解析、84,720已存dot terms和72累计分量。36固定点仍全过原coarse0.02/fine0.01门，最大保守误差约0.00816059/0.00143437。
+
+没有重新执行生成元幂递推、完整指数Taylor证明、ODE、模型或provider。V1误判日志无嵌套、V2误判NPY无padding，两份审核器失败保留，V3按真实schema修正。原科学14.530555、含内归档15.232922、wrapper15.505753秒为嵌套区间，不累加。完整限制见 [CTMC报告](CTMC_RAW_INDEPENDENT_REVIEW_ZH.md)、[机器结果](CTMC_RAW_READONLY_RECHECK_V3.json)。后来的R16时间域/算术资格按[固定研究矩阵](CURRENT_RESEARCH_STATE_MATRIX_ZH.md)单列，不追溯扩大R5量词。
+
+## 19. Regime 原面板重聚合
+
+原ZIP670,011字节、SHA256 `d3fae97045993bf4b274ae2d5de81f954fd51cc78360ac10668b1f41d8c340c2`。标准库检查器exit0、31,019项通过：全部2,560记录、1,280镜像seed clusters、8冻结评价源、INPUTS重构和14方法计数/NLL/成本/门相符，模型forward与新观察均0。
+
+Markov、高hazard相对原fast分别−4.6875、−3.90625个百分点，旧门保持失败。新四族准确率+3.3203125个百分点和NLL改善0.01860134547不覆盖失败；总体差11/1280而同时下界约−0.08320790，promotion_eligible/production_adoption均false。最终362+2,198无重号/缺口，但completed包没有原失败prefix和恢复batch，不能声称已独立核对历史输出原件。finish elapsed=0.0不是实验零成本，失败运行完整成本仍未知。见[面板报告](REGIME_PANEL_INDEPENDENT_REVIEW_ZH.md)及[实际结果](REGIME_PANEL_SAVED_RECHECK.json)。
+
+## 20. 后续任意先验：实际新参数构造
+
+`85860ef707d89eec61b70dfad0b8ff2b19b3c572` 已发布新编译器。全停止起点的继续集合单调增加，最多N+1次价值求值、策略阶段O(N²)有理运算；定位、T求解、loader重建、位数和输出另计。
+
+两协议先冻结后实际执行：140保存/重开头、60穷举条件/398策略与其他检查合计6,581/6,581；同p=3/4,c=1/64的7先验另核1,408策略，57/57。b=1/3的候选37/42，对三步413/512差799/10752。CPU窗口1.369533/7.982404秒截止写结果前，没有新增外部样本/provider/native/梯度或采用。
+
+14发布文件共434,605字节，13文本与240,500字节ZIP从固定提交全量读回相等；162成员保存两原运行的147权重、源码及结果。见[实现/证明](../hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)、[资格摘要](../hcsn_binary_stopping_field_20261231/arbitrary_prior_qualification/QUALIFICATION.json)。该CPU求解与旧CTMC/panel的“只读、0新科学调用”范围分别记账，新schema不继承旧HIA资格。
+
+## 21. 任意先验停止场的精确条件重基
+
+固定依赖为 `85860ef707d89eec61b70dfad0b8ff2b19b3c572` 的五份源码；新增两个模块，不更改已发表的 solver、loader 或原半先验实现。冻结协议 `2dafb07553426a59c821c998840332f70bcc1cbda4a485d5da1d0d363013b66d` 在本地 CPU 唯一执行，真实 exit 0，2,357/2,357 检查通过。16 个原头的全部 121 个保存行形成 331 个可达行对应、340 个双符号边对应，121 份新头实际落盘重开。21 次独立稠密穷举共 672 个完整策略，逐项对照 Q/V/T/成功率；662 次 forward 和 682 次 observe 是实际 API 调用。
+
+原 `RESULT.json` 为 179,018 字节，SHA-256 `fab730d7082bf01f02ad1988edec32fca4388fb3267ca994f9c0f69274d300e9`。原输出 272 文件、823,535 字节，271 条 manifest 在交付端与 root 再次逐字节核对，另一个文件为 manifest 自身。模块入口至 RESULT 写入读回为 5.395986409 秒，未包含随后 receipt、manifest 与 stdout；60 秒内部、90 秒外部及 16 MiB 是事前上限。原件 ZIP 为 352,358 字节，SHA-256 `ccbec54929c4acf15dc27dbddb4b79c82c95ec5165216c77cbf921b0f33cb4a1`，275 成员均保留于 [EXACT_REBASE_RAW.zip](../hcsn_binary_stopping_field_20261231/rebase_qualification/EXACT_REBASE_RAW.zip)。
+
+20 个非终端命名拒绝覆盖无效 current、原头/声明篡改、合法但不匹配的 prior/p/c、六项构造预算及重基 posterior 超过 64 位。161 次 terminal-observe 拒绝另计。`positive, negative` 两步的原反例实证净索引回到零而已用观察数为 2、已付模型费用为 1/32。105 个重基的 task identity 改变，16 个相同；两种情况都不签发权限。所有 331/340 对应只覆盖 Loaded head 的允许转移图；一般条件未来的等价由赔率恒等式和原停止定理给出。
+
+新 external samples/provider/native/训练/owner 写入/签名均为 0。没有据此声明实际状态迁移、物理 action clock、完整成本或 RSI 资格。五份依赖、一次原终态、协议与原件可由[交付清单](../hcsn_binary_stopping_field_20261231/rebase_qualification/DELIVERY_MANIFEST.json)复核；独立 N+1 静审的 0 执行口径不与本次新实验混淆。
+

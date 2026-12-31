@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "all manifest members and frozen dependencies",
+    "all owned intents and completions",
+    "SQLite owner/lease/call lineage and stored artifact references",
+    "all original readonly and mutable bytes",
+    "normal rejection preserves the whole mutable buffer",
+    "native and non-native Core VM admission counted separately",
+    "same numerical runtime in separate successful main/cold processes"
+  ],
+  "input_archive": {
+    "bytes": 1940938,
+    "sha256": "d25643a3bf874251e5ce197d131e4135a511e5dd163724fef1df156aadb86c1b"
+  },
+  "new_execution": {
+    "candidate_imports": 0,
+    "core_vm_calls": 0,
+    "gpu_calls": 0,
+    "native_calls": 0,
+    "reference_calls": 0,
+    "scientific_samples": 0
+  },
+  "reviewer": {
+    "bytes": 28185,
+    "sha256": "57de8de2c163207380cc3c81addbe61a05042ed629ca584d327cbe2bfa726ac0"
+  },
+  "schema": "hepta.lattice-stopping-retained-independent-review.v1",
+  "scope": "retained record consistency; no independent compiler refinement or external event authority"
+}

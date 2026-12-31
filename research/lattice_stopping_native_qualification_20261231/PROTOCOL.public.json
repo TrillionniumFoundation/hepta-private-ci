@@ -1,0 +1,76 @@
+{
+  "acceptance_and_budget_unchanged": true,
+  "admission_cases_per_instance": 3,
+  "budget_scope": "finite qualification, not a worst-case stopping-time claim",
+  "build_evaluation_scope": "12 actual native admission executions plus separately recorded HIA VM/reference/encoding work",
+  "build_instances": 2,
+  "changed_cost_scope": "a different objective, not same-objective improvement",
+  "clock_scope": "stateless event; query does not advance; no hard lifetime counter",
+  "code_generation_or_smoke_is_not_native": true,
+  "cold_owned_calls": 1,
+  "cold_scope": "fresh process and owned service, one fixed transition with the same image/source contract",
+  "controller": "source/tools/hcsn/lattice_stopping_native_20261231/launch_v3.py",
+  "cost_region": {
+    "lower_inclusive": "27/2564",
+    "upper_exclusive": "9/332"
+  },
+  "custody_revision": 3,
+  "expected_main_status_counts": {
+    "0": 59,
+    "10": 15,
+    "11": 6,
+    "12": 14,
+    "13": 8
+  },
+  "expected_platform": {
+    "byteorder": "little",
+    "machine": "x86_64",
+    "python_prefix": "3.14.4",
+    "system": "Linux"
+  },
+  "external_actions": 0,
+  "failure_rule": "retain failure, fence unresolved intent, never replay an uncertain request",
+  "gpu_calls": 0,
+  "gradient_steps": 0,
+  "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "hepta_tree": "fdff72db1a19bb025a975bceb5e6e7366ddf7549",
+  "immutable_world_model": {
+    "correct_probability": "3/4",
+    "hazard": "0",
+    "hidden_state": "fixed binary"
+  },
+  "input_bytes": 624,
+  "library_barriers": [
+    "temporary v3 custody condition before execution",
+    "upload complete private original and evidence to Library after local transfer recovery; verify returned xattrs"
+  ],
+  "library_status": "pending; local executor transfer unavailable; not reported as passed",
+  "main_owned_calls": 102,
+  "maximum_attempts": 1,
+  "maximum_native_attempts_per_phase": 1,
+  "native_admission_calls_per_instance": 6,
+  "native_attempts_already_started": 0,
+  "new_scientific_samples": 0,
+  "numerical_output_commit": "complete returned numerical record only; not an owner or device transaction",
+  "output_bytes": 96,
+  "persistence": "complete private originals retained on an authorized persistent task filesystem",
+  "phase_rule": "separate durable main and cold processes; each phase directory created once",
+  "planned_native_admission_calls": 12,
+  "planned_owned_calls": 103,
+  "planned_total_native_calls": 115,
+  "preparation_revision": 2,
+  "previous_preflight": {
+    "actual_native_calls": 0,
+    "fixed_scope": "VerifiedProgram.as_dict serialization only",
+    "status": "known serialization failure before native; retained in complete private evidence"
+  },
+  "production_adoption": false,
+  "public_derivative": "No private host paths, service URI or Library ID; omitted private preparation metadata retains original digest; numerical runtime/heads/cases unchanged",
+  "reference_preparation_calls": 102,
+  "reference_revision_scope": "Existing CASES and five complete HEAD files copied byte-for-byte; no reference evaluator rerun",
+  "schema": "hepta.lattice-stopping-native-plan.v1",
+  "service_buffer_limit": 1024,
+  "source_id": "0db0174601842e1a04ea59ec2e51b042c23ac060336231b3cedfd00a42321587",
+  "state_scope": "nine symbolic posterior states; caller must supply trusted state provenance",
+  "temporary_custody_condition": "Before native: complete private original fsynced on the persistent host plus an independently read-back-equal immutable public Git derivative binding the private original digest"
+}

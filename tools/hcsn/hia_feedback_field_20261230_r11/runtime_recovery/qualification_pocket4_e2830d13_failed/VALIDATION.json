@@ -1,0 +1,372 @@
+{
+  "schema": "hepta.hcsn.observer.isolated-qualification.v1",
+  "accepted": false,
+  "preparation_sha256": "eaf45dd8dc21f0277a4a38c2da1924c83618e25c95926003e2767ad4a808eb9e",
+  "preparation_accepted": false,
+  "source_preparation_failure_preserved": [
+    {
+      "stage": "preparation",
+      "type": "TimeoutError",
+      "message": "The read operation timed out"
+    }
+  ],
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "phases": [
+    {
+      "name": "rust_version",
+      "args": [
+        "$PROVIDER_HOME/.cargo/bin/rustc",
+        "+1.95.0",
+        "--version"
+      ],
+      "kind": "toolchain",
+      "status": "completed",
+      "started": 404683.849889842,
+      "popen_attempted": true,
+      "popen_returned": true,
+      "returncode": 0,
+      "reaped": true,
+      "execution_count": 1,
+      "cleanup_errors": [],
+      "cleanup_signals": [
+        15,
+        9
+      ],
+      "pid": 1275304,
+      "pgid": 1275304,
+      "child_handshake": {
+        "pid": 1275304,
+        "ppid": 1275287,
+        "pgid": 1275304,
+        "pdeathsig": 9,
+        "rlimit_as": [
+          4026531840,
+          4026531840
+        ],
+        "rlimit_cpu": [
+          1800,
+          1805
+        ],
+        "affinity": [
+          1
+        ]
+      },
+      "exit_observed_without_reap": {
+        "code": 1,
+        "status": 0
+      },
+      "actual_exit_code": 0,
+      "group_absence_observation": true,
+      "elapsed_seconds": 0.20360453304601833,
+      "children_user_seconds": 0.002069,
+      "children_system_seconds": 0.022768999999999998,
+      "cumulative_children_maxrss_kib": 28168,
+      "disk_free_after": 848766578688,
+      "stdout": {
+        "bytes": 36,
+        "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+        "git_blob": "6a918f1ffa8e85538fc4c43679f0e746a349ba10"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "nextest_version",
+      "args": [
+        "$PROVIDER_HOME/work/hcsn-audit-3c210f35677b/process_record_observer_ee6104_v1/qualification_formatted_v1/tool_bin/cargo-nextest",
+        "--version"
+      ],
+      "kind": "toolchain",
+      "status": "completed",
+      "started": 404684.054266745,
+      "popen_attempted": true,
+      "popen_returned": true,
+      "returncode": 0,
+      "reaped": true,
+      "execution_count": 1,
+      "cleanup_errors": [],
+      "cleanup_signals": [
+        15,
+        9
+      ],
+      "pid": 1275308,
+      "pgid": 1275308,
+      "child_handshake": {
+        "pid": 1275308,
+        "ppid": 1275287,
+        "pgid": 1275308,
+        "pdeathsig": 9,
+        "rlimit_as": [
+          4026531840,
+          4026531840
+        ],
+        "rlimit_cpu": [
+          1800,
+          1805
+        ],
+        "affinity": [
+          1
+        ]
+      },
+      "exit_observed_without_reap": {
+        "code": 1,
+        "status": 0
+      },
+      "actual_exit_code": 0,
+      "group_absence_observation": true,
+      "elapsed_seconds": 0.16286410903558135,
+      "children_user_seconds": 0.00208,
+      "children_system_seconds": 0.002080000000000002,
+      "cumulative_children_maxrss_kib": 28168,
+      "disk_free_after": 848766533632,
+      "stdout": {
+        "bytes": 171,
+        "sha256": "f9bbf8f98ffb4c662e103de86c7afbec7f846fb9eb4b8cb7e5d5e9c05a06ee8e",
+        "git_blob": "dd1614345e0d9a8dd9b85d8ce8c08590f64c742c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "no_default_check",
+      "args": [
+        "$PROVIDER_HOME/.cargo/bin/cargo",
+        "+1.95.0",
+        "check",
+        "--locked",
+        "--all-targets",
+        "--no-default-features"
+      ],
+      "kind": "cargo_check",
+      "status": "failed",
+      "started": 404684.217815798,
+      "popen_attempted": true,
+      "popen_returned": true,
+      "returncode": 101,
+      "reaped": true,
+      "execution_count": 1,
+      "cleanup_errors": [],
+      "cleanup_signals": [
+        15,
+        9
+      ],
+      "pid": 1275314,
+      "pgid": 1275314,
+      "child_handshake": {
+        "pid": 1275314,
+        "ppid": 1275287,
+        "pgid": 1275314,
+        "pdeathsig": 9,
+        "rlimit_as": [
+          4026531840,
+          4026531840
+        ],
+        "rlimit_cpu": [
+          1800,
+          1805
+        ],
+        "affinity": [
+          1
+        ]
+      },
+      "exit_observed_without_reap": {
+        "code": 1,
+        "status": 101
+      },
+      "actual_exit_code": 101,
+      "group_absence_observation": true,
+      "elapsed_seconds": 259.3860340269748,
+      "children_user_seconds": 77.420637,
+      "children_system_seconds": 10.203575,
+      "cumulative_children_maxrss_kib": 1845312,
+      "disk_free_after": 847001387008,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 12628,
+        "sha256": "c79ac0672bc75e83167e5ad44387af7341333e857f4e66f8e0fe48d5d62ca600",
+        "git_blob": "c8ed2f16ec76238e8d95ba2447b06f0c193c3eef"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "type": "RuntimeError",
+      "message": "no_default_check failed"
+    }
+  ],
+  "test_runs": [],
+  "live_controller_reads": 0,
+  "remote_fixture_calls": 0,
+  "original_hia_replays": 0,
+  "deployments": 0,
+  "limits": {
+    "total_seconds": 1800,
+    "outer_seconds": 1860,
+    "single_cpu": true,
+    "aggregate_cgroup_memory_max_bytes": 4294967296,
+    "parent_rlimit_as_soft_bytes": 268435456,
+    "parent_rlimit_as_hard_bytes": 4026531840,
+    "command_rlimit_as_bytes": 4026531840,
+    "individual_command_seconds": 900,
+    "source_test_functions_per_configuration": 18,
+    "minimum_initial_disk_free_bytes": 6442450944,
+    "archive_max_bytes": 33554432
+  },
+  "removed_cargo_profile_override_names": [],
+  "actual_parent_as": [
+    268435456,
+    4026531840
+  ],
+  "disk_free_before": 848800571392,
+  "qualifier_source": {
+    "bytes": 21733,
+    "sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a",
+    "git_blob": "c5475e27fc107f70b98365631c3b1d46a948ef17"
+  },
+  "actual_affinity": [
+    1
+  ],
+  "actual_cgroup_limits": {
+    "memory_max": "4294967296",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ]
+  },
+  "source_before": {
+    "files": 922,
+    "sha256": "b600a4b1c00800e460f8aa735f4d51ed4922a5f1f87fe0d3313859aae4525d18",
+    "patch_sources": {
+      "src/mcp/runtime/jobs.rs": {
+        "bytes": 211665,
+        "sha256": "354284f3ffe8f8bd6a0ba5454441017e5427c1f196300118549cb4461cb9bd11",
+        "git_blob": "2e3c47ed093a2b49dc53ffd06280bad65f19231b"
+      },
+      "src/mcp/runtime/jobs_inventory_source.rs": {
+        "bytes": 19094,
+        "sha256": "98acb088e516e3e21d359e7107b8c744278a19c07f09c2dd73454b3795d2c9f5",
+        "git_blob": "50c0700aafa58ec7def0c52e479a82823ce31748"
+      },
+      "src/mcp/server.rs": {
+        "bytes": 195177,
+        "sha256": "894e0f52d111b5080deac7fe9ae84f7668dfa07d460c1018d23a03f6b875c396",
+        "git_blob": "6479cd4fc53053fbc505927f9af3e4d6b867f4ce"
+      },
+      "src/mcp/server_tests.rs": {
+        "bytes": 59141,
+        "sha256": "4930ce87af508d10f8fbc5ee7efbc9e03196358d2a231d3a1df6ac4890affa7a",
+        "git_blob": "f959f75abc61f8868ff97944df31cfea712d2edb"
+      },
+      "src/mcp/runtime/jobs_record_observe.rs": {
+        "bytes": 9366,
+        "sha256": "45ee4bf9cafaca0c62870b2a77428439ec41c803869cbd64c86fb06a0a15edca",
+        "git_blob": "ce35c5077aab808c3b20a635438d6ea96ecb850e"
+      },
+      "src/mcp/runtime/jobs_record_observe_tests.rs": {
+        "bytes": 14171,
+        "sha256": "2c6911d481c2ad9d34a9474b23303e952c55c55253a88ecba35c28566a7f5bf2",
+        "git_blob": "fdab2fd461a22e3e4c1b9b8286d3d7d7d3719ec8"
+      },
+      "src/mcp/server_process_record_observe_tests.rs": {
+        "bytes": 4064,
+        "sha256": "923dc5231dd208f6857571d995018e690092d3b16647a74bff8e35774c651f9f",
+        "git_blob": "4d60baa29d6e24fa2023c0996faacf26ddf1e992"
+      }
+    }
+  },
+  "expected_test_names": [
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::absent_root_jobs_or_record_never_creates_a_path",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::complete_private_schema_and_digest_format_are_validated",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::empty_oversized_directory_and_fifo_records_refuse_before_data_read",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::exact_original_digest_and_bytes_are_read_without_secret_projection",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::full_second_read_refuses_a_previously_dirty_shared_mapping_change",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::installed_owner_and_registry_gate_are_required_without_remote_execution",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::invalid_id_and_host_are_rejected_before_directory_open",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::legacy_absence_does_not_invent_digest_or_launch_ack",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::mutation_after_projection_never_returns_prepared_public_fields",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::named_record_replacement_after_read_is_refused",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::original_host_id_target_directory_and_mode_bindings_are_preserved",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::ownership_and_private_directory_and_file_modes_are_enforced",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::root_and_jobs_directory_replacement_are_refused",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::stored_launch_words_never_become_terminal_process_evidence",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::symlink_and_hardlink_receipts_are_refused",
+    "mcp::runtime::jobs::inventory_source::record_observe::tests::unrelated_oversized_and_corrupt_registry_members_are_not_scanned",
+    "mcp::server::server_tests::process_record_observe::observer_is_hidden_and_refused_without_runtime_configuration",
+    "mcp::server::server_tests::process_record_observe::selected_record_roundtrip_works_with_remote_execution_disabled"
+  ],
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "HEPTA_HIA_BUILD_CONTRACT_PROFILE": "default"
+  },
+  "profile_scope": "Debug information omitted to bound owned artifact size; repository opt-level, debug assertions and overflow checks are unchanged. This is focused functional qualification, not a release qualification.",
+  "focus_scope": "18 library functions per feature configuration; full all-target check/clippy, not full regression or release qualification",
+  "nextest_archive": {
+    "bytes": 11729134,
+    "sha256": "38fd6275e111b200bbbed1bd2ae91cbb0d7edd28504879875cff2b3d96f3f311",
+    "git_blob": "4d281d05948134425f6982e62e9c5f38b32b1fee"
+  },
+  "nextest_binary": {
+    "bytes": 33831936,
+    "sha256": "9c05bd3c7c5da1286b193873f12b37db386485fa483d8fa0554e68a53d9df550",
+    "git_blob": "97f284181240a7e8b64ff1f2876c128d2b209daa"
+  },
+  "archive_unwraps": 1,
+  "rlimit_fsize": [
+    -1,
+    -1
+  ],
+  "elapsed_seconds": 260.33347806701204,
+  "source_final": {
+    "files": 922,
+    "sha256": "b600a4b1c00800e460f8aa735f4d51ed4922a5f1f87fe0d3313859aae4525d18",
+    "patch_sources": {
+      "src/mcp/runtime/jobs.rs": {
+        "bytes": 211665,
+        "sha256": "354284f3ffe8f8bd6a0ba5454441017e5427c1f196300118549cb4461cb9bd11",
+        "git_blob": "2e3c47ed093a2b49dc53ffd06280bad65f19231b"
+      },
+      "src/mcp/runtime/jobs_inventory_source.rs": {
+        "bytes": 19094,
+        "sha256": "98acb088e516e3e21d359e7107b8c744278a19c07f09c2dd73454b3795d2c9f5",
+        "git_blob": "50c0700aafa58ec7def0c52e479a82823ce31748"
+      },
+      "src/mcp/server.rs": {
+        "bytes": 195177,
+        "sha256": "894e0f52d111b5080deac7fe9ae84f7668dfa07d460c1018d23a03f6b875c396",
+        "git_blob": "6479cd4fc53053fbc505927f9af3e4d6b867f4ce"
+      },
+      "src/mcp/server_tests.rs": {
+        "bytes": 59141,
+        "sha256": "4930ce87af508d10f8fbc5ee7efbc9e03196358d2a231d3a1df6ac4890affa7a",
+        "git_blob": "f959f75abc61f8868ff97944df31cfea712d2edb"
+      },
+      "src/mcp/runtime/jobs_record_observe.rs": {
+        "bytes": 9366,
+        "sha256": "45ee4bf9cafaca0c62870b2a77428439ec41c803869cbd64c86fb06a0a15edca",
+        "git_blob": "ce35c5077aab808c3b20a635438d6ea96ecb850e"
+      },
+      "src/mcp/runtime/jobs_record_observe_tests.rs": {
+        "bytes": 14171,
+        "sha256": "2c6911d481c2ad9d34a9474b23303e952c55c55253a88ecba35c28566a7f5bf2",
+        "git_blob": "fdab2fd461a22e3e4c1b9b8286d3d7d7d3719ec8"
+      },
+      "src/mcp/server_process_record_observe_tests.rs": {
+        "bytes": 4064,
+        "sha256": "923dc5231dd208f6857571d995018e690092d3b16647a74bff8e35774c651f9f",
+        "git_blob": "4d60baa29d6e24fa2023c0996faacf26ddf1e992"
+      }
+    }
+  }
+}

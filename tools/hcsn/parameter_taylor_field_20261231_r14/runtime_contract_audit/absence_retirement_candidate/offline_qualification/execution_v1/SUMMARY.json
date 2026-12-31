@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.hcsn.r14.absence-offline-completion.v1",
+  "candidate_commit": "6c0a7d80dd9dc7eb2bf63dc2f84fc27ba5525168",
+  "qualification_commit": "629f5930356db2f7d91721d8d08d3f78cb711072",
+  "execution_plan_commit": "9e729709548e47714dac2fb6bd0cd24b0893f2f8",
+  "host": "rog",
+  "cpu": 2,
+  "accepted": true,
+  "source_executions": 1,
+  "model_executions": 1,
+  "materialization": {
+    "job_id": "1a2cdfead5f-13a23-5c80",
+    "execution_id": "4579f9fd-4899-48b1-aaf8-6c461bdc095f",
+    "elapsed_seconds": 0.16045089301769622,
+    "files": 43,
+    "file_bytes": 863432,
+    "source_inputs": 35,
+    "source_input_bytes": 776009,
+    "peak_rss_bytes": 21479424,
+    "rlimit_as": [
+      134217728,
+      134217728
+    ],
+    "receipt_sha256": "f5c4c1be453c114ac40b4fa8c77a7e075ccab3dfc3f7f5c061d60f3e273c950d"
+  },
+  "source": {
+    "job_id": "1a2cdff432b-13a23-5c8e",
+    "execution_id": "b2aa4f2b-c9b4-4715-97e4-039a07a9aab3",
+    "wrapper_id": "0d43410c-4671-4343-95b2-4aa476113761",
+    "checks": 27,
+    "accepted": true,
+    "inner_elapsed_seconds": 0.15142421500058845,
+    "wrapper_elapsed_seconds": 0.1874992320081219,
+    "peak_rss_bytes": 39579648,
+    "ASTs": 10,
+    "candidate_imports": 0,
+    "result_sha256": "5935926422a479f8d93cf223d74ae5171afd354e7378b4dd1d4ee78e8d19e839"
+  },
+  "model": {
+    "job_id": "1a2cdffdac3-13a23-5c9c",
+    "execution_id": "29decbe0-631a-4beb-8997-1af043f43bb6",
+    "wrapper_id": "ff24145d-d3b5-4675-8f62-a318a9e7b5cc",
+    "checks": 10,
+    "cases": 71,
+    "accepted": true,
+    "inner_elapsed_seconds": 0.6501416579994839,
+    "wrapper_elapsed_seconds": 0.6735602550033946,
+    "peak_rss_bytes": 33116160,
+    "candidate_imports": 6,
+    "retained_imports": 2,
+    "retained_method_AST_compilations": 1,
+    "result_sha256": "b8b850f34c3d8d9bb79bd8313a4daf8dbfe5637e6ab48080414944652dccb3f2",
+    "fake_custody_totals": {
+      "high_level_resource_calls": 53,
+      "manager_calls": 17,
+      "manager_persistence_versions": 31,
+      "models": 16,
+      "observation_attempts": 19
+    },
+    "fake_backend_high_level_calls": 25,
+    "real_external_attempts": []
+  },
+  "resources": {
+    "single_Python_CPU": [
+      2
+    ],
+    "qualification_AS_bytes": 268435456,
+    "qualification_CPU_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "inner_seconds": 20,
+    "default_ALRM_seconds": 25,
+    "external_GNU_timeout_seconds": 25,
+    "H_outer_timeout_seconds": 30,
+    "all_formal_terminals": "succeeded, exit0, durable publication confirmed",
+    "all_stdout_stderr_complete": true
+  },
+  "provider_calls": 0,
+  "live_ledger_writes": 0,
+  "runtime_deployed": false,
+  "scientific_replays": 0,
+  "original_R14_scientific_state": "unknown",
+  "original_R14_scientific_counts": null,
+  "original_R14_resource_state": "unknown",
+  "transport_events_preserved": [
+    "local capacity refusal: 765952 free bytes",
+    "one ROG preflight process-read internal error; recovered same original id",
+    "original successful materialization/source/model stdout and authoritative lifecycle receipts"
+  ],
+  "not_authorized_by_this_result": [
+    "runtime package installation or launcher activation",
+    "new provider observation",
+    "scientific replay",
+    "old pre-science closure acceptance"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.hcsn.r15.financial-root-outer-review.v1",
+  "reviewed_at_utc": "2026-12-31 20:29:16 UTC",
+  "reviewer": "root",
+  "source_commit": "5086fdb98890b46e3478f05c12779affde1a39c3",
+  "science_commit": "7883ea30eff7ac4b747c76b915f725e2df631d3b",
+  "science_driver_review_commit": "3e88a5673f5ab5e0d57fd436123ef8104d83d1ad",
+  "full_read": [
+    "run_isolated.py",
+    "build_payload.py",
+    "RESOURCE_CONTRACT_ZH.md",
+    "EXECUTION_PLAN_ZH.md",
+    "EXECUTION_SOURCE_MANIFEST.json"
+  ],
+  "checks": {
+    "full_wrapper_551_lines": true,
+    "full_builder_281_lines": true,
+    "science_and_execution_manifest_exact_namespaces": true,
+    "four_ordinary_inputs_1790802_bytes": true,
+    "source_input_pre_and_postflight": true,
+    "shared_earliest_outer_clock_240_seconds": true,
+    "original_science_120_seconds_through_final_checks": true,
+    "actual_parent_256_and_worker_768_MiB_same_cpu": true,
+    "preexec_and_exec_pdeathsig_kill_readback": true,
+    "one_byte_admission_after_actual_resource_handshake": true,
+    "popen_and_gate_uncertainty_preserved": true,
+    "wnowait_owned_leader_before_group_signals": true,
+    "reap_and_group_absence_required": true,
+    "all_13_science_gates_and_18_fields_216_bytes_checked": true,
+    "full_raw_archive_12_bounded_parts_and_member_readback": true,
+    "post_zip_receipts_stdout_and_external_exit_required": true,
+    "cloud_admission_and_unknown_no_replay": true
+  },
+  "static_blockers": [],
+  "review_imports": 0,
+  "review_model_calls": 0,
+  "review_scientific_executions": 0,
+  "authorization": "One actual ordinary-input build and one original logical scientific request after fresh formal provider admission. Colab/Kaggle first. Coordinate occupied or UNKNOWN identities. Any submission UNKNOWN only recovers the same identity. ROG fallback only after both clouds explicitly reject this fixed task before scientific submission.",
+  "scope": "Source review permits qualification, not a result. Source/plan/AST/transport checks do not establish numerical success, provider release, HIA adoption or training advantage.",
+  "scientific_logical_request": "hcsn-r15-financial-five-moment-20261231-v1",
+  "runtime_adopted": false
+}

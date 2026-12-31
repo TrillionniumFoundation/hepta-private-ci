@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,time,signal,resource\nSTART=time.monotonic()\nsignal.signal(signal.SIGALRM,signal.SIG_DFL)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})\nsignal.setitimer(signal.ITIMER_REAL,30)\nos.sched_setaffinity(0,{2})\nresource.setrlimit(resource.RLIMIT_AS,(192<<20,192<<20))\nresource.setrlimit(resource.RLIMIT_CPU,(26,30))\nresource.setrlimit(resource.RLIMIT_FSIZE,(4<<20,4<<20))\nimport ast,hashlib,json,runpy\nfrom pathlib import Path\ndata=json.load(sys.stdin)\nroot=Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/r16_plain_material_source_v1\")\nroot.mkdir(mode=0o700,exist_ok=False)\nrows=[]\nfor name,text in data[\"files\"].items():\n path=root/name;path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\n raw=text.encode(\"utf-8\")\n with path.open(\"xb\") as out:\n  assert out.write(raw)==len(raw);out.flush();os.fsync(out.fileno())\n assert path.read_bytes()==raw\n rows.append({\"path\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\nbuilder=root/\"tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/runner/build_payload.py\"\nast_started=time.monotonic()\nast.parse(builder.read_text(),filename=str(builder))\nprep={\"schema\":\"hepta.hcsn.r16.builder-source-preparation.v1\",\"root\":str(root),\n \"files\":rows,\"ast_calls\":1,\"parsed_file\":\"build_payload.py\",\"source_imports\":0,\n \"bootstrap_runtime_executions\":0,\"wrapper_runtime_executions\":0,\"new_scientific_calls\":0,\n \"ast_seconds\":time.monotonic()-ast_started,\"elapsed_seconds\":time.monotonic()-START,\n \"python\":sys.version,\"affinity\":sorted(os.sched_getaffinity(0))}\n(root/\"SOURCE_PREPARATION.json\").write_text(json.dumps(prep,indent=2,sort_keys=True)+\"\\n\")\nsys.argv=[str(builder),\"--source-root\",str(root),\n \"--input\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-local-time-r10-20261231-v1/science/RESULTS.json\",\n \"--destination\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/r16_colab_material_v1\",\n \"--provider\",\"colab_cpu600\"]\nrunpy.run_path(str(builder),run_name=\"__main__\")\n"
+    ],
+    "created_unix_ms": 1798750144944,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cddd09b0-13a23-5aa2",
+    "idempotency_key": "hcsn-r16-plain-colab-materials-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cddd09b0-13a23-5aa2",
+    "request_digest": "303103926fadc63d1aa2abe0e350504fcbbb6f81e2e0d863e4abd3a11cb97b3b",
+    "request_fingerprint": 3472560715153131069,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cddd09b0-13a23-5aa2"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cddd09b0-13a23-5aa2"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

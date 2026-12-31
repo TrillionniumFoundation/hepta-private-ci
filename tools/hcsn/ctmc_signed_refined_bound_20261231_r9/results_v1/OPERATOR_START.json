@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "\"\"\"ROG R9 launch preflight; source and mathematical gates are in the frozen runner.\"\"\"\nimport os,sys,json,signal\nfrom pathlib import Path\nrecord={\"stage\":\"launcher_started\",\"scientific_imports_before_exec\":0}\ntry:\n    before=signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})\n    after=signal.pthread_sigmask(signal.SIG_BLOCK,set())\n    record[\"signal_mask_before\"]=sorted(int(s) for s in before)\n    record[\"signal_mask_after\"]=sorted(int(s) for s in after)\n    if signal.SIGALRM in after:\n        raise RuntimeError(\"SIGALRM is still blocked before frozen wrapper\")\n    if 0 not in os.sched_getaffinity(0):\n        raise RuntimeError(\"ROG CPU0 is unavailable\")\n    os.sched_setaffinity(0,{0})\n    if os.sched_getaffinity(0)!={0}:\n        raise RuntimeError(\"CPU0 affinity readback failed\")\n    record[\"affinity\"]=sorted(os.sched_getaffinity(0))\n    unified=[line[3:] for line in Path(\"/proc/self/cgroup\").read_text().splitlines()\n             if line.startswith(\"0::\")]\n    if len(unified)!=1:\n        raise RuntimeError(\"One unified cgroup identity required\")\n    cgroot=Path(\"/sys/fs/cgroup\").resolve(strict=True)\n    cgroup=(cgroot/unified[0].lstrip(\"/\")).resolve(strict=True)\n    if cgroup!=cgroot and cgroot not in cgroup.parents:\n        raise RuntimeError(\"Cgroup path escapes kernel root\")\n    memory=(cgroup/\"memory.max\").read_text().strip()\n    cpu=(cgroup/\"cpu.max\").read_text().strip()\n    quota,period=cpu.split()\n    record[\"cgroup\"]={\"path\":str(cgroup),\"memory.max\":memory,\"cpu.max\":cpu}\n    if memory!=str(1073741824):\n        raise RuntimeError(\"Actual H cgroup MemoryMax is not 1GiB\")\n    if quota==\"max\" or int(quota)!=int(period) or int(period)<=0:\n        raise RuntimeError(\"Actual H cgroup CPUQuota is not one CPU\")\n    command = [\"/usr/bin/python3\",\"-B\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_refined_r9_source_v1/runner/run_isolated.py\",\"--provider\",\"rog\",\"--input\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7r2_replica_v3/archive_v3/unpacked/science/RESULTS.json\",\"--prior-signed-input\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-signed-time-r8-20261231-v1/science/RESULTS.json\",\"--runner-manifest-sha256\",\"bca1b96a85458a9d9b768a1cee7c1bcd6d4a624865034870ed834ecf944f7d9c\",\"--runner-commit\",\"cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6\"]\n    record.update(stage=\"exec_frozen_wrapper\",wrapper_argv=command)\n    print(json.dumps(record,sort_keys=True),flush=True)\n    os.execv(command[0],command)\nexcept BaseException as error:\n    record.update(stage=\"launcher_failed_before_exec\",error=repr(error))\n    print(json.dumps(record,sort_keys=True),flush=True)\n    raise\n"
+    ],
+    "created_unix_ms": 1798743186110,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_refined_r9_source_v1",
+    "env_keys": [
+      "HCSN_EXECUTION_PROVIDER",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cd72dabe-13a23-55ce",
+    "idempotency_key": "hcsn-ctmc-signed-refined-r9-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cd72dabe-13a23-55ce",
+    "request_digest": "82fece1ed3d4ad200c26a4decebbe081cdaaa0f9bc246b578698f3e9c462342c",
+    "request_fingerprint": 9439208500813409568,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cd72dabe-13a23-55ce"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cd72dabe-13a23-55ce"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
