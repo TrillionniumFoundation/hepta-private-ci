@@ -1,0 +1,13 @@
+# 正常 owner 回执绑定增量（源码准备）
+
+固定读取的 colab_private_cpu600.py 为16064B，SHA1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9。新模块只消费该正常owner的已有回执，不创建分配、不写许可布尔、不改其profile或旧UNKNOWN。
+
+normal--source 的bootstrap预声明 scientific protocol SHA、private manifest SHA和source archive身份。protocol可以绑定23科学源和四个非自身输入；第五个protocol输入的身份由自身已冻结字节计算。manifest在protocol之后生成，entry在manifest之后生成；entry代码hash由外部normal plan固定，并在入口与owner resource.code_sha256对照实际entry字节，避免source或manifest的自引用哈希循环。router intent/account摘要只有外部normal plan能独立复核，不能预写未发生的allocation身份。
+
+入口读取 cwd/hepta-input-attestation.json 和 cwd/hepta-process-resources.json，核input环境路径、before=true/after=null、完整五输入namespace/长度/SHA、manifest SHA、相同job/payload/endpoint/kernel/session身份、固定request task_id、正常process profile、真实当前PID/rlimits/affinity/nice、source_imports_before_limits=false和code SHA。动态身份成为观测结果，替换原normal_runtime_binding许可样式布尔。
+
+bootstrap在私有science目录写一份原回执的固定字节快照/链路记录，记录parent PID与/proc starttime。随后same-PID exec原supervisor。supervisor复核自己的PID/starttime，worker复核父PID/starttime（不要求resource.pid等于worker PID）；二者都验证原owner字节仍为before状态和原五输入。worker新增结果仅记录观察，成功仍是PENDING_EXTERNAL_RECEIPT。
+
+正常parent在整个source进程退出以后独立将input.after置true。最终必须对原receipt仅这一字段变化、resource/source身份、正常外层任务terminal与payload/router contract作独立核对；内部child exit0不是科学准入。没有aggregate cgroup声明。原20数学源、预算、B、目标、4批计数均保持。
+
+当前阶段仅实现/编译和必要标准库接口资格，不执行四批、Gram、模型或旧资格。实际Python及完整distribution metadata仍等待独立正常metadata请求；本地reference不顶替云版本。ROG备用草稿保留但不并行派发。

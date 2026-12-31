@@ -1,0 +1,158 @@
+--- frozen_v1/run_real_prior_batch.py
++++ owner_v2/run_real_prior_batch.py
+@@ -1,5 +1,5 @@
+ """One exact physical-prior batch; source checking only, no solver/model."""
+-import argparse,hashlib,importlib.metadata,json,os,platform,resource,sys,time
++import argparse,hashlib,importlib.metadata,json,os,platform,re,resource,sys,time
+ from fractions import Fraction
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+@@ -35,17 +35,26 @@
+   raw=Path(args.protocol).read_bytes()
+   need(len(raw)<=131072 and hashlib.sha256(raw).hexdigest()==args.protocol_sha256,'External protocol pin')
+   protocol=json.loads(raw);need(canonical(protocol)==raw,'Canonical protocol')
+-  need(protocol['schema']=='pft.real-physical-prior-batch-admission.v1'
+-       and protocol['state']=='EXTERNALLY_ADMITTED_SINGLE_BATCH','Prepared inputs are not admission')
++  need(protocol['schema']=='pft.real-physical-prior-normal-owner-contract.v2'
++       and protocol['state']=='FROZEN_OWNER_RECEIPTS_REQUIRED','Prepared inputs are not admission')
+   need(protocol['requested_resource_profile']=='private-ml-cpu600-as16g-art96m-v1','Reviewed normal profile')
+-  binding=protocol['normal_runtime_binding']
+-  need(type(binding) is dict and binding['request_id']==protocol['request_identity']
+-       and binding['allocation_identity_observed'] is True
+-       and binding['normal_launch_authorized_externally'] is True,'Externally admitted runtime linkage')
+-  runtime=protocol['admitted_runtime']
++  owner_raw=pin('owner_receipts.py',protocol['sources']['owner_receipts.py'],65536)
++  owner={'__file__':str(ROOT/'owner_receipts.py'),'__name__':'frozen_normal_owner_receipts'}
++  exec(compile(owner_raw,owner['__file__'],'exec'),owner)
++  result['owner_receipts_before']=owner['verify_chain'](ROOT,protocol,raw,args.protocol_sha256,'worker')
++  binding=result['owner_receipts_before']['binding']
++  runtime=protocol['expected_runtime']
+   need(platform.python_version()==runtime['python_version'],'Frozen Python patch')
++  wanted={}
+   for name,version in runtime['distribution_versions'].items():
+-   need(importlib.metadata.version(name)==version,'Frozen runtime distribution')
++   key=re.sub('[-_.]+','-',name).lower();need(key not in wanted,'Duplicate expected distribution')
++   wanted[key]=version
++  actual={}
++  for dist in importlib.metadata.distributions():
++   name=dist.metadata.get('Name');need(type(name) is str and name,'Distribution name')
++   key=re.sub('[-_.]+','-',name).lower();need(key not in actual,'Duplicate actual distribution')
++   actual[key]=dist.version
++  need(actual==wanted,'Complete metadata-frozen distribution set')
+   limits={'CPU_seconds':[550,560],'AS_bytes':512<<20,'wall_seconds':575,'threads':1,
+           'nice':15,'FSIZE_bytes':4<<20,'NOFILE':64,'CORE':0,'PDEATHSIG':9}
+   need(protocol['worker_limits']==limits,'Reviewed worker limits')
+@@ -53,8 +62,8 @@
+                    (resource.RLIMIT_FSIZE,(4<<20,4<<20)),(resource.RLIMIT_NOFILE,(64,64)),(resource.RLIMIT_CORE,(0,0))):
+    need(resource.getrlimit(key)==want,'Actual rlimit')
+   need(len(os.sched_getaffinity(0))==1 and os.getpriority(os.PRIO_PROCESS,0)==15,'One core/nice15')
+-  need(len(protocol['sources'])==22 and 'run_real_prior_batch.py' in protocol['sources']
+-       and 'run_one_prior_batch.py' in protocol['sources'],'Full frozen source roster')
++  need(len(protocol['sources'])==23 and 'run_real_prior_batch.py' in protocol['sources']
++       and 'run_one_prior_batch.py' in protocol['sources'] and 'owner_receipts.py' in protocol['sources'],'Full frozen source roster')
+   need(sum(len(pin(n,v,2<<20)) for n,v in protocol['sources'].items())<=2<<20,'Total sources')
+   sys.path[:0]=[str(ROOT),str(ROOT/'mathlib')]
+   import numpy as np
+@@ -121,9 +130,11 @@
+   for item in (bp,gr,br):pin(item['path'],item['identity'],1536*1024)
+   need(Path(args.protocol).read_bytes()==raw,'Protocol bookend')
+   need('torch' not in sys.modules,'No model framework')
++  result['owner_receipts_after']=owner['verify_chain'](ROOT,protocol,raw,args.protocol_sha256,'worker')
++  need(result['owner_receipts_before']==result['owner_receipts_after'],'Same owner receipts and child process')
+   result.update(status='COMPLETED_SOURCE_BATCH_PENDING_EXTERNAL_RECEIPT',source_records_verified=count,
+    source_bookends_match=True,input_bookends_match=True,summary=assembled['summary'],cache_details=info,
+-   normal_runtime_binding=binding,python_version=platform.python_version(),
++   normal_owner_binding=binding,python_version=platform.python_version(),
+    distribution_versions=runtime['distribution_versions'],
+    threadpools=[{k:r.get(k) for k in ('internal_api','version','num_threads')} for r in pools])
+   code=0
+--- frozen_v1/run_one_prior_batch.py
++++ owner_v2/run_one_prior_batch.py
+@@ -25,7 +25,7 @@
+     tail = (Path("/proc") / str(pid) / "stat").read_text().rsplit(")", 1)[1].split()
+     return (int(tail[1]), int(tail[2]), int(tail[3]), int(tail[19]))
+ 
+-def validate_artifacts(out, protocol, protocol_sha):
++def validate_artifacts(out, protocol, protocol_sha, owner_observation):
+     def bounded(name, cap, spec=None):
+         with (out/name).open("rb") as f:
+             raw=f.read(cap+1)
+@@ -42,7 +42,7 @@
+             and result["parent"]==protocol["parent"] and result["batch_index"]==protocol["batch_index"]
+             and result["source_bookends_match"] and result["input_bookends_match"]
+             and result["source_records_verified"]==count and result["complete_pairs"]==105
+-            and result["normal_runtime_binding"]==protocol["normal_runtime_binding"]):
++            and result["normal_owner_binding"]==owner_observation["binding"]):
+         raise ValueError("Completed scientific result binding")
+     for key in ("make_attempts","make_returned","verify_attempts","verify_returned",
+                 "observed_verified_records","flushed_verified_records"):
+@@ -77,6 +77,17 @@
+     bounded("PRIOR_CACHE.private.bin",4<<20,result["cache"])
+     if result["external_scientific_completion_admitted"] is not False:
+         raise ValueError("Worker cannot grant external admission")
++    before=result["owner_receipts_before"];after=result["owner_receipts_after"]
++    if (before!=after or before["role"]!="worker"
++        or before["link_identity"]!=owner_observation["link_identity"]
++        or before["source_process"]!=owner_observation["source_process"]
++        or before["binding"]!=owner_observation["binding"]):
++        raise ValueError("Same observed normal owner receipt chain")
++    start=json.loads(bounded("PROCESS_START.private.json",65536))
++    child=before["observer_process"]
++    if (start["pid"]!=child["pid"] or start["identity"][3]!=child["starttime_ticks"]
++        or start["identity"][0]!=owner_observation["source_process"]["pid"]):
++        raise ValueError("Scientific child PID/starttime binding")
+     return True
+ 
+ def main():
+@@ -89,7 +100,7 @@
+     protocol = json.loads(protocol_raw)
+     if len(protocol_raw) > 131072 or hashlib.sha256(protocol_raw).hexdigest() != sys.argv[2]:
+         raise ValueError("Externally frozen protocol required")
+-    if protocol["schema"] != "pft.real-physical-prior-batch-admission.v1" or protocol["state"] != "EXTERNALLY_ADMITTED_SINGLE_BATCH":
++    if protocol["schema"] != "pft.real-physical-prior-normal-owner-contract.v2" or protocol["state"] != "FROZEN_OWNER_RECEIPTS_REQUIRED":
+         raise ValueError("Prepared inputs do not admit execution")
+     OUT = ROOT / ("attempt_" + protocol["parent"] + "_" + str(protocol["batch_index"]))
+     if protocol["parent"] not in ("configured_parent", "latest_retained") or type(protocol["batch_index"]) is not int or protocol["batch_index"] not in (0, 1):
+@@ -100,6 +111,13 @@
+             raise ValueError("source changed before launch: " + name)
+     if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+         raise ValueError("external SIGCHLD reaper disallowed")
++    owner_raw=(ROOT/"owner_receipts.py").read_bytes()
++    owner_pin=protocol["sources"]["owner_receipts.py"]
++    if len(owner_raw)!=owner_pin["bytes"] or hashlib.sha256(owner_raw).hexdigest()!=owner_pin["sha256"]:
++        raise ValueError("Frozen owner receipt source")
++    owner={"__file__":str(ROOT/"owner_receipts.py"),"__name__":"frozen_normal_owner_receipts"}
++    exec(compile(owner_raw,owner["__file__"],"exec"),owner)
++    owner_observation=owner["verify_chain"](ROOT,protocol,protocol_raw,sys.argv[2],"supervisor")
+     OUT.mkdir(mode=0o700, exist_ok=False)
+     parent = os.getpid()
+     cpu = min(os.sched_getaffinity(0))
+@@ -130,7 +148,11 @@
+                                  env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
+                                       "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+                                       "MKL_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1",
+-                                      "NUMEXPR_NUM_THREADS": "1"})
++                                      "NUMEXPR_NUM_THREADS": "1",
++                                      "HEPTA_PRIVATE_INPUT_ROOT":os.environ["HEPTA_PRIVATE_INPUT_ROOT"],
++                                      "HEPTA_PRIVATE_INPUT_ATTESTATION":os.environ["HEPTA_PRIVATE_INPUT_ATTESTATION"],
++                                      "PFT_OWNER_LINK_PATH":os.environ["PFT_OWNER_LINK_PATH"],
++                                      "PFT_OWNER_LINK_SHA256":os.environ["PFT_OWNER_LINK_SHA256"]})
+         ident = None
+         timed_out = False
+         try:
+@@ -199,9 +221,14 @@
+     terminal["result_artifacts_validated"] = False
+     if terminal.get("exit_code") == 0 and not terminal.get("timed_out", True):
+         try:
+-            terminal["result_artifacts_validated"] = validate_artifacts(OUT, protocol, terminal["protocol_sha256"])
++            final_owner=owner["verify_chain"](ROOT,protocol,protocol_raw,sys.argv[2],"supervisor")
++            if final_owner!=owner_observation:
++                raise ValueError("Normal owner receipt bookends")
++            terminal["normal_owner_observation"]=owner_observation
++            terminal["result_artifacts_validated"] = validate_artifacts(OUT, protocol, terminal["protocol_sha256"], owner_observation)
+         except BaseException as e:
+             terminal["validation_error"] = {"type": type(e).__name__, "message": str(e)[:2048]}
++    terminal["supervisor_wall_seconds_before_terminal"] = time.monotonic() - started
+     record(OUT / "PROCESS_STATUS.private.json", terminal)
+     print(json.dumps(terminal, sort_keys=True))
+     return 0 if (terminal.get("status") == "PROCESS_REAPED" and terminal.get("exit_code") == 0
