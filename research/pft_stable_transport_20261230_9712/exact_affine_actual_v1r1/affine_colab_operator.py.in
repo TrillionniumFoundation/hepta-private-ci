@@ -1,0 +1,428 @@
+"""Normal Colab CPU600 entry. One owned exact child; no fetch, install or model."""
+import base64
+import encodings.cp437
+import hashlib
+import io
+import json
+import os
+import resource
+import stat
+import subprocess
+import sys
+import time
+import types
+import zipfile
+
+START = time.monotonic()
+PARENT_CPU_START = time.process_time()
+PAYLOAD = r"""@@PAYLOAD_B85@@"""
+PAYLOAD_BYTES = @@PAYLOAD_BYTES@@
+PAYLOAD_SHA = "@@PAYLOAD_SHA@@"
+FREEZE_SHA = "@@FREEZE_SHA@@"
+REVIEW_SHA = "@@REVIEW_SHA@@"
+PROFILE = "public-ml-600s-work1g-art32m-v1"
+CONTRACT_SHA = "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+TASK = "pft971240_exact_affine_real_v1"
+SOURCE_NAMES = ("affine_contract.py", "affine_linear.py", "affine_lift.py",
+                "wire_process_cleanup_v2.py", "affine_actual_spec.py",
+                "affine_actual_inputs.py", "affine_actual_run.py")
+ROSTER = set(SOURCE_NAMES) | {"AFFINE_INPUT_V1.json", "EXECUTION_PROTOCOL.json", "ACTUAL_FREEZE.json"}
+CLEANUP_SHA = "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+LIMITS = {"child_wall_seconds": 480, "each_log_bytes": 65536, "operator_bytes": 262144,
+          "exported_artifacts_bytes": 16777216}
+ARTIFACTS = {"CALL_INTENT.json": 32768, "AFFINE_WITNESS.private.json": 13631488,
+             "AFFINE_TRACE.json": 262144, "AFFINE_SUMMARY.json": 524288,
+             "child.stdout": 65536, "child.stderr": 65536}
+READS = {"attempted": 0, "returned": 0, "validated": 0, "bytes": 0}
+WRITES = {"attempted": 0, "completed": 0, "bytes": 0}
+
+
+def need(value, code):
+    if not value:
+        raise ValueError(code)
+
+
+def error_record(stage, error):
+    return {"stage": stage, "type": type(error).__name__, "code": str(error)[:512]}
+
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def strict_json(raw):
+    def pairs(items):
+        out = {}
+        for key, value in items:
+            need(type(key) is str and key not in out, "DUPLICATE_JSON_KEY")
+            out[key] = value
+        return out
+    def reject(unused):
+        raise ValueError("JSON_NONFINITE")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject)
+
+
+def jbytes(value):
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"),
+                       ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
+
+
+def read_bound(path, cap):
+    READS["attempted"] += 1
+    need(READS["bytes"] < 67108864, "TOTAL_PARENT_READ_CAP")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        before = os.fstat(fd)
+        need(stat.S_ISREG(before.st_mode), "REGULAR_FILE_REQUIRED")
+        with os.fdopen(fd, "rb", closefd=False) as handle:
+            raw = handle.read(cap + 1)
+            READS["returned"] += 1
+            READS["bytes"] += len(raw)
+        after = os.fstat(fd)
+        need(len(raw) <= cap and len(raw) == before.st_size, "BOUNDED_FILE_EXTENT")
+        need((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==
+             (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
+             "FILE_CHANGED_DURING_READ")
+        need(READS["bytes"] <= 67108864, "TOTAL_PARENT_READ_CAP")
+        READS["validated"] += 1
+        return raw
+    finally:
+        os.close(fd)
+
+
+def write_once(path, raw, cap):
+    WRITES["attempted"] += 1
+    need(len(raw) <= cap, "WRITE_CAP")
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC, 0o600)
+    try:
+        with os.fdopen(fd, "wb", closefd=False) as handle:
+            count = handle.write(raw)
+            WRITES["bytes"] += count
+            need(count == len(raw), "SHORT_WRITE")
+            handle.flush()
+        WRITES["completed"] += 1
+    finally:
+        os.close(fd)
+
+
+def unpack(source, receipt):
+    need(len(PAYLOAD) <= 262144 and 0 < PAYLOAD_BYTES <= 196608, "ENCODED_SOURCE_CAP")
+    receipt["payload_decode_attempted"] = 1
+    raw = base64.b85decode(PAYLOAD.encode("ascii"))
+    receipt["payload_decode_returned"] = 1
+    need(identity(raw) == {"bytes": PAYLOAD_BYTES, "sha256": PAYLOAD_SHA}, "PAYLOAD_IDENTITY")
+    receipt["payload_zip_attempted"] = 1
+    members = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        need(len(entries) == len(ROSTER) and {x.filename for x in entries} == ROSTER,
+             "EXACT_BUNDLE_ROSTER")
+        need(sum(x.file_size for x in entries) <= 1048576, "BUNDLE_EXPANDED_CAP")
+        for entry in entries:
+            need(not entry.is_dir() and entry.flag_bits & 1 == 0 and
+                 entry.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED) and
+                 "/" not in entry.filename and "\\" not in entry.filename and
+                 stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG),
+                 "BUNDLE_MEMBER_FORMAT")
+            cap = 131072 if entry.filename == "AFFINE_INPUT_V1.json" else 65536
+            need(0 < entry.file_size <= cap, "BUNDLE_MEMBER_SIZE")
+            receipt["bundle_members_attempted"] += 1
+            with archive.open(entry) as stream:
+                data = stream.read(cap + 1)
+            receipt["bundle_unpacked_bytes"] += len(data)
+            need(len(data) == entry.file_size and len(data) <= cap, "BUNDLE_MEMBER_EXTENT")
+            members[entry.filename] = data
+            receipt["bundle_members_returned"] += 1
+    freeze = strict_json(members["ACTUAL_FREEZE.json"])
+    need(identity(members["ACTUAL_FREEZE.json"])["sha256"] == FREEZE_SHA, "FREEZE_PIN")
+    need(freeze["schema"] == "pft.exact-affine.actual-freeze.v1" and
+         freeze["review_manifest"]["sha256"] == REVIEW_SHA and
+         set(freeze["sources"]) == set(SOURCE_NAMES) and
+         set(freeze["inputs"]) == {"AFFINE_INPUT_V1.json"}, "FREEZE_ROSTER")
+    expected = dict(freeze["sources"], **freeze["inputs"])
+    expected["EXECUTION_PROTOCOL.json"] = freeze["protocol"]
+    expected["ACTUAL_FREEZE.json"] = identity(members["ACTUAL_FREEZE.json"])
+    need(set(expected) == ROSTER, "FROZEN_FILE_ROSTER")
+    for name, data in members.items():
+        need(identity(data) == expected[name], "FROZEN_MEMBER_IDENTITY")
+        write_once(os.path.join(source, name), data, 131072)
+    receipt["bundle_members_validated"] = len(members)
+    receipt["expected_source_and_input_from_bundle"] = expected
+    receipt["payload_zip_completed"] = 1
+    return members, expected, freeze
+
+
+def constrain():
+    def lower(which, soft, hard):
+        old_soft, old_hard = resource.getrlimit(which)
+        nh = hard if old_hard == resource.RLIM_INFINITY else min(hard, old_hard)
+        ns = min(soft, nh) if old_soft == resource.RLIM_INFINITY else min(soft, nh, old_soft)
+        resource.setrlimit(which, (ns, nh))
+    lower(resource.RLIMIT_CPU, 450, 460)
+    lower(resource.RLIMIT_AS, 536870912, 536870912)
+    lower(resource.RLIMIT_FSIZE, 13631488, 13631488)
+    lower(resource.RLIMIT_CORE, 0, 0)
+    lower(resource.RLIMIT_NOFILE, 32, 32)
+    allowed = os.sched_getaffinity(0)
+    need(allowed, "EMPTY_CPU_AFFINITY")
+    os.sched_setaffinity(0, {min(allowed)})
+    if os.nice(0) < 15:
+        os.nice(15 - os.nice(0))
+
+
+def child_once(source, out, cleanup, receipt):
+    process = None
+    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    wall0 = time.monotonic()
+    receipt.update(child_start_attempted=0, child_started=0, child_terminal_received=False,
+                   child_exit_code=None, terminal_unknown=False, wall_budget_exhausted=False,
+                   log_budget_exhausted=False, main_wait4_attempted=0, main_wait4_returned=0)
+    argv = [sys.executable, "-I", "-B", os.path.join(source, "affine_actual_run.py"),
+            source, os.path.join(source, "ACTUAL_FREEZE.json"), FREEZE_SHA, out]
+    receipt["child_argv"] = argv
+    env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "LANG": "C",
+           "PYTHONDONTWRITEBYTECODE": "1"}
+    if "HOME" in os.environ:
+        env["HOME"] = os.environ["HOME"]
+    try:
+        with open(os.path.join(out, "child.stdout"), "xb") as stdout, \
+             open(os.path.join(out, "child.stderr"), "xb") as stderr:
+            receipt["child_start_attempted"] = 1
+            process = subprocess.Popen(argv, cwd=source, stdin=subprocess.DEVNULL,
+                stdout=stdout, stderr=stderr, start_new_session=True, preexec_fn=constrain, env=env)
+            receipt.update(child_started=1, owned_child_pid=process.pid)
+            for unused in range(24050):
+                if time.monotonic() - wall0 >= 480:
+                    receipt["wall_budget_exhausted"] = True
+                    break
+                receipt["main_wait4_attempted"] += 1
+                waited = os.wait4(process.pid, os.WNOHANG)
+                receipt["main_wait4_returned"] += 1
+                known = cleanup["observe_terminal"](process, receipt, waited, "main_poll")
+                if time.monotonic() - wall0 >= 480:
+                    receipt["wall_budget_exhausted"] = True
+                if any(os.stat(os.path.join(out, name)).st_size > 65536
+                       for name in ("child.stdout", "child.stderr")):
+                    receipt["log_budget_exhausted"] = True
+                if known or receipt["wall_budget_exhausted"] or receipt["log_budget_exhausted"]:
+                    break
+                time.sleep(0.02)
+            else:
+                receipt["errors"].append({"stage": "wait", "type": "PollCap", "code": "24050"})
+    except BaseException as error:
+        receipt["errors"].append(error_record("owned_child", error))
+    finally:
+        try:
+            cleanup["cleanup_child"](process, receipt)
+        except BaseException as error:
+            receipt["errors"].append(error_record("cleanup", error))
+            receipt["terminal_unknown"] = process is not None and not receipt.get("child_terminal_received")
+        try:
+            cleanup["finalize_cost"](process, receipt, before,
+                resource.getrusage(resource.RUSAGE_CHILDREN), time.monotonic() - wall0)
+        except BaseException as error:
+            receipt["errors"].append(error_record("cost", error))
+            receipt.update(complete_child_cost_available=False,
+                           whole_child_tree_cpu_seconds=None, waited_process_peak_rss_kib=None)
+        if process is None:
+            attempted = bool(receipt.get("child_start_attempted"))
+            receipt.update(spawn_without_returned_handle_unknown=attempted,
+                terminal_unknown=attempted, partial_child_work_may_be_unknown=attempted,
+                cleanup_completed=not attempted, complete_child_cost_available=not attempted,
+                whole_child_tree_cpu_seconds=None if attempted else 0.0,
+                waited_process_peak_rss_kib=None)
+        receipt["whole_child_tree_cost_condition"] = (
+            "The pinned child forbids further processes. No addition of wait4 and "
+            "RUSAGE_CHILDREN observations; missing handle/terminal keeps total unknown.")
+
+
+def collect_payloads(source, out, expected, receipt):
+    payloads, identities = {}, {}
+    for name, cap in ARTIFACTS.items():
+        variants = [name] if name.startswith("child.") else [name, name + ".partial"]
+        found = [item for item in variants if os.path.lexists(os.path.join(out, item))]
+        try:
+            need(len(found) <= 1, "BOTH_FINAL_AND_PARTIAL_OUTPUT_EXIST")
+            for item in found:
+                raw = read_bound(os.path.join(out, item), cap)
+                payloads["actual/" + item] = raw
+                identities["actual/" + item] = dict(identity(raw), partial=item.endswith(".partial"))
+        except BaseException as error:
+            receipt["errors"].append(error_record("artifact:" + name, error))
+            identities["actual/" + name] = {"identity": None, "complete": False}
+    for name, pin in expected.items():
+        try:
+            raw = read_bound(os.path.join(source, name), 131072)
+            need(identity(raw) == pin, "ARCHIVED_SOURCE_PIN")
+            payloads["prepared/" + name] = raw
+            identities["prepared/" + name] = dict(pin, partial=False)
+        except BaseException as error:
+            receipt["errors"].append(error_record("archive_source:" + name, error))
+    receipt["collected_artifacts"] = identities
+    return payloads
+
+
+def make_archive(task, payloads, receipt):
+    manifest = {"schema": "pft.exact-affine.archive-manifest.v1",
+                "members": {k: identity(v) for k, v in payloads.items()},
+                "scope": "prepared inputs plus observed output bytes; partial files are not full results"}
+    payloads["ARTIFACT_MANIFEST.json"] = jbytes(manifest)
+    need(len(payloads["ARTIFACT_MANIFEST.json"]) <= 32768, "ARCHIVE_MANIFEST_CAP")
+    raw_size = sum(map(len, payloads.values()))
+    need(raw_size + 65536 + 262144 <= 16777216, "TOTAL_EXPORT_RESERVE_CAP")
+    path = os.path.join(task, "AFFINE_RESULTS_ARCHIVE.zip")
+    receipt["archive_attempted"] = 1
+    with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_STORED, allowZip64=False) as archive:
+        for name, raw in sorted(payloads.items()):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = (stat.S_IFREG | 0o600) << 16
+            archive.writestr(info, raw)
+    archive_raw = read_bound(path, 16777216 - 262144)
+    receipt.update(archive_completed=1, archive_identity=identity(archive_raw),
+                   archive_payload_bytes=raw_size, archive_members=len(payloads))
+    return path
+
+
+def main():
+    receipt = {"schema": "pft.exact-affine.colab-operator.v1", "status": "entered",
+        "completed": False, "errors": [], "child_start_attempted": 0, "child_started": 0,
+        "normal_profile": PROFILE, "normal_contract_sha256": CONTRACT_SHA,
+        "normal_limits": {"max_wall_seconds": 600, "max_work_file_bytes": 1073741824,
+                          "max_artifact_bytes": 33554432, "max_output_bytes": 8388608},
+        "owned_child_limits": {"cpu_seconds": [450, 460], "address_space_bytes": 536870912,
+                              "cpus": 1, "nice_min": 15, "wall_seconds": 480,
+                              "cleanup_seconds": 5},
+        "exported_artifact_cap_bytes": 16777216, "source_cap_bytes": 262144,
+        "automatic_retry": False, "bundle_members_attempted": 0,
+        "bundle_members_returned": 0, "bundle_unpacked_bytes": 0,
+        "archive_attempted": 0, "archive_completed": 0,
+        "model_calls": 0, "npz_decodes": 0, "checkpoint_reads": 0,
+        "network_data_fetches": 0, "package_installs": 0,
+        "monetary_cost": None, "provider_release_confirmed": None,
+        "cloud_execution_stopped": None,
+        "scope": "these last provider fields require original normal execute/collect receipts"}
+    task = source = out = None
+    expected = None
+    code = 2
+    try:
+        need(sys.platform.startswith("linux") and hasattr(os, "wait4"), "LINUX_WAIT4_REQUIRED")
+        actual_source = os.path.abspath(__file__)
+        receipt["entry_source_before"] = identity(read_bound(actual_source, 262144))
+        proposed_task = os.path.abspath(os.path.join(os.getcwd(), TASK))
+        os.mkdir(proposed_task, 0o700)
+        task = proposed_task
+        source, out = os.path.join(task, "source"), os.path.join(task, "actual")
+        os.mkdir(source, 0o700)
+        os.mkdir(out, 0o700)
+        members, expected, freeze = unpack(source, receipt)
+        before = {}
+        for name, pin in expected.items():
+            before[name] = identity(read_bound(os.path.join(source, name), 131072))
+            need(before[name] == pin, "PRE_CHILD_FILE_PIN")
+        receipt["source_and_input_before"] = before
+        need(time.monotonic() - START < 45, "PRE_CHILD_PHASE_DEADLINE")
+        need(identity(members["wire_process_cleanup_v2.py"])["sha256"] == CLEANUP_SHA,
+             "QUALIFIED_CLEANUP_SHA")
+        cleanup = {"__name__": "verified_original_cleanup"}
+        exec(compile(members["wire_process_cleanup_v2.py"],
+                     os.path.join(source, "wire_process_cleanup_v2.py"), "exec"), cleanup)
+        receipt["freeze_identity"] = identity(members["ACTUAL_FREEZE.json"])
+        child_once(source, out, cleanup, receipt)
+        if receipt.get("child_terminal_received"):
+            path = os.path.join(out, "AFFINE_SUMMARY.json")
+            if os.path.lexists(path):
+                summary_raw = read_bound(path, 524288)
+                summary = strict_json(summary_raw)
+                receipt["child_summary_identity"] = identity(summary_raw)
+                receipt["child_summary_completed"] = summary.get("completed") is True
+                receipt["core_calls_observed"] = {
+                    "attempted": summary.get("core_calls_attempted"),
+                    "returned": summary.get("core_calls_returned")}
+                receipt["scientific_outcome"] = summary.get("scientific_outcome")
+                need(summary.get("schema") == "pft.exact-affine.actual-summary.v1",
+                     "CHILD_SUMMARY_SCHEMA")
+                if receipt.get("child_exit_code") == 0:
+                    need(summary.get("completed") is True and
+                         summary.get("source_and_input_unchanged") is True and
+                         summary.get("core_calls_attempted") == summary.get("core_calls_returned") == 1,
+                         "CHILD_COMPLETION_GATE")
+                    code = 0
+            else:
+                receipt["core_calls_observed"] = {"attempted": None, "returned": None}
+                receipt["partial_child_work_may_be_unknown"] = True
+        else:
+            receipt["core_calls_observed"] = {"attempted": None, "returned": None}
+    except BaseException as error:
+        receipt["errors"].append(error_record("operator", error))
+    finally:
+        after = {}
+        if expected is not None and source is not None:
+            for name, pin in expected.items():
+                try:
+                    after[name] = identity(read_bound(os.path.join(source, name), 131072))
+                    need(after[name] == pin, "POST_SOURCE_OR_INPUT_PIN")
+                except BaseException as error:
+                    receipt["errors"].append(error_record("post:" + name, error))
+        receipt["source_and_input_after"] = after
+        receipt["source_and_input_unchanged"] = expected is not None and expected == after == receipt.get("source_and_input_before")
+        try:
+            receipt["entry_source_after"] = identity(read_bound(os.path.abspath(__file__), 262144))
+            need(receipt["entry_source_after"] == receipt.get("entry_source_before"), "ENTRY_SOURCE_CHANGED")
+        except BaseException as error:
+            receipt["errors"].append(error_record("entry_post", error))
+        if task is not None and source is not None and out is not None and expected is not None:
+            try:
+                payloads = collect_payloads(source, out, expected, receipt)
+                make_archive(task, payloads, receipt)
+            except BaseException as error:
+                receipt["errors"].append(error_record("archive", error))
+        if receipt.get("child_start_attempted") == 0:
+            receipt.update(terminal_unknown=False, cleanup_completed=True,
+                complete_child_cost_available=True, whole_child_tree_cpu_seconds=0.0,
+                whole_child_tree_wall_seconds=0.0, waited_process_peak_rss_kib=None,
+                core_calls_observed={"attempted": 0, "returned": 0})
+        complete = (code == 0 and not receipt["errors"] and not receipt.get("cleanup_errors") and
+                    not receipt.get("terminal_unknown") and receipt.get("cleanup_completed") and
+                    not receipt.get("wall_budget_exhausted") and not receipt.get("log_budget_exhausted") and
+                    receipt["source_and_input_unchanged"] and receipt["archive_completed"] == 1)
+        try:
+            usage = resource.getrusage(resource.RUSAGE_SELF)
+            receipt.update(parent_body_cpu_seconds=time.process_time() - PARENT_CPU_START,
+                parent_body_wall_seconds=time.monotonic() - START,
+                parent_process_usage_before_final_serialization={
+                    "user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime,
+                    "peak_rss_kib": usage.ru_maxrss})
+        except BaseException as error:
+            receipt["errors"].append(error_record("parent_cost", error))
+            receipt.update(parent_body_cpu_seconds=None, parent_body_wall_seconds=None,
+                           parent_process_usage_before_final_serialization=None)
+            complete = False
+        receipt.update(completed=bool(complete), status="completed" if complete else "failed",
+                       parent_io=dict(READS), parent_writes_before_receipt=dict(WRITES),
+                       parent_body_cost_scope="post-import through archive/hash, before final receipt serialization",
+                       source_distribution_cost_scope="normal upload/plan/collect costs are separate; not zero")
+        code = 0 if complete else 2
+        try:
+            raw = jbytes(receipt)
+            need(len(raw) <= 262144, "OPERATOR_RECEIPT_CAP")
+            if task is not None:
+                write_once(os.path.join(task, "OPERATOR_RESULT.json"), raw, 262144)
+            sys.stdout.buffer.write(raw)
+            sys.stdout.buffer.flush()
+        except BaseException as error:
+            receipt["errors"].append(error_record("receipt_write", error))
+            receipt.update(completed=False, status="failed")
+            code = 2
+            try:
+                raw = jbytes(receipt)
+                need(len(raw) <= 262144, "FALLBACK_RECEIPT_CAP")
+                sys.stdout.buffer.write(raw)
+                sys.stdout.buffer.flush()
+            except BaseException:
+                pass
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

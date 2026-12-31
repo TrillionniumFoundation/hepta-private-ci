@@ -1,0 +1,128 @@
+{
+  "schema": "pft.exact-affine.existing-data-execution-protocol.v1",
+  "status": "source_prepared_actual_not_submitted",
+  "request_id": "pft971240-exact-affine-real-v1",
+  "source_commit": "784855b72a901ec361b1f5ffed3a4e91faa24383",
+  "input_tree": "9267f7e60450650bb3a4e84a39106d5bb7b65d3f",
+  "input_blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+  "input_pin": {
+    "bytes": 86463,
+    "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316"
+  },
+  "capsule_identity": {
+    "bytes": 42008,
+    "sha256": "77123e39b9c719feade371e0182c0c6e18ced7ede7f1312236c71673b7aeb8d8"
+  },
+  "normal_provider": "colab",
+  "normal_accelerator": "cpu",
+  "normal_profile": "public-ml-600s-work1g-art32m-v1",
+  "normal_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "normal_profile_limits": {
+    "max_wall_seconds": 600,
+    "max_work_file_bytes": 1073741824,
+    "max_artifact_bytes": 33554432,
+    "max_output_bytes": 8388608
+  },
+  "child_cooperative_deadline_seconds": 475,
+  "parent_pre_child_phase_admission_seconds": 45,
+  "expected_core_calls": 1,
+  "old_qualification_runs": 0,
+  "new_wrapper_suites": 0,
+  "static_core_success_Work_upper": 910648,
+  "source_review_required_before_actual": true,
+  "actual_execution_authorized_by_this_file": false,
+  "physical_network_measurement": null,
+  "provider_cost": null,
+  "core_caps": {
+    "max_d": 128,
+    "max_m": 44,
+    "max_k": 3,
+    "max_blocks": 16,
+    "input_bits": 2048,
+    "bit_cap": 32768,
+    "work_cap": 1500000,
+    "input_hash_byte_cap": 8388608
+  },
+  "limits": {
+    "cpu_soft_seconds": 450,
+    "cpu_hard_seconds": 460,
+    "address_space_bytes": 536870912,
+    "cpus": 1,
+    "nice_min": 15,
+    "child_wall_seconds": 480,
+    "cleanup_seconds": 5,
+    "witness_bytes": 13631488,
+    "trace_bytes": 262144,
+    "summary_bytes": 524288,
+    "intent_bytes": 32768,
+    "each_log_bytes": 65536,
+    "operator_bytes": 262144,
+    "exported_artifacts_bytes": 16777216,
+    "source_file_bytes": 65536,
+    "bundle_unpacked_bytes": 1048576,
+    "source_bytes": 262144,
+    "input_file_bytes": 131072
+  },
+  "problem": {
+    "d": 128,
+    "m": 44,
+    "k": 3,
+    "protected_count": 32,
+    "target_count": 12,
+    "head_row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "physical_blocks": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        96
+      ],
+      [
+        96,
+        128
+      ]
+    ],
+    "coordinate_metric": "euclidean_mu1",
+    "dual": null,
+    "core_calls_authorized": 1,
+    "physical_workers": 1,
+    "block_execution": "four predeclared physical-coordinate blocks, one process serial",
+    "target_role": "fixed exact dyadics from wanted_delta_f64; not softmax reoptimization",
+    "capsule_numeric_segments": 5,
+    "capsule_numeric_f32_words": 6400,
+    "capsule_numeric_i64_words": 3,
+    "target_f64_dyadics": 36,
+    "unused_development_hidden_numeric_words": 0,
+    "model_calls": 0,
+    "npz_decodes": 0,
+    "checkpoint_reads": 0,
+    "new_f32_casts": 0,
+    "automatic_retry": false
+  },
+  "normal_artifacts": [
+    "pft971240_exact_affine_real_v1/AFFINE_RESULTS_ARCHIVE.zip",
+    "pft971240_exact_affine_real_v1/OPERATOR_RESULT.json"
+  ],
+  "normal_api_authority": "Root binds generated entry exact bytes to one normal plan; known plan success before execute, authoritative terminal and cloud-stopped evidence before collect. This source/protocol does not dispatch.",
+  "normal_artifact_selection_requirement": "Normal plan must declare these two exported paths. Other newly owned work files remain for diagnosis. Exported ZIP plus receipt <=16MiB; duplicate work-tree copies are not zero disk use.",
+  "transport": "All executable Python including unmodified core/cleanup stays within source cap, together with fixed JSON. No disguised code in data, fetch, installation or profile change.",
+  "wall_scope": "480s child polling plus <=5s cleanup; unpack, source hashing, artifact packing and serialization additionally rely on normal600s. No separate hard480s whole-wrapper claim.45s is pre-child phase admission only.",
+  "input_scope": "One pinned AFFINE_INPUT_V1.json plus reviewed sources/protocol/freeze. No NPZ, NPY parser, checkpoint or old data file.",
+  "decode_scope": "42008B base64 decoded and hashed as bytes once; first five segments only:6400 finite F32 and3 I64. Sixth16384B receives zero numerical interpretation/use.36 frozen binary64 hex values become exact dyadics, no log/exp/SVD/projection.",
+  "lineage_scope": "Pinned reuse input binds actual audit and producer RESULT identities. Internal parent/row/column/source links are checked; underlying NPZ/checkpoint and audit are not reread/replayed.",
+  "output_scope": "Full exact ideal optimum, repair, rank, common dual, four physical block gaps, supplied-Y residual and equality checks in bounded private witness. No new F32 cast/native application/softmax optimization.",
+  "failure_policy": "Identity/work/bit/output/time/memory failure retains partial counts. No retry or cap increase. Verified unreachable witness is a negative mathematical result, not a feasible solve.",
+  "unknown_policy": "Popen attempted without handle or missing wait4 keeps UNKNOWN execution/cost. No old unrelated UNKNOWN job is replaced or reconciled by this request.",
+  "accounting": "Preparation33828 Fraction binary operations,6400 F32 and36 dyadic decodes are separate from core. Core decodes supplied Y384 words again by unchanged contract. Byte/hash/I-O, source pre/post, serialization, parent and wait4 cost retained.",
+  "work_bound_scope": "910648 bounds explicit Work calls, not bigint machine operations, hashing, I-O or preparation. It does not establish actual bit/RSS/time/output admission."
+}
