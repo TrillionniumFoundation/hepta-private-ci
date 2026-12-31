@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.cell.morphology.public-cloud-receipt.v1",
+  "baseline": "8e5869608ec18e94b997001865ef5b191c901176",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "source_sha256": "f587733d50efd88c8816fc3dda48abeb6d56945c3a43be668cb7229576e5109d",
+  "source_bytes": 11915,
+  "result": {
+    "success": true,
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 0.03421566399993026,
+    "total_elapsed_seconds": 0.1602978839999878,
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "scope": "declared comparison systems and finite supplied records",
+    "agentd_qualified": false
+  },
+  "outputs": [
+    {
+      "file": "RESULT.json",
+      "bytes": 21988,
+      "sha256": "430b5723aba6687f3e67de3e0b3aa3e7dfcec55138247acd7c78441d2afb82a4",
+      "complete": true
+    },
+    {
+      "file": "runtime.stdout.txt",
+      "bytes": 16280,
+      "sha256": "0744616243109cd9b7eafc5bc198f53b46a87700d107be1c05c437812cd7d99a",
+      "complete": true
+    },
+    {
+      "file": "runtime.stderr.txt",
+      "bytes": 1711,
+      "sha256": "14471139cc8a34c6361ee9c3bf4abd75fc7e99f0ef01e05c59e90a56c9f46810",
+      "complete": true
+    }
+  ],
+  "cloud_execution_stopped": true,
+  "provider_terminal_state": "succeeded",
+  "collect_state": "COLLECTED",
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "status": "confirmed",
+    "submit_attempts": 1,
+    "updated_at": "2026-12-31T09:07:39.619853+00:00"
+  },
+  "events": [
+    {
+      "at": "2026-12-31T09:04:45.773425+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T09:05:32.701796+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T09:05:37.790276+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T09:05:50.162165+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T09:05:50.166489+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T09:06:03.790276+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T09:06:03.801785+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T09:06:05.292013+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T09:06:05.296190+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-31T09:06:05.298979+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T09:06:20.952800+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T09:06:26.142874+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T09:07:26.590195+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T09:07:30.115742+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-31T09:07:30.205266+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T09:07:39.839297+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T09:07:39.852501+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "version": "v1",
+      "source_sha256": "2eaf828f21c542ebe983425cbaf230888f9cccef85a802176838dac1fe28877a",
+      "provider_terminal_state": "failed",
+      "math_tests_started": false,
+      "error": "argparse rejected the adapter's one additional same-script path argument",
+      "raw_stderr_sha256": "f641843bfc97fefae3bbe78fe54b34a33333f87783f86322b881e0a57a870859",
+      "cloud_execution_stopped": true,
+      "release_phase": "released"
+    },
+    {
+      "version": "v2 first plan",
+      "outcome": "NO_READY_ACCOUNT",
+      "blocker": "INVENTORY_CAPACITY_CONFLICT",
+      "list_count": 0,
+      "reported_count": 1,
+      "execution_started": false,
+      "resolution": "Subsequent read-only capacity observation returned 0 and 0; same V2 compute request then admitted"
+    }
+  ],
+  "raw_receipt_manifest": "PRIVATE_ORIGINAL_MANIFEST.json",
+  "redaction": "Account identities, HOME paths and ephemeral runtime/kernel/session/endpoint identifiers omitted; exact originals retained privately."
+}
