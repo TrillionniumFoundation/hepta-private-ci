@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.visible-tool-cohort.recovered-source-index.v1",
+  "source_base": "b3b23882307b27cf3c343dc3ac80190b40ab0c89",
+  "candidate_label": "candidate-004",
+  "recovery_scope": "Reapplied the preserved original edit payload and exact 002/003/004 changes to freshly fetched immutable baseline files. This is a new recovery index, not the original P4 MANIFEST.",
+  "original_manifest_expected_sha256": "0cb9c7c974031e23581737755144eb994ae5b6f0c72b70ab6c7929c41477eb55",
+  "original_manifest_bytes_not_reconstructed": true,
+  "original_timestamps_or_receipts_not_reconstructed": true,
+  "original_full_patch_expected_sha256": "49e32a989e95a8e87e1988ffa8d8f349386fc3bfe73e224b8c465aced41545fa",
+  "original_full_patch_expected_bytes": 54588,
+  "original_full_patch_bytes_not_reconstructed": true,
+  "before_native_required": "Read original P4 MANIFEST, verify every repository and candidate/source file SHA256, and recheck exact original full patch identity before the approved plan can start.",
+  "files": [
+    {
+      "path": "codex-rs/protocol/src/lib.rs",
+      "bytes": 1214,
+      "git_blob_sha": "bff073fcb5e2ff36620f38f286ce4030894f5760",
+      "baseline_blob": "3a5abc9c9fba0e12639981f1ecd5988ea144e056"
+    },
+    {
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "bytes": 217982,
+      "git_blob_sha": "376ee70f148791e686dc28e3f8b9f7c5c63b89d0",
+      "baseline_blob": "90b686e7752f622c9cd530a9d575495fba372479"
+    },
+    {
+      "path": "codex-rs/core/src/lib.rs",
+      "bytes": 7859,
+      "git_blob_sha": "26e5778103c5d682b5e468eefec6e6c460b18487",
+      "baseline_blob": "3933dff6750ba15fbfeea04e4fb302ffb09dda4a"
+    },
+    {
+      "path": "codex-rs/core/src/session/turn.rs",
+      "bytes": 133819,
+      "git_blob_sha": "a85117c5b7117255c1e8ccd80640e4b40d3d2d49",
+      "baseline_blob": "cc1997a810846dd6c7607685f437e53210dc7576"
+    },
+    {
+      "path": "codex-rs/rollout/src/policy.rs",
+      "bytes": 8111,
+      "git_blob_sha": "433466b16970b7a72140cc501e0d561b0234ca70",
+      "baseline_blob": "fb577c80e3cd815460734cbf2a573540cb16fc4e"
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/protocol_event.rs",
+      "bytes": 22564,
+      "git_blob_sha": "24a819c3c9fd1310d998bf2b413fe6f7692faf66",
+      "baseline_blob": "2ceabc1b9b6111f0faee6d314c778a9b3c36f1e4"
+    },
+    {
+      "path": "codex-rs/mcp-server/src/codex_tool_runner.rs",
+      "bytes": 17177,
+      "git_blob_sha": "7a75dde807a1a943d4cd6362e63d9920286903f8",
+      "baseline_blob": "e8c04b96ab58aa64359f0f89e7be2714db0d0087"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
+      "bytes": 74842,
+      "git_blob_sha": "07eca5596dd67385fba76d1a43edd6d7b4615899",
+      "baseline_blob": "61ea73a23c2f3ccbdde2dabb31e088eadea9eb76"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/src/protocol/common.rs",
+      "bytes": 173112,
+      "git_blob_sha": "b38fb45f5fda667c5a677b3fd94725f896e440eb",
+      "baseline_blob": "9743b1b00fd9132599425e221db895cd57af324b"
+    },
+    {
+      "path": "codex-rs/app-server/src/thread_state.rs",
+      "bytes": 24739,
+      "git_blob_sha": "45c7d44289791a283d3cf50ea1717e2f1fc48062",
+      "baseline_blob": "3795638cdd36d377afcbf4d7026d15d77dbf64ca"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "bytes": 256561,
+      "git_blob_sha": "df88244fbe55e1fc0524626e13376b208a0239a9",
+      "baseline_blob": "2f83785c7482139a77e9b8de823e41d8357ecceb"
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_lifecycle.rs",
+      "bytes": 35149,
+      "git_blob_sha": "4a731b560d09062e49ebc9f398aaa6d9068cd243",
+      "baseline_blob": "debe83f10960391fc831556168f38e13ea5a4272"
+    },
+    {
+      "path": "codex-rs/app-server/src/bespoke_event_handling.rs",
+      "bytes": 162818,
+      "git_blob_sha": "c06e8685132dd107dcb1131b52e8e23602680765",
+      "baseline_blob": "e15d859cce6288c5c27986d65e37bf20364b299c"
+    },
+    {
+      "path": "codex-rs/tui/src/chatwidget/protocol.rs",
+      "bytes": 18427,
+      "git_blob_sha": "04e4bc27184ddaa11a35dd0da0dbd1995e57f269",
+      "baseline_blob": "8d81edbe0b7a055a662621dcc6e6cd2bcf077db8"
+    },
+    {
+      "path": "codex-rs/tui/src/app/app_server_event_targets.rs",
+      "bytes": 15338,
+      "git_blob_sha": "afc3e195f2f7664374a52b84189dedb1043f1414",
+      "baseline_blob": "19bb5db25f9e627079b4a9e89cb41333239f6d96"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs",
+      "bytes": 23103,
+      "git_blob_sha": "d97bd0e9b6b4df00021f1df8443a4abe2ea9bc39",
+      "baseline_blob": "a8b0ca433960b35a146d443c13fffe5d350946b8"
+    },
+    {
+      "path": "codex-rs/app-server/README.md",
+      "bytes": 190554,
+      "git_blob_sha": "eb4b3444a02553335f646c85714d8956ab08e8f3",
+      "baseline_blob": "693e30a693289b2e601cbbfae2c86e3772623ea4"
+    },
+    {
+      "path": "codex-rs/protocol/src/visible_tool_cohort.rs",
+      "bytes": 1915,
+      "git_blob_sha": "98a6ca91bdbdefe2b7e3198699aebcb315723830",
+      "baseline_blob": null
+    },
+    {
+      "path": "codex-rs/core/src/visible_tool_cohort.rs",
+      "bytes": 6591,
+      "git_blob_sha": "33238691881006560172da5e053ef1d50b617b4c",
+      "baseline_blob": null
+    },
+    {
+      "path": "codex-rs/core/src/visible_tool_cohort_tests.rs",
+      "bytes": 5195,
+      "git_blob_sha": "ad30b6e2131233c4db591e5da87c3f3d1a768e05",
+      "baseline_blob": null
+    },
+    {
+      "path": "codex-rs/app-server/src/visible_tool_cohort_subscription_tests.rs",
+      "bytes": 6472,
+      "git_blob_sha": "823674f8ee5d4b9536e558e1bafe0d59972f1afa",
+      "baseline_blob": null
+    }
+  ],
+  "total_source_bytes": 1403542,
+  "review_objects": [
+    {
+      "name": "DELTA_FROM_002_TO_004.patch",
+      "git_blob_sha": "9889b8e7ab4d712b3ed58b3eaab46c5987d73b4f",
+      "bytes": 6420,
+      "sha256": "8676e75ea21b15b670dac9c009456ac56e8365a2e45bc5621e987ac19f1f11e9"
+    },
+    {
+      "name": "NATIVE_GATE_PLAN_V2.json",
+      "git_blob_sha": "bdd56f839e33042cc5ed1a20157ca192c8da1319",
+      "sha256": "7d15dda26a340839d36d4e62ef5ddc12709cfb324486f5f6b232dd109d7c9469"
+    },
+    {
+      "name": "GATE_REQUIREMENTS_ZH.md",
+      "git_blob_sha": "7f4b4eda15456494ba2f2bf1c7ae5464fa4d712c",
+      "sha256": "e89ebd3023056a248a23fff3fe1d9984a0de7473be99124014871ab2538a435d"
+    },
+    {
+      "name": "REVOCATION_BOUNDARY_ZH.md",
+      "git_blob_sha": "24b3be6decef0942de5b9c56e5a527c5adbb69e2",
+      "sha256": "ab09123047b3e26be6ec36a9ac37785186b997d4eb20ab7f57b3ee8e27609f4e"
+    },
+    {
+      "name": "SOURCE_CONTEXT.json",
+      "git_blob_sha": "afbbf9dc27a06f23f1dbdd848a0dd715304a1373",
+      "sha256": "deb1c253d761d15fec12b5c881084d7f06a455a1d82314bbccbccacaf3c927c9"
+    }
+  ],
+  "production_logic_since_reviewed_002": "Unchanged. Only README revocation description, one controlled subscription queue test, and two ThreadId test constructors differ.",
+  "refs_updated": 0,
+  "new_rust_builds": 0,
+  "new_rust_tests": 0,
+  "unobserved_mac_backup_key": "ed6d-visible-cohort-source-mac-backup-004",
+  "unobserved_mac_backup_restarted": false
+}

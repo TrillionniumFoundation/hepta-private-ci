@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.exposed-feature-message-fast.protocol.v1",
+  "request": "One fixed binary64 midpoint codec qualification on the previously exposed 5249-row checkpoint batch",
+  "source_root": "/Users/qianqi/hepta-profile-function-ed6d/publication_002",
+  "rows": 5249,
+  "split_rows": {
+    "fit": 256,
+    "development": 1495,
+    "official_test": 3498
+  },
+  "data_status": "All rows previously exposed; ranges use the complete fixed batch. No holdout/generalization claim.",
+  "weights": {
+    "all_166_unchanged": true,
+    "used_weight_indices": "76+i*10+c",
+    "used_bias_indices": "156+c",
+    "features": 8,
+    "classes": 10
+  },
+  "range_rule": "Per-feature min/max of the entire pinned reflected rf0..rf7 batch; no labels or original logits.",
+  "delta_denominators": [
+    4,
+    16,
+    64
+  ],
+  "bit_min": 0,
+  "bit_max": 16,
+  "allocation": "Same-cost exact Fraction greedy; a_i=max_c abs(W_ic)*(hi_i-lo_i)/2; budget=delta-max_c(2*eta_c+rho_c); lower feature index breaks ties.",
+  "quantizer": "Exact integer ratios of source binary64 and dyadic endpoints; bounded floor with inclusive upper endpoint clamped.",
+  "decoder": "Exact midpoint integer numerator and power-of-two exponent; correctly rounded nearest-even IEEE binary64 bit construction.",
+  "head": "Actual binary64, bias then 8 separate multiplies/adds in original feature order; first strict maximum.",
+  "static_bound": "rho_c=sum_i abs(W_ic)*d_i, d_i=0 for constants else 2^-53*max(abs(lo_i),abs(hi_i))+2^-1075; eta_c includes product/add underflow and checked overflow headroom.",
+  "compression_gate": "Exact integer-ratio top margin of computed binary64 logits strictly exceeds 2*fixed delta; no original prediction oracle.",
+  "fallback": "Original 64-byte little-endian features on margin failure, range failure, or infeasible bit cap. Missing/partial typed masks reject.",
+  "original_oracle": "All four streams fsynced and sealed; actual receiver outputs fsynced and sealed; only then parse original logits/predictions. Labels never parsed.",
+  "per_row_hot_path_fraction_calls": 0,
+  "wire": {
+    "stream_magic": "HFCSTR2\\0",
+    "row_magic": "HCQ2",
+    "version": 2,
+    "context": "12-byte prefix plus full canonical JSON",
+    "row_header_bytes": 46,
+    "raw_payload_bytes": 64,
+    "compressed_payload_bytes": "ceil(sum(bits)/8)",
+    "ids_masks_context_lossless": true,
+    "all_required_context_and_fallback_bytes_counted": true,
+    "checkpoint_preinstalled_and_pinned": true,
+    "hash_is_authentication": false
+  },
+  "synthetic_controls": {
+    "reference": 12,
+    "new": 9,
+    "total": 21
+  },
+  "scientific_attempts": 1,
+  "no_automatic_retry": true,
+  "resource_limits": {
+    "cpu_soft_seconds": 120,
+    "cpu_hard_seconds": 130,
+    "wall_seconds": 150,
+    "per_file_bytes": 4194304,
+    "aggregate_output_bytes": 33554432
+  },
+  "memory_contract": "No RLIMIT_AS claim on Mac. Finite 13 pinned inputs, four streams and bounded retained batch outputs; actual child RSS recorded.",
+  "max_batch_exact_head_evaluations": 20996,
+  "max_batch_binary64_head_evaluations": 41992,
+  "max_batch_total_head_evaluations": 62988,
+  "max_batch_integer_quantizations": 15747,
+  "max_batch_integer_reconstructions": 31494,
+  "body_forwards": 0,
+  "training_steps": 0,
+  "parameter_writes": 0,
+  "new_official_data": 0,
+  "native_compilations": 0,
+  "network_messages": 0,
+  "timing_contract": "Record static prep, plans, encoding, receiver, saving receiver outputs, independent rational audit, total worker and outer wall separately. Historical V1 decode includes audit; new receiver excludes separately reported audit. Preserve both comparable encoding times and full codec-plus-audit observations; not a paired repeated benchmark.",
+  "performance_acceptance": "Observed timing improvement is reported separately, never a correctness gate or automatic network-advantage claim.",
+  "failure_rule": "Retain all fixed arms, negatives, prefix logs, original inputs and output. No profile/weight/threshold change or rerun after observation.",
+  "qualification_exclusions": [
+    "native/HIA codec",
+    "network speedup",
+    "new model accuracy",
+    "fresh test generalization",
+    "ordinary owner authority",
+    "reward/useful-work evidence",
+    "quantized recurrent feedback stability",
+    "changed-model adoption"
+  ]
+}

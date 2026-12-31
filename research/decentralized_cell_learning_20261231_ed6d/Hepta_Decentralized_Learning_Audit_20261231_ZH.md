@@ -6,13 +6,132 @@ R2 研究与开发续进版 · 2026-12-31 · 用户时区 America/New_York
 
 **近期可行路线是：经授权的 Agent/MCP 可观察轨迹 → 版本化 Cell 局部学习 → 独立任务验证 → 当前 owner 采用 → 真实后继使用 → 分布式保管和工作资格。当前证据尚未证明用户越多就会自动形成更强 foundation model，也未证明权重编辑可以全面替代 BP。**
 
-本轮已完成九臂冻结读出消融、同权重双算子实际前向、轨迹因果条件、表示迁移推导、Circuit通信误差预算和真实特征消息编码，持续推进原生MCP与原owner接线。最新完整Hepta清单固定到325d0835；公开MCP V2已通过243个独立原生方法并发布。当前仍需闭合真实完整cohort/输入消费、新参数采用及后继净收益，最新证据见下一节；较早截面继续保留为历史。
+本轮已完成九臂冻结读出消融、同权重双算子实际前向、轨迹因果条件、表示迁移推导、Circuit 通信误差和切换条件，并实际完成两版真实特征消息编码。最新完整 Hepta 清单固定到 7600a0be；新上游发布与冷进程消费、当前候选的真实边界及未闭合接口见下一节。公开 MCP V2 的原 243 项资格和并行 callback-history 的 64 项资格各自保留，不合并成当前整个系统的通过数。
 
 所有状态按实际证据记录。完整文件清单不等于每一行都经过语义审查；来源绑定不等于实际 scorer 消费权重；同机冷进程不等于独立 operator；推送不等于 CI 或生产资格通过。本文中的前序实验均标明，没有把旧运行重复计为本轮新实验。
 
 本次续进实际始于 08:33:04 纽约时间（13:33:04 UTC）。未把尚未发生的 20 小时记为完成，没有设置每小时自动任务替代持续推导、实验和修复。
 
-## 当前核验结果：2026-12-31 16:36 纽约时间
+## 当前核验结果：2026-12-31 18:10 纽约时间
+
+本节接续上一版的实际运行，更新完整目录、真实字节编码、Circuit 推导、原生接线与执行状态。其后的旧截面作为历史保留；同一运行没有重复累计。新增工作分别记录实际执行、上游固定源记录与独立源码候选。
+
+### 1. 双仓最新进展与完整范围
+
+Hepta 第二次完整目录固定到 main=7600a0becdf68f7afebb9ccc8baf6b96f397ffc5。在原 Git 对象上执行禁止 lazy fetch 的递归 listing，得到 41,932 个 blob、6,767 个子 tree，计 root 共 6,768 个 tree。相对完整 325d 截面，1,125 个 blob 新增、38 个修改、0 个删除；codex-rs、research、tools 分别有 27、734、402 个变化路径。完整 CSV 7,248,437 字节，SHA256 为 3d1de44f580fcb19bd602291beddcaae686cdae9922d651dc3d88d4a4d477c37；原件已写入本地工作目录，第二次执行器离线后尚未上传这份新清单。目录覆盖不是全树逐行语义审阅。其后观察到 main=18c4d411533fcf830e0476c0336cd1433847732a，不把它当作第二次完整审计的固定版本。
+
+进一步完整阅读 27 个 Rust 增量、17 个旧依赖、8 个上下文文件及 6 份记录。21 个 authored stopping 源和 6 个双时钟源与其固定身份相符。普通 worker 经同一 Agentd、学习 owner、artifact owner 实际发布，再由另一个冷进程读取持久参数与历史；这段工程已经存在。上游记录为 87 passed、0 failed、820 skipped、4 个二进制，属于有范围的资格，本轮没有重跑。之前 82/4、86/1、取消和 PATH 非运行等记录保留。见[27 个 Rust 变化的语义审阅](R2/latest_7600/RUST27_REVIEW_ZH.md)及[逐源索引](R2/latest_7600/RUST27_SOURCE_INDEX.json)。
+
+新的 1,226 字节 lattice candidate 和 1,230 字节 three-step baseline 确实经过原格式解码和 owner 发布，但当前发布函数仍硬绑定 three-step baseline。固定 loader 要求九个 belief、既定观察概率、canonical head/transitions 和预先证明的参数范围，不能直接接收任意 Python rebase 或重复 lattice generation 2→3。Generator publication 不等于 Selector 采用，DatasetIndependent 也不等于消费了真实训练 dataset。双时钟桥的上游记录有 162 项通过；本次调用点审查只找到 wrapper/export/test，没有发现新的生产调用者。
+
+另一个完整读取的 rebase 包有 121 个案例。所有案例的数值权重、shape、完整 linear_head 和动作均保持相同；105 个任务身份变化，新 initial 等于旧 current。它支持条件化的来源重绑定等价性，不能计作学习增益或低成本 PoUW。静态路径每例至少五次 field 构造/重建，合计至少 605 次；原 5.395986409 秒只覆盖入口到 RESULT 读回，不含完整清理、manifest 和后继采用。见[rebase 审阅](R2/latest_7600/REBASE_REVIEW_ZH.md)及[证据索引](R2/latest_7600/REBASE_EVIDENCE.json)。
+
+Chain main 固定为 660e56dd；实际集成在 PR #1120。C30 的 source=e415a434 与 metadata=720d318e 已普通 Git 推送，34/34 publication 与 44/44 source 控制通过；旧 57 项学习方法没有重复运行。HOLD_NO_GO 与原 16-worker、4 秒压力确认失败保留。并行 R3 进一步定位原失败涉及 History 页的本地重放与资源等待，而非七个 submission ACK 缺失；最后独立 confirmation 调用没有执行。新诊断不构成压力目标通过。来源：[C30 PR](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)、[R3 双仓审计](R3/AUDIT_REPORT_ZH.md)。
+
+### 2. 快速 feature codec：实际节省字节，完整成本分别记账
+
+旧 codec 原件保留。新快速编码器仍固定相同 166 个参数与全部已曝光的 5,249 行，三档 delta 均在观察前冻结，先封存四条发送流和四条接收流，再读取旧 oracle。没有新 body forward、训练、参数改写、native 编译或科学脚本网络消息；不是新样本泛化实验。
+
+| delta | 压缩 / 原 64B 回退行 | 新完整流字节 | 相对新 raw 579,100B 节省 | 编码 CPU 秒 | 接收 CPU 秒 | 编码+接收 CPU 秒 | 动作变化 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1/4 | 4,084 / 1,165 | 349,534 | 39.641858% | 0.273082 | 0.199027 | 0.472109 | 0 |
+| 1/16 | 4,948 / 301 | 310,183 | 46.437058% | 0.279367 | 0.171809 | 0.451176 | 0 |
+| 1/64 | 5,170 / 79 | 308,322 | 46.758418% | 0.262166 | 0.242869 | 0.505035 | 0 |
+
+21 组控制通过，三臂全部 15,747 次最终决策一致。实际计数为 41,992 次 binary64 head、19,451 次 exact head、15,747 次量化、29,949 次重建，均在预冻结边界内。新的浮点误差界约 2.38944e-14；三个最大实测误差为 0.127472129368、0.031671347920、0.008092724614，分别小于 delta。完整流已计身份/context/padding/回退；与旧版相差的 raw 17B 和压缩约 1,039–1,040B 来自版本元数据。
+
+新快速编码 CPU 约 0.26–0.28 秒，旧版约 1.33–1.35 秒；精确 Fraction 审计还分别花费 2.229540、2.705056、2.814561 秒。包含审计的新完整 CPU 分别为 2.701649、3.156232、3.319596 秒，不能宣布全路径已变快。科学 worker CPU=11.558469 秒、wall=21.689928583 秒、RSS=83,623,936 字节；wrapper wall=22.006378834 秒且子进程已回收。由暖态串行 CPU 与字节差计算的约 5.31/6.63/5.72 Mbit/s 临界带宽只是成本模型，未在真实网络测量。见[原始完整 RESULTS](R2/feature_message_codec_fast/RESULTS.json)、[冻结方法](R2/feature_message_codec_fast/METHOD_ZH.md)及[源码清单](R2/feature_message_codec_fast/MANIFEST.json)。
+
+### 3. Circuit 临界性、切换与直接编辑
+
+已完成一次精确 Fraction 控制：15/15 组、2,164 个断言，CPU=0.449832239 秒，wall=0.461204795 秒，原始 RESULT 为 172,368 字节。它检验有限的代数实例与反例；理论部分另外给出一般条件。0 模型训练、0 native 编译、0 网络实验。完整 27 个原文件加清单的 89,758 字节原件包已经保存：[Hepta_Circuit_Criticality_Original_20261231.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-7f377af4e8b8819191a4aaeaa88b9a59_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+固定版本的绝对比较矩阵满足收缩时，逐步消息误差有几何包络；接近临界会同时增加记忆长度、恢复轮数与通信精度成本。谱半径小于一仍可能有大的非正规瞬态；分别稳定的 Cell 图切换后也可能不稳定。版本切换需要同一物理状态下可比较的范数、明确的状态映射、状态/基准漂移，以及足够停留时间。实际两矩阵例的精确最短稳定停留为 5，所给范数充分界为 8，二者不能混写。见[完整推导](R2/circuit_criticality/CIRCUIT_MEMORY_COMMUNICATION_ZH.md)和[原运行摘要](R2/circuit_criticality/ORIGINAL_RESULT_SUMMARY.json)。
+
+进一步把直接编辑写成固定电路的目标问题。对 x=A x+b+Uδ，固定 C、目标 r 和 λ>0，若绝对加权行范数 q<1，则令 R=(I−A)^{-1}、Z=CRU，唯一无约束解满足：
+
+\[
+(Z^\top Z+\lambda I)\delta^\star=Z^\top(r-CRb).
+\]
+
+这是固定仿射电路的标准二次优化结论，允许直接解线性系统；它不处理任意可学习表示或变拓扑目标。若只求少量参数的信用，仍可用伴随方程 (I−A^\top)g=C^\top(Cx−r)；省掉时间展开 BP 不等于省掉全局信用计算。非线性 Cell 需要保留线性化余项、可达域与实际目标验收。直接编辑的八组新控制已完成全文和独立静审，源码与协议固定；本地 wrapper 写入失败发生在科学程序启动前，因此本地新执行数为零。
+
+随后单次有限 GitHub job 已随提交 4e92960317ec8499e994da4d99f7ea12fc239522 推送，run=53053205769、job=164280278094，当前 observed=queued。程序限制 CPU 软/硬 20/25 秒、wall 30 秒、内存 512 MiB；包装器等待子进程上限 40 秒、超时后回收，整个 CI job 上限 5 分钟。验收显式要求正确 RESULTS schema、八组全通过和五个科学零计数。没有预填通过，也没有定时任务或失败自动重试。详见[推导](R2/circuit_direct_edit/CIRCUIT_DIRECT_EDIT_ZH.md)、[冻结协议](R2/circuit_direct_edit/PROTOCOL.json)、[主审记录](R2/circuit_direct_edit/ROOT_STATIC_REVIEW.json)。
+
+### 4. 轨迹、参数写入与真正采用的剩余接口
+
+| 新成果 | 已完成的具体工作 | 本截面的实际执行资格 |
+| --- | --- | --- |
+| MCP cohort candidate004 | 原 Core response 所有者形成有界可见成员集合，经同一 AppServer 接收流传递；21 路径固定 | 9 个新方法待原生执行；旧 243 项不能借用为新通过 |
+| positive owner candidate002 | 原 Cell receipt、Decision/Outcome、dataset、四种 owner payload、非零 proposal 和历史查询的同链 fixture | 源码与 native plan003 已审，未启动新原生 job |
+| Memory control adapter001 | 原 HMCELL3 整数执行进入原 NeuronInferenceControlPort，再产生原 Cell frame | 源码完成；两个新方法未执行 |
+| HMCELL3 materializer002 | V2 提案与完整实际层范数 → 精确 Q12 字节 → 原 decoder → 完整逆 patch | 三个源码文件及五个方法完成独立静审，执行数为 0 |
+| R3 callback-history | 同一 request future/receiver/dispatch 上冻结可观察回调前缀 | 并行分支记录 adapter 64/64 原生通过；本根线程未重跑 |
+
+cohort 的模型输入消费仍为 Unknown，不能把可见工具结果自动等同于下一次模型实际输入。撤销定义为后续接收者选择截断；已经选中的旧帧可能在 unsubscribe ACK 后排入队列，不声称 ACK 就排空所有在途帧。R3 的 callback-history 按 observer invocation order 记录前缀，明确 transport delivery、model input、decision cohort 三项绑定为 unknown；新 TrainCausalPolicy accessor 对缺失输入绑定拒绝，旧 raw accessor 仍存在，不能称全系统强制训练隔离。
+
+materializer 的新地址合同为 memory.q12.input/output 及 canonical rROW.cCOLUMN，C-order、bias 最后一行。它从完整源字节计算两层真实范数，要求每个 Q32 delta.raw 都是 2^20 的整数倍，用 checked 加法拒绝 i16 溢出，保持其余字节，再通过原 decoder。逆变换要求精确候选字节与摘要匹配并恢复完整源摘要。该纯函数返回不可变数据，不提供 current-owner 或版本采用权限。见[完整候选](R2/memory_materializer_002/FULL_SOURCE_REVIEW.json)和[主审](R2/memory_materializer_002/ROOT_REVIEW.json)。
+
+新发现的具体接口缺口是：原 V3 更新器没有 Q12 格点门。e=1/2、m=1、lr.raw=2^20、scale=1 可以产生合法 delta.raw=2^19，可能通过原信任域，却无法写入 Q12。下一候选必须预先固定可表示 profile，并对全候选编码失败明确拒绝；不能提交后舍入、删除不便表示的坐标，或把失败叫作 NoUpdate。真实评价、原 ArtifactOwner 发布、独立选择以及冻结 Cell definition 的合法版本转移仍需同链完成。原 Temporal split genesis 不能直接借用于 Sparse/HMCELL3 升级。
+
+### 5. HIA 的具体作用与当前限制
+
+HIA 适合把 Cell 合同落实到确定的 ABI、数值内核、状态/参数布局、消息 codec、预算和 patch/verify/rollback。它解决执行与可检查性，不自动解决目标、表示、有效样本或跨来源收益。此前已存在的 clock/lattice 小模块 native 资格继续有效于它们自己的固定输入和 profile；不把这些旧计数用于新 decoder。
+
+新 midpoint decoder 的完整 51 文件源包已恢复并保存：[Hepta_HIA_Midpoint_Decoder_Candidate_20261231_Recovered.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-7d1e0a142ee08191bb8df4911d876b01_8da960a3c0b48191a74898256d846263&account_id=personal)。原 50 个成员字节及原 BUNDLE 均核对，新 archive 为 156,354 字节，SHA256 f63f82d286faf99ea507aed73ad585215544910a62296abba96ebd685d0832dd。
+
+候选从固定端点得到 136 个精确域，整数 midpoint 及 nearest-ties-even 转换；第一轴模块为 58/59 个操作、3 个基本块、1 个函数。不同精度档的最大中间整数需要 62/64/66 bit，安装 profile 没有 i128，不能因第一轴成功想定其他轴也成功。本轮对该候选的新 HIA admit、compile、native 执行均为 0。
+
+在执行器短暂恢复期间还固定并检出 Hepta 编译器源 83f8b04d。当前源与先前安装 H profile 的 compiler/helpers/worker 身份不同；没有清空 owner selector 来强制选择 fallback，也没有启动新编译。即使未来本地直接 emitter 执行成功，也应单列其源、ABI、linker、运行边界，不能继承原 MCP profile 的资格。
+
+### 6. 最新方法与 BP 替代范围
+
+新增一手资料阅读把“更新公式是闭式”与“整个训练链不用梯度”分开。
+
+| 方法 | 固定一手材料的实际内容 | 对本项目的含义 |
+| --- | --- | --- |
+| COLA，ICML 2026 | 官方 optimizer/autodiff 实现仍有局部 autograd、proxy loss 和 Adam/SGD；旧状态可 detach | 可研究局部在线学习和时间信用，不是全面无梯度 |
+| Forward Projection，Nature Communications 2026 | 官方 MLP 路径以 no_grad、投影目标和 ridge 求解构造层；需要标签；Gram 求逆异常有 identity fallback | 可比较局部表示构造；fallback 不能冒称同一目标已解 |
+| DISCO，2026-09 预印本 | 六个视觉域、冻结 DINOv3、LoRA/router 和辅助 KV，仍有内部 BP | 是协作单元的具体证据，不是开放语言 foundation model 已涌现 |
+| M-ORE，ICML 2026 | 论文存在；所读官方固定仓只有 README/LICENSE/.gitignore | 当前无法以该仓声称复现算法 |
+| RLSEdit | 递推写入前的 compute_z 仍使用 Adam 与 backward | RLS 写入不等于目标生成全过程无 BP |
+
+来源：[COLA](https://proceedings.mlr.press/v306/wang26be.html)、[COLA 官方源码](https://github.com/Criticality-Cognitive-Computation-Lab/COLA/tree/837b945db9dbb599d03a27bc0745d81d80182ceb)、[Forward Projection 正文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12988171/)、[FP 官方源码](https://github.com/robertoshea/forward_projection/tree/29ea819e1661db8d3e4e683fe0beec5ffb321fc7)、[DISCO](https://arxiv.org/pdf/2609.36770)、[M-ORE](https://proceedings.mlr.press/v306/li26ji.html)。COLA 本轮读到论文摘要和完整相关官方代码，未声称读到不可取得的全文；以上新方法本轮均未做外部模型复现实验。
+
+### 7. 内部算子权重与下一条证明路线
+
+直接改 A 的 rank-one 方向已准备独立理论和九组精确控制源码，尚未执行。固定 A、b，令 R=(I−A)^{-1}、p=Ru、α=v^\top p、β=v^\top x₀；对 A_t=A+tuv^\top，在明确的稳定区间内：
+
+\[
+x_t=x_0+\beta\,\frac{t}{1-\alpha t}\,p.
+\]
+
+用 z=t/(1−αt) 重新参数化，固定多输入和输出目标可化为一维二次问题，并把保护任务的约束变成 z 区间交集。原始 t² 正则与 z² 正则是不同目标，不能相互替代。多输入共享的正则只计一次；若原驻点多项式恒零，则目标为常数、可选零编辑，而非声称有限个隔离根。
+
+多边同时编辑仍有交叉耦合。即使 V^\top R U 为对角矩阵、状态响应解耦，共享输出目标、保护约束和稳定预算仍可能耦合，不能让各 Cell 各自最优后直接相加。修订后的明确反例、完整旧版、逐处修订、理论与九组控制源均保留，见[源级完整包](R2/operator_rank_one_edit/FULL_SOURCE_REVIEW.json)。原 R18/R19 的 Q1=1 导致 I−Q 不可逆，不能直接套严格收缩公式；有限 Markov 平均报酬的单独扩展正在推导，尚无新执行资格。
+
+### 8. 发布、原件与仍需闭合的验收
+
+独立 CI 修复 PR #8906 已正常推进到 62cbdff79c51f5aecba8b5dc0ff5bdc813d1797b，并保留 main=7600 的完整内容。实际 Codespell 2.4.3 复现固定 145 文件的 552 条诊断，原 exit65 保留；15 个窄边界控制通过。接受记录绑定完整源文件身份、精确行号/token/建议/次数；新错误、变化源、缺失记录和未知工具错误仍拒绝，未扩大一般忽略词。完整 tree 检查重算 145 个 pin 全部匹配，Ruff 实际通过；它们不替代全仓 Codespell 或 GitHub required checks。最后读回的 blocking、architecture、v8-canary 仍排队。旧 Mac 完整 checkout 作业终态 UNKNOWN，没有用新 key 重跑。
+
+并行 R3 的 callback-history、统计推导、确认诊断、组合候选和报告已保留在同一研究分支，本根线程的新提交以实际当前 head 为父、使用 expected_sha 和 force=false。R3 新 draft PR #8917 的组合对象不是 main 合入，也没有借用组合后未执行的资格。研究的单次 CI 与完整仓库 CI 分开报告。
+
+执行器短暂恢复时已逐字恢复并上传两份完整原件：criticality 原始执行包、HIA midpoint 全源包；随后执行器再次返回 exec-server 502，H 通道仍没有客户端。源已同步 GitHub 的部分可继续审阅，旧远程 job 必须沿原身份取终态，未知状态不当成失败或未启动。
+
+| 剩余对象 | 需要实际闭合的条件 |
+| --- | --- |
+| 真实输入与 cohort | 模型输入所有者绑定实际消费前缀，覆盖并发、乱序、缺失及撤销边界 |
+| 提案到模型字节 | 原 V3 真实输出、明确数值/address profile、完整候选 materialization 与实际 decoder 同链通过 |
+| 参数采用 | 独立评价与 Selector、原 current owner 发布、合法 Cell definition 版本转移、后继任务实际使用 |
+| useful work | 独立来源/任务群、全成本净收益、持久风险预算与唯一实际消费，不能按 ACK 或记录条数付款 |
+| Circuit 组织 | 固定图/学习图/删边/集中模型同预算对照，状态切换稳定、通信与恢复成本全部计入 |
+| HIA 新内核 | 本候选自己的 admit/compile/native 和完整 ABI/profile 绑定，再接实际 consumer |
+| Chain 压力 | 原 16-worker、4 秒目标下独立确认成功，保留真实资源条件与完整阶段成本 |
+| foundation 能力 | 教师关闭后的时间外、组合新任务及跨来源保持；用户数和 Cell 数不能替代此证据 |
+
+当前能给出的结论是：可实施的局部直接学习、实际参数读写与通信内核正在逐段连接，且已取得可复核的新结果；“全面无 BP 优势”“自发汇聚所有模型能力”和“全部 blocker 闭合”仍没有充分证据。本轮始于 13:33:04 UTC；此截面未达到 20 小时，不把排队、离线等待或一个长时计算当成已完成的持续研究。
+
+## 历史核验截面：2026-12-31 16:36 纽约时间
 
 ### 最新主线与代码进展
 

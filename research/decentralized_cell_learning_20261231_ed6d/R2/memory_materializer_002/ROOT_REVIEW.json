@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.memory-materializer.root-source-review.v1",
+  "candidate": 2,
+  "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "source_bundle_git_blob": "c7d77238d7aee77d48fe1ef405890516e98c0234",
+  "review_scope": "Full production materializer and all five test methods; all lib.rs patch additions, design and host-binding notes. Source-only; no parse, build or execution.",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 17440,
+      "sha256": "c68a9b3a97c65ccaa92c5c18a9209fa0278723d364ea3fb21d772a2ab100befd",
+      "git_blob": "87815a766f6d2459b58c47fc6809aa9e954cd6f5"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_materialization.rs",
+      "bytes": 12296,
+      "sha256": "42c89e307a1fb27cc496400129a1a217827ca2128f31fe2f666375ea4ed839ce",
+      "git_blob": "4ef2d59e8bca1426918ba25a36d5da6aa6683eab"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_materialization_tests.rs",
+      "bytes": 12910,
+      "sha256": "27e6cf47d34a5402fb4946f650dfb8906f7b67bf00f0e17c4080dbfedddfd31f",
+      "git_blob": "dbf629611dadc459c7134497aee4f16fb31643c4"
+    }
+  ],
+  "checked": [
+    "Canonical row/column parsing rejects alternative decimal spellings and out-of-range rows/columns.",
+    "Actual full input and output matrix norms include both bias rows.",
+    "Every delta must be exactly divisible by 2^20 and resulting i16 must be in range.",
+    "Unique aligned two-byte offsets prevent overlapping writes; original slices remain immutable.",
+    "Exact candidate byte and digest checks precede inverse restoration; complete original digest is checked afterward.",
+    "Original V2 verifier and policy authorization remain in place; returned object grants no adoption or owner authority.",
+    "Five authored methods cover integer decode, both signs of nonrepresentability and overflow, address/norm/source mismatch, policy/proposal failures, two-column cross-layer stride and inverse."
+  ],
+  "open": [
+    "Native qualification for these five methods and applicable full project gates.",
+    "Binding actual signed V3 producer output to a predeclared representable Q12 profile.",
+    "Original current-owner publication, independent selection and frozen Cell definition lifecycle transfer.",
+    "Real task performance, prior-ability retention and complete cost accounting."
+  ],
+  "native_executions": 0,
+  "model_adoptions": 0,
+  "production_authority_granted": false,
+  "independent_peer_review_blob": "673d9fdb10dfbb9d1bae8be2bd7dc1eb8468c1cd"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.memory-parameter-materializer.independent-increment-review.v1",
+  "candidate_git_blob": "c7d77238d7aee77d48fe1ef405890516e98c0234",
+  "prior_candidate_git_blob": "30b15dac0610525b6b879a14ef4a433bc2e6ae9b",
+  "prior_independent_review_git_blob": "7c5a0ce5ff75d5856672c1c50cb5bb06a3c61cf6",
+  "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "scope": "Read-only source and integer arithmetic review of the appended deterministic fifth test; no test or scientific computation was executed.",
+  "production_source_bytes_equal_prior_candidate": true,
+  "native_executions": 0,
+  "scientific_executions": 0,
+  "source_mutations": 0,
+  "checked_fixture": {
+    "dimensions": {
+      "input": 2,
+      "hidden": 2,
+      "bits": 2
+    },
+    "header_bytes": 24,
+    "weight_count": 12,
+    "input_squared_q12_numerator": 38802432,
+    "output_squared_q12_numerator": 34870272,
+    "norm_conversion": "Each i16 Q12 word becomes Q32 raw word * 2^20, hence each sum of squares multiplies by 2^40.",
+    "edited_byte_offsets": [
+      26,
+      32,
+      40,
+      46
+    ],
+    "original_hidden_q12": [
+      2624,
+      -544
+    ],
+    "updated_hidden_q12": [
+      2623,
+      -543
+    ],
+    "original_logits_q24": [
+      11436032,
+      -1146880
+    ],
+    "updated_logits_q24": [
+      11429826,
+      -1147392
+    ],
+    "rounding_contract": "Original decoder uses (accumulator + 2048).div_euclid(4096), then clamps to [-4096,4096]. The +1 input word creates the expected half-grid case in the second hidden coordinate.",
+    "inverse_scope": "The four exact and non-overlapping word updates cross both layers; full candidate bytes and inverse are asserted while the source remains unchanged."
+  },
+  "conclusion": "No blocking issue found in the appended fixture's type/shape assumptions, exact norms, C-order offsets, expected integer outputs, or inverse assertions. It directly covers the previously missing multi-column, nonzero input-bias, cross-layer, and multi-coordinate cases. Actual compilation and all five tests remain unexecuted. The test constructs descriptive proposal data and does not authenticate an owner receipt or grant adoption."
+}
