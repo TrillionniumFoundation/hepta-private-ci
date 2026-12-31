@@ -2,7 +2,7 @@
   "schema": "hepta.razr025.observed-progress.v1",
   "status": "installed-new316-start-blocked-no-business-pass",
   "evidence_recorded_date": "2026-12-31",
-  "evidence_scope": "Original signed package, install, ordinary owned UI selection and one Start; observations collected before transport loss.",
+  "evidence_scope": "Original signed package, owned UI configuration, one rejected Start, original post-Start PNG and refusal evidence, original release refusal and later read-only helper terminal observation.",
   "installed": {
     "version_code": 568766025,
     "version_name": "0.568766025.0-hcsn-local-bg",
@@ -105,7 +105,7 @@
     "observed_start_refusal_phase": "PRE_HANDOFF_REJECTION_OUTSIDE_THIS_MEMORY_CONSUMER",
     "refusal_consumer_validated": false,
     "refusal_authorized_cleanup": false,
-    "refusal_cause_not_yet_retrieved": true,
+    "refusal_cause_not_yet_retrieved": false,
     "business": {
       "task_id": null,
       "phase": "not_started",
@@ -132,7 +132,7 @@
       "bytes": 87217,
       "sha256": "97165a874dc0a254ba055d217eac2df65dac0abaa3f91db5abf7796094a75ffb"
     },
-    "post_start_inspection_read": false,
+    "post_start_inspection_read": true,
     "post_start_inspection": {
       "name": "INSPECTION.json",
       "bytes": 1715,
@@ -158,10 +158,51 @@
       "actual025_config_loaded_in_fixture_test": false,
       "actual025_jar_executed_in_fixture_test": false,
       "actual025_local_model_engine_class_changed": true,
-      "exact025_runtime_configuration_source_retrieved": false,
-      "general_start_attempt_source_retrieved": false,
-      "phone_specific_refusal_code_not_yet_retrieved": true,
-      "production_patch_created": false
+      "exact025_runtime_configuration_source_retrieved": true,
+      "general_start_attempt_source_retrieved": true,
+      "phone_specific_refusal_code_not_yet_retrieved": false,
+      "production_patch_created": true,
+      "actual_hcsn_configuration_returns_true_for316": true,
+      "actual_failure_site": "LocalModelEngine.requireHcsnModel -> LeasedStemPhoneAssets.requireLegacy"
+    },
+    "exact_refusal": "leased-stem requires distinct 316-F64 task consumer",
+    "refusal_evidence": "Exact actual025 Engine patch and complete original phone PNG agree",
+    "post_reconnect_capture": {
+      "attempts": 2,
+      "phone_commands_before_refusal": 0,
+      "failure": "expired helper lifetime checked before flock",
+      "operation_lock_wait_empty": true,
+      "lock_contention_not_established_by_error": true
+    },
+    "original_release_attempt": {
+      "attempts": 1,
+      "original_lock_acquired": true,
+      "passed": false,
+      "error": "ValueError: original Start baseline is stale",
+      "helper_stop_dispatched": false,
+      "state_bytes_unchanged": true,
+      "original": {
+        "bytes": 3009,
+        "sha256": "fb61e9b585720c362ecb3b24ab468438cebaa500ab2991d9c9a819aa163e239a"
+      }
+    },
+    "original_helper_terminal": {
+      "actually_read": true,
+      "phone_commands": 1,
+      "phone_inputs": 0,
+      "stop_requests": 0,
+      "state_mutations": 0,
+      "protocol_identity_valid": true,
+      "status": "release_requested",
+      "reason": "owned_display_ttl",
+      "release_api_failed": false,
+      "screen_power_lease_release_failed": false,
+      "release_verified": false,
+      "requires_independent_owned_display_and_task_absence": true,
+      "original": {
+        "bytes": 1465,
+        "sha256": "275f44da038b80692c11509694e148555884f70f11c4d3ae51dc793ab5dd2947"
+      }
     }
   },
   "cold_start": {
@@ -205,19 +246,48 @@
     "weights_claim": "bounded edited phone readout; no general language-model training claim"
   },
   "transport": {
-    "first_failure": "tunnel_client_not_connected",
-    "latest_check_utc": "2026-12-31 13:11:24 UTC",
-    "tunnel_responding_again": true,
-    "current_ai_max_ssh_reachable": false,
-    "current_ai_max_ssh_status": "ssh_failed",
-    "proxy_error": "proxy dialer did not pass back a connection",
-    "other_configured_hosts_reachable": [
-      "main",
-      "pocket4"
+    "historical_errors": [
+      "tunnel_client_not_connected",
+      "proxy dialer did not pass back a connection"
     ],
-    "phone_observation_unavailable": true,
-    "additional_phone_actions_after_disconnect": 0,
-    "permission_denial": false,
-    "resume_rule": "Recover the configured AI MAX connection; then read the original session and current state, reconcile existing read jobs, and never repeat Start or infer cleanup from lease expiry."
+    "tunnel_responding_again": true,
+    "current_ai_max_ssh_reachable": true,
+    "current_ai_max_ssh_status": "healthy",
+    "normal_host_health_verified": true,
+    "shared_ssh_configuration_changed": false,
+    "phone_observation_unavailable": false,
+    "post_reconnect_ui_inputs": 0,
+    "permission_denial": false
+  },
+  "candidate026": {
+    "installed": false,
+    "signed": false,
+    "new316_phone_success": false,
+    "start_component": {
+      "actual_jar_build_passed": true,
+      "changed_existing_classes": 3,
+      "added_classes": 2,
+      "actual_host_checks": 198,
+      "strict_abi_exemptions": 0,
+      "json_abi_passed": true,
+      "d8_min_api30_passed": true,
+      "host_framework_ports_not_packaged": true,
+      "manual_NotallyX_user10_scope_disclosed_in_UI": true,
+      "jar_sha256": "59542c9c43d670d7cf4ab42846764407cbeb16292fbc6f2a4746dfc4bc75b6e0",
+      "qualification": {
+        "bytes": 24524,
+        "sha256": "95c6e9d03f304a3d5c4bdca6cd22ab07ea6d313147e8854b95abc2753f1ec31b"
+      }
+    },
+    "ctrip_component": {
+      "actual_method_composition_passed": true,
+      "related_method_dependency_checks": 16,
+      "original_early_cookie_bridge_preserved": true,
+      "changed_existing_classes": 2,
+      "actual_phone_test_pending": true,
+      "actual_host_behavior_tests_pending": true,
+      "jar_sha256": "f9ee98207ba989a74de93a8517deacec8cea5c4fedf26202a828693557e2ff8a"
+    },
+    "old025_release_compatibility": "separate historical Start verification and fresh resource observations; qualification in progress"
   }
 }
