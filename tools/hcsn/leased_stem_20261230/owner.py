@@ -102,12 +102,14 @@ class Owner:
             raise ValueError("unknown or revoked model")
         if hashlib.sha256(row[0]).hexdigest() != row[1]:
             raise ValueError("model bytes changed")
-        if identity not in self.cache:
+        cached = self.cache.get(identity)
+        if cached is None or cached[0] != row[1]:
             model = Stem.loads(row[0])
             if model.identity != identity:
                 raise ValueError("model identity mismatch")
-            self.cache[identity] = model
-        return self.cache[identity]
+            cached = (row[1], model)
+            self.cache[identity] = cached
+        return cached[1]
 
     def active(self, cell):
         row = self.db.execute("SELECT epoch,model,role FROM cells WHERE id=?", (cell,)).fetchone()
