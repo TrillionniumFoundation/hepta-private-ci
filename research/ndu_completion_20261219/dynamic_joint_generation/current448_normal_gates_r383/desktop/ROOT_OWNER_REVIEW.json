@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.r383.current448-desktop.root-owner-review.v1",
+  "source_packet": {
+    "blob": "cacd18028b7f68fea1e487e88a29a8a930c4c625",
+    "bytes": 360400,
+    "sha256": "c82450db600572fb74a9b03c4d72929a4d4d536d2ffcdf320654fd8c1ef580b7",
+    "members": 37
+  },
+  "old_module_joins": [
+    {
+      "name": "BIND_PHASE.py",
+      "prior_v2_exact": true
+    },
+    {
+      "name": "OWNER.py",
+      "prior_v2_exact": true
+    },
+    {
+      "name": "evidence_io.py",
+      "prior_v2_exact": true
+    },
+    {
+      "name": "source_identity.py",
+      "prior_v2_exact": true
+    },
+    {
+      "name": "LAUNCHER.py",
+      "prior_v1_exact": true
+    },
+    {
+      "name": "PHASE_LAUNCHER.py",
+      "prior_v1_exact": true
+    }
+  ],
+  "evidence_io_exact": true,
+  "config_request_stdin_source_full_binding": true,
+  "unchanged_full_tree_contract": true,
+  "normal_five_gate_argv_timeouts_equal": true,
+  "changed_scope": "new owned desktop /data root, actual existing tool version/PATH checks, read-only nextest help and just recipe parsing",
+  "resources": {
+    "CPUQuota": 100,
+    "MemoryMax": 4294967296,
+    "build_jobs": 1,
+    "disk_floor": 17179869184
+  },
+  "full_reviewed": [
+    "five-module complete diff",
+    "LAUNCHER full",
+    "source_identity full",
+    "CONFIG",
+    "RESOURCE_CONTRACT",
+    "tool/runner contract",
+    "README and LINEAGE",
+    "normal direct templates"
+  ],
+  "latest_host_health": {
+    "authenticated": false,
+    "diagnostics_redacted": true,
+    "host": "desktop",
+    "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+    "platform": "linux",
+    "reachable": false,
+    "schema": "hepta-host-health-v1",
+    "ssh_roundtrip_ms": 98.215792,
+    "status": "ssh_failed",
+    "timeout_ms": 10000,
+    "transport": "ssh"
+  },
+  "prepare_started": false,
+  "normal_Rust_gates_started": false,
+  "qualification_boundary": "No gate is authorized on an unknown previous execution outcome. New desktop PREPARE is a distinct reviewed source environment; require fresh authenticated healthy transport before dispatch."
+}
