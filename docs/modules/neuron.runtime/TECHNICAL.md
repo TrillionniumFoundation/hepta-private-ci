@@ -534,9 +534,15 @@ profile 至少包含以下不可变字段：
 
 #### A. 输入、参数和 typed kernel
 
-`codex-rs/hepta-neuron/src/cell_kernel.rs` 的 `CellKernelTickV1` 目前仍别名到 `SparseTick`。先审定 HCSN 所需输入与教学端口；能由 encoder 正确产生的继续复用，语义不兼容的采用显式新版本。随后为具体 HCSN 状态定义关联 checkpoint，并扩展 `cell_mixed.rs` 的 dispatch；不能只增加一个枚举标签而沿用错误状态格式。
+`codex-rs/hepta-neuron/src/cell_kernel.rs` 的 `CellKernelTickV1` 仍别名到 `SparseTick`，其既有 wire 含义没有修改。具体 HCSN 内核已通过关联 checkpoint 接入泛型 Cell owner；不能再把这部分状态迁移和数值输入全部记为尚未实现。
 
-checkpoint 必须包含完整动力学状态、模型参数身份、时间与原始数值格式。恢复验证需覆盖错参数、错mode顺序、错clock、错schema、截断、低位状态和真实进程重启。现有 Sparse/Temporal 路径继续保留各自语义。
+- **状态内核与恢复**：`hcsn_leased.rs` 已绑定完整 leased 动力学参数、状态和双时间语义；真实 journal/witness owner、一个实际子进程的继续执行以及泛型 `cell_journal_readback.rs` 已有执行证据。W64 固定 Python 全状态参考比较和小型 owner 生命周期测试分别限定其覆盖范围，见 [leased Rust 资格清单](../../../research/cell_system_review_20261230/validation/leased_rust_cont2/MANIFEST.json)。
+- **有类型数值输入**：`hcsn_numeric_ingress.rs` 将已注册 numeric32 封套接入原 Cell 的 opaque preparation；未配置匹配 provider 时在 pending 写入和派发前拒绝。6 项新增回归已通过，见 [ingress 资格清单](../../../research/cell_system_review_20261230/validation/numeric_ingress_cont3/MANIFEST.json)。
+- **实际 provider 与双模型绑定**：`hcsn_numeric_projected.rs` 和 worker-host 的 `hcsn_numeric_cell_v1.rs` 已接通有界 32×32 Q24 affine、原 Assigned/Unix FinalUse、sole worker claim、双 WAL 与本地 leased HCSN decide/commit。4 项数值测试和5项 bridge 测试首次执行通过，随后 scoped fix/fmt 完成；磁盘不足的首次规范化失败与恢复日志保留在 [provider 资格清单](../../../research/cell_system_review_20261230/validation/numeric_provider_cont3/MANIFEST.json)。
+
+这些是明确范围的库级资格：bridge 使用 W=4、1层的实际模型和测试 issuer/校准；cold reopen 指真实文件关闭后重开，不是该 bridge 已另行完成跨进程部署。恢复已完成 worker 结果时不重复 provider，但 Cell 的本地 HCSN decide/commit 仍可能计算。当前固定读出、单次 provider latency/RSS 与向量 payload 均不证明已学得任务能力、全请求成本或生产服务性能；本轮另行通过的 HIA 三个 signed-Q24 MAC/bias/ties-even 原语尚未装入该 Rust provider。
+
+后续按实际消费者需求补教学端口、跨 kernel 调度和完整学习/采用路径，保留 Sparse/Temporal 的既有语义与格式。checkpoint 继续绑定完整动力学状态、参数、时钟和原始数值格式；后继变换和更宽模型须分别验证，不能借既有资格免除新的兼容性、状态连续性及失败恢复检查。下文 Agentd 普通请求消费者、live split/readiness/route CAS 与完整 HIA 前向仍是独立关闭条件。
 
 #### B. Agentd 实际消费者
 
@@ -567,6 +573,10 @@ checkpoint 必须包含完整动力学状态、模型参数身份、时间与原
 
 ### 18.5. 计算资源与停止无效扩展的条件
 
-优先使用 HeptaRuntime 的 Colab/Kaggle 做需要加速器的完整模型训练与跨来源任务；本轮入口因作业索引不可用未能启动这类作业。CPU 上可确定的数值、codec和真实x64原生调用已先执行。资源恢复后应执行上述同预算协议，而非启动一个任意持续40小时的计算来代替研究。
+优先使用 HeptaRuntime 的 Colab/Kaggle 执行适合其资源合同的训练和跨来源任务。早期 desktop 的 job-start index 故障是已保留的历史阻塞；本轮随后已通过真实 HeptaRuntime ROG 完成 Rust/HIA 资格，并有实际 Colab 因果实验执行与回收，不能继续把早期故障写成当前所有计算入口均不可用。工程资格与任务收益分开记录；V3 的完整负结果和后续实验按原始输出保留，不以作业成功或前向次数替代研究验收。
+
+按[已安装 profile 的源码与 help 证据](../../../research/cell_system_review_20261230/validation/compute_readiness_cont3/COLAB_PRIVATE_PROFILE_LIMITS.json)，当前 Colab 私有 CPU600 profile 的 science 上限为 CPU soft/hard 550/560秒、wall 600秒。名称含1560秒的 owned-encoder profile 还包含准备和清理阶段，其 science 仍为600秒，并绑定特定源码及输入，不是任意长时私有科学任务的入口。最新 Kaggle CPU1800 只读 evaluate 对 qiqian、sunfo、tomas 均返回 `HTTP_ERROR`、refresh `401 UNAUTHENTICATED`、`ready=false`；该次探测未 plan、allocate、bind 或 execute 任务。原始记录为 HeptaRuntime job `1a2caba404a-13a23-1f7a` 的[完整只读探测 JSON](../../../research/cell_system_review_20261230/validation/compute_readiness_cont3/KAGGLE_CPU1800.json)；探测完成不表示云资源已分配。
+
+超过当前云 science 预算的协议应使用已授权、明确 CPU/内存/时间上限的 ROG 作业，或在执行前冻结保留全部副本和留出集的分段方案。当前每个入口都重新读取 readiness 和占用，保留鉴权、容量或合同拒绝证据；不更改 owner、权限或 profile 来绕过拒绝。本轮另有170482次 HIA native 调用及134个完整矩阵结果的[整数一致资格](../../../tools/hcsn/numeric_affine_hia_20261230/README_ZH.md)，范围仅是三个数值原语，不是整模型 HIA 或 provider 已加载原生工件。研究进展按方法、实际结果与剩余缺口更新，不用任意40小时计算时长代替验收。
 
 当前主要阻塞是具体 owner/consumer、完整数值链与独立任务收益，增加更多命名细胞不会关闭这些缺口。每次扩展均先说明它改变哪个可测失败模式；若没有额外收益，保留较简单的共享或固定方案及完整负结果。
