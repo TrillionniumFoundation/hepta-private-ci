@@ -1,0 +1,9 @@
+# 身份复核实际记录
+
+独立标准库saved-data身份与覆盖接合脚本已单次执行：200/200检查通过，0失败，first_error=null、cleanup=[]。耗时0.102967961秒；原stdout170B、stderr0B、exit0完整保存。50成员先全文逐字校验后执行脚本，只读Rust源及旧覆盖JSON；20源首末metadata和全文相等，20path/20blob均不与继承1428行或新58行重复。
+
+实际RESULT为57047B / e1dde9fde63ac2580e7b6febc7fc70bc61a8c0a96264a0b22a219602da8e9854，独立owner716B / 5ae223c3b6bcfd605fb59a1a536422c59d73627f20100e07f8225f7ff1f40c31。46次输入完整读取身份逐件保存。这200项都是字节、集合及来源接合，不是模型测试，也不自动授予语义credit；20项语义credit来自本轮实际全文阅读。
+
+原source-only审计/复核源码包 fbc71d8e48b3cb8d4f46e9f82e11c189476b702d（481163B / 251c6a571f542eaa9dde1df163af16d9c39d39e44060b7072e426978fdb1b963）保持原字；本次实际结果作为新成员加入，不回填其source-only历史。此前14/20检查点2efe55aa5fbcb7c1426a66ab0c76766ff505882e也保持不动。
+
+本次未导入/执行被审候选、模型、原test/gate、compiler/native，未做H/provider或普通ref写。仅本地纯标准库metadata子进程1次。父覆盖账本未改；1292/3898与剩2606是从明确1272输入基点合并后的建议数，不抢占同期其他审阅计数。
