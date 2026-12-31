@@ -209,6 +209,30 @@ jobs:
           fi
           echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
 
+      - name: Select native V8 snapshot generator
+        env:
+          TARGET: ${{ matrix.target }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${TARGET}:$(uname -s):$(uname -m)" in
+            x86_64-unknown-linux-gnu:Linux:x86_64|aarch64-unknown-linux-gnu:Linux:aarch64)
+              getconf GNU_LIBC_VERSION
+              echo "V8_MKSNAPSHOT_CONFIG=v8-native-mksnapshot" >> "$GITHUB_ENV"
+              ;;
+            x86_64-apple-darwin:Darwin:x86_64|aarch64-apple-darwin:Darwin:arm64)
+              echo "V8_MKSNAPSHOT_CONFIG=v8-native-mksnapshot" >> "$GITHUB_ENV"
+              ;;
+            x86_64-unknown-linux-musl:Linux:x86_64|aarch64-unknown-linux-musl:Linux:aarch64)
+              # The host uses glibc; retain the exec-configured generator.
+              echo "V8_MKSNAPSHOT_CONFIG=" >> "$GITHUB_ENV"
+              ;;
+            *)
+              echo "V8 canary target does not match this native runner." >&2
+              exit 1
+              ;;
+          esac
+
       - name: Build Bazel V8 release pair
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
@@ -237,6 +261,9 @@ jobs:
           )
           if [[ "${SANDBOX}" != "true" ]]; then
             bazel_args+=(--config=v8-release-compat)
+          fi
+          if [[ -n "${V8_MKSNAPSHOT_CONFIG}" ]]; then
+            bazel_args+=("--config=${V8_MKSNAPSHOT_CONFIG}")
           fi
 
           run_v8_bazel() {
@@ -286,6 +313,9 @@ jobs:
             stage_args+=(--sandbox)
           else
             stage_args+=(--bazel-config v8-release-compat)
+          fi
+          if [[ -n "${V8_MKSNAPSHOT_CONFIG}" ]]; then
+            stage_args+=(--bazel-config "${V8_MKSNAPSHOT_CONFIG}")
           fi
 
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
