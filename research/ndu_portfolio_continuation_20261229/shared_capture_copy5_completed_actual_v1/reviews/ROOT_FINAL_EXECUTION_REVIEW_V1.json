@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.copy5-three-phase.root-concrete-execution-review.v1",
+  "status": "ACCEPT_ONE_BOUND_SCIENTIFIC_EXECUTION",
+  "authorized": true,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_layout_review": "3ddccc9949e3130131256877c1e821605c0f8dbc",
+  "handoff": "82d6276598015767f797de612bdda9b07cadfa22",
+  "run": {
+    "git_blob": "a209389e6bea08a45c70664faae44ad41dea23e7",
+    "bytes": 83250,
+    "sha256": "9c981051f42a4d30e7c18defcb887de94e51817f7853697a0f5cbc416a5df3a1"
+  },
+  "freeze": {
+    "git_blob": "a4ca2e3edccf8e37e2f7f07e378de2eabd945f7c",
+    "bytes": 42621,
+    "sha256": "06ea3edd1f081ebec30244014a689cf8b5665cf7c2a1f51d9f369075d3c7ec1a"
+  },
+  "invocation": {
+    "git_blob": "05a248c0f3a14b40963081500f36edf01b96c6ce",
+    "bytes": 778,
+    "sha256": "635b00431135db3632905d786c34f2fb603f2f69d4b6749581e2a8e49788ec53",
+    "exact_object": {
+      "args": [
+        "-B",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_copy5_bundle_v1/transport/RUN_COPY.py",
+        "--run",
+        "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/shared_capture_copy5_preparation_v1/RUN_FREEZE_V1.json",
+        "--run-sha256",
+        "9c981051f42a4d30e7c18defcb887de94e51817f7853697a0f5cbc416a5df3a1"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution",
+      "executable": "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python",
+      "host": "rog",
+      "idempotency_key": "ndu-copy5-three-phase-actual-rog-ca8ebade3ce1-v1",
+      "memory_max_bytes": 2147483648,
+      "nice": 10,
+      "timeout_seconds": 900
+    }
+  },
+  "preparation": {
+    "git_blob": "572a4830fba3b436778a66dbbe966c90cc513415",
+    "bytes": 63391,
+    "sha256": "a5639328571ee3b66735f9bbf4c85a33a6753a5e798fd3efd2851e29d933b54f",
+    "root_fresh_H_status": {
+      "job_id": "1a2cc1a0949-13a23-4716",
+      "state": "succeeded",
+      "exit_code": 0,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false
+    }
+  },
+  "checks": {
+    "run_identity": true,
+    "freeze_identity": true,
+    "invocation_identity": true,
+    "preparation_identity": true,
+    "run_only_bound_fields_and_one_freeze_row": true,
+    "freeze_only_one_original_request": true,
+    "all206_materialized_exact": true,
+    "all36_private_before_after_exact": true,
+    "bundle_bytes": true,
+    "new_actual_absent_and_no_science": true,
+    "metadata_succeeded": true,
+    "fresh_authority_complete": true,
+    "environment_before_after_exact": true,
+    "interpreter_binding": true,
+    "own_budget": true,
+    "torch_metadata_bound_actual_import_still_pending": true,
+    "source_materializer_exact": true,
+    "concrete_one_shot_invocation": true,
+    "original_budgets": true,
+    "public_paths_exact": true
+  },
+  "scope": {
+    "single_request": "davis:train:bear:w0000",
+    "scientific_executions_before_this_gate": 0,
+    "maximum_scientific_executions": 1,
+    "automatic_retry": false,
+    "old_unknown_replay": false,
+    "internal_seconds": 540,
+    "tree_seconds": 600,
+    "outer_seconds": 900,
+    "source_files": 165,
+    "bundle_files": 206,
+    "bundle_bytes": 26738934,
+    "expected_native_groups": 1,
+    "expected_refusals": 24,
+    "expected_retained_prefixes": 11,
+    "maximum_normal_neural_calls": 8
+  },
+  "materializer_review": "Full binder and materializer source read. The materializer copies opaque private bytes create-only, hashes all 206 members and original 36 before/after, checks the existing interpreter/Torch distribution metadata without candidate or Torch import, and leaves the actual directory absent.",
+  "limits": {
+    "metadata_environment_is_not_actual_scientific_environment": true,
+    "actual_import_resource_and_tree_gates_still_required": true,
+    "free_space_observation_is_not_reservation": true,
+    "calibration_error": null,
+    "net_quality_advantage": null,
+    "arbitrary_restore_prefixes": false
+  },
+  "instruction": "Execute precisely the accepted invocation once, retain every original phase/native/owner failure or success, preserve ECHILD and collection records, then publish authorized public evidence. A failed/unknown result does not authorize blind retry with a new key."
+}

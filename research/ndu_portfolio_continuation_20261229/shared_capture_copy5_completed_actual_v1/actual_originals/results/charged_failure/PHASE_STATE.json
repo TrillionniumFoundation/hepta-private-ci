@@ -1,0 +1,879 @@
+{
+  "actual_observation": {
+    "bank_read_log": [],
+    "bindings": {
+      "controller": {
+        "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+        "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+        "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+        "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+        "support_digest": "81123005c1997f7e0e4b415be30af5a2678315625329cdab574f62efbcdf0a1b"
+      },
+      "members": {
+        "decision": {
+          "legal_actions_digest": "2c03baf576290e16d93f7935c3446af586440232be05d232538679d621432e42",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "8ccc5c099bcb0b5a7baa96a7e0e0f295a0f148547b4a2ec728c95e28cec040b4"
+        },
+        "image": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "a8d72c0de28394787b3a63e7b6505ccfb3c4eec8b3eebabca8afdcae591405cf"
+        },
+        "video": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "5d0eca7c1d9ce52c65a9ad816ad67a3d77e62776153f2d2a27d8493b3a1a0799"
+        }
+      }
+    },
+    "controller": {
+      "catalog_identity": "e84765e82986c92172902690064a5efd3d2473483115c2cd0926b9478cf44838",
+      "execution_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+      "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+      "original_decoder_family": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+      "phase": "READY",
+      "profile": "hepta.copy-catalog-real.v1",
+      "schema": "hepta.joint-controller-state.v1",
+      "source_generation": "66e07e276be6d8d93cf9979474d01056c0234a2180f5b539266de670caf3cd57"
+    },
+    "external_delivery_acknowledged": false,
+    "failed": true,
+    "frontiers": {
+      "controller": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 1,
+        "run_id": "copy-pruned",
+        "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+      },
+      "decision": {
+        "epoch": 0,
+        "process_id": "decision",
+        "revision": 0,
+        "run_id": "copy-pruned",
+        "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f"
+      },
+      "image": {
+        "epoch": 0,
+        "process_id": "image",
+        "revision": 0,
+        "run_id": "copy-pruned",
+        "state_digest": "11fd89a0d0be1aa80697e39f129a60362bfee216784afb0fd792795d2c59c4c1"
+      },
+      "video": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 0,
+        "run_id": "copy-pruned",
+        "state_digest": "afad0c8baa221733c9a57c8d528bf2d95315d572af6b2f69bf5840a53b117495"
+      }
+    },
+    "image_host_history": [],
+    "native_history": [
+      {
+        "action": "plan",
+        "automatic_retry": false,
+        "completed": false,
+        "error": "only bound past bytes after actual admission",
+        "error_type": "ValueError",
+        "factory_history": [],
+        "failed_total_work_or_value_unknown": true,
+        "native_work_total": null,
+        "planning_attempt": 1,
+        "storage_observation": {
+          "batch_readbacks": 0,
+          "capture_attempts": 0,
+          "capture_completions": 0,
+          "capture_failures": 0,
+          "host_nanoseconds": 0
+        },
+        "wall_seconds": 0.000747419020626694
+      }
+    ],
+    "neural_calls": {
+      "decision": 0,
+      "image": 0,
+      "video": 0
+    },
+    "owner": {
+      "events": [
+        {
+          "kind": "create_joint_run",
+          "payload": {
+            "coordinator": "controller",
+            "limits": {
+              "dense_macs": 2506240,
+              "events": 476,
+              "neural_calls": 10,
+              "output_bytes": 52288
+            },
+            "maximum_retained_bytes": 4194304
+          },
+          "process_id": null,
+          "run_id": "copy-pruned",
+          "sequence": 1
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 0,
+              "run_id": "copy-pruned",
+              "state_digest": "a8195a278c7fbd8e050f0bcaf5c8070e46d0d0b19397b5d7e26a819c22c053b8"
+            },
+            "payload_bytes": 581,
+            "payload_digest": "6e891af93eb573b8bdeab3369466b022a56dce80b1755c145ef7a5d4f56317cc"
+          },
+          "process_id": "controller",
+          "run_id": "copy-pruned",
+          "sequence": 2
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "image",
+              "revision": 0,
+              "run_id": "copy-pruned",
+              "state_digest": "11fd89a0d0be1aa80697e39f129a60362bfee216784afb0fd792795d2c59c4c1"
+            },
+            "payload_bytes": 259,
+            "payload_digest": "d81c2d051d761b18fea407268b7c43c8db56603f51f903c256594d47369706a6"
+          },
+          "process_id": "image",
+          "run_id": "copy-pruned",
+          "sequence": 3
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "video",
+              "revision": 0,
+              "run_id": "copy-pruned",
+              "state_digest": "afad0c8baa221733c9a57c8d528bf2d95315d572af6b2f69bf5840a53b117495"
+            },
+            "payload_bytes": 251,
+            "payload_digest": "12790f21fa8fbdd7786545488f9bfb695c0ea998518f4c489429048201ba121e"
+          },
+          "process_id": "video",
+          "run_id": "copy-pruned",
+          "sequence": 4
+        },
+        {
+          "kind": "register_state",
+          "payload": {
+            "frontier": {
+              "epoch": 0,
+              "process_id": "decision",
+              "revision": 0,
+              "run_id": "copy-pruned",
+              "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f"
+            },
+            "payload_bytes": 257,
+            "payload_digest": "c563995c7e6ee96704464a764b4102bda48ec2243af5bc0fe72ddd30219a507b"
+          },
+          "process_id": "decision",
+          "run_id": "copy-pruned",
+          "sequence": 5
+        },
+        {
+          "kind": "admit",
+          "payload": {
+            "action": "setup",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "a8195a278c7fbd8e050f0bcaf5c8070e46d0d0b19397b5d7e26a819c22c053b8"
+            },
+            "operation_id": "pruned.setup:controller"
+          },
+          "process_id": "controller",
+          "run_id": "copy-pruned",
+          "sequence": 6
+        },
+        {
+          "kind": "admit_batch",
+          "payload": {
+            "batch_id": "pruned.setup",
+            "operation_ids": [
+              "pruned.setup:controller"
+            ]
+          },
+          "process_id": null,
+          "run_id": "copy-pruned",
+          "sequence": 7
+        },
+        {
+          "kind": "complete_state",
+          "payload": {
+            "emission_bytes": 0,
+            "emission_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+            },
+            "operation_id": "pruned.setup:controller",
+            "outcome": "succeeded",
+            "payload_bytes": 583,
+            "payload_digest": "94dcf4e303fad27aaac86f08df5f05cf8b1a718f64ea05c3dad3498bb9624ac0"
+          },
+          "process_id": "controller",
+          "run_id": "copy-pruned",
+          "sequence": 8
+        },
+        {
+          "kind": "complete_batch",
+          "payload": {
+            "batch_id": "pruned.setup",
+            "frontiers": [
+              {
+                "epoch": 0,
+                "process_id": "controller",
+                "revision": 1,
+                "run_id": "copy-pruned",
+                "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+              }
+            ],
+            "retained_delta": 2
+          },
+          "process_id": null,
+          "run_id": "copy-pruned",
+          "sequence": 9
+        },
+        {
+          "kind": "admit",
+          "payload": {
+            "action": "dispatch",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 2,
+              "run_id": "copy-pruned",
+              "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+            },
+            "operation_id": "pruned.plan:controller"
+          },
+          "process_id": "controller",
+          "run_id": "copy-pruned",
+          "sequence": 10
+        },
+        {
+          "kind": "admit",
+          "payload": {
+            "action": "plan",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "decision",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f"
+            },
+            "operation_id": "pruned.plan:decision"
+          },
+          "process_id": "decision",
+          "run_id": "copy-pruned",
+          "sequence": 11
+        },
+        {
+          "kind": "admit_batch",
+          "payload": {
+            "batch_id": "pruned.plan",
+            "operation_ids": [
+              "pruned.plan:controller",
+              "pruned.plan:decision"
+            ]
+          },
+          "process_id": null,
+          "run_id": "copy-pruned",
+          "sequence": 12
+        },
+        {
+          "kind": "fail_pending",
+          "payload": {
+            "action": "dispatch",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 2,
+              "run_id": "copy-pruned",
+              "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+            },
+            "operation_id": "pruned.plan:controller"
+          },
+          "process_id": "controller",
+          "run_id": "copy-pruned",
+          "sequence": 13
+        },
+        {
+          "kind": "fail_pending",
+          "payload": {
+            "action": "plan",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "decision",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f"
+            },
+            "operation_id": "pruned.plan:decision"
+          },
+          "process_id": "decision",
+          "run_id": "copy-pruned",
+          "sequence": 14
+        },
+        {
+          "kind": "fail_batch",
+          "payload": {
+            "batch_id": "pruned.plan"
+          },
+          "process_id": null,
+          "run_id": "copy-pruned",
+          "sequence": 15
+        }
+      ],
+      "operations": [
+        {
+          "operation_id": "pruned.plan:controller",
+          "outcome": "failed",
+          "process_id": "controller",
+          "result_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10",
+          "run_id": "copy-pruned",
+          "ticket": {
+            "action": "dispatch",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 2,
+              "run_id": "copy-pruned",
+              "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10"
+            },
+            "operation_id": "pruned.plan:controller"
+          }
+        },
+        {
+          "operation_id": "pruned.plan:decision",
+          "outcome": "failed",
+          "process_id": "decision",
+          "result_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f",
+          "run_id": "copy-pruned",
+          "ticket": {
+            "action": "plan",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "decision",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f"
+            },
+            "operation_id": "pruned.plan:decision"
+          }
+        },
+        {
+          "operation_id": "pruned.setup:controller",
+          "outcome": "succeeded",
+          "process_id": "controller",
+          "result_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10",
+          "run_id": "copy-pruned",
+          "ticket": {
+            "action": "setup",
+            "cost": {
+              "dense_macs": 0,
+              "events": 0,
+              "neural_calls": 0,
+              "output_bytes": 0
+            },
+            "frontier": {
+              "epoch": 0,
+              "process_id": "controller",
+              "revision": 1,
+              "run_id": "copy-pruned",
+              "state_digest": "a8195a278c7fbd8e050f0bcaf5c8070e46d0d0b19397b5d7e26a819c22c053b8"
+            },
+            "operation_id": "pruned.setup:controller"
+          }
+        }
+      ],
+      "processes": [
+        {
+          "actions": [
+            "cleanup",
+            "close",
+            "dispatch",
+            "setup",
+            "wait"
+          ],
+          "binding": {
+            "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+            "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+            "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+            "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+            "support_digest": "81123005c1997f7e0e4b415be30af5a2678315625329cdab574f62efbcdf0a1b"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "controller",
+          "revision": 2,
+          "run_id": "copy-pruned",
+          "state_digest": "4c75bfa377f6195b4305799d4d5b39dc495c680c87b1d60f4cb3c3f8e2bf5c10",
+          "status": "failed"
+        },
+        {
+          "actions": [
+            "plan",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "2c03baf576290e16d93f7935c3446af586440232be05d232538679d621432e42",
+            "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+            "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+            "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+            "support_digest": "8ccc5c099bcb0b5a7baa96a7e0e0f295a0f148547b4a2ec728c95e28cec040b4"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "decision",
+          "revision": 1,
+          "run_id": "copy-pruned",
+          "state_digest": "7e40da43c35aa5d67c59eabe9f7b7b69343a8eb2a78159dc44e5fb7804620e6f",
+          "status": "failed"
+        },
+        {
+          "actions": [
+            "initialize",
+            "readout",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+            "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+            "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+            "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+            "support_digest": "a8d72c0de28394787b3a63e7b6505ccfb3c4eec8b3eebabca8afdcae591405cf"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "image",
+          "revision": 0,
+          "run_id": "copy-pruned",
+          "state_digest": "11fd89a0d0be1aa80697e39f129a60362bfee216784afb0fd792795d2c59c4c1",
+          "status": "active"
+        },
+        {
+          "actions": [
+            "advance",
+            "initialize",
+            "readout",
+            "stop"
+          ],
+          "binding": {
+            "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+            "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+            "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+            "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+            "support_digest": "5d0eca7c1d9ce52c65a9ad816ad67a3d77e62776153f2d2a27d8493b3a1a0799"
+          },
+          "epoch": 0,
+          "pending_operation": null,
+          "process_id": "video",
+          "revision": 0,
+          "run_id": "copy-pruned",
+          "state_digest": "afad0c8baa221733c9a57c8d528bf2d95315d572af6b2f69bf5840a53b117495",
+          "status": "active"
+        }
+      ],
+      "run": {
+        "initial": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "maximum_operations": 32,
+        "objective": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+        "remaining": {
+          "dense_macs": 2506240,
+          "events": 476,
+          "neural_calls": 10,
+          "output_bytes": 52288
+        },
+        "run_id": "copy-pruned",
+        "used_operations": 3
+      }
+    },
+    "pending": true,
+    "producer_observation": {
+      "authority": "DENY_ALL",
+      "copy_delegate": {
+        "class": "KnownImageCopyAdapter",
+        "source_sha256": "e2a97a92bfa553173d7d2de96d3139f3160ac0ad484b536b1d302c48eafd60bb"
+      },
+      "image_adapter": {
+        "class": "ImageChoiceAdapter",
+        "source_sha256": "0f03caf716fea9e15710e1894dd20746b8c817e65855ad3f4fdb91bb6ec63d36"
+      },
+      "image_model": {
+        "head_shapes": [
+          [
+            0,
+            [
+              64,
+              128
+            ]
+          ],
+          [
+            2,
+            [
+              784,
+              64
+            ]
+          ]
+        ],
+        "input_projection_shape": [
+          32,
+          28
+        ],
+        "model": {
+          "class": "HCSNImage",
+          "source_sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+        },
+        "parameter_shape_sha256": "d815f7730f0718ce4b87a4298326f220f3fb41dc113db9917fe1851536e47ff3",
+        "stem": {
+          "class": "HCSNStem",
+          "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+        }
+      },
+      "learned_delegate": {
+        "class": "NeuralAdapter",
+        "source_sha256": "1e1bfd763ff259093c9e8bccf50230dfa4c53706335c526059afb7b35fe4000f"
+      },
+      "model_invocations": 0,
+      "schema": "hepta.copy15-producer-shape-observation.v1",
+      "trust_scope": "frozen loaded modules and immutable original parameters; not an arbitrary-code sandbox",
+      "video_adapter": {
+        "class": "DeferredVideoAdapter",
+        "source_sha256": "65afc80d9c621c8b61a1c5e7f81bc65d33b66d7107b4b329f5622b94cd2b43f9"
+      },
+      "video_delegate": {
+        "class": "VideoAdapter",
+        "source_sha256": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf"
+      },
+      "video_model": {
+        "head_shapes": [
+          [
+            0,
+            [
+              32,
+              64
+            ]
+          ],
+          [
+            2,
+            [
+              48,
+              32
+            ]
+          ]
+        ],
+        "input_projection_shape": [
+          16,
+          50
+        ],
+        "model": {
+          "class": "HCSNPatches",
+          "source_sha256": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b"
+        },
+        "parameter_shape_sha256": "952d86b08e1d6e3e8671ff62cd182fd2396aebff051160ca7686a1ab2748a4c9",
+        "stem": {
+          "class": "HCSNStem",
+          "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+        }
+      }
+    },
+    "progress": {
+      "decision": {
+        "action_index": 0,
+        "outputs": 0,
+        "phase": "NEW"
+      },
+      "image": {
+        "action_index": 0,
+        "outputs": 0,
+        "phase": "NEW"
+      },
+      "video": {
+        "action_index": 0,
+        "outputs": 0,
+        "phase": "NEW"
+      }
+    },
+    "raw_attempts": {
+      "image": 0,
+      "video": 0
+    },
+    "raw_returns": {
+      "image": 0,
+      "video": 0
+    },
+    "retained_source_generation": "6135511168817d5f630446a10be4e6fde63de65ca5442b741cbbe91fee7c4aca",
+    "session_prepare_wall_seconds": 0.10984444100176916,
+    "storage_binding": {
+      "authority": "DENY_ALL",
+      "bound": {
+        "controller": {
+          "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "81123005c1997f7e0e4b415be30af5a2678315625329cdab574f62efbcdf0a1b"
+        },
+        "decision": {
+          "legal_actions_digest": "2c03baf576290e16d93f7935c3446af586440232be05d232538679d621432e42",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "8ccc5c099bcb0b5a7baa96a7e0e0f295a0f148547b4a2ec728c95e28cec040b4"
+        },
+        "image": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "a8d72c0de28394787b3a63e7b6505ccfb3c4eec8b3eebabca8afdcae591405cf"
+        },
+        "video": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "c897781ead48f452def97f3164e08d642084eea63ff1ba6517656b17ea13095d",
+          "support_digest": "5d0eca7c1d9ce52c65a9ad816ad67a3d77e62776153f2d2a27d8493b3a1a0799"
+        }
+      },
+      "original": {
+        "controller": {
+          "legal_actions_digest": "9628053e1678315b447eb95cdc8b61e71f23b9979dad090d1ba46881ad290a76",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "289958fb39ab4d1fb7f62a79f08c9a47a21ef39ef25deb30f4dc837fe9c9a273",
+          "support_digest": "81123005c1997f7e0e4b415be30af5a2678315625329cdab574f62efbcdf0a1b"
+        },
+        "decision": {
+          "legal_actions_digest": "2c03baf576290e16d93f7935c3446af586440232be05d232538679d621432e42",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "289958fb39ab4d1fb7f62a79f08c9a47a21ef39ef25deb30f4dc837fe9c9a273",
+          "support_digest": "8ccc5c099bcb0b5a7baa96a7e0e0f295a0f148547b4a2ec728c95e28cec040b4"
+        },
+        "image": {
+          "legal_actions_digest": "c758fd86015a1b87a6a5d22a5476180736928cbd425036deec6538e7497bd328",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "289958fb39ab4d1fb7f62a79f08c9a47a21ef39ef25deb30f4dc837fe9c9a273",
+          "support_digest": "a8d72c0de28394787b3a63e7b6505ccfb3c4eec8b3eebabca8afdcae591405cf"
+        },
+        "video": {
+          "legal_actions_digest": "302a8164b92acc9d969abd1358bf6c81bf4c25ea32a774369b786bf3cf6bbcd9",
+          "model_generation": "15f3d535dca68be9359817ab62b7ee28fe38eab2f4d4df5a296cb1cce6a04b74",
+          "objective_digest": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+          "resource_profile_digest": "289958fb39ab4d1fb7f62a79f08c9a47a21ef39ef25deb30f4dc837fe9c9a273",
+          "support_digest": "5d0eca7c1d9ce52c65a9ad816ad67a3d77e62776153f2d2a27d8493b3a1a0799"
+        }
+      },
+      "source_generation": "6135511168817d5f630446a10be4e6fde63de65ca5442b741cbbe91fee7c4aca"
+    },
+    "storage_observation_metrics": {
+      "batch_readbacks": 0,
+      "capture_attempts": 0,
+      "capture_completions": 0,
+      "capture_failures": 0,
+      "host_nanoseconds": 0
+    },
+    "true_conditional_error_bound": null,
+    "video_host_history": []
+  },
+  "actual_producer_observation": {
+    "authority": "DENY_ALL",
+    "copy_delegate": {
+      "class": "KnownImageCopyAdapter",
+      "source_sha256": "e2a97a92bfa553173d7d2de96d3139f3160ac0ad484b536b1d302c48eafd60bb"
+    },
+    "image_adapter": {
+      "class": "ImageChoiceAdapter",
+      "source_sha256": "0f03caf716fea9e15710e1894dd20746b8c817e65855ad3f4fdb91bb6ec63d36"
+    },
+    "image_model": {
+      "head_shapes": [
+        [
+          0,
+          [
+            64,
+            128
+          ]
+        ],
+        [
+          2,
+          [
+            784,
+            64
+          ]
+        ]
+      ],
+      "input_projection_shape": [
+        32,
+        28
+      ],
+      "model": {
+        "class": "HCSNImage",
+        "source_sha256": "69cf56194a6272859d07ff8c460075314b20516fe29ccf5694d9f36bfb9b73fa"
+      },
+      "parameter_shape_sha256": "d815f7730f0718ce4b87a4298326f220f3fb41dc113db9917fe1851536e47ff3",
+      "stem": {
+        "class": "HCSNStem",
+        "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    },
+    "learned_delegate": {
+      "class": "NeuralAdapter",
+      "source_sha256": "1e1bfd763ff259093c9e8bccf50230dfa4c53706335c526059afb7b35fe4000f"
+    },
+    "model_invocations": 0,
+    "schema": "hepta.copy15-producer-shape-observation.v1",
+    "trust_scope": "frozen loaded modules and immutable original parameters; not an arbitrary-code sandbox",
+    "video_adapter": {
+      "class": "DeferredVideoAdapter",
+      "source_sha256": "65afc80d9c621c8b61a1c5e7f81bc65d33b66d7107b4b329f5622b94cd2b43f9"
+    },
+    "video_delegate": {
+      "class": "VideoAdapter",
+      "source_sha256": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf"
+    },
+    "video_model": {
+      "head_shapes": [
+        [
+          0,
+          [
+            32,
+            64
+          ]
+        ],
+        [
+          2,
+          [
+            48,
+            32
+          ]
+        ]
+      ],
+      "input_projection_shape": [
+        16,
+        50
+      ],
+      "model": {
+        "class": "HCSNPatches",
+        "source_sha256": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b"
+      },
+      "parameter_shape_sha256": "952d86b08e1d6e3e8671ff62cd182fd2396aebff051160ca7686a1ab2748a4c9",
+      "stem": {
+        "class": "HCSNStem",
+        "source_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+      }
+    }
+  },
+  "bank_read_log": [],
+  "model_asset_loading_seconds": 0.0232111600053031,
+  "owner_run": {
+    "initial": {
+      "dense_macs": 2506240,
+      "events": 476,
+      "neural_calls": 10,
+      "output_bytes": 52288
+    },
+    "maximum_operations": 32,
+    "objective": "a12200477a33f564aa2db457f28ae4f722a3c079f449ae4cb3d7604b56975077",
+    "remaining": {
+      "dense_macs": 2506240,
+      "events": 476,
+      "neural_calls": 10,
+      "output_bytes": 52288
+    },
+    "run_id": "copy-pruned",
+    "used_operations": 3
+  },
+  "parent_pid": 1097867,
+  "phase": "charged_failure",
+  "pid": 1097921,
+  "raw_admission": [],
+  "registry_raw_attempts": {
+    "image": 0,
+    "video": 0
+  },
+  "registry_raw_returns": {
+    "image": 0,
+    "video": 0
+  },
+  "request_id": "davis:train:bear:w0000",
+  "result": {
+    "bytes": 18340,
+    "sha256": "27892d686efc7f64b6bfae076aaa6227cab0f4ebbb2afbd324a54e5c3d99e804"
+  },
+  "session_prepare_seconds": 0.10984444100176916,
+  "source_generation": "66e07e276be6d8d93cf9979474d01056c0234a2180f5b539266de670caf3cd57"
+}
