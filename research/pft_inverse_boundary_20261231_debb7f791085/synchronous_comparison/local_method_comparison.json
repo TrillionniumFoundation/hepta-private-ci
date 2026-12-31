@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.hcsn.local-matched-comparison.v1",
+  "scope": "One local run per method, no statistical speed guarantee or LLM/distributed training claim.",
+  "same_target": "clean_d2",
+  "same_radius": "1e-5",
+  "same_grid_bits": 48,
+  "same_q": [
+    "3",
+    "10"
+  ],
+  "same_root_tolerance": [
+    "1",
+    "10000000000"
+  ],
+  "q_setup": {
+    "child_cpu_seconds": 5.378357,
+    "child_wall_seconds": 5.777305095001793,
+    "peak_rss_kib": 21596,
+    "parent_cpu_seconds": 0.106826062,
+    "scope": "shared once; separate new original-binary proof execution"
+  },
+  "methods": [
+    {
+      "method": "asynchronous_local_recheck",
+      "strict_point_calls": 29,
+      "coordinate_events": 26,
+      "posterior": [
+        "4153546810063448826022652258508529263175139603391720751082353782694142733454168156409678994072823724370932998618743419661",
+        "188719626670054478562669105609137414715460010957784007367725271744512000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "child_cpu_seconds": 21.556815999999998,
+      "child_wall_seconds": 26.447008528997685,
+      "peak_rss_kib": 19876,
+      "parent_cpu_seconds": 0.8639451490000001,
+      "point_scope": "includes one center admission, 26 coordinate updates and two diagnostics",
+      "posterior_decimal_diagnostic": 2.2009087678650662e-14,
+      "q_plus_method_measured_child_cpu_sum": 26.935173,
+      "q_plus_method_measured_child_wall_sum": 32.22431362399948
+    },
+    {
+      "method": "synchronous_fixed_A",
+      "strict_point_calls": 2,
+      "full_vector_updates": 2,
+      "posterior": [
+        "2553318649652324236645417470196713627980928459224245804955378686119771579963637036713369304807478132392930319009553952463",
+        "188719626670054478562669105609137414715460010957784007367725271744512000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "child_cpu_seconds": 0.9055469999999999,
+      "child_wall_seconds": 0.9189132229985262,
+      "peak_rss_kib": 17656,
+      "parent_cpu_seconds": 0.007129191000000007,
+      "point_scope": "two strict update/validation calls; center reused from separately charged q setup",
+      "posterior_decimal_diagnostic": 1.3529693199936147e-14,
+      "q_plus_method_measured_child_cpu_sum": 6.283904,
+      "q_plus_method_measured_child_wall_sum": 6.696218318000319
+    },
+    {
+      "method": "structured_candidate",
+      "strict_point_calls": 1,
+      "scalar_cdf_calls": 616,
+      "posterior": [
+        "3326554547934247902304233501642210450556499444009326207238013621611614577955643606552817071575542046501498383595968455689",
+        "1474372083359800613770852387571386052464531335607687557560353685504000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "child_cpu_seconds": 1.1021999999999998,
+      "child_wall_seconds": 1.13140877999831,
+      "peak_rss_kib": 18956,
+      "parent_cpu_seconds": 0.042302968999999996,
+      "point_scope": "one final strict call plus separately counted high-precision scalar candidate work; center reused",
+      "posterior_decimal_diagnostic": 2.2562517192767865e-15,
+      "q_plus_method_measured_child_cpu_sum": 6.480557,
+      "q_plus_method_measured_child_wall_sum": 6.908713875000103
+    }
+  ],
+  "endpoint_pairwise_consistency": [
+    {
+      "methods": [
+        "asynchronous_local_recheck",
+        "synchronous_fixed_A"
+      ],
+      "exact_stored_distance": [
+        "3",
+        "281474976710656"
+      ],
+      "stored_distance_decimal": 1.0658141036401503e-14,
+      "sum_posterior_bounds_decimal": 3.553878087858681e-14,
+      "within_sum_of_root_bounds": true
+    },
+    {
+      "methods": [
+        "asynchronous_local_recheck",
+        "structured_candidate"
+      ],
+      "exact_stored_distance": [
+        "1",
+        "70368744177664"
+      ],
+      "stored_distance_decimal": 1.4210854715202004e-14,
+      "sum_posterior_bounds_decimal": 2.4265339397927448e-14,
+      "within_sum_of_root_bounds": true
+    },
+    {
+      "methods": [
+        "synchronous_fixed_A",
+        "structured_candidate"
+      ],
+      "exact_stored_distance": [
+        "3",
+        "281474976710656"
+      ],
+      "stored_distance_decimal": 1.0658141036401503e-14,
+      "sum_posterior_bounds_decimal": 1.5785944919212934e-14,
+      "within_sum_of_root_bounds": true
+    }
+  ],
+  "structured_to_sync_cpu_ratio_single_observation": 1.2171648738276424,
+  "key_conclusion": "Structured candidate halves new strict point calls but is slower than fixed-A synchronous solve in this single local run.",
+  "joint_research_child_cpu_sum_q_once": 28.942919999999997,
+  "joint_research_parent_cpu_sum": 1.020203371,
+  "cost_scope_exclusions": [
+    "qualification",
+    "preparation",
+    "proof derivation",
+    "code review",
+    "literature search",
+    "repository operations",
+    "unmeasured surrounding work"
+  ],
+  "cross_hardware_cloud_speed_ratio_computed": false,
+  "new_graph_evaluations": 0,
+  "source_identities": {
+    "async_public": {
+      "path": "/tmp/pft-debb7f791085/hcsn_local_v2/pft971240_hcsn_async_cells_v1/result/HCSN_PUBLIC_RESULTS.json",
+      "bytes": 46376,
+      "sha256": "d2f6e629e6dfc63d5c891fb15cdb07b96ac73e4f7e4027a56e2bc760293468c0"
+    },
+    "async_bundle": {
+      "path": "/tmp/pft-debb7f791085/hcsn_local_v2/pft971240_hcsn_async_cells_v1/result/BUNDLE_EXECUTION.json",
+      "bytes": 26942,
+      "sha256": "47a787228cc15e7d234f165635a85ff8f6e45b120bd27c236741765560a65422"
+    },
+    "async_trajectory": {
+      "path": "/tmp/pft-debb7f791085/hcsn_local_v2/pft971240_hcsn_async_cells_v1/result/CORE_TRAJECTORY.json",
+      "bytes": 348768,
+      "sha256": "f164e2ca963ba91031f04e1c7287cbd1a2963ce4430e7c377c13f883b77ae5c9"
+    },
+    "q_cost": {
+      "path": "/tmp/pft-debb7f791085/analysis/q_binary_recheck/result/OPERATOR_COST.json",
+      "bytes": 957,
+      "sha256": "4ad24d594de0f4c0b481addf190b7106d2d835fb24e760bb08ebafb44b2e9d69"
+    },
+    "q_result": {
+      "path": "/tmp/pft-debb7f791085/analysis/q_binary_recheck/result/BINARY_Q_RESULT.json",
+      "bytes": 691237,
+      "sha256": "c66e22ede3e225b8c3cf578524d4994b6d1ad0273e7f01014c200c3eceabe507"
+    },
+    "structured_result": {
+      "path": "/tmp/pft-debb7f791085/analysis/structured_inverse/result/STRUCTURED_RESULT.json",
+      "bytes": 28392,
+      "sha256": "2e72e9053c6851e1af21751af989502ed3783ed6262dbc6a0c15680723720cb5"
+    },
+    "structured_cost": {
+      "path": "/tmp/pft-debb7f791085/analysis/structured_inverse/result/OPERATOR_COST.json",
+      "bytes": 997,
+      "sha256": "781fab6c33d05b3f1863972ff3c814c79097fb3ea4d3b32d60a1404db08d2f87"
+    },
+    "sync_result": {
+      "path": "/tmp/pft-debb7f791085/analysis/synchronous_inverse/result/SYNC_RESULT.json",
+      "bytes": 40600,
+      "sha256": "78c91cef8104cf3749f372b4b1e3f8527fb0d64487c1ff76ce9730be9fd656fe"
+    },
+    "sync_cost": {
+      "path": "/tmp/pft-debb7f791085/analysis/synchronous_inverse/result/OPERATOR_COST.json",
+      "bytes": 992,
+      "sha256": "77541b4cb568adf0d646756a88ea4c7e6a808b55b2b075cfea09ac5ff2e12776"
+    }
+  }
+}
