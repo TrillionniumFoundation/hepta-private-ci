@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.r381.repository-semantic-root-join.v1",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "parent_root_join_commit": "2568d4f61cd42e6ee475915efad473b03a0369fb",
+  "parent_remaining": 2313,
+  "previous_accepted": 1585,
+  "new_disjoint_full_semantic": 8,
+  "accepted_after": 1593,
+  "canonical_files": 3898,
+  "remaining": 2305,
+  "source_packet": {
+    "blob": "71df08583a2f7f4ac52850672493d39c4a3a8c90",
+    "bytes": 926486,
+    "sha256": "869a0a14d9b49f7ed24492db9c9d97d5eb3e1835642698930e336e77b4de16a1",
+    "members": 31,
+    "full_member_hash_readbacks": 31
+  },
+  "root_checks": [
+    "exact previous remaining path/OID/size for all eight",
+    "all source bytes and pins retained",
+    "all eight semantic notes read",
+    "two primary HTTP source modules fully read by root",
+    "client.rs support explicitly partial and zero new full-read credit",
+    "source counterexamples distinct from tests: tests remain unrun"
+  ],
+  "current_main_check": {
+    "commit": "5140179732d48260386042baa6aebcd551a6c988",
+    "applicability": "four specified source objects only",
+    "whole_repository_claim": false
+  },
+  "findings": [
+    {
+      "id": "HTTP-P1-A",
+      "status": "source_confirmed",
+      "description": "failure record can remain after consumer abandonment; stale sender can revive failure unless retirement is atomic"
+    },
+    {
+      "id": "HTTP-P1-B",
+      "status": "source_confirmed",
+      "description": "closed flag commits before awaited retirement, permitting cancellation to skip Drop cleanup"
+    }
+  ],
+  "new_runtime_experiments": 0,
+  "new_rust_tests": 0,
+  "remaining_paths_exact": 2305,
+  "scope_wording_erratum_retained": true
+}
