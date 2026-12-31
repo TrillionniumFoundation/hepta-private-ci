@@ -59,10 +59,7 @@ fn exercise_typed_readback<K: CellKernelV1>(
     // Dispatch once and leave the original admitted result unresolved. A reader
     // must expose this exact typed admission without repeating the model call.
     drop(checked(infer_cell(
-        prepared,
-        &mut owner,
-        &mut model,
-        /*now_micros*/ 31,
+        prepared, &mut owner, &mut model, /*now_micros*/ 31,
     )));
     let pending = checked(owner.pending_inference(&scope("run1")));
     assert!(pending.is_some());
@@ -155,10 +152,8 @@ fn typed_readback_retains_v2_fractional_state_and_pending_admission() {
 #[test]
 fn typed_readback_keeps_role_binding_and_fractional_state() {
     let base = definition_v2();
-    let (description, metrics) = super::super::super::roles::describe(
-        &base,
-        codex_hepta_types::CellRoleV1::Predictor,
-    );
+    let (description, metrics) =
+        super::super::super::roles::describe(&base, codex_hepta_types::CellRoleV1::Predictor);
     let definition = checked(base.bind_role(
         CellFamilyV1::Prediction,
         &scope("run1"),
@@ -238,7 +233,9 @@ fn typed_readback_does_not_acknowledge_or_repair_unwitnessed_tails() {
         request("unwitnessed", /*time*/ 10, /*observation*/ 1),
         /*now_micros*/ 10,
     ));
-    let inferred = checked(infer_cell(prepared, &mut owner, &mut model, /*now_micros*/ 11));
+    let inferred = checked(infer_cell(
+        prepared, &mut owner, &mut model, /*now_micros*/ 11,
+    ));
     let proposal = checked(decide_cell(inferred, /*now_micros*/ 12));
     let acknowledged = checked(owner.witness.current());
     let path = fixture.0.join(JOURNAL_FILE);
