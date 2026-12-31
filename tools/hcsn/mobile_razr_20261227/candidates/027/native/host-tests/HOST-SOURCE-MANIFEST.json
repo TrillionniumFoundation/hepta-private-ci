@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.htp316.native-host-source-manifest.v2",
+  "canonical_directory": "tools/hcsn/mobile_razr_20261227/candidates/027/native/host-tests",
+  "actual_execution": "NOT_EXECUTED",
+  "cloud_git_readback_complete": true,
+  "files": [
+    {
+      "name": "fixture.h",
+      "git_blob": "f678ea2c9f1b099c2fc758275f6fff08639d561a",
+      "bytes": 514
+    },
+    {
+      "name": "synthetic_backend.c",
+      "git_blob": "cccd7e03f7e3254226ee79b2c7b2f2d0968d5273",
+      "bytes": 5112
+    },
+    {
+      "name": "contract_tests.c",
+      "git_blob": "a2af9c5cbb44bf8725801a2a0a6f731210dc1dd6",
+      "bytes": 11045
+    },
+    {
+      "name": "owner_launcher.c",
+      "git_blob": "5a89f833715cda440cb9667502dbb4b467edd10d",
+      "bytes": 670
+    },
+    {
+      "name": "jni_fixture_access.c",
+      "git_blob": "933799268ce4b4b2d0d838d8dd9fa38ced6de142",
+      "bytes": 1336
+    },
+    {
+      "name": "HostJniContractTest.java",
+      "git_blob": "36b5858b3560b97ff368fd843614c334c3f25679",
+      "bytes": 5200
+    },
+    {
+      "name": "run_host_contracts.py",
+      "git_blob": "29ad4c003e86de9242009865857b174eac84aa14",
+      "bytes": 12995
+    }
+  ],
+  "superseded_runner_blob": "ec1a0e4fcc9911075d88560c30276522b783595e",
+  "changes": [
+    "Runner uses actual process session/group per command and immutable per-command timeout.",
+    "Runner retains stdout/stderr files and SHA256/counts in finally, including timeout and command failure.",
+    "Only explicitly authorized sudo test children use sudo kill of their own start_new_session group; termination command and outcome are recorded.",
+    "Production source pins, fixture sources, JNI candidate, compiler flags, parameter identity and test inventory unchanged."
+  ],
+  "production_pins_unchanged": true,
+  "fixture_sources_unchanged": true,
+  "jni": {
+    "path": "native/drafts/htpa_jni.draft.c",
+    "git_blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da"
+  },
+  "inputs": {
+    "native_source_directory": "native/source",
+    "original_r4_model_header_sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7",
+    "original_parameter_bytes": 910429,
+    "original_parameter_sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c",
+    "original_parameter_git_blob": "03a4b760e8a6217b28df645623b67ddf0f6c6ffc",
+    "jdk_headers": "Actual full JDK JAVA_HOME include/jni.h and include/linux/jni_md.h at execution, generated declaration headers from javac -h."
+  },
+  "uid_scope": "No getuid override in production. Reviewed launcher drops to actual kernel HOST UID/GID 10000 when run via explicit --allow-sudo-test-child. This does not establish Android App UID admission.",
+  "scope": {
+    "host_synthetic_backend": true,
+    "real_jni_export_invocation_planned": true,
+    "real_frozen_parameters_bit_validation_planned": true,
+    "actual_qnn_backend_linked": false,
+    "actual_ndk_arm_build": false,
+    "actual_android_execution": false,
+    "phone_operations": 0,
+    "app_integration_qualified": false,
+    "model_or_business_deadline_qualified": false
+  },
+  "remaining": [
+    "CI execution and raw output collection",
+    "Actual pinned SDK/NDK QNN backend compile/link",
+    "Actual App UID ownership, global legacy NPU slot exclusion and cold start",
+    "Original Java task owner survival and pending cleanup retry",
+    "1500ms shared round deadline in real App",
+    "Real background virtual display app workflows"
+  ]
+}
