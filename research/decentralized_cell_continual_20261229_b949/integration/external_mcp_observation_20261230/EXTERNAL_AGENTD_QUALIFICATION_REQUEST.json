@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.external-agentd-repair-qualification-request.v1",
+  "status": "FROZEN_REQUEST_NOT_DISPATCHED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "production_source": {
+    "sha": "6b2307479b6213e1b64a1da1e2cd11a25d4557c6",
+    "tree": "67ef4ff363e7fc6d44c7c8434d7dc64567819ee0"
+  },
+  "formatter_base": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+  "qualification_source_rule": {
+    "direct_parent": "6b2307479b6213e1b64a1da1e2cd11a25d4557c6",
+    "additions_only": [
+      ".github/workflows/hepta-external-agentd-ubuntu-qualification.yml",
+      "scripts/hepta_external_agentd_ubuntu_qualification.py",
+      "scripts/test_hepta_external_agentd_ubuntu_qualification.py",
+      "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/EXTERNAL_AGENTD_QUALIFICATION_REQUEST.json",
+      "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/EXTERNAL_AGENTD_QUALIFICATION_SCOPE_ZH.md"
+    ]
+  },
+  "draft_branch": "research/hepta-external-agentd-qualification-draft-20261230-b949",
+  "activation_branch": "research/hepta-external-agentd-qualification-20261230-b949",
+  "activation_created": false,
+  "prior_parser_qualification": {
+    "source": "715eeac661dd2f7ecabdb610117ea41c7b3f591c",
+    "run_id": 52906582492,
+    "attempt": 1,
+    "evidence_commit": "50468ca52df88861fd010bb0abc007dd6d8883b8",
+    "receipt_blob": "1d73a6edd66e0fdb4361b67a4acd81137aa61c91",
+    "log_sha256": "6bab9e8153bd3ba40c11fa578dd376f3ecb2d847f031775a58ee5146d2dfb2f4",
+    "actual_passed": 4,
+    "scope": "historical-original-source-only"
+  },
+  "prior_parser_executed_in_this_run": false,
+  "prior_parser_success_relabelled_to_new_source": false,
+  "actual_workspace_comparison": {
+    "old_production": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+    "repair_production": "6b2307479b6213e1b64a1da1e2cd11a25d4557c6",
+    "codex_tree_before": "db9819bce6d8049238c34823e5ad865e2823097c",
+    "codex_tree_after": "cd99e57f7bcb287bc4643f89cbc6e9c8763a9b9c",
+    "differences": [
+      {
+        "path": "hepta-agentd",
+        "before": "4b752686473dba110b2355de10f80f017f177049",
+        "after": "9aa46a42f08314b24f94554ee19f6b6b666e96b4"
+      }
+    ],
+    "deleted": []
+  },
+  "platform": {
+    "runner": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "toolchain": "1.96.0",
+    "nextest": "0.9.103",
+    "just": "1.51.0",
+    "uv": "0.11.3",
+    "profile": "local",
+    "shared_total_seconds": 6600,
+    "job_timeout_minutes": 120,
+    "cargo_build_jobs": 2
+  },
+  "preserved_blobs": {
+    ".github/workflows/hepta-cell-continual-ubuntu-qualification.yml": "43b7603d343ed950afc475d18a4b8b490411e127",
+    "scripts/hepta_cell_ubuntu_qualification.py": "b381dec2c2dc57ca1ba8085709172495ee9673dd",
+    "scripts/hepta_ci_exec.py": "c9434b3a4afb31f80e323d543936386a2fa738de",
+    "scripts/run-nextest.py": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/hepta_cell_components_ubuntu_qualification.py": "65518d2981d4ed267d1f068904eec2d21ebe8523",
+    "codex-rs/Cargo.lock": "4f6811961617b3aae4add73e3d1ac53d844937e7",
+    "MODULE.bazel.lock": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+    "codex-rs/.config/nextest.toml": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+    "codex-rs/rust-toolchain.toml": "917d2492264a35bc9c0feaef41878d8825870866",
+    "codex-rs/hepta-agentd/src/external_mcp_public.rs": "a02afd4c43a7dc05eb519d684e13a74c42118948",
+    "codex-rs/hepta-agentd/src/external_mcp_capture.rs": "76099c2a5e981b850c915afc18bb81713c3317da",
+    ".github/workflows/hepta-external-successor-ubuntu-qualification.yml": "4cfc50e3169afd621b2c40973ddc6090bc629336",
+    "scripts/hepta_external_successor_ubuntu_qualification.py": "006f854ae2b152794eea9436f57d2690252149b8"
+  },
+  "orchestration": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_hepta_external_agentd_ubuntu_qualification.py",
+      "-v"
+    ],
+    "expected_controls": 14,
+    "tests_executed_at_request_freeze": 0,
+    "not_native_tests": true
+  },
+  "cli_build": {
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex"
+    ],
+    "expected_tests": 0,
+    "same_source_binary_required_for_every_native_target": true,
+    "full_identity_before_and_after_each_target": true
+  },
+  "native": {
+    "expected_tests": 27,
+    "cases": {
+      "03-external-owner": {
+        "binary": "codex-hepta-agentd::external_mcp_cell",
+        "tests": [
+          "actual_external_mcp_trains_one_row_through_separate_q24_and_dual_cell_owners",
+          "actual_external_zero_calls_refuse_a_training_observation",
+          "actual_external_multiple_calls_refuse_subset_selection",
+          "actual_external_failed_call_refuses_a_successful_label"
+        ]
+      },
+      "04-native-regression": {
+        "binary": "codex-hepta-agentd::native_q24_encoder",
+        "tests": [
+          "owner_tests::actual_payloads_bind_the_complete_current_bundle_and_head",
+          "owner_tests::incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias",
+          "owner_tests::swapped_actual_payloads_and_unselected_claims_are_rejected",
+          "owner_tests::replaced_disk_tensor_never_replaces_the_pinned_numbers",
+          "owner_tests::either_selection_expiry_closes_both_loaded_components",
+          "owner_tests::every_retained_component_rejects_expiry_after_real_current_readback",
+          "owner_tests::either_selector_rotation_requires_actual_new_trust_and_cold_load",
+          "owner_tests::either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair",
+          "owner_tests::every_full_component_manifest_is_required_again_at_current_use",
+          "owner_tests::an_actual_new_head_needs_new_current_selection_binding_and_generation",
+          "physical_tests::actual_selected_tensors_execute_for_original_native_request_under_real_owners",
+          "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+          "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+          "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+          "mcp_training_tests::model_only_single_mcp_proposal_rejects_without_entering_selected_encoder",
+          "mcp_training_tests::model_only_zero_mcp_proposals_reject_without_entering_selected_encoder",
+          "mcp_training_tests::model_only_multiple_mcp_proposals_reject_without_entering_selected_encoder",
+          "mcp_training_tests::model_only_failed_service_arguments_reject_before_any_tool_or_encoder"
+        ]
+      },
+      "05-external-adoption": {
+        "binary": "codex-hepta-agentd::external_mcp_cell_adoption",
+        "tests": [
+          "actual_external_adoption_changes_second_original_request_and_preserves_history",
+          "actual_external_adopted_use_refuses_training_source_revocation",
+          "actual_external_adopted_use_refuses_next_source_revocation",
+          "actual_external_next_source_for_other_scope_cannot_use_adopted_head"
+        ]
+      },
+      "06-native-model-only": {
+        "binary": "codex-hepta-agentd::native_public_mcp_projection",
+        "tests": [
+          "actual_model_only_native_capture_replays_empty_mcp_and_refuses_cancelled_use"
+        ]
+      }
+    },
+    "target_command_pattern": [
+      "env",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE=<actual same-source CLI>",
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "<exact target>",
+      "--test-threads=1"
+    ],
+    "tests_executed_at_request_freeze": 0
+  },
+  "postprocess": {
+    "only_after_all_build_and_native_admissions": true,
+    "fix": [
+      "just",
+      "fix",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-p",
+      "codex-app-server-client"
+    ],
+    "fmt": [
+      "just",
+      "fmt",
+      "--base",
+      "cd2e213602ab13db218fd2ca5eb43e29c934fc1c"
+    ],
+    "tests_after_postprocess": false,
+    "automatic_commit_or_push": false,
+    "derivative_inherits_test_result": false
+  },
+  "evidence": {
+    "retain_raw_stdout_stderr": true,
+    "retain_nonzero_exits": true,
+    "retain_not_started": true,
+    "raw_log_bound_by_bytes_and_sha256": true,
+    "exact_unique_test_names_and_binary": true,
+    "first_attempt_slow_supported": true,
+    "retries_not_admitted": true,
+    "junit_optional_not_invented": true,
+    "source_and_locks_before_after": true,
+    "changed_postprocess_files_and_full_patch": true,
+    "previous_failures_reclassified": false
+  },
+  "boundaries": {
+    "default_full_suite_qualified": false,
+    "same_run_31_tests_claimed": false,
+    "journal_525e_tests_included": false,
+    "foundation_quality_claimed": false
+  }
+}
