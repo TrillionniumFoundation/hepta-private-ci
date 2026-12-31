@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "d7bc925db964cfb660a3ad889e2d8b90aad34bd9"
-      SOURCE_TREE: "68b97e600067de588bbc48c94fcbb4db25f562cd"
+      SOURCE_SHA: "989556cb0de5d5014a70f1cdd5de567db84695cc"
+      SOURCE_TREE: "a59a781da610658e008926340bc54b061ae0d6e8"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: d7bc925db964cfb660a3ad889e2d8b90aad34bd9
+          ref: 989556cb0de5d5014a70f1cdd5de567db84695cc
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -121,11 +121,11 @@ jobs:
           import time
           import traceback
           
-          SOURCE = 'd7bc925db964cfb660a3ad889e2d8b90aad34bd9'
-          TREE = '68b97e600067de588bbc48c94fcbb4db25f562cd'
+          SOURCE = '989556cb0de5d5014a70f1cdd5de567db84695cc'
+          TREE = 'a59a781da610658e008926340bc54b061ae0d6e8'
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
-          RESULT_REF = 'refs/heads/work/hia-maps-result-h7-015a4f'
+          RESULT_REF = 'refs/heads/work/hia-maps-result-h8-015a4f'
           ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
           REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
           RECEIPT = REPORTS / "receipt.json"
@@ -343,7 +343,7 @@ jobs:
               }
               (REPORTS / (label + ".json")).write_text(json.dumps(value, indent=2) + "\n")
               print(json.dumps(value, sort_keys=True), flush=True)
-              if len(modules) != 177 or len(set(modules)) != 177 or len(maps) != 40:
+              if len(modules) != 178 or len(set(modules)) != 178 or len(maps) != 40:
                   raise RuntimeError("reviewed module/map inventory changed")
               return value
           
@@ -395,8 +395,8 @@ jobs:
                   "fd-build-receipt", "fd-sync-build-receipt", "fd_sync-abi", "fd_transfer-abi",
               }
               if (
-                  len(stages) != 398 or len(set(stages)) != 398
-                  or stage_digest != "0c512422a85a046cd02db3f2216acb06c1afa343217e73258116ed85f47ba277"
+                  len(stages) != 399 or len(set(stages)) != 399
+                  or stage_digest != "35177eaeee57c4b23c6ee0f92ec374a3a20600faab435d1ec8a585ad0851a48d"
                   or junit_digest != "a8667249ee25c3067b130ea90b9c6ed5c57ed10cf3a40c4b8b173113f3961af8"
                   or not required_stages <= set(stages)
                   or plan.get("native_link_receipt") is not True
@@ -744,8 +744,8 @@ jobs:
           
           # Fixed read-only scope from the independently checked 66-contract catalog.
           # The separate 54-contract write allowlist is unchanged.
-          ALL_CURRENT_CATALOG_SOURCE = 'd7bc925db964cfb660a3ad889e2d8b90aad34bd9'
-          ALL_CURRENT_CATALOG_TREE = '68b97e600067de588bbc48c94fcbb4db25f562cd'
+          ALL_CURRENT_CATALOG_SOURCE = '989556cb0de5d5014a70f1cdd5de567db84695cc'
+          ALL_CURRENT_CATALOG_TREE = 'a59a781da610658e008926340bc54b061ae0d6e8'
           ALL_CURRENT_CATALOG = (('hia/agent_run_context.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
