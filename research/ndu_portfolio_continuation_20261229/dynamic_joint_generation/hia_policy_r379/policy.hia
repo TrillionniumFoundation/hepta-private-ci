@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 ndu_two_tick_exact_policy
+exports(select_code)
+fn select_code(word:u8) -> (u8) effects() entry(entry)
+block entry(word:u8)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  three:u8 = const() {"value":3}
+  four:u8 = const() {"value":4}
+  eight:u8 = const() {"value":8}
+  budget_mask:u8 = const() {"value":48}
+  remaining_mask:u8 = const() {"value":192}
+  budget_two:u8 = const() {"value":32}
+  remaining_two:u8 = const() {"value":128}
+  invalid:u8 = const() {"value":255}
+  progress0:u8 = bit.and(word,eight)
+  progress1:u8 = bit.and(word,four)
+  progress2:u8 = bit.and(word,two)
+  progress3:u8 = bit.and(word,one)
+  unfinished0:bool = compare.eq(progress0,zero)
+  unfinished1:bool = compare.eq(progress1,zero)
+  unfinished2:bool = compare.eq(progress2,zero)
+  unfinished3:bool = compare.eq(progress3,zero)
+  rank2_tail3:u8 = select(unfinished3,four,zero)
+  rank2_tail2:u8 = select(unfinished2,three,rank2_tail3)
+  rank2_tail1:u8 = select(unfinished1,two,rank2_tail2)
+  rank2_action:u8 = select(unfinished0,one,rank2_tail1)
+  rank1_tail2:u8 = select(unfinished2,three,zero)
+  rank1_tail3:u8 = select(unfinished3,four,rank1_tail2)
+  rank1_tail0:u8 = select(unfinished0,one,rank1_tail3)
+  rank1_action:u8 = select(unfinished1,two,rank1_tail0)
+  budget:u8 = bit.and(word,budget_mask)
+  remaining:u8 = bit.and(word,remaining_mask)
+  budget_is_two:bool = compare.eq(budget,budget_two)
+  remaining_is_two:bool = compare.eq(remaining,remaining_two)
+  rank_is_two:bool = bool.and(budget_is_two,remaining_is_two)
+  active_action:u8 = select(rank_is_two,rank2_action,rank1_action)
+  budget_zero:bool = compare.eq(budget,zero)
+  remaining_zero:bool = compare.eq(remaining,zero)
+  forced_stop:bool = bool.or(budget_zero,remaining_zero)
+  valid_action:u8 = select(forced_stop,zero,active_action)
+  budget_invalid:bool = compare.eq(budget,budget_mask)
+  remaining_invalid:bool = compare.eq(remaining,remaining_mask)
+  invalid_state:bool = bool.or(budget_invalid,remaining_invalid)
+  action:u8 = select(invalid_state,invalid,valid_action)
+  ret(action)
+end
