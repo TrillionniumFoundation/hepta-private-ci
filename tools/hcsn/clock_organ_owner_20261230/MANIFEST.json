@@ -1,0 +1,380 @@
+{
+  "schema": "hepta.hcsn.clock-organ-owner-publication.v1",
+  "scope": "Fixed-version mechanical persistence qualification; no new semantic task panel, model-weight edit or device authority.",
+  "owner_protocol_commit": "221562eb2de129fc513cae91e96b9c840f1ee4aa",
+  "protocol_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/tree/221562eb2de129fc513cae91e96b9c840f1ee4aa/tools/hcsn/clock_organ_owner_20261230",
+  "preregistered_files": {
+    "PRE_RUN_REVIEW_ZH.md": "0a3b36ab303fa0eccb84411a5b4054e5cbcc229006c9ce97c53adce652eeca52",
+    "PROTOCOL_ZH.md": "c796e4923b05664a8f3e924ceaa3abe2decfc642f6e2678f6488654772fab6d2",
+    "STATE_REVIEW_ZH.md": "25b5434a9ff0c154cc53d56507179f1895958732101b2265cfa99cfdd807b990",
+    "codec.py": "65515a971bd563464dc7f8d6d67802c736d56cc4c0ba58b38bb87dfe4e3502d4",
+    "owner.py": "f061127118793cd254640d148f9043218a48f548630502dfcdf6f24c0caaa79f",
+    "qualify.py": "9bf418fbd1b6ca8856815c4b4dfd03a979923551bf7530df384476ba317d1f8c",
+    "worker.py": "532131394688c00873ec32e0136fce91129cf41f0f9dc57eabf2adb31ac5bc2c"
+  },
+  "preregistered_files_unchanged": true,
+  "owner_identity": {
+    "artifact_commit": "7df9370e0c632f2ddf4288cd02ab5cccf7231c2b",
+    "artifacts": {
+      "fast": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187",
+      "slow": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316"
+    },
+    "clock_commit": "8085f98a61193c461fbe61a5786c77d794d374f8",
+    "clock_release_commit": "50e89500d0c1b33963646dd19b5f794614865ff4",
+    "clock_source_sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6",
+    "models": {
+      "fast": {
+        "core_id": "63d66a84c3724647b62e382c83ce8bc7ed467259c2f16c5d328505e33bf151f1",
+        "model_id": "b2e5bdf69d22b41e42096befbd30e651df3a7a994190ab19d62104f39ba90c25",
+        "runtime_id": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0"
+      },
+      "slow": {
+        "core_id": "27ea00cc4cde9967e4d70606f488df66cc25a24dbfe1b415b754bd99640d1003",
+        "model_id": "6129d400e269cbb75e6289c7be4d20db1777003d4fe2cf886b71164d842d49f6",
+        "runtime_id": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0"
+      }
+    },
+    "owner_protocol_commit": "221562eb2de129fc513cae91e96b9c840f1ee4aa",
+    "owner_source_sha256": {
+      "codec.py": "65515a971bd563464dc7f8d6d67802c736d56cc4c0ba58b38bb87dfe4e3502d4",
+      "owner.py": "f061127118793cd254640d148f9043218a48f548630502dfcdf6f24c0caaa79f"
+    },
+    "schema": "hepta.hcsn.clock-organ-checkpoint.v1"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sqlite": "3.55.0",
+    "machine": "x86_64"
+  },
+  "dependencies": [
+    {
+      "path": "tools/hcsn/clock_organ_20261230/model.py",
+      "bytes": 12441,
+      "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6",
+      "git_blob_sha1": "d2abaebc56688a8695b4cabc3d2fe5634fb73208"
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/model.py",
+      "bytes": 15362,
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+      "git_blob_sha1": "8f8a92a1b9516e702660f2f103d491989348666c"
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "bytes": 8916,
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+      "git_blob_sha1": "04e99b214cf4a65c087bf557ee2b105b817781b7"
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "bytes": 14721,
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+      "git_blob_sha1": "9612a941587573ef72be2b1f5452f83bf9cd3e91"
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob_sha1": "2d8cece354840fc1aa952d3d54ea67e97fe9d892"
+    },
+    {
+      "path": "tools/hcsn/theta_memory_20261229/memory.py",
+      "bytes": 13747,
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "git_blob_sha1": "b65e4ad9439284301ed2e1b6d898b758874d5517"
+    },
+    {
+      "path": "tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz",
+      "bytes": 6838,
+      "sha256": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187",
+      "git_blob_sha1": "740f75874ad40921248889f3857ddf090691276f"
+    },
+    {
+      "path": "tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz",
+      "bytes": 6900,
+      "sha256": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316",
+      "git_blob_sha1": "7ebfedea6021083176155f490d7f145db32d7eea"
+    }
+  ],
+  "execution_wrapper": [
+    {
+      "event": "started",
+      "started_utc": "2026-12-31T03:52:28.577730+00:00",
+      "pid": 7,
+      "wrapper_pid": 5,
+      "command": [
+        "python3",
+        "-m",
+        "tools.hcsn.clock_organ_owner_20261230.qualify",
+        "--protocol-commit",
+        "221562eb2de129fc513cae91e96b9c840f1ee4aa",
+        "--output-directory",
+        "/dev/shm/hepta-hcsn-127ab2eff1ed/hcsn-clock-owner-first-run"
+      ],
+      "cwd": "/dev/shm/hepta-hcsn-127ab2eff1ed/hepta-publication",
+      "protocol_commit": "221562eb2de129fc513cae91e96b9c840f1ee4aa",
+      "single_thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    {
+      "event": "finished",
+      "ended_utc": "2026-12-31T03:52:46.014360+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 17.436807049998606,
+      "timed_out": false,
+      "stdout_sha256": "ce321a0796e1ce1ec3f0aa61d07ff196bb0cd21e036ce4717c32ef111663976e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qualification": {
+    "passed": true,
+    "error": null,
+    "started_utc": "2026-12-31T03:52:29.386080+00:00",
+    "ended_utc": "2026-12-31T03:52:45.861287+00:00",
+    "elapsed_seconds": 16.474849162001192,
+    "checks": 152,
+    "checks_passed": 152,
+    "expected_rejections": 22,
+    "actual_driver_forward_calls": 32,
+    "actual_subprocess_forward_calls": 84,
+    "actual_total_forward_calls": 116,
+    "planned_total_forward_calls": 116,
+    "discarded_precommit_forwards": 2,
+    "subprocess_count": 19,
+    "expected_sigkill_count": 3,
+    "ordinary_successful_subprocesses": 16,
+    "checkpoint_forward_calls_semantics": "Only committed semantic frontier, not total physical attempts.",
+    "qualifier_sha256": "bf70e86ae044723e1ee80fb3903d8c49cc6734bd9abb882b534eefe42ad189ea",
+    "no_model_rerun_for_archival": true
+  },
+  "archive": {
+    "original_directory_files": 50,
+    "original_wrapper_files": 3,
+    "original_entries": 53,
+    "original_bytes": 1631546,
+    "bundle": {
+      "path": "RAW_EVIDENCE.tar.gz",
+      "bytes": 225548,
+      "sha256": "4ab01ee8ff6df51205bfd40d1cf501c8e7efd091b9e4e9e1fe36fb7cdc179594",
+      "format": "USTAR with zero time/uid/gid, gzip with zero time and no filename"
+    },
+    "results_file_count": 4,
+    "results_bytes": 658818,
+    "index_sha256": "f523b2d66220036caecbe3bcccd76f55401ba658c1fea277142731df30c03078",
+    "author_verified_all_original_bytes_before_environment_reconnection": true,
+    "original_ram_directory_available_at_publication_packaging": false,
+    "independent_post_reconnection_comparison": "All archive member SHA256 and lengths match the independent original-file inventory actually read and saved before reconnection; no claim of a new byte comparison with unavailable RAM originals.",
+    "postrun_auxiliaries": [
+      {
+        "path": "continuous.sqlite-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "role": "post-run read-only SQLite inspection auxiliary; not an original experiment file",
+        "archived": false,
+        "removed": false
+      },
+      {
+        "path": "continuous.sqlite-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "role": "post-run read-only SQLite inspection auxiliary; not an original experiment file",
+        "archived": false,
+        "removed": false
+      }
+    ],
+    "archive_operation_failure_receipt": "ARCHIVE_OPERATION_FAILURE.json",
+    "archive_failure_forward_calls": 0,
+    "archive_and_documentation_forward_calls": 0
+  },
+  "independent_reviews": {
+    "record": {
+      "file": "INDEPENDENT_RECORD_REVIEW.json",
+      "passed": true,
+      "checks": 931,
+      "new_model_forwards": 0
+    },
+    "full_state": {
+      "file": "STATE_RESULT_REVIEW.json",
+      "passed": true,
+      "checks": 19998,
+      "exact_comparisons": 1595,
+      "checkpoint_instances": 47,
+      "pending_instances": 16,
+      "new_model_forwards": 0
+    },
+    "archive": {
+      "file": "INDEPENDENT_ARCHIVE_REVIEW.json",
+      "passed": true,
+      "checks": 118,
+      "new_model_forwards": 0
+    }
+  },
+  "limits": [
+    "Fixed mechanical inputs only; no new random task panel or accuracy claim.",
+    "Checkpoint forward_calls counts committed semantics; failed-attempt work is counted independently.",
+    "Restoration performs validation arithmetic, including a shadow forecast and readout check, but zero Stem.step.",
+    "SIGKILL tests process-crash behavior, not power-loss or malicious database rollback.",
+    "A 40-hex protocol field alone does not establish remote publication.",
+    "Temporary crash-window snapshots and separate race-reference checkpoint were compared by the formal harness but not separately serialized for later full-field re-reading.",
+    "The original run used tmpfs; no power-loss or host-restart persistence qualification.",
+    "Runtime identity binds selected execution sources and this runtime, not every BLAS/libm/CPU binary.",
+    "Post-run SQLite inspection auxiliaries are listed separately and are not members of the 53 original experiment files.",
+    "The initial archive-helper refusal and initial independent-review backend-name mismatch are disclosed; neither reran the model."
+  ],
+  "manifest_self_excluded": true,
+  "listed_files": 21,
+  "listed_bytes": 955463,
+  "files": [
+    {
+      "path": "ARCHIVE_OPERATION_FAILURE.json",
+      "bytes": 6318,
+      "sha256": "5f2704022642feb447abd9c12c1f61a0a401a37715bd714870ce29c1dad79c7c",
+      "git_blob_sha1": "f27b6c3d7074b445f9840ce3a671f034ff35f085",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "INDEPENDENT_ARCHIVE_REVIEW.json",
+      "bytes": 26989,
+      "sha256": "4cef9588eea5724ec284d94752e4129efc2073683be5e182a80659eced2e2c5b",
+      "git_blob_sha1": "d7ab36811972b682a27b4e295f94c5427fe65dbe",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "INDEPENDENT_RECORD_REVIEW.json",
+      "bytes": 80723,
+      "sha256": "5d9e02b9af582f5f7e6d3ef3fe96f3a1bc9a596d7492988795624313980577d9",
+      "git_blob_sha1": "a19c702732cd2fc9e4343323caab7a596d15da2d",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "POST_RUN_REVIEW_ZH.md",
+      "bytes": 10085,
+      "sha256": "49b358432e3f8b76fd60ca6eabc3f0ccb060367dd5e9cbe1f0ac69290797718f",
+      "git_blob_sha1": "cf958d4255ef7a8298d311aa1b01593706d81b05",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "PRE_RUN_REVIEW_ZH.md",
+      "bytes": 8526,
+      "sha256": "0a3b36ab303fa0eccb84411a5b4054e5cbcc229006c9ce97c53adce652eeca52",
+      "git_blob_sha1": "abfa220dce7b98a34927c28cfa4cb9ae96bcad01",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 9359,
+      "sha256": "c796e4923b05664a8f3e924ceaa3abe2decfc642f6e2678f6488654772fab6d2",
+      "git_blob_sha1": "10c589f3260731132a12444bbe7ba29aed802e7f",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 15040,
+      "sha256": "1d9d77a8147846d98032dd879e16085bbd7d041bea7ff1a84e64ce1ebbefb44c",
+      "git_blob_sha1": "e17eed077984b35a4c86c9155ca62d9b96fcfd8a",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "STATE_RESULT_REVIEW.json",
+      "bytes": 14247,
+      "sha256": "69dc549dde64d917ca6cd26c1f457331d8edfbab16d48fa91347c9e533798f50",
+      "git_blob_sha1": "5e359af59d486d0de60a37fd5a2e0c7904f9f20a",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "STATE_RESULT_REVIEW_ZH.md",
+      "bytes": 7972,
+      "sha256": "59a27d00da82e40e114f04fab12ac82a76a05379d89dd05ee5f0a3cb53fb4a8e",
+      "git_blob_sha1": "f0bacb45860afdea63b9355b8c3225ece65b5239",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "STATE_REVIEW_ZH.md",
+      "bytes": 6752,
+      "sha256": "25b5434a9ff0c154cc53d56507179f1895958732101b2265cfa99cfdd807b990",
+      "git_blob_sha1": "b7ef6b75286a1426367921119fec0895af72164c",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "archive_results.py",
+      "bytes": 7166,
+      "sha256": "0cdb783c578816c025f7ed9f0360ff1d27ffa5cb9e5986a663b09c9c91fffb72",
+      "git_blob_sha1": "7a2611e1abe97345e47ba4988e93b17abf4ce8c5",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "codec.py",
+      "bytes": 12826,
+      "sha256": "65515a971bd563464dc7f8d6d67802c736d56cc4c0ba58b38bb87dfe4e3502d4",
+      "git_blob_sha1": "5ce8156988b1397700971007abecfa93975f8b19",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "independent_result_review.py",
+      "bytes": 22751,
+      "sha256": "0cf5acebde10910f46d9d915283f606151b96d4fe91f7fc2bfe018f30416fe36",
+      "git_blob_sha1": "40996ad67e6b74cd0db354b669a4c379da48fe00",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "owner.py",
+      "bytes": 11001,
+      "sha256": "f061127118793cd254640d148f9043218a48f548630502dfcdf6f24c0caaa79f",
+      "git_blob_sha1": "f3600d9940e39bca9d12afc579840b1277218b49",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 22393,
+      "sha256": "9bf418fbd1b6ca8856815c4b4dfd03a979923551bf7530df384476ba317d1f8c",
+      "git_blob_sha1": "31be3968699d5aa3e85d16a3c8be7cb572bbf2a1",
+      "stage": "preregistered_source"
+    },
+    {
+      "path": "results/EXECUTION.jsonl",
+      "bytes": 877,
+      "sha256": "d9c04bc1a0e47aed53cc212b32a3427acc38cdbc085cd97c209c4175f3389896",
+      "git_blob_sha1": "410873969ae4448741a23178537be7d21b893e4e",
+      "stage": "archived_run_evidence"
+    },
+    {
+      "path": "results/INDEX.json",
+      "bytes": 20294,
+      "sha256": "f523b2d66220036caecbe3bcccd76f55401ba658c1fea277142731df30c03078",
+      "git_blob_sha1": "641a7c9ec6fced1aff0d90e709ab39267a53a575",
+      "stage": "archived_run_evidence"
+    },
+    {
+      "path": "results/QUALIFICATION.json",
+      "bytes": 412099,
+      "sha256": "bf70e86ae044723e1ee80fb3903d8c49cc6734bd9abb882b534eefe42ad189ea",
+      "git_blob_sha1": "de2f836026c0b9baa216f0c46c5092bbe789dbcc",
+      "stage": "archived_run_evidence"
+    },
+    {
+      "path": "results/RAW_EVIDENCE.tar.gz",
+      "bytes": 225548,
+      "sha256": "4ab01ee8ff6df51205bfd40d1cf501c8e7efd091b9e4e9e1fe36fb7cdc179594",
+      "git_blob_sha1": "f8086e1351e81bc92fa6f677624c7327274c09ef",
+      "stage": "archived_run_evidence"
+    },
+    {
+      "path": "state_result_review.py",
+      "bytes": 29243,
+      "sha256": "8b906d5f708ddc4fe52bf0cd856dfb33da07857fdf09e202165c4d3ccc1f1190",
+      "git_blob_sha1": "1de5d973b9efa02bce362164bc59e7dde296327a",
+      "stage": "post_run_documentation_or_review"
+    },
+    {
+      "path": "worker.py",
+      "bytes": 5254,
+      "sha256": "532131394688c00873ec32e0136fce91129cf41f0f9dc57eabf2adb31ac5bc2c",
+      "git_blob_sha1": "c303ca87b0a451d84c0160db06d9922dc179871a",
+      "stage": "preregistered_source"
+    }
+  ]
+}
