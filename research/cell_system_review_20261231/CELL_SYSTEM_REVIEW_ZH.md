@@ -96,7 +96,7 @@ HCSN不因仿生外观自动成为唯一stem。当前hcsn_pen_phase是24-cell、
 
 **R5稀疏读出已在旧TRAIN保存数据上保持原决策。** HCSN读出压为6个非零分数项、纯F32系数24字节，EWMA为7项、28字节；原384条决策和354约束均保持。只读取旧TRAIN保存的h/q，0新数据、0核心、0过滤、0LP，不能写成新种子收益。它是同一字段的代数编译，仍需完整12假设bank和相应状态，原RMS度量成本未下降；没有速度实测或HIA native执行，也没有改变R4固定字段/面板。[R5保存数据结果](../../tools/hcsn/posterior_sparse_head_20261230_r5/README_ZH.md)。
 
-**ideal HX全域field仍是证明和协议冻结。** 并发上游新增理想原HX在声明参数与x域内的正性/饱和后Lipschitz证明，以及uniform field数值协议。STATUS明确scientific_executions、financial_evaluations、interval_builds和cloud_jobs全为0，numerical_admission=false。它不是已经数值通过的全域field，也不把前述固定状态投影资格迁移到这里。[状态](../../tools/hcsn/financial_feedback_field_20261230_r4/STATUS.json)；[理论](../../tools/hcsn/financial_feedback_field_20261230_r4/THEOREM_ZH.md)。
+**ideal HX 固定 BASE 的全域数值资格已实际完成。** 在原 ec32807 审计切点它仍为零执行冻结；后续 bfaa82c 发布一次 HeptaRuntime Colab CPU 结果，原资格 12/12、accepted，科学 37.542591072 秒，原回执记录收集与释放。本轮固定 22d8988 的独立审查先核两份 JSON 和六源摘要，再实际打开原 ZIP、FIELD、BUILD 与全部 ATTEMPTS：18 成员、17/17 manifest、15 个固定 Git 对象匹配；157 叶精确覆盖 [0,16]，313 尝试及 156 个失败粗片完整保留；313×8=2,504 项保存误差分解以 Fraction 核对一致。原 exact 最大界严格小于 2e−13。回执 approximate 展示低一个 binary64 ULP，数学比较始终采用 exact Fraction。这是固定参数和声明算术环境的数值资格；本轮附加审核独立核对字节、结构与保存包含条件下的精确代数，没有重跑科学或独立重证解析导数的区间包含。[摘要核验](HX_PUBLISHED_RESULT_RECHECK_ZH.md)、[原始产物审计](HX_RAW_ARTIFACT_RECHECK_ZH.md)、[逐叶记录](HX_RAW_LEAF_RECHECK.json)。
 
 **真实学习producer已经存在。** AgentdLearningPlasticityProducerV1、runtime owner和NDU/eligibility adapter都有实际代码。具体adapter仍依赖SparseJournal/SparseCheckpoint；TemporalV2/HCSN信用映射、普通终态数据、后继采用/消费须接通。某局部IndependentModulatorV1 API缺公开构造，不能推广为全仓没有学习producer。
 

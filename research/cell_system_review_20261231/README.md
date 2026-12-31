@@ -14,6 +14,9 @@
 | [TYPED_LEARNING_BRIDGE_DESIGN.md](TYPED_LEARNING_BRIDGE_DESIGN.md) | 已发布Sparse历史eligibility来源API及尚未闭合的Agentd桥接 |
 | [PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md) | 原Cell commit与action关系、同一ledger及当前artifact owner的真实接线依赖 |
 | [CELL_FAMILY_EXPERIMENT_PLAN_ZH.md](CELL_FAMILY_EXPERIMENT_PLAN_ZH.md) | 七族的可检验机制、必要对照、项目接线点、HIA接口与失败条件 |
+| [HX_RAW_ARTIFACT_RECHECK_ZH.md](HX_RAW_ARTIFACT_RECHECK_ZH.md) | 固定 BASE 的真实 Colab 结果、原 ZIP/完整叶覆盖/全部失败尝试及精确保存误差复核 |
+| [HX_PUBLISHED_RESULT_RECHECK_ZH.md](HX_PUBLISHED_RESULT_RECHECK_ZH.md) | 先期摘要与六源身份核验；保留近似展示的一个 ULP 差异 |
+| [hx_review/README.md](hx_review/README.md) | 纯标准库复核脚本、固定输入布局与复现范围 |
 | [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
 | [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
 | [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
@@ -33,7 +36,7 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
 
-并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及ideal HX全域field证明/协议冻结。它们分别是依赖真实参考表的有限数值资格、保存数据代数编译和0执行的source-only状态，不互相扩张范围，亦不改变R4协议。详见[VALIDATION.md](VALIDATION.md)第7节。
+并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7节。
 
 ## 固定身份与发布
 

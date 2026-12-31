@@ -175,10 +175,21 @@ canonical DEVELOPMENT原定只读memory retrieval ranking→真实outcome→dela
 
 新增ec32807的事后记录分析只读取三个固定ZIP，0模型、生成器、过滤和优化调用。新high-hazard中，HCSN原16个回退有14个是改后旧特征贡献仍正确、q贡献令分数翻错；其余2个旧特征读出已错误。EWMA原12个回退均为q贡献把原正确贡献推过零。旧TRAIN的b-alone 16个失败全部是符号冲突，其中14个对真实标签也错，2个因原合同保留错误父预测而拒绝；这是不同于新high-hazard的另一批16个episode。对固定354行，任何无偏置单标量缩放κb都不能满足全部正margin，仅限这个保存数据问题。以上描述不能变成新独立检验或部署某个消融的许可。完整来源见[POSTHOC_RECORDS_ZH.md](../../tools/hcsn/posterior_validation_20261230_r4/POSTHOC_RECORDS_ZH.md)。
 
-93bbb130把ideal HX预执行来源替换为隔离的不可变表示；STATUS仍为scientific_executions=0、financial_evaluations=0、interval_builds=0、numerical_admission=false。新源码冻结不构成原生HIA或数值门通过，旧6fb987预执行冻结已明确禁止作为正式科学源。
+在上述 ec32807 历史切点，93bbb130把ideal HX预执行来源替换为隔离的不可变表示；当时STATUS仍为scientific_executions=0、financial_evaluations=0、interval_builds=0、numerical_admission=false。新源码冻结不构成原生HIA或数值门通过，旧6fb987预执行冻结已明确禁止作为正式科学源。
 
 
 最后一次原HIA身份只读观察为UTC 10:19:13：原19-op job目录读取返回FileNotFoundError，未取得原生完成证据，仍记UNKNOWN。没有新请求、重新execute、全局selector修改或服务恢复操作；26-op也未获新的native admission。见[原HIA最终观察](posterior_r4_review/HIA_ORIGINAL_STATUS_FINAL.json)。
 
 
 Agentd消费端构建与本地HIA能力发现的限定观察见[CONSUMER_AND_HIA_LIMITATIONS.json](rust_readback_validation/CONSUMER_AND_HIA_LIMITATIONS.json)：43个直接非可选本地依赖、含开发/目标配置的保守167节点闭包只是依赖盘点；本轮未编译Agentd。隔离Mac的PATH和两个已观察bundle未确认正式HIA CLI，不代表其他位置不存在编译器。
+
+
+## 8. HX 固定 BASE：原始科学结果与独立产物审核
+
+后续实际结果提交为 bfaa82c4aab297a397be453ef85e55054c0016ed；本审核读取固定 22d8988d0e3186328a0d6f5919c100c4e7e69e35 的产物。原科学源码 93bbb130433dc0a2579e82bfa99a7682cee342ec；一次 HeptaRuntime Colab CPU 科学执行，原资格12/12，accepted，科学37.542591072秒，原回执COLLECTED/released。早期STATUS的零执行是冻结时历史，不修改原文件来抹去该时序。
+
+摘要审核19项通过、六份源码身份匹配，另保留 approximate 字段比 exact Fraction 正确转换值低一个 ULP 的展示差异。原始产物审核实际打开3,400,510字节ZIP、6,858,811字节FIELD/BUILD及4,314,621字节ATTEMPTS：18唯一成员，manifest17/17，15成员另匹配固定Git对象；157叶无缺口覆盖[0,16]，313尝试/626开始完成行、156失败粗片组成完整二分树，最大深度11；全部313条记录的8个保存误差项共2,504个Fraction等式匹配。最大叶索引49（attempt103，[5/4,11/8]）的exact界与FIELD、RESULTS、回执一致，严格小于2e−13。
+
+新增审核科学调用为0。它核对原始字节、覆盖、保存结构和以保存解析包含为前提的精确代数；不声称独立重证导数区间包含、Taylor/Horner引理、任意参数场、HIA或Agentd资格。固定BASE的数值资格也不覆盖R4高hazard任务失败。原始失败尝试和最初展示检查差异均保留。
+
+完整数据见[HX_RAW_ARTIFACT_RECHECK.json](HX_RAW_ARTIFACT_RECHECK.json)、[HX_RAW_LEAF_RECHECK.json](HX_RAW_LEAF_RECHECK.json)；先期摘要结果及差异见[HX_PUBLISHED_RESULT_RECHECK.json](HX_PUBLISHED_RESULT_RECHECK.json)和[INITIAL](HX_PUBLISHED_RESULT_RECHECK_INITIAL.json)。复核源码与复现输入布局见[hx_review](hx_review/README.md)。
