@@ -130,7 +130,7 @@ impl ExternalMcpCaptureProfileV1 {
         attempt.receipt_reads += 1;
         let (sequence, mode, receipt) = effect::read_receipt(evidence, &home,
             &metadata.thread.id, &turn.id, &call, self.maximum_payload_bytes).await?;
-        let context = public::bounded(&(self.owner.as_str(), self.namespace, &occurrence,
+        let context = public::bounded(&(self.owner.as_str(), self.namespace.to_string(), &occurrence,
             response.connection_id(), &version, &home, &metadata.thread.id, &turn.id,
             &metadata.model, &metadata.model_provider), self.maximum_payload_bytes)?;
         let digest = Digest32::of_parts(&[b"hepta.external.actual-public-mcp-turn.v1\0",

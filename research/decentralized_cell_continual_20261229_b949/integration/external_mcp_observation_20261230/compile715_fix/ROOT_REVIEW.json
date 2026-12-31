@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.root.capture_compile_fix_review.v1",
+  "source_parent": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+  "fix": "252a3e9f69cf3f78504043ef882a98065a498412",
+  "readback_checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/external_mcp_public.rs",
+      "old_sha": "c68a9db167f50246db26ee4841c5363d7e26c546",
+      "new_sha": "a02afd4c43a7dc05eb519d684e13a74c42118948",
+      "exact_single_substitution": true,
+      "old_occurrences": 1
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/external_mcp_capture.rs",
+      "old_sha": "adfcbfd987e5c887ec733246fe8efa2f806b131f",
+      "new_sha": "76099c2a5e981b850c915afc18bb81713c3317da",
+      "exact_single_substitution": true,
+      "old_occurrences": 1
+    }
+  ],
+  "scope": "Two exact single substitutions. Original source remains otherwise byte-identical. No Rust/test/CLI execution by this review.",
+  "outcome": "source_review_passed_execution_pending",
+  "prior_failed_run": 52906582492,
+  "interpretation": "Canonical string serialization and crate-only visibility satisfy the preexisting use sites; runtime qualification remains required."
+}
