@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.published-head-adoption.source-scope.v1",
+  "base_commit": "3ace02f432189cd09e35619469708c59909ab342",
+  "source_commit": "a80c50e85887cf258dd26a71cdd547d1d340741b",
+  "source_tree": "101f85c801f3b1fbf9be44b41350423b722eb070",
+  "branch": "feature/native-head-adoption-20261230-b949",
+  "stages": [
+    {
+      "commit": "f759a08cc05673d70f1414256f7a9496c80bfd1b",
+      "scope": "actual Cell partition prepared adoption and four tests",
+      "full_readback_files": 4
+    },
+    {
+      "commit": "8befdf57bbdbbe8b000fe1b173468b351ffd79f7",
+      "scope": "actual published-head/bundle/state owner composition",
+      "full_readback_files": 5
+    },
+    {
+      "commit": "b9b375ae3ae3345c49a1c4c74bbb62edc42e27a6",
+      "scope": "Native sealed proposal and request-bound advisory use",
+      "full_readback_files": 6
+    },
+    {
+      "commit": "efedf6b209fb7ae371b69471ee16c2ad831f2db7",
+      "scope": "original training Replay retention and final pre-arithmetic time checks",
+      "full_readback_files": 7
+    },
+    {
+      "commit": "a80c50e85887cf258dd26a71cdd547d1d340741b",
+      "scope": "two independent-turn integration regressions and shared fixture extension",
+      "full_readback_files": 8
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_adoption_binding.rs",
+      "git_blob_sha1": "50700e46bc6f1cd0368d552e34b6bf408d1fd529"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_adoption_session.rs",
+      "git_blob_sha1": "d0e9d08e2dbc6d2cca0b24ff48d8358f97d1beab"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_adoption_use.rs",
+      "git_blob_sha1": "590ec416f92f2f18223f14ab85a64a13dd86353a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_adoption.rs",
+      "git_blob_sha1": "8f6017966e689f9fb400bf576b943f6f17f25e59"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob_sha1": "57d1a2b0fd803976115278e1b56f6abc8ab4561a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder.rs",
+      "git_blob_sha1": "3f17c5664ed71068abb9bfe089878c11d8d09ec9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/adoption_tests.rs",
+      "git_blob_sha1": "105421f65a66a9ccd51975a7ce949d9cd09d423d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_adoption_controls.rs",
+      "git_blob_sha1": "9651314e72038aed72c83ea0bc355b1a1fdc0483"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_adoption_fixture.rs",
+      "git_blob_sha1": "1f066e3598d93b2aeb36b1f88f037a2998b899c9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_adoption_next_request.rs",
+      "git_blob_sha1": "6ab03324716bd3a7567869ec8b86ce8ae3dc701f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_live_fixture.rs",
+      "git_blob_sha1": "92f645bf9c8dd8a8377e3e8af980e50094f40250"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_next_turn.rs",
+      "git_blob_sha1": "d0ded8856bd11061a4d0aeac7b963b400b3617b8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_observed_publication.rs",
+      "git_blob_sha1": "e42fc302db8b58d5020310dee15364b9155f4edd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "git_blob_sha1": "f719d9082056afa64ace85cf875c7ebc82131eed"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_adoption.rs",
+      "git_blob_sha1": "dc192a8a0737c2ba39b9f1aba20900be0a7c64cd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_prediction.rs",
+      "git_blob_sha1": "52a98397b7b69cb2f1ce0cc6c749d0d09410fe08"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_proposal.rs",
+      "git_blob_sha1": "26f0f65b7a038cca9cfde52eef5be27627b3f703"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation.rs",
+      "git_blob_sha1": "062fddfe41b713c1627b60512d48ff88e3351cb0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner_adoption_tests.rs",
+      "git_blob_sha1": "24b5168d1a0152a6c53481f1a029c9b8062f5f26"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner_adoption.rs",
+      "git_blob_sha1": "1c770689e37820d649311e7944befc5f001c2219"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "git_blob_sha1": "ed590bc298a28dc15a3acec93ddcb6d52c9866a2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob_sha1": "befb0372790c4819b2b132ce75717434ef2ea3af"
+    }
+  ],
+  "static_validation": {
+    "exact_original_modified_file_blobs": 9,
+    "final_file_blob_checks": 22,
+    "git_apply_check_exit_code": 0,
+    "meaning": "source identity and patch applicability only",
+    "check": "Generated full source delta checked against nine blob-verified modified baseline files and thirteen absent new paths; git apply --check returned 0."
+  },
+  "native_validation": {
+    "status": "NOT_EXECUTED_FOR_THIS_SOURCE",
+    "new_neuron_tests": [
+      "cell_owner::adoption::tests::successor_cutover_resets_actual_state_and_fences_prepared_old_work",
+      "cell_owner::adoption::tests::successor_cutover_rejects_stale_snapshot_wrong_generation_and_pending_dispatch",
+      "cell_owner::adoption::tests::cutover_history_is_bounded_and_cannot_rewind_later_state_or_reuse_operation_ids",
+      "cell_owner::adoption::tests::final_host_rejection_can_drop_prepared_cutover_without_semantic_mutation"
+    ],
+    "new_linux_native_tests": [
+      "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+      "adoption_tests::adopted_native_use_rechecks_training_source_next_source_and_actual_withdrawal_owner"
+    ],
+    "existing_native_target_linux_top_level_count": 11,
+    "expected_native_target_linux_top_level_count": 13,
+    "commands": [
+      "just test -p codex-hepta-neuron",
+      "just test -p codex-hepta-agentd --test native_q24_encoder"
+    ],
+    "final_lint_format": "After successful assigned tests, use repository just fix/fmt gates. Do not rerun tests after those final mutations."
+  },
+  "independence": {
+    "teacher_captures_per_new_test": 2,
+    "actual_executed_captures_for_this_source": 0,
+    "science_quality_experiments_started": 0,
+    "source_dataset_retrains_started": 0,
+    "cargo_or_bazel_dependency_changes": 0,
+    "declared_captures_if_both_new_tests_run": 4
+  },
+  "limits": [
+    "Explicit in-process mutable owner context; no automatic CLI/provider installation.",
+    "Actual artifact publication is durable but bundle/CellState adoption is in memory; the durable CellOwnerJournal definition table is unchanged.",
+    "Native original training and next input source capabilities must both belong to the same supplied real Memory owner for this first profile.",
+    "No distributed transaction or atomic cross-Memory/Artifacts revocation barrier.",
+    "Next-request head readout uses the second real terminal capture's original request input; it does not replace that request's teacher response.",
+    "Advisory numeric head readout, not committed Sparse action/policy or effect authority.",
+    "Numeric tensors, teacher labels, authority keys and calibration are explicit fixtures; no pretrained model or independent quality evidence.",
+    "Prediction attempt cost excludes initial Replay reads and historical Encoder/capture work; no total PoUW accounting claim."
+  ],
+  "validation_limit": "The next-source revocation in the second test occurs after training-source revocation; that final assertion is a both-revoked rejection, not an isolated next-source single-failure experiment."
+}
