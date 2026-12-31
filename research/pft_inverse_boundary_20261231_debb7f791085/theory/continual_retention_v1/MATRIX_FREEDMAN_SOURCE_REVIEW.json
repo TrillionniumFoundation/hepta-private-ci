@@ -1,0 +1,41 @@
+{
+  "schema": "pft.matrix-freedman-source-and-application-review.v1",
+  "review_date": "2026-12-31",
+  "primary_source": {
+    "author": "Joel A. Tropp",
+    "title": "Freedman's inequality for matrix martingales",
+    "version": "arXiv:1101.3039v1, submitted 2011-01-16",
+    "abstract_url": "https://arxiv.org/abs/1101.3039v1",
+    "pdf_url_actually_read": "https://arxiv.org/pdf/1101.3039",
+    "pages": 8,
+    "tool_extracted_lines": 439,
+    "read_scope": "Full extracted text across the 8 pages; Theorem 1.2 page also viewed as screenshot.",
+    "theorem_used": "Theorem 1.2, time-uniform matrix Freedman with deterministic threshold and quadratic-variation cap",
+    "journal_metadata": "Electronic Communications in Probability 16, 262-270 (2011)",
+    "journal_pdf_read": false,
+    "pdf_raw_bytes_acquired": false,
+    "pdf_sha256": null
+  },
+  "application": {
+    "increments": "D_i=a_i(Sigma_i-h_i h_i^T)",
+    "upper_increment_bound": "R=B^2",
+    "predictable_variation_bound": "sum E[D_i^2|F_(i-1)] <= (B^4/4 sum a_i^2) I",
+    "noncommutative_variance_expansion_checked": true,
+    "predictable_weight_required": true,
+    "iid_required": false,
+    "predeclared_parameters": [
+      "alpha_F",
+      "rho_F > 0",
+      "eta > 1"
+    ],
+    "bucket_budget": "alpha_j=alpha_F/((j+1)(j+2))",
+    "threshold": "R ell_j/3 + sqrt(2 s_j ell_j+(R ell_j/3)^2)",
+    "scope": "One-sided PSD upper envelope for historical conditional mixture, simultaneously in finite time and realized edit W",
+    "confidence_min_rule": "Allocate alpha_G+alpha_F<=alpha before taking the minimum of Gaussian and Freedman upper envelopes.",
+    "future_distribution_guarantee_without_drift": false,
+    "external_theorem_reproved": false,
+    "floating_point_implementation_qualified": false
+  },
+  "scientific_executions": 0,
+  "novelty_claim": false
+}
