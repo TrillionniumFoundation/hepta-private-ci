@@ -1,0 +1,159 @@
+{
+  "execution_receipts": [
+    {
+      "receipt": "00-controls.json",
+      "log_file": "00-controls.json.f1d74d9ab5c447059e948e86ad95f0f0.log",
+      "log_bytes": 6294,
+      "log_sha256": "5396fdf5671186b0984166755237a29b1c248be718162044ac3c860add446c72",
+      "log_exact": true,
+      "status": "passed",
+      "exit_code": 0,
+      "passed": 12,
+      "failed": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_hepta_cell_bundle_journal_ubuntu_qualification.py",
+        "-v"
+      ],
+      "before_equals_after": true
+    },
+    {
+      "receipt": "01-bundle-journal.json",
+      "log_file": "01-bundle-journal.json.68dc08915bde4b77ad578a1f138da530.log",
+      "log_bytes": 8382,
+      "log_sha256": "963498e6019988baa57348114d7b8c3f63cc92b5f6d691aa2afbc64ce2e03929",
+      "log_exact": true,
+      "status": "passed",
+      "exit_code": 0,
+      "passed": 13,
+      "failed": 0,
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--lib",
+        "cell_parameter_bundle_journal",
+        "--test-threads=1"
+      ],
+      "before_equals_after": true
+    }
+  ],
+  "case_bindings": [
+    {
+      "cases": "01-bundle-journal.cases.json",
+      "execution_receipt": "01-bundle-journal.json",
+      "value": {
+        "expected": [
+          "cell_parameter_bundle_journal_codec::tests::canonical_records_preserve_full_requests_and_distinct_operation_ids",
+          "cell_parameter_bundle_journal_codec::tests::malformed_version_length_tail_and_truncations_are_rejected",
+          "cell_parameter_bundle_journal_codec::tests::receipt_and_original_cas_identity_must_match_before_storage",
+          "cell_parameter_bundle_journal_codec::tests::rollback_full_body_and_historical_receipts_remain_distinct",
+          "cell_parameter_bundle_journal::tests::original_file_cold_open_replays_full_requests_and_historical_ack",
+          "cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged",
+          "cell_parameter_bundle_journal::tests::original_journal_and_witness_files_exclude_second_writers",
+          "cell_parameter_bundle_journal::tests::synced_frame_before_witness_failure_is_cold_recovered_once",
+          "cell_parameter_bundle_journal::tests::lost_ack_after_actual_durable_witness_is_cold_recovered_once",
+          "cell_parameter_bundle_journal::tests::incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved",
+          "cell_parameter_bundle_journal::tests::missing_witnessed_history_is_rejected_without_repair",
+          "cell_parameter_bundle_journal::tests::cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt",
+          "cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused"
+        ],
+        "expected_binary": "codex-hepta-learning-artifacts",
+        "log_bytes": 8382,
+        "log_file": "01-bundle-journal.json.68dc08915bde4b77ad578a1f138da530.log",
+        "log_sha256": "963498e6019988baa57348114d7b8c3f63cc92b5f6d691aa2afbc64ce2e03929",
+        "observed": [
+          "cell_parameter_bundle_journal::tests::cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt",
+          "cell_parameter_bundle_journal::tests::incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved",
+          "cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged",
+          "cell_parameter_bundle_journal::tests::lost_ack_after_actual_durable_witness_is_cold_recovered_once",
+          "cell_parameter_bundle_journal::tests::missing_witnessed_history_is_rejected_without_repair",
+          "cell_parameter_bundle_journal::tests::original_file_cold_open_replays_full_requests_and_historical_ack",
+          "cell_parameter_bundle_journal::tests::original_journal_and_witness_files_exclude_second_writers",
+          "cell_parameter_bundle_journal::tests::synced_frame_before_witness_failure_is_cold_recovered_once",
+          "cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused",
+          "cell_parameter_bundle_journal_codec::tests::canonical_records_preserve_full_requests_and_distinct_operation_ids",
+          "cell_parameter_bundle_journal_codec::tests::malformed_version_length_tail_and_truncations_are_rejected",
+          "cell_parameter_bundle_journal_codec::tests::receipt_and_original_cas_identity_must_match_before_storage",
+          "cell_parameter_bundle_journal_codec::tests::rollback_full_body_and_historical_receipts_remain_distinct"
+        ],
+        "passed": true,
+        "run": " Nextest run ID f7406493-9e98-4cdf-840f-34482c2edc1e with nextest profile: local",
+        "slow_cases": [],
+        "slow_count": 0,
+        "slow_progress_events": 0,
+        "summary": "     Summary [   0.075s] 13 tests run: 13 passed, 221 skipped"
+      }
+    }
+  ],
+  "postprocess": [
+    {
+      "receipt": "02-fix.json",
+      "log_file": "02-fix.log",
+      "log_exact": true,
+      "returncode": 0,
+      "status": "passed",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts"
+      ],
+      "before": {
+        "commit": "632d43a2af72fd64e4f49383751bd2323b2196fa",
+        "dirty": false,
+        "parents": [
+          "04c4b740a34e294cb0353386d0b2427889efffdc"
+        ],
+        "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"
+      },
+      "after": {
+        "commit": "632d43a2af72fd64e4f49383751bd2323b2196fa",
+        "dirty": true,
+        "parents": [
+          "04c4b740a34e294cb0353386d0b2427889efffdc"
+        ],
+        "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"
+      }
+    },
+    {
+      "receipt": "03-fmt.json",
+      "log_file": "03-fmt.log",
+      "log_exact": true,
+      "returncode": 0,
+      "status": "passed",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+      ],
+      "before": {
+        "commit": "632d43a2af72fd64e4f49383751bd2323b2196fa",
+        "dirty": true,
+        "parents": [
+          "04c4b740a34e294cb0353386d0b2427889efffdc"
+        ],
+        "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"
+      },
+      "after": {
+        "commit": "632d43a2af72fd64e4f49383751bd2323b2196fa",
+        "dirty": true,
+        "parents": [
+          "04c4b740a34e294cb0353386d0b2427889efffdc"
+        ],
+        "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"
+      }
+    }
+  ],
+  "reader_scope": "Classify command receipts by original schema_version=1; cases records bind through their matching command receipt and have no independent run fields."
+}

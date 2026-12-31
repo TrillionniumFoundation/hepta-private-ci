@@ -1,0 +1,149 @@
+{
+  "original_files_checked": 101,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_rust_tests": 0,
+  "archives": [
+    {
+      "path": "integration/cell_bundle_journal_20261230/qualification_632d43a/terminal",
+      "members": 18,
+      "bytes": 38506,
+      "sha256": "9a0c73eff33668af2c16732f37f6495c32deaf12d9fbbbc210f3d7650fb85b1d",
+      "exact_original_copies": true
+    },
+    {
+      "path": "integration/external_mcp_observation_20261230/qualification_19c13aa/terminal",
+      "members": 32,
+      "bytes": 68283,
+      "sha256": "ee20cf5d198500cbcf33c0c1d3538cc8e38b0a27b68c05a9c5e7bf440f529abf",
+      "exact_original_copies": true
+    }
+  ],
+  "journal": {
+    "actual_passes": 13,
+    "stages": [
+      {
+        "stage": "01-bundle-journal.cases.json",
+        "actual_passes": 13,
+        "original_parser_pass": true,
+        "log_sha256": "963498e6019988baa57348114d7b8c3f63cc92b5f6d691aa2afbc64ce2e03929"
+      }
+    ],
+    "original_summary_status": "passed",
+    "postprocess": {
+      "fix": "passed",
+      "fmt": "passed"
+    },
+    "postprocess_changes_retested": false
+  },
+  "agentd": {
+    "actual_passes": 27,
+    "stages": [
+      {
+        "stage": "03-external-owner.cases.json",
+        "actual_passes": 4,
+        "original_parser_pass": true,
+        "log_sha256": "95f0e2ca43fc45e55fc853828d87fa5b8fb14080464ccc2107baee75d7714ad2"
+      },
+      {
+        "stage": "04-native-regression.cases.json",
+        "actual_passes": 18,
+        "original_parser_pass": true,
+        "log_sha256": "08a1b5bdd46cf0fcde4b612c7940f4cf703881a0a3a155805ba00053f143d6f9"
+      },
+      {
+        "stage": "05-external-adoption.cases.json",
+        "actual_passes": 4,
+        "original_parser_pass": true,
+        "log_sha256": "768b56805f1a89967c0d6fdc432a00ea68d582a1c02bc439815c2106b398f6a6"
+      },
+      {
+        "stage": "06-native-model-only.cases.json",
+        "actual_passes": 1,
+        "original_parser_pass": false,
+        "log_sha256": "8b194f494ade91f8d1c14e0a43084401dcb2a3a60951e1e290401d1f136b4827"
+      }
+    ],
+    "original_summary_status": "failed_or_incomplete",
+    "postprocess": {},
+    "postprocess_changes_retested": false
+  },
+  "correct_only": {
+    "archive_sha256": "a3959b4e1307b0da732b92a0b0557aebf504a16186f56c57edbeb5d6d5f7c51c",
+    "archive_members": 22,
+    "representations": [
+      {
+        "representation": "hcsn",
+        "exact_lower_bound": "180283957021377930251525302321528783028202402251968089/29389573114371679884180537199779505647379074252800000",
+        "approx_lower_bound": 6.1342829417695075,
+        "strict_gap": "62725664563891210714803153522410760438686105240768089/29389573114218999641953939840948854776747041751040000",
+        "budget_infeasibility_proved": true,
+        "actual_f32_norm": "118654288829616558097078203/19342813113834066795298816",
+        "approx_f32_norm": 6.134282957257881,
+        "margin_failures": 22,
+        "exact_margin_failures": 22,
+        "removed_old_wrong_dynamic": [
+          134,
+          135,
+          174,
+          175,
+          192,
+          193,
+          204,
+          205,
+          218,
+          219,
+          232,
+          233,
+          240,
+          241,
+          248,
+          249,
+          276,
+          277,
+          298,
+          299,
+          360,
+          361
+        ]
+      },
+      {
+        "representation": "ewma",
+        "exact_lower_bound": "5187708319417048387132354618804707161170065696933/1494651456660151618398585893562919146670260224000",
+        "approx_lower_bound": 3.4708482009639594,
+        "strict_gap": "-790897507223558086461988955446969425510975199067/1494651456657356638941167508930512007431454720000",
+        "budget_infeasibility_proved": false,
+        "actual_f32_norm": "67135967819712361010123163/19342813113834066795298816",
+        "approx_f32_norm": 3.4708481865906267,
+        "margin_failures": 12,
+        "exact_margin_failures": 12,
+        "removed_old_wrong_dynamic": [
+          134,
+          135,
+          174,
+          175,
+          192,
+          193,
+          204,
+          205,
+          218,
+          219,
+          232,
+          233,
+          240,
+          241,
+          248,
+          249,
+          276,
+          277,
+          298,
+          299,
+          360,
+          361
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 0.34442117499929736,
+  "status": "all_saved_result_checks_passed"
+}

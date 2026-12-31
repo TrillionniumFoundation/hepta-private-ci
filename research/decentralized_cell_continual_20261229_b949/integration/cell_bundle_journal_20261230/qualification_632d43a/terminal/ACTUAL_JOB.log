@@ -1,0 +1,1610 @@
+﻿2026-12-31T06:48:38.2877987Z Current runner version: '2.338.2'
+2026-12-31T06:48:38.2892983Z ##[group]Runner Image Provisioner
+2026-12-31T06:48:38.2893524Z Hosted Compute Agent
+2026-12-31T06:48:38.2894136Z Version: 20261111.635
+2026-12-31T06:48:38.2894523Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T06:48:38.2894945Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T06:48:38.2895373Z Worker ID: {badf8ec8-ac97-46af-99c9-7567366508ce}
+2026-12-31T06:48:38.2895845Z Region: northcentralus
+2026-12-31T06:48:38.2896208Z Cloud: Azure
+2026-12-31T06:48:38.2896546Z ##[endgroup]
+2026-12-31T06:48:38.2897307Z ##[group]Operating System
+2026-12-31T06:48:38.2897705Z Ubuntu
+2026-12-31T06:48:38.2898051Z 24.04.5
+2026-12-31T06:48:38.2898345Z LTS
+2026-12-31T06:48:38.2898695Z ##[endgroup]
+2026-12-31T06:48:38.2899019Z ##[group]Runner Image
+2026-12-31T06:48:38.2899385Z Image: ubuntu-24.04
+2026-12-31T06:48:38.2899794Z Version: 20261129.29.1
+2026-12-31T06:48:38.2900495Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T06:48:38.2901354Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T06:48:38.2901891Z ##[endgroup]
+2026-12-31T06:48:38.2902589Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T06:48:38.2903923Z Contents: read
+2026-12-31T06:48:38.2904297Z Metadata: read
+2026-12-31T06:48:38.2904619Z ##[endgroup]
+2026-12-31T06:48:38.2905877Z Secret source: Actions
+2026-12-31T06:48:38.2906399Z Cache mode: write
+2026-12-31T06:48:38.2906879Z Prepare workflow directory
+2026-12-31T06:48:38.3216027Z Prepare all required actions
+2026-12-31T06:48:38.3259021Z Getting action download info
+2026-12-31T06:48:38.6922607Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-31T06:48:38.8196081Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-31T06:48:38.9490555Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-31T06:48:39.1886405Z Download action repository 'facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a' (SHA:1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a)
+2026-12-31T06:48:39.3113870Z Download action repository 'astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b' (SHA:08807647e7069bb48b6ef5acd8ec9567f424441b)
+2026-12-31T06:48:39.6014828Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T06:48:39.8418986Z Complete job name: exact-source
+2026-12-31T06:48:39.8977813Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-31T06:48:39.8978359Z with:
+2026-12-31T06:48:39.8978636Z   ref: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:39.8978973Z   fetch-depth: 1
+2026-12-31T06:48:39.8979243Z   persist-credentials: false
+2026-12-31T06:48:39.8979716Z   sparse-checkout: .cargo
+.github
+codex-rs
+docs
+scripts
+patches
+tools
+bazel
+third_party
+
+2026-12-31T06:48:39.8980243Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-31T06:48:39.8982534Z   token: ***
+2026-12-31T06:48:39.8982785Z   ssh-strict: true
+2026-12-31T06:48:39.8983036Z   ssh-user: git
+2026-12-31T06:48:39.8983280Z   clean: true
+2026-12-31T06:48:39.8983550Z   sparse-checkout-cone-mode: true
+2026-12-31T06:48:39.8983974Z   fetch-tags: false
+2026-12-31T06:48:39.8984243Z   show-progress: true
+2026-12-31T06:48:39.8984499Z   lfs: false
+2026-12-31T06:48:39.8984738Z   submodules: false
+2026-12-31T06:48:39.8985002Z   set-safe-directory: true
+2026-12-31T06:48:39.8985382Z env:
+2026-12-31T06:48:39.8985661Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:39.8986049Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:39.8986400Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:48:39.8986748Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:39.8987339Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:39.8987683Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:48:39.8987950Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:48:39.8988221Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:48:39.8988511Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:48:39.8988806Z   CARGO_TERM_COLOR: never
+2026-12-31T06:48:39.8989113Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:48:39.8989424Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:48:39.8989707Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:48:39.8989990Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:48:39.8990356Z ##[endgroup]
+2026-12-31T06:48:40.0728424Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-31T06:48:40.0730481Z ##[group]Getting Git version info
+2026-12-31T06:48:40.0731220Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-31T06:48:40.0732247Z [command]/usr/bin/git version
+2026-12-31T06:48:40.0800514Z git version 2.56.1
+2026-12-31T06:48:40.0814198Z ##[endgroup]
+2026-12-31T06:48:40.0824784Z Temporarily overriding HOME='/home/runner/work/_temp/ea86c27a-5321-4ab3-8223-f64b0ee81b01' before making global git config changes
+2026-12-31T06:48:40.0826172Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:48:40.0828529Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-31T06:48:40.0870314Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-31T06:48:40.0874856Z ##[group]Initializing the repository
+2026-12-31T06:48:40.0876075Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-31T06:48:40.0967979Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T06:48:40.0969165Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T06:48:40.0969974Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T06:48:40.0970707Z hint: call:
+2026-12-31T06:48:40.0971069Z hint:
+2026-12-31T06:48:40.0971546Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T06:48:40.0972103Z hint:
+2026-12-31T06:48:40.0972630Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T06:48:40.0973492Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T06:48:40.0974312Z hint:
+2026-12-31T06:48:40.0974724Z hint: 	git branch -m <name>
+2026-12-31T06:48:40.0975155Z hint:
+2026-12-31T06:48:40.0975746Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T06:48:40.0984983Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-31T06:48:40.0986897Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-31T06:48:40.1025125Z ##[endgroup]
+2026-12-31T06:48:40.1029086Z ##[group]Disabling automatic garbage collection
+2026-12-31T06:48:40.1029710Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T06:48:40.1054646Z ##[endgroup]
+2026-12-31T06:48:40.1055120Z ##[group]Setting up auth
+2026-12-31T06:48:40.1055617Z Removing SSH command configuration
+2026-12-31T06:48:40.1060078Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:48:40.1091841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:48:40.1379189Z Removing HTTP extra header
+2026-12-31T06:48:40.1384595Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:48:40.1421137Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:48:40.1597229Z Removing includeIf entries pointing to credentials config files
+2026-12-31T06:48:40.1602328Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:48:40.1637142Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:48:40.1817327Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T06:48:40.1854492Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:40.1888211Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:40.1923359Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:40.1955804Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:40.1985847Z ##[endgroup]
+2026-12-31T06:48:40.1986275Z ##[group]Fetching the repository
+2026-12-31T06:48:40.1990717Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:40.6367572Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-31T06:48:40.6368155Z  * branch            632d43a2af72fd64e4f49383751bd2323b2196fa -> FETCH_HEAD
+2026-12-31T06:48:40.6376405Z [command]/usr/bin/git rev-parse --verify --quiet 632d43a2af72fd64e4f49383751bd2323b2196fa^{object}
+2026-12-31T06:48:40.6406327Z 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:40.6410189Z ##[endgroup]
+2026-12-31T06:48:40.6410923Z ##[group]Determining the checkout info
+2026-12-31T06:48:40.6411387Z ##[endgroup]
+2026-12-31T06:48:40.6411782Z ##[group]Setting up sparse checkout
+2026-12-31T06:48:40.6413655Z [command]/usr/bin/git sparse-checkout set .cargo .github codex-rs docs scripts patches tools bazel third_party
+2026-12-31T06:48:40.6462585Z ##[endgroup]
+2026-12-31T06:48:40.6463337Z ##[group]Checking out the ref
+2026-12-31T06:48:40.6465197Z [command]/usr/bin/git checkout --progress --force 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:55.1766868Z Updating files:   0% (1/13074)
+2026-12-31T06:48:55.1876672Z Updating files:   1% (131/13074)
+2026-12-31T06:48:55.1948433Z Updating files:   2% (262/13074)
+2026-12-31T06:48:55.1988096Z Updating files:   3% (393/13074)
+2026-12-31T06:48:55.2025100Z Updating files:   4% (523/13074)
+2026-12-31T06:48:55.2058893Z Updating files:   5% (654/13074)
+2026-12-31T06:48:55.2093829Z Updating files:   6% (785/13074)
+2026-12-31T06:48:55.2127160Z Updating files:   7% (916/13074)
+2026-12-31T06:48:55.2162300Z Updating files:   8% (1046/13074)
+2026-12-31T06:48:55.2216538Z Updating files:   9% (1177/13074)
+2026-12-31T06:48:55.2297332Z Updating files:  10% (1308/13074)
+2026-12-31T06:48:55.2386896Z Updating files:  11% (1439/13074)
+2026-12-31T06:48:55.2463511Z Updating files:  12% (1569/13074)
+2026-12-31T06:48:55.2528834Z Updating files:  13% (1700/13074)
+2026-12-31T06:48:55.2588738Z Updating files:  14% (1831/13074)
+2026-12-31T06:48:55.2643016Z Updating files:  15% (1962/13074)
+2026-12-31T06:48:55.2709227Z Updating files:  16% (2092/13074)
+2026-12-31T06:48:55.2793937Z Updating files:  17% (2223/13074)
+2026-12-31T06:48:55.2852813Z Updating files:  18% (2354/13074)
+2026-12-31T06:48:55.2943136Z Updating files:  19% (2485/13074)
+2026-12-31T06:48:55.3017361Z Updating files:  20% (2615/13074)
+2026-12-31T06:48:55.3115907Z Updating files:  21% (2746/13074)
+2026-12-31T06:48:55.3203596Z Updating files:  22% (2877/13074)
+2026-12-31T06:48:55.3270418Z Updating files:  23% (3008/13074)
+2026-12-31T06:48:55.3327958Z Updating files:  24% (3138/13074)
+2026-12-31T06:48:55.3393566Z Updating files:  25% (3269/13074)
+2026-12-31T06:48:55.3452558Z Updating files:  26% (3400/13074)
+2026-12-31T06:48:55.3516108Z Updating files:  27% (3530/13074)
+2026-12-31T06:48:55.3588881Z Updating files:  28% (3661/13074)
+2026-12-31T06:48:55.3656375Z Updating files:  29% (3792/13074)
+2026-12-31T06:48:55.3721083Z Updating files:  30% (3923/13074)
+2026-12-31T06:48:55.3786254Z Updating files:  31% (4053/13074)
+2026-12-31T06:48:55.3863152Z Updating files:  32% (4184/13074)
+2026-12-31T06:48:55.3928243Z Updating files:  33% (4315/13074)
+2026-12-31T06:48:55.3992940Z Updating files:  34% (4446/13074)
+2026-12-31T06:48:55.4058490Z Updating files:  35% (4576/13074)
+2026-12-31T06:48:55.4126561Z Updating files:  36% (4707/13074)
+2026-12-31T06:48:55.4205679Z Updating files:  37% (4838/13074)
+2026-12-31T06:48:55.4289717Z Updating files:  38% (4969/13074)
+2026-12-31T06:48:55.4420779Z Updating files:  39% (5099/13074)
+2026-12-31T06:48:55.4489324Z Updating files:  40% (5230/13074)
+2026-12-31T06:48:55.4554791Z Updating files:  41% (5361/13074)
+2026-12-31T06:48:55.4651284Z Updating files:  42% (5492/13074)
+2026-12-31T06:48:55.4706818Z Updating files:  43% (5622/13074)
+2026-12-31T06:48:55.4784287Z Updating files:  44% (5753/13074)
+2026-12-31T06:48:55.4858942Z Updating files:  45% (5884/13074)
+2026-12-31T06:48:55.4934141Z Updating files:  46% (6015/13074)
+2026-12-31T06:48:55.5015839Z Updating files:  47% (6145/13074)
+2026-12-31T06:48:55.5087354Z Updating files:  48% (6276/13074)
+2026-12-31T06:48:55.5134879Z Updating files:  49% (6407/13074)
+2026-12-31T06:48:55.5205943Z Updating files:  50% (6537/13074)
+2026-12-31T06:48:55.5243230Z Updating files:  51% (6668/13074)
+2026-12-31T06:48:55.5300897Z Updating files:  52% (6799/13074)
+2026-12-31T06:48:55.5366863Z Updating files:  53% (6930/13074)
+2026-12-31T06:48:55.5421375Z Updating files:  54% (7060/13074)
+2026-12-31T06:48:55.5523537Z Updating files:  55% (7191/13074)
+2026-12-31T06:48:55.5584802Z Updating files:  56% (7322/13074)
+2026-12-31T06:48:55.5659878Z Updating files:  57% (7453/13074)
+2026-12-31T06:48:55.5707100Z Updating files:  58% (7583/13074)
+2026-12-31T06:48:55.5750147Z Updating files:  59% (7714/13074)
+2026-12-31T06:48:55.5792972Z Updating files:  60% (7845/13074)
+2026-12-31T06:48:55.5841995Z Updating files:  61% (7976/13074)
+2026-12-31T06:48:55.5897300Z Updating files:  62% (8106/13074)
+2026-12-31T06:48:55.5955214Z Updating files:  63% (8237/13074)
+2026-12-31T06:48:55.5990118Z Updating files:  64% (8368/13074)
+2026-12-31T06:48:55.6035110Z Updating files:  65% (8499/13074)
+2026-12-31T06:48:55.6090383Z Updating files:  66% (8629/13074)
+2026-12-31T06:48:55.6145979Z Updating files:  67% (8760/13074)
+2026-12-31T06:48:55.6220725Z Updating files:  68% (8891/13074)
+2026-12-31T06:48:55.6251715Z Updating files:  69% (9022/13074)
+2026-12-31T06:48:55.6282422Z Updating files:  70% (9152/13074)
+2026-12-31T06:48:55.6327343Z Updating files:  71% (9283/13074)
+2026-12-31T06:48:55.6419970Z Updating files:  72% (9414/13074)
+2026-12-31T06:48:55.6454390Z Updating files:  73% (9545/13074)
+2026-12-31T06:48:55.6504980Z Updating files:  74% (9675/13074)
+2026-12-31T06:48:55.6539791Z Updating files:  75% (9806/13074)
+2026-12-31T06:48:55.6581286Z Updating files:  76% (9937/13074)
+2026-12-31T06:48:55.6649999Z Updating files:  77% (10067/13074)
+2026-12-31T06:48:55.6704445Z Updating files:  78% (10198/13074)
+2026-12-31T06:48:55.6724792Z Updating files:  78% (10298/13074)
+2026-12-31T06:48:55.6758749Z Updating files:  79% (10329/13074)
+2026-12-31T06:48:55.6826302Z Updating files:  80% (10460/13074)
+2026-12-31T06:48:55.6880336Z Updating files:  81% (10590/13074)
+2026-12-31T06:48:55.6938932Z Updating files:  82% (10721/13074)
+2026-12-31T06:48:55.7015536Z Updating files:  83% (10852/13074)
+2026-12-31T06:48:55.7107142Z Updating files:  84% (10983/13074)
+2026-12-31T06:48:55.7186958Z Updating files:  85% (11113/13074)
+2026-12-31T06:48:55.7258586Z Updating files:  86% (11244/13074)
+2026-12-31T06:48:55.7317058Z Updating files:  87% (11375/13074)
+2026-12-31T06:48:55.7379135Z Updating files:  88% (11506/13074)
+2026-12-31T06:48:55.7493377Z Updating files:  89% (11636/13074)
+2026-12-31T06:48:55.7609686Z Updating files:  90% (11767/13074)
+2026-12-31T06:48:55.7808338Z Updating files:  91% (11898/13074)
+2026-12-31T06:48:55.7916728Z Updating files:  92% (12029/13074)
+2026-12-31T06:48:55.8026728Z Updating files:  93% (12159/13074)
+2026-12-31T06:48:55.8106419Z Updating files:  94% (12290/13074)
+2026-12-31T06:48:55.8201209Z Updating files:  95% (12421/13074)
+2026-12-31T06:48:55.8672003Z Updating files:  96% (12552/13074)
+2026-12-31T06:48:55.8862556Z Updating files:  97% (12682/13074)
+2026-12-31T06:48:55.8964057Z Updating files:  98% (12813/13074)
+2026-12-31T06:48:55.9045475Z Updating files:  99% (12944/13074)
+2026-12-31T06:48:55.9045629Z Updating files: 100% (13074/13074)
+2026-12-31T06:48:55.9284845Z Updating files: 100% (13074/13074), done.
+2026-12-31T06:48:55.9285065Z Note: switching to '632d43a2af72fd64e4f49383751bd2323b2196fa'.
+2026-12-31T06:48:55.9285335Z 
+2026-12-31T06:48:55.9285519Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-31T06:48:55.9285786Z changes and commit them, and you can discard any commits you make in this
+2026-12-31T06:48:55.9286030Z state without impacting any branches by switching back to a branch.
+2026-12-31T06:48:55.9286171Z 
+2026-12-31T06:48:55.9286269Z If you want to create a new branch to retain commits you create, you may
+2026-12-31T06:48:55.9286597Z do so (now or later) by using -c with the switch command. Example:
+2026-12-31T06:48:55.9286807Z 
+2026-12-31T06:48:55.9286905Z   git switch -c <new-branch-name>
+2026-12-31T06:48:55.9287044Z 
+2026-12-31T06:48:55.9287128Z Or undo this operation with:
+2026-12-31T06:48:55.9287255Z 
+2026-12-31T06:48:55.9287326Z   git switch -
+2026-12-31T06:48:55.9287420Z 
+2026-12-31T06:48:55.9287592Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-31T06:48:55.9287846Z 
+2026-12-31T06:48:55.9288037Z HEAD is now at 632d43a2 ci: freeze exact journal fixture repair qualification successor
+2026-12-31T06:48:55.9332367Z ##[endgroup]
+2026-12-31T06:48:55.9377012Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T06:48:55.9406168Z 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:55.9416847Z ##[group]Removing auth
+2026-12-31T06:48:55.9417035Z Removing SSH command configuration
+2026-12-31T06:48:55.9418068Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:48:55.9452408Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:48:55.9679155Z Removing HTTP extra header
+2026-12-31T06:48:55.9682280Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:48:55.9716425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:48:55.9934689Z Removing includeIf entries pointing to credentials config files
+2026-12-31T06:48:55.9937197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:48:55.9967138Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-31T06:48:55.9967639Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-31T06:48:55.9968005Z includeif.gitdir:/github/workspace/.git.path
+2026-12-31T06:48:55.9968202Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-31T06:48:55.9974544Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-31T06:48:56.0001539Z /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0008566Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0045894Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-31T06:48:56.0074806Z /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0084645Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0119709Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-31T06:48:56.0146281Z /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0151331Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0185927Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-31T06:48:56.0212477Z /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0217379Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config
+2026-12-31T06:48:56.0251901Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:48:56.0473061Z Removing credentials config '/home/runner/work/_temp/git-credentials-57d660cb-406d-4b66-83ed-81cbace6cd4b.config'
+2026-12-31T06:48:56.0481079Z ##[endgroup]
+2026-12-31T06:48:56.0637219Z ##[group]Run printf '%s\n' \
+2026-12-31T06:48:56.0637401Z [36;1mprintf '%s\n' \[0m
+2026-12-31T06:48:56.0637689Z [36;1m  "QUALIFICATION_OUT=$RUNNER_TEMP/hepta-cell-bundle-journal-qualification-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \[0m
+2026-12-31T06:48:56.0638067Z [36;1m  "CARGO_TARGET_DIR=$RUNNER_TEMP/hepta-cell-bundle-journal-target" >> "$GITHUB_ENV"[0m
+2026-12-31T06:48:56.0675705Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:48:56.0675883Z env:
+2026-12-31T06:48:56.0676018Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.0676195Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.0676354Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:48:56.0676514Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.0676705Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.0676859Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:48:56.0676975Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:48:56.0677120Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:48:56.0677253Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:48:56.0677378Z   CARGO_TERM_COLOR: never
+2026-12-31T06:48:56.0677508Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:48:56.0677644Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:48:56.0677767Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:48:56.0677893Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:48:56.0678019Z ##[endgroup]
+2026-12-31T06:48:56.0762924Z ##[group]Run python3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py initialize --output-dir "$QUALIFICATION_OUT"
+2026-12-31T06:48:56.0763359Z [36;1mpython3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py initialize --output-dir "$QUALIFICATION_OUT"[0m
+2026-12-31T06:48:56.0792908Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:48:56.0793080Z env:
+2026-12-31T06:48:56.0793209Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.0793385Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.0793650Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:48:56.0793942Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.0794136Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.0794288Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:48:56.0794401Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:48:56.0794517Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:48:56.0794659Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:48:56.0794786Z   CARGO_TERM_COLOR: never
+2026-12-31T06:48:56.0794910Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:48:56.0795046Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:48:56.0795170Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:48:56.0795292Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:48:56.0795527Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:48:56.0795833Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:48:56.0796031Z ##[endgroup]
+2026-12-31T06:48:56.6969432Z ##[group]Run sudo apt-get update
+2026-12-31T06:48:56.6969628Z [36;1msudo apt-get update[0m
+2026-12-31T06:48:56.6969804Z [36;1msudo apt-get install -y build-essential pkg-config[0m
+2026-12-31T06:48:56.7007113Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:48:56.7007288Z env:
+2026-12-31T06:48:56.7007419Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.7007597Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:48:56.7007760Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:48:56.7007925Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.7008118Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:48:56.7008272Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:48:56.7008385Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:48:56.7008501Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:48:56.7008629Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:48:56.7008755Z   CARGO_TERM_COLOR: never
+2026-12-31T06:48:56.7008906Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:48:56.7009051Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:48:56.7009174Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:48:56.7009298Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:48:56.7009534Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:48:56.7009841Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:48:56.7010041Z ##[endgroup]
+2026-12-31T06:48:56.7537343Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-31T06:48:56.7867668Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-31T06:48:56.7937737Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-31T06:48:56.8013342Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-31T06:48:56.8049609Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-31T06:48:56.8065878Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-31T06:48:56.8388761Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-31T06:48:56.8470872Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [962 kB]
+2026-12-31T06:48:56.8553998Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1040 kB]
+2026-12-31T06:48:56.9175988Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1597 kB]
+2026-12-31T06:48:56.9255263Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2026-12-31T06:48:56.9272137Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1762 kB]
+2026-12-31T06:48:56.9348642Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [366 kB]
+2026-12-31T06:48:56.9400895Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2153 kB]
+2026-12-31T06:48:56.9511041Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2026-12-31T06:48:56.9540033Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.9 kB]
+2026-12-31T06:48:56.9545817Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2026-12-31T06:48:56.9639306Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2026-12-31T06:48:56.9656725Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2026-12-31T06:48:57.0412120Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1349 kB]
+2026-12-31T06:48:57.0465547Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [265 kB]
+2026-12-31T06:48:57.0483603Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1300 kB]
+2026-12-31T06:48:57.0534562Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [278 kB]
+2026-12-31T06:48:57.0550183Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2043 kB]
+2026-12-31T06:48:57.0624800Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [467 kB]
+2026-12-31T06:48:57.0644220Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [46.0 kB]
+2026-12-31T06:48:57.0651494Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.3 kB]
+2026-12-31T06:49:00.2522415Z Fetched 15.0 MB in 1s (14.3 MB/s)
+2026-12-31T06:49:01.1967876Z Reading package lists...
+2026-12-31T06:49:01.2281282Z Reading package lists...
+2026-12-31T06:49:01.4422364Z Building dependency tree...
+2026-12-31T06:49:01.4427232Z Reading state information...
+2026-12-31T06:49:01.5560503Z pkg-config is already the newest version (1.8.1-2build1).
+2026-12-31T06:49:01.5560858Z The following NEW packages will be installed:
+2026-12-31T06:49:01.5562019Z   build-essential
+2026-12-31T06:49:01.5709368Z 0 upgraded, 1 newly installed, 0 to remove and 257 not upgraded.
+2026-12-31T06:49:01.5709692Z Need to get 4928 B of archives.
+2026-12-31T06:49:01.5709966Z After this operation, 17.4 kB of additional disk space will be used.
+2026-12-31T06:49:01.5710299Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-31T06:49:01.6159734Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+2026-12-31T06:49:01.7920761Z Fetched 4928 B in 0s (90.0 kB/s)
+2026-12-31T06:49:01.8089450Z Selecting previously unselected package build-essential.
+2026-12-31T06:49:01.8311826Z (Reading database ... 
+2026-12-31T06:49:01.8312110Z (Reading database ... 5%
+2026-12-31T06:49:01.8312395Z (Reading database ... 10%
+2026-12-31T06:49:01.8312707Z (Reading database ... 15%
+2026-12-31T06:49:01.8312965Z (Reading database ... 20%
+2026-12-31T06:49:01.8313223Z (Reading database ... 25%
+2026-12-31T06:49:01.8313553Z (Reading database ... 30%
+2026-12-31T06:49:01.8314094Z (Reading database ... 35%
+2026-12-31T06:49:01.8314554Z (Reading database ... 40%
+2026-12-31T06:49:01.8314809Z (Reading database ... 45%
+2026-12-31T06:49:01.8314990Z (Reading database ... 50%
+2026-12-31T06:49:01.8351074Z (Reading database ... 55%
+2026-12-31T06:49:01.9551886Z (Reading database ... 60%
+2026-12-31T06:49:02.0942015Z (Reading database ... 65%
+2026-12-31T06:49:02.2529187Z (Reading database ... 70%
+2026-12-31T06:49:02.4997980Z (Reading database ... 75%
+2026-12-31T06:49:02.6435239Z (Reading database ... 80%
+2026-12-31T06:49:02.8057449Z (Reading database ... 85%
+2026-12-31T06:49:02.9521421Z (Reading database ... 90%
+2026-12-31T06:49:03.1030907Z (Reading database ... 95%
+2026-12-31T06:49:03.1031146Z (Reading database ... 100%
+2026-12-31T06:49:03.1031434Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-31T06:49:03.1065504Z Preparing to unpack .../build-essential_12.10ubuntu1_amd64.deb ...
+2026-12-31T06:49:03.1082226Z Unpacking build-essential (12.10ubuntu1) ...
+2026-12-31T06:49:03.1402619Z Setting up build-essential (12.10ubuntu1) ...
+2026-12-31T06:49:03.5699556Z 
+2026-12-31T06:49:03.5700085Z Running kernel seems to be up-to-date.
+2026-12-31T06:49:03.5700295Z 
+2026-12-31T06:49:03.5700357Z No services need to be restarted.
+2026-12-31T06:49:03.5700453Z 
+2026-12-31T06:49:03.5700511Z No containers need to be restarted.
+2026-12-31T06:49:03.5700608Z 
+2026-12-31T06:49:03.5700674Z No user sessions are running outdated binaries.
+2026-12-31T06:49:03.5700788Z 
+2026-12-31T06:49:03.5700889Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-31T06:49:04.3772461Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-31T06:49:04.3781340Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-31T06:49:04.3781547Z with:
+2026-12-31T06:49:04.3781656Z   toolchain: 1.96.0
+2026-12-31T06:49:04.3781781Z   components: clippy,rustfmt,rust-src
+2026-12-31T06:49:04.3781956Z env:
+2026-12-31T06:49:04.3782084Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.3782263Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.3782423Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:04.3782584Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.3782779Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.3782931Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:04.3783045Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:04.3783161Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:04.3783307Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:04.3783550Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:04.3783814Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:04.3784032Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:04.3784205Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:04.3784330Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:04.3784571Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:04.3784883Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:04.3785084Z ##[endgroup]
+2026-12-31T06:49:04.3823171Z ##[start-action display=Parse toolchain version;id=rust.parse]
+2026-12-31T06:49:04.3849539Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-31T06:49:04.3849740Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-31T06:49:04.3850004Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-31T06:49:04.3850291Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-31T06:49:04.3850448Z [36;1m  exit 1[0m
+2026-12-31T06:49:04.3850627Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-31T06:49:04.3850842Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-31T06:49:04.3851122Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:04.3851393Z [36;1m  else[0m
+2026-12-31T06:49:04.3851607Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:04.3851841Z [36;1m  fi[0m
+2026-12-31T06:49:04.3852002Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-31T06:49:04.3852280Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:04.3852520Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-31T06:49:04.3852795Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:04.3853048Z [36;1melse[0m
+2026-12-31T06:49:04.3853155Z [36;1m  delimiter=EOF[0m
+2026-12-31T06:49:04.3853317Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-31T06:49:04.3853820Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:04.3854033Z [36;1mfi[0m
+2026-12-31T06:49:04.3886564Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:04.3886736Z env:
+2026-12-31T06:49:04.3886867Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.3887045Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.3887205Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:04.3887368Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.3887684Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.3887837Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:04.3887951Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:04.3888068Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:04.3888195Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:04.3888323Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:04.3888448Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:04.3888591Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:04.3888714Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:04.3888839Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:04.3889074Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:04.3889384Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:04.3889578Z   toolchain: 1.96.0
+2026-12-31T06:49:04.3889690Z ##[endgroup]
+2026-12-31T06:49:04.3951844Z ##[end-action id=rust.parse;outcome=success;conclusion=success;duration_ms=12]
+2026-12-31T06:49:04.3953146Z ##[start-action display=Set $CARGO_HOME;id=rust.__run]
+2026-12-31T06:49:04.3972049Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-31T06:49:04.3972311Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-31T06:49:04.4000312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:04.4000487Z env:
+2026-12-31T06:49:04.4000622Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4000801Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4000963Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:04.4001126Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4001318Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4001470Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:04.4001583Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:04.4001700Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:04.4001828Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:04.4001958Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:04.4002088Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:04.4002224Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:04.4002351Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:04.4002475Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:04.4002710Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:04.4003022Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:04.4003219Z ##[endgroup]
+2026-12-31T06:49:04.4048905Z ##[end-action id=rust.__run;outcome=success;conclusion=success;duration_ms=9]
+2026-12-31T06:49:04.4050015Z ##[start-action display=Install rustup if needed;id=rust.__run_2]
+2026-12-31T06:49:04.4064139Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-31T06:49:04.4064335Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-31T06:49:04.4064732Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-31T06:49:04.4065107Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-31T06:49:04.4065256Z [36;1mfi[0m
+2026-12-31T06:49:04.4092021Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:04.4092192Z env:
+2026-12-31T06:49:04.4092319Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4092596Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4092756Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:04.4092918Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4093112Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4093270Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:04.4093384Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:04.4093501Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:04.4093628Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:04.4093948Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:04.4094174Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:04.4094313Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:04.4094439Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:04.4094565Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:04.4094801Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:04.4095110Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:04.4095316Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:04.4095446Z ##[endgroup]
+2026-12-31T06:49:04.4138506Z ##[end-action id=rust.__run_2;outcome=success;conclusion=success;duration_ms=8]
+2026-12-31T06:49:04.4139669Z ##[start-action display=Install rustup if needed on windows;id=rust.__run_3]
+2026-12-31T06:49:04.4144091Z ##[end-action id=rust.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-31T06:49:04.4152778Z ##[start-action display=rustup toolchain install 1.96.0;id=rust.__run_4]
+2026-12-31T06:49:04.4205232Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-31T06:49:04.4205576Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-31T06:49:04.4205799Z [36;1mflags=()[0m
+2026-12-31T06:49:04.4205947Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-31T06:49:04.4206165Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-31T06:49:04.4206429Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-31T06:49:04.4206645Z [36;1mlog=$(mktemp)[0m
+2026-12-31T06:49:04.4206771Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-31T06:49:04.4206910Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-31T06:49:04.4207202Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-31T06:49:04.4207486Z [36;1m    break[0m
+2026-12-31T06:49:04.4207598Z [36;1m  else[0m
+2026-12-31T06:49:04.4207704Z [36;1m    status=$?[0m
+2026-12-31T06:49:04.4207816Z [36;1m  fi[0m
+2026-12-31T06:49:04.4207971Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-31T06:49:04.4208258Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-31T06:49:04.4208496Z [36;1m    exit "$status"[0m
+2026-12-31T06:49:04.4208615Z [36;1m  fi[0m
+2026-12-31T06:49:04.4208798Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-31T06:49:04.4209011Z [36;1m  sleep 30[0m
+2026-12-31T06:49:04.4209120Z [36;1mdone[0m
+2026-12-31T06:49:04.4236170Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:04.4236342Z env:
+2026-12-31T06:49:04.4236472Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4236649Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:04.4236810Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:04.4236971Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4237159Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:04.4237312Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:04.4237424Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:04.4237540Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:04.4237665Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:04.4237883Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:04.4238008Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:04.4238145Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:04.4238266Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:04.4238389Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:04.4238622Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:04.4238927Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:04.4239129Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:04.4239330Z   toolchain: 1.96.0
+2026-12-31T06:49:04.4239439Z   targets: 
+2026-12-31T06:49:04.4239552Z   components: clippy,rustfmt,rust-src
+2026-12-31T06:49:04.4239696Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-31T06:49:04.4239822Z ##[endgroup]
+2026-12-31T06:49:04.4584933Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-31T06:49:04.5275668Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-31T06:49:04.5276190Z info: downloading 6 components
+2026-12-31T06:49:11.2302161Z 
+2026-12-31T06:49:11.2360887Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-31T06:49:11.2361135Z 
+2026-12-31T06:49:11.2459948Z ##[end-action id=rust.__run_4;outcome=success;conclusion=success;duration_ms=6830]
+2026-12-31T06:49:11.2466082Z ##[start-action display=rustup default 1.96.0;id=rust.__run_5]
+2026-12-31T06:49:11.2477931Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-31T06:49:11.2478182Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-31T06:49:11.2510579Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.2510750Z env:
+2026-12-31T06:49:11.2510880Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2511058Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2511216Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.2511386Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2511579Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2511731Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.2511846Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.2511961Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.2512085Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.2512214Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.2512334Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.2512469Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.2512590Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.2512717Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.2512951Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.2513255Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.2513457Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.2513584Z   toolchain: 1.96.0
+2026-12-31T06:49:11.2513838Z ##[endgroup]
+2026-12-31T06:49:11.2589224Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-31T06:49:11.2596036Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-31T06:49:11.2596178Z 
+2026-12-31T06:49:11.2649620Z info: note that the toolchain '1.96.0-x86_64-unknown-linux-gnu' is currently in use (overridden by environment variable RUSTUP_TOOLCHAIN)
+2026-12-31T06:49:11.2649999Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-31T06:49:11.2650158Z 
+2026-12-31T06:49:11.2662298Z ##[end-action id=rust.__run_5;outcome=success;conclusion=success;duration_ms=19]
+2026-12-31T06:49:11.2664238Z ##[start-action display=Create cachekey;id=rust.rustc-version]
+2026-12-31T06:49:11.2676365Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-31T06:49:11.2676809Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-31T06:49:11.2677265Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-31T06:49:11.2677532Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:11.2705702Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.2705874Z env:
+2026-12-31T06:49:11.2706005Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2706188Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2706351Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.2706628Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2706825Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2706981Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.2707098Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.2707217Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.2707345Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.2707478Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.2707664Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.2707803Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.2707993Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.2708188Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.2708554Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.2708958Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.2709166Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.2709300Z   toolchain: 1.96.0
+2026-12-31T06:49:11.2709413Z ##[endgroup]
+2026-12-31T06:49:11.2952327Z ##[end-action id=rust.rustc-version;outcome=success;conclusion=success;duration_ms=28]
+2026-12-31T06:49:11.2954069Z ##[start-action display=Disable incremental compilation;id=rust.__run_6]
+2026-12-31T06:49:11.2964882Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-31T06:49:11.2965091Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-31T06:49:11.2965267Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-31T06:49:11.2965413Z [36;1mfi[0m
+2026-12-31T06:49:11.2994504Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.2994674Z env:
+2026-12-31T06:49:11.2994803Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2994981Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.2995139Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.2995300Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2995499Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.2995651Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.2995763Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.2995877Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.2996003Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.2996127Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.2996249Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.2996387Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.2996508Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.2996630Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.2996865Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.2997169Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.2997373Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.2997507Z ##[endgroup]
+2026-12-31T06:49:11.3041389Z ##[end-action id=rust.__run_6;outcome=success;conclusion=success;duration_ms=8]
+2026-12-31T06:49:11.3042547Z ##[start-action display=Enable colors in Cargo output;id=rust.__run_7]
+2026-12-31T06:49:11.3052624Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-31T06:49:11.3052817Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-31T06:49:11.3052993Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-31T06:49:11.3053145Z [36;1mfi[0m
+2026-12-31T06:49:11.3080870Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.3081047Z env:
+2026-12-31T06:49:11.3081179Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3081357Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3081515Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3081677Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3081867Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3082020Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3082132Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3082362Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3082492Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3082618Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3082743Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3082877Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3083002Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3083125Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3083364Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3083816Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3084036Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3084169Z ##[endgroup]
+2026-12-31T06:49:11.3128166Z ##[end-action id=rust.__run_7;outcome=success;conclusion=success;duration_ms=8]
+2026-12-31T06:49:11.3129837Z ##[start-action display=Enable Cargo sparse registry;id=rust.__run_8]
+2026-12-31T06:49:11.3139958Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-31T06:49:11.3140232Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-31T06:49:11.3140601Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-31T06:49:11.3140985Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-31T06:49:11.3141296Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-31T06:49:11.3141578Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-31T06:49:11.3141848Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-31T06:49:11.3142147Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-31T06:49:11.3142413Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-31T06:49:11.3142593Z [36;1m  fi[0m
+2026-12-31T06:49:11.3142696Z [36;1mfi[0m
+2026-12-31T06:49:11.3169675Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.3169847Z env:
+2026-12-31T06:49:11.3169974Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3170152Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3170319Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3170484Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3170679Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3170831Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3170946Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3171065Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3171191Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3171319Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3171444Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3171581Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3171707Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3171832Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3172070Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3172376Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3172580Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3172802Z   toolchain: 1.96.0
+2026-12-31T06:49:11.3172914Z ##[endgroup]
+2026-12-31T06:49:11.3392367Z ##[end-action id=rust.__run_8;outcome=success;conclusion=success;duration_ms=26]
+2026-12-31T06:49:11.3394986Z ##[start-action display=Work around spurious network errors in curl 8.0;id=rust.__run_9]
+2026-12-31T06:49:11.3406122Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-31T06:49:11.3406530Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-31T06:49:11.3406973Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-31T06:49:11.3407223Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-31T06:49:11.3407389Z [36;1mfi[0m
+2026-12-31T06:49:11.3437543Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.3437721Z env:
+2026-12-31T06:49:11.3437852Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3438044Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3438206Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3438375Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3438570Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3438724Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3438842Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3438961Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3439090Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3439218Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3439350Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3439491Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3439617Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3439749Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3439991Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3440309Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3440523Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3440656Z   toolchain: 1.96.0
+2026-12-31T06:49:11.3440770Z ##[endgroup]
+2026-12-31T06:49:11.3574669Z ##[end-action id=rust.__run_9;outcome=success;conclusion=success;duration_ms=17]
+2026-12-31T06:49:11.3576888Z ##[start-action display=rustc +1.96.0 --version --verbose;id=rust.__run_10]
+2026-12-31T06:49:11.3602170Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-31T06:49:11.3602366Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-31T06:49:11.3630121Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.3630295Z env:
+2026-12-31T06:49:11.3630422Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3630597Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3630757Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3630922Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3631122Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3631276Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3631390Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3631506Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3631633Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3631801Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3631926Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3632065Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3632188Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3632313Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3632554Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3632866Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3633072Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3633204Z   toolchain: 1.96.0
+2026-12-31T06:49:11.3633316Z ##[endgroup]
+2026-12-31T06:49:11.3751602Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-31T06:49:11.3751848Z binary: rustc
+2026-12-31T06:49:11.3752072Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-31T06:49:11.3752346Z commit-date: 2026-05-25
+2026-12-31T06:49:11.3752539Z host: x86_64-unknown-linux-gnu
+2026-12-31T06:49:11.3752733Z release: 1.96.0
+2026-12-31T06:49:11.3752908Z LLVM version: 22.1.2
+2026-12-31T06:49:11.3764311Z ##[end-action id=rust.__run_10;outcome=success;conclusion=success;duration_ms=18]
+2026-12-31T06:49:11.3825100Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-31T06:49:11.3825306Z with:
+2026-12-31T06:49:11.3825418Z   tool: just@1.51.0,nextest@0.9.103
+2026-12-31T06:49:11.3825551Z   checksum: true
+2026-12-31T06:49:11.3825678Z   fallback: cargo-binstall
+2026-12-31T06:49:11.3825801Z env:
+2026-12-31T06:49:11.3825924Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3826104Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3826274Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3826438Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3826631Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3826790Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3826902Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3827020Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3827147Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3827277Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3827426Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3827564Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3827687Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3827814Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3828052Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3828364Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3828571Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3828708Z ##[endgroup]
+2026-12-31T06:49:11.3830928Z ##[start-action display=Run set -eu;id=test_tools.__run]
+2026-12-31T06:49:11.3841692Z ##[group]Run set -eu
+2026-12-31T06:49:11.3841843Z [36;1mset -eu[0m
+2026-12-31T06:49:11.3841972Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-31T06:49:11.3842160Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-31T06:49:11.3842406Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-31T06:49:11.3842637Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-31T06:49:11.3842809Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-31T06:49:11.3842975Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-31T06:49:11.3843140Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-31T06:49:11.3843307Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-31T06:49:11.3843447Z [36;1m    else[0m
+2026-12-31T06:49:11.3843562Z [36;1m      apk --no-cache add bash[0m
+2026-12-31T06:49:11.3843854Z [36;1m    fi[0m
+2026-12-31T06:49:11.3843984Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-31T06:49:11.3844122Z [36;1m  else[0m
+2026-12-31T06:49:11.3844263Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-31T06:49:11.3844435Z [36;1m    exit 1[0m
+2026-12-31T06:49:11.3844543Z [36;1m  fi[0m
+2026-12-31T06:49:11.3844647Z [36;1mfi[0m
+2026-12-31T06:49:11.3863489Z shell: /usr/bin/sh -e {0}
+2026-12-31T06:49:11.3863613Z env:
+2026-12-31T06:49:11.3863823Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3864004Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3864166Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3864331Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3864528Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3864682Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3864797Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3864916Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3865160Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3865289Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3865418Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3865557Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3865685Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3865812Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3866054Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3866479Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3866691Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3866825Z ##[endgroup]
+2026-12-31T06:49:11.3897555Z ##[end-action id=test_tools.__run;outcome=success;conclusion=success;duration_ms=6]
+2026-12-31T06:49:11.3899690Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=test_tools.__run_2]
+2026-12-31T06:49:11.3910310Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-31T06:49:11.3910564Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-31T06:49:11.3940058Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:11.3940236Z env:
+2026-12-31T06:49:11.3940366Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3940549Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:11.3940710Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:11.3940881Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3941079Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:11.3941234Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:11.3941349Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:11.3941468Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:11.3941596Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:11.3941727Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:11.3941854Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:11.3941994Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:11.3942125Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:11.3942252Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:11.3942494Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:11.3942807Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:11.3943021Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:11.3943164Z   INPUT_TOOL: just@1.51.0,nextest@0.9.103
+2026-12-31T06:49:11.3943305Z   INPUT_CHECKSUM: true
+2026-12-31T06:49:11.3943429Z   INPUT_FALLBACK: cargo-binstall
+2026-12-31T06:49:11.3945349Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-31T06:49:11.3945558Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-31T06:49:11.3945778Z ##[endgroup]
+2026-12-31T06:49:11.4105654Z info: host platform: x86_64_linux
+2026-12-31T06:49:11.4173506Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-31T06:49:11.4309811Z info: installing cargo-nextest@0.9.103
+2026-12-31T06:49:11.4454418Z info: downloading https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.103/cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz
+2026-12-31T06:49:11.6592615Z info: verifying sha256 checksum for cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz
+2026-12-31T06:49:11.7860981Z info: cargo-nextest installed at /home/runner/.cargo/bin/cargo-nextest
+2026-12-31T06:49:11.7863583Z + cargo-nextest nextest --version
+2026-12-31T06:49:11.7878856Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)
+2026-12-31T06:49:11.7879063Z release: 0.9.103
+2026-12-31T06:49:11.7879205Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0
+2026-12-31T06:49:11.7879369Z commit-date: 2025-08-25
+2026-12-31T06:49:11.7879496Z host: x86_64-unknown-linux-gnu
+2026-12-31T06:49:11.7882177Z 
+2026-12-31T06:49:11.7883465Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-31T06:49:11.7915313Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-31T06:49:11.8162795Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-31T06:49:12.0451766Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-31T06:49:12.1336523Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-31T06:49:12.1339136Z + cargo-binstall binstall -V
+2026-12-31T06:49:12.1346774Z 1.15.11
+2026-12-31T06:49:12.1442673Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-31T06:49:13.6514923Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-31T06:49:13.6515369Z  INFO This will install the following binaries:
+2026-12-31T06:49:13.6515659Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-31T06:49:13.6515901Z  INFO Installing binaries...
+2026-12-31T06:49:13.6526089Z  INFO Done in 1.516819326s
+2026-12-31T06:49:13.6542557Z ##[end-action id=test_tools.__run_2;outcome=success;conclusion=success;duration_ms=2264]
+2026-12-31T06:49:13.6581725Z ##[group]Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+2026-12-31T06:49:13.6581941Z env:
+2026-12-31T06:49:13.6582068Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:13.6582248Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:13.6582409Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:13.6582569Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:13.6582763Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:13.6582916Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:13.6583029Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:13.6583144Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:13.6583272Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:13.6583398Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:13.6583521Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:13.6583658Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:13.6584066Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:13.6584223Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:13.6584460Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:13.6584770Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:13.6584974Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:13.6585104Z ##[endgroup]
+2026-12-31T06:49:13.6589798Z ##[start-action display=Run echo platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT;id=__facebook_install-dotslash.configure]
+2026-12-31T06:49:13.6600276Z ##[group]Run echo platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT
+2026-12-31T06:49:13.6600531Z [36;1mecho platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:13.6602419Z [36;1mecho version=$(curl https://api.github.com/repos/facebook/dotslash/releases/latest --header "authorization: ***" --location --silent --show-error --fail --retry 5 | sed -n 's/^ *"tag_name": *"\(.*\)",$/\1/p') >> $GITHUB_OUTPUT[0m
+2026-12-31T06:49:13.6635371Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:13.6635546Z env:
+2026-12-31T06:49:13.6635677Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:13.6635859Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:13.6636020Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:13.6636186Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:13.6636381Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:13.6636536Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:13.6636649Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:13.6636767Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:13.6636895Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:13.6637023Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:13.6637149Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:13.6637289Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:13.6637413Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:13.6637538Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:13.6637902Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:13.6638213Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:13.6638420Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:13.6638553Z ##[endgroup]
+2026-12-31T06:49:14.1573847Z ##[end-action id=__facebook_install-dotslash.configure;outcome=success;conclusion=success;duration_ms=498]
+2026-12-31T06:49:14.1576029Z ##[start-action display=Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin";id=__facebook_install-dotslash.__run]
+2026-12-31T06:49:14.1587185Z ##[group]Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin"
+2026-12-31T06:49:14.1587424Z [36;1mmkdir -p "/home/runner/work/_temp/install-dotslash/bin"[0m
+2026-12-31T06:49:14.1616624Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.1616793Z env:
+2026-12-31T06:49:14.1616923Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.1617329Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.1617564Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.1629554Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.1629845Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.1630078Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.1630246Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.1630410Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.1630535Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.1630659Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.1630783Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.1630919Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.1631039Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.1631163Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.1631395Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.1631697Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.1631909Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.1632038Z ##[endgroup]
+2026-12-31T06:49:14.1688366Z ##[end-action id=__facebook_install-dotslash.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-31T06:49:14.1690635Z ##[start-action display=Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \;id=__facebook_install-dotslash.__run_2]
+2026-12-31T06:49:14.1701367Z ##[group]Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+2026-12-31T06:49:14.1701803Z [36;1mcurl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \[0m
+2026-12-31T06:49:14.1703476Z [36;1m--header "authorization: ***" \[0m
+2026-12-31T06:49:14.1703824Z [36;1m--output "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" \[0m
+2026-12-31T06:49:14.1704073Z [36;1m--location --silent --show-error --fail --retry 5[0m
+2026-12-31T06:49:14.1731618Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.1731789Z env:
+2026-12-31T06:49:14.1731917Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.1732093Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.1732251Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.1732415Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.1732608Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.1732764Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.1732876Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.1732992Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.1733117Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.1733243Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.1733364Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.1733501Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.1733623Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.1734012Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.1734248Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.1734557Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.1734760Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.1734891Z ##[endgroup]
+2026-12-31T06:49:14.4739537Z ##[end-action id=__facebook_install-dotslash.__run_2;outcome=success;conclusion=success;duration_ms=304]
+2026-12-31T06:49:14.4742005Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/";id=__facebook_install-dotslash.__run_3]
+2026-12-31T06:49:14.4754600Z ##[group]Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"
+2026-12-31T06:49:14.4755033Z [36;1mtar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"[0m
+2026-12-31T06:49:14.4785516Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.4785693Z env:
+2026-12-31T06:49:14.4785823Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.4785999Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.4786156Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.4786320Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.4786513Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.4786663Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.4786776Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.4786893Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.4787017Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.4787140Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.4787262Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.4787397Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.4787519Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.4787642Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.4787884Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.4788185Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.4788385Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.4788512Z ##[endgroup]
+2026-12-31T06:49:14.4849326Z dotslash
+2026-12-31T06:49:14.4941851Z ##[end-action id=__facebook_install-dotslash.__run_3;outcome=success;conclusion=success;duration_ms=19]
+2026-12-31T06:49:14.4944304Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -O >"/home/runner/work/_temp/install-dotslash/bin/dotslash.exe" --force-local;id=__facebook_install-dotslash.__run_4]
+2026-12-31T06:49:14.4946869Z ##[end-action id=__facebook_install-dotslash.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-31T06:49:14.4948536Z ##[start-action display=Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH;id=__facebook_install-dotslash.__run_5]
+2026-12-31T06:49:14.4964238Z ##[group]Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH
+2026-12-31T06:49:14.4964687Z [36;1mecho "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH[0m
+2026-12-31T06:49:14.4998470Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.4998652Z env:
+2026-12-31T06:49:14.4998785Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.4998966Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.4999129Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.4999295Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.4999485Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.4999637Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.4999750Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.4999864Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.4999989Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.5000242Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.5000366Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.5000501Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.5000622Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.5000749Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.5000986Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.5001289Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.5001489Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.5001618Z ##[endgroup]
+2026-12-31T06:49:14.5046024Z ##[end-action id=__facebook_install-dotslash.__run_5;outcome=success;conclusion=success;duration_ms=9]
+2026-12-31T06:49:14.5047137Z ##[start-action display=Run dotslash --version;id=__facebook_install-dotslash.__run_6]
+2026-12-31T06:49:14.5056891Z ##[group]Run dotslash --version
+2026-12-31T06:49:14.5057038Z [36;1mdotslash --version[0m
+2026-12-31T06:49:14.5086472Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.5086656Z env:
+2026-12-31T06:49:14.5086797Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5086971Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5087132Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.5087294Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5087486Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5087636Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.5087748Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.5087864Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.5087990Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.5088115Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.5088241Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.5088377Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.5088498Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.5088620Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.5088860Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.5089170Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.5089377Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.5089506Z ##[endgroup]
+2026-12-31T06:49:14.5136736Z DotSlash 0.5.9
+2026-12-31T06:49:14.5142060Z ##[end-action id=__facebook_install-dotslash.__run_6;outcome=success;conclusion=success;duration_ms=9]
+2026-12-31T06:49:14.5157377Z ##[group]Run sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+2026-12-31T06:49:14.5157653Z [36;1msudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash[0m
+2026-12-31T06:49:14.5185249Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:14.5185420Z env:
+2026-12-31T06:49:14.5185547Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5185723Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5185883Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.5186052Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5186247Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5186399Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.5186513Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.5186630Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.5186757Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.5186885Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.5187026Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.5187164Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.5187286Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.5187411Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.5187644Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.5187947Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.5188149Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.5188384Z ##[endgroup]
+2026-12-31T06:49:14.5342835Z ##[group]Run astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+2026-12-31T06:49:14.5343032Z with:
+2026-12-31T06:49:14.5343138Z   version: 0.11.3
+2026-12-31T06:49:14.5343259Z   activate-environment: false
+2026-12-31T06:49:14.5343389Z   no-project: false
+2026-12-31T06:49:14.5343563Z   working-directory: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-31T06:49:14.5345138Z   github-token: ***
+2026-12-31T06:49:14.5345248Z   enable-cache: auto
+2026-12-31T06:49:14.5345541Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-31T06:49:14.5345853Z   restore-cache: true
+2026-12-31T06:49:14.5345963Z   save-cache: true
+2026-12-31T06:49:14.5346071Z   prune-cache: true
+2026-12-31T06:49:14.5346179Z   cache-python: false
+2026-12-31T06:49:14.5346304Z   ignore-nothing-to-cache: false
+2026-12-31T06:49:14.5346442Z   ignore-empty-workdir: false
+2026-12-31T06:49:14.5346597Z   add-problem-matchers: true
+2026-12-31T06:49:14.5346729Z   resolution-strategy: highest
+2026-12-31T06:49:14.5346853Z env:
+2026-12-31T06:49:14.5346978Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5347156Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:14.5347313Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:14.5347473Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5347671Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:14.5347825Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:14.5347936Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:14.5348050Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:14.5348175Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:14.5348302Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:14.5348426Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:14.5348586Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:14.5348707Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:14.5348831Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:14.5349070Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:14.5349378Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:14.5349582Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:14.5349713Z ##[endgroup]
+2026-12-31T06:49:14.6391447Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-12-31T06:49:14.7015463Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.11.3/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-31T06:49:14.8603656Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/0cf4fed9-c28a-4ebf-8b6c-a22540dd8f94 -f /home/runner/work/_temp/c73aef81-604d-4954-8748-a0fd6e85707a
+2026-12-31T06:49:15.3565313Z Added /home/runner/.local/bin to the path
+2026-12-31T06:49:15.3570448Z Added /opt/hostedtoolcache/uv/0.11.3/x86_64 to the path
+2026-12-31T06:49:15.3570851Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:15.3571187Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-31T06:49:15.3585951Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:15.3586155Z Successfully installed uv version 0.11.3
+2026-12-31T06:49:15.4232382Z Searching files using cache dependency glob: /home/runner/work/hepta-private-ci/hepta-private-ci/**/*requirements*.txt,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*requirements*.in,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*constraints*.txt,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*constraints*.in,/home/runner/work/hepta-private-ci/hepta-private-ci/**/pyproject.toml,/home/runner/work/hepta-private-ci/hepta-private-ci/**/uv.lock,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*.py.lock
+2026-12-31T06:49:15.8368362Z /home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/rmcp-3.9.0-time/tests/test_with_python/pyproject.toml
+2026-12-31T06:49:16.0337712Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/codex_package/smoke_tests/pyproject.toml
+2026-12-31T06:49:16.0344039Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/codex_package/smoke_tests/uv.lock
+2026-12-31T06:49:16.0381036Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/pyproject.toml
+2026-12-31T06:49:16.0412237Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/uv.lock
+2026-12-31T06:49:16.0791861Z /home/runner/work/hepta-private-ci/hepta-private-ci/tools/hcsn/foundation_20261227/requirements.txt
+2026-12-31T06:49:16.1209401Z /home/runner/work/hepta-private-ci/hepta-private-ci/tools/hcsn/unified_cell_r12_20261031/requirements.txt
+2026-12-31T06:49:16.1276601Z /home/runner/work/hepta-private-ci/hepta-private-ci/tools/hepta-engineering-control/pyproject.toml
+2026-12-31T06:49:16.1301287Z Found 8 files to hash.
+2026-12-31T06:49:16.1381258Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-pruned-c22ab9937809054f923a572146773dbda8a210ee9f21fa8a79b8fa5bfdae021d
+2026-12-31T06:49:16.2366556Z No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-pruned-c22ab9937809054f923a572146773dbda8a210ee9f21fa8a79b8fa5bfdae021d
+2026-12-31T06:49:16.3062237Z ##[group]Run python3 scripts/hepta_ci_history.py --commit "04c4b740a34e294cb0353386d0b2427889efffdc"
+2026-12-31T06:49:16.3062602Z [36;1mpython3 scripts/hepta_ci_history.py --commit "04c4b740a34e294cb0353386d0b2427889efffdc"[0m
+2026-12-31T06:49:16.3062965Z [36;1mtest "$(git rev-parse 04c4b740a34e294cb0353386d0b2427889efffdc^{commit})" = "04c4b740a34e294cb0353386d0b2427889efffdc"[0m
+2026-12-31T06:49:16.3063432Z [36;1mgit rev-parse 04c4b740a34e294cb0353386d0b2427889efffdc 04c4b740a34e294cb0353386d0b2427889efffdc^{tree} > "$QUALIFICATION_OUT/PRODUCTION_BASE.txt"[0m
+2026-12-31T06:49:16.3064010Z [36;1mpython3 scripts/hepta_ci_history.py --commit "$HEPTA_FORMAT_BASE"[0m
+2026-12-31T06:49:16.3064288Z [36;1mtest "$(git rev-parse "$HEPTA_FORMAT_BASE^{commit}")" = "$HEPTA_FORMAT_BASE"[0m
+2026-12-31T06:49:16.3064604Z [36;1mgit rev-parse "$HEPTA_FORMAT_BASE" "$HEPTA_FORMAT_BASE^{tree}" > "$QUALIFICATION_OUT/FORMAT_BASE.txt"[0m
+2026-12-31T06:49:16.3097102Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:16.3097278Z env:
+2026-12-31T06:49:16.3097408Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:16.3097588Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:16.3097748Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:16.3097910Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:16.3098102Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:16.3098257Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:16.3098372Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:16.3098487Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:16.3098612Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:16.3098743Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:16.3098866Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:16.3099003Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:16.3099125Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:16.3099250Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:16.3099489Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:16.3099797Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:16.3099999Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:16.3100169Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:16.3100361Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:16.3101858Z   GH_TOKEN: ***
+2026-12-31T06:49:16.3101972Z ##[endgroup]
+2026-12-31T06:49:27.2787908Z ##[group]Run python3 scripts/hepta_ci_exec.py --output "$QUALIFICATION_OUT/00-controls.json" --minimum-tests 12 --timeout-seconds 60 -- python3 -m unittest discover -s scripts -p test_hepta_cell_bundle_journal_ubuntu_qualification.py -v
+2026-12-31T06:49:27.2789178Z [36;1mpython3 scripts/hepta_ci_exec.py --output "$QUALIFICATION_OUT/00-controls.json" --minimum-tests 12 --timeout-seconds 60 -- python3 -m unittest discover -s scripts -p test_hepta_cell_bundle_journal_ubuntu_qualification.py -v[0m
+2026-12-31T06:49:27.2823514Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:27.2823792Z env:
+2026-12-31T06:49:27.2823931Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:27.2824105Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:27.2824262Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:27.2824423Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:27.2824698Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:27.2824851Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:27.2824963Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:27.2825077Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:27.2825212Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:27.2825337Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:27.2825463Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:27.2825598Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:27.2825723Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:27.2825846Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:27.2826083Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:27.2826386Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:27.2826589Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:27.2826758Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:27.2826952Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:27.2827111Z ##[endgroup]
+2026-12-31T06:49:27.4978482Z test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results) ... ok
+2026-12-31T06:49:27.5084342Z test_first_attempt_slow_is_accepted_without_reclassifying_retries (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_first_attempt_slow_is_accepted_without_reclassifying_retries) ... ok
+2026-12-31T06:49:27.5178345Z test_original_storage_bytes_and_git_object_both_remain_required (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_original_storage_bytes_and_git_object_both_remain_required) ... ok
+2026-12-31T06:49:27.5180064Z test_plan_is_one_real_filtered_target_and_thirteen_distinct_cases (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_plan_is_one_real_filtered_target_and_thirteen_distinct_cases) ... ok
+2026-12-31T06:49:27.5183511Z test_production_changes_cannot_enter_the_ci_only_source_delta (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_production_changes_cannot_enter_the_ci_only_source_delta) ... ok
+2026-12-31T06:49:27.5191180Z test_wrong_context_and_mismatched_source_or_format_are_refused (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_wrong_context_and_mismatched_source_or_format_are_refused) ... ok
+2026-12-31T06:49:27.5191921Z test_zero_test_or_changed_source_receipts_cannot_admit_native_stage (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalAdmissionTests.test_zero_test_or_changed_source_receipts_cannot_admit_native_stage) ... ok
+2026-12-31T06:49:27.5483310Z test_collection_keeps_postprocess_as_a_distinct_untested_derivative (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalOrchestrationTests.test_collection_keeps_postprocess_as_a_distinct_untested_derivative) ... {"admissions": {"component_stages": {"01-bundle-journal": true}, "postprocess": {"fix": "passed", "fmt": "passed"}}, "after_head_identity": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dirty": true, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "default_full_qualification_executed": false, "derivative_identity": {"base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "base_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "changed_files": {"codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs": {"bytes": 18, "sha256": "1de8388d0abc8dda76354f4ce2208a5f64a63a22047b802e1641002d88f74fce"}}, "patch": {"bytes": 28, "sha256": "ae3601105cec236c9243c22991c7c88aee73391d6c845b1dd7e3a2104208194a"}, "untracked_files": []}, "independent_linux_result_not_a_mac_job_receipt": true, "locks_after": {"codex-rs/Cargo.lock": {"bytes": 22, "sha256": "a1ac45497cba4501901743f25707ac503974f6db2109031f72fa5c85d45ca219"}}, "locks_before": {"codex-rs/Cargo.lock": {"bytes": 22, "sha256": "a1ac45497cba4501901743f25707ac503974f6db2109031f72fa5c85d45ca219"}}, "no_automatic_git_commit_or_push": true, "postprocess_changes_retested": false, "production_base": "04c4b740a34e294cb0353386d0b2427889efffdc", "real_power_loss_experiment_performed": false, "schema": "hepta.cell-bundle-journal-qualification.v1", "scope": "bundle-owner-file-witness-canonical-replay-13", "setup_outcomes": "", "stages": {"01-bundle-journal": {"after": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "before": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "command_exit_code": 0, "exit_code": 0, "minimum_tests": 13, "observed_failed_tests": 0, "observed_passed_tests": 13, "output_limit_exceeded": false, "source_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "passed", "tested_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "timed_out": false}}, "status": "passed", "tested_source": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "whole_adoption_recovery_qualified": false}
+2026-12-31T06:49:27.5492107Z ok
+2026-12-31T06:49:27.5678035Z test_complete_admission_precedes_scoped_fix_fmt_with_no_later_test (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalOrchestrationTests.test_complete_admission_precedes_scoped_fix_fmt_with_no_later_test) ... {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6599.981215159}
+2026-12-31T06:49:27.6709452Z ok
+2026-12-31T06:49:28.2681472Z test_expired_shared_budget_dispatches_nothing (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalOrchestrationTests.test_expired_shared_budget_dispatches_nothing) ... ok
+2026-12-31T06:49:28.7356494Z test_failed_or_wrong_named_results_block_both_postprocessors (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalOrchestrationTests.test_failed_or_wrong_named_results_block_both_postprocessors) ... {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6599.532704809}
+2026-12-31T06:49:29.1470566Z {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6599.880663598}
+2026-12-31T06:49:29.1500035Z ok
+2026-12-31T06:49:29.1520293Z test_failed_postprocess_is_retained_without_native_replay (test_hepta_cell_bundle_journal_ubuntu_qualification.JournalOrchestrationTests.test_failed_postprocess_is_retained_without_native_replay) ... {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6599.998199652}
+2026-12-31T06:49:29.1567302Z {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6599.998151651}
+2026-12-31T06:49:29.1591118Z ok
+2026-12-31T06:49:29.1591209Z 
+2026-12-31T06:49:29.1591395Z ----------------------------------------------------------------------
+2026-12-31T06:49:29.1591680Z Ran 12 tests in 1.709s
+2026-12-31T06:49:29.1591798Z 
+2026-12-31T06:49:29.1591856Z OK
+2026-12-31T06:49:29.2128028Z {"after": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "base_sha": "1c8fd07d2ebb044cb909b44277afbf24723068c4", "before": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "command": ["python3", "-m", "unittest", "discover", "-s", "scripts", "-p", "test_hepta_cell_bundle_journal_ubuntu_qualification.py", "-v"], "command_exit_code": 0, "elapsed_seconds": 1.8725118389999977, "exit_code": 0, "finished_at": "2026-12-31T06:49:29.211552+00:00", "job": "exact-source", "lane": "source-head", "log_bytes": 6294, "log_file": "00-controls.json.f1d74d9ab5c447059e948e86ad95f0f0.log", "log_sha256": "5396fdf5671186b0984166755237a29b1c248be718162044ac3c860add446c72", "minimum_tests": 12, "observed_failed_tests": 0, "observed_passed_tests": 12, "output_limit_exceeded": false, "returncode": 0, "run_attempt": "1", "run_id": "52917041304", "schema_version": 1, "source_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "started_at": "2026-12-31T06:49:27.315137+00:00", "status": "passed", "tested_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "timed_out": false, "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"}
+2026-12-31T06:49:29.2202014Z ##[group]Run python3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py run --output-dir "$QUALIFICATION_OUT"
+2026-12-31T06:49:29.2202456Z [36;1mpython3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py run --output-dir "$QUALIFICATION_OUT"[0m
+2026-12-31T06:49:29.2236185Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:29.2236362Z env:
+2026-12-31T06:49:29.2236494Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:29.2236674Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:29.2236835Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:29.2237002Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:29.2237198Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:29.2237350Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:29.2237466Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:29.2237584Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:29.2237746Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:29.2237874Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:29.2238014Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:29.2238153Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:29.2238277Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:29.2238403Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:29.2238646Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:29.2238962Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:29.2239170Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:29.2239344Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:29.2239542Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:29.2239699Z ##[endgroup]
+2026-12-31T06:49:29.3744707Z {"stage": "01-bundle-journal", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "remaining_seconds": 6567.244601582}
+2026-12-31T06:49:29.4178910Z RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+2026-12-31T06:49:29.5676847Z warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+2026-12-31T06:49:29.6583498Z     Updating git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+2026-12-31T06:49:30.0555146Z From https://github.com/openai-oss-forks/tungstenite-rs
+2026-12-31T06:49:30.0555757Z  * [new ref]         4fffad30fe373adbdcffab9545e9e9bf4f2fc19f -> refs/commit/4fffad30fe373adbdcffab9545e9e9bf4f2fc19f
+2026-12-31T06:49:30.1288573Z     Updating git repository `https://github.com/openai-oss-forks/crossterm`
+2026-12-31T06:49:31.0893255Z From https://github.com/openai-oss-forks/crossterm
+2026-12-31T06:49:31.0893913Z  * [new ref]         45fecb9508105988f42fe6ff0441783ed3717f92 -> refs/commit/45fecb9508105988f42fe6ff0441783ed3717f92
+2026-12-31T06:49:31.1054151Z     Updating git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+2026-12-31T06:49:31.3568538Z From https://github.com/openai-oss-forks/tokio-tungstenite
+2026-12-31T06:49:31.3569066Z  * [new ref]         0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186 -> refs/commit/0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186
+2026-12-31T06:49:31.3808664Z     Updating crates.io index
+2026-12-31T06:49:31.3815639Z     Updating git repository `https://github.com/dzbarsky/rules_rust`
+2026-12-31T06:49:33.1571316Z From https://github.com/dzbarsky/rules_rust
+2026-12-31T06:49:33.1571770Z  * [new ref]             b56cbaa8465e74127f1ea216f813cd377295ad81 -> refs/commit/b56cbaa8465e74127f1ea216f813cd377295ad81
+2026-12-31T06:49:33.5614116Z     Updating git repository `https://github.com/helix-editor/nucleo.git`
+2026-12-31T06:49:33.8605034Z From https://github.com/helix-editor/nucleo
+2026-12-31T06:49:33.8605488Z  * [new ref]         4253de9faabb4e5c6d81d946a5e35a90f87347ee -> refs/commit/4253de9faabb4e5c6d81d946a5e35a90f87347ee
+2026-12-31T06:49:34.6477228Z warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+2026-12-31T06:49:34.6477915Z help: Check that the patched package version and available features are compatible
+2026-12-31T06:49:34.6478358Z       with the dependency requirements. If the patch has a different version from
+2026-12-31T06:49:34.6478711Z       what is locked in the Cargo.lock file, run `cargo update` to use the new
+2026-12-31T06:49:34.6478974Z       version. This may also occur with an optional dependency that is not enabled.
+2026-12-31T06:49:34.7410087Z  Downloading crates ...
+2026-12-31T06:49:34.7706765Z   Downloaded block-buffer v0.12.0
+2026-12-31T06:49:34.7730260Z   Downloaded cfg-if v1.0.4
+2026-12-31T06:49:34.7740469Z   Downloaded block-buffer v0.10.4
+2026-12-31T06:49:34.7748119Z   Downloaded const-oid v0.10.2
+2026-12-31T06:49:34.7783351Z   Downloaded version_check v0.9.5
+2026-12-31T06:49:34.7792711Z   Downloaded subtle v2.6.1
+2026-12-31T06:49:34.7802930Z   Downloaded yansi v1.0.1
+2026-12-31T06:49:34.7819414Z   Downloaded generic-array v0.14.7
+2026-12-31T06:49:34.7830205Z   Downloaded diff v0.1.13
+2026-12-31T06:49:34.7850613Z   Downloaded zeroize v1.9.1
+2026-12-31T06:49:34.7862354Z   Downloaded tempfile v3.27.0
+2026-12-31T06:49:34.7880671Z   Downloaded sha2 v0.11.0
+2026-12-31T06:49:34.7906569Z   Downloaded pretty_assertions v1.4.1
+2026-12-31T06:49:34.7919303Z   Downloaded serde v1.0.229
+2026-12-31T06:49:34.7942877Z   Downloaded ed25519-dalek v3.0.0
+2026-12-31T06:49:34.7965620Z   Downloaded typenum v1.20.0
+2026-12-31T06:49:34.7990016Z   Downloaded proc-macro2 v1.0.106
+2026-12-31T06:49:34.8009868Z   Downloaded pkcs8 v0.11.0
+2026-12-31T06:49:34.8030813Z   Downloaded sha2 v0.10.9
+2026-12-31T06:49:34.8048012Z   Downloaded quote v1.0.45
+2026-12-31T06:49:34.8066597Z   Downloaded fastrand v2.5.0
+2026-12-31T06:49:34.8076340Z   Downloaded ed25519 v3.0.0
+2026-12-31T06:49:34.8088705Z   Downloaded digest v0.10.7
+2026-12-31T06:49:34.8101132Z   Downloaded spki v0.8.1
+2026-12-31T06:49:34.8114827Z   Downloaded syn v2.0.117
+2026-12-31T06:49:34.8186246Z   Downloaded signature v3.0.0
+2026-12-31T06:49:34.8195368Z   Downloaded rustc_version v0.4.1
+2026-12-31T06:49:34.8204309Z   Downloaded cpufeatures v0.3.0
+2026-12-31T06:49:34.8214118Z   Downloaded errno v0.3.14
+2026-12-31T06:49:34.8224917Z   Downloaded crypto-common v0.1.7
+2026-12-31T06:49:34.8231336Z   Downloaded rustix v1.1.6
+2026-12-31T06:49:34.8411968Z   Downloaded curve25519-dalek v5.1.0
+2026-12-31T06:49:34.8477438Z   Downloaded cpufeatures v0.2.17
+2026-12-31T06:49:34.8486759Z   Downloaded unicode-ident v1.0.22
+2026-12-31T06:49:34.8505576Z   Downloaded semver v1.0.27
+2026-12-31T06:49:34.8520901Z   Downloaded once_cell v1.21.4
+2026-12-31T06:49:34.8537984Z   Downloaded digest v0.11.3
+2026-12-31T06:49:34.8553607Z   Downloaded curve25519-dalek-derive v0.1.1
+2026-12-31T06:49:34.8560452Z   Downloaded hybrid-array v0.4.15
+2026-12-31T06:49:34.8575157Z   Downloaded der v0.8.2
+2026-12-31T06:49:34.8616116Z   Downloaded crypto-common v0.2.2
+2026-12-31T06:49:34.8623504Z   Downloaded serde_core v1.0.229
+2026-12-31T06:49:34.8642669Z   Downloaded getrandom v0.4.3
+2026-12-31T06:49:34.8667872Z   Downloaded base64ct v1.8.3
+2026-12-31T06:49:34.8685056Z   Downloaded bitflags v2.13.2
+2026-12-31T06:49:34.8716400Z   Downloaded libc v0.2.186
+2026-12-31T06:49:34.8985272Z   Downloaded linux-raw-sys v0.12.1
+2026-12-31T06:49:34.9688819Z    Compiling typenum v1.20.0
+2026-12-31T06:49:34.9689128Z    Compiling version_check v0.9.5
+2026-12-31T06:49:35.0935698Z    Compiling generic-array v0.14.7
+2026-12-31T06:49:35.1571271Z    Compiling proc-macro2 v1.0.106
+2026-12-31T06:49:35.2480256Z    Compiling cfg-if v1.0.4
+2026-12-31T06:49:35.3609657Z    Compiling hybrid-array v0.4.15
+2026-12-31T06:49:35.3699514Z    Compiling quote v1.0.45
+2026-12-31T06:49:35.4446284Z    Compiling zeroize v1.9.1
+2026-12-31T06:49:35.5093451Z    Compiling unicode-ident v1.0.22
+2026-12-31T06:49:35.8090092Z    Compiling semver v1.0.27
+2026-12-31T06:49:35.8196085Z    Compiling const-oid v0.10.2
+2026-12-31T06:49:35.8908582Z    Compiling der v0.8.2
+2026-12-31T06:49:35.9317245Z    Compiling rustc_version v0.4.1
+2026-12-31T06:49:36.1417264Z    Compiling block-buffer v0.12.0
+2026-12-31T06:49:36.1986141Z    Compiling crypto-common v0.2.2
+2026-12-31T06:49:36.4336114Z    Compiling libc v0.2.186
+2026-12-31T06:49:36.5684139Z    Compiling digest v0.11.3
+2026-12-31T06:49:36.5771216Z    Compiling spki v0.8.1
+2026-12-31T06:49:36.6261411Z    Compiling syn v2.0.117
+2026-12-31T06:49:36.6447875Z    Compiling curve25519-dalek v5.1.0
+2026-12-31T06:49:36.7172464Z    Compiling block-buffer v0.10.4
+2026-12-31T06:49:36.7667607Z    Compiling crypto-common v0.1.7
+2026-12-31T06:49:36.8138010Z    Compiling getrandom v0.4.3
+2026-12-31T06:49:36.8821421Z    Compiling cpufeatures v0.3.0
+2026-12-31T06:49:36.9109831Z    Compiling rustix v1.1.6
+2026-12-31T06:49:37.0745651Z    Compiling digest v0.10.7
+2026-12-31T06:49:37.1733020Z    Compiling pkcs8 v0.11.0
+2026-12-31T06:49:37.7112676Z    Compiling signature v3.0.0
+2026-12-31T06:49:37.7599169Z    Compiling bitflags v2.13.2
+2026-12-31T06:49:37.8405433Z    Compiling cpufeatures v0.2.17
+2026-12-31T06:49:37.8700352Z    Compiling linux-raw-sys v0.12.1
+2026-12-31T06:49:38.0259122Z    Compiling subtle v2.6.1
+2026-12-31T06:49:38.2286744Z    Compiling curve25519-dalek-derive v0.1.1
+2026-12-31T06:49:38.8880269Z    Compiling sha2 v0.10.9
+2026-12-31T06:49:38.9623208Z    Compiling ed25519 v3.0.0
+2026-12-31T06:49:39.0513106Z    Compiling sha2 v0.11.0
+2026-12-31T06:49:39.1101662Z    Compiling yansi v1.0.1
+2026-12-31T06:49:39.2288868Z    Compiling diff v0.1.13
+2026-12-31T06:49:39.3215960Z    Compiling fastrand v2.5.0
+2026-12-31T06:49:39.3850804Z    Compiling once_cell v1.21.4
+2026-12-31T06:49:39.4105447Z    Compiling ed25519-dalek v3.0.0
+2026-12-31T06:49:39.4675362Z    Compiling tempfile v3.27.0
+2026-12-31T06:49:39.5104645Z    Compiling pretty_assertions v1.4.1
+2026-12-31T06:49:39.5971363Z    Compiling codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-types)
+2026-12-31T06:49:40.1030106Z    Compiling codex-hepta-learning-artifacts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-learning-artifacts)
+2026-12-31T06:49:42.3719338Z     Finished `test` profile [unoptimized] target(s) in 12.80s
+2026-12-31T06:49:42.5378550Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5379115Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5379619Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5380082Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5380603Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5381287Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5381929Z warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+2026-12-31T06:49:42.5416994Z ────────────
+2026-12-31T06:49:42.5417247Z  Nextest run ID f7406493-9e98-4cdf-840f-34482c2edc1e with nextest profile: local
+2026-12-31T06:49:42.5417497Z     Starting 13 tests across 1 binary (221 tests skipped)
+2026-12-31T06:49:42.5505317Z         PASS [   0.008s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt
+2026-12-31T06:49:42.5612186Z         PASS [   0.010s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved
+2026-12-31T06:49:42.5666840Z         PASS [   0.005s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::invalid_requests_and_capacity_leave_both_durable_files_unchanged
+2026-12-31T06:49:42.5721331Z         PASS [   0.005s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::lost_ack_after_actual_durable_witness_is_cold_recovered_once
+2026-12-31T06:49:42.5783471Z         PASS [   0.006s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::missing_witnessed_history_is_rejected_without_repair
+2026-12-31T06:49:42.5851603Z         PASS [   0.007s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::original_file_cold_open_replays_full_requests_and_historical_ack
+2026-12-31T06:49:42.5891602Z         PASS [   0.004s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::original_journal_and_witness_files_exclude_second_writers
+2026-12-31T06:49:42.5943174Z         PASS [   0.005s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::synced_frame_before_witness_failure_is_cold_recovered_once
+2026-12-31T06:49:42.5993914Z         PASS [   0.005s] codex-hepta-learning-artifacts cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused
+2026-12-31T06:49:42.6025910Z         PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::canonical_records_preserve_full_requests_and_distinct_operation_ids
+2026-12-31T06:49:42.6109170Z         PASS [   0.008s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::malformed_version_length_tail_and_truncations_are_rejected
+2026-12-31T06:49:42.6138455Z         PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::receipt_and_original_cas_identity_must_match_before_storage
+2026-12-31T06:49:42.6169978Z         PASS [   0.003s] codex-hepta-learning-artifacts cell_parameter_bundle_journal_codec::tests::rollback_full_body_and_historical_receipts_remain_distinct
+2026-12-31T06:49:42.6170909Z ────────────
+2026-12-31T06:49:42.6171134Z      Summary [   0.075s] 13 tests run: 13 passed, 221 skipped
+2026-12-31T06:49:42.6681558Z {"after": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "base_sha": "1c8fd07d2ebb044cb909b44277afbf24723068c4", "before": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "command_exit_code": 0, "elapsed_seconds": 13.290860486, "exit_code": 0, "finished_at": "2026-12-31T06:49:42.666900+00:00", "job": "exact-source", "lane": "source-head", "log_bytes": 8382, "log_file": "01-bundle-journal.json.68dc08915bde4b77ad578a1f138da530.log", "log_sha256": "963498e6019988baa57348114d7b8c3f63cc92b5f6d691aa2afbc64ce2e03929", "minimum_tests": 13, "observed_failed_tests": 0, "observed_passed_tests": 13, "output_limit_exceeded": false, "returncode": 0, "run_attempt": "1", "run_id": "52917041304", "schema_version": 1, "source_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "started_at": "2026-12-31T06:49:29.375675+00:00", "status": "passed", "tested_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "timed_out": false, "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"}
+2026-12-31T06:49:42.7122581Z cargo clippy --fix --tests --allow-dirty {args}
+2026-12-31T06:49:43.0666868Z warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+2026-12-31T06:49:43.0667312Z help: Check that the patched package version and available features are compatible
+2026-12-31T06:49:43.0668091Z       with the dependency requirements. If the patch has a different version from
+2026-12-31T06:49:43.0668352Z       what is locked in the Cargo.lock file, run `cargo update` to use the new
+2026-12-31T06:49:43.0668610Z       version. This may also occur with an optional dependency that is not enabled.
+2026-12-31T06:49:43.1393569Z     Checking typenum v1.20.0
+2026-12-31T06:49:43.1394089Z     Checking cfg-if v1.0.4
+2026-12-31T06:49:43.1616868Z     Checking zeroize v1.9.1
+2026-12-31T06:49:43.2105677Z     Checking const-oid v0.10.2
+2026-12-31T06:49:43.2678876Z     Checking der v0.8.2
+2026-12-31T06:49:43.5012445Z     Checking hybrid-array v0.4.15
+2026-12-31T06:49:43.6231987Z     Checking generic-array v0.14.7
+2026-12-31T06:49:43.6977237Z     Checking block-buffer v0.12.0
+2026-12-31T06:49:43.7421605Z     Checking crypto-common v0.2.2
+2026-12-31T06:49:43.8169457Z     Checking block-buffer v0.10.4
+2026-12-31T06:49:43.8534942Z     Checking crypto-common v0.1.7
+2026-12-31T06:49:43.8859258Z     Checking spki v0.8.1
+2026-12-31T06:49:43.9320481Z     Checking cpufeatures v0.3.0
+2026-12-31T06:49:43.9528004Z     Checking pkcs8 v0.11.0
+2026-12-31T06:49:43.9687761Z     Checking digest v0.11.3
+2026-12-31T06:49:43.9995224Z     Checking digest v0.10.7
+2026-12-31T06:49:44.0138947Z     Checking libc v0.2.186
+2026-12-31T06:49:44.0618180Z     Checking bitflags v2.13.2
+2026-12-31T06:49:44.1195484Z     Checking cpufeatures v0.2.17
+2026-12-31T06:49:44.1405570Z     Checking signature v3.0.0
+2026-12-31T06:49:44.1735568Z     Checking linux-raw-sys v0.12.1
+2026-12-31T06:49:44.2979629Z     Checking subtle v2.6.1
+2026-12-31T06:49:44.3411198Z     Checking curve25519-dalek v5.1.0
+2026-12-31T06:49:44.3718207Z     Checking getrandom v0.4.3
+2026-12-31T06:49:44.4188797Z     Checking rustix v1.1.6
+2026-12-31T06:49:44.7005193Z     Checking ed25519 v3.0.0
+2026-12-31T06:49:44.7470268Z     Checking sha2 v0.10.9
+2026-12-31T06:49:44.8420906Z     Checking sha2 v0.11.0
+2026-12-31T06:49:45.0297744Z     Checking fastrand v2.5.0
+2026-12-31T06:49:45.0863014Z     Checking diff v0.1.13
+2026-12-31T06:49:45.0927095Z     Checking once_cell v1.21.4
+2026-12-31T06:49:45.1290690Z     Checking yansi v1.0.1
+2026-12-31T06:49:45.1534771Z     Checking tempfile v3.27.0
+2026-12-31T06:49:45.2196675Z     Checking ed25519-dalek v3.0.0
+2026-12-31T06:49:45.2256134Z     Checking pretty_assertions v1.4.1
+2026-12-31T06:49:45.2626989Z     Checking codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-types)
+2026-12-31T06:49:45.5433182Z     Checking codex-hepta-learning-artifacts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-learning-artifacts)
+2026-12-31T06:49:49.7124596Z        Fixed hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs (1 fix)
+2026-12-31T06:49:49.7125109Z        Fixed hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs (2 fixes)
+2026-12-31T06:49:49.7125677Z warning: this argument (8 byte) is passed by reference, but would be more efficient if passed by value (limit: 8 byte)
+2026-12-31T06:49:49.7126104Z   --> hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs:29:39
+2026-12-31T06:49:49.7126348Z    |
+2026-12-31T06:49:49.7126504Z 29 |     pub(crate) fn header(self, magic: &[u8; 8]) -> Vec<u8> {
+2026-12-31T06:49:49.7126760Z    |                                       ^^^^^^^^ help: consider passing by value instead: `[u8; 8]`
+2026-12-31T06:49:49.7126969Z    |
+2026-12-31T06:49:49.7127247Z    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#trivially_copy_pass_by_ref
+2026-12-31T06:49:49.7127680Z    = note: requested on the command line with `-W clippy::trivially-copy-pass-by-ref`
+2026-12-31T06:49:49.7127886Z 
+2026-12-31T06:49:49.7143483Z warning: `codex-hepta-learning-artifacts` (lib test) generated 1 warning
+2026-12-31T06:49:49.7145390Z     Finished `dev` profile [unoptimized] target(s) in 6.96s
+2026-12-31T06:49:50.2847697Z {"admissions": {"component_stages": {"01-bundle-journal": true}, "default_full_qualification_executed": false, "no_tests_after_fix_or_fmt": true, "postprocess": {"fix": "passed", "fmt": "passed"}, "whole_adoption_recovery_qualified": false}, "after_head_identity": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": true, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "default_full_qualification_executed": false, "derivative_identity": {"base_commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "base_tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2", "changed_files": {"codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs": {"bytes": 12379, "sha256": "0b9a764eec220c1a2481a8a70a2c0f00bea974ac0d8f014c1536eea44cc3a411"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec.rs": {"bytes": 11077, "sha256": "bd7ca5c378fd9724450713935ba06d142e15e7a0a7dd54c827eedaead8ed4e78"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs": {"bytes": 5164, "sha256": "be1ec719ae30b37172ff9d60c527b688f2adb8b9eab6acb598320a0d1ba9946b"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs": {"bytes": 4011, "sha256": "15afcbbde7da9a4bef6791d72f376f160b9f1d62b5c3e2fe2674dcd5cd080710"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": {"bytes": 14274, "sha256": "63bcfa2da2e369599d38f706603fa42d42d672b3ceab563cd901cb4972094b3f"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs": {"bytes": 4760, "sha256": "0a823cf9e827bf53713d0be0a6df295a8d1f03ee3613befd08c175ae22334795"}, "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs": {"bytes": 6321, "sha256": "38b61b68a6b27d0653a66b81abce69f2561747c23ca211b72020dda507c22dbb"}, "codex-rs/hepta-learning-artifacts/src/lib.rs": {"bytes": 12038, "sha256": "79bd30792148e59cdb9231fd3c2e560cafa24827abf69f5a9ec8752ef5a50698"}, "codex-rs/hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs": {"bytes": 7784, "sha256": "8dd7e5ac78e19496a52cb7c392804ab073097690afed266eab267b296879e67d"}, "scripts/hepta_cell_bundle_journal_ubuntu_qualification.py": {"bytes": 18922, "sha256": "df8527e98788e36a5d0cc36b719edad48735f839e8bacb6da78257c0c67f7de4"}, "scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py": {"bytes": 19526, "sha256": "05366d133810b1825b9d8d8e3e2cf4b54d17fd04e89345c4acfa1c59f99f5355"}}, "patch": {"bytes": 118653, "sha256": "c3c739a9ac0604a713473b79c5d434b8e32c9fcf04c4bbfac977e3aa2cf180a0"}, "untracked_files": []}, "independent_linux_result_not_a_mac_job_receipt": true, "locks_after": {"MODULE.bazel.lock": {"bytes": 1750757, "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"}, "codex-rs/Cargo.lock": {"bytes": 419848, "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"}}, "locks_before": {"MODULE.bazel.lock": {"bytes": 1750757, "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"}, "codex-rs/Cargo.lock": {"bytes": 419848, "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"}}, "no_automatic_git_commit_or_push": true, "postprocess_changes_retested": false, "production_base": "04c4b740a34e294cb0353386d0b2427889efffdc", "real_power_loss_experiment_performed": false, "schema": "hepta.cell-bundle-journal-qualification.v1", "scope": "bundle-owner-file-witness-canonical-replay-13", "setup_outcomes": "", "stages": {"01-bundle-journal": {"after": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "base_sha": "1c8fd07d2ebb044cb909b44277afbf24723068c4", "before": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--lib", "cell_parameter_bundle_journal", "--test-threads=1"], "command_exit_code": 0, "elapsed_seconds": 13.290860486, "exit_code": 0, "finished_at": "2026-12-31T06:49:42.666900+00:00", "job": "exact-source", "lane": "source-head", "log_bytes": 8382, "log_file": "01-bundle-journal.json.68dc08915bde4b77ad578a1f138da530.log", "log_sha256": "963498e6019988baa57348114d7b8c3f63cc92b5f6d691aa2afbc64ce2e03929", "minimum_tests": 13, "observed_failed_tests": 0, "observed_passed_tests": 13, "output_limit_exceeded": false, "returncode": 0, "run_attempt": "1", "run_id": "52917041304", "schema_version": 1, "source_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "started_at": "2026-12-31T06:49:29.375675+00:00", "status": "passed", "tested_sha": "632d43a2af72fd64e4f49383751bd2323b2196fa", "timed_out": false, "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"}}, "status": "passed", "tested_source": {"commit": "632d43a2af72fd64e4f49383751bd2323b2196fa", "dirty": false, "parents": ["04c4b740a34e294cb0353386d0b2427889efffdc"], "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"}, "whole_adoption_recovery_qualified": false}
+2026-12-31T06:49:50.2928806Z ##[group]Run python3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py collect --output-dir "$QUALIFICATION_OUT"
+2026-12-31T06:49:50.2929246Z [36;1mpython3 scripts/hepta_cell_bundle_journal_ubuntu_qualification.py collect --output-dir "$QUALIFICATION_OUT"[0m
+2026-12-31T06:49:50.2961839Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:50.2962017Z env:
+2026-12-31T06:49:50.2962148Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.2962333Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.2962500Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:50.2962665Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.2962862Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.2963017Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:50.2963135Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:50.2963255Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:50.2963526Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:50.2963655Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:50.2963935Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:50.2964075Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:50.2964202Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:50.2964331Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:50.2964568Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:50.2964879Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:50.2965090Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:50.2965267Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:50.2965468Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:50.2965910Z   HEPTA_QUALIFICATION_SETUP_OUTCOMES: {"paths":"success","initialize":"success","prerequisites":"success","rust":"success","test_tools":"success","uv":"success","history":"success","controls":"success","components":"success"}
+2026-12-31T06:49:50.2966331Z ##[endgroup]
+2026-12-31T06:49:50.3409376Z ##[group]Run python3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$QUALIFICATION_OUT/disk-after.json"
+2026-12-31T06:49:50.3409817Z [36;1mpython3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$QUALIFICATION_OUT/disk-after.json"[0m
+2026-12-31T06:49:50.3438441Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T06:49:50.3438618Z env:
+2026-12-31T06:49:50.3438749Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.3438930Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.3439091Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:50.3439258Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.3439451Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.3439603Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:50.3439717Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:50.3439844Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:50.3439991Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:50.3440121Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:50.3440245Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:50.3440384Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:50.3440508Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:50.3440632Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:50.3440871Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:50.3441181Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:50.3441386Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:50.3441558Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:50.3441752Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:50.3441910Z ##[endgroup]
+2026-12-31T06:49:50.3905340Z {"cleanup": [], "phase": "after-tests", "runner_environment": "github-hosted", "runner_os": "Linux", "schema": "hepta-scoped-runner-disk.v1", "snapshots": {"after-tests": {"filesystems": {"66305": {"locations": ["workspace", "temp"], "minimum_free_bytes": 89430532096}}, "locations": {"temp": {"device": "66305", "free_bytes": 89430532096, "path": "/home/runner/work/_temp", "total_bytes": 154894188544, "used_bytes": 65446879232}, "workspace": {"device": "66305", "free_bytes": 89430532096, "path": "/home/runner/work/hepta-private-ci/hepta-private-ci", "total_bytes": 154894188544, "used_bytes": 65446879232}}, "observed_utc": "2026-12-31T06:49:50.370585+00:00"}}, "status": "passed", "target_size": {"command": ["du", "-sk", "--", "/home/runner/work/_temp/hepta-cell-bundle-journal-target"], "exit_code": 0, "stderr": "", "stdout": "111136\t/home/runner/work/_temp/hepta-cell-bundle-journal-target\n"}}
+2026-12-31T06:49:50.3992531Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-31T06:49:50.3992749Z with:
+2026-12-31T06:49:50.3992958Z   name: cell-bundle-journal-ubuntu-52917041304-1-632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.3993404Z   path: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:50.3993629Z   if-no-files-found: error
+2026-12-31T06:49:50.3993937Z   retention-days: 14
+2026-12-31T06:49:50.3994054Z   compression-level: 6
+2026-12-31T06:49:50.3994165Z   overwrite: false
+2026-12-31T06:49:50.3994279Z   include-hidden-files: false
+2026-12-31T06:49:50.3994402Z env:
+2026-12-31T06:49:50.3994524Z   SOURCE_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.3994702Z   TESTED_SHA: 632d43a2af72fd64e4f49383751bd2323b2196fa
+2026-12-31T06:49:50.3994859Z   HEPTA_CI_LANE: source-head
+2026-12-31T06:49:50.3995017Z   HEPTA_FORMAT_BASE: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.3995222Z   BASE_SHA: 1c8fd07d2ebb044cb909b44277afbf24723068c4
+2026-12-31T06:49:50.3995374Z   CARGO_BUILD_JOBS: 2
+2026-12-31T06:49:50.3995485Z   CARGO_INCREMENTAL: 0
+2026-12-31T06:49:50.3995599Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T06:49:50.3995725Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-31T06:49:50.3995850Z   CARGO_TERM_COLOR: never
+2026-12-31T06:49:50.3995974Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-31T06:49:50.3996109Z   RUSTUP_TOOLCHAIN: 1.96.0
+2026-12-31T06:49:50.3996230Z   GIT_TERMINAL_PROMPT: 0
+2026-12-31T06:49:50.3996356Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-31T06:49:50.3996584Z   QUALIFICATION_OUT: /home/runner/work/_temp/hepta-cell-bundle-journal-qualification-52917041304-1
+2026-12-31T06:49:50.3996881Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hepta-cell-bundle-journal-target
+2026-12-31T06:49:50.3997081Z   CARGO_HOME: /home/runner/.cargo
+2026-12-31T06:49:50.3997248Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:50.3997442Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:50.3997597Z ##[endgroup]
+2026-12-31T06:49:50.5019985Z (node:4362) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:49:50.5020398Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:49:50.5087206Z With the provided path, there will be 18 files uploaded
+2026-12-31T06:49:50.5087632Z Artifact name is valid!
+2026-12-31T06:49:50.5087833Z Root directory input is valid!
+2026-12-31T06:49:50.7785641Z Beginning upload of artifact content to blob storage
+2026-12-31T06:49:50.8031340Z (node:4362) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:49:50.9445586Z Uploaded bytes 38506
+2026-12-31T06:49:50.9770456Z Finished uploading artifact content to blob storage!
+2026-12-31T06:49:50.9771052Z SHA256 digest of uploaded artifact zip is 9a0c73eff33668af2c16732f37f6495c32deaf12d9fbbbc210f3d7650fb85b1d
+2026-12-31T06:49:50.9772373Z Finalizing artifact upload
+2026-12-31T06:49:51.3163780Z Artifact cell-bundle-journal-ubuntu-52917041304-1-632d43a2af72fd64e4f49383751bd2323b2196fa.zip successfully finalized. Artifact ID 18310542123
+2026-12-31T06:49:51.3164783Z Artifact cell-bundle-journal-ubuntu-52917041304-1-632d43a2af72fd64e4f49383751bd2323b2196fa has been successfully uploaded! Final size is 38506 bytes. Artifact ID is 18310542123
+2026-12-31T06:49:51.3174361Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52917041304/artifacts/18310542123
+2026-12-31T06:49:51.3329997Z Post job cleanup.
+2026-12-31T06:49:51.3982904Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:51.3985367Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-31T06:49:51.3991448Z Pruning cache...
+2026-12-31T06:49:51.4000661Z [command]/opt/hostedtoolcache/uv/0.11.3/x86_64/uv cache prune --ci --force
+2026-12-31T06:49:51.4078726Z Pruning cache at: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:51.4085168Z Removed 11 files (27.0MiB)
+2026-12-31T06:49:51.4105409Z Including uv cache path: /home/runner/work/_temp/setup-uv-cache
+2026-12-31T06:49:51.4191908Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/hepta-private-ci/hepta-private-ci --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T06:49:51.6508160Z Sent 1252 of 1252 (100.0%), 0.0 MBs/sec
+2026-12-31T06:49:51.7930251Z uv cache saved with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.12.3-pruned-c22ab9937809054f923a572146773dbda8a210ee9f21fa8a79b8fa5bfdae021d
+2026-12-31T06:49:51.8551603Z Post job cleanup.
+2026-12-31T06:49:51.9067589Z [command]/usr/bin/git version
+2026-12-31T06:49:51.9102972Z git version 2.56.1
+2026-12-31T06:49:51.9129287Z Temporarily overriding HOME='/home/runner/work/_temp/c3148011-09cb-426b-92d0-2644c69858da' before making global git config changes
+2026-12-31T06:49:51.9129791Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:49:51.9132707Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-31T06:49:51.9160212Z Removing SSH command configuration
+2026-12-31T06:49:51.9165010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:49:51.9192839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:49:51.9471347Z Removing HTTP extra header
+2026-12-31T06:49:51.9476817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:49:51.9525693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:49:51.9782294Z Removing includeIf entries pointing to credentials config files
+2026-12-31T06:49:51.9789486Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:49:51.9827402Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:49:52.0170328Z Cleaning up orphan processes
+2026-12-31T06:49:52.0408142Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

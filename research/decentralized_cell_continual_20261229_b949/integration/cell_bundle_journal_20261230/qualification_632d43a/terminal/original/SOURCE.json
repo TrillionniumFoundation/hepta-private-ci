@@ -1,0 +1,51 @@
+{
+  "default_full_qualification_executed": false,
+  "format_base": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+  "job": "exact-source",
+  "locks": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "production_base": "04c4b740a34e294cb0353386d0b2427889efffdc",
+  "request_blob": "56deffdea1cfe570a2f66b2f73f061ae14a80db4",
+  "request_content_is_not_executed": true,
+  "run_attempt": "1",
+  "run_id": "52917041304",
+  "same_source_cli_required": false,
+  "schema": "hepta.cell-bundle-journal-qualification.v1",
+  "scope": "bundle-owner-file-witness-canonical-replay-13",
+  "source": {
+    "commit": "632d43a2af72fd64e4f49383751bd2323b2196fa",
+    "dirty": false,
+    "parents": [
+      "04c4b740a34e294cb0353386d0b2427889efffdc"
+    ],
+    "tree": "4a1221f9ef08547a4e8c369a407ebe1f7fe5a2b2"
+  },
+  "stages": [
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--lib",
+        "cell_parameter_bundle_journal",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 13,
+      "name": "01-bundle-journal"
+    }
+  ],
+  "started_monotonic": 59.998478618,
+  "status": "initialized",
+  "total_seconds": 6600,
+  "whole_adoption_recovery_qualified": false
+}

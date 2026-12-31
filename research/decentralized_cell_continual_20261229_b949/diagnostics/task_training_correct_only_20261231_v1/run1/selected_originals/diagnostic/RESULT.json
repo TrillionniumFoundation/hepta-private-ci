@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.fixed-training-reachability.v1",
+  "status": "completed",
+  "counts": {
+    "lp_started": 2,
+    "lp_returned": 2,
+    "new_core_calls": 0
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "options": {
+    "presolve": true,
+    "maxiter": 10000,
+    "time_limit": 10.0,
+    "primal_feasibility_tolerance": 1e-09,
+    "dual_feasibility_tolerance": 1e-09,
+    "simplex_dual_edge_weight_strategy": "steepest-devex",
+    "threads": 1
+  },
+  "targets": [
+    12010000,
+    12010004,
+    12010007,
+    12010010
+  ],
+  "task_generalization_claim": false,
+  "affinity": [
+    0
+  ],
+  "exact_controls": {
+    "exact_controls": 3,
+    "solver_calls": 0,
+    "model_calls": 0
+  },
+  "diagnostics": [
+    {
+      "representation": "hcsn",
+      "lp_started": true,
+      "lp_returned": true,
+      "exact_budget_infeasibility_proved": true,
+      "stored_f32_witness_accepted": false,
+      "status": "completed_fixed_diagnostic",
+      "errors": [],
+      "solver_seconds": 0.011907418000191683,
+      "warnings": [
+        {
+          "category": "OptimizeWarning",
+          "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+        }
+      ],
+      "expected_thread_forwarding_warning_only": true,
+      "solver_status": 0,
+      "solver_success": true,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "simplex_iterations": 103,
+      "dual_certificate": {
+        "status": "exact_combination_checked",
+        "weighted_rhs": "1274040721923162460702596332095678221069/207691874341393105141219853168803840000",
+        "support_infinity": "622348418340299761842400805/622348418337066631953383424",
+        "budget": "4",
+        "contradiction_gap": "62725664563891210714803153522410760438686105240768089/29389573114218999641953939840948854776747041751040000",
+        "nonnegative_weights": true,
+        "lower_bound_l1": "180283957021377930251525302321528783028202402251968089/29389573114371679884180537199779505647379074252800000",
+        "exact_unbounded_halfspaces_infeasible": false,
+        "proved_budget_infeasible": true,
+        "scope": "Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4."
+      },
+      "floating_objective": 6.134282941800742,
+      "floating_maximum_inequality_violation": 2.7755575615628914e-16,
+      "materialization_warnings": [],
+      "candidate_file_sha256": "a4e1493d59a121761636c05d4b96ca576ee205d62751be42d1d5c199f196ccc9",
+      "stored_check": {
+        "stored_metric": "118654288829616558097078203/19342813113834066795298816",
+        "budget": "4",
+        "metric_pass": false,
+        "all_margin_rows_pass": false,
+        "accepted": false,
+        "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+      },
+      "training_classification": {
+        "static": {
+          "rows": 128,
+          "correct_before": 90,
+          "correct_after": 116,
+          "repairs": 26,
+          "losses": 0,
+          "prediction_changes": 26
+        },
+        "dynamic": {
+          "rows": 256,
+          "correct_before": 234,
+          "correct_after": 240,
+          "repairs": 6,
+          "losses": 0,
+          "prediction_changes": 6
+        },
+        "target_rows_correct": 8
+      },
+      "candidate_total_seconds": 0.14054563600075198
+    },
+    {
+      "representation": "ewma",
+      "lp_started": true,
+      "lp_returned": true,
+      "exact_budget_infeasibility_proved": false,
+      "stored_f32_witness_accepted": false,
+      "status": "completed_fixed_diagnostic",
+      "errors": [],
+      "solver_seconds": 0.009570903000167164,
+      "warnings": [
+        {
+          "category": "OptimizeWarning",
+          "message": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim."
+        }
+      ],
+      "expected_thread_forwarding_warning_only": true,
+      "solver_status": 0,
+      "solver_success": true,
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "simplex_iterations": 126,
+      "dual_certificate": {
+        "status": "exact_combination_checked",
+        "weighted_rhs": "5499778506576575963819672303477233/1584563250285286751870879006720000",
+        "support_infinity": "5437510323318389485934261369267621/5437510323308221409901916591226880",
+        "budget": "4",
+        "contradiction_gap": "-790897507223558086461988955446969425510975199067/1494651456657356638941167508930512007431454720000",
+        "nonnegative_weights": true,
+        "lower_bound_l1": "5187708319417048387132354618804707161170065696933/1494651456660151618398585893562919146670260224000",
+        "exact_unbounded_halfspaces_infeasible": false,
+        "proved_budget_infeasible": false,
+        "scope": "Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4."
+      },
+      "floating_objective": 3.470848200967261,
+      "floating_maximum_inequality_violation": 2.0539125955565396e-15,
+      "materialization_warnings": [],
+      "candidate_file_sha256": "ef2636df4205f9b7192661af01af3a34bc98cdea4567e25271fb16978fb936ac",
+      "stored_check": {
+        "stored_metric": "67135967819712361010123163/19342813113834066795298816",
+        "budget": "4",
+        "metric_pass": true,
+        "all_margin_rows_pass": false,
+        "accepted": false,
+        "arithmetic": "Stored F64 H and F32 weights; binary64 nearest dot/subtraction, no overflow, gradual underflow. No feature-generation enclosure."
+      },
+      "training_classification": {
+        "static": {
+          "rows": 128,
+          "correct_before": 90,
+          "correct_after": 110,
+          "repairs": 20,
+          "losses": 0,
+          "prediction_changes": 20
+        },
+        "dynamic": {
+          "rows": 256,
+          "correct_before": 234,
+          "correct_after": 236,
+          "repairs": 2,
+          "losses": 0,
+          "prediction_changes": 2
+        },
+        "target_rows_correct": 8
+      },
+      "candidate_total_seconds": 0.4222597529997074
+    }
+  ],
+  "child_seconds_before_result_write": 1.2092109870000058
+}

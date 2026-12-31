@@ -1,0 +1,73 @@
+--- parent-518ae/exact_check.py
++++ correct-only/exact_check.py
+@@ -60,10 +60,10 @@
+         lower_bound_l1=str(rhs/support) if support and rhs>0 else None,
+         exact_unbounded_halfspaces_infeasible=bool(support==0 and rhs>0),
+         proved_budget_infeasible=bool(gap>0),
+-        scope="Only the frozen 354 halfspaces, exact stored H/prior/RMS and L1<=4.")
++        scope="Only the frozen 332 halfspaces, exact stored H/prior/RMS and L1<=4.")
+ 
+ def candidate_certificate(field,prior,h,scale,signs,row_ids,actual_scores):
+-    if len(scale)!=24 or any(len(v)!=354 for v in (h,signs,row_ids,actual_scores)):
++    if len(scale)!=24 or any(len(v)!=332 for v in (h,signs,row_ids,actual_scores)):
+         raise ValueError("All exact domains must have their complete fixed lengths")
+     w=coefficients(field);old=coefficients(prior)
+     metric=sum((abs(q(s)*(a-b)) for s,a,b in zip(scale,w,old)),ZERO)
+@@ -82,8 +82,8 @@
+         evidence.append(dict(row_id=int(identity),sign=sign,exact_score=str(exact),
+             evaluation_error_bound=str(error),certified_signed_lower=str(lower),
+             margin_pass=bool(lower>=MARGIN),actual_score_inside_bound=enclosed))
+-    if len(evidence)!=len(h) or len(h)!=354:
+-        raise ValueError("All 354 frozen halfspaces must be checked")
++    if len(evidence)!=len(h) or len(h)!=332:
++        raise ValueError("All 332 frozen halfspaces must be checked")
+     return dict(stored_metric=str(metric),budget=str(BUDGET),metric_pass=metric<=BUDGET,
+         all_margin_rows_pass=okay,rows=evidence,
+         accepted=bool(metric<=BUDGET and okay),
+--- parent-518ae/input_contract.py
++++ correct-only/input_contract.py
+@@ -61,12 +61,13 @@
+                 if r["kind"] not in ("static","markov","forced"):
+                     raise ValueError("Unexpected original family")
+                 if r["kind"]!="static":
+-                    indices.append(i);signs.append(old[i]);roles.append("dynamic_old_sign")
++                    if old[i]==r["label"]:
++                        indices.append(i);signs.append(old[i]);roles.append("dynamic_original_correct")
+                 elif old[i]==r["label"]:
+                     indices.append(i);signs.append(int(y[i]));roles.append("static_original_correct")
+                 elif r["seed"] in TARGET_SEEDS:
+                     indices.append(i);signs.append(int(y[i]));roles.append("static_selected_repair")
+-            if [roles.count(k) for k in ("static_original_correct","dynamic_old_sign","static_selected_repair")]!=[90,256,8]:
++            if [roles.count(k) for k in ("static_original_correct","dynamic_original_correct","static_selected_repair")]!=[90,234,8]:
+                 raise ValueError("Complete frozen protection/repair set differs")
+             selected_ids=[records[i]["row_id"] for i,k in zip(indices,roles) if k=="static_selected_repair"]
+             if set(selected_ids)!={2*s+j for s in TARGET_SEEDS for j in (0,1)}:
+@@ -82,7 +83,7 @@
+             a[len(indices)+24:,24:]=-np.eye(24)
+             b=np.concatenate((-np.asarray([float(v) for v in t]),np.zeros(48)))
+             objective=np.concatenate((np.zeros(24),np.ones(24)))
+-            if a.shape!=(402,48) or not np.isfinite(a).all() or not np.isfinite(b).all():
++            if a.shape!=(380,48) or not np.isfinite(a).all() or not np.isfinite(b).all():
+                 raise ValueError("Bounded finite solver proposal required")
+             problems.append(dict(representation=rep,h=h,prior=prior,scale=scale,labels=y,
+                 old_predictions=old,indices=indices,signs=signs,roles=roles,
+--- parent-518ae/run_diagnostic.py
++++ correct-only/run_diagnostic.py
+@@ -65,7 +65,7 @@
+         exact_coefficients="sign_i*stored_H_ij/stored_RMS_j; exact rational ratios, not falsely called dyadic quotients",
+         solver_proposal="Round each exact rational coefficient and RHS once to binary64; no budget constraint in minimum-L1 solve",
+         roles=p["roles"],row_ids=p["row_ids"],signs=p["signs"],
+-        constraints=n,variables=48,lp_inequalities=402,
++        constraints=n,variables=48,lp_inequalities=380,
+         constraints_source_sha256=sha((out/(rep+"_INPUTS.npz")).read_bytes())))
+     try:
+         counters["lp_started"]+=1;info["lp_started"]=True
+@@ -86,7 +86,7 @@
+         events("solver_returned",representation=rep,status=int(answer.status),success=bool(answer.success))
+         info["dual_certificate"]=dict(status="unavailable",proved_budget_infeasible=False)
+         marginal=getattr(answer.ineqlin,"marginals",None)
+-        if marginal is not None and np.shape(marginal)==(402,) and np.isfinite(marginal).all():
++        if marginal is not None and np.shape(marginal)==(380,) and np.isfinite(marginal).all():
+             try:
+                 proof=exact.dual_certificate(p["c_exact"],p["t_exact"],(-np.asarray(marginal[:n])).tolist())
+                 write(out/(rep+"_EXACT_DUAL.json"),proof)
