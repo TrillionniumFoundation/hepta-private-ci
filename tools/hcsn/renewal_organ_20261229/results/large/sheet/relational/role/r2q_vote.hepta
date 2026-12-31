@@ -1,0 +1,13 @@
+hia-asm.v1 hepta.hia.program.v9 rq_global
+fn address(s:u64,e:u64) -> (u64) effects(trap) entry(start)
+block start(s:u64,e:u64)
+  width:u64 = const() {"value":6}
+  base:u64 = int.mul.checked(s,width)
+  index:u64 = int.add.checked(base,e)
+  ret(index)
+end
+fn vote(old:u64,weight:u64) -> (u64) effects(trap) entry(start)
+block start(old:u64,weight:u64)
+  more:u64 = int.add.checked(old,weight)
+  ret(more)
+end
