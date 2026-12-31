@@ -1,0 +1,21 @@
+# 七源全文：压缩请求、初始上下文与用量/时钟
+
+固定85f378d4738b655294ff3b31647a2817ba87232c，7源共121613 B全部逐字读完。这里只提出7行delta；根节点对既有remaining做精确去重接合前，不自增1621/3898或更改2277剩余。全仓29670路径、canonical3898、selected917各自口径不混用。当前main另一次实读为c83f9deb743e703bbfc52ea073347edbd778d373，只核两v2文件与85f全文同字，不能外推当前全仓。
+
+## 实际接线
+
+local/旧remote/v2三条压缩路径确实消费Session历史、模型输入模式、provider context和world-state快照，再重装会话历史。v2保留原envelope metadata；旧endpoint无法稳定对应原envelope而明确重建。manual/pre-turn与mid-turn initial-context边界不同。这里的初始上下文是会话状态/文本，不能拿名称替代真实媒体encoder→HCSN/NDU数值初态资格。
+
+真实Completed携带token，本地流先发布RawResponseCompleted再update_token_usage_info；v2成功分支记录rollout-budget。TurnTimingState有RAII阶段分区与Instant时钟，但没有joint质量law、定价或NDU采用。图片估算与音频0估算不证明真实费用为零。可复用的是内容、历史、用量和时钟接口，尚不能称已验证全成本/质量NDU控制。
+
+## 当前仍在的窄问题与最小闭合方向
+
+当前main两v2源与85f同字。collect_compaction_output收到Completed后保存id/usage，再检查恰好一个Compaction；0或2个会Fatal返回。attempt在结果?之后才发RawResponseCompleted，父caller只在成功后调用record_rollout_budget_usage。因而malformed-but-completed响应不会进入这两条上层用量路径。源码TODO明确承认完成事件时点。这里是代码可达结论，未运行故障复现；下层provider/telemetry是否另有计费记录，本批不据此断言全局账单丢失。
+
+最小闭合方向是把真实Completed的id/usage独立保留、在严格输出形状接纳之前处理一次，同时保留0/2个Compaction拒绝、重试/首错语义与合法历史安装。必要回归应通过真实入口注入0、2、1个Compaction且均带非零Completed usage，验证非法仍拒绝、完成记录和budget一次。尚未修改源或执行回归；先读完整Session预算callee与既有收费责任边界，防双收费。
+
+## 不升格的边界
+
+window advance与异步初始上下文/replace之间有await，但完整Session安装、取消和持久合同未在本批复核，不能孤立称新竞态。计时guard跨新turn reset和重复complete也需caller前件。外置tests不计本批全文，内嵌测试仅阅读。一次compact.rs路径读取返回UNKNOWN Action failed，原件保留；随后按已知不可变blob取回29821 B并核pin，不把错误说成源码不匹配。
+
+本包保留全部7源码、逐件notes、完整Git读取原回执、delta及当前两件身份接合。0模型/科学/编译/测试/普通ref。新Rog磁盘调查与正常门真实结果是独立任务，不计源码语义coverage。
