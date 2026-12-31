@@ -1,0 +1,229 @@
+{
+  "base": "734d86aa6e5b26f519125186af5f1753fa8e489f",
+  "snapshot": "7df9370e0c632f2ddf4288cd02ab5cccf7231c2b",
+  "protocol": "6db5d453977ac0d1445e3c9a9498f82e23d2b3bc",
+  "checks": {
+    "index_sha256": "89cbabb24483085f54884476e92881cae438817027f2fd334987d12680568942",
+    "archived_files": 10,
+    "source_files": 8,
+    "episode_gzip_sha256": "7a1e57413050846c96cd1af83bac6ced56b92258663bfaf3266f5e86f1c58900",
+    "raw_sha256": "9fe41d3abc058b5f520db97cfba8e56b8598bb4ea9c24fb884cb7121b324e890",
+    "positive_gap_rational_bounds": true
+  },
+  "inputs": {
+    "seeds": 384,
+    "mirror_rows": 768,
+    "full_input_hashes": 768,
+    "noise_hashes": 768,
+    "dataset_bytes": 12791020,
+    "dataset_input_sha256": "6aa865079495104b5891034434e1fcb659f73da174767aae3b23c79e444ae5aa"
+  },
+  "cells": {
+    "fast": {
+      "spec_verified_scalars": 522,
+      "core": 212,
+      "readout": 308,
+      "theta": 2,
+      "bias": -0.040821995586156845,
+      "cold_final_record": true
+    },
+    "slow": {
+      "spec_verified_scalars": 522,
+      "core": 212,
+      "readout": 308,
+      "theta": 2,
+      "bias": -3.4552645683288574,
+      "cold_final_record": true
+    },
+    "changed_f32": [
+      "blocks.0.time.bias.npy:0",
+      "blocks.0.time.bias.npy:1",
+      "blocks.0.time.bias.npy:2",
+      "blocks.0.time.bias.npy:3"
+    ]
+  },
+  "results": {
+    "rows": 768,
+    "duplicates": 0,
+    "first_panel_decisions": 7680,
+    "mis": 0,
+    "max_margin_error": 1.5543122344752192e-15,
+    "max_ewma_error": 0,
+    "min_abs_margin": 0.00024212890156793734,
+    "min_abs_ewma": 0.0005688953434374217,
+    "frozen_ready_sign_mismatch_rows": 0,
+    "constants": {
+      "fast": {
+        "decay": 0.6872892789255282,
+        "frozen_step": 0.06691614419186188,
+        "frozen_to_ewma": 0.21398736813991692
+      },
+      "slow": {
+        "decay": 0.9631944169938543,
+        "frozen_step": 0.007867209156295255,
+        "frozen_to_ewma": 0.2137504289765391
+      }
+    },
+    "stats": {
+      "static": {
+        "hcsn_fast": 188,
+        "hcsn_slow": 250,
+        "known_process_bayes": 253,
+        "known_family_router": 250,
+        "ewma_fast": 190,
+        "ewma_slow": 250,
+        "last": 168,
+        "majority": 253,
+        "erased_fast": 128,
+        "erased_slow": 128,
+        "known_ewma": 250,
+        "blind_hcsn": 248,
+        "blind_ewma": 248,
+        "blind_bayes": 250,
+        "blind_hc_only": 0,
+        "blind_ew_only": 0,
+        "known_hc_only": 0,
+        "known_ew_only": 0,
+        "blind_slow": 236,
+        "blind_ties": 0
+      },
+      "markov": {
+        "hcsn_fast": 202,
+        "hcsn_slow": 154,
+        "known_process_bayes": 204,
+        "known_family_router": 202,
+        "ewma_fast": 206,
+        "ewma_slow": 156,
+        "last": 212,
+        "majority": 139,
+        "erased_fast": 128,
+        "erased_slow": 128,
+        "known_ewma": 206,
+        "blind_hcsn": 198,
+        "blind_ewma": 202,
+        "blind_bayes": 196,
+        "blind_hc_only": 0,
+        "blind_ew_only": 4,
+        "known_hc_only": 0,
+        "known_ew_only": 4,
+        "blind_slow": 40,
+        "blind_ties": 0
+      },
+      "forced_switch": {
+        "hcsn_fast": 238,
+        "hcsn_slow": 132,
+        "known_process_bayes": 256,
+        "known_family_router": 238,
+        "ewma_fast": 238,
+        "ewma_slow": 124,
+        "last": 192,
+        "majority": 1,
+        "erased_fast": 128,
+        "erased_slow": 128,
+        "known_ewma": 238,
+        "blind_hcsn": 234,
+        "blind_ewma": 234,
+        "blind_bayes": 250,
+        "blind_hc_only": 0,
+        "blind_ew_only": 0,
+        "known_hc_only": 0,
+        "known_ew_only": 0,
+        "blind_slow": 6,
+        "blind_ties": 0
+      }
+    },
+    "totals": {
+      "hcsn_fast": 628,
+      "hcsn_slow": 536,
+      "known_process_bayes": 713,
+      "known_family_router": 690,
+      "ewma_fast": 634,
+      "ewma_slow": 530,
+      "last": 572,
+      "majority": 393,
+      "erased_fast": 384,
+      "erased_slow": 384,
+      "known_ewma": 694,
+      "blind_hcsn": 680,
+      "blind_ewma": 684,
+      "blind_bayes": 696,
+      "blind_hc_only": 0,
+      "blind_ew_only": 4,
+      "known_hc_only": 0,
+      "known_ew_only": 4,
+      "blind_slow": 282,
+      "blind_ties": 0
+    },
+    "differences": {
+      "known": [
+        [
+          "markov",
+          11,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          "markov",
+          11,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        [
+          "markov",
+          55,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          "markov",
+          55,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ],
+      "blind": [
+        [
+          "markov",
+          11,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          "markov",
+          11,
+          -1,
+          1,
+          -1,
+          1
+        ],
+        [
+          "markov",
+          55,
+          1,
+          -1,
+          1,
+          -1
+        ],
+        [
+          "markov",
+          55,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ]
+    }
+  },
+  "scope": "Retrospective effective-channel replay; no rerun of HIA, NumPy, cloud, or cold process."
+}
