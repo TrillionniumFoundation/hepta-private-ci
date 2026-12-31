@@ -1,0 +1,23 @@
+hia-asm.v1 hepta.hia.program.v9 sheet_control
+fn address(s:u64,e:u64) -> (u64) effects(trap) entry(start)
+block start(s:u64,e:u64)
+  width:u64 = const() {"value":16}
+  base:u64 = int.mul.checked(s,width)
+  idx:u64 = int.add.checked(base,e)
+  ret(idx)
+end
+fn append(h:u64,w:u64) -> (u64) effects(trap) entry(start)
+block start(h:u64,w:u64)
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  mask:u64 = const() {"value":31}
+  half:u64 = const() {"value":16}
+  raw:u64 = int.shr.checked(w,two)
+  inc:u64 = bit.and(raw,mask)
+  neg:u64 = bit.and(w,two)
+  flag:bool = compare.ne(neg,zero)
+  high:u64 = int.shl.checked(inc,half)
+  value:u64 = select(flag,high,inc)
+  out:u64 = int.add.checked(h,value)
+  ret(out)
+end
