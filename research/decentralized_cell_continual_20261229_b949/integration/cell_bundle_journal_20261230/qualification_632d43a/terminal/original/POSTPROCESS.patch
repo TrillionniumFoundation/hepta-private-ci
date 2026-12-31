@@ -1,0 +1,2577 @@
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs
+index db687495710992730efb8475ae8965111cdb5e9b..b2fdb153bfa05c3da3b6178782cc0015e11d3f9e 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs
+@@ -3,18 +3,31 @@
+ //! and durably retains their names/directories. This is not Cell state adoption,
+ //! artifact selection, a Memory grant, or an original-observation loader.
+ 
+-use std::fs::File;
+-use std::io::{Read, Seek, SeekFrom, Write};
++use crate::CellParameterBundleAppendDispositionV1;
++use crate::CellParameterBundleOwnerV1;
++use crate::CellParameterBundlePublishRequestV1;
++use crate::CellParameterBundleReceiptV1;
++use crate::CreateOnlyArtifactFile;
++use crate::cell_parameter_bundle_journal_codec::decode_record;
++use crate::cell_parameter_bundle_journal_codec::encode_record;
++use crate::cell_parameter_bundle_journal_codec::encode_request;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalAnchorV1 as Anchor;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalErrorV1 as E;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalIdentityV1 as Identity;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalWitnessV1;
++use crate::cell_parameter_bundle_journal_types::HEADER_BYTES;
++use crate::cell_parameter_bundle_journal_types::MAX_FRAME_BYTES;
++use crate::cell_parameter_bundle_journal_types::MAX_JOURNAL_BYTES;
++use crate::cell_parameter_bundle_journal_types::check_limit;
++use crate::storage::LockKind;
++use crate::storage::LockedFile;
++use crate::storage::lock;
+ use codex_hepta_types::Digest32;
+-use crate::{CellParameterBundleAppendDispositionV1, CellParameterBundleOwnerV1,
+-    CellParameterBundlePublishRequestV1, CellParameterBundleReceiptV1, CreateOnlyArtifactFile};
+-use crate::cell_parameter_bundle_journal_codec::{decode_record, encode_record, encode_request};
+-use crate::cell_parameter_bundle_journal_types::{
+-    CellBundleJournalAnchorV1 as Anchor, CellBundleJournalErrorV1 as E,
+-    CellBundleJournalIdentityV1 as Identity, CellBundleJournalWitnessV1,
+-    HEADER_BYTES, MAX_FRAME_BYTES, MAX_JOURNAL_BYTES, check_limit,
+-};
+-use crate::storage::{LockKind, LockedFile, lock};
++use std::fs::File;
++use std::io::Read;
++use std::io::Seek;
++use std::io::SeekFrom;
++use std::io::Write;
+ 
+ const MAGIC: &[u8; 8] = b"HPTABJ01";
+ 
+@@ -34,22 +47,34 @@ pub struct CellParameterBundleJournalV1<W: CellBundleJournalWitnessV1> {
+ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+     /// Explicit fresh creation; never use a replacement witness to recover an
+     /// existing journal. Parent-directory durability remains the host's duty.
+-    pub fn create(file: CreateOnlyArtifactFile, witness: W, identity: Identity,
+-        max_records: usize) -> Result<Self, E>
+-    {
++    pub fn create(
++        file: CreateOnlyArtifactFile,
++        witness: W,
++        identity: Identity,
++        max_records: usize,
++    ) -> Result<Self, E> {
+         identity.validate()?;
+         check_limit(max_records)?;
+         if witness.identity() != identity || witness.current()?.is_some() {
+             return Err(E::WitnessConflict);
+         }
+         let mut file = lock(file.0, LockKind::Exclusive)?;
+-        if file.0.metadata()?.len() != 0 { return Err(E::Corrupt); }
+-        file.0.write_all(&identity.header(MAGIC))
++        if file.0.metadata()?.len() != 0 {
++            return Err(E::Corrupt);
++        }
++        file.0
++            .write_all(&identity.header(MAGIC))
+             .and_then(|()| file.0.sync_all())
+             .map_err(|error| E::CommitUncertain(Box::new(error.into())))?;
+         let mut journal = Self {
+-            file, witness, identity, owner: CellParameterBundleOwnerV1::new(identity.scope_digest)?,
+-            anchor: None, length: HEADER_BYTES as u64, max_records, healthy: false,
++            file,
++            witness,
++            identity,
++            owner: CellParameterBundleOwnerV1::new(identity.scope_digest)?,
++            anchor: None,
++            length: HEADER_BYTES as u64,
++            max_records,
++            healthy: false,
+         };
+         journal.recover()?;
+         Ok(journal)
+@@ -60,11 +85,18 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+     pub fn open(file: File, witness: W, identity: Identity, max_records: usize) -> Result<Self, E> {
+         identity.validate()?;
+         check_limit(max_records)?;
+-        if witness.identity() != identity { return Err(E::Identity); }
++        if witness.identity() != identity {
++            return Err(E::Identity);
++        }
+         let mut journal = Self {
+-            file: lock(file, LockKind::Exclusive)?, witness, identity,
++            file: lock(file, LockKind::Exclusive)?,
++            witness,
++            identity,
+             owner: CellParameterBundleOwnerV1::new(identity.scope_digest)?,
+-            anchor: None, length: 0, max_records, healthy: false,
++            anchor: None,
++            length: 0,
++            max_records,
++            healthy: false,
+         };
+         journal.recover()?;
+         Ok(journal)
+@@ -83,9 +115,10 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+ 
+     /// Exact old operation replay returns the original owner's replay receipt
+     /// without appending a frame, even after later successors or at capacity.
+-    pub fn publish(&mut self, request: CellParameterBundlePublishRequestV1)
+-        -> Result<CellParameterBundleReceiptV1, E>
+-    {
++    pub fn publish(
++        &mut self,
++        request: CellParameterBundlePublishRequestV1,
++    ) -> Result<CellParameterBundleReceiptV1, E> {
+         self.require_current()?;
+         encode_request(&request)?;
+         let mut staged = self.owner.clone();
+@@ -105,15 +138,21 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+         frame.extend_from_slice(next.frame_digest.as_array());
+         self.healthy = false;
+         let persist = (|| -> Result<(), E> {
+-            if self.file.0.metadata()?.len() != self.length { return Err(E::Corrupt); }
++            if self.file.0.metadata()?.len() != self.length {
++                return Err(E::Corrupt);
++            }
+             self.file.0.seek(SeekFrom::Start(self.length))?;
+             self.file.0.write_all(&frame)?;
+             self.file.0.sync_all()?;
+             self.witness.compare_and_swap(self.anchor, next)?;
+-            if self.witness.current()? != Some(next) { return Err(E::WitnessConflict); }
++            if self.witness.current()? != Some(next) {
++                return Err(E::WitnessConflict);
++            }
+             Ok(())
+         })();
+-        if let Err(error) = persist { return Err(E::CommitUncertain(Box::new(error))); }
++        if let Err(error) = persist {
++            return Err(E::CommitUncertain(Box::new(error)));
++        }
+         self.owner = staged;
+         self.anchor = Some(next);
+         self.length += frame.len() as u64;
+@@ -121,9 +160,10 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+         Ok(receipt)
+     }
+ 
+-    pub fn replay_receipt(&self, receipt: &CellParameterBundleReceiptV1)
+-        -> Result<CellParameterBundleReceiptV1, E>
+-    {
++    pub fn replay_receipt(
++        &self,
++        receipt: &CellParameterBundleReceiptV1,
++    ) -> Result<CellParameterBundleReceiptV1, E> {
+         self.require_current()?;
+         Ok(self.owner.replay_receipt(receipt)?)
+     }
+@@ -133,23 +173,35 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+     /// At most one complete unwitnessed frame can follow this writer's fence.
+     pub fn recover(&mut self) -> Result<(), E> {
+         self.healthy = false;
+-        if self.witness.identity() != self.identity { return Err(E::Identity); }
++        if self.witness.identity() != self.identity {
++            return Err(E::Identity);
++        }
+         let expected = self.witness.current()?;
+         let replay = self.read_original(expected)?;
+-        if self.witness.current()? != expected { return Err(E::WitnessConflict); }
+-        if self.file.0.metadata()?.len() != replay.observed_length { return Err(E::Corrupt); }
++        if self.witness.current()? != expected {
++            return Err(E::WitnessConflict);
++        }
++        if self.file.0.metadata()?.len() != replay.observed_length {
++            return Err(E::Corrupt);
++        }
+         let retain = (|| -> Result<(), E> {
+-            if replay.length != replay.observed_length { self.file.0.set_len(replay.length)?; }
++            if replay.length != replay.observed_length {
++                self.file.0.set_len(replay.length)?;
++            }
+             self.file.0.sync_all()?;
+             if replay.anchor != expected {
+                 let next = replay.anchor.ok_or(E::AcknowledgedHistoryMissing)?;
+                 next.validate(expected)?;
+                 self.witness.compare_and_swap(expected, next)?;
+             }
+-            if self.witness.current()? != replay.anchor { return Err(E::WitnessConflict); }
++            if self.witness.current()? != replay.anchor {
++                return Err(E::WitnessConflict);
++            }
+             Ok(())
+         })();
+-        if let Err(error) = retain { return Err(E::CommitUncertain(Box::new(error))); }
++        if let Err(error) = retain {
++            return Err(E::CommitUncertain(Box::new(error)));
++        }
+         self.owner = replay.owner;
+         self.anchor = replay.anchor;
+         self.length = replay.length;
+@@ -158,36 +210,56 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+     }
+ 
+     fn require_current(&self) -> Result<(), E> {
+-        if !self.healthy { return Err(E::RecoveryRequired); }
++        if !self.healthy {
++            return Err(E::RecoveryRequired);
++        }
+         if self.witness.identity() != self.identity || self.witness.current()? != self.anchor {
+             return Err(E::WitnessConflict);
+         }
+-        if self.file.0.metadata()?.len() != self.length { return Err(E::Corrupt); }
++        if self.file.0.metadata()?.len() != self.length {
++            return Err(E::Corrupt);
++        }
+         Ok(())
+     }
+ 
+     fn read_original(&mut self, expected: Option<Anchor>) -> Result<Replay, E> {
+         let size = self.file.0.metadata()?.len();
+-        if size > MAX_JOURNAL_BYTES { return Err(E::Capacity); }
++        if size > MAX_JOURNAL_BYTES {
++            return Err(E::Capacity);
++        }
+         if size < HEADER_BYTES as u64 {
+-            return Err(if expected.is_some() { E::AcknowledgedHistoryMissing } else { E::Corrupt });
++            return Err(if expected.is_some() {
++                E::AcknowledgedHistoryMissing
++            } else {
++                E::Corrupt
++            });
+         }
+         self.file.0.rewind()?;
+         let mut header = [0; HEADER_BYTES];
+         self.file.0.read_exact(&mut header)?;
+-        if header.as_slice() != self.identity.header(MAGIC).as_slice() { return Err(E::Identity); }
++        if header.as_slice() != self.identity.header(MAGIC).as_slice() {
++            return Err(E::Identity);
++        }
+         let mut owner = CellParameterBundleOwnerV1::new(self.identity.scope_digest)?;
+         let mut anchor = None;
+         let mut length = HEADER_BYTES as u64;
+         let mut witnessed = expected.is_none();
+         while length < size {
+-            if size - length < 4 { break; }
++            if size - length < 4 {
++                break;
++            }
+             let mut prefix = [0; 4];
+             self.file.0.read_exact(&mut prefix)?;
+             let count = u32::from_be_bytes(prefix) as usize;
+-            if !(1..=MAX_FRAME_BYTES).contains(&count) { return Err(E::Corrupt); }
+-            if size - length < count as u64 + 36 { break; }
+-            if owner.records().len() >= self.max_records { return Err(E::Capacity); }
++            if !(1..=MAX_FRAME_BYTES).contains(&count) {
++                return Err(E::Corrupt);
++            }
++            if size - length < count as u64 + 36 {
++                break;
++            }
++            if owner.records().len() >= self.max_records {
++                return Err(E::Capacity);
++            }
+             let mut payload = vec![0; count];
+             self.file.0.read_exact(&mut payload)?;
+             let mut stored_digest = [0; 32];
+@@ -200,18 +272,29 @@ impl<W: CellBundleJournalWitnessV1> CellParameterBundleJournalV1<W> {
+                 return Err(E::Corrupt);
+             }
+             let next = frame_anchor(self.identity, anchor, &payload, actual.head_digest)?;
+-            if next.frame_digest.as_array() != &stored_digest { return Err(E::Corrupt); }
++            if next.frame_digest.as_array() != &stored_digest {
++                return Err(E::Corrupt);
++            }
+             anchor = Some(next);
+             witnessed |= anchor == expected;
+             length += count as u64 + 36;
+         }
+-        if !witnessed { return Err(E::AcknowledgedHistoryMissing); }
++        if !witnessed {
++            return Err(E::AcknowledgedHistoryMissing);
++        }
+         // More than one not-yet-witnessed full frame cannot be produced by this
+         // writer: the first failed CAS fences subsequent publication.
+         if anchor != expected {
+-            anchor.ok_or(E::AcknowledgedHistoryMissing)?.validate(expected)?;
++            anchor
++                .ok_or(E::AcknowledgedHistoryMissing)?
++                .validate(expected)?;
+         }
+-        Ok(Replay { owner, anchor, length, observed_length: size })
++        Ok(Replay {
++            owner,
++            anchor,
++            length,
++            observed_length: size,
++        })
+     }
+ }
+ 
+@@ -222,17 +305,30 @@ struct Replay {
+     observed_length: u64,
+ }
+ 
+-fn frame_anchor(identity: Identity, previous: Option<Anchor>, payload: &[u8],
+-    owner_head_digest: Digest32) -> Result<Anchor, E>
+-{
+-    let sequence = previous.map_or(Some(1), |p| p.sequence.checked_add(1)).ok_or(E::Capacity)?;
++fn frame_anchor(
++    identity: Identity,
++    previous: Option<Anchor>,
++    payload: &[u8],
++    owner_head_digest: Digest32,
++) -> Result<Anchor, E> {
++    let sequence = previous
++        .map_or(Some(1), |p| p.sequence.checked_add(1))
++        .ok_or(E::Capacity)?;
+     let predecessor = previous.map_or(Digest32::ZERO, |p| p.frame_digest);
+     let frame_digest = Digest32::of_parts(&[
+-        b"hepta.cell-bundle.journal-frame.v1\0", identity.scope_digest.as_array(),
+-        identity.storage_binding.as_array(), &sequence.to_be_bytes(), predecessor.as_array(),
+-        owner_head_digest.as_array(), payload,
++        b"hepta.cell-bundle.journal-frame.v1\0",
++        identity.scope_digest.as_array(),
++        identity.storage_binding.as_array(),
++        &sequence.to_be_bytes(),
++        predecessor.as_array(),
++        owner_head_digest.as_array(),
++        payload,
+     ]);
+-    let next = Anchor { sequence, frame_digest, owner_head_digest };
++    let next = Anchor {
++        sequence,
++        frame_digest,
++        owner_head_digest,
++    };
+     next.validate(previous)?;
+     Ok(next)
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec.rs
+index 92886543cad4b50faff5559aff8cc0f83540148c..98c750761f3ff055ee4e941dc86766275417ab11 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec.rs
+@@ -1,7 +1,12 @@
+ //! Private bounded binary request/receipt encoding. No permission reconstruction.
+-use codex_hepta_types::{AuthorityPosture, Digest32, Generation, StableId};
+ use crate::cell_parameter_bundle::*;
+-use crate::cell_parameter_bundle_journal_types::{CellBundleJournalErrorV1 as E, MAX_FRAME_BYTES, MAX_RECORDS};
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalErrorV1 as E;
++use crate::cell_parameter_bundle_journal_types::MAX_FRAME_BYTES;
++use crate::cell_parameter_bundle_journal_types::MAX_RECORDS;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ 
+ // The existing StableId profile is 128 bytes; future widening needs a new wire version.
+ const MAX_ID_BYTES: usize = 128;
+@@ -29,9 +34,14 @@ pub(crate) fn encode_record(
+         || receipt.bundle_id != request.bundle.bundle_id
+         || receipt.bundle_digest != request.bundle.bundle_digest
+         || receipt.predecessor_head_digest != request.expected_head_digest
+-        || receipt.sequence == 0 || receipt.sequence > MAX_RECORDS as u64
+-        || receipt.head_digest != digest_head(
+-            request.expected_head_digest, receipt.sequence, request.bundle.bundle_digest)
++        || receipt.sequence == 0
++        || receipt.sequence > MAX_RECORDS as u64
++        || receipt.head_digest
++            != digest_head(
++                request.expected_head_digest,
++                receipt.sequence,
++                request.bundle.bundle_digest,
++            )
+     {
+         return Err(E::Corrupt);
+     }
+@@ -45,12 +55,22 @@ pub(crate) fn encode_record(
+     out.finish()
+ }
+ 
+-pub(crate) fn decode_record(bytes: &[u8]) -> Result<
+-    (CellParameterBundlePublishRequestV1, CellParameterBundleReceiptV1), E,
++pub(crate) fn decode_record(
++    bytes: &[u8],
++) -> Result<
++    (
++        CellParameterBundlePublishRequestV1,
++        CellParameterBundleReceiptV1,
++    ),
++    E,
+ > {
+-    if bytes.is_empty() || bytes.len() > MAX_FRAME_BYTES { return Err(E::Capacity); }
++    if bytes.is_empty() || bytes.len() > MAX_FRAME_BYTES {
++        return Err(E::Capacity);
++    }
+     let mut read = Reader(bytes);
+-    if read.byte()? != 1 { return Err(E::Corrupt); }
++    if read.byte()? != 1 {
++        return Err(E::Corrupt);
++    }
+     let request = CellParameterBundlePublishRequestV1 {
+         operation_id: read.id()?,
+         expected_head_digest: read.digest()?,
+@@ -66,9 +86,7 @@ pub(crate) fn decode_record(bytes: &[u8]) -> Result<
+         head_digest: read.digest()?,
+         authority: AuthorityPosture::DENY_ALL,
+     };
+-    if read.byte()? != 0 || !read.0.is_empty()
+-        || encode_record(&request, &receipt)? != bytes
+-    {
++    if read.byte()? != 0 || !read.0.is_empty() || encode_record(&request, &receipt)? != bytes {
+         return Err(E::Corrupt);
+     }
+     Ok((request, receipt))
+@@ -76,20 +94,32 @@ pub(crate) fn decode_record(bytes: &[u8]) -> Result<
+ 
+ struct Writer(Vec<u8>);
+ impl Writer {
+-    fn byte(&mut self, byte: u8) { self.0.push(byte); }
+-    fn u64(&mut self, value: u64) { self.0.extend_from_slice(&value.to_be_bytes()); }
+-    fn digest(&mut self, value: Digest32) { self.0.extend_from_slice(value.as_array()); }
++    fn byte(&mut self, byte: u8) {
++        self.0.push(byte);
++    }
++    fn u64(&mut self, value: u64) {
++        self.0.extend_from_slice(&value.to_be_bytes());
++    }
++    fn digest(&mut self, value: Digest32) {
++        self.0.extend_from_slice(value.as_array());
++    }
+     fn id(&mut self, value: &StableId) -> Result<(), E> {
+         let bytes = value.as_str().as_bytes();
+-        if bytes.is_empty() || bytes.len() > MAX_ID_BYTES { return Err(E::Capacity); }
+-        self.0.extend_from_slice(&(bytes.len() as u32).to_be_bytes());
++        if bytes.is_empty() || bytes.len() > MAX_ID_BYTES {
++            return Err(E::Capacity);
++        }
++        self.0
++            .extend_from_slice(&(bytes.len() as u32).to_be_bytes());
+         self.0.extend_from_slice(bytes);
+         Ok(())
+     }
+     fn optional_digest(&mut self, value: Option<Digest32>) {
+         match value {
+             None => self.byte(0),
+-            Some(digest) => { self.byte(1); self.digest(digest); }
++            Some(digest) => {
++                self.byte(1);
++                self.digest(digest);
++            }
+         }
+     }
+     fn artifact(&mut self, value: &CasArtifactRefV1) -> Result<(), E> {
+@@ -126,7 +156,9 @@ impl Writer {
+     }
+     fn bundle(&mut self, value: &CellParameterBundleV1) -> Result<(), E> {
+         // A valid bundle has exactly its three original component references.
+-        if value.artifact_manifest.entries.len() != 3 { return Err(E::Corrupt); }
++        if value.artifact_manifest.entries.len() != 3 {
++            return Err(E::Corrupt);
++        }
+         self.id(&value.bundle_id)?;
+         self.id(&value.identity.cell_id)?;
+         self.id(&value.identity.child_id)?;
+@@ -142,14 +174,18 @@ impl Writer {
+         self.id(&value.artifact_manifest.manifest_id)?;
+         self.digest(value.artifact_manifest.cas_root_digest);
+         self.byte(3);
+-        for entry in &value.artifact_manifest.entries { self.artifact(entry)?; }
++        for entry in &value.artifact_manifest.entries {
++            self.artifact(entry)?;
++        }
+         self.digest(value.artifact_manifest.manifest_digest);
+         self.predecessor(value.rollback_target.as_ref())?;
+         self.digest(value.bundle_digest);
+         Ok(())
+     }
+     fn finish(self) -> Result<Vec<u8>, E> {
+-        if self.0.len() > MAX_FRAME_BYTES { return Err(E::Capacity); }
++        if self.0.len() > MAX_FRAME_BYTES {
++            return Err(E::Capacity);
++        }
+         Ok(self.0)
+     }
+ }
+@@ -162,12 +198,20 @@ impl Reader<'_> {
+         self.0 = tail;
+         Ok(result)
+     }
+-    fn byte(&mut self) -> Result<u8, E> { Ok(self.take::<1>()?[0]) }
+-    fn u64(&mut self) -> Result<u64, E> { Ok(u64::from_be_bytes(self.take()?)) }
+-    fn digest(&mut self) -> Result<Digest32, E> { Ok(Digest32::from_array(self.take()?)) }
++    fn byte(&mut self) -> Result<u8, E> {
++        Ok(self.take::<1>()?[0])
++    }
++    fn u64(&mut self) -> Result<u64, E> {
++        Ok(u64::from_be_bytes(self.take()?))
++    }
++    fn digest(&mut self) -> Result<Digest32, E> {
++        Ok(Digest32::from_array(self.take()?))
++    }
+     fn id(&mut self) -> Result<StableId, E> {
+         let length = u32::from_be_bytes(self.take()?) as usize;
+-        if length == 0 || length > MAX_ID_BYTES { return Err(E::Corrupt); }
++        if length == 0 || length > MAX_ID_BYTES {
++            return Err(E::Corrupt);
++        }
+         let (bytes, tail) = self.0.split_at_checked(length).ok_or(E::Corrupt)?;
+         let value = std::str::from_utf8(bytes).map_err(|_| E::Corrupt)?;
+         let id = StableId::new(value).map_err(|_| E::Corrupt)?;
+@@ -178,7 +222,11 @@ impl Reader<'_> {
+         Generation::new(self.u64()?).map_err(|_| E::Corrupt)
+     }
+     fn optional_digest(&mut self) -> Result<Option<Digest32>, E> {
+-        match self.byte()? { 0 => Ok(None), 1 => Ok(Some(self.digest()?)), _ => Err(E::Corrupt) }
++        match self.byte()? {
++            0 => Ok(None),
++            1 => Ok(Some(self.digest()?)),
++            _ => Err(E::Corrupt),
++        }
+     }
+     fn artifact(&mut self) -> Result<CasArtifactRefV1, E> {
+         Ok(CasArtifactRefV1 {
+@@ -197,7 +245,8 @@ impl Reader<'_> {
+             _ => return Err(E::Corrupt),
+         };
+         Ok(CellComponentRefV1 {
+-            component_id, mode,
++            component_id,
++            mode,
+             artifact: self.artifact()?,
+             source_artifact_digest: self.optional_digest()?,
+             compatibility_digest: self.digest()?,
+@@ -218,9 +267,11 @@ impl Reader<'_> {
+     fn bundle(&mut self) -> Result<CellParameterBundleV1, E> {
+         let bundle_id = self.id()?;
+         let identity = CellIdentityV1 {
+-            cell_id: self.id()?, child_id: self.id()?,
++            cell_id: self.id()?,
++            child_id: self.id()?,
+             generation: self.generation()?,
+-            scope_digest: self.digest()?, lineage_digest: self.digest()?,
++            scope_digest: self.digest()?,
++            lineage_digest: self.digest()?,
+         };
+         let parent_predecessor = self.predecessor()?;
+         let shared_base = self.artifact()?;
+@@ -230,15 +281,28 @@ impl Reader<'_> {
+         let optimizer_lineage_digest = self.digest()?;
+         let manifest_id = self.id()?;
+         let cas_root_digest = self.digest()?;
+-        if self.byte()? != 3 { return Err(E::Corrupt); }
++        if self.byte()? != 3 {
++            return Err(E::Corrupt);
++        }
+         let entries = vec![self.artifact()?, self.artifact()?, self.artifact()?];
+         let artifact_manifest = CellArtifactManifestV1 {
+-            manifest_id, cas_root_digest, entries, manifest_digest: self.digest()?,
++            manifest_id,
++            cas_root_digest,
++            entries,
++            manifest_digest: self.digest()?,
+         };
+         Ok(CellParameterBundleV1 {
+-            bundle_id, identity, parent_predecessor, shared_base, adapter, head,
+-            state_schema_digest, optimizer_lineage_digest, artifact_manifest,
+-            rollback_target: self.predecessor()?, bundle_digest: self.digest()?,
++            bundle_id,
++            identity,
++            parent_predecessor,
++            shared_base,
++            adapter,
++            head,
++            state_schema_digest,
++            optimizer_lineage_digest,
++            artifact_manifest,
++            rollback_target: self.predecessor()?,
++            bundle_digest: self.digest()?,
+         })
+     }
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs
+index 0beec915e6a932d057d323d9ce5bfbdab9b56896..66a7479f3d6319e0da04ca544e324396043fd864 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs
+@@ -1,23 +1,36 @@
+ use super::*;
+ use crate::CellParameterBundleOwnerV1;
+-use crate::cell_parameter_bundle_journal_test_support::{digest, genesis, id, request, successor};
++use crate::cell_parameter_bundle_journal_test_support::digest;
++use crate::cell_parameter_bundle_journal_test_support::genesis;
++use crate::cell_parameter_bundle_journal_test_support::id;
++use crate::cell_parameter_bundle_journal_test_support::request;
++use crate::cell_parameter_bundle_journal_test_support::successor;
+ use pretty_assertions::assert_eq;
+ 
+ #[test]
+ fn canonical_records_preserve_full_requests_and_distinct_operation_ids() {
+     let bundle = genesis();
+-    let mut original = CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("owner");
++    let mut original =
++        CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("owner");
+     let first = request(bundle.clone(), "operation:first", Digest32::ZERO);
+     assert_ne!(first.operation_id, first.bundle.bundle_id);
+     let first_receipt = original.publish(first.clone()).expect("publish first");
+-    let second = request(successor(&bundle), "operation:second", first_receipt.head_digest);
++    let second = request(
++        successor(&bundle),
++        "operation:second",
++        first_receipt.head_digest,
++    );
+     let second_receipt = original.publish(second.clone()).expect("publish second");
+-    let mut cold = CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("cold owner");
++    let mut cold =
++        CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("cold owner");
+     for (request, receipt) in [(first, first_receipt), (second, second_receipt)] {
+         let bytes = encode_record(&request, &receipt).expect("encode exact request");
+         let decoded = decode_record(&bytes).expect("decode exact request");
+         assert_eq!(decoded, (request, receipt.clone()));
+-        assert_eq!(cold.publish(decoded.0).expect("original cold publish"), receipt);
++        assert_eq!(
++            cold.publish(decoded.0).expect("original cold publish"),
++            receipt
++        );
+     }
+     assert_eq!(cold.records(), original.records());
+     assert_eq!(cold.head_digest(), original.head_digest());
+@@ -45,7 +58,10 @@ fn malformed_version_length_tail_and_truncations_are_rejected() {
+     let mut posture = bytes;
+     *posture.last_mut().expect("posture") = 1;
+     assert!(decode_record(&posture).is_err());
+-    assert_eq!(decode_record(&vec![0; MAX_FRAME_BYTES + 1]), Err(E::Capacity));
++    assert_eq!(
++        decode_record(&vec![0; MAX_FRAME_BYTES + 1]),
++        Err(E::Capacity)
++    );
+ }
+ 
+ #[test]
+@@ -63,8 +79,13 @@ fn receipt_and_original_cas_identity_must_match_before_storage() {
+     let mut wrong_cas = original.clone();
+     wrong_cas.expected_head_digest = digest("other predecessor");
+     assert!(encode_record(&wrong_cas, &receipt).is_err());
+-    let replay = owner.publish(original.clone()).expect("exact idempotent replay");
+-    assert_eq!(replay.disposition, CellParameterBundleAppendDispositionV1::IdempotentReplay);
++    let replay = owner
++        .publish(original.clone())
++        .expect("exact idempotent replay");
++    assert_eq!(
++        replay.disposition,
++        CellParameterBundleAppendDispositionV1::IdempotentReplay
++    );
+     assert!(encode_record(&original, &replay).is_err());
+ }
+ 
+@@ -72,17 +93,39 @@ fn receipt_and_original_cas_identity_must_match_before_storage() {
+ fn rollback_full_body_and_historical_receipts_remain_distinct() {
+     let first = genesis();
+     let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).expect("owner");
+-    let first_receipt = owner.publish(request(first.clone(), "create:first", Digest32::ZERO))
++    let first_receipt = owner
++        .publish(request(first.clone(), "create:first", Digest32::ZERO))
+         .expect("first");
+-    let second_receipt = owner.publish(request(successor(&first), "create:second",
+-        first_receipt.head_digest)).expect("second");
+-    let rollback = owner.rollback_to_old_bundle(second_receipt.head_digest,
+-        &first.bundle_id, id("restore:first")).expect("rollback successor");
+-    let retained = request(owner.current().expect("current").clone(), "restore:first",
+-        second_receipt.head_digest);
++    let second_receipt = owner
++        .publish(request(
++            successor(&first),
++            "create:second",
++            first_receipt.head_digest,
++        ))
++        .expect("second");
++    let rollback = owner
++        .rollback_to_old_bundle(
++            second_receipt.head_digest,
++            &first.bundle_id,
++            id("restore:first"),
++        )
++        .expect("rollback successor");
++    let retained = request(
++        owner.current().expect("current").clone(),
++        "restore:first",
++        second_receipt.head_digest,
++    );
+     assert!(retained.bundle.rollback_target.is_some());
+-    assert_eq!(decode_record(&encode_record(&retained, &rollback).expect("encode rollback"))
+-        .expect("decode rollback"), (retained, rollback));
+-    assert_eq!(owner.replay_receipt(&first_receipt).expect("old historical ACK").bundle_id,
+-        first.bundle_id);
++    assert_eq!(
++        decode_record(&encode_record(&retained, &rollback).expect("encode rollback"))
++            .expect("decode rollback"),
++        (retained, rollback)
++    );
++    assert_eq!(
++        owner
++            .replay_receipt(&first_receipt)
++            .expect("old historical ACK")
++            .bundle_id,
++        first.bundle_id
++    );
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs
+index d7e28c1b53c76bfcd801f91268f55fb11ae0af27..ece5194ae7eba96bbaa3eb0b47b883011caa3062 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs
+@@ -1,11 +1,22 @@
+ //! Original bundle contract fixture shared only by the new journal controls.
+-use crate::{CasArtifactRefV1, CellArtifactManifestV1, CellBundlePredecessorV1,
+-    CellComponentModeV1, CellComponentRefV1, CellIdentityV1,
+-    CellParameterBundlePublishRequestV1, CellParameterBundleV1};
+-use codex_hepta_types::{Digest32, Generation, StableId};
++use crate::CasArtifactRefV1;
++use crate::CellArtifactManifestV1;
++use crate::CellBundlePredecessorV1;
++use crate::CellComponentModeV1;
++use crate::CellComponentRefV1;
++use crate::CellIdentityV1;
++use crate::CellParameterBundlePublishRequestV1;
++use crate::CellParameterBundleV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ 
+-pub(super) fn id(value: &str) -> StableId { StableId::new(value).expect("fixture ID") }
+-pub(super) fn digest(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
++pub(super) fn id(value: &str) -> StableId {
++    StableId::new(value).expect("fixture ID")
++}
++pub(super) fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
+ 
+ fn artifact(label: &str) -> CasArtifactRefV1 {
+     CasArtifactRefV1 {
+@@ -21,7 +32,8 @@ fn component(label: &str) -> CellComponentRefV1 {
+     CellComponentRefV1 {
+         component_id: id(&format!("component:{label}")),
+         mode: CellComponentModeV1::Reinitialized,
+-        artifact: artifact(label), source_artifact_digest: None,
++        artifact: artifact(label),
++        source_artifact_digest: None,
+         compatibility_digest: digest(&format!("component-compatibility:{label}")),
+     }
+ }
+@@ -30,18 +42,33 @@ pub(super) fn genesis() -> CellParameterBundleV1 {
+     let shared_base = artifact("base");
+     let adapter = component("adapter");
+     let head = component("head1");
+-    let artifact_manifest = CellArtifactManifestV1::from_entries(id("manifest:cell"),
+-        vec![shared_base.clone(), adapter.artifact.clone(), head.artifact.clone()]).expect("manifest");
++    let artifact_manifest = CellArtifactManifestV1::from_entries(
++        id("manifest:cell"),
++        vec![
++            shared_base.clone(),
++            adapter.artifact.clone(),
++            head.artifact.clone(),
++        ],
++    )
++    .expect("manifest");
+     let mut bundle = CellParameterBundleV1 {
+         bundle_id: id("bundle:1"),
+         identity: CellIdentityV1 {
+-            cell_id: id("cell:decision"), child_id: id("child:1"),
++            cell_id: id("cell:decision"),
++            child_id: id("child:1"),
+             generation: Generation::new(/*value*/ 1).expect("generation"),
+-            scope_digest: digest("scope:decision"), lineage_digest: Digest32::ZERO,
++            scope_digest: digest("scope:decision"),
++            lineage_digest: Digest32::ZERO,
+         },
+-        parent_predecessor: None, shared_base, adapter, head,
+-        state_schema_digest: digest("state"), optimizer_lineage_digest: digest("optimizer"),
+-        artifact_manifest, rollback_target: None, bundle_digest: Digest32::ZERO,
++        parent_predecessor: None,
++        shared_base,
++        adapter,
++        head,
++        state_schema_digest: digest("state"),
++        optimizer_lineage_digest: digest("optimizer"),
++        artifact_manifest,
++        rollback_target: None,
++        bundle_digest: Digest32::ZERO,
+     };
+     bundle.seal().expect("sealed genesis");
+     bundle
+@@ -54,24 +81,36 @@ pub(super) fn successor(parent: &CellParameterBundleV1) -> CellParameterBundleV1
+     child.identity.child_id = id(&format!("child:{}", generation.get()));
+     child.identity.generation = generation;
+     child.parent_predecessor = Some(CellBundlePredecessorV1 {
+-        bundle_id: parent.bundle_id.clone(), bundle_digest: parent.bundle_digest,
+-        generation: parent.identity.generation, lineage_digest: parent.identity.lineage_digest,
++        bundle_id: parent.bundle_id.clone(),
++        bundle_digest: parent.bundle_digest,
++        generation: parent.identity.generation,
++        lineage_digest: parent.identity.lineage_digest,
+     });
+     child.adapter.mode = CellComponentModeV1::Cloned;
+     child.adapter.source_artifact_digest = Some(parent.adapter.artifact.content_digest);
+     child.head = component(&format!("head{}", generation.get()));
+-    child.artifact_manifest = CellArtifactManifestV1::from_entries(id("manifest:cell"),
+-        vec![child.shared_base.clone(), child.adapter.artifact.clone(), child.head.artifact.clone()])
+-        .expect("manifest");
++    child.artifact_manifest = CellArtifactManifestV1::from_entries(
++        id("manifest:cell"),
++        vec![
++            child.shared_base.clone(),
++            child.adapter.artifact.clone(),
++            child.head.artifact.clone(),
++        ],
++    )
++    .expect("manifest");
+     child.rollback_target = None;
+     child.seal().expect("sealed successor");
+     child
+ }
+ 
+-pub(super) fn request(bundle: CellParameterBundleV1, operation: &str, expected: Digest32)
+-    -> CellParameterBundlePublishRequestV1
+-{
++pub(super) fn request(
++    bundle: CellParameterBundleV1,
++    operation: &str,
++    expected: Digest32,
++) -> CellParameterBundlePublishRequestV1 {
+     CellParameterBundlePublishRequestV1 {
+-        operation_id: id(operation), expected_head_digest: expected, bundle,
++        operation_id: id(operation),
++        expected_head_digest: expected,
++        bundle,
+     }
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs
+index a7290e2f050aba970ebd5628a0c70f6b27440170..72a11bfcc0a1f60a7113dbe44ad3c6b2269ee2a7 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs
+@@ -1,44 +1,86 @@
+ use super::*;
+-use crate::{ArtifactStorageError, FileCellBundleJournalWitnessV1};
++use crate::ArtifactStorageError;
++use crate::FileCellBundleJournalWitnessV1;
+ use crate::cell_parameter_bundle::digest_head;
+-use crate::cell_parameter_bundle_journal_test_support::{digest, genesis, id, request, successor};
++use crate::cell_parameter_bundle_journal_test_support::digest;
++use crate::cell_parameter_bundle_journal_test_support::genesis;
++use crate::cell_parameter_bundle_journal_test_support::id;
++use crate::cell_parameter_bundle_journal_test_support::request;
++use crate::cell_parameter_bundle_journal_test_support::successor;
+ use pretty_assertions::assert_eq;
+ use std::fs::OpenOptions;
+-use std::path::{Path, PathBuf};
++use std::path::Path;
++use std::path::PathBuf;
+ 
+-struct Files { directory: tempfile::TempDir, identity: Identity }
++struct Files {
++    directory: tempfile::TempDir,
++    identity: Identity,
++}
+ impl Files {
+     fn new() -> Self {
+-        Self { directory: tempfile::tempdir().expect("private fixture directory"),
+-            identity: Identity { scope_digest: genesis().identity.scope_digest,
+-                storage_binding: digest("original-storage") } }
++        Self {
++            directory: tempfile::tempdir().expect("private fixture directory"),
++            identity: Identity {
++                scope_digest: genesis().identity.scope_digest,
++                storage_binding: digest("original-storage"),
++            },
++        }
++    }
++    fn journal(&self) -> PathBuf {
++        self.directory.path().join("bundles")
++    }
++    fn witness(&self) -> PathBuf {
++        self.directory.path().join("witness")
+     }
+-    fn journal(&self) -> PathBuf { self.directory.path().join("bundles") }
+-    fn witness(&self) -> PathBuf { self.directory.path().join("witness") }
+     fn create_witness(&self, limit: usize) -> FileCellBundleJournalWitnessV1 {
+         FileCellBundleJournalWitnessV1::create(
+             CreateOnlyArtifactFile::create(self.witness()).expect("create witness"),
+-            self.identity, limit).expect("original witness")
++            self.identity,
++            limit,
++        )
++        .expect("original witness")
+     }
+     fn create(&self, limit: usize) -> CellParameterBundleJournalV1<FileCellBundleJournalWitnessV1> {
+         let witness = self.create_witness(limit);
+         CellParameterBundleJournalV1::create(
+             CreateOnlyArtifactFile::create(self.journal()).expect("create journal"),
+-            witness, self.identity, limit).expect("original journal")
++            witness,
++            self.identity,
++            limit,
++        )
++        .expect("original journal")
+     }
+-    fn open(&self, limit: usize) -> Result<CellParameterBundleJournalV1<FileCellBundleJournalWitnessV1>, E> {
+-        let witness = FileCellBundleJournalWitnessV1::open(open_file(&self.witness()),
+-            self.identity, limit)?;
+-        CellParameterBundleJournalV1::open(open_file(&self.journal()), witness, self.identity, limit)
++    fn open(
++        &self,
++        limit: usize,
++    ) -> Result<CellParameterBundleJournalV1<FileCellBundleJournalWitnessV1>, E> {
++        let witness =
++            FileCellBundleJournalWitnessV1::open(open_file(&self.witness()), self.identity, limit)?;
++        CellParameterBundleJournalV1::open(
++            open_file(&self.journal()),
++            witness,
++            self.identity,
++            limit,
++        )
+     }
+ }
+ 
+ fn open_file(path: &Path) -> File {
+-    OpenOptions::new().read(true).write(true).open(path).expect("open original file")
++    OpenOptions::new()
++        .read(true)
++        .write(true)
++        .open(path)
++        .expect("open original file")
++}
++fn bytes(path: &Path) -> Vec<u8> {
++    std::fs::read(path).expect("read original bytes")
+ }
+-fn bytes(path: &Path) -> Vec<u8> { std::fs::read(path).expect("read original bytes") }
+ fn replace_bytes(path: &Path, value: &[u8]) {
+-    let mut file = OpenOptions::new().write(true).truncate(true).open(path).expect("fixture mutation");
++    let mut file = OpenOptions::new()
++        .write(true)
++        .truncate(true)
++        .open(path)
++        .expect("fixture mutation");
+     file.write_all(value).expect("write fixture bytes");
+     file.sync_all().expect("sync fixture mutation");
+ }
+@@ -52,26 +94,63 @@ fn original_file_cold_open_replays_full_requests_and_historical_ack() {
+     let files = Files::new();
+     let mut journal = files.create(/*limit*/ 4);
+     let first = genesis();
+-    let first_request = request(first.clone(), "operation:separate-from-bundle", Digest32::ZERO);
+-    let first_receipt = journal.publish(first_request.clone()).expect("durable first");
++    let first_request = request(
++        first.clone(),
++        "operation:separate-from-bundle",
++        Digest32::ZERO,
++    );
++    let first_receipt = journal
++        .publish(first_request.clone())
++        .expect("durable first");
+     let second = successor(&first);
+-    let second_receipt = journal.publish(request(second.clone(), "operation:second",
+-        first_receipt.head_digest)).expect("durable second");
++    let second_receipt = journal
++        .publish(request(
++            second,
++            "operation:second",
++            first_receipt.head_digest,
++        ))
++        .expect("durable second");
+     let mut rollback_owner = journal.owner().expect("healthy").clone();
+-    let rollback_receipt = rollback_owner.rollback_to_old_bundle(second_receipt.head_digest,
+-        &first.bundle_id, id("restore:first")).expect("original rollback plan");
+-    let rollback = rollback_owner.current().expect("rollback successor").clone();
+-    assert_eq!(journal.publish(request(rollback.clone(), "restore:first", second_receipt.head_digest))
+-        .expect("durable rollback successor"), rollback_receipt);
++    let rollback_receipt = rollback_owner
++        .rollback_to_old_bundle(
++            second_receipt.head_digest,
++            &first.bundle_id,
++            id("restore:first"),
++        )
++        .expect("original rollback plan");
++    let rollback = rollback_owner
++        .current()
++        .expect("rollback successor")
++        .clone();
++    assert_eq!(
++        journal
++            .publish(request(
++                rollback.clone(),
++                "restore:first",
++                second_receipt.head_digest
++            ))
++            .expect("durable rollback successor"),
++        rollback_receipt
++    );
+     let original_records = journal.owner().expect("healthy").records().to_vec();
+     let anchor = journal.current_anchor().expect("current witness");
+     drop(journal);
+     let before = bytes(&files.journal());
+     let mut cold = files.open(/*limit*/ 4).expect("cold original files");
+-    assert_eq!(cold.owner().expect("cold owner").records(), original_records);
++    assert_eq!(
++        cold.owner().expect("cold owner").records(),
++        original_records
++    );
+     assert_eq!(cold.current_anchor().expect("cold anchor"), anchor);
+-    assert_eq!(cold.publish(first_request).expect("historical operation"), replayed(first_receipt.clone()));
+-    assert_eq!(cold.replay_receipt(&second_receipt).expect("historical receipt"), replayed(second_receipt));
++    assert_eq!(
++        cold.publish(first_request).expect("historical operation"),
++        replayed(first_receipt.clone())
++    );
++    assert_eq!(
++        cold.replay_receipt(&second_receipt)
++            .expect("historical receipt"),
++        replayed(second_receipt)
++    );
+     assert_eq!(cold.owner().expect("owner").current(), Some(&rollback));
+     assert_eq!(bytes(&files.journal()), before);
+     let mut wrong_operation = first_receipt;
+@@ -95,8 +174,19 @@ fn invalid_requests_and_capacity_leave_both_durable_files_unchanged() {
+     let mut wrong_scope = genesis();
+     wrong_scope.identity.scope_digest = digest("other scope");
+     wrong_scope.seal().expect("other valid scope");
+-    assert!(journal.publish(request(wrong_scope, "operation:other-scope", receipt.head_digest)).is_err());
+-    assert_eq!(journal.publish(initial).expect("replay at capacity"), replayed(receipt));
++    assert!(
++        journal
++            .publish(request(
++                wrong_scope,
++                "operation:other-scope",
++                receipt.head_digest
++            ))
++            .is_err()
++    );
++    assert_eq!(
++        journal.publish(initial).expect("replay at capacity"),
++        replayed(receipt)
++    );
+     assert_eq!((bytes(&files.journal()), bytes(&files.witness())), before);
+ }
+ 
+@@ -104,20 +194,38 @@ fn invalid_requests_and_capacity_leave_both_durable_files_unchanged() {
+ fn original_journal_and_witness_files_exclude_second_writers() {
+     let files = Files::new();
+     let journal = files.create(/*limit*/ 3);
+-    assert!(matches!(FileCellBundleJournalWitnessV1::open(open_file(&files.witness()),
+-        files.identity, /*max_records*/ 3), Err(E::Storage(ArtifactStorageError::Busy))));
+-    assert!(matches!(lock(open_file(&files.journal()), LockKind::Exclusive),
+-        Err(ArtifactStorageError::Busy)));
++    assert!(matches!(
++        FileCellBundleJournalWitnessV1::open(
++            open_file(&files.witness()),
++            files.identity,
++            /*max_records*/ 3
++        ),
++        Err(E::Storage(ArtifactStorageError::Busy))
++    ));
++    assert!(matches!(
++        lock(open_file(&files.journal()), LockKind::Exclusive),
++        Err(ArtifactStorageError::Busy)
++    ));
+     drop(journal);
+     assert!(files.open(/*limit*/ 3).is_ok());
+ }
+ 
+ #[derive(Clone, Copy)]
+-enum Fault { BeforeWitness, AfterDurableWitness }
+-struct FaultOnce { original: FileCellBundleJournalWitnessV1, fault: Option<Fault> }
++enum Fault {
++    BeforeWitness,
++    AfterDurableWitness,
++}
++struct FaultOnce {
++    original: FileCellBundleJournalWitnessV1,
++    fault: Option<Fault>,
++}
+ impl CellBundleJournalWitnessV1 for FaultOnce {
+-    fn identity(&self) -> Identity { self.original.identity() }
+-    fn current(&self) -> Result<Option<Anchor>, E> { self.original.current() }
++    fn identity(&self) -> Identity {
++        self.original.identity()
++    }
++    fn current(&self) -> Result<Option<Anchor>, E> {
++        self.original.current()
++    }
+     fn compare_and_swap(&mut self, expected: Option<Anchor>, next: Anchor) -> Result<(), E> {
+         match self.fault.take() {
+             Some(Fault::BeforeWitness) => Err(E::Storage(ArtifactStorageError::Unavailable)),
+@@ -132,25 +240,50 @@ impl CellBundleJournalWitnessV1 for FaultOnce {
+ 
+ fn cold_after_lost_ack(fault: Fault) {
+     let files = Files::new();
+-    let witness = FaultOnce { original: files.create_witness(/*limit*/ 3), fault: Some(fault) };
++    let witness = FaultOnce {
++        original: files.create_witness(/*limit*/ 3),
++        fault: Some(fault),
++    };
+     let mut journal = CellParameterBundleJournalV1::create(
+         CreateOnlyArtifactFile::create(files.journal()).expect("create journal"),
+-        witness, files.identity, /*max_records*/ 3).expect("journal");
++        witness,
++        files.identity,
++        /*max_records*/ 3,
++    )
++    .expect("journal");
+     let initial = request(genesis(), "operation:lost-ack", Digest32::ZERO);
+-    assert!(matches!(journal.publish(initial.clone()), Err(E::CommitUncertain(_))));
++    assert!(matches!(
++        journal.publish(initial.clone()),
++        Err(E::CommitUncertain(_))
++    ));
+     assert!(matches!(journal.owner(), Err(E::RecoveryRequired)));
+-    assert!(matches!(journal.publish(initial.clone()), Err(E::RecoveryRequired)));
++    assert!(matches!(
++        journal.publish(initial.clone()),
++        Err(E::RecoveryRequired)
++    ));
+     let original_file = bytes(&files.journal());
+     drop(journal);
+-    let mut cold = files.open(/*limit*/ 3).expect("recover complete original frame");
++    let mut cold = files
++        .open(/*limit*/ 3)
++        .expect("recover complete original frame");
+     let replay = cold.publish(initial.clone()).expect("read original ACK");
+     assert_eq!(replay.operation_id, initial.operation_id);
+     assert_eq!(replay.bundle_id, initial.bundle.bundle_id);
+-    assert_eq!(replay.disposition, CellParameterBundleAppendDispositionV1::IdempotentReplay);
++    assert_eq!(
++        replay.disposition,
++        CellParameterBundleAppendDispositionV1::IdempotentReplay
++    );
+     assert_eq!(cold.owner().expect("owner").records(), &[initial.bundle]);
+     assert_eq!(bytes(&files.journal()), original_file);
+     drop(cold);
+-    assert_eq!(files.open(/*limit*/ 3).expect("second reopen").replay_receipt(&replay).expect("original receipt"), replay);
++    assert_eq!(
++        files
++            .open(/*limit*/ 3)
++            .expect("second reopen")
++            .replay_receipt(&replay)
++            .expect("original receipt"),
++        replay
++    );
+ }
+ 
+ #[test]
+@@ -167,15 +300,22 @@ fn incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved() {
+     let files = Files::new();
+     let mut journal = files.create(/*limit*/ 3);
+     let first = genesis();
+-    let receipt = journal.publish(request(first.clone(), "operation:first", Digest32::ZERO)).expect("first");
++    let receipt = journal
++        .publish(request(first, "operation:first", Digest32::ZERO))
++        .expect("first");
+     let stable = bytes(&files.journal());
+     drop(journal);
+     let mut tail = stable.clone();
+     tail.extend_from_slice(&100_u32.to_be_bytes());
+     tail.extend_from_slice(&[1; 21]);
+     replace_bytes(&files.journal(), &tail);
+-    let cold = files.open(/*limit*/ 3).expect("trim unwitnessed incomplete tail");
+-    assert_eq!(cold.replay_receipt(&receipt).expect("same ACK"), replayed(receipt));
++    let cold = files
++        .open(/*limit*/ 3)
++        .expect("trim unwitnessed incomplete tail");
++    assert_eq!(
++        cold.replay_receipt(&receipt).expect("same ACK"),
++        replayed(receipt)
++    );
+     assert_eq!(bytes(&files.journal()), stable);
+ }
+ 
+@@ -183,15 +323,23 @@ fn incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved() {
+ fn missing_witnessed_history_is_rejected_without_repair() {
+     let files = Files::new();
+     let mut journal = files.create(/*limit*/ 3);
+-    journal.publish(request(genesis(), "operation:acked", Digest32::ZERO)).expect("ACK");
++    journal
++        .publish(request(genesis(), "operation:acked", Digest32::ZERO))
++        .expect("ACK");
+     drop(journal);
+     let mut damaged = bytes(&files.journal());
+     damaged.truncate(damaged.len() - 7);
+     replace_bytes(&files.journal(), &damaged);
+-    assert!(matches!(files.open(/*limit*/ 3), Err(E::AcknowledgedHistoryMissing)));
++    assert!(matches!(
++        files.open(/*limit*/ 3),
++        Err(E::AcknowledgedHistoryMissing)
++    ));
+     assert_eq!(bytes(&files.journal()), damaged);
+     replace_bytes(&files.journal(), &damaged[..HEADER_BYTES]);
+-    assert!(matches!(files.open(/*limit*/ 3), Err(E::AcknowledgedHistoryMissing)));
++    assert!(matches!(
++        files.open(/*limit*/ 3),
++        Err(E::AcknowledgedHistoryMissing)
++    ));
+     assert_eq!(bytes(&files.journal()).len(), HEADER_BYTES);
+ }
+ 
+@@ -210,9 +358,19 @@ fn cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt()
+     assert_eq!(bytes(&files.journal()), corrupted);
+     let mut incorrect = receipt;
+     incorrect.sequence = 2;
+-    incorrect.head_digest = digest_head(first.expected_head_digest, /*sequence*/ 2, first.bundle.bundle_digest);
++    incorrect.head_digest = digest_head(
++        first.expected_head_digest,
++        /*sequence*/ 2,
++        first.bundle.bundle_digest,
++    );
+     let payload = encode_record(&first, &incorrect).expect("internally consistent wrong sequence");
+-    let anchor = frame_anchor(files.identity, /*previous*/ None, &payload, incorrect.head_digest).expect("frame");
++    let anchor = frame_anchor(
++        files.identity,
++        /*previous*/ None,
++        &payload,
++        incorrect.head_digest,
++    )
++    .expect("frame");
+     let mut substituted = files.identity.header(MAGIC);
+     substituted.extend_from_slice(&(payload.len() as u32).to_be_bytes());
+     substituted.extend_from_slice(&payload);
+@@ -233,8 +391,14 @@ fn wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused() {
+     drop(journal);
+     let mut wrong = files.identity;
+     wrong.storage_binding = digest("other storage");
+-    assert!(matches!(FileCellBundleJournalWitnessV1::open(open_file(&files.witness()),
+-        wrong, /*max_records*/ 3), Err(E::Identity)));
++    assert!(matches!(
++        FileCellBundleJournalWitnessV1::open(
++            open_file(&files.witness()),
++            wrong,
++            /*max_records*/ 3
++        ),
++        Err(E::Identity)
++    ));
+     let original = bytes(&files.witness());
+     replace_bytes(&files.witness(), &[]);
+     assert!(matches!(files.open(/*limit*/ 3), Err(E::Corrupt)));
+@@ -243,6 +407,8 @@ fn wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused() {
+     replace_bytes(&files.witness(), &partial);
+     assert!(matches!(files.open(/*limit*/ 3), Err(E::Corrupt)));
+     replace_bytes(&files.witness(), &original);
+-    open_file(&files.journal()).set_len(MAX_JOURNAL_BYTES + 1).expect("sparse over-limit file");
++    open_file(&files.journal())
++        .set_len(MAX_JOURNAL_BYTES + 1)
++        .expect("sparse over-limit file");
+     assert!(matches!(files.open(/*limit*/ 3), Err(E::Capacity)));
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs
+index 4088a934938039cda66bf2b7d06f8f086fc13a85..c54e5699827dc4b7c5d8a6d48c7c3c50a883ffbb 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_types.rs
+@@ -1,10 +1,11 @@
+ //! Identity and host witness contract for the bundle-only durable journal.
+ //! These values carry no selection, source, state-mutation or effect authority.
+ 
++use crate::ArtifactStorageError;
++use crate::CellParameterBundleErrorV1;
++use codex_hepta_types::Digest32;
+ use std::error::Error;
+ use std::fmt;
+-use codex_hepta_types::Digest32;
+-use crate::{ArtifactStorageError, CellParameterBundleErrorV1};
+ 
+ pub(crate) const MAX_RECORDS: usize = 4_096;
+ pub(crate) const MAX_FRAME_BYTES: usize = 32 * 1024;
+@@ -102,19 +103,29 @@ impl Error for CellBundleJournalErrorV1 {
+             Self::Owner(error) => Some(error),
+             Self::Storage(error) => Some(error),
+             Self::CommitUncertain(error) => Some(error.as_ref()),
+-            Self::Identity | Self::Capacity | Self::Corrupt | Self::WitnessConflict
+-            | Self::AcknowledgedHistoryMissing | Self::RecoveryRequired => None,
++            Self::Identity
++            | Self::Capacity
++            | Self::Corrupt
++            | Self::WitnessConflict
++            | Self::AcknowledgedHistoryMissing
++            | Self::RecoveryRequired => None,
+         }
+     }
+ }
+ impl From<CellParameterBundleErrorV1> for CellBundleJournalErrorV1 {
+-    fn from(error: CellParameterBundleErrorV1) -> Self { Self::Owner(error) }
++    fn from(error: CellParameterBundleErrorV1) -> Self {
++        Self::Owner(error)
++    }
+ }
+ impl From<ArtifactStorageError> for CellBundleJournalErrorV1 {
+-    fn from(error: ArtifactStorageError) -> Self { Self::Storage(error) }
++    fn from(error: ArtifactStorageError) -> Self {
++        Self::Storage(error)
++    }
+ }
+ impl From<std::io::Error> for CellBundleJournalErrorV1 {
+-    fn from(error: std::io::Error) -> Self { Self::Storage(error.into()) }
++    fn from(error: std::io::Error) -> Self {
++        Self::Storage(error.into())
++    }
+ }
+ 
+ pub(crate) fn check_limit(max_records: usize) -> Result<(), CellBundleJournalErrorV1> {
+diff --git a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs
+index 6945cb499d499d4a3d3de8ef35fea59b215c6996..e38fae6827f33ab76fa6f1eaf4c5d040025aad85 100644
+--- a/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs
++++ b/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs
+@@ -3,16 +3,22 @@
+ //! durability. Replacing both this file and the journal with an old valid pair
+ //! is outside this local witness's trust guarantee; digests grant no authority.
+ 
+-use std::fs::File;
+-use std::io::{Read, Seek, SeekFrom, Write};
+-use codex_hepta_types::Digest32;
+ use crate::CreateOnlyArtifactFile;
+-use crate::cell_parameter_bundle_journal_types::{
+-    CellBundleJournalAnchorV1 as Anchor, CellBundleJournalErrorV1 as E,
+-    CellBundleJournalIdentityV1 as Identity, CellBundleJournalWitnessV1,
+-    HEADER_BYTES, check_limit,
+-};
+-use crate::storage::{LockKind, LockedFile, lock};
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalAnchorV1 as Anchor;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalErrorV1 as E;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalIdentityV1 as Identity;
++use crate::cell_parameter_bundle_journal_types::CellBundleJournalWitnessV1;
++use crate::cell_parameter_bundle_journal_types::HEADER_BYTES;
++use crate::cell_parameter_bundle_journal_types::check_limit;
++use crate::storage::LockKind;
++use crate::storage::LockedFile;
++use crate::storage::lock;
++use codex_hepta_types::Digest32;
++use std::fs::File;
++use std::io::Read;
++use std::io::Seek;
++use std::io::SeekFrom;
++use std::io::Write;
+ 
+ const MAGIC: &[u8; 8] = b"HPTABW01";
+ const RECORD_BYTES: usize = 104;
+@@ -29,17 +35,28 @@ pub struct FileCellBundleJournalWitnessV1 {
+ }
+ 
+ impl FileCellBundleJournalWitnessV1 {
+-    pub fn create(file: CreateOnlyArtifactFile, identity: Identity, max_records: usize)
+-        -> Result<Self, E>
+-    {
++    pub fn create(
++        file: CreateOnlyArtifactFile,
++        identity: Identity,
++        max_records: usize,
++    ) -> Result<Self, E> {
+         identity.validate()?;
+         check_limit(max_records)?;
+         let mut file = lock(file.0, LockKind::Exclusive)?;
+-        if file.0.metadata()?.len() != 0 { return Err(E::Corrupt); }
+-        file.0.write_all(&identity.header(MAGIC))
++        if file.0.metadata()?.len() != 0 {
++            return Err(E::Corrupt);
++        }
++        file.0
++            .write_all(&identity.header(MAGIC))
+             .and_then(|()| file.0.sync_all())
+             .map_err(|error| E::CommitUncertain(Box::new(error.into())))?;
+-        Ok(Self { file, identity, current: None, max_records, healthy: true })
++        Ok(Self {
++            file,
++            identity,
++            current: None,
++            max_records,
++            healthy: true,
++        })
+     }
+ 
+     pub fn open(file: File, identity: Identity, max_records: usize) -> Result<Self, E> {
+@@ -48,7 +65,8 @@ impl FileCellBundleJournalWitnessV1 {
+         let mut file = lock(file, LockKind::Exclusive)?;
+         let length = file.0.metadata()?.len();
+         let maximum = (HEADER_BYTES + max_records * RECORD_BYTES) as u64;
+-        if length < HEADER_BYTES as u64 || length > maximum
++        if length < HEADER_BYTES as u64
++            || length > maximum
+             || !(length - HEADER_BYTES as u64).is_multiple_of(RECORD_BYTES as u64)
+         {
+             return Err(E::Corrupt);
+@@ -56,35 +74,56 @@ impl FileCellBundleJournalWitnessV1 {
+         file.0.rewind()?;
+         let mut header = [0; HEADER_BYTES];
+         file.0.read_exact(&mut header)?;
+-        if header.as_slice() != identity.header(MAGIC).as_slice() { return Err(E::Identity); }
++        if header.as_slice() != identity.header(MAGIC).as_slice() {
++            return Err(E::Identity);
++        }
+         let mut current = None;
+         for _ in 0..(length - HEADER_BYTES as u64) / RECORD_BYTES as u64 {
+             let mut record = [0; RECORD_BYTES];
+             file.0.read_exact(&mut record)?;
+             let next = Anchor {
+                 sequence: u64::from_be_bytes(record[..8].try_into().map_err(|_| E::Corrupt)?),
+-                frame_digest: Digest32::from_array(record[8..40].try_into().map_err(|_| E::Corrupt)?),
+-                owner_head_digest: Digest32::from_array(record[40..72].try_into().map_err(|_| E::Corrupt)?),
++                frame_digest: Digest32::from_array(
++                    record[8..40].try_into().map_err(|_| E::Corrupt)?,
++                ),
++                owner_head_digest: Digest32::from_array(
++                    record[40..72].try_into().map_err(|_| E::Corrupt)?,
++                ),
+             };
+             next.validate(current)?;
+-            let retained = Digest32::from_array(record[72..104].try_into().map_err(|_| E::Corrupt)?);
++            let retained =
++                Digest32::from_array(record[72..104].try_into().map_err(|_| E::Corrupt)?);
+             if checksum(identity, current, next) != retained {
+                 return Err(E::Corrupt);
+             }
+             current = Some(next);
+         }
+-        if file.0.metadata()?.len() != length { return Err(E::Corrupt); }
++        if file.0.metadata()?.len() != length {
++            return Err(E::Corrupt);
++        }
+         // A complete lost-ACK witness record is made durable before use.
+-        file.0.sync_all().map_err(|error| E::CommitUncertain(Box::new(error.into())))?;
+-        Ok(Self { file, identity, current, max_records, healthy: true })
++        file.0
++            .sync_all()
++            .map_err(|error| E::CommitUncertain(Box::new(error.into())))?;
++        Ok(Self {
++            file,
++            identity,
++            current,
++            max_records,
++            healthy: true,
++        })
+     }
+ }
+ 
+ impl CellBundleJournalWitnessV1 for FileCellBundleJournalWitnessV1 {
+-    fn identity(&self) -> Identity { self.identity }
++    fn identity(&self) -> Identity {
++        self.identity
++    }
+ 
+     fn current(&self) -> Result<Option<Anchor>, E> {
+-        if !self.healthy { return Err(E::RecoveryRequired); }
++        if !self.healthy {
++            return Err(E::RecoveryRequired);
++        }
+         let records = self.current.map_or(0, |anchor| anchor.sequence);
+         if self.file.0.metadata()?.len() != HEADER_BYTES as u64 + records * RECORD_BYTES as u64 {
+             return Err(E::Corrupt);
+@@ -93,21 +132,29 @@ impl CellBundleJournalWitnessV1 for FileCellBundleJournalWitnessV1 {
+     }
+ 
+     fn compare_and_swap(&mut self, expected: Option<Anchor>, next: Anchor) -> Result<(), E> {
+-        if self.current()? != expected { return Err(E::WitnessConflict); }
++        if self.current()? != expected {
++            return Err(E::WitnessConflict);
++        }
+         next.validate(expected)?;
+-        if next.sequence > self.max_records as u64 { return Err(E::Capacity); }
++        if next.sequence > self.max_records as u64 {
++            return Err(E::Capacity);
++        }
+         let mut record = next.bytes();
+         record.extend_from_slice(checksum(self.identity, expected, next).as_array());
+         self.healthy = false;
+         let persist = (|| -> Result<(), E> {
+             let length = HEADER_BYTES as u64
+                 + expected.map_or(0, |anchor| anchor.sequence) * RECORD_BYTES as u64;
+-            if self.file.0.seek(SeekFrom::End(0))? != length { return Err(E::Corrupt); }
++            if self.file.0.seek(SeekFrom::End(0))? != length {
++                return Err(E::Corrupt);
++            }
+             self.file.0.write_all(&record)?;
+             self.file.0.sync_all()?;
+             Ok(())
+         })();
+-        if let Err(error) = persist { return Err(E::CommitUncertain(Box::new(error))); }
++        if let Err(error) = persist {
++            return Err(E::CommitUncertain(Box::new(error)));
++        }
+         self.current = Some(next);
+         self.healthy = true;
+         Ok(())
+@@ -117,7 +164,10 @@ impl CellBundleJournalWitnessV1 for FileCellBundleJournalWitnessV1 {
+ fn checksum(identity: Identity, previous: Option<Anchor>, next: Anchor) -> Digest32 {
+     let prior = previous.map_or_else(|| vec![0; 72], Anchor::bytes);
+     Digest32::of_parts(&[
+-        b"hepta.cell-bundle.witness-record.v1\0", identity.scope_digest.as_array(),
+-        identity.storage_binding.as_array(), &prior, &next.bytes(),
++        b"hepta.cell-bundle.witness-record.v1\0",
++        identity.scope_digest.as_array(),
++        identity.storage_binding.as_array(),
++        &prior,
++        &next.bytes(),
+     ])
+ }
+diff --git a/codex-rs/hepta-learning-artifacts/src/lib.rs b/codex-rs/hepta-learning-artifacts/src/lib.rs
+index a09cccd3be826029f8a5767ebe66c0a3ec266c88..f0ca0e3250c14e3bf1ff6fe607acff06c2d89cd3 100644
+--- a/codex-rs/hepta-learning-artifacts/src/lib.rs
++++ b/codex-rs/hepta-learning-artifacts/src/lib.rs
+@@ -9,13 +9,13 @@ mod admin;
+ mod admission_v3;
+ mod cell_bundle;
+ mod cell_parameter_bundle;
+-mod cell_parameter_bundle_owner;
+ mod cell_parameter_bundle_journal;
+ mod cell_parameter_bundle_journal_codec;
+-mod cell_parameter_bundle_journal_witness;
+-mod cell_parameter_bundle_journal_types;
+ #[cfg(test)]
+ mod cell_parameter_bundle_journal_test_support;
++mod cell_parameter_bundle_journal_types;
++mod cell_parameter_bundle_journal_witness;
++mod cell_parameter_bundle_owner;
+ mod closure_v2;
+ mod dataset_revocation;
+ mod durable_snapshots;
+@@ -80,13 +80,13 @@ pub use cell_parameter_bundle::CellParameterBundleErrorV1;
+ pub use cell_parameter_bundle::CellParameterBundlePublishRequestV1;
+ pub use cell_parameter_bundle::CellParameterBundleReceiptV1;
+ pub use cell_parameter_bundle::CellParameterBundleV1;
+-pub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;
+ pub use cell_parameter_bundle_journal::CellParameterBundleJournalV1;
+-pub use cell_parameter_bundle_journal_witness::FileCellBundleJournalWitnessV1;
+ pub use cell_parameter_bundle_journal_types::CellBundleJournalAnchorV1;
+ pub use cell_parameter_bundle_journal_types::CellBundleJournalErrorV1;
+ pub use cell_parameter_bundle_journal_types::CellBundleJournalIdentityV1;
+ pub use cell_parameter_bundle_journal_types::CellBundleJournalWitnessV1;
++pub use cell_parameter_bundle_journal_witness::FileCellBundleJournalWitnessV1;
++pub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;
+ pub use closure_v2::ArtifactClosureError;
+ pub use closure_v2::ArtifactLifecycleEventV1;
+ pub use closure_v2::ArtifactLifecycleStateV1;
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs b/codex-rs/hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs
+index fe1769c8cc95a1bb9974189352f7efeaafdc4c24..705e8eb50b7d7c5cabafad3d576036ae1128b739 100644
+--- a/codex-rs/hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_snapshot_reuse_tests.rs
+@@ -141,7 +141,7 @@ fn owner_v2_snapshot_reuse_still_reads_changed_truncated_grown_and_oversized_inp
+     changed[0] ^= 1;
+     let mut truncated = original.clone();
+     truncated.pop();
+-    let mut grown = original.clone();
++    let mut grown = original;
+     grown.push(b'\n');
+     for (label, bytes) in [
+         ("changed", changed),
+diff --git a/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py b/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py
+index 2a6535939811fe811fe3db198868ded40a1b3eaa..6163584398c869fa6dc998258a346a5f29d784bc 100644
+--- a/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py
++++ b/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py
+@@ -28,13 +28,15 @@ FORMAT_BASE = "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+ SCHEMA = "hepta.cell-bundle-journal-qualification.v1"
+ SCOPE = "bundle-owner-file-witness-canonical-replay-13"
+ REQUEST = "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json"
+-ADDED_PATHS = frozenset([
+-    ".github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml",
+-    "scripts/hepta_cell_bundle_journal_ubuntu_qualification.py",
+-    "scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py",
+-    "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json",
+-    "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_SCOPE_ZH.md"
+-])
++ADDED_PATHS = frozenset(
++    [
++        ".github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml",
++        "scripts/hepta_cell_bundle_journal_ubuntu_qualification.py",
++        "scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py",
++        "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json",
++        "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_SCOPE_ZH.md",
++    ]
++)
+ PRESERVED_BLOBS = {
+     ".github/workflows/hepta-cell-continual-ubuntu-qualification.yml": "43b7603d343ed950afc475d18a4b8b490411e127",
+     "scripts/hepta_cell_ubuntu_qualification.py": "b381dec2c2dc57ca1ba8085709172495ee9673dd",
+@@ -62,7 +64,7 @@ PRESERVED_BLOBS = {
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs": "d7e28c1b53c76bfcd801f91268f55fb11ae0af27",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs": "0beec915e6a932d057d323d9ce5bfbdab9b56896",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": "a7290e2f050aba970ebd5628a0c70f6b27440170",
+-    "codex-rs/hepta-learning-artifacts/src/lib.rs": "a09cccd3be826029f8a5767ebe66c0a3ec266c88"
++    "codex-rs/hepta-learning-artifacts/src/lib.rs": "a09cccd3be826029f8a5767ebe66c0a3ec266c88",
+ }
+ TEST_BINARY = "codex-hepta-learning-artifacts"
+ TEST_NAMES = [
+@@ -78,78 +80,132 @@ TEST_NAMES = [
+     "cell_parameter_bundle_journal::tests::incomplete_unwitnessed_tail_is_trimmed_only_after_original_ack_is_proved",
+     "cell_parameter_bundle_journal::tests::missing_witnessed_history_is_rejected_without_repair",
+     "cell_parameter_bundle_journal::tests::cold_replay_rejects_tampered_body_and_independently_rehashed_wrong_receipt",
+-    "cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused"
++    "cell_parameter_bundle_journal::tests::wrong_identity_empty_or_torn_witness_and_oversized_journal_are_refused",
+ ]
+ named_cases = components.named_cases
+ 
+ 
+ def plan():
+     return [
+-        ("01-bundle-journal", [
+-            "just", "test", "--locked", "-p", "codex-hepta-learning-artifacts",
+-            "--lib", "cell_parameter_bundle_journal", "--test-threads=1",
+-        ], 13),
++        (
++            "01-bundle-journal",
++            [
++                "just",
++                "test",
++                "--locked",
++                "-p",
++                "codex-hepta-learning-artifacts",
++                "--lib",
++                "cell_parameter_bundle_journal",
++                "--test-threads=1",
++            ],
++            13,
++        ),
+     ]
+ 
+ 
+ def require_context(environment, system):
+-    if (system != "linux" or environment.get("RUNNER_ENVIRONMENT") != "github-hosted"
+-            or environment.get("RUNNER_OS") != "Linux"
+-            or environment.get("GITHUB_REPOSITORY") != REPOSITORY
+-            or environment.get("GITHUB_REF") != BRANCH
+-            or environment.get("GITHUB_EVENT_NAME") != "push"):
+-        raise ValueError("only the explicit bundle-journal hosted Linux push is admitted")
++    if (
++        system != "linux"
++        or environment.get("RUNNER_ENVIRONMENT") != "github-hosted"
++        or environment.get("RUNNER_OS") != "Linux"
++        or environment.get("GITHUB_REPOSITORY") != REPOSITORY
++        or environment.get("GITHUB_REF") != BRANCH
++        or environment.get("GITHUB_EVENT_NAME") != "push"
++    ):
++        raise ValueError(
++            "only the explicit bundle-journal hosted Linux push is admitted"
++        )
+     source = environment.get("GITHUB_SHA", "")
+-    if (re.fullmatch(r"[0-9a-f]{40}", source) is None
+-            or environment.get("SOURCE_SHA") != source
+-            or environment.get("TESTED_SHA") != source
+-            or environment.get("HEPTA_CI_LANE") != "source-head"
+-            or environment.get("HEPTA_FORMAT_BASE") != FORMAT_BASE
+-            or environment.get("BASE_SHA") != FORMAT_BASE):
++    if (
++        re.fullmatch(r"[0-9a-f]{40}", source) is None
++        or environment.get("SOURCE_SHA") != source
++        or environment.get("TESTED_SHA") != source
++        or environment.get("HEPTA_CI_LANE") != "source-head"
++        or environment.get("HEPTA_FORMAT_BASE") != FORMAT_BASE
++        or environment.get("BASE_SHA") != FORMAT_BASE
++    ):
+         raise ValueError("bundle qualification source or formatter identity mismatch")
+     return source
+ 
+ 
+ def validate_scope(root, frozen):
+     if frozen["parents"] != [PRODUCTION_BASE]:
+-        raise ValueError("qualification source must directly extend the fixed journal source")
++        raise ValueError(
++            "qualification source must directly extend the fixed journal source"
++        )
+     if execution.git("rev-parse", f"{PRODUCTION_BASE}^{{tree}}") != PRODUCTION_TREE:
+         raise ValueError("fixed journal production tree differs")
+-    raw = subprocess.check_output([
+-        "git", "diff", "--name-status", "--no-renames", "-z",
+-        PRODUCTION_BASE, frozen["commit"],
+-    ], cwd=root).split(b"\0")
++    raw = subprocess.check_output(
++        [
++            "git",
++            "diff",
++            "--name-status",
++            "--no-renames",
++            "-z",
++            PRODUCTION_BASE,
++            frozen["commit"],
++        ],
++        cwd=root,
++    ).split(b"\0")
+     rows = list(zip(raw[0::2], raw[1::2]))
+-    if (len(rows) != len(ADDED_PATHS) or any(status != b"A" for status, _ in rows)
+-            or {os.fsdecode(path) for _, path in rows} != ADDED_PATHS):
++    if (
++        len(rows) != len(ADDED_PATHS)
++        or any(status != b"A" for status, _ in rows)
++        or {os.fsdecode(path) for _, path in rows} != ADDED_PATHS
++    ):
+         raise ValueError("source contains changes outside the five reviewed CI files")
+     for path, expected in PRESERVED_BLOBS.items():
+         content = (root / path).read_bytes()
+-        observed = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
+-        if observed != expected or execution.git("rev-parse", f"HEAD:{path}") != expected:
+-            raise ValueError(f"pinned source, storage, lock or original test tool changed: {path}")
++        observed = hashlib.sha1(
++            b"blob " + str(len(content)).encode() + b"\0" + content
++        ).hexdigest()
++        if (
++            observed != expected
++            or execution.git("rev-parse", f"HEAD:{path}") != expected
++        ):
++            raise ValueError(
++                f"pinned source, storage, lock or original test tool changed: {path}"
++            )
+ 
+ 
+ def initialize(output, environment):
+     source = require_context(environment, sys.platform)
+     root, output, _ = full.paths(output, environment)
+     frozen = execution.identity()
+-    if frozen["dirty"] or frozen["commit"] != source or frozen["parents"] != [PRODUCTION_BASE]:
+-        raise ValueError("checkout is not the clean event source with the fixed journal parent")
++    if (
++        frozen["dirty"]
++        or frozen["commit"] != source
++        or frozen["parents"] != [PRODUCTION_BASE]
++    ):
++        raise ValueError(
++            "checkout is not the clean event source with the fixed journal parent"
++        )
+     value = {
+-        "schema": SCHEMA, "status": "initialized", "scope": SCOPE,
+-        "source": frozen, "production_base": PRODUCTION_BASE,
+-        "started_monotonic": time.monotonic(), "total_seconds": full.TOTAL_SECONDS,
+-        "locks": {name: full.file_identity(root / name)
+-                  for name in ("codex-rs/Cargo.lock", "MODULE.bazel.lock")},
++        "schema": SCHEMA,
++        "status": "initialized",
++        "scope": SCOPE,
++        "source": frozen,
++        "production_base": PRODUCTION_BASE,
++        "started_monotonic": time.monotonic(),
++        "total_seconds": full.TOTAL_SECONDS,
++        "locks": {
++            name: full.file_identity(root / name)
++            for name in ("codex-rs/Cargo.lock", "MODULE.bazel.lock")
++        },
+         "request_blob": execution.git("rev-parse", f"HEAD:{REQUEST}"),
+-        "request_content_is_not_executed": True, "format_base": FORMAT_BASE,
++        "request_content_is_not_executed": True,
++        "format_base": FORMAT_BASE,
+         "run_id": environment.get("GITHUB_RUN_ID"),
+-        "run_attempt": environment.get("GITHUB_RUN_ATTEMPT"), "job": environment.get("GITHUB_JOB"),
++        "run_attempt": environment.get("GITHUB_RUN_ATTEMPT"),
++        "job": environment.get("GITHUB_JOB"),
+         "default_full_qualification_executed": False,
+-        "same_source_cli_required": False, "whole_adoption_recovery_qualified": False,
+-        "stages": [{"name": name, "command": command, "minimum_tests": minimum}
+-                   for name, command, minimum in plan()],
++        "same_source_cli_required": False,
++        "whole_adoption_recovery_qualified": False,
++        "stages": [
++            {"name": name, "command": command, "minimum_tests": minimum}
++            for name, command, minimum in plan()
++        ],
+     }
+     full.write_json(output / "SOURCE.json", value, exclusive=True)
+ 
+@@ -161,19 +217,32 @@ def run(output, environment):
+     if state["source"] != execution.identity():
+         raise ValueError("checkout changed after journal qualification initialization")
+     validate_scope(root, state["source"])
+-    full.write_json(output / "SCOPE.json", {
+-        "production_source_unchanged": True, "preserved_blobs": PRESERVED_BLOBS,
+-        "new_ci_paths": sorted(ADDED_PATHS), "format_base": FORMAT_BASE,
+-        "whole_adoption_recovery_qualified": False,
+-    }, exclusive=True)
++    full.write_json(
++        output / "SCOPE.json",
++        {
++            "production_source_unchanged": True,
++            "preserved_blobs": PRESERVED_BLOBS,
++            "new_ci_paths": sorted(ADDED_PATHS),
++            "format_base": FORMAT_BASE,
++            "whole_adoption_recovery_qualified": False,
++        },
++        exclusive=True,
++    )
+     os.chdir(root / "codex-rs")
+-    full.write_json(output / "TOOLS.json", {
+-        name: subprocess.check_output(command, text=True).strip()
+-        for name, command in (("rustc", ["rustc", "-vV"]), ("cargo", ["cargo", "--version"]),
+-                              ("just", ["just", "--version"]),
+-                              ("nextest", ["cargo", "nextest", "--version"]),
+-                              ("uv", ["uv", "--version"]))
+-    }, exclusive=True)
++    full.write_json(
++        output / "TOOLS.json",
++        {
++            name: subprocess.check_output(command, text=True).strip()
++            for name, command in (
++                ("rustc", ["rustc", "-vV"]),
++                ("cargo", ["cargo", "--version"]),
++                ("just", ["just", "--version"]),
++                ("nextest", ["cargo", "nextest", "--version"]),
++                ("uv", ["uv", "--version"]),
++            )
++        },
++        exclusive=True,
++    )
+     junit = Path(environment["CARGO_TARGET_DIR"]) / "nextest" / "local" / "junit.xml"
+     stages = plan()
+     admitted = {}
+@@ -184,43 +253,92 @@ def run(output, environment):
+             full.blocked(output, stage, "qualification_budget_exhausted")
+             admitted[name] = False
+             continue
+-        print(json.dumps({"stage": name, "command": command, "remaining_seconds": seconds}), flush=True)
++        print(
++            json.dumps(
++                {"stage": name, "command": command, "remaining_seconds": seconds}
++            ),
++            flush=True,
++        )
+         junit.unlink(missing_ok=True)
+-        execution.run(output / f"{name}.json", command,
+-                      minimum_tests=minimum, timeout_seconds=seconds)
++        execution.run(
++            output / f"{name}.json",
++            command,
++            minimum_tests=minimum,
++            timeout_seconds=seconds,
++        )
+         record = full.read_json(output / f"{name}.json")
+         cases = named_cases(output, record, TEST_BINARY, TEST_NAMES)
+         full.write_json(output / f"{name}.cases.json", cases, exclusive=True)
+         if junit.is_file():
+             shutil.copyfile(junit, output / f"{name}.junit.xml")
+-        admitted[name] = (full.passed(record, stage, state["source"])
+-                          and cases["passed"]
+-                          and record.get("observed_passed_tests") == len(TEST_NAMES))
++        admitted[name] = (
++            full.passed(record, stage, state["source"])
++            and cases["passed"]
++            and record.get("observed_passed_tests") == len(TEST_NAMES)
++        )
+         if record.get("status") == "interrupted":
+             break
+     post = {}
+     if full.may_postprocess(stages, admitted):
+-        post["fix"] = full.postprocess(output, "02-fix", [
+-            "just", "fix", "--locked", "-p", "codex-hepta-learning-artifacts",
+-        ], state)
++        post["fix"] = full.postprocess(
++            output,
++            "02-fix",
++            [
++                "just",
++                "fix",
++                "--locked",
++                "-p",
++                "codex-hepta-learning-artifacts",
++            ],
++            state,
++        )
+         if post["fix"]["status"] == "passed":
+-            post["fmt"] = full.postprocess(output, "03-fmt", [
+-                "just", "fmt", "--base", FORMAT_BASE,
+-            ], state)
++            post["fmt"] = full.postprocess(
++                output,
++                "03-fmt",
++                [
++                    "just",
++                    "fmt",
++                    "--base",
++                    FORMAT_BASE,
++                ],
++                state,
++            )
+         else:
+-            post["fmt"] = full.blocked(output, ("03-fmt", [
+-                "just", "fmt", "--base", FORMAT_BASE,
+-            ], 0), "scoped_fix_did_not_pass")
++            post["fmt"] = full.blocked(
++                output,
++                (
++                    "03-fmt",
++                    [
++                        "just",
++                        "fmt",
++                        "--base",
++                        FORMAT_BASE,
++                    ],
++                    0,
++                ),
++                "scoped_fix_did_not_pass",
++            )
+     else:
+-        full.write_json(output / "POSTPROCESS_NOT_STARTED.json", {
+-            "status": "not_started", "reason": "all_thirteen_named_journal_cases_must_pass",
+-        }, exclusive=True)
+-    full.write_json(output / "ADMISSIONS.json", {
+-        "component_stages": admitted,
+-        "postprocess": {name: record["status"] for name, record in post.items()},
+-        "no_tests_after_fix_or_fmt": True, "default_full_qualification_executed": False,
+-        "whole_adoption_recovery_qualified": False,
+-    }, exclusive=True)
++        full.write_json(
++            output / "POSTPROCESS_NOT_STARTED.json",
++            {
++                "status": "not_started",
++                "reason": "all_thirteen_named_journal_cases_must_pass",
++            },
++            exclusive=True,
++        )
++    full.write_json(
++        output / "ADMISSIONS.json",
++        {
++            "component_stages": admitted,
++            "postprocess": {name: record["status"] for name, record in post.items()},
++            "no_tests_after_fix_or_fmt": True,
++            "default_full_qualification_executed": False,
++            "whole_adoption_recovery_qualified": False,
++        },
++        exclusive=True,
++    )
+     return collect(output, environment, successful_run=True)
+ 
+ 
+@@ -230,47 +348,84 @@ def collect(output, environment, successful_run=False):
+     if summary.exists():
+         return 0 if full.read_json(summary).get("status") == "passed" else 1
+     if not (output / "SOURCE.json").exists():
+-        full.write_json(summary, {"status": "not_started", "reason": "no_source_record"})
++        full.write_json(
++            summary, {"status": "not_started", "reason": "no_source_record"}
++        )
+         return 1
+     state = full.read_json(output / "SOURCE.json")
+     records = {}
+     for stage in state["stages"]:
+         path = output / f"{stage['name']}.json"
+         try:
+-            records[stage["name"]] = full.read_json(path) if path.exists() else {
+-                "status": "not_started", "reason": "no_dispatch_record",
+-            }
++            records[stage["name"]] = (
++                full.read_json(path)
++                if path.exists()
++                else {
++                    "status": "not_started",
++                    "reason": "no_dispatch_record",
++                }
++            )
+         except (OSError, ValueError) as error:
+             records[stage["name"]] = {"status": "unreadable", "error": str(error)}
+     path = output / "ADMISSIONS.json"
+     admissions = full.read_json(path) if path.exists() else {}
+     after = execution.identity()
+     locks = {name: full.file_identity(root / name) for name in state["locks"]}
+-    patch = subprocess.check_output(["git", "diff", "--binary", "--full-index", "HEAD"], cwd=root)
++    patch = subprocess.check_output(
++        ["git", "diff", "--binary", "--full-index", "HEAD"], cwd=root
++    )
+     (output / "POSTPROCESS.patch").write_bytes(patch)
+     changed = {}
+-    for raw in subprocess.check_output(["git", "diff", "--name-only", "-z", "HEAD"], cwd=root).split(b"\0"):
++    for raw in subprocess.check_output(
++        ["git", "diff", "--name-only", "-z", "HEAD"], cwd=root
++    ).split(b"\0"):
+         if raw:
+             name = os.fsdecode(raw)
+-            changed[name] = full.file_identity(root / name) if (root / name).is_file() else {"exists": False}
+-    untracked = [os.fsdecode(raw) for raw in subprocess.check_output([
+-        "git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=root).split(b"\0") if raw]
+-    passed = (successful_run and not untracked and after["commit"] == state["source"]["commit"]
+-              and locks == state["locks"]
+-              and all(admissions.get("component_stages", {}).get(stage["name"]) is True
+-                      for stage in state["stages"])
+-              and admissions.get("postprocess") == {"fix": "passed", "fmt": "passed"})
++            changed[name] = (
++                full.file_identity(root / name)
++                if (root / name).is_file()
++                else {"exists": False}
++            )
++    untracked = [
++        os.fsdecode(raw)
++        for raw in subprocess.check_output(
++            ["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=root
++        ).split(b"\0")
++        if raw
++    ]
++    passed = (
++        successful_run
++        and not untracked
++        and after["commit"] == state["source"]["commit"]
++        and locks == state["locks"]
++        and all(
++            admissions.get("component_stages", {}).get(stage["name"]) is True
++            for stage in state["stages"]
++        )
++        and admissions.get("postprocess") == {"fix": "passed", "fmt": "passed"}
++    )
+     result = {
+-        "schema": SCHEMA, "status": "passed" if passed else "failed_or_incomplete",
+-        "scope": state["scope"], "tested_source": state["source"],
+-        "production_base": PRODUCTION_BASE, "after_head_identity": after,
+-        "locks_before": state["locks"], "locks_after": locks,
+-        "stages": records, "admissions": admissions,
+-        "derivative_identity": {"base_commit": state["source"]["commit"],
+-            "base_tree": state["source"]["tree"], "patch": full.file_identity(output / "POSTPROCESS.patch"),
+-            "changed_files": changed, "untracked_files": untracked},
+-        "postprocess_changes_retested": False, "no_automatic_git_commit_or_push": True,
+-        "default_full_qualification_executed": False, "whole_adoption_recovery_qualified": False,
++        "schema": SCHEMA,
++        "status": "passed" if passed else "failed_or_incomplete",
++        "scope": state["scope"],
++        "tested_source": state["source"],
++        "production_base": PRODUCTION_BASE,
++        "after_head_identity": after,
++        "locks_before": state["locks"],
++        "locks_after": locks,
++        "stages": records,
++        "admissions": admissions,
++        "derivative_identity": {
++            "base_commit": state["source"]["commit"],
++            "base_tree": state["source"]["tree"],
++            "patch": full.file_identity(output / "POSTPROCESS.patch"),
++            "changed_files": changed,
++            "untracked_files": untracked,
++        },
++        "postprocess_changes_retested": False,
++        "no_automatic_git_commit_or_push": True,
++        "default_full_qualification_executed": False,
++        "whole_adoption_recovery_qualified": False,
+         "real_power_loss_experiment_performed": False,
+         "independent_linux_result_not_a_mac_job_receipt": True,
+         "setup_outcomes": environment.get("HEPTA_QUALIFICATION_SETUP_OUTCOMES", ""),
+@@ -294,7 +449,9 @@ def main():
+         collect(args.output_dir, dict(os.environ))
+         return 0  # Collection is not a passing qualification.
+     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+-        print(f"bundle journal qualification {args.mode} failed: {error}", file=sys.stderr)
++        print(
++            f"bundle journal qualification {args.mode} failed: {error}", file=sys.stderr
++        )
+         return 1
+ 
+ 
+diff --git a/scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py b/scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py
+index bd2f2c384b7f7cd21ea7d1f4d3ed8e512073e0be..f7ad5de16952bda8f2f5766084dec51dbbe6c866 100644
+--- a/scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py
++++ b/scripts/test_hepta_cell_bundle_journal_ubuntu_qualification.py
+@@ -11,58 +11,84 @@ from unittest import mock
+ import hepta_cell_bundle_journal_ubuntu_qualification as component
+ 
+ FROZEN = {
+-    "commit": "a" * 40, "tree": "b" * 40,
+-    "parents": [component.PRODUCTION_BASE], "dirty": False,
++    "commit": "a" * 40,
++    "tree": "b" * 40,
++    "parents": [component.PRODUCTION_BASE],
++    "dirty": False,
+ }
+ 
+ 
+ def terminal(stage):
+     return {
+-        "status": "passed", "exit_code": 0, "command_exit_code": 0,
+-        "command": stage[1], "minimum_tests": stage[2],
+-        "observed_passed_tests": stage[2], "observed_failed_tests": 0,
+-        "timed_out": False, "output_limit_exceeded": False,
+-        "source_sha": FROZEN["commit"], "tested_sha": FROZEN["commit"],
+-        "before": copy.deepcopy(FROZEN), "after": copy.deepcopy(FROZEN),
++        "status": "passed",
++        "exit_code": 0,
++        "command_exit_code": 0,
++        "command": stage[1],
++        "minimum_tests": stage[2],
++        "observed_passed_tests": stage[2],
++        "observed_failed_tests": 0,
++        "timed_out": False,
++        "output_limit_exceeded": False,
++        "source_sha": FROZEN["commit"],
++        "tested_sha": FROZEN["commit"],
++        "before": copy.deepcopy(FROZEN),
++        "after": copy.deepcopy(FROZEN),
+     }
+ 
+ 
+ def write_log(path, names, *, transform=None, slow=False):
+     """Synthetic official-shaped lines test parsing, not native execution."""
+-    lines = [" Nextest run ID 1464b28f-225f-4293-9d1b-7d8b5f1b0924 with nextest profile: local",
+-             f"    Starting {len(names)} tests across 1 binary (219 tests skipped)"]
++    lines = [
++        " Nextest run ID 1464b28f-225f-4293-9d1b-7d8b5f1b0924 with nextest profile: local",
++        f"    Starting {len(names)} tests across 1 binary (219 tests skipped)",
++    ]
+     for index, name in enumerate(names):
+         if slow and index == 0:
+             lines.append(f"TRY 1 SLOW [> 30.000s] {component.TEST_BINARY} {name}")
+         duration = "31.000" if slow and index == 0 else "0.016"
+         lines.append(f"        PASS [   {duration}s] {component.TEST_BINARY} {name}")
+     progress = " (1 slow)" if slow else ""
+-    lines.append(f"     Summary [   31.092s] {len(names)} tests run: {len(names)} passed{progress}, 219 skipped")
++    lines.append(
++        f"     Summary [   31.092s] {len(names)} tests run: {len(names)} passed{progress}, 219 skipped"
++    )
+     text = "\n".join(lines) + "\n"
+     raw = (transform(text) if transform else text).encode()
+     path.parent.mkdir(parents=True, exist_ok=True)
+     path.write_bytes(raw)
+-    return {"log_file": path.name, "log_bytes": len(raw),
+-            "log_sha256": hashlib.sha256(raw).hexdigest()}
++    return {
++        "log_file": path.name,
++        "log_bytes": len(raw),
++        "log_sha256": hashlib.sha256(raw).hexdigest(),
++    }
+ 
+ 
+ class JournalAdmissionTests(unittest.TestCase):
+     def test_wrong_context_and_mismatched_source_or_format_are_refused(self):
+         valid = {
+-            "RUNNER_ENVIRONMENT": "github-hosted", "RUNNER_OS": "Linux",
++            "RUNNER_ENVIRONMENT": "github-hosted",
++            "RUNNER_OS": "Linux",
+             "GITHUB_REPOSITORY": component.REPOSITORY,
+-            "GITHUB_REF": component.BRANCH, "GITHUB_EVENT_NAME": "push",
+-            "GITHUB_SHA": FROZEN["commit"], "SOURCE_SHA": FROZEN["commit"],
+-            "TESTED_SHA": FROZEN["commit"], "HEPTA_CI_LANE": "source-head",
+-            "HEPTA_FORMAT_BASE": component.FORMAT_BASE, "BASE_SHA": component.FORMAT_BASE,
++            "GITHUB_REF": component.BRANCH,
++            "GITHUB_EVENT_NAME": "push",
++            "GITHUB_SHA": FROZEN["commit"],
++            "SOURCE_SHA": FROZEN["commit"],
++            "TESTED_SHA": FROZEN["commit"],
++            "HEPTA_CI_LANE": "source-head",
++            "HEPTA_FORMAT_BASE": component.FORMAT_BASE,
++            "BASE_SHA": component.FORMAT_BASE,
+         }
+         self.assertEqual(component.require_context(valid, "linux"), FROZEN["commit"])
+         for key, value in {
+-            "GITHUB_REF": component.full.BRANCH, "GITHUB_EVENT_NAME": "workflow_dispatch",
+-            "GITHUB_REPOSITORY": "fixture/fork", "RUNNER_ENVIRONMENT": "self-hosted",
+-            "SOURCE_SHA": "d" * 40, "TESTED_SHA": "e" * 40,
+-            "HEPTA_CI_LANE": "base-merge", "GITHUB_SHA": "short",
+-            "HEPTA_FORMAT_BASE": "HEAD", "BASE_SHA": "HEAD",
++            "GITHUB_REF": component.full.BRANCH,
++            "GITHUB_EVENT_NAME": "workflow_dispatch",
++            "GITHUB_REPOSITORY": "fixture/fork",
++            "RUNNER_ENVIRONMENT": "self-hosted",
++            "SOURCE_SHA": "d" * 40,
++            "TESTED_SHA": "e" * 40,
++            "HEPTA_CI_LANE": "base-merge",
++            "GITHUB_SHA": "short",
++            "HEPTA_FORMAT_BASE": "HEAD",
++            "BASE_SHA": "HEAD",
+         }.items():
+             with self.subTest(field=key), self.assertRaises(ValueError):
+                 component.require_context({**valid, key: value}, "linux")
+@@ -70,26 +96,57 @@ class JournalAdmissionTests(unittest.TestCase):
+             component.require_context(valid, "darwin")
+ 
+     def test_plan_is_one_real_filtered_target_and_thirteen_distinct_cases(self):
+-        self.assertEqual(component.plan(), [("01-bundle-journal", [
+-            "just", "test", "--locked", "-p", "codex-hepta-learning-artifacts",
+-            "--lib", "cell_parameter_bundle_journal", "--test-threads=1",
+-        ], 13)])
++        self.assertEqual(
++            component.plan(),
++            [
++                (
++                    "01-bundle-journal",
++                    [
++                        "just",
++                        "test",
++                        "--locked",
++                        "-p",
++                        "codex-hepta-learning-artifacts",
++                        "--lib",
++                        "cell_parameter_bundle_journal",
++                        "--test-threads=1",
++                    ],
++                    13,
++                )
++            ],
++        )
+         self.assertEqual(len(component.TEST_NAMES), 13)
+         self.assertEqual(len(set(component.TEST_NAMES)), 13)
+-        self.assertEqual(sum(name.startswith("cell_parameter_bundle_journal_codec::tests::")
+-                             for name in component.TEST_NAMES), 4)
+-        self.assertEqual(sum(name.startswith("cell_parameter_bundle_journal::tests::")
+-                             for name in component.TEST_NAMES), 9)
++        self.assertEqual(
++            sum(
++                name.startswith("cell_parameter_bundle_journal_codec::tests::")
++                for name in component.TEST_NAMES
++            ),
++            4,
++        )
++        self.assertEqual(
++            sum(
++                name.startswith("cell_parameter_bundle_journal::tests::")
++                for name in component.TEST_NAMES
++            ),
++            9,
++        )
+ 
+     def test_production_changes_cannot_enter_the_ci_only_source_delta(self):
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)
+-            rows = b"".join(b"A\0" + name.encode() + b"\0"
+-                            for name in sorted(component.ADDED_PATHS))
++            rows = b"".join(
++                b"A\0" + name.encode() + b"\0" for name in sorted(component.ADDED_PATHS)
++            )
+             with (
+-                mock.patch.object(component.execution, "git", return_value=component.PRODUCTION_TREE),
+-                mock.patch.object(component.subprocess, "check_output",
+-                                  return_value=rows + b"M\0codex-rs/core/src/lib.rs\0"),
++                mock.patch.object(
++                    component.execution, "git", return_value=component.PRODUCTION_TREE
++                ),
++                mock.patch.object(
++                    component.subprocess,
++                    "check_output",
++                    return_value=rows + b"M\0codex-rs/core/src/lib.rs\0",
++                ),
+             ):
+                 with self.assertRaisesRegex(ValueError, "outside the five"):
+                     component.validate_scope(root, FROZEN)
+@@ -102,45 +159,68 @@ class JournalAdmissionTests(unittest.TestCase):
+             data = b"original storage fixture\n"
+             path = root / "storage.rs"
+             path.write_bytes(data)
+-            blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+-            rows = b"".join(b"A\0" + name.encode() + b"\0"
+-                            for name in sorted(component.ADDED_PATHS))
++            blob = hashlib.sha1(
++                b"blob " + str(len(data)).encode() + b"\0" + data
++            ).hexdigest()
++            rows = b"".join(
++                b"A\0" + name.encode() + b"\0" for name in sorted(component.ADDED_PATHS)
++            )
++
+             def git(*args):
+-                return component.PRODUCTION_TREE if args[1].endswith("^{tree}") else blob
++                return (
++                    component.PRODUCTION_TREE if args[1].endswith("^{tree}") else blob
++                )
++
+             with (
+                 mock.patch.object(component, "PRESERVED_BLOBS", {"storage.rs": blob}),
+                 mock.patch.object(component.execution, "git", side_effect=git),
+-                mock.patch.object(component.subprocess, "check_output", return_value=rows),
++                mock.patch.object(
++                    component.subprocess, "check_output", return_value=rows
++                ),
+             ):
+                 component.validate_scope(root, FROZEN)
+                 path.write_bytes(data + b"changed")
+                 with self.assertRaisesRegex(ValueError, "storage"):
+                     component.validate_scope(root, FROZEN)
+                 path.write_bytes(data)
+-                with mock.patch.object(component.execution, "git", side_effect=(
+-                        component.PRODUCTION_TREE, "0" * 40)):
++                with mock.patch.object(
++                    component.execution,
++                    "git",
++                    side_effect=(component.PRODUCTION_TREE, "0" * 40),
++                ):
+                     with self.assertRaisesRegex(ValueError, "storage"):
+                         component.validate_scope(root, FROZEN)
+ 
+-    def test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results(self):
++    def test_exact_named_cases_refuse_missing_duplicate_failed_or_unrelated_results(
++        self,
++    ):
+         with tempfile.TemporaryDirectory() as directory:
+             output = Path(directory)
+             path = output / ("01-bundle-journal.json." + "0" * 32 + ".log")
+             expected = component.TEST_NAMES
++
+             def admits(record):
+-                return component.named_cases(output, record, component.TEST_BINARY, expected)["passed"]
++                return component.named_cases(
++                    output, record, component.TEST_BINARY, expected
++                )["passed"]
++
+             self.assertFalse(admits({}))
+             self.assertTrue(admits(write_log(path, expected)))
+-            for names in (expected[:-1], (*expected[:-1], expected[0]),
+-                          (*expected, "fixture::unrelated")):
++            for names in (
++                expected[:-1],
++                (*expected[:-1], expected[0]),
++                (*expected, "fixture::unrelated"),
++            ):
+                 self.assertFalse(admits(write_log(path, names)))
+-            for transform in (lambda text: text.replace("PASS [", "FAIL ["),
+-                              lambda text: text.replace("PASS [", "TRY 2 PASS ["),
+-                              lambda text: text.replace("Summary", "not-a-Summary"),
+-                              lambda text: text + text,
+-                              lambda text: text.replace("13 passed", "13 passed (1 flaky)"),
+-                              lambda text: text.replace(component.TEST_BINARY, "wrong-binary"),
+-                              lambda text: text.replace("profile: local", "profile: default")):
++            for transform in (
++                lambda text: text.replace("PASS [", "FAIL ["),
++                lambda text: text.replace("PASS [", "TRY 2 PASS ["),
++                lambda text: text.replace("Summary", "not-a-Summary"),
++                lambda text: text + text,
++                lambda text: text.replace("13 passed", "13 passed (1 flaky)"),
++                lambda text: text.replace(component.TEST_BINARY, "wrong-binary"),
++                lambda text: text.replace("profile: local", "profile: default"),
++            ):
+                 self.assertFalse(admits(write_log(path, expected, transform=transform)))
+             record = write_log(path, expected)
+             self.assertFalse(admits({**record, "log_file": "../escape.log"}))
+@@ -153,41 +233,60 @@ class JournalAdmissionTests(unittest.TestCase):
+         with tempfile.TemporaryDirectory() as directory:
+             output = Path(directory)
+             path = output / ("01-bundle-journal.json." + "0" * 32 + ".log")
++
+             def admits(record):
+-                return component.named_cases(output, record, component.TEST_BINARY,
+-                                             component.TEST_NAMES)["passed"]
++                return component.named_cases(
++                    output, record, component.TEST_BINARY, component.TEST_NAMES
++                )["passed"]
++
+             self.assertTrue(admits(write_log(path, component.TEST_NAMES, slow=True)))
+-            for transform in (lambda text: text.replace("(1 slow)", "(2 slow)"),
+-                              lambda text: text.replace("TRY 1 SLOW", "TRY 2 SLOW"),
+-                              lambda text: text.replace("> 30.000s", "> 32.000s"),
+-                              lambda text: text.replace("TRY 1 SLOW", "TRY 1 FAIL"),
+-                              lambda text: text.replace(" (1 slow)", "")):
+-                self.assertFalse(admits(write_log(path, component.TEST_NAMES,
+-                                                 slow=True, transform=transform)))
++            for transform in (
++                lambda text: text.replace("(1 slow)", "(2 slow)"),
++                lambda text: text.replace("TRY 1 SLOW", "TRY 2 SLOW"),
++                lambda text: text.replace("> 30.000s", "> 32.000s"),
++                lambda text: text.replace("TRY 1 SLOW", "TRY 1 FAIL"),
++                lambda text: text.replace(" (1 slow)", ""),
++            ):
++                self.assertFalse(
++                    admits(
++                        write_log(
++                            path, component.TEST_NAMES, slow=True, transform=transform
++                        )
++                    )
++                )
+ 
+     def test_zero_test_or_changed_source_receipts_cannot_admit_native_stage(self):
+         stage = component.plan()[0]
+         record = terminal(stage)
+         self.assertTrue(component.full.passed(record, stage, FROZEN))
+-        for changes in ({"observed_passed_tests": 0}, {"observed_failed_tests": 1},
+-                        {"observed_passed_tests": True}, {"command_exit_code": 101},
+-                        {"after": {**FROZEN, "dirty": True}},
+-                        {"command": ["cargo", "check"]}):
+-            self.assertFalse(component.full.passed({**record, **changes}, stage, FROZEN))
++        for changes in (
++            {"observed_passed_tests": 0},
++            {"observed_failed_tests": 1},
++            {"observed_passed_tests": True},
++            {"command_exit_code": 101},
++            {"after": {**FROZEN, "dirty": True}},
++            {"command": ["cargo", "check"]},
++        ):
++            self.assertFalse(
++                component.full.passed({**record, **changes}, stage, FROZEN)
++            )
+ 
+ 
+ class JournalOrchestrationTests(unittest.TestCase):
+-    def run_control(self, failed=False, wrong_names=False, expired=False,
+-                    failed_post=None):
++    def run_control(
++        self, failed=False, wrong_names=False, expired=False, failed_post=None
++    ):
+         """Mock processes only: actual file records exercise admission ordering."""
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)
+             output = root / "evidence"
+             output.mkdir()
+             target = root / "target"
+-            state = {"source": copy.deepcopy(FROZEN),
+-                     "started_monotonic": time.monotonic() -
+-                     (component.full.TOTAL_SECONDS + 1 if expired else 0)}
++            state = {
++                "source": copy.deepcopy(FROZEN),
++                "started_monotonic": time.monotonic()
++                - (component.full.TOTAL_SECONDS + 1 if expired else 0),
++            }
+             component.full.write_json(output / "SOURCE.json", state, exclusive=True)
+             stage = component.plan()[0]
+             calls = []
+@@ -198,10 +297,18 @@ class JournalOrchestrationTests(unittest.TestCase):
+                 calls.append((path.stem, command))
+                 record = terminal(stage)
+                 if failed:
+-                    record.update(status="failed", exit_code=101, command_exit_code=101,
+-                                  observed_passed_tests=0)
++                    record.update(
++                        status="failed",
++                        exit_code=101,
++                        command_exit_code=101,
++                        observed_passed_tests=0,
++                    )
+                 else:
+-                    names = ["wrong::" + name for name in component.TEST_NAMES] if wrong_names else component.TEST_NAMES
++                    names = (
++                        ["wrong::" + name for name in component.TEST_NAMES]
++                        if wrong_names
++                        else component.TEST_NAMES
++                    )
+                     log = output / (path.name + "." + "0" * 32 + ".log")
+                     record.update(write_log(log, names))
+                 component.full.write_json(path, record, exclusive=True)
+@@ -214,38 +321,60 @@ class JournalOrchestrationTests(unittest.TestCase):
+             with (
+                 mock.patch.object(component, "require_context"),
+                 mock.patch.object(component, "validate_scope"),
+-                mock.patch.object(component.full, "paths",
+-                                  return_value=(root, output, target / "debug" / "codex")),
+-                mock.patch.object(component.execution, "identity", return_value=copy.deepcopy(FROZEN)),
++                mock.patch.object(
++                    component.full,
++                    "paths",
++                    return_value=(root, output, target / "debug" / "codex"),
++                ),
++                mock.patch.object(
++                    component.execution, "identity", return_value=copy.deepcopy(FROZEN)
++                ),
+                 mock.patch.object(component.execution, "run", side_effect=dispatch),
+-                mock.patch.object(component.subprocess, "check_output", return_value="fixture tool"),
++                mock.patch.object(
++                    component.subprocess, "check_output", return_value="fixture tool"
++                ),
+                 mock.patch.object(component.os, "chdir"),
+-                mock.patch.object(component.full, "postprocess", side_effect=postprocess),
++                mock.patch.object(
++                    component.full, "postprocess", side_effect=postprocess
++                ),
+                 mock.patch.object(component, "collect", return_value=0),
+             ):
+                 component.run(output, {"CARGO_TARGET_DIR": str(target)})
+-            records = {p.stem: component.full.read_json(p) for p in output.glob("*.json")}
++            records = {
++                p.stem: component.full.read_json(p) for p in output.glob("*.json")
++            }
+             return calls, records
+ 
+     def test_complete_admission_precedes_scoped_fix_fmt_with_no_later_test(self):
+         calls, records = self.run_control()
+-        self.assertEqual([row[0] for row in calls], ["01-bundle-journal", "02-fix", "03-fmt"])
+-        self.assertEqual(calls[1][1], ["just", "fix", "--locked", "-p", "codex-hepta-learning-artifacts"])
++        self.assertEqual(
++            [row[0] for row in calls], ["01-bundle-journal", "02-fix", "03-fmt"]
++        )
++        self.assertEqual(
++            calls[1][1],
++            ["just", "fix", "--locked", "-p", "codex-hepta-learning-artifacts"],
++        )
+         self.assertEqual(calls[2][1], ["just", "fmt", "--base", component.FORMAT_BASE])
+-        self.assertEqual(records["ADMISSIONS"]["postprocess"], {"fix": "passed", "fmt": "passed"})
++        self.assertEqual(
++            records["ADMISSIONS"]["postprocess"], {"fix": "passed", "fmt": "passed"}
++        )
+         self.assertTrue(records["ADMISSIONS"]["no_tests_after_fix_or_fmt"])
+ 
+     def test_failed_or_wrong_named_results_block_both_postprocessors(self):
+         for options in ({"failed": True}, {"wrong_names": True}):
+             calls, records = self.run_control(**options)
+             self.assertEqual([row[0] for row in calls], ["01-bundle-journal"])
+-            self.assertFalse(records["ADMISSIONS"]["component_stages"]["01-bundle-journal"])
++            self.assertFalse(
++                records["ADMISSIONS"]["component_stages"]["01-bundle-journal"]
++            )
+             self.assertIn("POSTPROCESS_NOT_STARTED", records)
+ 
+     def test_expired_shared_budget_dispatches_nothing(self):
+         calls, records = self.run_control(expired=True)
+         self.assertEqual(calls, [])
+-        self.assertEqual(records["01-bundle-journal"]["reason"], "qualification_budget_exhausted")
++        self.assertEqual(
++            records["01-bundle-journal"]["reason"], "qualification_budget_exhausted"
++        )
+         self.assertIn("POSTPROCESS_NOT_STARTED", records)
+ 
+     def test_failed_postprocess_is_retained_without_native_replay(self):
+@@ -254,46 +383,73 @@ class JournalOrchestrationTests(unittest.TestCase):
+                 calls, records = self.run_control(failed_post=failed)
+                 names = [row[0] for row in calls]
+                 self.assertEqual(names.count("01-bundle-journal"), 1)
+-                self.assertEqual(records["ADMISSIONS"]["postprocess"]["fix"],
+-                                 "failed" if failed == "02-fix" else "passed")
++                self.assertEqual(
++                    records["ADMISSIONS"]["postprocess"]["fix"],
++                    "failed" if failed == "02-fix" else "passed",
++                )
+                 if failed == "02-fix":
+                     self.assertNotIn("03-fmt", names)
+-                    self.assertEqual(records["03-fmt"]["reason"], "scoped_fix_did_not_pass")
++                    self.assertEqual(
++                        records["03-fmt"]["reason"], "scoped_fix_did_not_pass"
++                    )
+                 else:
+-                    self.assertEqual(records["ADMISSIONS"]["postprocess"]["fmt"], "failed")
++                    self.assertEqual(
++                        records["ADMISSIONS"]["postprocess"]["fmt"], "failed"
++                    )
+ 
+     def test_collection_keeps_postprocess_as_a_distinct_untested_derivative(self):
+         with tempfile.TemporaryDirectory() as directory:
+             root = Path(directory)
+             output = root / "evidence"
+             output.mkdir()
+-            changed_name = "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs"
++            changed_name = (
++                "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal.rs"
++            )
+             changed_path = root / changed_name
+             changed_path.parent.mkdir(parents=True, exist_ok=True)
+             changed_path.write_text("formatted fixture\n", encoding="utf-8")
+             lock = root / "codex-rs/Cargo.lock"
+             lock.write_text("original fixture lock\n", encoding="utf-8")
+             stage = component.plan()[0]
+-            state = {"source": copy.deepcopy(FROZEN), "scope": component.SCOPE,
+-                     "locks": {"codex-rs/Cargo.lock": component.full.file_identity(lock)},
+-                     "stages": [{"name": stage[0], "command": stage[1], "minimum_tests": stage[2]}]}
++            state = {
++                "source": copy.deepcopy(FROZEN),
++                "scope": component.SCOPE,
++                "locks": {"codex-rs/Cargo.lock": component.full.file_identity(lock)},
++                "stages": [
++                    {"name": stage[0], "command": stage[1], "minimum_tests": stage[2]}
++                ],
++            }
+             component.full.write_json(output / "SOURCE.json", state)
+             component.full.write_json(output / (stage[0] + ".json"), terminal(stage))
+-            component.full.write_json(output / "ADMISSIONS.json", {
+-                "component_stages": {stage[0]: True},
+-                "postprocess": {"fix": "passed", "fmt": "passed"}})
++            component.full.write_json(
++                output / "ADMISSIONS.json",
++                {
++                    "component_stages": {stage[0]: True},
++                    "postprocess": {"fix": "passed", "fmt": "passed"},
++                },
++            )
++
+             def git_output(command, **_kwargs):
+                 if "--binary" in command:
+                     return b"synthetic postprocess patch\n"
+                 if "--name-only" in command:
+                     return changed_name.encode() + b"\0"
+                 return b""
++
+             with (
+-                mock.patch.object(component.full, "paths",
+-                                  return_value=(root, output, root / "unused-codex")),
+-                mock.patch.object(component.execution, "identity",
+-                                  return_value={**FROZEN, "dirty": True}),
+-                mock.patch.object(component.subprocess, "check_output", side_effect=git_output),
++                mock.patch.object(
++                    component.full,
++                    "paths",
++                    return_value=(root, output, root / "unused-codex"),
++                ),
++                mock.patch.object(
++                    component.execution,
++                    "identity",
++                    return_value={**FROZEN, "dirty": True},
++                ),
++                mock.patch.object(
++                    component.subprocess, "check_output", side_effect=git_output
++                ),
+             ):
+                 self.assertEqual(component.collect(output, {}, successful_run=True), 0)
+             summary = component.full.read_json(output / "SUMMARY.json")
