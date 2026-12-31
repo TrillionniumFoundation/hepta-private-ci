@@ -1,0 +1,88 @@
+{
+  "budgets": {
+    "checkpoint_loads": 7,
+    "detector_batches": 13,
+    "detector_examples": 45474,
+    "exact_tensor_and_logit_restores": 6,
+    "external_label_terminal_words": 24486,
+    "feature_examples": 3498,
+    "feature_passes": 1,
+    "new_candidate_selection": false,
+    "new_training_steps": 0,
+    "selected_installs": 6,
+    "terminal_quality_groups": 7,
+    "threads": 1,
+    "wall_deadline_seconds": 180
+  },
+  "cost": "Every actual detector call and failed started/completed operation counted; evaluation wall/CPU includes all input checks, feature generation, 7 quality groups and six restores. Training cost reported separately.",
+  "exposure": "Newly frozen candidates evaluated once on an official test pool previously exposed in retained V5 project. No untouched/pristine claim. No subsequent selection, adaptation or fitting on these results.",
+  "final_test_contract": {
+    "bytes": 234366,
+    "commit": "6c359365601f4389d1d23a28f1f43619187a4ece",
+    "coordinate_columns": 16,
+    "history": "This test pool was evaluated in the retained V5 package. New candidates will not use it for selection; no claim of whole-project pristine data or first blind test.",
+    "labels": 10,
+    "path": "data/pendigits/pendigits.tes",
+    "repository": "rymc/n2d",
+    "rows": 3498,
+    "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+  },
+  "input_identities": {
+    "candidates": {
+      "artifact": "CANDIDATES.frozen.json",
+      "bytes": 21694,
+      "sha256": "5bc452d0f15f642498c9b57350165a8bc5cbefadda082de247200730a57d4a28"
+    },
+    "checkpoint": {
+      "artifact": "pen_heads.npz",
+      "bytes": 1209779,
+      "sha256": "fc4fe4804d7440392b988fe2ca2fc288e7baeb9203ee418f716fdb7189f23fbb"
+    },
+    "feature_source": {
+      "artifact": "pen.py",
+      "bytes": 7828,
+      "sha256": "1051675642c410fbbe7a4bf4dad89deedcec2c23b04ac6ae8dc184138cbbdc1e"
+    },
+    "fit_result": {
+      "artifact": "RESULT.private.json",
+      "bytes": 1528173,
+      "sha256": "83a3426e43a3589b3731c87698301d6188d268d46ad957af8f371ee15630e914"
+    },
+    "test": {
+      "artifact": "pendigits.tes",
+      "bytes": 234366,
+      "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+    }
+  },
+  "method_order": [
+    "direct",
+    "CE",
+    "NDU",
+    "permuted",
+    "zero",
+    "constant"
+  ],
+  "original_protocol": {
+    "bytes": 5391,
+    "sha256": "d72283e5c0eb23a842fc1ac556677e9240df86ad57368078e20d5bf1b751670f"
+  },
+  "projection_only_not_original_reviewed_bytes": true,
+  "sources": {
+    "EVALUATION_RULES.public.json": {
+      "bytes": 1854,
+      "sha256": "2c8b1fbdab6f9ebfacbf7198f9e6e1b3ee6d7b30bee48c46771e259bb01190fb"
+    },
+    "run_evaluate.py": {
+      "bytes": 10377,
+      "sha256": "c0b282c8ad50b1e6c042a28c9bc8875958908298e9c3a02d1317c2a65dd9ae1e"
+    },
+    "run_fit.py": {
+      "bytes": 21748,
+      "sha256": "1a6320a0b6a9e7684bc5186486f4bd0f6bcc6d687e14e3a722d26644ef0e43bf"
+    },
+    "weight_edit_core.py": {
+      "bytes": 10914,
+      "sha256": "be0fe1413792ea9169534d9513ccee1017e00ca9de2eb4b4150e20da5804858f"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "original_protocol": {
+    "bytes": 6760,
+    "sha256": "caa721076e3653afa2e2f84613171a406100d404992b1a0b5976bccd88c1742e"
+  },
+  "projection_only_not_original_reviewed_bytes": true,
+  "protocol": {
+    "baseline_gate": "Each actual full baseline logit matrix must have exactly prior evaluation logits identity; then allpredictions/terminalidentities match. This occurs before counterfactualquality calls.",
+    "budgets": {
+      "actual_parameter_installs": 12,
+      "checkpoint_loads": 4,
+      "complete_trial_restores": 28,
+      "dynamic_counterfactual_feature_examples": 13992,
+      "dynamic_counterfactual_feature_passes": 4,
+      "full_detector_batches": 60,
+      "full_detector_examples": 209880,
+      "leading_full_detector_MACs": 14439744000,
+      "new_fits": 0,
+      "new_selection": false,
+      "partial_reference_MACs": 962649600,
+      "partial_reference_examples": 41976,
+      "partial_reference_products": 12,
+      "payload_bytes": 134217728,
+      "quality_groups": 32,
+      "source_feature_examples": 4993,
+      "terminal_words": 111936,
+      "threads": 1,
+      "wall_seconds": 180,
+      "whole_source_feature_passes": 2
+    },
+    "candidate_directory": "<frozen prior-candidate owner directory>",
+    "data_exposure": "Official3498pool previously exposed in project and already scored for these heads. Intervention list frozen after prior baseline results but before anycounterfactualscores. No test-based model selection or adoption.",
+    "dynamic_counterfactuals": {
+      "collapse_opposition": "replace each of4opposed H pairs by pairmean, preserves pairtotal, then original exact state ODE. Source counterfactual.",
+      "constant_firstpass_drive": "binary64 scipy.special.erfc(1/sqrt(2)) for every H, then original state ODE. Source counterfactual.",
+      "memoryless": "Before each frame set a=1,b=0, then exact original unit interval ODE. Source counterfactual, not weight edit.",
+      "no_replenishment": "r=0 instead of r=.5 in a derivative r-(r+H)a; retain b derivative and original initial state. Source counterfactual."
+    },
+    "evidence": "Retain full4baseline detector matrices,32actual logits matrices,12reference maxima,12editedW/b payloads,4dynamicfeaturematrices,originalfeaturematrix,TRAINmean,allgroupqualitywords,pairings,peroperationevents. Preserve allfailure/partial costs and stop; do not rerun.",
+    "fixed_masks": {
+      "impute_a": "perframe columns4..11,64total",
+      "impute_b": "perframe columns12..19,64total",
+      "impute_z": "perframe columns0..3,32total"
+    },
+    "fixed_parameter_edit": "W[:,C]=0;b_new=b_old+W_old[:,C]mu_TRAIN, others unchanged. mean SHA must match prior fit preparation. Four actual heads, no fits or selection.",
+    "heads": [
+      "unchanged",
+      "direct",
+      "CE",
+      "NDU"
+    ],
+    "inputs": {
+      "candidates": {
+        "artifact": "CANDIDATES.frozen.json",
+        "bytes": 21694,
+        "sha256": "5bc452d0f15f642498c9b57350165a8bc5cbefadda082de247200730a57d4a28"
+      },
+      "checkpoint": {
+        "artifact": "pen_heads.npz",
+        "bytes": 1209779,
+        "sha256": "fc4fe4804d7440392b988fe2ca2fc288e7baeb9203ee418f716fdb7189f23fbb"
+      },
+      "development": {
+        "artifact": "development_inputs.bin",
+        "bytes": 240715,
+        "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+      },
+      "evaluation_result": {
+        "artifact": "RESULT.private.json",
+        "bytes": 1030025,
+        "sha256": "2a5a073bf459484863f15c6d5939dd90d01aea005dd8ea97e1d03e7ec249b89b"
+      },
+      "feature_source": {
+        "artifact": "pen.py",
+        "bytes": 7828,
+        "sha256": "1051675642c410fbbe7a4bf4dad89deedcec2c23b04ac6ae8dc184138cbbdc1e"
+      },
+      "fit_result": {
+        "artifact": "RESULT.private.json",
+        "bytes": 1528173,
+        "sha256": "83a3426e43a3589b3731c87698301d6188d268d46ad957af8f371ee15630e914"
+      },
+      "qualification": {
+        "artifact": "QUALIFICATION.json",
+        "bytes": 1372,
+        "sha256": "15ef27c57a74b760b5818b0fd5e478ae23783d3640446b48f4e4d434b91f4a05"
+      },
+      "test": {
+        "artifact": "pendigits.tes",
+        "bytes": 234366,
+        "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+      }
+    },
+    "interpretation": "Dependency/alignment only; mean intervention reducesmean shift but notdistribution-shift confounding. Financial CallPut/Belief/ContinuationQ absent; no closure claim for those mechanisms or remote objects.",
+    "output": "<new create-only owner directory>",
+    "partial_reference": "Cache complete original3498x430detectors per frozen head and retain bytes; reference maxima from cached_detector-(original_feature[:,C]-mu[C])@original_W[:,C].T. Actual edit logits defect<1e-10 and exactargmaxparity, no adaptive tolerance. 12 extra partial-column products explicitly costed.",
+    "question": "Which existing state/drive mechanisms do already-frozen actual readouts depend on, and do exact affine mean-substitution parameter edits reproduce feature interventions?",
+    "restore": "On each trial success or exception, finally copy savedW/b, verify all13 headarrayidentities, verify all6 originalsourcefeaturearrays, reexecute full originalfeatures logits and require bitwise equality to sameheadbaseline. Original files never opened for writing.",
+    "schema": "hepta.wsp.pen-ablation.protocol.v1",
+    "source_mechanism_map": {
+      "bytes": 3897,
+      "sha256": "6b67b02bfa81faf749be2c5a252967cc04cd6dbf911828943583be020c42956d"
+    },
+    "sources": {
+      "../pen_experiment/run_fit.py": {
+        "bytes": 21748,
+        "sha256": "1a6320a0b6a9e7684bc5186486f4bd0f6bcc6d687e14e3a722d26644ef0e43bf"
+      },
+      "../pen_experiment/weight_edit_core.py": {
+        "bytes": 10914,
+        "sha256": "be0fe1413792ea9169534d9513ccee1017e00ca9de2eb4b4150e20da5804858f"
+      },
+      "MECHANISM_MAP_ZH.md": {
+        "bytes": 3897,
+        "sha256": "6b67b02bfa81faf749be2c5a252967cc04cd6dbf911828943583be020c42956d"
+      },
+      "feature_ablations.py": {
+        "bytes": 2558,
+        "sha256": "50cc328850c309c4c187bc27522f6f82c8a17953b6d10b23095791412ecfa4b8"
+      },
+      "qualify_ablations.py": {
+        "bytes": 4092,
+        "sha256": "9983ad6690ed278722c831cb697f4d0310d0f62802117695ece52bf6d4072d0a"
+      },
+      "run_ablations.py": {
+        "bytes": 13962,
+        "sha256": "a22dfb67f814c84ad2eab437395a58fc4bf95f9a454213819018f61c31029394"
+      }
+    },
+    "statistics": "Primary descriptive accuracy,CE,Brier,NDU,fullconfusions,alloutcomes,pairedcounts. Recompute from full retainedlogits with independent math after run. No inferential untouchedtest or globaloptimal claims.",
+    "variants": [
+      "baseline",
+      "impute_z",
+      "impute_a",
+      "impute_b",
+      "memoryless",
+      "no_replenishment",
+      "collapse_opposition",
+      "constant_firstpass_drive"
+    ]
+  }
+}

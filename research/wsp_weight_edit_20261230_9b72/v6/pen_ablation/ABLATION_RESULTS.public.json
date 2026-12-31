@@ -1,0 +1,5398 @@
+{
+  "Brier_bridge_scope": "The four baseline full logit matrices exactly match the prior final replay SHA, so these four prior Brier values now have full independent scalar evidence. Prior zero/constant/permuted files still have their originally disclosed bounds-only audit.",
+  "costs": {
+    "CPU_seconds": 13.660039987000001,
+    "actual_counts": {
+      "actual_checkpoint_load_completed": 4,
+      "actual_checkpoint_load_started": 4,
+      "actual_detector_batch_completed": 60,
+      "actual_detector_batch_started": 60,
+      "actual_detector_example_attempts": 209880,
+      "actual_detector_example_completions": 209880,
+      "actual_feature_pass_completed": 2,
+      "actual_feature_pass_started": 2,
+      "actual_parameter_install_completed": 12,
+      "actual_parameter_install_started": 12,
+      "baseline_evidence_frozen": 4,
+      "partial_reference_MAC_attempts": 962649600,
+      "partial_reference_MAC_completions": 962649600,
+      "partial_reference_completed": 12,
+      "partial_reference_started": 12,
+      "source_counterfactual_completed": 4,
+      "source_counterfactual_started": 4,
+      "trial_evidence_frozen": 28,
+      "trial_restore_completed": 28,
+      "trial_restore_started": 28
+    },
+    "additional_source_counterfactual_examples": 13992,
+    "additional_source_counterfactual_passes": 4,
+    "additional_source_feature_examples": 4993,
+    "additional_source_feature_passes": 2,
+    "audit_CPU_seconds": 4.72715819,
+    "audit_checkpoint_W_b_array_reads": 8,
+    "audit_new_full_or_partial_model_readouts": 0,
+    "audit_scalar_bias_product_terms": 275200,
+    "audit_wall_seconds": 9.561915165999835,
+    "full_readout_dense_MACs": 14439744000,
+    "partial_reference_MACs": 962649600,
+    "payload_bytes": 93797168,
+    "peak_RSS_bytes": 182616064,
+    "total_leading_dense_MACs": 15402393600,
+    "wall_seconds": 33.60432156600018
+  },
+  "groups": {
+    "CE/baseline": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.baseline.logits.f64le",
+        "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753"
+      },
+      "complete_restore": null,
+      "head": "CE",
+      "imputation_equivalence": null,
+      "intervention_type": "original frozen baseline",
+      "metrics": {
+        "accuracy": 0.9585477415666095,
+        "confusion": [
+          [
+            341,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            357,
+            4,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            359,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            330,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            359,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0,
+            3,
+            0,
+            324,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            325,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            24,
+            3,
+            0,
+            7,
+            0,
+            0,
+            324,
+            6,
+            0
+          ],
+          [
+            4,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0,
+            2,
+            324,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            4,
+            1,
+            5,
+            0,
+            2,
+            1,
+            310
+          ]
+        ],
+        "correct": 3353,
+        "macro_recall": 0.9586274235714534,
+        "mean_Brier": 0.06527939577574829,
+        "mean_CE": 0.16874449419871754,
+        "samples": 3498,
+        "terminal_NDU": -0.31613299684176766,
+        "terminal_max": -5.333262720341736e-09,
+        "terminal_min": -30.480744171737655
+      },
+      "variant": "baseline",
+      "versus_same_frozen_head": null
+    },
+    "CE/collapse_opposition": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.collapse_opposition.logits.f64le",
+        "sha256": "0cb53ce5f6871cc7ff3204bcb0045897ec9212480e069ba5cd92612e53bb4bad"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.46369353916523726,
+        "confusion": [
+          [
+            335,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            15
+          ],
+          [
+            0,
+            360,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            338,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            10
+          ],
+          [
+            0,
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            271
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            170,
+            0,
+            0,
+            10,
+            155
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            80,
+            0,
+            14,
+            234
+          ],
+          [
+            0,
+            299,
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            32,
+            23
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            335,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            333
+          ]
+        ],
+        "correct": 1622,
+        "macro_recall": 0.46702544402680096,
+        "mean_Brier": 0.8655434506659495,
+        "mean_CE": 2.279529199728481,
+        "samples": 3498,
+        "terminal_NDU": -2.5802940603681694,
+        "terminal_max": -5.477598108427628e-08,
+        "terminal_min": -24.417165851681588
+      },
+      "variant": "collapse_opposition",
+      "versus_same_frozen_head": {
+        "CE_delta": 2.1107847055297633,
+        "NDU_delta": -2.2641610635264016,
+        "correct_delta": -1731,
+        "fixed": 41,
+        "regressed": 1772
+      }
+    },
+    "CE/constant_firstpass_drive": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.constant_firstpass_drive.logits.f64le",
+        "sha256": "4dbc96b77635b049ab5452e3d8f0c76ba6d0cc09fceb71ec17db4d3c7d48adf0"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.494568324757004,
+        "confusion": [
+          [
+            332,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            28
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            154,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            1,
+            173
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            179,
+            0,
+            0,
+            2,
+            150
+          ],
+          [
+            0,
+            25,
+            0,
+            0,
+            0,
+            0,
+            170,
+            0,
+            7,
+            134
+          ],
+          [
+            0,
+            304,
+            0,
+            0,
+            0,
+            2,
+            0,
+            13,
+            26,
+            19
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            334,
+            1
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            330
+          ]
+        ],
+        "correct": 1730,
+        "macro_recall": 0.49905955758398085,
+        "mean_Brier": 0.8082069192478516,
+        "mean_CE": 1.9055054395777966,
+        "samples": 3498,
+        "terminal_NDU": -2.1673420226756006,
+        "terminal_max": -3.5292482181148443e-06,
+        "terminal_min": -21.781353698640743
+      },
+      "variant": "constant_firstpass_drive",
+      "versus_same_frozen_head": {
+        "CE_delta": 1.736760945379079,
+        "NDU_delta": -1.851209025833833,
+        "correct_delta": -1623,
+        "fixed": 37,
+        "regressed": 1660
+      }
+    },
+    "CE/impute_a": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.impute_a.logits.f64le",
+        "sha256": "9f21f87e7d58621db5cfd2aeda55b60e4f724fe16ec45a8979bc5ee6a9b736e8"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 3.836930773104541e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.9539736992567182,
+        "confusion": [
+          [
+            344,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            359,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            360,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            356,
+            4,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            0,
+            3,
+            0,
+            327,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            328,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            15,
+            9,
+            0,
+            6,
+            0,
+            0,
+            327,
+            7,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            1,
+            326,
+            0
+          ],
+          [
+            0,
+            19,
+            0,
+            5,
+            0,
+            31,
+            0,
+            1,
+            1,
+            279
+          ]
+        ],
+        "correct": 3337,
+        "macro_recall": 0.9537330918742045,
+        "mean_Brier": 0.07398176994665787,
+        "mean_CE": 0.1705968101127335,
+        "samples": 3498,
+        "terminal_NDU": -0.2990677754665082,
+        "terminal_max": -1.6726666274280433e-07,
+        "terminal_min": -24.190226591894202
+      },
+      "variant": "impute_a",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.0018523159140159673,
+        "NDU_delta": 0.017065221375259454,
+        "correct_delta": -16,
+        "fixed": 31,
+        "regressed": 47
+      }
+    },
+    "CE/impute_b": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.impute_b.logits.f64le",
+        "sha256": "a18f8d3296587a401393bdabe940416c3003495cb4f3a90564343da22fd8d467"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 2.984279490192421e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.9459691252144082,
+        "confusion": [
+          [
+            344,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            356,
+            7,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            360,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            355,
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            9,
+            0,
+            6,
+            0,
+            316,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            327,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            26,
+            11,
+            0,
+            9,
+            0,
+            0,
+            312,
+            6,
+            0
+          ],
+          [
+            4,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            2,
+            326,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            8,
+            0,
+            24,
+            0,
+            1,
+            1,
+            282
+          ]
+        ],
+        "correct": 3309,
+        "macro_recall": 0.94582496766011,
+        "mean_Brier": 0.07843579550121305,
+        "mean_CE": 0.1754515442710475,
+        "samples": 3498,
+        "terminal_NDU": -0.30272247247777845,
+        "terminal_max": -2.0795394561901048e-07,
+        "terminal_min": -22.809345724736772
+      },
+      "variant": "impute_b",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.0067070500723299675,
+        "NDU_delta": 0.013410524363989207,
+        "correct_delta": -44,
+        "fixed": 17,
+        "regressed": 61
+      }
+    },
+    "CE/impute_z": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.impute_z.logits.f64le",
+        "sha256": "b249897b25cbce890beaee5e67fde5e02cde30a439a7ffb4e6dc951276ba9aa3"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 2.5579538487363607e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.6669525443110349,
+        "confusion": [
+          [
+            233,
+            1,
+            0,
+            0,
+            10,
+            18,
+            5,
+            46,
+            28,
+            22
+          ],
+          [
+            0,
+            311,
+            1,
+            1,
+            20,
+            0,
+            0,
+            0,
+            0,
+            31
+          ],
+          [
+            0,
+            85,
+            274,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            121,
+            0,
+            212,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            53,
+            0,
+            0,
+            311,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            130,
+            0,
+            4,
+            13,
+            15,
+            7,
+            155,
+            0,
+            11
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            4,
+            321,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            59,
+            2,
+            3,
+            5,
+            4,
+            0,
+            291,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            11,
+            5,
+            0,
+            15,
+            67,
+            82,
+            134,
+            14
+          ],
+          [
+            0,
+            96,
+            1,
+            6,
+            1,
+            0,
+            0,
+            1,
+            0,
+            231
+          ]
+        ],
+        "correct": 2333,
+        "macro_recall": 0.6620257456247959,
+        "mean_Brier": 0.4819622109233731,
+        "mean_CE": 1.026174629930039,
+        "samples": 3498,
+        "terminal_NDU": -1.2209504968509484,
+        "terminal_max": -3.223798722729043e-05,
+        "terminal_min": -16.13932666044981
+      },
+      "variant": "impute_z",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.8574301357313214,
+        "NDU_delta": -0.9048175000091807,
+        "correct_delta": -1020,
+        "fixed": 14,
+        "regressed": 1034
+      }
+    },
+    "CE/memoryless": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.memoryless.logits.f64le",
+        "sha256": "b51a6715251f2799b5a6cf9163d58c0b3d323508e8e1d54bd446773b334a7fa3"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.7698684962835907,
+        "confusion": [
+          [
+            276,
+            1,
+            0,
+            0,
+            67,
+            7,
+            7,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            294,
+            31,
+            6,
+            33,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            354,
+            0,
+            6,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            334,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            363,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            0,
+            25,
+            52,
+            240,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            332,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            21,
+            7,
+            9,
+            25,
+            0,
+            1,
+            301,
+            0,
+            0
+          ],
+          [
+            12,
+            3,
+            3,
+            0,
+            1,
+            180,
+            9,
+            29,
+            91,
+            8
+          ],
+          [
+            0,
+            61,
+            0,
+            105,
+            41,
+            20,
+            0,
+            1,
+            0,
+            108
+          ]
+        ],
+        "correct": 2693,
+        "macro_recall": 0.7655548855260524,
+        "mean_Brier": 0.35971748988272106,
+        "mean_CE": 0.9415329676787879,
+        "samples": 3498,
+        "terminal_NDU": -1.1849610996924755,
+        "terminal_max": -5.478284492710372e-10,
+        "terminal_min": -33.12930364727211
+      },
+      "variant": "memoryless",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.7727884734800704,
+        "NDU_delta": -0.8688281028507079,
+        "correct_delta": -660,
+        "fixed": 25,
+        "regressed": 685
+      }
+    },
+    "CE/no_replenishment": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "CE.no_replenishment.logits.f64le",
+        "sha256": "0e8fbe06eef762aeb134410a23efe8cc369b77c0f6bdd54799347b206791e39f"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "CE",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.44939965694682676,
+        "confusion": [
+          [
+            340,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            23,
+            0
+          ],
+          [
+            17,
+            124,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            104,
+            118
+          ],
+          [
+            1,
+            3,
+            70,
+            0,
+            0,
+            0,
+            0,
+            0,
+            290,
+            0
+          ],
+          [
+            61,
+            1,
+            0,
+            44,
+            0,
+            0,
+            0,
+            0,
+            199,
+            31
+          ],
+          [
+            181,
+            0,
+            0,
+            0,
+            103,
+            0,
+            0,
+            0,
+            2,
+            78
+          ],
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            206,
+            120
+          ],
+          [
+            256,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            72,
+            0
+          ],
+          [
+            29,
+            8,
+            6,
+            0,
+            0,
+            0,
+            0,
+            219,
+            82,
+            20
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            333,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            328
+          ]
+        ],
+        "correct": 1572,
+        "macro_recall": 0.44852005694441244,
+        "mean_Brier": 0.9028058611143155,
+        "mean_CE": 2.4732793370416504,
+        "samples": 3498,
+        "terminal_NDU": -2.8010878592804276,
+        "terminal_max": -2.916777930295211e-11,
+        "terminal_min": -36.58863002269938
+      },
+      "variant": "no_replenishment",
+      "versus_same_frozen_head": {
+        "CE_delta": 2.3045348428429326,
+        "NDU_delta": -2.48495486243866,
+        "correct_delta": -1781,
+        "fixed": 29,
+        "regressed": 1810
+      }
+    },
+    "NDU/baseline": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.baseline.logits.f64le",
+        "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8"
+      },
+      "complete_restore": null,
+      "head": "NDU",
+      "imputation_equivalence": null,
+      "intervention_type": "original frozen baseline",
+      "metrics": {
+        "accuracy": 0.9588336192109777,
+        "confusion": [
+          [
+            341,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            357,
+            4,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            359,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            330,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            358,
+            3,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0,
+            3,
+            0,
+            324,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            325,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            22,
+            3,
+            0,
+            8,
+            0,
+            0,
+            325,
+            6,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0,
+            5,
+            0,
+            1,
+            324,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            4,
+            1,
+            5,
+            0,
+            2,
+            1,
+            311
+          ]
+        ],
+        "correct": 3354,
+        "macro_recall": 0.9589250426190723,
+        "mean_Brier": 0.06540891731836854,
+        "mean_CE": 0.1675601802419596,
+        "samples": 3498,
+        "terminal_NDU": -0.3137328361994395,
+        "terminal_max": -2.7473276986711426e-09,
+        "terminal_min": -30.194132321676832
+      },
+      "variant": "baseline",
+      "versus_same_frozen_head": null
+    },
+    "NDU/collapse_opposition": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.collapse_opposition.logits.f64le",
+        "sha256": "0162464b6828ac95ca0d3ead11f96b9e5c46688d6a00b95ff6e74465c166cfbe"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.4676958261863922,
+        "confusion": [
+          [
+            335,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            14
+          ],
+          [
+            0,
+            359,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            340,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            8
+          ],
+          [
+            0,
+            49,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            274
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            171,
+            0,
+            0,
+            9,
+            155
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            88,
+            0,
+            14,
+            226
+          ],
+          [
+            0,
+            293,
+            0,
+            0,
+            0,
+            1,
+            0,
+            15,
+            33,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            335,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            333
+          ]
+        ],
+        "correct": 1636,
+        "macro_recall": 0.4710785302440662,
+        "mean_Brier": 0.8512049456664217,
+        "mean_CE": 2.182854770991332,
+        "samples": 3498,
+        "terminal_NDU": -2.4729579833721695,
+        "terminal_max": -5.1960896030323056e-08,
+        "terminal_min": -23.85597413491594
+      },
+      "variant": "collapse_opposition",
+      "versus_same_frozen_head": {
+        "CE_delta": 2.0152945907493724,
+        "NDU_delta": -2.15922514717273,
+        "correct_delta": -1718,
+        "fixed": 39,
+        "regressed": 1757
+      }
+    },
+    "NDU/constant_firstpass_drive": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.constant_firstpass_drive.logits.f64le",
+        "sha256": "3ad66f5df5498406cf4fcd731a963644e17698fe00a0f849a4216d8ef37846c2"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.49771297884505433,
+        "confusion": [
+          [
+            333,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            27
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            126,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            1,
+            199
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            177,
+            0,
+            0,
+            2,
+            154
+          ],
+          [
+            0,
+            22,
+            0,
+            0,
+            0,
+            0,
+            173,
+            0,
+            6,
+            135
+          ],
+          [
+            0,
+            298,
+            0,
+            0,
+            0,
+            2,
+            0,
+            18,
+            26,
+            20
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            334,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            332
+          ]
+        ],
+        "correct": 1741,
+        "macro_recall": 0.5021949844592315,
+        "mean_Brier": 0.7963327663381484,
+        "mean_CE": 1.8399777527679047,
+        "samples": 3498,
+        "terminal_NDU": -2.095936465678555,
+        "terminal_max": -3.5022067237377996e-06,
+        "terminal_min": -21.581657774962437
+      },
+      "variant": "constant_firstpass_drive",
+      "versus_same_frozen_head": {
+        "CE_delta": 1.6724175725259451,
+        "NDU_delta": -1.7822036294791155,
+        "correct_delta": -1613,
+        "fixed": 38,
+        "regressed": 1651
+      }
+    },
+    "NDU/impute_a": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.impute_a.logits.f64le",
+        "sha256": "43c278fda1f5016d3ce7cf4b5f94fd64597c094304079d93b4e3d878544e0011"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 4.121147867408581e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.9528301886792453,
+        "confusion": [
+          [
+            344,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            357,
+            5,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            360,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            355,
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            4,
+            0,
+            3,
+            0,
+            327,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            328,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            15,
+            10,
+            0,
+            6,
+            0,
+            0,
+            326,
+            7,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            1,
+            326,
+            0
+          ],
+          [
+            0,
+            19,
+            0,
+            5,
+            0,
+            31,
+            0,
+            1,
+            1,
+            279
+          ]
+        ],
+        "correct": 3333,
+        "macro_recall": 0.9526341907753032,
+        "mean_Brier": 0.07411781049596437,
+        "mean_CE": 0.16986739893789446,
+        "samples": 3498,
+        "terminal_NDU": -0.29762439218328696,
+        "terminal_max": -1.31942726966372e-07,
+        "terminal_min": -23.897596339025156
+      },
+      "variant": "impute_a",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.002307218695934865,
+        "NDU_delta": 0.016108444016152523,
+        "correct_delta": -21,
+        "fixed": 29,
+        "regressed": 50
+      }
+    },
+    "NDU/impute_b": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.impute_b.logits.f64le",
+        "sha256": "8afab758ccaf38dee311862af869759f57d95f9a570c5edb5b7971d4b1a39966"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 3.126388037344441e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.9459691252144082,
+        "confusion": [
+          [
+            344,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            356,
+            7,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            360,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            355,
+            4,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            9,
+            0,
+            6,
+            0,
+            316,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            327,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            24,
+            11,
+            0,
+            11,
+            0,
+            0,
+            312,
+            6,
+            0
+          ],
+          [
+            4,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0,
+            2,
+            326,
+            0
+          ],
+          [
+            0,
+            20,
+            0,
+            8,
+            0,
+            24,
+            0,
+            1,
+            1,
+            282
+          ]
+        ],
+        "correct": 3309,
+        "macro_recall": 0.94582496766011,
+        "mean_Brier": 0.0787721855565483,
+        "mean_CE": 0.17577440018324866,
+        "samples": 3498,
+        "terminal_NDU": -0.3025968087190676,
+        "terminal_max": -1.6847286588017596e-07,
+        "terminal_min": -22.583682990912806
+      },
+      "variant": "impute_b",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.00821421994128907,
+        "NDU_delta": 0.011136027480371902,
+        "correct_delta": -45,
+        "fixed": 17,
+        "regressed": 62
+      }
+    },
+    "NDU/impute_z": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.impute_z.logits.f64le",
+        "sha256": "b78c38f6fd501be637c95de37f96e3c2090e4b7f077dedab6b1d188ec4fc23b0"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 2.5579538487363607e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.6598056032018296,
+        "confusion": [
+          [
+            230,
+            1,
+            0,
+            0,
+            11,
+            17,
+            5,
+            47,
+            28,
+            24
+          ],
+          [
+            0,
+            309,
+            1,
+            1,
+            19,
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            85,
+            274,
+            0,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            135,
+            0,
+            198,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            58,
+            0,
+            0,
+            306,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            131,
+            0,
+            4,
+            13,
+            15,
+            7,
+            155,
+            0,
+            10
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            2,
+            4,
+            319,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            57,
+            2,
+            2,
+            7,
+            5,
+            0,
+            291,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            11,
+            5,
+            0,
+            17,
+            61,
+            82,
+            135,
+            17
+          ],
+          [
+            0,
+            95,
+            1,
+            7,
+            1,
+            0,
+            0,
+            1,
+            0,
+            231
+          ]
+        ],
+        "correct": 2308,
+        "macro_recall": 0.6548119367064416,
+        "mean_Brier": 0.49153316387119006,
+        "mean_CE": 1.043101681549859,
+        "samples": 3498,
+        "terminal_NDU": -1.2373467742233444,
+        "terminal_max": -3.703508532737487e-05,
+        "terminal_min": -15.767272011264225
+      },
+      "variant": "impute_z",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.8755415013078994,
+        "NDU_delta": -0.9236139380239049,
+        "correct_delta": -1046,
+        "fixed": 12,
+        "regressed": 1058
+      }
+    },
+    "NDU/memoryless": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.memoryless.logits.f64le",
+        "sha256": "3f275b5d8511e0a1870528672c0d1070cd81a31d469b689b8352f4088e8c2f5f"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.7790165809033733,
+        "confusion": [
+          [
+            287,
+            1,
+            0,
+            0,
+            59,
+            5,
+            6,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            283,
+            34,
+            7,
+            38,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            354,
+            0,
+            6,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            334,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            363,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            13,
+            0,
+            30,
+            60,
+            232,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            332,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            18,
+            6,
+            7,
+            25,
+            0,
+            1,
+            307,
+            0,
+            0
+          ],
+          [
+            16,
+            2,
+            5,
+            0,
+            1,
+            166,
+            7,
+            40,
+            89,
+            10
+          ],
+          [
+            0,
+            52,
+            0,
+            91,
+            36,
+            11,
+            0,
+            2,
+            0,
+            144
+          ]
+        ],
+        "correct": 2725,
+        "macro_recall": 0.7749425501002842,
+        "mean_Brier": 0.34757751225763517,
+        "mean_CE": 0.8853334925834908,
+        "samples": 3498,
+        "terminal_NDU": -1.119813862591284,
+        "terminal_max": -8.473648449580651e-10,
+        "terminal_min": -32.26122365831591
+      },
+      "variant": "memoryless",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.7177733123415312,
+        "NDU_delta": -0.8060810263918444,
+        "correct_delta": -629,
+        "fixed": 29,
+        "regressed": 658
+      }
+    },
+    "NDU/no_replenishment": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "NDU.no_replenishment.logits.f64le",
+        "sha256": "867ff54a4395fa33fb79515f09fb6719fd106993bd0472d4129bc18da4804b82"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "NDU",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.5391652372784448,
+        "confusion": [
+          [
+            326,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            37,
+            0
+          ],
+          [
+            0,
+            236,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            127,
+            0
+          ],
+          [
+            0,
+            3,
+            75,
+            0,
+            0,
+            0,
+            0,
+            0,
+            286,
+            0
+          ],
+          [
+            3,
+            9,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            319,
+            1
+          ],
+          [
+            38,
+            0,
+            0,
+            0,
+            276,
+            1,
+            1,
+            0,
+            7,
+            41
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            279,
+            44
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            109,
+            0,
+            174,
+            0
+          ],
+          [
+            1,
+            37,
+            10,
+            0,
+            2,
+            0,
+            0,
+            212,
+            99,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            336,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            29,
+            302
+          ]
+        ],
+        "correct": 1886,
+        "macro_recall": 0.5358114132588352,
+        "mean_Brier": 0.7797944136588678,
+        "mean_CE": 2.1107439966896004,
+        "samples": 3498,
+        "terminal_NDU": -2.438892168677798,
+        "terminal_max": -5.115907697472721e-13,
+        "terminal_min": -35.46288458100193
+      },
+      "variant": "no_replenishment",
+      "versus_same_frozen_head": {
+        "CE_delta": 1.943183816447641,
+        "NDU_delta": -2.1251593324783586,
+        "correct_delta": -1468,
+        "fixed": 23,
+        "regressed": 1491
+      }
+    },
+    "direct/baseline": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.baseline.logits.f64le",
+        "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681"
+      },
+      "complete_restore": null,
+      "head": "direct",
+      "imputation_equivalence": null,
+      "intervention_type": "original frozen baseline",
+      "metrics": {
+        "accuracy": 0.8539165237278444,
+        "confusion": [
+          [
+            353,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            4,
+            259,
+            61,
+            0,
+            0,
+            19,
+            1,
+            2,
+            15,
+            3
+          ],
+          [
+            4,
+            2,
+            352,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            12,
+            3,
+            0,
+            298,
+            2,
+            10,
+            0,
+            0,
+            8,
+            3
+          ],
+          [
+            14,
+            2,
+            1,
+            0,
+            311,
+            20,
+            11,
+            2,
+            3,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            12,
+            2,
+            266,
+            13,
+            0,
+            10,
+            25
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            11,
+            310,
+            0,
+            12,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            41,
+            3,
+            293,
+            23,
+            0
+          ],
+          [
+            31,
+            0,
+            0,
+            0,
+            1,
+            31,
+            2,
+            0,
+            269,
+            2
+          ],
+          [
+            6,
+            3,
+            0,
+            5,
+            1,
+            27,
+            0,
+            15,
+            3,
+            276
+          ]
+        ],
+        "correct": 2987,
+        "macro_recall": 0.8535941348339586,
+        "mean_Brier": 0.25110694547670687,
+        "mean_CE": 0.5732663654171065,
+        "samples": 3498,
+        "terminal_NDU": -0.699509603778894,
+        "terminal_max": -3.4230133422852305e-05,
+        "terminal_min": -10.705590050540565
+      },
+      "variant": "baseline",
+      "versus_same_frozen_head": null
+    },
+    "direct/collapse_opposition": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.collapse_opposition.logits.f64le",
+        "sha256": "2ea211cf9855b3f641bd2383609cb350136a9853fb149129a5ace15f61ba76e9"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.19325328759291024,
+        "confusion": [
+          [
+            0,
+            0,
+            2,
+            1,
+            7,
+            59,
+            117,
+            0,
+            48,
+            129
+          ],
+          [
+            0,
+            0,
+            311,
+            0,
+            6,
+            46,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            282,
+            0,
+            82,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            122,
+            0,
+            206,
+            6,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            150,
+            169,
+            0,
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            161,
+            160,
+            3,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            317,
+            7,
+            3,
+            0,
+            0,
+            9
+          ],
+          [
+            64,
+            0,
+            117,
+            12,
+            53,
+            109,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            79,
+            8,
+            138,
+            16,
+            0,
+            76,
+            15
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            207,
+            101,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "correct": 676,
+        "macro_recall": 0.19144251271116944,
+        "mean_Brier": 1.4810818014511644,
+        "mean_CE": 10.840603058172519,
+        "samples": 3498,
+        "terminal_NDU": -11.687563242315004,
+        "terminal_max": -1.4081535937293665e-10,
+        "terminal_min": -49.136330812175146
+      },
+      "variant": "collapse_opposition",
+      "versus_same_frozen_head": {
+        "CE_delta": 10.267336692755412,
+        "NDU_delta": -10.98805363853611,
+        "correct_delta": -2311,
+        "fixed": 80,
+        "regressed": 2391
+      }
+    },
+    "direct/constant_firstpass_drive": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.constant_firstpass_drive.logits.f64le",
+        "sha256": "0930a0ae87dbd3619ba9eaaea14c7698773d69eb096eb7ae10c735eec1b0a1cd"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.1755288736420812,
+        "confusion": [
+          [
+            44,
+            1,
+            0,
+            0,
+            8,
+            2,
+            231,
+            1,
+            57,
+            19
+          ],
+          [
+            70,
+            0,
+            4,
+            0,
+            189,
+            21,
+            0,
+            5,
+            75,
+            0
+          ],
+          [
+            41,
+            0,
+            1,
+            0,
+            230,
+            0,
+            0,
+            0,
+            92,
+            0
+          ],
+          [
+            153,
+            0,
+            0,
+            0,
+            182,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            206,
+            79,
+            0,
+            0,
+            0,
+            77
+          ],
+          [
+            5,
+            0,
+            0,
+            2,
+            162,
+            116,
+            8,
+            0,
+            42,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            0,
+            326,
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            272,
+            0,
+            0,
+            4,
+            77,
+            2,
+            0,
+            0,
+            9,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            13,
+            0,
+            9,
+            58,
+            0,
+            242,
+            1
+          ],
+          [
+            6,
+            0,
+            0,
+            0,
+            312,
+            13,
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "correct": 614,
+        "macro_recall": 0.17712811442289053,
+        "mean_Brier": 1.5266569114056412,
+        "mean_CE": 11.733963357812838,
+        "samples": 3498,
+        "terminal_NDU": -12.69615629903955,
+        "terminal_max": -6.446043698815629e-11,
+        "terminal_min": -49.16786719785286
+      },
+      "variant": "constant_firstpass_drive",
+      "versus_same_frozen_head": {
+        "CE_delta": 11.160696992395732,
+        "NDU_delta": -11.996646695260656,
+        "correct_delta": -2373,
+        "fixed": 100,
+        "regressed": 2473
+      }
+    },
+    "direct/impute_a": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.impute_a.logits.f64le",
+        "sha256": "967d30fb88b09207566e4a60f50c7e7bf14e5ad2e6d5adc8509bfaa2583ce649"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 5.258016244624741e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.05946255002858777,
+        "confusion": [
+          [
+            0,
+            142,
+            0,
+            103,
+            0,
+            4,
+            1,
+            37,
+            29,
+            47
+          ],
+          [
+            73,
+            0,
+            7,
+            2,
+            19,
+            0,
+            0,
+            126,
+            137,
+            0
+          ],
+          [
+            9,
+            0,
+            0,
+            1,
+            32,
+            0,
+            0,
+            4,
+            318,
+            0
+          ],
+          [
+            220,
+            0,
+            0,
+            0,
+            114,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            3,
+            71,
+            28,
+            32,
+            5,
+            0,
+            0,
+            223
+          ],
+          [
+            43,
+            0,
+            2,
+            122,
+            119,
+            6,
+            0,
+            9,
+            34,
+            0
+          ],
+          [
+            88,
+            6,
+            0,
+            3,
+            54,
+            0,
+            0,
+            0,
+            0,
+            185
+          ],
+          [
+            153,
+            0,
+            0,
+            22,
+            47,
+            1,
+            3,
+            7,
+            131,
+            0
+          ],
+          [
+            10,
+            8,
+            0,
+            94,
+            0,
+            24,
+            0,
+            50,
+            143,
+            7
+          ],
+          [
+            54,
+            0,
+            14,
+            0,
+            128,
+            81,
+            0,
+            34,
+            1,
+            24
+          ]
+        ],
+        "correct": 208,
+        "macro_recall": 0.06110881034388497,
+        "mean_Brier": 1.7830591870888577,
+        "mean_CE": 27.553111367742464,
+        "samples": 3498,
+        "terminal_NDU": -29.192646493666388,
+        "terminal_max": -3.2318041576218093e-09,
+        "terminal_min": -96.33252236628158
+      },
+      "variant": "impute_a",
+      "versus_same_frozen_head": {
+        "CE_delta": 26.97984500232536,
+        "NDU_delta": -28.493136889887495,
+        "correct_delta": -2779,
+        "fixed": 38,
+        "regressed": 2817
+      }
+    },
+    "direct/impute_b": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.impute_b.logits.f64le",
+        "sha256": "deebd0c385a8ed8f38587551c2f6066864764e4ff549a49cdaad09d18cf31352"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 5.115907697472721e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.2847341337907376,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            261,
+            29,
+            1,
+            36,
+            32,
+            0
+          ],
+          [
+            44,
+            102,
+            0,
+            102,
+            0,
+            56,
+            0,
+            16,
+            23,
+            21
+          ],
+          [
+            0,
+            145,
+            11,
+            7,
+            0,
+            5,
+            27,
+            169,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            333,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            80,
+            0,
+            0,
+            0,
+            11,
+            34,
+            14,
+            40,
+            185,
+            0
+          ],
+          [
+            35,
+            0,
+            0,
+            74,
+            132,
+            3,
+            0,
+            0,
+            86,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            255,
+            57,
+            5,
+            0
+          ],
+          [
+            42,
+            59,
+            37,
+            71,
+            0,
+            0,
+            0,
+            142,
+            0,
+            13
+          ],
+          [
+            21,
+            7,
+            50,
+            0,
+            200,
+            44,
+            0,
+            9,
+            5,
+            0
+          ],
+          [
+            41,
+            0,
+            1,
+            45,
+            0,
+            20,
+            0,
+            4,
+            95,
+            130
+          ]
+        ],
+        "correct": 996,
+        "macro_recall": 0.2902529452682098,
+        "mean_Brier": 1.275356520867632,
+        "mean_CE": 6.829610249018027,
+        "samples": 3498,
+        "terminal_NDU": -7.53074335630394,
+        "terminal_max": -6.26143048521044e-08,
+        "terminal_min": -40.48485401240215
+      },
+      "variant": "impute_b",
+      "versus_same_frozen_head": {
+        "CE_delta": 6.256343883600921,
+        "NDU_delta": -6.831233752525046,
+        "correct_delta": -1991,
+        "fixed": 113,
+        "regressed": 2104
+      }
+    },
+    "direct/impute_z": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.impute_z.logits.f64le",
+        "sha256": "40b1d65696a426ba047c6f7a45ac2d2d5a8d0fdf075a0bf0353cad1906ded2e7"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 3.552713678800501e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.08747855917667238,
+        "confusion": [
+          [
+            0,
+            0,
+            237,
+            0,
+            92,
+            18,
+            0,
+            14,
+            0,
+            2
+          ],
+          [
+            5,
+            0,
+            0,
+            5,
+            0,
+            39,
+            138,
+            0,
+            55,
+            122
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            29,
+            131,
+            0,
+            2,
+            200
+          ],
+          [
+            0,
+            0,
+            1,
+            253,
+            0,
+            62,
+            2,
+            0,
+            1,
+            17
+          ],
+          [
+            80,
+            0,
+            1,
+            0,
+            26,
+            2,
+            0,
+            89,
+            166,
+            0
+          ],
+          [
+            0,
+            4,
+            1,
+            43,
+            167,
+            15,
+            0,
+            47,
+            43,
+            15
+          ],
+          [
+            0,
+            4,
+            39,
+            0,
+            1,
+            9,
+            3,
+            280,
+            0,
+            0
+          ],
+          [
+            33,
+            0,
+            0,
+            1,
+            129,
+            24,
+            0,
+            3,
+            1,
+            173
+          ],
+          [
+            0,
+            0,
+            141,
+            0,
+            187,
+            1,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            53,
+            25,
+            2,
+            161,
+            0,
+            34,
+            25,
+            0,
+            32,
+            4
+          ]
+        ],
+        "correct": 306,
+        "macro_recall": 0.0903750478377344,
+        "mean_Brier": 1.6222310072818893,
+        "mean_CE": 14.268467025081252,
+        "samples": 3498,
+        "terminal_NDU": -15.432523767926709,
+        "terminal_max": -6.377288200098974e-05,
+        "terminal_min": -65.73254599016957
+      },
+      "variant": "impute_z",
+      "versus_same_frozen_head": {
+        "CE_delta": 13.695200659664145,
+        "NDU_delta": -14.733014164147814,
+        "correct_delta": -2681,
+        "fixed": 20,
+        "regressed": 2701
+      }
+    },
+    "direct/memoryless": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.memoryless.logits.f64le",
+        "sha256": "99123242f6d2fff50f910145a29632bb6d6b8205f63b463221f20ed8d05f23bb"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.2624356775300172,
+        "confusion": [
+          [
+            0,
+            0,
+            0,
+            1,
+            4,
+            0,
+            20,
+            0,
+            338,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            43,
+            0,
+            0,
+            178,
+            0,
+            14,
+            129
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            297,
+            0,
+            0,
+            58
+          ],
+          [
+            0,
+            0,
+            0,
+            324,
+            0,
+            0,
+            1,
+            0,
+            4,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            25,
+            20,
+            0,
+            55,
+            0,
+            260,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            115,
+            17,
+            0,
+            14,
+            0,
+            182,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            112,
+            0,
+            223,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            17,
+            0,
+            13,
+            0,
+            182,
+            141
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            52,
+            0,
+            0,
+            0,
+            283,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            124,
+            0,
+            0,
+            3,
+            0,
+            30,
+            179
+          ]
+        ],
+        "correct": 918,
+        "macro_recall": 0.2727564102564103,
+        "mean_Brier": 1.3271484634022808,
+        "mean_CE": 12.617652785472558,
+        "samples": 3498,
+        "terminal_NDU": -13.752517722400436,
+        "terminal_max": -2.842170943040401e-14,
+        "terminal_min": -50.22688405507037
+      },
+      "variant": "memoryless",
+      "versus_same_frozen_head": {
+        "CE_delta": 12.044386420055451,
+        "NDU_delta": -13.053008118621541,
+        "correct_delta": -2069,
+        "fixed": 131,
+        "regressed": 2200
+      }
+    },
+    "direct/no_replenishment": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "direct.no_replenishment.logits.f64le",
+        "sha256": "39aa2204ee3f93c9f803c6045ba0b1ce5f24a2b3d174ceb1bd5cfc7001311e2d"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "direct",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.1014865637507147,
+        "confusion": [
+          [
+            19,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            344,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            356,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364,
+            0
+          ],
+          [
+            251,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            85,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            364,
+            0
+          ],
+          [
+            28,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            307,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            335,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            361,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            336,
+            0
+          ],
+          [
+            81,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            255,
+            0
+          ]
+        ],
+        "correct": 355,
+        "macro_recall": 0.10523415977961433,
+        "mean_Brier": 1.7790887693189348,
+        "mean_CE": 88.97915825316223,
+        "samples": 3498,
+        "terminal_NDU": -93.89544131907383,
+        "terminal_max": 0.0,
+        "terminal_min": -192.76066360731838
+      },
+      "variant": "no_replenishment",
+      "versus_same_frozen_head": {
+        "CE_delta": 88.40589188774511,
+        "NDU_delta": -93.19593171529493,
+        "correct_delta": -2632,
+        "fixed": 67,
+        "regressed": 2699
+      }
+    },
+    "unchanged/baseline": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.baseline.logits.f64le",
+        "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb"
+      },
+      "complete_restore": null,
+      "head": "unchanged",
+      "imputation_equivalence": null,
+      "intervention_type": "original frozen baseline",
+      "metrics": {
+        "accuracy": 0.8316180674671241,
+        "confusion": [
+          [
+            362,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            305,
+            36,
+            0,
+            0,
+            0,
+            0,
+            23,
+            0,
+            0
+          ],
+          [
+            0,
+            125,
+            239,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            327,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            306,
+            10,
+            0,
+            0,
+            0,
+            46
+          ],
+          [
+            4,
+            0,
+            0,
+            17,
+            0,
+            314,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            10,
+            0,
+            0,
+            17,
+            0,
+            298,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            52,
+            0,
+            0,
+            2,
+            0,
+            302,
+            3,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            0,
+            0,
+            37,
+            0,
+            0,
+            294,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            48,
+            0,
+            114,
+            0,
+            8,
+            0,
+            162
+          ]
+        ],
+        "correct": 2909,
+        "macro_recall": 0.8316655681496252,
+        "mean_Brier": 0.24439522022733137,
+        "mean_CE": 0.5632020933422993,
+        "samples": 3498,
+        "terminal_NDU": -0.7393248596564559,
+        "terminal_max": -1.0493292279534217e-07,
+        "terminal_min": -23.783229397519207
+      },
+      "variant": "baseline",
+      "versus_same_frozen_head": null
+    },
+    "unchanged/collapse_opposition": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.collapse_opposition.logits.f64le",
+        "sha256": "336c9bc44d3cb7801abe6271e5c507f7519b865354542256400b4de012bed718"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.8319039451114922,
+        "confusion": [
+          [
+            353,
+            0,
+            0,
+            0,
+            3,
+            0,
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            304,
+            57,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            15,
+            349,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            0,
+            306,
+            0,
+            3,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            14,
+            0,
+            1,
+            306,
+            4,
+            0,
+            0,
+            0,
+            39
+          ],
+          [
+            6,
+            14,
+            0,
+            18,
+            0,
+            290,
+            0,
+            6,
+            0,
+            1
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            25,
+            0,
+            291,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            22,
+            65,
+            0,
+            2,
+            1,
+            0,
+            267,
+            7,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            33,
+            0,
+            0,
+            301,
+            0
+          ],
+          [
+            1,
+            15,
+            0,
+            34,
+            0,
+            138,
+            0,
+            3,
+            2,
+            143
+          ]
+        ],
+        "correct": 2910,
+        "macro_recall": 0.8304469586270807,
+        "mean_Brier": 0.25275898572129135,
+        "mean_CE": 0.5414071100185721,
+        "samples": 3498,
+        "terminal_NDU": -0.6831891832509525,
+        "terminal_max": -7.581022330782616e-06,
+        "terminal_min": -16.498181045693556
+      },
+      "variant": "collapse_opposition",
+      "versus_same_frozen_head": {
+        "CE_delta": -0.0217949833237272,
+        "NDU_delta": 0.05613567640550343,
+        "correct_delta": 1,
+        "fixed": 167,
+        "regressed": 166
+      }
+    },
+    "unchanged/constant_firstpass_drive": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.constant_firstpass_drive.logits.f64le",
+        "sha256": "42e9eee08d3affb9109078e5cc9cfed02ad833d41f3e690b40966cc4ce281e23"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.8130360205831904,
+        "confusion": [
+          [
+            351,
+            0,
+            0,
+            0,
+            3,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            291,
+            70,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            344,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            28,
+            0,
+            302,
+            0,
+            2,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            19,
+            0,
+            1,
+            302,
+            2,
+            0,
+            0,
+            0,
+            40
+          ],
+          [
+            7,
+            19,
+            0,
+            20,
+            0,
+            282,
+            0,
+            6,
+            0,
+            1
+          ],
+          [
+            6,
+            13,
+            0,
+            0,
+            27,
+            0,
+            287,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            30,
+            75,
+            0,
+            2,
+            1,
+            0,
+            250,
+            6,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            34,
+            0,
+            0,
+            300,
+            0
+          ],
+          [
+            2,
+            21,
+            0,
+            31,
+            0,
+            143,
+            0,
+            3,
+            1,
+            135
+          ]
+        ],
+        "correct": 2844,
+        "macro_recall": 0.811734125214451,
+        "mean_Brier": 0.2655791699781119,
+        "mean_CE": 0.5631829864611886,
+        "samples": 3498,
+        "terminal_NDU": -0.7055191330313609,
+        "terminal_max": -1.368798112366676e-05,
+        "terminal_min": -16.152637170153
+      },
+      "variant": "constant_firstpass_drive",
+      "versus_same_frozen_head": {
+        "CE_delta": -1.910688111073089e-05,
+        "NDU_delta": 0.033805726625094956,
+        "correct_delta": -65,
+        "fixed": 165,
+        "regressed": 230
+      }
+    },
+    "unchanged/impute_a": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.impute_a.logits.f64le",
+        "sha256": "384232133568e853556caf11a420de84f4ba981a13ce6bc91dfda8808c5c4a89"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 2.984279490192421e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.8399085191538022,
+        "confusion": [
+          [
+            357,
+            0,
+            0,
+            0,
+            1,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            310,
+            31,
+            0,
+            0,
+            0,
+            0,
+            23,
+            0,
+            0
+          ],
+          [
+            0,
+            63,
+            301,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            326,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            307,
+            10,
+            0,
+            0,
+            0,
+            39
+          ],
+          [
+            3,
+            1,
+            0,
+            25,
+            0,
+            306,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            18,
+            0,
+            297,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            60,
+            0,
+            0,
+            0,
+            0,
+            298,
+            3,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            0,
+            37,
+            0,
+            0,
+            295,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            47,
+            0,
+            138,
+            0,
+            7,
+            0,
+            141
+          ]
+        ],
+        "correct": 2938,
+        "macro_recall": 0.8389348965146116,
+        "mean_Brier": 0.2415853074493391,
+        "mean_CE": 0.5559822480847569,
+        "samples": 3498,
+        "terminal_NDU": -0.721269020800358,
+        "terminal_max": -7.872455682900181e-07,
+        "terminal_min": -20.660146039354586
+      },
+      "variant": "impute_a",
+      "versus_same_frozen_head": {
+        "CE_delta": -0.007219845257542379,
+        "NDU_delta": 0.01805583885609785,
+        "correct_delta": 29,
+        "fixed": 87,
+        "regressed": 58
+      }
+    },
+    "unchanged/impute_b": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.impute_b.logits.f64le",
+        "sha256": "c5d49ceebad448b0c4067ac6a9e1e13846a7677b21ba18556560fd7959063434"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 2.5579538487363607e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.8433390508862207,
+        "confusion": [
+          [
+            353,
+            0,
+            0,
+            0,
+            4,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            307,
+            37,
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            33,
+            331,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            326,
+            0,
+            1,
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            11,
+            0,
+            1,
+            304,
+            9,
+            0,
+            0,
+            0,
+            39
+          ],
+          [
+            3,
+            1,
+            0,
+            24,
+            0,
+            306,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            19,
+            0,
+            296,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            66,
+            0,
+            0,
+            0,
+            0,
+            293,
+            3,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            0,
+            0,
+            35,
+            0,
+            0,
+            296,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            47,
+            0,
+            140,
+            0,
+            6,
+            0,
+            138
+          ]
+        ],
+        "correct": 2950,
+        "macro_recall": 0.8421598912168792,
+        "mean_Brier": 0.24021336206736651,
+        "mean_CE": 0.5499717148192858,
+        "samples": 3498,
+        "terminal_NDU": -0.7102795322732436,
+        "terminal_max": -1.2456103775093652e-06,
+        "terminal_min": -19.46144746756005
+      },
+      "variant": "impute_b",
+      "versus_same_frozen_head": {
+        "CE_delta": -0.013230378523013564,
+        "NDU_delta": 0.029045327383212305,
+        "correct_delta": 41,
+        "fixed": 117,
+        "regressed": 76
+      }
+    },
+    "unchanged/impute_z": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.impute_z.logits.f64le",
+        "sha256": "cc777064fc0f1734851bf53ed4dcf7a5d9ed9f6e70a168d3957d8c42fae55a2f"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": {
+        "argmax_differences": 0,
+        "max_abs_logit_error": 1.9895196601282805e-13
+      },
+      "intervention_type": "actual_parameter_edit",
+      "metrics": {
+        "accuracy": 0.1043453401943968,
+        "confusion": [
+          [
+            0,
+            189,
+            0,
+            0,
+            170,
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            335,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            335,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            364,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            336,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "correct": 365,
+        "macro_recall": 0.10029761904761905,
+        "mean_Brier": 1.2770160141322293,
+        "mean_CE": 2.765853355080178,
+        "samples": 3498,
+        "terminal_NDU": -2.946779778219807,
+        "terminal_max": -0.027997621990678567,
+        "terminal_min": -9.059442908882602
+      },
+      "variant": "impute_z",
+      "versus_same_frozen_head": {
+        "CE_delta": 2.202651261737879,
+        "NDU_delta": -2.207454918563351,
+        "correct_delta": -2544,
+        "fixed": 59,
+        "regressed": 2603
+      }
+    },
+    "unchanged/memoryless": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.memoryless.logits.f64le",
+        "sha256": "e3b689a17ae3f33ad0b94f7221b78d0f946b0e35abbe9db194964f4025b068f5"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.8416237850200115,
+        "confusion": [
+          [
+            362,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            317,
+            26,
+            0,
+            0,
+            0,
+            0,
+            21,
+            0,
+            0
+          ],
+          [
+            0,
+            71,
+            293,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            325,
+            0,
+            3,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            1,
+            312,
+            10,
+            0,
+            0,
+            0,
+            35
+          ],
+          [
+            8,
+            3,
+            0,
+            20,
+            0,
+            304,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            7,
+            0,
+            0,
+            14,
+            0,
+            308,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            6,
+            47,
+            0,
+            0,
+            2,
+            0,
+            303,
+            6,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0,
+            33,
+            0,
+            0,
+            299,
+            0
+          ],
+          [
+            2,
+            6,
+            0,
+            43,
+            0,
+            158,
+            0,
+            6,
+            0,
+            121
+          ]
+        ],
+        "correct": 2944,
+        "macro_recall": 0.8404021052443712,
+        "mean_Brier": 0.2389786169336929,
+        "mean_CE": 0.5792083658512167,
+        "samples": 3498,
+        "terminal_NDU": -0.7584038741193334,
+        "terminal_max": -1.256295405482888e-07,
+        "terminal_min": -24.791682918006146
+      },
+      "variant": "memoryless",
+      "versus_same_frozen_head": {
+        "CE_delta": 0.016006272508917396,
+        "NDU_delta": -0.01907901446287752,
+        "correct_delta": 35,
+        "fixed": 126,
+        "regressed": 91
+      }
+    },
+    "unchanged/no_replenishment": {
+      "actual_logits": {
+        "bytes": 279840,
+        "file": "unchanged.no_replenishment.logits.f64le",
+        "sha256": "efda395bb026e731499afb008cf9789fe6b60d1b79cadf2ca866ce67de17a138"
+      },
+      "complete_restore": {
+        "all13arrays_exact": true,
+        "all3498logits_exact": true,
+        "all_original_source_feature_arrays_exact": true,
+        "logits": {
+          "bytes": 279840,
+          "dtype": "<f8",
+          "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+          "shape": [
+            3498,
+            10
+          ]
+        }
+      },
+      "head": "unchanged",
+      "imputation_equivalence": null,
+      "intervention_type": "source_program",
+      "metrics": {
+        "accuracy": 0.8364779874213837,
+        "confusion": [
+          [
+            361,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            263,
+            63,
+            0,
+            0,
+            0,
+            0,
+            36,
+            0,
+            0
+          ],
+          [
+            0,
+            84,
+            280,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            328,
+            0,
+            0,
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            279,
+            6,
+            0,
+            1,
+            0,
+            73
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            318,
+            0,
+            4,
+            0,
+            2
+          ],
+          [
+            10,
+            10,
+            0,
+            0,
+            16,
+            1,
+            295,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            45,
+            0,
+            0,
+            2,
+            0,
+            311,
+            4,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            43,
+            0,
+            0,
+            291,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            40,
+            0,
+            83,
+            0,
+            7,
+            2,
+            200
+          ]
+        ],
+        "correct": 2926,
+        "macro_recall": 0.8371857642583558,
+        "mean_Brier": 0.23417174027014656,
+        "mean_CE": 0.5281909307192283,
+        "samples": 3498,
+        "terminal_NDU": -0.6931146052720419,
+        "terminal_max": -5.5766410156365964e-08,
+        "terminal_min": -21.40230188076001
+      },
+      "variant": "no_replenishment",
+      "versus_same_frozen_head": {
+        "CE_delta": -0.035011162623071024,
+        "NDU_delta": 0.04621025438441395,
+        "correct_delta": 17,
+        "fixed": 101,
+        "regressed": 84
+      }
+    }
+  },
+  "integrity": {
+    "all12parameter_edit_argmax_differences_zero": true,
+    "complete_quality_groups": 32,
+    "external_label_terminal_words": 111936,
+    "full_parameter_feature_logit_restores": 28,
+    "max_parameter_edit_feature_substitution_logit_error": 5.258016244624741e-13,
+    "operation_events": 276,
+    "original_files_unchanged": true,
+    "scalar_bias_compensation_max_error": 1.1368683772161603e-13,
+    "scalar_probability_audit_max_Brier_error": 4.440892098500626e-16,
+    "scalar_probability_audit_max_terminal_error": 2.842170943040401e-14
+  },
+  "interpretation_limits": [
+    "Frozen-head dependency and alignment only; interventions may change distributions",
+    "Dynamics counterfactuals are source edits, not modifications to missing stored dynamics weights",
+    "No global optimality, untouched test, financial Belief/ContinuationQ or deployment claim",
+    "Positive original-head mean-imputation findings were not selected for adoption or refit",
+    "Same lambda grid across squared and CE/NDU losses does not equalize regularization strength in different objective units"
+  ],
+  "new_candidate_selection": false,
+  "new_fits": 0,
+  "original_model": "actual HCSN PenDigits hand-authored430detectorbank; not speech CURRENT or Pocket4",
+  "prior_primary_Brier_audit_bridge": {
+    "CE": {
+      "independent_scalar_Brier": 0.06527939577574828,
+      "new_retained_logits": {
+        "bytes": 279840,
+        "file": "CE.baseline.logits.f64le",
+        "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753"
+      },
+      "prior_complete_logits_identity": {
+        "bytes": 279840,
+        "dtype": "<f8",
+        "sha256": "593dc2402ee6ad1e9613c6e8a00d9ef2e24f8d6afd111c8210a0080a42bc8753",
+        "shape": [
+          3498,
+          10
+        ]
+      },
+      "same_full_logits_sha256": true
+    },
+    "NDU": {
+      "independent_scalar_Brier": 0.06540891731836854,
+      "new_retained_logits": {
+        "bytes": 279840,
+        "file": "NDU.baseline.logits.f64le",
+        "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8"
+      },
+      "prior_complete_logits_identity": {
+        "bytes": 279840,
+        "dtype": "<f8",
+        "sha256": "4870b0fc59eef89b335b399a6a3b911896fd762e34490b3171084a1b208ba0d8",
+        "shape": [
+          3498,
+          10
+        ]
+      },
+      "same_full_logits_sha256": true
+    },
+    "direct": {
+      "independent_scalar_Brier": 0.25110694547670687,
+      "new_retained_logits": {
+        "bytes": 279840,
+        "file": "direct.baseline.logits.f64le",
+        "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681"
+      },
+      "prior_complete_logits_identity": {
+        "bytes": 279840,
+        "dtype": "<f8",
+        "sha256": "5d7e190ab31d2b5abe138699471897209663bedc980e574b563d0815180b7681",
+        "shape": [
+          3498,
+          10
+        ]
+      },
+      "same_full_logits_sha256": true
+    },
+    "unchanged": {
+      "independent_scalar_Brier": 0.2443952202273314,
+      "new_retained_logits": {
+        "bytes": 279840,
+        "file": "unchanged.baseline.logits.f64le",
+        "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb"
+      },
+      "prior_complete_logits_identity": {
+        "bytes": 279840,
+        "dtype": "<f8",
+        "sha256": "4af765b264d4bb9cd633247c6639504c59620c00deb14870733294e649a719bb",
+        "shape": [
+          3498,
+          10
+        ]
+      },
+      "same_full_logits_sha256": true
+    }
+  },
+  "private_audit": {
+    "bytes": 20745,
+    "sha256": "c7fb893099da52ae0bbff864f8db82584407706fa5c51b9e144a3f6e49f7242b"
+  },
+  "private_result": {
+    "bytes": 5296515,
+    "sha256": "98ec3aed297a147800bfb71ace1c642ab26ace7f66478a6cf7a562fc4af04722"
+  },
+  "production_adoption": false,
+  "protocol": {
+    "bytes": 6760,
+    "sha256": "caa721076e3653afa2e2f84613171a406100d404992b1a0b5976bccd88c1742e"
+  },
+  "schema": "hepta.wsp.pen-ablation.public-results.v1",
+  "status": "COMPLETE_FIXED_ACTUAL_PARAMETER_AND_SOURCE_ABLATIONS",
+  "test_already_exposed": true,
+  "variants_fixed_before_counterfactuals": true
+}

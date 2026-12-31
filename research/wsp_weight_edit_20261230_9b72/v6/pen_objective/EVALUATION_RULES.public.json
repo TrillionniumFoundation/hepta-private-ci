@@ -1,0 +1,48 @@
+{
+  "baseline": "exact unchanged parent checkpoint",
+  "cost_scope": "Single local CPU replay,13materializedheadbatches45474examplesincludingrestore; no new gradient. Candidate and input reads and diagnostics included in wall/CPU; started/completed calls logged incrementally.",
+  "frozen_before_fit_and_this_run_test_fetch": true,
+  "mandatory_checks": [
+    "complete source and input identities",
+    "candidate manifest frozen after successful reviewed fit",
+    "same full parent tensor identities",
+    "parent count2909 on3498 matches retained V5",
+    "all candidate fullNPZ tensor identities",
+    "all unselected tensors exact",
+    "six finally restores and full original logits bitwise equal"
+  ],
+  "method_order": [
+    "direct",
+    "CE",
+    "NDU",
+    "permuted",
+    "zero",
+    "constant"
+  ],
+  "no_candidate_reselection": true,
+  "no_new_fits_after_test": true,
+  "quality": [
+    "all7methods",
+    "accuracy",
+    "fullconfusion",
+    "macrorecall",
+    "label-log-scoreNDU",
+    "CE",
+    "Brier",
+    "all24486terminalwords",
+    "pairedfixes/regressionsagainstallcontrols"
+  ],
+  "schema": "hepta.wsp.pen-v6.final-replay-rules.v1",
+  "terminal_NDU_cotangents": "Independent audit computes min/max/negativecounts from allretainedactualterminal arrays; no newmodelcall. Beta0.1 is not universallymonotone for unboundedlogscore.",
+  "test": {
+    "bytes": 234366,
+    "commit": "6c359365601f4389d1d23a28f1f43619187a4ece",
+    "coordinate_columns": 16,
+    "history": "This test pool was evaluated in the retained V5 package. New candidates will not use it for selection; no claim of whole-project pristine data or first blind test.",
+    "labels": 10,
+    "path": "data/pendigits/pendigits.tes",
+    "repository": "rymc/n2d",
+    "rows": 3498,
+    "sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015"
+  }
+}

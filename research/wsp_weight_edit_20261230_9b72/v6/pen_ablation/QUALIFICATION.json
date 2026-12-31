@@ -1,0 +1,51 @@
+{
+  "CPU_seconds": 0.26576123100000015,
+  "actual_weight_edit_synthetic_parity": [
+    {
+      "columns": 32,
+      "max_abs": 2.842170943040401e-14,
+      "variant": "impute_z"
+    },
+    {
+      "columns": 64,
+      "max_abs": 3.907985046680551e-14,
+      "variant": "impute_a"
+    },
+    {
+      "columns": 64,
+      "max_abs": 2.4868995751603507e-14,
+      "variant": "impute_b"
+    }
+  ],
+  "benchmark_inputs_read": 0,
+  "matrix_exponential_cases": [
+    {
+      "reference_max_abs": 4.440892098500626e-16,
+      "scalar_matrix_exponentials": 448,
+      "variant": "memoryless"
+    },
+    {
+      "reference_max_abs": 2.7755575615628914e-16,
+      "scalar_matrix_exponentials": 448,
+      "variant": "no_replenishment"
+    },
+    {
+      "reference_max_abs": 4.440892098500626e-16,
+      "scalar_matrix_exponentials": 448,
+      "variant": "collapse_opposition"
+    },
+    {
+      "reference_max_abs": 2.220446049250313e-16,
+      "scalar_matrix_exponentials": 448,
+      "variant": "constant_firstpass_drive"
+    }
+  ],
+  "random_seed": 2026123007,
+  "real_checkpoint_loads": 0,
+  "schema": "hepta.wsp.pen-ablation.qualification.v1",
+  "source_feature_arrays_unchanged": true,
+  "source_recurrence_bitwise_equal": true,
+  "source_sha256": "50cc328850c309c4c187bc27522f6f82c8a17953b6d10b23095791412ecfa4b8",
+  "status": "PASS",
+  "wall_seconds": 0.6426792529996419
+}
