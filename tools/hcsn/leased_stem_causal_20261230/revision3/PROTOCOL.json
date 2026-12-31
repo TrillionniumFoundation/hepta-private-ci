@@ -1,0 +1,30 @@
+{
+  "schema":"hepta.leased-mode-exposure.protocol.v3",
+  "entropy":2026123003,"replicas":8,"steps":48,
+  "training_queries":[15,23,31,39,47],
+  "counts":{"train":64,"validation":32,"test_id":128,"test_shift":128},
+  "split_codes":{"train":110,"validation":120,"test_id":130,"test_shift":140},
+  "damping":0.08,"horizon":2.0,
+  "regimes":{
+    "id":{"omega":0.32,"observation_sigma":0.65,"elapsed":[0.5,1.0,1.5]},
+    "shift":{"omega":0.48,"observation_sigma":0.9,"elapsed":[0.25,0.75,1.75]}
+  },
+  "task":"Frozen v2 generator with NEW entropy and split codes. Same two controlled distributions, entirely new episodes, not an unseen task-family claim. No v2 holdout labels/predictions enter fitting or selection.",
+  "representation":"Original full/zero/frozen71 retained. New raw/diff:60 centered normalized modes+8 TRAIN-FEATURE-only selected hidden+last3 receipt/missing/bias. No duplicated4 aggregates. Receipt/missing are zero;71 slots are not71 independent directions. Compact diagnostic:4 old aggregates+56zero,same8hidden,last3.",
+  "basis":"Stream-major ascending15rates. r=2(q-.5); diff z0=r0,zj=(rj-rj-1)/2. Inverse infinity norm29. Raw/diff have same real linear function class, different standardized isotropic ridge metrics; no bitwise invertibility claim.",
+  "hidden_selection":"Greedy modified Gram-Schmidt on centered TRAIN full hidden columns:largest remaining squared residual norm,first-index ties,8 distinct columns. If norm<=1e-30 select without division. No targets,validation,test. Freeze same indices for raw/diff/compact and their ablations.",
+  "arms":["stem_full","stem_zero","stem_frozen","mode_raw","mode_raw_zero","mode_raw_frozen","mode_diff","mode_diff_zero","mode_diff_frozen","compact_aggregates","linear_ema64","linear_lag23","linear_now"],
+  "ridge":[1e-12,1e-10,1e-8,1e-6,0.0001,0.01,1.0,100.0],
+  "fitting":"71 F32 coefficients per arm,320 train labels/replica. Train-only centering/std excluding constant;std<1e-8 becomes1. One SVD/arm,ridge n*lambda,raw F32 storage. Select validation MSE over same8lambda,listed-order ties. Record singular spectrum,numerical rank,regularized condition,head norm,F32 coefficient error,train storage drift. Diagnostics are not interval certificates.",
+  "selection":"For each representation choose zero/frozen comparator by validation MSE. Primary new arm is predeclared mode_diff;raw/compact diagnostic. All8 replicas,heads,indices and profile identities saved/reloaded before ANY test generator call.",
+  "action_penalty":0.2,
+  "action_contract":"SEPARATE research consumer,not original Rust28-row:exactly3 valid actions[-1,0,1],raw=-2*a*prediction-1.2*a^2,divide by common positive max(1,max(abs(raw))). Scores in[-1,1],no fourth action/sentinel. Record raw-vs-bounded argmax and Q24-score action mismatches. F64 bounded policy primary;no production or Q24-ingress equivalence claim.",
+  "primary_contrasts":"mode_diff versus original stem_full AND validation-selected retrained mode_diff stateless;MSE/action cost;ID/shift:8 confirmatory tests. Positive=comparator-mode_diff.",
+  "practical_margins":{"mse":0.01,"action_cost":0.005},
+  "statistics":"Independent unit8 training replicas;one-sided exact sign test above margin;Bonferroni alpha=.05/8=.00625. n8 requires8/8,p=.00390625. Approximate paired t intervals descriptive. Per-replica success.9 gives power.43046721. Report all outcomes,never select subset.",
+  "interventions":"Retrained zero/frozen for original/raw/diff;fixed heads also evaluated on zero/frozen/cyclically swapped preterminal state,own current input and clock metadata retained. Off-distribution diagnostic,not deployment.",
+  "controls":["known_process_kalman","hidden_state_oracle","last_observation","zero_prior"],
+  "cost":"407552 expected actual Stem.step:405504 ordinary+2048 swapped;no384 legacy replay.104SVD,832ridge candidates,26624candidate validation rows;2560train labels/512episodes,256validation episodes,2048test episodes. Time all transforms/readouts;mechanical separate;0gradient/native HIA calls.",
+  "freeze":"Create-only source/outputs,new hashes and actual runtime. V2 immutable. No task-seed execution before freeze except manual mechanical sequences with no labels. Keep all candidates and test records.",
+  "scope":"One fixed-core causal representation study;not architecture superiority,core learning,production owner,task-family generality orRSI. Equal coefficient count does not mean equal compute or better performance."
+}
