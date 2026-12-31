@@ -38,7 +38,7 @@ def nearest_relation(integer, value):
     return distance < F(1, 2) or (distance == F(1, 2) and integer % 2 == 0)
 
 
-def audit(field_raw, table_raw, construction, result, deadline):
+def audit(field_raw, table_raw, construction, result, deadline, checkpoint=None):
     result.update(schema="hepta.hcsn.financial-feedback.independent-table-check.v1",
                   status="started", rows=[], checks={}, rounding_relations=0,
                   new_financial_calls=0, native_calls=0, new_ode_calls=0)
@@ -92,6 +92,8 @@ def audit(field_raw, table_raw, construction, result, deadline):
                   "bernstein_abs_bound": str(poly_bound), "coefficient_error": str(error),
                   "lipschitz_bound": str(lipschitz), "status": "computed_before_gates"}
         result["rows"].append(record)
+        if checkpoint is not None:
+            checkpoint(result)
         insist(all(abs(v) < BOUND for v in [ys[i], ys[i+1], ys[i+1]-ys[i], *quantized]),
                "Signed scalars")
         insist(bound_q < BOUND and bound_add < BOUND, "Wide arithmetic")
@@ -126,4 +128,6 @@ def audit(field_raw, table_raw, construction, result, deadline):
                           "signed_intermediate_and_bernstein_bounds": True,
                           "original_coefficient_and_input_error": True,
                           "complete_producer_bound_equality": True})
+    if checkpoint is not None:
+        checkpoint(result)
     return result
