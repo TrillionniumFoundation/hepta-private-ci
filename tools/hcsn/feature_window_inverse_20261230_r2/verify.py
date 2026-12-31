@@ -103,10 +103,10 @@ def actual_r11_comparison(radius):
         for i, item in enumerate(M.DESIGN["observations"]):
             channel = M.CHANNELS.index(item["channel"])
             channel_values, jac = cached[item["asset"]]
-            midpoint = float((point["values"][i].a + point["values"][i].b) / 2)
+            midpoint = float((mp.mpf(point["values"][i].a) + mp.mpf(point["values"][i].b)) / 2)
             value_error = max(value_error, abs(channel_values[channel] - midpoint))
             for j, interval in enumerate(point["jacobian"][i]):
-                midpoint = float((interval.a + interval.b) / 2)
+                midpoint = float((mp.mpf(interval.a) + mp.mpf(interval.b)) / 2)
                 gradient_error = max(gradient_error, abs(jac[channel, j] - midpoint))
     return {
         "scope": "Finite binary64 evaluation/derivative comparison, not a rigorous total floating-point error bound.",
