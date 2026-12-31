@@ -54,6 +54,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
             payload,
             binding,
             event,
+            mcp_projection: None,
         },
         output,
     )

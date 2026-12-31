@@ -1,7 +1,9 @@
 //! Optional observations of this worker's actual ephemeral App Server turns.
 //! Completed transport observations are not teacher correctness, training
 //! consent, complete token/tool traces, pinned provider weights or current grants.
-//! Only the live run path can create these process-local values; replayed journal
+//! An explicit public MCP projection is bounded separately; it is not a full
+//! upstream or secret-classified transcript. Only the live run path can create
+//! these process-local values; replayed journal
 //! JSON cannot. The owner must separately authorize every later sharing/use.
 
 use std::collections::BTreeMap;
@@ -21,6 +23,7 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 
 use super::CodexTurnBinding;
+use super::mcp_projection::{NativeMcpProjectionCapacityV1, NativeMcpProjectionErrorV1, NativeMcpProjectionV1, PendingMcpProjection};
 use super::NativeRunOutput;
 use super::NativeWorkerConfig;
 use super::Result;
@@ -44,6 +47,7 @@ pub struct NativeObservedTurnV1 {
     request_payload: Arc<[u8]>,
     terminal_payload: Arc<[u8]>,
     output_payload: Arc<[u8]>,
+    mcp_projection: Option<NativeMcpProjectionV1>,
     digest: Digest32,
 }
 
@@ -71,6 +75,9 @@ impl NativeObservedTurnV1 {
     pub fn output_payload(&self) -> &[u8] {
         &self.output_payload
     }
+    /// Explicit public MCP notification projection, if this capture mode was enabled.
+    /// Its bytes are not a source/use permission or a full MCP wire transcript.
+    pub fn mcp_projection(&self) -> Option<&NativeMcpProjectionV1> { self.mcp_projection.as_ref() }
     pub fn digest(&self) -> Digest32 {
         self.digest
     }
@@ -79,6 +86,7 @@ impl NativeObservedTurnV1 {
     }
     fn bytes(&self) -> usize {
         self.request_payload.len() + self.terminal_payload.len() + self.output_payload.len()
+            + self.mcp_projection.as_ref().map_or(/*default*/ 0, |value| value.payload().len())
     }
 }
 
@@ -90,6 +98,7 @@ pub struct NativeTurnObservationOwnerV1 {
     generation: u64,
     model: String,
     capacity: NativeTurnCaptureCapacityV1,
+    mcp_projection_capacity: Option<NativeMcpProjectionCapacityV1>,
     state: Mutex<CapturedTurns>,
 }
 
@@ -98,14 +107,19 @@ struct CapturedTurns {
     rows: BTreeMap<String, NativeObservedTurnV1>,
     bytes: usize,
     capacity_refusals: u64,
+    projection_refusals: u64,
+    last_projection_refusal: Option<(String, NativeMcpProjectionErrorV1)>,
 }
 
-/// Retains the already-existing payload and observed event until durable settle.
-/// No new capture payload is cloned/serialized before that commit.
+/// Retains the existing request/terminal until durable settle. Legacy terminal
+/// serialization waits for that commit. Explicit MCP mode collects a separately
+/// bounded public projection during the physical run and publishes only after
+/// settlement; its per-active-run storage is not the retained-owner byte budget.
 pub(super) struct PendingNativeTurn {
     pub(super) payload: Vec<u8>,
     pub(super) binding: CodexTurnBinding,
     pub(super) event: RemoteAppServerObservedEvent,
+    pub(super) mcp_projection: Option<PendingMcpProjection>,
 }
 
 impl NativeTurnObservationOwnerV1 {
@@ -128,8 +142,30 @@ impl NativeTurnObservationOwnerV1 {
             generation,
             model,
             capacity,
+            mcp_projection_capacity: None,
             state: Mutex::new(CapturedTurns::default()),
         })
+    }
+
+    /// Explicit local collection under this original owner. Content admission,
+    /// source persistence and later Replay/training rights are not granted here.
+    /// No tool read-only hint or caller boolean substitutes for those checks.
+    pub fn with_public_mcp_projection(mut self, capacity: NativeMcpProjectionCapacityV1) -> Result<Self> {
+        self.mcp_projection_capacity = Some(capacity.validate()?);
+        Ok(self)
+    }
+
+    pub(super) fn begin_mcp_projection(&self, binding: &CodexTurnBinding) -> Option<PendingMcpProjection> {
+        self.mcp_projection_capacity.map(|capacity| PendingMcpProjection::new(capacity, binding))
+    }
+
+    pub fn mcp_projection_refusals(&self) -> Result<u64> {
+        Ok(self.state.lock().map_err(|_| "native turn capture owner poisoned")?.projection_refusals)
+    }
+
+    /// Process-local diagnostics only; no rejected data is persisted or admitted.
+    pub fn last_mcp_projection_refusal(&self) -> Result<Option<(String, NativeMcpProjectionErrorV1)>> {
+        Ok(self.state.lock().map_err(|_| "native turn capture owner poisoned")?.last_projection_refusal.clone())
     }
 
     pub(super) fn require_config(&self, config: &NativeWorkerConfig) -> Result<()> {
@@ -209,16 +245,31 @@ impl NativeTurnObservationOwnerV1 {
             .state
             .lock()
             .map_err(|_| "native turn capture owner poisoned")?;
+        let projection = match pending.mcp_projection {
+            Some(value) => match value.finish(&pending.binding) {
+                Ok(value) => Some(value),
+                Err(reason) => {
+                    state.projection_refusals = state.projection_refusals.saturating_add(1);
+                    state.last_projection_refusal = Some((request_id.to_string(), reason));
+                    return Ok(());
+                }
+            },
+            None => None,
+        };
+        if projection.is_some() != self.mcp_projection_capacity.is_some() {
+            return Err("native MCP capture mode binding mismatch".into());
+        }
+        let projection_bytes = projection.as_ref().map_or(/*default*/ 0, |value| value.payload().len());
         let remaining = self.capacity.maximum_payload_bytes - state.bytes;
         if state.rows.len() >= self.capacity.maximum_records
-            || pending.payload.len() > remaining.min(MAX_RECORD_BYTES)
+            || pending.payload.len().saturating_add(projection_bytes) > remaining.min(MAX_RECORD_BYTES)
         {
             state.capacity_refusals = state.capacity_refusals.saturating_add(1);
             return Ok(());
         }
         let mut encoded = BoundedPayload {
             bytes: Vec::new(),
-            maximum: remaining.min(MAX_RECORD_BYTES) - pending.payload.len(),
+            maximum: remaining.min(MAX_RECORD_BYTES) - pending.payload.len() - projection_bytes,
             exceeded: false,
         };
         let terminal_result = serde_json::to_writer(&mut encoded, completed);
@@ -255,11 +306,16 @@ impl NativeTurnObservationOwnerV1 {
             Digest32::of_bytes(terminal).as_array(),
             Digest32::of_bytes(observed_output).as_array(),
         ]);
+        let digest = projection.as_ref().map_or(digest, |projection| Digest32::of_parts(&[
+            b"hepta.native.observed-turn.public-mcp.v2", digest.as_array(), projection.digest().as_array(),
+        ]));
         if let Some(previous) = state.rows.get(request_id) {
             if previous.digest != digest
                 || previous.request_payload() != pending.payload
                 || previous.terminal_payload() != terminal
                 || previous.output_payload() != observed_output
+                || previous.mcp_projection().map(NativeMcpProjectionV1::payload)
+                    != projection.as_ref().map(NativeMcpProjectionV1::payload)
             {
                 return Err("native capture changed request replay".into());
             }
@@ -272,6 +328,7 @@ impl NativeTurnObservationOwnerV1 {
             request_payload: Arc::from(pending.payload.into_boxed_slice()),
             terminal_payload: Arc::from(terminal),
             output_payload: Arc::from(observed_output),
+            mcp_projection: projection,
             digest,
         };
         state.bytes += value.bytes();

@@ -81,6 +81,10 @@ pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
+#[path = "native_mcp_projection.rs"]
+mod mcp_projection;
+pub use mcp_projection::{NativeMcpProjectionCapacityV1, NativeMcpProjectionErrorV1, NativeMcpProjectionV1};
+use mcp_projection::PendingMcpProjection;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 pub use turn_replay::NativeReplayTurnV1;
@@ -993,6 +997,8 @@ impl AppServerModelDriver {
                 binding.intent.deadline_ms,
                 monotonic_deadline.saturating_duration_since(now),
             );
+        let mut mcp_projection = self.observation_owner.as_ref()
+            .and_then(|owner| owner.begin_mcp_projection(&binding));
         let result = self
             .observe(
                 &mut client,
@@ -1001,6 +1007,7 @@ impl AppServerModelDriver {
                 cancellation,
                 Some(&owner),
                 &binding,
+                &mut mcp_projection,
             )
             .await;
         if let Err(reason) = &result {
@@ -1040,6 +1047,7 @@ impl AppServerModelDriver {
                     &grace,
                     /*owner*/ None,
                     &binding,
+                    &mut mcp_projection,
                 )
                 .await;
             loss_recorded?;
@@ -1096,6 +1104,7 @@ impl AppServerModelDriver {
                 payload: turn_payload,
                 binding,
                 event,
+                mcp_projection,
             });
         }
         Ok(output)
@@ -1109,6 +1118,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
+        mcp_projection: &mut Option<PendingMcpProjection>,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
@@ -1126,6 +1136,9 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
+                    if let Some(projection) = mcp_projection {
+                        projection.observe(binding, &event);
+                    }
                     if observe_event(output, &event, binding)? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }

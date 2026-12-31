@@ -284,6 +284,8 @@ struct Document<'a> {
     request_payload: &'a [u8],
     terminal_payload: &'a [u8],
     output_payload: &'a [u8],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    mcp_projection_payload: Option<&'a [u8]>,
 }
 
 fn document(observation: &NativeObservedTurnV1) -> Result<String, NativeTurnReplayErrorV1> {
@@ -292,6 +294,7 @@ fn document(observation: &NativeObservedTurnV1) -> Result<String, NativeTurnRepl
         .len()
         .saturating_add(observation.terminal_payload().len())
         .saturating_add(observation.output_payload().len())
+        .saturating_add(observation.mcp_projection().map_or(/*default*/ 0, |value| value.payload().len()))
         > MAX_DOCUMENT_BYTES
     {
         return Err(NativeTurnReplayErrorV1::MemoryBound);
@@ -320,7 +323,11 @@ fn document(observation: &NativeObservedTurnV1) -> Result<String, NativeTurnRepl
         .as_ref()
         .ok_or(NativeTurnReplayErrorV1::Binding("missing Native binding"))?;
     let value = Document {
-        profile: "hepta.native.observed-turn-memory.v1",
+        profile: if observation.mcp_projection().is_some() {
+            "hepta.native.observed-turn-memory.public-mcp.v2"
+        } else {
+            "hepta.native.observed-turn-memory.v1"
+        },
         owner: observation.owner().as_str(),
         generation: observation.generation(),
         observation_digest: observation.digest().into_array(),
@@ -342,6 +349,7 @@ fn document(observation: &NativeObservedTurnV1) -> Result<String, NativeTurnRepl
         request_payload: observation.request_payload(),
         terminal_payload: observation.terminal_payload(),
         output_payload: observation.output_payload(),
+        mcp_projection_payload: observation.mcp_projection().map(super::NativeMcpProjectionV1::payload),
     };
     let mut output = BoundedDocument {
         bytes: Vec::with_capacity(MAX_DOCUMENT_BYTES),
