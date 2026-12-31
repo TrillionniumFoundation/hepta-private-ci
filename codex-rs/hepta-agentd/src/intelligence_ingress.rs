@@ -3,8 +3,8 @@
 //! The daemon wire carries the authenticated objective. It never carries the
 //! seven owners' internal profiles, model state, current artifacts, trust
 //! material, policy evidence, or ledger predecessor. A composition owner derives
-//! those inputs from the already-durable RunStart record and the current owner
-//! generation.
+//! those inputs from the original owners, the already-durable RunStart record,
+//! the authenticated objective handoff and the current owner generation.
 
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
@@ -15,6 +15,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
+use crate::AgentdCanonicalObjectiveMaterialV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
@@ -131,4 +132,17 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Consume the original authenticated Objective inputs without reconstructing
+    /// them from digests. Legacy providers retain their V1 implementation; their
+    /// returned inputs pass the same complete equality check at the State boundary.
+    /// This synchronous material builder gains no Cell or effect capability.
+    fn build_published(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        _objective: &AgentdCanonicalObjectiveMaterialV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, record)
+    }
 }

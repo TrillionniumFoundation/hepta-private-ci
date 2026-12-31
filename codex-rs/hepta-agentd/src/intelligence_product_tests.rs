@@ -375,6 +375,16 @@ struct Fixture {
     owners: Vec<OwnerBindingV1>,
 }
 
+/// An intentionally unprepared value for rejection-before-runner tests.
+pub(crate) fn unprepared_objective_invocation_fixture() -> crate::AgentdIntelligenceInvocationV1 {
+    let value = fixture();
+    crate::AgentdIntelligenceInvocationV1 {
+        request: value.request,
+        inputs: value.inputs,
+        intuition_product: None,
+    }
+}
+
 fn fixture() -> Fixture {
     fixture_with_owners(owner_bindings())
 }
