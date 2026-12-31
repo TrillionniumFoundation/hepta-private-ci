@@ -1,0 +1,46 @@
+{
+  "schema": "a053.labeled-calibration.self-static-crosscheck.v1",
+  "static_metadata": {
+    "frozen_inputs_equal": 15,
+    "public_calls_by_method": {
+      "bernoulli_uniform_mixture_q16_hull": 37,
+      "joint_declared_parameter_hulls": 7,
+      "intersect_declared_q16_hulls": 12
+    },
+    "positive_hulls": 28,
+    "zero_hulls": 3,
+    "nonzero_hulls": 25,
+    "polynomial_calls_derived": 125,
+    "polynomial_call_sites": [
+      {
+        "line": 131,
+        "source": "self.polynomial(coefficient, s, f, x)"
+      }
+    ],
+    "factorial_invocations_derived": 75,
+    "factorial_loop_factors_derived": 8695,
+    "max_count": 4096,
+    "all_other_counts_at_most_64": true,
+    "checked_candidate_grid_integer_bits_upper": 69709,
+    "reference_polynomial_numerator_bits_upper": 69645,
+    "reference_polynomial_denominator_bits_upper": 65537,
+    "factorial_bits_coarse_upper": 53261,
+    "reference_jsonl_coarse_upper": 933113,
+    "candidate_jsonl_coarse_upper": 229376,
+    "candidate_imports": 0,
+    "reference_imports": 0,
+    "output_absent": true
+  },
+  "definite_new_blocker_found": false,
+  "frozen_source_edits": 0,
+  "candidate_calls": 0,
+  "reference_calls": 0,
+  "notes": [
+    "125 is labeled polynomial evaluation calls, not 125 distinct coordinates; the single call site executes five times per nonzero hull.",
+    "56 public calls comprise 37 direct hull, 7 joint and 12 intersection entries. Joint source adds 10 successful internal hull calls and one rejected unknown-count internal hull call; these are not new input cases.",
+    "Bounds use exact fixed input sizes and source structure without evaluating candidate or oracle polynomials.",
+    "4 MiB directory total is a post-write acceptance gate, not a filesystem quota. Wall-time success is still unobserved; late final I/O cannot qualify.",
+    "Per-process 512 MiB child/128 MiB parent, not an aggregate 512 MiB cgroup.",
+    "All data remain author-constructed; no authentic labels or empirical coverage evidence."
+  ]
+}

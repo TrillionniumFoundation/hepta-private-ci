@@ -1,0 +1,1333 @@
+{
+  "candidate_alpha_bit_cap": 64,
+  "cases": [
+    {
+      "args": [
+        0,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          0,
+          65536
+        ],
+        "ok": true
+      },
+      "id": "H00",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "known zero counts"
+    },
+    {
+      "args": [
+        1,
+        0,
+        {
+          "items": [
+            1,
+            2
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          16384,
+          65536
+        ],
+        "ok": true
+      },
+      "id": "H01",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "one success exact quarter root"
+    },
+    {
+      "args": [
+        0,
+        1,
+        {
+          "items": [
+            1,
+            2
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          0,
+          49152
+        ],
+        "ok": true
+      },
+      "id": "H02",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "one failure exact three-quarter root"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            21,
+            32
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          8192,
+          57344
+        ],
+        "ok": true
+      },
+      "id": "H03",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "exact roots one eighth and seven eighths"
+    },
+    {
+      "args": [
+        1,
+        2,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H04",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "off-grid mode one third"
+    },
+    {
+      "args": [
+        2,
+        1,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H05",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "off-grid mode two thirds"
+    },
+    {
+      "args": [
+        2,
+        5,
+        {
+          "items": [
+            1,
+            10
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H06",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "off-grid mode two sevenths"
+    },
+    {
+      "args": [
+        5,
+        2,
+        {
+          "items": [
+            1,
+            10
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H07",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "off-grid mode five sevenths"
+    },
+    {
+      "args": [
+        0,
+        16,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H08",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "pure failures with true endpoint zero"
+    },
+    {
+      "args": [
+        16,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H09",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "pure successes with true endpoint one"
+    },
+    {
+      "args": [
+        8,
+        8,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H10",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "balanced interior interval"
+    },
+    {
+      "args": [
+        16,
+        16,
+        {
+          "items": [
+            1,
+            100
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H11",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "second balanced count and alpha"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1,
+            {
+              "decimal": "18446744073709551615",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          0,
+          65536
+        ],
+        "ok": true
+      },
+      "id": "H12",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "interior continuous roots round outward to both grid endpoints"
+    },
+    {
+      "args": [
+        3,
+        5,
+        {
+          "items": [
+            2,
+            40
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H13",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "unreduced alpha"
+    },
+    {
+      "args": [
+        31,
+        33,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H14",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "asymmetric count 64"
+    },
+    {
+      "args": [
+        2048,
+        2048,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "ok": true
+      },
+      "id": "H15",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "maximum accepted count 4096"
+    },
+    {
+      "args": [
+        1,
+        0,
+        {
+          "items": [
+            {
+              "decimal": "18446744073709551614",
+              "wire_type": "exact_int"
+            },
+            {
+              "decimal": "18446744073709551615",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          32767,
+          65536
+        ],
+        "ok": true
+      },
+      "id": "H16",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "near-one alpha at exact 64-bit cap"
+    },
+    {
+      "args": [
+        0,
+        1,
+        {
+          "items": [
+            {
+              "decimal": "18446744073709551614",
+              "wire_type": "exact_int"
+            },
+            {
+              "decimal": "18446744073709551615",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "exact_hull": [
+          0,
+          32769
+        ],
+        "ok": true
+      },
+      "id": "H17",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "mirrored near-one alpha at exact 64-bit cap"
+    },
+    {
+      "args": [
+        0,
+        0,
+        0,
+        0,
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "mib1_domain_suitable_only": false,
+        "ok": true
+      },
+      "id": "J00",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "known empty streams, no invented observations"
+    },
+    {
+      "args": [
+        8,
+        8,
+        1,
+        7,
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "mib1_domain_suitable_only": true,
+        "ok": true
+      },
+      "id": "J01",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "format suitable does not mean statistically authenticated"
+    },
+    {
+      "args": [
+        0,
+        16,
+        8,
+        8,
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "mib1_domain_suitable_only": false,
+        "ok": true
+      },
+      "id": "J02",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "p zero endpoint must remain and force fallback"
+    },
+    {
+      "args": [
+        16,
+        0,
+        0,
+        16,
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "mib1_domain_suitable_only": false,
+        "ok": true
+      },
+      "id": "J03",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "p one endpoint fallback, h zero endpoint allowed"
+    },
+    {
+      "args": [
+        1,
+        1,
+        1,
+        1,
+        {
+          "items": [
+            1,
+            {
+              "decimal": "18446744073709551615",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "mib1_domain_suitable_only": false,
+        "ok": true
+      },
+      "id": "J04",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "strictly interior continuous p roots still round to forbidden endpoints"
+    },
+    {
+      "args": [
+        [
+          0,
+          65536
+        ],
+        [
+          8192,
+          57344
+        ]
+      ],
+      "expect": {
+        "exact_hull": [
+          8192,
+          57344
+        ],
+        "ok": true
+      },
+      "id": "I00",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "full and inner interval"
+    },
+    {
+      "args": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          30
+        ]
+      ],
+      "expect": {
+        "exact_hull": [
+          20,
+          20
+        ],
+        "ok": true
+      },
+      "id": "I01",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "closed equality is a valid singleton"
+    },
+    {
+      "args": [
+        {
+          "items": [
+            100,
+            200
+          ],
+          "wire_type": "tuple"
+        },
+        [
+          50,
+          250
+        ]
+      ],
+      "expect": {
+        "exact_hull": [
+          100,
+          200
+        ],
+        "ok": true
+      },
+      "id": "I02",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "tuple and list accepted"
+    },
+    {
+      "args": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "exact_hull": [
+          0,
+          0
+        ],
+        "ok": true
+      },
+      "id": "I03",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "zero singleton without a state claim"
+    },
+    {
+      "args": [
+        [
+          65536,
+          65536
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "exact_hull": [
+          65536,
+          65536
+        ],
+        "ok": true
+      },
+      "id": "I04",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "one singleton without a state claim"
+    },
+    {
+      "args": [
+        null,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "unknown counts cannot be replaced by zero",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R00",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "unknown successes"
+    },
+    {
+      "args": [
+        0,
+        null,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "unknown counts cannot be replaced by zero",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R01",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "unknown failures"
+    },
+    {
+      "args": [
+        true,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "known nonnegative integer counts required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R02",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "Boolean success count"
+    },
+    {
+      "args": [
+        -1,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "known nonnegative integer counts required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R03",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "negative count"
+    },
+    {
+      "args": [
+        "1",
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "known nonnegative integer counts required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R04",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "numeric string"
+    },
+    {
+      "args": [
+        1.5,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "known nonnegative integer counts required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R05",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "noninteger number"
+    },
+    {
+      "args": [
+        0,
+        false,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "known nonnegative integer counts required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R06",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "Boolean failure count"
+    },
+    {
+      "args": [
+        4097,
+        0,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "declared count cap exceeded",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R07",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "count above cap"
+    },
+    {
+      "args": [
+        4096,
+        1,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "declared count cap exceeded",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R08",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "sum above cap"
+    },
+    {
+      "args": [
+        1,
+        1,
+        [
+          1,
+          20
+        ]
+      ],
+      "expect": {
+        "message": "exact alpha numerator denominator tuple required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R09",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "list alpha"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "exact alpha numerator denominator tuple required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R10",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "short tuple"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1,
+            20,
+            0
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "exact alpha numerator denominator tuple required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R11",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "extra tuple field"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            0,
+            1
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R12",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "alpha zero"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1,
+            1
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R13",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "alpha one"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            -1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R14",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "negative alpha"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1,
+            0
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R15",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "zero denominator"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            true,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R16",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "Boolean alpha"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            1,
+            {
+              "decimal": "18446744073709551616",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R17",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "65-bit denominator"
+    },
+    {
+      "args": [
+        1,
+        1,
+        {
+          "items": [
+            {
+              "decimal": "18446744073709551616",
+              "wire_type": "exact_int"
+            },
+            {
+              "decimal": "18446744073709551617",
+              "wire_type": "exact_int"
+            }
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "alpha must be an exact bounded fraction in (0,1)",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R18",
+      "method": "bernoulli_uniform_mixture_q16_hull",
+      "purpose": "65-bit numerator and denominator"
+    },
+    {
+      "args": [
+        1,
+        1,
+        1,
+        1,
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "predeclared alpha allocation exceeds delta",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R19",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "excess joint allocation"
+    },
+    {
+      "args": [
+        null,
+        0,
+        0,
+        0,
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            40
+          ],
+          "wire_type": "tuple"
+        },
+        {
+          "items": [
+            1,
+            20
+          ],
+          "wire_type": "tuple"
+        }
+      ],
+      "expect": {
+        "message": "unknown counts cannot be replaced by zero",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R20",
+      "method": "joint_declared_parameter_hulls",
+      "purpose": "joint unknown counts"
+    },
+    {
+      "args": [
+        [
+          0,
+          10
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "expect": {
+        "message": "empty declared intersection; no new state permitted",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R21",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "empty intersection cannot be silently repaired"
+    },
+    {
+      "args": [
+        [
+          20,
+          10
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R22",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "reversed interval"
+    },
+    {
+      "args": [
+        [
+          -1,
+          10
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R23",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "negative endpoint"
+    },
+    {
+      "args": [
+        [
+          0,
+          65537
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R24",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "endpoint above Q"
+    },
+    {
+      "args": [
+        [
+          false,
+          10
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R25",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "Boolean endpoint"
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R26",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "short interval"
+    },
+    {
+      "args": [
+        {
+          "lower": 0,
+          "upper": 1
+        },
+        [
+          0,
+          65536
+        ]
+      ],
+      "expect": {
+        "message": "ordered declared Q16 hull required",
+        "ok": false,
+        "type": "ValueError"
+      },
+      "id": "R27",
+      "method": "intersect_declared_q16_hulls",
+      "purpose": "mapping interval"
+    }
+  ],
+  "count_provenance": "author constructed integer pairs, no acquired observations",
+  "data_acquisition": null,
+  "expected": {
+    "direct_positive_hulls": 18,
+    "expected_rejections": 28,
+    "nonzero_hull_results": 25,
+    "positive_intersections": 5,
+    "positive_joint_wrappers": 5,
+    "positive_records": 28,
+    "public_calls": 56,
+    "reference_endpoint_polynomial_evaluations": 125,
+    "successful_hull_results": 28,
+    "zero_count_hull_results": 3
+  },
+  "frequency_coverage_experiment": false,
+  "grid": 65536,
+  "label_authentication": null,
+  "largest_format_rejection_integer_bits": 65,
+  "maximum_accepted_count": 4096,
+  "maximum_rejection_count": 4097,
+  "no_synthetic_substitute_polynomial": true,
+  "order": "all 56 candidate outputs sealed before independent reference import",
+  "schema": "a053.labeled-mixture.fixed-arithmetic-inputs.v1",
+  "status_at_freeze": "AUTHOR_CONSTRUCTED_SOURCE_ONLY_NOT_EXECUTED",
+  "unreachable_reason": "contains [s/(n+1),(s+1)/(n+1)], width>=1/4097>1/65536",
+  "unreachable_with_current_contract": [
+    "continuous closed confidence interval narrower than one Q16 cell",
+    "no accepted Q16 grid point"
+  ]
+}
