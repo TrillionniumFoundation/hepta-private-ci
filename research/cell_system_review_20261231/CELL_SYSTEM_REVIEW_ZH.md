@@ -1,6 +1,6 @@
 # Hepta Cell 系统：架构、研究进度与实际推进
 
-日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；57个上游提交的增量复核至`96fa08b6bd2cb48c859cb8828147f84a59b0f1bc`；本轮功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
+日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；本轮功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
 
 ## 1. 三个核心问题
 
@@ -22,7 +22,7 @@
 | 模块文档 | 四十份TECHNICAL.md的来源和实现入口连接到registry | 产品组合仍要检查源码及执行 |
 | 分支 | 完整观察6,527 heads；research/前缀1,392，名称含hia的411，hia/前缀5 | 分支清点，不是全部分支逐行审阅；未修改无关分支 |
 | 深度代码 | kernel/role、owner/journal/history/readback、Q61、split/genesis/fence、encoder、memory、router、Agentd plasticity/evidence | 本轮修复和架构判断的直接依据 |
-| 并发主线 | 至96fa08b的57个上游提交；包括ProgramCell内核与journal测试、posterior新种子评价协议、连续反馈理论及固定图异步证据复核 | 逐段路径/身份记录在SOURCE_REVIEW_INDEX；本轮功能发布另记至babf43ee，未用旧台账覆盖新源码 |
+| 并发主线 | 至ec32807的62个上游提交；包括ProgramCell内核与journal测试、posterior新种子评价协议、连续反馈理论及固定图异步证据复核 | 逐段路径/身份记录在SOURCE_REVIEW_INDEX；本轮功能发布另记至babf43ee，未用旧台账覆盖新源码 |
 
 清单与映射见[INVENTORY_SUMMARY.json](INVENTORY_SUMMARY.json)、[MODULE_SURFACE.json](MODULE_SURFACE.json)。明确区分文档声明、实际源码、固定输入执行、真实宿主组合、未来任务收益。历史通过数属于原固定源码，不加总成当前树成绩。
 
@@ -76,7 +76,15 @@ HCSN不因仿生外观自动成为唯一stem。当前hcsn_pen_phase是24-cell、
 
 **完整belief状态让固定TRAIN编辑可达。** 最新HCSN+q和EWMA+q都从90/128到114/128，全部354约束通过；F32加权L1成本0.4612720852、0.4686409411，预算4。旧24/25维不可达结论保留。两种核心都成功，说明信息表示值得优先投入，不能据此归为HCSN独有优势。没有新种子/留出检验；两次LP仍是优化求解。[原始报告](../../tools/hcsn/task_margin_edit_20261230_r3/POSTERIOR_REACHABILITY_RESULTS_ZH.md)。
 
-**R4新种子评价的静审和冷消费修复已发布，原唯一Colab执行已提交，等待终态。** 冻结两个既有F32候选和原prior、原24列特征及同bank终态q，保持六个既知任务族、每族128个完整镜像pair，共768对/1536条episode。冷消费的完整输入哈希、保留NPY与首条episode三方绑定缺口已在babf43ee修复并逐字节读回；六个构造身份边界用例通过，未用注册样本调参。已有任务去重核对后，原唯一R4 execute已提交到Colab，状态为等待终态；252034次核心调用只是完整成功路径的预期，不能写成已执行。有限面板门槛为两个static场景各至少+5个百分点、其余各不少于−2个百分点；12主比较同时Hoeffding半径约31.06个百分点，达到有限门槛仍不等于总体非劣或投产收益。它是已知任务族的新seed验证，底层冻结模型为NumPy backend，不构成HIA native或Agentd资格。见[科学静审](R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md)、[执行与身份静审](posterior_r4_review/R4_EXECUTION_REVIEW_ZH.md)、[修复发布读回](posterior_r4_review/PUBLISHED_READBACK.json)及[统一验证状态](VALIDATION.md)。
+**R4新数据的实际任务门均失败，保留两个拒绝结果。** 其他会话在固定旧源93a45fc完成唯一ROG评价，六个已知任务族、每族128个独立镜像pair，共768对/1536 episode。HCSN与EWMA在static_iid均提升8.59375个百分点，在static_long_shift分别提升22.65625和17.1875个百分点；但高切换率分别回退4.6875和3.125个百分点，超过冻结2个百分点上限。六族平均改善不能覆盖单族失败。两候选在六族均未超过unknown_bayes；EWMA仅在高切换率与其打平。机械核验和ideal-q数值稳定门通过；全部252034次核心调用实际完成，准备与运行84.920244秒。Colab/Kaggle尝试发生在执行前，实际云提交及分配均为0。任务采用=false。原始科学结果和本会话的独立评审见[原始R4报告](../../tools/hcsn/posterior_validation_20261230_r4/RESULTS_ZH.md)、[研究含义](R4_RESULT_IMPLICATIONS_ZH.md)及[统一验证状态](VALIDATION.md)。
+
+本会话发现的完整冷输入三方绑定缺口已在babf43ee修复并读回，六个构造身份边界用例通过。修补版的execute控制命令在CLI参数解析阶段exit 2，尚未调用provider；科学执行0，发现上述已有结果后停止再次执行。修补版资格不倒灌到旧源的实际运行。每族128对的12项主比较同时Hoeffding半径约31.06个百分点：有限门失败按原规则拒绝，不能据此声称总体显著劣化；同样不能以均值或描述性bootstrap宣告总体非劣。原模型为NumPy backend，结果不构成HIA native或Agentd资格。
+
+原始93a45fc结果的遗漏冷输入绑定已另做纯读取补检：原ZIP字节、七份固定来源blob、二十份manifest依赖，以及完整(64,32)小端F64输入与两处摘要一致，共60项身份检查通过；模型、过滤、生成器和原verify调用均为0。该补检保留旧验证器来源，不把它改称babf43执行，详见[原始冷输入身份补检](posterior_r4_review/RAW_COLD_INPUT_IDENTITY_RECHECK_ZH.md)。
+
+截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
+
+最后新增的保存记录分析把回退进一步定位到当前读出组合：HCSN高hazard 16个回退中14个由q贡献将仍正确的旧特征分数推过零，另外2个旧特征读出已翻错；EWMA12个回退均属于前者。旧TRAIN的b-alone另有16个符号冲突，不能靠单标量缩放修复；其中仅2个来自保护错误父预测，不能把其余14个也归为不合理保护。该分析是既有记录上的事后算术，0新模型/过滤/优化；不改变原拒绝结果。下一单位可研究固定parent读出、约束posterior residual方向的受限可达性，再用独立未来数据验证。详见[原事后分析](../../tools/hcsn/posterior_validation_20261230_r4/POSTHOC_RECORDS_ZH.md)和[本审计含义](R4_RESULT_IMPLICATIONS_ZH.md)。
 
 **离散程序细胞已进入正式数值kernel。** 最初协议把有限规则编为G/b/U/O整数参数，给出受保护列编辑和不相交合并；随后主线c975cd0/7974fb0新增ProgramCellConfigV1、完整checkpoint、数值输入校验及实际owner journal/restart/pending恢复测试源码。又新增独立weight-only冷消费者，隔离规则编译器和任务oracle。它接收已知有限规则编成的数值权重，完整规则编译不等于未知语义学习。新代码纳入本轮最新crate集成验证，实际成绩见VALIDATION；原科学面板是否执行须读其独立终态，不能以测试源码替代。[内核](../../codex-rs/hepta-neuron/src/program_cell.rs)；[理论](../../tools/hcsn/program_cell_20261231/THEORY_ZH.md)。
 
@@ -149,7 +157,7 @@ Fraction检查器含120个带符号矩形矩阵的顶点枚举、消息/版本/r
 
 这里H、M、b、S、η以共同整数单位u计，物理舍入预算为uη<17u。若R保留物理单位，半径条件是uS≥R/(1−q)；只有R也已除以u时才写S≥R/(1−q)。η不是无量纲收缩系数。
 
-独立Fraction规格与本地u64解释器核对21087个不同输入，0差异；另有1024个两次调用组合、四类删guard/错误舍入变异反例及512个冻结workload输入。生成器、研究证明与输入已发布并读回；这些都不是native执行、全输入等价证明或真实T/gain/队列接线。原19-op的x230身份仍保留UNKNOWN，26-op尚无native admission/execution，四项原生claim和Agentd实际宿主边界仍需单独通过。详见[半径算术证明](HIA_RADIUS_SWITCH_THEORY_ZH.md)、[独立检查](HIA_RADIUS_SWITCH_INDEPENDENT_REVIEW.json)及[发布读回](PUBLISHED_HIA_RADIUS_READBACK.json)。
+独立Fraction规格与本地u64解释器核对21087个不同输入，0差异；另有1024个两次调用组合、四类删guard/错误舍入变异反例及512个冻结workload输入。生成器、研究证明与输入已发布并读回；这些都不是native执行、全输入等价证明或真实T/gain/队列接线。原19-op的x230身份在UTC10:19:13最终只读观察中仍为UNKNOWN，26-op尚无native admission/execution，四项原生claim和Agentd实际宿主边界仍需单独通过。详见[半径算术证明](HIA_RADIUS_SWITCH_THEORY_ZH.md)、[独立检查](HIA_RADIUS_SWITCH_INDEPENDENT_REVIEW.json)及[发布读回](PUBLISHED_HIA_RADIUS_READBACK.json)。
 
 ## 9. 依赖和关闭标准
 

@@ -9,7 +9,7 @@
 | 文档 | 解决的问题 |
 |---|---|
 | [CELL_SYSTEM_REVIEW_ZH.md](CELL_SYSTEM_REVIEW_ZH.md) | 总体判断、审计覆盖、七族进度、架构取舍、本轮交付与剩余依赖 |
-| [VALIDATION.md](VALIDATION.md) | 各固定版本实际执行了什么，哪些是静审、本地算术、UNKNOWN或pending |
+| [VALIDATION.md](VALIDATION.md) | 各固定版本实际执行了什么，哪些是静审、本地算术、UNKNOWN及科学门失败 |
 | [CELL_RUNTIME_AUDIT.md](CELL_RUNTIME_AUDIT.md) | 真实源码入口、owner/consumer断点及已有能力边界 |
 | [TYPED_LEARNING_BRIDGE_DESIGN.md](TYPED_LEARNING_BRIDGE_DESIGN.md) | 已发布Sparse历史eligibility来源API及尚未闭合的Agentd桥接 |
 | [PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md) | 原Cell commit与action关系、同一ledger及当前artifact owner的真实接线依赖 |
@@ -17,6 +17,7 @@
 | [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
 | [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
 | [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
+| [R4_RESULT_IMPLICATIONS_ZH.md](R4_RESULT_IMPLICATIONS_ZH.md) | 原始冻结新数据结果、两候选拒绝及对stem/分化研究的影响 |
 | [R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md](R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md) | 冻结字段、终态q、镜像统计、数值参考与新seed结论边界 |
 | [R4_EXECUTION_REVIEW_ZH.md](posterior_r4_review/R4_EXECUTION_REVIEW_ZH.md) | 冷消费身份缺口、四行修复、六个构造反例与失败留证 |
 
@@ -26,7 +27,11 @@
 
 19-op与26-op分别完成17112、21087个本地算术输入核对。19-op原HIA身份仍UNKNOWN；26-op尚无native admission/execution。这些不构成Agentd生产资格或速度提升证明。
 
-R4冷输入三方身份修复已发布并读回；原字段、任务、seed、门槛和预算没有更改。**唯一正式新种子评价已提交Colab execute，正在等待原请求终态。** 252034次核心调用是成功路径计划值。有限面板门槛通过也不等于population noninferiority，12项主比较同时Hoeffding半径约31.06个百分点。实际状态、计数和资格边界统一以[VALIDATION.md](VALIDATION.md)为准。
+R4冷输入三方身份修复已发布并读回，字段、任务、seed、门槛和预算未改。**其他会话已完成冻结旧源93a45fc的唯一ROG评价：768独立镜像对、1536 episode、252034次核心调用，两个候选均未通过任务门。** 高切换率场景HCSN回退4.6875个百分点，EWMA回退3.125个百分点；数值稳定性通过不能覆盖该失败。该执行优先尝试Colab/Kaggle但未获云分配，ROG准备与运行84.920244秒。本会话babf43版本的execute控制命令在CLI参数解析时exit 2，provider尚未执行、科学调用0；发现既有结果后停止重试。两份身份分别保留，不能把修补版写成已执行。见[R4实际结果及研究含义](R4_RESULT_IMPLICATIONS_ZH.md)与[VALIDATION.md](VALIDATION.md)。
+
+原始93a45fc结果的遗漏冷输入绑定已另做纯读取补检：原ZIP字节、七份固定来源blob、二十份manifest依赖，以及完整(64,32)小端F64输入与两处摘要一致，共60项身份检查通过；模型、过滤、生成器和原verify调用均为0。该补检保留旧验证器来源，不把它改称babf43执行，详见[原始冷输入身份补检](posterior_r4_review/RAW_COLD_INPUT_IDENTITY_RECHECK_ZH.md)。
+
+截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
 
 并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及ideal HX全域field证明/协议冻结。它们分别是依赖真实参考表的有限数值资格、保存数据代数编译和0执行的source-only状态，不互相扩张范围，亦不改变R4协议。详见[VALIDATION.md](VALIDATION.md)第7节。
 
@@ -35,10 +40,10 @@ R4冷输入三方身份修复已发布并读回；原字段、任务、seed、�
 | 身份 | 范围 |
 |---|---|
 | `8e5869608ec18e94b997001865ef5b191c901176` | 全树主审基线 |
-| `96fa08b6bd2cb48c859cb8828147f84a59b0f1bc` | 57个上游增量提交复核终点 |
+| `ec32807cbe5e5410f1e1dade0e5117c2612612c4` | 62个上游增量提交复核终点，含R4阴性结果与保存记录分析 |
 | `a9b8126b09d74db2e1088917d577de129f082508` | 最终13个Rust文件；与410回归字节一致 |
 | `014bd327fe8df5fcff06cce6970ba37529949e21` | 26-op材料第二阶段发布与10文件读回 |
-| `babf43ee70f29270bc89db8b8c0dc7796c5d0bf3` | R4冷输入修复与冻结正式执行版本 |
+| `babf43ee70f29270bc89db8b8c0dc7796c5d0bf3` | R4冷输入修复；本会话此版本未进入科学执行 |
 | `742f2bcdcb176b895cf02c870610d81dc964bd99` | 27件验证/读回/投影证据发布 |
 
 逐文件完整清单保留在私密执行证据包；文件身份摘要与覆盖见[INVENTORY_SUMMARY.json](INVENTORY_SUMMARY.json)、[MODULE_SURFACE.json](MODULE_SURFACE.json)、[SOURCE_REVIEW_INDEX.json](SOURCE_REVIEW_INDEX.json)。42,298个tree entries的清点证明文件身份完整，不等于每一行都完成语义证明；分支清点不等于所有分支逐行审计。
