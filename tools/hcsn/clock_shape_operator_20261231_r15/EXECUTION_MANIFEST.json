@@ -1,0 +1,49 @@
+{
+  "artifact": "CLOCK_SHAPE_R15_RESULTS.zip",
+  "logical_request": "hcsn-clock-shape-r15-20261231-v1",
+  "qualifier_sha256": "127e28cbb0f3e33309d5bf108d197528c0f785ea0a85e7429af917827f7d1072",
+  "resources": {
+    "archive_bytes_limit": 8388608,
+    "outer_alarm_seconds": 70,
+    "outer_workers": 1,
+    "parent_AS_bytes": 134217728,
+    "program_seconds": 60,
+    "provider_profile_wall_seconds": 600,
+    "same_single_cpu": true,
+    "science_seconds": 20,
+    "source_bytes_limit": 98304,
+    "worker_AS_bytes": 134217728
+  },
+  "roots": {
+    "allowed": [
+      "/content",
+      "/kaggle/working",
+      "Path.home()/work/hcsn-audit-3c210f35677b"
+    ],
+    "program_output": "outputs/hcsn-clock-shape-r15-20261231-v1",
+    "source_child": "source",
+    "work_child": "hcsn_clock_shape_r15_37790bba_v1"
+  },
+  "schema": "hepta.hcsn.r15.source-only-manifest.v1",
+  "scientific_calls_during_build": 0,
+  "scientific_source_commit": "37790bbac788bcc52818ddb2e709b445831faaac",
+  "source_encoding": "plain UTF-8 Python strings; no compression or binary inputs",
+  "sources": {
+    "clock_shape.py": {
+      "bytes": 11134,
+      "sha256": "dbd2d987233b3b87a949e6f6e77e614ad4c17a25ad6f99b3c1a30f4f8eb53b98"
+    },
+    "error_kernels.py": {
+      "bytes": 11168,
+      "sha256": "9f26cb3e4ecf446ec659d0c9f395745f29f3733dc883d1c1cd7afa6591d4eed8"
+    },
+    "qualify_clock_shape.py": {
+      "bytes": 21797,
+      "sha256": "127e28cbb0f3e33309d5bf108d197528c0f785ea0a85e7429af917827f7d1072"
+    },
+    "run_source_only.py": {
+      "bytes": 16451,
+      "sha256": "7b42d14fe6f346dc6575144912580ffa778d777df52df09d70814fd2e28d86b7"
+    }
+  }
+}
