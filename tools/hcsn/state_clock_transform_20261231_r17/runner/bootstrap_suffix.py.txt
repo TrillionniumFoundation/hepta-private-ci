@@ -1,0 +1,109 @@
+
+CWD=Path.cwd().resolve(strict=True)
+BASE=Path.home()/"work/hcsn-audit-3c210f35677b"
+RECEIPT=CWD/"R17_BOOTSTRAP_RECEIPT.json"
+need(not RECEIPT.exists(),"Existing bootstrap receipt: recover original request")
+need(PROVIDER in {"colab","rog"},"Frozen provider")
+PARENT=CWD if PROVIDER=="colab" else BASE
+PACKAGE=PARENT/(REQUEST+"-bootstrap")
+proc_ticks=int(Path("/proc/self/stat").read_text().rsplit(")",1)[1].split()[19])
+boot={"schema":"hepta.hcsn.r17.same-pid-bootstrap.v1","request_id":REQUEST,
+    "bootstrap_execution_id":str(uuid4()),"provider":PROVIDER,"status":"started",
+    "entry_monotonic":ENTRY,"pid":os.getpid(),"ppid":os.getppid(),
+    "proc_start_ticks":proc_ticks,"child_processes_started":0,
+    "ordinary_input_count":0,"scientific_source_imports":0,"new_numeric_calls":0,
+    "exec_attempted":False,"files":[],"writes_attempted":0,"writes_completed":0,
+    "runner_manifest_sha256":RUNNER_MANIFEST_SHA,"source_AST_calls":0,"failures":[],
+    "runtime":{"python":sys.version,"sys_platform":sys.platform,
+        "uname":dict(zip(("sysname","nodename","release","version","machine"),os.uname()))}}
+owned=False
+try:
+    need(sys.platform.startswith("linux") and sys.implementation.name=="cpython"
+        and sys.version_info.major==3 and 12<=sys.version_info.minor<=14,
+        "Registered Linux CPython")
+    need(PARENT.is_dir() and PARENT.resolve(strict=True)==PARENT,"Canonical parent")
+    need(not os.environ.get("HEPTA_PRIVATE_INPUT_ROOT")
+        and not os.environ.get("HEPTA_PRIVATE_INPUT_ATTESTATION"),
+        "No private-input protocol on public source-only route")
+    if PROVIDER=="colab":
+        need(str(CWD).startswith("/content/"),"Formal public Colab working directory")
+    else:
+        need(CPU==0 and (CWD==PARENT or PARENT in CWD.parents),"ROG owned path and CPU0")
+    need(not PACKAGE.exists(),"Existing request package: no replay")
+    PACKAGE.mkdir(mode=0o700);owned=True
+    snapshot(PACKAGE/"BOOTSTRAP_STARTED.json",boot);snapshot(RECEIPT,boot)
+    payload_path=Path(__file__).resolve(strict=True)
+    payload_raw=read(payload_path,262144)
+    boot["payload"]={"path":str(payload_path),**identity(payload_raw)}
+    boot["platform"]={"public_source_only":True,"ordinary_inputs":0,
+        "private_attestations_claimed":False,"formal_external_plan_still_required":True}
+    source_root=PACKAGE/"repo";source_root.mkdir(mode=0o700)
+    need(set(FILES)==set(SOURCE_PINS) and len(FILES)==10,"Ten fixed materialized files")
+    started=elapsed()
+    for relative,text in FILES.items():
+        path=Path(relative)
+        need(not path.is_absolute() and ".." not in path.parts,"Relative source namespace")
+        raw=text.encode("utf-8")
+        row={"path":relative,"status":"started","expected":SOURCE_PINS[relative]}
+        boot["files"].append(row);boot["writes_attempted"]+=1;snapshot(RECEIPT,boot)
+        need(identity(raw)==SOURCE_PINS[relative],"Plain embedded source identity")
+        put(source_root/path,raw)
+        row.update(status="completed",actual=identity(raw));boot["writes_completed"]+=1
+        snapshot(RECEIPT,boot)
+    for relative,pin in SOURCE_PINS.items():
+        need(identity(read(source_root/relative,pin["bytes"]))==pin,"All materialized source postflight")
+    boot["materialization_seconds"]=elapsed()-started
+    need(not any(n.startswith("r17_qualified_") or n=="numpy" for n in sys.modules),
+        "No scientific import before exec")
+    boot["resources"]={"affinity":sorted(os.sched_getaffinity(0)),
+        "AS":list(resource.getrlimit(resource.RLIMIT_AS)),
+        "CPU":list(resource.getrlimit(resource.RLIMIT_CPU)),
+        "FSIZE":list(resource.getrlimit(resource.RLIMIT_FSIZE)),
+        "CORE":list(resource.getrlimit(resource.RLIMIT_CORE)),
+        "blocked_signals":sorted(int(s) for s in signal.pthread_sigmask(signal.SIG_BLOCK,set())),
+        "remaining_alarm":list(signal.getitimer(signal.ITIMER_REAL))}
+    need(boot["resources"]["affinity"]==[CPU] and boot["resources"]["AS"]==[256<<20,256<<20]
+        and boot["resources"]["CPU"]==[75,80] and boot["resources"]["FSIZE"]==[4<<20,4<<20]
+        and boot["resources"]["CORE"]==[0,0],"Actual bootstrap resource limits including CORE")
+    need(int(signal.SIGALRM) not in boot["resources"]["blocked_signals"]
+        and int(signal.SIGTERM) not in boot["resources"]["blocked_signals"]
+        and signal.getsignal(signal.SIGALRM)==signal.SIG_DFL
+        and signal.getsignal(signal.SIGTERM)==signal.SIG_DFL
+        and 0<boot["resources"]["remaining_alarm"][0]<=120
+        and boot["resources"]["remaining_alarm"][1]==0,"Default unblocked one-shot termination")
+    wrapper=source_root/DIRECTORY/"runner/run_isolated.py"
+    executable=Path(sys.executable)
+    need(executable.is_absolute() and executable.is_file(),"Absolute interpreter")
+    argv=[str(executable),"-I","-B",str(wrapper),"--source-root",str(source_root),
+        "--work-parent",str(PARENT),"--artifacts",str(CWD),"--provider",PROVIDER,
+        "--runner-manifest-sha",RUNNER_MANIFEST_SHA,"--payload-path",str(payload_path),
+        "--bootstrap-receipt",str(RECEIPT)]
+    boot.update(status="exec_intent_persisted",exec_attempted=True,exec_argv=argv,
+        preparation_seconds=elapsed(),same_pid_exec=True,original_clock_preserved=True,
+        wrapper_terminal_and_collection_still_required=True)
+    snapshot(PACKAGE/"BOOTSTRAP_READY.json",boot);snapshot(RECEIPT,boot)
+    deadline()
+    signal.setitimer(signal.ITIMER_REAL,120-elapsed())
+    os.execv(str(executable),argv)
+except BaseException as error:
+    boot.update(status="failed",elapsed_seconds=elapsed())
+    boot["failures"].append({"type":type(error).__name__,"message":str(error),
+        "traceback":traceback.format_exc()})
+    try:
+        if owned:snapshot(PACKAGE/"BOOTSTRAP_FAILURE.json",boot)
+        snapshot(RECEIPT,boot)
+        for i in range(12):
+            part=CWD/("R17_ARTIFACT_%02d.zip"%i)
+            if not part.exists():
+                with zipfile.ZipFile(part,"x",compression=zipfile.ZIP_STORED):pass
+        final=CWD/"R17_RECEIPT.json"
+        if not final.exists():
+            snapshot(final,{"request_id":REQUEST,"status":"bootstrap_failed","acceptance":False,
+                "entry_attempted":False,"same_pid_exec_returned_error":boot["exec_attempted"],
+                "bootstrap_execution_id":boot["bootstrap_execution_id"]})
+    except BaseException as save_error:
+        boot["failure_record_error"]=repr(save_error)
+    print(json.dumps({"request_id":REQUEST,"status":"bootstrap_failed","acceptance":False,
+        "elapsed_seconds":elapsed(),"child_processes_started":0,
+        "record_failure":boot.get("failure_record_error")},sort_keys=True),flush=True)
+    raise
