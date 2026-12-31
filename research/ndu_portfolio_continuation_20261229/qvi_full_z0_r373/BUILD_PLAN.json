@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.hcsn.qvi.full-z0.build-plan.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "compiler_identity": null,
+  "binary_identity": null,
+  "compile_argv": [
+    "ACTUALLY_BOUND_RUSTC",
+    "--edition=2024",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=1",
+    "qualification/qvi_full_z0_qualify_v1.rs",
+    "-o",
+    "NEW_OWNED_BINARY_PATH"
+  ],
+  "run_argv": [
+    "ACTUALLY_PINNED_BINARY",
+    "ACTUALLY_PINNED_AFTER_MODEL",
+    "ACTUALLY_PINNED_INPUTS",
+    "NEW_OWNED_OUTPUT_DIRECTORY"
+  ],
+  "no_cargo_feature_lock_change": true,
+  "current_execution_authorized": false,
+  "outer_acceptance": [
+    "SOURCE_FREEZE and private input pins before/after",
+    "actual compiler and binary provenance",
+    "exit0",
+    "full captured stdout/stderr and EOF",
+    "RESULT complete/all_passed",
+    "stream-final accepted/result_written/final_written",
+    "all268 records exact bytes",
+    "counts match STATIC_MENU_BUDGET",
+    "independent normal owner artifact"
+  ],
+  "no_replay_of_old_body_request": true
+}
