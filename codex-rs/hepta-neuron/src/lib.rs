@@ -91,6 +91,7 @@ pub use cell_inference::recover_cell_inference;
 pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
 pub use cell_journal::CellHistoricalEligibilityV1;
+pub use cell_journal::CellHistoricalOperationQueryV1;
 pub use cell_journal::CellJournalPartitionV1;
 pub use cell_journal::CellOwnerJournalReadbackV1;
 pub use cell_journal::CellOwnerJournalV1;

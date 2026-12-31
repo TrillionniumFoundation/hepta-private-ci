@@ -2,7 +2,6 @@
 //! Replay verifies existing numerical transitions without invoking a model or
 //! repairing the journal. Historical state is not current training permission.
 
-use std::collections::BTreeMap;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -51,6 +50,22 @@ pub struct CellHistoricalCheckpointQueryV1 {
     pub scope: CellScopeV1,
     pub operation_id: StableId,
     pub semantic_request_digest: Digest32,
+}
+
+/// Locate the original commit by operation identity. The caller need not know
+/// its frame anchor; a later shared-head observation never substitutes for it.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellHistoricalOperationQueryV1 {
+    pub scope: CellScopeV1,
+    pub operation_id: StableId,
+    pub semantic_request_digest: Digest32,
+}
+
+struct HistoryQuery<'a> {
+    anchor: Option<JournalAnchor>,
+    scope: &'a CellScopeV1,
+    operation_id: &'a StableId,
+    semantic_request_digest: Digest32,
 }
 
 /// Original committed numerical state, including its historical frontier/epoch.
@@ -102,17 +117,67 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
         if !(1..=MAX_QUERIES).contains(&queries.len()) {
             return Err(CellExecutionError::CapacityExceeded);
         }
+        let queries: Vec<_> = queries
+            .iter()
+            .map(|query| HistoryQuery {
+                anchor: Some(query.commit_frame_anchor),
+                scope: &query.scope,
+                operation_id: &query.operation_id,
+                semantic_request_digest: query.semantic_request_digest,
+            })
+            .collect();
+        self.read_history(&queries)
+    }
+
+    /// Resolve original commit anchors in the same bounded replay used by
+    /// `witnessed_history`. At most 64 queries are checked per frame. Later
+    /// commits, resets and pending work never replace the original state.
+    /// Historical observations grant no current source-use permission.
+    pub fn witnessed_operation_history(
+        &mut self,
+        queries: &[CellHistoricalOperationQueryV1],
+    ) -> Result<CellWitnessedHistoryV1<K>, CellExecutionError> {
+        self.require_healthy()?;
+        if !(1..=MAX_QUERIES).contains(&queries.len()) {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let queries: Vec<_> = queries
+            .iter()
+            .map(|query| HistoryQuery {
+                anchor: None,
+                scope: &query.scope,
+                operation_id: &query.operation_id,
+                semantic_request_digest: query.semantic_request_digest,
+            })
+            .collect();
+        self.read_history(&queries)
+    }
+
+    fn read_history(
+        &mut self,
+        queries: &[HistoryQuery<'_>],
+    ) -> Result<CellWitnessedHistoryV1<K>, CellExecutionError> {
+        self.require_healthy()?;
+        if !(1..=MAX_QUERIES).contains(&queries.len()) {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
         let expected_head = self.head.ok_or(CellExecutionError::OperationConflict)?;
-        let mut requested = BTreeMap::new();
         for (index, query) in queries.iter().enumerate() {
-            self.partition_index(&query.scope)?;
-            if query.commit_frame_anchor.sequence == 0
-                || query.commit_frame_anchor.sequence > expected_head.sequence
-                || query.commit_frame_anchor.checkpoint_digest.is_zero()
-                || query.semantic_request_digest.is_zero()
-                || requested
-                    .insert(query.commit_frame_anchor.sequence, (index, query))
-                    .is_some()
+            self.partition_index(query.scope)?;
+            if query.anchor.is_some_and(|anchor| {
+                anchor.sequence == 0
+                    || anchor.sequence > expected_head.sequence
+                    || anchor.checkpoint_digest.is_zero()
+            }) || query.semantic_request_digest.is_zero()
+                || queries[..index]
+                    .iter()
+                    .any(|previous| match (previous.anchor, query.anchor) {
+                        (Some(a), Some(b)) => a.sequence == b.sequence,
+                        _ => {
+                            previous.scope == query.scope
+                                && previous.operation_id == query.operation_id
+                        }
+                    })
             {
                 return Err(CellExecutionError::OperationConflict);
             }
@@ -175,11 +240,18 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                 if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
                     return Err(CellExecutionError::JournalCorrupt.into());
                 }
-                let query = requested.get(&anchor.sequence);
-                if let Some((_, query)) = query {
+                let mut before_revisions = vec![None; queries.len()];
+                for (index, query) in queries.iter().enumerate() {
+                    if checkpoints[index].is_some()
+                        || query
+                            .anchor
+                            .is_some_and(|expected| expected.sequence != anchor.sequence)
+                    {
+                        continue;
+                    }
                     match owner.lookup(
-                        &query.scope,
-                        &query.operation_id,
+                        query.scope,
+                        query.operation_id,
                         query.semantic_request_digest,
                     ) {
                         Ok(None) | Err(CellExecutionError::InferencePending) => {}
@@ -188,10 +260,8 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                         }
                         Err(error) => return Err(ReadFailure::Query(error)),
                     }
+                    before_revisions[index] = Some(owner.snapshot(query.scope)?.revision);
                 }
-                let before_revision = query
-                    .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
-                    .transpose()?;
                 apply_frame(
                     payload,
                     &self.specs,
@@ -203,14 +273,26 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                     },
                     self.genesis.as_ref(),
                 )?;
-                if let Some((index, query)) = query {
-                    if anchor != query.commit_frame_anchor {
+                for (index, query) in queries.iter().enumerate() {
+                    let Some(before_revision) = before_revisions[index] else {
+                        continue;
+                    };
+                    if query.anchor.is_some_and(|expected| anchor != expected) {
                         return Err(ReadFailure::Query(CellExecutionError::OperationConflict));
                     }
-                    let snapshot = owner.snapshot(&query.scope)?;
-                    if before_revision.and_then(|revision| revision.checked_add(1))
-                        != Some(snapshot.revision)
-                    {
+                    let snapshot = owner.snapshot(query.scope)?;
+                    if query.anchor.is_none() {
+                        match owner.lookup(
+                            query.scope,
+                            query.operation_id,
+                            query.semantic_request_digest,
+                        ) {
+                            Ok(None) | Err(CellExecutionError::InferencePending) => continue,
+                            Ok(Some(_)) => {}
+                            Err(error) => return Err(ReadFailure::Query(error)),
+                        }
+                    }
+                    if before_revision.checked_add(1) != Some(snapshot.revision) {
                         return Err(ReadFailure::Query(CellExecutionError::CommitConflict));
                     }
                     let checkpoint = snapshot
@@ -219,8 +301,8 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                         .ok_or(ReadFailure::Query(CellExecutionError::CommitConflict))?;
                     let receipt = owner
                         .lookup(
-                            &query.scope,
-                            &query.operation_id,
+                            query.scope,
+                            query.operation_id,
                             query.semantic_request_digest,
                         )
                         .map_err(ReadFailure::Query)?
@@ -234,7 +316,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
                         .checked_add(payload.len() + checkpoint.bounded_encoded_bytes())
                         .filter(|total| *total <= MAX_OUTPUT_MATERIAL_BYTES)
                         .ok_or(ReadFailure::Query(CellExecutionError::CapacityExceeded))?;
-                    checkpoints[*index] = Some(CellHistoricalCheckpointV1 {
+                    checkpoints[index] = Some(CellHistoricalCheckpointV1 {
                         commit_frame_anchor: anchor,
                         partition_snapshot: snapshot,
                         receipt,

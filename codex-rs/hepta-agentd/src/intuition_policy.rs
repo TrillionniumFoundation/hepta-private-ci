@@ -1174,3 +1174,9 @@ mod tests {
 #[cfg(test)]
 #[path = "shared_terminal_runtime_tests.rs"]
 pub(crate) mod shared_terminal_runtime_tests;
+
+#[path = "intuition_cell_policy.rs"]
+mod cell_policy;
+pub use cell_policy::AgentdCellIntuitionErrorV1;
+pub use cell_policy::CellIntuitionActionMappingV1;
+pub use cell_policy::PreparedAgentdCellIntuitionDecisionV1;
