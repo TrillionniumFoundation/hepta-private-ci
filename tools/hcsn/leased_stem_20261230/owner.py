@@ -184,20 +184,30 @@ class Owner:
         return result
 
     def adopt(self, cell, candidate, expected_epoch, evaluate):
-        """Trusted independent evaluator runs before publication; no device rights."""
+        """Evaluate an immutable snapshot without holding the database write lock.
+
+        Publication rechecks the complete active version and revocation state
+        in a new transaction. Existing leases retain their original models.
+        The evaluator is still trusted and grants no device rights.
+        """
         with self.transaction():
             active = self.active(cell)
             parent = self._model(active["model"])
             if expected_epoch != active["epoch"] or candidate.parent != parent.identity:
                 raise ValueError("stale candidate base/epoch")
-            result = evaluate(parent, candidate)
-            if (not isinstance(result, Evaluation) or not result.protocol
-                    or type(result.independent_cases) is not int or result.independent_cases < 1
-                    or not all(np.isfinite(v) for v in
-                               (result.old_loss, result.new_loss, result.retained_error))
-                    or result.old_loss-result.new_loss <= 1e-12
-                    or not 0 <= result.retained_error <= self.retention_tolerance):
-                raise ValueError("independent task/retention acceptance failed")
+        result = evaluate(parent, candidate)
+        if (not isinstance(result, Evaluation) or not result.protocol
+                or type(result.independent_cases) is not int or result.independent_cases < 1
+                or not all(np.isfinite(v) for v in
+                           (result.old_loss, result.new_loss, result.retained_error))
+                or result.old_loss-result.new_loss <= 1e-12
+                or not 0 <= result.retained_error <= self.retention_tolerance):
+            raise ValueError("independent task/retention acceptance failed")
+        with self.transaction():
+            if self.active(cell) != active:
+                raise ValueError("stale candidate base/epoch after evaluation")
+            # A matching epoch does not imply that the parent remains usable.
+            self._model(parent.identity)
             self._put_model(candidate)
             epoch = active["epoch"]+1
             self.db.execute("UPDATE cells SET epoch=?,model=? WHERE id=?",
