@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.cache-backend.completed-run-root-collection.v1",
+  "source_commit": "06e933869d4a2e0323e6959dbc0013595f159525",
+  "approved_run_sha256": "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+  "job_id": "1a2cac3fa59-13a23-20a7",
+  "execution_status": "COMPLETE_ACCEPTED",
+  "H_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "actual_forward_counts": {
+    "arms": [
+      {
+        "arm": "A",
+        "attempts": 100,
+        "completed": 100
+      },
+      {
+        "arm": "B",
+        "attempts": 100,
+        "completed": 100
+      }
+    ],
+    "backward_calls": 0,
+    "counts_complete": true,
+    "fit_calls": 0,
+    "forward_attempts": 200,
+    "forward_completed": 200,
+    "validation_forward_calls": 0
+  },
+  "coordinator_elapsed_seconds": 35.854650245,
+  "comparison": {
+    "a_cache_sha256": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3",
+    "b_cache_sha256": "b5f9b45c47f18d03e6183326a56fbda1d11ae464837e19aa18ae4ed48bfbc92d",
+    "b_matches_historical_cache": false,
+    "changed_hidden_words": 642030,
+    "historical_root_cause_proved": false
+  },
+  "independent_comparison_summary": {
+    "elements": 1638400,
+    "changed_words": 642030,
+    "changed_percentage": 39.1864013671875,
+    "maximum_absolute_difference": 4.76837158203125e-7,
+    "maximum_relative_to_nonzero_A": 0.2,
+    "maximum_ordered_word_ulp": 2097152,
+    "signed_zero_only_changes": 0,
+    "first_recorded_intermediate_difference": {
+      "a_sha256": "7142c0d99df75b69e5134e0cdbc7593080092c5fc92465aea5b320bd130c2801",
+      "b_sha256": "7303ad72669adf1d5ab63f9d110d18abcb6353a6c20fdd8779afecdc5d1dfa97",
+      "batch_index": 0,
+      "site": "blocks.0.out.input"
+    },
+    "first_batch_unchanged_sites": [
+      "embedding.output",
+      "blocks.0.drive.input",
+      "blocks.0.drive.output",
+      "blocks.0.time.output",
+      "blocks.0.gate.output"
+    ]
+  },
+  "original_files_in_pre_final_inventory": 33,
+  "pre_final_inventory_bytes": 16956843,
+  "complete_original_run_files": 35,
+  "root_complete_files_received": [
+    "FINAL.json",
+    "ARTIFACTS_BEFORE_FINAL.json",
+    "COMPARISON.json"
+  ],
+  "root_raw_array_readback_complete": false,
+  "collection_status": "PENDING_TRANSPORT_RECOVERY",
+  "collection_details": "Four of eighteen bounded JSON pages were refused by the SSH peer; the four read-only retries timed out. The H runtime later reported tunnel_client_not_connected to a separate preparation request. No capture request was retried and no model forward was added. The exact 35 run files remain at the original ROG path; only already received complete originals are published here.",
+  "interpretation": "A reproduces r3 exactly. Current effective ATen dispatch intervention changes retained hidden words, beginning at the recorded blocks.0.out.input boundary. B does not reproduce the historical cache. This locates sensitivity within recorded boundaries; it does not identify a unique elementary operation or historical root cause. No tolerance replaces any scientific gate and zero fits provide no new model quality result."
+}

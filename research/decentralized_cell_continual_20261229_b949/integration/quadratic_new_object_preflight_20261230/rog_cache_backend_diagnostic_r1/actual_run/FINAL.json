@@ -1,0 +1,347 @@
+{
+  "a_reproduced_r3_exactly": true,
+  "accepted": true,
+  "capability_gate": {
+    "a": "AVX512",
+    "b": "DEFAULT",
+    "b_setting": "ATEN_CPU_CAPABILITY=default",
+    "model_forward_calls_at_gate": 0,
+    "scope": "effective ATen CPU dispatch, not a complete BLAS/libm/backend equivalence claim",
+    "verified_before_any_model_call": true
+  },
+  "capture_stage_intents": [
+    "A",
+    "B"
+  ],
+  "cleanup_errors": [],
+  "comparison": {
+    "a_cache_sha256": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3",
+    "b_cache_sha256": "b5f9b45c47f18d03e6183326a56fbda1d11ae464837e19aa18ae4ed48bfbc92d",
+    "b_matches_historical_cache": false,
+    "changed_hidden_words": 642030,
+    "historical_root_cause_proved": false
+  },
+  "counts": {
+    "arms": [
+      {
+        "arm": "A",
+        "attempts": 100,
+        "completed": 100
+      },
+      {
+        "arm": "B",
+        "attempts": 100,
+        "completed": 100
+      }
+    ],
+    "backward_calls": 0,
+    "counts_complete": true,
+    "fit_calls": 0,
+    "forward_attempts": 200,
+    "forward_completed": 200,
+    "validation_forward_calls": 0
+  },
+  "elapsed_seconds": 35.854650245,
+  "execution_object": "b949-quadratic-cache-backend-diagnostic-20261230-r1",
+  "finished_monotonic_ns": 190338141656397,
+  "h_envelope_after": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cac3fa59-13a23-20a7.service",
+    "cpu_max": "200000 100000",
+    "memory_max": "17179869184",
+    "nice": 15
+  },
+  "h_envelope_before": {
+    "affinity": [
+      0,
+      1
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cac3fa59-13a23-20a7.service",
+    "cpu_max": "200000 100000",
+    "memory_max": "17179869184",
+    "nice": 15
+  },
+  "historical_root_cause_proved": false,
+  "limits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      100,
+      105
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "mode": "execute",
+  "old_scientific_request_retried": false,
+  "run_sha256": "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+  "schema": "hepta.cache-backend-final.v1",
+  "sessions": [
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "preflight",
+          "--scope",
+          "execute",
+          "--arm",
+          "A",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/APPROVED_RUN.json",
+          "--run-sha256",
+          "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+          "--started-ns",
+          "190302287006152"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 190412287006152,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 190312275619097,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 190312262075157,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3829117,
+          "pid": 3829117,
+          "ppid": 3828365,
+          "session": 3829117,
+          "start_ticks": 19030646,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 190312248328881,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 190302287006152,
+        "reaped_cpu_system_seconds": 0.268214,
+        "reaped_cpu_user_seconds": 5.493402,
+        "reaped_peak_rss_bytes": 338853888,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3829117,
+            "pid": 3829117,
+            "ppid": 3828365,
+            "session": 3829117,
+            "start_ticks": 19030646,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "preflight-A"
+    },
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "preflight",
+          "--scope",
+          "execute",
+          "--arm",
+          "B",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/APPROVED_RUN.json",
+          "--run-sha256",
+          "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+          "--started-ns",
+          "190302287006152"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 190412287006152,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 190318503232685,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 190318486709904,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3829142,
+          "pid": 3829142,
+          "ppid": 3828365,
+          "session": 3829142,
+          "start_ticks": 19031228,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 190318464145140,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 190302287006152,
+        "reaped_cpu_system_seconds": 0.236141,
+        "reaped_cpu_user_seconds": 5.9284110000000005,
+        "reaped_peak_rss_bytes": 344977408,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3829142,
+            "pid": 3829142,
+            "ppid": 3828365,
+            "session": 3829142,
+            "start_ticks": 19031228,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "preflight-B"
+    },
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "capture",
+          "--scope",
+          "execute",
+          "--arm",
+          "A",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/APPROVED_RUN.json",
+          "--run-sha256",
+          "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+          "--started-ns",
+          "190302287006152"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 190412287006152,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 190327649776912,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 190327640218544,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3829176,
+          "pid": 3829176,
+          "ppid": 3828365,
+          "session": 3829176,
+          "start_ticks": 19031851,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 190327628660933,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 190302287006152,
+        "reaped_cpu_system_seconds": 0.21345599999999998,
+        "reaped_cpu_user_seconds": 9.30051,
+        "reaped_peak_rss_bytes": 377446400,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3829176,
+            "pid": 3829176,
+            "ppid": 3828365,
+            "session": 3829176,
+            "start_ticks": 19031851,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "capture-A"
+    },
+    {
+      "receipt": {
+        "accepted_exit": true,
+        "argv": [
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2/venv/bin/python",
+          "-I",
+          "-B",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/cache_capture.py",
+          "capture",
+          "--scope",
+          "execute",
+          "--arm",
+          "B",
+          "--run",
+          "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1/staging/APPROVED_RUN.json",
+          "--run-sha256",
+          "f8237cd4ea3454d38f70073dc6f6a1a1a1ccb3562453b59115a3407dcdade8b3",
+          "--started-ns",
+          "190302287006152"
+        ],
+        "cleanup_errors": [],
+        "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-cache-backend-diagnostic-20261230-r1",
+        "deadline_ns": 190412287006152,
+        "exit_code": 0,
+        "expired": false,
+        "finished_monotonic_ns": 190336359897369,
+        "group_members_after_cleanup": [],
+        "kill_requested_ns": 190336347112696,
+        "leader": {
+          "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+          "pgrp": 3829243,
+          "pid": 3829243,
+          "ppid": 3828365,
+          "session": 3829243,
+          "start_ticks": 19032768,
+          "state": "R"
+        },
+        "leader_exit_observed_ns": 190336337633976,
+        "live_descendants_at_leader_exit": [],
+        "new_session": true,
+        "outer_started_ns": 190302287006152,
+        "reaped_cpu_system_seconds": 0.18924699999999994,
+        "reaped_cpu_user_seconds": 8.571098,
+        "reaped_peak_rss_bytes": 378372096,
+        "seen_processes": [
+          {
+            "boot_id": "69c5abfe-76b9-49a0-8802-2aa64b936aa4",
+            "pgrp": 3829243,
+            "pid": 3829243,
+            "ppid": 3828365,
+            "session": 3829243,
+            "start_ticks": 19032768,
+            "state": "Z"
+          }
+        ],
+        "signal_kill_error": null,
+        "signal_number": null,
+        "subreaper_observed": true,
+        "survivors_after_cleanup": []
+      },
+      "stage": "capture-B"
+    }
+  ],
+  "started_monotonic_ns": 190302287006152,
+  "status": "BOUNDED_DIAGNOSTIC_COMPLETE",
+  "working_tree_after": {
+    "bytes": 19131971,
+    "files": 109,
+    "scope": "new object only, not shared installed venv"
+  }
+}
