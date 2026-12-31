@@ -13,24 +13,27 @@ use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
 use crate::CellExecutionError;
 use crate::CellInferenceAdmissionV1;
+use crate::CellKernelV1;
 use crate::CellOwnerSnapshotV1;
 use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
+use crate::SparseConfig;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::journal_lock::LockedFile;
 
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
-/// This legacy Sparse-only view requires CJ03 and rejects split-genesis headers.
-pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore> {
+/// This typed view requires CJ03 and rejects split-genesis headers.
+/// The original immutable kernel definition is required for replay.
+pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
     _file: LockedFile,
-    owner: CellPartitionOwnerV1,
+    owner: CellPartitionOwnerV1<K>,
     witness: W,
     head: JournalAnchor,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
+impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
     /// Open an existing regular file with an authenticated, independent witness
     /// supplied by its host. A shared lock excludes the journal writer. Empty
     /// journals and incomplete or unwitnessed tails require the original owner;
@@ -38,7 +41,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn open(
         file: File,
         witness: W,
-        specs: Vec<CellJournalPartitionV1>,
+        specs: Vec<CellJournalPartitionV1<K>>,
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
@@ -63,7 +66,10 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
         Ok(readback)
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    pub fn snapshot(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         let snapshot = self.owner.snapshot(scope)?;
         self.require_current()?;
         Ok(snapshot)
@@ -85,7 +91,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
     pub fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         let pending = self.owner.pending_inference(scope)?;
         self.require_current()?;
         Ok(pending)
