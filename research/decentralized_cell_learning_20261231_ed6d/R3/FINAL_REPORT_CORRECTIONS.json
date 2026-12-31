@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-audit-report-corrections-v1",
+  "reviewed_published_report_commit": "c92ddbb5e453d40f106c5c849eaf0cbaf9318a95",
+  "reviewed_published_report_blob": "f869ab73f34c92d7b32c38955da3c81015802ec9",
+  "reviewer_receipt_sha256": "6493f71d6d9138aa43247775197d370838e17d384adb2cdb9a46b850756456c7",
+  "historical_review_hashes_preserved": true,
+  "corrections": [
+    {
+      "id": "hidden-context-ridge-zero",
+      "scope": "Section 5.2",
+      "change": "State equal paired target weights and zero-centered ridge prior for the zero common readout conclusion.",
+      "result_bytes_changed": false
+    },
+    {
+      "id": "tid-originals-recovered",
+      "scope": "Section 4.2",
+      "change": "Record verified recovery of original TID artifacts and original 11-test logs, without adding native qualification.",
+      "result_bytes_changed": false
+    },
+    {
+      "id": "logical-calls-vs-physical-frames",
+      "scope": "Section 7 and CIRCUIT_SYSTEM_DESIGN_ZH.md",
+      "change": "k*r*c bounds logical directed calls only; count physical frames, retries, fragmentation and bytes separately.",
+      "result_bytes_changed": false
+    },
+    {
+      "id": "executor-availability",
+      "scope": "Section 9.4",
+      "change": "Record initial loss, successful recovery and Library upload, followed by renewed exec-server 502; H remains offline.",
+      "result_bytes_changed": false
+    }
+  ]
+}

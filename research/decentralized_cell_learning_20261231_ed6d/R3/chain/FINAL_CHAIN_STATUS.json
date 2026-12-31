@@ -1,0 +1,104 @@
+{
+  "schema": "chain-v31-final-observed-status-v1",
+  "source_parent": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "source_tree": "4c7ba23413d7ea9c34ee8df42dfaf093e2744e4f",
+  "branch": "feature/chain-native-cluster-review-20261227-f83",
+  "final_source_paths": 32,
+  "new_coverage_paths": 25,
+  "noncyclic_donors": 28,
+  "cyclic_paths": 4,
+  "cumulative_coverage": 871,
+  "source_manifest_sha256": "f2796959ad974c82767b4fe381d80453d8ab156b3d7b412b7f2495e67acab0c7",
+  "source_zip": {
+    "bytes": 172112,
+    "sha256": "5a5932db0e9d2aaab1584e9cb08aec4ad6ea8b6675b1f050e16973a58b42ed5a"
+  },
+  "handoff_zip": {
+    "name": "chain_v31_unpublished_handoff.zip",
+    "files": 49,
+    "bytes": 244815,
+    "sha256": "d001250919d48e86569ba69b8473d3dc7aec0660921917892b44d094d445d345",
+    "library_file_id": "libfile_fde3_f-e0868e41ab588191b8a21abfcb4748b6_8da960a3c0b48191a74898256d846263",
+    "library_version": 0,
+    "local_bytes_hash_and_xattrs_verified_at_save": true,
+    "latest_library_metadata_read_confirmed_identity_version_and_size": true,
+    "latest_library_metadata_has_content_sha": false,
+    "download_bytes_rehashed_in_final_check": false
+  },
+  "observed_tests": {
+    "local_mean": {
+      "tests": 14,
+      "exit_code": 0
+    },
+    "local_binding": {
+      "tests": 44,
+      "exit_code": 0
+    },
+    "local_upstream": {
+      "tests": 16,
+      "exit_code": 0
+    },
+    "descriptor_cli_exit": 0,
+    "mac_dev_preflight": {
+      "status": "PASS",
+      "packages": 26
+    },
+    "mac_mean": {
+      "tests": 14,
+      "passed": 14
+    },
+    "mac_first_binding_default_tmpdir": {
+      "tests": 44,
+      "failures": 9,
+      "errors": 17
+    },
+    "mac_canonical_tmpdir_binding": {
+      "tests": 44,
+      "passed": 44
+    },
+    "mac_canonical_upstream": {
+      "tests": 16,
+      "passed": 16
+    },
+    "mac_canonical_v31": {
+      "tests": 44,
+      "passed": 44
+    },
+    "mac_boundary_terminal_state": "unknown"
+  },
+  "tmpdir_fix": "Use canonical /private/tmp; preserve original strict source checks and original /var alias failures.",
+  "durable_job": {
+    "host": "mac",
+    "job_id": "1a2ce18f20a-13a23-5e95",
+    "stdout_offset": 2148,
+    "stderr_offset": 0,
+    "final_exit_code": null,
+    "source_after_retrieved": false
+  },
+  "observer_request": {
+    "idempotency_key": "chain-audit-boundary-gate-observe-direct-1",
+    "job_id": null,
+    "exact_serialized_request_recovered": false,
+    "retry_authorized_by_known_identical_bytes": false
+  },
+  "publication": {
+    "source_checkpoint_C_created": false,
+    "metadata_child_M_created": false,
+    "staged_gate_observed_pass": false,
+    "push_gate_observed_pass": false,
+    "pushed": false
+  },
+  "connection": {
+    "h_error": "tunnel_client_not_seen",
+    "local_executor_error": "exec-server HTTP 502 after temporary recovery"
+  },
+  "recovery_sequence": [
+    "Read original durable job state and remaining logs without a duplicate start.",
+    "Recheck HEAD, final 32 file identities, canonical environment and concurrent changes.",
+    "Create non-publishable source checkpoint C under the existing protocol; run five suite families and exact source-bound probes on C.",
+    "Generate metadata from actual run records and commit metadata child M with normal hooks and unchanged qualification flags.",
+    "Complete applicable repository and source-identity gates; read the actual remote OID.",
+    "Run the exact pre-push gate and normal non-force ProfHepta/HeptaRuntime local GitHub push."
+  ],
+  "final_check_scope": "Read-only Library metadata and preserved prior observations; no new H call, native test, source edit or Chain publication by the final reviewer."
+}

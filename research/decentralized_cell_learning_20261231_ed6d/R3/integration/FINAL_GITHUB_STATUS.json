@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.final-github-publication-status.v1",
+  "query_started_utc": "2026-12-31T22:55:30Z",
+  "query_completed_utc": "2026-12-31T22:56:01Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope": "Read-only PR8917 and actual-head CI; research ref only. No mutation, dispatch or rerun.",
+  "pr": {
+    "number": 8917,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "c92ddbb5e453d40f106c5c849eaf0cbaf9318a95",
+    "head_ref": "integration/hepta-decentral-cells-20261231-a705",
+    "base": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
+    "base_ref": "main",
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "rebaseable": null,
+    "merge_commit_sha": "6749c5fa0130e391915de52d55ab070d9b03525a",
+    "updated_at": "2026-12-31T22:44:20Z"
+  },
+  "research_ref": {
+    "ref": "refs/heads/feature/hepta-decentral-learning-20261231-ed6d",
+    "sha": "4270d34c9bfbd78cea392f57a575738c4dd715a5"
+  },
+  "check_runs": {
+    "total": 11,
+    "complete": true,
+    "all_for_head": "c92ddbb5e453d40f106c5c849eaf0cbaf9318a95",
+    "all_status": "queued",
+    "all_conclusion": null,
+    "success": 0,
+    "failure": 0,
+    "names": [
+      "Codespell / Check for spelling errors",
+      "Blob size policy / Blob size policy",
+      "Select blocking CI scope",
+      "Architecture convergence (base-merge)",
+      "metadata",
+      "Architecture convergence (source-head)",
+      "Analyze (python)",
+      "Analyze (rust)",
+      "Analyze (actions)",
+      "Analyze (c-cpp)",
+      "Analyze (javascript-typescript)"
+    ]
+  },
+  "workflow_runs": {
+    "total": 4,
+    "complete": true,
+    "all_status": "queued",
+    "all_conclusion": null,
+    "items": [
+      {
+        "id": 53050429128,
+        "name": "Hepta architecture convergence",
+        "event": "pull_request"
+      },
+      {
+        "id": 53050429241,
+        "name": "blocking-ci",
+        "event": "pull_request"
+      },
+      {
+        "id": 53050429101,
+        "name": "v8-canary",
+        "event": "pull_request"
+      },
+      {
+        "id": 53050426122,
+        "name": "PR #8917",
+        "event": "dynamic"
+      }
+    ]
+  },
+  "legacy_status": {
+    "state": "pending",
+    "total": 0,
+    "statuses": []
+  },
+  "not_passed": [
+    "Draft/unmerged",
+    "Current-head CI has no passed conclusion",
+    "Latest mergeability null/unknown; not evidence of a content conflict"
+  ],
+  "local_file": {
+    "path": "/workspace/scratch/a705026a31dd/hepta_audit/FINAL_GITHUB_STATUS.json",
+    "written": false,
+    "attempts": 1,
+    "reason": "Environment offline; apply_patch failed; not retried"
+  }
+}
