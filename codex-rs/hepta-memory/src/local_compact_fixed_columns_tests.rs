@@ -7,6 +7,9 @@ use sqlx::SqliteConnection;
 
 use super::*;
 
+#[path = "../../state/src/sqlite_test_fixture_connection.rs"]
+mod sqlite_test_fixture_connection;
+
 const VALUES: [&str; 13] = [
     "7",
     "'owner'",
@@ -96,6 +99,11 @@ fn ordinal(row: &SqliteRow) -> Result<Decoded<'_>, Error> {
     })
 }
 
+async fn memory_connection() -> Result<SqliteConnection, Error> {
+    let options = ":memory:".parse()?;
+    sqlite_test_fixture_connection::open_test_fixture_connection(&options).await
+}
+
 async fn actual_row(connection: &mut SqliteConnection, values: &[&str; 13]) -> SqliteRow {
     // Both the SQL fragments and aliases are test-owned, never external input.
     let projection = values
@@ -149,7 +157,7 @@ fn failure(error: Error) -> Failure {
 
 #[tokio::test]
 async fn fixed_columns_preserve_original_values_nulls_and_borrowed_text() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = memory_connection().await.expect("SQLite");
     let mut extremes = VALUES;
     extremes[0] = "-9223372036854775808";
     extremes[2] = "9223372036854775807";
@@ -167,7 +175,7 @@ async fn fixed_columns_preserve_original_values_nulls_and_borrowed_text() {
 
 #[tokio::test]
 async fn fixed_columns_preserve_type_utf8_and_nested_error_text() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = memory_connection().await.expect("SQLite");
     for index in 0..NAMES.len() {
         let mut values = VALUES;
         values[index] = "X'80'";
@@ -191,7 +199,7 @@ async fn fixed_columns_preserve_type_utf8_and_nested_error_text() {
 
 #[tokio::test]
 async fn fixed_columns_preserve_first_failure_in_original_getter_order() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = memory_connection().await.expect("SQLite");
     for first in 0..NAMES.len() {
         for second in first + 1..NAMES.len() {
             let mut values = VALUES;

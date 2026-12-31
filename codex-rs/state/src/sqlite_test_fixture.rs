@@ -9,12 +9,15 @@
     reason = "this is the shared connection shim for private SQLite test fixtures"
 )]
 
-use sqlx::Connection;
 use sqlx::Error;
-use sqlx::SqliteConnection;
 use sqlx::SqlitePool;
 use sqlx::sqlite::SqliteConnectOptions;
 use sqlx::sqlite::SqlitePoolOptions;
+
+#[path = "sqlite_test_fixture_connection.rs"]
+mod connection;
+
+pub(crate) use connection::open_test_fixture_connection;
 
 /// Open a private test pool with the fixture's exact connection policy.
 pub(crate) async fn open_test_fixture_pool(
@@ -22,11 +25,4 @@ pub(crate) async fn open_test_fixture_pool(
     connection_options: SqliteConnectOptions,
 ) -> Result<SqlitePool, Error> {
     pool_options.connect_with(connection_options).await
-}
-
-/// Open a private test connection with the fixture's exact connection policy.
-pub(crate) async fn open_test_fixture_connection(
-    connection_options: &SqliteConnectOptions,
-) -> Result<SqliteConnection, Error> {
-    SqliteConnection::connect_with(connection_options).await
 }

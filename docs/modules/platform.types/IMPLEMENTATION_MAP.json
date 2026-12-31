@@ -46,22 +46,39 @@
       "operation": "validate_id",
       "nativeSymbol": "validate_id",
       "sourcePath": "codex-rs/hepta-types/src/identity.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_api_not_additional_product_composition",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-types/src/identity_tests.rs"
+        "codex-rs/hepta-types/src/identity_tests.rs",
+        "codex-rs/hepta-types/src/identity_profile_tests.rs",
+        "codex-rs/hepta-types/src/identity_native_tests.rs",
+        "hia/tests/test_types_identity_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "validate_id",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-types/src/identity_native.rs",
+          "symbol": "validate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/identity.rs",
+          "symbol": "types_identity"
+        },
+        {
+          "path": "hia/types_identity.hepta",
+          "symbol": "f0"
+        }
+      ],
       "publicSymbols": [
         "StableId",
         "IdProfileV1",
         "IdNamespaceV1",
         "validate_id"
       ],
-      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af",
+      "sourceSemantics": "The native feature selects the eight existing identifier grammars and preserves Empty, TooLarge, Nul and profile-specific error order. The host binds reply profile, length, status and bound-error ordering to the borrowed input; the public constructor result and disabled-feature path retain their existing semantics."
     },
     {
       "operation": "raw_authority_ingress",
@@ -337,13 +354,14 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "0b93114757ef431a8d3b19b4d70d8221aff53543",
-    "tree": "7ee0cdfd5245dfc1d51774726dfde356c6d1dd4a"
+    "commit": "fe89c5e625fe335ac56c55eadba3be5f0750a6fd",
+    "tree": "267c5aa4c2baf8b473f42aa1abcc049f48b49374"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
     "codex-rs/hepta-types",
+    "codex-rs/hepta-types/Cargo.toml",
     "codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md",
     "codex-rs/hepta-types/bindings/generate_bindings.py",
     "codex-rs/hepta-types/bindings/verify_generated.mjs",
@@ -361,6 +379,9 @@
     "codex-rs/hepta-types/src/hia_native_fixed.rs",
     "codex-rs/hepta-types/src/hia_native_fixed_tests.rs",
     "codex-rs/hepta-types/src/identity.rs",
+    "codex-rs/hepta-types/src/identity_native.rs",
+    "codex-rs/hepta-types/src/identity_native_tests.rs",
+    "codex-rs/hepta-types/src/identity_profile_tests.rs",
     "codex-rs/hepta-types/src/identity_tests.rs",
     "codex-rs/hepta-types/src/numeric_conversion.rs",
     "codex-rs/hepta-types/src/numeric_conversion_native.rs",
@@ -373,6 +394,7 @@
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/fixed.rs",
+    "codex-rs/utils/hia-native/src/identity.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
     "codex-rs/utils/hia-native/src/numeric_rescale.rs",
     "docs/modules/platform.types/TECHNICAL.md",
@@ -380,15 +402,21 @@
     "hia/numeric_rescale.hepta",
     "hia/tests/fixtures/ndu_pareto",
     "hia/tests/fixtures/numeric_rescale",
+    "hia/tests/fixtures/types_identity_bounded_original.rs.gz",
+    "hia/tests/fixtures/types_identity_identity_original.rs.gz",
     "hia/tests/numeric_rescale_consumer_cases.py",
     "hia/tests/numeric_rescale_consumer_oracle.py",
     "hia/tests/numeric_rescale_original.py",
     "hia/tests/test_ndu_fixed_abi.py",
     "hia/tests/test_numeric_rescale_abi.py",
     "hia/tests/test_types_fixed_abi.py",
+    "hia/tests/test_types_identity_abi.py",
+    "hia/tests/types_identity_oracle.py",
     "hia/toolchain.json",
     "hia/types_fixed.buffer_contract.json",
-    "hia/types_fixed.hepta"
+    "hia/types_fixed.hepta",
+    "hia/types_identity.buffer_contract.json",
+    "hia/types_identity.hepta"
   ],
   "sourceObjects": [
     {
@@ -402,6 +430,10 @@
     {
       "path": "codex-rs/hepta-types",
       "object": "166aca646c08895f53011ef18af7f502d8367067"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "object": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
     },
     {
       "path": "codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md",
@@ -472,6 +504,18 @@
       "object": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
     {
+      "path": "codex-rs/hepta-types/src/identity_native.rs",
+      "object": "1a3c351b6beb95c20d8acdbc5b5b29c592cef794"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity_native_tests.rs",
+      "object": "7e640dd7252250138c712aa9a34ebce79dbd6a47"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity_profile_tests.rs",
+      "object": "dd889ec3566f705acf73bbfa4244404f6b89faa7"
+    },
+    {
       "path": "codex-rs/hepta-types/src/identity_tests.rs",
       "object": "a51092759c8ac8da9d494f920637a291ef1a38a1"
     },
@@ -520,6 +564,10 @@
       "object": "171ffbd009f2a00d87a71203e50404e12e5e6e9d"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/identity.rs",
+      "object": "74d341d340f8e9636a3579d1081c335f7e1a8e5a"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
       "object": "cfbf402b07fdced67b38f9087d8dc22e3f386b7c"
     },
@@ -548,6 +596,14 @@
       "object": "297798b4abe942f166fd9015e1ba83f384ae0716"
     },
     {
+      "path": "hia/tests/fixtures/types_identity_bounded_original.rs.gz",
+      "object": "a9ecd88dc44b9fee7cbcab36947d26ae10071a6b"
+    },
+    {
+      "path": "hia/tests/fixtures/types_identity_identity_original.rs.gz",
+      "object": "fe84ef154f6c140ee38c455840b65e964ad12f2f"
+    },
+    {
       "path": "hia/tests/numeric_rescale_consumer_cases.py",
       "object": "5948d30ba7a8c855e48758f282c498f424764ef8"
     },
@@ -572,6 +628,14 @@
       "object": "914a8a896c82f98f80d681d115a1882dd867f435"
     },
     {
+      "path": "hia/tests/test_types_identity_abi.py",
+      "object": "c0b63d65f847d5317689e1fe52739bc67e99b607"
+    },
+    {
+      "path": "hia/tests/types_identity_oracle.py",
+      "object": "747c244064655f1e9a3d7ea549943cdc83e40788"
+    },
+    {
       "path": "hia/toolchain.json",
       "object": "fc641d0a27474ccb564319762fa67be539560c49"
     },
@@ -582,6 +646,14 @@
     {
       "path": "hia/types_fixed.hepta",
       "object": "f34a51fb2ff2b01e41c369b4225ec8ccfce94d68"
+    },
+    {
+      "path": "hia/types_identity.buffer_contract.json",
+      "object": "1c1f4c828012fb4d3d055e1265fab54b0f55fc75"
+    },
+    {
+      "path": "hia/types_identity.hepta",
+      "object": "d34ca9ecbd5169490d54448f902c8fefb5588903"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob"
