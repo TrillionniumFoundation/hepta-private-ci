@@ -151,3 +151,7 @@ fn parse(source: &TrajectorySourceV1, payload: &[u8], work: &mut ExternalMcpPars
     let input = document.request_params_json.bytes().map(|byte| i64::from(byte) << 16).collect::<Vec<_>>();
     Ok((native_mcp_single_call_label_v1(&document.server, &document.tool)?, canonical_shared_encoder_input_digest_v1(&input)))
 }
+
+#[cfg(test)]
+#[path = "trajectory_external_mcp_tests.rs"]
+mod tests;
