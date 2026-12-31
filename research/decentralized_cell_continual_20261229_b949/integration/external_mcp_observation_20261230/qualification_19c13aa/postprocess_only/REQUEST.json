@@ -1,0 +1,98 @@
+{
+  "activation_branch": "research/hepta-agentd-postprocess-20261231-b949",
+  "boundaries": {
+    "cli_builds": 0,
+    "no_automatic_commit_or_push": true,
+    "no_tests_after_fix_or_fmt": true,
+    "original_workflow_reclassified": false,
+    "postprocess_derivative_retested": false,
+    "rust_tests": 0
+  },
+  "commands": [
+    [
+      "just",
+      "fix",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-p",
+      "codex-app-server-client"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "cd2e213602ab13db218fd2ca5eb43e29c934fc1c"
+    ]
+  ],
+  "control_parent": "6fec25dedb550ddb4dd90821d057feab31dd2c3e",
+  "control_parent_tree": "d4fce46e487b3b88ff5c7cb1846ea4a53065302b",
+  "controller_checkout_path": "control",
+  "format_base": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+  "orchestration": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_hepta_agentd_postprocess_ubuntu.py",
+      "-v"
+    ],
+    "minimum_tests": 10
+  },
+  "prior": {
+    "attempt": 1,
+    "cli_binary_body_available": false,
+    "evidence_commit": "b006c52a3af3a225184d091950d6d1736c872c11",
+    "helper_blob": "ef05ee35d249363e27b76b88ed9dfd094dcd527a",
+    "input_manifest_blob": "8d25e8420598abf85a8ff7f1a8a02651708c7b68",
+    "job": 163821457064,
+    "posthoc_commit": "6fec25dedb550ddb4dd90821d057feab31dd2c3e",
+    "raw_input_count": 40,
+    "run": 52915063172,
+    "rust_tests_passed": 27,
+    "rust_tests_reexecuted": 0,
+    "source_commit": "19c13aa380ad337943be7a5924effd766420032a",
+    "workflow_conclusion": "failure",
+    "zip_sha256": "ee20cf5d198500cbcf33c0c1d3538cc8e38b0a27b68c05a9c5e7bf440f529abf"
+  },
+  "production": {
+    "checkout_path": "production",
+    "commit": "19c13aa380ad337943be7a5924effd766420032a",
+    "require_clean_before": true,
+    "tree": "9f3329fbd0198e4968abe551876d750880ed8b89"
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "runtime": {
+    "cargo_build_jobs": 2,
+    "cpu_cgroup_limit": null,
+    "job_timeout_minutes": 120,
+    "just": "1.51.0",
+    "memory_cgroup_limit": null,
+    "nextest": "0.9.103",
+    "per_command_output_bytes": 67108864,
+    "runner": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "rust": "1.96.0",
+    "shared_timeout_seconds": 6600,
+    "uv": "0.11.3"
+  },
+  "schema": "hepta.agentd-postprocess-only-request.v1",
+  "source_delta": {
+    "additions_only": [
+      ".github/workflows/hepta-agentd-postprocess-ubuntu.yml",
+      "scripts/hepta_agentd_postprocess_ubuntu.py",
+      "scripts/test_hepta_agentd_postprocess_ubuntu.py",
+      "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/qualification_19c13aa/postprocess_only/REQUEST.json",
+      "research/decentralized_cell_continual_20261229_b949/integration/external_mcp_observation_20261230/qualification_19c13aa/postprocess_only/SCOPE_ZH.md"
+    ]
+  },
+  "status": "FROZEN_SOURCE_NOT_DISPATCHED"
+}
