@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.r380.end-to-end-error-root-review.v1",
+  "proof_bytes": 25128,
+  "full_main_proof_read": true,
+  "original_F_parameterization_preserved": true,
+  "complete_joint_TV_required": true,
+  "L2_constant": "sqrt(1+beta^2*delta)",
+  "TV_constant": "D+beta*D^2/2",
+  "softmax_TV_bound": "osc(d)/4",
+  "finite_regret": "sum_t prod_{j<t}(gamma_j/m_j)*(2 eta_t+2 eps_t+a_t+g_t)+2 prod_{j<T}(gamma_j/m_j)*e_T",
+  "coverage_paid_once": true,
+  "infinite_horizon_requires": "gamma/m<1 and common invariant box",
+  "action_cost_Lipschitz_interpretation": "uniform per-event sup bound; L1 cost alone instead uses the factor (1+beta D)",
+  "continuous_kernel_transfer_bound_conditional": true,
+  "actual_fixed_counterexample_checks": 40,
+  "new_neural_or_provider_execution": 0,
+  "unknown_real_encoder_joint_cost_error_constants_remain_open": true
+}
