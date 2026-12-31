@@ -1,0 +1,1757 @@
+{
+  "V1_replay": false,
+  "counts": {
+    "expected_rejections": 52,
+    "format_only_witnesses": 1,
+    "interval_oracle_updates": 116,
+    "legacy_row_checks": 20,
+    "midpoint_decision_checks": 20,
+    "normal_codec_roundtrips": 116,
+    "ratio_boundaries": 6,
+    "reference_history_updates": 8,
+    "restored_initializations": 2,
+    "risk_comparisons": 456,
+    "semantic_witness_reference_updates": 1,
+    "strict_cross_steps": 14,
+    "tracks": 16,
+    "transitions": 116,
+    "truth_posterior_checks": 228,
+    "uniform_initializations": 14
+  },
+  "format_only_witness": {
+    "box": [
+      43000,
+      45000,
+      30000,
+      36000
+    ],
+    "expected": "loads accepts representation; exact history posterior lies outside; no step from this state",
+    "history": [
+      1
+    ],
+    "id": "FORMAT_ONLY_NOT_HISTORY",
+    "raw_hex": "4d494231f8a70000c8af000030750000a08c0000010000000000000000000000",
+    "state": [
+      43000,
+      45000,
+      30000,
+      36000,
+      1,
+      0,
+      0
+    ],
+    "true_parameters": {
+      "h": [
+        17,
+        33
+      ],
+      "p": [
+        2,
+        3
+      ]
+    }
+  },
+  "maximum_history_plus_updates": 9,
+  "parameter_coverage_calibrated": false,
+  "random_or_heldout": false,
+  "ratio_boundaries": [
+    {
+      "denominator": 4611615649683210240,
+      "id": "R01",
+      "numerator": 0
+    },
+    {
+      "denominator": 4611615649683210240,
+      "id": "R02",
+      "numerator": 4611615649683210240
+    },
+    {
+      "denominator": 4611615649683210240,
+      "id": "R03",
+      "numerator": 1
+    },
+    {
+      "denominator": 4611615649683210240,
+      "id": "R04",
+      "numerator": 4611615649683210239
+    },
+    {
+      "denominator": 3,
+      "id": "R05",
+      "numerator": 1
+    },
+    {
+      "denominator": 3,
+      "id": "R06",
+      "numerator": 2
+    }
+  ],
+  "reference_interval": "sign-split centered-product interval, odds-form Bayes, exact rational direct floor/ceil",
+  "reference_truth": "unnormalized two-state forward weights with exact rational parameters",
+  "rejections": [
+    {
+      "arguments": [
+        -1,
+        1
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER01",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        2,
+        1
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER02",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        0,
+        0
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER03",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        0,
+        -1
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER04",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        0,
+        4611615649683210241
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER05",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        true,
+        2
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER06",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        1,
+        true
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER07",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        1.0,
+        2
+      ],
+      "expected": {
+        "message": "bounded nonnegative ratio required",
+        "type": "ValueError"
+      },
+      "id": "ER08",
+      "operation": "ratio"
+    },
+    {
+      "arguments": [
+        0,
+        45000,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI01",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        65536,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI02",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        45000,
+        43000,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI03",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        true,
+        45000,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI04",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000.0,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI05",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        -1,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI06",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        65537
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI07",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        36000,
+        30000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI08",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        false,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI09",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000.0
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI10",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        "43000",
+        45000,
+        30000,
+        36000
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI11",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        null
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "EI12",
+      "operation": "initial"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        -1,
+        536870912,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES01",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        4294967296,
+        536870912,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES02",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        true,
+        536870912,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES03",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        -1,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES04",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        1073741825
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES05",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        1073741824,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES06",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912.0,
+        536870912
+      ],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "id": "ES07",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        43000,
+        45000,
+        30000,
+        36000,
+        0,
+        0,
+        1073741824
+      ],
+      "expected": {
+        "message": "cursor zero requires uniform prior",
+        "type": "ValueError"
+      },
+      "id": "ES08",
+      "operation": "state"
+    },
+    {
+      "arguments": [
+        0
+      ],
+      "expected": {
+        "message": "binary observation required",
+        "type": "ValueError"
+      },
+      "id": "ET01",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        2
+      ],
+      "expected": {
+        "message": "binary observation required",
+        "type": "ValueError"
+      },
+      "id": "ET02",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        true
+      ],
+      "expected": {
+        "message": "binary observation required",
+        "type": "ValueError"
+      },
+      "id": "ET03",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        1.0
+      ],
+      "expected": {
+        "message": "binary observation required",
+        "type": "ValueError"
+      },
+      "id": "ET04",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        "1"
+      ],
+      "expected": {
+        "message": "binary observation required",
+        "type": "ValueError"
+      },
+      "id": "ET05",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        1
+      ],
+      "expected": {
+        "message": "cursor exhausted",
+        "type": "OverflowError"
+      },
+      "id": "ET06",
+      "operation": "step",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        4294967295,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        0
+      ],
+      "expected": {
+        "message": "binary baseline required",
+        "type": "ValueError"
+      },
+      "id": "EB01",
+      "operation": "baseline",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        2
+      ],
+      "expected": {
+        "message": "binary baseline required",
+        "type": "ValueError"
+      },
+      "id": "EB02",
+      "operation": "baseline",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        false
+      ],
+      "expected": {
+        "message": "binary baseline required",
+        "type": "ValueError"
+      },
+      "id": "EB03",
+      "operation": "baseline",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [
+        -1.0
+      ],
+      "expected": {
+        "message": "binary baseline required",
+        "type": "ValueError"
+      },
+      "id": "EB04",
+      "operation": "baseline",
+      "state": [
+        43000,
+        45000,
+        30000,
+        36000,
+        1,
+        536870912,
+        536870912
+      ]
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c00000100000000000020000000",
+      "id": "EC_SHORT",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c000001000000000000200000002078",
+      "id": "EC_LONG",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "unknown state version",
+        "type": "ValueError"
+      },
+      "hex": "4d494230f8a70000c8af000030750000a08c0000010000000000002000000020",
+      "id": "EC_MAGIC",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d49513100c0000000100000010000000000002000000020",
+      "id": "EC_OLD24",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d49423100000000c8af000030750000a08c0000010000000000002000000020",
+      "id": "EC_PZERO",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d494231c8af0000f8a7000030750000a08c0000010000000000002000000020",
+      "id": "EC_PREVERSED",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af00000100010001000100010000000000002000000020",
+      "id": "EC_HOVER",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af0000a08c000030750000010000000000002000000020",
+      "id": "EC_HREVERSED",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000010000000000004000000000",
+      "id": "EC_QREVERSED",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "cursor zero requires uniform prior",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000000000000000000000000040",
+      "id": "EC_CURSOR0",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "invalid parameter-box interval state",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000010000000000002001000040",
+      "id": "EC_QOVER",
+      "operation": "loads",
+      "raw_type": "bytes"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000010000000000002000000020",
+      "id": "EC_BYTEARRAY",
+      "operation": "loads",
+      "raw_type": "bytearray"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000010000000000002000000020",
+      "id": "EC_MEMORYVIEW",
+      "operation": "loads",
+      "raw_type": "memoryview"
+    },
+    {
+      "arguments": [],
+      "expected": {
+        "message": "exact 32-byte MIB1 state required",
+        "type": "ValueError"
+      },
+      "hex": "4d494231f8a70000c8af000030750000a08c0000010000000000002000000020",
+      "id": "EC_STR",
+      "operation": "loads",
+      "raw_type": "str"
+    }
+  ],
+  "same_information_baselines": [
+    -1,
+    1
+  ],
+  "schema": "a053.markov-box.fixed-inputs.v1",
+  "scope": "finite implementation qualification; continuous-box containment remains the independent proof obligation",
+  "status": "FROZEN_BEFORE_BOX_OR_REFERENCE_IMPORT",
+  "tracks": [
+    {
+      "box": [
+        49152,
+        49152,
+        4096,
+        4096
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "P01",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": 26,
+      "observations": [
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            16
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            3,
+            4
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        8192,
+        8192,
+        61440,
+        61440
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "P02",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": 10,
+      "observations": [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            15,
+            16
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            8
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        32768,
+        32768,
+        32768,
+        32768
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "P03",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": 21,
+      "observations": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        43000,
+        45000,
+        6000,
+        8000
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B01",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            10
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            2,
+            17
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            17,
+            25
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        49000,
+        50000,
+        30000,
+        36000
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B02",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            151,
+            200
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            17,
+            33
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            19,
+            25
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            31,
+            64
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            3,
+            4
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        45000,
+        55000,
+        0,
+        2048
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B03",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            0,
+            1
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            4,
+            5
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            1,
+            37
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            5,
+            7
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        10000,
+        20000,
+        61000,
+        65536
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B04",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            1
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            5
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            29,
+            31
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            7
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        20000,
+        45000,
+        2000,
+        40000
+      ],
+      "expected_decisions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history": [],
+      "id": "B05",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": true,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            7
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            1,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            1,
+            7
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        32768,
+        49152,
+        32768,
+        32768
+      ],
+      "expected_decisions": [
+        0,
+        -1,
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "history": [],
+      "id": "B06",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        },
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            2,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        16384,
+        32768,
+        32768,
+        32768
+      ],
+      "expected_decisions": [
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        0
+      ],
+      "history": [],
+      "id": "B07",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            1,
+            2
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        32768,
+        32768,
+        0,
+        65536
+      ],
+      "expected_decisions": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "history": [],
+      "id": "B08",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            3
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        },
+        {
+          "h": [
+            0,
+            1
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        },
+        {
+          "h": [
+            1,
+            1
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        }
+      ]
+    },
+    {
+      "box": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B09",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            2,
+            65539
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            65537
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            1,
+            32771
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            1,
+            32769
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        65533,
+        65535,
+        65533,
+        65535
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B10",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            65537,
+            65539
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            65535,
+            65537
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        40000,
+        60000,
+        0,
+        65536
+      ],
+      "expected_decisions": null,
+      "history": [],
+      "id": "B11",
+      "initial_cursor": 0,
+      "initial_interval": [
+        536870912,
+        536870912
+      ],
+      "initialization": "uniform",
+      "legacy_track_id": null,
+      "observations": [
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            3
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            2,
+            3
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            4,
+            5
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        43000,
+        45000,
+        30000,
+        36000
+      ],
+      "expected_decisions": null,
+      "history": [
+        1
+      ],
+      "id": "R01",
+      "initial_cursor": 1,
+      "initial_interval": [
+        704512000,
+        737280000
+      ],
+      "initialization": "analytic_first_plus",
+      "legacy_track_id": null,
+      "observations": [
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "strict_cross_midpoint": false,
+      "true_parameters": [
+        {
+          "h": [
+            17,
+            33
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            2,
+            3
+          ],
+          "p_is_non_q16_grid": true
+        },
+        {
+          "h": [
+            31,
+            64
+          ],
+          "h_is_non_q16_grid": false,
+          "p": [
+            17,
+            25
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    },
+    {
+      "box": [
+        30000,
+        40000,
+        10000,
+        50000
+      ],
+      "expected_decisions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "history": [
+        1,
+        -1,
+        1
+      ],
+      "id": "R02",
+      "initial_cursor": 3,
+      "initial_interval": [
+        0,
+        1073741824
+      ],
+      "initialization": "full_support",
+      "legacy_track_id": null,
+      "observations": [
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "strict_cross_midpoint": true,
+      "true_parameters": [
+        {
+          "h": [
+            1,
+            3
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            1,
+            2
+          ],
+          "p_is_non_q16_grid": false
+        },
+        {
+          "h": [
+            2,
+            3
+          ],
+          "h_is_non_q16_grid": true,
+          "p": [
+            3,
+            5
+          ],
+          "p_is_non_q16_grid": true
+        }
+      ]
+    }
+  ]
+}

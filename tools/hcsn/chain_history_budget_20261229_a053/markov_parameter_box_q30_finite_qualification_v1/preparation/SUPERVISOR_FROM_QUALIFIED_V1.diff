@@ -1,0 +1,118 @@
+--- qualified-V1-supervisor
++++ box-V1-supervisor
+@@ -60,10 +60,10 @@
+     need(hashlib.sha256(raw).hexdigest() == args.plan_sha256, "plan SHA")
+     plan = json.loads(raw)
+     root = Path(args.plan).resolve().parent
+-    need(Path(__file__).resolve() == root / "run_qualification_supervised_v1.py", "supervisor location")
+-    need(plan["schema"] == "a053.markov-interval.qualification-plan.v1", "schema")
++    need(Path(__file__).resolve() == root / "run_box_qualification_supervised_v1.py", "supervisor location")
++    need(plan["schema"] == "a053.markov-box.qualification-plan.v1", "schema")
+     output = Path(plan["output_root"])
+-    need(output == Path("/tmp/a053-markov-interval-first-v1") and not output.exists(),
++    need(output == Path("/tmp/a053-markov-box-first-v1") and not output.exists(),
+          "one fresh exact output namespace")
+     need(Path(plan["child_output"]) == output / "child", "child namespace")
+     limits = plan["limits"]
+@@ -98,12 +98,12 @@
+         interpreter = plan["interpreter"]
+         need(pin(read_bound(interpreter["path"], interpreter["bytes"]))
+              == {"bytes": interpreter["bytes"], "sha256": interpreter["sha256"]}, "interpreter")
+-        spec = importlib.util.spec_from_file_location("a053_markov_owned_v1", root / "owned_children_v3.py")
++        spec = importlib.util.spec_from_file_location("a053_markov_box_owned_v1", root / "owned_children_v3.py")
+         need(spec is not None and spec.loader is not None, "owned helper spec")
+         helper = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(helper)
+         owned = helper.OwnedChildren()
+-        child_argv = [interpreter["path"], "-I", "-B", str(root / "qualify_markov_interval_v1.py"),
++        child_argv = [interpreter["path"], "-I", "-B", str(root / "qualify_markov_box_v1.py"),
+                       "--plan", str(root / "RUN_PLAN_V1.json"), "--plan-sha256", args.plan_sha256]
+         need(child_argv == plan["child_argv_without_plan_hash"] + [args.plan_sha256], "child argv")
+         stdout_fd = os.open(output / "CHILD.stdout",
+@@ -139,7 +139,7 @@
+         need(not timed_out and cleanup["normal_stage_may_succeed"]
+              and not cleanup["signals"] and not cleanup["errors"], "child/owned lifecycle")
+         child = Path(plan["child_output"])
+-        expected_outputs = {"INPUT_SEAL.json", "WIDTH_BOUND_TABLE.json", "TRANSITIONS.original.jsonl",
++        expected_outputs = {"INPUT_SEAL.json", "INITIAL_STATES.original.json", "TRANSITIONS.original.jsonl",
+                             "CONTROLS.original.json", "RESULT.json", "FINAL_EVENT.json"}
+         need({p.name for p in child.iterdir()} == expected_outputs, "child output closure")
+         for name in sorted(expected_outputs):
+@@ -151,23 +151,45 @@
+                 child_final = json.loads(data)
+             elif name == "TRANSITIONS.original.jsonl":
+                 lines = data.splitlines()
+-                need(len(lines) == 22062, "exact original row count")
+-                for line in lines:
+-                    row = json.loads(line)
+-                    need(type(row) is list and len(row) == 15, "row shape")
+-                    need(all(type(v) is int for v in row[:13]) and type(row[13]) is str
+-                         and type(row[14]) is int, "exact row types")
+-                    need(len(row[13]) == 48 and row[14] in (0, 1), "codec/bound shape")
++                need(len(lines) == plan["expected_counts"]["transitions"], "exact original row count")
++                need(len(data) <= limits["transition_output_bytes"], "transition aggregate cap")
++                truth_rows = 0
++                expanded = read_bound(root / "EXPANDED_BOX_INPUTS_V1.jsonl",
++                                      plan["inputs"]["EXPANDED_BOX_INPUTS_V1.jsonl"]["bytes"]).splitlines()
++                need(len(expanded) == len(lines), "sealed expanded row count")
++                for line, frozen_line in zip(lines, expanded):
++                    need(len(line) + 1 <= 65536, "individual serialized row cap")
++                    row, frozen = json.loads(line), json.loads(frozen_line)
++                    need(type(row) is dict and set(row) == {
++                        "track", "step", "cursor", "observation", "box", "bounds", "decision",
++                        "choices", "codec_hex", "interval_reference", "truths",
++                        "retained_MIQ1_projection_hex"}, "row shape")
++                    need({k: row[k] for k in ("track", "step", "cursor", "observation", "box")}
++                         == frozen, "row matches sealed input")
++                    need(all(type(row[k]) is int for k in ("step", "cursor", "observation", "decision"))
++                         and type(row["track"]) is str, "row scalar types")
++                    need(type(row["box"]) is list and len(row["box"]) == 4
++                         and all(type(v) is int for v in row["box"]), "box type")
++                    need(type(row["bounds"]) is list and len(row["bounds"]) == 2
++                         and all(type(v) is int for v in row["bounds"]), "endpoint type")
++                    need(type(row["choices"]) is list and len(row["choices"]) == 2
++                         and all(type(v) is int and v in (-1, 1) for v in row["choices"]), "choice type")
++                    need(type(row["codec_hex"]) is str and len(row["codec_hex"]) == 64
++                         and len(bytes.fromhex(row["codec_hex"])) == 32, "MIB1 raw shape")
++                    need(type(row["truths"]) is list and 1 <= len(row["truths"]) <= 3,
++                         "bounded true model record count")
++                    truth_rows += len(row["truths"])
++                need(truth_rows == plan["expected_counts"]["truth_posterior_checks"], "true model row count")
+         need(child_result["attempt"] == plan["attempt"] and child_result["success_before_final_store"]
+              and child_result["failure"] is None, "child result")
+-        need(child_result["counts"]["transitions"] == 22062
+-             and child_result["counts"]["grid_transitions"] == 21420
+-             and child_result["counts"]["diagnostic_transitions"] == 642
+-             and child_result["counts"]["ratio_boundaries"] == 12
+-             and child_result["counts"]["expected_rejections"] == plan["expected_rejections"],
+-             "actual fixed counts")
++        need(child_result["counts"] == plan["expected_counts"], "actual fixed counts")
++        need(child_result["V1_algorithm_calls"] == 0
++             and child_result["parameter_coverage_calibrated"] is False
++             and child_result["metrics"]["reference_max_integer_bits"] <= limits["reference_integer_bits"],
++             "finite declared scope")
+         need(child_result["transitions_pin"] == original_outputs["child/TRANSITIONS.original.jsonl"]
+-             and child_result["controls_pin"] == original_outputs["child/CONTROLS.original.json"],
++             and child_result["controls_pin"] == original_outputs["child/CONTROLS.original.json"]
++             and child_result["initial_states_pin"] == original_outputs["child/INITIAL_STATES.original.json"],
+              "full original output hashes")
+         need(child_result["resources"] == {"as": [limits["child_as_bytes"]] * 2,
+              "cpu": limits["child_cpu_seconds"], "fsize": [limits["file_bytes"]] * 2,
+@@ -194,7 +216,7 @@
+             remaining = helper.child_witness()
+     # Preserve partial originals even when the child failed. No algorithm replay.
+     for relative in ("CHILD.stdout", "CHILD.stderr", "child/INPUT_SEAL.json",
+-                     "child/WIDTH_BOUND_TABLE.json", "child/TRANSITIONS.original.jsonl",
++                     "child/INITIAL_STATES.original.json", "child/TRANSITIONS.original.jsonl",
+                      "child/CONTROLS.original.json", "child/RESULT.json", "child/FINAL_EVENT.json"):
+         path = output / relative
+         try:
+@@ -207,7 +229,7 @@
+     passed = failure is None and launches == 1 and process is not None and process.returncode == 0
+     passed = passed and cleanup is not None and cleanup.get("normal_stage_may_succeed") is True
+     passed = passed and remaining == [] and not recovery_errors and time.monotonic() < deadline
+-    result = {"schema": "a053.markov-interval.supervision-result.v1", "attempt": plan["attempt"],
++    result = {"schema": "a053.markov-box.supervision-result.v1", "attempt": plan["attempt"],
+               "success_before_final_store": passed, "failure": failure, "launches": launches,
+               "child_exit_code": None if process is None else process.returncode,
+               "timed_out": timed_out, "owned_cleanup": cleanup, "remaining_child_witness": remaining,

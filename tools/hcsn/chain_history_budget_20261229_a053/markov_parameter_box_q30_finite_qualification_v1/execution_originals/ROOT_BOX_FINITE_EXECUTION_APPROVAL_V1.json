@@ -1,0 +1,196 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/tmp/a053-markov-box-qualification-v1/run_box_qualification_supervised_v1.py",
+    "--plan",
+    "/tmp/a053-markov-box-qualification-v1/RUN_PLAN_V1.json",
+    "--plan-sha256",
+    "3fd53f4ca476522cd8e488e5c5c8d9bd91c0aa20011e2eff31886808035a16a2"
+  ],
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "name": "exact reviewed plan",
+      "passed": true
+    },
+    {
+      "name": "full input BOX_INPUTS_V1.json",
+      "passed": true
+    },
+    {
+      "name": "full input EXPANDED_BOX_INPUTS_V1.jsonl",
+      "passed": true
+    },
+    {
+      "name": "full input INPUT_FREEZE_RECEIPT_V1.json",
+      "passed": true
+    },
+    {
+      "name": "full input PARAMETER_BOX_PROOF_AND_SCOPE_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "full input QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "full input SUPERVISOR_FROM_QUALIFIED_V1.diff",
+      "passed": true
+    },
+    {
+      "name": "full input V1_SELECTED_ROWS_INDEX_V1.json",
+      "passed": true
+    },
+    {
+      "name": "full input V1_SELECTED_TRANSITIONS.original.jsonl",
+      "passed": true
+    },
+    {
+      "name": "full input box_reference_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input freeze_box_inputs_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input freeze_box_plan_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input markov_parameter_box_q30_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input owned_children_v3.py",
+      "passed": true
+    },
+    {
+      "name": "full input prepare_box_supervisor_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input qualifier_body_v1.py.parts",
+      "passed": true
+    },
+    {
+      "name": "full input qualify_markov_box_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full input run_box_qualification_supervised_v1.py",
+      "passed": true
+    },
+    {
+      "name": "full interpreter",
+      "passed": true
+    },
+    {
+      "name": "exact supervisor argv",
+      "passed": true
+    },
+    {
+      "name": "fresh unique output namespace",
+      "passed": true
+    },
+    {
+      "name": "single launch and no retry",
+      "passed": true
+    },
+    {
+      "name": "same resource limits",
+      "passed": true
+    },
+    {
+      "name": "fixed scientific counts",
+      "passed": true
+    },
+    {
+      "name": "no excluded scope",
+      "passed": true
+    }
+  ],
+  "cwd": "/tmp/a053-markov-box-qualification-v1",
+  "does_not_qualify": [
+    "true parameter calibration",
+    "extra-information baselines",
+    "arbitrary restored histories",
+    "fixed-point logit bound for boxes",
+    "Owner/native/B05",
+    "performance benchmark",
+    "cryptanalysis"
+  ],
+  "execution_requirement": "preserve original tool receipt, child and controller final outputs, complete source pins; any failure stops without automatic replay or changed input or budget",
+  "failed": 0,
+  "limits": {
+    "child_as_bytes": 536870912,
+    "child_cpu_seconds": [
+      30,
+      35
+    ],
+    "child_wall_seconds": 45,
+    "derived_transition_serialization_maximum": 7602176,
+    "derived_true_weight_fraction_bits": 307,
+    "external_tool_observation_seconds": 90,
+    "file_bytes": 16777216,
+    "maximum_history_plus_updates": 9,
+    "maximum_original_row_bytes": 65536,
+    "maximum_true_parameter_bits": 17,
+    "memory_scope": "per-process RLIMIT_AS; child512MiB and controller128MiB, not cgroup aggregate",
+    "one_shared_logical_cpu": true,
+    "owned_cleanup_seconds": [
+      2,
+      5
+    ],
+    "reference_integer_bits": 4096,
+    "supervisor_as_bytes_after_spawn": 134217728,
+    "supervisor_cpu_seconds_after_spawn": [
+      10,
+      12
+    ],
+    "supervisor_wall_seconds": 60,
+    "transition_output_bytes": 8388608
+  },
+  "maximum_launches": 1,
+  "passed": 25,
+  "plan_pin": {
+    "bytes": 6160,
+    "sha256": "3fd53f4ca476522cd8e488e5c5c8d9bd91c0aa20011e2eff31886808035a16a2"
+  },
+  "reference_imports": 0,
+  "reference_independence": "unnormalized joint-weight posterior, centered sign-partition interval multiplication, odds Bayes, direct Fraction rounding, separate reference state",
+  "resource_scope": "per-process address-space limits; no aggregate cgroup claim",
+  "retry": 0,
+  "review_uses_existing_user_authorization": true,
+  "reviewed_math": [
+    "bilinear rectangular transition endpoints",
+    "monotone Bayes interval and outward Q30 rounding",
+    "binary ratio intermediate bound below 2**63",
+    "same-information conditional risk",
+    "strictly crossing p=1/2 fallback and one-sided midpoint distinction",
+    "external true-parameter and restored-state coverage premises"
+  ],
+  "reviewed_source": [
+    "markov_parameter_box_q30_v1.py",
+    "box_reference_v1.py",
+    "qualify_markov_box_v1.py",
+    "run_box_qualification_supervised_v1.py",
+    "owned_children_v3.py",
+    "freeze_box_inputs_v1.py",
+    "freeze_box_plan_v1.py"
+  ],
+  "reviewer": "root",
+  "schema": "a053.markov-box.root-static-review-and-execution-approval.v1",
+  "scope": [
+    "fixed finite box implementation",
+    "exact rational true parameters",
+    "MIB1 layout",
+    "declared restoration",
+    "same-information risk",
+    "20 retained point-state comparisons"
+  ],
+  "source_only_at_review": true,
+  "status": "APPROVED_ONE_EXACT_FROZEN_FINITE_FUNCTIONAL_RUN"
+}
