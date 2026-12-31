@@ -1,0 +1,52 @@
+{
+  "schema": "pft.discrete-causal-full-metric.source-status.v1",
+  "revision": "V1R1",
+  "status": "pure-mathematical-proof-no-numerical-execution",
+  "theory": {
+    "file": "DISCRETE_CAUSAL_AFFINE_CONTROL_FULL_METRIC_V1_ZH.md",
+    "bytes": 16713,
+    "sha256": "83f2e7365f50fcdd97897bbe95135ac27531b3b6129974642a268a42a3c09888"
+  },
+  "contract": {
+    "coefficients": "finite deterministic known K and E; deterministic SPD block or full metric",
+    "information": "fixed filtration and deterministic visibility times a_h",
+    "control_class": "all square-integrable causal measurable controls without additional bounds",
+    "innovations": "martingale differences with finite second moments; original trace specialization uses unconditional covariance I",
+    "generalization": "general terminal Z uses true Doob layers; full metric extension is separate section 9"
+  },
+  "scientific_execution": {
+    "solver": 0,
+    "simulation": 0,
+    "model": 0,
+    "arrays": 0,
+    "old_qualification": 0,
+    "cloud": 0,
+    "local_executor": 0
+  },
+  "metadata_work": "Text, UTF-8 and SHA identity work occurred; not zero computation.",
+  "prior_v1": {
+    "tree": "22c4dc336f4ad9b7532e58e3a4c0bb0a299cddf5",
+    "blob": "3cd013b9581bca1238bf876256ae2735eef7e145",
+    "bytes": 16388,
+    "sha256": "e7d4269c962f8beb6fa0120a5a9492a3a1f44299f543f40e4edf94ca5e04eb4c",
+    "preserved": true
+  },
+  "revision_scope": "Only three wording lines: whole-objective normalization, penalized value versus control energy, and covariance factors in each trace.",
+  "review": {
+    "agent": "runtime_reconcile",
+    "scope": "full V1 text and exact three-line V1R1 wording diff",
+    "result": "accepted; independent review record is separate"
+  },
+  "relation_to_403": {
+    "source": "root-supplied abbreviated commit 403",
+    "full_fixed_commit_acquired": false,
+    "independent_source_read": false,
+    "scope": "Two scalar timing contracts are derived here; no assertion of source/timing identity with 403."
+  },
+  "delivery": {
+    "payload_tree_only": true,
+    "commit_or_ref_write": false,
+    "root_target_directory": "research/pft_stable_transport_20261230_9712/discrete_causal_full_metric_v1",
+    "library_deferred_during_executor_offline": true
+  }
+}

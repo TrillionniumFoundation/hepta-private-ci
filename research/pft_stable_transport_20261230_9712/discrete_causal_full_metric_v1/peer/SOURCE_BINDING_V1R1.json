@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.discrete-causal-full-metric.independent-static-peer.v1r1",
+  "reviewer": "runtime_reconcile",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source": {
+    "path": "DISCRETE_CAUSAL_AFFINE_CONTROL_FULL_METRIC_V1_ZH.md",
+    "revision": "V1R1",
+    "bytes": 16713,
+    "sha256": "83f2e7365f50fcdd97897bbe95135ac27531b3b6129974642a268a42a3c09888",
+    "blob_sha": "9afc0d6f2305fdf9ec6f428b587429fa341c1b8a",
+    "unreferenced_tree_sha": "955d18e56679bc64cca2f6147a131f25e807bd5c",
+    "identity_source": "Author and root handoff; author reports final blob readback equals exact V1 plus three reviewed line changes",
+    "reviewer_independent_payload_hash": false,
+    "reviewer_source_fetch": false
+  },
+  "original_preserved": {
+    "bytes": 16388,
+    "sha256": "e7d4269c962f8beb6fa0120a5a9492a3a1f44299f543f40e4edf94ca5e04eb4c",
+    "blob_sha": "3cd013b9581bca1238bf876256ae2735eef7e145",
+    "unreferenced_tree_sha": "22c4dc336f4ad9b7532e58e3a4c0bb0a299cddf5"
+  },
+  "read_scope": [
+    "All five exact V1 source-message segments",
+    "All three exact V1 to V1R1 line diffs"
+  ],
+  "conclusion": "No unresolved mathematical blocker under the stated deterministic finite-grid, fixed-filtration, full L2 causal and SPD assumptions",
+  "corrections": [
+    {
+      "id": "R1",
+      "topic": "Whole-objective versus single-term scaling",
+      "status": "closed"
+    },
+    {
+      "id": "R2",
+      "topic": "Penalty objective diverges while fixed-grid control energy converges",
+      "status": "closed"
+    },
+    {
+      "id": "R3",
+      "topic": "Distinct covariance kernels for objective, energy, hard and residual",
+      "status": "closed"
+    }
+  ],
+  "covered": [
+    "Non-Gaussian MDS without conditional covariance identity",
+    "All nonlinear causal controls",
+    "Nontrivial F0 and general terminal Doob target",
+    "Hard reachability necessity and sufficiency",
+    "Least residual and finite-grid penalty limit",
+    "Deterministic full SPD cross-block cost",
+    "Principal submatrix before inverse",
+    "Nested Gramian Loewner order",
+    "Timing and dt mapping",
+    "Storage and computational scope"
+  ],
+  "actual_execution": {
+    "source": 0,
+    "qualification": 0,
+    "solver": 0,
+    "simulation": 0,
+    "arrays": 0,
+    "model": 0,
+    "H_runtime": 0,
+    "SDK_auth": 0,
+    "cloud": 0
+  },
+  "local_filesystem_used": false,
+  "git_action_scope": "New immutable blobs and unreferenced tree only; no commit/ref update",
+  "report_file": "INDEPENDENT_DISCRETE_FULL_METRIC_PEER_V1R1_ZH.md",
+  "library_status": "Root to persist; no new Library verification in this offline task"
+}
