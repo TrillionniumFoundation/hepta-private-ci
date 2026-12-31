@@ -1,0 +1,39 @@
+{
+  "actual_parameter_verification": false,
+  "conditions_to_verify": [
+    "hidden_dimension_and_axis",
+    "Gamma_and_beta_exact_bytes_and_finiteness",
+    "positive_LayerNorm_epsilon",
+    "variance_divisor_d",
+    "actual_post_LayerNorm_pre_head_feature",
+    "actual_head_delta_rows_and_bias",
+    "actual_unedited_row",
+    "parameter_and_embedding_alias_identity",
+    "fixed_body_eval_dropout_and_context_rules",
+    "same_positive_temperature",
+    "uniform_native_increment_roundoff_bound",
+    "softmax_log_numeric_error_if_native_probability_used"
+  ],
+  "executions": {
+    "Git_mutations": 0,
+    "HIA_or_cloud": 0,
+    "checkpoint_or_array_reads": 0,
+    "model": 0,
+    "numeric_M_computations": 0,
+    "tests": 0
+  },
+  "gamma_assumption": "finite_diagonal_LayerNorm_affine_scale",
+  "general_matrix_correction": "P Gamma^T (wi-wj)",
+  "iid_assumption_required": false,
+  "kl_bound": "M^2/(8 tau^2), both directions, exact softmax at same prefix",
+  "native_extension_condition": "uniform oscillation error eta yields (M+eta)^2/(8 tau^2)",
+  "native_roundoff_assumed_zero": false,
+  "reachable_body_scope": "subset_only_not_claimed_equal",
+  "region": "centered_relative_open_ball_norm_squared_less_than_d",
+  "schema": "pft.layernorm-all-prefix-kl.independent-proof.v1",
+  "status": "analytic_proof_only",
+  "supremum_formula": "max_i<j (abs((wi-wj)^T beta)+sqrt(d)*norm(P Gamma (wi-wj)))^2",
+  "tightness_claim": "amplitude envelope on full geometric set only",
+  "w_semantics": "output_row_increments_relative_to_same_baseline",
+  "zero_row_condition": "at_least_one_actual_unedited_vocabulary_row; otherwise extra zero enlarges bound and need not be sharp"
+}
