@@ -1,6 +1,6 @@
 # 持续推进状态与原目标距离
 
-更新时间：2026-12-30 23:03 America/New_York。本文替换旧进度页中过期的 queued、未执行和恢复中状态；历史原件、失败与负结果仍在 Git 历史及各执行目录。目标保持为：授权可见 agent/MCP 轨迹进入持续更新的 Cell，形成具有实测全成本净收益的 Circuit，再验证表示学习、多任务迁移与基础模型路线。
+更新时间：2026-12-30 23:49 America/New_York。本文替换旧进度页中过期的 queued、未执行和恢复中状态；历史原件、失败与负结果仍在 Git 历史及各执行目录。目标保持为：授权可见 agent/MCP 轨迹进入持续更新的 Cell，形成具有实测全成本净收益的 Circuit，再验证表示学习、多任务迁移与基础模型路线。
 
 ## 已完成的范围
 
@@ -18,11 +18,21 @@ CI11 原件见 [integration/native_mcp_ci11_20261230](integration/native_mcp_ci1
 
 另外三项 MCP 失败揭示结构问题：hepta-infer-worker 的 model-only 身份按原合同使用空工具 registry。原控制的同进程换 home 已拆开，空路由失败保留，没有改身份或关闭治理门制造成功。
 
-根的 [42ca0e2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c) 已新增完整 TurnStart params 的有界预序列化与同一实际请求/响应 opaque 绑定。四个真实 loopback transport 控制已写。独立组件源码 [17eae7d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17eae7d65a98d10ba518596ba1797b4a0f4cabf9) 的八项编排控制已实际通过；只创建执行 ref 尚未产生 GitHub run。正在保留原 ref、用新 r2 分支从基底正常快进触发，尚无本版 Rust 结论。组件只检查四客户端用例、同源 CLI 构建与三 adoption；默认完整七阶段不变。
+根的 [42ca0e2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c) 新增完整 TurnStart params 的有界预序列化与同一实际请求/响应 opaque 绑定。其独立组件 r2 固定源码 `3a173352f87f8c5bde268c4adddf4d8c456e1ac0`，实际 [run 52898434824](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824) 已结束：**四客户端与三 adoption 共7项 Rust 全部 PASS**，同源 CLI 构建 exit 0。CLI 原字节身份为563,576,608B、SHA256 `5227a3ea2903418f6ca91560ff7cb58ff42c811c05a99a37b5ad831a70961f6f`，前后路径、设备、inode、mtime、大小及摘要均相同；只保存身份，没有宣称归档了 ELF 本体。
 
-外部接入后继已推 [ba68089](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ba680890dbabf350cd16af612afdc0a3bc13a591)。原普通客户端读取完整工具生命周期，再从同一实际 home 的 effect owner 读回 receipt；Store、Replay 分别检查原 owner 与用途许可，真实 Shadow 不冒称 Enforce。根已全文审第一层，实际 Q24 base/adapter、FinalUse/WAL、writable Cell owner 后继继续审查并补 ordinary-host 回归。源码不等于外部 MCP→权重→下一请求路径已实测通过。采集超时或拒绝不表示外部动作未执行。
+该 GitHub job 仍为 failure：旧编排器不接受 Summary 的 `(3 slow)`，也误把首轮 `TRY 1 SLOW` 当成重试。三条 slow 后均为原确切测试的 PASS，不是重跑。原三阶段完整命令、日志、23 ZIP成员、原 cases=false、ADMISSIONS、空patch与未启动fix/fmt均保存于 [实际原件](integration_20261230/component_qualification_42ca_r2/actual_run_52898434824)。根另直接读取原 Actions run/job，未将原工作流改写为成功。
 
-两个 owner 的持久原子采用仍需中断、恢复、并发验证，单进程夹具不能替代。
+最小解析修复仅改变 `named_cases` 与标准库 Fraction import，仍核对唯一RunID、local profile、确切binary/name、bytes/hash、源码、命令和CLI。只接受同一待完成测试的递增首轮slow提示，并核对最后PASS用时与Summary唯一slow数；其他重试、失败、flaky、重复/错名仍拒绝。原8项控制加4项原日志控制实际12/12通过，unittest 0.580秒；后验独立报告认可原7PASS，新增Rust/CLI执行零。已合并 [70821a3](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/70821a3e2ec531b3d441c662214cc583a999474f)，原件及范围见 [slow_parser_fix](integration_20261230/component_qualification_42ca_r2/slow_parser_fix)。后续一次固定组合源码资格完成后再scoped fix/fmt，不对旧源另起冷编译。
+
+外部轨迹路线已在统一分支接入实际普通客户端、同一home的effect owner、Store/Replay许可、真实Q24 base/adapter与FinalUse/WAL。固定外部初版 `3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707` 的资格源码 `403ef008873aa0f728e5ba6f09f5d4c7a6066481` 正在原 [run 52900804993](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52900804993) 执行；截至04:46:33 UTC仅知step15进行中，尚无终态，不更改运行中的源码。资格编排的原先11过1失败及最小修正后12过均保留于 [外部资格材料](integration/external_mcp_observation_20261230)。
+
+后继采用与第二条请求消费源码已合并 [f95dcc2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f95dcc2e539812aa2076dec6f679556becdcf258)：由原两个writable owner采用；独立第二线程的原请求重新编码并消费新generation；整数参考检查新旧head输出确实不同，实际来源撤回、错误scope、陈旧revision/generation和重置frontier均有控制源码。phase8 [faa5045](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/faa504510eb7c1b10a70f70bfb92b8cb2eca9bfc) 进一步使用同一fleet里实际另一CognitiveStore，分别拒绝错误采用owner及下一请求/训练来源的错误owner。phase8独审继续，这些新增路径**尚无Rust执行结果**，不能继承旧三项adoption通过。
+
+Native model-only合同仍为工具列表空、原不支持调用返回明确失败。三测试文件的窄修正 [d801911](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d8019117100aa75996f1ffd7ba9e94ac510b6537) 改为验证真实空工具、unsupported结果、零物理MCP/零encoder进入；取消案例等待实际HTTP请求后取消。普通external路线负责真实MCP成功调用。生产身份、工具权限和source授权不变；旧CI11失败保留，修正版本独审与执行尚待完成。
+
+拟固定的下一组合范围为parser4、external4、external adoption4、Native完整18与public projection1，共31 Rust测试及同源CLI；须全部实际通过，再对app-server-client、agentd、neuron、worker做scoped `just fix`，最后 `just fmt --base cd2e213602ab13db218fd2ca5eb43e29c934fc1c`。这是待执行范围，不是31项已通过。
+
+两个owner的持久原子采用仍需中断、恢复、并发验证；两来源的顺序检查不构成联合原子撤回。当前输出为advisory，历史ACK不表示撤回后可继续使用，也未实现已学权重的精确unlearning。采集超时或拒绝不表示外部动作未执行。
 
 ## 推导与有界验证
 
@@ -79,7 +89,9 @@ Evidence Cell为手写520槽二元记忆构造，fast 628/768、slow 536/768，�
 
 独立r1已真实execute/collect：18有限控制通过、28原文件pin一致后，实际BLAS为1线程、原门要求2而拒绝。worker 9.70484秒、supervisor 10.58118秒；四seed preflight为空，真实前向/自然文本fit/solve均零。RESULTS中的四seed名称仅为请求配置。原runtime正式释放；初始/plan/execute/collect共85原文件与根核验已推 [5299c49](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5299c496b49a17c7abccd68c6b6e3c9443f21672)：[完整原件](integration/quadratic_new_object_preflight_20261230)。
 
-实际环境调查确认系统Python依赖不全，运行中的Laya也缺threadpoolctl；Kaggle现有账户readiness未就绪。普通HeptaRuntime/H双CPU机制已实际观察，不改旧Colab profile。ROG新独立环境准备已启动原job `1a2ca3de4a7-13a23-d3f`：13官方固定wheel、225,398,633字节、完整SHA/传递依赖，旧环境保持原状。安装属于独立环境准备，完成后先做实际双线程观察。当前未取得准备成功或新科学结果。
+实际环境调查确认系统Python依赖不全，运行中的Laya缺threadpoolctl；Kaggle现有账户readiness未就绪。ROG独立环境r1在最后45,571B wheel的TLS读取失败，12个已验证wheel与原失败保留。r2仅复用已核对的12个wheel、补取最后一个，13个固定wheel及五个离线安装命令均成功；实际准备10.275秒，纯依赖预检5.591秒。NumPy 2.4.6的BLAS为2线程，Torch 2.14.1 CPU为2线程/interop1，affinity为[0,1]。16,672环境文件身份已冻结；此阶段无checkpoint/corpus读、模型forward或fit。42份原件及根独核已推 [4a3bdc8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4a3bdc8f49caf94ba2677907b73382f570d20ccb)，见 [环境原件](integration/quadratic_new_object_preflight_20261230/thread_environment_review_r1)。
+
+新科学对象的监督器固定600秒完整外层预算，保留原570秒共享子预算、两CPU/16GiB、原源码/环境/输入前后身份及原质量门。首版两项真实零模型控制分别0.477秒和2.030秒完成，正常结束与超时均回收实际父子孙进程。但独立审阅随后发现首次/proc身份读取失败及finally清理异常窗口；因此科学未派发，先做最小监督器修正和对应短故障控制，旧成功原件保持原状。环境准备成功、零模型控制成功均不计为四seed科学结果。
 
 科学保持原四seed2941–2944、51200 train、26149 validation、560维二次lift、λ=10⁻⁶、每seed一次solve、validation-only及全成本界。全部精确缓存/统计屏障不改。四seed真实前向发生在首次fit之前，不是零模型调用；新科学对象尚未开始。
 
@@ -95,11 +107,11 @@ Evidence Cell为手写520槽二元记忆构造，fast 628/768、slow 536/768，�
 
 | 对象 | 闭合条件 | 当前状态 |
 | --- | --- | --- |
-| client/adoption修复 | 固定4+3实测、同源CLI、最终fix/fmt与补丁 | 源码已推，真实CI触发推进中 |
-| 外部MCP→Cell | 普通宿主实际轨迹、权重更新、下一请求同版消费 | capture/Replay和Q24后继已推，回归继续 |
+| client/adoption修复 | 固定4+3实测、同源CLI、最终fix/fmt与补丁 | 原7PASS和CLI已核实，解析已修；最终组合fix/fmt待实际执行 |
+| 外部MCP→Cell | 普通宿主实际轨迹、权重更新、下一请求同版消费 | 初版实际CI进行中，采用与第二请求新源已推；新增控制未执行 |
 | 两owner持久采用 | 中断、恢复、并发下一致代际及完整成本 | 未闭合 |
 | Chain后继 | 原通道/hooks接受完整source+metadata | 已发布并回读；三项Linux native仍缺 |
-| 表示质量 | 冻结四seed精确屏障后的二次lift实际质量及全成本 | r1环境失败保存，新独立环境准备中 |
+| 表示质量 | 冻结四seed精确屏障后的二次lift实际质量及全成本 | 独立环境与双线程通过，监督器异常清理修正中；科学0次 |
 | Useful work | 真实来源、配对、漂移、任务效用及结算贯通 | IID/可预测前缀数学已有，真实任务资格未闭合 |
 | Circuit | 多Cell拓扑、通信/验证成本下稳定收益 | 条件界及双cell实测已有，规模实证未完成 |
 | HIA | 端到端原生执行、同语义成本、跨代恢复 | 窄核及合同已有，整套未闭合 |

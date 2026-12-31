@@ -2,7 +2,7 @@
 
 当前进展见 [PROGRESS_20261230_ZH.md](PROGRESS_20261230_ZH.md)。本目录保存授权 agent/MCP 轨迹学习、直接权重编辑、Cell Circuit、useful work 和基础模型路线的源码、推导、原始实验与剩余条件。
 
-已落地来源分块的统计与撤回、完整请求绑定的 Native capture/Replay、两份 selected 权重实际读入、双整数目标下降门，以及有限 belief、风险收益校准和并发编辑交叉项的有界验证。CI11已结束：1082 Rust通过、5失败；最小修复、独立外部MCP→Q24路径和专项资格继续。固定表示可以直接求解；自然文本与最新 HCSN 审计均未证明全面替代 BP 的质量优势。
+已落地来源分块的统计与撤回、完整请求绑定的 Native capture/Replay、两份 selected 权重实际读入、双整数目标下降门，以及有限 belief、风险收益校准和并发编辑交叉项的有界验证。CI11已结束：1082 Rust通过、5失败；后继组件原7项Rust全部通过，同源CLI已核对，slow日志解析修复已通过12项控制。独立外部MCP初版实际CI继续，采用/第二请求及model-only控制修正仍待新组合执行。固定表示可以直接求解；自然文本与最新 HCSN 审计均未证明全面替代 BP 的质量优势。
 
 ## 当前入口
 
@@ -26,6 +26,8 @@
 ParameterFlow 实数输入修复：[fix/hcsn-real-input-20261230-b949](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fix/hcsn-real-input-20261230-b949)，源码 [b0d0a40](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b)。四处 guard、八行新增；六项控制和原 `just fmt` 实际通过，金融核及反向算法未变。
 
 Chain 早期分区修复已沿指定通道推送 [04a8c60](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/04a8c60c89644175c3341a8e7015af863f75b568)。本轮 V2 实际 18 pass/3 native skip；V27已由原Mac Git/hooks发布为[264ee8849](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/264ee88493062598a507d50c68f8c590554a4cf8)，根独立回读一致；生产/完整native资格仍为HOLD。
+
+组件原 [run 52898434824](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824) 结论仍为failure，原7PASS与失败的日志解析分别保留；后验未重写原结果，fix/fmt未启动。完整原件和最小修复见 [component_qualification_42ca_r2](integration_20261230/component_qualification_42ca_r2)。ROG固定环境与双线程预检已成功；四seed科学尚未开始，监督器的异常清理窗口正在修复。
 
 ## 证据与范围
 
