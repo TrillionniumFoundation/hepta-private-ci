@@ -1,0 +1,25 @@
+{
+  "schema": "source-audit-notes-erratum-v1",
+  "original_packet": {
+    "blob": "6a9271ec528e2b57b0080f96d95e1abb6a870eff",
+    "bytes": 305569,
+    "sha256": "d002b99a499f7711c84158c2d592db3d8155a97552c99ebc7529b09f66fc7359",
+    "members": 32,
+    "whole_readback_equal": true,
+    "all_member_pins_equal": true
+  },
+  "files": [
+    {
+      "filename": "ERRATUM_ZH.md",
+      "bytes": 459,
+      "sha256": "d7d6d1cc42438688fc79f152589268a16b9339482e3b0fbec09a305b4d403dab",
+      "content": "# 审计 notes/01 类型名更正\n\n保留原包6a9271ec528e2b57b0080f96d95e1abb6a870eff及Library原字。本补充仅纠正notes/01对RequestError类型的叙述：实际只有UnexpectedStatus与Other两个变体；decode_json产生anyhow消息，不是Decode枚举。源文件44,345字节/65c441…未改，吞响应体错误的源码发现、7行覆盖和2293→2286差集不变。错误来自文字归类，非源码/测试执行结果；0代码执行。\n"
+    },
+    {
+      "filename": "notes/01.corrected.md",
+      "bytes": 2798,
+      "sha256": "88433b4c77f9557d23143800df8659471d28cf346ae91e1c4c1077d20c38a9b0",
+      "content": "# Backend client：状态、响应体错误与费用事实\n\n固定 85f 全文 1–1188 行（含本文件测试定义），当前适用性另绑定 250f66a536c56451760de32e0323c76afc2dc960；两份原字完全相同。没有调用任何 endpoint、发送邮件或运行测试。\n\n## 真实职责\n\nClient 由既有 HttpClientFactory 取得 Backend API 路由池，保留路由级 Cloudflare cookie 支持、auth provider、User-Agent、account id 和 FedRAMP 头。Debug 对 auth 使用脱敏表示。base URL 的路径样式分支决定 backend-api 与普通 API 的 endpoint 形状；当前审阅没有把 URL 文本或 auth 类型等同于真实认证成功。\n\nusage、任务、credits/reset 等公开方法最终进入 exec_request 或 exec_request_detailed。RequestError 的真实枚举只有 Other（保留 anyhow cause）与 UnexpectedStatus（HTTP 状态与响应体）。JSON 解码失败是 decode_json 生成的 anyhow 错误消息，内容包含 URL/content-type/body；不存在 Decode 枚举变体。get_rate_limits 的第一个快照来自转换器无条件先加入的 codex 项；在这个实际来源下没有证据把 snapshots[0] 记作空向量缺陷。\n\n## 具体 P1：响应体读取失败被吞掉\n\n第 266、287 行都是 res.text().await.unwrap_or_default()。HTTP response 已取得后若 body read 失败，真实错误被替换为空 String，两个 helper 仍继续状态或 JSON 逻辑。成功 HTTP 状态的 JSON 方法因此可以报告空内容 Decode 而丢失 body transport 原因；send_add_credits_nudge_email（346–357 行）不消费响应体内容，故 2xx + body read error 的源码路径会返回 Ok。非 2xx 仍保留状态，但 body read 原因同样丢失。这是固定代码可达行为，不是已运行网络故障或已发生邮件效果的证据。\n\n最小闭合方向是保留实际 body error，同时保留状态区分的调用合同；必须先审 RequestError 的全部匹配 caller，不能以一处 map_err 悄悄改变现有 status-based 重试。回归应通过本地受控 HTTP 响应故意截断 Content-Length，调用真正公开 Client 方法并证明旧版误接受或丢原因、后继保留错误。当前未写入候选，也未运行该回归。\n\n## 成本与限制\n\nusage 返回的是 backend 声明的 token、credits、USD 或估计字段。Client 不核实际计算时钟、不预扣统一工作账户、不组装联合输出 law，也不把费用放进 NDU backup。helper 中未声明独立 body byte cap 或 timeout；不能据此推断路由池和每个上游 caller 都没有限制。rate-limit 转换保留缺值、计划未知值与分钟换算；附加限额不被当作 credits 的同义项。\n\n本文件 include/外置测试文件、生成 OpenAPI models 没有由本次读取自动获得全文信用。\n"
+    }
+  ]
+}
