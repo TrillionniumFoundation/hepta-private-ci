@@ -1,0 +1,59 @@
+{
+  "schema": "pft.boundary-and-storage-root-review.v1",
+  "reset": {
+    "tree": "444b20e2dbe9325e0ab9431804d19684f9f952f6",
+    "full_text_and_three_metadata_read": true,
+    "main": {
+      "blob": "2b88c52b53eee88074fd75e4ad172a81c8ac571c",
+      "bytes": 22118,
+      "sha256": "8c58f8e13127478c08e2691027e2175f356411a6e01e4e31affef3f0c0bb900c"
+    },
+    "root_verdict": "Accepted within fixed smooth isolated transverse stable-topology deterministic branch; stochastic statements conditional on Markov/DPP/trace assumptions",
+    "parameter_supplement": {
+      "bytes": 6642,
+      "sha256": "69a14b1e78d12a3fc32baa2db324725ce552f309c9ea58eb3409f81a63941917"
+    },
+    "independent_parameter_check": {
+      "agent": "runtime_reconcile",
+      "scope": "S1-S4 formula, dimensions and policy-dependency conditions only; not full supplement peer",
+      "result": "accepted",
+      "execution": 0
+    },
+    "primary_read_scope": [
+      {
+        "url": "https://vandewouw.dc.tue.nl/CDC2014_Saccon.pdf",
+        "scope": "Theorem2.1 and event-time/jump expressions27,31,32 plus surrounding definition"
+      },
+      {
+        "url": "https://pakniyat.github.io/Publications/Pakniyat-MCSS2024.pdf",
+        "scope": "Theorem2 statement and equations13,19,20,21,22; not full50pages"
+      },
+      {
+        "url": "https://arxiv.org/html/math/0504583v1",
+        "scope": "model, boundary-reset construction and finite-lifetime qualification; not full density theorem"
+      }
+    ]
+  },
+  "f32": {
+    "source_tree": "51eb06f3fec44335c111fd9218000af78f8d14e3",
+    "peer_tree": "1a45d6ccce3301db312aeb3b7a3e9f61543621ef",
+    "root_full_theory_source_peer_metadata_read": true,
+    "call_supplement_blob": "7cec58bda397acc80887e02aee6695a0b15edfaa",
+    "call_supplement_sha256": "e4f16e73e506395f669f7547538af0b0d952b77313399baa6ae07de01a367bcb",
+    "primary_read_scope": [
+      {
+        "url": "https://docs.nvidia.com/cuda/floating-point/index.html",
+        "scope": "format, operations, RNE, FMA, reduction and flags; generic background, not frozen CPU proof"
+      },
+      {
+        "url": "https://docs.pytorch.org/docs/2.16/notes/numerical_accuracy.html",
+        "scope": "current official numerical accuracy notes; no native kernel/version binding for actual run"
+      }
+    ]
+  },
+  "new_scientific_executions": 0,
+  "new_rounding_calls": 0,
+  "new_model_calls": 0,
+  "new_cloud_runs": 0,
+  "source_theory_semantics_changed": false
+}

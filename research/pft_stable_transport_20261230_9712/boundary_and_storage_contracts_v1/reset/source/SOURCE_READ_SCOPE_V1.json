@@ -1,0 +1,103 @@
+{
+  "schema": "pft.hybrid-reset.source-read-scope.v1",
+  "repository_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "6fe4a9e74410c51c59195ed4615bb997b69b30dc",
+    "published_commit_reported_by_root": "d6c4531657916daa6ba48b634e247041fe3d911f",
+    "bytes": 25179,
+    "sha256": "3853e811027b1c871e6c1101588511158d00782634e0320f2969e58e058aa847",
+    "full_blob_text_read": true,
+    "focus_sections": [
+      4,
+      6,
+      8
+    ]
+  },
+  "primary_sources": [
+    {
+      "id": "S1",
+      "authors": [
+        "Alessandro Saccon",
+        "Nathan van de Wouw",
+        "Henk Nijmeijer"
+      ],
+      "title": "Sensitivity analysis of hybrid systems with state jumps with application to trajectory tracking",
+      "publication": "CDC 2014",
+      "url": "https://vandewouw.dc.tue.nl/CDC2014_Saccon.pdf",
+      "arxiv": "1406.2811",
+      "read_scope": "Title/abstract; Section II Assumption 2.1, Theorem 2.1, relevant derivation of equations (20)-(42), particularly (27),(32),(40). Not full tracking-control analysis.",
+      "retrieval_refs": [
+        "turn384916174view0",
+        "turn846300756view1",
+        "turn577205087view0",
+        "turn577205087view1",
+        "turn495600324view3"
+      ],
+      "use": "Independent check of event-time and time-dependent reset sensitivity; additive jump converted by R=q+Delta."
+    },
+    {
+      "id": "S2",
+      "authors": [
+        "Ali Pakniyat",
+        "Peter E. Caines"
+      ],
+      "title": "The minimum principle of hybrid optimal control theory",
+      "publication": "Mathematics of Control, Signals, and Systems (2024) 36:21-70",
+      "doi": "10.1007/s00498-023-00374-1",
+      "url": "https://pakniyat.github.io/Publications/Pakniyat-MCSS2024.pdf",
+      "read_scope": "Model/time-varying jump definitions and fixed mode sequence; Theorem 2 statement, equations (13),(19)-(22). Not all 50 pages or complete proof.",
+      "retrieval_refs": [
+        "turn418228140view0",
+        "turn495600324view0",
+        "turn495600324view1",
+        "turn886636304view1",
+        "turn886636304view2"
+      ],
+      "use": "Minimization convention converted by lambda=-p and source guard multiplier=-mu; equation (21) includes time derivative of reset."
+    },
+    {
+      "id": "S2-old-version-check",
+      "url": "https://arxiv.org/pdf/1710.05521",
+      "observed_version": "arXiv:1710.05521v2, 18 May 2018",
+      "read_scope": "Title and Section V equations (102)-(108); page 9 screenshot confirms displayed (108).",
+      "retrieval_refs": [
+        "turn384916174view1",
+        "turn846300756view4",
+        "turn577205087view2",
+        "turn147094409view1"
+      ],
+      "use": "Version discrepancy retained; old (108) not used as complete time-dependent reset formula. No assertion of an unread erratum."
+    },
+    {
+      "id": "S3",
+      "authors": [
+        "Julien Bect",
+        "Hana Baili",
+        "Gilles Fleury"
+      ],
+      "title": "Fokker-Planck-Kolmogorov equation for stochastic differential equations with boundary hitting resets",
+      "publication": "arXiv:math/0504583v1, 28 Apr 2005",
+      "url": "https://arxiv.org/html/math/0504583v1",
+      "read_scope": "Section 1 model; Section 2.1 Definition 1 and relevant construction/lifetime passages of Proposition 2; Section 2.2 lifetime assumption and Proposition 3 jump chain-rule/expectation identities. Not full forward-density theorem.",
+      "retrieval_refs": [
+        "turn147094409view0",
+        "turn495600324view2",
+        "turn886636304view0"
+      ],
+      "use": "Boundary-reset Markov model and finite-lifetime/no-Zeno caveat. Our value matching/tangent relations derived separately under stated DPP/trace hypotheses.",
+      "pdf_access_attempt": {
+        "url": "https://arxiv.org/pdf/math/0504583",
+        "result": "not accessible via search tool",
+        "fallback": "arXiv experimental HTML, same v1"
+      }
+    }
+  ],
+  "scientific_execution": 0,
+  "source_pdf_binary_hashes": "not obtained; exact URLs, observed versions, retrieval references and limited reading scopes recorded instead",
+  "derived_artifact": {
+    "path": "STATE_TRIGGERED_RESET_SALTATION_ADJOINT_V1_ZH.md",
+    "bytes": 22118,
+    "sha256": "8c58f8e13127478c08e2691027e2175f356411a6e01e4e31affef3f0c0bb900c",
+    "lines": 403
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.state-triggered-reset.boundary-contract.v1",
+  "kind": "mathematical_contract_not_executed_api",
+  "theory": {
+    "path": "STATE_TRIGGERED_RESET_SALTATION_ADJOINT_V1_ZH.md",
+    "bytes": 22118,
+    "sha256": "8c58f8e13127478c08e2691027e2175f356411a6e01e4e31affef3f0c0bb900c",
+    "lines": 403
+  },
+  "sign_convention": {
+    "objective": "integral L plus junction ell plus terminal Psi",
+    "hamiltonian": "H=p^T f-L",
+    "terminal": "p(T)=-grad Psi"
+  },
+  "deterministic": {
+    "states": "q_minus in R^nminus, q_plus in R^nplus; dimensions may differ",
+    "assumptions": [
+      "fixed smooth guard/reset/cost and mode order",
+      "one isolated event tau strictly inside fixed horizon",
+      "stable event topology under considered perturbations",
+      "gamma=g_t+n^T f_minus != 0",
+      "local smooth flow and mode-specific control extensions",
+      "no grazing, competing guard, simultaneous independent control clock event, or Zeno"
+    ],
+    "definitions": {
+      "n": "grad_q g(tau,q_minus)",
+      "A": "D_q R(tau,q_minus)",
+      "r_t": "D_t R(tau,q_minus)",
+      "gamma": "g_t+n^T f_minus",
+      "v": "f_plus-A f_minus-r_t",
+      "b_ell": "L_minus-L_plus+ell_t+grad_q ell^T f_minus"
+    },
+    "outputs": {
+      "event_time_variation": "delta_tau=-n^T z_minus/gamma",
+      "saltation": "S=A+v n^T/gamma",
+      "state_variation": "z_plus=S z_minus; common-reference-time extended branches",
+      "adjoint": "p_minus=S^T p_plus-grad_q ell+(b_ell/gamma)n",
+      "guard_multiplier": "mu=(p_plus^T v+b_ell)/gamma",
+      "costate_constraint": "p_minus=A^T p_plus-grad_q ell+mu n",
+      "time_constraint": "H_minus=H_plus-p_plus^T r_t+ell_t-mu g_t"
+    },
+    "special_cases": {
+      "fixed_external_time": "p_minus=A^T p_plus-grad ell; no independent Hamiltonian-continuity demand",
+      "no_junction_cost": "still add ((L_minus-L_plus)/gamma)n",
+      "zero_running_and_junction_cost": "p_minus=S^T p_plus",
+      "autonomous_guard_reset_cost": "Hamiltonian continuous, guard-normal costate term remains"
+    },
+    "rejection_boundaries": [
+      "gamma zero or an interval enclosure containing zero",
+      "event topology not preserved",
+      "control/reset/guard dependency omitted",
+      "unverified differentiability or undefined one-sided values"
+    ]
+  },
+  "stochastic": {
+    "scope": "known Markov policy; fixed mandatory reset; valid process/DPP and stated trace regularity",
+    "not_admitted": "ODE event-time derivative or generic stochastic saltation/adjoint jump",
+    "value_matching": "V_minus(t,q)=ell(t,q)+V_plus(t,R(t,q))",
+    "tangent": "differentiate value matching only along (s,w) with g_t s+n^T w=0",
+    "normal_derivative": "not determined by value matching alone; no automatic normal smooth fit",
+    "second_order_term": "V_t=H-(1/2) sigma sigma^T : D^2 V under fixed policy",
+    "hard_endpoint": "not solved; reachability, finite energy, smooth value and multipliers separate"
+  },
+  "execution": {
+    "math_only": true,
+    "source_implementation": false,
+    "tests": 0,
+    "models": 0,
+    "arrays": 0,
+    "cloud": 0
+  }
+}

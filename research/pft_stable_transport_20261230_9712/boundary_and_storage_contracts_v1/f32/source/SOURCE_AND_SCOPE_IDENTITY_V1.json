@@ -1,0 +1,112 @@
+{
+  "schema": "pft.exact-affine-to-binary32.theory-and-draft.v1",
+  "status": "source_only_no_execution",
+  "scope": {
+    "d": 128,
+    "m": 44,
+    "k": 3,
+    "protected_prefixes": 32,
+    "target_prefixes": 12,
+    "edited_rows": [
+      0,
+      2502,
+      4797
+    ],
+    "vocabulary": 50304,
+    "coordinate_object": "absolute weights, not rounded delta",
+    "actual_rational_solution_read": false,
+    "actual_parameters_read": false,
+    "native_uniform_error_contract_available": false
+  },
+  "proof": {
+    "finite_rounding_and_overflow": "proved with exact integer quotient/remainder",
+    "subnormal_and_signed_zero": "explicit",
+    "stored_residual_common_denominator_power": 298,
+    "stored_residual_integer_magnitude_bits": 563,
+    "stored_edit_energy_integer_magnitude_bits": 565,
+    "stored_residual_entries": 132,
+    "minimum_product_count_with_prevalidated_B": 16896,
+    "native_conditions": "conditional on stated finite output/hidden/outside/error contracts; old candidate observed errors not transferable",
+    "quantized_exact_equality": "not guaranteed; scalar 3x=1 counterexample; no general computational-hardness claim"
+  },
+  "read_sources": [
+    {
+      "path": "source/affine_actual_spec.py",
+      "tree": "b1e901b152fdc3939479bfaca895757fb255781b",
+      "blob": "d32c21060cf6156203ce9b8e3baa4404d955814a",
+      "bytes": 6193,
+      "sha256": "1bfb7eef2eb77531b6650ba5bdd153fcee112e716df28ae1011b84d686feb0c2",
+      "coverage": "full source"
+    },
+    {
+      "path": "source/affine_actual_inputs.py",
+      "tree": "b1e901b152fdc3939479bfaca895757fb255781b",
+      "blob": "243116c0e29b4608c1f5d87261e4fa13e4e2c5b6",
+      "bytes": 15706,
+      "sha256": "01b960339666bad8e0e142165436b7b0bc16d48f7bcb2e6280a0c67aa1be4d1b",
+      "coverage": "full source across preceding lifecycle review plus this task; no input capsule decoded"
+    }
+  ],
+  "provided_context": {
+    "r1_published_commit": "83c1240e0cd60f8958a9e113614aac98c8843886",
+    "commit_identity_source": "root message; no new fetch of that commit in this theorem task"
+  },
+  "primary_references": [
+    {
+      "url": "https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html",
+      "read": "official search returned opening numerical-accuracy paragraph; direct open returned redirect",
+      "use": "general non-associativity/version/platform caution only, not frozen native contract"
+    },
+    {
+      "url": "https://docs.nvidia.com/cuda/floating-point/index.html",
+      "read": "full rendered primary documentation",
+      "sections": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "use": "format/RNE/FMA/reduction distinctions only, not current CPU behavior"
+    }
+  ],
+  "independent_symbolic_crosscheck": {
+    "agent": "interval_verify",
+    "scope": [
+      "overflow midpoint and tie",
+      "absolute X/P/Y interface",
+      "signed zero provenance",
+      "563-bit stored-residual bound",
+      "1/5,2/5 exact counterexample",
+      "margin and F32 subtraction double tie example"
+    ],
+    "executions": 0,
+    "full_draft_code_review_claimed": false
+  },
+  "draft": {
+    "path": "round_binary32_exact_draft.py",
+    "bytes": 2541,
+    "sha256": "59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456",
+    "input_type": "exact Fraction",
+    "input_bits": 32768,
+    "overflow_status": "explicit; caller must reject",
+    "qualification": "none; no import or AST execution",
+    "torch_equivalence_claim": false
+  },
+  "execution": {
+    "model": 0,
+    "checkpoint": 0,
+    "npz": 0,
+    "actual_arrays": 0,
+    "numeric_source_imports": 0,
+    "ast": 0,
+    "tests": 0,
+    "reference_dot": 0,
+    "rounding_calls": 0,
+    "scientific_dispatch": 0,
+    "ref_commit_mutations": 0
+  },
+  "storage": "Git project; unreferenced tree only"
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "exact_to_f32.independent_static_peer.v1",
+  "reviewer": "interval_verify",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "51eb06f3fec44335c111fd9218000af78f8d14e3",
+  "source_files": [
+    {
+      "path": "ACTUAL_HANDOFF_NOTE_V1.json",
+      "blob": "7094c8555ed8b8ab6ff02adf9e5d1fb5c300eef7",
+      "bytes": 1652,
+      "sha256": "571e2d20dee13c3de43ed5a1342968e21ae9791f0a6771ddddfe154e3312a986"
+    },
+    {
+      "path": "EXACT_AFFINE_TO_F32_NATIVE_FEASIBILITY_V1_ZH.md",
+      "blob": "49d3b8c19959272fd8eb153d75a295a1f67ff683",
+      "bytes": 26288,
+      "sha256": "a05c1e876f86960e6125884f050d1585bba126336c8cc338e9d24782be67def4"
+    },
+    {
+      "path": "PUBLIC_DELIVERY_MANIFEST_V1.json",
+      "blob": "5a0f96c92723ddf7601192213735fcec7c401da8",
+      "bytes": 994,
+      "sha256": "9635e5440d97c0eb66fd240e04eed223e442a5d885def67f8f487939133231d4"
+    },
+    {
+      "path": "SOURCE_AND_SCOPE_IDENTITY_V1.json",
+      "blob": "988b5f0ea3825edb0ec4281ebd36f48542ac2bb0",
+      "bytes": 3860,
+      "sha256": "78ede8a4262925069f6de6a64390df1bde0c3054d2a23b024b6ac708f2e25a57"
+    },
+    {
+      "path": "round_binary32_exact_draft.py",
+      "blob": "940bc7f43ee62dfcc7a086901a7418ee19078590",
+      "bytes": 2541,
+      "sha256": "59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456"
+    }
+  ],
+  "report": {
+    "path": "EXACT_TO_F32_INDEPENDENT_STATIC_PEER_V1_ZH.md",
+    "bytes": 12518,
+    "sha256": "43a7f1d6a440013ebff7ee851ede4a72ed4d20a1493334158fdbe893f1f1fadb"
+  },
+  "read_scope": "Complete theory sections 0-9 and equations 1-30, full scalar rounder, all three metadata files",
+  "verdict": "No blocking RNE or mathematical defect under stated conditions; input-bit/intermediate-bit, rounded native domain, and half-energy interface clarifications",
+  "important_conditions": [
+    "Round absolute Xstar directly, never float64 intermediary or rounded update",
+    "Reject overflow status before constructing a candidate",
+    "zero_sign is explicit provenance only for exact rational zero",
+    "32768 bounds canonical input numerator/denominator, not every temporary or entire runtime resource use",
+    "Uniform native error must hold on Q32(B) or a proven containing stored-weight domain",
+    "563/565-bit common-grid bounds use fixed d=128, k=3 and frozen dyadic D exponent contract",
+    "Equation 17 is squared update norm, equal to 2*C",
+    "No inherited native quality from old Y or old kernel observations"
+  ],
+  "actual_evidence": {
+    "archive_read": false,
+    "witness_read": false,
+    "input_arrays_read": false,
+    "handoff_note": "Root-reported historical actual data only, not independently verified by this review",
+    "new_postprocessing_source": "Not part of this tree; not counted reviewed until separately supplied"
+  },
+  "executions": {
+    "module_imports": 0,
+    "ast_runs": 0,
+    "rounding_calls": 0,
+    "reference_dot_runs": 0,
+    "qualifications": 0,
+    "array_decodes": 0,
+    "solver_runs": 0,
+    "model_runs": 0,
+    "hia_calls": 0,
+    "cloud_dispatches": 0
+  },
+  "source_mutations": 0,
+  "commit_creations": 0,
+  "ref_updates": 0,
+  "storage": "Unreferenced Git tree in existing Git project; root owns publication"
+}
