@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.hia-controlled-drift.author-scope.v1",
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "author": "root",
+  "new_core": {
+    "schema": "hepta.hia.program.v8",
+    "functions": 1,
+    "blocks": 1,
+    "operations": 21,
+    "terminators": 1,
+    "abi_words": 5,
+    "types": [
+      "u64",
+      "bool"
+    ],
+    "effects": [
+      "trap"
+    ]
+  },
+  "domain": {
+    "counts_max": 1000000000,
+    "denominator": "Q=2^s,0<=s<=20",
+    "step": "N_new=N_old or N_old+1",
+    "old_ledger": "0<=u_old<=N_old*Q",
+    "drift": "0<=a<=Q"
+  },
+  "source_state": "Full original Core; canonical verifier output has not been produced.",
+  "author_activity": {
+    "source_composition": true,
+    "proof_derivation": true,
+    "metadata_json_and_hashes": true,
+    "ast": 0,
+    "verifier": 0,
+    "compiler": 0,
+    "smt": 0,
+    "source_interpreter": 0,
+    "native": 0,
+    "models": 0,
+    "providers": 0,
+    "git_ref_updates": 0
+  },
+  "limits": [
+    "The HIA Core scalar slice is not a whole-ledger ABI or an HIA text frontend qualification.",
+    "Only declared portions of referenced HIA sources were semantically read; a full language/compiler audit is not claimed.",
+    "The precise installed producer/checker/Z3 and complete dependencies must be bound before verification/native execution.",
+    "The statistical interpretation still requires actual observation and valid conditional-law drift assumptions.",
+    "All inherited basis texts are immutable copies, not newly authored Python implementation."
+  ],
+  "qualification": {
+    "cases": 22,
+    "returns": 10,
+    "aborts": 12,
+    "source_ops_upper": 462,
+    "additional_return_terminators_upper": 22,
+    "native_calls_observed": 0,
+    "concrete_run": null
+  },
+  "execution_authority": "DENY_ALL",
+  "old_results_or_native_slots_changed": false
+}
