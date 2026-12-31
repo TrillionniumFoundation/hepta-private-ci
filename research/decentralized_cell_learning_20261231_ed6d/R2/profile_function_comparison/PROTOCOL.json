@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.profile-function-comparison.protocol.v1",
+  "objective": "Read-only paired comparison of pinned absorbing and reflected runtime profiles at identical 166 trained parameters",
+  "initializer_sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9",
+  "model_sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+  "rust_driver": {
+    "sha256": "2cd9e572e894eb20f5746702ee8a98103ac0dff988db9e4c20ddd69fe53cc5e3",
+    "bytes": 4725,
+    "path": "/Users/qianqi/hepta-profile-function-ed6d/paired_profile_comparison.rs"
+  },
+  "splits": [
+    {
+      "name": "fit",
+      "dataset_count": 5999,
+      "selected_count": 256
+    },
+    {
+      "name": "development",
+      "dataset_count": 1495,
+      "selected_count": 1495
+    },
+    {
+      "name": "official_test",
+      "dataset_count": 3498,
+      "selected_count": 3498
+    }
+  ],
+  "sample_pairs": 5249,
+  "maximum_model_forwards": 10498,
+  "maximum_body_steps": 839840,
+  "parameters_written": 0,
+  "training_steps": 0,
+  "hyperparameter_tuning": 0,
+  "data_status": "All splits previously exposed; posthoc mechanistic comparison, not fresh holdout confirmation.",
+  "outputs": [
+    "per-row 8 features and 10 logits under both profiles",
+    "paired decisions, classwise correctness and cross entropy",
+    "maximum feature/logit differences",
+    "mass/probability and escape/returned-mass diagnostics"
+  ],
+  "secondary_check": "Compare reflected columns with retained reflected CSV by original sample id/label. Report max difference and changed decisions. Fixed tolerance 1e-10 is an interoperability diagnostic, not adoption.",
+  "compile_flags": [
+    "--edition=2021",
+    "-O",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "strip=symbols"
+  ],
+  "compute_priority": [
+    "authorized Colab private CPU600",
+    "Kaggle if already eligible",
+    "existing Mac compiler after recorded cloud block"
+  ],
+  "no_toolchain_installation": true,
+  "limits": {
+    "colab_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "child_address_space_bytes": 2147483648,
+    "child_cpu_seconds": [
+      110,
+      120
+    ],
+    "per_child_wall_seconds": 120,
+    "file_limit_bytes": 4194304,
+    "compile_once": true,
+    "one_run_per_split": true
+  },
+  "failure_rule": "Retain failures and partial output; no weight/profile/input changes or scientific tuning after observations.",
+  "claims_excluded": [
+    "causal effect of upper boundary alone",
+    "repair of original checkpoint",
+    "universal editing superiority",
+    "deployment compatibility",
+    "useful-work qualification"
+  ]
+}

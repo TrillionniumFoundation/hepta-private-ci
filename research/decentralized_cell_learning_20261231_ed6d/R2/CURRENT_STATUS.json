@@ -1,7 +1,7 @@
 {
-  "schema": "hepta.decentral-learning.current-status.v2",
+  "schema": "hepta.decentral-learning.current-status.v3",
   "report_state": "Research and engineering continuation, not full production closure",
-  "source_inventory_hepta": "8bf1d53bdd155854133e27a27fab1b52ae7d106e",
+  "source_inventory_hepta": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
     "mcp_projection": {
@@ -32,6 +32,26 @@
       "metadata_commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
       "functional_passed": 287,
       "metadata_structural_passed": 6
+    },
+    "mcp_observer_v3": {
+      "pr": 8912,
+      "commit": "6ad1febc0f6c619de5faa1c130caeec5300cc27f",
+      "http_passed": 2,
+      "host_library_passed": 189
+    },
+    "ordinary_trace_v2": {
+      "pr": 8913,
+      "commit": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
+      "draft": true,
+      "new_native_executions": 0
+    },
+    "historical_parameter_query": {
+      "pr": 8914,
+      "commit": "2448f2b538120938a0441955357dc4666dc6ae40",
+      "live_owner_passed": 58,
+      "registry_separate_passed": 11,
+      "parameter_adoption_exercised": false,
+      "post_fmt_retest": false
     }
   },
   "new_finite_math": {
@@ -42,7 +62,10 @@
     "joint_geometry_controls": 11,
     "joint_geometry_saved_domains": 2,
     "joint_geometry_saved_points": 2,
-    "new_training": 0
+    "new_training": 0,
+    "feature_migration_controls": 11,
+    "trajectory_causality_controls": 14,
+    "trajectory_exact_mdp_cases": 1296
   },
   "readout": {
     "arms": 9,
@@ -52,9 +75,9 @@
     "significance_or_production_benefit_established": false
   },
   "ongoing": {
-    "same_owner_http_mcp": "Original model-only driver correctly refuses MCP; ordinary supported Agent observer path requires separate qualification; first lib 187 passed and 1 failed retained.",
-    "historical_parameter_query": "candidate003 registry 11 passed/77 unselected; owners not executed because original memory gate refused.",
-    "immutable_ci_event_identity": "published be599e56 with final43/43 and pinned Ruff; new remote required runs pending actual completion",
+    "same_owner_http_mcp": "V3 2 HTTP controls and 189 library methods passed/published; public ordinary V2 native qualification pending. Trace-to-consumed-input/cohort/outcome/owner adoption and benefit remain open.",
+    "historical_parameter_query": "Published 2448f2b5 after actual 58/58 live owner methods and scoped fix/fmt; cgroup peak 4GiB, memory.max events 9289, OOM/kill0. Registry earlier11/11 separate. Successful parameter adoption unexercised.",
+    "immutable_ci_event_identity": "a65 published with 83 local methods. Remote 9 check-runs remain queued at latest read; no overall required-CI pass.",
     "HIA_tracking_native": "original request UNKNOWN; no new execution or activation"
   },
   "open": [
@@ -71,14 +94,53 @@
   "all_blockers_closed": false,
   "twenty_hours_claimed_complete": false,
   "timed_automations_created": 0,
-  "latest_complete_hepta_inventory": "d532d363df85d02505830fe5dc215fbbf6f97ca9",
-  "latest_complete_hepta_blob_files": 39650,
-  "ci_latest_published_head": "be599e560f470963cfc46d4157b75a823cd1e082",
+  "latest_complete_hepta_inventory": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "latest_complete_hepta_blob_files": 40426,
+  "ci_latest_published_head": "a65a4efb155a68c9187d55fd825eafd967f4e9ef",
   "additional_completed": {
     "sequential_usefulness_exact_groups": 6,
     "circuit_growth_exact_groups": 8,
     "saved_vs_direct_field_checks": 30,
     "new_model_training_in_these_controls": 0,
-    "ci_final_local_controls": 43
+    "ci_final_local_controls": 83
+  },
+  "latest_complete_hepta_blob_bytes": 970633330,
+  "status_observation_cutoff_utc": "2026-12-31 20:16:46 UTC",
+  "operator_profile_comparison": {
+    "paired_rows": 5249,
+    "model_forwards": 10498,
+    "body_steps": 839840,
+    "training": 0,
+    "parameter_writes": 0,
+    "official_absorbing_correct": 2522,
+    "official_reflected_correct": 2520,
+    "official_rows": 3498,
+    "all_inputs_previously_exposed": true,
+    "older_reflected_csv_max_abs_difference": 0,
+    "group_peak_bytes": 274079744,
+    "group_wall_seconds": 6.004777505993843,
+    "archive_sha256": "96a3647b207b2c3c7809cbc4e495aea662918b4e7b57eca1eefbeb64247e2307"
+  },
+  "chain_c30b": {
+    "source_commit": "3ede121713c007a568abca37075a4bc607cdb464",
+    "published": false,
+    "learning_functional_passed": 57,
+    "new_source_methods_passed": 31,
+    "new_source_method_with_resource_errors": 1,
+    "new_source_subcase_resource_errors": 2,
+    "remaining_44_source_controls_executed": false
+  },
+  "masked_native_kernel": {
+    "baseline": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+    "passed": 10,
+    "new_methods": 5,
+    "existing_methods": 5,
+    "unselected": 391,
+    "native_wall_seconds": 19.003,
+    "group_peak_bytes": 976420864,
+    "oom": 0,
+    "scoped_fix_and_fmt_passed": true,
+    "post_fmt_retest": false,
+    "publication_pending": true
   }
 }
