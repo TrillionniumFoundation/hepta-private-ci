@@ -1,0 +1,1099 @@
+{
+  "schema": "hepta.streaming-theta.full-model.qualification.v1",
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "device": "cpu",
+  "torch_threads": 1,
+  "seed": 20261230,
+  "upstream_sha256": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+  "source_sha256": {
+    "adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+    "qualify_adapter.py": "d553a7c9b461dcab076162337436f65a2dfc8cac25724a62bd33ae171185e8ef",
+    "memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5",
+    "__init__.py": "e245666fb50dd843b2bc061774e943a09a3257a650400ef900b17f57bd2a897e",
+    "ADAPTER_PROTOCOL.json": "2d1430bfb84aac6b88b07d88d66ea9f1ebad0cd7ad75356e5b1b241d25f10e59"
+  },
+  "tolerances_atol_rtol": {
+    "value": [
+      2e-11,
+      2e-11
+    ],
+    "gradient": [
+      2e-10,
+      3e-09
+    ]
+  },
+  "checks": [
+    {
+      "name": "full_B1_T1_W1_dt0.125_supplied_stateFalse",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/raw_features": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/head.weight": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B1_T1_W1_dt0.125_supplied_stateTrue",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 4.163336342344337e-17,
+            "max_error_over_budget": 1.8896180523112087e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.1477854334477653e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.469446951953614e-18,
+            "max_error_over_budget": 1.7050500603581152e-07
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/head.weight": {
+            "max_abs_error": 4.163336342344337e-17,
+            "max_error_over_budget": 9.84692112395817e-08
+          },
+          "/initial_z": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/initial_ready": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/initial_q": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 6.279089691629269e-08
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B2_T7_W3_dt0.125_supplied_stateFalse",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.518336378242998e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.2822218521865925e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 8.044286370225152e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.3877787807814457e-17,
+            "max_error_over_budget": 6.684874020108987e-07
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 1.6169051235908704e-07
+          },
+          "/head.weight": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 5.246853268093985e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B2_T7_W3_dt0.125_supplied_stateTrue",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.5634718308400345e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.2574151600978587e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 5.551115123125783e-16,
+            "max_error_over_budget": 1.5752285583144424e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 2.7755575615628914e-17,
+            "max_error_over_budget": 1.287742617824717e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 1.4400766501316618e-07
+          },
+          "/head.weight": {
+            "max_abs_error": 3.3306690738754696e-16,
+            "max_error_over_budget": 5.810873246735598e-07
+          },
+          "/initial_z": {
+            "max_abs_error": 1.7763568394002505e-15,
+            "max_error_over_budget": 9.41503255660254e-07
+          },
+          "/initial_ready": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/initial_q": {
+            "max_abs_error": 5.551115123125783e-16,
+            "max_error_over_budget": 2.693735885904069e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B2_T32_W8_dt0.125_supplied_stateFalse",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 6.743237177209435e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 7.4921805928197305e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 1.9984014443252818e-15,
+            "max_error_over_budget": 4.2412776636361714e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 4.163336342344337e-17,
+            "max_error_over_budget": 1.94813477805563e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 2.886579864025407e-15,
+            "max_error_over_budget": 1.0269663136108213e-05
+          },
+          "/head.weight": {
+            "max_abs_error": 1.4432899320127035e-15,
+            "max_error_over_budget": 3.513964856827672e-06
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B2_T32_W8_dt0.125_supplied_stateTrue",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 8.469371823873875e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 7.88306100188654e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 2.886579864025407e-15,
+            "max_error_over_budget": 4.905213879943389e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.453765129627865e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 2.7755575615628914e-15,
+            "max_error_over_budget": 3.9723756726370324e-06
+          },
+          "/head.weight": {
+            "max_abs_error": 1.6653345369377348e-15,
+            "max_error_over_budget": 3.2958731207576832e-06
+          },
+          "/initial_z": {
+            "max_abs_error": 7.105427357601002e-15,
+            "max_error_over_budget": 2.9638633660444e-06
+          },
+          "/initial_ready": {
+            "max_abs_error": 8.881784197001252e-16,
+            "max_error_over_budget": 2.2460942576710316e-07
+          },
+          "/initial_q": {
+            "max_abs_error": 2.886579864025407e-15,
+            "max_error_over_budget": 1.1644702354438742e-06
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B1_T11_W3_dt0.03125_supplied_stateFalse",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 2.0816681711721685e-17,
+            "max_error_over_budget": 1.0059382163700718e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 2.7755575615628914e-17,
+            "max_error_over_budget": 1.2599743218262583e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 8.326672684688674e-17,
+            "max_error_over_budget": 3.6390906648304256e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 2.7755575615628914e-17,
+            "max_error_over_budget": 1.2741630289513674e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 8.911230408088592e-08
+          },
+          "/head.weight": {
+            "max_abs_error": 8.326672684688674e-17,
+            "max_error_over_budget": 1.818862688484503e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B1_T11_W3_dt0.03125_supplied_stateTrue",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 8.326672684688674e-17,
+            "max_error_over_budget": 3.755180721960326e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.262979629705941e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 5.551115123125783e-16,
+            "max_error_over_budget": 1.7163807766128306e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.3877787807814457e-17,
+            "max_error_over_budget": 6.641977907360215e-07
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 1.6653345369377348e-15,
+            "max_error_over_budget": 6.592039078712916e-07
+          },
+          "/head.weight": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 6.194072138814076e-07
+          },
+          "/initial_z": {
+            "max_abs_error": 7.105427357601002e-15,
+            "max_error_over_budget": 1.0929648667146687e-07
+          },
+          "/initial_ready": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/initial_q": {
+            "max_abs_error": 7.771561172376096e-16,
+            "max_error_over_budget": 4.3704484679999546e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B1_T11_W3_dt0.5_supplied_stateFalse",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 5.924271066172615e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 6.74409570210401e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 8.881784197001252e-16,
+            "max_error_over_budget": 1.6663578216621857e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.3877787807814457e-17,
+            "max_error_over_budget": 6.722892382671025e-07
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 1.9984014443252818e-15,
+            "max_error_over_budget": 6.9012684353985e-07
+          },
+          "/head.weight": {
+            "max_abs_error": 4.440892098500626e-16,
+            "max_error_over_budget": 7.950081769901973e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "full_B1_T11_W3_dt0.5_supplied_stateTrue",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.3939671213787985e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 3.828269357468344e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 1.3322676295501878e-15,
+            "max_error_over_budget": 2.1037889151489102e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 2.7755575615628914e-17,
+            "max_error_over_budget": 1.2976382794318124e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 9.992007221626409e-16,
+            "max_error_over_budget": 1.8513895010237683e-06
+          },
+          "/head.weight": {
+            "max_abs_error": 4.440892098500626e-16,
+            "max_error_over_budget": 8.575121869636114e-07
+          },
+          "/initial_z": {
+            "max_abs_error": 3.552713678800501e-15,
+            "max_error_over_budget": 1.507130344656423e-07
+          },
+          "/initial_ready": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 1.531016684644035e-07
+          },
+          "/initial_q": {
+            "max_abs_error": 1.1102230246251565e-15,
+            "max_error_over_budget": 4.55720271154279e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "explicit_preactivation_entry_vjp",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.495880393066017e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.0435241820976216e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 5.551115123125783e-16,
+            "max_error_over_budget": 1.4662050132808925e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          }
+        },
+        "gradients": {
+          "/preactivation": {
+            "max_abs_error": 7.147060721024445e-16,
+            "max_error_over_budget": 2.0972188901565217e-06
+          },
+          "/initial_z": {
+            "max_abs_error": 6.661338147750939e-16,
+            "max_error_over_budget": 4.770139618106313e-07
+          },
+          "/initial_ready": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/initial_q": {
+            "max_abs_error": 7.771561172376096e-16,
+            "max_error_over_budget": 3.877719849863714e-07
+          }
+        }
+      }
+    },
+    {
+      "name": "full_model_chunk_continuation_vjp",
+      "passed": true,
+      "details": {
+        "values": {
+          "/hidden": {
+            "max_abs_error": 8.881784197001252e-16,
+            "max_error_over_budget": 1.4549958726917917e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.360663390959167e-06
+          },
+          "/state/0": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.1949376117322207e-06
+          },
+          "/state/1": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 3.513703701640873e-06
+          },
+          "/state/2": {
+            "max_abs_error": 1.3322676295501878e-15,
+            "max_error_over_budget": 2.9743278693859175e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 4.163336342344337e-17,
+            "max_error_over_budget": 1.962050571881347e-06
+          }
+        },
+        "gradients": {
+          "/embedding.weight": {
+            "max_abs_error": 1.609823385706477e-15,
+            "max_error_over_budget": 1.5526562566391144e-06
+          },
+          "/head.weight": {
+            "max_abs_error": 1.0658141036401503e-14,
+            "max_error_over_budget": 8.083976043533294e-06
+          },
+          "/initial_z": {
+            "max_abs_error": 3.3306690738754696e-15,
+            "max_error_over_budget": 1.2301312886578279e-06
+          },
+          "/initial_ready": {
+            "max_abs_error": 1.7763568394002505e-15,
+            "max_error_over_budget": 1.5814735521815785e-07
+          },
+          "/initial_q": {
+            "max_abs_error": 1.4432899320127035e-15,
+            "max_error_over_budget": 5.341257163960432e-07
+          }
+        },
+        "trainable_names": [
+          "embedding.weight",
+          "head.weight"
+        ],
+        "modes": 111
+      }
+    },
+    {
+      "name": "strict_bidirectional_checkpoint_and_eval_continuation",
+      "passed": true,
+      "details": {
+        "serialized_sha256": [
+          "79e9116922a658dffe7c097962622bcc8706d968f6801b73e6a0a446594829fe",
+          "79e9116922a658dffe7c097962622bcc8706d968f6801b73e6a0a446594829fe"
+        ],
+        "destination_poisoned_before_loading": true,
+        "state_dict_keys": [
+          "rates",
+          "weights",
+          "feature_mean",
+          "feature_scale",
+          "embedding.weight",
+          "head.weight"
+        ],
+        "nonserialized_dt_set_separately": 0.5,
+        "eval_continuation": {
+          "/hidden": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 6.06697752294612e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 7.229744976791305e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 1.1102230246251565e-15,
+            "max_error_over_budget": 2.1918244000096738e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.3877787807814457e-17,
+            "max_error_over_budget": 6.69710756698374e-07
+          }
+        }
+      }
+    },
+    {
+      "name": "one_actual_optimizer_update_bp_ce_all",
+      "passed": true,
+      "details": {
+        "values": {
+          "/loss": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/clip_input_norm": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/rates": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/weights": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/feature_mean": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/feature_scale": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/embedding.weight": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/head.weight": {
+            "max_abs_error": 3.469446951953614e-18,
+            "max_error_over_budget": 1.707254655418986e-07
+          },
+          "/optimizer_state/0/step": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/optimizer_state/0/exp_avg": {
+            "max_abs_error": 6.776263578034403e-21,
+            "max_error_over_budget": 3.3881086844902264e-10
+          },
+          "/optimizer_state/0/exp_avg_sq": {
+            "max_abs_error": 2.261821987449685e-26,
+            "max_error_over_budget": 1.1309109936981642e-15
+          },
+          "/optimizer_state/1/step": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/optimizer_state/1/exp_avg": {
+            "max_abs_error": 2.710505431213761e-19,
+            "max_error_over_budget": 1.3549145239487056e-08
+          },
+          "/optimizer_state/1/exp_avg_sq": {
+            "max_abs_error": 1.9852334701272664e-23,
+            "max_error_over_budget": 9.92616722870323e-13
+          }
+        },
+        "gradients": {
+          "/gradient_before_clip/embedding.weight": {
+            "max_abs_error": 8.131516293641283e-20,
+            "max_error_over_budget": 4.0564127338454263e-10
+          },
+          "/gradient_before_clip/head.weight": {
+            "max_abs_error": 2.6020852139652106e-18,
+            "max_error_over_budget": 1.254088828043966e-08
+          },
+          "/gradient_after_clip/embedding.weight": {
+            "max_abs_error": 8.131516293641283e-20,
+            "max_error_over_budget": 4.0564127338454263e-10
+          },
+          "/gradient_after_clip/head.weight": {
+            "max_abs_error": 2.6020852139652106e-18,
+            "max_error_over_budget": 1.254088828043966e-08
+          }
+        },
+        "next_forward": {
+          "/hidden": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.6074958746782393e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.368977902957759e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 2.220446049250313e-16,
+            "max_error_over_budget": 7.684816397606224e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 2.7755575615628914e-17,
+            "max_error_over_budget": 1.2849543323154708e-06
+          }
+        },
+        "candidate_parameter_squared_changes": {
+          "embedding.weight": 0.00043153414617009785,
+          "head.weight": 0.029938172466869452
+        },
+        "updates_per_model": 1
+      }
+    },
+    {
+      "name": "one_actual_optimizer_update_bp_ce_head",
+      "passed": true,
+      "details": {
+        "values": {
+          "/loss": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/clip_input_norm": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/rates": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/weights": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/feature_mean": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/feature_scale": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/embedding.weight": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/model_state/head.weight": {
+            "max_abs_error": 1.3877787807814457e-17,
+            "max_error_over_budget": 6.751316660382057e-07
+          },
+          "/optimizer_state/0/step": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/optimizer_state/0/exp_avg": {
+            "max_abs_error": 3.2526065174565133e-19,
+            "max_error_over_budget": 1.6258938388512516e-08
+          },
+          "/optimizer_state/0/exp_avg_sq": {
+            "max_abs_error": 2.9778502051908996e-23,
+            "max_error_over_budget": 1.4889250681423995e-12
+          }
+        },
+        "gradients": {
+          "/gradient_before_clip/head.weight": {
+            "max_abs_error": 3.0357660829594124e-18,
+            "max_error_over_budget": 1.4626365847621334e-08
+          },
+          "/gradient_after_clip/head.weight": {
+            "max_abs_error": 3.0357660829594124e-18,
+            "max_error_over_budget": 1.4626365847621334e-08
+          }
+        },
+        "next_forward": {
+          "/hidden": {
+            "max_abs_error": 4.85722573273506e-17,
+            "max_error_over_budget": 2.3280626199124334e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.4209007085636996e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 1.6653345369377348e-16,
+            "max_error_over_budget": 5.931082085470167e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 4.243658887803907e-06
+          }
+        },
+        "candidate_parameter_squared_changes": {
+          "embedding.weight": 0.0,
+          "head.weight": 2.984321191549916
+        },
+        "updates_per_model": 1
+      }
+    }
+  ],
+  "sources_unchanged": true,
+  "upstream_unchanged": true,
+  "wall_seconds_including_oracles_and_optimizer_steps": 5.969179563000125,
+  "passed": true
+}
