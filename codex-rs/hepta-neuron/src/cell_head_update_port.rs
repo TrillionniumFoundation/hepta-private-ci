@@ -58,8 +58,9 @@ pub struct CellHeadUpdateSolverV1 {
 /// A step is one invocation of the existing complete ridge solver. Instant
 /// measures preparation through encoding, before final receipt/cache assignment;
 /// this is not whole-call wall time or hard deadline preemption. Working
-/// bytes charge a conservative incremental storage bound, not measured RSS or
-/// allocator usage. Borrowed input storage and feature generation are excluded.
+/// bytes charge a conservative working-set bound, not measured RSS or allocator
+/// usage. Dual mode also charges borrowed retained rows; it is not a count of new
+/// allocations. Other borrowed inputs and feature generation are excluded.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellHeadUpdateAttemptCostV1 {
     pub proposal_id: StableId,

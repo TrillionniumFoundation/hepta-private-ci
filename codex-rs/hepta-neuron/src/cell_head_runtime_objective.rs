@@ -51,9 +51,10 @@ impl CellHeadRuntimeObjectiveChangeV1 {
     pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
 }
 
-/// Actual check work, also retained on rejection/failure. Head evaluations are
-/// full affine action/value/uncertainty arithmetic, not Encoder calls. On replay
-/// the result is old evidence and every new-work counter/time is zero.
+/// Actual check work, also retained on rejection/failure. Head evaluations count
+/// attempted action/value/uncertainty row-arithmetic calls, not Encoder calls;
+/// an error may stop inside one call. On replay the result is old evidence and
+/// every new-work counter/time is zero.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellHeadRuntimeObjectiveAttemptV1 {
     checks: u64,

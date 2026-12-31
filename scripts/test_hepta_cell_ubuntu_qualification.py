@@ -90,6 +90,25 @@ class AdmissionTests(unittest.TestCase):
         test_record["observed_passed_tests"] = 0
         self.assertFalse(qualification.passed(test_record, stages[0], FROZEN))
 
+    def test_native_receipt_cannot_omit_new_encoder_or_dual_gate_coverage(self):
+        stage = next(
+            item for item in qualification.plan(Path("/tmp/fixture-codex"))
+            if item[0] == "06-native-trajectory-replay"
+        )
+        original = terminal_record(stage)
+        self.assertTrue(qualification.passed(original, stage, FROZEN))
+        for passed_tests in (0, 3, 14):
+            with self.subTest(passed_tests=passed_tests):
+                record = {**copy.deepcopy(original), "observed_passed_tests": passed_tests}
+                self.assertFalse(qualification.passed(record, stage, FROZEN))
+        old_command = list(original["command"])
+        index = old_command.index("native_q24_encoder")
+        del old_command[index - 1:index + 1]
+        for change in ({"command": old_command}, {"minimum_tests": 3}):
+            with self.subTest(change=change):
+                record = {**copy.deepcopy(original), **change}
+                self.assertFalse(qualification.passed(record, stage, FROZEN))
+
     def test_postprocess_needs_every_actual_admission_not_truthy_values(self):
         stages = qualification.plan(Path("/tmp/fixture-codex"))
         ready = {name: True for name, _, _ in stages}
