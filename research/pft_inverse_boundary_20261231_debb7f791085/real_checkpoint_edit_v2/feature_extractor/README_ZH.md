@@ -6,7 +6,7 @@
 
 ## 已完成的验证与执行状态
 
-`metadata_preflight_v2` 已验证六个部署源码、base manifest 的规范身份、两个
+`metadata_preflight_v3` 已验证六个部署源码、base manifest 的规范身份、两个
 adapter 的文件与 candidate 身份、32 个构造样本、16 个保护输入及 1 个开发输入。
 该事件没有导入 Torch，模型载入与前向次数均为 0。它不构成真实模型运行结果。
 真实执行只有在外部 admission、依赖安装和 root 冻结计划完成后才允许启动。
@@ -40,6 +40,7 @@ mode，结束时复核 base 哈希、所有 adapter tensor 哈希以及全部梯
 | `features` | `[n,7,768]` | 实际 `scorer.3` 输入，已经通过 GELU |
 | `scorer1_input` | `[n,7,768]` | 实际 `scorer.1` 输入，已经通过 LayerNorm |
 | `scorer1_preactivation` | `[n,7,4]` | 实际 `scorer.1` 输出的可编辑前四行，GELU 之前 |
+| `scorer1_base_preactivation` | `[n,7,4]` | 同一次前向中原 base Linear 输出的前四行 |
 | `logits`, `probs` | `[n,7]` | 完整前向价格 logits 及 softmax |
 | `action_input` | `[n,772]` | 实际 action 首层输入 |
 | `action_prelinear` | `[n,256]` | 实际 action 末层输入 |
@@ -58,6 +59,11 @@ mode，结束时复核 base 哈希、所有 adapter tensor 哈希以及全部梯
 只保留四行 preactivation 已足以研究原 profile 的 rank-two 四行编辑：该编辑
 只改变这四行的 GELU 输出，其余 764 个输出直接使用真实 `features`。这样既保留
 准确的非线性 head 重放所需信息，也不重复保存不可编辑的 preactivation。
+
+V3 额外捕获原 `scorer.1.base` 的真实前四行输出。FP32 中从完整 preactivation
+减去旧 adapter 不能唯一恢复 base 输出；仅重算四行 GEMM 的舍入也可能与原完整
+GEMM 不同。保留实际 base 分支后，候选可以只替换原 adapter 分支并沿原次序相加。
+每个父模型仅增加 5,488 字节张量载荷，不增加前向次数。V2 文件保持不变。
 
 `binding_json` 为 canonical JSON 的 uint8 数组，绑定 base/candidate/adapter
 身份、源码与输入 SHA256、partition row ID 顺序、原 tensor mask、dtype/device、
@@ -82,9 +88,9 @@ wrapper 的 900 秒绝对 monotonic deadline 跨 exec 继承，child 使用剩�
 ## 文件预算
 
 `ARTIFACT_BUDGET.json` 是基于声明形状的字节预算，不是模型实验。
-按最大 token 数与绑定信息上限估算，单父特征 NPZ 上界 3,048,272 字节，
+按最大 token 数与绑定信息上限估算，单父特征 NPZ 上界 3,054,715 字节，
 共享 head 上界 975,710 字节；两父、head 和 256 KiB terminal 预算共
-7,334,398 字节，低于总 8 MiB，且每个输入文件低于 4 MiB。
+7,347,284 字节，低于总 8 MiB，且每个输入文件低于 4 MiB。
 实际序列化仍逐文件与总量检查；任何越限都会失败，不截去科学数据来通过限制。
 
 公开源码、说明和预算可进入 Git。原始输入、adapter、运行计划、特征、head 和

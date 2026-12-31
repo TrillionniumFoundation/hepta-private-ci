@@ -1,0 +1,52 @@
+{
+  "scope": "targeted_local_statistics_weight_sum_overflow_guard_only",
+  "tests": 2,
+  "test_names": [
+    "test_weight_sum_guard.WeightSumGuardTests.test_finite_weights_with_overflowing_sum_are_rejected",
+    "test_protected_row.ProtectedRowTests.test_weighted_shard_merge_matches_raw_augmented_least_squares"
+  ],
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "wall_seconds": 0.03907830100069987,
+  "cpu_seconds": 0.04176600499999994,
+  "timing_scope": "selected_unittest_body_only_excludes_process_start_and_imports",
+  "numpy_version": "2.3.5",
+  "torch_imported": false,
+  "torch_row_check_executed": false,
+  "real_model_loads": 0,
+  "real_model_forwards": 0,
+  "physical_multinode_executed": false,
+  "source_sha256": {
+    "protected_row.py": "5c760078a732361f7d7ad1dd0c8fb40d1c4939ba2134da52d9fe3d4abde7d933",
+    "independent_checks.py": "fb2c80172a061c16d786d12af36a0c16b1a12360a782cac699ac700f7690753a",
+    "test_weight_sum_guard.py": "0795487eb80e07af446e656677b18b546fb9f6505803fe40abb97a3d36035256",
+    "test_protected_row.py": "7904865a963b2ac51a2cdda6a9def74e2561be33d59d3cba58f3db265db860a3"
+  },
+  "patch_scope_checks": {
+    "protected_row_only_expected_weight_sum_guard": true,
+    "independent_checks_only_docstring_and_scope_label": true,
+    "original_test_module_byte_identical": true,
+    "original_11_test_report_byte_identical": true
+  },
+  "original_11_test_report": {
+    "path": "NUMERICAL_CHECK_RESULTS.json",
+    "sha256": "73785a6531d18051f9e4f62176d1dc8e8073773a82a74e3fb5d347294f1c38ff",
+    "provenance": "historical_before_guard_source_version_not_rerun_for_current_source",
+    "historical_source_sha256": {
+      "protected_row.py": "bdf1c7e3d61cc0d34e9987dbf49621e738b4178a6dd22eb8f6ea352f23085efc",
+      "independent_checks.py": "530b4f4d7751ce8b2bb0edf006bc10a36840287d1690a5e5cc439475e22293ef",
+      "test_protected_row.py": "7904865a963b2ac51a2cdda6a9def74e2561be33d59d3cba58f3db265db860a3",
+      "NUMERICAL_CHECK_RESULTS.json": "73785a6531d18051f9e4f62176d1dc8e8073773a82a74e3fb5d347294f1c38ff"
+    }
+  },
+  "static_torch_linear_calls_if_completed": {
+    "before_k": 3,
+    "after_k": 3,
+    "after_h": 3,
+    "total": 9,
+    "observed_execution_in_this_validation": 0
+  },
+  "unittest_log": "test_finite_weights_with_overflowing_sum_are_rejected (test_weight_sum_guard.WeightSumGuardTests.test_finite_weights_with_overflowing_sum_are_rejected) ... ok\ntest_weighted_shard_merge_matches_raw_augmented_least_squares (test_protected_row.ProtectedRowTests.test_weighted_shard_merge_matches_raw_augmented_least_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.039s\n\nOK\n"
+}

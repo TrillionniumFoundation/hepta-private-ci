@@ -1,0 +1,84 @@
+{
+  "schema": "pft.row-obstruction-independent-review.v1",
+  "source_sha256": "0e492d055adfdb0b6452ec21ac5bbcaf6528c5ad3025b6716cfedacee19c3726",
+  "theory_sha256": "2edffec0a92a50d81a370e3fa95f9bdce3a0027bb561b742b78cd00dbf15ded4",
+  "mathematical_review": "PASS_WITH_EXPLICIT_REAL_ARITHMETIC_SCOPE",
+  "minimal_cases": [
+    {
+      "case": "strict_shortfall",
+      "expected_obstruction": true,
+      "passed": true,
+      "result": {
+        "scope": "ideal real row; mathematical adapter norm, without protection; not FP32 execution",
+        "exact_binary_rational_comparison": true,
+        "selected_sample_index": 0,
+        "target_class": 0,
+        "competing_class": 1,
+        "residual_is_positive": true,
+        "exact_squared_gap_is_positive": true,
+        "row_budget_obstructed_in_stated_scope": true,
+        "exact_squared_gap_numerator": "3",
+        "exact_squared_gap_denominator": "4",
+        "required_norm_lower_bound_display": 1.0,
+        "declared_norm_cap": 0.5,
+        "proof": "D delta >= b and ||delta|| <= rho imply b <= rho ||D|| by Cauchy-Schwarz",
+        "full_model_impossible_claim": false,
+        "numerical_pair_selection_exhaustive": false
+      }
+    },
+    {
+      "case": "boundary_is_not_obstruction",
+      "expected_obstruction": false,
+      "passed": true,
+      "result": {
+        "scope": "ideal real row; mathematical adapter norm, without protection; not FP32 execution",
+        "exact_binary_rational_comparison": true,
+        "selected_sample_index": 0,
+        "target_class": 0,
+        "competing_class": 1,
+        "residual_is_positive": true,
+        "exact_squared_gap_is_positive": false,
+        "row_budget_obstructed_in_stated_scope": false,
+        "exact_squared_gap_numerator": "0",
+        "exact_squared_gap_denominator": "1",
+        "required_norm_lower_bound_display": 1.0,
+        "declared_norm_cap": 1.0,
+        "proof": "D delta >= b and ||delta|| <= rho imply b <= rho ||D|| by Cauchy-Schwarz",
+        "full_model_impossible_claim": false,
+        "numerical_pair_selection_exhaustive": false
+      }
+    },
+    {
+      "case": "identical_features",
+      "expected_obstruction": true,
+      "passed": true,
+      "result": {
+        "scope": "ideal real row; mathematical adapter norm, without protection; not FP32 execution",
+        "exact_binary_rational_comparison": true,
+        "selected_sample_index": 0,
+        "target_class": 0,
+        "competing_class": 1,
+        "residual_is_positive": true,
+        "exact_squared_gap_is_positive": true,
+        "row_budget_obstructed_in_stated_scope": true,
+        "exact_squared_gap_numerator": "1",
+        "exact_squared_gap_denominator": "1",
+        "required_norm_lower_bound_display": null,
+        "declared_norm_cap": 100.0,
+        "proof": "D delta >= b and ||delta|| <= rho imply b <= rho ||D|| by Cauchy-Schwarz",
+        "full_model_impossible_claim": false,
+        "numerical_pair_selection_exhaustive": false
+      }
+    }
+  ],
+  "exact_gelu_lipschitz_display": 1.128904145185155,
+  "gelu_derivative_minimum_display": -0.12890414518515492,
+  "scope_notes": [
+    "The selected pair is re-evaluated as exact binary rationals; selection is numerical and cannot establish feasibility when no witness is returned.",
+    "The declared norm cap is interpreted as a real effective-row increment bound; it is not an FP32 merged-weight acceptance proof.",
+    "Joint output bound assumes a fixed encoder, LayerNorm, biases, and edits restricted to the first four scorer.1 output rows plus the last scorer row.",
+    "Single-port obstruction is not full-model impossibility."
+  ],
+  "scientific_model_executed": false,
+  "code_mutated": false
+}

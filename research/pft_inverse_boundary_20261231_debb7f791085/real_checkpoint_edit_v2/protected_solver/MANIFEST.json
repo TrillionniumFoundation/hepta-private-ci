@@ -3,15 +3,15 @@
   "files": [
     {
       "path": "protected_row.py",
-      "bytes": 10250,
-      "sha256": "bdf1c7e3d61cc0d34e9987dbf49621e738b4178a6dd22eb8f6ea352f23085efc",
-      "lines": 191
+      "bytes": 10431,
+      "sha256": "5c760078a732361f7d7ad1dd0c8fb40d1c4939ba2134da52d9fe3d4abde7d933",
+      "lines": 195
     },
     {
       "path": "independent_checks.py",
-      "bytes": 9175,
-      "sha256": "530b4f4d7751ce8b2bb0edf006bc10a36840287d1690a5e5cc439475e22293ef",
-      "lines": 142
+      "bytes": 9353,
+      "sha256": "fb2c80172a061c16d786d12af36a0c16b1a12360a782cac699ac700f7690753a",
+      "lines": 144
     },
     {
       "path": "test_protected_row.py",
@@ -21,9 +21,9 @@
     },
     {
       "path": "README_ZH.md",
-      "bytes": 5644,
-      "sha256": "0e9a9ae37556178dd70d01102b2b24c9fd081eb41428403ba18ef20751951346",
-      "lines": 51
+      "bytes": 6184,
+      "sha256": "7761613d890187e7ae8ffe30c0526355a5e5a4868bebbc31317cff8cbc8efd57",
+      "lines": 53
     },
     {
       "path": "NUMERICAL_NOTES_ZH.md",
@@ -48,6 +48,45 @@
       "bytes": 779,
       "sha256": "c3e985403ab0a6ee5aa2305d9e28875d52de94d81e7d8934f4c5caad461737a7",
       "lines": 25
+    },
+    {
+      "path": "test_weight_sum_guard.py",
+      "bytes": 959,
+      "sha256": "0795487eb80e07af446e656677b18b546fb9f6505803fe40abb97a3d36035256",
+      "lines": 19
+    },
+    {
+      "path": "WEIGHT_SUM_GUARD_CHECK_RESULTS.json",
+      "bytes": 2711,
+      "sha256": "01f20a31394ca00170dfcc7d35d3eb5fca66e6762067ec79ba730807d57ae96a",
+      "lines": 52
+    },
+    {
+      "path": "WEIGHT_SUM_GUARD_ZH.md",
+      "bytes": 3211,
+      "sha256": "4e343f7bea3f26edb917c31a6ccb7abdffc94c475e870192af4c71bc94f17974",
+      "lines": 29
     }
-  ]
+  ],
+  "historical_validation": {
+    "report": "NUMERICAL_CHECK_RESULTS.json",
+    "tests": 11,
+    "report_sha256": "73785a6531d18051f9e4f62176d1dc8e8073773a82a74e3fb5d347294f1c38ff",
+    "source_sha256": {
+      "protected_row.py": "bdf1c7e3d61cc0d34e9987dbf49621e738b4178a6dd22eb8f6ea352f23085efc",
+      "independent_checks.py": "530b4f4d7751ce8b2bb0edf006bc10a36840287d1690a5e5cc439475e22293ef",
+      "test_protected_row.py": "7904865a963b2ac51a2cdda6a9def74e2561be33d59d3cba58f3db265db860a3"
+    },
+    "status": "historical_before_weight_sum_guard; report and original tests preserved byte-for-byte; not rerun for current source"
+  },
+  "current_targeted_validation": {
+    "report": "WEIGHT_SUM_GUARD_CHECK_RESULTS.json",
+    "tests": 2,
+    "successful": true,
+    "scope": "one new overflow regression and the existing weighted-shard regression only",
+    "torch_row_check_executed": false,
+    "real_model_forwards": 0,
+    "physical_multinode_executed": false
+  },
+  "change_scope": "local_statistics finite weight_sum rejection; independent_checks docstring and scope-label correction only; no solver or acceptance-rule change"
 }

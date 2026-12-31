@@ -45,8 +45,10 @@ def check_factors(base, parent_a, parent_b, new_a, new_b, bias, protection,
 
 def torch_port_check(base, parent_a, parent_b, new_a, new_b, bias, protection,
                      features, targets, protection_atol, write_atol, update_norm_max):
-    """Three actual CPU torch F.linear operations; no model is loaded.
+    """Three CPU row paths, each with three F.linear calls; no model is loaded.
 
+    before_k, after_k and after_h contain nine calls in total if completed.
+    This static call count is not evidence that the function has been run.
     The separate full model forward remains mandatory. Run this function only
     in an admitted environment containing torch, with frozen source data.
     """
@@ -79,7 +81,7 @@ def torch_port_check(base, parent_a, parent_b, new_a, new_b, bias, protection,
             "merged_weight_delta_frobenius_f64": norm, "declared_update_norm_max": update_norm_max,
             "norm_semantics": "merge each effective row in F32, cast separately to F64, subtract, square-sum-sqrt in F64",
             "device": "cpu", "dtype": "float32", "full_model_forward_checked": False,
-            "scope": "three_F.linear_operations_only"}, outputs
+            "scope": "three_row_paths_nine_F.linear_calls_if_completed"}, outputs
 
 
 def check_sharded_solution(basis, coordinates, protection, features, residual,

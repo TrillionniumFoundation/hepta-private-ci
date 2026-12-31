@@ -38,7 +38,9 @@
 
 ## 检查结果
 
-`python test_protected_row.py` 使用标准库 unittest；当前 11 项检查全部通过。测试覆盖非零父 adapter、满秩保护的零/非零目标、冲突目标、保护与写入两类谱截断、范数预算、极小非零增量与零预算、有限输入的中间溢出、F64 通过而 F32 保存失败、非正交基/非零 prior/不等样本数的加权分片聚合，以及三段 FP32 运算顺序的舍入例。
+原版本通过 `python test_protected_row.py` 执行标准库 unittest，11 项检查全部通过；该历史结果保存在未改写的 `NUMERICAL_CHECK_RESULTS.json`。测试覆盖非零父 adapter、满秩保护的零/非零目标、冲突目标、保护与写入两类谱截断、范数预算、极小非零增量与零预算、有限输入的中间溢出、F64 通过而 F32 保存失败、非正交基/非零 prior/不等样本数的加权分片聚合，以及三段 FP32 运算顺序的舍入例。
+
+后续仅为 `local_statistics` 增加权重总和有限性拒绝；当前源版本执行了新增 overflow 回归及既有 weighted-shard 回归，共 2 项通过，未重跑上述 11 项。精确源身份、补丁范围及本次结果见 `WEIGHT_SUM_GUARD_ZH.md`、`WEIGHT_SUM_GUARD_CHECK_RESULTS.json` 和 `MANIFEST.json`。
 
 分片解还与直接由原始观测构造的增广最小二乘独立比较；原始梯度检查拒绝了有意扰动的聚合解。重复 owner、重复样本、不同 parent 均被拒绝。保存的 NUMERICAL_CHECK_RESULTS.json 明确标记真实 checkpoint、torch 端口和物理多节点均未执行。本地没有 torch，未为此安装新的模型栈。
 
@@ -46,6 +48,6 @@
 
 ## 使用限制
 
-代码只生成候选，`deployment_accepted` 始终为 false。谱截断后的数值成功不证明原精确矩阵的秩；有限保护集不覆盖所有输入；原始梯度小不说明独立任务质量提高。F32 端口检查只覆盖三段 F.linear，不覆盖 encoder、tokenizer、动作策略、独立 Outcome 或 owner 采用。所有这些身份和验收由外层固定的实验协议继续约束。
+代码只生成候选，`deployment_accepted` 始终为 false。谱截断后的数值成功不证明原精确矩阵的秩；有限保护集不覆盖所有输入；原始梯度小不说明独立任务质量提高。F32 端口检查包含 before_k、after_k、after_h 三条行路径，每条各有 3 次 F.linear，完整调用时共 9 次；此静态计数不表示本轮已经执行。它不覆盖 encoder、tokenizer、动作策略、独立 Outcome 或 owner 采用。所有这些身份和验收由外层固定的实验协议继续约束。
 
 研究文件不包含权重、用户数据、账号信息或生产路径；复制本目录运行不会读写现有模型或服务。

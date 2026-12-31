@@ -9,10 +9,10 @@
     "DEFLATE conservative compressBound addition applied to each NPY member"
   ],
   "one_parent_feature": {
-    "array_count": 50,
-    "array_payload_bytes": 3032969,
-    "zip_stored_bytes": 3046707,
-    "conservative_deflate_bound_bytes": 3048272,
+    "array_count": 53,
+    "array_payload_bytes": 3038457,
+    "zip_stored_bytes": 3053111,
+    "conservative_deflate_bound_bytes": 3054715,
     "arrays": {
       "training_features": {
         "shape": [
@@ -405,6 +405,33 @@
         ],
         "dtype": "uint8",
         "bytes": 65536
+      },
+      "training_scorer1_base_preactivation": {
+        "shape": [
+          32,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 3584
+      },
+      "protection_scorer1_base_preactivation": {
+        "shape": [
+          16,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 1792
+      },
+      "development_scorer1_base_preactivation": {
+        "shape": [
+          1,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 112
       }
     }
   },
@@ -644,9 +671,10 @@
       }
     }
   },
-  "two_parent_plus_head_terminal_upper_bytes": 7334398,
+  "two_parent_plus_head_terminal_upper_bytes": 7347284,
   "private_total_limit_bytes": 8388608,
   "private_file_limit_bytes": 4194304,
-  "spare_bytes": 1054210,
-  "passes": true
+  "spare_bytes": 1041324,
+  "passes": true,
+  "v3_increment": "actual base-Linear output for editable first four rows"
 }

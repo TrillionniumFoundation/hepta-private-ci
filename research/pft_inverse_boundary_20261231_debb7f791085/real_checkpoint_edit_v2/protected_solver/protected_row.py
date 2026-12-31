@@ -131,9 +131,13 @@ def local_statistics(basis, features, residual, weights, sample_ids, context, ow
     residual_square = float(np.dot(weights, r[0]**2))
     if not np.isfinite(s).all() or not np.isfinite(g).all() or not math.isfinite(residual_square):
         raise ValueError("Nonfinite local-statistics intermediate")
+    with np.errstate(over="ignore", invalid="ignore"):
+        weight_sum = float(weights.sum())
+    if not math.isfinite(weight_sum):
+        raise ValueError("Nonfinite global weight sum")
     return {"context": dict(context), "owner": owner, "sample_ids": list(sample_ids),
             "S": s, "g": g, "residual_square": residual_square,
-            "weight_sum": float(weights.sum()), "sample_count": n}
+            "weight_sum": weight_sum, "sample_count": n}
 
 
 def merge_statistics(shards, basis, prior, regularization, rank_atol, rank_rtol):
