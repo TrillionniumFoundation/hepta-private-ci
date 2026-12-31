@@ -6,6 +6,7 @@ on:
     paths:
       - "hia/**"
       - "codex-rs/**"
+      - "bazel/rules/hia_gnu_consumers.bzl"
       - "justfile"
       - "scripts/run-nextest.py"
       - "scripts/just-shell.py"
@@ -23,6 +24,7 @@ on:
     paths:
       - "hia/**"
       - "codex-rs/**"
+      - "bazel/rules/hia_gnu_consumers.bzl"
       - "justfile"
       - "scripts/run-nextest.py"
       - "scripts/just-shell.py"
@@ -261,6 +263,7 @@ jobs:
           python3 hia/tests/test_qualification_policies.py
           python3 hia/tests/test_qualification_transport.py
           python3 hia/tests/test_target_provenance.py
+          python3 hia/tests/test_bazel_gnu_consumer_features.py
           python3 hia/tests/test_control_candidate_profile_admission.py
           python3 hia/tests/test_consumer_cargo_artifacts.py
           python3 hia/tests/test_native_source_preparation.py

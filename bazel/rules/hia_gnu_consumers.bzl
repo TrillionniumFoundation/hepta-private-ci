@@ -44,7 +44,7 @@ _ROLES = {
     "bridge": ("codex-rs/utils/hia-native", "hia-native-gnu", "codex_utils_hia_native", _BRIDGE_FEATURES, []),
     "types": ("codex-rs/hepta-types", "hepta-types-hia-gnu", "codex_hepta_types", ["hia-native"], [_BRIDGE]),
     "cognitive-types": ("codex-rs/hepta-cognitive-types", "hepta-cognitive-types-hia-gnu", "codex_hepta_cognitive_types", [], []),
-    "retrieval": ("codex-rs/hepta-memory-retrieval", "hepta-memory-retrieval-hia-gnu", "codex_hepta_memory_retrieval", ["hia-native"], [_BRIDGE]),
+    "retrieval": ("codex-rs/hepta-memory-retrieval", "hepta-memory-retrieval-hia-gnu", "codex_hepta_memory_retrieval", ["hia-native", "hia-native-admission"], [_BRIDGE]),
     "apply-patch": ("codex-rs/apply-patch", "apply-patch-hia-gnu", "codex_apply_patch", ["hia-native"], []),
     "arg0": ("codex-rs/arg0", "arg0-hia-gnu", "codex_arg0", ["hia-native"], [_BRIDGE]),
 }
