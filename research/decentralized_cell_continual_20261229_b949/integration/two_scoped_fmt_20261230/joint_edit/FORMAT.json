@@ -1,0 +1,337 @@
+{
+  "base": "05f447ce97dd80c04e65daa54cbeed2ea39ef860",
+  "commands": [
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "fmt_head_before",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "0e1bb79cf5763f89f47a51d62808023965a4aa5c6848fa26812e1b894afb9386",
+      "wall_seconds": 0.002110704022925347
+    },
+    {
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "fmt_clean_before",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.04007945099147037
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "just_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 12,
+      "stdout_sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea",
+      "wall_seconds": 0.006898210005601868
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "05f447ce97dd80c04e65daa54cbeed2ea39ef860"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "just_fmt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 73,
+      "stdout_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+      "wall_seconds": 0.10086497501470149
+    },
+    {
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "post_format_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.009733721002703533
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--binary",
+        "--no-ext-diff",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1",
+      "exit_code": 0,
+      "label": "post_format_patch",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.005277004005620256
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+      "exit_code": 0,
+      "label": "original_head_after_fmt",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "e83cc16ed923118efc3825891a1509e545c252919c0db682c282b5aaa1bc70d0",
+      "wall_seconds": 0.0010101920051965863
+    }
+  ],
+  "format_executed": true,
+  "formatter_stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+  "head": "b94a353a6793da001234ee33af719f4bf27eb0ca",
+  "just_version": "just 1.58.0",
+  "original_head_after": "dd0d046de9ec30a6dbf89d0e2887c33fd618ef69",
+  "owning_formatter_groups": [],
+  "python_ruff_executed": false,
+  "schema": "hepta.joint-edit.actual-format.v1",
+  "scientific_execution": false,
+  "setup_sha256": "1efdb37590a9fa34149d92dd2db59c8833782944bb50ad5106c0ffcb6a98c674",
+  "source_after": [
+    {
+      "bytes": 22519,
+      "git_blob_sha1": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 23519,
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "bytes": 7838,
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "bytes": 1577,
+      "git_blob_sha1": "ca7f30d9411797d6aace38887998446ec0a3584a",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS.stderr.txt",
+      "sha256": "c4778cb976175dbdef555c9600a43b63c4b56d54cb27c1077408276b1b2eb377"
+    },
+    {
+      "bytes": 75,
+      "git_blob_sha1": "6824d217a688f2eec94e7bad07a1f8d76f0ef738",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS.stdout.txt",
+      "sha256": "b0e556d1092b82c56ff8ce609acf278610015633223d590e03b0121db2703dcd"
+    },
+    {
+      "bytes": 694,
+      "git_blob_sha1": "b7f849b8833338f0e01f9ff283ee18b03241ca14",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS_EXECUTION.json",
+      "sha256": "e161e561f71f8d4d0ad5d538202f8844eec757156ba2e49bcd37f7a913686280"
+    },
+    {
+      "bytes": 4985,
+      "git_blob_sha1": "e3f156f3ce3441e14bb0cf58cb73e5899c94f385",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/INDEPENDENT_REVIEW_ZH.md",
+      "sha256": "1411fa5069bf4fcf52dabbcbb15cb186bb9597fdd2957fe0f708109a7fcf2a4a"
+    },
+    {
+      "bytes": 1392,
+      "git_blob_sha1": "a5c1620f44fce8df89e8f66b12d8710d67c0772c",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/REVIEW_CORRECTIONS.json",
+      "sha256": "17ed730519231e00464eba7c355f98aa5095a0050583d7cec6621dcfcdfde041"
+    },
+    {
+      "bytes": 2373,
+      "git_blob_sha1": "18c71505e4a6d858aef7684d8f8d62b99330c773",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/REVIEW_CORRECTIONS.patch",
+      "sha256": "2770d008c0b13271f8becb6860dac7e2148f6f859574d3b13239496f80a315e4"
+    },
+    {
+      "bytes": 1143,
+      "git_blob_sha1": "c0b542c2855c6552ae575f83fab3c7318277a459",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/RUN_INTENT.json",
+      "sha256": "c6e09bb8ab5bcb8ee8593b03a7b39345ec09e201cbf0b6340838d60c9c05c789"
+    },
+    {
+      "bytes": 4339,
+      "git_blob_sha1": "81bc2bcbaedd844c5e354d5b81274de2ec7d2690",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/STATIC_REVIEW_RECEIPT.json",
+      "sha256": "55c9be42e7cb9a300431e7fadca6008ee48cea7a89651ff62abe295871ce59b1"
+    },
+    {
+      "bytes": 6871,
+      "git_blob_sha1": "3b6a6bb73ce356e3c87bc0de1e3b33bf9eb10c08",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/THEORY_PRE_REVIEW_ZH.md",
+      "sha256": "3441c4f95e55179ca97b860455910c18f9385df1f4f031c671cd4cb8ef6af436"
+    },
+    {
+      "bytes": 7024,
+      "git_blob_sha1": "b68d281df2104d408c6b57d50eb035c90a1e6cd2",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/THEORY_ZH.md",
+      "sha256": "b2f06cb1547fb020e9ca4086eba827c431742a38fd4e49cdcc14058c70fa82c2"
+    },
+    {
+      "bytes": 6126,
+      "git_blob_sha1": "88ceafa2c973aab6f132d664c86c4345d9133efa",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/joint_edit_interference.py",
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532"
+    },
+    {
+      "bytes": 7080,
+      "git_blob_sha1": "b2208b526449f642780891ff1f9e1f32a70d42aa",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/test_joint_edit_interference.py",
+      "sha256": "f32ecba7c33f698018947e9aa4dff2c70dceb04484d4ff052042a53614d482f4"
+    },
+    {
+      "bytes": 18117,
+      "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "bytes": 2030,
+      "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 22519,
+      "git_blob_sha1": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 23519,
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "bytes": 7838,
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "bytes": 1577,
+      "git_blob_sha1": "ca7f30d9411797d6aace38887998446ec0a3584a",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS.stderr.txt",
+      "sha256": "c4778cb976175dbdef555c9600a43b63c4b56d54cb27c1077408276b1b2eb377"
+    },
+    {
+      "bytes": 75,
+      "git_blob_sha1": "6824d217a688f2eec94e7bad07a1f8d76f0ef738",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS.stdout.txt",
+      "sha256": "b0e556d1092b82c56ff8ce609acf278610015633223d590e03b0121db2703dcd"
+    },
+    {
+      "bytes": 694,
+      "git_blob_sha1": "b7f849b8833338f0e01f9ff283ee18b03241ca14",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/CONTROLS_EXECUTION.json",
+      "sha256": "e161e561f71f8d4d0ad5d538202f8844eec757156ba2e49bcd37f7a913686280"
+    },
+    {
+      "bytes": 4985,
+      "git_blob_sha1": "e3f156f3ce3441e14bb0cf58cb73e5899c94f385",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/INDEPENDENT_REVIEW_ZH.md",
+      "sha256": "1411fa5069bf4fcf52dabbcbb15cb186bb9597fdd2957fe0f708109a7fcf2a4a"
+    },
+    {
+      "bytes": 1392,
+      "git_blob_sha1": "a5c1620f44fce8df89e8f66b12d8710d67c0772c",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/REVIEW_CORRECTIONS.json",
+      "sha256": "17ed730519231e00464eba7c355f98aa5095a0050583d7cec6621dcfcdfde041"
+    },
+    {
+      "bytes": 2373,
+      "git_blob_sha1": "18c71505e4a6d858aef7684d8f8d62b99330c773",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/REVIEW_CORRECTIONS.patch",
+      "sha256": "2770d008c0b13271f8becb6860dac7e2148f6f859574d3b13239496f80a315e4"
+    },
+    {
+      "bytes": 1143,
+      "git_blob_sha1": "c0b542c2855c6552ae575f83fab3c7318277a459",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/RUN_INTENT.json",
+      "sha256": "c6e09bb8ab5bcb8ee8593b03a7b39345ec09e201cbf0b6340838d60c9c05c789"
+    },
+    {
+      "bytes": 4339,
+      "git_blob_sha1": "81bc2bcbaedd844c5e354d5b81274de2ec7d2690",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/STATIC_REVIEW_RECEIPT.json",
+      "sha256": "55c9be42e7cb9a300431e7fadca6008ee48cea7a89651ff62abe295871ce59b1"
+    },
+    {
+      "bytes": 6871,
+      "git_blob_sha1": "3b6a6bb73ce356e3c87bc0de1e3b33bf9eb10c08",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/THEORY_PRE_REVIEW_ZH.md",
+      "sha256": "3441c4f95e55179ca97b860455910c18f9385df1f4f031c671cd4cb8ef6af436"
+    },
+    {
+      "bytes": 7024,
+      "git_blob_sha1": "b68d281df2104d408c6b57d50eb035c90a1e6cd2",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/THEORY_ZH.md",
+      "sha256": "b2f06cb1547fb020e9ca4086eba827c431742a38fd4e49cdcc14058c70fa82c2"
+    },
+    {
+      "bytes": 6126,
+      "git_blob_sha1": "88ceafa2c973aab6f132d664c86c4345d9133efa",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/joint_edit_interference.py",
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532"
+    },
+    {
+      "bytes": 7080,
+      "git_blob_sha1": "b2208b526449f642780891ff1f9e1f32a70d42aa",
+      "path": "research/decentralized_cell_continual_20261229_b949/theory/joint_edit_interference_20261230/test_joint_edit_interference.py",
+      "sha256": "f32ecba7c33f698018947e9aa4dff2c70dceb04484d4ff052042a53614d482f4"
+    },
+    {
+      "bytes": 18117,
+      "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "bytes": 2030,
+      "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    }
+  ],
+  "status": "FORMAT_COMPLETE_NO_SOURCE_CHANGE",
+  "status_after": "",
+  "tests_reexecuted": false,
+  "worktree": "/home/qian-qi/hepta-joint-edit-fmt-b949-20261230-r1"
+}
