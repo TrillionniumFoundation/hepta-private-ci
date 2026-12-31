@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,pathlib,platform,resource,time\nsource=pathlib.Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_r5_runner_v4/cloud_payload.py\")\nraw=source.read_bytes()\nexpected=\"c651ad1a3fafbd59eadc3abe2c77cb62320240080acb590aacfe82b33f4a5140\"\nif len(raw)!=122003 or hashlib.sha256(raw).hexdigest()!=expected:\n    raise RuntimeError(\"Frozen CTMC payload identity differs\")\ncg=[]\nfor line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines():\n    record={\"line\":line}\n    parts=line.split(\":\",2)\n    if len(parts)==3 and parts[0]==\"0\":\n        base=pathlib.Path(\"/sys/fs/cgroup\")/parts[2].lstrip(\"/\")\n        for name in (\"memory.max\",\"cpu.max\",\"pids.max\"):\n            path=base/name\n            if path.exists():\n                record[name]=path.read_text().strip()\n    cg.append(record)\nrecord={\"payload\":str(source),\"payload_bytes\":len(raw),\"payload_sha256\":expected,\n    \"provider\":\"HeptaRuntime ROG CPU fallback\",\"cloud_scientific_submissions\":0,\n    \"fallback_reason\":\"Colab formal plan NO_READY_ACCOUNT/INVENTORY_CAPACITY_CONFLICT; other nonquarantined account busy; Kaggle 401; prior tomas owner unresolved\",\n    \"python\":platform.python_version(),\"pid\":os.getpid(),\"affinity_before_payload\":sorted(os.sched_getaffinity(0)),\n    \"rlimit_as_before_payload\":list(resource.getrlimit(resource.RLIMIT_AS)),\n    \"cgroup_actual\":cg,\"source_only_driver\":True}\nwith pathlib.Path(\"DISPATCH_PREFLIGHT.json\").open(\"x\",encoding=\"utf-8\") as handle:\n    json.dump(record,handle,indent=2);handle.write(\"\\n\");handle.flush();os.fsync(handle.fileno())\nexec(compile(raw,str(source),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(source)})\n"
+    ],
+    "created_unix_ms": 1798723189068,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_r5_runner_v4",
+    "env_keys": [
+      "HCSN_EXECUTION_PROVIDER"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cc41b94c-13a23-4981",
+    "idempotency_key": "hcsn-state-generator-r5-20261230-v1-rog-once",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cc41b94c-13a23-4981",
+    "request_digest": "97e7eb2ec8c2e1e7cd8056b2a096ad164f061899003644c7a50c9cbda671558f",
+    "request_fingerprint": 10945976005516517863,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cc41b94c-13a23-4981"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cc41b94c-13a23-4981"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

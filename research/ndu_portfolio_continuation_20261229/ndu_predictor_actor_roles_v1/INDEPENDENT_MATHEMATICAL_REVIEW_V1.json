@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.logscore-ndu-role.independent.math.review.v1",
+  "status": "PASS_CONDITIONAL_MATHEMATICS_WITH_INTERFACE_SCOPE",
+  "author": "/root",
+  "reviewer": "/root/general_ndu_solver",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "paper": {
+    "blob": "0b44e66afaf03140d9cf500c1ce10667f8d7b454",
+    "bytes": 8714,
+    "sha256": "a31fe79b1b8e21740af7321c800750abeea0b4c6c608aa136b0d03f97c958ae6",
+    "physical_lines": 161
+  },
+  "conclusion": "18项纸面数学/接口审阅通过，无必修。固定真实π下，NDU风险惩罚log score的唯一最优报告概率在β>0且π非均匀时严格偏向1/2；合法闭盒反例成立。该结论要求区分校准预测与偏好最优输出，不否定全局NDU控制。",
+  "mandatory_findings": [],
+  "checks": [
+    {
+      "id": "L01",
+      "title": "固定物理概率与报告变量",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "期望始终按固定真实π∈(0,1)计算；q只决定log score payoff，不用q替换物理概率。不是随机action-law mixture的优化定理。",
+      "source": "paper:13-27,45-58"
+    },
+    {
+      "id": "L02",
+      "title": "闭盒与固定合同",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "q∈[ε,1−ε]、0<ε<1/2、M≥−log ε，给X_q∈[-M,0]；β≥0、βM≤1及rho>lambda≥0保原单调闭盒条件。q无关c另行固定。",
+      "source": "paper:29-43"
+    },
+    {
+      "id": "L03",
+      "title": "外层argmax不变",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "Phi严格单调，q无关c下最大化U与F等价；相同费用的固定前置确定链仍是严格单调复合。没有外推任意随机前置核或q相关费用。",
+      "source": "paper:31-43"
+    },
+    {
+      "id": "L04",
+      "title": "两点variance",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "两个值差logit(q)，两点真实权重π/1−π给Var=π(1−π)logit(q)^2；不是两个独立模态噪声的方差相加。",
+      "source": "paper:45-58"
+    },
+    {
+      "id": "L05",
+      "title": "F导数",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "均值导数为(π−q)/(q(1−q))，风险项导数为−βaℓ/[q(1−q)sqrt(1+aℓ²)]，合并分子N正确。",
+      "source": "paper:62-67"
+    },
+    {
+      "id": "L06",
+      "title": "N严格递减",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "d[ℓ/sqrt(1+aℓ²)]/dq=1/[q(1−q)(1+aℓ²)^(3/2)]，故N'=−1−βa/(...)<0，包括β=0。",
+      "source": "paper:69-74"
+    },
+    {
+      "id": "L07",
+      "title": "两端符号",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "ℓ/sqrt(1+aℓ²)在q↓0趋−1/sqrt a，在q↑1趋+1/sqrt a；N端点π+βsqrt a>0及π−1−βsqrt a<0正确。",
+      "source": "paper:76-81"
+    },
+    {
+      "id": "L08",
+      "title": "唯一全局点与clip",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "连续严格递减N唯一零点，分母始终正，F先增后减而有唯一全局最大点；闭区间最优为该点投影到[ε,1−ε]。无需假定F全域二阶严格凹。",
+      "source": "paper:83"
+    },
+    {
+      "id": "L09",
+      "title": "β=0和对称例外",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "β=0的无约束最优q0=π；π=1/2时所有β≥0最优均1/2。若π不在合同区间，beta0的可行最优也须clip。",
+      "source": "paper:83-99"
+    },
+    {
+      "id": "L10",
+      "title": "严格向1/2移动",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "π>1/2时N(1/2)>0、N(π)<0，唯一零点严格在二者之间；π<1/2由对称性。π在合同区间时中间点仍可行。",
+      "source": "paper:85-101"
+    },
+    {
+      "id": "L11",
+      "title": "合法解析反例",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "π=3/4、ε=1/8、M=3、β=1/10：log8<3且βM=3/10<1；c0与rho>lambda≥0可满足闭盒，不依赖域外风险参数。",
+      "source": "paper:103-105"
+    },
+    {
+      "id": "L12",
+      "title": "反例导数化简",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "q=π=3/4时q(1−q)=a=3/16，均值导数0、a约消，F'=-β log3/sqrt(1+(3/16)log²3)<0。小幅下降q可严格提高F及U。",
+      "source": "paper:107-113"
+    },
+    {
+      "id": "L13",
+      "title": "风险目标与校准不同",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "该NDU复合log score对非均匀π且β>0不是严格适当预测评分；这不否定控制目标，也不否定所有风险敏感目标。没有从定理推出现有模型的实际校准数值。",
+      "source": "paper:9,101,115-133,161"
+    },
+    {
+      "id": "L14",
+      "title": "类型是语义角色",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "PRED模型估计、固定环境物理P、actor动作/报告分布、critic continuation、融合权重和资源份额不能只因形状相同就互换。实际后续接口需独立role/target/version与error字段；本稿未实现这些类型。",
+      "source": "paper:119-133,145-152"
+    },
+    {
+      "id": "L15",
+      "title": "共享encoder更新边界",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "冻结预测头末层不保持共享encoder后的预测核；新encoder/preprocessing/model/state/bank须共同换代并给误差/漂移覆盖。proper score训练本身也不自动给有限数据校准保证。",
+      "source": "paper:129-141"
+    },
+    {
+      "id": "L16",
+      "title": "旧MSE动机与新定理区分",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "所读HCSN INTEGRATION的平方损失总体最优d(π_k−1/K)再softmax一般不等π；本稿却从原本proper的log score加NDU风险推另一障碍。二者不是同一训练目标/同一次实验。",
+      "source": "paper:7-9; HCSN_INTEGRATION:89-126"
+    },
+    {
+      "id": "L17",
+      "title": "偏好锚与critic边界",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "原utility anchor要求固定任务与偏好，训练critic由真实反馈/条件矩/Bellman目标锚定；本稿没有把自由改变rho/lambda/critic读数当输出质量提升。",
+      "source": "paper:121-133; UTILITY_ANCHOR:18-36"
+    },
+    {
+      "id": "L18",
+      "title": "真实覆盖和零执行",
+      "status": "PASS_CONDITIONAL_MATHEMATICS",
+      "conclusion": "161个LF物理行(末尾空项使split为162)原文完整读，bytes/SHA exact。两个引用文稿完整读用于范围核对；未读取其底层实验结果/模型或重跑，未读ARCHITECTURE并不宣称整repo审计。",
+      "source": "paper identity and basis scope"
+    }
+  ],
+  "proof_details": [
+    {
+      "name": "moments_and_derivative",
+      "text": "a=π(1−π)>0，ℓ=log(q/(1−q))，Var=aℓ²。ℓ'=1/[q(1−q)]，所以F'=N/[q(1−q)]，N=π−q−βaℓ/sqrt(1+aℓ²)。对ℓ/sqrt(1+aℓ²)求导给ℓ'/(1+aℓ²)^(3/2)，得到N'<0。此处物理π固定。"
+    },
+    {
+      "name": "existence_unique_and_direction",
+      "text": "N在0、1两端分别趋π+βsqrt(a)>0、π−1−βsqrt(a)<0；连续严格递减给唯一零点及F先增后减。π>1/2时N(1/2)>0、N(π)<0，故qβ∈(1/2,π)；π<1/2对称；π=1/2保持1/2。可行区间采用唯一最大点的clip。"
+    },
+    {
+      "name": "legal_counterexample",
+      "text": "π=3/4、ε=1/8、M=3、β=1/10满足log8<3与βM<1，c=0。q=π时分子a和分母q(1−q)约消，F'=-βlog3/sqrt(1+(3/16)log²3)<0；故真实π非驻点。无需计算qβ、拟合或数值根。"
+    },
+    {
+      "name": "why_outer_ndu_cannot_repair_calibration",
+      "text": "共同q无关费用和严格递增Phi^-1不改变F的argmax，固定前置确定链亦然。增加计算精度、模型宽度或更换实现语言不会移除目标本身的偏移；训练收敛与预测校准不是同一义务。"
+    }
+  ],
+  "interface_notes": [
+    {
+      "id": "I01",
+      "text": "PRED输出应明确为模型估计hatP或Q，并与物理环境P/本反例π分开；报告分布q作为一个确定性输出决策，不等于以q重加权真实Y。actor混合律的纯动作定理与此并不冲突。"
+    },
+    {
+      "id": "I02",
+      "text": "proper score是预测损失的总体识别性质；有限样本、容量、优化、分布/encoder改变后的校准仍需独立误差/来源/选择有效性证明，不能把proper-score训练自动记作error=0。"
+    },
+    {
+      "id": "I03",
+      "text": "PRED/actor/critic等需不同语义role、目标和version约束；该文只给接口义务，不证明现有仓库已实现这些名义类型或完成全神经训练。"
+    },
+    {
+      "id": "I04",
+      "text": "固定真实π、q无关费用、固定profile与合同区间不可删除。若q改变真实生成律或费用，需对实际物理核和费用joint law另立目标，不套此单上下文偏移公式。"
+    }
+  ],
+  "novelty_and_motivation": {
+    "HCSN_MSE": "所读9ee069…的中心化平滑标签回归+softmax失配是另一目标问题。新logscore+NDU风险反例不使用或重演其训练结果。",
+    "utility_anchor": "沿用固定外部偏好与critic目标锚定边界；不把自我抬高预测值当输出改善。"
+  },
+  "counts": {
+    "manual_checks": 18,
+    "manual_pass": 18,
+    "identity_checks": 11,
+    "identity_pass": 11,
+    "new_numerical_evaluations": 0
+  },
+  "identity": {
+    "name": "SOURCE_IDENTITY_V1.json",
+    "bytes": 2395,
+    "sha256": "d19f0f92bd8d0c7fda6e87ab4098516ff068906a1b5e98d2c24366027d7c8b27"
+  },
+  "activity": {
+    "python_ast": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "numerical_roots": 0,
+    "model": 0,
+    "provider": 0,
+    "git_ref_writes": 0,
+    "source_modifications": 0
+  }
+}

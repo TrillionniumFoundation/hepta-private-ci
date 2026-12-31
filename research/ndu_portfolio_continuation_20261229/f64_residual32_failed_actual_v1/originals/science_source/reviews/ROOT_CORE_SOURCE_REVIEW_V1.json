@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.f64-moment-residual.root-independent-source-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "reviewer": "root",
+  "author": "general_ndu_solver",
+  "source_packet": {
+    "git_blob": "eff5799f8b23aa8616466e139d1a53d453bd5184",
+    "bytes": 126448,
+    "sha256": "83f70ba8ed48fe4aa1ccb7e5537a56635e0dd9098b23b330fe010edb2042fee1",
+    "lines": 174
+  },
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 5946,
+    "sha256": "37be2d0585d3f17b0a5b304786f5c6e041ea6fc395dbbca4dc3901d7bed1cb1f",
+    "lines": 214
+  },
+  "coverage": {
+    "runtime_python_complete": 7,
+    "fixture_python_complete": 1,
+    "native_basis_complete": 2,
+    "method_complete_lines": 211,
+    "manual_checks": 32,
+    "metadata_checks": 169,
+    "metadata_passed": 169,
+    "mandatory_changes": 0
+  },
+  "manual_checks": [
+    {
+      "id": "M01",
+      "scope": "Original equation and source words",
+      "status": "PASS",
+      "finding": "Both complete Rust basis files agree with H(u)=(1+delta*rho)u+delta*lambda*log(cosh u) and the normalized count law. The new module does not accept native self-reported moments/residuals and does not alter numerical_error_bound=None."
+    },
+    {
+      "id": "M02",
+      "scope": "Binary64 exact decoding",
+      "status": "PASS",
+      "finding": "Normal exponent e-1075, subnormal exponent -1074, signed mantissas and rejection of exponent2047 are correct. Boolean words/counts are rejected; source bytes preserve both signed zeros while exact rationals identify their values."
+    },
+    {
+      "id": "M03",
+      "scope": "Finite declared domain",
+      "status": "PASS",
+      "finding": "All atoms, including zero-count ones, are checked in [-M,0]; 1..4 u32 counts sum to1..1e9. Delta/M use the original exact 1e-8 word and real admission is explicitly separate from native floating admission."
+    },
+    {
+      "id": "M04",
+      "scope": "Moment and monotonicity",
+      "status": "PASS",
+      "finding": "Centered weighted variance equals E[Y^2]-mu^2. The derivative p_j[1-beta*(y_j-mu)/sqrt(1+V/delta)] is nonnegative under beta*M<=1, so the risk-adjusted continuation lies in [-M,0]."
+    },
+    {
+      "id": "M05",
+      "scope": "Invariant box",
+      "status": "PASS",
+      "finding": "The two lower bounds on M-log(cosh M) imply the strict capacity inequality. H(-M)<-M-delta*R<=q<=H(0) and rho>lambda give a unique real root in the declared box."
+    },
+    {
+      "id": "M06",
+      "scope": "Derivative bounds",
+      "status": "PASS",
+      "finding": "1+delta*(rho-lambda) and1+delta*(rho+lambda) are valid global lower/upper derivatives. The upper derivative is deliberately conservative on the negative box."
+    },
+    {
+      "id": "M07",
+      "scope": "Square-root enclosure",
+      "status": "PASS",
+      "finding": "isqrt(floor(A*2^192/B)) and the rational grid endpoints enclose sqrt(A/B); final square comparisons retain a valid outward enclosure. The equality branch returns an exact point and no host float is used."
+    },
+    {
+      "id": "M08",
+      "scope": "Stable risk identity",
+      "status": "PASS",
+      "finding": "beta*V/(sqrt(1+V/delta)+1) equals beta*delta*(sqrt(1+V/delta)-1). Positive numerator and denominator reverse the endpoint selection correctly; beta=0 and V=0 skip only the relevant operations."
+    },
+    {
+      "id": "M09",
+      "scope": "Small logcosh bound",
+      "status": "PASS",
+      "finding": "The derivative argument proves x^2/2-x^4/12<=log(cosh x)<=x^2/2. The exact threshold 2^-24 uses the small branch; lambda=0 is explicitly represented as an unevaluated None."
+    },
+    {
+      "id": "M10",
+      "scope": "Cosh positive tail",
+      "status": "PASS",
+      "finding": "The n=0..24 prefix is lower; t25/(1-x^2/(51*52)) bounds the full positive remainder for |x|<=4. The denominator is positive and the series-width estimate used by the binade proof is valid."
+    },
+    {
+      "id": "M11",
+      "scope": "Binade normalization",
+      "status": "PASS",
+      "finding": "The bit-length estimate followed by one exact comparison returns floor(log2 C_L). The proven C_L<81 gives0<=k<=6; scaled endpoints lie in[1,5/2], including the upper tail."
+    },
+    {
+      "id": "M12",
+      "scope": "Atanh log and log2",
+      "status": "PASS",
+      "finding": "The41 terms through t^81/81 and tail2*t^83/[83*(1-t^2)] enclose log y for t=(y-1)/(y+1). The same method at t=1/3 encloses log2; nonnegative k preserves endpoint direction."
+    },
+    {
+      "id": "M13",
+      "scope": "Residual interval",
+      "status": "PASS",
+      "finding": "q and H(v) use outward endpoints, so [H_L-q_U,H_U-q_L] contains the exact residual of the supplied words. There is no replacement by the native observed floating residual."
+    },
+    {
+      "id": "M14",
+      "scope": "Absolute error and root interval",
+      "status": "PASS",
+      "finding": "Mean-value bounds give max(abs(a),abs(b))/D_lower and the sign-separated lower error. Clipping the upper error by M is valid because both points lie in the box. The root uses the symmetric enclosure intersected with[-M,0]."
+    },
+    {
+      "id": "M15",
+      "scope": "Minimum upward F64 word",
+      "status": "PASS",
+      "finding": "Integer binary search over nonnegative finite words is monotone, takes at most63 steps, and verifies both coverage and predecessor minimality. A positive error below the smallest subnormal returns word1 rather than zero."
+    },
+    {
+      "id": "M16",
+      "scope": "Small-branch width",
+      "status": "PASS",
+      "finding": "The subnormal x^4 denominator bound is below4300 bits after combining the factor12. Decoding finite input words remains bounded before any real-domain rejection."
+    },
+    {
+      "id": "M17",
+      "scope": "Large-branch width",
+      "status": "PASS",
+      "finding": "For x>2^-24, denominator d<=2^76. d^50*50!, the positive cosh-tail denominator, B^81*81! and the83rd-order log tail yield the documented<400000-bit normalized majorant, including log2 and the final root/error operations."
+    },
+    {
+      "id": "M18",
+      "scope": "Moment intermediate width",
+      "status": "PASS",
+      "finding": "The central-square prefixes share N^2*2^2148 as a denominator; the final pre-reduction division has at most N^3*2^2148. Normalized V then satisfies the tighter second-moment identity bound used for risk."
+    },
+    {
+      "id": "M19",
+      "scope": "Raw arithmetic gates",
+      "status": "PASS",
+      "finding": "All Fraction construction is preceded by raw integer-size checks. Cross products/additions are checked against1048576 bits and normalized results against524288 bits; the fixed-domain proof fits inside these caps."
+    },
+    {
+      "id": "M20",
+      "scope": "Independent operation accounting",
+      "status": "PASS",
+      "finding": "Manual source recount gives admission118, moments41, remaining main path99, logcosh680 and upward-word336: total1274<4096. The680 logcosh count includes three185-primitive log enclosures; this is a logical primitive bound, not CPU work or fees."
+    },
+    {
+      "id": "M21",
+      "scope": "Cooperative deadline semantics",
+      "status": "PASS",
+      "finding": "Each primitive checks the monotonic deadline before and after work; expired state persists and the final return is checked. One bigint operation is not preemptible and no guarantee of successful completion for every valid input within5s is made."
+    },
+    {
+      "id": "M22",
+      "scope": "Refusal accounting",
+      "status": "PASS",
+      "finding": "operation_limit1 reaches attempts2/completed1; a preexpired deadline reaches attempts1/completed0. Unexpected exceptions remain unexpected. These fixtures cover only early budget expiry and preexpiry, as documented."
+    },
+    {
+      "id": "M23",
+      "scope": "Binary evidence capacity",
+      "status": "PASS",
+      "finding": "MNI1 length70+12k<=118 and MNE1 has20 fixed optional rational coordinates. With65536 bytes per numerator/denominator, the stated2621773-byte maximum and3MiB cap follow. Base64 bounds do not authorize decimal Fraction serialization."
+    },
+    {
+      "id": "M24",
+      "scope": "Declared negative paths",
+      "status": "PASS",
+      "finding": "The22 fixed mutations match the intended first code/nominal exception by source order. Zero-count out-of-box values are rejected; resource-parameter and other uncovered negative branches are explicitly listed as untested."
+    },
+    {
+      "id": "M25",
+      "scope": "Linear and subnormal anchors",
+      "status": "PASS",
+      "finding": "P01..P05 hand identities are correct, including P03 mean-11/40, variance149/1600, error1/80 and P04 exact error2^-1076 with upward word1. These are synthetic inputs, not observed native outcomes."
+    },
+    {
+      "id": "M26",
+      "scope": "Sqrt5 anchor",
+      "status": "PASS",
+      "finding": "P06 has root-sqrt5/8 and error(sqrt5-2)/8. Squaring positive transformed rational endpoints gives an independent algebraic containment check without invoking another square-root approximation."
+    },
+    {
+      "id": "M27",
+      "scope": "Log threshold and endpoint anchors",
+      "status": "PASS",
+      "finding": "P07 and P08 have exact root0 and exact nonzero candidate magnitudes on opposite threshold sides. P09 has errorM=4, forcing the clipped upper error to4 and root enclosure[-4,0]."
+    },
+    {
+      "id": "M28",
+      "scope": "Joint nonlinear anchor scope",
+      "status": "PASS",
+      "finding": "P10's residual lies in[-83/120,-5/8] and its true error in[1/4,83/180]. Agreement with this coarse range is only a sign/scale check and is not a high-precision independent oracle."
+    },
+    {
+      "id": "M29",
+      "scope": "Dependencies and import scope",
+      "status": "PASS",
+      "finding": "All7 runtime modules and the fixture were read completely. Only bounded exact rational/word logic and stdlib definitions are used; no native solver, model, network, filesystem write or scientific work was invoked by this review."
+    },
+    {
+      "id": "M30",
+      "scope": "Provenance and unclosed integration",
+      "status": "PASS",
+      "finding": "The proof concerns exactly the supplied words. Native origin, model error, count-law projection error, physical cost and full natural-input calibration remain unknown. This source is not an HIA implementation or native-origin authenticated result."
+    },
+    {
+      "id": "M31",
+      "scope": "Qualification boundary",
+      "status": "PASS",
+      "finding": "The10P22R design is fixed but unexecuted. A concrete wrapper must preserve all inputs before candidate execution, originals before independent reads, exact first failures, complete artifact capacities and a terminal process-tree receipt."
+    },
+    {
+      "id": "M32",
+      "scope": "Scope and required changes",
+      "status": "PASS",
+      "finding": "No mandatory core mathematical or source correction was found within the declared finite domain. Actual qualification, timings, native provenance and downstream integration remain open and must not be inferred from this source review."
+    }
+  ],
+  "metadata_attachment": {
+    "path": "ROOT_SOURCE_METADATA_REVIEW_V1.json",
+    "bytes": 28888,
+    "sha256": "534a5e1b669031bcf4c1fd90ecac7ca1444da1483740826d6d06a363d55320b2",
+    "lines": 994
+  },
+  "actual_review_activity": {
+    "full_immutable_text_reads": true,
+    "metadata_hashing": true,
+    "ast": 0,
+    "imports": 0,
+    "fixture_calls": 0,
+    "candidate_calls": 0,
+    "reference_numerical_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "git_ref_updates": 0
+  },
+  "next": "Prepare and independently review a concrete bounded32-case qualification/retention wrapper and Runtime RUN. This review does not itself authorize a scientific invocation.",
+  "history": "All23 source files are unchanged; no old experiment, UNKNOWN, or native numerical_error_bound was overwritten."
+}

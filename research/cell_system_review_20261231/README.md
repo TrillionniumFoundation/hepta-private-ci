@@ -17,6 +17,12 @@
 | [HX_RAW_ARTIFACT_RECHECK_ZH.md](HX_RAW_ARTIFACT_RECHECK_ZH.md) | 固定 BASE 的真实 Colab 结果、原 ZIP/完整叶覆盖/全部失败尝试及精确保存误差复核 |
 | [HX_PUBLISHED_RESULT_RECHECK_ZH.md](HX_PUBLISHED_RESULT_RECHECK_ZH.md) | 先期摘要与六源身份核验；保留近似展示的一个 ULP 差异 |
 | [hx_review/README.md](hx_review/README.md) | 纯标准库复核脚本、固定输入布局与复现范围 |
+| [STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md) | 新公开 belief/semantic/native 恢复材料、两项任务门失败与 38 项保存记录复核 |
+| [stem_review/README.md](stem_review/README.md) | 固定 137 文件索引、实际标准库检查器及复现输入布局 |
+| [HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md) | 有限时间/稳态接口、三常场结果、R8/R9实际源、带噪异步初始包络修正及正重心失败 |
+| [R9_CONTRACTION_STATIC_RECHECK.json](R9_CONTRACTION_STATIC_RECHECK.json) | 固定两cell常数、保持盒、保护编辑与异步反例的10项有理检查 |
+| [R8_SAVED_RESULT_RECHECK.json](R8_SAVED_RESULT_RECHECK.json) | R8原真实成功结果、实际F64/F32参数及36项保存记录/有理算术复核 |
+| [FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md](FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md) | 新参数区间公式的独立复核及实际模型族限定 |
 | [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
 | [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
 | [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
@@ -36,7 +42,15 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
 
-并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7节。
+并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7、9节。
+
+最新公开的 belief 恢复材料另有 1,536 条轨迹：numeric_base 与 numeric_h25 都为 1,362 条正确，但原逐族任务门均失败，新增独立样本为 0。原 native 摘要报告 95 次 owned 调用；本次逐字节核验源码、模型和完整 gz 记录，没有再运行机器码。固定 22a62c0 的 35 文件与历史 589c5815 的 102 依赖、38 项保存记录检查一致。详见[恢复材料审核](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)。
+
+连续反馈的时间域与稳态公式进一步明确了 Cell 的工作区：负尾漂移可有有限均值持续发放；零尾漂移为无限均值临界；正尾漂移最终停止发放。新写入区间公式同时限制场误差与实际 c 的误差，内区余项和时间离散分别入账。随后固定93e72da7已发布R8的唯一真实执行：在原FIELD上直接编辑单个尾漂移，实际F64/F32写入分别通过原1e−10/1e−7稳态频率门；原科学阶段10.261038691秒。本审计另有36项保存身份/有理算术复核通过，新的求根调用为0。该局部成功与R4/恢复面板的任务门失败分别保留。
+
+新增固定 `f01bb236` 审查读取R8资格程序、R9耦合推导/编译源以及正重心的已完成阴性结果。R9带噪异步界已补上初始误差地板；确切反例表明E_init=0时不能直接递推首周期epsilon。独立10项有理检查通过，未调用字段编译或网络求值。另核三常场已保存结果的12项摘要/端点检查；正重心面板则保留原15/36检查点失败，不以三常场或静态耦合结论覆盖它。
+
+新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；当前阶段的编译/测试终态尚未取得。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
 
 ## 固定身份与发布
 
@@ -56,3 +70,15 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 阅读每项结论时同时核对对象、固定源码、执行环境与范围。证明是充分条件；样例是有限检查；Rust回归、HIA原生资格、任务收益和真实owner采用分别验收。原始失败、UNKNOWN和未执行状态保留，不用一次新运行覆盖旧身份。
 
 首条完整改进闭环沿原规划的只读memory retrieval ranking→真实outcome→delayed correction展开，保持single writer、operation身份、独立评价和cold next-use。Cell tick时间不冒充外部action时钟；精确事实MEM不强套严格收缩；胶质/稳态类机制先作为横切功能检验。完成这个切片后，仍须用多代独立未来任务和同全成本对照证明改进器自身的贡献。
+
+## R8 完整原始归档的后续复核
+
+此前的36项保存摘要复核现已补充完整原始包审查：6,534,664字节ZIP的SHA256与Git blob一致，31个成员/30项manifest、12份固定源码、完整1,253条日志、1,006个传播步骤全部读取。独立标准库检查核对106,636个残差系数恒等式、64,384个舍入条件及全部保存查询/资源链，实际exit 0。原求解器未导入，新增科学执行为0；原R8科学10.261秒和此前任务失败分别保留。
+
+完整报告、机器结果、只读核验器与固定源码输入重建方法见[R8原始归档独立审查](R8_RAW_ARTIFACT_INDEPENDENT_REVIEW_ZH.md)。这补齐的是原始材料及有限保存代数的一致性，不把它记作独立ODE证明、网络动态实验或Cell/Agentd运行时采用。
+
+## R9/R10 实际字段结果的后续复核
+
+固定 `e5f6da5` 已有两份原成功执行回执：R9 两 cell 耦合字段与 R10 物理时钟字段均经过一次实际写入及读回，不能继续记作早期 source-only 状态。新的独立标准库检查重新读取八份固定输入，按各自 F64/F32 的真实 R8 查询核对字段 hex、原 manifest、一次舍入、全盒顶点和精确分数界，实际 282 项检查通过；没有重跑原 compiler、ODE 或网络。
+
+R9 的分量固定点误差界分别约 `1.059e−12`、`1.260e−6`；R10 保留原 c 和物理 h，按 `1/(h+s*mean)` 重算后误差界约 `7.230e−13`、`5.826e−9`，全部满足各自原门。这是保存字段与条件推导的一致性，尚无耦合轨迹或 Agentd 采用。完整报告、原执行身份、计时范围与可复核脚本见 [R9/R10 保存结果审查](r9_r10_saved_review/R9_R10_SAVED_RESULT_REVIEW_ZH.md)。

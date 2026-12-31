@@ -1,0 +1,226 @@
+{
+  "schema": "hepta.finite-calibration.independent-source-math-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "author": "ROOT",
+  "reviewer": "natural_inputs_decoder",
+  "scope": {
+    "full_paper_lines": 184,
+    "full_rust_core_lines": 134,
+    "full_tests_lines": 72,
+    "full_metadata_originals": 12,
+    "prior_belief_theorem": "Previously independently reviewed; reused as an explicitly pinned mathematical basis",
+    "manual_checks": 24,
+    "required_revisions": 0,
+    "read_method": "Git immutable bodies plus exact existing functions.store originals; UTF-8 byte/line/SHA metadata only"
+  },
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_map_blob": "cd5be95fbdd8a87ae6420a7cc88738d90570b01e",
+    "source_freeze": {
+      "path": "SOURCE_FREEZE_V1.json",
+      "bytes": 2100,
+      "sha256": "a7e6c0dabaf484a03f8f821a8d9a81d9b92440a3aca4c5a1b396e0587924ecde"
+    },
+    "paper": {
+      "path": "FINITE_INPUT_CALIBRATION_AND_POLICY_V1_ZH.md",
+      "bytes": 13510,
+      "sha256": "1eed6e7df70895ac20ceba74817bcb910ad71d0e73f02294f103b0acccba2122",
+      "lines": 184,
+      "git_blob": "a62e3b8a608d8e4a889de7a456573e76d624f3a1"
+    },
+    "core": {
+      "path": "source/research_count_confidence.rs",
+      "bytes": 4321,
+      "sha256": "80af744e32c12512e0138375c57aae6da96922dfcbab8b83213c6a74fbc67462",
+      "lines": 134,
+      "git_blob": "a5be1020c4de09030efa27d00adf5085671cc78e"
+    },
+    "tests": {
+      "path": "source/research_count_confidence_tests.rs",
+      "bytes": 3299,
+      "sha256": "276033313e707818616fe4f8a6db3ae6de5a6b3246e64bc21b9fb46c8b60c8ba",
+      "lines": 72,
+      "git_blob": "0314c018cec836e9a67a35d733af259dfcbd0238"
+    }
+  },
+  "findings": [
+    {
+      "id": "M01",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "固定统计对象与完整结果集",
+      "finding": "初始联合 p(c,s)、每个阶段/记忆/状态/动作行、终止评分和费用共同冻结；状态标签及有限 Markov 充分性是外部前提，源码没有将模型自报标签当真值。"
+    },
+    {
+      "id": "M02",
+      "status": "PASS",
+      "subject": "单侧 Hoeffding 到 TV",
+      "finding": "TV=max_A(qhat(A)-q(A))；非空真子集有 2^d-2 个，补集覆盖反方向，所以式(3)不额外乘2。相等边界以 Pr(TV>epsilon) 与共同事件 TV<=epsilon 配对。"
+    },
+    {
+      "id": "M03",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "clip、singleton 与 n=0",
+      "finding": "e=1 时覆盖由 TV<=1 确定成立，不需要让未截断 Hoeffding 数值小于 alpha。真实声明域仅一个结果时 e=0，包括 n=0；多结果无样本用 e=1 和固定合法备用律，不能宣称学到 posterior。"
+    },
+    {
+      "id": "M04",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "共同事件与独立性",
+      "finding": "逐行 iid、预定样本量和预先分配 alpha_j 给式(5)；跨行无需独立。不得将事后选择行、可选停样或数据依赖 alpha 未经新证明代入。这里是原前提的适用范围，非新增源码门。"
+    },
+    {
+      "id": "M05",
+      "status": "PASS",
+      "subject": "多根 forest 质量加权递归",
+      "finding": "对各 c 的锥内 F=wU 差逐层求和，使用已审 A/B 界；终端 |Delta F|<=M|Delta w| 给 L_D=M A^D+B sum A^k。零质量以 |F|<=Mw 延拓，不引入 1/p_c。"
+    },
+    {
+      "id": "M06",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "叶路径与目标语义",
+      "finding": "式(7)要求共同完整可见策略、相同历史费用和终止 G；终止评分揭示属于完整叶历史。目标 sum_c p_c U_c 是观察输入后的条件效用平均，论文明确它不同于再加一层未观察输入风险。"
+    },
+    {
+      "id": "M07",
+      "status": "PASS",
+      "subject": "初始联合耦合与所有策略同时覆盖",
+      "finding": "先耦合 (c,s)，首次差异前可见历史和动作相同，再逐阶段耦合共同模型行。统一最坏行半径给 TV<=min(1,e0+sum epsilon_t)，对共同完整策略类逐个确定成立，故无需按策略数再并集。"
+    },
+    {
+      "id": "M08",
+      "status": "PASS",
+      "subject": "总体值与罕见输入边界",
+      "finding": "L1=2TV 给 E=min(M,2L_D delta)，盒宽 M 提供截断。该总体目标界不推出每个稀有输入的条件误差，也不推出 Bayes 梯度稳定；原文已区分。"
+    },
+    {
+      "id": "M09",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "计数投影的附加误差",
+      "finding": "sum delta_t 只能解释为每个完整可见历史/动作上已验证的条件观察行 TV 上界；必须保留共同终止/费用/策略语义。单有计数位宽、边际误差或 q<=29 不足。文中的接口条件仍为外部义务，不是本 u64 函数建立的事实。"
+    },
+    {
+      "id": "M10",
+      "status": "PASS",
+      "subject": "规划 regret 与新旧策略接受",
+      "finding": "共同事件给两次 E，得到式(10) 2E+epsilon_plan；数值新旧各误差 nu_new/nu_old 再相加，式(11)严格大于阈值才保证真实 J 严格改善。未知 nu/物理费差不能填0。"
+    },
+    {
+      "id": "M11",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "重复使用数据与权重更新",
+      "finding": "共同模型行事件可供固定目标下反复选 actor/critic 策略；改变 decoder/HCSN、encoder 分组或终止任务会改变算子/数据对象，原事件不能自动覆盖。预先确定的有限版本可以合并行集合统一分配 alpha。"
+    },
+    {
+      "id": "M12",
+      "status": "PASS",
+      "subject": "样本量常数",
+      "finding": "将 epsilon=(tau-epsilon_rest)/(4 L_D(D+1)) 代入 1/(2 epsilon^2)，系数为8，式(13)正确。其余误差先转换为 regret 量纲；每行满足要求，不能用平均样本量代替。"
+    },
+    {
+      "id": "M13",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "样本与物理意义",
+      "finding": "实际原 count、dyadic/整数投影律、真实执行律分开；完整自然状态标签、独立试验和实际费用尚未提供。argmax 反例用于说明分类准确率不足，并非新增执行证据。"
+    },
+    {
+      "id": "M14",
+      "status": "PASS",
+      "subject": "log2 上界",
+      "finding": "atanh(1/3) 的首项为2/3；其余项以 1/(2ell+1)<=1/3 控制，几何尾是1/36，合为25/36。尾界方向为上界，足以放宽半径。"
+    },
+    {
+      "id": "M15",
+      "status": "PASS",
+      "subject": "上整除与 dyadic 根半径",
+      "finding": "A=25(d+k)Q^2、B=72n；z=ceil(A/B)，a=ceil(sqrt(z)) 的整数性质使 a^2 B>=A。a<Q 时 Hoeffding 失败率 <=2^-k；a=Q 时以确定性 TV 上界处理。无需浮点或对数。"
+    },
+    {
+      "id": "M16",
+      "status": "PASS",
+      "subject": "所有 u64 中间量",
+      "finding": "16 个 u32 的和严格小于2^36；准入后 n<=10^9。A<=25*79*2^40<2^51，B<2^37，ceil 商不溢出，mid^2<=2^40。所有移位在有效域内，正样本门先于除法。"
+    },
+    {
+      "id": "M17",
+      "status": "PASS",
+      "subject": "准入与退化分支先后",
+      "finding": "结果宽度、k、r 和实际样本总量均先检查，再返回 singleton/n=0。无效 k/r 或巨大 singleton 样本不能被退化分支放行；计数零不被删去缩小 d。"
+    },
+    {
+      "id": "M18",
+      "status": "PASS",
+      "subject": "二分不变量与步数",
+      "finding": "统计分支有 0<z<Q^2，lo^2<z<=hi^2。区间从 Q=2^r 开始，每步长度减半，最多 r<=20 步；返回最小整数 hi 满足平方门。r=0 的多结果正样本只能走饱和分支。"
+    },
+    {
+      "id": "M19",
+      "status": "PASS",
+      "subject": "失败预算的精确减法",
+      "finding": "所有指数先验证1..63；单位为2^-63，预算和各单位移位0..62。checked_sub 不足即 false，不会溢出；晚出现非法指数仍优先 Err。4096 行上限在进入循环前检查。"
+    },
+    {
+      "id": "M20",
+      "status": "PASS_MANUAL_NOT_EXECUTED",
+      "subject": "三个平方边界锚",
+      "finding": "d+k=72、Q=256 时 A/B=25*65536/n。n=1600 得1024；n=1599 的上整除为1025；n=1601 的上整除为1024。因此手锚32/33/32正确，未运行候选。"
+    },
+    {
+      "id": "M21",
+      "status": "PASS_MANUAL_NOT_EXECUTED",
+      "subject": "最大域及独立 u128 测试表达",
+      "finding": "d2/k1/r20/n1e9 的 33^2*72*10^9 <75*2^40 <=34^2*72*10^9，故锚34正确。另一最大域测试用独立交叉平方两不等式验证最小性；测试端积小于2^77，u128 足够，非生产 u64 证明的运行替代。"
+    },
+    {
+      "id": "M22",
+      "status": "PASS_SOURCE_COUNT_NOT_EXECUTED",
+      "subject": "6 个测试与22次固定调用",
+      "finding": "confidence 调用数按四个测试分组3+3+2+6=14；budget 调用4+4=8；共6测试22调用。声明的路径覆盖与源码一致，实际0调用，未编译或运行测试。"
+    },
+    {
+      "id": "M23",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "Rust API与输出含义",
+      "finding": "两个函数仅返回保守半径/预算判断及有界搜索次数，不接收概率真值或自然独立性证明。export fragment 与本文件类型/函数名相符；真正 crate 集成、格式化、编译、HIA ABI/验证器仍待后续独立执行门。"
+    },
+    {
+      "id": "M24",
+      "status": "PASS_WITH_SCOPE",
+      "subject": "原件及未知范围",
+      "finding": "12个 immutable 原件逐字内容、byte/line/SHA 全一致，10payload freeze 对照一致。局部 W/ROG 没有新增读写/after-hash；不把 immutable 验证记作本地执行。自然校准、count来源、物理费差、编译/测试/HIA结果保持未知。"
+    }
+  ],
+  "required_revisions": [],
+  "scope_notes": [
+    "The confidence event presupposes fixed exhaustive semantics, predeclared sample counts/failure allocation, and iid observations within each calibrated row. Neither this source review nor the count function validates those actual statistical premises.",
+    "Added count-projection delta_t must be a genuine uniform conditional observable-history row TV bound with common complete policy/cost/terminal semantics; an integer width or marginal count assertion is not enough.",
+    "Actor/critic reuse is policy selection under the same true finite task/operator. Freely changing critic utility or generator weights is not covered by the same calibration event.",
+    "This source is a conservative u64 statistical-radius component. No current natural sample, live HCSN calibration, Rust crate integration, compiled test, provider work or HIA execution is newly established."
+  ],
+  "planned_only": {
+    "test_functions": 6,
+    "count_confidence_calls": 14,
+    "failure_budget_calls": 8,
+    "total_calls": 22,
+    "actual_test_calls": 0
+  },
+  "operations": {
+    "source_text_reads": true,
+    "metadata_hashes": true,
+    "AST": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "radius_evaluations": 0,
+    "root_solves": 0,
+    "model_calls": 0,
+    "compilations": 0,
+    "tests": 0,
+    "provider_jobs": 0,
+    "git_ref_updates": 0
+  },
+  "local_state": {
+    "new_local_readback": false,
+    "new_local_after_hash": false,
+    "reason": "Workspace is full/unreliable; review is preserved as immutable blobs and complete in-memory bodies, not represented as local execution."
+  },
+  "decision": "No mathematical or source blocker was found in this frozen scope. Any actual execution remains subject to ROOT/Runtime's concrete source, environment and RUN gate."
+}

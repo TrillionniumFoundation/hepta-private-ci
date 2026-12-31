@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.f64-residual-qualification.run-requirements.v1",
+  "status": "SOURCE_ONLY_NO_CONCRETE_RUN_NO_EXECUTION_AUTHORITY",
+  "actual_run": null,
+  "route": null,
+  "provider": null,
+  "job_key": null,
+  "scientific_entry": "qualify_f64.py",
+  "command_shape": [
+    "PINNED_PYTHON_3_12",
+    "-I",
+    "-B",
+    "SOURCE_ROOT/qualify_f64.py",
+    "--source-root",
+    "SOURCE_ROOT",
+    "--source-freeze",
+    "SOURCE_ROOT/SOURCE_FREEZE_V1.json",
+    "--source-freeze-sha256",
+    "CANDIDATE_CONTROL_PROVIDES_EXACT_FREEZE_SHA",
+    "--output",
+    "FRESH_OUTPUT"
+  ],
+  "science": {
+    "cpu_affinity": 1,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 4194304,
+    "total_output_bytes": 67108864,
+    "phase_seconds": 180,
+    "core_duration_ns": 5000000000,
+    "core_operation_limit": 4096,
+    "case_override_only": [
+      "R21 operation_limit=1",
+      "R22 deadline_ns=0"
+    ]
+  },
+  "tree": {
+    "maximum_seconds": 240,
+    "external_subreaper_required": true,
+    "success_requires_ECHILD": true,
+    "science_source_does_not_claim_tree_quiescence": true
+  },
+  "outer": {
+    "maximum_seconds": 300,
+    "stdout_bytes_cap_proposal": 4194304,
+    "stderr_bytes_cap_proposal": 4194304,
+    "delivery_inclusive_capacity": "separate concrete transport cap; all original failures retained"
+  },
+  "final_acceptance": [
+    "original pinned source/materialization exact",
+    "single authorized invocation with no retry",
+    "science exit0",
+    "external supervision passed and ECHILD",
+    "normal153 exact files and complete inclusive manifest",
+    "no FAILURE/PARTIAL/RETENTION_FAILURE artifact",
+    "both phase and outer resource receipts",
+    "independent actual readback"
+  ],
+  "fixed_calls": {
+    "fixture_factories": 2,
+    "typed_input_snapshots_normal": 96,
+    "candidate": 32,
+    "positive_returns_expected": 10,
+    "expected_refusals": 22,
+    "postseal_blueprints": 32,
+    "postseal_positive_wire_reads": 10,
+    "extra_root": 0,
+    "reader_kernel": 0,
+    "reader_sqrt_log": 0,
+    "native": 0,
+    "neural": 0
+  },
+  "fixed_work_bounds": {
+    "candidate_attempts_including_first_over": 131104,
+    "reader_operations": 40000,
+    "reader_first_over_attempt": 40001,
+    "reader_integer_bits": 4194304
+  },
+  "unknown": {
+    "python_patch": null,
+    "executable_sha256": null,
+    "actual_seconds": null,
+    "actual_work": null,
+    "aggregate_memory_verification": null,
+    "physical_cost": null,
+    "native_origin": null,
+    "calibration": null
+  }
+}

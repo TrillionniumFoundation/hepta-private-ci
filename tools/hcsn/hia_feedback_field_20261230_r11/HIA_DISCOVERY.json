@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.hcsn.financial-feedback.hia-source-discovery.v1",
+  "scope": "read_only_source_and_contract_review_no_new_native_execution",
+  "reference_commit": "44b294b640ed4997acfd995b41ea763dd0eccfb4",
+  "source_references": [
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/emit.py",
+      "git_blob": "91b37d209838fd147588d64be8868eed365b7793"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/service.py",
+      "git_blob": "be16c726a4cce69909c1daf661fc14b91733f21b"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/qualify_native.py",
+      "git_blob": "6ac89562b7c1e62f5303a63f7a64f82e454d5cc0"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/coefficients.py",
+      "git_blob": "6ca6c756db3502b6b4bfc844a21c9e6b908ed078"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/PROTOCOL_ZH.md",
+      "git_blob": "dcd5bae9635ddda7a18f2356c9ea03b1fc67a969"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/THEOREM_ZH.md",
+      "git_blob": "72054c505258a0512278b1c27a9b888739fce9a2"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/README_ZH.md",
+      "git_blob": "caccdbc531055804b74bb35329466632cf3a0104"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "73e3bf709d7ed1fe721708c29400ca84c5fc65ac"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_fixed_20261230_r2/SERVICE_BUILD.json",
+      "git_blob": "00a073e7f2953b18f2a1b1a2158283eb16253695"
+    }
+  ],
+  "observed_installation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "observed_backend_profile": "hepta.hia.program.direct-linux-x86_64.v1",
+  "observed_backend_schema": "hepta.hia.agent.backend-profile.v1",
+  "external_abi": "v1 integer/bool scalar inputs and at most one scalar/unit result; v2 explicit readbuf/mutbuf snapshots and one u32 result",
+  "v9_supported": true,
+  "borrowed_byte_snapshots": {
+    "independent_native_refinement": "unsupported",
+    "max_buffer_bytes": 1048576,
+    "max_workload_buffer_bytes": 33554432,
+    "observation": "all external bytes on return and confirmed abort; fresh initial bytes on every repetition",
+    "pointer_authority": "child-owned distinct synchronous allocations; caller supplies bytes only",
+    "profile": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+    "reference_limits": {
+      "max_call_depth": 256,
+      "max_heap_bytes": 16777216,
+      "max_steps": 10000000
+    },
+    "workload_schema": "hepta.hia.agent.workload.v2"
+  },
+  "target": {
+    "abi": "SysV AMD64 LP64 scalar entries; opt-in synchronous borrowed-byte snapshots",
+    "features": [
+      "baseline-x86-64"
+    ],
+    "isa": "x86-64",
+    "max_memory_bytes": "4294967296",
+    "min_memory_bytes": "67108864",
+    "operating_system": "Linux",
+    "schema": "hepta.hia.agent.target-profile.v1",
+    "triple": "x86_64-unknown-linux-gnu"
+  },
+  "whole_backend_refinement_proved": false,
+  "compiler_profile_ref": {
+    "id": "hia-compiler-v1",
+    "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+  },
+  "lowering_profile_ref": {
+    "id": "hia-lowering-v1",
+    "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+  },
+  "unresolved_read_operations": [
+    {
+      "name": "compiler",
+      "status": "unknown",
+      "request_id": "hia_f1b655f83773a21e368991b73ff4b132d92aafbba400a9b70faba555cfcef65a",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc1bfb56-13a23-4753",
+        "report_artifact": null,
+        "request_sha256": "f1b655f83773a21e368991b73ff4b132d92aafbba400a9b70faba555cfcef65a"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    },
+    {
+      "name": "lowering",
+      "status": "unknown",
+      "request_id": "hia_5d47debf73d110b7736a4cde7c576d607eabc683ddde55fbd5201f0c02052f16",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc1bfb56-13a23-4752",
+        "report_artifact": null,
+        "request_sha256": "5d47debf73d110b7736a4cde7c576d607eabc683ddde55fbd5201f0c02052f16"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    },
+    {
+      "name": "buffer_lifecycle_guide",
+      "status": "unknown",
+      "request_id": "hia_e3b617e999852a1392e3cb71dd0b57badead6820f017c30ba59571032ed62cef",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc1f5152-13a23-47d2",
+        "report_artifact": null,
+        "request_sha256": "e3b617e999852a1392e3cb71dd0b57badead6820f017c30ba59571032ed62cef"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    },
+    {
+      "name": "workload_schema",
+      "status": "unknown",
+      "request_id": "hia_07c15744fd064a96d2490948607fc6c0473846ee61f18488a884a8862757c07d",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc1f6195-13a23-47d4",
+        "report_artifact": null,
+        "request_sha256": "07c15744fd064a96d2490948607fc6c0473846ee61f18488a884a8862757c07d"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    },
+    {
+      "name": "verification_examples",
+      "status": "unknown",
+      "request_id": "hia_5cefd3639a101fae8e70d005dc59cfdd6e370e68e404d7fa66e6b95d9a3f2d69",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc1f5152-13a23-47d3",
+        "report_artifact": null,
+        "request_sha256": "5cefd3639a101fae8e70d005dc59cfdd6e370e68e404d7fa66e6b95d9a3f2d69"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    },
+    {
+      "name": "language_v9",
+      "status": "unknown",
+      "request_id": "hia_874f9ee2542bb203240d216ac6357f8bb7de79ad38ddbecdcfc538aa3ed450d1",
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cc2194da-13a23-4828",
+        "report_artifact": null,
+        "request_sha256": "874f9ee2542bb203240d216ac6357f8bb7de79ad38ddbecdcfc538aa3ed450d1"
+      },
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      }
+    }
+  ],
+  "buffer_source_examples": {
+    "commit": "f01bb23699b245175e4946e4be137035b1bcd5f0",
+    "paths": [
+      "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+      "research/cell_system_review_20261229/temporal_v2/hia/generate.py"
+    ],
+    "scope": "Read-only syntax/workload examples; no inherited numerical or runtime qualification."
+  },
+  "native_imports": 0,
+  "native_emissions": 0,
+  "native_evaluations": 0,
+  "global_slot_adoptions": 0
+}
