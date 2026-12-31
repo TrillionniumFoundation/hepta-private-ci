@@ -4,7 +4,7 @@
   "files": {
     "codex-rs/Cargo.lock": {
       "original_sha256": "4bee035226aa9c654d4fca2640698cb32f8f549bf5d89205e8936ac34c77a5fc",
-      "current_sha256": "bdbd9935055758c89c98a508d6a1eb96ed11088dc678bbebd53f25f6cd900747",
+      "current_sha256": "533a7853d445dc45b08a9b0b7f3caa5f5115e4963dabddc533f0b039e33024f7",
       "changes": [
         {
           "current_start": 3762,
@@ -16,16 +16,43 @@
           "original_lines": []
         },
         {
-          "current_start": 5795,
-          "current_end": 5796,
+          "current_start": 4098,
+          "current_end": 4099,
+          "current_lines": [
+            " \"codex-hepta-bellman-operator\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4100,
+          "current_end": 4101,
+          "current_lines": [
+            " \"codex-hepta-neuron\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 5797,
+          "current_end": 5798,
           "current_lines": [
             " \"codex-utils-hia-native\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8437,
-          "current_end": 8438,
+          "current_start": 7416,
+          "current_end": 7417,
+          "current_lines": [
+            "source = \"git+https://github.com/jpopesculian/eventsource-stream?rev=665393df292ced43b7932b67d54c79a68bebe301#665393df292ced43b7932b67d54c79a68bebe301\"\n"
+          ],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"74fef4569247a5f429d9156b9d0a2599914385dd189c539334c625d8099d90ab\"\n"
+          ]
+        },
+        {
+          "current_start": 8438,
+          "current_end": 8439,
           "current_lines": [
             " \"hashbrown 0.15.5\",\n"
           ],
@@ -34,16 +61,16 @@
           ]
         },
         {
-          "current_start": 9413,
-          "current_end": 9414,
+          "current_start": 9414,
+          "current_end": 9415,
           "current_lines": [
             " \"ctutils\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 10354,
-          "current_end": 10364,
+          "current_start": 10355,
+          "current_end": 10365,
           "current_lines": [
             "name = \"keccak\"\n",
             "version = \"0.2.2\"\n",
@@ -59,8 +86,8 @@
           "original_lines": []
         },
         {
-          "current_start": 11230,
-          "current_end": 11246,
+          "current_start": 11231,
+          "current_end": 11247,
           "current_lines": [
             "name = \"ml-dsa\"\n",
             "version = \"0.1.1\"\n",
@@ -82,8 +109,8 @@
           "original_lines": []
         },
         {
-          "current_start": 11255,
-          "current_end": 11267,
+          "current_start": 11256,
+          "current_end": 11268,
           "current_lines": [
             " \"zeroize\",\n",
             "]\n",
@@ -101,8 +128,8 @@
           "original_lines": []
         },
         {
-          "current_start": 15220,
-          "current_end": 15232,
+          "current_start": 15221,
+          "current_end": 15233,
           "current_lines": [
             " \"keccak 0.1.6\",\n",
             "]\n",
@@ -122,8 +149,8 @@
           ]
         },
         {
-          "current_start": 15446,
-          "current_end": 15452,
+          "current_start": 15447,
+          "current_end": 15453,
           "current_lines": [
             "\n",
             "[[package]]\n",
@@ -135,8 +162,8 @@
           "original_lines": []
         },
         {
-          "current_start": 16164,
-          "current_end": 16165,
+          "current_start": 16165,
+          "current_end": 16166,
           "current_lines": [
             " \"getrandom 0.4.3\",\n"
           ],
@@ -145,8 +172,8 @@
           ]
         },
         {
-          "current_start": 17108,
-          "current_end": 17141,
+          "current_start": 17109,
+          "current_end": 17142,
           "current_lines": [
             "]\n",
             "\n",
@@ -188,7 +215,7 @@
     },
     "codex-rs/Cargo.toml": {
       "original_sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
-      "current_sha256": "cec71ba6b33f3ca1caab1ab1e93a9b88de0a65e1877cc60c99e59442c1d02b25",
+      "current_sha256": "540142c7a732cfcd0fd5bb12aacfbb4cb62ce2462c9c4aa02e2791e9d49ce16a",
       "changes": [
         {
           "current_start": 1,
@@ -203,8 +230,20 @@
           "original_lines": []
         },
         {
-          "current_start": 728,
-          "current_end": 733,
+          "current_start": 420,
+          "current_end": 423,
+          "current_lines": [
+            "# RUSTSEC-2026-0733 has no published fix; pin the upstream BOM byte-boundary\n",
+            "# repair until a release includes https://github.com/jpopesculian/eventsource-stream/pull/10.\n",
+            "eventsource-stream = { git = \"https://github.com/jpopesculian/eventsource-stream\", rev = \"665393df292ced43b7932b67d54c79a68bebe301\" }\n"
+          ],
+          "original_lines": [
+            "eventsource-stream = \"0.2.3\"\n"
+          ]
+        },
+        {
+          "current_start": 730,
+          "current_end": 735,
           "current_lines": [
             "\n",
             "[patch.\"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\"]\n",
@@ -287,7 +326,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "9fc98ee24bc8f4a5b1f9bce9bac17d572dca1ccf84b0e006ebb438f0b481fb5d",
+      "current_sha256": "cdc9ffd36e32301acdf9d4d98e8bb9113e529d5b26c266f89b75019a4e248afb",
       "changes": [
         {
           "current_start": 15,
@@ -312,10 +351,11 @@
         },
         {
           "current_start": 121,
-          "current_end": 123,
+          "current_end": 124,
           "current_lines": [
             "neuron-f32-q24 = [\"hia-native\"]\n",
-            "neuron-f32le-q24 = [\"hia-native\"]\n"
+            "neuron-f32le-q24 = [\"hia-native\"]\n",
+            "neuron-multimodal-affine = [\"hia-native\"]\n"
           ],
           "original_lines": []
         }
@@ -323,7 +363,7 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "30d9cf93a6dd8fd31245b6f31094600e6df3e1d2837a04d3e6e723e4e1c4bc59",
+      "current_sha256": "5cfcc42cb24ae650d3e112cdf6591759d6cd89b69706dbde23fb2ae2369f8beb",
       "changes": [
         {
           "current_start": 6,
@@ -355,14 +395,17 @@
         },
         {
           "current_start": 174,
-          "current_end": 180,
+          "current_end": 183,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32LE_Q24\").is_some() {\n",
-            "        link_native(\"neuron_f32le_q24\");\n"
+            "        link_native(\"neuron_f32le_q24\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_MULTIMODAL_AFFINE\").is_some() {\n",
+            "        link_native(\"neuron_multimodal_affine\");\n"
           ],
           "original_lines": []
         }
@@ -370,7 +413,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "4b3801cc91925414cad1ddc2132c76a53aa12b38dda365d0f7a81eb9e7c26366",
+      "current_sha256": "d0b375f4c623cf8e082f4da4d6733ce309ec7aac914375bb4a876eda559c48b7",
       "changes": [
         {
           "current_start": 154,
@@ -387,17 +430,19 @@
         },
         {
           "current_start": 165,
-          "current_end": 167,
+          "current_end": 168,
           "current_lines": [
             "    feature = \"neuron-f32-q24\",\n",
-            "    feature = \"neuron-f32le-q24\",\n"
+            "    feature = \"neuron-f32le-q24\",\n",
+            "    feature = \"neuron-multimodal-affine\",\n"
           ],
           "original_lines": []
         },
         {
           "current_start": 473,
-          "current_end": 483,
+          "current_end": 487,
           "current_lines": [
+            "\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
             "mod neuron_f32_q24;\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
@@ -407,13 +452,16 @@
             "mod neuron_f32le_q24;\n",
             "#[cfg(feature = \"neuron-f32le-q24\")]\n",
             "pub use neuron_f32le_q24::neuron_f32le_q24;\n",
-            "\n"
+            "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
+            "mod neuron_multimodal_affine;\n",
+            "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
+            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 823,
-          "current_end": 860,
+          "current_start": 828,
+          "current_end": 865,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -1079,11 +1127,11 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "b0896c7bddd6dcc2ee51e837ff4ac18dd800d11db620261400a14b1ec3dbdbea",
+      "current_sha256": "b9beb6c1288312f2d57b8bbb2eb69fee083b859d78d193b3a3ff7d6b29461b42",
       "changes": [
         {
           "current_start": 174,
-          "current_end": 185,
+          "current_end": 186,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -1095,15 +1143,16 @@
             "    \"timestamp_arithmetic\",\n",
             "    \"timestamp_epoch\",\n",
             "    \"timestamp_format\",\n",
-            "    \"timestamp_calendar\"\n"
+            "    \"timestamp_calendar\",\n",
+            "    \"neuron_multimodal_affine\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 198,
-          "current_end": 200,
+          "current_start": 199,
+          "current_end": 201,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\"\n"
