@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.streaming-theta.full-model.protocol.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "upstream_path": "tools/hcsn/integrated_operator_20261229_r2/model.py",
+  "upstream_sha256": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+  "seed": 20261230,
+  "dtype_device": "torch.float64 CPU, one Torch thread",
+  "purpose": "Qualify an explicit full-model subclass that inherits initialization, forward, features, parameters and buffers unchanged and overrides only memory.",
+  "reference": "Construct and execute the original source-pinned IntegratedHX, not a copied formula.",
+  "acceptance_atol_rtol": {
+    "value": [2e-11, 2e-11],
+    "gradient": [2e-10, 3e-9]
+  },
+  "forward_cases_batch_time_width_dt": [[1, 1, 1, 0.125], [2, 7, 3, 0.125], [2, 32, 8, 0.125], [1, 11, 3, 0.03125], [1, 11, 3, 0.5]],
+  "initial_conditions": ["original default", "finite nonzero z, ready and every memory mode"],
+  "full_model_vjp": "Random cotangents on every returned tensor, including logits and all three final-state tensors; compare every actual trainable parameter and all supplied initial-state gradients.",
+  "feature_entry_vjp": "Compare features_from_preact outputs and gradients of explicit preactivation and all three supplied initial-state tensors.",
+  "chunk_case": {"batch": 2, "width": 3, "length": 17, "chunk_lengths": [1, 6, 10], "state_detachment": false},
+  "checkpoint": "Serialize/load state_dict in memory with weights_only=True, strict load in both directions, retain exact key/value/dtype identity and matching continuation output. dt is set separately as in upstream.",
+  "optimizer_cases": [
+    {"name": "bp_ce_all", "optimizer": "Adam", "lr": 0.003, "gradient_clip_norm": 5.0, "updates_per_model": 1},
+    {"name": "bp_ce_head", "optimizer": "Adam", "lr": 0.03, "gradient_clip_norm": 5.0, "updates_per_model": 1}
+  ],
+  "optimizer_acceptance": "Equal CE loss, all relevant gradients before/after clipping, optimizer state, parameters/buffers and next full forward. Head-only training uses detached cached hidden features as the original runner does.",
+  "planned_check_count": 15,
+  "resource_policy": "Bounded local CPU functional qualification using existing Torch. Four total optimizer updates across paired controls; no natural-data learning claim, cloud allocation or parameter search.",
+  "evidence_policy": "Create-only result directory with source and protocol snapshots before execution; failures retained; no threshold change within a run; do not rerun the prior 49 independent-memory checks.",
+  "scope": "Actual 111-mode bank is fixed, so full-model trained parameters are only embedding.weight and head.weight. No claim of trainable raw rates, irregular full-model dt, constant training memory, HIA/full-model native execution, durable Cell integration, better quality or faster wall time."
+}

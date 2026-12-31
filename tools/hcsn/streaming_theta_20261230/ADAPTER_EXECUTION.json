@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.streaming-theta.full-model.execution.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "result_path": "results/adapter_v1/RESULT.json",
+  "result_sha256": "4d8437c72ed34647d9d2f68dd6c821b8c46b13d064ac41fd399ac34db91138ea",
+  "protocol_path": "ADAPTER_PROTOCOL.json",
+  "protocol_sha256": "2d1430bfb84aac6b88b07d88d66ea9f1ebad0cd7ad75356e5b1b241d25f10e59",
+  "source_sha256": {
+    "adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+    "qualify_adapter.py": "d553a7c9b461dcab076162337436f65a2dfc8cac25724a62bd33ae171185e8ef",
+    "memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5",
+    "__init__.py": "e245666fb50dd843b2bc061774e943a09a3257a650400ef900b17f57bd2a897e",
+    "ADAPTER_PROTOCOL.json": "2d1430bfb84aac6b88b07d88d66ea9f1ebad0cd7ad75356e5b1b241d25f10e59"
+  },
+  "upstream_sha256": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+  "passed": true,
+  "passed_checks": 15,
+  "planned_checks": 15,
+  "observed_comparisons": {
+    "value": {
+      "tensor_count": 159,
+      "maximum_absolute_error": 2.886579864025407e-15,
+      "maximum_error_over_budget": 4.905213879943389e-05
+    },
+    "gradient": {
+      "tensor_count": 50,
+      "maximum_absolute_error": 1.0658141036401503e-14,
+      "maximum_error_over_budget": 1.0269663136108213e-05
+    }
+  },
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "dtype": "torch.float64",
+  "device": "cpu",
+  "torch_threads": 1,
+  "wall_seconds_including_oracles_and_optimizer_steps": 5.969179563000125,
+  "sources_unchanged": true,
+  "upstream_unchanged": true,
+  "actual_optimizer_updates": 4,
+  "natural_data_training_runs": 0,
+  "previous_49_checks_rerun": false,
+  "scope": "Full-model numerical, state, parameter/input-gradient, checkpoint and optimizer functional qualification only. No latency benchmark, cloud execution, model-quality claim, native/full-model claim, durable Cell adoption or RSI claim."
+}
