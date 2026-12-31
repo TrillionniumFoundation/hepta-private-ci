@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cell.continuation2.hcsn-leased-v1r1-validation.v1",
+  "baseline_head": "2b5e3f2282dc0e17880a15b62428d5bcfd5c70fa",
+  "bundle_sha256": "86481ae6a59a639f20244c89ec7426e5099df4b403963e1bbbbb30def6950eee",
+  "freeze_manifest_sha256": "7cc4bbcd0a47bc150e066a4b437d462e58fd1afcc5d4040f543671f98f5c4732",
+  "source_files": {
+    "codex-rs/hepta-neuron/src/hcsn_leased.rs": "69bd7ef638b1cbfa448bc1fd3ff397e6f6ed332f8ca044ec3c48b04f62059db7",
+    "codex-rs/hepta-neuron/src/hcsn_leased_checkpoint.rs": "94b587587568abdb199e7682f4fe7f1d143eed10719f8b80266c12f371d72105",
+    "codex-rs/hepta-neuron/src/hcsn_leased_golden_tests.rs": "612f1ef968474a0da30335d93e01077183905bf7cfe02d48ef93c46f63815187",
+    "codex-rs/hepta-neuron/src/hcsn_leased_math.rs": "eb289ea671b0b366c7a8868901f2eba228ff065352be7007aac7b27f96361045",
+    "codex-rs/hepta-neuron/src/hcsn_leased_model.rs": "00c00ae75ba702a28fe114cc35b12699988518a99dbb3640339b2e17c01e285c",
+    "codex-rs/hepta-neuron/src/hcsn_leased_owner_tests.rs": "66b4adb0d5076e27827555b144f567b0cc51236def55a4b693171a7d092edd58",
+    "codex-rs/hepta-neuron/src/hcsn_leased_tests.rs": "53cecede5e57db71dd4b4f60b5b380872086069cf3e1e266ef1455a3283a0919",
+    "codex-rs/hepta-neuron/src/hcsn_leased_update_tests.rs": "f01cf162666ca2df9402f17d41dcf200b2793aef0837447f0663edb3c816a234",
+    "codex-rs/hepta-neuron/src/lib.rs": "6050ebacc7154d65bd45d82069db69465860f40d7c92ebb3e71d952eeb821966",
+    "codex-rs/hepta-neuron/fixtures/hcsn_leased/REFERENCE.json": "67a0258e85af0dcf1a0c6431d39eff3988347c93f2ba7437b11bb3bee39c0f90",
+    "codex-rs/hepta-neuron/fixtures/hcsn_leased/generate_reference.py": "a78fe204203e2607cc73aa7a7aa12f08705ba21ff35754b1dc7fd6dc459cc383"
+  },
+  "changed_from_v1": [
+    "codex-rs/hepta-neuron/src/hcsn_leased_owner_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_update_tests.rs"
+  ],
+  "prior_result": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-hcsn-v1-evidence/RESULTS.json",
+  "free_bytes_before": 3413270528,
+  "cargo_target_dir": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-target",
+  "cargo_profile": "ci-test",
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--locked",
+    "--retries",
+    "0",
+    "--cargo-profile",
+    "ci-test",
+    "--success-output",
+    "immediate",
+    "-E",
+    "test(hcsn_leased)"
+  ],
+  "returncode": 0,
+  "wall_seconds": 9.420775667007547,
+  "logs": {
+    "stdout": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-hcsn-v1r1-evidence/test.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-hcsn-v1r1-evidence/test.stdout.log.gz",
+      "gzip_bytes": 36
+    },
+    "stderr": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-hcsn-v1r1-evidence/test.stderr.log",
+      "bytes": 5459,
+      "sha256": "9e266cf07e7190b36ec61b95eeba24b7cbb50ab36a23af006e3064918b086066",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-hcsn-v1r1-evidence/test.stderr.log.gz",
+      "gzip_bytes": 1293
+    }
+  },
+  "source_unchanged": true,
+  "free_bytes_after": 3279777792,
+  "passed": true
+}

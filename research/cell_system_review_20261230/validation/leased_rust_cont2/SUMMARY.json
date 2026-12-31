@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "fmt_exit": 0,
+    "plasticity_passed": 4,
+    "successor_passed": 2
+  },
+  "baseline_head": "2b5e3f2282dc0e17880a15b62428d5bcfd5c70fa",
+  "baseline_tree": "65e37bf51563a9f3d369c169b56d1aac6dacfdc7",
+  "evidence_limits": [
+    "The child helper returns immediately without HEPTA_HCSN_LEASED_TEST_CHILD; its standalone PASS is not independent recovery evidence.",
+    "The passing parent invokes current_exe with the exact child test and environment, waits for success, and verifies continued.bin plus a fresh journal snapshot against the expected typed checkpoint.",
+    "The owner/cold-replay/process/readback tests use a deterministic width-4 fixture. The default width-64 model is covered by the separate numerical oracle.",
+    "NumericControl is an explicit test-only inference passthrough. This is not a live inference, HIA, population split, routing cutover, or autonomous RSI deployment claim.",
+    "All F64 errors apply to the supplied fixed sequences/configurations; they are not universal error bounds or task-performance improvements.",
+    "This archive does not claim complete-tree documentation verification; root runs that separately on the complete current checkout."
+  ],
+  "executor": "HeptaRuntime ROG",
+  "normalization": {
+    "fmt_exit": 0,
+    "scoped_fix_exit": 0,
+    "tests_rerun_after_normalization": false
+  },
+  "schema": "hepta.leased-rust-continuation2-evidence.v1",
+  "toolchain": "project-pinned Rust 1.96.0; just 1.58.0; cargo-nextest; ci-test profile",
+  "union_v2r1": {
+    "actual_f32_parameters": 37380,
+    "earlier_575_oracle_repeated": false,
+    "max_abs_error": "4.440892098500626e-16",
+    "numeric_comparisons": 1664,
+    "passed_test_entries": 8,
+    "selection": [
+      "default smoke64 oracle",
+      "fresh-process parent after strict rollback-negative correction",
+      "three new leased readback tests",
+      "three existing Sparse readback regressions"
+    ],
+    "skipped": 379
+  },
+  "v1_initial": {
+    "E0659_count": 20,
+    "cargo_exit": 101,
+    "tests_run": 0
+  },
+  "v1r1": {
+    "max_abs_error": "6.661338147750939e-16",
+    "numeric_comparisons": 575,
+    "passed_test_entries": 11,
+    "skipped": 372
+  }
+}

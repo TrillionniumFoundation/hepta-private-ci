@@ -1,0 +1,11 @@
+{
+  "schema": "hepta.leased-rust-union-metadata-guard.v1",
+  "job_id": "1a2ca6a82b3-13a23-147b",
+  "expected_head": "2b5e3f2282dc0e17880a15b62428d5bcfd5c70fa",
+  "received_head": "2b5e3f22",
+  "rejected_before_source_mutation": true,
+  "source_files_unchanged_in_correction": true,
+  "correction": "Only the derived union manifest head was expanded to the already verified full commit. No identity check or test threshold was weakened.",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n    if payload.get(\"baseline_head\")!=head or payload.get(\"freeze_manifest_sha256\")!=\"ab20c8fa41cafdabc89c52174c2c6ac04d4a54094dd77dffefd9e43826ea02ba\" or len(payload[\"files\"])!=21:raise ValueError(\"bundle identity\")\n                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: bundle identity\n"
+}

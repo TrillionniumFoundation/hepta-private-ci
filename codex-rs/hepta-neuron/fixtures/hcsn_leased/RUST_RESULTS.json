@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.hcsn.leased-rust-cell-results.v1",
+  "baseline_head": "2b5e3f2282dc0e17880a15b62428d5bcfd5c70fa",
+  "execution_host": "HeptaRuntime configured ROG host",
+  "phases": [
+    {
+      "name": "initial_compile",
+      "job_id": "1a2ca642cf7-13a23-131d",
+      "success": false,
+      "cargo_returncode": 101,
+      "error": "E0659 macro ambiguity in two child test modules",
+      "error_count": 20,
+      "tests_executed": 0,
+      "evidence": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/01_v1_initial_compile_failure.json"
+    },
+    {
+      "name": "v1r1",
+      "job_id": "1a2ca66c6f0-13a23-13b7",
+      "success": true,
+      "tests_passed": 11,
+      "tests_skipped": 372,
+      "oracle_profile": {
+        "width": 4,
+        "layers": 2,
+        "events": 5,
+        "f64_values": 575,
+        "absolute_tolerance": 2e-12,
+        "max_absolute_error": 6.661338147750939e-16
+      },
+      "evidence": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/02_v1r1_pass.json"
+    },
+    {
+      "name": "v2_union",
+      "job_id": "1a2ca6b9b37-13a23-14c0",
+      "success": true,
+      "tests_passed": 8,
+      "tests_skipped": 379,
+      "scope": [
+        "new default-smoke64 oracle",
+        "fresh-process parent rerun with valid rollback deadline and exact rejection variant",
+        "three new typed readback tests",
+        "three existing Sparse readback regressions"
+      ],
+      "oracle_profile": {
+        "width": 64,
+        "layers": 2,
+        "events": 4,
+        "actual_f32_parameters": 37380,
+        "f64_values": 1664,
+        "absolute_tolerance": 2e-12,
+        "max_absolute_error": 4.440892098500626e-16
+      },
+      "evidence": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/03_union_v2r1_pass.json"
+    }
+  ],
+  "normalization": {
+    "job_id": "1a2ca6da5ec-13a23-1526",
+    "scoped_fix_exit": 0,
+    "final_fmt_exit": 0,
+    "tests_rerun_after_normalization": false,
+    "outside_scope_source_changes": [],
+    "golden_numeric_tokens_checked": 617,
+    "golden_literal_rewrites": 331,
+    "golden_numeric_bits_preserved": true,
+    "other_nonformat_change": "Clippy removes one redundant clone in a test; production arithmetic unchanged.",
+    "evidence": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/04_scoped_fix_final_fmt.json"
+  },
+  "additional_runner_refusal": {
+    "reason": "Initial V2 package used an eight-character baseline, while the runner required the exact 40-character commit.",
+    "effect": "Runner refused before mutating source. A derived package corrected only metadata; source files remained identical.",
+    "basis": "Framework execution report; successful full-ref package identity is in v2_union_results.json."
+  },
+  "counting_notes": [
+    "The two oracle suites total 2239 individual F64 comparisons; the W4 suite was not rerun for the W64 increment.",
+    "Do not sum 11 and 8 as unique new tests: V2 reruns one parent test and adds three existing Sparse regressions. One V1 test entry is a subprocess entry that is meaningful only when invoked by its parent.",
+    "Wrapper wall times include compilation and are not model-throughput measurements."
+  ],
+  "scope_limits": [
+    "Numeric kernel and typed owner lifecycle, not a deployed numeric admission backend.",
+    "Test-only calibration/control latency and memory values do not qualify production resources.",
+    "Same-environment complete F64 codec/replay; not arbitrary libm/compiler portability or F64 strict contraction.",
+    "No live head adoption, generalized split/successor, whole-model HIA or RSI capability claim."
+  ],
+  "canonical_evidence_manifest": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/MANIFEST.json",
+  "canonical_evidence_manifest_sha256": "48b748c5b6fadafe8ee6ed50b87ce52ad9e2922a803f415fe70944bf3ee79a31",
+  "deduplicated_evidence": [
+    {
+      "previous_path": "evidence/v1_compile_failure.json",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/01_v1_initial_compile_failure.json",
+      "old_bytes": 2978,
+      "old_sha256": "20cbae02c63cab8dbc7a8d856822281d93c32c70c2c73f2d9a7897b9493c4331",
+      "comparison": "parsed JSON identical"
+    },
+    {
+      "previous_path": "evidence/v1r1_results.json",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/02_v1r1_pass.json",
+      "old_bytes": 3228,
+      "old_sha256": "0f5839d127c936df4bdac4c5f3595a45dc69dea5fff6755821262588732b3bbd",
+      "comparison": "parsed JSON identical"
+    },
+    {
+      "previous_path": "evidence/v2_union_results.json",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/03_union_v2r1_pass.json",
+      "old_bytes": 5070,
+      "old_sha256": "1066c5b3bcc1e8fb59eb008aabbbb265c64ef325f4c3f80d4a8b4714ed5e2d98",
+      "comparison": "parsed JSON identical"
+    },
+    {
+      "previous_path": "evidence/normalization.json",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/stages/04_scoped_fix_final_fmt.json",
+      "old_bytes": 10550,
+      "old_sha256": "a1728228db058b8fab8ed568304fd3d0c67cd82afb83e96b532f0c70c66971fe",
+      "comparison": "parsed JSON identical"
+    },
+    {
+      "previous_path": "evidence/v1_compile_failure.log",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/logs/v1_initial.stderr.log.gz",
+      "old_bytes": 20540,
+      "old_sha256": "20b02de5ac91c5ffb54b51f5e262da2489f13e315d6bcc17aac2293a3874108a",
+      "comparison": "raw bytes after gzip decompression"
+    },
+    {
+      "previous_path": "evidence/v1r1_test.log",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/logs/v1r1.stderr.log.gz",
+      "old_bytes": 5459,
+      "old_sha256": "9e266cf07e7190b36ec61b95eeba24b7cbb50ab36a23af006e3064918b086066",
+      "comparison": "raw bytes after gzip decompression"
+    },
+    {
+      "previous_path": "evidence/v2_union_test.log",
+      "canonical_path": "../../../../research/cell_system_review_20261230/validation/leased_rust_cont2/logs/union_v2r1.stderr.log.gz",
+      "old_bytes": 4470,
+      "old_sha256": "a02b7254bb45873d245688cac839be5b607723a47d4058ecb040852606b04fce",
+      "comparison": "raw bytes after gzip decompression"
+    }
+  ]
+}
