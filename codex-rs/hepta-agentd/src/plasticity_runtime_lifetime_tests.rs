@@ -1123,3 +1123,6 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
 
 #[path = "plasticity_runtime_admission_tests.rs"]
 mod admission_tests;
+
+#[path = "plasticity_admission_snapshot_tests.rs"]
+mod snapshot_tests;
