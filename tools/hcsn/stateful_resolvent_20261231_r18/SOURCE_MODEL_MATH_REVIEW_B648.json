@@ -1,0 +1,85 @@
+{
+  "reviewer": "/root/source_model",
+  "kind": "independent mathematical static review",
+  "path": "tools/hcsn/stateful_resolvent_20261231_r18/STATEFUL_RESOLVENT_ZH.md",
+  "new_financial_evaluations": 0,
+  "new_ode_evaluations": 0,
+  "new_kernel_evaluations": 0,
+  "new_ast_runs": 0,
+  "source_modified_by_reviewer": false,
+  "scope": "Full theoretical text, fixed real q>0 and stated parameter/domain assumptions; no numerical or native implementation qualification.",
+  "checked": [
+    {
+      "id": "state_and_feller",
+      "conclusion": "The quotient graph and regular nondegenerate active diffusion give the stated conservative Feller construction. Positive h prevents event accumulation. The proposed matched C2/C1 class is sufficient, not a claimed maximal generator domain."
+    },
+    {
+      "id": "reduction_of_order",
+      "conclusion": "u=v integral(exp(beta*t/D)/v^2) has u(0)=0 and u'v-uv'=exp(beta*x/D)."
+    },
+    {
+      "id": "green_normalization",
+      "conclusion": "The x derivative jump of G is -1/D. The physical resolvent density is kappa(y)*G(x,y), with the clock factor at the target coordinate."
+    },
+    {
+      "id": "boundary_and_mass",
+      "conclusion": "The target boundary flux is L_q and the killed mass is (1-L_q)/q."
+    },
+    {
+      "id": "reset_and_age",
+      "conclusion": "The reset geometric denominator 1-exp(-qh)L_q(a), active kernel, refractory-age kernel and already-refractory initial-state formula have the correct physical delay and total mass 1/q."
+    },
+    {
+      "id": "markov_extension",
+      "conclusion": "qR is positive and preserves mass. Since 1 is not in C0 on this noncompact graph, constant preservation is understood through the bounded-measurable kernel extension, not by asserting 1 belongs to C0."
+    },
+    {
+      "id": "gamma_time_approximation",
+      "conclusion": "The Gamma horizon has mean t and variance t^2/n. The Dom(A) and Dom(A^2) bounds follow with constants t/sqrt(n) and t^2/(2n), respectively. This does not replace deterministic refractory h by an Erlang delay."
+    },
+    {
+      "id": "smoothed_readout",
+      "conclusion": "q0^2 R(q0)^2 g lies in Dom(A^2), has A^2 norm at most 4*q0^2*||g||, and changes the prediction target with two additional resolvent applications."
+    },
+    {
+      "id": "noncommutative_carry",
+      "conclusion": "The Q-prefix/P-suffix telescope is correct. Each future readout must satisfy the corresponding segment's domain and norm assumptions; h/a changes require explicit state rules."
+    },
+    {
+      "id": "finite_feature_obstruction",
+      "conclusion": "The m+1 by m+2 nullspace argument gives two probability measures with equal prescribed finite Laplace features and a different unobserved feature."
+    },
+    {
+      "id": "parameter_derivatives",
+      "conclusion": "The resolvent derivative and derivative of an ordered product are correct under the stated common-domain, bounded-composition and differentiability assumptions."
+    }
+  ],
+  "not_established": [
+    "Numerical Green integration, tail constants for an implementation, and actual state propagation qualification.",
+    "A uniform all-C0 small operator error for finite atomic grids.",
+    "Moving-boundary sensitivities, adapted-boundary Markov closure, or regularity under arbitrary state remapping.",
+    "Event-count or arbitrary discontinuous-readout error from the Dom(A^2) bound.",
+    "An exact finite-dimensional closure, global inverse network edit, multimodal gain, or HIA performance claim."
+  ],
+  "reviewed_commit": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+  "previous_reviewed_commit": "da033b93d9fd11e6bb96cb98e2f90c3edacdb59c",
+  "status": "no remaining mathematical blocker within the stated conditional theoretical scope",
+  "revision_check": {
+    "exact_line_delta_count": 30,
+    "changed_sections": [
+      "6: atomic-grid operator-norm obstruction and restricted weak-readout scope",
+      "8: explicit co-moving versus fixed-reference absolute-state SDEs"
+    ],
+    "unchanged_fixed_parameter_formulas": true,
+    "co_moving_clock": "kappa(Y-b(t)) becomes kappa(x), with additional drift -b'(t).",
+    "fixed_reference_clock": "kappa(Y-b0) becomes kappa(x+b(t)-b0), with additional drift -b'(t).",
+    "negative_reference_distance": "The revision correctly requires a new positive clock lower bound and regularity on any newly visited negative reference distances.",
+    "quadratic_variation": "The revision does not extend the finite-variation formula to a stochastic boundary with nonzero quadratic variation.",
+    "atomic_projection": "The revised text explicitly states full-C0 worst-case norm 2 and requires a restricted readout weak bound or continuous reconstruction."
+  },
+  "additional_scope_notes": [
+    "An adapted random boundary need not produce a time-homogeneous Markov process in x alone; the corrected section gives a coordinate SDE, not such a closure theorem.",
+    "A mass-preserving jump-state map need not preserve the C0 generator domain. The segment telescope remains conditional on the actual future readout regularity.",
+    "Finite-node rows are mutually singular with the exact nonatomic row. Norm 2 uses the full signed-measure variation norm; the half-TV distance convention would give 1."
+  ]
+}
