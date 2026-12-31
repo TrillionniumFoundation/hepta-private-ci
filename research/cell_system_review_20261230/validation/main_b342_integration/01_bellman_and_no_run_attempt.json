@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.main-b342-integration.v1",
+  "head": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "tree": "e8cbea63b5465b52143710f80c3fc09b6f0e2d76",
+  "qualified_upstream_rust_head": "356845a9baea65caa182222b5b336be24eb5802c",
+  "upstream_main": "b342ce4c1e2c0ec5611b2cbdd70e3f44d4b55f4c",
+  "scope": "Exact merged head, all codex-rs paths materialized; no HCSN numeric test rerun",
+  "codex_tracked_files": 10525,
+  "missing_codex_paths": [],
+  "cargo_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "changed_upstream_rust_files": {
+    "codex-rs/hepta-bellman-operator/src/lib.rs": "caee04895fd2f1000b7c2bd1718cf8f1e4aa648fb9910189247accf8d3f3c298",
+    "codex-rs/hepta-bellman-operator/src/research_moment_graph.rs": "71fc402a0c01931c13e1ccc745aa591178ff72e46d012ec6410031276c1542c9",
+    "codex-rs/hepta-bellman-operator/src/research_moment_graph_input.rs": "8551a8deac451665604c4324dde3ac48894e584da1271aeed903cf4a25eedd2d",
+    "codex-rs/hepta-bellman-operator/src/research_moment_graph_tests.rs": "689b8ad1b41b06d3cbf564408d5a8be13f617e125cea6be56682e6d0830c4da1",
+    "codex-rs/hepta-bellman-operator/src/research_moment_history_types.rs": "b4290bd984567612dc14b651bc4526ea51f77e7cd43397836b6057e3c96a60c6",
+    "codex-rs/hepta-bellman-operator/src/stochastic_finite_ndu.rs": "c8dadb53357434f467cfebd8cafee6e9b3f9c46248e1cae1d557733815c89746"
+  },
+  "removed_owned_untracked_paths_absent_from_head": [
+    "codex-rs/hepta-neuron/fixtures/hcsn_leased/README_ZH.md"
+  ],
+  "cargo_target_dir": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-target",
+  "cargo_build_jobs": 4,
+  "free_bytes_before": 13238587392,
+  "commands": [
+    {
+      "name": "bellman_unit_tests",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-bellman-operator",
+        "--lib",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "ci-test"
+      ],
+      "compile_only": false,
+      "returncode": 0,
+      "wall_seconds": 13.699057389982045,
+      "logs": {
+        "stdout": {
+          "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/bellman_unit_tests.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/bellman_unit_tests.stdout.log.gz",
+          "gzip_bytes": 50
+        },
+        "stderr": {
+          "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/bellman_unit_tests.stderr.log",
+          "bytes": 21034,
+          "sha256": "7446a5115bfb56f86218db03c3b0f5fe2cfb18bc4dbadda5292aa47660e6d0de",
+          "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/bellman_unit_tests.stderr.log.gz",
+          "gzip_bytes": 4848
+        }
+      }
+    },
+    {
+      "name": "agentd_lib_test_compile",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--locked",
+        "--cargo-profile",
+        "ci-test",
+        "--no-run"
+      ],
+      "compile_only": true,
+      "returncode": 2,
+      "wall_seconds": 0.2554190969967749,
+      "logs": {
+        "stdout": {
+          "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/agentd_lib_test_compile.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/agentd_lib_test_compile.stdout.log.gz",
+          "gzip_bytes": 55
+        },
+        "stderr": {
+          "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/agentd_lib_test_compile.stderr.log",
+          "bytes": 429,
+          "sha256": "36bdc107af41056cbaefd80f7fa68d308cddac1c507138ad836ccb8590696830",
+          "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/agentd_lib_test_compile.stderr.log.gz",
+          "gzip_bytes": 356
+        }
+      }
+    }
+  ],
+  "head_after": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "source_unchanged": true,
+  "git_status": "",
+  "free_bytes_after": 12671946752,
+  "passed": false
+}

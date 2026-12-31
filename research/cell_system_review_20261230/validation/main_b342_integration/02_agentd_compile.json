@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.main-b342-agentd-compile-only.v1",
+  "head": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "tree": "e8cbea63b5465b52143710f80c3fc09b6f0e2d76",
+  "prior_result": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/RESULTS.json",
+  "reason": "Project wrapper injects --no-fail-fast, which nextest rejects with --no-run. Use its supported test-name filter and explicit zero-test result after building/listing the real lib-test binary. No source or wrapper change.",
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--locked",
+    "--cargo-profile",
+    "ci-test",
+    "--no-tests",
+    "pass",
+    "-E",
+    "test(=__hepta_compile_only_gate_42b63cadef56_no_test_selected__)"
+  ],
+  "returncode": 0,
+  "wall_seconds": 65.04781766800443,
+  "compile_and_list_only": true,
+  "logs": {
+    "stdout": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/compile_gate_recovery/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/compile_gate_recovery/compile.stdout.log.gz",
+      "gzip_bytes": 39
+    },
+    "stderr": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/compile_gate_recovery/compile.stderr.log",
+      "bytes": 32184,
+      "sha256": "122e3339fd1400947ea5a499d7a094e220eba2fc7ff57cb44f0dee89e904d096",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-main-b342-integration-42b63ca/compile_gate_recovery/compile.stderr.log.gz",
+      "gzip_bytes": 5015
+    }
+  },
+  "starting_summary": [
+    "    Starting 0 tests across 1 binary (277 tests skipped)"
+  ],
+  "terminal_summary": [
+    "     Summary [   0.002s] 0 tests run: 0 passed, 277 skipped"
+  ],
+  "zero_selected_from_real_binary": true,
+  "source_unchanged": true,
+  "git_status": "",
+  "passed": true
+}
