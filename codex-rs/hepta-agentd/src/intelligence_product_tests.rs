@@ -671,6 +671,10 @@ fn fixture_with_objective(
     }
 }
 
+#[cfg(unix)]
+#[path = "intelligence_handoff_tests.rs"]
+mod handoff;
+
 #[cfg(feature = "qualification-legacy-learning-write")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_owner_product_path_records_decision_outcome_and_reopens() {
