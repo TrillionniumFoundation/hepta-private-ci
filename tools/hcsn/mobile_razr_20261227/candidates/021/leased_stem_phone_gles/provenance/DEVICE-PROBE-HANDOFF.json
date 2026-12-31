@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.renewal-gles-phone.owner-executed-device-probe-handoff.v1",
+  "execution_performed": false,
+  "sole_device_operator": "ROOT",
+  "requires_signing": false,
+  "requires_APK_install": false,
+  "private_numeric_only": true,
+  "no_original_UI_or_note_text": true,
+  "ui_input_calls": 0,
+  "virtual_display_calls": 0,
+  "files": [
+    {
+      "role": "probe_dex",
+      "source": {
+        "path": "/tmp/hepta-renewal-gles-phone-e20-20261231/probe-build-r2/leased-stem-gles-phone-trajectory-probe-dex.jar",
+        "bytes": 28170,
+        "sha256": "16d99d07ef4ab227bd57763c4ba073ab160b2eb360895aeaad4ef707df929260"
+      },
+      "device_basename": "probe.jar"
+    },
+    {
+      "role": "unchanged_stem_model",
+      "source": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+        "bytes": 151768,
+        "sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+      },
+      "device_basename": "stem.bin"
+    },
+    {
+      "role": "unchanged_phone_head",
+      "source": {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le",
+        "bytes": 7952,
+        "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+      },
+      "device_basename": "phone.f32le"
+    },
+    {
+      "role": "private_numeric_fixture",
+      "source": {
+        "path": "/tmp/hepta-renewal-gles-phone-e20-20261231/historical-phone-gpu-fixture.bin",
+        "bytes": 162384,
+        "sha256": "c13b14c786d495ced1808c9652dc63203e2681174a973c0c6e751f6e0434c1fc"
+      },
+      "device_basename": "episodes.bin"
+    }
+  ],
+  "pre_execution": "Verify staged bytes equal these SHA256 values; select a fresh private numeric probe directory and a fresh32hex process suffix.",
+  "environment": {
+    "CLASSPATH": "<DEVICE_DIR>/probe.jar"
+  },
+  "argv": [
+    "/system/bin/app_process",
+    "/system/bin",
+    "--nice-name=hepta-renewal-gles-<32lowerhex>",
+    "org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneTrajectoryProbe",
+    "<DEVICE_DIR>/stem.bin",
+    "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+    "<DEVICE_DIR>/phone.f32le",
+    "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+    "<DEVICE_DIR>/episodes.bin",
+    "c13b14c786d495ced1808c9652dc63203e2681174a973c0c6e751f6e0434c1fc",
+    "120000"
+  ],
+  "required_output": {
+    "schema": "hepta.renewal-gles-phone.trajectory-numeric-probe.v1",
+    "pass": true,
+    "numeric_pass": true,
+    "cleanup_known": true,
+    "rows_completed": 41,
+    "numeric_scalars_compared": 18163,
+    "expected_dense_calls": 451,
+    "model_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+    "phone_head_sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+    "fixture_sha256": "c13b14c786d495ced1808c9652dc63203e2681174a973c0c6e751f6e0434c1fc",
+    "selected_for_business": false,
+    "new_model_operated_app": false,
+    "ui_inputs": 0,
+    "virtual_displays_created": 0
+  },
+  "additional_acceptance": "Require actual Adreno driver/runtime profile (not HOST MOCK),451 dispatchAttempts/completedDense,5 original criterion results, exact receipt/clock and finite errors within fixed3e-5 absolute+relative limits.",
+  "cleanup": "Only after the original process has returned and cleanup_known=true, remove the four exact staged files and its empty numeric directory. Unknown execution is reconciled using its original process identity; never blindly rerun.",
+  "limitations": "A numeric device pass is not App integration, new semantic training, closed-loop business acceptance or a latency guarantee."
+}
