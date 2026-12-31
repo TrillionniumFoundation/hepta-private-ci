@@ -1,0 +1,38 @@
+{"attempted":1,"case":"clock_max_gene","event":"STARTED"}
+{"case":"clock_max_gene","details":{"channels":16,"input":{"bytes":1028364,"sha256":"a01b6ca9a311f6b7b635c858fedf47b7d2179963cddaa45667b517bdd42704f0"},"label_ascii_chars_each":128,"slots":4096,"words":65536},"event":"VALIDATED","validated":1}
+{"attempted":2,"case":"clock_max_state","event":"STARTED"}
+{"case":"clock_max_state","details":{"cursor":9223372036854775807,"input":{"bytes":1257604,"sha256":"0b3268b62d4a590bc6e0110303120e63985e5a86e27daa9a2af5131d27540afd"},"rows":4096,"words":65536},"event":"VALIDATED","validated":2}
+{"attempted":3,"case":"clock_oversize_gene","event":"STARTED"}
+{"case":"clock_oversize_gene","details":{"digest_note":"fixture identity computed separately after restored entrypoints; instrumented entry SHA/JSON not called","input":{"bytes":2097153,"sha256":"71ac24a75f6bc57bc51b43b3d13c3009aa243986b77a92102a3097c9e53123e9"},"json_loads_calls":0,"module_sha_calls":0,"rejected":true},"event":"VALIDATED","validated":3}
+{"attempted":4,"case":"clock_oversize_state","event":"STARTED"}
+{"case":"clock_oversize_state","details":{"digest_note":"fixture identity computed separately after restored entrypoints; instrumented entry SHA/JSON not called","input":{"bytes":2097153,"sha256":"71ac24a75f6bc57bc51b43b3d13c3009aa243986b77a92102a3097c9e53123e9"},"json_loads_calls":0,"module_sha_calls":0,"rejected":true},"event":"VALIDATED","validated":4}
+{"attempted":5,"case":"parser_accept_reason1","event":"STARTED"}
+{"case":"parser_accept_reason1","details":{"input":{"bytes":106136,"sha256":"201b7333c077219708eada123c8c960573fc45af21ff7c973a3baa33b2cbdba0"},"returned_nodes":1,"root_depth":3,"root_reason":1},"event":"VALIDATED","validated":5}
+{"attempted":6,"case":"parser_accept_reason2","event":"STARTED"}
+{"case":"parser_accept_reason2","details":{"input":{"bytes":106136,"sha256":"7ce273e9d0a463e6e9c6fc9a1ce0c8b0364d2f375f7e3f87da9fc36aceb22092"},"returned_nodes":1,"root_depth":0,"root_reason":2},"event":"VALIDATED","validated":6}
+{"attempted":7,"case":"parser_accept_reason3","event":"STARTED"}
+{"case":"parser_accept_reason3","details":{"input":{"bytes":106136,"sha256":"20c9b176b0f7cc8a9fe4fa5a824fae4ce3167e5c62e018a7ec2d3d98930ca3fa"},"returned_nodes":1,"root_depth":1,"root_reason":3},"event":"VALIDATED","validated":7}
+{"attempted":8,"case":"parser_accept_reason4","event":"STARTED"}
+{"case":"parser_accept_reason4","details":{"input":{"bytes":106136,"sha256":"71a06b34b492f536a196eba0271a00582b5034908b3ba05216a4482940067ee2"},"returned_nodes":1,"root_depth":1,"root_reason":4},"event":"VALIDATED","validated":8}
+{"attempted":9,"case":"parser_accept_reason5","event":"STARTED"}
+{"case":"parser_accept_reason5","details":{"input":{"bytes":106136,"sha256":"5c43814cd09063b5ef1bb82b4e0270af62f3529b0bceeed8ce767d87528bf1b1"},"returned_nodes":1,"root_depth":1,"root_reason":5},"event":"VALIDATED","validated":9}
+{"attempted":10,"case":"parser_accept_reason6","event":"STARTED"}
+{"case":"parser_accept_reason6","details":{"input":{"bytes":106136,"sha256":"ac0e4a4d27f328daf164e1a3f10aef75a6922d24dc646b2c70d2fb075fce169a"},"returned_nodes":3,"root_depth":1,"root_reason":6},"event":"VALIDATED","validated":10}
+{"attempted":11,"case":"parser_accept_reason7","event":"STARTED"}
+{"case":"parser_accept_reason7","details":{"input":{"bytes":106136,"sha256":"b48062a9f99221596954255f84ef0eed7140e9b47ad43deb242aaa4680665448"},"returned_nodes":3,"root_depth":1,"root_reason":7},"event":"VALIDATED","validated":11}
+{"attempted":12,"case":"parser_reject_zero_mass_reason_nonzero_mass","event":"STARTED"}
+{"case":"parser_reject_zero_mass_reason_nonzero_mass","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"5a0f3c376eefeb5c94e7445767dc69e0c15edfa3f7c1dc3681d863267b4d8544"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":12}
+{"attempted":13,"case":"parser_reject_zero_mass_reason_action_one","event":"STARTED"}
+{"case":"parser_reject_zero_mass_reason_action_one","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"8f61042245c728869381a4cd4dd0ee1781342f6348cb6736a4b1cbfb0ecefb65"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":13}
+{"attempted":14,"case":"parser_reject_horizon_reason_at_depth_three","event":"STARTED"}
+{"case":"parser_reject_horizon_reason_at_depth_three","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"b7f5382a6ae7f7e636e30a5ffb50d388758c76f5d159aacfad147b784f003749"},"original_parser_witness":{"accepted":true,"depth":3,"reason":2},"rejected":true},"event":"VALIDATED","validated":14}
+{"attempted":15,"case":"parser_reject_upper_reason_at_depth_zero","event":"STARTED"}
+{"case":"parser_reject_upper_reason_at_depth_zero","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"42dce5aa6551a2c0603ba3285cae6f18fcd8b1a6c51bf6e7dcc2e6842d8e6f28"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":15}
+{"attempted":16,"case":"parser_reject_upper_reason_without_prune","event":"STARTED"}
+{"case":"parser_reject_upper_reason_without_prune","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"9bdbc7b730f9456b4dc713c0ec3d5da8a47b9190a4285e279007e3d7dcd4e368"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":16}
+{"attempted":17,"case":"parser_reject_upper_reason_observation","event":"STARTED"}
+{"case":"parser_reject_upper_reason_observation","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"2aa316981e7f0559616cc2bda707b767b5c3b9d7a80210cf390da1a6309682a5"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":17}
+{"attempted":18,"case":"parser_reject_zero_discount_terminal_observation","event":"STARTED"}
+{"case":"parser_reject_zero_discount_terminal_observation","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"539f4053878e96cb6780a95b4c92c55fe79e7d42ef082102abc1a040c69737e6"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":18}
+{"attempted":19,"case":"parser_reject_expanded_terminal_observation","event":"STARTED"}
+{"case":"parser_reject_expanded_terminal_observation","details":{"error":"reason conflicts with returned frame or query fields","input":{"bytes":106136,"sha256":"80451a5684bf2926f9422d159249f1629e54b6cd23ca042ef2bf0f62a00d85fb"},"original_parser_witness":null,"rejected":true},"event":"VALIDATED","validated":19}

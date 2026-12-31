@@ -1,0 +1,202 @@
+{
+  "schema": "pft.hcsn.input-guard-qualification-public-protocol.v1",
+  "private_protocol_identity": {
+    "bytes": 5297,
+    "sha256": "8756c93d7772dea77994603f2f0206009ec5e0fadffd9a5fc071e014eee4eb89"
+  },
+  "private_protocol_replaced_by_this_document": false,
+  "redactions": [
+    "host machine identity and UID",
+    "operator task/request paths and full normal-H identifiers"
+  ],
+  "source_baseline_commit": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "candidate_review_commit": "9ca2eb201e7be5646dd28c498852ff718dd3eef6",
+  "runtime": {
+    "python_version": "3.14.4",
+    "python_full": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "machine": "x86_64",
+    "executable_identity": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  "sources": {
+    "candidate_model.py": {
+      "bytes": 8434,
+      "sha256": "9adca7cf1d78581e0866efcfcc6cf6eba902c705e19bb1ad8c2a1f37c427b54e"
+    },
+    "candidate_raw.py": {
+      "bytes": 7699,
+      "sha256": "57b4437d5512d763c7e9bd1ef564a63b9da85952b2d9379cd3696c09d76dc25f"
+    },
+    "original_raw.py": {
+      "bytes": 7252,
+      "sha256": "4cc2bae3e495117c9da85c7af29b88961ec8b609879029adb36dd310af71556e"
+    },
+    "compiler.py": {
+      "bytes": 7724,
+      "sha256": "184a35ad9857d02de8de9badb6d1911d4410b71b9d939fb4fc810e536b8a9901"
+    },
+    "layout.py": {
+      "bytes": 2108,
+      "sha256": "f514a41e290b00a19142936680fce87f232deccdf388baa304c28da66a2d9d11"
+    },
+    "qualify_guards.py": {
+      "bytes": 20723,
+      "sha256": "d4761feedb26428e7f5673ae38bf4dc3b392ac498297d48a4e8341e7c625def9"
+    },
+    "run_once.py": {
+      "bytes": 12005,
+      "sha256": "599e5bf81a2bc36c957f510d366e95ad0e76f98a9874004beb2a49de98c3e706"
+    }
+  },
+  "limits": {
+    "CPU": [
+      10,
+      12
+    ],
+    "AS": [
+      268435456,
+      268435456
+    ],
+    "FSIZE": [
+      2097152,
+      2097152
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "CORE": [
+      0,
+      0
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "child_wall_seconds": 15,
+  "external_wall_seconds": 20,
+  "outer_normal_H_contract": {
+    "timeout_seconds": 20,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "scope": "normal H systemd operator; not Colab private CPU600"
+  },
+  "case_ids": [
+    "clock_max_gene",
+    "clock_max_state",
+    "clock_oversize_gene",
+    "clock_oversize_state",
+    "parser_accept_reason1",
+    "parser_accept_reason2",
+    "parser_accept_reason3",
+    "parser_accept_reason4",
+    "parser_accept_reason5",
+    "parser_accept_reason6",
+    "parser_accept_reason7",
+    "parser_reject_zero_mass_reason_nonzero_mass",
+    "parser_reject_zero_mass_reason_action_one",
+    "parser_reject_horizon_reason_at_depth_three",
+    "parser_reject_upper_reason_at_depth_zero",
+    "parser_reject_upper_reason_without_prune",
+    "parser_reject_upper_reason_observation",
+    "parser_reject_zero_discount_terminal_observation",
+    "parser_reject_expanded_terminal_observation"
+  ],
+  "expected_counts": {
+    "cases_attempted": 19,
+    "cases_validated": 19,
+    "clock_roundtrip": 2,
+    "clock_oversize": 2,
+    "parser_positive": 7,
+    "parser_negative": 8,
+    "candidate_clock_restore_calls": 4,
+    "candidate_parser_calls": 15,
+    "original_parser_calls": 1,
+    "explicit_Gene_instances": 1,
+    "restored_Gene_instances": 1,
+    "explicit_Memory_instances": 1,
+    "restored_Memory_instances": 1,
+    "explicit_Sample_instances": 4096,
+    "restored_Sample_instances": 4096
+  },
+  "source_loading": "Fixed bytes are read and hashed once before executing compile(raw); relative package identities are preserved; no adapter/build import.",
+  "positive_fixtures": {
+    "probability": "p=0,h=0",
+    "costs": "both action costs and observation cost zero",
+    "reason1_2": {
+      "utility": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "discount": "1"
+    },
+    "reason3_7": {
+      "utility": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "discount": "1/2"
+    },
+    "reason4": {
+      "utility": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "discount": "0"
+    },
+    "reason5": {
+      "utility": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "discount": "0"
+    },
+    "reason6": {
+      "utility": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "discount": "1"
+    }
+  },
+  "semantics": "Finite parser/canonical artifact cases, not native arithmetic verification; original 526 and owner15 are not repeated.",
+  "supervision_reuse": {
+    "source_commit": "1a88a473787a5f550433f0bb4fe44c9c98706f46",
+    "file": "run_one_prior_batch.py",
+    "source_sha256": "d2b7f6d28ba651de5a183f19ebe550bd5b0e78ab6dd7b665a8b642cd457c3702",
+    "retained": "PDEATHSIG, owned unreaped identity, WNOWAIT, process-group cleanup, unique reap and source/protocol bookends; limits and artifact verifier specialized"
+  }
+}
