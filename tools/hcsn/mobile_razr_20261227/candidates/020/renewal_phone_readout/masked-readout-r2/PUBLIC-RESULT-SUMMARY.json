@@ -1,0 +1,94 @@
+{
+  "actual_java_f32": {
+    "max_protection_delta": 1.078050332684044e-08,
+    "max_target_residual": 4.664244990237876e-09,
+    "protection_atol": 0.0001,
+    "target_atol": 0.0001
+  },
+  "actual_jvm_negative_controls": 12,
+  "business_adoption_allowed": false,
+  "data": {
+    "explicit_protected_coordinates": 618,
+    "independent_complete_success_holdout": 0,
+    "negative_targets": 0,
+    "positive_targets": 5,
+    "unknown_coordinates": 21,
+    "whole_partial_protection_episodes": 1,
+    "whole_successful_training_episodes": 1
+  },
+  "generalization_claimed": false,
+  "head_abi": "hepta.phone-effect-support-28x71.v1",
+  "host_offline_fit_pass": true,
+  "identifiability": [
+    {
+      "condition_number": 1.880069091964853,
+      "condition_unbounded": false,
+      "free_parameters_after_protection": 55,
+      "head": 21,
+      "identifiable_rank": 2,
+      "matrix": "supervised feature rows after explicit protection projection",
+      "max_singular_value": 1.534810993646841,
+      "min_singular_value": 0.8163588243678938,
+      "protection_rank": 14,
+      "rank_threshold": 1.534810993646841e-11,
+      "remaining_unidentified_dimensions": 53,
+      "singular_values": [
+        1.534810993646841,
+        0.8163588243678938
+      ]
+    },
+    {
+      "condition_number": 28.193169663718777,
+      "condition_unbounded": false,
+      "free_parameters_after_protection": 55,
+      "head": 22,
+      "identifiable_rank": 2,
+      "matrix": "supervised feature rows after explicit protection projection",
+      "max_singular_value": 3.350605382120796,
+      "min_singular_value": 0.11884457909791615,
+      "protection_rank": 14,
+      "rank_threshold": 3.350605382120796e-11,
+      "remaining_unidentified_dimensions": 53,
+      "singular_values": [
+        3.350605382120796,
+        0.11884457909791615
+      ]
+    },
+    {
+      "condition_number": 1.0,
+      "condition_unbounded": false,
+      "free_parameters_after_protection": 54,
+      "head": 23,
+      "identifiable_rank": 1,
+      "matrix": "supervised feature rows after explicit protection projection",
+      "max_singular_value": 2.1516770647401375,
+      "min_singular_value": 2.1516770647401375,
+      "protection_rank": 15,
+      "rank_threshold": 2.1516770647401376e-11,
+      "remaining_unidentified_dimensions": 53,
+      "singular_values": [
+        2.1516770647401375
+      ]
+    }
+  ],
+  "language_foundation_claimed": false,
+  "new_head_gpu_npu_replay_completed": false,
+  "new_head_selected_no_business_action": true,
+  "original_model_bytes_unchanged": true,
+  "phone_calls": 0,
+  "prior_checks_not_added_to_this_candidate_count": true,
+  "r1_failure_retained": true,
+  "schema": "hepta.phone-stem.masked-edit-public-summary.v2",
+  "this_candidate_checks": 102,
+  "this_candidate_negative_controls": 39,
+  "typed_codec_checks": 101,
+  "untrained_rows_and_receipt_coefficients_preserved": true,
+  "weight_bytes": 7952,
+  "weight_norms": {
+    "after_f32_frobenius": 1.2394484976183906,
+    "after_f64_frobenius": 1.2394485012319842,
+    "before_frobenius": 0.0,
+    "max_abs_stored_weight": 0.35676637291908264
+  },
+  "weight_sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+}

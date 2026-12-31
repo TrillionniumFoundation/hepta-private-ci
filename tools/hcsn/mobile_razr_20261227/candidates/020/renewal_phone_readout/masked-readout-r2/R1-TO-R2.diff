@@ -1,0 +1,271 @@
+--- r1/source/masked_readout.py
++++ r2/source/masked_readout.py
+@@ -1,7 +1,8 @@
+ """Small deterministic projected ridge solver for a separate F32 phone readout.
+ 
+-False target masks are not negative labels. They impose equality to the previous
+-readout output at that observed feature. All untrained rows and receipt/unknown
++Target masks and protection masks are independent. An absent target with no
++protection is UNKNOWN, not a negative label or an automatic zero constraint.
++Explicit protection imposes equality to the previous readout output. All untrained rows and receipt/unknown
+ feature coefficients remain exactly zero. This module has no evidence or action
+ authority; the caller must bind supervision to verified historical effect events.
+ """
+@@ -65,15 +66,43 @@
+     flat=struct.unpack("<"+str(HEADS*FEATURES)+"f",raw)
+     need(all(math.isfinite(x) for x in flat),"F32_WEIGHTS_UNREPRESENTABLE")
+     return [list(flat[i*FEATURES:(i+1)*FEATURES]) for i in range(HEADS)],raw
+-def masked_edit(before,features,targets,mask,*,ridge=RIDGE):
++def projected_spectrum(rows):
++    """Exact one/two-row Gram eigenvalues. This corpus has <=2 real targets/head."""
++    need(1<=len(rows)<=2,"BOUNDED_IDENTIFIABILITY_ROWS")
++    if len(rows)==1:
++        values=[norm(rows[0])]
++    else:
++        aa,bb,dd=dot(rows[0],rows[0]),dot(rows[0],rows[1]),dot(rows[1],rows[1])
++        high=max(0.0,(aa+dd+math.hypot(aa-dd,2*bb))/2)
++        # Area/high avoids cancellation in aa*dd-bb*bb for almost parallel rows.
++        if aa>0:
++            unit=[v/math.sqrt(aa) for v in rows[0]]
++            perpendicular=project(rows[1],[unit])
++            area=math.sqrt(aa)*norm(perpendicular)
++        else:area=0.0
++        low=(area*area)/high if high else 0.0
++        values=[math.sqrt(high),math.sqrt(max(0.0,low))]
++    largest=values[0];smallest=values[-1]
++    threshold=RANK_RELATIVE_TOL*max(1.0,largest)
++    rank=sum(v>threshold for v in values)
++    return {"matrix":"supervised feature rows after explicit protection projection",
++      "singular_values":values,"min_singular_value":smallest,"max_singular_value":largest,
++      "identifiable_rank":rank,"rank_threshold":threshold,
++      "condition_number":largest/smallest if smallest>0 else None,
++      "condition_unbounded":smallest==0}
++
++def masked_edit(before,features,targets,mask,protection,*,ridge=RIDGE):
+     matrix(before,FEATURES,"READOUT28X71")
+     need(len(before)==HEADS,"READOUT28X71")
+     matrix(features,FEATURES,"FEATURE_ROWS71")
+     need(type(targets) in (list,tuple) and type(mask) in (list,tuple) and len(targets)==len(mask)==len(features),"MASKED_ROW_COUNT")
++    need(type(protection) in (list,tuple) and len(protection)==len(features),"PROTECTION_ROW_COUNT")
+     need(finite(ridge) and ridge>0 and ridge<=1.0,"POSITIVE_BOUNDED_RIDGE")
+-    for y,m in zip(targets,mask):
++    for y,m,p in zip(targets,mask,protection):
+         need(type(y) in (list,tuple) and len(y)==HEADS and type(m) in (list,tuple) and len(m)==HEADS,"MASKED_HEADS28")
+         need(all(type(k) is bool for k in m),"EXACT_BOOLEAN_MASK")
++        need(type(p) in (list,tuple) and len(p)==HEADS and all(type(k) is bool for k in p),"EXACT_PROTECTION_MASK")
++        need(not any(a and b for a,b in zip(m,p)),"TARGET_AND_PROTECTION_MUST_BE_DISJOINT")
+         for h,(value,supervised) in enumerate(zip(y,m)):
+             if supervised:need(h in TRAINABLE_HEADS and finite(value) and value==1.0,"ONLY_VERIFIED_POSITIVE_ACTION_COORDINATES")
+             else:need(value is None,"UNSUPERVISED_TARGET_MUST_BE_ABSENT")
+@@ -88,9 +117,10 @@
+         selected=[i for i in range(len(features)) if mask[i][h]]
+         if not selected:
+             reports.append({"head":h,"target_count":0,"changed":False});continue
+-        protected=[i for i in range(len(features)) if not mask[i][h]]
++        protected=[i for i in range(len(features)) if protection[i][h]]
+         basis,binfo=row_basis([[features[i][j] for j in FREE_COLUMNS] for i in protected])
+         x=[project([features[i][j] for j in FREE_COLUMNS],basis) for i in selected]
++        spectrum=projected_spectrum(x)
+         residual=[targets[i][h]-old[i][h] for i in selected]
+         gram=[[dot(a,b)+(ridge if i==j else 0) for j,b in enumerate(x)] for i,a in enumerate(x)]
+         dual=solve_linear(gram,residual)
+@@ -100,25 +130,29 @@
+         for j,value in zip(FREE_COLUMNS,delta):after[h][j]+=value
+         reports.append({"head":h,"target_count":len(selected),"protected_feature_count":len(protected),
+             "changed":True,"ridge":ridge,"basis":binfo,"projected_target_norms":[norm(v) for v in x],
+-            "delta_l2_f64":norm(delta)})
++            "delta_l2_f64":norm(delta),"projected_design":spectrum,
++            "free_parameters_after_protection":len(FREE_COLUMNS)-len(basis),
++            "remaining_unidentified_dimensions":len(FREE_COLUMNS)-len(basis)-spectrum["identifiable_rank"]})
+     after32,raw=as_f32(after);f64=outputs(after,features);f32=outputs(after32,features)
+     def errors(values):
+-        fit=[];protect=[]
++        fit=[];protect=[];unknown=[]
+         for i in range(len(features)):
+             for h in range(HEADS):
+                 if mask[i][h]:fit.append(abs(values[i][h]-targets[i][h]))
+-                else:protect.append(abs(values[i][h]-old[i][h]))
+-        return {"max_target_residual":max(fit or [0.0]),"max_protected_output_delta":max(protect or [0.0]),"target_count":len(fit),"protected_coordinates":len(protect)}
++                elif protection[i][h]:protect.append(abs(values[i][h]-old[i][h]))
++                else:unknown.append(abs(values[i][h]-old[i][h]))
++        return {"max_target_residual":max(fit or [0.0]),"max_protected_output_delta":max(protect or [0.0]),"target_count":len(fit),"protected_coordinates":len(protect),"unknown_unconstrained_coordinates":len(unknown),"max_unknown_output_delta":max(unknown or [0.0])}
+     e64,e32=errors(f64),errors(f32)
++    norms={"before_frobenius":norm([x for r in before for x in r]),"after_f64_frobenius":norm([x for r in after for x in r]),"after_f32_frobenius":norm([x for r in after32 for x in r]),"max_abs_stored_weight":max(abs(x) for r in after32 for x in r)}
+     for h in range(HEADS):
+         if h not in TRAINABLE_HEADS:need(after32[h]==before[h],"UNTRAINED_ROWS_CHANGED")
+         need(after32[h][68]==after32[h][69]==0,"FACT_COLUMNS_CHANGED")
+-    return after32,raw,{"schema":"hepta.phone-stem.masked-projected-ridge.v1",
++    return after32,raw,{"schema":"hepta.phone-stem.explicit-target-protection-ridge.v2",
+       "phone_head_abi":PHONE_HEAD_ABI,"algorithm":"three-pass MGS protection row-space projection; positive ridge in projected target space; direct F32 storage",
+       "ridge":ridge,"rank_relative_tolerance":RANK_RELATIVE_TOL,"head_reports":reports,
+-      "f64":e64,"f32":e32,"stored_weights_sha256":hashlib.sha256(raw).hexdigest(),
++      "f64":e64,"f32":e32,"weight_norms":norms,"stored_weights_sha256":hashlib.sha256(raw).hexdigest(),
+       "f32_fit_atol":F32_FIT_ATOL,"protection_atol":PROTECTION_ATOL,
+       "f32_local_fit_pass":e32["max_target_residual"]<=F32_FIT_ATOL and e32["max_protected_output_delta"]<=PROTECTION_ATOL,
+       "untrained_rows_byte_preserved":True,"receipt_and_unknown_columns_zero":True,
+-      "unexecuted_candidates_are_negative_labels":False,"optimizer_steps":0,"gradient_calls":0,
++      "unexecuted_candidates_are_negative_labels":False,"unknown_is_not_automatic_zero_protection":True,"optimizer_steps":0,"gradient_calls":0,
+       "business_adoption_allowed":False,"generalization_claimed":False}
+--- r1/source/historical_plan.py
++++ r2/source/historical_plan.py
+@@ -20,7 +20,7 @@
+     def long(v):buf.write(struct.pack(">q",v))
+     def text(v):
+         b=v.encode("utf-8");need(0<len(b)<=4096,"BOUNDED_PLAN_TEXT");integer(len(b));buf.write(b)
+-    integer(len(corpus.episodes()));episodes=[];candidates={};labels=[]
++    integer(len(corpus.episodes()));episodes=[];candidates={};labels=[];source_events={}
+     for identity in corpus.episodes():
+         l=corpus.ledger(identity,historical_only=True)
+         events=[l.encode(e) for e in corpus.events(identity)]
+@@ -28,6 +28,7 @@
+         text(identity);buf.write(struct.pack(">?",train));long(events[0]["original_deadline_ms"]);integer(len(events))
+         for e in events:
+             kind=e["kind"];adopt=-1;sign=e.get("receipt_input",0)
++            source_events[e["event_id"]]={"episode_id":identity,"kind":kind,"original_elapsed_ms":e["original_elapsed_ms"],"source_evidence_sha256":e["source_evidence_sha256"]}
+             if kind=="candidate_batch":
+                 pending=e
+                 for index,row in enumerate(e["candidate_rows"]):
+@@ -36,7 +37,7 @@
+                     candidates[key]={"episode_id":identity,"event_id":e["event_id"],"row_index":index,
+                        "legacy_role":row["legacy_role"],"legacy_selected":row["legacy_selected"],
+                        "partition":"train" if train else "protect","supervision":None,
+-                       "unexecuted_is_not_negative":True}
++                       "unexecuted_is_not_negative":True,"original_numeric_source_sha256":row["source_numeric_sha256"],"original_graph_sha256":row["source_graph_sha256"]}
+             elif kind in ("effect","terminal"):
+                 need(sign==1,"ONLY_PRESENT_ORIGINAL_SUCCESS_EFFECTS")
+                 ss=e["supervision"]
+@@ -75,7 +76,7 @@
+     need(len(candidates)==16 and len(labels)==6 and sum(x["partition"]=="train" for x in labels)==5,"EXACT_REAL_LABEL_INVENTORY")
+     raw=buf.getvalue()
+     plan={"schema":"hepta.phone-stem.masked-historical-plan.v1","episodes":episodes,
+-      "candidates":candidates,"labels":labels,"training_target_count":5,"protection_only_effect_annotations":1,
++      "candidates":candidates,"source_events":source_events,"labels":labels,"training_target_count":5,"protection_only_effect_annotations":1,
+       "binary_sha256":hashlib.sha256(raw).hexdigest(),"binary_bytes":len(raw),
+       "feature_clock":"original elapsed milliseconds converted to seconds from the first episode observation; candidate siblings share last adopted parent",
+       "state_rule":"adopt only the branch linked to the next source-verified original effect; then advance one isolated receipt event",
+@@ -90,9 +91,9 @@
+          "MASKED_PLAN_MUST_MATCH_ORIGINAL_SEALED_CORPUS")
+     need(replay.get("pass") is True and replay.get("teacher_forced_historical_replay") is True and
+          replay.get("input_sha256")==plan["binary_sha256"],"ACTUAL_REPLAY_PLAN_JOIN")
+-    features=[];targets=[];mask=[];keys=[]
++    features=[];targets=[];mask=[];protection=[];keys=[]
+     for row in replay["rows"]:
+-        features.append(row["features71"]);y=[None]*28;m=[False]*28
++        features.append(row["features71"]);y=[None]*28;m=[False]*28;p=[h not in (21,22,23) for h in range(28)]
+         key=row["event_id"]+":"+str(row["row_index"]);keys.append(key)
+         if row["kind"]=="candidate":
+             need(key in plan["candidates"],"REPLAY_CANDIDATE_IN_PLAN")
+@@ -100,9 +101,14 @@
+             need(row["episode_id"]==source["episode_id"] and row["role"]==source["legacy_role"] and
+                  row["legacy_selected"] is source["legacy_selected"],"REPLAY_CANDIDATE_IDENTITY")
+             label=source["supervision"]
++            if source["partition"]=="protect":p=[True]*28
+             if label and label["partition"]=="train":
+                 y[label["head"]]=label["target"];m[label["head"]]=True
+-        else:need(row["kind"]=="receipt" and row["receipt"]==1,"ONLY_REAL_RECEIPT_FEATURES")
+-        targets.append(y);mask.append(m)
++                p=[h!=label["head"] for h in range(28)]
++        else:
++            need(row["kind"]=="receipt" and row["receipt"]==1,"ONLY_REAL_RECEIPT_FEATURES")
++            p=[True]*28
++        targets.append(y);mask.append(m);protection.append(p)
+     need(len(keys)==len(set(keys))==23 and sum(sum(m) for m in mask)==5,"EXACT_REPLAY_AND_TARGET_COUNT")
+-    return features,targets,mask,keys
++    need(sum(sum(p) for p in protection)==618 and sum(not a and not b for m,p in zip(mask,protection) for a,b in zip(m,p))==21,"EXPLICIT_REAL_PROTECTION_UNKNOWN_INVENTORY")
++    return features,targets,mask,protection,keys
+--- r1/tools/run_masked_edit.py
++++ r2/tools/run_masked_edit.py
+@@ -25,8 +25,8 @@
+       A/"source/historical_sources.py":"080950a3b2babbb19a9e6ce04a2ae61fe8a8ed81e30eb8c6e8f494bd07a23da6",
+       A/"corpus-pins.private.json":"045c1028e4dff94f762d82b02c69b8fe932f75876777f07181f6c1236c0ef0a8",
+       D/"source/PhoneStemHistoricalReplay.java":"874f637c5209a013e1be210a110e51650ed6422c96799c399f7ff6e7898e2ce7",
+-      D/"source/masked_readout.py":"7edba4b78b74697f571b79423bd0be4abad9c0ff735e15cc84b9bc7d486b9e52",
+-      D/"source/historical_plan.py":"80fbb330fd492d7a5ecae69a12e7e4df35224ddb833deb01838376a5589928a9",
++      D/"source/masked_readout.py":"b5d39e3aaeebc5773789fd036afefdd6e73903ffd1d5b5806a233b0fe7575792",
++      D/"source/historical_plan.py":"e3a390eaf414e8905fbd5a12ead7357b8c0d9119e6b1ada23a47c6fcfddbe251",
+       P/"reference-r1/leased-stem-java-f64.bin":"101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6",
+       P/"build-r1/leased-stem-f64.jar":"93e79c22db9be01ec600ff11e269f6691b931f37510246b5edd69db4f7ebd564"}
+     for path,sha in expected.items():
+@@ -56,12 +56,36 @@
+           O/"events.private.bin",pin(O/"events.private.bin")["sha256"],weight,pin(weight)["sha256"],jar])
+         result=json.loads(text);emit(O/(name+".json"),result);return result
+     pre=replay("before",O/"phone-readout-before.f32le")
+-    features,targets,mask,keys=masked_targets(pre,plan,corpus)
++    features,targets,mask,protection,keys=masked_targets(pre,plan,corpus)
+     emit(O/"MASKED-DATASET.private.json",{"schema":"hepta.phone-stem.partial-targets.v1",
+-      "row_keys":keys,"features71":features,"targets28":targets,"target_masks28":mask,
++      "row_keys":keys,"features71":features,"targets28":targets,"target_masks28":mask,"protection_masks28":protection,
+       "unsupervised_targets_are_null":True,"protection_reference":"before readout outputs; not environment failure labels",
+       "original_episode_partition":plan["episodes"],"phone_head_abi":PHONE_HEAD_ABI})
+-    after,raw,fit=masked_edit(before,features,targets,mask)
++    coordinates=[]
++    for i,row in enumerate(pre["rows"]):
++        key=keys[i];original=plan["source_events"][row["event_id"]]
++        source=plan["candidates"].get(key)
++        if row["kind"]=="receipt":reason="explicit receipt-only feature protection; phone head must not decode receipt as an action"
++        elif source["partition"]=="protect":reason="explicit whole JD protection episode; baseline output retention is not a failure label"
++        elif source["supervision"]:reason="one actual effect target; other action coordinates explicitly retain baseline"
++        else:reason="unexecuted Notes candidate; action coordinates UNKNOWN and unconstrained; globally untrained rows fixed"
++        coordinates.append({"row_key":key,"episode_id":row["episode_id"],"targets":[{"head":h,"value":targets[i][h]} for h in range(28) if mask[i][h]],
++          "protected_heads":[h for h in range(28) if protection[i][h]],
++          "unknown_heads":[h for h in range(28) if not mask[i][h] and not protection[i][h]],
++          "reason":reason,"source_refs":original["source_evidence_sha256"],
++          "verified_effect_label":source["supervision"] if source else None})
++    emit(O/"CONSTRAINTS-BEFORE-SOLVE.private.json",{"schema":"hepta.phone-stem.frozen-three-state-coordinate-contract.v1",
++      "coordinates":coordinates,"original_byte_closure":pin(O/"ORIGINAL-SOURCE-PINS.private.json"),
++      "plan":pin(O/"PLAN.private.json"),"actual_f64_replay":pin(O/"before.json"),
++      "dataset":pin(O/"MASKED-DATASET.private.json"),"baseline_weights":pin(O/"phone-readout-before.f32le"),
++      "target_coordinates":5,"explicit_protection_coordinates":618,"unknown_coordinates":21,
++      "target_source":"real accepted effect or independently verified terminal only",
++      "F32_fit_atol":F32_FIT_ATOL,"protection_atol":PROTECTION_ATOL,
++      "business_adoption_allowed":False,"frozen_before_solve":True})
++    constraint_pin=pin(O/"CONSTRAINTS-BEFORE-SOLVE.private.json")
++    after,raw,fit=masked_edit(before,features,targets,mask,protection)
++    if pin(O/"CONSTRAINTS-BEFORE-SOLVE.private.json")!=constraint_pin:raise AssertionError("constraint freeze changed")
++    fit["constraints_before_solve"]=constraint_pin
+     (O/"phone-readout-edited.f32le").write_bytes(raw);emit(O/"FIT.json",fit)
+     post=replay("after",O/"phone-readout-edited.f32le")
+     if len(pre["rows"])!=len(post["rows"]):raise AssertionError("replay count changed")
+@@ -71,11 +95,12 @@
+         if x!=y:raise AssertionError("non-readout numerical replay changed")
+         same.append(old["event_id"]+":"+str(old["row_index"]))
+     if pre["transitions"]!=post["transitions"] or pre["finals"]!=post["finals"]:raise AssertionError("state/clock adoption changed")
+-    target_errors=[];protect_errors=[]
++    target_errors=[];protect_errors=[];unknown_changes=[]
+     for i,(old,new) in enumerate(zip(pre["rows"],post["rows"])):
+         for h in range(28):
+             if mask[i][h]:target_errors.append(abs(new["phone_output28"][h]-targets[i][h]))
+-            else:protect_errors.append(abs(new["phone_output28"][h]-old["phone_output28"][h]))
++            elif protection[i][h]:protect_errors.append(abs(new["phone_output28"][h]-old["phone_output28"][h]))
++            else:unknown_changes.append(abs(new["phone_output28"][h]-old["phone_output28"][h]))
+     java_fit=max(target_errors);java_protect=max(protect_errors)
+     for path,sha in expected.items():
+         if pin(path)["sha256"]!=sha:raise AssertionError("original source changed during run")
+@@ -90,7 +115,7 @@
+       "phone_head_id":hashlib.sha256((PHONE_HEAD_ABI+"\n"+pre["kernel_core_id"]+"\n"+pin(O/"phone-readout-edited.f32le")["sha256"]).encode()).hexdigest(),
+       "business_adoption_allowed":False}
+     emit(O/"PHONE-HEAD.json",head)
+-    result={"schema":"hepta.phone-stem.real-episode-masked-edit-result.v1",
++    result={"schema":"hepta.phone-stem.real-episode-three-state-edit-result.v2",
+       "pass":bool(fit["f32_local_fit_pass"] and java_fit<=F32_FIT_ATOL and java_protect<=PROTECTION_ATOL),
+       "scope":"HOST offline separate phone readout editing and teacher-forced real episode replay only",
+       "original_source_files_revalidated":len(corpus.source_pins),"whole_episodes_replayed":2,
+@@ -99,7 +124,8 @@
+       "actual_negative_training_coordinates":0,"unexecuted_candidates_labeled_negative":False,
+       "kernel_forward_calls_per_pass":pre["kernel_forward_calls"],"numeric_rows_per_pass":len(pre["rows"]),
+       "actual_java_f32_max_target_residual":java_fit,"actual_java_f32_max_protection_delta":java_protect,
+-      "protected_output_coordinates":len(protect_errors),"original_model_bytes_unchanged":True,
++      "protected_output_coordinates":len(protect_errors),"unknown_unconstrained_coordinates":len(unknown_changes),"max_unknown_output_change":max(unknown_changes or [0.0]),
++      "constraints_before_solve":constraint_pin,"r1_failure_preserved":pin(R/"hcsn-renewal-masked-readout-candidate-r1/experiment-r1/RESULT.json"),"original_model_bytes_unchanged":True,
+       "new_head_only_changed":True,"feature_state_clock_and_original_readout_exactly_preserved":True,
+       "f32_fit":fit,"phone_head":pin(O/"PHONE-HEAD.json"),
+       "before_replay":pin(O/"before.json"),"after_replay":pin(O/"after.json"),
+@@ -110,7 +136,7 @@
+       "business_adoption_allowed":False,"business_adoption_blockers":["NO_INDEPENDENT_COMPLETE_SUCCESS_HELDOUT","NO_CONFIRMED_NEGATIVE_ACTION_EFFECTS","NO_APP_OR_HIA_INTEGRATION","PHONE_OUTPUTS_NOT_CALIBRATED"]}
+     emit(O/"RESULT.json",result)
+     print(json.dumps({"pass":result["pass"],"result":pin(O/"RESULT.json"),"f32_target_residual":java_fit,"protection_delta":java_protect,
+-      "targets":len(target_errors),"protected":len(protect_errors),"business_adoption_allowed":False}))
++      "targets":len(target_errors),"protected":len(protect_errors),"unknown":len(unknown_changes),"business_adoption_allowed":False}))
+ except Exception as error:
+     emit(O/"FAILURE.json",{"pass":False,"error":str(error),"traceback":traceback.format_exc(),"phone_calls":0})
+     raise
