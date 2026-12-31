@@ -1,0 +1,82 @@
+{
+  "schema": "pft.hia-full-gram6-independent-static-peer.v1",
+  "status": "NO_REQUIRED_ARITHMETIC_FIX_FOUND_WITH_EXPLICIT_ABI_PRECONDITIONS",
+  "sources": [
+    {
+      "name": "make_gram6.py",
+      "bytes": 19418,
+      "sha256": "261fb6b36432485ab9487f04a83937ca7d6241ad148c665df9102c0d4328a270"
+    },
+    {
+      "name": "gram6.core.json",
+      "bytes": 70224,
+      "sha256": "586c302a215169e6d7b895be4a557361c5fbcd83a25686a170287f58cd926fd0"
+    },
+    {
+      "name": "DESIGN_ZH.md",
+      "bytes": 3585,
+      "sha256": "01210f14e812e3ff5c84e8f8393915ff1903fc0c99f4f7d9ddce76615113deeb"
+    }
+  ],
+  "input_domain": {
+    "rows": [
+      1,
+      32
+    ],
+    "columns": [
+      1,
+      33
+    ],
+    "weight_exclusive_upper": "2^52",
+    "absolute_source_exclusive_upper": "2^62"
+  },
+  "integer_bounds": {
+    "radix_bits": 31,
+    "limbs": 6,
+    "multiply_step_max": "2^62-1",
+    "sum_absolute_terms_exclusive_upper": "2^181",
+    "capacity_exclusive_upper": "2^186"
+  },
+  "workspace_bytes": 33680,
+  "canonical_output_words": 3927,
+  "scratch_words": 283,
+  "static_digit_counts_k33": {
+    "rows28": {
+      "multiplications": 129360,
+      "row_end_carries": 64680
+    },
+    "rows32": {
+      "multiplications": 147840,
+      "row_end_carries": 73920
+    }
+  },
+  "abi_sources": {
+    "hia_native_byte_abi.py": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "hia_program_native.py": "32b2d3462726775686f43380a8c5667dcb67a623f1851b89fa2009135567078e"
+  },
+  "mandatory_harness_conditions": [
+    "exact sole pft_gram6 export with extent33680",
+    "live disjoint allocations and no concurrent input mutation",
+    "native u64 return with high ABI status and low Core status",
+    "actual byte-wrapper selection/implementation identity",
+    "canonical output first3927words only",
+    "formal Core admission and full-kernel native qualification pending"
+  ],
+  "peer_executions": {
+    "generator": 0,
+    "core_verifier": 0,
+    "compiler": 0,
+    "native_program": 0,
+    "matrices": 0,
+    "models": 0,
+    "cloud_requests": 0
+  },
+  "not_claimed": [
+    "complete Typed wire integration",
+    "physical workers",
+    "provider admission",
+    "training",
+    "deployment",
+    "speedup"
+  ]
+}

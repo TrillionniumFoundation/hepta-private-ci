@@ -1,0 +1,226 @@
+{
+  "schema": "pft.hia-full-gram-native-aggregate-results.v1",
+  "status": "ALL_FOUR_PHASES_COMPLETE_48_SYNTHETIC_AND_4_EXISTING_NATIVE_CALLS_PASSED",
+  "protocol_sha256": "39dd7e2a4fa600b0c35ebf89369bedba5b235d29bc611795b2dc16653b69caf0",
+  "compiler_commit": "4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05",
+  "compiler_files": 55,
+  "compiler_source_bytes": 748849,
+  "Core_sha256": "586c302a215169e6d7b895be4a557361c5fbcd83a25686a170287f58cd926fd0",
+  "reference_payload_bytes": 111267,
+  "reference_payload_sha256": "7850c3846593ea1512b0412c5e928be88abe64a156dbab521df105a2fd276e3b",
+  "native_artifact": {
+    "bytes": 38376,
+    "sha256": "9b8906fce55f665c3fe75abec05fab31ceaa03d25c838b1ec6785fd4af9aba61",
+    "exports": [
+      "pft_gram6"
+    ],
+    "unresolved_imports": [
+      "abort"
+    ]
+  },
+  "actual_wrapper_owner_kind": "unselected-hosted-python-reference",
+  "actual_wrapper_observation_counts": {
+    "_reference_emit_wrapper": 2,
+    "_reference_normalize_exports": 2,
+    "emit_wrapper": 2,
+    "normalize_exports": 2
+  },
+  "execution": {
+    "interface": "normal HeptaRuntime h.process_start",
+    "host": "rog",
+    "host_python": "3.14.4",
+    "producer": "hosted-python",
+    "backend": "direct native x86-64",
+    "Colab_or_Kaggle": false,
+    "self_hosted_compiler": false
+  },
+  "finite_domain": {
+    "m_max": 32,
+    "k_max": 33,
+    "weight_range": "0<=N<2^52",
+    "source_range": "-2^62<Z<2^62",
+    "limb_base": 2147483648,
+    "limbs": 6,
+    "workspace_bytes": 33680,
+    "canonical_output_bytes": 31416,
+    "scratch_words_excluded": 283,
+    "upper_triangle_slots": 561
+  },
+  "synthetic": {
+    "valid_passed": 20,
+    "exact_external_refusals_passed": 28,
+    "total_passed": 48,
+    "single_call_native_wall_ns_total": 21939806,
+    "all_allocations_and_canonical_gates_passed": true,
+    "uncovered_ABI_cases": [
+      "address addition wrap",
+      "partial overlap distinct from exact alias"
+    ],
+    "scope": "Finite tests, not backend refinement proof."
+  },
+  "actual": {
+    "calls": [
+      {
+        "parent": "configured_parent",
+        "rows": 28,
+        "zero_padding_rows": 0,
+        "pass": true,
+        "ABI_status": 0,
+        "Core_status": 0,
+        "entries_compared": 561,
+        "canonical_prefix_sha256": "6debb5e150cd120597d634bbc88eb858d1f271b714f56c7f6c70085d442e34ea",
+        "single_call_native_wall_ns": 4149781
+      },
+      {
+        "parent": "configured_parent",
+        "rows": 32,
+        "zero_padding_rows": 4,
+        "pass": true,
+        "ABI_status": 0,
+        "Core_status": 0,
+        "entries_compared": 561,
+        "canonical_prefix_sha256": "6debb5e150cd120597d634bbc88eb858d1f271b714f56c7f6c70085d442e34ea",
+        "single_call_native_wall_ns": 4537995
+      },
+      {
+        "parent": "latest_retained",
+        "rows": 28,
+        "zero_padding_rows": 0,
+        "pass": true,
+        "ABI_status": 0,
+        "Core_status": 0,
+        "entries_compared": 561,
+        "canonical_prefix_sha256": "af0b4ab4f29f46bfba0f17c74daf74aaceadebd374f88870ec29ea9aab090490",
+        "single_call_native_wall_ns": 4132760
+      },
+      {
+        "parent": "latest_retained",
+        "rows": 32,
+        "zero_padding_rows": 4,
+        "pass": true,
+        "ABI_status": 0,
+        "Core_status": 0,
+        "entries_compared": 561,
+        "canonical_prefix_sha256": "af0b4ab4f29f46bfba0f17c74daf74aaceadebd374f88870ec29ea9aab090490",
+        "single_call_native_wall_ns": 4621131
+      }
+    ],
+    "distinct_existing_records": 2,
+    "new_independent_records": 0,
+    "original_expected_Gram_recomputed": 0,
+    "all_561_entries_match_per_call": true,
+    "padding_invariance": true,
+    "static_digit_multiplies": 554400,
+    "static_row_end_carries": 277200,
+    "single_call_native_wall_ns_total": 17441667
+  },
+  "phase_costs": [
+    {
+      "phase": "prepare",
+      "status": "HIA_FULL_GRAM_FIXTURES_PREPARED_NOT_NATIVE",
+      "result_bytes": 2032,
+      "result_sha256": "c6d02f3e11f950818d1a75f4a530dac78ec252659be09f4ced4383d37844c619",
+      "child_cpu_seconds": 0.17542,
+      "child_wall_seconds": 0.15064681897638366,
+      "child_peak_rss_bytes": 48070656,
+      "observer_recursive_children_cpu_seconds": 0.323241,
+      "observer_self_cpu_seconds": 0.00042520700000000036,
+      "observer_wall_seconds": 0.39287330899969675,
+      "internal_exit_code": 0,
+      "internal_terminal_confirmed": true,
+      "normal_H_terminal_confirmed": true,
+      "archive": {
+        "bytes": 90588,
+        "sha256": "a452a0db0313bfcced921f5d995c354f5542df75805acb1d4af1f3233a40d366",
+        "member_count": 13,
+        "source_bytes": 1422775,
+        "archive_cpu_seconds": 0.039878864,
+        "archive_wall_seconds": 0.04381799299153499
+      }
+    },
+    {
+      "phase": "build",
+      "status": "HIA_FULL_GRAM_HOSTED_DIRECT_NATIVE_BUILT_NOT_EXECUTED",
+      "result_bytes": 13807,
+      "result_sha256": "13d77f6eaadebee7bc2e8affa264cf22ad6ac823602488db0a2319e9f38b8660",
+      "child_cpu_seconds": 0.42724599999999996,
+      "child_wall_seconds": 0.41034996398957446,
+      "child_peak_rss_bytes": 53858304,
+      "observer_recursive_children_cpu_seconds": 0.642603,
+      "observer_self_cpu_seconds": 0.0005811889999999958,
+      "observer_wall_seconds": 0.695933809998678,
+      "internal_exit_code": 0,
+      "internal_terminal_confirmed": true,
+      "normal_H_terminal_confirmed": true,
+      "archive": {
+        "bytes": 19391,
+        "sha256": "4d2a9ab569b943d3a9ddfea6affb32680c9c373fae8f0549d99d0845719007d2",
+        "member_count": 14,
+        "source_bytes": 76665,
+        "archive_cpu_seconds": 0.007566470000000002,
+        "archive_wall_seconds": 0.010260412003844976
+      }
+    },
+    {
+      "phase": "qualify",
+      "status": "HIA_FULL_GRAM_SYNTHETIC_NATIVE_QUALIFICATION_PASSED",
+      "result_bytes": 53352,
+      "result_sha256": "1c3019231a40bfcfbdfda63af801b31c510a9a1c2a4823f001f224c004298088",
+      "child_cpu_seconds": 0.17542999999999997,
+      "child_wall_seconds": 0.44684181502088904,
+      "child_peak_rss_bytes": 50098176,
+      "observer_recursive_children_cpu_seconds": 0.36817099999999997,
+      "observer_self_cpu_seconds": 0.0010370050000000006,
+      "observer_wall_seconds": 0.7543739120010287,
+      "internal_exit_code": 0,
+      "internal_terminal_confirmed": true,
+      "normal_H_terminal_confirmed": true,
+      "archive": {
+        "bytes": 75867,
+        "sha256": "a18ff826e3ef281a2db8fc70f984364aeececb3631d11dba78237abc6b3f027c",
+        "member_count": 33,
+        "source_bytes": 797789,
+        "archive_cpu_seconds": 0.065614162,
+        "archive_wall_seconds": 0.07332857101573609
+      }
+    },
+    {
+      "phase": "actual",
+      "status": "HIA_FULL_GRAM_EXISTING_LIFTED_RECORDS_MATCHED",
+      "result_bytes": 9901,
+      "result_sha256": "d4e2134c8a6d565f1e625a0c8648068038a0c3eee7d2db5c7a01f74abd7ce967",
+      "child_cpu_seconds": 0.17479499999999998,
+      "child_wall_seconds": 0.15134624499478377,
+      "child_peak_rss_bytes": 49610752,
+      "observer_recursive_children_cpu_seconds": 0.35305299999999995,
+      "observer_self_cpu_seconds": 0.0004829959999999994,
+      "observer_wall_seconds": 0.37725071000750177,
+      "internal_exit_code": 0,
+      "internal_terminal_confirmed": true,
+      "normal_H_terminal_confirmed": true,
+      "archive": {
+        "bytes": 69910,
+        "sha256": "e417e8626c84d6e28034afae4d3ebaea7f0675cd557b6288c3b5786dee7c260b",
+        "member_count": 17,
+        "source_bytes": 169514,
+        "archive_cpu_seconds": 0.06851986700000001,
+        "archive_wall_seconds": 0.07137384000816382
+      }
+    }
+  ],
+  "total_recursive_children_cpu_seconds": 1.687068,
+  "total_observer_self_cpu_seconds": 0.002526396999999996,
+  "sum_outer_phase_wall_seconds": 2.220431741006905,
+  "cost_scope": "Four scientific phases only; external H transport/service overhead, prior 144 qualification, source/IR preparation and artifact archival separate. Native nanoseconds are four single observations, not a benchmark.",
+  "nonclaims": {
+    "new_model_loads": 0,
+    "new_encoder_or_model_forwards": 0,
+    "new_training_steps": 0,
+    "new_physical_workers": 0,
+    "complete_q224_composition_demonstrated_here": false,
+    "complete_physical_prior_verified_here": false,
+    "native_Typed_source_admission": false,
+    "old_unknown_request_modified": false,
+    "end_to_end_training_speedup_demonstrated": false
+  }
+}
