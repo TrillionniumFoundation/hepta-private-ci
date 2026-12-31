@@ -1,0 +1,1546 @@
+{
+  "compiler_commit": "4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05",
+  "cost_by_phase": [
+    {
+      "native_invocations": 0,
+      "observer_self_cpu_seconds": 0.0005292720000000008,
+      "observer_wall_seconds": 0.45851511097862385,
+      "phase": "prepare",
+      "recursive_children_cpu_seconds": 0.41198999999999997,
+      "result_identity": {
+        "bytes": 2062,
+        "sha256": "c7c6cc4d45859be57c370ee2de3bc21842f62c4a7b58029ae6df4b6615e3fd31"
+      },
+      "terminal_confirmed": true,
+      "worker_cpu_seconds": 0.244159,
+      "worker_peak_rss_bytes": 51961856,
+      "worker_wall_seconds": 0.23486810800386593
+    },
+    {
+      "native_invocations": 0,
+      "observer_self_cpu_seconds": 0.0006305930000000022,
+      "observer_wall_seconds": 1.3938773029949516,
+      "phase": "build",
+      "recursive_children_cpu_seconds": 1.36276,
+      "result_identity": {
+        "bytes": 14241,
+        "sha256": "baaeec2a8249a439a4e985da43b5018b2c28f8597640476611f502716e94d8fc"
+      },
+      "terminal_confirmed": true,
+      "worker_cpu_seconds": 1.1437599999999999,
+      "worker_peak_rss_bytes": 57241600,
+      "worker_wall_seconds": 1.1216403190046549
+    },
+    {
+      "native_invocations": 66,
+      "observer_self_cpu_seconds": 0.0005119499999999971,
+      "observer_wall_seconds": 0.8455419420206454,
+      "phase": "qualify",
+      "recursive_children_cpu_seconds": 0.48733299999999996,
+      "result_identity": {
+        "bytes": 62776,
+        "sha256": "0bef8a60dc434c63205d6affcc18f4ac3b90b570ab01f169601d4d921a9dd901"
+      },
+      "terminal_confirmed": true,
+      "worker_cpu_seconds": 0.33721999999999996,
+      "worker_peak_rss_bytes": 52256768,
+      "worker_wall_seconds": 0.6134186989802402
+    },
+    {
+      "native_invocations": 10,
+      "observer_self_cpu_seconds": 0.0006638649999999996,
+      "observer_wall_seconds": 0.530778045009356,
+      "phase": "actual",
+      "recursive_children_cpu_seconds": 0.4335939999999999,
+      "result_identity": {
+        "bytes": 27940,
+        "sha256": "24c42eb139c85b808a9b4de5a7538c4b5c9e012f63447356a832ec71148ce1c9"
+      },
+      "terminal_confirmed": true,
+      "worker_cpu_seconds": 0.248607,
+      "worker_peak_rss_bytes": 52359168,
+      "worker_wall_seconds": 0.2511157240078319
+    }
+  ],
+  "historical_full48_plus4_or_trigram_R2_repeated": false,
+  "new_HIA_build_invocations": 1,
+  "new_bigint_Gram_evaluations": 44,
+  "new_build": {
+    "artifact_bytes": 71152,
+    "artifact_sha256": "93a33778547d0d1b8af9bfe3660e2c0bc4ef0755ebddede83d840f75a645fd55",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "pft_unit_f64_gram9"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort"
+      ]
+    },
+    "exports": [
+      "pft_unit_f64_gram9"
+    ]
+  },
+  "new_model_forwards": 0,
+  "new_model_loads": 0,
+  "new_native_invocations": 76,
+  "new_training_steps": 0,
+  "observer_cpu_seconds_total": 0.0023356799999999997,
+  "observer_wall_seconds_sum": 3.228712401003577,
+  "packaging_cost_separate": {
+    "cpu_seconds": 0.407228392,
+    "wall_seconds": 0.446501302998513
+  },
+  "parents": [
+    {
+      "best_predeclared_python_baseline": "python_rowwise",
+      "input_sha256": "6b97fda536d8995c4d98f213a082169d6dfde539a155238d2de9770d6df428b8",
+      "medians": {
+        "native_unit9": {
+          "including_serialization_cpu_ns": 4038709.0,
+          "including_serialization_wall_ns": 4244188.0,
+          "path_cpu_ns": 3590182.5,
+          "path_wall_ns": 4058087.5,
+          "serialization_wall_ns": 188976.0
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1120150.5,
+          "including_serialization_wall_ns": 1425755.0,
+          "path_cpu_ns": 999775.0,
+          "path_wall_ns": 1253554.5,
+          "serialization_wall_ns": 172200.5
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 999990.0,
+          "including_serialization_wall_ns": 1382098.5,
+          "path_cpu_ns": 999990.0,
+          "path_wall_ns": 1213660.5,
+          "serialization_wall_ns": 168438.0
+        }
+      },
+      "native_calls_including_warmup": 5,
+      "native_over_best_python_including_serialization": 3.070828888100233,
+      "observed_window_cost": {
+        "FFI_aggregate_fraction": 0.7122378630615809,
+        "FFI_wall_median_ns": 3020694.5,
+        "FFI_wall_sum_ns": 12164720,
+        "all_native_path_wall_sum_ns": 17079575,
+        "remaining_host_aggregate_fraction": 0.2435459898738698,
+        "scope": "Existing stored sample arithmetic only; FFI includes wrapper+native body+ctypes boundary, not separately identified.",
+        "serialization_aggregate_fraction": 0.04421614706454932
+      },
+      "output_bytes": 40652,
+      "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+      "parent": "configured_parent",
+      "ratio_interpretation": "Above1 means this native bridge path was slower.",
+      "samples": [
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 4076174,
+          "including_serialization_wall_ns": 4233979,
+          "native_calls": 1,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 3085596,
+          "path_wall_ns": 4053103,
+          "repetition": 0,
+          "serialization_cpu_ns": 990578,
+          "serialization_wall_ns": 180876
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1225798,
+          "including_serialization_wall_ns": 1428655,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1225798,
+          "path_wall_ns": 1218745,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 209910
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 990368,
+          "including_serialization_wall_ns": 1401485,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 990368,
+          "path_wall_ns": 1235646,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 165839
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1240927,
+          "including_serialization_wall_ns": 1450025,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1240927,
+          "path_wall_ns": 1271463,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 178562
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 999975,
+          "including_serialization_wall_ns": 1363073,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 999975,
+          "path_wall_ns": 1202435,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 160638
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 3999981,
+          "including_serialization_wall_ns": 4213141,
+          "native_calls": 1,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 3999981,
+          "path_wall_ns": 4026514,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 186627
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 4170330,
+          "including_serialization_wall_ns": 4254397,
+          "native_calls": 1,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 3180384,
+          "path_wall_ns": 4063072,
+          "repetition": 2,
+          "serialization_cpu_ns": 989946,
+          "serialization_wall_ns": 191325
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 999374,
+          "including_serialization_wall_ns": 1469872,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 999374,
+          "path_wall_ns": 1279829,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 190043
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1000005,
+          "including_serialization_wall_ns": 1377610,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1000005,
+          "path_wall_ns": 1211872,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 165738
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 747962,
+          "including_serialization_wall_ns": 1386587,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 747962,
+          "path_wall_ns": 1215449,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 171138
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 2000141,
+          "including_serialization_wall_ns": 1393860,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1000176,
+          "path_wall_ns": 1229775,
+          "repetition": 3,
+          "serialization_cpu_ns": 999965,
+          "serialization_wall_ns": 164085
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 4001244,
+          "including_serialization_wall_ns": 4378058,
+          "native_calls": 1,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 4001244,
+          "path_wall_ns": 4181693,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 196365
+        }
+      ],
+      "shape": [
+        32,
+        32
+      ],
+      "statistical_significance_claimed": false,
+      "warmups": [
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 3433008,
+          "including_serialization_wall_ns": 4322925,
+          "native_calls": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 3433008,
+          "path_wall_ns": 4127712,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 195213
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1000086,
+          "including_serialization_wall_ns": 1439526,
+          "native_calls": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 1000086,
+          "path_wall_ns": 1237109,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 202417
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1000115,
+          "including_serialization_wall_ns": 1448122,
+          "native_calls": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 1000115,
+          "path_wall_ns": 1270952,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 177170
+        }
+      ]
+    },
+    {
+      "best_predeclared_python_baseline": "python_rowwise",
+      "input_sha256": "acd84f6a7fab8ce7bed13cb45dbae6e8098769acc828bc915334b81a46be0d9c",
+      "medians": {
+        "native_unit9": {
+          "including_serialization_cpu_ns": 4162526.0,
+          "including_serialization_wall_ns": 4270883.0,
+          "path_cpu_ns": 3950754.5,
+          "path_wall_ns": 4090592.5,
+          "serialization_wall_ns": 183496.5
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1091446.5,
+          "including_serialization_wall_ns": 1416026.5,
+          "path_cpu_ns": 1009668.0,
+          "path_wall_ns": 1245084.5,
+          "serialization_wall_ns": 170942.0
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 929238.0,
+          "including_serialization_wall_ns": 1367201.5,
+          "path_cpu_ns": 929238.0,
+          "path_wall_ns": 1200837.0,
+          "serialization_wall_ns": 170652.5
+        }
+      },
+      "native_calls_including_warmup": 5,
+      "native_over_best_python_including_serialization": 3.1238138635746084,
+      "observed_window_cost": {
+        "FFI_aggregate_fraction": 0.7088006302864526,
+        "FFI_wall_median_ns": 3033969.0,
+        "FFI_wall_sum_ns": 12141747,
+        "all_native_path_wall_sum_ns": 17129989,
+        "remaining_host_aggregate_fraction": 0.24716589134995942,
+        "scope": "Existing stored sample arithmetic only; FFI includes wrapper+native body+ctypes boundary, not separately identified.",
+        "serialization_aggregate_fraction": 0.04403347836358797
+      },
+      "output_bytes": 40653,
+      "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+      "parent": "latest_retained",
+      "ratio_interpretation": "Above1 means this native bridge path was slower.",
+      "samples": [
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 3911616,
+          "including_serialization_wall_ns": 4307857,
+          "native_calls": 1,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 3911616,
+          "path_wall_ns": 4121600,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 186257
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 845756,
+          "including_serialization_wall_ns": 1436831,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 845756,
+          "path_wall_ns": 1225027,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 211804
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1999169,
+          "including_serialization_wall_ns": 1409319,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1009493,
+          "path_wall_ns": 1234054,
+          "repetition": 0,
+          "serialization_cpu_ns": 989676,
+          "serialization_wall_ns": 175265
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 523511,
+          "including_serialization_wall_ns": 1422734,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 523511,
+          "path_wall_ns": 1256115,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 166619
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1989481,
+          "including_serialization_wall_ns": 1353836,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1989481,
+          "path_wall_ns": 1199209,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 154627
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 4000202,
+          "including_serialization_wall_ns": 4233909,
+          "native_calls": 1,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 4000202,
+          "path_wall_ns": 4059585,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 174324
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 4324850,
+          "including_serialization_wall_ns": 4386944,
+          "native_calls": 1,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 3324805,
+          "path_wall_ns": 4173968,
+          "repetition": 2,
+          "serialization_cpu_ns": 1000045,
+          "serialization_wall_ns": 212976
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1173050,
+          "including_serialization_wall_ns": 1457760,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1173050,
+          "path_wall_ns": 1264019,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 193741
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1000446,
+          "including_serialization_wall_ns": 1375287,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1000446,
+          "path_wall_ns": 1202465,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 172822
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 858030,
+          "including_serialization_wall_ns": 1359116,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 858030,
+          "path_wall_ns": 1190633,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 168483
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1009843,
+          "including_serialization_wall_ns": 1366039,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1009843,
+          "path_wall_ns": 1210880,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 155159
+        },
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 5000187,
+          "including_serialization_wall_ns": 4201279,
+          "native_calls": 1,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 3989893,
+          "path_wall_ns": 4020543,
+          "repetition": 3,
+          "serialization_cpu_ns": 1010294,
+          "serialization_wall_ns": 180736
+        }
+      ],
+      "shape": [
+        32,
+        32
+      ],
+      "statistical_significance_claimed": false,
+      "warmups": [
+        {
+          "algorithm": "native_unit9",
+          "including_serialization_cpu_ns": 3948484,
+          "including_serialization_wall_ns": 4291577,
+          "native_calls": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 3948484,
+          "path_wall_ns": 4091956,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 199621
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 909085,
+          "including_serialization_wall_ns": 1433825,
+          "native_calls": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 909085,
+          "path_wall_ns": 1236899,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 196926
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 2009338,
+          "including_serialization_wall_ns": 1416513,
+          "native_calls": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 1009613,
+          "path_wall_ns": 1249863,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 999725,
+          "serialization_wall_ns": 166650
+        }
+      ]
+    }
+  ],
+  "protocol_sha256": "6c508369bce379e29cb500d67df665c0c8e79ec7e532d2e988b67a94f7412279",
+  "qualification": {
+    "all66passed": true,
+    "cases": [
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "minimal_one",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "minimal_zero",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "full_zero_32x33",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "full_max_domain_32x33",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "max_shift_123",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "odd53_shift_zero",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "negative_cross",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "exact_cross_cancellation",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "borrow_keep_positive",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "borrow_flip_negative",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "cancel_then_negative",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "zero_term_preserves_accumulator",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "coupled_shift_boundaries",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "shift_remainder_pair_grid",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "highest_product_bit",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "top_limb_32_terms",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "negative_prefix_and_cancellation",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "seeded_odd53_0_1x2",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "seeded_odd53_1_7x16",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "seeded_odd53_2_28x33",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "seeded_odd53_3_32x32",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "unaligned_input",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "unaligned_output",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 0,
+        "canonical_prefix_matches": true,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "valid",
+        "name": "unaligned_both",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": false,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_m_zero",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_m_high",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_k_zero",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_k_high",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_m_u64",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 2,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "dimension_k_u64",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_0",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_8",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_15",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_16",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_23",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "input_length_25",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "output_length_0",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "output_length_8",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "output_length_46648",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 1,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "output_length_46655",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 1,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_input_extent",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 1,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_output_extent",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 2,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-null-input",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_null_input",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 2,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-null-output",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_null_output",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 4,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-exact-alias",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_exact_alias",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 4,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-partial-overlap",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_partial_overlap",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 3,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-invalid-wrap-input",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_input_address_wrap",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 3,
+        "Core_status": 0,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "deliberate-invalid-wrap-output",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "abi_output_address_wrap",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 3,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "reserved_bit_61",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 3,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "reserved_bit_62",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 3,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "reserved_bit_63",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 4,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "noncanonical_zero_shift",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 4,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "noncanonical_zero_sign",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 4,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "noncanonical_zero_sign_shift",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 5,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "even_mantissa_two",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 5,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "even_mantissa_max_even",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 6,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "shift_124",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 6,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "shift_125",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 6,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "shift_126",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 6,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "shift_127",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 7,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "coupled_three_123",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 7,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "coupled_bits53_shift72",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 7,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "coupled_bits52_shift73",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 3,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "last_word_reserved",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 4,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "last_word_zero",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      },
+      {
+        "ABI_status": 0,
+        "Core_status": 7,
+        "canonical_prefix_matches": null,
+        "effective_pointer_relation": "disjoint-live",
+        "input_whole_allocation_unchanged": true,
+        "kind": "external_refusal",
+        "name": "last_word_coupled",
+        "output_outside_workspace_unchanged": true,
+        "output_whole_allocation_unchanged": true,
+        "pass": true
+      }
+    ],
+    "external_refusals": 42,
+    "host_refusals": [
+      {
+        "error_type": "ValueError",
+        "name": "empty",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "ragged",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "bool",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "positive_limit",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "negative_limit",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "general124_odd_positive",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "general124_odd_negative",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "float",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "workspace_length",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "workspace_mutable",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "sign_code",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "signed_zero",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "digit_radix",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "top_limb",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "unused_slot",
+        "rejected": true
+      },
+      {
+        "error_type": "ValueError",
+        "name": "negative_diagonal",
+        "rejected": true
+      },
+      {
+        "error_type": "RuntimeError",
+        "name": "ABI_high32",
+        "rejected": true
+      },
+      {
+        "error_type": "RuntimeError",
+        "name": "Core_low32",
+        "rejected": true
+      },
+      {
+        "error_type": "RuntimeError",
+        "name": "status_over_u64",
+        "rejected": true
+      },
+      {
+        "error_type": "RuntimeError",
+        "name": "status_bool",
+        "rejected": true
+      }
+    ],
+    "valid": 24
+  },
+  "raw_artifact_archive_identity": {
+    "bytes": 899199,
+    "sha256": "3b6cc81969c83bb1f33b04729a9b3b528c550110faaea176abcece3f2b4e28ec"
+  },
+  "raw_source_B_and_allocation_bytes_public": false,
+  "recursive_children_cpu_seconds_total": 2.695677,
+  "schema": "pft.hia-unit-f64-gram9-public-result.v1",
+  "scope": {
+    "Colab_or_Kaggle_admission": false,
+    "Gram_denominator_exponent": 248,
+    "Typed_source_admission_replaced": false,
+    "cold_start_or_training_speedup_claimed": false,
+    "full_physical_prior_complete": false,
+    "general124_support": false,
+    "k_max": 33,
+    "m_max": 32,
+    "odd_significand_bits_at_most": 53,
+    "original_B_prefix_shape": [
+      32,
+      32
+    ],
+    "self_hosted_compiler": false,
+    "source_exponent": 124,
+    "statistical_significance_claimed": false,
+    "unit_weights_only": true
+  },
+  "status": "COMPLETE_FINITE_CORRECTNESS_WITH_NEGATIVE_PERFORMANCE_RESULT",
+  "worker_cost_nested_in_observer_children_not_added_twice": true
+}

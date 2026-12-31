@@ -1,0 +1,73 @@
+{
+  "external_H_job_ids_removed": true,
+  "new_Gram_evaluations": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "original_recursive_children_cpu_seconds": 2.695677,
+  "parents": [
+    {
+      "matches_previous_trigram_output": true,
+      "native_over_best_python": 3.070828888100233,
+      "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+      "parent": "configured_parent",
+      "wall_medians_ns": {
+        "native_unit9": 4244188.0,
+        "python_columnsum": 1425755.0,
+        "python_rowwise": 1382098.5
+      }
+    },
+    {
+      "matches_previous_trigram_output": true,
+      "native_over_best_python": 3.1238138635746084,
+      "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+      "parent": "latest_retained",
+      "wall_medians_ns": {
+        "native_unit9": 4270883.0,
+        "python_columnsum": 1416026.5,
+        "python_rowwise": 1367201.5
+      }
+    }
+  ],
+  "phases": [
+    {
+      "native": 0,
+      "outer_wall_seconds": 0.45851511097862385,
+      "phase": "prepare",
+      "recursive_children_cpu_seconds": 0.41198999999999997,
+      "result_sha256": "c7c6cc4d45859be57c370ee2de3bc21842f62c4a7b58029ae6df4b6615e3fd31",
+      "whole_worker_cpu_seconds": 0.244159
+    },
+    {
+      "native": 0,
+      "outer_wall_seconds": 1.3938773029949516,
+      "phase": "build",
+      "recursive_children_cpu_seconds": 1.36276,
+      "result_sha256": "baaeec2a8249a439a4e985da43b5018b2c28f8597640476611f502716e94d8fc",
+      "whole_worker_cpu_seconds": 1.1437599999999999
+    },
+    {
+      "native": 66,
+      "outer_wall_seconds": 0.8455419420206454,
+      "phase": "qualify",
+      "recursive_children_cpu_seconds": 0.48733299999999996,
+      "result_sha256": "0bef8a60dc434c63205d6affcc18f4ac3b90b570ab01f169601d4d921a9dd901",
+      "whole_worker_cpu_seconds": 0.33721999999999996
+    },
+    {
+      "native": 10,
+      "outer_wall_seconds": 0.530778045009356,
+      "phase": "actual",
+      "recursive_children_cpu_seconds": 0.4335939999999999,
+      "result_sha256": "24c42eb139c85b808a9b4de5a7538c4b5c9e012f63447356a832ec71148ce1c9",
+      "whole_worker_cpu_seconds": 0.248607
+    }
+  ],
+  "protocol_sha256": "6c508369bce379e29cb500d67df665c0c8e79ec7e532d2e988b67a94f7412279",
+  "public_projection_of_private_sha256": "fc476ac11e309c1e9a67d36141176344c3a49d88c3b5939be15ca662db0b060e",
+  "review_cpu_seconds": 0.004889135000000017,
+  "review_wall_seconds": 0.004894318000879139,
+  "schema": "pft.unit9.saved-result-independent-review.v1",
+  "scope": "Saved transport/result/terminal/resources/cost samples; raw allocation/oracle review separate",
+  "status": "SAVED_TRANSPORT_TERMINAL_AND_COST_CHECKS_PASSED",
+  "total_native_invocations_in_original_experiment": 76
+}
