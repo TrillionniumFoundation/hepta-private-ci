@@ -1,0 +1,55 @@
+{
+  "artifact_metadata": {
+    "backend": "hia-f64",
+    "config": "{\"bias\": true, \"dt_max\": 1.0, \"dt_min\": 0.05, \"heads\": {\"ACT\": {\"dim\": 4, \"kind\": \"mse\"}, \"CTRL\": {\"dim\": 4, \"kind\": \"mse\"}, \"LEARN\": {\"dim\": 4, \"kind\": \"mse\"}, \"MEM\": {\"dim\": 4, \"kind\": \"mse\"}, \"PERC\": {\"dim\": 4, \"kind\": \"mse\"}, \"PRED\": {\"dim\": 4, \"kind\": \"mse\"}, \"VERIFY\": {\"dim\": 4, \"kind\": \"mse\"}}, \"initial_boundary\": 0.5, \"initial_ready\": 0.5, \"input_dim\": 32, \"layers\": 2, \"residual_scale\": null, \"rms_eps\": 1e-06, \"scan_mode\": \"sequential\", \"vocab_size\": 8192, \"width\": 64}",
+    "contract": "typed-receipt-memory-v1;other-six-families-numeric-v1",
+    "core_id": "fff8ca5f36cfe0e2f7e2f2953850a0ab906f2a4161d6176ada0315cc883aeee9",
+    "encoder": "explicit-numeric32-box-v1",
+    "exact_receipt": true,
+    "identity": "e83a67a5ec847e38e0595704aff7414819d22361c7f9149effc23916045c0173",
+    "parent": "bc287feaef7568d3286cd70e3673ee671d562be4a4dd666f98b1672a5023d559",
+    "runtime": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0",
+    "schema": "hepta.hcsn.dynamic-lease-model.v1"
+  },
+  "F32_parameter_count": 37380,
+  "F64_memory_parameter_count": 30,
+  "actual_artifact_action_rows": [
+    {
+      "row": 20,
+      "nonzero": [
+        [
+          68,
+          -1.0
+        ]
+      ]
+    },
+    {
+      "row": 21,
+      "nonzero": [
+        [
+          68,
+          1.0
+        ]
+      ]
+    },
+    {
+      "row": 22,
+      "nonzero": [
+        [
+          69,
+          0.5
+        ]
+      ]
+    },
+    {
+      "row": 23,
+      "nonzero": [
+        [
+          70,
+          -1.0
+        ]
+      ]
+    }
+  ],
+  "action_nonzero_in_continuous_feature_columns": false
+}
