@@ -1,0 +1,313 @@
+{
+  "BUILD.stderr": {
+    "bytes": 2200,
+    "sha256": "d79528d6d99bb5235738ae0f576f984f172f5991a311fa2ffd8c134a74dc02a2"
+  },
+  "BUILD.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "aggregate_memory_enforcement_observed": false,
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+    "--edition=2024",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "target-feature=+crt-static",
+    "-C",
+    "strip=symbols",
+    "/home/qian-qi/ndu-qvi-full-z0-r373-282018-v1/sealed/qualification/qvi_full_z0_qualify_v1.rs",
+    "-o",
+    "/home/qian-qi/ndu-qvi-full-z0-r373-282018-v1/qvi_full_z0_qualify"
+  ],
+  "automatic_retry": false,
+  "binary_pin": {
+    "bytes": 1358928,
+    "sha256": "0b2fae02d66e79a35b44570ebbb1caaa6f9d79240e4dc52ec263f76d5fcb2432"
+  },
+  "candidate_executions": 0,
+  "compile_owner_wall_ns": 1458780811,
+  "compiler_after": {
+    "bytes": 647568,
+    "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+  },
+  "compiler_before": {
+    "bytes": 647568,
+    "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+  },
+  "compiler_calls": 1,
+  "compiler_pid": 3682361,
+  "compiler_reaped": true,
+  "compiler_returncode": 0,
+  "errors": [],
+  "input_after": {
+    "inputs/BASE_AFTER.hcsnq": {
+      "bytes": 1526,
+      "sha256": "1f87cab3767633a8507537cd05d489c1585b2b9bdfded8023daf748b2ee6fc42"
+    },
+    "inputs/FIXED_INPUTS.bin": {
+      "bytes": 14112,
+      "sha256": "25d780570c0b6ddf772a8341b6fec57b8953a03856bf6c26d6f122b774431268"
+    }
+  },
+  "input_before": {
+    "inputs/BASE_AFTER.hcsnq": {
+      "bytes": 1526,
+      "sha256": "1f87cab3767633a8507537cd05d489c1585b2b9bdfded8023daf748b2ee6fc42"
+    },
+    "inputs/FIXED_INPUTS.bin": {
+      "bytes": 14112,
+      "sha256": "25d780570c0b6ddf772a8341b6fec57b8953a03856bf6c26d6f122b774431268"
+    }
+  },
+  "model_forward_calls": 0,
+  "passed": true,
+  "readelf": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x49800\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          1356560 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         11\n  Size of section headers:           64 (bytes)\n  Number of section headers:         37\n  Section header string table index: 36\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x0000000000000268 0x0000000000000268  R      0x8\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000048800 0x0000000000048800  R      0x1000\n  LOAD           0x0000000000048800 0x0000000000049800 0x0000000000049800\n                 0x00000000000f7f10 0x00000000000f7f10  R E    0x1000\n  LOAD           0x0000000000140710 0x0000000000142710 0x0000000000142710\n                 0x00000000000068e0 0x00000000000068f0  RW     0x1000\n  LOAD           0x0000000000146ff0 0x0000000000149ff0 0x0000000000149ff0\n                 0x00000000000023b8 0x0000000000007d38  RW     0x1000\n  TLS            0x0000000000140710 0x0000000000142710 0x0000000000142710\n                 0x0000000000000068 0x00000000000000a0  R      0x8\n  DYNAMIC        0x0000000000146398 0x0000000000148398 0x0000000000148398\n                 0x0000000000000130 0x0000000000000130  RW     0x8\n  GNU_RELRO      0x0000000000140710 0x0000000000142710 0x0000000000142710\n                 0x00000000000068e0 0x00000000000068f0  R      0x1\n  GNU_EH_FRAME   0x00000000000335a0 0x00000000000335a0 0x00000000000335a0\n                 0x0000000000003b14 0x0000000000003b14  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x0\n  NOTE           0x00000000000002a8 0x00000000000002a8 0x00000000000002a8\n                 0x0000000000000044 0x0000000000000044  R      0x4\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .note.ABI-tag .note.gnu.build-id .dynsym .gnu.hash .dynstr .rela.dyn .gcc_except_table .rodata rodata.cst32 .eh_frame_hdr .eh_frame \n   02     .text .init .fini .iplt \n   03     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding \n   04     .tm_clone_table .data .bss \n   05     .tdata .tbss \n   06     .dynamic \n   07     .tdata .fini_array .init_array .data.rel.ro .dynamic .got .got.plt .relro_padding \n   08     .eh_frame_hdr \n   09     \n   10     .note.ABI-tag .note.gnu.build-id \n\nDynamic section at offset 0x146398 contains 19 entries:\n  Tag        Type                         Name/Value\n 0x000000000000001e (FLAGS)              BIND_NOW\n 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000007 (RELA)               0x328\n 0x0000000000000008 (RELASZ)             44568 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffff9 (RELACOUNT)          1829\n 0x0000000000000006 (SYMTAB)             0x2f0\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000005 (STRTAB)             0x324\n 0x000000000000000a (STRSZ)              1 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x308\n 0x0000000000000019 (INIT_ARRAY)         0x142788\n 0x000000000000001b (INIT_ARRAYSZ)       24 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x142778\n 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)\n 0x000000000000000c (INIT)               0x141524\n 0x000000000000000d (FINI)               0x141540\n 0x0000000000000000 (NULL)               0x0\n"
+  },
+  "schema": "ndu-qvi-full-z0-build-v1",
+  "source_after": {
+    "BUILD_PLAN.json": {
+      "bytes": 1058,
+      "sha256": "44cb644b57334dbef54523292fab6d7a5d6f3b132f17442bc76125a2cbab3a37"
+    },
+    "EXPECTED_SOURCE_IDENTITIES.json": {
+      "bytes": 5192,
+      "sha256": "7c7140230e2d8fca517b2dc9982740185331e1e8ee46a7624accb23d486a3854"
+    },
+    "INPUT_PINS.json": {
+      "bytes": 880,
+      "sha256": "93bb0fa9cd99d6f9327ca5fb7837dd1c95cd8ea6b53cae39d9b85887df521d2b"
+    },
+    "MAIN_BINDING.json": {
+      "bytes": 2887,
+      "sha256": "f3e9c9984e792ce4f2d7d0a7bed6c15d5e1ca1e5032db6aa2c28f86c0cbce6ad"
+    },
+    "MATERIALIZATION_OBSERVATIONS.json": {
+      "bytes": 1065,
+      "sha256": "584fdfce128b813e40eafef3f3033fe21fc8879f2983f52069774f0660161a23"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 5026,
+      "sha256": "9d6dc33a3236f4aa2e694abfc202db7b3d6c28208261e91bf925f0abcd2b70b8"
+    },
+    "README_ZH.md": {
+      "bytes": 1699,
+      "sha256": "403f6b8184ca650d298c02fe9f10d210a9f45358e2c79ed7fbcf15d7c4b9e0e4"
+    },
+    "READ_LEDGER.json": {
+      "bytes": 2956,
+      "sha256": "57aef500ffac6b8d8cd1ba4a58ad42dc39124d5bdf4d8314ef9b2726a278daf9"
+    },
+    "RESOURCE_ZH.md": {
+      "bytes": 1861,
+      "sha256": "f888fe45bd745419013b6e5e5e081c269a4207f116f154a5a4f06e776ab903a3"
+    },
+    "REVIEW_ZH.md": {
+      "bytes": 1979,
+      "sha256": "6fe3fc794392264e20fbc740988dbcdd3f618ee6b57686ce566afded6befddd2"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 3527,
+      "sha256": "444d23f033a902c916bf6a12680e3939a0d463556474e2880d5557210b490213"
+    },
+    "SOURCE_IDENTITY_ACTUAL.json": {
+      "bytes": 7748,
+      "sha256": "def3f824c266bdb05f5132b7b9f08a577a9243f3b9362d766a040363c3cc79a6"
+    },
+    "SOURCE_IDENTITY_AUDIT.py": {
+      "bytes": 2262,
+      "sha256": "d1481637414114451de43099fcbf585c7284ee3a0ef830caef843217781b530c"
+    },
+    "SOURCE_IDENTITY_EXECUTION.original.json": {
+      "bytes": 345,
+      "sha256": "5b70a0e6b48253a08f8804da193bd1b1cf7679d8b3c26894004eb20245aec8ae"
+    },
+    "STATIC_MENU_BUDGET.json": {
+      "bytes": 4498,
+      "sha256": "3d1d6302a76ddeb1dd0638144ecc6dcd2d28aabc5895c58f5cefc10c0091394e"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 9382,
+      "sha256": "6b091b24ef60c6dc3bfdbc8eeb4ec9b287d5f2eb61d61073be376a6f9861c724"
+    },
+    "WORD_LAYOUT_ZH.md": {
+      "bytes": 1296,
+      "sha256": "824bc8e8c8a5e8de44ab47c0d95f7fc3ed6d4c714df9af8f213fc9e764f6670a"
+    },
+    "evidence/MAIN_LIB_FETCH.original.json": {
+      "bytes": 19017,
+      "sha256": "223d4e0e9f80284029f0a5cfbab43dbe8ce10e54d2f9f193793eecbc7939263c"
+    },
+    "evidence/MAIN_QVI_FETCH.original.json": {
+      "bytes": 19310,
+      "sha256": "bf6f8990c30da56c8b72a6b1150db1b9975fcc5dd2a73933c4eb74f66dfe11c9"
+    },
+    "integration/CACHED_TO_CURRENT.patch": {
+      "bytes": 2186,
+      "sha256": "a9c051f217feb523e5087421e2fbe9836f2a2f12010c9e746de7fc367088e0cb"
+    },
+    "integration/SOURCE_DELTA.patch": {
+      "bytes": 10371,
+      "sha256": "62c4b70e7d908a944234c70df7a82937baf6b3025d025f0d9bbc1bd753222e7a"
+    },
+    "integration/after/lib.rs": {
+      "bytes": 18120,
+      "sha256": "09117439af82d3dee225c94836531ddd442aec14c4d985d24590f8d68931a820"
+    },
+    "integration/before/lib.rs": {
+      "bytes": 18091,
+      "sha256": "6316887d00349229481d945cca7e4551d19a89d4ffc0558f80303d53eca5021c"
+    },
+    "parent/cached_lib.rs": {
+      "bytes": 18921,
+      "sha256": "b13836402c40d9c369ff92ad0d9475487f036f8f45fc652e985f104d569bd343"
+    },
+    "parent/capture.rs": {
+      "bytes": 4294,
+      "sha256": "7ca3708252675605cde915aaafbf8e3f40b42ab6db64da697c651d5ff72555c4"
+    },
+    "parent/hcsn_qvi.rs": {
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "qualification/qvi_full_z0_qualify_v1.rs": {
+      "bytes": 16105,
+      "sha256": "69b6d12a529e781572dee8ae708ef19a856e5e81e5a740ff0c18fed37c1186e8"
+    },
+    "qualification/z0_words_v1.rs": {
+      "bytes": 7851,
+      "sha256": "ee07f23016703a1e13480fd2742e05ca0b5d232e894db9f28a875569652b86af"
+    },
+    "source/hcsn_qvi_full_z0_v1.rs": {
+      "bytes": 9748,
+      "sha256": "73be4656b51fa792287b127be0490c62a426e5fdfee2126244726605a171ca45"
+    }
+  },
+  "source_before": {
+    "BUILD_PLAN.json": {
+      "bytes": 1058,
+      "sha256": "44cb644b57334dbef54523292fab6d7a5d6f3b132f17442bc76125a2cbab3a37"
+    },
+    "EXPECTED_SOURCE_IDENTITIES.json": {
+      "bytes": 5192,
+      "sha256": "7c7140230e2d8fca517b2dc9982740185331e1e8ee46a7624accb23d486a3854"
+    },
+    "INPUT_PINS.json": {
+      "bytes": 880,
+      "sha256": "93bb0fa9cd99d6f9327ca5fb7837dd1c95cd8ea6b53cae39d9b85887df521d2b"
+    },
+    "MAIN_BINDING.json": {
+      "bytes": 2887,
+      "sha256": "f3e9c9984e792ce4f2d7d0a7bed6c15d5e1ca1e5032db6aa2c28f86c0cbce6ad"
+    },
+    "MATERIALIZATION_OBSERVATIONS.json": {
+      "bytes": 1065,
+      "sha256": "584fdfce128b813e40eafef3f3033fe21fc8879f2983f52069774f0660161a23"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 5026,
+      "sha256": "9d6dc33a3236f4aa2e694abfc202db7b3d6c28208261e91bf925f0abcd2b70b8"
+    },
+    "README_ZH.md": {
+      "bytes": 1699,
+      "sha256": "403f6b8184ca650d298c02fe9f10d210a9f45358e2c79ed7fbcf15d7c4b9e0e4"
+    },
+    "READ_LEDGER.json": {
+      "bytes": 2956,
+      "sha256": "57aef500ffac6b8d8cd1ba4a58ad42dc39124d5bdf4d8314ef9b2726a278daf9"
+    },
+    "RESOURCE_ZH.md": {
+      "bytes": 1861,
+      "sha256": "f888fe45bd745419013b6e5e5e081c269a4207f116f154a5a4f06e776ab903a3"
+    },
+    "REVIEW_ZH.md": {
+      "bytes": 1979,
+      "sha256": "6fe3fc794392264e20fbc740988dbcdd3f618ee6b57686ce566afded6befddd2"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 3527,
+      "sha256": "444d23f033a902c916bf6a12680e3939a0d463556474e2880d5557210b490213"
+    },
+    "SOURCE_IDENTITY_ACTUAL.json": {
+      "bytes": 7748,
+      "sha256": "def3f824c266bdb05f5132b7b9f08a577a9243f3b9362d766a040363c3cc79a6"
+    },
+    "SOURCE_IDENTITY_AUDIT.py": {
+      "bytes": 2262,
+      "sha256": "d1481637414114451de43099fcbf585c7284ee3a0ef830caef843217781b530c"
+    },
+    "SOURCE_IDENTITY_EXECUTION.original.json": {
+      "bytes": 345,
+      "sha256": "5b70a0e6b48253a08f8804da193bd1b1cf7679d8b3c26894004eb20245aec8ae"
+    },
+    "STATIC_MENU_BUDGET.json": {
+      "bytes": 4498,
+      "sha256": "3d1d6302a76ddeb1dd0638144ecc6dcd2d28aabc5895c58f5cefc10c0091394e"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 9382,
+      "sha256": "6b091b24ef60c6dc3bfdbc8eeb4ec9b287d5f2eb61d61073be376a6f9861c724"
+    },
+    "WORD_LAYOUT_ZH.md": {
+      "bytes": 1296,
+      "sha256": "824bc8e8c8a5e8de44ab47c0d95f7fc3ed6d4c714df9af8f213fc9e764f6670a"
+    },
+    "evidence/MAIN_LIB_FETCH.original.json": {
+      "bytes": 19017,
+      "sha256": "223d4e0e9f80284029f0a5cfbab43dbe8ce10e54d2f9f193793eecbc7939263c"
+    },
+    "evidence/MAIN_QVI_FETCH.original.json": {
+      "bytes": 19310,
+      "sha256": "bf6f8990c30da56c8b72a6b1150db1b9975fcc5dd2a73933c4eb74f66dfe11c9"
+    },
+    "integration/CACHED_TO_CURRENT.patch": {
+      "bytes": 2186,
+      "sha256": "a9c051f217feb523e5087421e2fbe9836f2a2f12010c9e746de7fc367088e0cb"
+    },
+    "integration/SOURCE_DELTA.patch": {
+      "bytes": 10371,
+      "sha256": "62c4b70e7d908a944234c70df7a82937baf6b3025d025f0d9bbc1bd753222e7a"
+    },
+    "integration/after/lib.rs": {
+      "bytes": 18120,
+      "sha256": "09117439af82d3dee225c94836531ddd442aec14c4d985d24590f8d68931a820"
+    },
+    "integration/before/lib.rs": {
+      "bytes": 18091,
+      "sha256": "6316887d00349229481d945cca7e4551d19a89d4ffc0558f80303d53eca5021c"
+    },
+    "parent/cached_lib.rs": {
+      "bytes": 18921,
+      "sha256": "b13836402c40d9c369ff92ad0d9475487f036f8f45fc652e985f104d569bd343"
+    },
+    "parent/capture.rs": {
+      "bytes": 4294,
+      "sha256": "7ca3708252675605cde915aaafbf8e3f40b42ab6db64da697c651d5ff72555c4"
+    },
+    "parent/hcsn_qvi.rs": {
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "qualification/qvi_full_z0_qualify_v1.rs": {
+      "bytes": 16105,
+      "sha256": "69b6d12a529e781572dee8ae708ef19a856e5e81e5a740ff0c18fed37c1186e8"
+    },
+    "qualification/z0_words_v1.rs": {
+      "bytes": 7851,
+      "sha256": "ee07f23016703a1e13480fd2742e05ca0b5d232e894db9f28a875569652b86af"
+    },
+    "source/hcsn_qvi_full_z0_v1.rs": {
+      "bytes": 9748,
+      "sha256": "73be4656b51fa792287b127be0490c62a426e5fdfee2126244726605a171ca45"
+    }
+  },
+  "statically_linked_no_interpreter": true
+}
