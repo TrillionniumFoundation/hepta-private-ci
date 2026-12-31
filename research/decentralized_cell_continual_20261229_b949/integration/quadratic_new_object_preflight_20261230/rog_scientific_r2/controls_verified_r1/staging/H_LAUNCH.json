@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import base64,hashlib,json,os,stat,sys\nfrom pathlib import Path\npayload=json.load(sys.stdin)\nroot=Path(\"/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r2\")\nold=Path(\"/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-frozen-cloud-20261230-v1\")\nnames=[\"CONTROL_SPECS.json\",\"EXECUTION_SPEC_TEMPLATE.json\",\"PRE_RUN_PLAN_ZH.md\",\"RUN_DRAFT.json\",\"SOURCE_SCOPE.json\",\"cloud_entry.py\",\"rog_contract.py\",\"rog_guard_control_fixture.py\",\"rog_process_guard.py\",\"rog_runtime_common.py\",\"rog_runtime_guard.py\",\"rog_science_child.py\",\"PACKAGE_INDEX.json\"]\nif root.parent.resolve()!=root.parent or old.resolve()!=old:raise ValueError(\"unredirected parents required\")\nif [r[\"name\"] for r in payload[\"files\"]]!=names or len(names)!=13:raise ValueError(\"exact source/plan roster required\")\nfor row in payload[\"files\"]:\n raw=base64.b64decode(row[\"base64\"],validate=True)\n if len(raw)!=row[\"bytes\"] or hashlib.sha256(raw).hexdigest()!=row[\"sha256\"]:raise ValueError(\"source payload identity\")\nif sum(r[\"bytes\"] for r in payload[\"files\"])>512*1024:raise ValueError(\"source total bound\")\nroot.mkdir(mode=0o700);stage=root/\"staging\";stage.mkdir(mode=0o700);inputs=stage/\"inputs\";inputs.mkdir(mode=0o700)\ndef write_new(path,raw):\n with path.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n return {\"path\":str(path),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\nrows=[]\nfor row in payload[\"files\"]:rows.append(write_new(stage/row[\"name\"],base64.b64decode(row[\"base64\"],validate=True)))\nidentity=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)\nfor row in payload[\"inputs\"]:\n source=old/row[\"name\"];fd=os.open(source,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW)\n try:\n  first=os.fstat(fd)\n  if not stat.S_ISREG(first.st_mode) or first.st_nlink!=1 or first.st_size!=row[\"bytes\"] or first.st_size>4*1024*1024:raise ValueError(\"input file bound\")\n  with os.fdopen(os.dup(fd),\"rb\") as f:raw=f.read(first.st_size+1)\n  if len(raw)!=row[\"bytes\"] or hashlib.sha256(raw).hexdigest()!=row[\"sha256\"] or identity(first)!=identity(os.fstat(fd)) or identity(first)!=identity(source.lstat()):raise ValueError(\"input changed or mismatch\")\n finally:os.close(fd)\n rows.append(write_new(inputs/row[\"name\"],raw))\nfor row in rows:\n raw=Path(row[\"path\"]).read_bytes()\n if len(raw)!=row[\"bytes\"] or hashlib.sha256(raw).hexdigest()!=row[\"sha256\"]:raise ValueError(\"staging readback mismatch\")\nresult={\"schema\":\"hepta.quadratic.rog-frozen-staging.v1\",\"status\":\"EXACT_NEW_STAGING_NOT_SCIENTIFIC_ADMISSION\",\"files\":rows,\"original_files_mutated\":False,\"science_attempts\":0,\"model_calls\":0}\nwrite_new(root/\"STAGING.json\",(json.dumps(result,sort_keys=True,indent=2)+\"\\n\").encode())\nprint(json.dumps(result,sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798691996043,
+    "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2ca65c18b-13a23-137a",
+    "idempotency_key": "b949-quadratic-independent-rog-spec-stage-20261230-r2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca65c18b-13a23-137a",
+    "request_digest": "c393324e46130b667b692863af0056f84aa0a171b84d2957a92533ef21f85cc0",
+    "request_fingerprint": 14092662970736904000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2ca65c18b-13a23-137a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2ca65c18b-13a23-137a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
