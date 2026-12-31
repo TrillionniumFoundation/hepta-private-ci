@@ -352,3 +352,29 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 
 完整源码、协议、结果、原件与一般归纳见[结果报告](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)和[理论/owner合同](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)。
 
+
+## 28. 有限额度完整远端回读
+
+固定提交 d6c847e9944d7302d9ac47209a0a94bbf05a760e 的20件交付全部挂入main并读回。ROOT核对19件UTF-8全文与各自Git blob；原执行者按固定提交路径以base64读取1,049,963字节ZIP，与保留的原ZIP逐字节及规范base64完全相同，SHA256为5fdcd48d313a4f3d726dea4945bde4831ebb695c6f2d7cd85e758befd2f105e2，非LFS。[原始读回记录](../hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)不新增模型或oracle调用。
+
+## 29. Stage11 R0独立静态审查及原CI等待状态
+
+输入transport为406,072字节、SHA256 508664ebd71b14941e1fbe7d5c0f7e5f777f13a77157e7bd7005b0e25b72cac0，base b648eab6a6f50d3cd557733480c1595c17cb6bdb。23候选Git对象全部逐字相同；逐读三生产模块、十父补丁、测试辅助与八测试。固定Neuron库141个直接Rust文件、1,470,284字符的构造符号扫描无获取错误。该扫描不是141文件全面语义证明。
+
+审查确认原validated初始化、generic getter、私有模块内pub(crate)类型推断、跨await借用结构、原Unix FinalUse与queue/pending恢复、Bazel compile_data及测试模块链。无必改发现；真实rustfmt仍需处理格式。两portable与六Linux-only测试已经写入，Rust/Bazel/新测试执行均0，详情和固定来源见[独审](STAGE11_R0_INDEPENDENT_REVIEW_ZH.md)及[coverage](STAGE11_R0_INDEPENDENT_REVIEW_COVERAGE.json)。
+
+原PR8916/head c8ea58d13037de322383c1380ee290b516aa3ade/run53048257875、PR8918/head2ae29c0216dc18a16a35a51713df8589b880a835/run53051483555均返回queued，conclusion=null。各run仅三个初始job，runner_id全部0；标签分别为ubuntu-24.04-arm、ubuntu-latest和ubuntu-24.04。没有实际编译终态、没有取消重跑、没有合并。执行器再次返回502，HeptaRuntime tunnel未连接；原Mac Stage2作业仍为launched-unobserved，未将未知当作失败而重投。
+
+## 30. PRED联合校准只读研究
+
+五份原科学源码与原panel协议身份相符，均未修改或导入。原forecast在观察前、step后取终端readout，未发现新的时点错误。对于cursor>0，下一观察均值等于当前隐态均值乘混合gamma均值，加上(1-rho)乘条件协方差；这是给定模型的代数恒等式。协方差可正确地非零，代数反例没有声称是原实际轨迹或从原初态可达。
+
+原记录缺逐步joint，故只给出可证伪诊断设计，不能确诊现有退化、清零协方差或直接采用候选。原Markov/high-hazard终端门失败、Dense64/renewal后续失败均保留。本次0模型导入、0filter运行、0新样本、0provider。详见[PRED审查](PRED_CALIBRATION_GAP_REVIEW_ZH.md)。
+
+## 31. 同期停止场接口与NDU新增原件
+
+[三profile核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)固定18c4d411，全文核实际parser/loader/solver和依赖。64位loader重新构造并求解，32位和finite-utility重建轨道及已存Bellman行；没有“零成本加载”结论。finite-utility15头与32位13头/448参考系统各自独立，同进程恢复不提升为冷进程或owner采用。本次接口审查科学执行0。
+
+同期主干在b661906f242dd0f88483f1b4da2d0c66c08b370f发布[TV24原件与接受](../ndu_portfolio_continuation_20261229/tv24_actual_v1/README_ZH.md)及[two-moment/TV104普通测试原件](../ndu_portfolio_continuation_20261229/ordinary_two_moment_tv104_actual_v1/README_ZH.md)。ROOT本次全文读两份README、两份实际接受及TV24冻结协议，不声称再次核完其全部归档。
+
+原接受记录：TV24唯一一次24候选调用（10返回、14拒绝）和10独立参考调用，精确CDF资格通过；两套ordinary tests分别8/8通过。原静态API位置计数没有新增动态计量，保持原范围。TV24的global_coupled_row_extrema、natural_calibration、net_natural_utility_improvement仍为null；这些新增有限数学结果没有关闭普通Cell真实NDU消费或系统RSI。原NDU V5 gap报告仍是固定8774b736的历史范围，不把后来TV24成功写成其22+8资格已执行。

@@ -66,3 +66,9 @@ R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回
 [有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
 
 这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)目前为另一理论方向；本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
+
+## 明确选择停止场的研究 profile
+
+[固定接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)已比较当前三种无限时域接口：64位binary loader重新构造/求解；32位arbitrary-prior与finite-utility loader核保存Bellman行。三者不共享wire、State或runtime身份，有限效用的15头不继承另一个实现的13头资格。已归档v1–v3的历史去重选择不表示当前主干只有一个可调用研究构造器。
+
+有限剩余额度扩展另按剩余h限制观察，不借目标变换或恢复原预算提高分数。正式消费之前要分别量出构造、admission、forward、observe以及真实owner/物理时间成本；当前数学头成功不等于Agentd自动采用。

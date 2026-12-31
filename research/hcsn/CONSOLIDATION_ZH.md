@@ -21,3 +21,9 @@ Newton 的按文件整合不改变来源分支仍可 ancestry-diverged 的事实
 ## 入口核对
 
 统一入口和工具导航的相对链接在最终发布前对当前 Git 树与同批新增文件核对，结果记录于 DELIVERY_20261231.json。路径存在不等于链接里的所有数学证明与实验都已独立重做。
+
+## 后续主干 profile 的范围澄清
+
+以上第6–7项描述本轮独立v1/v2/v3参考的归档选择。在固定18c4d411，主干另有32位stored-Bellman任意先验研究实现及独立finite-utility扩展。三者的schema、wire、预算、State和source/runtime不同；64位loader实际重求解，另两种重建轨道并核保存Bellman行，不调用其策略求解器，但并非零计算。
+
+旧“相同schema”提醒只涉及64位规范头与已归档v3参考，新32位schema本来就不同。统一入口现在显式列出各profile，保持冻结源码和原资格；没有静默fallback、改wire或把源派生当资格继承。完整源码和计量依据见[接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)。随后d6c847e新增有限剩余额度扩展，与有限终端效用属于不同轴。

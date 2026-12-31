@@ -131,3 +131,13 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 
 同一后验必须和剩余 h 一起作为数学状态：正负各一次可以回到原后验，却消耗两次观察。新 head 严格继承原行 h；观察 Q 在 h=0 时为 None 且 mask=false。当前 owner 的真实计数、已付费用和绝对 deadline 仍由原执行历史提供；本次没有 HIA/native 或生产写入。它与同期终端效用/多通道工作是不同能力轴，没有借更大观察预算宣称同预算性能提升。
 
+
+## 独立源码审查、预测诊断与 profile 入口
+
+[Stage11 R0 独审](STAGE11_R0_INDEPENDENT_REVIEW_ZH.md)逐字核对23候选对象，读取三个新增生产模块、十个父补丁和八项测试；另扫描固定 hepta-neuron/src 的141个直接Rust文件构造点。未发现必改的新增类型/绑定问题。Rust、rustfmt、Bazel与八项测试仍未实际运行；两项portable和六项Linux-only测试分别保留。两个PR的原blocking-ci均仍queued，三个初始job各自runner_id=0，不用静审代替编译。
+
+[PRED联合校准缺口](PRED_CALIBRATION_GAP_REVIEW_ZH.md)确认原实现已经分开下一观察forecast和当前隐态readout。两者依赖不同联合统计量，下一观察NLL改善不能单独证明当前隐态更准确。原完整panel没有逐步log_joint，现有记录不足以确诊Markov/high-hazard退化原因；Dense64、renewal阴性结果保留。后续诊断须保存完整joint、正确时点与两个目标评分，已看panel的重放只能作为旧样本诊断。
+
+[停止场接口核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)区分64位重新求解loader、32位stored-Bellman核验loader，以及独立finite-utility派生。源/runtime、wire、预算和状态合同不能互换；构造、加载、forward、observe成本分别计量。中央导航已澄清归档v1–v3的历史范围，不删除冻结源码或沿用他者资格。
+
+有限额度在固定d6c847e的20件发布材料已全部回读：19文本逐字一致，1,049,963字节原ZIP按base64路径逐字节一致，[ZIP回读记录](../hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)保留原SHA256，科学执行仍为首次一次。
