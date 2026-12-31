@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [31c959d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/31c959d1f5e25e6bd8399aba1e321dad7fbd489d)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，审计主线已追至 [150d867](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/150d86734f323326bdee2cc64099614ad49a31c8)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[联合检查点](joint_physical_zh.md)在同一模型中保留五个进度区域及关系、光学和原角色。另测[独立撤销](joint_typed_zh.md)、[两种反馈路径](joint_select_zh.md)、[Calc 和媒体](district_results_zh.md)。[扩展测试](inventory_extended_zh.md)与[最新主线差异](transfer_delta_zh.md)分别记录实现复验和上线条件。
 
 [第九小时核验](CHECKPOINT_09H_ZH.md)包含[物理知识读出](knowledge_physical_zh.md)、[三轮实体反馈](progress_physical_zh.md)、[五域预选与回退](progress_select_results_zh.md)和[未知后继反例](unknown_zh.md)。首批外部问答与持续改进均未达标。
 
