@@ -110,14 +110,22 @@ def main(output, source_commit, native_builds=None, construct_only=False):
             if set(directories) != set(variants):
                 raise ValueError("native build map must cover all four variants")
             native = {name: NativeSpecializedCell(Path(directory)) for name, directory in directories.items()}
-        exhaustive, partitions = None, None
+        exhaustive, partitions, cold = None, None, None
         if not construct_only:
             exhaustive, _ = domain_panel(variants, output, check, native, calls)
             partitions, _ = trajectory_panel(variants, output, check, native, calls)
+            from .cold_validation import cold_validate
+            cold = cold_validate(variants, output, check, native_builds)
+        post_sources = {path.name: dict(bytes=len(path.read_bytes()),
+            sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            for path in sorted(Path(__file__).parent.glob("*"))
+            if path.is_file() and path.suffix in (".py", ".md")}
+        check("source_stable_during_execution", sources == post_sources)
+        write_json(output / "SOURCE_IDENTITY_AFTER.json", dict(source_commit=source_commit, files=post_sources))
         report = dict(started_utc=started, finished_utc=datetime.now(timezone.utc).isoformat(),
             wall_seconds=time.perf_counter() - clock, source_commit=source_commit,
             checks=checks, failed_checks=failures, calls=calls, exhaustive=exhaustive,
-            partitions=partitions, gradients=0, optimizer_steps=0, gpu_calls=0,
+            partitions=partitions, cold=cold, gradients=0, optimizer_steps=0, gpu_calls=0,
             parameter_count=variants["parent"].parameter_count, construct_only=construct_only,
             native_calls=None if native is None else {name: cell.calls for name, cell in native.items()},
             claims=dict(finite_program_panel_passed=not construct_only and not failures,
@@ -126,7 +134,8 @@ def main(output, source_commit, native_builds=None, construct_only=False):
         write_json(output / "QUALIFICATION.json", report)
         write_json(output / "ADOPTION.json", dict(parent_sha256=variants["parent"].identity,
             candidate_sha256=variants["merged"].identity, eligible=not failures and not construct_only,
-            scope="declared finite controller semantics and measured composition panel",
+            cold_process_passed=cold is not None and cold.get("mismatch_rows") == 0,
+            scope="declared finite controller semantics, composition panel and independent cold replay",
             production_generation_adopted=False, actual_effect_authority=False))
         return report
     except BaseException as error:
