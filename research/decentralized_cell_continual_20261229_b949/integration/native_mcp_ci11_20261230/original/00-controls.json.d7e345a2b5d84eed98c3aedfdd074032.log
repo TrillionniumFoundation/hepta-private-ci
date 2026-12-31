@@ -1,0 +1,44 @@
+test_binary_identity_rejects_links_and_detects_replacement (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_binary_identity_rejects_links_and_detects_replacement) ... ok
+test_build_zero_test_count_does_not_qualify_a_test_stage (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_build_zero_test_count_does_not_qualify_a_test_stage) ... ok
+test_exclusive_evidence_creation_preserves_an_existing_unknown_result (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_exclusive_evidence_creation_preserves_an_existing_unknown_result) ... ok
+test_incomplete_failed_empty_or_wrong_source_receipts_cannot_pass (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_incomplete_failed_empty_or_wrong_source_receipts_cannot_pass) ... ok
+test_legacy_worker_capture_cannot_cover_public_mcp_regressions (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_legacy_worker_capture_cannot_cover_public_mcp_regressions) ... ok
+test_native_receipt_cannot_omit_adoption_mcp_encoder_or_dual_gate_coverage (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_native_receipt_cannot_omit_adoption_mcp_encoder_or_dual_gate_coverage) ... ok
+test_other_branch_event_repository_runner_and_source_are_rejected (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_other_branch_event_repository_runner_and_source_are_rejected) ... ok
+test_postprocess_needs_every_actual_admission_not_truthy_values (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_postprocess_needs_every_actual_admission_not_truthy_values) ... ok
+test_shared_deadline_shrinks_and_never_restarts_for_next_stage (test_hepta_cell_ubuntu_qualification.AdmissionTests.test_shared_deadline_shrinks_and_never_restarts_for_next_stage) ... ok
+test_all_tests_precede_fix_and_fmt_with_no_later_test_dispatch (test_hepta_cell_ubuntu_qualification.OrchestrationTests.test_all_tests_precede_fix_and_fmt_with_no_later_test_dispatch) ... {"stage": "01-semantic-publication", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_semantics", "--test", "cell_head_publication", "--test", "cell_head_campaign_publication"], "remaining_seconds": 6599.998325392}
+{"stage": "02-neuron", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron"], "remaining_seconds": 6599.997767478}
+{"stage": "03-artifacts", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--success-output", "final"], "remaining_seconds": 6599.997233284}
+{"stage": "04-agentd-lib", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--lib"], "remaining_seconds": 6599.996770128}
+{"stage": "05-cli-build", "status": "starting", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.99631281}
+{"stage": "06-native-trajectory-replay", "status": "starting", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpwuu82a0x/fixture-codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_native_trajectory", "--test", "native_turn_replay", "--test", "native_replay_cell_head", "--test", "native_q24_encoder", "--test", "native_public_mcp_projection", "--test-threads=1"], "remaining_seconds": 6599.995534179}
+{"stage": "07-worker-capture", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-infer-worker-host", "--lib", "native_app_server::tests::capture_tests", "--test-threads=1"], "remaining_seconds": 6599.994722257}
+ok
+test_changed_binary_never_reuses_a_successful_build_receipt (test_hepta_cell_ubuntu_qualification.OrchestrationTests.test_changed_binary_never_reuses_a_successful_build_receipt) ... {"stage": "01-semantic-publication", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_semantics", "--test", "cell_head_publication", "--test", "cell_head_campaign_publication"], "remaining_seconds": 6599.998569799}
+{"stage": "02-neuron", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron"], "remaining_seconds": 6599.998032001}
+{"stage": "03-artifacts", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--success-output", "final"], "remaining_seconds": 6599.997570526}
+{"stage": "04-agentd-lib", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--lib"], "remaining_seconds": 6599.997120019}
+{"stage": "05-cli-build", "status": "starting", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.996675911}
+{"stage": "07-worker-capture", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-infer-worker-host", "--lib", "native_app_server::tests::capture_tests", "--test-threads=1"], "remaining_seconds": 6599.995549126}
+ok
+test_failed_cli_blocks_only_its_actual_consumers (test_hepta_cell_ubuntu_qualification.OrchestrationTests.test_failed_cli_blocks_only_its_actual_consumers) ... {"stage": "01-semantic-publication", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_semantics", "--test", "cell_head_publication", "--test", "cell_head_campaign_publication"], "remaining_seconds": 6599.998581677}
+{"stage": "02-neuron", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron"], "remaining_seconds": 6599.998047253001}
+{"stage": "03-artifacts", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--success-output", "final"], "remaining_seconds": 6599.99760594}
+{"stage": "04-agentd-lib", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--lib"], "remaining_seconds": 6599.997143564}
+{"stage": "05-cli-build", "status": "starting", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.996724714}
+{"stage": "07-worker-capture", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-infer-worker-host", "--lib", "native_app_server::tests::capture_tests", "--test-threads=1"], "remaining_seconds": 6599.995920565}
+ok
+test_one_failed_test_does_not_suppress_independent_stages_or_enable_fix (test_hepta_cell_ubuntu_qualification.OrchestrationTests.test_one_failed_test_does_not_suppress_independent_stages_or_enable_fix) ... {"stage": "01-semantic-publication", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_semantics", "--test", "cell_head_publication", "--test", "cell_head_campaign_publication"], "remaining_seconds": 6599.998688297}
+{"stage": "02-neuron", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-neuron"], "remaining_seconds": 6599.998223538}
+{"stage": "03-artifacts", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "--success-output", "final"], "remaining_seconds": 6599.997817988}
+{"stage": "04-agentd-lib", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-agentd", "--lib"], "remaining_seconds": 6599.9973600289995}
+{"stage": "05-cli-build", "status": "starting", "command": ["cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex"], "remaining_seconds": 6599.99688833}
+{"stage": "06-native-trajectory-replay", "status": "starting", "command": ["env", "HEPTA_COGNITIVE_TEST_CODEX_EXE=/tmp/tmpi34i2xot/fixture-codex", "just", "test", "--locked", "-p", "codex-hepta-agentd", "--test", "cell_head_native_trajectory", "--test", "native_turn_replay", "--test", "native_replay_cell_head", "--test", "native_q24_encoder", "--test", "native_public_mcp_projection", "--test-threads=1"], "remaining_seconds": 6599.996136539}
+{"stage": "07-worker-capture", "status": "starting", "command": ["just", "test", "--locked", "-p", "codex-hepta-infer-worker-host", "--lib", "native_app_server::tests::capture_tests", "--test-threads=1"], "remaining_seconds": 6599.995349766}
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.034s
+
+OK

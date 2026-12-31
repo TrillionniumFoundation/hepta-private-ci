@@ -1,0 +1,45 @@
+--- a/codex-rs/hepta-agentd/tests/native_q24_encoder/mcp_training_tests.rs
++++ b/codex-rs/hepta-agentd/tests/native_q24_encoder/mcp_training_tests.rs
+@@ -36,20 +36,30 @@
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-async fn actual_zero_multi_and_failed_mcp_calls_reject_without_entering_selected_encoder() -> TestResult<()> {
++async fn actual_zero_mcp_calls_reject_without_entering_selected_encoder() -> TestResult<()> {
++    run_rejection(live::McpScenario::Empty, NativeMcpProjectionFailureV1::CallCount).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_multiple_mcp_calls_reject_without_entering_selected_encoder() -> TestResult<()> {
++    run_rejection(live::McpScenario::Multiple, NativeMcpProjectionFailureV1::CallCount).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_failed_mcp_call_rejects_without_entering_selected_encoder() -> TestResult<()> {
++    run_rejection(live::McpScenario::Failed, NativeMcpProjectionFailureV1::UnsuccessfulCall).await
++}
++
++// DriverHost binds the process Codex home once. The repository's nextest
++// runner gives each top-level test its own process; distinct homes must not
++// be initialized sequentially inside one test or rebind that production guard.
++async fn run_rejection(scenario: live::McpScenario, expected: NativeMcpProjectionFailureV1) -> TestResult<()> {
+     tokio::task::LocalSet::new().run_until(async {
+         let runtime = final_use::runtime()?;
+-        for (scenario, expected) in [
+-            (live::McpScenario::Empty, NativeMcpProjectionFailureV1::CallCount),
+-            (live::McpScenario::Multiple, NativeMcpProjectionFailureV1::CallCount),
+-            (live::McpScenario::Failed, NativeMcpProjectionFailureV1::UnsuccessfulCall),
+-        ] {
+-            let (live, _mcp, _service) = live::Live::start_mcp(scenario).await?;
+-            let result = reject(&live, &runtime, expected).await;
+-            live.shutdown().await;
+-            result?;
+-        }
+-        Ok(())
++        let (live, _mcp, _service) = live::Live::start_mcp(scenario).await?;
++        let result = reject(&live, &runtime, expected).await;
++        live.shutdown().await;
++        result
+     }).await
+ }
+ 

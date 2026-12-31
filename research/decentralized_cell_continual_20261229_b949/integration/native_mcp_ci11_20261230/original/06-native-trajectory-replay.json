@@ -1,0 +1,63 @@
+{
+  "after": {
+    "commit": "1526946ea08eeb388925e570ac286d2c4ae7acb2",
+    "dirty": false,
+    "parents": [
+      "13496cb86e2007f3025e56e4653d68606187d0e6"
+    ],
+    "tree": "d9533222d8db19dfc33c21418ccbc178d012c885"
+  },
+  "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+  "before": {
+    "commit": "1526946ea08eeb388925e570ac286d2c4ae7acb2",
+    "dirty": false,
+    "parents": [
+      "13496cb86e2007f3025e56e4653d68606187d0e6"
+    ],
+    "tree": "d9533222d8db19dfc33c21418ccbc178d012c885"
+  },
+  "command": [
+    "env",
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-target/debug/codex",
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "cell_head_native_trajectory",
+    "--test",
+    "native_turn_replay",
+    "--test",
+    "native_replay_cell_head",
+    "--test",
+    "native_q24_encoder",
+    "--test",
+    "native_public_mcp_projection",
+    "--test-threads=1"
+  ],
+  "command_exit_code": 100,
+  "elapsed_seconds": 160.64366089899977,
+  "error": "required tests were not observed passing",
+  "exit_code": 100,
+  "finished_at": "2026-12-31T02:55:42.592081+00:00",
+  "job": "exact-source",
+  "lane": "source-head",
+  "log_bytes": 187145,
+  "log_file": "06-native-trajectory-replay.json.9e30ee0d75bc44e4b5722a7ff2096f82.log",
+  "log_sha256": "1368cbdfa27066d20e9ca0192387153143c7679e5fb45806fbe0228aaf8cd6a2",
+  "minimum_tests": 20,
+  "observed_failed_tests": 5,
+  "observed_passed_tests": 15,
+  "output_limit_exceeded": false,
+  "returncode": 100,
+  "run_attempt": "1",
+  "run_id": "52884739967",
+  "schema_version": 1,
+  "source_sha": "1526946ea08eeb388925e570ac286d2c4ae7acb2",
+  "started_at": "2026-12-31T02:53:01.947799+00:00",
+  "status": "failed",
+  "tested_sha": "1526946ea08eeb388925e570ac286d2c4ae7acb2",
+  "timed_out": false,
+  "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+}

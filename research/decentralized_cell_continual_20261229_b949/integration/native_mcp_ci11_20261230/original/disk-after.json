@@ -1,0 +1,49 @@
+{
+  "cleanup": [],
+  "phase": "after-tests",
+  "runner_environment": "github-hosted",
+  "runner_os": "Linux",
+  "schema": "hepta-scoped-runner-disk.v1",
+  "snapshots": {
+    "after-tests": {
+      "filesystems": {
+        "66305": {
+          "locations": [
+            "workspace",
+            "temp"
+          ],
+          "minimum_free_bytes": 92451016704
+        }
+      },
+      "locations": {
+        "temp": {
+          "device": "66305",
+          "free_bytes": 92451016704,
+          "path": "/home/runner/work/_temp",
+          "total_bytes": 154894188544,
+          "used_bytes": 62426394624
+        },
+        "workspace": {
+          "device": "66305",
+          "free_bytes": 92451016704,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+          "total_bytes": 154894188544,
+          "used_bytes": 62426394624
+        }
+      },
+      "observed_utc": "2026-12-31T02:56:03.060909+00:00"
+    }
+  },
+  "status": "passed",
+  "target_size": {
+    "command": [
+      "du",
+      "-sk",
+      "--",
+      "/home/runner/work/_temp/hepta-cell-target"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "11463300\t/home/runner/work/_temp/hepta-cell-target\n"
+  }
+}
