@@ -1,14 +1,30 @@
 {
   "schema": "hepta.cell-ubuntu-qualification-request.v1",
-  "request_id": "cell-continual-native-round8-sparse-fixture-20261230-b949",
+  "request_id": "cell-continual-native-round9-dual-q24-encoder-20261230-b949",
   "source_mode": "exact_event_head",
-  "purpose": "Qualify the one-line SparseConfig test fixture repair against the original seven fixed native stages; retain final scoped fix/fmt only after all stages pass.",
-  "previous_source": "cbb3af528ec0bba8b62988fe08da9ab83ae01b73",
-  "previous_run": 52857245870,
-  "previous_job": 163629537656,
+  "purpose": "Qualify the unified strict Q24 gates, actual selected base/adapter encoder and same-call Cell owner path; preserve the seven-stage source-head budget, same-source CLI and final scoped fix/fmt gates.",
+  "previous_source": "8c0964a9f1c156b17030dd0df975b90290415d75",
+  "previous_run": 52861619810,
+  "previous_job": 163644320714,
   "previous_terminal": "failure",
-  "repair_source": "81b75f904ea074a1a340be9b0dc560193afb18ca",
-  "repair_scope": "native_cell_owner_fixture.rs native.width 4 -> 5; unchanged production code and receipt capacity",
+  "previous_rust_tests": {
+    "passed": 1043,
+    "failed": 0
+  },
+  "previous_postprocess": {
+    "fix_exit_code": 101,
+    "fmt_exit_code": 0,
+    "retested": false
+  },
+  "test_layout_repair_source": "2f4eee7e02d584ae7e0876002d1b68d98bb8dce6",
+  "native_stage_targets": [
+    "cell_head_native_trajectory",
+    "native_turn_replay",
+    "native_replay_cell_head",
+    "native_q24_encoder"
+  ],
+  "minimum_native_stage_tests": 15,
+  "expected_native_roster_basis": "original three + one dual-Q24 regression + eleven selected-encoder tests on Linux; concrete names must be verified in the final source run",
   "mac_unknown_job_is_not_replayed": true,
   "commands_are_fixed_in_reviewed_workflow": true
 }

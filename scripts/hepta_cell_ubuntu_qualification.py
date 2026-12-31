@@ -52,8 +52,9 @@ def plan(binary):
             "just", "test", "--locked", "-p", "codex-hepta-agentd",
             "--test", "cell_head_native_trajectory",
             "--test", "native_turn_replay",
-            "--test", "native_replay_cell_head", "--test-threads=1",
-        ], 3),
+            "--test", "native_replay_cell_head",
+            "--test", "native_q24_encoder", "--test-threads=1",
+        ], 15),
         ("07-worker-capture", [
             "just", "test", "--locked", "-p", "codex-hepta-infer-worker-host",
             "--lib", "native_app_server::tests::capture_tests", "--test-threads=1",
