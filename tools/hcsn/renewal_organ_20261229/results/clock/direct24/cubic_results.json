@@ -1,0 +1,934 @@
+{
+ "admitted": {
+  "ewma_scaled": false,
+  "ewma_shape": false,
+  "hcsn_shape": true
+ },
+ "chunk": 4096,
+ "family_tests": 36,
+ "limit": 720,
+ "n": 262144,
+ "program": "766f1ae3989f3fc28b419da95e2b71f1bf4b7a3a1c087e221816066998921538",
+ "results": {
+  "double_switch": {
+   "correct": {
+    "ewma_flat": 481194,
+    "ewma_old": 485252,
+    "ewma_prior": 489084,
+    "ewma_scaled": 481590,
+    "ewma_shape": 484376,
+    "hcsn_flat": 479350,
+    "hcsn_old": 484102,
+    "hcsn_prior": 487026,
+    "hcsn_scaled": 479400,
+    "hcsn_shape": 479980
+   },
+   "hashes": {
+    "ewma_flat": "2a1fbafce1a7487ed0f5d543c4aab4e6efd35c4686a2fdadfef43eab971a580d",
+    "ewma_old": "55bb789777593b90218516551be2261bca86138df103e203a2e8f45bdb993753",
+    "ewma_prior": "10db933e79092932688607aaa5d1f4c1d2152aa4d57914d63f870ced6e554039",
+    "ewma_scaled": "553e6a2d9e72328cad7ec6f0111df24b218085ce9dad47ec50b8499a056ae20e",
+    "ewma_shape": "bb642b5b4840c1f18b6bd715cd8c67ecda30f518a902c1f5e81222036301fc79",
+    "hcsn_flat": "e7d8be6f1d46fbe4da9a73fa1b7693b0f87dd82d46f2857ba02074071d0dd8c1",
+    "hcsn_old": "3d7a0adcb552f54d0a8afd91e6d99639000ae02ab161456b0f1b182c68c8032a",
+    "hcsn_prior": "d7ce1302191c63e6346c777a2044eafaeb4983a4013f87e35e86c6f6d7393768",
+    "hcsn_scaled": "d7966a0e1666f932711d81b7c4eff09cb9b4a263796675746b0ddb52922599c4",
+    "hcsn_shape": "a0afd173cef8e491396751f5804be353d1ac425688cba06410b8b9459ef32393"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 1794,
+     "repair": 184
+    },
+    "ewma_shape": {
+     "loss": 4470,
+     "repair": 74
+    },
+    "hcsn_flat": {
+     "loss": 92,
+     "repair": 722
+    },
+    "hcsn_old": {
+     "loss": 4158,
+     "repair": 36
+    }
+   },
+   "max_rounding": 1.1296519275560968e-14,
+   "minimum_magnitude": 9.43294052413679e-07,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 7766,
+     "damage_over_original": 0.01587866296996017,
+     "negative_harm": {
+      "counts": [
+       3883,
+       0,
+       258261,
+       0,
+       0
+      ],
+      "delta": -0.014812469482421875,
+      "log_e": 181.93770887724506,
+      "lower": -0.015828089441660607,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       3883,
+       0,
+       258125,
+       0,
+       136
+      ],
+      "delta": -0.014293670654296875,
+      "log_e": 206.64310516116953,
+      "lower": -0.015323971259643797,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 489084,
+     "passes": true,
+     "repairs": 272
+    },
+    "ewma_shape": {
+     "damage": 4776,
+     "damage_over_original": 0.009765193709056113,
+     "negative_harm": {
+      "counts": [
+       2388,
+       0,
+       259756,
+       0,
+       0
+      ],
+      "delta": -0.0091094970703125,
+      "log_e": 879.6119771683963,
+      "lower": -0.0099029053748481,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       2388,
+       0,
+       259722,
+       0,
+       34
+      ],
+      "delta": -0.00897979736328125,
+      "log_e": 890.9748481633435,
+      "lower": -0.00977881848929201,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 489084,
+     "passes": true,
+     "repairs": 68
+    },
+    "hcsn_shape": {
+     "damage": 7336,
+     "damage_over_original": 0.015062850853958516,
+     "negative_harm": {
+      "counts": [
+       3668,
+       0,
+       258476,
+       0,
+       0
+      ],
+      "delta": -0.0139923095703125,
+      "log_e": 232.56825842869165,
+      "lower": -0.014982794804092592,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       3668,
+       0,
+       258331,
+       0,
+       145
+      ],
+      "delta": -0.013439178466796875,
+      "log_e": 280.96911460959075,
+      "lower": -0.014446347328022212,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 487026,
+     "passes": true,
+     "repairs": 290
+    }
+   }
+  },
+  "forced_iid": {
+   "correct": {
+    "ewma_flat": 477728,
+    "ewma_old": 482036,
+    "ewma_prior": 489834,
+    "ewma_scaled": 478720,
+    "ewma_shape": 483214,
+    "hcsn_flat": 479392,
+    "hcsn_old": 484266,
+    "hcsn_prior": 487962,
+    "hcsn_scaled": 479438,
+    "hcsn_shape": 480124
+   },
+   "hashes": {
+    "ewma_flat": "54d94ded046dab87bb8a97179852227f4b9567d535b626f5d87f549c74f8d2de",
+    "ewma_old": "811668c02665a6e88776b062233ca48cff8fcb1f32d6186b22631a0590f103ea",
+    "ewma_prior": "23554d7bfac404f290b3c7e2e3b50ad101a0beb3b7b51c2b14284e975b31a8cc",
+    "ewma_scaled": "acf879abc845a6d306edb9baa8f33d9373f724122f5300b8e1859ec48aae8ab4",
+    "ewma_shape": "3d05b6cdd2c424ba030a2337f0aa0cdead99a9089cae38a134ec468a60c48ac5",
+    "hcsn_flat": "972865155c5f1f0d131deaa8adb1bdd4be6a0e01b07e8c00ca60aa600126398f",
+    "hcsn_old": "212d30b663363f0b3aadf58237fe501cdb7e1a60999acd21653baf478954c975",
+    "hcsn_prior": "d129c95edade71f1d664a342a8290e9eca6e482070727465eeeaa1d73b6223a0",
+    "hcsn_scaled": "a76b8642a7070ef4a8d781a3d4ee368169f7c0fd83938aec6d3e88ad96531827",
+    "hcsn_shape": "48696f051343f509b959560a83a37fa34e7602fc48c8409f5d871cd98589a731"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 362,
+     "repair": 1766
+    },
+    "ewma_shape": {
+     "loss": 3752,
+     "repair": 662
+    },
+    "hcsn_flat": {
+     "loss": 42,
+     "repair": 774
+    },
+    "hcsn_old": {
+     "loss": 4176,
+     "repair": 34
+    }
+   },
+   "max_rounding": 1.1796119636642288e-14,
+   "minimum_magnitude": 3.2926994989954106e-08,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 11168,
+     "damage_over_original": 0.022799560667491437,
+     "negative_harm": {
+      "counts": [
+       5584,
+       0,
+       256560,
+       0,
+       0
+      ],
+      "delta": -0.02130126953125,
+      "log_e": -6.636548662096598,
+      "lower": -0.0224830716453301,
+      "passed": false,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       5584,
+       0,
+       256533,
+       0,
+       27
+      ],
+      "delta": -0.021198272705078125,
+      "log_e": -6.299734495924207,
+      "lower": -0.022382624804539477,
+      "passed": false,
+      "target": -0.02
+     },
+     "original_correct": 489834,
+     "passes": false,
+     "repairs": 54
+    },
+    "ewma_shape": {
+     "damage": 6632,
+     "damage_over_original": 0.013539280654262464,
+     "negative_harm": {
+      "counts": [
+       3316,
+       0,
+       258828,
+       0,
+       0
+      ],
+      "delta": -0.0126495361328125,
+      "log_e": 410.46290730314024,
+      "lower": -0.013593949371070837,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       3316,
+       0,
+       258822,
+       0,
+       6
+      ],
+      "delta": -0.01262664794921875,
+      "log_e": 412.46811983166,
+      "lower": -0.013571859804754994,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 489834,
+     "passes": true,
+     "repairs": 12
+    },
+    "hcsn_shape": {
+     "damage": 7974,
+     "damage_over_original": 0.016341436423328047,
+     "negative_harm": {
+      "counts": [
+       3987,
+       0,
+       258157,
+       0,
+       0
+      ],
+      "delta": -0.015209197998046875,
+      "log_e": 158.83431364568352,
+      "lower": -0.016236313885953643,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       3987,
+       0,
+       258089,
+       0,
+       68
+      ],
+      "delta": -0.014949798583984375,
+      "log_e": 171.18701178764587,
+      "lower": -0.015984118400086088,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 487962,
+     "passes": true,
+     "repairs": 136
+    }
+   }
+  },
+  "markov_high_hazard": {
+   "correct": {
+    "ewma_flat": 389526,
+    "ewma_old": 387746,
+    "ewma_prior": 394852,
+    "ewma_scaled": 391022,
+    "ewma_shape": 394276,
+    "hcsn_flat": 392142,
+    "hcsn_old": 389786,
+    "hcsn_prior": 396150,
+    "hcsn_scaled": 392290,
+    "hcsn_shape": 393760
+   },
+   "hashes": {
+    "ewma_flat": "289a1cc4c34e2389826b9fefc28c63a03a9264a4b84b4235089304846b0423c0",
+    "ewma_old": "c7d5c54dec8d761023fa4aa29f51d8fb4472b1476f754364e0fdc872b0c8dce8",
+    "ewma_prior": "7c2a33de95f9423079affe5568815e65e44e73e4a02e6a7202481725676e3f49",
+    "ewma_scaled": "93cd70baec00e21d093b3cdfafdfc2fa2dc256f60e57e6abf5b52af9ede9495e",
+    "ewma_shape": "bd82db11bcbc9c8c0233638c170cb537ffa02837073f9830134d009d0cb09800",
+    "hcsn_flat": "88ddb2766a089d33397fc2cec23d18f11078bc3de84e113f7309fc960b1ff222",
+    "hcsn_old": "356579dc56e3e45512bf627255ce45217504189af40f82e45538dbc9bbdecc01",
+    "hcsn_prior": "edc6fac59025b2e1365f2e5ed50f9d29bd12157526f419ddce348d513a89bf0c",
+    "hcsn_scaled": "5fe9a402b4da71194ab07efb9c377a3a4260360a6086b7a4540481923e970983",
+    "hcsn_shape": "34e6fb88285eb8b29dccb267a195e06449d69cb8a584ef8d5ab73b116ce5b2bc"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 1666,
+     "repair": 4404
+    },
+    "ewma_shape": {
+     "loss": 2168,
+     "repair": 1652
+    },
+    "hcsn_flat": {
+     "loss": 642,
+     "repair": 2260
+    },
+    "hcsn_old": {
+     "loss": 2060,
+     "repair": 6034
+    }
+   },
+   "max_rounding": 1.1463052729254741e-14,
+   "minimum_magnitude": 3.666319715114885e-07,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 11186,
+     "damage_over_original": 0.02832960197744978,
+     "negative_harm": {
+      "counts": [
+       5593,
+       0,
+       256551,
+       0,
+       0
+      ],
+      "delta": -0.021335601806640625,
+      "log_e": -6.750140461215081,
+      "lower": -0.022518234435618113,
+      "passed": false,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       5593,
+       0,
+       252873,
+       0,
+       3678
+      ],
+      "delta": -0.007305145263671875,
+      "log_e": 488.5241010004034,
+      "lower": -0.008823665868769126,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 394852,
+     "passes": false,
+     "repairs": 7356
+    },
+    "ewma_shape": {
+     "damage": 5684,
+     "damage_over_original": 0.014395267087415032,
+     "negative_harm": {
+      "counts": [
+       2842,
+       0,
+       259302,
+       0,
+       0
+      ],
+      "delta": -0.01084136962890625,
+      "log_e": 650.0929279024198,
+      "lower": -0.011713312513481712,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       2842,
+       0,
+       256748,
+       0,
+       2554
+      ],
+      "delta": -0.0010986328125,
+      "log_e": 1503.6450608757843,
+      "lower": -0.0022584039549244043,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 394852,
+     "passes": true,
+     "repairs": 5108
+    },
+    "hcsn_shape": {
+     "damage": 8784,
+     "damage_over_original": 0.022173419159409315,
+     "negative_harm": {
+      "counts": [
+       4392,
+       0,
+       257752,
+       0,
+       0
+      ],
+      "delta": -0.016754150390625,
+      "log_e": 68.86450949432377,
+      "lower": -0.017823159067877015,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       4392,
+       0,
+       254555,
+       0,
+       3197
+      ],
+      "delta": -0.004558563232421875,
+      "log_e": 934.9367251845383,
+      "lower": -0.005923996891344529,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 396150,
+     "passes": true,
+     "repairs": 6394
+    }
+   }
+  },
+  "markov_iid": {
+   "correct": {
+    "ewma_flat": 419574,
+    "ewma_old": 418804,
+    "ewma_prior": 425480,
+    "ewma_scaled": 421088,
+    "ewma_shape": 424716,
+    "hcsn_flat": 421690,
+    "hcsn_old": 420472,
+    "hcsn_prior": 425996,
+    "hcsn_scaled": 421834,
+    "hcsn_shape": 423478
+   },
+   "hashes": {
+    "ewma_flat": "60e3977e22f61cff90e24ca9095ad10819f370c6dbdaeb053b806581cb387f8b",
+    "ewma_old": "f9744d856105ec72e00820dd619fbc36de9d3360b6c8980f0c40a774fd49c545",
+    "ewma_prior": "f0a33dc57f65088a3b884442ce2cde28397288bf335344f533d12ff63e40af9d",
+    "ewma_scaled": "9003d257d03cf6351402a2411102bc2d737e87828a3bf5dc73150ae3a77efff0",
+    "ewma_shape": "10bd18ebe4d268da4890b50fab9f93c915890c850754e637911cb0f0f0849adb",
+    "hcsn_flat": "f5394ced76de970c7454dc0ce806999a3aa48b555c3f9fb622d800c58325a43d",
+    "hcsn_old": "b8a7e0d8b3c0175f7edd3aadf936c0d83fac665eb96e58ad8d65d6953838faea",
+    "hcsn_prior": "91559a55b13eff4d83d9cfa1d945a39f68e998839ede5b8899ab5d3a2055b422",
+    "hcsn_scaled": "1243b24fde94b6931e2c8c38ecc9abdb246e9677b0f6d076034f1dd562e10a97",
+    "hcsn_shape": "0fe737beafb21171d2d89e4ce112c6c4b1a44c7246ec8a0f17998e04ced159b3"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 2038,
+     "repair": 4428
+    },
+    "ewma_shape": {
+     "loss": 3200,
+     "repair": 1962
+    },
+    "hcsn_flat": {
+     "loss": 1042,
+     "repair": 2830
+    },
+    "hcsn_old": {
+     "loss": 2836,
+     "repair": 5842
+    }
+   },
+   "max_rounding": 1.1157741397482823e-14,
+   "minimum_magnitude": 6.987290062984014e-07,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 12110,
+     "damage_over_original": 0.028461972360627998,
+     "negative_harm": {
+      "counts": [
+       6055,
+       0,
+       256089,
+       0,
+       0
+      ],
+      "delta": -0.023097991943359375,
+      "log_e": -12.563460980413836,
+      "lower": -0.0243230477253924,
+      "passed": false,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       6055,
+       0,
+       252230,
+       0,
+       3859
+      ],
+      "delta": -0.0083770751953125,
+      "log_e": 400.4478049436807,
+      "lower": -0.0099526187231767,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 425480,
+     "passes": false,
+     "repairs": 7718
+    },
+    "ewma_shape": {
+     "damage": 5354,
+     "damage_over_original": 0.01258343517909185,
+     "negative_harm": {
+      "counts": [
+       2677,
+       0,
+       259467,
+       0,
+       0
+      ],
+      "delta": -0.010211944580078125,
+      "log_e": 733.5084414021688,
+      "lower": -0.011056199463847352,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       2677,
+       0,
+       257172,
+       0,
+       2295
+      ],
+      "delta": -0.00145721435546875,
+      "log_e": 1500.502233561085,
+      "lower": -0.002576810666776552,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 425480,
+     "passes": true,
+     "repairs": 4590
+    },
+    "hcsn_shape": {
+     "damage": 9104,
+     "damage_over_original": 0.021371092686316304,
+     "negative_harm": {
+      "counts": [
+       4552,
+       0,
+       257592,
+       0,
+       0
+      ],
+      "delta": -0.017364501953125,
+      "log_e": 43.226907071728874,
+      "lower": -0.018449224895917743,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       4552,
+       0,
+       254299,
+       0,
+       3293
+      ],
+      "delta": -0.004802703857421875,
+      "log_e": 886.1323549744351,
+      "lower": -0.006191658285157333,
+      "passed": true,
+      "target": -0.02
+     },
+     "original_correct": 425996,
+     "passes": true,
+     "repairs": 6586
+    }
+   }
+  },
+  "static_iid": {
+   "correct": {
+    "ewma_flat": 435794,
+    "ewma_old": 434704,
+    "ewma_prior": 398348,
+    "ewma_scaled": 432028,
+    "ewma_shape": 417208,
+    "hcsn_flat": 427960,
+    "hcsn_old": 427770,
+    "hcsn_prior": 395362,
+    "hcsn_scaled": 427608,
+    "hcsn_shape": 423268
+   },
+   "hashes": {
+    "ewma_flat": "27f209608248da94d6cdf7b5262b391ba2a63203f396b58c92079309ca6f8fd7",
+    "ewma_old": "fddc6ce7319d99ad52abc5c9bf75ca73bad3a5d7b380acfd6ddb18d5d43fde22",
+    "ewma_prior": "7923faec43bf5c23b27a5bce7e7a436e7cd1754892b5c0b6ea1f2f01d267e57d",
+    "ewma_scaled": "58603c8ce6c0c94da5d1d25a72cdfd71b4ded06686fdb838e016ae683c787d95",
+    "ewma_shape": "db95d2011407ca9e33b3e150beb3f8d7764a92dfc1c61a953c1a30d17cb16296",
+    "hcsn_flat": "0d37f159303e36dccb7411fb3028fcf233149c3467367fbf4a72551559fa6bf9",
+    "hcsn_old": "87102c964a4bbb0e3eb03b0e728c0c28a6a6d83e9daca780aefb1c151db17944",
+    "hcsn_prior": "0c4d172f96255616eac6d653e8a46f2a9604196d8f3a8bf0b5b413096bfe414d",
+    "hcsn_scaled": "91416aaabe2ab4afc2392d1e9810cb8d6509987d3f9a5f7f2a7bf50f8fe0c7b8",
+    "hcsn_shape": "9ac133a35685e6898b93d8da53478638cb02b5963359717ad910680e094735bf"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 8856,
+     "repair": 96
+    },
+    "ewma_shape": {
+     "loss": 618,
+     "repair": 6678
+    },
+    "hcsn_flat": {
+     "loss": 4700,
+     "repair": 8
+    },
+    "hcsn_old": {
+     "loss": 6294,
+     "repair": 1792
+    }
+   },
+   "max_rounding": 1.0852430065710905e-14,
+   "minimum_magnitude": 7.442028179885374e-07,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 146,
+     "damage_over_original": 0.0003665137015875566,
+     "negative_harm": {
+      "counts": [
+       73,
+       0,
+       262071,
+       0,
+       0
+      ],
+      "delta": -0.000278472900390625,
+      "log_e": 4046.127764984308,
+      "lower": -0.0004353662184954033,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       73,
+       0,
+       245158,
+       0,
+       16913
+      ],
+      "delta": 0.064239501953125,
+      "log_e": 459.00050208171984,
+      "lower": 0.062234626056454107,
+      "passed": true,
+      "target": 0.05
+     },
+     "original_correct": 398348,
+     "passes": true,
+     "repairs": 33826
+    },
+    "ewma_shape": {
+     "damage": 78,
+     "damage_over_original": 0.00019580868988924258,
+     "negative_harm": {
+      "counts": [
+       39,
+       0,
+       262105,
+       0,
+       0
+      ],
+      "delta": -0.000148773193359375,
+      "log_e": 4098.771672479754,
+      "lower": -0.00027075545864150283,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       39,
+       0,
+       252636,
+       0,
+       9469
+      ],
+      "delta": 0.03597259521484375,
+      "log_e": -48.62606218813342,
+      "lower": 0.03449134172115435,
+      "passed": false,
+      "target": 0.05
+     },
+     "original_correct": 398348,
+     "passes": false,
+     "repairs": 18938
+    },
+    "hcsn_shape": {
+     "damage": 140,
+     "damage_over_original": 0.0003541058574167472,
+     "negative_harm": {
+      "counts": [
+       70,
+       0,
+       262074,
+       0,
+       0
+      ],
+      "delta": -0.00026702880859375,
+      "log_e": 4050.7728156456715,
+      "lower": -0.00042089130928282267,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       70,
+       0,
+       248051,
+       0,
+       14023
+      ],
+      "delta": 0.053226470947265625,
+      "log_e": 24.14223845124728,
+      "lower": 0.05139912625268614,
+      "passed": true,
+      "target": 0.05
+     },
+     "original_correct": 395362,
+     "passes": true,
+     "repairs": 28046
+    }
+   }
+  },
+  "static_long_shift": {
+   "correct": {
+    "ewma_flat": 389892,
+    "ewma_old": 388876,
+    "ewma_prior": 355682,
+    "ewma_scaled": 386796,
+    "ewma_shape": 374580,
+    "hcsn_flat": 385808,
+    "hcsn_old": 385746,
+    "hcsn_prior": 353138,
+    "hcsn_scaled": 385494,
+    "hcsn_shape": 381952
+   },
+   "hashes": {
+    "ewma_flat": "13e129b552670cda4562d0ba2b460122bc69541177fb5ba8f8aedb875cc50998",
+    "ewma_old": "b5a07d8aa4f50d2c3b94ab7f1235a39ec45ea43bc50288a5a55e6670e5475dd0",
+    "ewma_prior": "221a7d442ac904ee6f602f9c020230294716dd4a45918b278787d2e4698640ee",
+    "ewma_scaled": "d49f326c4a3989f2895a18fc4b7175914dfbbc68d583295688a2a046648dbf6a",
+    "ewma_shape": "800a9c8c32fb5a692299236f4db8ef48c8b1ec841d4271afe65fc543ef21781b",
+    "hcsn_flat": "539b32ba72862854f2e84423c8a3df3e6f182451d01f1db4fba179745b2a92a2",
+    "hcsn_old": "f0de0b3dc426cca0533c9f87e1f0798450d5e33e8a01f6996c7ccd5574e29752",
+    "hcsn_prior": "db2fa6c57109a7a9764bf7f45d08b7507b5464012c51cbc7c22b3c938f4844c2",
+    "hcsn_scaled": "994a6d9b95fbfe54e76d110f6473027bab258c8fdf1470ef6f315670c0b7fa17",
+    "hcsn_shape": "62289903920b9aa3843d7c8bec01baa7ecba9a531b2da58cb471c685755a12e1"
+   },
+   "hcsn_shape_vs": {
+    "ewma_scaled": {
+     "loss": 5284,
+     "repair": 440
+    },
+    "ewma_shape": {
+     "loss": 308,
+     "repair": 7680
+    },
+    "hcsn_flat": {
+     "loss": 3894,
+     "repair": 38
+    },
+    "hcsn_old": {
+     "loss": 5916,
+     "repair": 2122
+    }
+   },
+   "max_rounding": 9.908740494779522e-15,
+   "minimum_magnitude": 2.976622196122769e-07,
+   "tests": {
+    "ewma_scaled": {
+     "damage": 558,
+     "damage_over_original": 0.001568817089422574,
+     "negative_harm": {
+      "counts": [
+       279,
+       0,
+       261865,
+       0,
+       0
+      ],
+      "delta": -0.001064300537109375,
+      "log_e": 3727.1676195707305,
+      "lower": -0.001348223272598403,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       279,
+       0,
+       246029,
+       0,
+       15836
+      ],
+      "delta": 0.059345245361328125,
+      "log_e": 214.33805070422395,
+      "lower": 0.05738574792034541,
+      "passed": true,
+      "target": 0.05
+     },
+     "original_correct": 355682,
+     "passes": true,
+     "repairs": 31672
+    },
+    "ewma_shape": {
+     "damage": 348,
+     "damage_over_original": 0.0009784020557689172,
+     "negative_harm": {
+      "counts": [
+       174,
+       0,
+       261970,
+       0,
+       0
+      ],
+      "delta": -0.00066375732421875,
+      "log_e": 3889.7443927184277,
+      "lower": -0.0009011043329103073,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       174,
+       0,
+       252347,
+       0,
+       9623
+      ],
+      "delta": 0.036045074462890625,
+      "log_e": -48.4110094062787,
+      "lower": 0.03453795435943477,
+      "passed": false,
+      "target": 0.05
+     },
+     "original_correct": 355682,
+     "passes": false,
+     "repairs": 19246
+    },
+    "hcsn_shape": {
+     "damage": 612,
+     "damage_over_original": 0.0017330335449597608,
+     "negative_harm": {
+      "counts": [
+       306,
+       0,
+       261838,
+       0,
+       0
+      ],
+      "delta": -0.00116729736328125,
+      "log_e": 3685.3621636184657,
+      "lower": -0.0014628110791079507,
+      "passed": true,
+      "target": -0.02
+     },
+     "net": {
+      "counts": [
+       306,
+       0,
+       247125,
+       0,
+       14713
+      ],
+      "delta": 0.054958343505859375,
+      "log_e": 60.653581234539566,
+      "lower": 0.053065350055091554,
+      "passed": true,
+      "target": 0.05
+     },
+     "original_correct": 353138,
+     "passes": true,
+     "repairs": 29426
+    }
+   }
+  }
+ },
+ "sample": "ea8f129b9a6238632b5caa16e1e5257f79de5be44b1f687ff0f04d57f7f02fa6",
+ "seed": 76123360295
+}
