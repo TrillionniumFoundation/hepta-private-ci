@@ -1,0 +1,170 @@
+{
+  "activation_branch": "research/finite-drift-qualification-20261231-b949",
+  "activation_created": false,
+  "boundaries": {
+    "default_full_suite_qualified": false,
+    "model_calls": 0,
+    "natural_or_adaptive_calibration_qualified": false,
+    "old_rog_preparation_is_native_evidence": false,
+    "previous_13_or_27_relabelled": false,
+    "training_or_sampling_experiment": false
+  },
+  "draft_branch": "research/finite-drift-qualification-draft-20261231-b949",
+  "evidence": {
+    "complete_unique_case_names_and_binary": true,
+    "log_bound_by_bytes_and_sha256": true,
+    "postprocess_full_patch": true,
+    "raw_stdout_stderr": true,
+    "retain_failures_and_not_started": true,
+    "source_and_locks_before_after": true
+  },
+  "formatter_base": "6e5fed6ce09d198b2f3332e2e0bca40ad6a59a60",
+  "native": {
+    "cases": {
+      "01-finite-count": {
+        "binary": "codex-hepta-bellman-operator",
+        "tests": [
+          "research_count_confidence::tests::exact_square_and_neighboring_sample_counts",
+          "research_count_confidence::tests::singleton_missing_samples_and_saturation_are_distinct",
+          "research_count_confidence::tests::maximum_domain_retains_minimal_outward_dyadic_radius",
+          "research_count_confidence::tests::invalid_inputs_are_not_rescued_by_degenerate_laws",
+          "research_count_confidence::tests::common_failure_budget_is_exact_at_boundaries",
+          "research_count_confidence::tests::all_exponents_are_checked_before_budget_rejection"
+        ]
+      },
+      "02-drift-ledger": {
+        "binary": "codex-hepta-bellman-operator",
+        "tests": [
+          "research_drift_ledger::tests::hand_anchor_and_outward_combination",
+          "research_drift_ledger::tests::unsampled_rows_receive_drift_and_inputs_stay_unchanged",
+          "research_drift_ledger::tests::saturation_retains_uncertainty_and_new_samples_dilute_it",
+          "research_drift_ledger::tests::zero_samples_singletons_and_scope_are_checked_before_return",
+          "research_drift_ledger::tests::maximum_admitted_counts_and_precision_remain_exact",
+          "research_drift_ledger::tests::invalid_domains_counts_and_precisions_are_refused",
+          "research_drift_ledger::tests::duplicate_missing_and_late_invalid_rows_cannot_partially_update",
+          "research_drift_ledger::tests::the_single_sample_clock_rejects_two_simultaneous_increments",
+          "research_drift_ledger::tests::exhaustive_binary_law_paths_bound_the_actual_history_distance",
+          "research_drift_ledger::tests::candidate_and_proxy_bounds_affect_only_the_comparison"
+        ]
+      }
+    },
+    "cli_build_required": false,
+    "commands": [
+      [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator",
+        "--lib",
+        "research_count_confidence::tests::",
+        "--test-threads=1"
+      ],
+      [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator",
+        "--lib",
+        "research_drift_ledger::tests::",
+        "--test-threads=1"
+      ]
+    ],
+    "drift_finite_law_prefixes": 55550,
+    "executed_at_request_freeze": 0,
+    "expected_tests": 16,
+    "finite_public_api_calls": 22
+  },
+  "orchestration": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_hepta_finite_drift_ubuntu_qualification.py",
+      "-v"
+    ],
+    "executed_at_request_freeze": 0,
+    "expected_controls": 12,
+    "synthetic_runner_rows_not_native_execution": true
+  },
+  "platform": {
+    "cargo_build_jobs": 2,
+    "cpu_cgroup_limit": null,
+    "job_timeout_minutes": 120,
+    "just": "1.51.0",
+    "memory_cgroup_limit": null,
+    "nextest": "0.9.103",
+    "not_a_rog_job": true,
+    "profile": "local",
+    "runner": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "shared_total_seconds": 6600,
+    "toolchain": "1.96.0",
+    "uv": "0.11.3"
+  },
+  "postprocess": {
+    "automatic_commit_or_push": false,
+    "derivative_inherits_test_result": false,
+    "fix": [
+      "just",
+      "fix",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator"
+    ],
+    "fmt": [
+      "just",
+      "fmt",
+      "--base",
+      "6e5fed6ce09d198b2f3332e2e0bca40ad6a59a60"
+    ],
+    "only_after_both_exact_targets": true,
+    "tests_after": false
+  },
+  "preserved_blobs": {
+    ".github/workflows/hepta-cell-continual-ubuntu-qualification.yml": "43b7603d343ed950afc475d18a4b8b490411e127",
+    "MODULE.bazel.lock": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+    "codex-rs/.config/nextest.toml": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+    "codex-rs/Cargo.lock": "4f6811961617b3aae4add73e3d1ac53d844937e7",
+    "codex-rs/Cargo.toml": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+    "codex-rs/hepta-bellman-operator/Cargo.toml": "5231fed894f15b6e5ba6255523709067ea656e3d",
+    "codex-rs/hepta-bellman-operator/src/lib.rs": "43ccac7f5e520d08239635d4c69150e87d459abf",
+    "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs": "8edc47c38dc91ebc959dd7caf2f82121c845b74a",
+    "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs": "764638669b9d7922f4f69142d02fdeb374b659a4",
+    "codex-rs/hepta-bellman-operator/src/research_drift_ledger.rs": "2b62dc0c1adcbf69737686baa16827133cc04b99",
+    "codex-rs/hepta-bellman-operator/src/research_drift_ledger_tests.rs": "1900d936439fced8f2028118599eb2b42d29b252",
+    "codex-rs/hepta-learning-ledger/Cargo.toml": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+    "codex-rs/hepta-types/Cargo.toml": "753e54835f933be4bf647417b2fb4c90a5e55181",
+    "codex-rs/rust-toolchain.toml": "917d2492264a35bc9c0feaef41878d8825870866",
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "scripts/hepta_cell_components_ubuntu_qualification.py": "65518d2981d4ed267d1f068904eec2d21ebe8523",
+    "scripts/hepta_cell_ubuntu_qualification.py": "b381dec2c2dc57ca1ba8085709172495ee9673dd",
+    "scripts/hepta_ci_exec.py": "c9434b3a4afb31f80e323d543936386a2fa738de",
+    "scripts/hepta_ci_history.py": "aac7ae88296c7d32e2ea0a837714b3f5dc2d3fe8",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+    "scripts/run-nextest.py": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+  },
+  "production_source": {
+    "sha": "f71fba26d3a9eb751ed3ecd4f1e2b9e966fb5eb0",
+    "tree": "ffe686e6b77ead93bce0ee1f131423ff74aac1ce"
+  },
+  "qualification_source_rule": {
+    "additions_only": [
+      ".github/workflows/hepta-finite-drift-ubuntu-qualification.yml",
+      "scripts/hepta_finite_drift_ubuntu_qualification.py",
+      "scripts/test_hepta_finite_drift_ubuntu_qualification.py",
+      "research/decentralized_cell_continual_20261229_b949/integration_20261231/finite_drift_native/NATIVE_QUALIFICATION_REQUEST.json",
+      "research/decentralized_cell_continual_20261229_b949/integration_20261231/finite_drift_native/NATIVE_QUALIFICATION_SCOPE_ZH.md"
+    ],
+    "direct_parent": "f71fba26d3a9eb751ed3ecd4f1e2b9e966fb5eb0"
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "schema": "hepta.finite-drift-native-qualification-request.v1",
+  "status": "FROZEN_SOURCE_NOT_DISPATCHED"
+}
