@@ -15,7 +15,6 @@ use crate::sse::process_responses_event;
 use crate::telemetry::WebsocketTelemetry;
 use codex_client::TransportError;
 use codex_http_client::HttpClientFactory;
-use codex_websocket_client::WebSocketConnection;
 use codex_websocket_client::WebSocketConnector;
 use futures::SinkExt;
 use futures::StreamExt;
@@ -48,9 +47,12 @@ use tungstenite::extensions::compression::deflate::DeflateConfig;
 use tungstenite::protocol::WebSocketConfig;
 use url::Url;
 
+#[path = "responses_websocket_buffer.rs"]
+mod receive_buffer;
+
 struct WsStream {
     tx_command: mpsc::Sender<WsCommand>,
-    rx_message: mpsc::UnboundedReceiver<Result<Message, WsError>>,
+    rx_message: receive_buffer::ReceiveQueue,
     pump_task: tokio::task::JoinHandle<()>,
 }
 
@@ -62,9 +64,15 @@ enum WsCommand {
 }
 
 impl WsStream {
-    fn new(inner: WebSocketConnection) -> Self {
+    fn new(
+        inner: impl futures::Stream<Item = Result<Message, WsError>>
+        + futures::Sink<Message, Error = WsError>
+        + Send
+        + Unpin
+        + 'static,
+    ) -> Self {
         let (tx_command, mut rx_command) = mpsc::channel::<WsCommand>(32);
-        let (tx_message, rx_message) = mpsc::unbounded_channel::<Result<Message, WsError>>();
+        let (mut tx_message, rx_message) = receive_buffer::channel();
 
         let pump_task = tokio::spawn(async move {
             let mut inner = inner;
@@ -102,7 +110,7 @@ impl WsStream {
                             | Message::Close(_)
                             | Message::Frame(_))) => {
                                 let is_close = matches!(message, Message::Close(_));
-                                if tx_message.send(Ok(message)).is_err() {
+                                if !tx_message.send(Ok(message)) {
                                     break;
                                 }
                                 if is_close {
@@ -143,7 +151,25 @@ impl WsStream {
     }
 
     async fn next(&mut self) -> Option<Result<Message, WsError>> {
-        self.rx_message.recv().await
+        let mut terminal_open = true;
+        loop {
+            let failed = self.rx_message.failure.borrow().is_some();
+            if failed {
+                let terminal = self.rx_message.terminal.take()?;
+                return terminal.await.ok().map(Err);
+            }
+            tokio::select! {
+                biased;
+                changed = self.rx_message.failure.changed(), if terminal_open => {
+                    if changed.is_err() {
+                        terminal_open = false;
+                    }
+                }
+                message = self.rx_message.messages.recv() => {
+                    return message.map(|buffered| buffered.message);
+                }
+            }
+        }
     }
 }
 
@@ -366,8 +392,21 @@ impl ResponsesWebsocketConnection {
                         }
                     }
 
+                    let mut receive_failure = ws_stream.rx_message.failure.clone();
+                    let receive_failed = async move {
+                        let error = match receive_failure.wait_for(Option::is_some).await {
+                            Ok(error) => error.clone(),
+                            Err(_) => None,
+                        };
+                        match error {
+                            Some(error) => ApiError::Stream(error.to_string()),
+                            // Normal pump EOF is handled by the message stream.
+                            None => std::future::pending().await,
+                        }
+                    };
                     tokio::select! {
                         biased;
+                        error = receive_failed => Err(error),
                         result = run_websocket_response_stream(
                             ws_stream,
                             tx_event.clone(),
@@ -1019,7 +1058,7 @@ mod tests {
     use std::collections::HashMap;
     use std::sync::Arc;
 
-    fn empty_ws_request() -> ResponsesWsRequest<'static> {
+    pub(super) fn empty_ws_request() -> ResponsesWsRequest<'static> {
         ResponsesWsRequest::ResponseCreate(ResponseCreateWsRequest {
             model: "gpt-test",
             instructions: "",
@@ -1041,7 +1080,7 @@ mod tests {
         })
     }
 
-    fn connection_with_stream(stream: Option<WsStream>) -> ResponsesWebsocketConnection {
+    pub(super) fn connection_with_stream(stream: Option<WsStream>) -> ResponsesWebsocketConnection {
         ResponsesWebsocketConnection {
             stream: Arc::new(Mutex::new(stream)),
             idle_timeout: Duration::from_millis(50),
@@ -1085,7 +1124,7 @@ mod tests {
     async fn claimed_websocket_send_failure_is_dispatch_attempted() {
         let (tx_command, rx_command) = mpsc::channel(1);
         drop(rx_command);
-        let (_tx_message, rx_message) = mpsc::unbounded_channel();
+        let (_tx_message, rx_message) = receive_buffer::channel();
         let pump_task = tokio::spawn(std::future::pending::<()>());
         let stream = WsStream {
             tx_command,
@@ -1457,3 +1496,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "responses_websocket_buffer_tests.rs"]
+mod buffer_tests;
