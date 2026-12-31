@@ -465,3 +465,120 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
     reattached.events.shutdown().await.unwrap();
     finish_peer(peer, "after reconnect and shutdown").await;
 }
+
+async fn assert_output_bound_ends_event_stream(completed_item: bool) {
+    let (listener, url) = listener().await;
+    let (release_tx, release_rx) = tokio::sync::oneshot::channel();
+    let peer = tokio::spawn(async move {
+        let mut socket = accept_async(listener.accept().await.unwrap().0)
+            .await
+            .unwrap();
+        initialize(&mut socket).await;
+        let request = read(&mut socket).await;
+        assert_eq!(request["method"], "thread/queue/reconcile");
+        reply(&mut socket, &request, admission(&request, false)).await;
+        started(&mut socket, &request).await;
+        delta(&mut socket, "thread:test", "retained").await;
+        let overlong_item_id = "x".repeat(257);
+        if completed_item {
+            notification(
+                &mut socket,
+                "item/completed",
+                json!({
+                    "threadId": "thread:test",
+                    "turnId": "turn:test",
+                    "completedAtMs": 2,
+                    "item": {
+                        "type": "agentMessage",
+                        "id": overlong_item_id,
+                        "text": "rejected"
+                    }
+                }),
+            )
+            .await;
+        } else {
+            notification(
+                &mut socket,
+                "item/agentMessage/delta",
+                json!({
+                    "threadId": "thread:test",
+                    "turnId": "turn:test",
+                    "itemId": overlong_item_id,
+                    "delta": "rejected"
+                }),
+            )
+            .await;
+        }
+        // Keep the transport open: a disconnect must not make this test pass.
+        let _ = release_rx.await;
+        let _ = socket.close(None).await;
+    });
+    let mut connection =
+        HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
+            .await
+            .unwrap();
+    connection
+        .requests
+        .submit_text(
+            7,
+            1,
+            "output-bound:one",
+            "input",
+            ThreadQueueReconcileMode::AllowIfAbsent,
+        )
+        .await
+        .unwrap();
+    assert!(matches!(
+        observe_event(&mut connection.events, "turn start")
+            .await
+            .kind,
+        HmiEventKindV1::TurnStarted
+    ));
+    let retained = observe_event(&mut connection.events, "retained text").await;
+    assert_eq!(
+        retained.kind,
+        HmiEventKindV1::TextDelta {
+            item_id: "answer:test".into(),
+            delta: "retained".into()
+        }
+    );
+    assert!(connection.requests.permits_output(&retained.scope).unwrap());
+
+    let terminal = observe_event(&mut connection.events, "output-bound terminal").await;
+    assert_eq!(
+        terminal.kind,
+        HmiEventKindV1::Terminal {
+            outcome: HmiTerminalV1 {
+                status: HmiTerminalStatusV1::Unknown,
+                generated_text: "retained".into(),
+                error: Some(HmiError::Invalid("output bound").to_string())
+            }
+        }
+    );
+    assert!(!connection.requests.permits_output(&retained.scope).unwrap());
+    assert!(!connection.requests.permits_output(&terminal.scope).unwrap());
+    assert_eq!(
+        connection.requests.terminal_snapshot().unwrap(),
+        Some(terminal)
+    );
+    {
+        let mut next = std::pin::pin!(connection.events.next());
+        assert!(matches!(
+            futures::poll!(next.as_mut()),
+            std::task::Poll::Ready(Ok(None))
+        ));
+    }
+    release_tx.send(()).unwrap();
+    connection.events.shutdown().await.unwrap();
+    finish_peer(peer, "after output-bound shutdown").await;
+}
+
+#[tokio::test]
+async fn delta_output_bound_ends_stream_while_peer_is_open() {
+    assert_output_bound_ends_event_stream(false).await;
+}
+
+#[tokio::test]
+async fn completed_output_bound_ends_stream_while_peer_is_open() {
+    assert_output_bound_ends_event_stream(true).await;
+}
