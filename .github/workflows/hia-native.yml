@@ -285,6 +285,7 @@ jobs:
           python3 hia/tests/test_app_server_test_support.py
           python3 hia/tests/test_supervisor_test_support.py
           python3 hia/tests/test_platform_manifest.py
+          python3 hia/tests/test_native_fd_link_receipt_host.py
           python3 hia/tests/test_crash_fixture_policy.py
           python3 hia/tests/test_artifact_fixture_policy.py
           python3 hia/tests/test_memory_fixture_policy.py
@@ -340,6 +341,7 @@ jobs:
             --native-elf-shared source/hia/native_elf_shared.selection.json \
             --native-source-layout source/hia/native_source_layout.selection.json \
             --native-link-receipt source/hia/native_link_receipt.selection.json \
+            --native-fd-link-receipt source/hia/native_fd_link_receipt.selection.json \
             --consumer-mode "${{ matrix.consumer_mode }}" \
             --default-target-dir "$qualifier_default_target" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
