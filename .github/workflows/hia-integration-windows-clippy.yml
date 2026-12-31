@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   clippy:
+    # Recheck Windows Clippy after routing the Unix-only grant-capacity qualification target.
     # The observed platforms were still compiling their full cold lint graphs.
     # Use smaller Windows headroom without removing any lint flag or target.
     timeout-minutes: 90

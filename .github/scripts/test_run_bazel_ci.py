@@ -140,19 +140,20 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
+        unix_capacity = "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
             f"{unit}\n{retrieval}\n{gnu_owner}\n{other_package}\n"
             f"{arg0}\n{arg0_gnu_owner}\n{arg0_other_package}\n"
-            f"{native}\n{cross}\n{unix_process}\n",
+            f"{native}\n{cross}\n{unix_process}\n{unix_capacity}\n",
             encoding="utf-8",
         )
         script = SCRIPTS.parents[1] / "scripts/list-bazel-clippy-targets.sh"
         for runner_os, flags, integration in (
             ("Windows", [], [native]),
             ("Windows", ["--windows-cross-compile"], [cross]),
-            ("Linux", [], [native, unix_process]),
-            ("macOS", [], [native, unix_process]),
+            ("Linux", [], [native, unix_process, unix_capacity]),
+            ("macOS", [], [native, unix_process, unix_capacity]),
         ):
             with self.subTest(runner_os=runner_os, flags=flags):
                 result = subprocess.run(
