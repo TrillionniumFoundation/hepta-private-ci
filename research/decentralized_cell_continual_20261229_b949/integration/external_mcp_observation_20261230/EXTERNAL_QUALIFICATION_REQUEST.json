@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.external-mcp-component-qualification-request.v1",
+  "status": "frozen-source-request-not-an-execution-receipt",
+  "production_source": "3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707",
+  "production_tree": "567eaf3f307458c704233ea5f994e9f074ecbf75",
+  "format_base": "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c",
+  "scope": "external-parser-4-external-owner-4-complete-native-q24-18",
+  "branch": "refs/heads/research/hepta-external-mcp-qualification-20261230-b949",
+  "tested_source": "exact event commit directly extending production_source with only the five reviewed CI files",
+  "rust_tests": [
+    {
+      "stage": "01-external-parser",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "trajectory_external_mcp::tests::",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 4,
+      "binary": "codex-hepta-neuron",
+      "tests": [
+        "trajectory_external_mcp::tests::exact_external_document_keeps_complete_input_and_original_public_bytes",
+        "trajectory_external_mcp::tests::external_source_request_and_effect_identity_mismatches_are_refused",
+        "trajectory_external_mcp::tests::external_parser_refuses_failed_changed_or_extra_lifecycle_records",
+        "trajectory_external_mcp::tests::external_parser_capacity_and_json_failures_keep_attempt_cost"
+      ]
+    },
+    {
+      "stage": "03-external-owner",
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=<same-source-built-and-revalidated-CLI>",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "external_mcp_cell",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 4,
+      "binary": "codex-hepta-agentd::external_mcp_cell",
+      "tests": [
+        "actual_external_mcp_trains_one_row_through_separate_q24_and_dual_cell_owners",
+        "actual_external_zero_calls_refuse_a_training_observation",
+        "actual_external_multiple_calls_refuse_subset_selection",
+        "actual_external_failed_call_refuses_a_successful_label"
+      ]
+    },
+    {
+      "stage": "04-native-regression",
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=<same-source-built-and-revalidated-CLI>",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_q24_encoder",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 18,
+      "binary": "codex-hepta-agentd::native_q24_encoder",
+      "tests": [
+        "owner_tests::actual_payloads_bind_the_complete_current_bundle_and_head",
+        "owner_tests::incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias",
+        "owner_tests::swapped_actual_payloads_and_unselected_claims_are_rejected",
+        "owner_tests::replaced_disk_tensor_never_replaces_the_pinned_numbers",
+        "owner_tests::either_selection_expiry_closes_both_loaded_components",
+        "owner_tests::every_retained_component_rejects_expiry_after_real_current_readback",
+        "owner_tests::either_selector_rotation_requires_actual_new_trust_and_cold_load",
+        "owner_tests::either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair",
+        "owner_tests::every_full_component_manifest_is_required_again_at_current_use",
+        "owner_tests::an_actual_new_head_needs_new_current_selection_binding_and_generation",
+        "physical_tests::actual_selected_tensors_execute_for_original_native_request_under_real_owners",
+        "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "mcp_training_tests::actual_single_mcp_call_trains_one_row_through_selected_q24_and_dual_owner",
+        "mcp_training_tests::actual_zero_mcp_calls_reject_without_entering_selected_encoder",
+        "mcp_training_tests::actual_multiple_mcp_calls_reject_without_entering_selected_encoder",
+        "mcp_training_tests::actual_failed_mcp_call_rejects_without_entering_selected_encoder"
+      ]
+    }
+  ],
+  "cli_build": {
+    "stage": "02-same-source-cli-build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex"
+    ],
+    "is_test": false
+  },
+  "postprocess": [
+    [
+      "just",
+      "fix",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ]
+  ],
+  "planned_rust_tests": 26,
+  "planned_new_tests": 8,
+  "planned_original_native_tests": 18,
+  "orchestration_controls": 12,
+  "shared_setup_and_execution_limit_seconds": 6600,
+  "workflow_limit_minutes": 120,
+  "same_source_cli_checked_before_and_after_each_owner_target": true,
+  "native_test_name_filter": null,
+  "tests_ignored_or_rewritten": false,
+  "no_tests_after_fix_or_fmt": true,
+  "postprocess_requires_every_stage": true,
+  "default_full_qualification_executed": false,
+  "previous_mcp_failures_reclassified": false,
+  "previous_native_mcp_effect_route_still_open": true,
+  "external_fixture_governance_mode": "Shadow",
+  "external_test_not_training_quality_or_deployment_evidence": true,
+  "dispatch_authority": "Root controls a single activation only after review; publishing the draft branch is not dispatch"
+}
