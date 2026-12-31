@@ -1,0 +1,326 @@
+name: HIA fixed H7 original twenty gates 015a4f
+on:
+  push:
+    branches: ["work/hia-h7-original20-015a4f"]
+    paths: [".github/workflows/hia-h7-original20-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-h7-original20-015a4f
+  cancel-in-progress: false
+jobs:
+  original:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-h7-original20-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+    steps:
+      - name: Prepare the reviewable original-gate controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_root="$RUNNER_TEMP/hia-h7-original20-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$task_root"
+          mkdir -m 0700 "$task_root"
+          mkdir -m 0700 "$task_root/control"
+          printf 'HIA_COMPONENT_TASK_ROOT=%s\n' "$task_root" >> "$GITHUB_ENV"
+          cat > "$task_root/control/run.py" <<'PY'
+          #!/usr/bin/env python3
+          """Execute complete original H7 component gates; never claim a full migration."""
+          import hashlib, json, os, platform, shutil, stat, subprocess, sys, traceback, zipfile
+          from pathlib import Path, PurePosixPath
+          
+          PLAN = json.loads("{\"schema\":\"hepta.hia.h7.original20-execution-plan.v1\",\"state\":\"review-draft-not-published-not-executed\",\"source_repository\":\"TrillionniumFoundation/hepta-private-ci\",\"source_sha\":\"d7bc925db964cfb660a3ad889e2d8b90aad34bd9\",\"source_tree\":\"68b97e600067de588bbc48c94fcbb4db25f562cd\",\"prior_local_snapshot_same_tree\":\"4941c68e7361dd1eeff9e9d96e712ff7326845eb\",\"compiler_repository\":\"TrillionniumFoundation/Hepta\",\"compiler_sha\":\"dc7c2d68440cc030426054e19665b6f20a85290a\",\"compiler_tree\":\"4d61e95c141b8bfe27dc668a64954e0be8e26a41\",\"bootstrap_sha256\":\"515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a\",\"rust_version\":\"1.96.0\",\"rustc_sha256\":\"ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75\",\"cargo_sha256\":\"f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f\",\"source_hashes\":{\"hia/validate.py\":\"8adb2c9995d0596d762e414c79865cb93c9a93e0eae6181d2f35db9a92468d9f\",\"hia/build.py\":\"b3d32db6b7550139d17c7ec495c6440cb3d00e0e7b3d180d2b962016d49b20b2\",\"hia/toolchain.json\":\"cb12cde2e71d0770b7b94f5b42cb32d8e55e121bbe5b5a24f88a679008134f59\",\"hia/tests/test_wire_negotiation_abi.py\":\"b15ae8a764d1c9b9b28300ea4bc4a2811a50e8529320cfa466079ecc13c36c67\",\"hia/tests/test_types_fixed_abi.py\":\"9ef1e0c6d3902322129a63bf3b7e852e3d2bf2c226802b60849e2166f91842c4\",\"hia/tests/test_types_identity_abi.py\":\"a841aa6420952e9b2d836fe3e3b6e1563253b8f59ac11ad442b9b0f6dc182ca0\",\"hia/tests/test_cognitive_retrieval_rank_abi.py\":\"837caa9711a953ed2bfa53111daedd36c4e91c009f683651ee1ab9a5b7a9826d\",\"hia/tests/test_context_selection_abi.py\":\"061dd7fac28183fb75c4d3fa24b65970c92a327dd808bdaea07527de7c4d0b8b\",\"hia/tests/test_supervisor_restart_abi.py\":\"cf16dc3d8517ebb3db15d64962da95e099d76190ff9cb725da2283acd5089571\",\"hia/tests/test_app_thread_status_abi.py\":\"fc55eec95d7169ba3d9ef3cae28f14e63efe218134e6da248e7f9c9de8229f34\",\"hia/tests/test_operations_terminal_transition_abi.py\":\"c20fe8e8985bc63b2d7a8db418cb50b511c5e94725a9f03093e6deb00e69893c\",\"hia/tests/test_exec_noise_framing_abi.py\":\"9d097c47e44f92ad7a3f5172592616e811cdcd28bb5aee84e310e90cd1825c20\",\"hia/tests/test_automation_interval_math_abi.py\":\"016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87\",\"hia/tests/test_memory_outcome_transition_abi.py\":\"b8012fc308b0b3c4e9c545029f3d320c980434e9870632196bc4a0465650a614\",\"hia/tests/test_ndu_scalarization_abi.py\":\"1a2d7edf8b495e9c5585f8ca4436c3b6c6d1572866d5fb8156002eb771b49e02\",\"hia/tests/test_memory_cell_q12_abi.py\":\"ad074d195dcff8315539e98374e1536594c4ca50d194916fc1d318004c813f93\",\"hia/tests/test_memory_cell_q12_dot_abi.py\":\"70dbff297b41b745e5e75500e953d7930de8bbd3c2648b0f1b5a469f210f5ce0\",\"hia/tests/test_memory_claim_transition_abi.py\":\"caf4b4dad656165b8a0d2cfe1f71d0e495d3e6c7ac63ee815ccdc9b1ce1acbcf\",\"hia/tests/test_agent_run_deadline_abi.py\":\"b973fcc564021d3cbca56b63db0d698e7f80027c4cddcbb5e1fd391ce4466976\",\"hia/tests/test_prompt_lifecycle_revision_abi.py\":\"8b6fb0d01180494666738d2e6308063d1d89ebd2f9cc1650a8c7ba6b102ff7af\",\"hia/tests/test_agent_run_transition_abi.py\":\"647b8f069413352a25dd275fa3aa010416b5663b30c781c66a18d04a3c8615c2\",\"hia/tests/test_neuron_plasticity_abi.py\":\"8b49ae588375bc8f441e96af8394fadf6a898ca23474a27d93d62bb3bfa8926b\",\"hia/tests/test_artifact_registry_decision_abi.py\":\"cddf9c80020dc39fa499bd8f5bb2dad15212d62521ffb4971ba91a8eeb939ed6\",\"hia/tests/types_identity_oracle.py\":\"43fc807332ec098cfe2439a467dcebfa4473fb6a7b9e7bde500218aa6c93f721\",\"hia/tests/cognitive_retrieval_rank_original.py\":\"b62936e4650f9c60abebc6e460542e5d220bc5493695e9e5d5d5f35ed2d57092\",\"hia/tests/context_selection_original.py\":\"3abf1355717d6274945ca131a2ceb17e2df97baaf600bbcac98d7f93c7ca4a4a\",\"hia/tests/supervisor_restart_oracle.py\":\"8795ccec0a0d4f4db109a124474dc955447d8915202ba05182231edb2aff61ce\",\"hia/tests/app_thread_status_oracle.py\":\"eb4264f20aff111f3ab57ab88e43d43829aeec744e7256e3efc45d57056b3bf1\",\"hia/tests/operations_terminal_transition_vectors.py\":\"b04d7330efd46b57f8e8fad9461113ad852068891480dab3af7c1cbe05a23699\",\"hia/tests/automation_interval_math_oracle.py\":\"86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0\",\"hia/tests/memory_outcome_transition_oracle.py\":\"19258e6c1b043d40cf47748388aae19ea9474d642b89cf34d222bd8db18b7600\",\"hia/tests/ndu_scalarization_original.py\":\"42c85aeef61f61fe8b9c0ca375702419be7cd9f1d1257036c603f3e030bcdbdd\",\"hia/tests/memory_cell_q12_original.py\":\"03a54468dd04eff1ee812408181a4f3f9a62c5366849380f84b417972bed668e\",\"hia/tests/memory_claim_transition_oracle.py\":\"49cdded0d2279ffcf3d6e31c5f92c1332dad09c76bf090c4d7a7d42c83976ef3\",\"hia/tests/agent_run_deadline_oracle.py\":\"1f53fc8052e00715ff3592b560b95b4b7dd5dc311d4edb7220c49bdb9f71b0f3\",\"hia/tests/prompt_lifecycle_revision_oracle.py\":\"ea46af9aed4d477d5f5e492b04eeb4bb01dfdc2dfaba7452c43aaf85179f80e3\",\"hia/tests/agent_run_transition_oracle.py\":\"6d510d6418f89690dc8eb4592b6f370d1a2e318a795ff851e5ad1e407978a102\",\"hia/tests/neuron_plasticity_oracle.py\":\"5ad4d23f251cb53c28a0ff85881f09c26bb517b20300262036c2c6cc2913dcdf\",\"hia/tests/artifact_registry_decision_oracle.py\":\"0714f7e83eb84eafa9f9d77f2ae5742d6edaba63e2ce4da08f31f6a9036f68c8\",\"hia/tests/test_network_host_abi.py\":\"f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c\",\"hia/native_archive.selection.json\":\"35df6a5cb014ff8e3614c8952739e5d28ae7c1050fa1ff27d744b7ddf9d56cea\",\"hia/native_elf_naming.selection.json\":\"9fb761cb64b953580377e6ef68af57641ee8c053c4e30242af7c00f9ba7a60ed\",\"hia/native_elf_shared.selection.json\":\"fb2e18699f8c6278714e4fe6a31dfb86259aaf6b341f7801a9690135f3d523fd\",\"hia/native_link_receipt.selection.json\":\"c27ff448843127135ac4de71a81f32f98a88ad8619767a8b43d90450fb684d9c\",\"codex-rs/rust-toolchain.toml\":\"e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380\",\"hia/tests/ndu_pareto_original.py\":\"d63df8a18066400ba6e4bb8f9cbdabb39bd651f172482d37b131f576e1198f1d\"},\"build\":{\"fresh\":true,\"argv\":[\"{python}\",\"{source}/hia/build.py\",\"--hepta-root\",\"{compiler}\",\"--output\",\"{native}\",\"--native-archive\",\"{source}/hia/native_archive.selection.json\",\"--native-elf-naming\",\"{source}/hia/native_elf_naming.selection.json\",\"--native-elf-shared\",\"{source}/hia/native_elf_shared.selection.json\",\"--native-link-receipt\",\"{source}/hia/native_link_receipt.selection.json\"],\"modules\":178,\"platform_components\":[\"fd_transfer\",\"fd_sync\"],\"selectors\":[\"native_archive\",\"native_elf_naming\",\"native_elf_shared\",\"native_link_receipt\"],\"seed_only\":false,\"native_source_producer\":false,\"native_source_layout\":false,\"native_fd_link_receipt\":false,\"prior_native_artifacts_reused\":false},\"stages\":[{\"ordinal\":1,\"name\":\"wire_negotiation-abi\",\"module\":\"wire_negotiation\",\"script\":\"hia/tests/test_wire_negotiation_abi.py\",\"sha256\":\"b15ae8a764d1c9b9b28300ea4bc4a2811a50e8529320cfa466079ecc13c36c67\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_wire_negotiation_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/wire_negotiation-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":2,\"name\":\"types_fixed-abi\",\"module\":\"types_fixed\",\"script\":\"hia/tests/test_types_fixed_abi.py\",\"sha256\":\"9ef1e0c6d3902322129a63bf3b7e852e3d2bf2c226802b60849e2166f91842c4\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_types_fixed_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/types_fixed-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":3,\"name\":\"types_identity-abi\",\"module\":\"types_identity\",\"script\":\"hia/tests/test_types_identity_abi.py\",\"sha256\":\"a841aa6420952e9b2d836fe3e3b6e1563253b8f59ac11ad442b9b0f6dc182ca0\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_types_identity_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/types_identity-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":4,\"name\":\"cognitive_retrieval_rank-abi\",\"module\":\"cognitive_retrieval_rank\",\"script\":\"hia/tests/test_cognitive_retrieval_rank_abi.py\",\"sha256\":\"837caa9711a953ed2bfa53111daedd36c4e91c009f683651ee1ab9a5b7a9826d\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_cognitive_retrieval_rank_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/cognitive_retrieval_rank-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":4},{\"ordinal\":5,\"name\":\"context_selection-abi\",\"module\":\"context_selection\",\"script\":\"hia/tests/test_context_selection_abi.py\",\"sha256\":\"061dd7fac28183fb75c4d3fa24b65970c92a327dd808bdaea07527de7c4d0b8b\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_context_selection_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/context_selection-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":6,\"name\":\"supervisor_restart-abi\",\"module\":\"supervisor_restart\",\"script\":\"hia/tests/test_supervisor_restart_abi.py\",\"sha256\":\"cf16dc3d8517ebb3db15d64962da95e099d76190ff9cb725da2283acd5089571\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_supervisor_restart_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/supervisor_restart-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":7,\"name\":\"app_thread_status-abi\",\"module\":\"app_thread_status\",\"script\":\"hia/tests/test_app_thread_status_abi.py\",\"sha256\":\"fc55eec95d7169ba3d9ef3cae28f14e63efe218134e6da248e7f9c9de8229f34\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_app_thread_status_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/app_thread_status-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":8,\"name\":\"operations_terminal_transition-abi\",\"module\":\"operations_terminal_transition\",\"script\":\"hia/tests/test_operations_terminal_transition_abi.py\",\"sha256\":\"c20fe8e8985bc63b2d7a8db418cb50b511c5e94725a9f03093e6deb00e69893c\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_operations_terminal_transition_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/operations_terminal_transition-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":9,\"name\":\"exec_noise_framing-abi\",\"module\":\"exec_noise_framing\",\"script\":\"hia/tests/test_exec_noise_framing_abi.py\",\"sha256\":\"9d097c47e44f92ad7a3f5172592616e811cdcd28bb5aee84e310e90cd1825c20\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_exec_noise_framing_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/exec_noise_framing-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":null},{\"ordinal\":10,\"name\":\"automation_interval_math-abi\",\"module\":\"automation_interval_math\",\"script\":\"hia/tests/test_automation_interval_math_abi.py\",\"sha256\":\"016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_automation_interval_math_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/automation_interval_math-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":11,\"name\":\"memory_outcome_transition-abi\",\"module\":\"memory_outcome_transition\",\"script\":\"hia/tests/test_memory_outcome_transition_abi.py\",\"sha256\":\"b8012fc308b0b3c4e9c545029f3d320c980434e9870632196bc4a0465650a614\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_memory_outcome_transition_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/memory_outcome_transition-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":32},{\"ordinal\":12,\"name\":\"ndu_scalarization-abi\",\"module\":\"ndu_scalarization\",\"script\":\"hia/tests/test_ndu_scalarization_abi.py\",\"sha256\":\"1a2d7edf8b495e9c5585f8ca4436c3b6c6d1572866d5fb8156002eb771b49e02\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_ndu_scalarization_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/ndu_scalarization-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":13,\"name\":\"memory_cell_q12-abi\",\"module\":\"memory_cell_q12\",\"script\":\"hia/tests/test_memory_cell_q12_abi.py\",\"sha256\":\"ad074d195dcff8315539e98374e1536594c4ca50d194916fc1d318004c813f93\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_memory_cell_q12_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/memory_cell_q12-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":14,\"name\":\"memory_cell_q12_dot-abi\",\"module\":\"memory_cell_q12_dot\",\"script\":\"hia/tests/test_memory_cell_q12_dot_abi.py\",\"sha256\":\"70dbff297b41b745e5e75500e953d7930de8bbd3c2648b0f1b5a469f210f5ce0\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_memory_cell_q12_dot_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/memory_cell_q12_dot-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":15,\"name\":\"memory_claim_transition-abi\",\"module\":\"memory_claim_transition\",\"script\":\"hia/tests/test_memory_claim_transition_abi.py\",\"sha256\":\"caf4b4dad656165b8a0d2cfe1f71d0e495d3e6c7ac63ee815ccdc9b1ce1acbcf\",\"explicit_rustc\":false,\"argv\":[\"{python}\",\"{source}/hia/tests/test_memory_claim_transition_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/memory_claim_transition-abi.json\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":32},{\"ordinal\":16,\"name\":\"agent_run_deadline-abi\",\"module\":\"agent_run_deadline\",\"script\":\"hia/tests/test_agent_run_deadline_abi.py\",\"sha256\":\"b973fcc564021d3cbca56b63db0d698e7f80027c4cddcbb5e1fd391ce4466976\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_agent_run_deadline_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/agent_run_deadline-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":17,\"name\":\"prompt_lifecycle_revision-abi\",\"module\":\"prompt_lifecycle_revision\",\"script\":\"hia/tests/test_prompt_lifecycle_revision_abi.py\",\"sha256\":\"8b6fb0d01180494666738d2e6308063d1d89ebd2f9cc1650a8c7ba6b102ff7af\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_prompt_lifecycle_revision_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/prompt_lifecycle_revision-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":32},{\"ordinal\":18,\"name\":\"agent_run_transition-abi\",\"module\":\"agent_run_transition\",\"script\":\"hia/tests/test_agent_run_transition_abi.py\",\"sha256\":\"647b8f069413352a25dd275fa3aa010416b5663b30c781c66a18d04a3c8615c2\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_agent_run_transition_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/agent_run_transition-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":19,\"name\":\"neuron_plasticity-abi\",\"module\":\"neuron_plasticity\",\"script\":\"hia/tests/test_neuron_plasticity_abi.py\",\"sha256\":\"8b49ae588375bc8f441e96af8394fadf6a898ca23474a27d93d62bb3bfa8926b\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_neuron_plasticity_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/neuron_plasticity-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":8},{\"ordinal\":20,\"name\":\"artifact_registry_decision-abi\",\"module\":\"artifact_registry_decision\",\"script\":\"hia/tests/test_artifact_registry_decision_abi.py\",\"sha256\":\"cddf9c80020dc39fa499bd8f5bb2dad15212d62521ffb4971ba91a8eeb939ed6\",\"explicit_rustc\":true,\"argv\":[\"{python}\",\"{source}/hia/tests/test_artifact_registry_decision_abi.py\",\"--library-dir\",\"{native}\",\"--build-profile\",\"current-locked\",\"--report\",\"{reports}/artifact_registry_decision-abi.json\",\"--rustc\",\"{rustc}\"],\"count_key\":\"native_calls\",\"outer_stage_wall_seconds\":null,\"thread_pool_workers\":32}],\"orchestration\":{\"job_minutes\":240,\"original_validate_owner_step_outer_seconds\":12600,\"original_Run_class\":true,\"original_positive_report\":true,\"per_gate_outer_timeout_override\":null,\"test_thread_counts_corpus_or_oracle_budgets_changed\":false,\"all_gate_scripts_run_to_completion\":true,\"source_and_compiler_checkout\":\"full tracked files at exact shallow commits; persist-credentials:false\",\"historical_inputs\":\"original tracked frozen fixtures/provenance; no extra historical Git fetch required by reviewed 20 readers\",\"source_files_not_rewritten\":true,\"ROOT_not_monkeypatched\":true},\"evidence\":{\"single_fresh_runner_temp_output\":true,\"complete_before_after_tracked_git_blob_mode_inventory\":true,\"complete_sdk_and_native_artifact_hash_inventory\":true,\"original_reports_unmodified\":true,\"all_original_stdout_stderr_and_oracle_outputs_retained\":\"all surviving original outputs; original TemporaryDirectory cleanup semantics are unchanged\",\"per_gate_original_Run_atomic_summary\":true,\"complete_verified_archive_always_uploaded\":true,\"final_actual_original_outcome_required\":true,\"cross_volume_workspace_mirror\":false},\"reacquisition_reason\":{\"wire_negotiation\":\"previous actual rc0 observed but raw evidence lost with executor reset; new execution required for inspectable evidence\",\"types_fixed\":\"previous actual rc0 observed but raw evidence lost with executor reset; new execution required for inspectable evidence\",\"remaining18\":\"not yet durably completed; previous types_identity controller failed before spawning its original command\",\"previous_ten_archived_gates_repeated\":false},\"cold\":{\"separate_original_run\":52903910014,\"original_cold_qualification_seconds\":180,\"original_cleanup_seconds\":3,\"original_workers\":2,\"original_phases\":38,\"this_component_batch_repeats_cold\":false,\"this_component_batch_claims_cold_pass\":false,\"qualification_note\":\"the independently queued original cold comparison remains a separate result; this component batch does not close producer/layout qualification\"},\"claims\":{\"whole_native_delivery_qualified\":false,\"original_full_validate_executed\":false,\"production_dispatch_fully_native\":false,\"source_producer_and_layout_qualified\":false,\"cargo_consumer_gates_executed\":false,\"ptrace_fd_gates_executed\":false},\"publication\":{\"branch\":\"work/hia-h7-original20-015a4f\",\"workflow\":\".github/workflows/hia-h7-original20-015a4f.yml\",\"permission\":\"contents:read\",\"not_published_by_this_agent\":true},\"validation_limitations\":[\"not run or published\",\"syntax validation is recorded separately in syntax-review.json; it is not native qualification\",\"per-test PASS requires original process rc0 and original positive_report with no skipped cases\"]}")
+          
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          
+          def sha(path):
+              with Path(path).open("rb") as f:
+                  return hashlib.file_digest(f, "sha256").hexdigest()
+          
+          def canonical(value):
+              return (json.dumps(value, sort_keys=True, separators=(",", ":"))+"\n").encode()
+          
+          def save(path, value):
+              path=Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+              pending=path.with_name(path.name+".pending")
+              pending.write_bytes(canonical(value)); pending.replace(path)
+          
+          def git(root, *args):
+              return subprocess.check_output(["git","-C",str(root),*args], stderr=subprocess.PIPE,
+                  env={**os.environ,"GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","GIT_NO_LAZY_FETCH":"1"})
+          
+          def file_row(path):
+              info=path.lstat(); mode=stat.S_IMODE(info.st_mode)
+              if stat.S_ISLNK(info.st_mode):
+                  raw=os.fsencode(os.readlink(path))
+                  return {"kind":"symlink","mode":mode,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+              require(stat.S_ISREG(info.st_mode),"unexpected nonregular input")
+              return {"kind":"file","mode":mode,"bytes":info.st_size,"sha256":sha(path)}
+          
+          def tree_inventory(root, revision, expected_tree):
+              head=git(root,"rev-parse","HEAD").decode().strip()
+              tree=git(root,"rev-parse","HEAD^{tree}").decode().strip()
+              status=git(root,"status","--porcelain=v1","--untracked-files=all").decode()
+              require((head,tree,status)==(revision,expected_tree,""),"fixed Git checkout identity differs")
+              rows={}
+              for entry in git(root,"ls-files","--stage","-z").split(b"\0"):
+                  if not entry: continue
+                  meta,encoded=entry.split(b"\t",1); mode,oid,stage=meta.decode().split()
+                  require(stage=="0","unmerged index")
+                  name=os.fsdecode(encoded); p=PurePosixPath(name)
+                  require(not p.is_absolute() and ".." not in p.parts,"unsafe tracked input path")
+                  if mode=="160000":
+                      rows[name]={"kind":"gitlink","git_mode":mode,"git_blob":oid}; continue
+                  path=root/name
+                  raw=os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes()
+                  actual=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+                  require(actual==oid,"tracked Git blob differs: "+name)
+                  actual_mode="120000" if path.is_symlink() else ("100755" if path.stat().st_mode&0o111 else "100644")
+                  require(actual_mode==mode,"tracked Git mode differs: "+name)
+                  rows[name]={**file_row(path),"git_mode":mode,"git_blob":oid}
+              return {"head":head,"tree":tree,"status":status,"files":rows}
+          
+          def directory_inventory(root):
+              return {p.relative_to(root).as_posix():file_row(p)
+                      for p in sorted(root.rglob("*")) if not stat.S_ISDIR(p.lstat().st_mode)}
+          
+          def stamp(value):
+              return {"sha256":hashlib.sha256(canonical(value)).hexdigest(),
+                      "entries":len(value.get("files",value))}
+          
+          def execute(task):
+              source=Path(os.environ["GITHUB_WORKSPACE"])/"source"
+              compiler=Path(os.environ["GITHUB_WORKSPACE"])/"compiler"
+              output=task/"result"
+              require(not output.exists(),"new result directory already exists")
+              output.mkdir(mode=0o700); save(output/"fixed-plan.json",PLAN)
+              require(sys.flags.optimize==0,"Python assertions must remain enabled")
+              require(platform.system()=="Linux" and platform.machine()=="x86_64","original platform differs")
+              require(len(PLAN["stages"])==20 and len({r["name"] for r in PLAN["stages"]})==20,"gate inventory differs")
+              for name, expected in PLAN["source_hashes"].items():
+                  require(sha(source/name)==expected,"reviewed original source differs: "+name)
+              sys.path.insert(0,str(source/"hia"))
+              import validate as original
+              require(Path(original.__file__).resolve()==(source/"hia/validate.py").resolve(),"wrong original module")
+              run=original.Run(output)
+              run.summary.update(scope="twenty complete original component gates; original full validate is not executed",
+                  whole_native_delivery_qualified=False, original_full_validate_executed=False,
+                  producer_or_layout_qualified=False, cold_preparation_qualified=False,
+                  raw_abi_modules=[r["module"] for r in PLAN["stages"]],
+                  requested_original_gates=[r["name"] for r in PLAN["stages"]],
+                  evidence_origin="fresh remote build and fresh original gate execution",
+                  controller={"path":str(Path(__file__)),"sha256":sha(Path(__file__))})
+              run.save()
+              temporary=run.stage("temporary-directory",
+                  check=lambda _:original.create_validation_temporary_directory(output))
+              require(temporary["status"]=="passed","original temporary-directory prerequisite failed")
+              base={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","CARGO_TERM_COLOR":"never",
+                  "GIT_NO_LAZY_FETCH":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","NEXTEST_TEST_THREADS":"2",
+                  **{k:temporary["result"]["path"] for k in ("TMPDIR","TEMP","TMP","HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")}}
+              for key in ("RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CARGO_BUILD_RUSTC_WRAPPER",
+                  "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER","RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS",
+                  "CODEX_HIA_SIMILAR_POLICY_CONFIG","CODEX_HIA_NATIVE_LIB_DIR","LD_PRELOAD","CARGO_TARGET_DIR",
+                  "RUSTC","CARGO_BUILD_RUSTC",original.sqlite_v6.ENVIRONMENT,"HIA_SQLITE_DURABLE_SESSION_BRIDGE_SHA256",
+                  original.sqlite_v7.ENVIRONMENT,original.sqlite_v7.FIXTURE_ENVIRONMENT):
+                  base.pop(key,None)
+              baseline={}
+              def source_check(_):
+                  baseline["source"]=tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"])
+                  save(output/"source-inputs-before.json",baseline["source"])
+                  return stamp(baseline["source"])
+              def compiler_check(_):
+                  baseline["compiler"]=tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"])
+                  save(output/"compiler-inputs-before.json",baseline["compiler"])
+                  return stamp(baseline["compiler"])
+              source_stage=run.stage("fixed-product-source",check=source_check)
+              compiler_stage=run.stage("fixed-compiler-source",check=compiler_check)
+              base.update(HIA_SOURCE=str(compiler),HEPTA_SOURCE=str(compiler))
+              def rust_check(_):
+                  rustc=Path(subprocess.check_output(["rustup","which","rustc"],
+                      cwd=source/"codex-rs",env=base,text=True).strip()).resolve(strict=True)
+                  version=subprocess.check_output([str(rustc),"-Vv"],env=base,text=True)
+                  require("release: "+PLAN["rust_version"]+"\n" in version,"Rust release differs")
+                  require(sha(rustc)==PLAN["rustc_sha256"],"actual rustc bytes differ")
+                  require(sha(rustc.with_name("cargo"))==PLAN["cargo_sha256"],"actual cargo bytes differ")
+                  sdk=Path(subprocess.check_output([str(rustc),"--print","sysroot"],env=base,text=True).strip()).resolve(strict=True)
+                  rustup=Path(shutil.which("rustup")).resolve(strict=True)
+                  baseline["sdk_root"]=str(sdk); baseline["sdk"]=directory_inventory(sdk)
+                  baseline["rustup"]={"path":str(rustup),**file_row(rustup)}
+                  save(output/"sdk-inputs-before.json",{"root":str(sdk),"files":baseline["sdk"],"rustup":baseline["rustup"]})
+                  base.update(RUSTC=str(rustc),HIA_ORACLE_RUSTC=str(rustc))
+                  return {"path":str(rustc),"sha256":sha(rustc),"version":version,"sdk":str(sdk),
+                      "sdk_inventory":stamp(baseline["sdk"]),"cargo_sha256":sha(rustc.with_name("cargo")),
+                      "rustup":baseline["rustup"]}
+              rust_stage=run.stage("original-rust-toolchain",depends=(source_stage,),check=rust_check)
+              native=output/"native"
+              locations={"python":sys.executable,"source":str(source),"compiler":str(compiler),
+                  "native":str(native),"reports":str(output/"reports"),"rustc":base.get("RUSTC","unavailable")}
+              command=[arg.format(**locations) for arg in PLAN["build"]["argv"]]
+              build_stage=run.stage("fresh-original-component-build",command,cwd=source,env=base,
+                  depends=(source_stage,compiler_stage))
+              def build_check(_):
+                  path=native/"build.json"; report=json.loads(path.read_bytes())
+                  lock=json.loads((source/"hia/toolchain.json").read_bytes())
+                  require(report["status"]=="built" and report["build_mode"]=="native-selfhost","fresh original build failed")
+                  require(len(lock["modules"])==178 and set(report["modules"])==set(lock["modules"]),"178-module inventory differs")
+                  require(set(report["platform_components"])=={"fd_transfer","fd_sync"},"platform inventory differs")
+                  require(report["compiler_sha256"]==PLAN["bootstrap_sha256"],"compiler fixed point differs")
+                  require([r["produced_sha256"] for r in report["bootstrap_generations"]]==[PLAN["bootstrap_sha256"]]*3,
+                      "original B1/B2/B3 identities differ")
+                  baseline["native"]=directory_inventory(native); save(output/"native-inputs-before.json",baseline["native"])
+                  return {"build_sha256":sha(path),"modules":178,"platforms":2,"inventory":stamp(baseline["native"])}
+              admitted=run.stage("fresh-build-input-custody",depends=(build_stage,),check=build_check)
+              gate_env={**base,"CODEX_HIA_NATIVE_LIB_DIR":str(native)}
+              def custody(label):
+                  observed={"source":tree_inventory(source,PLAN["source_sha"],PLAN["source_tree"]),
+                      "compiler":tree_inventory(compiler,PLAN["compiler_sha"],PLAN["compiler_tree"]),
+                      "sdk":directory_inventory(Path(baseline["sdk_root"])),
+                      "rustup":{"path":baseline["rustup"]["path"],**file_row(Path(baseline["rustup"]["path"]))},
+                      "native":directory_inventory(native)}
+                  matches={k:observed[k]==baseline[k] for k in observed}
+                  record={"phase":label,"unchanged":all(matches.values()),"matches":matches,
+                      "identities":{k:stamp(v) for k,v in observed.items()},"free_bytes":shutil.disk_usage(task).free}
+                  save(output/"custody"/(label+".json"),record)
+                  if not all(matches.values()): save(output/"custody"/(label+".changed-inputs.json"),observed)
+                  require(all(matches.values()),"source, compiler, SDK or native input changed: "+label)
+                  return record
+              guard=admitted
+              for item in PLAN["stages"]:
+                  name=item["name"]
+                  before=run.stage(name+"-inputs-before",depends=(guard,rust_stage),
+                      check=lambda _, label=name+"-before":custody(label))
+                  report=output/"reports"/(name+".json")
+                  command=[arg.format(**locations) for arg in item["argv"]]
+                  run.stage(name,command,cwd=source,env=gate_env,depends=(admitted,rust_stage,before),
+                      check=lambda _,p=report:original.positive_report(p,"native_calls"),wall_seconds=None)
+                  guard=run.stage(name+"-inputs-after",depends=(admitted,rust_stage,before),
+                      check=lambda _,label=name+"-after":custody(label))
+              code=run.finish()
+              completed={r["name"]:r for r in run.summary["stages"] if r["name"] in run.summary["requested_original_gates"]}
+              require(set(completed)==set(run.summary["requested_original_gates"]),"complete original gate inventory missing")
+              passed=code==0 and all(r["status"]=="passed" for r in completed.values())
+              save(output/"completion.json",{"schema":"hepta.hia.original20-component-result.v1",
+                  "original_gate_count":20,"original_gate_batch_passed":passed,"original_gates":completed,
+                  "source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],"compiler_sha":PLAN["compiler_sha"],
+                  "whole_native_delivery_qualified":False,"original_full_validate_executed":False,
+                  "cold_preparation_qualified":False,"producer_or_layout_qualified":False})
+              return 0 if passed else 1
+          
+          def seal(task):
+              task=task.resolve(strict=True); archive=task.parent/(task.name+".zip")
+              receipt=task.parent/(task.name+"-archive.json"); rows={}
+              with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as target:
+                  for path in sorted(task.rglob("*")):
+                      info=path.lstat()
+                      if stat.S_ISDIR(info.st_mode): continue
+                      require(stat.S_ISREG(info.st_mode),"unexpected nonregular output evidence")
+                      name=path.relative_to(task).as_posix()
+                      rows[name]={"bytes":info.st_size,"sha256":sha(path),"mode":stat.S_IMODE(info.st_mode)}
+                      target.write(path,name)
+                  target.writestr("MANIFEST.json",canonical({"schema":"hepta.hia.complete-original20-evidence.v1",
+                      "files":rows,"source_sha":PLAN["source_sha"],"source_tree":PLAN["source_tree"],
+                      "scope":"all surviving original outputs; original temporary-file cleanup is unchanged",
+                      "whole_native_delivery_qualified":False}))
+              with zipfile.ZipFile(archive) as target:
+                  require(len(target.namelist())==len(rows)+1 and set(target.namelist())==set(rows)|{"MANIFEST.json"},
+                      "archive inventory differs")
+                  for name,expected in rows.items():
+                      with target.open(name) as handle:
+                          h=hashlib.sha256(); count=0
+                          for data in iter(lambda:handle.read(1<<20),b""):
+                              h.update(data);count+=len(data)
+                      require(count==expected["bytes"] and h.hexdigest()==expected["sha256"],"archive payload differs: "+name)
+                      require(stat.S_IMODE(target.getinfo(name).external_attr>>16)==expected["mode"],"archive mode differs: "+name)
+              result={"archive":archive.name,"bytes":archive.stat().st_size,"sha256":sha(archive),
+                  "payloads":len(rows),"all_payloads_readback_verified":True,"whole_native_delivery_qualified":False}
+              save(receipt,result); print(json.dumps(result,sort_keys=True),flush=True)
+          
+          if __name__=="__main__":
+              task=Path(os.environ["HIA_COMPONENT_TASK_ROOT"])
+              if sys.argv[1:]==["--seal"]:
+                  seal(task)
+              else:
+                  require(not sys.argv[1:],"unknown execution arguments")
+                  try:
+                      code=execute(task)
+                  except BaseException as error:
+                      try:
+                          save(task/"controller-error.json",{"error_type":type(error).__name__,"error":str(error),
+                              "traceback":traceback.format_exc(),"whole_native_delivery_qualified":False})
+                      except OSError:
+                          pass
+                      raise
+                  raise SystemExit(code)
+          PY
+      - name: Check out the exact H7 product source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: d7bc925db964cfb660a3ad889e2d8b90aad34bd9
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Check out the unchanged source-pinned compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          token: ${{ secrets.HEPTA_READ_TOKEN || github.token }}
+      - name: Install the original locked Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+      - name: Install original native component host dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils
+      - name: Execute the complete twenty original gates with original limits
+        id: original
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 12600s python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" \
+            2>&1 | tee "$HIA_COMPONENT_TASK_ROOT/controller.log"
+      - name: Seal all surviving original output and failure evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$HIA_COMPONENT_TASK_ROOT/control/run.py" --seal
+      - name: Retain the complete verified original evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-h7-original20-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}.zip
+            ${{ env.HIA_COMPONENT_TASK_ROOT }}-archive.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Require the actual original execution result
+        if: always()
+        env:
+          ORIGINAL_OUTCOME: "${{ steps.original.outcome }}"
+        shell: bash
+        run: |
+          test "$ORIGINAL_OUTCOME" = success
