@@ -1,0 +1,204 @@
+{
+  "group": 4,
+  "name": "control_04_retention_intersection_and_zero_edit",
+  "passed": true,
+  "details": {
+    "D": {
+      "numerator": "5",
+      "denominator": "1"
+    },
+    "H": {
+      "numerator": "5",
+      "denominator": "4"
+    },
+    "shared_lambda": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "unprotected_z": {
+      "numerator": "5",
+      "denominator": "24"
+    },
+    "wrong_duplicated_lambda_z": {
+      "numerator": "5",
+      "denominator": "28"
+    },
+    "protected_interval": [
+      {
+        "numerator": "-1",
+        "denominator": "16"
+      },
+      {
+        "numerator": "1",
+        "denominator": "16"
+      }
+    ],
+    "z_star": {
+      "numerator": "1",
+      "denominator": "16"
+    },
+    "t_star": {
+      "numerator": "1",
+      "denominator": "16"
+    },
+    "protection": [
+      {
+        "b": [
+          {
+            "numerator": "3",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "32"
+        },
+        "response": {
+          "x0": [
+            {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ],
+          "beta": {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          "C": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "d": [
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ],
+          "y0": [
+            {
+              "numerator": "3",
+              "denominator": "1"
+            }
+          ]
+        }
+      },
+      {
+        "b": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1"
+          }
+        ],
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "8"
+        },
+        "response": {
+          "x0": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-1",
+              "denominator": "1"
+            }
+          ],
+          "beta": {
+            "numerator": "-1",
+            "denominator": "1"
+          },
+          "C": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "d": [
+            {
+              "numerator": "-1",
+              "denominator": "1"
+            }
+          ],
+          "y0": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "strict_interval": [
+      {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    ],
+    "negative_tolerance_rejections": [
+      "negative protection tolerance",
+      "negative protection tolerance"
+    ]
+  },
+  "assertions": 11,
+  "actual_counts": {
+    "dot_products": 37,
+    "matrix_vector_products": 22,
+    "matrix_matrix_products": 0,
+    "norm_evaluations": 9,
+    "linear_system_calls_total": 9,
+    "baseline_state_solves": 6,
+    "baseline_direction_solves": 1,
+    "joint_small_solves": 0,
+    "alternative_order_solves": 0,
+    "negative_order_solves": 0,
+    "cached_inverse_column_solves": 0,
+    "reference_matrix_solves": 2,
+    "rank_one_state_evaluations": 0,
+    "joint_state_evaluations": 0,
+    "full_affine_map_evaluations": 0,
+    "inverse_update_evaluations": 0,
+    "parameter_map_evaluations": 3,
+    "weighted_quadratic_evaluations": 4,
+    "raw_parameter_objective_evaluations": 0,
+    "raw_parameter_derivative_evaluations": 0,
+    "stationarity_polynomial_evaluations": 0,
+    "projection_optimizations": 4,
+    "psd_validations": 2,
+    "protection_intersections": 6,
+    "state_penalty_coefficient_evaluations": 0,
+    "expected_rejection_checks": 2
+  },
+  "cpu_ns": 0,
+  "wall_ns": 390994
+}

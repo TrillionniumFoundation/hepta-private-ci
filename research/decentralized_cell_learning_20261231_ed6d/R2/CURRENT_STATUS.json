@@ -1,6 +1,6 @@
 {
   "schema": "hepta.decentral-learning.current-status.v5",
-  "report_state": "R2 continuation V10: actual codec and criticality controls; new source-only candidates; immediate direct-edit CI queued.",
+  "report_state": "V10 plus actual internal-rank-one execution increment; additional candidate reviews remain in progress",
   "source_inventory_hepta": "325d08350a779e25d7b0089fd6dd7ace603ce958",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
@@ -126,7 +126,7 @@
     "ci_final_local_controls": 83
   },
   "latest_complete_hepta_blob_bytes": null,
-  "status_observation_cutoff_utc": "2026-12-31T23:10:00Z",
+  "status_observation_cutoff_utc": "2026-12-31T23:37:00Z",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -484,11 +484,6 @@
       "root_review_blob": "fa2acc32a79c66bb637bf9aa69f61bbee57c90b8",
       "q32_to_q12_frontend_gap": true
     },
-    "operator_rank_one_v2": {
-      "groups_planned": 9,
-      "scientific_executions": 0,
-      "full_source_blob": "983bb0eb6e87fb3c0d3c16434762bf1201c85c26"
-    },
     "hia_midpoint": {
       "native_executions": 0,
       "admit_executions": 0,
@@ -506,6 +501,27 @@
   "environment": {
     "local_executor": "offline or exec-server502",
     "heptaruntime": "tunnel_client_not_seen",
-    "unknown_jobs_not_relaunched": true
+    "unknown_jobs_not_relaunched": true,
+    "executor_restored_observation_utc": "2026-12-31T23:34:34Z",
+    "executor_current_status": "available; original workspace preserved; no host tunnel restoration inferred"
+  },
+  "internal_rank_one_actual": {
+    "groups": 9,
+    "passed": 9,
+    "assertions": 330,
+    "execution_attempts": 1,
+    "cpu_ns": 17566482,
+    "internal_wall_ns": 18492530,
+    "whole_child_wall_ns": 165711956,
+    "maxrss_KiB": 15872,
+    "result_sha256": "033ed2bcd679027e02b1b0f8a75eedfbca66ecc8b277febaffafbfc0923e5088",
+    "full_source_blob": "983bb0eb6e87fb3c0d3c16434762bf1201c85c26",
+    "model_calls": 0,
+    "training_runs": 0,
+    "real_users": 0,
+    "native_compilations": 0,
+    "owner_mutations": 0,
+    "production_adoption": false,
+    "readout": "R2/operator_rank_one_edit/ACTUAL_READOUT_ZH.md"
   }
 }
