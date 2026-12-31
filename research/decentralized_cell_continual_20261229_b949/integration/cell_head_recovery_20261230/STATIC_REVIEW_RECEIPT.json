@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.cell-head-adoption-recovery.static-review-receipt.v1",
+  "source_commit": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+  "source_tree": "46af7dacc3263299623b727ed9628d871983ccc6",
+  "mode": "READ_ONLY_SOURCE_REVIEW",
+  "source_files_git_blob_verified": 34,
+  "rust_builds": 0,
+  "rust_tests": 0,
+  "crash_experiments": 0,
+  "new_ci_runs": 0,
+  "model_calls": 0,
+  "mcp_calls": 0,
+  "production_changes": 0,
+  "implemented_recovery_fix": false,
+  "materialization_note": "Initial oversized exec request was rejected before process creation; original sources were then materialized and hashed in ten bounded groups. This was not a source/test failure.",
+  "open_gaps": [
+    "durable bundle publish-request and receipt history",
+    "versioned Cell journal definition reset/adoption history",
+    "actual joint durable adoption/current selection",
+    "original observation opaque cold reload"
+  ]
+}
