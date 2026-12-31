@@ -41,7 +41,13 @@ forward读取已保存的权重行。加载器先对完整规范payload重新构
 2. 仅续执行剩余23项时，21项已拒绝，第22项万层JSON被原解析器接受。原来依赖RecursionError，不是明确限深。
 3. 最终源码加入32层预检；完整数学类和LoadedHead类保持原字节。实际重新加载34份原HEAD，6个原始JSON正例、4个深度拒绝及原最后1个位宽拒绝通过，stderr为空。34次loader中的构造/document/dumps单独计账；没有重跑原forward、吸收求解或symbol轨迹。
 
-最终源SHA256：89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8。原34组记录已完成独立全量只读核对；最终三阶段合并记录审阅与完整证据发布继续。前两轮仍为failed，不能写成一次完整通过。
+最终源SHA256：89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8。三阶段合并记录已独立全量只读核对：206份原始运行文件，另保留全部五次冻结；最终审查10965项检查，0新模型、参考或原生执行。前两轮仍为failed，不能写成一次完整通过。
+
+三个阶段合计六入口为构造127、document108、serialization108、loader80、forward500、observe734。实际成功HEAD加载69次、成功forward496次、成功observe730次；拒绝入口与返回必须分开。原42种拒绝条件最终分别为41个ValueError和1个单列TypeError；连同额外深度33测试，46次negative调用中45次拒绝、1次旧万层JSON接受，后者历史不能抹除。
+
+完整可公开证据见[evidence/three-run-field.tar.xz](evidence/three-run-field.tar.xz)，264成员，SHA256为465d2d3fd52bb5be47d6b43da71c79edb4d2070060f5c919fbdadb2678490b40。其中包含34份真实HEAD、完整参考解、原始调用日志、实际parser输入/返回、五次冻结源与协议、两轮只读审查。仅两份stderr的私有源码根路径做了明确替换，错误内容和行号保留；原始和发布字节对应表在[PUBLIC_PROJECTION.json](PUBLIC_PROJECTION.json)。退出记录中的stderr哈希仍指原始字节。
+
+独立审查结果见[independent/REVIEW_RESULT.json](independent/REVIEW_RESULT.json)，原始206文件清单见[independent/ORIGINAL_MANIFEST.json](independent/ORIGINAL_MANIFEST.json)，汇总口径见[QUALIFICATION.json](QUALIFICATION.json)。冻结文件中的Library状态为当时记录，不表示本次交付状态；所有完整私有原件另行保存。
 
 ## 接入边界
 
