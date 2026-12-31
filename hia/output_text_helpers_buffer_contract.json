@@ -1,0 +1,63 @@
+{
+  "schema": "codex.hia.output-text-helpers-buffer-contract.v1",
+  "module": "output_text_helpers",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_path": "hia/output_text_helpers.hepta",
+  "source_bytes": 15921,
+  "source_sha256": "4ce1c6f9608a0c10fe55a4b06caebc960d8965e2d9590429b1e2f5f183a0007d",
+  "source_frame": {
+    "bytes": 64,
+    "words": [
+      "version",
+      "operation",
+      "selector",
+      "state",
+      "first",
+      "second",
+      "third",
+      "reserved"
+    ],
+    "version": 1,
+    "reserved": 0,
+    "operations": {
+      "FormatText": 0,
+      "TruncateText": 1,
+      "SignedTokenCount": 2,
+      "CollectKind": 3,
+      "CollectionStart": 4,
+      "Append": 5,
+      "CollectionFinish": 6,
+      "OutputKind": 7
+    }
+  },
+  "reply": {
+    "bytes": 96,
+    "prefix": "exact complete 64-byte request",
+    "suffix": [
+      "action",
+      "next_state",
+      "value",
+      "reserved_zero"
+    ]
+  },
+  "statuses": {
+    "success": 96,
+    "invalid": 4294967295,
+    "short_output": 4294967294
+  },
+  "atomic_error": "Input/header/shape validation precedes capacity; every rejected call leaves the entire output and workspace unchanged.",
+  "ownership": "HIA owns full-width decisions, counts, collection phase and command selection. Rust retains original owned values, append/clone effects and existing child APIs. No allocation-failure timing claim.",
+  "authority": {
+    "path": "hia/tests/output_text_helpers_original_source.json",
+    "sha256": "ab7d93756ea6c785aee49ab151e8f956f3601b6430ff090ca7f6e9aa1f6b8c06"
+  },
+  "corpus": {
+    "path": "hia/tests/output_text_helpers_inputs.json",
+    "sha256": "cf9a61b642d6f525c58f1536cdf590b24992ed3d87977c3a732aca6a1dd59fc9"
+  },
+  "scope": {
+    "linux_x86_64": true,
+    "whole_product_qualified": false,
+    "other_platforms_qualified": false
+  }
+}

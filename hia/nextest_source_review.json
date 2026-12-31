@@ -1,0 +1,129 @@
+{
+  "schema": "codex.hia.nextest-source-review.v1",
+  "scope": "Core and App support source admission after the merged Worker metrics WAL schedule",
+  "source_path": "codex-rs/.config/nextest.toml",
+  "current": {
+    "bytes": 9739,
+    "git_blob": "faec84157c9702311eefb9e1a5265d69596c450c",
+    "sha256": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+    "commit": "32f9f43d1f44b2cd062da9989addd66b87abb385"
+  },
+  "previous": {
+    "bytes": 9266,
+    "commit": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+    "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d",
+    "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689"
+  },
+  "reviewed_source_commit": "32f9f43d1f44b2cd062da9989addd66b87abb385",
+  "review": {
+    "added_test_groups": {},
+    "additional_schedule_scope": [
+      "codex-hepta-infer-worker-host::full_metrics_wal_rejects_batch_before_backend"
+    ],
+    "inserted_default_overrides": [
+      {
+        "filter": "package(codex-hepta-infer-worker-host) & test(full_metrics_wal_rejects_batch_before_backend)",
+        "test-group": "hepta_durable_capacity",
+        "slow-timeout": {
+          "period": "30s",
+          "terminate-after": 6
+        },
+        "retries": 0
+      }
+    ],
+    "core_and_app_selectors_unchanged": true,
+    "default_retries": 1,
+    "default_watchdog": {
+      "period": "30s",
+      "terminate-after": 2
+    },
+    "existing_override_order_equal": true,
+    "existing_profile_configuration_equal": true,
+    "existing_test_groups_equal": true,
+    "full_validator_cli_retries": 0,
+    "worker_capacity_group_max_threads": 1,
+    "worker_harness_watchdog_seconds": 180,
+    "durability_note": "The existing production 64 MiB metrics WAL case retains its full durable public append workload and rejection-before-backend assertion. Its already merged harness schedule is serial in hepta_durable_capacity, has a 180-second watchdog and no retries. This source-binding update changes neither the configuration nor test bodies.",
+    "product_qualification_claim": false,
+    "runtime_tests_executed_for_this_review": false,
+    "source_binding_action": "Renew the exact nextest byte pins to the reviewed current configuration. Preserve mandatory source hashes and full parsed equality between repository configuration and each run configuration after removing only its absolute store directory.",
+    "text_change": "Insert the retained 473-byte Worker WAL schedule block at line 151. Removing only this block yields all 9266 previous bytes exactly, in their original order.",
+    "retained_inserted_text": "# Fill the unchanged production 64 MiB metrics WAL through durable public\n# appends, then verify refusal before backend dispatch. Serialize the real fsync\n# workload with the other capacity cases and keep a bounded harness watchdog.\n[[profile.default.overrides]]\nfilter = 'package(codex-hepta-infer-worker-host) & test(full_metrics_wal_rejects_batch_before_backend)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\nretries = 0\n\n"
+  },
+  "prior_reviews": [
+    {
+      "git_blob": "d7cf7ddba74451bd6a0658e4c65b96a5c7f3bb84",
+      "bytes": 3018,
+      "sha256": "6a8c2f31aa213b57fd0f62878bd60792042fa240b30e91b6e10a1ecbe6188924",
+      "record": {
+        "current": {
+          "bytes": 9266,
+          "commit": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+          "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d",
+          "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689"
+        },
+        "introduced_by_merge": "29ef593359e5c599b98c268f579448d175172e23",
+        "previous": {
+          "bytes": 8196,
+          "commit": "1aa73af0cf980d9318939260b29d978001d47cfb",
+          "git_blob": "276b91c7a506e0963c89b23004e070fe52099a86",
+          "sha256": "bdd1af24c34397ed3cc6664f12be6a870ad7cb4ea559e595fb52a8918e64f450"
+        },
+        "review": {
+          "added_test_groups": {
+            "hepta_memory_owner": {
+              "max-threads": 4
+            }
+          },
+          "additional_schedule_scope": [
+            "codex-hepta-memory",
+            "codex-hepta-memory-retrieval",
+            "codex-hepta-memory-federation"
+          ],
+          "appended_default_overrides": [
+            {
+              "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress)",
+              "retries": 0,
+              "slow-timeout": {
+                "period": "30s",
+                "terminate-after": 20
+              },
+              "test-group": "hepta_durable_capacity"
+            },
+            {
+              "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::host_restart_reopen_replay_process_soak)",
+              "retries": 0,
+              "slow-timeout": {
+                "period": "30s",
+                "terminate-after": 20
+              },
+              "test-group": "hepta_durable_capacity"
+            },
+            {
+              "filter": "package(codex-hepta-memory)",
+              "test-group": "hepta_memory_owner"
+            }
+          ],
+          "core_and_app_selectors_unchanged": true,
+          "default_retries": 1,
+          "default_watchdog": {
+            "period": "30s",
+            "terminate-after": 2
+          },
+          "durability_note": "The two exact Memory qualification cases retain their 1,000-operation workload and internal deadlines; their existing merged harness limit is 600 seconds and retries are disabled. This review changes neither the configuration nor test bodies.",
+          "existing_override_order_equal": true,
+          "existing_profile_configuration_equal": true,
+          "existing_test_groups_equal": true,
+          "full_validator_cli_retries": 0,
+          "product_qualification_claim": false,
+          "scope_note": "The broad package(codex-hepta-memory) selector is a substring match. Earlier explicit retrieval measurement and durable-case overrides retain their order and test groups. None of the added selectors matches codex-core or codex-app-server.",
+          "source_binding_action": "Update the two exact byte pins. Preserve mandatory source hashes and the full parsed equality check between repository nextest configuration and each run configuration after removing only its absolute store directory.",
+          "text_change": "Append 24 lines only; all preceding source bytes are identical."
+        },
+        "schema": "codex.hia.nextest-source-review.v1",
+        "scope": "Core and App support source admission after the merged Memory fixture schedule",
+        "source_path": "codex-rs/.config/nextest.toml"
+      }
+    }
+  ]
+}

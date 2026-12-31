@@ -1,5 +1,7 @@
 # Reproduce the exact engineering workload
 
+Restore the frozen evidence using [TRANSPORT.md](TRANSPORT.md) before running the existing archive audits. The external archive is pinned by byte length and SHA256; the original evidence and replay rules below are unchanged.
+
 Use the final published tree with all original inputs named by SOURCE_MANIFEST.json present. Restore packaged evidence first if using a transport-only checkout. Publication identifies the four frozen candidate files; do not replace their bytes. ERRATA.json corrects the frozen fsync wording: only query==2 is a disk checkpoint.
 
 To execute a new engineering replay, use a new output directory:

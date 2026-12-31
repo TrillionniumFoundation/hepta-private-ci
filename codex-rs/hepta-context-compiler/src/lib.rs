@@ -13,15 +13,25 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+mod artifact_tokenizer;
 mod candidate_bound;
+#[cfg(feature = "hia-native")]
+mod context_v1_selection_native;
+mod generation_tokenizer;
 mod provider_request;
 mod requirements;
 mod v2;
 mod wire;
 
+pub use artifact_tokenizer::ExactTokenizerArtifactRuntimeV1;
+pub use artifact_tokenizer::ExactTokenizerArtifactV1;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use generation_tokenizer::GenerationTokenizerArtifactRuntimeV1;
+pub use generation_tokenizer::GenerationTokenizerArtifactV1;
+pub use generation_tokenizer::GenerationTokenizerAttemptReadinessV1;
+pub use generation_tokenizer::GenerationTokenizerSelectionV1;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
@@ -43,8 +53,11 @@ pub use provider_request::ProviderRequestSegmentKindV2;
 pub use provider_request::ProviderRequestSegmentMapV2;
 pub use provider_request::ProviderRequestSegmentV2;
 pub use provider_request::VerifiedAdmissionSnapshotSuccessorV2;
+pub use provider_request::canonical_context_text_serializer_digest_v3;
+pub use provider_request::canonical_context_text_template_digest_v3;
 pub use provider_request::prepare_provider_bound_delivery_v2;
 pub use provider_request::record_canonical_serialization_v2;
+pub use provider_request::record_canonical_text_serialization_v3;
 pub use provider_request::verify_typed_admission_snapshot_successor_v2;
 pub use requirements::CompilationRequirementsV1;
 pub use requirements::MandatoryContextGroup;
@@ -164,6 +177,7 @@ pub enum Error {
     UnknownRequiredItem(String),
     RequiredItemMismatch(String),
     Arithmetic,
+    NativeBoundary(String),
 }
 
 impl fmt::Display for Error {
@@ -235,40 +249,47 @@ fn compile_internal(
             .filter(|item| item.role == ContextRole::TrustedInstruction)
             .map(|item| item.item_id.clone()),
     );
-    let required_tokens = request
-        .items
-        .iter()
-        .filter(|item| mandatory_ids.contains(&item.item_id))
-        .map(|item| u128::from(item.token_count))
-        .sum::<u128>();
-    if required_tokens > u128::from(request.token_budget) {
-        return Err(Error::InsufficientContext {
-            required_tokens,
-            token_budget: request.token_budget,
-        });
-    }
-    let mut optional_budget =
-        request.token_budget - u64::try_from(required_tokens).map_err(|_| Error::Arithmetic)?;
-    let mut trusted = Vec::new();
-    let mut evidence = Vec::new();
-    let mut omitted = Vec::new();
-    let mut used_tokens = 0_u64;
-    let mut included = Vec::new();
-    for item in request.items {
-        if !mandatory_ids.contains(&item.item_id) && item.token_count > optional_budget {
-            omitted.push(item.item_id);
-            continue;
+    #[cfg(feature = "hia-native")]
+    let (trusted, evidence, omitted, used_tokens, included) =
+        context_v1_selection_native::select(request.items, &mandatory_ids, request.token_budget)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (trusted, evidence, omitted, used_tokens, included) = {
+        let required_tokens = request
+            .items
+            .iter()
+            .filter(|item| mandatory_ids.contains(&item.item_id))
+            .map(|item| u128::from(item.token_count))
+            .sum::<u128>();
+        if required_tokens > u128::from(request.token_budget) {
+            return Err(Error::InsufficientContext {
+                required_tokens,
+                token_budget: request.token_budget,
+            });
         }
-        if !mandatory_ids.contains(&item.item_id) {
-            optional_budget -= item.token_count;
+        let mut optional_budget =
+            request.token_budget - u64::try_from(required_tokens).map_err(|_| Error::Arithmetic)?;
+        let mut trusted = Vec::new();
+        let mut evidence = Vec::new();
+        let mut omitted = Vec::new();
+        let mut used_tokens = 0_u64;
+        let mut included = Vec::new();
+        for item in request.items {
+            if !mandatory_ids.contains(&item.item_id) && item.token_count > optional_budget {
+                omitted.push(item.item_id);
+                continue;
+            }
+            if !mandatory_ids.contains(&item.item_id) {
+                optional_budget -= item.token_count;
+            }
+            used_tokens += item.token_count;
+            match item.role {
+                ContextRole::TrustedInstruction => trusted.push(item.item_id.clone()),
+                ContextRole::UntrustedEvidence => evidence.push(item.item_id.clone()),
+            }
+            included.push(item);
         }
-        used_tokens += item.token_count;
-        match item.role {
-            ContextRole::TrustedInstruction => trusted.push(item.item_id.clone()),
-            ContextRole::UntrustedEvidence => evidence.push(item.item_id.clone()),
-        }
-        included.push(item);
-    }
+        (trusted, evidence, omitted, used_tokens, included)
+    };
 
     let mut bytes = Vec::new();
     if let Some(digest) = requirements_digest {

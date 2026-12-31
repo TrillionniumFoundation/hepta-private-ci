@@ -1,0 +1,26 @@
+{
+  "schema": "codex.hia.cognitive-retrieval-rank-original.v1",
+  "revision": "4bd130e540a0d4096271cf06c791eac6ce5df96d",
+  "files": [
+    {
+      "fixture": "cognitive_retrieval.rs",
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "git_blob": "506a55aae283f856d7b2af3daae6c9a0592932a4"
+    },
+    {
+      "fixture": "cognitive_retrieval_observation.rs",
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+      "git_blob": "db62a74fc282302c00de883e0ad119d57adfd46c"
+    }
+  ],
+  "scope": "Original add_rrf_channel function and original final score/key ordering; current owner bridge is tested separately against real MemoryKey values and SQLite retrieval tests.",
+  "fixture_transform": "Original source files are unchanged. The standalone reference extracts the exact rank function, constants, key/aggregate declarations and sort statements. Only serialization derives are omitted from the channel enum; a binary framing harness assigns fixed-width ordered numeric identities.",
+  "producer_bounds": {
+    "memory_fts": "memory_fts_channel_scoped_tx SQL LIMIT channel_limit()",
+    "entity_fts": "entity_fts_channel_scoped_tx SQL LIMIT channel_limit(); filter_map can only remove rows",
+    "graph_and_typed": "relation_channel_tx breaks after result.len() reaches MAX_RETRIEVAL_CHANNEL_CANDIDATES",
+    "recency": "recency_channel_scoped_tx SQL LIMIT channel_limit()",
+    "raw_per_channel_maximum": 32,
+    "distinct_total_maximum": 224
+  }
+}

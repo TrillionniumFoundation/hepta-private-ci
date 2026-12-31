@@ -1,0 +1,80 @@
+name: Hepta Rust HIA Q24 boundary research
+
+on:
+  pull_request:
+    paths:
+      - 'qualification/hia-rust-boundary-20261130/**'
+      - '.github/workflows/hepta-hia-rust-boundary-research.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-hia-rust-boundary-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-cross-runtime-boundary:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout research protocol
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: research
+          persist-credentials: false
+          sparse-checkout: qualification/hia-rust-boundary-20261130
+      - name: Checkout exact original Rust subject
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9
+          path: subject
+          persist-credentials: false
+      - name: Checkout immutable HIA fixture and corrected compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 844f2272620510b06f08fdc9d5551bb8a65e6fc9
+          path: prior
+          persist-credentials: false
+          sparse-checkout: qualification/hia-cell-q24-20261130
+      - name: Bind research source
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C research rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git -C research diff --exit-code
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Execute fixed Rust and HIA cases with full receipts
+        run: >-
+          python3 research/qualification/hia-rust-boundary-20261130/run_boundary.py
+          --subject subject --prior prior
+          --output "$RUNNER_TEMP/hepta-hia-rust-boundary"
+      - name: Retain every success and failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-hia-rust-boundary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-hia-rust-boundary/*.json
+            ${{ runner.temp }}/hepta-hia-rust-boundary/*.rs
+            ${{ runner.temp }}/hepta-hia-rust-boundary/*.patch
+            ${{ runner.temp }}/hepta-hia-rust-boundary/logs/
+            ${{ runner.temp }}/hepta-hia-rust-boundary/primary/
+            ${{ runner.temp }}/hepta-hia-rust-boundary/cancellation/
+          if-no-files-found: error
+          retention-days: 30

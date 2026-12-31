@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "05fb99df45eb0ecf099809d68dcecbf7cff37788",
+    "tree": "3c8f98b22be4a73bafc1b9e3827be49682087317"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.supervisor",
@@ -54,7 +54,60 @@
         "symbol": "pub fn tick(",
         "buildTarget": "codex-hepta-supervisor"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+          "symbol": "pub fn claim_restart(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation.rs",
+          "symbol": "pub(super) fn claim_plan(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_native.rs",
+          "symbol": "pub(super) fn decide(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
+          "symbol": "pub fn supervisor_restart(",
+          "buildTarget": "codex-utils-hia-native"
+        },
+        {
+          "role": "source_declaration",
+          "path": "hia/supervisor_restart.hepta",
+          "symbol": "fn f0("
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/tick_native.rs",
+          "symbol": "pub(super) fn tick_runtime(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/lifecycle_transition.rs",
+          "symbol": "pub(crate) fn transition(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/utils/hia-native/src/supervisor_lifecycle.rs",
+          "symbol": "pub fn supervisor_lifecycle(",
+          "buildTarget": "codex-utils-hia-native"
+        },
+        {
+          "role": "source_declaration",
+          "path": "hia/supervisor_lifecycle.hepta",
+          "symbol": "fn f0("
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
@@ -65,9 +118,53 @@
           "path": "codex-rs/hepta-supervisor/src/unix_tests.rs",
           "kind": "readiness_and_generation_fences",
           "command": "just test -p codex-hepta-supervisor --lib"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_tests.rs",
+          "kind": "pure_restart_decisions_default_and_hia_native",
+          "command": "just test -p codex-hepta-supervisor --lib"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_native_tests.rs",
+          "kind": "native_reply_validation",
+          "command": "just test -p codex-hepta-supervisor --lib --features codex-hepta-supervisor/hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_budget_calculation_tests.rs",
+          "kind": "same_durable_journal_replay_error_and_recovery",
+          "command": "just test -p codex-hepta-supervisor --lib --features codex-hepta-supervisor/hia-native"
+        },
+        {
+          "path": "hia/tests/test_supervisor_restart_abi.py",
+          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lifecycle_transition_tests.rs",
+          "kind": "strict_action_state_result_admission_and_actual_native_precedence",
+          "command": "just test -p codex-hepta-supervisor --lib --features codex-hepta-supervisor/hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
+          "kind": "original_exit_cleanup_retry_and_terminal_identity"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/fenced_termination_tests.rs",
+          "kind": "original_fenced_kill_retry_without_health_or_respawn"
+        },
+        {
+          "path": "hia/tests/test_supervisor_lifecycle_abi.py",
+          "kind": "frozen_complete_original_tick_effect_oracle_full_u64_and_native_buffer_differential"
+        },
+        {
+          "path": "hia/tests/test_supervisor_lifecycle_recovery.py",
+          "kind": "current_owner_methods_scripted_abi_failure_recovery"
+        },
+        {
+          "path": "hia/tests/supervisor_lifecycle_recovery_driver.rs",
+          "kind": "single_consumption_terminal_driver_and_counting_effect_seams"
         }
       ],
-      "sourceSemantics": "Consumes exact Agentd/process observations under the active generation, requires critical-store/revocation-baseline/required-port/admission readiness before Running, fences stale processes, and advances bounded durable restart/recovery state without inferring task success.",
+      "sourceSemantics": "Consumes exact Agentd/process observations under the active generation, requires critical-store/revocation-baseline/required-port/admission readiness before Running, fences stale processes, and advances bounded durable restart/recovery state without inferring task success. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state. With hia-native, the main Agent tick also delegates owned-exit continuation, generation fencing, observed lifecycle actions, exit lifecycle/fence results and pending-restart eligibility to the registered supervisor_lifecycle HIA entry. The typed adapter rejects a state-inconsistent returned action before that action can perform effects, without choosing an alternative action or falling back to Rust selection. The existing Rust owner retains exact process handles, single-writer slots, clock comparisons, fleet CAS, Matrix companion state, lease cleanup and restart/release journals, and executes the original ordered effects and errors. This is a production decision slice and does not establish full Supervisor ownership migration. Lifecycle ABI refusals and malformed replies return typed errors through the existing slot-restoration path. The native-feature slot retains a consumed terminal observation and its exact pending admission request, retries that admission before polling again, and uses the successful retry tick for restart backoff while preserving the original cleanup and restart-fault ordering.",
       "operation": "observe_health",
       "nativeSymbol": "pub fn tick(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
@@ -156,15 +253,64 @@
         "symbol": "pub fn restart(",
         "buildTarget": "codex-hepta-supervisor"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+          "symbol": "pub fn claim_restart(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation.rs",
+          "symbol": "pub(super) fn claim_plan(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_native.rs",
+          "symbol": "pub(super) fn decide(",
+          "buildTarget": "codex-hepta-supervisor"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/utils/hia-native/src/supervisor_restart.rs",
+          "symbol": "pub fn supervisor_restart(",
+          "buildTarget": "codex-utils-hia-native"
+        },
+        {
+          "role": "source_declaration",
+          "path": "hia/supervisor_restart.hepta",
+          "symbol": "fn f0("
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
           "kind": "bounded_restart_budget",
           "command": "just test -p codex-hepta-supervisor --lib"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_tests.rs",
+          "kind": "pure_restart_decisions_default_and_hia_native",
+          "command": "just test -p codex-hepta-supervisor --lib"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_calculation_native_tests.rs",
+          "kind": "native_reply_validation",
+          "command": "just test -p codex-hepta-supervisor --lib --features codex-hepta-supervisor/hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/restart_budget_calculation_tests.rs",
+          "kind": "same_durable_journal_replay_error_and_recovery",
+          "command": "just test -p codex-hepta-supervisor --lib --features codex-hepta-supervisor/hia-native"
+        },
+        {
+          "path": "hia/tests/test_supervisor_restart_abi.py",
+          "kind": "original_rust_oracle_native_symbols_and_full_buffer_differential"
         }
       ],
-      "sourceSemantics": "Restarts the current admitted release under generation fencing; automatic crash restarts are separately bounded by the durable restart window/backoff record.",
+      "sourceSemantics": "Restarts the current admitted release under generation fencing; automatic crash restarts are separately bounded by the durable restart window/backoff record. With the hia-native feature, the shared restart claim delegates only its pure claim decision and exponential-backoff calculation through the registered supervisor_restart HIA entry. The existing Rust owner reads the clock and durable journal, preserves pending replay and first-error ordering, and alone publishes the resulting restart state.",
       "operation": "restart_instance",
       "nativeSymbol": "pub fn restart(",
       "sourcePath": "codex-rs/hepta-supervisor/src/supervisor.rs",
@@ -369,12 +515,35 @@
     "codex-rs/hepta-agentd",
     "codex-rs/hepta-automation",
     "codex-rs/hepta-fleet",
-    "codex-rs/hepta-supervisor"
+    "codex-rs/hepta-supervisor",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/supervisor_lifecycle.rs",
+    "codex-rs/utils/hia-native/src/supervisor_restart.rs",
+    "hia/joint_module_roles.json",
+    "hia/supervisor_lifecycle.buffer_contract.json",
+    "hia/supervisor_lifecycle.hepta",
+    "hia/supervisor_restart.hepta",
+    "hia/supervisor_test_support.py",
+    "hia/tests/fixtures/supervisor_lifecycle",
+    "hia/tests/fixtures/supervisor_restart_original.manifest.json",
+    "hia/tests/fixtures/supervisor_restart_original.rs",
+    "hia/tests/supervisor_lifecycle_oracle.py",
+    "hia/tests/supervisor_lifecycle_oracle_driver.rs",
+    "hia/tests/supervisor_lifecycle_recovery_driver.rs",
+    "hia/tests/supervisor_restart_oracle.py",
+    "hia/tests/test_supervisor_lifecycle_abi.py",
+    "hia/tests/test_supervisor_lifecycle_recovery.py",
+    "hia/tests/test_supervisor_restart_abi.py",
+    "hia/tests/test_supervisor_test_support.py",
+    "hia/toolchain.json",
+    "hia/validate.py"
   ],
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a",
-    "interpretation": "final exact repository-controlled source observation for runtime.supervisor convergence: typed Agentd drain and admitted-handler barrier, durable automation classification, production unsigned-release denial when a verifier is configured, unified release transaction/re-admission, transition-aware signed terminal recovery, durable bounded explicit and automatic restart semantics, expanded readiness gates, and recovery hydration that preserves durable authority state across process faults. Product activation, deployed trust roots, target-host qualification and independent acceptance remain external."
+    "commit": "05fb99df45eb0ecf099809d68dcecbf7cff37788",
+    "tree": "3c8f98b22be4a73bafc1b9e3827be49682087317",
+    "interpretation": "Current repository source observation for runtime.supervisor: typed Agentd drain, admitted-handler barriers, durable automation classification, release and restart journals, generation fencing, lifecycle admission errors and retained terminal-observation recovery. Source navigation and the scripted-ABI recovery regression remain separate from actual native execution, target-host durability, deployment and independent acceptance."
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1"
 }

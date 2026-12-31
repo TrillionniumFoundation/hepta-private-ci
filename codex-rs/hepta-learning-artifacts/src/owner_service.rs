@@ -35,6 +35,9 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_service_history.rs"]
+mod history;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -125,6 +128,7 @@ impl LearningArtifactOwnerService {
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
+        host.require_publication_capacity(&registry, None)?;
         let recovery = host.recovery_required_operations()?;
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
@@ -157,6 +161,22 @@ impl LearningArtifactOwnerService {
     #[must_use]
     pub fn trust_digest(&self) -> Digest32 {
         self.host.trust_digest()
+    }
+
+    /// Strict read-only view for cold restoration. The lower bound must have
+    /// been supplied in this service's independent host configuration; no
+    /// historical package or newest on-disk record can manufacture that floor.
+    pub fn anchored_current_registry_view(
+        &self,
+        now: u64,
+    ) -> Result<VerifiedCurrentRegistryViewV1, LearningArtifactOwnerServiceError> {
+        self.host.require_independent_current_head()?;
+        if now < self.last_now {
+            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+        }
+        let current = self.current_registry_view(now)?;
+        self.revalidate_current_registry_view(&current, now)?;
+        Ok(current)
     }
 
     pub fn current_registry_view(
@@ -372,6 +392,8 @@ impl LearningArtifactOwnerService {
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
         payload.validate_bytes(request)?;
+        self.host
+            .require_publication_capacity(&self.registry, Some(&request.operation_id))?;
 
         let checkpoint = self.host.recover_publication(&request.operation_id)?;
         if let Some(recovery) = checkpoint.as_ref() {

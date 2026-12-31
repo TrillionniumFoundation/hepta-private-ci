@@ -1,0 +1,15 @@
+
+pub(crate) fn lookup_oracle_reply_words(model: &str, candidates: &[ModelInfo]) -> [u64; 8] {
+    let request = encode_request(model, candidates);
+    let mut reply = [0_u8; REPLY_BYTES];
+    let written = codex_utils_hia_native::model_metadata_lookup(
+        &request, &mut reply, &mut [],
+    ).expect("actual dedicated safe lookup bridge");
+    let _ = admit(model, candidates, request.len(), &reply, written)
+        .expect("actual production lookup reply admission");
+    let mut words = [0_u64; 8];
+    for (index, value) in words.iter_mut().enumerate() {
+        *value = word(&reply, index * 8);
+    }
+    words
+}

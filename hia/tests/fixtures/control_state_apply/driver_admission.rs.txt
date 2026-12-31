@@ -1,0 +1,7 @@
+
+// Test-only probe appended after the byte-identical complete production module.
+pub(crate) fn probe_reply_for_oracle(source: &[u8], reply: &[u8], written: u32) -> bool {
+    let Ok((state, intent)) = crate::wire::decode_request(source) else { return false; };
+    let Ok(frame) = <&[u8; INPUT_BYTES]>::try_from(source) else { return false; };
+    decode(&state, intent, frame, reply, written).is_ok()
+}

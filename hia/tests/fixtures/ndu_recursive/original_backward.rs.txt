@@ -1,0 +1,12 @@
+    let mut values = vec![FixedQ32::ZERO; path.events.len() + 1];
+    values[path.events.len()] = path.terminal;
+    let mut projection_count = 0_u32;
+    for (index, event) in path.events.iter().enumerate().rev() {
+        let continuation = mul_q32_ties_even(event.discount, values[index + 1])
+            .map_err(|_| RecursiveUtilityError::Arithmetic)?;
+        let raw = i128::from(event.instant.raw()) + i128::from(continuation.raw());
+        let projected = raw.clamp(i128::from(path.lower.raw()), i128::from(path.upper.raw()));
+        projection_count += u32::from(raw != projected);
+        let value = i64::try_from(projected).map_err(|_| RecursiveUtilityError::Arithmetic)?;
+        values[index] = FixedQ32::from_raw(value);
+    }

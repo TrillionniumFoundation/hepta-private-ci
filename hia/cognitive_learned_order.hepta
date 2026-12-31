@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v9 codex_cognitive_learned_order
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_good:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_good capacity(entry_s,entry_o,entry_w) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf,capacity_w:mutbuf)
+  capacity_p8:usize = const() {"value":8}
+  capacity_count:u64 = buffer.load.u64.le(capacity_s,capacity_p8)
+  capacity_n:usize = int.cast(capacity_count) {"mode":"checked"}
+  capacity_eight:usize = const() {"value":8}
+  capacity_header:usize = const() {"value":16}
+  capacity_work:usize = int.mul.checked(capacity_n,capacity_eight)
+  capacity_reply:usize = int.add.checked(capacity_header,capacity_work)
+  capacity_olen:usize = buffer.len(capacity_o)
+  capacity_wlen:usize = buffer.len(capacity_w)
+  capacity_ook:bool = compare.ge(capacity_olen,capacity_reply)
+  capacity_wok:bool = compare.ge(capacity_wlen,capacity_work)
+  capacity_enough:bool = bool.and(capacity_ook,capacity_wok)
+  branch capacity_enough order(capacity_s,capacity_o,capacity_w,capacity_n,capacity_reply) short()
+block order(order_s:readbuf,order_o:mutbuf,order_w:mutbuf,order_n:usize,order_reply:usize)
+  _ = call(order_w,order_n) {"function":"initialize_indices"}
+  _ = call(order_s,order_w,order_n) {"function":"heap_sort"}
+  _ = call(order_o,order_w,order_n) {"function":"emit_indices"}
+  order_result:u32 = int.cast(order_reply) {"mode":"checked"}
+  ret(order_result)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_header:usize = const() {"value":16}
+  entry_enough:bool = compare.ge(entry_size,entry_header)
+  branch entry_enough header(entry_s,entry_size) no()
+block header(header_s:readbuf,header_size:usize)
+  header_p0:usize = const() {"value":0}
+  header_p8:usize = const() {"value":8}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_count:u64 = buffer.load.u64.le(header_s,header_p8)
+  header_one:u64 = const() {"value":1}
+  header_maximum:u64 = const() {"value":1024}
+  header_vok:bool = compare.eq(header_version,header_one)
+  header_nok:bool = compare.le(header_count,header_maximum)
+  header_good:bool = bool.and(header_vok,header_nok)
+  branch header_good extent(header_size,header_count) no()
+block extent(extent_size:usize,extent_count:u64)
+  extent_n:usize = int.cast(extent_count) {"mode":"checked"}
+  extent_eight:usize = const() {"value":8}
+  extent_header:usize = const() {"value":16}
+  extent_payload:usize = int.mul.checked(extent_n,extent_eight)
+  extent_expected:usize = int.add.checked(extent_payload,extent_header)
+  extent_exact:bool = compare.eq(extent_size,extent_expected)
+  ret(extent_exact)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn score_bits(entry_s:readbuf,entry_i:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_i:usize)
+  entry_eight:usize = const() {"value":8}
+  entry_header:usize = const() {"value":16}
+  entry_relative:usize = int.mul.checked(entry_i,entry_eight)
+  entry_offset:usize = int.add.checked(entry_relative,entry_header)
+  entry_value:u64 = buffer.load.u64.le(entry_s,entry_offset)
+  ret(entry_value)
+end
+fn initialize_indices(entry_w:mutbuf,entry_n:usize) -> () effects(write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_n:usize)
+  entry_zero:usize = const() {"value":0}
+  jump rows(entry_w,entry_n,entry_zero)
+block rows(rows_w:mutbuf,rows_n:usize,rows_i:usize)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_w,rows_n,rows_i) done()
+block row(row_w:mutbuf,row_n:usize,row_i:usize)
+  row_eight:usize = const() {"value":8}
+  row_at:usize = int.mul.checked(row_i,row_eight)
+  row_index:u64 = int.cast(row_i) {"mode":"checked"}
+  _ = buffer.store.u64.le(row_w,row_at,row_index)
+  row_one:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_one)
+  jump rows(row_w,row_n,row_next)
+block done()
+  ret()
+end
+fn before(entry_s:readbuf,entry_a:usize,entry_b:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_a:usize,entry_b:usize)
+  entry_av:u64 = call(entry_s,entry_a) {"function":"score_bits"}
+  entry_bv:u64 = call(entry_s,entry_b) {"function":"score_bits"}
+  entry_sign:u64 = const() {"value":9223372036854775808}
+  entry_as:u64 = bit.and(entry_av,entry_sign)
+  entry_bs:u64 = bit.and(entry_bv,entry_sign)
+  entry_same_sign:bool = compare.eq(entry_as,entry_bs)
+  branch entry_same_sign same_sign(entry_a,entry_b,entry_av,entry_bv) different_sign(entry_as,entry_bs)
+block different_sign(different_sign_as:u64,different_sign_bs:u64)
+  different_sign_first:bool = compare.lt(different_sign_as,different_sign_bs)
+  ret(different_sign_first)
+block same_sign(same_sign_a:usize,same_sign_b:usize,same_sign_av:u64,same_sign_bv:u64)
+  same_sign_equal:bool = compare.eq(same_sign_av,same_sign_bv)
+  branch same_sign_equal id_tie(same_sign_a,same_sign_b) score_order(same_sign_av,same_sign_bv)
+block score_order(score_order_av:u64,score_order_bv:u64)
+  score_order_first:bool = compare.gt(score_order_av,score_order_bv)
+  ret(score_order_first)
+block id_tie(id_tie_a:usize,id_tie_b:usize)
+  id_tie_first:bool = compare.lt(id_tie_a,id_tie_b)
+  ret(id_tie_first)
+end
+fn index_at(entry_w:mutbuf,entry_i:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_i:usize)
+  entry_eight:usize = const() {"value":8}
+  entry_offset:usize = int.mul.checked(entry_i,entry_eight)
+  entry_value:u64 = buffer.load.u64.le(entry_w,entry_offset)
+  entry_index:usize = int.cast(entry_value) {"mode":"checked"}
+  ret(entry_index)
+end
+fn swap(entry_w:mutbuf,entry_a:usize,entry_b:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_w:mutbuf,entry_a:usize,entry_b:usize)
+  entry_eight:usize = const() {"value":8}
+  entry_pa:usize = int.mul.checked(entry_a,entry_eight)
+  entry_pb:usize = int.mul.checked(entry_b,entry_eight)
+  entry_av:u64 = buffer.load.u64.le(entry_w,entry_pa)
+  entry_bv:u64 = buffer.load.u64.le(entry_w,entry_pb)
+  _ = buffer.store.u64.le(entry_w,entry_pa,entry_bv)
+  _ = buffer.store.u64.le(entry_w,entry_pb,entry_av)
+  ret()
+end
+fn sift(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_root:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_root:usize)
+  jump loop(entry_s,entry_w,entry_n,entry_root)
+block loop(loop_s:readbuf,loop_w:mutbuf,loop_n:usize,loop_root:usize)
+  loop_two:usize = const() {"value":2}
+  loop_one:usize = const() {"value":1}
+  loop_twice:usize = int.mul.checked(loop_root,loop_two)
+  loop_left:usize = int.add.checked(loop_twice,loop_one)
+  loop_has:bool = compare.lt(loop_left,loop_n)
+  branch loop_has children(loop_s,loop_w,loop_n,loop_root,loop_left) done()
+block children(children_s:readbuf,children_w:mutbuf,children_n:usize,children_root:usize,children_left:usize)
+  children_one:usize = const() {"value":1}
+  children_right:usize = int.add.checked(children_left,children_one)
+  children_has:bool = compare.lt(children_right,children_n)
+  branch children_has compare_children(children_s,children_w,children_n,children_root,children_left,children_right) parent(children_s,children_w,children_n,children_root,children_left)
+block compare_children(compare_children_s:readbuf,compare_children_w:mutbuf,compare_children_n:usize,compare_children_root:usize,compare_children_left:usize,compare_children_right:usize)
+  compare_children_li:usize = call(compare_children_w,compare_children_left) {"function":"index_at"}
+  compare_children_ri:usize = call(compare_children_w,compare_children_right) {"function":"index_at"}
+  compare_children_left_before:bool = call(compare_children_s,compare_children_li,compare_children_ri) {"function":"before"}
+  branch compare_children_left_before parent(compare_children_s,compare_children_w,compare_children_n,compare_children_root,compare_children_right) parent(compare_children_s,compare_children_w,compare_children_n,compare_children_root,compare_children_left)
+block parent(parent_s:readbuf,parent_w:mutbuf,parent_n:usize,parent_root:usize,parent_child:usize)
+  parent_pi:usize = call(parent_w,parent_root) {"function":"index_at"}
+  parent_ci:usize = call(parent_w,parent_child) {"function":"index_at"}
+  parent_parent_before:bool = call(parent_s,parent_pi,parent_ci) {"function":"before"}
+  branch parent_parent_before exchange(parent_s,parent_w,parent_n,parent_root,parent_child) done()
+block exchange(exchange_s:readbuf,exchange_w:mutbuf,exchange_n:usize,exchange_root:usize,exchange_child:usize)
+  _ = call(exchange_w,exchange_root,exchange_child) {"function":"swap"}
+  jump loop(exchange_s,exchange_w,exchange_n,exchange_child)
+block done()
+  ret()
+end
+fn heap_sort(entry_s:readbuf,entry_w:mutbuf,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_w:mutbuf,entry_n:usize)
+  entry_two:usize = const() {"value":2}
+  entry_start:usize = int.div.checked(entry_n,entry_two)
+  jump build(entry_s,entry_w,entry_n,entry_start)
+block build(build_s:readbuf,build_w:mutbuf,build_n:usize,build_i:usize)
+  build_zero:usize = const() {"value":0}
+  build_more:bool = compare.gt(build_i,build_zero)
+  branch build_more heapify(build_s,build_w,build_n,build_i) extract(build_s,build_w,build_n)
+block heapify(heapify_s:readbuf,heapify_w:mutbuf,heapify_n:usize,heapify_i:usize)
+  heapify_one:usize = const() {"value":1}
+  heapify_next:usize = int.sub.checked(heapify_i,heapify_one)
+  _ = call(heapify_s,heapify_w,heapify_n,heapify_next) {"function":"sift"}
+  jump build(heapify_s,heapify_w,heapify_n,heapify_next)
+block extract(extract_s:readbuf,extract_w:mutbuf,extract_n:usize)
+  extract_one:usize = const() {"value":1}
+  extract_more:bool = compare.gt(extract_n,extract_one)
+  branch extract_more move_last(extract_s,extract_w,extract_n) done()
+block move_last(move_last_s:readbuf,move_last_w:mutbuf,move_last_n:usize)
+  move_last_one:usize = const() {"value":1}
+  move_last_zero:usize = const() {"value":0}
+  move_last_last:usize = int.sub.checked(move_last_n,move_last_one)
+  _ = call(move_last_w,move_last_zero,move_last_last) {"function":"swap"}
+  _ = call(move_last_s,move_last_w,move_last_last,move_last_zero) {"function":"sift"}
+  jump extract(move_last_s,move_last_w,move_last_last)
+block done()
+  ret()
+end
+fn emit_indices(entry_o:mutbuf,entry_w:mutbuf,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_w:mutbuf,entry_n:usize)
+  entry_p0:usize = const() {"value":0}
+  entry_p8:usize = const() {"value":8}
+  entry_one:u64 = const() {"value":1}
+  entry_count:u64 = int.cast(entry_n) {"mode":"checked"}
+  _ = buffer.store.u64.le(entry_o,entry_p0,entry_one)
+  _ = buffer.store.u64.le(entry_o,entry_p8,entry_count)
+  jump rows(entry_o,entry_w,entry_n,entry_p0)
+block rows(rows_o:mutbuf,rows_w:mutbuf,rows_n:usize,rows_i:usize)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_o,rows_w,rows_n,rows_i) done()
+block row(row_o:mutbuf,row_w:mutbuf,row_n:usize,row_i:usize)
+  row_index:usize = call(row_w,row_i) {"function":"index_at"}
+  row_value:u64 = int.cast(row_index) {"mode":"checked"}
+  row_eight:usize = const() {"value":8}
+  row_header:usize = const() {"value":16}
+  row_relative:usize = int.mul.checked(row_i,row_eight)
+  row_at:usize = int.add.checked(row_relative,row_header)
+  _ = buffer.store.u64.le(row_o,row_at,row_value)
+  row_one:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_one)
+  jump rows(row_o,row_w,row_n,row_next)
+block done()
+  ret()
+end

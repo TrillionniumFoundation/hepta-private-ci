@@ -1,6 +1,10 @@
 pub mod cache;
 pub mod collaboration_mode_presets;
 pub(crate) mod config;
+#[cfg(feature = "hia-native")]
+mod hia_native_model_cache_freshness;
+#[cfg(feature = "hia-native")]
+mod hia_native_model_metadata_lookup;
 pub mod manager;
 pub mod model_info;
 pub mod model_presets;

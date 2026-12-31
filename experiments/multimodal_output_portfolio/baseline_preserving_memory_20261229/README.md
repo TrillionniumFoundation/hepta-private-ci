@@ -1,5 +1,24 @@
 # 保留完整基线的可关闭 HCSN memory 分支：实际功能资格 V2
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../research/source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot baseline-preserving-memory-v1 --destination /tmp/baseline-preserving-memory-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `baseline-preserving-memory-v1` | `source_history/v1/science_repo` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 ## 完成范围
 
 冻结源 `89683d3d39fb7e99e3d840a3dec49000ea91f31a89db2d0e89ef3bc2e426c0a4` 已在正常 Colab / sunfo 私有输入流程执行。52 个预声明个案全部通过：46 条记录，其中 admission 一条包含 7 个案。三个旧 fast checkpoint 全部保留，0 次训练、0 次优化、0 次自然质量评估。本阶段闭合原路径保留、真实 recurrent cache 接线及失败尝试计费的功能问题。

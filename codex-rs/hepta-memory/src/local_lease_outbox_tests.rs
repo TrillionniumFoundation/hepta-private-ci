@@ -2951,3 +2951,18 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
         if message == format!("lease journal exceeds {MAX_LEASE_ROWS} rows")));
     transaction.rollback().await.expect("rollback read");
 }
+
+#[path = "local_lease_acquisition_settlement_tests.rs"]
+mod acquisition_settlement_tests;
+
+#[path = "local_lease_terminal_settlement_tests.rs"]
+mod terminal_settlement_tests;
+
+#[path = "local_outbox_settlement_tests.rs"]
+mod outbox_settlement_tests;
+
+#[path = "local_inherited_claim_settlement_tests.rs"]
+mod inherited_claim_settlement_tests;
+
+#[path = "local_reconciliation_settlement_tests.rs"]
+mod reconciliation_settlement_tests;

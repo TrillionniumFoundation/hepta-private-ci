@@ -1,0 +1,542 @@
+hia-asm.v1 hepta.hia.program.v9 codex_timestamp_format
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  v1:usize = buffer.len(source)
+  v2:usize = buffer.len(output)
+  v3:usize = buffer.len(workspace)
+  v4:usize = const() {"value":64}
+  v5:bool = compare.eq(v1,v4)
+  v6:usize = const() {"value":1048576}
+  v7:bool = compare.le(v2,v6)
+  v8:usize = const() {"value":0}
+  v9:bool = compare.eq(v3,v8)
+  v10:bool = bool.and(v7,v9)
+  v11:bool = bool.and(v5,v10)
+  branch v11 header(source,output) invalid()
+block header(header_source:readbuf,header_output:mutbuf)
+  v12:usize = const() {"value":0}
+  v13:u64 = buffer.load.u64.le(header_source,v12)
+  v14:usize = const() {"value":8}
+  v15:u64 = buffer.load.u64.le(header_source,v14)
+  v16:usize = const() {"value":16}
+  v17:u64 = buffer.load.u64.le(header_source,v16)
+  v18:usize = const() {"value":24}
+  v19:u64 = buffer.load.u64.le(header_source,v18)
+  v20:usize = const() {"value":32}
+  v21:u64 = buffer.load.u64.le(header_source,v20)
+  v22:usize = const() {"value":40}
+  v23:u64 = buffer.load.u64.le(header_source,v22)
+  v24:usize = const() {"value":48}
+  v25:u64 = buffer.load.u64.le(header_source,v24)
+  v26:usize = const() {"value":56}
+  v27:u64 = buffer.load.u64.le(header_source,v26)
+  v28:u64 = const() {"value":1}
+  v29:u64 = const() {"value":0}
+  v30:u64 = const() {"value":8}
+  v31:bool = compare.eq(v13,v28)
+  v32:bool = compare.ge(v15,v28)
+  v33:u64 = const() {"value":9}
+  v34:bool = compare.le(v15,v33)
+  v35:bool = bool.and(v32,v34)
+  v36:bool = bool.and(v31,v35)
+  v37:u64 = bit.or(v25,v27)
+  v38:bool = compare.eq(v37,v29)
+  v39:u64 = const() {"value":4}
+  v40:bool = compare.le(v21,v39)
+  v41:bool = compare.le(v23,v28)
+  v42:bool = bool.and(v40,v41)
+  v43:u64 = bit.or(v21,v23)
+  v44:bool = compare.eq(v43,v29)
+  v45:bool = compare.eq(v15,v30)
+  v46:bool = bool.or(v45,v44)
+  v47:i64 = int.cast(v17) {"mode":"wrap"}
+  v48:bool = call(v47,v19) {"function":"timestamp_valid"}
+  v49:bool = bool.and(v46,v48)
+  v50:bool = bool.and(v42,v49)
+  v51:bool = bool.and(v38,v50)
+  v52:bool = bool.and(v36,v51)
+  branch v52 capacity(header_output,v15,v17,v19,v21,v23) invalid()
+block capacity(capacity_output:mutbuf,capacity_operation:u64,capacity_seconds:u64,capacity_nanos:u64,capacity_precision:u64,capacity_z:u64)
+  v53:i64 = int.cast(capacity_seconds) {"mode":"wrap"}
+  v54:u64 = call(capacity_operation,v53,capacity_nanos,capacity_precision,capacity_z) {"function":"measure"}
+  v55:u64 = const() {"value":64}
+  v56:u64 = int.add.checked(v54,v55)
+  v57:usize = buffer.len(capacity_output)
+  v58:u64 = int.cast(v57) {"mode":"wrap"}
+  v59:bool = compare.ge(v58,v56)
+  branch v59 publish(capacity_output,capacity_operation,capacity_seconds,capacity_nanos,capacity_precision,capacity_z) short()
+block publish(publish_output:mutbuf,publish_operation:u64,publish_seconds:u64,publish_nanos:u64,publish_precision:u64,publish_z:u64)
+  v60:u32 = call(publish_output,publish_operation,publish_seconds,publish_nanos,publish_precision,publish_z) {"function":"publish"}
+  ret(v60)
+block invalid()
+  v61:u32 = const() {"value":4294967295}
+  ret(v61)
+block short()
+  v62:u32 = const() {"value":4294967294}
+  ret(v62)
+end
+fn civil_date(seconds:i64) -> (i64,u64,u64) effects(trap) entry(entry)
+block entry(seconds:i64)
+  v1:i64 = const() {"value":86400}
+  v2:i64 = call(seconds,v1) {"function":"floor_div"}
+  v3:i64 = const() {"value":719468}
+  v4:i64 = int.add.checked(v2,v3)
+  v5:i64 = const() {"value":146097}
+  v6:i64 = call(v4,v5) {"function":"floor_div"}
+  v7:i64 = int.mul.checked(v6,v5)
+  v8:i64 = int.sub.checked(v4,v7)
+  v9:i64 = const() {"value":1460}
+  v10:i64 = int.div.checked(v8,v9)
+  v11:i64 = int.sub.checked(v8,v10)
+  v12:i64 = const() {"value":36524}
+  v13:i64 = int.div.checked(v8,v12)
+  v14:i64 = int.add.checked(v11,v13)
+  v15:i64 = const() {"value":146096}
+  v16:i64 = int.div.checked(v8,v15)
+  v17:i64 = int.sub.checked(v14,v16)
+  v18:i64 = const() {"value":365}
+  v19:i64 = int.div.checked(v17,v18)
+  v20:i64 = const() {"value":400}
+  v21:i64 = int.mul.checked(v6,v20)
+  v22:i64 = int.add.checked(v19,v21)
+  v23:i64 = const() {"value":365}
+  v24:i64 = int.mul.checked(v19,v23)
+  v25:i64 = const() {"value":4}
+  v26:i64 = int.div.checked(v19,v25)
+  v27:i64 = int.add.checked(v24,v26)
+  v28:i64 = const() {"value":100}
+  v29:i64 = int.div.checked(v19,v28)
+  v30:i64 = int.sub.checked(v27,v29)
+  v31:i64 = int.sub.checked(v8,v30)
+  v32:i64 = const() {"value":5}
+  v33:i64 = int.mul.checked(v31,v32)
+  v34:i64 = const() {"value":2}
+  v35:i64 = int.add.checked(v33,v34)
+  v36:i64 = const() {"value":153}
+  v37:i64 = int.div.checked(v35,v36)
+  v38:i64 = const() {"value":153}
+  v39:i64 = int.mul.checked(v37,v38)
+  v40:i64 = const() {"value":2}
+  v41:i64 = int.add.checked(v39,v40)
+  v42:i64 = const() {"value":5}
+  v43:i64 = int.div.checked(v41,v42)
+  v44:i64 = int.sub.checked(v31,v43)
+  v45:i64 = const() {"value":1}
+  v46:i64 = int.add.checked(v44,v45)
+  v47:i64 = const() {"value":10}
+  v48:bool = compare.lt(v37,v47)
+  v49:i64 = const() {"value":3}
+  v50:i64 = const() {"value":-9}
+  v51:i64 = select(v48,v49,v50)
+  v52:i64 = int.add.checked(v37,v51)
+  v53:i64 = const() {"value":2}
+  v54:bool = compare.le(v52,v53)
+  v55:i64 = const() {"value":1}
+  v56:i64 = const() {"value":0}
+  v57:i64 = select(v54,v55,v56)
+  v58:i64 = int.add.checked(v22,v57)
+  v59:u64 = int.cast(v52) {"mode":"checked"}
+  v60:u64 = int.cast(v46) {"mode":"checked"}
+  ret(v58,v59,v60)
+end
+fn year_parts(year:i64) -> (u64,u64,u64) effects(trap) entry(entry)
+block entry(year:i64)
+  v1:i64 = const() {"value":0}
+  v2:bool = compare.lt(year,v1)
+  v3:i64 = int.sub.checked(v1,year)
+  v4:i64 = select(v2,v3,year)
+  v5:u64 = int.cast(v4) {"mode":"checked"}
+  v6:u64 = const() {"value":10000}
+  v7:bool = compare.lt(v5,v6)
+  v8:u64 = const() {"value":4}
+  v9:u64 = const() {"value":100000}
+  v10:bool = compare.lt(v5,v9)
+  v11:u64 = const() {"value":5}
+  v12:u64 = const() {"value":6}
+  v13:u64 = select(v10,v11,v12)
+  v14:u64 = select(v7,v8,v13)
+  v15:u64 = const() {"value":45}
+  v16:i64 = const() {"value":9999}
+  v17:bool = compare.gt(year,v16)
+  v18:u64 = const() {"value":43}
+  v19:u64 = const() {"value":0}
+  v20:u64 = select(v17,v18,v19)
+  v21:u64 = select(v2,v15,v20)
+  ret(v5,v14,v21)
+end
+fn fraction_digits(nanos:u64,precision:u64) -> (u64) effects(trap) entry(entry)
+block entry(nanos:u64,precision:u64)
+  v1:u64 = const() {"value":0}
+  v2:u64 = const() {"value":3}
+  v3:u64 = const() {"value":6}
+  v4:u64 = const() {"value":9}
+  v5:u64 = const() {"value":1000000000}
+  v6:u64 = int.rem.checked(nanos,v5)
+  v7:u64 = const() {"value":1000000}
+  v8:u64 = int.rem.checked(v6,v7)
+  v9:bool = compare.eq(v8,v1)
+  v10:u64 = const() {"value":1000}
+  v11:u64 = int.rem.checked(v6,v10)
+  v12:bool = compare.eq(v11,v1)
+  v13:bool = compare.eq(v6,v1)
+  v14:u64 = select(v12,v3,v4)
+  v15:u64 = select(v9,v2,v14)
+  v16:u64 = select(v13,v1,v15)
+  v17:bool = compare.eq(precision,v1)
+  v18:u64 = const() {"value":1}
+  v19:bool = compare.eq(precision,v18)
+  v20:u64 = const() {"value":2}
+  v21:bool = compare.eq(precision,v20)
+  v22:bool = compare.eq(precision,v2)
+  v23:u64 = select(v22,v4,v16)
+  v24:u64 = select(v21,v3,v23)
+  v25:u64 = select(v19,v2,v24)
+  v26:u64 = select(v17,v1,v25)
+  ret(v26)
+end
+fn measure(operation:u64,seconds:i64,nanos:u64,precision:u64,z:u64) -> (u64) effects(trap) entry(entry)
+block entry(operation:u64,seconds:i64,nanos:u64,precision:u64,z:u64)
+  v1:i64,v2:u64,v3:u64 = call(seconds) {"function":"civil_date"}
+  v4:u64,v5:u64,v6:u64 = call(v1) {"function":"year_parts"}
+  v7:u64 = const() {"value":0}
+  v8:u64 = const() {"value":1}
+  v9:bool = compare.eq(v6,v7)
+  v10:u64 = select(v9,v7,v8)
+  v11:u64 = int.add.checked(v5,v10)
+  v12:u64 = const() {"value":6}
+  v13:u64 = int.add.checked(v11,v12)
+  v14:bool = compare.eq(operation,v8)
+  v15:u64 = const() {"value":5}
+  v16:bool = compare.eq(operation,v15)
+  v17:bool = bool.or(v14,v16)
+  v18:u64 = const() {"value":15}
+  v19:u64 = int.add.checked(v11,v18)
+  v20:u64 = const() {"value":12}
+  v21:u64 = int.add.checked(v11,v20)
+  v22:u64 = const() {"value":4}
+  v23:u64 = int.add.checked(v19,v22)
+  v24:u64 = const() {"value":9}
+  v25:bool = compare.eq(operation,v24)
+  v26:u64 = const() {"value":4}
+  v27:u64 = select(v25,v26,precision)
+  v28:u64 = call(nanos,v27) {"function":"fraction_digits"}
+  v29:bool = compare.eq(v28,v7)
+  v30:u64 = int.add.checked(v28,v8)
+  v31:u64 = select(v29,v7,v30)
+  v32:bool = compare.eq(z,v8)
+  v33:u64 = const() {"value":6}
+  v34:u64 = select(v32,v8,v33)
+  v35:u64 = int.add.checked(v19,v31)
+  v36:u64 = int.add.checked(v35,v34)
+  v37:u64 = const() {"value":8}
+  v38:bool = compare.eq(operation,v37)
+  v39:u64 = const() {"value":4}
+  v40:bool = compare.eq(operation,v39)
+  v41:u64 = const() {"value":6}
+  v42:bool = compare.eq(operation,v41)
+  v43:u64 = select(v42,v21,v19)
+  v44:u64 = select(v40,v23,v43)
+  v45:u64 = select(v38,v36,v44)
+  v46:u64 = const() {"value":2}
+  v47:bool = compare.eq(operation,v46)
+  v48:u64 = const() {"value":8}
+  v49:u64 = select(v47,v48,v45)
+  v50:u64 = select(v17,v13,v49)
+  v51:u64 = int.add.checked(v19,v31)
+  v52:u64 = const() {"value":4}
+  v53:u64 = int.add.checked(v51,v52)
+  v54:u64 = const() {"value":9}
+  v55:bool = compare.eq(operation,v54)
+  v56:u64 = select(v55,v53,v50)
+  ret(v56)
+end
+fn clock_parts(seconds:i64,nanos:u64) -> (u64,u64,u64) effects(trap) entry(entry)
+block entry(seconds:i64,nanos:u64)
+  v1:i64 = const() {"value":86400}
+  v2:i64 = call(seconds,v1) {"function":"floor_div"}
+  v3:i64 = int.mul.checked(v2,v1)
+  v4:i64 = int.sub.checked(seconds,v3)
+  v5:u64 = int.cast(v4) {"mode":"checked"}
+  v6:u64 = const() {"value":60}
+  v7:u64 = const() {"value":3600}
+  v8:u64 = int.div.checked(v5,v7)
+  v9:u64 = int.div.checked(v5,v6)
+  v10:u64 = int.rem.checked(v9,v6)
+  v11:u64 = int.rem.checked(v5,v6)
+  v12:u64 = const() {"value":1000000000}
+  v13:u64 = int.div.checked(nanos,v12)
+  v14:u64 = int.add.checked(v11,v13)
+  ret(v8,v10,v14)
+end
+fn write_unsigned(output:mutbuf,position:usize,value:u64,width:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,value:u64,width:usize)
+  v1:usize = int.add.checked(position,width)
+  jump loop(output,v1,value,width,v1)
+block loop(loop_output:mutbuf,loop_cursor:usize,loop_value:u64,loop_left:usize,loop_end:usize)
+  v2:usize = const() {"value":0}
+  v3:bool = compare.gt(loop_left,v2)
+  branch v3 digit(loop_output,loop_cursor,loop_value,loop_left,loop_end) done(loop_end)
+block digit(digit_output:mutbuf,digit_cursor:usize,digit_value:u64,digit_left:usize,digit_end:usize)
+  v4:usize = const() {"value":1}
+  v5:usize = int.sub.checked(digit_cursor,v4)
+  v6:u64 = const() {"value":10}
+  v7:u64 = int.rem.checked(digit_value,v6)
+  v8:u64 = const() {"value":48}
+  v9:u64 = int.add.checked(v7,v8)
+  v10:u8 = int.cast(v9) {"mode":"checked"}
+  _ = buffer.store(digit_output,v5,v10)
+  v11:u64 = int.div.checked(digit_value,v6)
+  v12:usize = int.sub.checked(digit_left,v4)
+  jump loop(digit_output,v5,v11,v12,digit_end)
+block done(done_end:usize)
+  ret(done_end)
+end
+fn emit_ascii(output:mutbuf,position:usize,octets:u64,count:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,octets:u64,count:usize)
+  jump loop(output,position,octets,count)
+block loop(loop_output:mutbuf,loop_position:usize,loop_octets:u64,loop_count:usize)
+  v1:usize = const() {"value":0}
+  v2:bool = compare.gt(loop_count,v1)
+  branch v2 byte(loop_output,loop_position,loop_octets,loop_count) done(loop_position)
+block byte(byte_output:mutbuf,byte_position:usize,byte_octets:u64,byte_count:usize)
+  v3:u8 = int.cast(byte_octets) {"mode":"wrap"}
+  _ = buffer.store(byte_output,byte_position,v3)
+  v4:usize = const() {"value":1}
+  v5:usize = int.add.checked(byte_position,v4)
+  v6:u64 = const() {"value":256}
+  v7:u64 = int.div.checked(byte_octets,v6)
+  v8:usize = int.sub.checked(byte_count,v4)
+  jump loop(byte_output,v5,v7,v8)
+block done(done_position:usize)
+  ret(done_position)
+end
+fn emit_separator(output:mutbuf,position:usize,octet:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,octet:u64)
+  v1:u64 = const() {"value":0}
+  v2:bool = compare.eq(octet,v1)
+  v3:usize = const() {"value":0}
+  v4:usize = const() {"value":1}
+  v5:usize = select(v2,v3,v4)
+  v6:usize = call(output,position,octet,v5) {"function":"emit_ascii"}
+  ret(v6)
+end
+fn write_year(output:mutbuf,position:usize,year:i64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,year:i64)
+  v1:u64,v2:u64,v3:u64 = call(year) {"function":"year_parts"}
+  v4:usize = call(output,position,v3) {"function":"emit_separator"}
+  v5:usize = int.cast(v2) {"mode":"checked"}
+  v6:usize = call(output,v4,v1,v5) {"function":"write_unsigned"}
+  ret(v6)
+end
+fn write_date(output:mutbuf,position:usize,seconds:i64,operation:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,seconds:i64,operation:u64)
+  v1:i64,v2:u64,v3:u64 = call(seconds) {"function":"civil_date"}
+  v4:usize = call(output,position,v1) {"function":"write_year"}
+  v5:u64 = const() {"value":5}
+  v6:bool = compare.eq(operation,v5)
+  v7:u64 = const() {"value":47}
+  v8:u64 = const() {"value":6}
+  v9:bool = compare.eq(operation,v8)
+  v10:u64 = const() {"value":0}
+  v11:u64 = const() {"value":45}
+  v12:u64 = select(v9,v10,v11)
+  v13:u64 = select(v6,v7,v12)
+  v14:usize = call(output,v4,v13) {"function":"emit_separator"}
+  v15:usize = const() {"value":2}
+  v16:usize = call(output,v14,v2,v15) {"function":"write_unsigned"}
+  v17:usize = call(output,v16,v13) {"function":"emit_separator"}
+  v18:usize = call(output,v17,v3,v15) {"function":"write_unsigned"}
+  ret(v18)
+end
+fn write_time(output:mutbuf,position:usize,seconds:i64,nanos:u64,operation:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,seconds:i64,nanos:u64,operation:u64)
+  v1:u64,v2:u64,v3:u64 = call(seconds,nanos) {"function":"clock_parts"}
+  v4:u64 = const() {"value":6}
+  v5:bool = compare.eq(operation,v4)
+  v6:u64 = const() {"value":0}
+  v7:u64 = const() {"value":7}
+  v8:bool = compare.eq(operation,v7)
+  v9:u64 = const() {"value":45}
+  v10:u64 = const() {"value":58}
+  v11:u64 = select(v8,v9,v10)
+  v12:u64 = select(v5,v6,v11)
+  v13:usize = const() {"value":2}
+  v14:usize = call(output,position,v1,v13) {"function":"write_unsigned"}
+  v15:usize = call(output,v14,v12) {"function":"emit_separator"}
+  v16:usize = call(output,v15,v2,v13) {"function":"write_unsigned"}
+  v17:usize = call(output,v16,v12) {"function":"emit_separator"}
+  v18:usize = call(output,v17,v3,v13) {"function":"write_unsigned"}
+  ret(v18)
+end
+fn write_fraction(output:mutbuf,position:usize,nanos:u64,precision:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,nanos:u64,precision:u64)
+  v1:u64 = call(nanos,precision) {"function":"fraction_digits"}
+  v2:u64 = const() {"value":0}
+  v3:bool = compare.eq(v1,v2)
+  branch v3 none(position) fraction(output,position,nanos,v1)
+block none(none_position:usize)
+  ret(none_position)
+block fraction(fraction_output:mutbuf,fraction_position:usize,fraction_nanos:u64,fraction_digits:u64)
+  v4:u64 = const() {"value":46}
+  v5:usize = call(fraction_output,fraction_position,v4) {"function":"emit_separator"}
+  v6:u64 = const() {"value":3}
+  v7:bool = compare.eq(fraction_digits,v6)
+  v8:u64 = const() {"value":1000000}
+  v9:u64 = const() {"value":6}
+  v10:bool = compare.eq(fraction_digits,v9)
+  v11:u64 = const() {"value":1000}
+  v12:u64 = const() {"value":1}
+  v13:u64 = select(v10,v11,v12)
+  v14:u64 = select(v7,v8,v13)
+  v15:u64 = const() {"value":1000000000}
+  v16:u64 = int.rem.checked(fraction_nanos,v15)
+  v17:u64 = int.div.checked(v16,v14)
+  v18:usize = int.cast(fraction_digits) {"mode":"checked"}
+  v19:usize = call(fraction_output,v5,v17,v18) {"function":"write_unsigned"}
+  ret(v19)
+end
+fn finish(output:mutbuf,position:usize,operation:u64,nanos:u64,precision:u64,z:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,position:usize,operation:u64,nanos:u64,precision:u64,z:u64)
+  v1:u64 = const() {"value":8}
+  v2:bool = compare.eq(operation,v1)
+  v3:u64 = const() {"value":9}
+  v4:bool = compare.eq(operation,v3)
+  v5:bool = bool.or(v2,v4)
+  branch v5 rfc(output,position,operation,nanos,precision,z) layout(output,position,operation)
+block rfc(rfc_output:mutbuf,rfc_position:usize,rfc_operation:u64,rfc_nanos:u64,rfc_precision:u64,rfc_z:u64)
+  v6:u64 = const() {"value":9}
+  v7:bool = compare.eq(rfc_operation,v6)
+  v8:u64 = const() {"value":4}
+  v9:u64 = select(v7,v8,rfc_precision)
+  v10:usize = call(rfc_output,rfc_position,rfc_nanos,v9) {"function":"write_fraction"}
+  v11:u64 = const() {"value":1}
+  v12:bool = compare.eq(rfc_z,v11)
+  v13:u64 = const() {"value":1129600288}
+  v14:u64 = const() {"value":90}
+  v15:u64 = const() {"value":52983692800043}
+  v16:u64 = select(v12,v14,v15)
+  v17:u64 = select(v7,v13,v16)
+  v18:usize = const() {"value":4}
+  v19:usize = const() {"value":1}
+  v20:usize = const() {"value":6}
+  v21:usize = select(v12,v19,v20)
+  v22:usize = select(v7,v18,v21)
+  v23:usize = call(rfc_output,v10,v17,v22) {"function":"emit_ascii"}
+  ret(v23)
+block layout(layout_output:mutbuf,layout_position:usize,layout_operation:u64)
+  v24:u64 = const() {"value":4}
+  v25:bool = compare.eq(layout_operation,v24)
+  v26:u64 = const() {"value":6}
+  v27:bool = compare.eq(layout_operation,v26)
+  v28:u64 = const() {"value":1129600288}
+  v29:u64 = const() {"value":90}
+  v30:u64 = select(v25,v28,v29)
+  v31:usize = const() {"value":4}
+  v32:usize = const() {"value":1}
+  v33:usize = const() {"value":0}
+  v34:usize = select(v27,v32,v33)
+  v35:usize = select(v25,v31,v34)
+  v36:usize = call(layout_output,layout_position,v30,v35) {"function":"emit_ascii"}
+  ret(v36)
+end
+fn render(output:mutbuf,operation:u64,seconds:i64,nanos:u64,precision:u64,z:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,operation:u64,seconds:i64,nanos:u64,precision:u64,z:u64)
+  v1:u64 = const() {"value":2}
+  v2:bool = compare.eq(operation,v1)
+  branch v2 clock(output,operation,seconds,nanos) date(output,operation,seconds,nanos,precision,z)
+block clock(clock_output:mutbuf,clock_operation:u64,clock_seconds:i64,clock_nanos:u64)
+  v3:usize = const() {"value":64}
+  v4:usize = call(clock_output,v3,clock_seconds,clock_nanos,clock_operation) {"function":"write_time"}
+  ret(v4)
+block date(date_output:mutbuf,date_operation:u64,date_seconds:i64,date_nanos:u64,date_precision:u64,date_z:u64)
+  v5:usize = const() {"value":64}
+  v6:usize = call(date_output,v5,date_seconds,date_operation) {"function":"write_date"}
+  v7:u64 = const() {"value":1}
+  v8:bool = compare.eq(date_operation,v7)
+  v9:u64 = const() {"value":5}
+  v10:bool = compare.eq(date_operation,v9)
+  v11:bool = bool.or(v8,v10)
+  branch v11 done(v6) datetime(date_output,date_operation,date_seconds,date_nanos,date_precision,date_z,v6)
+block datetime(datetime_output:mutbuf,datetime_operation:u64,datetime_seconds:i64,datetime_nanos:u64,datetime_precision:u64,datetime_z:u64,datetime_position:usize)
+  v12:u64 = const() {"value":9}
+  v13:bool = compare.eq(datetime_operation,v12)
+  v14:u64 = const() {"value":3}
+  v15:bool = compare.eq(datetime_operation,v14)
+  v16:u64 = const() {"value":4}
+  v17:bool = compare.eq(datetime_operation,v16)
+  v18:bool = bool.or(v15,v17)
+  v19:bool = bool.or(v13,v18)
+  v20:u64 = const() {"value":32}
+  v21:u64 = const() {"value":84}
+  v22:u64 = select(v19,v20,v21)
+  v23:usize = call(datetime_output,datetime_position,v22) {"function":"emit_separator"}
+  v24:usize = call(datetime_output,v23,datetime_seconds,datetime_nanos,datetime_operation) {"function":"write_time"}
+  v25:usize = call(datetime_output,v24,datetime_operation,datetime_nanos,datetime_precision,datetime_z) {"function":"finish"}
+  ret(v25)
+block done(done_position:usize)
+  ret(done_position)
+end
+fn publish(output:mutbuf,operation:u64,seconds:u64,nanos:u64,precision:u64,z:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,operation:u64,seconds:u64,nanos:u64,precision:u64,z:u64)
+  v1:i64 = int.cast(seconds) {"mode":"wrap"}
+  v2:usize = call(output,operation,v1,nanos,precision,z) {"function":"render"}
+  v3:u64 = int.cast(v2) {"mode":"checked"}
+  v4:u64 = const() {"value":64}
+  v5:u64 = int.sub.checked(v3,v4)
+  v6:u64 = const() {"value":1}
+  v7:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,v7,v6)
+  v8:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,v8,operation)
+  v9:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,v9,seconds)
+  v10:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,v10,nanos)
+  v11:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,v11,precision)
+  v12:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,v12,z)
+  v13:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,v13,v5)
+  v14:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,v14,v3)
+  v15:u32 = int.cast(v2) {"mode":"checked"}
+  ret(v15)
+end
+fn floor_div(numerator:i64,denominator:i64) -> (i64) effects(trap) entry(entry)
+block entry(numerator:i64,denominator:i64)
+  quotient:i64 = int.div.checked(numerator,denominator)
+  remainder:i64 = int.rem.checked(numerator,denominator)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  negative:bool = compare.lt(remainder,zero)
+  adjustment:i64 = select(negative,one,zero)
+  result:i64 = int.sub.checked(quotient,adjustment)
+  ret(result)
+end
+fn timestamp_valid(seconds:i64,nanos:u64) -> (bool) effects(trap) entry(entry)
+block entry(seconds:i64,nanos:u64)
+  minimum:i64 = const() {"value":-8334601228800}
+  maximum:i64 = const() {"value":8210266876799}
+  after_minimum:bool = compare.ge(seconds,minimum)
+  before_maximum:bool = compare.le(seconds,maximum)
+  range_ok:bool = bool.and(after_minimum,before_maximum)
+  branch range_ok fraction(seconds,nanos) invalid()
+block fraction(fraction__fraction_seconds:i64,fraction__fraction_nanos:u64)
+  fraction__minute:i64 = const() {"value":60}
+  fraction__last:i64 = const() {"value":59}
+  fraction__billion:u64 = const() {"value":1000000000}
+  fraction__two_billion:u64 = const() {"value":2000000000}
+  fraction__minute_index:i64 = call(fraction__fraction_seconds,fraction__minute) {"function":"floor_div"}
+  fraction__minute_start:i64 = int.mul.checked(fraction__minute_index,fraction__minute)
+  fraction__within_minute:i64 = int.sub.checked(fraction__fraction_seconds,fraction__minute_start)
+  fraction__leap_position:bool = compare.eq(fraction__within_minute,fraction__last)
+  fraction__ordinary:bool = compare.lt(fraction__fraction_nanos,fraction__billion)
+  fraction__fraction_bound:bool = compare.lt(fraction__fraction_nanos,fraction__two_billion)
+  fraction__position_ok:bool = bool.or(fraction__ordinary,fraction__leap_position)
+  fraction__valid:bool = bool.and(fraction__fraction_bound,fraction__position_ok)
+  ret(fraction__valid)
+block invalid()
+  invalid__no:bool = const() {"value":false}
+  ret(invalid__no)
+end

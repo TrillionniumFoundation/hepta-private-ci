@@ -1,0 +1,1924 @@
+{
+  "schema": "codex.hia.model-metadata-lookup-buffer-contract.v1",
+  "module": "model_metadata_lookup",
+  "status": "registered native opt-in source; actual qualification pending",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_revision": "a339c923deb7bd548a2a295bc2d1d334860f5eac",
+  "semantic_reference": {
+    "revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+    "tree": "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0",
+    "path": "codex-rs/models-manager/src/manager.rs",
+    "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+    "functions": [
+      "find_model_by_longest_prefix",
+      "find_model_by_namespaced_suffix",
+      "construct_model_info_from_candidates"
+    ],
+    "unchanged_model_construction_path": "codex-rs/models-manager/src/model_info.rs",
+    "unchanged_model_construction_sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+    "complete_model_type_source": {
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "bytes": 66104,
+      "sha256": "a43fdd32e2466e22eb17d8af91a8d3292fa940b90e1e456e54b9af6cc382c845",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57"
+    }
+  },
+  "memory_profile": {
+    "name": "model-metadata-owned-slice-extents-v1",
+    "maximum_buffer_extent": 9223372036854775807,
+    "source": "Actual immutable caller-owned Rust slice; complete frame, no artificial string or candidate-count limit.",
+    "output": "Actual exclusive caller-owned Rust slice; at least 64 bytes after request validation.",
+    "workspace": "Actual exclusive Rust slice of exactly zero bytes; never dereferenced.",
+    "dedicated_bridge_required": true,
+    "full_B3_required": true,
+    "seed_only_rejected": true,
+    "existing_borrowed_invoke_changed": false,
+    "existing_locked_1MiB_profile_changed": false,
+    "existing_candidate_profile_changed": false,
+    "over_1MiB_actual_object_gate_required": true
+  },
+  "request_bytes": "32 + query UTF-8 bytes + sum(8 + each candidate slug UTF-8 bytes)",
+  "response_bytes": 64,
+  "workspace_bytes": 0,
+  "request": {
+    "endian": "little",
+    "header_words": [
+      "schema=1",
+      "candidate_count full u64 subject only to actual frame extent",
+      "query byte length full u64 subject only to actual frame extent",
+      "reserved=0"
+    ],
+    "payload": "Complete query bytes followed by candidate_count records, each [LE u64 byte length, exact UTF-8 slug bytes]. Exact source end required. No padding.",
+    "utf8": "Full canonical UTF-8; empty strings and embedded NUL are valid. Reject overlong encodings, isolated continuation bytes, surrogates, values above U+10FFFF and incomplete sequences.",
+    "counts": "Before walking records, count <= remaining_bytes / 8. Each length is bounded by remaining_bytes before casting or adding.",
+    "business_domain": "Every valid Rust str query and every ordered candidate slice representable by actual safe slices. No sorting, deduplication, slug cap, list cap, trimming, case folding or Unicode normalization."
+  },
+  "response": {
+    "words": [
+      "schema=1",
+      "kind:0 no match, 1 direct query, 2 namespaced suffix",
+      "candidate index, or u64::MAX for no match",
+      "selected candidate slug byte length, or zero for no match",
+      "original query byte length",
+      "original candidate count",
+      "complete source frame bytes",
+      "matched query offset: zero for none/direct, suffix byte offset for suffix"
+    ],
+    "success_return": 64,
+    "no_match": "kind=0, index=u64::MAX, selected length=0, offset=0; all request extent echoes remain exact.",
+    "typed_admission": "Exact written/reply lengths, schema, three request extent echoes, kind/index range, selected object's slug length, offset range/UTF-8 boundary and preceding slash for suffix. Admission performs no longest-prefix scan or namespace search.",
+    "scope_limit": "Structural reply admission is not authentication against coordinated replacement of every consistent field; functional equivalence requires actual original/current full-object execution."
+  },
+  "selection_semantics": [
+    "Scan the complete original query first, in input candidate order. Empty candidate slug matches any query.",
+    "Replace the selected candidate only when its matching slug is strictly longer in UTF-8 bytes. Equal lengths and duplicates retain the first.",
+    "A direct match always wins, regardless of namespace grammar or any slash in the remainder.",
+    "Only after no direct match, consider the first slash. Namespace must be nonempty and consist only of ASCII A-Z, a-z, 0-9, underscore or hyphen; the suffix must contain no second slash.",
+    "Unavailable namespace fallback is an ordinary no-match result, not INVALID.",
+    "Apply the same ordered longest-prefix scan to an eligible suffix.",
+    "Rust clones the selected complete ModelInfo once for the original construction; it replaces slug with the original query, sets used_fallback_model_metadata=false, and calls the original with_config_overrides.",
+    "No match takes the existing model_info_from_slug and its warning, followed by the existing overrides. No host selection fallback on native/ABI failure."
+  ],
+  "abi_rejection": {
+    "4294967294": "Complete valid request and zero workspace with output capacity below 64.",
+    "4294967295": "Any actual/declared extent greater than isize::MAX, nonempty workspace, missing/invalid header, malformed lengths, noncanonical UTF-8 or trailing bytes.",
+    "output_and_workspace_unchanged_on_rejection": true,
+    "source_always_unchanged": true,
+    "output_tail_unchanged_on_success": true
+  },
+  "error_order": [
+    "Validate all three raw extent declarations, zero workspace and source header availability before data reads.",
+    "Validate schema/reserved fields, every length, complete query and all candidate UTF-8, and exact source end before any output capacity result.",
+    "Only a fully valid frame can return SHORT_OUTPUT.",
+    "Selection and namespace availability produce a valid result, including no match. Write exactly 64 bytes only after all shape/capacity checks."
+  ],
+  "qualification_requirements": {
+    "status": "pending; no qualification transferred from model-cache freshness or another module",
+    "whole_object_cases": 1131,
+    "rust_profiles": [
+      "original-checked",
+      "original-optimized",
+      "current-default-checked",
+      "current-default-optimized",
+      "current-native-checked",
+      "current-native-optimized"
+    ],
+    "actual_native_symbols": [
+      "f0",
+      "codex_hia_model_metadata_lookup"
+    ],
+    "cargo_capture_timeout_seconds": 1800,
+    "rust_compile_timeout_seconds": 300,
+    "rust_execute_timeout_seconds": 60,
+    "raw_execute_timeout_seconds": 60,
+    "cleanup_seconds": 3,
+    "full_original_source_required": true,
+    "complete_model_info_results_and_overrides_required": true,
+    "actual_source_over_1MiB_required": true,
+    "all_original_owner_tests_preserved": true,
+    "required_future_evidence": [
+      "Frozen original whole manager/model_info/types and original tests",
+      "Complete ordered corpus from original Rust; no Python expected-selection oracle",
+      "Actual current default/native whole ModelInfo outputs and warning/override behavior",
+      "Both raw exports including invalid/short/no-write/source/output-tail guards",
+      "Actual dedicated safe bridge on complete >1 MiB requests",
+      "B3 build/toolchain exact memory profile admission",
+      "Complete original models-manager default/native owner inventory and JUnit"
+    ],
+    "complete_candidate_objects": 21936,
+    "input_bytes": 44384607,
+    "input_sha256": "23e761f6e5c973da29bdd0a8829d384a78e30d96f3809b49cf9cdc863f8644a9",
+    "actual_source_frames_over_one_mib": 5
+  },
+  "historical_qualification_transferred": false,
+  "whole_owner_complete": false,
+  "source_bytes": 30246,
+  "source_sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2",
+  "source_git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9",
+  "original_source_manifest_sha256": "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884",
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 426775,
+      "sha256": "8a63f6f29a2fa48d7cdacd6bd3e3738038edbb2486f8e7041c268e638066d198",
+      "git_blob": "22a1ce53e0118b9a37d73e91dec29e9c25c63a4b"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 24979,
+      "sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6",
+      "git_blob": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/app-server/Cargo.toml",
+      "bytes": 5521,
+      "sha256": "4c34c3a71c067a6446ec5f06c7aa2ed7277f6032ac51548ce59854fc027246bc",
+      "git_blob": "d4773fd97d229d79a6328f0ad6361217099bf595"
+    },
+    {
+      "path": "codex-rs/cli/Cargo.toml",
+      "bytes": 4741,
+      "sha256": "51d9bf3d29b949847ff91fcacdf31a7186f863aa88dfd24ec410e7bced327067",
+      "git_blob": "a3774639f66095240c0606e2f531211518aa0650"
+    },
+    {
+      "path": "codex-rs/core/Cargo.toml",
+      "bytes": 6688,
+      "sha256": "0b7495eb70c3129f9768fdceb8eeab5a15b0ac0ed2f9737471f244548162a740",
+      "git_blob": "02ebd98bd864fd5b758c9ac0832304c443a64173"
+    },
+    {
+      "path": "codex-rs/exec/Cargo.toml",
+      "bytes": 2354,
+      "sha256": "53585d2f0f03e3477523a224bac2aec1eb49ab90457cb40e47f498a112cd28a9",
+      "git_blob": "413728545ea4ff080dbb6fe25072a82e13073d50"
+    },
+    {
+      "path": "codex-rs/models-manager/BUILD.bazel",
+      "bytes": 203,
+      "sha256": "821976d20883d59f0e099344127d6db365ba279ac73c556bb67735ff9d591aef",
+      "git_blob": "584b00056f15be0e1074634afb4b12225b7e7293"
+    },
+    {
+      "path": "codex-rs/models-manager/Cargo.toml",
+      "bytes": 1287,
+      "sha256": "be8a66da7a5ed98b12ae2c31b87a9813d6026b92e20ae685e78395a3ad0e793b",
+      "git_blob": "23870c49a779892591bfb81d086429522df4341d"
+    },
+    {
+      "path": "codex-rs/models-manager/models.json",
+      "bytes": 424117,
+      "sha256": "eb0d7b9a5dcaf103895c5f8a14c16b269df46e039b375a55ba97f6238542d2ed",
+      "git_blob": "0c4137ad9560e1ac7b9baf1adc95dbc7051e2b6c"
+    },
+    {
+      "path": "codex-rs/models-manager/prompt.md",
+      "bytes": 20903,
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807",
+      "git_blob": "907ff8b877026871b088f01f4366cea36e1f02cd"
+    },
+    {
+      "path": "codex-rs/models-manager/src/cache.rs",
+      "bytes": 8650,
+      "sha256": "81860aa9684d59d7c58e856b162ecc69dd981ccae35389e4e717c2845bc32b61",
+      "git_blob": "a03dfacc834c6522d0376e3e3812909d98d61b49"
+    },
+    {
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets.rs",
+      "bytes": 2277,
+      "sha256": "cc438ddcc2f2e7a8311a23c977ad1d9aeee5ab79d7d2382fb7c488202db98fa8",
+      "git_blob": "72731c52d34a8151cc2825c5029d39ef0833605a"
+    },
+    {
+      "path": "codex-rs/models-manager/src/collaboration_mode_presets_tests.rs",
+      "bytes": 1321,
+      "sha256": "bc7921892970e49014f4ea68b9540ab7e40f325fa3b5e82c2459a5d27fbce624",
+      "git_blob": "4e21d6d350d35672254f521dfe73f9d4f358479c"
+    },
+    {
+      "path": "codex-rs/models-manager/src/config.rs",
+      "bytes": 478,
+      "sha256": "22028a78ec4b257148e57f4fbd906abaeef0614020cefe0f1fe7a3ae0deaf90e",
+      "git_blob": "6c32d548a420637dc11416e7884a513f66c8d571"
+    },
+    {
+      "path": "codex-rs/models-manager/src/hia_native_model_cache_freshness.rs",
+      "bytes": 3414,
+      "sha256": "450d2f1bd34ab0259b140825e00bd07f3321badabc975f00e66aeb22dd1501e8",
+      "git_blob": "7ac16a81bc28586a7ce957b63eb72793078501d7"
+    },
+    {
+      "path": "codex-rs/models-manager/src/hia_native_model_metadata_lookup.rs",
+      "bytes": 4708,
+      "sha256": "1152d8f24bf57653fc7f1878d86432de2fd1700ebaebc9716125d460d204dfc8",
+      "git_blob": "94ebd05b1f3a0a3a4c478e779d80f3b18a39bbd0"
+    },
+    {
+      "path": "codex-rs/models-manager/src/hia_native_model_metadata_lookup_tests.rs",
+      "bytes": 8820,
+      "sha256": "e39c8f25e5aa50e10a52949ebb64198092c87faf3a449b45c73ffcb1a9c8761b",
+      "git_blob": "48fa860432847d22cfcabb2a20900b8bcedf3839"
+    },
+    {
+      "path": "codex-rs/models-manager/src/lib.rs",
+      "bytes": 936,
+      "sha256": "b4d4ffbc205a248032f57e6332c139cd79d5fb60ea513bd48b7d876c45cbd4f1",
+      "git_blob": "026e979a515c363b1c76eb7dd13e84218c2e2bc7"
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager.rs",
+      "bytes": 24274,
+      "sha256": "eed0550e4f42d9956d63e02636298b4b952f4073755f92d59c9a7c3ad45f6b4a",
+      "git_blob": "3055482c3738bf7d54a72813730d716c98574be6"
+    },
+    {
+      "path": "codex-rs/models-manager/src/manager_tests.rs",
+      "bytes": 49781,
+      "sha256": "05713e18068ec138faad0c86bf0e3157978e4023c8123cc4db8995186bf486f5",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info.rs",
+      "bytes": 8961,
+      "sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info_overrides_tests.rs",
+      "bytes": 1443,
+      "sha256": "a25fc22b29b53ca2347b8e47f82bb246c55e5dc7e7c1b45923c02e526ec61138",
+      "git_blob": "c499938ed47c6f146022c63fd79d9a701cc0d668"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_info_tests.rs",
+      "bytes": 10928,
+      "sha256": "2b0bc771631e424b8921e869893d3eff47c2624785116634ea95b1b09a72b13d",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45"
+    },
+    {
+      "path": "codex-rs/models-manager/src/model_presets.rs",
+      "bytes": 383,
+      "sha256": "5c633e7bb89320a674c2f14f65ca9e076c34711daeba2a87efc5bab026d88ac3",
+      "git_blob": "0039b52eaa02ff80f8700a3cd0664d745e001050"
+    },
+    {
+      "path": "codex-rs/models-manager/src/test_support.rs",
+      "bytes": 1357,
+      "sha256": "f94d3a9c3add3263d5b7cf6a536886ac414391a819227353be8087a5d60bd4e7",
+      "git_blob": "7397231689175eae5f8ab3bfc1bf1ef201e9ff7d"
+    },
+    {
+      "path": "codex-rs/protocol/BUILD.bazel",
+      "bytes": 169,
+      "sha256": "01c2bdadfb7e0d280f892e1bbc82227d71f21f41bff4029a50c7450868b45fe1",
+      "git_blob": "1058438516b004cb27a27e83fd67a079e1eae3a8"
+    },
+    {
+      "path": "codex-rs/protocol/Cargo.toml",
+      "bytes": 2121,
+      "sha256": "b3b60b9398760611d71752760fd0ad77c7de126023d278c6024af53d5419a492",
+      "git_blob": "4fc1bd4b8f69b271b97ca533c97e05ad9d1d8aee"
+    },
+    {
+      "path": "codex-rs/protocol/README.md",
+      "bytes": 442,
+      "sha256": "238a7bcf1e272eeda6ea62675ef031e11fb0b5c590cb49188a9e611b4b19e0b1",
+      "git_blob": "7120d9f3b3f4fa3ea7cfd85fe36442238018bb43"
+    },
+    {
+      "path": "codex-rs/protocol/src/account.rs",
+      "bytes": 9130,
+      "sha256": "8a24048aa3bcd3fa64b971626eeb25166c5f93c80b921f19b6af7dedd9b84080",
+      "git_blob": "d9aa9ebf5732a4c22a9afc45f888c9b5c115df98"
+    },
+    {
+      "path": "codex-rs/protocol/src/agent_path.rs",
+      "bytes": 6573,
+      "sha256": "18ddefda817a89b299cfbec14ea8e95ff4248e9fe5aca616656f39f7d5cfb045",
+      "git_blob": "c0ad8b734a94baedc96e93186ce6d8cc3d588ce3"
+    },
+    {
+      "path": "codex-rs/protocol/src/approvals.rs",
+      "bytes": 16976,
+      "sha256": "efe1678b8e53feb750bc4e61939cca5950d66391385d986c1076f4c1db34c822",
+      "git_blob": "44dc8d7d7c9728a69e0b153dc1e43e248aaab9bc"
+    },
+    {
+      "path": "codex-rs/protocol/src/auth.rs",
+      "bytes": 8498,
+      "sha256": "c7293c4b592e7429b6aeb969b15ba0cfe056729f33b09583912fec250b00c756",
+      "git_blob": "5f7debc617b3127e688c76741b310d9b0663c7ac"
+    },
+    {
+      "path": "codex-rs/protocol/src/capabilities.rs",
+      "bytes": 1702,
+      "sha256": "b10a49647fb9174736745fbd0f4ac85986aa842bec6565b27b2e4aee7bdf7df4",
+      "git_blob": "f9fe8dcc63a418a49fa780c62ce4ce6b81de7e82"
+    },
+    {
+      "path": "codex-rs/protocol/src/capabilities_tests.rs",
+      "bytes": 927,
+      "sha256": "4fcba7785e4ff50882262aee7140adb570fce1d274ae5a7c7a345116db71a7ab",
+      "git_blob": "05f713ee85c3ac642b23fdd53295eef7096c8bcb"
+    },
+    {
+      "path": "codex-rs/protocol/src/config_types.rs",
+      "bytes": 31582,
+      "sha256": "96b4050a2498275ba5a11da0021bc75d5fb2fd2c50802f0930629aa7716a282a",
+      "git_blob": "b5ac448ebca7f0ad7933b1361a9a6e2c1632a300"
+    },
+    {
+      "path": "codex-rs/protocol/src/dynamic_tools.rs",
+      "bytes": 5992,
+      "sha256": "d73d51aa0cd0e6318d6fc1faa890a3524301af0c3ba2b2dc0d071728b2caa402",
+      "git_blob": "bbe92b8fe0c75802cc1784d900926612b170a6b5"
+    },
+    {
+      "path": "codex-rs/protocol/src/environment.rs",
+      "bytes": 2526,
+      "sha256": "9ed254e417ec53892910fc4b566053fd91f1999623007ebb3c83c3086cd67ee8",
+      "git_blob": "21e7275ee383bffd6b6b2161e8cf132f66ae1ee3"
+    },
+    {
+      "path": "codex-rs/protocol/src/error.rs",
+      "bytes": 29933,
+      "sha256": "f55c16051f2cb942a5ec633d947011f9a6832e0e3612df33de021761241bc761",
+      "git_blob": "c5c4f267c0a84f565d3273f2b084dead2ae419a0"
+    },
+    {
+      "path": "codex-rs/protocol/src/error_tests.rs",
+      "bytes": 24597,
+      "sha256": "9c3b18cedc13249c9cc5cf9ff95ce8b33a602464870145ed758033605925139a",
+      "git_blob": "3e4dccd541ccbcbb26c09d4f6b9a4d3ea3106dfd"
+    },
+    {
+      "path": "codex-rs/protocol/src/exec_output.rs",
+      "bytes": 6616,
+      "sha256": "cb5a946e968546c36b68c01feaf558a32cb4e954974bdc42fd8b897095b6b44c",
+      "git_blob": "63675fe1d1046e74b6fa60b2c9de1196dabf49c3"
+    },
+    {
+      "path": "codex-rs/protocol/src/exec_output_tests.rs",
+      "bytes": 2541,
+      "sha256": "fb453ecd64d43285d38cf4d247a1a2b3de8091b9f7644bde9c8bc68711621dd9",
+      "git_blob": "8871daf83dd91787c3f087a0d65ac8536679c4ae"
+    },
+    {
+      "path": "codex-rs/protocol/src/items.rs",
+      "bytes": 25937,
+      "sha256": "8ccab0dcfc6cab58daab7c078c463aab3aa4579ff04b0a4b7c58e7822f13ce9b",
+      "git_blob": "feaf06387eb075152fb8e348bc4470ff717fd294"
+    },
+    {
+      "path": "codex-rs/protocol/src/legacy_events.rs",
+      "bytes": 25777,
+      "sha256": "872937f50000cd6b067e18ea36a367e9e614c5a2ae96c20f9ed738875bfa4f6b",
+      "git_blob": "498a8e7a732185892b98b416690050be9a64c4bf"
+    },
+    {
+      "path": "codex-rs/protocol/src/lib.rs",
+      "bytes": 1189,
+      "sha256": "67b5cd3fabf26be4a324954bb829a119a9f15b220eb31fdf9cff8dd089ca5b43",
+      "git_blob": "3a5abc9c9fba0e12639981f1ecd5988ea144e056"
+    },
+    {
+      "path": "codex-rs/protocol/src/local_media.rs",
+      "bytes": 3301,
+      "sha256": "ed8bddd5ceb21199df5ceb69ee698c52ab5b6256ae4bbef67fd61bbd983c0f7f",
+      "git_blob": "7e4cbd9dfdc90d2370569d55aa0d2131da91a0b9"
+    },
+    {
+      "path": "codex-rs/protocol/src/local_media_tests.rs",
+      "bytes": 4107,
+      "sha256": "26da9016912738317b2818e4ea96ee884dd086689c82260d68988a622afb6294",
+      "git_blob": "3d03c32620fe53ae99c734a23fde1a1c908fa764"
+    },
+    {
+      "path": "codex-rs/protocol/src/mcp.rs",
+      "bytes": 18448,
+      "sha256": "d6928b80bec014dd49d2ace80bcf7e5fdf284708218d087770890285048e0914",
+      "git_blob": "38850c4e925b33811fdbfdd485ed72af09ec01ba"
+    },
+    {
+      "path": "codex-rs/protocol/src/mcp_approval_meta.rs",
+      "bytes": 1289,
+      "sha256": "cd74c63a4e65389f80575f30ae231ffacc12f9e98eb5df5b95b3657ffe266156",
+      "git_blob": "4aebdd9e6777974e3357c64b5a8f8d5ea9049e8d"
+    },
+    {
+      "path": "codex-rs/protocol/src/mcp_policy.rs",
+      "bytes": 2976,
+      "sha256": "a3cf28e5927faaf600cff2e014afb11e11caea16991c8231273aa09a9ae4e12c",
+      "git_blob": "cb371c0c4338de9779251ec091f46af58390ec4d"
+    },
+    {
+      "path": "codex-rs/protocol/src/memory_citation.rs",
+      "bytes": 560,
+      "sha256": "37dc99601986fae386a737efb29d3af4636acad16bb7588af6206d8608812fd8",
+      "git_blob": "6706aea774a421b74811fc43f7f66f49be8346b1"
+    },
+    {
+      "path": "codex-rs/protocol/src/models.rs",
+      "bytes": 150095,
+      "sha256": "fedc0c42e2cee3f0e1ac9412690c11081286168d02f3473a039f2ade46cb6d09",
+      "git_blob": "e8bcab9c981c7e613dec75b3c42aa1ed091c9877"
+    },
+    {
+      "path": "codex-rs/protocol/src/models/executed_tool_calls.rs",
+      "bytes": 15388,
+      "sha256": "0d3e691c95a49ca12f4bfff01d70146bc556f90771665d0196665ed467f7fc42",
+      "git_blob": "668b06e11df41a3b7bfb55d62e61a91952ab3f33"
+    },
+    {
+      "path": "codex-rs/protocol/src/models/executed_tool_calls_tests.rs",
+      "bytes": 6941,
+      "sha256": "8c3c48fdbd8d299aaf8837c8915921c9a74c1d7edc7ec54af7565ec94f9c5ae3",
+      "git_blob": "e541f56b95ebc832af0f4ef98cb9b06f2245ff70"
+    },
+    {
+      "path": "codex-rs/protocol/src/models/item_metadata.rs",
+      "bytes": 310,
+      "sha256": "18069d6dfbfb3f3d66d08cb3c457c3f837e6226677897a1970e9934a51971583",
+      "git_blob": "eddd29ee58e54ebc893600bfd8dc816948e4cf9d"
+    },
+    {
+      "path": "codex-rs/protocol/src/models/item_metadata_tests.rs",
+      "bytes": 2360,
+      "sha256": "6b73eaf93b79747cf2e5d1dc35ee77f3fc3a6c4cfaeab41803ceeb2450a6769f",
+      "git_blob": "df8cfadfbd433adc7b241b4289659733f99b62a0"
+    },
+    {
+      "path": "codex-rs/protocol/src/network_policy.rs",
+      "bytes": 735,
+      "sha256": "aab0941fa48fedc5caf0761d9d47314e7c3849071d471f3acef4f587d7760d13",
+      "git_blob": "47d8f87122fc101a4f24a899d2ebade8a03f3d41"
+    },
+    {
+      "path": "codex-rs/protocol/src/num_format.rs",
+      "bytes": 1076,
+      "sha256": "087b963962ba845d6dcaab53d33acf65afabb15b73f0718e1df4808ffc721015",
+      "git_blob": "b8a28ea0f2ce632bd7d25d174cdeb4191de1bd75"
+    },
+    {
+      "path": "codex-rs/protocol/src/openai_models.rs",
+      "bytes": 66104,
+      "sha256": "a43fdd32e2466e22eb17d8af91a8d3292fa940b90e1e456e54b9af6cc382c845",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57"
+    },
+    {
+      "path": "codex-rs/protocol/src/openai_models/guardian_v2.rs",
+      "bytes": 2329,
+      "sha256": "0e086c9cb2960f38c8f835a5161edf1c4a9552720115f30614715ee28e5e53c4",
+      "git_blob": "953a89a4e7606944cc43306bb612fff50fd851b2"
+    },
+    {
+      "path": "codex-rs/protocol/src/parse_command.rs",
+      "bytes": 846,
+      "sha256": "aa57d7d46ece71f10601d0178db6ef2d50a0bfa91c756359ee22f60139be9f31",
+      "git_blob": "77926f11b66fc9ac3eb4f0766dffd834f010ed6e"
+    },
+    {
+      "path": "codex-rs/protocol/src/permission_profile_intersection.rs",
+      "bytes": 16944,
+      "sha256": "b30e2c959f3810555aa82a030524eb4031f25ed67d493b5093cd1196f270e935",
+      "git_blob": "5ee6a1578a0a6de0d968e73985df78e5c9f74650"
+    },
+    {
+      "path": "codex-rs/protocol/src/permission_profile_intersection_tests.rs",
+      "bytes": 14239,
+      "sha256": "b6ae8c0292a5bbb37edf38c460238b93413074b9453854af20e8efe1197e751d",
+      "git_blob": "65e519ec8ea0d40c4360f3bee46e69fb22fdee60"
+    },
+    {
+      "path": "codex-rs/protocol/src/permission_profile_snapshot.rs",
+      "bytes": 3126,
+      "sha256": "badced13b4a088c6391ef756b16c647be9e5803d1e8ccfd1769ba44cec459fea",
+      "git_blob": "0f97cc202de302913f3d46c81d9c545d6f8b3138"
+    },
+    {
+      "path": "codex-rs/protocol/src/permissions.rs",
+      "bytes": 145214,
+      "sha256": "3ad7c54a19a3bddd72e9e8d8d0641835674ac2b596001ee0d7ce32293863fe06",
+      "git_blob": "1537230e0a8f1685530eb03c2c782a587ad6bb6a"
+    },
+    {
+      "path": "codex-rs/protocol/src/plan_tool.rs",
+      "bytes": 801,
+      "sha256": "0a5482699b191fbeeb8f58790b62f6b331b64e29a38b3286a669aff4c699fdd9",
+      "git_blob": "affb4c1896b604356984fa0e1202178e961c8bbb"
+    },
+    {
+      "path": "codex-rs/protocol/src/prompts/base_instructions/default.md",
+      "bytes": 20903,
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807",
+      "git_blob": "907ff8b877026871b088f01f4366cea36e1f02cd"
+    },
+    {
+      "path": "codex-rs/protocol/src/protocol.rs",
+      "bytes": 217604,
+      "sha256": "388767a29c1a90c684d92e0e41bd7e4006cd81e2b22aaac05e0f35217bff8ecc",
+      "git_blob": "90b686e7752f622c9cd530a9d575495fba372479"
+    },
+    {
+      "path": "codex-rs/protocol/src/request_permissions.rs",
+      "bytes": 3161,
+      "sha256": "311ca78a9c9791b8e3592207febba9c7d022dc8a04fe07114471728d407af4e1",
+      "git_blob": "f9ade7d149edd38460107d97c874878348e52061"
+    },
+    {
+      "path": "codex-rs/protocol/src/request_user_input.rs",
+      "bytes": 3521,
+      "sha256": "616c81d35b96785aa30766bedb50d4597aae219879b237b4a2ebbe8315242591",
+      "git_blob": "379d9ba1c111245df945d54aa92d7010a196693e"
+    },
+    {
+      "path": "codex-rs/protocol/src/request_user_input_tests.rs",
+      "bytes": 1353,
+      "sha256": "e183a78da97d11b3a0bba4e6545f3a1d172bc5ce41bb9157b086d18f01ee1919",
+      "git_blob": "d3c80c31c66ad0186e900433152f250b017ab533"
+    },
+    {
+      "path": "codex-rs/protocol/src/response_item_id.rs",
+      "bytes": 1588,
+      "sha256": "97d8fb849f61bc69fae48e1eb09dec64c880cf772da03590f7acbf8d78fc79f3",
+      "git_blob": "9aa66b78da899b7589bd2ecf914c063622f2da60"
+    },
+    {
+      "path": "codex-rs/protocol/src/response_item_id_tests.rs",
+      "bytes": 1454,
+      "sha256": "e1c1d6c439b4d71d3aa998e897ce94e6bee485174e1b87d1c7b008f04fdb466c",
+      "git_blob": "40c834957867e921ce1f0fadf41fc624825fc49e"
+    },
+    {
+      "path": "codex-rs/protocol/src/review_format.rs",
+      "bytes": 2870,
+      "sha256": "ebc890ca51ac67bd7f7b1bd43c05c5c690091485dac9db4ab89e574f855232a8",
+      "git_blob": "6a5d447eea26551488e81f29ec953a48c530c12b"
+    },
+    {
+      "path": "codex-rs/protocol/src/security_risk.rs",
+      "bytes": 683,
+      "sha256": "70dfeca41264930f1ba7794367d8597a088fed4c1db56eb21fd8ececab59e3de",
+      "git_blob": "cbfb4da26525bff252082953eb36e031fab4c039"
+    },
+    {
+      "path": "codex-rs/protocol/src/session_id.rs",
+      "bytes": 2686,
+      "sha256": "9d3a10ca7b131dcb90a95385d2ca3c1eb3f044ff332f3e12104aa09b272591c1",
+      "git_blob": "ac22103d338b34c6204c1548b809f7ff3e5ae1f9"
+    },
+    {
+      "path": "codex-rs/protocol/src/shell_environment.rs",
+      "bytes": 10702,
+      "sha256": "e16f61ea96db99307e3d8d2eb2fbb1b6fc703ce0ca7651fa97170dd6e0557da0",
+      "git_blob": "e8bdaa40ca63c29ee23111252a04165e0f1f528e"
+    },
+    {
+      "path": "codex-rs/protocol/src/shell_environment_tests.rs",
+      "bytes": 3787,
+      "sha256": "8622509f2ee059b0927eb33595241513753bba697a8056efed294600c0b43429",
+      "git_blob": "2ec577e9b4a28c6562eef606c7e234c1edec4cae"
+    },
+    {
+      "path": "codex-rs/protocol/src/thread_id.rs",
+      "bytes": 2817,
+      "sha256": "6f1f15040fd6cd6e63ecedd632fad5d7efd7d9404356d54a22f521157c127b7d",
+      "git_blob": "2e0f21561b7bdc8f58f330e8a7132a3f70a95257"
+    },
+    {
+      "path": "codex-rs/protocol/src/tool_name.rs",
+      "bytes": 2523,
+      "sha256": "2d102304a638001c46ffd5bd31fba05960b88a870e3db5b163b87eb9652c65ac",
+      "git_blob": "1eee82e211ff132d88fe480ac87059e1e0ab6237"
+    },
+    {
+      "path": "codex-rs/protocol/src/turn_input.rs",
+      "bytes": 8506,
+      "sha256": "8ef92aca25b56b4f30315f10765c2b8c063e6dbd419c807b62cdec54a469d4da",
+      "git_blob": "b37de3be641aa8eaa82f09cf42facac3c42c272d"
+    },
+    {
+      "path": "codex-rs/protocol/src/user_input.rs",
+      "bytes": 7983,
+      "sha256": "6be0e629264f9cd70dae5950a89a170f26737844546a41f4c2f04b99a305960c",
+      "git_blob": "c1e4f239e92c4c017224a321978f14cb10b042df"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/tui/Cargo.toml",
+      "bytes": 5959,
+      "sha256": "f9b7d6f623be34ffcb07283ff45b56d05564b5194416df771fe42a3ad8345de7",
+      "git_blob": "873850d6efb2bc92e240761c7b40a86dbcf0db0d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5514,
+      "sha256": "9fc98ee24bc8f4a5b1f9bce9bac17d572dca1ccf84b0e006ebb438f0b481fb5d",
+      "git_blob": "de4ce77f42f59a5dd7dfc4f17688926e41a7307a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 17070,
+      "sha256": "30d9cf93a6dd8fd31245b6f31094600e6df3e1d2837a04d3e6e723e4e1c4bc59",
+      "git_blob": "e8c5fd349a64121298b1625d0341d926fe6bcfa6"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 29004,
+      "sha256": "4b3801cc91925414cad1ddc2132c76a53aa12b38dda365d0f7a81eb9e7c26366",
+      "git_blob": "838258b3c870d93cfadb929599b8b9a90197ec25"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/model_metadata_lookup.rs",
+      "bytes": 4305,
+      "sha256": "040ce97e241e28948521ab3bfbfc0614e44a2373144d07fc2a79d6a54b4e2b7d",
+      "git_blob": "279c137e3a50f79f8d093321fc29c3687d0c520d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/model_metadata_lookup_tests.rs",
+      "bytes": 5581,
+      "sha256": "1d9b82224dee0149268aca6c48305c5722647fcc5c6d5935f81b0a15de6606a5",
+      "git_blob": "0e2ec59e9c4060efd0a3c66396d12a7fd33875fb"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/BUILD.bazel",
+      "bytes": 248,
+      "sha256": "973858c3c10d103676ad8986a1e3e9cf0746d1ea9a4753353c522aad87e4bbc1",
+      "git_blob": "8478c37ff2b4547e82ec8e58c4b30027a97b6aff"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/Cargo.toml",
+      "bytes": 389,
+      "sha256": "b1798891dce951590615691ab3f5b24a51fd1a62a4d8d362dc449523979ed1a9",
+      "git_blob": "d38ff2c998f968c181e0627a78e97d10c632bf57"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/build.rs",
+      "bytes": 135,
+      "sha256": "d7c5a3e0be96ae7107fe5dbde6cf19a479240efecf46d7a94c7ea9a422b2c973",
+      "git_blob": "47397f3f0c54c45f1010592df500c4942d5d9e80"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/hia_native.rs",
+      "bytes": 9170,
+      "sha256": "5a31753c0a9296cca3462a65be92fb8ec5ec5587a173363c85d8e0b7607f5538",
+      "git_blob": "a95e6c5e0bd569852b7e4470135ad0b89e9e43f8"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/hia_native_text.rs",
+      "bytes": 7084,
+      "sha256": "093b5d63e70751e7c14a9dac90f74bbe64256c69c06cef2a4bc1c4f2b927f84e",
+      "git_blob": "d65b030da68c5823bd5bf27be6403ea0d4239ef6"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/hia_native_text_wire.rs",
+      "bytes": 6119,
+      "sha256": "ae1d3e0f8d19bcad7e82c163d11cdf7de3f1eda9701723e158021b170dca37e4",
+      "git_blob": "beb73b9248909ab448a7510d7dc947ea5eda4c63"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/hia_native_text_wire_tests.rs",
+      "bytes": 4055,
+      "sha256": "b953456cad30989843d8a8957bd2aacb6bd9101baa81c067c125d3f975627e58",
+      "git_blob": "8edd6769d29a98ce18c1e33bf5ef3435d9e8e08f"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/lib.rs",
+      "bytes": 8730,
+      "sha256": "0033bd67201da8b16af85c0a7e403d66f8dda37a0f40ef56db12674cec78c1f1",
+      "git_blob": "d70666cffb3a13d64f9c9876858caef749886066"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/output_item_budget_tests.rs",
+      "bytes": 5588,
+      "sha256": "effacc291c0246b08fba2b87c760be67b4d055c49641cbbd8ad08afe9317864f",
+      "git_blob": "b7c8919b650903a6ae4255d101672687eea16856"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/src/truncate_tests.rs",
+      "bytes": 12681,
+      "sha256": "75f77b990587271839f73b586b7708e37511dde5447f9160819e35262d18bfdb",
+      "git_blob": "cc81521f581f9f1db95b116a04bf325f3e82783c"
+    },
+    {
+      "path": "codex-rs/utils/template/BUILD.bazel",
+      "bytes": 230,
+      "sha256": "ba5b7c29e4f08bba6f0171835b38c5d65b63647c4b62badd8ef9c5e8318de489",
+      "git_blob": "75873392af7cff9b25f09d7098388422851a726d"
+    },
+    {
+      "path": "codex-rs/utils/template/Cargo.toml",
+      "bytes": 253,
+      "sha256": "5117cfb7207a9b768d19e0b12b3c9b521e3c589e2865fb438831d10504033280",
+      "git_blob": "91b6d03a32fcff578a516d46821f9434939c808a"
+    },
+    {
+      "path": "codex-rs/utils/template/README.md",
+      "bytes": 941,
+      "sha256": "240762454068a7cde26cdec7194434ab4f4dbc01459719c84b5c85c84f461dbe",
+      "git_blob": "3197e115ebabffdbe23715feffcf7a13b4e2feb6"
+    },
+    {
+      "path": "codex-rs/utils/template/build.rs",
+      "bytes": 162,
+      "sha256": "cc89403cc1e890ec574fff222ab79498753c095f7b41658af6a2ffa26643484f",
+      "git_blob": "8c1d8b6e6f7cb2a67e3213152979247766d7ceba"
+    },
+    {
+      "path": "codex-rs/utils/template/src/hia_native_index.rs",
+      "bytes": 10472,
+      "sha256": "24ba7271e06bc83897adfc6e0c5c85dcb76e137b6a3ae4e64e6861079bfe4e91",
+      "git_blob": "fc1aec6c4c5ae6b9cf27cc070c000480d09eb4f5"
+    },
+    {
+      "path": "codex-rs/utils/template/src/hia_native_index_tests.rs",
+      "bytes": 3653,
+      "sha256": "a716b75507ad13a61f09c6b7598e5ce07df43aaea5a56628eda622107d2eca3a",
+      "git_blob": "592d178516bee144062977f6143b23eaa56d7300"
+    },
+    {
+      "path": "codex-rs/utils/template/src/hia_native_parse.rs",
+      "bytes": 6959,
+      "sha256": "530df3ff8ee3c394afa81403677e5200aaec199e23e6653251a92ac41d56eeba",
+      "git_blob": "76c13ebd52cfeffb0d98c4194576488fa16c28fc"
+    },
+    {
+      "path": "codex-rs/utils/template/src/hia_native_placeholders.rs",
+      "bytes": 2239,
+      "sha256": "913b266cbf1bb5c8f73bdf504d0b1c1f19fc04545a61fa20030b1ed3485cc2b1",
+      "git_blob": "1364a12f0a64288e072102f6271c999b8c77dca4"
+    },
+    {
+      "path": "codex-rs/utils/template/src/hia_native_render.rs",
+      "bytes": 12286,
+      "sha256": "1c74776d7150ae25a3e3c7166db969656e9b77b78f5d080281b07a5d6c93c685",
+      "git_blob": "38ed18fbaee0f00eefe22eabf0ae0c5e14adb7d5"
+    },
+    {
+      "path": "codex-rs/utils/template/src/lib.rs",
+      "bytes": 15646,
+      "sha256": "266fe04136b6e705c9c3428ef8b515204592b729949a1b71aee9e7193c113913",
+      "git_blob": "bb7bd2f274edb7d478d01613bc1db59e5e390837"
+    },
+    {
+      "path": "codex-rs/utils/template/src/parser_native_tests.rs",
+      "bytes": 2832,
+      "sha256": "b43b621a0940524a4cd8a8ed9ae2dca57b83174123ee6cb9555011f42cf3b7f1",
+      "git_blob": "899c055290666e2eb2535e0c0682c192ecb92cc7"
+    },
+    {
+      "path": "codex-rs/utils/template/src/render_native_tests.rs",
+      "bytes": 2724,
+      "sha256": "149e6879badd3130fd017f24e4f4fea40963dfaf1e53860c48e8e788aee258aa",
+      "git_blob": "aa1c476cd1304fdc06cebe7cc5dfd5375058dbd4"
+    },
+    {
+      "path": "codex-rs/utils/time/BUILD.bazel",
+      "bytes": 117,
+      "sha256": "c1dd95f2ed759f0b5014b59ef109867d2e4bb27bc7ef870a3294709e7972916f",
+      "git_blob": "b725da93b52392313965396f58c617d68275b00b"
+    },
+    {
+      "path": "codex-rs/utils/time/Cargo.toml",
+      "bytes": 1166,
+      "sha256": "f5a5ab1dc5fa6745573471edc963a4f69b258b95ea636ff3b1c6fb3bcaf00c0e",
+      "git_blob": "66bf8a110ccb3a06e1046795581f7c6d961f3b5d"
+    },
+    {
+      "path": "codex-rs/utils/time/src/lib.rs",
+      "bytes": 19537,
+      "sha256": "3b048b8ed7fd8dbfa537dbda5de3100ce83ef1aecfce65ef5d8e2fa801fbdc64",
+      "git_blob": "faf6f364d0f91fe1ee1a88e29d8ff3b501dee2e3"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local.rs",
+      "bytes": 6962,
+      "sha256": "ed14c53ca771b38eff5c666c16a80034620fc386a67df42aea0c4bea11dc546f",
+      "git_blob": "5efe3d870a42cd5cc6d7f0c033e75b0dc23c5973"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile.rs",
+      "bytes": 2809,
+      "sha256": "204a61d21c03adb9318d140065a9259de5bbe9a66e6871e39d689fb5ee1684c2",
+      "git_blob": "7c7ef6ad010937c5d0cedef694a793e64a63ba28"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile_tests.rs",
+      "bytes": 1936,
+      "sha256": "28b6ff175b61cfb7816720e30fb00b9e2849b48a17fd883f7087128922d16cc6",
+      "git_blob": "12e08df036fad99033ac2e51d2b41a7edf029a0b"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_posix_compat.rs",
+      "bytes": 10098,
+      "sha256": "1a022d9277606a9dc8fd047d283f2e7f97b3484e4b1940b226e86e009b5e9d8a",
+      "git_blob": "a82181baa21f0d9ddb6ea3b4c41369eecfac5544"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_tests.rs",
+      "bytes": 7352,
+      "sha256": "c197ec143538b4e89bd380ae5878e231872a2911fe604c6146e2908d7925bc14",
+      "git_blob": "1d5f5ee533244df72ae7d6e22ee52a5748aa9e83"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix.rs",
+      "bytes": 5436,
+      "sha256": "a2b9c395ef5ef1dc37c40a017b9f47e6b118d5ca9c02f7c1129e5b3441969a7d",
+      "git_blob": "5e4e5c9dc21f41a4dddbed178ff0c2198a0727fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix_tests.rs",
+      "bytes": 2698,
+      "sha256": "e25e5f8cfbc3dcce38a1d5d358c8c6178116105f400545e904e2f48e3a5deaad",
+      "git_blob": "0eafba456a9d407355f4f6683c09c86159789884"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_wasm.rs",
+      "bytes": 553,
+      "sha256": "13dea3ef0ee8c9ea8e3fdbb6ca0e06f91b40a53b9037b971ec5db31cd7e06ecb",
+      "git_blob": "bb628b1602392d2069df5a3bb18430770ad957ae"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows.rs",
+      "bytes": 1843,
+      "sha256": "d4e74a6b71f81fc309b56fbc419242f32c75f81e005a4d44c0ec0cc41293f956",
+      "git_blob": "2e5c85182af7e4f6d56fa25c77831085e2ff6774"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules.rs",
+      "bytes": 4941,
+      "sha256": "8637eba29c2ff3c6faf7c9283967d2d26e606dda4b9bfc81e17f0fd23d17b4d2",
+      "git_blob": "6b6610bf17d8aa8c583e1db58352947de2a4f699"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules_tests.rs",
+      "bytes": 5373,
+      "sha256": "1d9c307c1424f3f9fb96f8907e9783ad7c157f0245776f2926b8d68639a08f67",
+      "git_blob": "ef96f5c7da767b8e75de5c974a5c68848fa26e78"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone.rs",
+      "bytes": 11318,
+      "sha256": "d018a9435da7719e84541587e4da173d33c05a3d21322d35c2150e44da7f0ed8",
+      "git_blob": "4eb870db8b4a2ac6257a5e55b7713309d320b336"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone_tests.rs",
+      "bytes": 5698,
+      "sha256": "d4f261f622d8f54a3ed526214da2be839aac6af5f0ed71bf771438af2d1023ab",
+      "git_blob": "a8172804e4507a0ef0eadd72587ba6f80ac720fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/parse.rs",
+      "bytes": 6931,
+      "sha256": "e591cf39739a65fafe50999595c94f1c7372e327c307b61eba37ab5d642f6914",
+      "git_blob": "05517af1fdfdbe024ba24b5fd8485e4e4e067f51"
+    },
+    {
+      "path": "codex-rs/utils/time/src/timestamp_tests.rs",
+      "bytes": 13866,
+      "sha256": "15b7fc839cca0972e9884bb9ae9eec0646082bfc3d8ece7f1559e0f6cc02985a",
+      "git_blob": "7bbd2f2d88ef9ec7dc475bee6f7f5a99f8d15bfb"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 23752,
+      "sha256": "6f4c77a2dfa28fe3483cea610b1b54766472e05678b0bea174b6be9f61e36534",
+      "git_blob": "0a0085ba4aa52010745b7837c2f654b63c60a79e"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 40376,
+      "sha256": "0c7934dc8c7cfe88b6c96d1c158febebaaefc752fcdf0ca3b1627721a6fe659e",
+      "git_blob": "dcf3bf6fd65ddc30224bc682ec667586c68e5c34"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18609,
+      "sha256": "61c149f9a6f9af9b2752be1004686b60acc6b6e95112beebca2fd2bb30464640",
+      "git_blob": "074894928b4b8a40b9b6c4bb1d629da5298cb593"
+    },
+    {
+      "path": "hia/cargo_native_archive.rs",
+      "bytes": 26056,
+      "sha256": "d629bc56ef0d0f298657ed4e33884cd43b7bd14a0930d1e0b4b8f56ff28550e5",
+      "git_blob": "9f17f473f08149e06eadd1fdc906ef018d19f6a5"
+    },
+    {
+      "path": "hia/cargo_native_elf_naming.rs",
+      "bytes": 19408,
+      "sha256": "3f8e135a039c57c3ee553a9ddf1be5645a819e91e4542b46e53a0fe5c9c7e1cb",
+      "git_blob": "e74a054e6715878c54125d4f1ac9abcf627d5e0c"
+    },
+    {
+      "path": "hia/cargo_native_elf_remainders.rs",
+      "bytes": 53729,
+      "sha256": "ce86211dd5b8fa8c7f1f40e565a9ac4ad2a19efdfa6eb3e5978bc215be31b92d",
+      "git_blob": "d106e1ff6089f0db62ba999673223cf1a41af4f4"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared.rs",
+      "bytes": 35528,
+      "sha256": "3d5639a01c6051d8256639741a1c19d8bfedb72b2dfe392f749e917cc1174ced",
+      "git_blob": "5912c8395489a977e79e94cc16b29030377bc129"
+    },
+    {
+      "path": "hia/cargo_native_producer.rs",
+      "bytes": 62675,
+      "sha256": "dd17bc2bd27faaca0d1ecffab4365e3656aea8d5504f9fe27d64e070fca4c1c1",
+      "git_blob": "95d5f303db2a3fe50dfa33fe686cb3a060b369ee"
+    },
+    {
+      "path": "hia/cargo_native_source_batches.rs",
+      "bytes": 13300,
+      "sha256": "3c2e5e33d43ff4316e2d6b73ebd99d5fdd690a5ec8c60f3c4610f70e307fd631",
+      "git_blob": "5ddedd9b0239d2060919190ae9e80bc280bb4b00"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "82aa56874737ab87ec1f3f063e10109d2707da6bf1d8b75d01521a6f7efa3905",
+      "git_blob": "83655ab71740d2c0af2482f5a43d9e0a6209b1be"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 287203,
+      "sha256": "a1724abf0b594692d32c927f46ae017ce4da927b62cf5989f18bf8dcd77829f6",
+      "git_blob": "093e78f4a70306f5673eb6599b426f66bc162a33"
+    },
+    {
+      "path": "hia/model_metadata_lookup.hepta",
+      "bytes": 30246,
+      "sha256": "49e2aa754dda701dfd72ae3852d599920ed50aad3024025de1fbd768bc24a8b2",
+      "git_blob": "09aa4532dbce1bc757aebb60c748fb316898eca9"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337",
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0",
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/cases.py",
+      "bytes": 12600,
+      "sha256": "6806e784d0e9d9065746e463c7c46417a73a6210202e0a08c6f85475f21ae6ca",
+      "git_blob": "608037afc3f0a1a248ca3e8cdbb4fac2969d9ca8"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
+      "bytes": 42427,
+      "sha256": "6f7528d836c70318ef7d8d4ade86ad25e33b69adbe205d415e7887cdd92cfe5c",
+      "git_blob": "a585af4d3e32a80b230e9c9facdd1e55e134a31f"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/driver.rs.txt",
+      "bytes": 10460,
+      "sha256": "84d4f3a6ebe2583f0eb87e0ae8788049273ad2901852e73657db857e06986ad0",
+      "git_blob": "4530a143fb7159ef45492768ad50d3de1fe500a2"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/driver_manager_bridge.rs.txt",
+      "bytes": 2047,
+      "sha256": "bfdb691a61285d2642352519e6a8b3e98e65373a8e6c3eba4b40289e69382a1e",
+      "git_blob": "1472d26c672893b9d5d8e752eae74c41d78dc885"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/driver_native_bridge.rs.txt",
+      "bytes": 624,
+      "sha256": "2ab17757d858be515c996f579e132c00e267b51931727157482de7ff30992cf3",
+      "git_blob": "9125626a59717903de273363b1755b856b2a8cbb"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/original-commit.raw",
+      "bytes": 317,
+      "sha256": "69ec7ca432dbe8322a7fb4d2477241e4fdcaf00678d67a5ed47d3152c8eaf090",
+      "git_blob": "41b9df6b32c8057f9bee8ce7a8a0d83cf3ba92d9"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals.json",
+      "bytes": 45108,
+      "sha256": "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884",
+      "git_blob": "1b30b2fc5e4019e9b6f17e7a92504f7f67413627"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/Cargo.lock.txt",
+      "bytes": 423960,
+      "sha256": "4bee035226aa9c654d4fca2640698cb32f8f549bf5d89205e8936ac34c77a5fc",
+      "git_blob": "0d6ddb0016390cc504a93e9263d564d15caca333"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/Cargo.toml.txt",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/BUILD.bazel.txt",
+      "bytes": 203,
+      "sha256": "821976d20883d59f0e099344127d6db365ba279ac73c556bb67735ff9d591aef",
+      "git_blob": "584b00056f15be0e1074634afb4b12225b7e7293"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/Cargo.toml.txt",
+      "bytes": 1200,
+      "sha256": "444fe7d0de1db7d532c8d481d1918d9257df7bf9b6786ef71178953e7078c8f1",
+      "git_blob": "eb2d80372e8d62a9933c9a5573b2e998c6f72d82"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/models.json.txt",
+      "bytes": 424117,
+      "sha256": "eb0d7b9a5dcaf103895c5f8a14c16b269df46e039b375a55ba97f6238542d2ed",
+      "git_blob": "0c4137ad9560e1ac7b9baf1adc95dbc7051e2b6c"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/prompt.md.txt",
+      "bytes": 20903,
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807",
+      "git_blob": "907ff8b877026871b088f01f4366cea36e1f02cd"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/cache.rs.txt",
+      "bytes": 8650,
+      "sha256": "81860aa9684d59d7c58e856b162ecc69dd981ccae35389e4e717c2845bc32b61",
+      "git_blob": "a03dfacc834c6522d0376e3e3812909d98d61b49"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/collaboration_mode_presets.rs.txt",
+      "bytes": 2277,
+      "sha256": "cc438ddcc2f2e7a8311a23c977ad1d9aeee5ab79d7d2382fb7c488202db98fa8",
+      "git_blob": "72731c52d34a8151cc2825c5029d39ef0833605a"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/collaboration_mode_presets_tests.rs.txt",
+      "bytes": 1321,
+      "sha256": "bc7921892970e49014f4ea68b9540ab7e40f325fa3b5e82c2459a5d27fbce624",
+      "git_blob": "4e21d6d350d35672254f521dfe73f9d4f358479c"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/config.rs.txt",
+      "bytes": 478,
+      "sha256": "22028a78ec4b257148e57f4fbd906abaeef0614020cefe0f1fe7a3ae0deaf90e",
+      "git_blob": "6c32d548a420637dc11416e7884a513f66c8d571"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/hia_native_model_cache_freshness.rs.txt",
+      "bytes": 3414,
+      "sha256": "450d2f1bd34ab0259b140825e00bd07f3321badabc975f00e66aeb22dd1501e8",
+      "git_blob": "7ac16a81bc28586a7ce957b63eb72793078501d7"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/lib.rs.txt",
+      "bytes": 867,
+      "sha256": "683d82a22dce202023bd2541be801e037dc8f5738c620a6f271e8a926049e5b7",
+      "git_blob": "835e8eaf2e59605677b27e7e1d310303d9949156"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/manager.rs.txt",
+      "bytes": 23988,
+      "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+      "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/manager_tests.rs.txt",
+      "bytes": 49781,
+      "sha256": "05713e18068ec138faad0c86bf0e3157978e4023c8123cc4db8995186bf486f5",
+      "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/model_info.rs.txt",
+      "bytes": 8961,
+      "sha256": "28a38e487610a7a6710f5ebd4293f99cd2fba22abbc4ee6dc0cc07a42eb89021",
+      "git_blob": "0f41823b31be299923128b34f35194558622bcd5"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/model_info_overrides_tests.rs.txt",
+      "bytes": 1443,
+      "sha256": "a25fc22b29b53ca2347b8e47f82bb246c55e5dc7e7c1b45923c02e526ec61138",
+      "git_blob": "c499938ed47c6f146022c63fd79d9a701cc0d668"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/model_info_tests.rs.txt",
+      "bytes": 10928,
+      "sha256": "2b0bc771631e424b8921e869893d3eff47c2624785116634ea95b1b09a72b13d",
+      "git_blob": "4dd87e605d5dd046637b69431c44aea68c555b45"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/model_presets.rs.txt",
+      "bytes": 383,
+      "sha256": "5c633e7bb89320a674c2f14f65ca9e076c34711daeba2a87efc5bab026d88ac3",
+      "git_blob": "0039b52eaa02ff80f8700a3cd0664d745e001050"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/models-manager/src/test_support.rs.txt",
+      "bytes": 1357,
+      "sha256": "f94d3a9c3add3263d5b7cf6a536886ac414391a819227353be8087a5d60bd4e7",
+      "git_blob": "7397231689175eae5f8ab3bfc1bf1ef201e9ff7d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/BUILD.bazel.txt",
+      "bytes": 169,
+      "sha256": "01c2bdadfb7e0d280f892e1bbc82227d71f21f41bff4029a50c7450868b45fe1",
+      "git_blob": "1058438516b004cb27a27e83fd67a079e1eae3a8"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/Cargo.toml.txt",
+      "bytes": 2121,
+      "sha256": "b3b60b9398760611d71752760fd0ad77c7de126023d278c6024af53d5419a492",
+      "git_blob": "4fc1bd4b8f69b271b97ca533c97e05ad9d1d8aee"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/README.md.txt",
+      "bytes": 442,
+      "sha256": "238a7bcf1e272eeda6ea62675ef031e11fb0b5c590cb49188a9e611b4b19e0b1",
+      "git_blob": "7120d9f3b3f4fa3ea7cfd85fe36442238018bb43"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/account.rs.txt",
+      "bytes": 9130,
+      "sha256": "8a24048aa3bcd3fa64b971626eeb25166c5f93c80b921f19b6af7dedd9b84080",
+      "git_blob": "d9aa9ebf5732a4c22a9afc45f888c9b5c115df98"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/agent_path.rs.txt",
+      "bytes": 6573,
+      "sha256": "18ddefda817a89b299cfbec14ea8e95ff4248e9fe5aca616656f39f7d5cfb045",
+      "git_blob": "c0ad8b734a94baedc96e93186ce6d8cc3d588ce3"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/approvals.rs.txt",
+      "bytes": 16976,
+      "sha256": "efe1678b8e53feb750bc4e61939cca5950d66391385d986c1076f4c1db34c822",
+      "git_blob": "44dc8d7d7c9728a69e0b153dc1e43e248aaab9bc"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/auth.rs.txt",
+      "bytes": 8498,
+      "sha256": "c7293c4b592e7429b6aeb969b15ba0cfe056729f33b09583912fec250b00c756",
+      "git_blob": "5f7debc617b3127e688c76741b310d9b0663c7ac"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/capabilities.rs.txt",
+      "bytes": 1702,
+      "sha256": "b10a49647fb9174736745fbd0f4ac85986aa842bec6565b27b2e4aee7bdf7df4",
+      "git_blob": "f9fe8dcc63a418a49fa780c62ce4ce6b81de7e82"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/capabilities_tests.rs.txt",
+      "bytes": 927,
+      "sha256": "4fcba7785e4ff50882262aee7140adb570fce1d274ae5a7c7a345116db71a7ab",
+      "git_blob": "05f713ee85c3ac642b23fdd53295eef7096c8bcb"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/config_types.rs.txt",
+      "bytes": 31582,
+      "sha256": "96b4050a2498275ba5a11da0021bc75d5fb2fd2c50802f0930629aa7716a282a",
+      "git_blob": "b5ac448ebca7f0ad7933b1361a9a6e2c1632a300"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/dynamic_tools.rs.txt",
+      "bytes": 5992,
+      "sha256": "d73d51aa0cd0e6318d6fc1faa890a3524301af0c3ba2b2dc0d071728b2caa402",
+      "git_blob": "bbe92b8fe0c75802cc1784d900926612b170a6b5"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/environment.rs.txt",
+      "bytes": 2526,
+      "sha256": "9ed254e417ec53892910fc4b566053fd91f1999623007ebb3c83c3086cd67ee8",
+      "git_blob": "21e7275ee383bffd6b6b2161e8cf132f66ae1ee3"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/error.rs.txt",
+      "bytes": 29933,
+      "sha256": "f55c16051f2cb942a5ec633d947011f9a6832e0e3612df33de021761241bc761",
+      "git_blob": "c5c4f267c0a84f565d3273f2b084dead2ae419a0"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/error_tests.rs.txt",
+      "bytes": 24597,
+      "sha256": "9c3b18cedc13249c9cc5cf9ff95ce8b33a602464870145ed758033605925139a",
+      "git_blob": "3e4dccd541ccbcbb26c09d4f6b9a4d3ea3106dfd"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/exec_output.rs.txt",
+      "bytes": 6616,
+      "sha256": "cb5a946e968546c36b68c01feaf558a32cb4e954974bdc42fd8b897095b6b44c",
+      "git_blob": "63675fe1d1046e74b6fa60b2c9de1196dabf49c3"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/exec_output_tests.rs.txt",
+      "bytes": 2541,
+      "sha256": "fb453ecd64d43285d38cf4d247a1a2b3de8091b9f7644bde9c8bc68711621dd9",
+      "git_blob": "8871daf83dd91787c3f087a0d65ac8536679c4ae"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/items.rs.txt",
+      "bytes": 25937,
+      "sha256": "8ccab0dcfc6cab58daab7c078c463aab3aa4579ff04b0a4b7c58e7822f13ce9b",
+      "git_blob": "feaf06387eb075152fb8e348bc4470ff717fd294"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/legacy_events.rs.txt",
+      "bytes": 25777,
+      "sha256": "872937f50000cd6b067e18ea36a367e9e614c5a2ae96c20f9ed738875bfa4f6b",
+      "git_blob": "498a8e7a732185892b98b416690050be9a64c4bf"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/lib.rs.txt",
+      "bytes": 1189,
+      "sha256": "67b5cd3fabf26be4a324954bb829a119a9f15b220eb31fdf9cff8dd089ca5b43",
+      "git_blob": "3a5abc9c9fba0e12639981f1ecd5988ea144e056"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/local_media.rs.txt",
+      "bytes": 3301,
+      "sha256": "ed8bddd5ceb21199df5ceb69ee698c52ab5b6256ae4bbef67fd61bbd983c0f7f",
+      "git_blob": "7e4cbd9dfdc90d2370569d55aa0d2131da91a0b9"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/local_media_tests.rs.txt",
+      "bytes": 4107,
+      "sha256": "26da9016912738317b2818e4ea96ee884dd086689c82260d68988a622afb6294",
+      "git_blob": "3d03c32620fe53ae99c734a23fde1a1c908fa764"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/mcp.rs.txt",
+      "bytes": 18448,
+      "sha256": "d6928b80bec014dd49d2ace80bcf7e5fdf284708218d087770890285048e0914",
+      "git_blob": "38850c4e925b33811fdbfdd485ed72af09ec01ba"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/mcp_approval_meta.rs.txt",
+      "bytes": 1289,
+      "sha256": "cd74c63a4e65389f80575f30ae231ffacc12f9e98eb5df5b95b3657ffe266156",
+      "git_blob": "4aebdd9e6777974e3357c64b5a8f8d5ea9049e8d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/mcp_policy.rs.txt",
+      "bytes": 2976,
+      "sha256": "a3cf28e5927faaf600cff2e014afb11e11caea16991c8231273aa09a9ae4e12c",
+      "git_blob": "cb371c0c4338de9779251ec091f46af58390ec4d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/memory_citation.rs.txt",
+      "bytes": 560,
+      "sha256": "37dc99601986fae386a737efb29d3af4636acad16bb7588af6206d8608812fd8",
+      "git_blob": "6706aea774a421b74811fc43f7f66f49be8346b1"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/models.rs.txt",
+      "bytes": 150095,
+      "sha256": "fedc0c42e2cee3f0e1ac9412690c11081286168d02f3473a039f2ade46cb6d09",
+      "git_blob": "e8bcab9c981c7e613dec75b3c42aa1ed091c9877"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/models/executed_tool_calls.rs.txt",
+      "bytes": 15388,
+      "sha256": "0d3e691c95a49ca12f4bfff01d70146bc556f90771665d0196665ed467f7fc42",
+      "git_blob": "668b06e11df41a3b7bfb55d62e61a91952ab3f33"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/models/executed_tool_calls_tests.rs.txt",
+      "bytes": 6941,
+      "sha256": "8c3c48fdbd8d299aaf8837c8915921c9a74c1d7edc7ec54af7565ec94f9c5ae3",
+      "git_blob": "e541f56b95ebc832af0f4ef98cb9b06f2245ff70"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/models/item_metadata.rs.txt",
+      "bytes": 310,
+      "sha256": "18069d6dfbfb3f3d66d08cb3c457c3f837e6226677897a1970e9934a51971583",
+      "git_blob": "eddd29ee58e54ebc893600bfd8dc816948e4cf9d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/models/item_metadata_tests.rs.txt",
+      "bytes": 2360,
+      "sha256": "6b73eaf93b79747cf2e5d1dc35ee77f3fc3a6c4cfaeab41803ceeb2450a6769f",
+      "git_blob": "df8cfadfbd433adc7b241b4289659733f99b62a0"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/network_policy.rs.txt",
+      "bytes": 735,
+      "sha256": "aab0941fa48fedc5caf0761d9d47314e7c3849071d471f3acef4f587d7760d13",
+      "git_blob": "47d8f87122fc101a4f24a899d2ebade8a03f3d41"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/num_format.rs.txt",
+      "bytes": 1076,
+      "sha256": "087b963962ba845d6dcaab53d33acf65afabb15b73f0718e1df4808ffc721015",
+      "git_blob": "b8a28ea0f2ce632bd7d25d174cdeb4191de1bd75"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/openai_models.rs.txt",
+      "bytes": 66104,
+      "sha256": "a43fdd32e2466e22eb17d8af91a8d3292fa940b90e1e456e54b9af6cc382c845",
+      "git_blob": "d4928a8b9e78bb14dadc1954e79307e3d7874e57"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/openai_models/guardian_v2.rs.txt",
+      "bytes": 2329,
+      "sha256": "0e086c9cb2960f38c8f835a5161edf1c4a9552720115f30614715ee28e5e53c4",
+      "git_blob": "953a89a4e7606944cc43306bb612fff50fd851b2"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/parse_command.rs.txt",
+      "bytes": 846,
+      "sha256": "aa57d7d46ece71f10601d0178db6ef2d50a0bfa91c756359ee22f60139be9f31",
+      "git_blob": "77926f11b66fc9ac3eb4f0766dffd834f010ed6e"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/permission_profile_intersection.rs.txt",
+      "bytes": 16944,
+      "sha256": "b30e2c959f3810555aa82a030524eb4031f25ed67d493b5093cd1196f270e935",
+      "git_blob": "5ee6a1578a0a6de0d968e73985df78e5c9f74650"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/permission_profile_intersection_tests.rs.txt",
+      "bytes": 14239,
+      "sha256": "b6ae8c0292a5bbb37edf38c460238b93413074b9453854af20e8efe1197e751d",
+      "git_blob": "65e519ec8ea0d40c4360f3bee46e69fb22fdee60"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/permission_profile_snapshot.rs.txt",
+      "bytes": 3126,
+      "sha256": "badced13b4a088c6391ef756b16c647be9e5803d1e8ccfd1769ba44cec459fea",
+      "git_blob": "0f97cc202de302913f3d46c81d9c545d6f8b3138"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/permissions.rs.txt",
+      "bytes": 145214,
+      "sha256": "3ad7c54a19a3bddd72e9e8d8d0641835674ac2b596001ee0d7ce32293863fe06",
+      "git_blob": "1537230e0a8f1685530eb03c2c782a587ad6bb6a"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/plan_tool.rs.txt",
+      "bytes": 801,
+      "sha256": "0a5482699b191fbeeb8f58790b62f6b331b64e29a38b3286a669aff4c699fdd9",
+      "git_blob": "affb4c1896b604356984fa0e1202178e961c8bbb"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/prompts/base_instructions/default.md.txt",
+      "bytes": 20903,
+      "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807",
+      "git_blob": "907ff8b877026871b088f01f4366cea36e1f02cd"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/protocol.rs.txt",
+      "bytes": 217604,
+      "sha256": "388767a29c1a90c684d92e0e41bd7e4006cd81e2b22aaac05e0f35217bff8ecc",
+      "git_blob": "90b686e7752f622c9cd530a9d575495fba372479"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/request_permissions.rs.txt",
+      "bytes": 3161,
+      "sha256": "311ca78a9c9791b8e3592207febba9c7d022dc8a04fe07114471728d407af4e1",
+      "git_blob": "f9ade7d149edd38460107d97c874878348e52061"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/request_user_input.rs.txt",
+      "bytes": 3521,
+      "sha256": "616c81d35b96785aa30766bedb50d4597aae219879b237b4a2ebbe8315242591",
+      "git_blob": "379d9ba1c111245df945d54aa92d7010a196693e"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/request_user_input_tests.rs.txt",
+      "bytes": 1353,
+      "sha256": "e183a78da97d11b3a0bba4e6545f3a1d172bc5ce41bb9157b086d18f01ee1919",
+      "git_blob": "d3c80c31c66ad0186e900433152f250b017ab533"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/response_item_id.rs.txt",
+      "bytes": 1588,
+      "sha256": "97d8fb849f61bc69fae48e1eb09dec64c880cf772da03590f7acbf8d78fc79f3",
+      "git_blob": "9aa66b78da899b7589bd2ecf914c063622f2da60"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/response_item_id_tests.rs.txt",
+      "bytes": 1454,
+      "sha256": "e1c1d6c439b4d71d3aa998e897ce94e6bee485174e1b87d1c7b008f04fdb466c",
+      "git_blob": "40c834957867e921ce1f0fadf41fc624825fc49e"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/review_format.rs.txt",
+      "bytes": 2870,
+      "sha256": "ebc890ca51ac67bd7f7b1bd43c05c5c690091485dac9db4ab89e574f855232a8",
+      "git_blob": "6a5d447eea26551488e81f29ec953a48c530c12b"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/security_risk.rs.txt",
+      "bytes": 683,
+      "sha256": "70dfeca41264930f1ba7794367d8597a088fed4c1db56eb21fd8ececab59e3de",
+      "git_blob": "cbfb4da26525bff252082953eb36e031fab4c039"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/session_id.rs.txt",
+      "bytes": 2686,
+      "sha256": "9d3a10ca7b131dcb90a95385d2ca3c1eb3f044ff332f3e12104aa09b272591c1",
+      "git_blob": "ac22103d338b34c6204c1548b809f7ff3e5ae1f9"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/shell_environment.rs.txt",
+      "bytes": 10702,
+      "sha256": "e16f61ea96db99307e3d8d2eb2fbb1b6fc703ce0ca7651fa97170dd6e0557da0",
+      "git_blob": "e8bdaa40ca63c29ee23111252a04165e0f1f528e"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/shell_environment_tests.rs.txt",
+      "bytes": 3787,
+      "sha256": "8622509f2ee059b0927eb33595241513753bba697a8056efed294600c0b43429",
+      "git_blob": "2ec577e9b4a28c6562eef606c7e234c1edec4cae"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/thread_id.rs.txt",
+      "bytes": 2817,
+      "sha256": "6f1f15040fd6cd6e63ecedd632fad5d7efd7d9404356d54a22f521157c127b7d",
+      "git_blob": "2e0f21561b7bdc8f58f330e8a7132a3f70a95257"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/tool_name.rs.txt",
+      "bytes": 2523,
+      "sha256": "2d102304a638001c46ffd5bd31fba05960b88a870e3db5b163b87eb9652c65ac",
+      "git_blob": "1eee82e211ff132d88fe480ac87059e1e0ab6237"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/turn_input.rs.txt",
+      "bytes": 8506,
+      "sha256": "8ef92aca25b56b4f30315f10765c2b8c063e6dbd419c807b62cdec54a469d4da",
+      "git_blob": "b37de3be641aa8eaa82f09cf42facac3c42c272d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/protocol/src/user_input.rs.txt",
+      "bytes": 7983,
+      "sha256": "6be0e629264f9cd70dae5950a89a170f26737844546a41f4c2f04b99a305960c",
+      "git_blob": "c1e4f239e92c4c017224a321978f14cb10b042df"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/rust-toolchain.toml.txt",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/hia-native/Cargo.toml.txt",
+      "bytes": 5194,
+      "sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
+      "git_blob": "9e3e01a34b8042d7deb69f33fc2db305a79e59a2"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/hia-native/build.rs.txt",
+      "bytes": 15989,
+      "sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
+      "git_blob": "417c9a80db1567c613ccf148095dbc1e219d3410"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/hia-native/src/lib.rs.txt",
+      "bytes": 27282,
+      "sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
+      "git_blob": "c1ad4cda11c977d879a06fd177b1318be064cd45"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/BUILD.bazel.txt",
+      "bytes": 248,
+      "sha256": "973858c3c10d103676ad8986a1e3e9cf0746d1ea9a4753353c522aad87e4bbc1",
+      "git_blob": "8478c37ff2b4547e82ec8e58c4b30027a97b6aff"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/Cargo.toml.txt",
+      "bytes": 389,
+      "sha256": "b1798891dce951590615691ab3f5b24a51fd1a62a4d8d362dc449523979ed1a9",
+      "git_blob": "d38ff2c998f968c181e0627a78e97d10c632bf57"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/build.rs.txt",
+      "bytes": 135,
+      "sha256": "d7c5a3e0be96ae7107fe5dbde6cf19a479240efecf46d7a94c7ea9a422b2c973",
+      "git_blob": "47397f3f0c54c45f1010592df500c4942d5d9e80"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/hia_native.rs.txt",
+      "bytes": 9170,
+      "sha256": "5a31753c0a9296cca3462a65be92fb8ec5ec5587a173363c85d8e0b7607f5538",
+      "git_blob": "a95e6c5e0bd569852b7e4470135ad0b89e9e43f8"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/hia_native_text.rs.txt",
+      "bytes": 7084,
+      "sha256": "093b5d63e70751e7c14a9dac90f74bbe64256c69c06cef2a4bc1c4f2b927f84e",
+      "git_blob": "d65b030da68c5823bd5bf27be6403ea0d4239ef6"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/hia_native_text_wire.rs.txt",
+      "bytes": 6119,
+      "sha256": "ae1d3e0f8d19bcad7e82c163d11cdf7de3f1eda9701723e158021b170dca37e4",
+      "git_blob": "beb73b9248909ab448a7510d7dc947ea5eda4c63"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/hia_native_text_wire_tests.rs.txt",
+      "bytes": 4055,
+      "sha256": "b953456cad30989843d8a8957bd2aacb6bd9101baa81c067c125d3f975627e58",
+      "git_blob": "8edd6769d29a98ce18c1e33bf5ef3435d9e8e08f"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/lib.rs.txt",
+      "bytes": 8730,
+      "sha256": "0033bd67201da8b16af85c0a7e403d66f8dda37a0f40ef56db12674cec78c1f1",
+      "git_blob": "d70666cffb3a13d64f9c9876858caef749886066"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/output_item_budget_tests.rs.txt",
+      "bytes": 5588,
+      "sha256": "effacc291c0246b08fba2b87c760be67b4d055c49641cbbd8ad08afe9317864f",
+      "git_blob": "b7c8919b650903a6ae4255d101672687eea16856"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/output-truncation/src/truncate_tests.rs.txt",
+      "bytes": 12681,
+      "sha256": "75f77b990587271839f73b586b7708e37511dde5447f9160819e35262d18bfdb",
+      "git_blob": "cc81521f581f9f1db95b116a04bf325f3e82783c"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/BUILD.bazel.txt",
+      "bytes": 230,
+      "sha256": "ba5b7c29e4f08bba6f0171835b38c5d65b63647c4b62badd8ef9c5e8318de489",
+      "git_blob": "75873392af7cff9b25f09d7098388422851a726d"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/Cargo.toml.txt",
+      "bytes": 253,
+      "sha256": "5117cfb7207a9b768d19e0b12b3c9b521e3c589e2865fb438831d10504033280",
+      "git_blob": "91b6d03a32fcff578a516d46821f9434939c808a"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/README.md.txt",
+      "bytes": 941,
+      "sha256": "240762454068a7cde26cdec7194434ab4f4dbc01459719c84b5c85c84f461dbe",
+      "git_blob": "3197e115ebabffdbe23715feffcf7a13b4e2feb6"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/build.rs.txt",
+      "bytes": 162,
+      "sha256": "cc89403cc1e890ec574fff222ab79498753c095f7b41658af6a2ffa26643484f",
+      "git_blob": "8c1d8b6e6f7cb2a67e3213152979247766d7ceba"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/hia_native_index.rs.txt",
+      "bytes": 10472,
+      "sha256": "24ba7271e06bc83897adfc6e0c5c85dcb76e137b6a3ae4e64e6861079bfe4e91",
+      "git_blob": "fc1aec6c4c5ae6b9cf27cc070c000480d09eb4f5"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/hia_native_index_tests.rs.txt",
+      "bytes": 3653,
+      "sha256": "a716b75507ad13a61f09c6b7598e5ce07df43aaea5a56628eda622107d2eca3a",
+      "git_blob": "592d178516bee144062977f6143b23eaa56d7300"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/hia_native_parse.rs.txt",
+      "bytes": 6959,
+      "sha256": "530df3ff8ee3c394afa81403677e5200aaec199e23e6653251a92ac41d56eeba",
+      "git_blob": "76c13ebd52cfeffb0d98c4194576488fa16c28fc"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/hia_native_placeholders.rs.txt",
+      "bytes": 2239,
+      "sha256": "913b266cbf1bb5c8f73bdf504d0b1c1f19fc04545a61fa20030b1ed3485cc2b1",
+      "git_blob": "1364a12f0a64288e072102f6271c999b8c77dca4"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/hia_native_render.rs.txt",
+      "bytes": 12286,
+      "sha256": "1c74776d7150ae25a3e3c7166db969656e9b77b78f5d080281b07a5d6c93c685",
+      "git_blob": "38ed18fbaee0f00eefe22eabf0ae0c5e14adb7d5"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/lib.rs.txt",
+      "bytes": 15646,
+      "sha256": "266fe04136b6e705c9c3428ef8b515204592b729949a1b71aee9e7193c113913",
+      "git_blob": "bb7bd2f274edb7d478d01613bc1db59e5e390837"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/parser_native_tests.rs.txt",
+      "bytes": 2832,
+      "sha256": "b43b621a0940524a4cd8a8ed9ae2dca57b83174123ee6cb9555011f42cf3b7f1",
+      "git_blob": "899c055290666e2eb2535e0c0682c192ecb92cc7"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/template/src/render_native_tests.rs.txt",
+      "bytes": 2724,
+      "sha256": "149e6879badd3130fd017f24e4f4fea40963dfaf1e53860c48e8e788aee258aa",
+      "git_blob": "aa1c476cd1304fdc06cebe7cc5dfd5375058dbd4"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/BUILD.bazel.txt",
+      "bytes": 117,
+      "sha256": "c1dd95f2ed759f0b5014b59ef109867d2e4bb27bc7ef870a3294709e7972916f",
+      "git_blob": "b725da93b52392313965396f58c617d68275b00b"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/Cargo.toml.txt",
+      "bytes": 778,
+      "sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
+      "git_blob": "563113ed2358695a783fdde8a02c6e76be6b0e32"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/lib.rs.txt",
+      "bytes": 15473,
+      "sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d",
+      "git_blob": "da9eefdc92e9e1e29a23d99b2b31a0a3291501fd"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local.rs.txt",
+      "bytes": 6962,
+      "sha256": "ed14c53ca771b38eff5c666c16a80034620fc386a67df42aea0c4bea11dc546f",
+      "git_blob": "5efe3d870a42cd5cc6d7f0c033e75b0dc23c5973"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_mobile.rs.txt",
+      "bytes": 2809,
+      "sha256": "204a61d21c03adb9318d140065a9259de5bbe9a66e6871e39d689fb5ee1684c2",
+      "git_blob": "7c7ef6ad010937c5d0cedef694a793e64a63ba28"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_mobile_tests.rs.txt",
+      "bytes": 1936,
+      "sha256": "28b6ff175b61cfb7816720e30fb00b9e2849b48a17fd883f7087128922d16cc6",
+      "git_blob": "12e08df036fad99033ac2e51d2b41a7edf029a0b"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_posix_compat.rs.txt",
+      "bytes": 10098,
+      "sha256": "1a022d9277606a9dc8fd047d283f2e7f97b3484e4b1940b226e86e009b5e9d8a",
+      "git_blob": "a82181baa21f0d9ddb6ea3b4c41369eecfac5544"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_tests.rs.txt",
+      "bytes": 7352,
+      "sha256": "c197ec143538b4e89bd380ae5878e231872a2911fe604c6146e2908d7925bc14",
+      "git_blob": "1d5f5ee533244df72ae7d6e22ee52a5748aa9e83"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_unix.rs.txt",
+      "bytes": 5436,
+      "sha256": "a2b9c395ef5ef1dc37c40a017b9f47e6b118d5ca9c02f7c1129e5b3441969a7d",
+      "git_blob": "5e4e5c9dc21f41a4dddbed178ff0c2198a0727fc"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_unix_tests.rs.txt",
+      "bytes": 2698,
+      "sha256": "e25e5f8cfbc3dcce38a1d5d358c8c6178116105f400545e904e2f48e3a5deaad",
+      "git_blob": "0eafba456a9d407355f4f6683c09c86159789884"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_wasm.rs.txt",
+      "bytes": 553,
+      "sha256": "13dea3ef0ee8c9ea8e3fdbb6ca0e06f91b40a53b9037b971ec5db31cd7e06ecb",
+      "git_blob": "bb628b1602392d2069df5a3bb18430770ad957ae"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_windows.rs.txt",
+      "bytes": 1843,
+      "sha256": "d4e74a6b71f81fc309b56fbc419242f32c75f81e005a4d44c0ec0cc41293f956",
+      "git_blob": "2e5c85182af7e4f6d56fa25c77831085e2ff6774"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_windows_rules.rs.txt",
+      "bytes": 4941,
+      "sha256": "8637eba29c2ff3c6faf7c9283967d2d26e606dda4b9bfc81e17f0fd23d17b4d2",
+      "git_blob": "6b6610bf17d8aa8c583e1db58352947de2a4f699"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_windows_rules_tests.rs.txt",
+      "bytes": 5373,
+      "sha256": "1d9c307c1424f3f9fb96f8907e9783ad7c157f0245776f2926b8d68639a08f67",
+      "git_blob": "ef96f5c7da767b8e75de5c974a5c68848fa26e78"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_zone.rs.txt",
+      "bytes": 11318,
+      "sha256": "d018a9435da7719e84541587e4da173d33c05a3d21322d35c2150e44da7f0ed8",
+      "git_blob": "4eb870db8b4a2ac6257a5e55b7713309d320b336"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/local_zone_tests.rs.txt",
+      "bytes": 5698,
+      "sha256": "d4f261f622d8f54a3ed526214da2be839aac6af5f0ed71bf771438af2d1023ab",
+      "git_blob": "a8172804e4507a0ef0eadd72587ba6f80ac720fc"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/parse.rs.txt",
+      "bytes": 6931,
+      "sha256": "e591cf39739a65fafe50999595c94f1c7372e327c307b61eba37ab5d642f6914",
+      "git_blob": "05517af1fdfdbe024ba24b5fd8485e4e4e067f51"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/codex-rs/utils/time/src/timestamp_tests.rs.txt",
+      "bytes": 13866,
+      "sha256": "15b7fc839cca0972e9884bb9ae9eec0646082bfc3d8ece7f1559e0f6cc02985a",
+      "git_blob": "7bbd2f2d88ef9ec7dc475bee6f7f5a99f8d15bfb"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/hia/build.py.txt",
+      "bytes": 35549,
+      "sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "git_blob": "f3ac5844f4da38b9fc991bc8eb5b09feb29cece9"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/hia/cargo_build.rs.txt",
+      "bytes": 18452,
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals/hia/toolchain.json.txt",
+      "bytes": 5409,
+      "sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
+      "git_blob": "619fdbf04c532cd4ce127d69dfe38142f0f5f928"
+    },
+    {
+      "path": "hia/tests/model_cache_freshness_sources.py",
+      "bytes": 8145,
+      "sha256": "7e98a616f20affe4899fcdc122df4a6652ec01bbc0bd924df97e0561280b0d3e",
+      "git_blob": "31d8779ccac82183ac4413826861464691a8f8e8"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_common.py",
+      "bytes": 5029,
+      "sha256": "dc57b8a1f9e54fab79626e2b84fcf27b7cc25088dfa5ac3399ebe076f08d5349",
+      "git_blob": "2da10c93f92a89bb302ff2a57b1c3e557060ff4b"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_oracle.py",
+      "bytes": 13929,
+      "sha256": "dc406af0032ae3da2e25bc3ea7732fd86bc05d25949b434da9c8c1f7b326d8b2",
+      "git_blob": "45e7a0556be5c67640debf9c88045520a40a778c"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_raw.py",
+      "bytes": 15449,
+      "sha256": "0cd9417ac881ad09942a540d27eaa1672bd1d75dd8ad2915014f4ee0dcc2814f",
+      "git_blob": "a355d218798cda8fd2c9c20283fa0a7b5ea54c70"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_sources.py",
+      "bytes": 4699,
+      "sha256": "e32b334fddc56e9dace4bf62596adeae986ab7710e38d5a6e514e6956af777a0",
+      "git_blob": "3b329f4377775b685ee24c921b016ae466462231"
+    },
+    {
+      "path": "hia/tests/native_producer_admission.py",
+      "bytes": 15614,
+      "sha256": "c616abfea156ec94d9b3674fd3ec31aca81b9e34cf0ba4aa35b4e1272dad06c7",
+      "git_blob": "23ea5f3d27cd12279d8d121ba1ead821095fce96"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87",
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    },
+    {
+      "path": "hia/tests/test_model_cache_freshness_abi.py",
+      "bytes": 11265,
+      "sha256": "5b6b70fd43e63aee5d2b3e27662cbef0d60b21ca91e086368a5a041ecd469298",
+      "git_blob": "0c248af43be5e040c39390efb8501e102885f310"
+    },
+    {
+      "path": "hia/tests/test_model_metadata_lookup_abi.py",
+      "bytes": 16893,
+      "sha256": "67254617c14faf721f4ab106122c36651fb05529bf695b3c6346826c206ac676",
+      "git_blob": "0da41ff118167afe2a0169a05f89e7f2862b75b5"
+    },
+    {
+      "path": "hia/tests/test_model_metadata_lookup_discovery.py",
+      "bytes": 4712,
+      "sha256": "189b10a081268cfe48642d251bccf7e34f76f7ae012bbb6ba879be14397ad5c2",
+      "git_blob": "38e7280777716f5f389a23a225339c7f52537839"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30518,
+      "sha256": "0d4eeb2ebff7ff82cd0c09c94ad4a10088ba73efcf90b6ae07bd1ec31d6d4d31",
+      "git_blob": "108e6cce3888ef0a0c45cc1bdb90d250716f3f4e"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5735,
+      "sha256": "b0896c7bddd6dcc2ee51e837ff4ac18dd800d11db620261400a14b1ec3dbdbea",
+      "git_blob": "96018e8a0126351803f6641fa3e0d1a368d33bbb"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 148080,
+      "sha256": "6fd9803378851a84997fcc4898301380b61c0ce246b0e0c61453a98882428b93",
+      "git_blob": "efb48a1aed6b52a550bf3e167a9ea27ebe5e31f7"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_validation.rs",
+      "bytes": 563,
+      "sha256": "2a8b562b8c43394f35b7435b2818d79d5cc2f032f13cffa7f0b8325d19003630",
+      "git_blob": "f96c34c771b2217fef51241d77ca1797e6acac85"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
+      "bytes": 2708,
+      "sha256": "da1719fab159ff304863528c4f990257f923295d7e86003b4f0a7ecef90ff2ec",
+      "git_blob": "969036d43cf7f7355aa6daceaaa01c5f08338cec"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
+      "bytes": 5803,
+      "sha256": "2e5db22f8e6ef42efcdfa53455fe366d8186554c54cbb542f81d0bced63b7a05",
+      "git_blob": "c084b6b46233436cf5068984039e0732756fa3d8"
+    },
+    {
+      "path": "hia/timestamp_validation.hepta",
+      "bytes": 6287,
+      "sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
+      "git_blob": "51ecf57e2a4ab60ad3905820c061e72feeaaf2fc"
+    },
+    {
+      "path": "hia/cargo_native_link_receipt.rs",
+      "bytes": 16390,
+      "sha256": "2d97acd912bf41aaba2d52a777d118e026fd1b39d88c80431f792b319b01ca88",
+      "git_blob": "9ee352680702ff6f9025fb49fdade1d16757f706"
+    },
+    {
+      "path": "hia/experimental/native_link_receipt/contract.json",
+      "bytes": 2783,
+      "sha256": "c8b6efd639c9c5fffc11c56f5eb9cfb7f20144bdc7c3d953f17a19daf393936f",
+      "git_blob": "5a4e40d784865a64c5808e1b919c50f473587d08"
+    },
+    {
+      "path": "hia/experimental/native_link_receipt/emit.hepta",
+      "bytes": 12745,
+      "sha256": "baab19d6ad7c89219da1f3baa4ce0c3759890c68538e0f0b35a211917126fac9",
+      "git_blob": "ab9e7b221f43b793a2a1de3e2ab3c4c4aa2b32d8"
+    },
+    {
+      "path": "hia/native_link_receipt.selection.json",
+      "bytes": 839,
+      "sha256": "c27ff448843127135ac4de71a81f32f98a88ad8619767a8b43d90450fb684d9c",
+      "git_blob": "8fc98688f21960f23d3f8e4285a0ef99024b8287"
+    },
+    {
+      "path": "hia/native_link_receipt_backend.py",
+      "bytes": 15348,
+      "sha256": "f2f2c366e91c9c0b5489d67df6ef7748c6b57d1a8966588a61d8adc43a584859",
+      "git_blob": "74c7661019eb19a2d3d23364b7103312f3abb81f"
+    },
+    {
+      "path": "hia/tests/native_link_receipt_admission.py",
+      "bytes": 18200,
+      "sha256": "406874c7a48ec6a2f364af7a60d938ee2336f443346c2d565b7a20098253098a",
+      "git_blob": "bf41587f53aee7a42d428de1c3df01fad556e567"
+    },
+    {
+      "path": "hia/cargo_native_source_transport.rs",
+      "bytes": 18052,
+      "sha256": "722e685ed6d33697531bed0703742f5cdd03c23275132e5006ba976c47f223fe",
+      "git_blob": "01c8236ee9daf9700bd6d12b9b88643663af925a"
+    }
+  ],
+  "default_projection": {
+    "original_path": "codex-rs/models-manager/src/manager.rs",
+    "original_bytes": 23988,
+    "original_sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+    "complete_file_restored": true,
+    "scope": "Remove the explicitly recorded cfg and native selection additions only."
+  }
+}

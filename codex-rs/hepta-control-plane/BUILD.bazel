@@ -3,6 +3,19 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-control-plane",
+    compile_data = [
+        "//hia:control_prepare_plan_original_fixture",
+        "//hia:control_ndu_binding_original_fixture",
+        "//hia:control_collect_snapshot_original_fixture",
+        "//hia:control_grant_requests_original_fixture",
+        "//hia:control_state_apply_original_fixture",
+        "//hia:control_owner_set_digest_original_fixture",
+        "//hia:control_grant_request_digest_original_fixture",
+        "//hia:control_prepared_plan_digest_original_fixture",
+        "//hia:control_ndu_evaluation_digest_original_fixture",
+        "//hia:control_snapshot_digest_original_fixture",
+        "//hia:control_plan_receipt_digest_original_fixture",
+    ],
     crate_name = "codex_hepta_control_plane",
 )
 

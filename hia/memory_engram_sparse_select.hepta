@@ -1,0 +1,362 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_engram_sparse_select
+fn f0(es:readbuf,eo:mutbuf,ew:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(es:readbuf,eo:mutbuf,ew:mutbuf)
+  ev:bool = call(es) {"function":"valid_frame"}
+  branch ev output_capacity(es,eo,ew) invalid()
+block output_capacity(cs:readbuf,co:mutbuf,cw:mutbuf)
+  c8:usize = const() {"value":8}
+  cnw:u64 = buffer.load.u64.le(cs,c8)
+  cn:usize = int.cast(cnw) {"mode":"checked"}
+  c16:usize = const() {"value":16}
+  cb:usize = int.mul.checked(cn,c8)
+  cr:usize = int.add.checked(cb,c16)
+  cz:usize = buffer.len(co)
+  cv:bool = compare.ge(cz,cr)
+  branch cv workspace_capacity(cs,co,cw,cn,cr) short_output()
+block workspace_capacity(ws:readbuf,wo:mutbuf,ww:mutbuf,wn:usize,wr:usize)
+  w16:usize = const() {"value":16}
+  w56:usize = const() {"value":56}
+  wb:usize = int.mul.checked(wn,w16)
+  wneed:usize = int.add.checked(wb,w56)
+  wz:usize = buffer.len(ww)
+  wv:bool = compare.ge(wz,wneed)
+  branch wv compute(ws,wo,ww,wn,wr) short_workspace()
+block compute(xs:readbuf,xo:mutbuf,xw:mutbuf,xn:usize,xr:usize)
+  _ = call(xw) {"function":"clear_counts"}
+  xp:usize = call(xs,xw,xn) {"function":"collect_positive"}
+  _ = call(xw,xp) {"function":"sort_rows"}
+  xk:usize = call(xs,xw,xp) {"function":"select_populations"}
+  _ = call(xw,xk) {"function":"sort_rows"}
+  x24:usize = const() {"value":24}
+  xlw:u64 = buffer.load.u64.le(xs,x24)
+  xl:usize = int.cast(xlw) {"mode":"checked"}
+  _ = call(xo,xw,xn,xk,xl) {"function":"emit"}
+  xret:u32 = int.cast(xr) {"mode":"checked"}
+  ret(xret)
+block invalid()
+  iv:u32 = const() {"value":4294967295}
+  ret(iv)
+block short_output()
+  ov:u32 = const() {"value":4294967294}
+  ret(ov)
+block short_workspace()
+  wret:u32 = const() {"value":4294967293}
+  ret(wret)
+end
+fn valid_frame(es:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(es:readbuf)
+  ez:usize = buffer.len(es)
+  eh:usize = const() {"value":40}
+  ev:bool = compare.ge(ez,eh)
+  branch ev header(es,ez) no()
+block header(hs:readbuf,hz:usize)
+  h0:usize = const() {"value":0}
+  h8:usize = const() {"value":8}
+  h16:usize = const() {"value":16}
+  h24:usize = const() {"value":24}
+  h32:usize = const() {"value":32}
+  hv:u64 = buffer.load.u64.le(hs,h0)
+  hn:u64 = buffer.load.u64.le(hs,h8)
+  hp:u64 = buffer.load.u64.le(hs,h16)
+  ht:u64 = buffer.load.u64.le(hs,h24)
+  hi:u64 = buffer.load.u64.le(hs,h32)
+  h_one:u64 = const() {"value":1}
+  h_nodes:u64 = const() {"value":4096}
+  h_per:u64 = const() {"value":64}
+  h_total:u64 = const() {"value":448}
+  h_q32:u64 = const() {"value":4294967296}
+  ha:bool = compare.eq(hv,h_one)
+  hb:bool = compare.le(hn,h_nodes)
+  hc:bool = compare.ge(hp,h_one)
+  hd:bool = compare.le(hp,h_per)
+  he:bool = compare.ge(ht,h_one)
+  hf:bool = compare.le(ht,h_total)
+  hg:bool = compare.le(hi,h_q32)
+  hab:bool = bool.and(ha,hb)
+  hcd:bool = bool.and(hc,hd)
+  hef:bool = bool.and(he,hf)
+  habcd:bool = bool.and(hab,hcd)
+  hefg:bool = bool.and(hef,hg)
+  hok:bool = bool.and(habcd,hefg)
+  branch hok extent(hs,hz,hn) no()
+block extent(xs:readbuf,xz:usize,xnw:u64)
+  xn:usize = int.cast(xnw) {"mode":"checked"}
+  x16:usize = const() {"value":16}
+  x40:usize = const() {"value":40}
+  xb:usize = int.mul.checked(xn,x16)
+  xe:usize = int.add.checked(xb,x40)
+  xv:bool = compare.eq(xz,xe)
+  x0:usize = const() {"value":0}
+  branch xv rows(xs,xn,x0) no()
+block rows(rs:readbuf,rn:usize,ri:usize)
+  rv:bool = compare.lt(ri,rn)
+  branch rv row(rs,rn,ri) yes()
+block row(ss:readbuf,sn:usize,si:usize)
+  s16:usize = const() {"value":16}
+  s40:usize = const() {"value":40}
+  sr:usize = int.mul.checked(si,s16)
+  sa:usize = int.add.checked(s40,sr)
+  sp:u64 = buffer.load.u64.le(ss,sa)
+  sm:u64 = const() {"value":6}
+  sv:bool = compare.le(sp,sm)
+  s1:usize = const() {"value":1}
+  sx:usize = int.add.checked(si,s1)
+  branch sv rows(ss,sn,sx) no()
+block yes()
+  y:bool = const() {"value":true}
+  ret(y)
+block no()
+  n:bool = const() {"value":false}
+  ret(n)
+end
+fn clear_counts(ew:mutbuf) -> () effects(write,trap) entry(entry)
+block entry(ew:mutbuf)
+  e0:usize = const() {"value":0}
+  jump next(ew,e0)
+block next(nw:mutbuf,na:usize)
+  ne:usize = const() {"value":56}
+  nv:bool = compare.lt(na,ne)
+  branch nv clear(nw,na) done()
+block clear(cw:mutbuf,ca:usize)
+  c0:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(cw,ca,c0)
+  c8:usize = const() {"value":8}
+  cx:usize = int.add.checked(ca,c8)
+  jump next(cw,cx)
+block done()
+  ret()
+end
+fn collect_positive(es:readbuf,ew:mutbuf,en:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(es:readbuf,ew:mutbuf,en:usize)
+  e0:usize = const() {"value":0}
+  jump next(es,ew,en,e0,e0)
+block next(ns:readbuf,nw:mutbuf,nn:usize,ni:usize,nc:usize)
+  nv:bool = compare.lt(ni,nn)
+  branch nv row(ns,nw,nn,ni,nc) done(nc)
+block row(rs:readbuf,rw:mutbuf,rn:usize,ri:usize,rc:usize)
+  r16:usize = const() {"value":16}
+  r48:usize = const() {"value":48}
+  rr:usize = int.mul.checked(ri,r16)
+  ra:usize = int.add.checked(r48,rr)
+  rv:u64 = buffer.load.u64.le(rs,ra)
+  r0:u64 = const() {"value":0}
+  r_sign:u64 = const() {"value":9223372036854775808}
+  rp:bool = compare.gt(rv,r0)
+  rsigned:bool = compare.lt(rv,r_sign)
+  rok:bool = bool.and(rp,rsigned)
+  r1:usize = const() {"value":1}
+  rx:usize = int.add.checked(ri,r1)
+  branch rok append(rs,rw,rn,ri,rx,rc,rv) next(rs,rw,rn,rx,rc)
+block append(aps:readbuf,apw:mutbuf,apn:usize,api:usize,apx:usize,apc:usize,apv:u64)
+  apa:usize = call(apc) {"function":"row_offset"}
+  ap8:usize = const() {"value":8}
+  apia:usize = int.add.checked(apa,ap8)
+  apid:u64 = int.cast(api) {"mode":"checked"}
+  _ = buffer.store.u64.le(apw,apa,apv)
+  _ = buffer.store.u64.le(apw,apia,apid)
+  ap1:usize = const() {"value":1}
+  apnext:usize = int.add.checked(apc,ap1)
+  jump next(aps,apw,apn,apx,apnext)
+block done(dc:usize)
+  ret(dc)
+end
+fn row_offset(ei:usize) -> (usize) effects(trap) entry(entry)
+block entry(ei:usize)
+  e16:usize = const() {"value":16}
+  e56:usize = const() {"value":56}
+  er:usize = int.mul.checked(ei,e16)
+  ea:usize = int.add.checked(e56,er)
+  ret(ea)
+end
+fn worse(ew:mutbuf,el:usize,er:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(ew:mutbuf,el:usize,er:usize)
+  ela:usize = call(el) {"function":"row_offset"}
+  era:usize = call(er) {"function":"row_offset"}
+  elv:u64 = buffer.load.u64.le(ew,ela)
+  erv:u64 = buffer.load.u64.le(ew,era)
+  e8:usize = const() {"value":8}
+  elia:usize = int.add.checked(ela,e8)
+  eria:usize = int.add.checked(era,e8)
+  eli:u64 = buffer.load.u64.le(ew,elia)
+  eri:u64 = buffer.load.u64.le(ew,eria)
+  elower:bool = compare.lt(elv,erv)
+  eequal:bool = compare.eq(elv,erv)
+  elater:bool = compare.gt(eli,eri)
+  etie:bool = bool.and(eequal,elater)
+  eresult:bool = bool.or(elower,etie)
+  ret(eresult)
+end
+fn swap_rows(ew:mutbuf,el:usize,er:usize) -> () effects(read,write,trap) entry(entry)
+block entry(ew:mutbuf,el:usize,er:usize)
+  ela:usize = call(el) {"function":"row_offset"}
+  era:usize = call(er) {"function":"row_offset"}
+  e8:usize = const() {"value":8}
+  elia:usize = int.add.checked(ela,e8)
+  eria:usize = int.add.checked(era,e8)
+  elv:u64 = buffer.load.u64.le(ew,ela)
+  erv:u64 = buffer.load.u64.le(ew,era)
+  eli:u64 = buffer.load.u64.le(ew,elia)
+  eri:u64 = buffer.load.u64.le(ew,eria)
+  _ = buffer.store.u64.le(ew,ela,erv)
+  _ = buffer.store.u64.le(ew,elia,eri)
+  _ = buffer.store.u64.le(ew,era,elv)
+  _ = buffer.store.u64.le(ew,eria,eli)
+  ret()
+end
+fn sift_down(ew:mutbuf,er:usize,ee:usize) -> () effects(read,write,trap) entry(entry)
+block entry(ew:mutbuf,er:usize,ee:usize)
+  jump next(ew,er,ee)
+block next(nw:mutbuf,nr:usize,ne:usize)
+  n2:usize = const() {"value":2}
+  n1:usize = const() {"value":1}
+  nt:usize = int.mul.checked(nr,n2)
+  nl:usize = int.add.checked(nt,n1)
+  nv:bool = compare.lt(nl,ne)
+  branch nv right(nw,nr,ne,nl) done()
+block right(rw:mutbuf,rr:usize,re:usize,rl:usize)
+  r1:usize = const() {"value":1}
+  ri:usize = int.add.checked(rl,r1)
+  rv:bool = compare.lt(ri,re)
+  branch rv choose(rw,rr,re,rl,ri) compare_child(rw,rr,re,rl)
+block choose(cw:mutbuf,cr:usize,ce:usize,cl:usize,ci:usize)
+  cv:bool = call(cw,ci,cl) {"function":"worse"}
+  branch cv compare_child(cw,cr,ce,ci) compare_child(cw,cr,ce,cl)
+block compare_child(pw:mutbuf,pr:usize,pe:usize,pi:usize)
+  pv:bool = call(pw,pi,pr) {"function":"worse"}
+  branch pv exchange(pw,pr,pe,pi) done()
+block exchange(xw:mutbuf,xr:usize,xe:usize,xi:usize)
+  _ = call(xw,xr,xi) {"function":"swap_rows"}
+  jump next(xw,xi,xe)
+block done()
+  ret()
+end
+fn sort_rows(ew:mutbuf,ec:usize) -> () effects(read,write,trap) entry(entry)
+block entry(ew:mutbuf,ec:usize)
+  e2:usize = const() {"value":2}
+  es:usize = int.div.checked(ec,e2)
+  jump build(ew,ec,es)
+block build(bw:mutbuf,bc:usize,bs:usize)
+  b0:usize = const() {"value":0}
+  bv:bool = compare.gt(bs,b0)
+  branch bv build_one(bw,bc,bs) extract(bw,bc)
+block build_one(ow:mutbuf,oc:usize,os:usize)
+  o1:usize = const() {"value":1}
+  oi:usize = int.sub.checked(os,o1)
+  _ = call(ow,oi,oc) {"function":"sift_down"}
+  jump build(ow,oc,oi)
+block extract(xw:mutbuf,xc:usize)
+  x1:usize = const() {"value":1}
+  xv:bool = compare.gt(xc,x1)
+  branch xv extract_one(xw,xc) done()
+block extract_one(kw:mutbuf,kc:usize)
+  k0:usize = const() {"value":0}
+  k1:usize = const() {"value":1}
+  kl:usize = int.sub.checked(kc,k1)
+  _ = call(kw,k0,kl) {"function":"swap_rows"}
+  _ = call(kw,k0,kl) {"function":"sift_down"}
+  jump extract(kw,kl)
+block done()
+  ret()
+end
+fn select_populations(es:readbuf,ew:mutbuf,ec:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(es:readbuf,ew:mutbuf,ec:usize)
+  e16:usize = const() {"value":16}
+  e32:usize = const() {"value":32}
+  el:u64 = buffer.load.u64.le(es,e16)
+  ep:u64 = buffer.load.u64.le(es,e32)
+  e0:usize = const() {"value":0}
+  jump next(es,ew,ec,el,ep,e0,e0)
+block next(ns:readbuf,nw:mutbuf,nc:usize,nl:u64,np:u64,ni:usize,nk:usize)
+  nv:bool = compare.lt(ni,nc)
+  branch nv row(ns,nw,nc,nl,np,ni,nk) done(nk)
+block row(rs:readbuf,rw:mutbuf,rc:usize,rl:u64,rp:u64,ri:usize,rk:usize)
+  ra:usize = call(ri) {"function":"row_offset"}
+  r8:usize = const() {"value":8}
+  ria:usize = int.add.checked(ra,r8)
+  rv:u64 = buffer.load.u64.le(rw,ra)
+  rid:u64 = buffer.load.u64.le(rw,ria)
+  ridx:usize = int.cast(rid) {"mode":"checked"}
+  r16:usize = const() {"value":16}
+  r40:usize = const() {"value":40}
+  rr:usize = int.mul.checked(ridx,r16)
+  rsa:usize = int.add.checked(r40,rr)
+  rgroup:u64 = buffer.load.u64.le(rs,rsa)
+  rg:usize = int.cast(rgroup) {"mode":"checked"}
+  rga:usize = int.mul.checked(rg,r8)
+  rrank:u64 = buffer.load.u64.le(rw,rga)
+  rkeep:bool = compare.lt(rrank,rl)
+  r1:usize = const() {"value":1}
+  rx:usize = int.add.checked(ri,r1)
+  branch rkeep inhibit(rs,rw,rc,rl,rp,rx,rk,rv,rid,rga,rrank) next(rs,rw,rc,rl,rp,rx,rk)
+block inhibit(hs:readbuf,hw:mutbuf,hc:usize,hl:u64,hp:u64,hx:usize,hk:usize,hv:u64,hid:u64,hga:usize,hr:u64)
+  hpenalty:u64 = int.mul.checked(hp,hr)
+  hpositive:bool = compare.gt(hv,hpenalty)
+  h1:u64 = const() {"value":1}
+  hnext:u64 = int.add.checked(hr,h1)
+  _ = buffer.store.u64.le(hw,hga,hnext)
+  branch hpositive subtract(hs,hw,hc,hl,hp,hx,hk,hv,hid,hpenalty) zero(hs,hw,hc,hl,hp,hx,hk,hid)
+block subtract(ss:readbuf,sw:mutbuf,sc:usize,sl:u64,sp:u64,sx:usize,sk:usize,sv:u64,sid:u64,spenalty:u64)
+  sd:u64 = int.sub.checked(sv,spenalty)
+  sone:u64 = const() {"value":4294967296}
+  sabove:bool = compare.gt(sd,sone)
+  branch sabove store(ss,sw,sc,sl,sp,sx,sk,sid,sone) store(ss,sw,sc,sl,sp,sx,sk,sid,sd)
+block zero(zs:readbuf,zw:mutbuf,zc:usize,zl:u64,zp:u64,zx:usize,zk:usize,zid:u64)
+  z0:u64 = const() {"value":0}
+  jump store(zs,zw,zc,zl,zp,zx,zk,zid,z0)
+block store(ts:readbuf,tw:mutbuf,tc:usize,tl:u64,tp:u64,tx:usize,tk:usize,tid:u64,tv:u64)
+  ta:usize = call(tk) {"function":"row_offset"}
+  t8:usize = const() {"value":8}
+  tia:usize = int.add.checked(ta,t8)
+  _ = buffer.store.u64.le(tw,ta,tv)
+  _ = buffer.store.u64.le(tw,tia,tid)
+  t1:usize = const() {"value":1}
+  tnext:usize = int.add.checked(tk,t1)
+  jump next(ts,tw,tc,tl,tp,tx,tnext)
+block done(dk:usize)
+  ret(dk)
+end
+fn emit(eo:mutbuf,ew:mutbuf,en:usize,ec:usize,el:usize) -> () effects(read,write,trap) entry(entry)
+block entry(eo:mutbuf,ew:mutbuf,en:usize,ec:usize,el:usize)
+  e0:usize = const() {"value":0}
+  e8:usize = const() {"value":8}
+  ev:u64 = const() {"value":1}
+  enw:u64 = int.cast(en) {"mode":"checked"}
+  _ = buffer.store.u64.le(eo,e0,ev)
+  _ = buffer.store.u64.le(eo,e8,enw)
+  jump clear(eo,ew,en,ec,el,e0)
+block clear(co:mutbuf,cw:mutbuf,cn:usize,cc:usize,cl:usize,ci:usize)
+  cv:bool = compare.lt(ci,cn)
+  c0:usize = const() {"value":0}
+  branch cv clear_one(co,cw,cn,cc,cl,ci) next(co,cw,cc,cl,c0)
+block clear_one(oo:mutbuf,ow:mutbuf,on:usize,oc:usize,ol:usize,oi:usize)
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  or:usize = int.mul.checked(oi,o8)
+  oa:usize = int.add.checked(o16,or)
+  o0:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(oo,oa,o0)
+  o1:usize = const() {"value":1}
+  ox:usize = int.add.checked(oi,o1)
+  jump clear(oo,ow,on,oc,ol,ox)
+block next(no:mutbuf,nw:mutbuf,nc:usize,nl:usize,ni:usize)
+  ne:bool = compare.lt(ni,nc)
+  nf:bool = compare.lt(ni,nl)
+  nv:bool = bool.and(ne,nf)
+  branch nv write(no,nw,nc,nl,ni) done()
+block write(wo:mutbuf,ww:mutbuf,wc:usize,wl:usize,wi:usize)
+  wsa:usize = call(wi) {"function":"row_offset"}
+  w8:usize = const() {"value":8}
+  wia:usize = int.add.checked(wsa,w8)
+  wv:u64 = buffer.load.u64.le(ww,wsa)
+  wid:u64 = buffer.load.u64.le(ww,wia)
+  wx:usize = int.cast(wid) {"mode":"checked"}
+  w16:usize = const() {"value":16}
+  wr:usize = int.mul.checked(wx,w8)
+  wa:usize = int.add.checked(w16,wr)
+  _ = buffer.store.u64.le(wo,wa,wv)
+  w1:usize = const() {"value":1}
+  wnext:usize = int.add.checked(wi,w1)
+  jump next(wo,ww,wc,wl,wnext)
+block done()
+  ret()
+end

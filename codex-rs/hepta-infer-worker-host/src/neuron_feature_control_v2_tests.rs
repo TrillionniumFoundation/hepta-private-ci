@@ -125,13 +125,24 @@ impl Fixture {
     }
 
     fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
-        let file = OpenOptions::new()
+        self.worker_from_metrics_file(authority, self.metrics_file())
+    }
+
+    fn metrics_file(&self) -> std::fs::File {
+        OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file");
+            .expect("metrics file")
+    }
+
+    fn worker_from_metrics_file(
+        &self,
+        authority: &FinalUseAuthority,
+        file: std::fs::File,
+    ) -> NeuronMicrobatchWorkerV1 {
         NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
@@ -233,7 +244,7 @@ enum Fault {
     None,
     Runtime,
     Numeric,
-    MetricsTail(std::path::PathBuf),
+    MetricsTail(std::fs::File),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -264,18 +275,23 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             .map(|value| i64::try_from(value).expect("bounded matrix"))
             .collect::<Vec<_>>();
         let mut actual_runtime = runtime();
-        match &self.fault {
+        match &mut self.fault {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(path) => {
+            Fault::MetricsTail(file) => {
+                use std::io::Seek;
+                use std::io::SeekFrom;
                 use std::io::Write;
-                let mut file = OpenOptions::new()
-                    .append(true)
-                    .open(path)
-                    .expect("fixture metrics");
+                // Deliberate fixture corruption uses the writer's original open
+                // description. A second opener cannot write its Windows lock.
+                // The duplicate shares a cursor, which the fixture must restore.
+                let position = file.stream_position().expect("metrics position");
+                file.seek(SeekFrom::End(0)).expect("metrics tail");
                 file.write_all(&[0]).expect("partial trailing frame");
                 file.sync_all().expect("sync fixture tail");
+                file.seek(SeekFrom::Start(position))
+                    .expect("restore metrics position");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {
@@ -319,10 +335,10 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
     assert_eq!(worker.metrics.recorded_sequence(), 2);
     assert_eq!(control.get("request").cloned(), original);
     assert!(!receipt.authority.grants_any());
-    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     drop(worker);
     drop(control);
     drop(authority);
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
     let authority = fixture.authority();
     let mut worker = fixture.worker(&authority);
     let mut control = fixture.control();
@@ -342,6 +358,8 @@ fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget
             .unwrap_err(),
         FinalUseError::AlreadyClaimed
     );
+    drop(worker);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes

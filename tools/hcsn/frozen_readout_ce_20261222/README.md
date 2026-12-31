@@ -129,7 +129,8 @@ endpoint head. [ROW_IDS.json](ROW_IDS.json) records actual sample IDs.
 It was not run through the body and is not a production artifact.
 
 ```sh
-python tools/hcsn/frozen_readout_ce_20261222/run.py --out /tmp/hcsn-readout-ce-reproduction
+python qualification/hcsn-reflected-comparison/restore_evidence.py --output /tmp/hcsn-reflected-evidence
+python tools/hcsn/frozen_readout_ce_20261222/run.py --archive /tmp/hcsn-reflected-evidence/RAW_RESULTS.zip --out /tmp/hcsn-readout-ce-reproduction
 ```
 
 The runner pins its protocol, decoder, parent result and original archive,

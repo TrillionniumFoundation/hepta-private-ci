@@ -1,0 +1,27 @@
+        require_digest(candidate.plan_digest, "candidate plan")?;
+        if !candidate_ids.insert(candidate.candidate_id.clone()) {
+            return Err(PlannerError::DuplicateCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        if candidate.required_owner_ids.len() > MAX_REQUIRED_OWNERS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate required owners"));
+        }
+        if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate payloads"));
+        }
+        if candidate.resource_costs.len() > MAX_RESOURCE_RESERVATIONS {
+            return Err(PlannerError::LimitExceeded("candidate resource axes"));
+        }
+        if candidate.candidate_id.as_str() == "abstain"
+            && !candidate.final_payload_digests.is_empty()
+        {
+            return Err(PlannerError::AbstainUnavailable);
+        }
+        if candidate
+            .final_payload_digests
+            .iter()
+            .any(|digest| digest.is_zero())
+        {
+            return Err(PlannerError::EmptyDigest("candidate final payload"));
+        }

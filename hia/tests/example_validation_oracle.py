@@ -1,0 +1,250 @@
+"""Compile whole real crates with one thin child of the original parser."""
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+
+from example_validation_common import ROOT, command, identity, json_file, track
+
+HERE = Path(__file__).resolve().parent
+FIXTURE = HERE / "fixtures/example_validation"
+ORIGINAL_MANIFEST = FIXTURE / "originals.json"
+ORIGINAL_MANIFEST_SHA256 = "29a977e2b40c40e1c3cf4535b80709de8693b89126561a68e1a902f8ae6c7c06"
+ORIGINAL_REVISION = "420e98c3489953b872611d8cf148cf1f9fa24676"
+ORIGINAL_TREE = "89453a2832f25f75beb2ab4226c0b22d6c186411"
+NATIVE_MODULES = (
+    "prefix_match", "prefix_admission", "policy_summary", "network_domains",
+    "allowed_prefixes", "command_dispatch", "network_host", "example_validation",
+)
+RUST_PROFILES = {
+    "checked": ["-C", "opt-level=0", "-C", "overflow-checks=yes", "-C", "debug-assertions=yes"],
+    "optimized": ["-C", "opt-level=3", "-C", "overflow-checks=no", "-C", "debug-assertions=no"],
+}
+
+
+def originals(report):
+    assert track(report, ORIGINAL_MANIFEST)["sha256"] == ORIGINAL_MANIFEST_SHA256
+    manifest = json_file(ORIGINAL_MANIFEST)
+    assert manifest["schema"] == "codex.hia.execpolicy-example-validation-originals.v1"
+    assert (manifest["source_revision"], manifest["source_tree"]) == (ORIGINAL_REVISION, ORIGINAL_TREE)
+    rows = manifest["files"]
+    assert len(rows) == manifest["file_count"] == len({row["source_path"] for row in rows})
+    result = {}
+    for row in rows:
+        path = ROOT / row["fixture_path"]
+        actual = track(report, path)
+        assert all(actual[key] == row[key] for key in ("bytes", "sha256", "git_blob")), row
+        result[row["source_path"]] = path.read_bytes()
+    assert manifest["complete_execpolicy_package"] and manifest["complete_absolute_path_package"]
+    assert manifest["workspace_lock_and_manifest_pinned"] and not manifest["original_source_modified"]
+    raw_commit = track(report, FIXTURE / "original-commit.raw")
+    commit = (FIXTURE / "original-commit.raw").read_bytes()
+    import hashlib
+    assert hashlib.sha1(b"commit " + str(len(commit)).encode() + b"\0" + commit).hexdigest() == ORIGINAL_REVISION
+    assert commit.startswith(("tree " + ORIGINAL_TREE + "\n").encode())
+    report["original_manifest"] = identity(ORIGINAL_MANIFEST)
+    report["original_commit"] = raw_commit
+    return result
+
+
+def default_projection(report, original):
+    parser = (ROOT / "codex-rs/execpolicy/src/parser.rs").read_text()
+    for name in ("validate_match_examples", "validate_not_match_examples"):
+        added = f'#[cfg(not(feature = "hia-native"))]\nuse crate::rule::{name};'
+        assert parser.count(added) == 1
+        parser = parser.replace(added, f"use crate::rule::{name};")
+    added = ('#[cfg(feature = "hia-native")]\n#[path = "hia_native_example_validation.rs"]\n'
+             'mod hia_native_example_validation;\n\n#[cfg(test)]\n'
+             '#[path = "example_validation_tests.rs"]\nmod example_validation_tests;\n\n')
+    assert parser.count(added) == 1
+    parser = parser.replace(added, "")
+    added = ('    #[cfg(feature = "hia-native")]\n'
+             '    fn validate_pending_examples_from(&self, start: usize) -> Result<()> {\n'
+             '        hia_native_example_validation::validate_pending_examples_from(self, start)\n'
+             '    }\n\n    #[cfg(not(feature = "hia-native"))]\n')
+    assert parser.count(added) == 1
+    parser = parser.replace(added, "")
+    rule = (ROOT / "codex-rs/execpolicy/src/rule.rs").read_text()
+    for statement in ("use crate::policy::MatchOptions;", "use crate::policy::Policy;", "use shlex::try_join;"):
+        added = '#[cfg(not(feature = "hia-native"))]\n' + statement
+        assert rule.count(added) == 1
+        rule = rule.replace(added, statement)
+    for name in ("validate_match_examples", "validate_not_match_examples"):
+        added = f'#[cfg(not(feature = "hia-native"))]\npub(crate) fn {name}('
+        assert rule.count(added) == 1
+        rule = rule.replace(added, f"pub(crate) fn {name}(")
+    build = (ROOT / "codex-rs/execpolicy/build.rs").read_text()
+    assert build.count('    link_native("example_validation");\n') == 1
+    build = build.replace('    link_native("example_validation");\n', "")
+    projections = {
+        "codex-rs/execpolicy/src/parser.rs": parser.encode(),
+        "codex-rs/execpolicy/src/rule.rs": rule.encode(),
+        "codex-rs/execpolicy/build.rs": build.encode(),
+    }
+    for path, frozen in original.items():
+        current = projections.get(path, (ROOT / path).read_bytes())
+        assert current == frozen, f"complete original default source changed: {path}"
+        track(report, ROOT / path)
+    report["default_full_file_projection"] = {
+        "all_original_files_equal": True, "files": len(original),
+        "only_added_module_cfg_and_link_removed": sorted(projections),
+        "old_tests_unchanged": True,
+    }
+
+
+def capture_dependencies(work, library, rustc, cargo, report, base):
+    wrapper = work / "capture-rustc.py"
+    wrapper.write_text(
+        "#!" + os.path.realpath(os.sys.executable) + "\n"
+        "import json, os, sys\nfrom pathlib import Path\n"
+        "args=sys.argv[2:]\n"
+        "if '--crate-name' in args and args[args.index('--crate-name')+1]=='codex_execpolicy':\n"
+        " kind=args[args.index('--crate-type')+1] if '--crate-type' in args else 'bin'\n"
+        " suffix='lib' if kind in ('lib','rlib') else 'bin'\n"
+        " externs=dict(args[i+1].split('=',1) for i,v in enumerate(args) if v=='--extern')\n"
+        " with Path(os.environ['HIA_EXAMPLE_COMPILER_CAPTURE']+'.'+suffix+'.json').open('x') as out:\n"
+        "  json.dump({'compiler':sys.argv[1],'argv':args,'externs':externs},out,indent=2)\n"
+        "os.execv(sys.argv[1],sys.argv[1:])\n"
+    )
+    wrapper.chmod(0o755)
+    track(report, wrapper)
+    target = work / "cargo-target"
+    assert not target.exists()
+    versions = {}
+    for mode in ("default", "native"):
+        env = base.copy()
+        for key in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS"):
+            env.pop(key, None)
+        env.update(RUSTC=str(rustc), RUSTC_WORKSPACE_WRAPPER=str(wrapper),
+                   HIA_EXAMPLE_COMPILER_CAPTURE=str(work / ("compiler-" + mode)),
+                   CARGO_TARGET_DIR=str(target))
+        argv = [cargo, "build", "--locked", "--offline", "-p", "codex-execpolicy",
+                "--bin", "codex-execpolicy", "--target-dir", target, "--message-format=json"]
+        if mode == "native":
+            env["CODEX_HIA_NATIVE_LIB_DIR"] = str(library)
+            argv += ["--features", "hia-native"]
+        else:
+            env.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
+        output = command(argv, work, "cargo-" + mode, report, env, timeout=1800)
+        units = [row for line in output.read_text().splitlines()
+                 if (row := json.loads(line)).get("reason") == "compiler-artifact"]
+        lib_capture = work / ("compiler-" + mode + ".lib.json")
+        bin_capture = work / ("compiler-" + mode + ".bin.json")
+        capture = json_file(lib_capture)
+        binary_capture = json_file(bin_capture)
+        assert Path(capture["compiler"]).resolve() == rustc.resolve()
+        assert ('feature="hia-native"' in capture["argv"]) == (mode == "native")
+        linked = {}
+        for name, metadata in capture["externs"].items():
+            matches = [unit for unit in units if unit["target"]["name"] == name and metadata in unit["filenames"]]
+            assert len(matches) == 1, (name, metadata)
+            paths = [Path(p) for p in matches[0]["filenames"] if p.endswith(".rlib")]
+            assert len(paths) == 1, (name, matches[0])
+            if name in binary_capture["externs"]:
+                assert binary_capture["externs"][name] == str(paths[0]), name
+            linked[name] = track(report, paths[0])
+            track(report, Path(metadata))
+        assert {"serde", "serde_json", "starlark", "multimap", "codex_utils_absolute_path"} <= set(linked)
+        versions[mode] = dict(dependencies=linked, lib_capture=track(report, lib_capture),
+                              bin_capture=track(report, bin_capture),
+                              dependency_profiles=[dict(package_id=u["package_id"], target=u["target"]["name"],
+                                                         features=u["features"], profile=u["profile"])
+                                                   for u in units if u["target"]["name"] in linked])
+    assert versions["default"]["dependencies"] == versions["native"]["dependencies"], "dependency artifact drift between modes"
+    report["actual_cargo_dependencies"] = versions
+    return versions
+
+
+def materialize(kind, work, original, report):
+    source = work / ("source-" + kind)
+    source.mkdir()
+    original_prefix = "codex-rs/execpolicy/"
+    if kind == "original":
+        values = {path[len(original_prefix):]: raw for path, raw in original.items()
+                  if path.startswith(original_prefix)}
+    else:
+        package = ROOT / original_prefix
+        values = {p.relative_to(package).as_posix(): p.read_bytes()
+                  for p in package.rglob("*") if p.is_file()}
+    rows = []
+    for relative, raw in sorted(values.items()):
+        destination = source / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with destination.open("xb") as output:
+            output.write(raw)
+        rows.append(track(report, destination))
+    lib = (source / "src/lib.rs").read_text()
+    old = "pub(crate) mod parser;"
+    assert lib.count(old) == 1
+    inserted = ("pub(crate) mod parser {\n    include!(" +
+                json.dumps(str(source / "src/parser.rs"), ensure_ascii=False) + ");\n"
+                "    #[path = " + json.dumps(str(FIXTURE / "driver.rs"), ensure_ascii=False) + "]\n"
+                "    pub(crate) mod example_validation_oracle;\n}\n")
+    body = lib.replace(old, inserted) + "\nfn main() { parser::example_validation_oracle::run(); }\n"
+    assert body.removesuffix("\nfn main() { parser::example_validation_oracle::run(); }\n").replace(inserted, old) == lib
+    driver = source / "src/example_validation_oracle_main.rs"
+    driver.write_text(body)
+    report.setdefault("materialized_sources", {})[kind] = dict(
+        original_files=rows, wrapper=track(report, driver),
+        whole_lib_inverse_projection_equal=True, private_child_added=True,
+        original_parser_body_modified=False,
+    )
+    return driver
+
+
+def compile_and_execute(work, library, rustc, versions, original, inputs, report, environment):
+    sources = {kind: materialize(kind, work, original, report) for kind in ("original", "current")}
+    outputs = {}
+    for kind in ("original", "current-default", "current-native"):
+        mode = "native" if kind == "current-native" else "default"
+        dependencies = versions[mode]["dependencies"]
+        for profile, options in RUST_PROFILES.items():
+            name = kind + "-" + profile
+            binary = work / name
+            argv = [rustc, "--edition=2024", "--crate-type=bin",
+                    "--crate-name", "example_validation_" + name.replace("-", "_"), *options]
+            for dependency, item in sorted(dependencies.items()):
+                argv += ["--extern", dependency + "=" + item["path"]]
+            directories = sorted({str(Path(item["path"]).parent) for item in dependencies.values()})
+            for directory in directories:
+                argv += ["-L", "dependency=" + directory]
+            if mode == "native":
+                argv += ["--cfg", 'feature="hia-native"', "-L", "native=" + str(library)]
+                for module in NATIVE_MODULES:
+                    argv += ["-l", "static=codex_hia_" + module]
+                    track(report, library / ("libcodex_hia_" + module + ".a"))
+            argv += [sources["original" if kind == "original" else "current"], "-o", binary]
+            command(argv, work, "compile-" + name, report, environment, timeout=300)
+            track(report, binary)
+            symbols = command(["nm", "--defined-only", "--extern-only", binary], work,
+                              "symbols-" + name, report, environment, timeout=30).read_text()
+            present = re.search(r"\bT codex_hia_example_validation$", symbols, re.MULTILINE) is not None
+            assert present == (mode == "native"), name
+            answer = work / (name + ".jsonl")
+            completion = command([binary, inputs, answer], work, "execute-" + name,
+                                 report, environment, timeout=60)
+            records = [json.loads(line.split("=", 1)[1]) for line in completion.read_text().splitlines()
+                       if line.startswith("example_validation_whole_object=")]
+            assert len(records) == 1 and records[0]["passed"] is True
+            assert records[0]["cases"] == 1231 and records[0]["complete_real_object_outputs_written"]
+            assert sum(1 for _ in answer.open("rb")) == 1231
+            outputs[name] = track(report, answer)
+            report.setdefault("complete_owner_profiles", {})[name] = dict(
+                binary=identity(binary), output=outputs[name], completion=records[0],
+                source_kind=kind, rust_options=options,
+                actual_dependency_profile="same captured real Cargo dev units in every whole-owner profile",
+            )
+    reference = Path(outputs["original-checked"]["path"])
+    comparisons = {}
+    for name, row in outputs.items():
+        other = Path(row["path"])
+        with reference.open("rb") as left, other.open("rb") as right:
+            for index in range(1231):
+                a, b = left.readline(), right.readline()
+                assert a and b and a == b, (name, index, "whole object/effect output differs")
+            assert not left.read(1) and not right.read(1)
+        comparisons[name] = dict(equal_bytes=True, records=1231, sha256=row["sha256"])
+    report["complete_byte_comparisons"] = comparisons
+    report["original_rust_oracle_executed"] = True
+    report["actual_current_default_and_native_owner_executed"] = True

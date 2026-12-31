@@ -1,0 +1,410 @@
+{
+  "schema": "codex.hia.tabular-grid.original-rust-reference.v3",
+  "historical_qualification_transferred": false,
+  "receiving_original_base": {
+    "head": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+    "tree": "084c0050ceda6f142ac5d62aa9719519e2b2f575",
+    "complete_inventory_claimed": false
+  },
+  "historical_original_reference_record": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "sha256": "5acdc59d1d4fc80ef2fa69209cf95dc4acd993378deeb9273e68dc915179a4d7",
+    "applies_to_receiving_candidate": false,
+    "record": {
+      "schema": "codex.hia.tabular-grid.original-rust-reference.v1",
+      "historical_qualification_transferred": false,
+      "current_source_base": {
+        "head": "83862250ab17a6261e39b147d065d7e03d3341ee",
+        "tree": "1040713781af65a1fac6feed0ea10eab61093a46",
+        "complete_inventory": {
+          "bytes": 3684938,
+          "sha256": "2017220823f8bf6bcb3e1341664636fc2c4b1c873b33386ca5c5cb4b15bc3c94",
+          "files": 13386,
+          "reconstructed_git_tree": "1040713781af65a1fac6feed0ea10eab61093a46"
+        }
+      },
+      "files": [
+        {
+          "path": "scalar_gate.py",
+          "bytes": 14159,
+          "sha256": "ae3b35b5661a8b2f37ace5f93ceec4c472e8d26d9b85ea8b3b5f92913cb1463b"
+        },
+        {
+          "path": "raw_gate.py",
+          "bytes": 15250,
+          "sha256": "07d9759049299ffa62c70bd3caac597286d4ba0d3a3f3fabb1010f2c30f86c94"
+        },
+        {
+          "path": "tail_gate.py",
+          "bytes": 8521,
+          "sha256": "3548372fe3fa1583169d732b6458de735eedd53d188b8984df6b15f52641e55b"
+        },
+        {
+          "path": "original_lookup.rs",
+          "bytes": 3017,
+          "sha256": "c91dfccdacda47e821d32d8eeba013b95b6051cebf651f9ed53ddcf96095d843"
+        },
+        {
+          "path": "original_types.rs",
+          "bytes": 1311,
+          "sha256": "214d6b8b70ff35aa6cc4d41cc376fd167c22376fb8db8aacf371f833b5baef36"
+        },
+        {
+          "path": "lookup_common.rs",
+          "bytes": 8398,
+          "sha256": "fb7c3f98f0073f68f31b5fb29fd1a7f6845217de902448bf510976876e686b10"
+        },
+        {
+          "path": "fixture.rs",
+          "bytes": 2375,
+          "sha256": "cf233c75afbda3841f6898fd8e71d61551ff7770c0ed61438c0546b31f0465da"
+        }
+      ],
+      "current_original_source_files": [
+        {
+          "path": "codex-rs/hepta-types/src/bounded.rs",
+          "bytes": 3413,
+          "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+        },
+        {
+          "path": "codex-rs/hepta-types/src/identity.rs",
+          "bytes": 14230,
+          "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+        },
+        {
+          "path": "codex-rs/hepta-types/src/fixed.rs",
+          "bytes": 5451,
+          "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+        },
+        {
+          "path": "codex-rs/hepta-types/src/digest.rs",
+          "bytes": 4681,
+          "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "bytes": 20137,
+          "sha256": "91c5dd3a7733aa4c6023d3c05e0f161afbbd0bf3f6528e59de3c1690678af81e"
+        }
+      ],
+      "original_predict": {
+        "bytes": 839,
+        "sha256": "c16737f3000999f0fc7459622d5c6947c0c3414dcac25d6cc32f448dc7acfb51"
+      },
+      "exact_current_validator": {
+        "bytes": 2853,
+        "sha256": "39d9d9f75a4811be678bde704f4288103c91483af3c0f1fea91cf6b21f756c68"
+      },
+      "exact_current_round_ratio": {
+        "bytes": 646,
+        "sha256": "e0a4dde675d5dc8f5f7e901f47ffd2a0a6aebfb286e5827407e61830cb482cfd"
+      },
+      "reference_scope": "Exact retained default lookup, current validator/encoder and original identity/fixed modules. Digest32 retains its original representation and required accessors; digest hashing, current registry and payload-pin admission are not projected.",
+      "whole_crate_qualification_transferred": false,
+      "historical_projection_derivation": {
+        "schema": "hepta.tabular-lookup.original-Rust-projection.v1",
+        "original_fragments": [
+          {
+            "name": "Digest32.from_array",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 76,
+            "selected_sha256": "fb484792e30c43292b3b03751384010445594a2facb6a19a415b4cf08b42635b",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "Digest32.as_array",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 65,
+            "selected_sha256": "03293f9a8ae8665d5acd92830fd88ee398e691a3fd73a45bfdd63359b54c849a",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "Digest32.into_array",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 64,
+            "selected_sha256": "37651e71b4e5745111c6069522b94828dabd14a9c75d50cdbed976d79e42b358",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "Digest32.is_zero",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 63,
+            "selected_sha256": "18931a020fc99111af3b2d67aa3c28f0463754b8fd95b854968b964fb84ce49d",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "Digest32.Debug",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 224,
+            "selected_sha256": "8a14f6a7e8a8efd455dd797594c52db36b2d9b5ba6cb99eda097bcd76d82cbe0",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "Digest32.Display",
+            "source_path": "codex-rs/hepta-types/src/digest.rs",
+            "source_sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+            "selected_bytes": 211,
+            "selected_sha256": "cc3d797c1ebf2cc9d6eaea04d92e5c4aaa3107fe673a5b858280ab39a538e351",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "TabularOperatorCellV1",
+            "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+            "source_sha256": "215e4d9814449ef4dcaa7935281f25dfc97603d107c137f037b2922175a89c5b",
+            "selected_bytes": 255,
+            "selected_sha256": "0543d0100ba03dfdb3d29be0258600386868fc743bd9bfadcedacb3c3cbea1ab",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "TabularOperatorArtifactV1",
+            "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+            "source_sha256": "215e4d9814449ef4dcaa7935281f25dfc97603d107c137f037b2922175a89c5b",
+            "selected_bytes": 400,
+            "selected_sha256": "3581cf5802ceceada71195fcfe4c574fa3e1df131ca352243d3d3454dad18c4f",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "TabularOperatorPredictionV1",
+            "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+            "source_sha256": "215e4d9814449ef4dcaa7935281f25dfc97603d107c137f037b2922175a89c5b",
+            "selected_bytes": 281,
+            "selected_sha256": "97e016693c2967264040047bd28de9eb2f954fc0380fdf95f02d78a95321a034",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "LoadedTabularOperatorV1",
+            "source_path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+            "source_sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+            "selected_bytes": 79,
+            "selected_sha256": "39fdd28ac23365cfd53c8edd77f41a7eca3da0a89ad7742d13c0107d86e0db65",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "original.predict",
+            "source_path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+            "source_sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+            "selected_bytes": 839,
+            "selected_sha256": "c16737f3000999f0fc7459622d5c6947c0c3414dcac25d6cc32f448dc7acfb51",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "original.validate_tabular_artifact",
+            "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+            "source_sha256": "215e4d9814449ef4dcaa7935281f25dfc97603d107c137f037b2922175a89c5b",
+            "selected_bytes": 2836,
+            "selected_sha256": "8f485d575902be96f73b602ea08b76ced0dafa589f30e42a6c9d433ff2c832ad",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "original.round_ratio",
+            "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+            "source_sha256": "215e4d9814449ef4dcaa7935281f25dfc97603d107c137f037b2922175a89c5b",
+            "selected_bytes": 646,
+            "selected_sha256": "e0a4dde675d5dc8f5f7e901f47ffd2a0a6aebfb286e5827407e61830cb482cfd",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "original.encode_tabular_payload_v1",
+            "source_path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+            "source_sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+            "selected_bytes": 1776,
+            "selected_sha256": "0feb76665a1d0b03ef05028facfde2d904f309d0640b056aef64d852bf9f804d",
+            "exact_original_text_retained": true
+          },
+          {
+            "name": "original.put_id",
+            "source_path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+            "source_sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+            "selected_bytes": 174,
+            "selected_sha256": "f707ff9fdd2a52c8de652ac20621d9b7ef90cc73a705e51f44d985254876fd42",
+            "exact_original_text_retained": true
+          }
+        ],
+        "StableId_BoundedText_FixedQ32_complete_original_modules": true,
+        "Digest32_projection": "Exact original representation/constant accessors/debug/display only. No digest hashing or independent payload-pin admission is executed here.",
+        "loaded_predict": "Exact original body; only method name differs. Native predict retains its complete real candidate body with cfg resolved to native.",
+        "original_validator_and_encoder": "Exact original functions; default feasible-cell arithmetic retained. No whole crate or native existing-cell-bounds qualification inferred.",
+        "typed_helper": {
+          "path": "/tmp/hepta-tabular-lookup-native-r1/candidate/codex-rs/hepta-bellman-operator/src/loaded_lookup_native.rs",
+          "bytes": 6637,
+          "sha256": "1cff35659c564c0448fa4a897c71b11f7dc52b503fe03c9cb994392b142ea8f0",
+          "body_changes_in_projection": 0,
+          "extra_test_module_only": true
+        },
+        "product_qualified": false,
+        "full_objective_path_executed": false,
+        "full_crate_executed": false
+      },
+      "adaptations": {
+        "validator": "Only exact current formatter line wrap; full current function retained.",
+        "original_types": "Only three relative path bindings to the actual current modules.",
+        "tail_gate": "Only the explicit symbol parameter and its recorded name; complete loops unchanged."
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "scalar_gate.py",
+      "bytes": 14159,
+      "sha256": "ae3b35b5661a8b2f37ace5f93ceec4c472e8d26d9b85ea8b3b5f92913cb1463b"
+    },
+    {
+      "path": "raw_gate.py",
+      "bytes": 15250,
+      "sha256": "07d9759049299ffa62c70bd3caac597286d4ba0d3a3f3fabb1010f2c30f86c94"
+    },
+    {
+      "path": "tail_gate.py",
+      "bytes": 8521,
+      "sha256": "3548372fe3fa1583169d732b6458de735eedd53d188b8984df6b15f52641e55b"
+    }
+  ],
+  "retained_original_source_files": [
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-types/src/bounded.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/bounded.rs.txt",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "git_blob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
+    },
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-types/src/identity.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/identity.rs.txt",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-types/src/fixed.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/fixed.rs.txt",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/digest.rs.txt",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06"
+    },
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/learned.rs.txt",
+      "bytes": 19055,
+      "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+      "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+    },
+    {
+      "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+      "source_path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "fixture": "hia/tests/fixtures/tabular_grid_lookup/original_sources/loaded.rs.txt",
+      "bytes": 9072,
+      "sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369",
+      "git_blob": "5897971b93e1769c56cad9a6c6226465c159ec6d"
+    }
+  ],
+  "original_predict": {
+    "bytes": 839,
+    "sha256": "c16737f3000999f0fc7459622d5c6947c0c3414dcac25d6cc32f448dc7acfb51"
+  },
+  "exact_original_validator": {
+    "bytes": 2446,
+    "sha256": "879f19be24b723e9ce1cee17e9d254f1f85c29727f39d6aed73affa8d555ecf2",
+    "git_blob": "0bd5c4115f3368e09444ccb6e8b35287155756f0"
+  },
+  "exact_original_round_ratio": {
+    "bytes": 646,
+    "sha256": "e0a4dde675d5dc8f5f7e901f47ffd2a0a6aebfb286e5827407e61830cb482cfd",
+    "git_blob": "fdc8c2dc27252b72b9616b031f0a0cc390893c34"
+  },
+  "reference_scope": "Complete frozen StableId/BoundedText/FixedQ32; exact original validator/lookup/encoder. Digest32 representation/accessors only. Registry, pin admission and owner lifetime require consumers.",
+  "whole_crate_qualification_transferred": false,
+  "adaptations": {
+    "frozen_originals": "Six exact 1f68 full Rust source files remain .rs.txt; restore original filenames only in a new private oracle work directory.",
+    "original_fragments": "Derive original structures, validator, ratio, lookup, encoder and Digest32 value methods from frozen bytes; only method alias/impl context is generated.",
+    "drivers": "Four current .rs drivers remain normal inputs to original just fmt; current hashes are separate from source-origin identity.",
+    "scalar_raw_tail_and_corpus": "Three Python fixtures unchanged; no case, timeout, process count, native call population or error check removed."
+  },
+  "driver_sources": [
+    {
+      "path": "original_lookup.rs",
+      "bytes": 3222,
+      "sha256": "71d938e1af35e5457f54a651869355f771da4de0b34d4cd5379cd83fc6ca6c8d"
+    },
+    {
+      "path": "original_types.rs",
+      "bytes": 484,
+      "sha256": "fdbeee8dcd4688d2e18ea92a6d1a2b3c443795376f41f8b5aa8c4d58c3fa97a3"
+    },
+    {
+      "path": "lookup_common.rs",
+      "bytes": 1397,
+      "sha256": "2f63f1183fa3ecd92a0b9b2a2a7b252add38c6bbdeebd81b5326b4d6bec5bb1f"
+    },
+    {
+      "path": "fixture.rs",
+      "bytes": 2401,
+      "sha256": "be8a10f5360cb9d4d236fc316557938b735dcfc88aaddb1f67c68ffb3a412a07"
+    }
+  ],
+  "generated_original_fragments": [
+    {
+      "path": "original_fragments/digest_values.rs",
+      "bytes": 871,
+      "sha256": "7316043ff6e8b582f72188e69eb05fc625d6b49070dbfdb695fe8a1103efac62"
+    },
+    {
+      "path": "original_fragments/encoder.rs",
+      "bytes": 1777,
+      "sha256": "39cbd58c5e7cbd4eaf1ff711494f79fc6fc7baffa67b34a983c2e557c66f1928"
+    },
+    {
+      "path": "original_fragments/predict_impl.rs",
+      "bytes": 882,
+      "sha256": "15cc713da1d237b15585a192b85a594db30305107c2b0ed45af79bfd46546788"
+    },
+    {
+      "path": "original_fragments/put_id.rs",
+      "bytes": 175,
+      "sha256": "4c4a22a14d2f4715707ad4662e73338f24ee0ed5fca4c8d6978a51385ad1c8f2"
+    },
+    {
+      "path": "original_fragments/round_ratio.rs",
+      "bytes": 647,
+      "sha256": "1751a06b51d63743187d89316f72eed3acfe434317496e96aa9cc731341eb040"
+    },
+    {
+      "path": "original_fragments/tabular_types.rs",
+      "bytes": 1175,
+      "sha256": "0a69761f3aa665861bb5eb1342507d74956fce442a7e268669803ab409a0d046"
+    },
+    {
+      "path": "original_fragments/validator.rs",
+      "bytes": 2447,
+      "sha256": "e31a34115e9be93f201b40cc373a85e9d1b913c5583e0e14382fab2f5ca3d1fd"
+    }
+  ],
+  "driver_source_policy": {
+    "kind": "current_format_managed_drivers",
+    "historical_git_blob_identity_claimed": false,
+    "formatter": "unchanged repository just fmt",
+    "post_format_rebinding_fields": [
+      "driver_sources[*].bytes",
+      "driver_sources[*].sha256"
+    ],
+    "frozen_original_source_rows_mutable": false,
+    "historical_reference_mutable": false,
+    "generated_original_fragments_mutable_for_formatting": false
+  }
+}

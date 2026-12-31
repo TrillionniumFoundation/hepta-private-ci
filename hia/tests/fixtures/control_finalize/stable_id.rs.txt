@@ -1,0 +1,3 @@
+fn stable_id(value: &str) -> Result<StableId, PlannerError> {
+    StableId::new(value).map_err(|_| PlannerError::Arithmetic)
+}

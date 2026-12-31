@@ -45,6 +45,13 @@ if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   )"
 fi
 
+# This owner requires explicit GNU native-tool and audit-source registrations.
+# General Clippy still discovers the ordinary Retrieval test binaries.
+manual_rust_test_targets="$(
+  printf '%s\n' "${manual_rust_test_targets}" |
+    grep -Fxv -- "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-hia-gnu-owner-tests-bin" || true
+)"
+
 printf '%s\n' \
   "//codex-rs/..." \
   "-//codex-rs/v8-poc:all"

@@ -162,6 +162,82 @@ class RenewalInputTests(unittest.TestCase):
                     self.assertEqual(result["observed_count"], 37)
                     self.assertEqual(set(result["errors"]), {p for p in REQUIRED_PATHS if p.startswith(STOCHASTIC + "/")})
 
+    def test_local_object_checkout_preserves_sparse_layout_and_old_omission(self):
+        workflow_path = ".github/workflows/hcsn-numerics.yml"
+        workflow = ((ROOT / workflow_path).read_text() if (ROOT / workflow_path).exists()
+                    else subprocess.check_output(["git", "show", "HEAD:" + workflow_path], cwd=ROOT, text=True))
+        lines = workflow.splitlines()
+        marker = next(i for i, line in enumerate(lines) if line.strip() == "sparse-checkout: |")
+        indent = len(lines[marker]) - len(lines[marker].lstrip())
+        directories = []
+        for line in lines[marker + 1:]:
+            if line.strip() and len(line) - len(line.lstrip()) <= indent:
+                break
+            if line.strip():
+                directories.append(line.strip())
+        checkout = self.fixture.parent / "sparse"
+        # A sparse or shallow runner already has the objects needed for this
+        # revision. Borrow them read-only, without cloning refs or fetching history.
+        revision, object_format, objects = subprocess.check_output(
+            ["git", "rev-parse", "HEAD", "--show-object-format", "--path-format=absolute",
+             "--git-path", "objects"], cwd=ROOT, text=True, timeout=60).splitlines()
+        subprocess.run(["git", "init", "--quiet", "--object-format=" + object_format, str(checkout)],
+                       check=True, timeout=60)
+        (checkout / ".git/objects/info/alternates").write_text(objects + "\n")
+        for selected in (directories, [p for p in directories if p != STOCHASTIC]):
+            subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=checkout,
+                           input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
+            subprocess.run(["git", "checkout", "--detach", "--quiet", revision], cwd=checkout,
+                           check=True, capture_output=True, text=True, timeout=60)
+            result = preflight(checkout)
+            if selected == directories:
+                self.assertTrue(result["passed"], result)
+                self.assertEqual(result["observed_sha256"], preflight(ROOT)["observed_sha256"])
+            else:
+                self.assertFalse((checkout / STOCHASTIC).exists())
+                self.assertFalse(result["passed"])
+                self.assertEqual(result["observed_count"], 37)
+                self.assertEqual(set(result["errors"]), {p for p in REQUIRED_PATHS if p.startswith(STOCHASTIC + "/")})
+
+
+    def test_frozen_input_snapshot_preserves_sparse_layout_and_old_omission(self):
+        workflow_path = ".github/workflows/hcsn-numerics.yml"
+        workflow = ((ROOT / workflow_path).read_text() if (ROOT / workflow_path).exists()
+                    else subprocess.check_output(["git", "show", "HEAD:" + workflow_path], cwd=ROOT, text=True))
+        lines = workflow.splitlines()
+        marker = next(i for i, line in enumerate(lines) if line.strip() == "sparse-checkout: |")
+        indent = len(lines[marker]) - len(lines[marker].lstrip())
+        directories = []
+        for line in lines[marker + 1:]:
+            if line.strip() and len(line) - len(line.lstrip()) <= indent:
+                break
+            if line.strip():
+                directories.append(line.strip())
+        # Use the checked-out bytes. A GitHub checkout can be both shallow
+        # and filtered, so it need not support a shared local clone.
+        checkout = self.fixture
+        for command in (["init", "--quiet"], ["add", "--force", "--", "."],
+                        ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                         "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Frozen inputs"]):
+            subprocess.run(["git", *command], cwd=checkout, check=True,
+                           capture_output=True, text=True, timeout=60)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
+        for selected in (directories, [p for p in directories if p != STOCHASTIC]):
+            subprocess.run(["git", "sparse-checkout", "set", "--cone", "--stdin"], cwd=checkout,
+                           input="\n".join(selected) + "\n", check=True, capture_output=True, text=True, timeout=60)
+            subprocess.run(["git", "checkout", "--detach", "--quiet", revision], cwd=checkout,
+                           check=True, capture_output=True, text=True, timeout=60)
+            result = preflight(checkout)
+            if selected == directories:
+                self.assertTrue(result["passed"], result)
+                self.assertEqual(result["observed_sha256"], preflight(ROOT)["observed_sha256"])
+            else:
+                self.assertFalse((checkout / STOCHASTIC).exists())
+                self.assertFalse(result["passed"])
+                self.assertEqual(result["observed_count"], 37)
+                self.assertEqual(set(result["errors"]), {p for p in REQUIRED_PATHS if p.startswith(STOCHASTIC + "/")})
+
+
 
 if __name__ == "__main__":
     unittest.main()

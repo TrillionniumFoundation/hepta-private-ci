@@ -1,0 +1,413 @@
+{
+  "schema": "codex.hia.cognitive-revalidation-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_cognitive_revalidation",
+  "source_bytes": 43979,
+  "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
+  "scope": [
+    "Pure revalidate_memory_candidate_tx comparison after original same-transaction head query and explain_memory_head_tx complete.",
+    "Original eligible check remains last in the ordered decision."
+  ],
+  "outside_scope": [
+    "Authorization, SQLite reads, decoded-record errors, head-revision conversion and comparison.",
+    "SQLite snapshot ownership, transaction lifetime, writer admission, migration, replay, restoration or side effects.",
+    "Whole Memory owner qualification and current 66-module profile changes."
+  ],
+  "input": {
+    "bytes": 1280,
+    "word_encoding": "little-endian u64; i64 inputs preserve all two’s-complement bits",
+    "header": [
+      {
+        "offset": 0,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "name": "operation",
+        "values": {
+          "0": "initialize",
+          "1": "field start",
+          "2": "field chunk",
+          "3": "field end",
+          "4": "citation start",
+          "5": "finish"
+        }
+      }
+    ],
+    "initialize": {
+      "words": [
+        [
+          16,
+          "now i64 bits"
+        ],
+        [
+          24,
+          "current scope tag"
+        ],
+        [
+          32,
+          "bound scope tag"
+        ],
+        [
+          40,
+          "current verification tag"
+        ],
+        [
+          48,
+          "bound verification tag"
+        ],
+        [
+          56,
+          "current lifecycle tag"
+        ],
+        [
+          64,
+          "bound lifecycle tag"
+        ],
+        [
+          72,
+          "current valid_from i64 bits"
+        ],
+        [
+          80,
+          "bound valid_from i64 bits"
+        ],
+        [
+          88,
+          "current valid_to present"
+        ],
+        [
+          96,
+          "bound valid_to present"
+        ],
+        [
+          104,
+          "current valid_to i64 bits"
+        ],
+        [
+          112,
+          "bound valid_to i64 bits"
+        ],
+        [
+          120,
+          "current KG generation present"
+        ],
+        [
+          128,
+          "bound KG generation present"
+        ],
+        [
+          136,
+          "current KG generation u64"
+        ],
+        [
+          144,
+          "bound KG generation u64"
+        ],
+        [
+          152,
+          "current KG digest present"
+        ],
+        [
+          160,
+          "bound KG digest present"
+        ],
+        [
+          168,
+          "current citation count"
+        ],
+        [
+          176,
+          "bound citation count"
+        ]
+      ],
+      "tags": {
+        "scope": {
+          "0": "AgentPrivate",
+          "1": "WorkspacePrivate"
+        },
+        "verification": {
+          "0": "Verified",
+          "1": "Provisional"
+        },
+        "lifecycle": {
+          "0": "Active",
+          "1": "Tombstoned"
+        }
+      },
+      "canonical": "All tags and presence flags are 0 or 1. An absent optional scalar requires its value word zero. Bytes184..1280 are zero."
+    },
+    "field_start": {
+      "words": [
+        [
+          16,
+          "field code"
+        ],
+        [
+          24,
+          "current full original UTF-8 byte length"
+        ],
+        [
+          32,
+          "bound full original UTF-8 byte length"
+        ]
+      ],
+      "canonical": "Bytes40..1280 are zero. Field code must equal the next expected field. Inactive variant bytes have length zero."
+    },
+    "field_chunk": {
+      "words": [
+        [
+          16,
+          "processed common-byte offset"
+        ],
+        [
+          24,
+          "chunk width, 1..512"
+        ]
+      ],
+      "regions": [
+        [
+          64,
+          512,
+          "current bytes"
+        ],
+        [
+          576,
+          512,
+          "bound bytes"
+        ]
+      ],
+      "canonical": "Offset equals the prior processed count. Width does not exceed min(original lengths)-processed. Bytes32..64 and all unused bytes through1280 are zero."
+    },
+    "field_end": {
+      "canonical": "Bytes16..1280 are zero. Exactly min(original lengths) bytes have been processed."
+    },
+    "citation_start": {
+      "words": [
+        [
+          16,
+          "zero-based ordered citation index"
+        ],
+        [
+          24,
+          "current source revision"
+        ],
+        [
+          32,
+          "bound source revision"
+        ],
+        [
+          40,
+          "current source scope tag"
+        ],
+        [
+          48,
+          "bound source scope tag"
+        ]
+      ],
+      "canonical": "Index equals completed citations. Scope tags are 0 or 1. Bytes56..1280 are zero."
+    },
+    "finish": {
+      "canonical": "Bytes16..1280 are zero. All four metadata fields and min(current count,bound count) citations are complete."
+    },
+    "fields": {
+      "0": "scope workspace bytes; empty for AgentPrivate",
+      "1": "content digest original bytes",
+      "2": "full lifecycle reason bytes; empty for Active",
+      "3": "KG digest original bytes; empty for None",
+      "4": "source event ID original bytes",
+      "5": "source scope workspace bytes; empty for AgentPrivate",
+      "6": "source digest original bytes"
+    }
+  },
+  "streaming_equivalence": {
+    "sequence": "INIT; fields0,1,2,3; for each index below min(citation counts): CITATION_START then fields4,5,6; FINISH. Each field is START, zero or more CHUNKs, END.",
+    "original_lengths": "Every original String/Vec length is represented as u64 without a new domain bound on this 64-bit ABI. Only individual borrowed frames have a fixed capacity.",
+    "string_equality": "Different full lengths set the relevant mismatch bit. Every common-prefix byte is compared in order. Equal full lengths plus equal common bytes is exact original String Eq; unequal full lengths cannot become equal. No truncation, digest substitution or UTF-8 re-encoding.",
+    "reason": "Current and bound Tombstoned reason values are compared in full, including values above1MiB. No reason admission bound is added.",
+    "citations": "Counts, order, duplicate occurrences and each original source ID/revision are preserved. Different counts set CitationSet. All overlapping IDs are examined before the final verdict; body mismatch from an early citation cannot override a later ID mismatch.",
+    "optional_values": "None differs from Some(0) for scalar values and None differs from Some(empty) for digest strings.",
+    "signed_time": "XOR each i64 bit pattern with1<<63 before unsigned comparison. Uses current.valid_from<=now and either absent valid_to or now<current.valid_to over the entire i64 domain.",
+    "no_early_domain_result": "All domain bits are accumulated until FINISH. Errors in malformed frames fail at the ABI boundary; no Rust semantic fallback."
+  },
+  "workspace": {
+    "minimum_bytes": 128,
+    "adapter_bytes": 128,
+    "fresh": "The first128 bytes must be all zero for INIT.",
+    "ownership": "One private mutable workspace per revalidation call. It is ephemeral protocol state, never persistent authority or authenticated state. The host must not modify it between valid calls or share it across calls.",
+    "words": [
+      [
+        0,
+        "protocol"
+      ],
+      [
+        8,
+        "phase"
+      ],
+      [
+        16,
+        "next field"
+      ],
+      [
+        24,
+        "current citation count"
+      ],
+      [
+        32,
+        "bound citation count"
+      ],
+      [
+        40,
+        "completed citations"
+      ],
+      [
+        48,
+        "current field length"
+      ],
+      [
+        56,
+        "bound field length"
+      ],
+      [
+        64,
+        "processed common bytes"
+      ],
+      [
+        72,
+        "pre-citation drift flags"
+      ],
+      [
+        80,
+        "post-citation drift flags"
+      ],
+      [
+        88,
+        "citation drift flags"
+      ],
+      [
+        96,
+        "current empty-field mask"
+      ],
+      [
+        104,
+        "bound empty-field mask"
+      ],
+      [
+        112,
+        "reserved zero"
+      ],
+      [
+        120,
+        "reserved zero"
+      ]
+    ],
+    "phases": {
+      "1": "field start expected",
+      "2": "field chunks/end expected",
+      "3": "citation start expected",
+      "4": "finish expected",
+      "5": "closed; further operations rejected"
+    },
+    "flags": {
+      "pre_citation": {
+        "1": "Scope",
+        "2": "ContentHash",
+        "4": "Verification",
+        "8": "Lifecycle",
+        "16": "Validity"
+      },
+      "post_citation": {
+        "1": "KgProjectionGeneration",
+        "2": "KgProjectionGenerationDigest",
+        "4": "NotEligible"
+      },
+      "citation": {
+        "1": "CitationSet",
+        "2": "SourceHash"
+      }
+    },
+    "tail": "Any workspace bytes after128 remain unchanged."
+  },
+  "output": {
+    "minimum_bytes": 32,
+    "written_bytes": 32,
+    "words": [
+      [
+        0,
+        "protocol=1"
+      ],
+      [
+        8,
+        "operation echo"
+      ],
+      [
+        16,
+        "status; zero for nonfinal operations"
+      ],
+      [
+        24,
+        "completed citations"
+      ]
+    ],
+    "final_statuses": {
+      "0": "Current",
+      "1": "Scope",
+      "2": "ContentHash",
+      "3": "Verification",
+      "4": "Lifecycle",
+      "5": "Validity",
+      "6": "CitationSet",
+      "7": "SourceHash",
+      "8": "KgProjectionGeneration",
+      "9": "KgProjectionGenerationDigest",
+      "10": "NotEligible"
+    },
+    "tail": "Any output bytes after32 remain unchanged."
+  },
+  "decision_order": [
+    "Scope",
+    "ContentHash",
+    "Verification",
+    "Lifecycle",
+    "Validity",
+    "CitationSet",
+    "SourceHash",
+    "KgProjectionGeneration",
+    "KgProjectionGenerationDigest",
+    "NotEligible",
+    "Current"
+  ],
+  "return_values": {
+    "32": "Valid step; complete32-byte reply. FINISH carries the domain decision.",
+    "4294967294": "Source length is1280 but output<32 or workspace<128. No output/workspace write.",
+    "4294967295": "Source length is not1280, or frame/state admission fails. No output/workspace write."
+  },
+  "validation_order": [
+    "Exact source extent",
+    "Minimum output/workspace capacities",
+    "Canonical frame",
+    "Structurally valid private workspace and expected next operation",
+    "Apply step then emit complete reply"
+  ],
+  "mutation": "Input is never modified. Invalid framing/insufficient capacity writes no output or workspace. Valid steps modify only first128 workspace and first32 output bytes.",
+  "source_authority": {
+    "revision": "bb66dbde4c2188167064b68c67ae201c9d8fdacf",
+    "tree": "356223f7b403e650a93220befe9f5a366bc61fbe",
+    "decision_file": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+    "decision_git_blob": "26114e096164f82b70503c4c0640dbbe5388a47c",
+    "model_file": "codex-rs/hepta-memory/src/cognitive_model.rs",
+    "model_git_blob": "38f87484a8e07da934ceb429ff73f9104d9241a0",
+    "fixtures": "hia/tests/fixtures/cognitive_revalidation/original.json"
+  },
+  "validation": {
+    "native_build_job": "1a2890c5bf2-774e-537f",
+    "original_rust_cases": 491,
+    "actual_native_calls": 185351,
+    "malformed_cases": 71,
+    "failed": 0,
+    "skipped": 0,
+    "actual_report_sha256": "360c22d5b899336d6074550d769b916ba34eb7e92d2da974f96c6982baeaa886",
+    "scope": "Independent raw leaf only. Whole Memory owner and typed host integration remain unqualified."
+  }
+}
