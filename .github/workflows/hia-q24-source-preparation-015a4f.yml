@@ -818,7 +818,7 @@ jobs:
             native_elf_naming=True, native_source_preparation=True, native_elf_shared=True,
             complete_consumers=True, native_source_layout=True, native_link_receipt=True,
         )
-        default = validation_matrix.plan(manifest, "default", complete_consumers=True)
+        default = validation_matrix.plan(manifest, "default", compiler_prepared=True, complete_consumers=True)
         required = {
             "agentd_intuition_parity-abi", "native-link-receipt-abi",
             "native-source-layout-abi", "fd-build-receipt", "fd-sync-build-receipt",
@@ -3495,7 +3495,7 @@ jobs:
         HIA_PREP_3_015A4F
         cat > driver-sha256.txt <<'HIA_PREP_SHA256_015A4F'
         8fb9749ab68757ec4eed5002c9dee77ad42d6b4387f8f51953c5f486af80769e  prepare_source.py
-        f42a142d1af9ea61ee3591afd12c4980c4bc6740f71e47c8b62887748c00e171  source-plan.py
+        5ef538411ef5da7f2b6877769907bb2bdcb787495f10b7d34c95087015fda573  source-plan.py
         8efd22f36f3f7ebe24bf32528391b5e53d70c5145d4bbc65bd96875ae495a0df  test_prepare_source.py
         a8316e911f415cf6ed7e233978755eae17b7ed732dc9106f1ab316bb0728b2a5  source-prep-config.json
         HIA_PREP_SHA256_015A4F
