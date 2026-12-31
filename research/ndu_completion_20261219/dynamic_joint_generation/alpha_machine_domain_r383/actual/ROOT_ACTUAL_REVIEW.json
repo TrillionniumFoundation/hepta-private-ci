@@ -1,0 +1,124 @@
+{
+  "schema": "root-alpha-geometry13-saved-result-review-v1",
+  "status": "PASS",
+  "root_checks": 4329,
+  "cases": [
+    {
+      "id": "G0_exact_zero",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "G1_exact_one",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "G2_half",
+      "checks": 531,
+      "status": "PASS"
+    },
+    {
+      "id": "G3_independent_sum_not_one",
+      "checks": 532,
+      "status": "PASS"
+    },
+    {
+      "id": "G4_positive_underflows_zero",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "G5_smallest_subnormal_midpoint",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "G6_above_zero_midpoint",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "G7_positive_complement_underflows",
+      "checks": 527,
+      "status": "PASS"
+    },
+    {
+      "id": "I0_zero_zero",
+      "checks": 5,
+      "status": "PASS"
+    },
+    {
+      "id": "N0_float_type",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "N1_negative",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "N2_above_one",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "id": "N3_external_2049_denominator_bits",
+      "checks": 10,
+      "status": "PASS"
+    }
+  ],
+  "actual_bisection_steps": 986,
+  "actual_rounds": 16,
+  "worker_predicates": 8248,
+  "candidate_reexecutions": 0,
+  "risk_H_model_provider_calls": 0,
+  "method": "Saved JSONL only; BigInt rational significands, every recorded search prefix, nearest-neighbor distances and tie parity, independent pair and structural-zero intersection.",
+  "scope": "13 fixed cases; conditional exact RNE geometry. No runtime Fraction-to-float, Torch admission, numerical target value or full model optimality qualification.",
+  "input_pins": {
+    "stdout": {
+      "bytes": 336675,
+      "sha256": "ab09fc6e7584780f5d4ebbec2132b7e9a1ebb7aaa810f2e56a07c1ebd596b152"
+    },
+    "execution": {
+      "bytes": 17467,
+      "sha256": "d8711119e8a7c6622d159a5bd7f2ea4afdba1bb39ed8afb023267371a916bf62"
+    },
+    "source_packet": {
+      "bytes": 81512,
+      "sha256": "65b1978c71433839026fb3bf46a6fc03468e825cc00494dc27762c88536c51c3"
+    },
+    "verifier": {
+      "bytes": 9580,
+      "sha256": "e080dce1c121306aad2d3cbcc14efa35a1cf04ede53949dc8a57eeff6300c37f"
+    }
+  },
+  "content_join_checks": 17,
+  "original_stdout_read_recovery": {
+    "method": "Four original read sessions completed; no candidate rerun.",
+    "association": [
+      {
+        "session": 92030,
+        "offset": 0,
+        "bytes": 90000
+      },
+      {
+        "session": 23883,
+        "offset": 90000,
+        "bytes": 90000
+      },
+      {
+        "session": 62282,
+        "offset": 180000,
+        "bytes": 90000
+      },
+      {
+        "session": 25734,
+        "offset": 270000,
+        "bytes": 66675
+      }
+    ],
+    "whole_stdout_pin_verified": true
+  }
+}
