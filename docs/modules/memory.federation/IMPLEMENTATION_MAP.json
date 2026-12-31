@@ -44,7 +44,8 @@
         "codex-rs/utils/hia-native/src/federation_terminal_plan.rs",
         "hia/federation_terminal_plan.hepta"
       ],
-      "sourceSemantics": "With hia-native enabled, the original execute_once path delegates terminal prefix length, truncated count, validity, completeness and unsigned expiry to federation_terminal_plan.hepta after the original response, authority and post-I/O horizon admission. The typed adapter binds the reply to the source observations and rejects inconsistent validity, incomplete retained prefixes and altered Partial coverage before moving the unchanged item prefix. Authentication, transport, cancellation/deadline races, receipts and final result validation remain owned by the existing Rust owner."
+      "sourceSemantics": "With hia-native enabled, the original execute_once path delegates terminal prefix length, truncated count, validity, completeness and unsigned expiry to federation_terminal_plan.hepta after the original response, authority and post-I/O horizon admission. The typed adapter binds the reply to the source observations and rejects inconsistent validity, incomplete retained prefixes and altered Partial coverage before moving the unchanged item prefix. Authentication, transport, cancellation/deadline races, receipts and final result validation remain owned by the existing Rust owner.",
+      "sourceBlob": "87a39a37fef61c506a4bd827e72f8ac4d6f4b359"
     },
     {
       "operation": "observe_cancellation",
@@ -58,7 +59,8 @@
       "sourcePathExists": true,
       "designOperation": "observe_cancellation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "87a39a37fef61c506a4bd827e72f8ac4d6f4b359"
     }
   ],
   "repositoryControlledGaps": [
@@ -157,13 +159,25 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "57de01c12d841f862435e01e7d64ea8a000865ac",
-    "tree": "14076e5495db1d18c404a6f96539214ed5855621"
+    "commit": "0b93114757ef431a8d3b19b4d70d8221aff53543",
+    "tree": "7ee0cdfd5245dfc1d51774726dfde356c6d1dd4a"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+    "codex-rs/hepta-agentd/src/runtime.rs",
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation/src/terminal_plan.rs",
+    "codex-rs/hepta-memory-federation/src/terminal_plan_tests.rs",
+    "codex-rs/hepta-memory-federation/src/v2.rs",
+    "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+    "codex-rs/utils/hia-native/src/federation_terminal_plan.rs",
+    "docs/modules/memory.federation/TECHNICAL.md",
+    "hia/federation_terminal_plan.hepta",
+    "hia/tests/test_federation_terminal_plan_abi.py"
   ],
   "productCallers": [
     {
@@ -178,6 +192,14 @@
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
     {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
       "object": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80"
@@ -230,5 +252,6 @@
       "path": "hia/tests/test_federation_terminal_plan_abi.py",
       "object": "ea9aaf106685ed187ae1e4407a8d3a06b95bb4a6"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

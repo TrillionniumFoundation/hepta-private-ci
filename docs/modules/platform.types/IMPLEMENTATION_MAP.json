@@ -39,7 +39,8 @@
       "publicSymbols": [
         "BoundedText",
         "BoundedBytes"
-      ]
+      ],
+      "sourceBlob": "5b8afd7be362d5383283d03b785b57b6128fa28d"
     },
     {
       "operation": "validate_id",
@@ -59,7 +60,8 @@
         "IdProfileV1",
         "IdNamespaceV1",
         "validate_id"
-      ]
+      ],
+      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
     {
       "operation": "raw_authority_ingress",
@@ -78,7 +80,8 @@
         "AuthorityFlagsV1",
         "AuthorityPosture",
         "NonAuthorizingPosture"
-      ]
+      ],
+      "sourceBlob": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
     {
       "operation": "canonical_digest_v1",
@@ -98,7 +101,8 @@
       "publicSymbols": [
         "canonical_encode_v1",
         "canonical_digest_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "canonical_validate_v1",
@@ -117,7 +121,8 @@
       "delegatedCallees": [],
       "publicSymbols": [
         "canonical_validate_v1"
-      ]
+      ],
+      "sourceBlob": "cbee1b36b6744f4cf91faed5672e8690a1c6824a"
     },
     {
       "operation": "fixed_q32",
@@ -153,7 +158,8 @@
         "ProbabilityQ32",
         "FIXED_Q32_ARITHMETIC_PROFILE_V1"
       ],
-      "sourceSemantics": "Existing fixed Q32 add, subtract, multiply, divide, clamp and probability APIs use their original HIA operations 0 through 5 under the native feature. Multiply and divide remain toward-zero. NDU's separately typed nearest-ties-even multiplication uses operation 6 of the same native component and does not change FixedQ32's public arithmetic profile."
+      "sourceSemantics": "Existing fixed Q32 add, subtract, multiply, divide, clamp and probability APIs use their original HIA operations 0 through 5 under the native feature. Multiply and divide remain toward-zero. NDU's separately typed nearest-ties-even multiplication uses operation 6 of the same native component and does not change FixedQ32's public arithmetic profile.",
+      "sourceBlob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
     },
     {
       "operation": "contract_registry_v1",
@@ -172,7 +178,8 @@
         "ContractRegistryV1",
         "RegistryDefinitionV1",
         "RegistryKindV1"
-      ]
+      ],
+      "sourceBlob": "54e86afe44e7844bf3e7399a01759c7f494f0774"
     },
     {
       "operation": "numeric_profile_definition_v1",
@@ -190,7 +197,8 @@
       "publicSymbols": [
         "NumericProfileV1",
         "NumericProfileDefinitionV1"
-      ]
+      ],
+      "sourceBlob": "fd5036a7f1bd7360ba82767e6b8caf317540a37d"
     },
     {
       "operation": "rescale_signal",
@@ -225,7 +233,8 @@
         "NumericConversionReceiptV1",
         "rescale_signal"
       ],
-      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator."
+      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator.",
+      "sourceBlob": "f0f7ababdacf1fd7c5e8363a788faef13c9fdaaf"
     },
     {
       "operation": "rescale_signal_registered",
@@ -258,7 +267,8 @@
       "publicSymbols": [
         "rescale_signal_registered"
       ],
-      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator."
+      "sourceSemantics": "The original schema, registry, unit, normalization, shape and full source-range preflight remains in order. HIA computes exact signed PPM/Q24/Q32 conversion, ties-to-even or toward-zero rounding, first Overflow/OutOfRange and maximum error numerator. The host preserves the unreduced u128 denominator and canonical signal/receipt digests, including a 2^64 Q32-to-Q32 denominator.",
+      "sourceBlob": "f0f7ababdacf1fd7c5e8363a788faef13c9fdaaf"
     },
     {
       "operation": "generated_bindings_v1",
@@ -278,7 +288,8 @@
         "generated/python/hepta_platform_types_v1.py",
         "generated/javascript/hepta_platform_types_v1.mjs",
         "generated/typescript/hepta_platform_types_v1.d.ts"
-      ]
+      ],
+      "sourceBlob": "f8f2d0ceb0d84d79cbf0121a727259b140f7b2f2"
     }
   ],
   "ownedTargetProtocols": [
@@ -326,15 +337,68 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "57de01c12d841f862435e01e7d64ea8a000865ac",
-    "tree": "14076e5495db1d18c404a6f96539214ed5855621"
+    "commit": "0b93114757ef431a8d3b19b4d70d8221aff53543",
+    "tree": "7ee0cdfd5245dfc1d51774726dfde356c6d1dd4a"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-types"
+    "codex-rs/hepta-types",
+    "codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md",
+    "codex-rs/hepta-types/bindings/generate_bindings.py",
+    "codex-rs/hepta-types/bindings/verify_generated.mjs",
+    "codex-rs/hepta-types/bindings/verify_generated.py",
+    "codex-rs/hepta-types/conformance/verify_rejections.mjs",
+    "codex-rs/hepta-types/conformance/verify_rejections.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.py",
+    "codex-rs/hepta-types/conformance/verify_vectors.ts",
+    "codex-rs/hepta-types/src/bounded.rs",
+    "codex-rs/hepta-types/src/bounded_tests.rs",
+    "codex-rs/hepta-types/src/canonical_digest.rs",
+    "codex-rs/hepta-types/src/canonical_digest_tests.rs",
+    "codex-rs/hepta-types/src/fixed.rs",
+    "codex-rs/hepta-types/src/fixed_tests.rs",
+    "codex-rs/hepta-types/src/hia_native_fixed.rs",
+    "codex-rs/hepta-types/src/hia_native_fixed_tests.rs",
+    "codex-rs/hepta-types/src/identity.rs",
+    "codex-rs/hepta-types/src/identity_tests.rs",
+    "codex-rs/hepta-types/src/numeric_conversion.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_native.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_native_tests.rs",
+    "codex-rs/hepta-types/src/numeric_conversion_tests.rs",
+    "codex-rs/hepta-types/src/numeric_profile.rs",
+    "codex-rs/hepta-types/src/numeric_profile_tests.rs",
+    "codex-rs/hepta-types/src/registry.rs",
+    "codex-rs/hepta-types/src/registry_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/fixed.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+    "docs/modules/platform.types/TECHNICAL.md",
+    "hia/joint_module_roles.json",
+    "hia/numeric_rescale.hepta",
+    "hia/tests/fixtures/ndu_pareto",
+    "hia/tests/fixtures/numeric_rescale",
+    "hia/tests/numeric_rescale_consumer_cases.py",
+    "hia/tests/numeric_rescale_consumer_oracle.py",
+    "hia/tests/numeric_rescale_original.py",
+    "hia/tests/test_ndu_fixed_abi.py",
+    "hia/tests/test_numeric_rescale_abi.py",
+    "hia/tests/test_types_fixed_abi.py",
+    "hia/toolchain.json",
+    "hia/types_fixed.buffer_contract.json",
+    "hia/types_fixed.hepta"
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
     {
       "path": "codex-rs/hepta-types",
       "object": "166aca646c08895f53011ef18af7f502d8367067"
@@ -445,11 +509,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "de4ce77f42f59a5dd7dfc4f17688926e41a7307a"
+      "object": "1f3ca0f05bd9d65cb6a9a1c616d88fa2e0ced757"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "e8c5fd349a64121298b1625d0341d926fe6bcfa6"
+      "object": "60b75eb496ad7ec02781fe828a06be07714c0e43"
     },
     {
       "path": "codex-rs/utils/hia-native/src/fixed.rs",
@@ -457,7 +521,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "838258b3c870d93cfadb929599b8b9a90197ec25"
+      "object": "cfbf402b07fdced67b38f9087d8dc22e3f386b7c"
     },
     {
       "path": "codex-rs/utils/hia-native/src/numeric_rescale.rs",
@@ -469,7 +533,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "093e78f4a70306f5673eb6599b426f66bc162a33"
+      "object": "0952f34fdd67f634df7a32d95ca7e8377b481eb3"
     },
     {
       "path": "hia/numeric_rescale.hepta",
@@ -509,7 +573,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "96018e8a0126351803f6641fa3e0d1a368d33bbb"
+      "object": "fc641d0a27474ccb564319762fa67be539560c49"
     },
     {
       "path": "hia/types_fixed.buffer_contract.json",
@@ -519,5 +583,6 @@
       "path": "hia/types_fixed.hepta",
       "object": "f34a51fb2ff2b01e41c369b4225ec8ccfce94d68"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

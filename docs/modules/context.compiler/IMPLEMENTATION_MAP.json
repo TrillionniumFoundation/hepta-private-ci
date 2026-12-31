@@ -50,7 +50,8 @@
           "path": "hia/context_v1_selection.hepta"
         }
       ],
-      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained.",
+      "sourceBlob": "d08a06cea9703b7e33ad49edfbbde24177d7883c"
     },
     {
       "operation": "compile_with_requirements",
@@ -81,7 +82,8 @@
           "path": "hia/context_v1_selection.hepta"
         }
       ],
-      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained.",
+      "sourceBlob": "33f723317f83feec2b6e8be8c45d058f58288a7e"
     },
     {
       "operation": "compile_candidate_bound",
@@ -112,7 +114,8 @@
           "path": "hia/context_v1_selection.hepta"
         }
       ],
-      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained.",
+      "sourceBlob": "52efe73b0da51c5cbb054e8cdcfe3e59e4b08ba6"
     },
     {
       "operation": "verify_admission_snapshot_v2",
@@ -126,7 +129,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "verify_admission_snapshot_successor_v2",
@@ -140,7 +144,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "verify_admission_v2",
@@ -154,7 +159,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "compile_v2",
@@ -184,7 +190,8 @@
           "symbol": "f0",
           "path": "hia/context_selection.hepta"
         }
-      ]
+      ],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "record_serialization",
@@ -198,7 +205,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "build_attachment",
@@ -212,7 +220,8 @@
       "sourcePathExists": true,
       "designOperation": "revalidate_attachment",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -226,7 +235,8 @@
       "delegatedCallees": [],
       "operation": "prepare_delivery_v2",
       "nativeSymbol": "prepare_delivery_v2",
-      "designOperation": "revalidate_attachment"
+      "designOperation": "revalidate_attachment",
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
@@ -240,7 +250,8 @@
       "delegatedCallees": [],
       "operation": "observe_delivery",
       "nativeSymbol": "observe_delivery",
-      "designOperation": "compile_context"
+      "designOperation": "compile_context",
+      "sourceBlob": "2176f94959a4d3967fba226fbfb1a10bfa206d8b"
     },
     {
       "operation": "wire_v2_compatibility_receipt",
@@ -254,7 +265,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d31253432fd7f378d8015651d73a2d82c547291e"
     },
     {
       "operation": "open_exact_tokenizer_artifact_v1",
@@ -286,7 +298,8 @@
       "tests": [
         "scripts/test_exact_tokenizer_artifact.py"
       ],
-      "sourceSemantics": "The owning host explicitly supplies the executable, producer, runtime and artifact paths. The adapter checks their admitted identities and selected model revision before invoking exact UTF-8 payload counting. The pinned tokenizers runtime and official MiniLM artifacts count the entire supplied payload with padding and truncation disabled; this processing choice is included in the tokenizer observation. The response binds complete payload bytes and digest, tokenizer digest and token result. Thirteen Python artifact cases were executed again on the actual formatted producer, separately from Rust qualification. This implements ExactTokenizerV2 for the admitted retrieval-encoder role. It does not mint a hosted model profile, provider serializer identity or Context CURRENT value."
+      "sourceSemantics": "The owning host explicitly supplies the executable, producer, runtime and artifact paths. The adapter checks their admitted identities and selected model revision before invoking exact UTF-8 payload counting. The pinned tokenizers runtime and official MiniLM artifacts count the entire supplied payload with padding and truncation disabled; this processing choice is included in the tokenizer observation. The response binds complete payload bytes and digest, tokenizer digest and token result. Thirteen Python artifact cases were executed again on the actual formatted producer, separately from Rust qualification. This implements ExactTokenizerV2 for the admitted retrieval-encoder role. It does not mint a hosted model profile, provider serializer identity or Context CURRENT value.",
+      "sourceBlob": "6d483b8004c6c5d23da38595b745139a7bd8eed7"
     },
     {
       "operation": "record_canonical_text_serialization_v3",
@@ -320,7 +333,8 @@
           "path": "hia/utf8_stream.hepta"
         }
       ],
-      "sourceSemantics": "Preserves complete selected UTF-8 bytes and exact V3 framing. HIA owns framing arithmetic and per-item UTF-8 classification. The typed host retains original 1 MiB item and 16 MiB aggregate caps, admission, segment receipts, complete payload token counting and provider effects. Independent current raw, default/native owner and product callers remain separate gates."
+      "sourceSemantics": "Preserves complete selected UTF-8 bytes and exact V3 framing. HIA owns framing arithmetic and per-item UTF-8 classification. The typed host retains original 1 MiB item and 16 MiB aggregate caps, admission, segment receipts, complete payload token counting and provider effects. Independent current raw, default/native owner and product callers remain separate gates.",
+      "sourceBlob": "302640c16d46842079f355cd428115959dd93874"
     }
   ],
   "repositoryControlledGaps": [
@@ -360,7 +374,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "22a1ce53e0118b9a37d73e91dec29e9c25c63a4b"
+      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -368,7 +382,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "51acf096f3d3f7569b389c01e9c03944424102c4"
+      "object": "82b3a92b1a9f0ef9239199f40b7cb867839014f4"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
@@ -456,11 +470,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "de4ce77f42f59a5dd7dfc4f17688926e41a7307a"
+      "object": "1f3ca0f05bd9d65cb6a9a1c616d88fa2e0ced757"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "e8c5fd349a64121298b1625d0341d926fe6bcfa6"
+      "object": "60b75eb496ad7ec02781fe828a06be07714c0e43"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_selection.rs",
@@ -476,7 +490,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "838258b3c870d93cfadb929599b8b9a90197ec25"
+      "object": "cfbf402b07fdced67b38f9087d8dc22e3f386b7c"
     },
     {
       "path": "docs/modules/context.compiler/TECHNICAL.md",
@@ -496,7 +510,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "093e78f4a70306f5673eb6599b426f66bc162a33"
+      "object": "0952f34fdd67f634df7a32d95ca7e8377b481eb3"
     },
     {
       "path": "hia/tests/context_selection_original.py",
@@ -536,7 +550,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "96018e8a0126351803f6641fa3e0d1a368d33bbb"
+      "object": "fc641d0a27474ccb564319762fa67be539560c49"
     },
     {
       "path": "hia/utf8_stream.hepta",
@@ -550,5 +564,60 @@
       "path": "scripts/test_exact_tokenizer_artifact.py",
       "object": "b5a5a7a1efb8d543f3a480f9214dd8f793213c99"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "0b93114757ef431a8d3b19b4d70d8221aff53543",
+    "tree": "7ee0cdfd5245dfc1d51774726dfde356c6d1dd4a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "codex-rs/hepta-context-compiler",
+    "codex-rs/hepta-context-compiler/Cargo.toml",
+    "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
+    "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
+    "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
+    "codex-rs/hepta-context-compiler/src/canonical_text.rs",
+    "codex-rs/hepta-context-compiler/src/canonical_text_caps_tests.rs",
+    "codex-rs/hepta-context-compiler/src/canonical_text_native.rs",
+    "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
+    "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+    "codex-rs/hepta-context-compiler/src/lib.rs",
+    "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+    "codex-rs/hepta-context-compiler/src/provider_request_text_tests.rs",
+    "codex-rs/hepta-context-compiler/src/requirements.rs",
+    "codex-rs/hepta-context-compiler/src/requirements_tests.rs",
+    "codex-rs/hepta-context-compiler/src/v2.rs",
+    "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs",
+    "codex-rs/hepta-context-compiler/src/v2/context_selection_native_tests.rs",
+    "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+    "codex-rs/hepta-context-compiler/src/wire.rs",
+    "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/context_selection.rs",
+    "codex-rs/utils/hia-native/src/context_text.rs",
+    "codex-rs/utils/hia-native/src/context_v1_selection.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "docs/modules/context.compiler/TECHNICAL.md",
+    "hia/context_selection.hepta",
+    "hia/context_text_framing.hepta",
+    "hia/context_v1_selection.hepta",
+    "hia/joint_module_roles.json",
+    "hia/tests/context_selection_original.py",
+    "hia/tests/context_v1_consumer_cases.py",
+    "hia/tests/context_v1_consumer_oracle.py",
+    "hia/tests/context_v1_selection_original.py",
+    "hia/tests/fixtures/context_selection",
+    "hia/tests/fixtures/context_v1_selection",
+    "hia/tests/test_context_selection_abi.py",
+    "hia/tests/test_context_text_framing_abi.py",
+    "hia/tests/test_context_v1_selection_abi.py",
+    "hia/toolchain.json",
+    "hia/utf8_stream.hepta",
+    "scripts/exact_tokenizer_artifact.py",
+    "scripts/test_exact_tokenizer_artifact.py"
   ]
 }
