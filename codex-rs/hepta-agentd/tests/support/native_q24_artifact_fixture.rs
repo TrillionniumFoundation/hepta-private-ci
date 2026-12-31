@@ -37,9 +37,9 @@ impl Q24Artifacts {
         second[0] = Q / 2;
         second[width - 1] += Q;
         weights.extend(second);
-        let base = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, width, 2,
+        let base = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, width, /*output_width*/ 2,
             weights, vec![Q / 8, -Q / 16])?;
-        let adapter = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, 2, 1,
+        let adapter = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, /*input_width*/ 2, /*output_width*/ 1,
             vec![Q, Q / 2], vec![Q / 16])?;
         Self::with_parameters(base, adapter, lifetimes)
     }

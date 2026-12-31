@@ -3,6 +3,7 @@
 use codex_hepta_agentd::*;
 use codex_hepta_infer_worker_host::native_app_server::native_cell_request_bytes_profile_v1;
 use codex_hepta_memory::FederationConsumerAccess;
+use codex_hepta_learning_artifacts::CellParameterBundleV1;
 use codex_hepta_neuron::*;
 use codex_hepta_types::Digest32;
 
@@ -23,9 +24,21 @@ impl NativeCellState {
     pub fn new(artifacts: &NativeCellArtifacts, consumer: &FederationConsumerAccess) -> TestResult<Self> {
         let head = artifacts.candidate.head();
         let bundle = artifacts.bundles.current().ok_or("missing current parameter bundle")?;
+        Self::from_current(head, bundle,
+            artifacts.candidate.declaration().contract.normalization_digest, consumer)
+    }
+
+    /// Both Native fixtures admit the same real owner from their actual loaded
+    /// head/bundle relation. This does not substitute a model-ready declaration.
+    pub fn from_current(
+        head: &CellHeadV1,
+        bundle: &CellParameterBundleV1,
+        normalization_digest: Digest32,
+        consumer: &FederationConsumerAccess,
+    ) -> TestResult<Self> {
         let native = SparseConfig {
             model_digest: head.head_digest(),
-            normalization_digest: artifacts.candidate.declaration().contract.normalization_digest,
+            normalization_digest,
             generation: head.generation(), width: 5, top_k: 1,
             temporal_decay_q24: Q / 2, inhibition_gain_q24: Q, inhibition: vec![],
             activity_decay_q24: 0, target_activity_q24: Q / 8, threshold_rate_q24: Q / 8,
@@ -71,8 +84,8 @@ impl NativeCellState {
             run_id: id("fixture:native-cell-learning-run"), principal_digest: digest("fixture:admitted-principal"),
         };
         let source_frontier = digest("fixture:actual-source-frontier");
-        let mut owner = CellPartitionOwnerV1::new(1, 4)?;
-        owner.admit(scope.clone(), &definition, source_frontier, 1)?;
+        let mut owner = CellPartitionOwnerV1::new(/*max_partitions*/ 1, /*max_receipts_per_partition*/ 4)?;
+        owner.admit(scope.clone(), &definition, source_frontier, /*writer_epoch*/ 1)?;
         Ok(Self { definition, scope, owner, source_frontier })
     }
 

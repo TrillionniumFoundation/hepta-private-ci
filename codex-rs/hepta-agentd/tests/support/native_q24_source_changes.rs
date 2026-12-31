@@ -9,7 +9,7 @@ use crate::q24_publication::milliseconds;
 
 pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()> {
     for change in ["expiry", "revision"] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let cell = fixture.candidate.head().cell_id().clone();
         let generation = fixture.candidate.head().generation();
         let expires = live::seconds()? + if change == "expiry" { 2 } else { 3600 };
@@ -21,14 +21,14 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
             fixture.session(&mut loaded), runtime.clone(), final_use::context(deadline)).await?;
         let request = prepared.request().clone();
         let plan = prepared.plan().clone();
-        let mut issuer = final_use::Issuer::new(generation, true)?;
+        let mut issuer = final_use::Issuer::new(generation, /*authorized*/ true)?;
         let expiry = if change == "expiry" { deadline } else { milliseconds()? + 30_000 };
         let signed = issuer.signed(&plan, expiry)?;
         if change == "expiry" {
             // Bounded real-clock wait only to cross this real grant's boundary.
-            tokio::time::timeout(Duration::from_secs(3), async {
+            tokio::time::timeout(Duration::from_secs(/*secs*/ 3), async {
                 while milliseconds()? < deadline {
-                    tokio::time::sleep(Duration::from_millis(5)).await;
+                    tokio::time::sleep(Duration::from_millis(/*millis*/ 5)).await;
                 }
                 Ok::<(), Box<dyn std::error::Error + Send + Sync>>(())
             }).await??;
@@ -57,7 +57,7 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
         std::assert_eq!(driver.work().projection_invocations, 0);
         assert!(driver.execution_receipt().is_none());
         drop(driver);
-        issuer.readback(plan.digest(), 0)?;
+        issuer.readback(plan.digest(), /*expected_sequence*/ 0)?;
     }
     Ok(())
 }

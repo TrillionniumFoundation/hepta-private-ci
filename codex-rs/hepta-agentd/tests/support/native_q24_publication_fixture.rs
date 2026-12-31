@@ -53,7 +53,7 @@ pub fn parameters(publication: &PublicationFixture, owner: &mut LearningArtifact
         artifact_id: id(&format!("artifact:native-q24-{name}")),
         kind: match value.role() { NativeQ24AffineRoleV1::Base => ArtifactKind::Model,
             NativeQ24AffineRoleV1::Adapter => ArtifactKind::Parameters },
-        generation: Generation::new(1)?, provenance_mode: ProvenanceModeV1::DatasetDerived,
+        generation: Generation::new(/*value*/ 1)?, provenance_mode: ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![digest(&format!("fixture:{name}-dataset"))],
         lineage_digests: vec![value.payload_digest(), native_q24_encoder_law_v1()],
         predecessor_ids: vec![], rollback_predecessor: None,
@@ -82,12 +82,12 @@ pub fn reference(manifest: &ValidatedArtifactManifestV2) -> CasArtifactRefV1 {
 
 pub fn initial_head(encoder: Digest32) -> TestResult<CellHeadV1> {
     let cell = id("cell:native-q24");
-    let generation = Generation::new(7)?;
+    let generation = Generation::new(/*value*/ 7)?;
     let weights = vec![0; 4];
     let bias = vec![0, 0, Q / 8, Q / 4];
-    let head_digest = canonical_cell_head_digest_v1(&cell, generation, encoder, 1, 2,
+    let head_digest = canonical_cell_head_digest_v1(&cell, generation, encoder, /*input_width*/ 1, /*action_width*/ 2,
         &weights, &bias, Q / 2);
-    Ok(CellHeadV1::new(cell, generation, encoder, head_digest, 1, 2, weights, bias, Q / 2)?)
+    Ok(CellHeadV1::new(cell, generation, encoder, head_digest, /*input_width*/ 1, /*action_width*/ 2, weights, bias, Q / 2)?)
 }
 
 pub fn publish_head(publication: &PublicationFixture, owner: &mut LearningArtifactOwnerService,
@@ -137,7 +137,7 @@ pub fn append_bundle(owner: &mut CellParameterBundleOwnerV1, source: &CellHeadV1
     base: &ValidatedArtifactManifestV2, adapter: &ValidatedArtifactManifestV2,
     head: &ValidatedArtifactManifestV2) -> TestResult<()> {
     let previous = owner.current().cloned();
-    let sequence = previous.as_ref().map_or(1, |bundle| bundle.identity.generation.get() + 1);
+    let sequence = previous.as_ref().map_or(/*default*/ 1, |bundle| bundle.identity.generation.get() + 1);
     let base_ref = reference(base);
     let adapter_ref = reference(adapter);
     let head_ref = reference(head);

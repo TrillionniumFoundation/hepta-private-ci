@@ -6,7 +6,7 @@ use crate::q24_publication::{Q, LIVE_MS, milliseconds};
 
 #[test]
 fn actual_payloads_bind_the_complete_current_bundle_and_head() -> TestResult<()> {
-    let mut fixture = Q24Artifacts::new(1024)?;
+    let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let expected_base = fixture.base.clone();
     let expected_adapter = fixture.adapter.clone();
     let expected_encoder = native_q24_encoder_digest_v1(&expected_base, &expected_adapter)?;
@@ -29,12 +29,12 @@ fn actual_payloads_bind_the_complete_current_bundle_and_head() -> TestResult<()>
 
 #[test]
 fn incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias() -> TestResult<()> {
-    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, 1025, 1, vec![Q; 1025], vec![0]).is_err());
-    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, 2, 1, vec![Q], vec![0]).is_err());
-    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, 1, 1, vec![9 * Q], vec![0]).is_err());
-    let base = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, 1, 1, vec![Q], vec![0])?;
-    let adapter = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, 1, 1, vec![Q], vec![0])?;
-    let changed = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, 1, 1, vec![Q], vec![1])?;
+    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, /*input_width*/ 1025, /*output_width*/ 1, vec![Q; 1025], vec![0]).is_err());
+    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, /*input_width*/ 2, /*output_width*/ 1, vec![Q], vec![0]).is_err());
+    assert!(NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, /*input_width*/ 1, /*output_width*/ 1, vec![9 * Q], vec![0]).is_err());
+    let base = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Base, /*input_width*/ 1, /*output_width*/ 1, vec![Q], vec![0])?;
+    let adapter = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, /*input_width*/ 1, /*output_width*/ 1, vec![Q], vec![0])?;
+    let changed = NativeQ24AffineV1::new(NativeQ24AffineRoleV1::Adapter, /*input_width*/ 1, /*output_width*/ 1, vec![Q], vec![1])?;
     assert_ne!(native_q24_encoder_digest_v1(&base, &adapter)?, native_q24_encoder_digest_v1(&base, &changed)?);
     assert!(native_q24_encoder_digest_v1(&adapter, &base).is_err());
     Ok(())
@@ -42,7 +42,7 @@ fn incomplete_shapes_roles_and_changed_numeric_payloads_do_not_alias() -> TestRe
 
 #[test]
 fn swapped_actual_payloads_and_unselected_claims_are_rejected() -> TestResult<()> {
-    let mut fixture = Q24Artifacts::new(1024)?;
+    let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let now = milliseconds()?;
     let files_base = fixture.publication.files_for_payload_at(&fixture.artifacts,
         &fixture.base_manifest.manifest.artifact_id, fixture.base.payload_digest(), now);
@@ -61,7 +61,7 @@ fn swapped_actual_payloads_and_unselected_claims_are_rejected() -> TestResult<()
 #[test]
 fn replaced_disk_tensor_never_replaces_the_pinned_numbers() -> TestResult<()> {
     for base in [true, false] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let mut loaded = fixture.load()?;
         let original = fixture.session(&mut loaded).material(milliseconds()?)?;
         let manifest = if base { &fixture.base_manifest } else { &fixture.adapter_manifest };
@@ -80,7 +80,7 @@ fn replaced_disk_tensor_never_replaces_the_pinned_numbers() -> TestResult<()> {
 #[test]
 fn either_selection_expiry_closes_both_loaded_components() -> TestResult<()> {
     for base in [true, false] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let now = milliseconds()?;
         let expiry = now + 60_000;
         if base { fixture.base_selection = fixture.selector.sign(&fixture.artifacts,
@@ -108,7 +108,7 @@ fn every_retained_component_rejects_expiry_after_real_current_readback() -> Test
     for component in 0..3 {
         let mut lifetimes = [LIVE_MS; 3];
         lifetimes[component] = 60_000;
-        let mut fixture = Q24Artifacts::with_lifetimes(1024, lifetimes)?;
+        let mut fixture = Q24Artifacts::with_lifetimes(/*width*/ 1024, lifetimes)?;
         let now = milliseconds()?;
         let expiry = fixture.created_at + lifetimes[component];
         let mut loaded = fixture.load()?;
@@ -136,7 +136,7 @@ fn every_retained_component_rejects_expiry_after_real_current_readback() -> Test
 #[test]
 fn either_selector_rotation_requires_actual_new_trust_and_cold_load() -> TestResult<()> {
     for base in [true, false] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let mut loaded = fixture.load()?;
         let mut rotated = SelectionFixture::rotated(&fixture.publication.config.trust);
         rotated.trust.selectors[0].expires_at = fixture.created_at + LIVE_MS;
@@ -170,7 +170,7 @@ fn either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair() -> TestResu
     for dataset in [cell_support::digest("fixture:base-dataset"),
         cell_support::digest("fixture:adapter-dataset"), cell_support::source().dataset_digest]
     {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let mut loaded = fixture.load()?;
         fixture.withdraw(dataset)?;
         assert!(fixture.session(&mut loaded).material(milliseconds()?).is_err());
@@ -183,7 +183,7 @@ fn either_weight_or_head_dataset_withdrawal_closes_the_loaded_pair() -> TestResu
 #[test]
 fn every_full_component_manifest_is_required_again_at_current_use() -> TestResult<()> {
     for component in 0..3 {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let mut loaded = fixture.load()?;
         let manifest = [&fixture.base_manifest, &fixture.adapter_manifest, &fixture.head_manifest][component];
         let path = fixture.publication.directory.path().join("manifests")
@@ -198,7 +198,7 @@ fn every_full_component_manifest_is_required_again_at_current_use() -> TestResul
 
 #[test]
 fn an_actual_new_head_needs_new_current_selection_binding_and_generation() -> TestResult<()> {
-    let mut fixture = Q24Artifacts::new(1024)?;
+    let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let mut loaded = fixture.load()?;
     let old = fixture.session(&mut loaded).material(milliseconds()?)?;
     let old_contract = fixture.contract()?;

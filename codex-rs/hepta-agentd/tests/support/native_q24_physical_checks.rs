@@ -9,7 +9,7 @@ use crate::q24_publication::milliseconds;
 
 pub async fn final_use_rejections(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()> {
     for fault in ["signature", "binding", "claimed", "revoked", "expired", "missing-authority"] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let cell = fixture.candidate.head().cell_id().clone();
         let generation = fixture.candidate.head().generation();
         let (replay, _, profile) = live.grant(&format!("fixture.q24.{fault}"), live::seconds()? + 3600).await?;
@@ -32,7 +32,7 @@ pub async fn final_use_rejections(live: &live::Live, runtime: &NativeQ24EncoderR
                 revoked_grant_ids: BTreeSet::from([signed.grant.grant_id.clone()]),
             })?,
             "expired" => {
-                signed.grant.expires_at_unix_ms = milliseconds()?.saturating_sub(1);
+                signed.grant.expires_at_unix_ms = milliseconds()?.saturating_sub(/*rhs*/ 1);
                 issuer.resign(&mut signed)?;
             }
             "missing-authority" => (),
@@ -46,7 +46,7 @@ pub async fn final_use_rejections(live: &live::Live, runtime: &NativeQ24EncoderR
         std::assert_eq!(driver.work().projection_invocations, 0, "{fault}");
         assert!(driver.execution_receipt().is_none(), "{fault}");
         drop(driver);
-        issuer.readback(plan.digest(), 0)?;
+        issuer.readback(plan.digest(), /*expected_sequence*/ 0)?;
     }
     Ok(())
 }
@@ -55,7 +55,7 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
     -> TestResult<()>
 {
     for component in 0..3 {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let cell = fixture.candidate.head().cell_id().clone();
         let generation = fixture.candidate.head().generation();
         let manifest = [&fixture.base_manifest, &fixture.adapter_manifest, &fixture.head_manifest][component];
@@ -68,7 +68,7 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
             fixture.session(&mut loaded), runtime.clone(), final_use::context(milliseconds()? + 60_000)).await?;
         let request = prepared.request().clone();
         let plan = prepared.plan().clone();
-        let mut issuer = final_use::Issuer::new(generation, true)?;
+        let mut issuer = final_use::Issuer::new(generation, /*authorized*/ true)?;
         let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
         std::fs::remove_file(file)?;
         let mut encoder = prepared.into_shared_encoder(&mut issuer.worker, &signed)?;
@@ -78,10 +78,10 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
         std::assert_eq!(driver.work().projection_invocations, 0);
         assert!(driver.execution_receipt().is_none());
         drop(driver);
-        issuer.readback(plan.digest(), 0)?;
+        issuer.readback(plan.digest(), /*expected_sequence*/ 0)?;
     }
 
-    let mut fixture = Q24Artifacts::new(1024)?;
+    let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let cell = fixture.candidate.head().cell_id().clone();
     let generation = fixture.candidate.head().generation();
     let (replay, grant, profile) = live.grant("fixture.q24.source-revoked", live::seconds()? + 3600).await?;
@@ -90,7 +90,7 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
         fixture.session(&mut loaded), runtime.clone(), final_use::context(milliseconds()? + 60_000)).await?;
     let request = prepared.request().clone();
     let plan = prepared.plan().clone();
-    let mut issuer = final_use::Issuer::new(generation, true)?;
+    let mut issuer = final_use::Issuer::new(generation, /*authorized*/ true)?;
     let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
     live.store.revoke_shared_experience(&live.owner, &grant).await?;
     let mut encoder = prepared.into_shared_encoder(&mut issuer.worker, &signed)?;
@@ -101,7 +101,7 @@ pub async fn source_and_component_rejections(live: &live::Live, runtime: &Native
     std::assert_eq!(driver.work().projection_invocations, 0);
     assert!(driver.execution_receipt().is_none());
     drop(driver);
-    issuer.readback(plan.digest(), 0)?;
+    issuer.readback(plan.digest(), /*expected_sequence*/ 0)?;
 
     let length = live.observed.request_payload().len();
     assert!(length > 1 && length <= 1024);
@@ -118,7 +118,7 @@ pub async fn completed_work_does_not_keep_current_authorization(live: &live::Liv
     runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()>
 {
     for change in ["base", "adapter", "head", "head-generation", "selector", "source"] {
-        let mut fixture = Q24Artifacts::new(1024)?;
+        let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
         let cell = fixture.candidate.head().cell_id().clone();
         let generation = fixture.candidate.head().generation();
         let (replay, grant, profile) = live.grant(&format!("fixture.q24.after.{change}"), live::seconds()? + 3600).await?;
@@ -127,7 +127,7 @@ pub async fn completed_work_does_not_keep_current_authorization(live: &live::Liv
             fixture.session(&mut loaded), runtime.clone(), final_use::context(milliseconds()? + 60_000)).await?;
         let request = prepared.request().clone();
         let plan = prepared.plan().clone();
-        let mut issuer = final_use::Issuer::new(generation, true)?;
+        let mut issuer = final_use::Issuer::new(generation, /*authorized*/ true)?;
         let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
         let mut encoder = prepared.into_shared_encoder(&mut issuer.worker, &signed)?;
         let batch = encoder.encode_for_cells(&request, std::slice::from_ref(&cell))?;
@@ -136,7 +136,7 @@ pub async fn completed_work_does_not_keep_current_authorization(live: &live::Liv
         let historical = driver.work().clone();
         std::assert_eq!(historical.projection_invocations, 2);
         drop(driver);
-        issuer.readback(plan.digest(), 2)?;
+        issuer.readback(plan.digest(), /*expected_sequence*/ 2)?;
         // The effect is already acknowledged. A later owner change denies
         // subsequent material use, not the existence/cost of that old effect.
         match change {
@@ -167,7 +167,6 @@ pub async fn completed_work_does_not_keep_current_authorization(live: &live::Liv
             assert!(fixture.session(&mut loaded).material(milliseconds()?).is_err(), "{change}");
         }
         std::assert_eq!(receipt.plan_digest, plan.digest());
-        std::assert_eq!(historical.projection_invocations, 2);
     }
     Ok(())
 }

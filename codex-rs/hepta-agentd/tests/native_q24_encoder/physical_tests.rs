@@ -14,6 +14,7 @@ async fn actual_selected_tensors_execute_for_original_native_request_under_real_
         let live = live::Live::start().await?;
         let result: TestResult<()> = async {
             let runtime = final_use::runtime()?;
+            crate::strict_combination::check(&live, &runtime).await?;
             valid_generations(&live, &runtime).await?;
             physical_checks::final_use_rejections(&live, &runtime).await?;
             physical_checks::completed_work_does_not_keep_current_authorization(&live, &runtime).await?;
@@ -37,7 +38,7 @@ async fn valid_generations(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV
     let first = complete_input.iter().sum::<i64>() / 1024 + Q / 8;
     let second = complete_input[0] / 2 - Q / 16;
     let expected = vec![first + second / 2 + Q / 16];
-    let mut fixture = Q24Artifacts::new(1024)?;
+    let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let mut previous: Option<SharedFeatureBatchV1> = None;
     for expected_generation in [8, 9] {
         if expected_generation == 9 { fixture.advance_head()?; }
@@ -58,14 +59,14 @@ async fn valid_generations(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV
         std::assert_eq!(prepared.request().input_digest, canonical_shared_encoder_input_digest_v1(&complete_input));
         let original_request = prepared.request().clone();
         let plan = prepared.plan().clone();
-        let mut issuer = final_use::Issuer::new(contract.generation, true)?;
+        let mut issuer = final_use::Issuer::new(contract.generation, /*authorized*/ true)?;
         let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
         let mut encoder = prepared.into_shared_encoder(&mut issuer.worker, &signed)?;
         let mut wrong_id = original_request.clone();
         wrong_id.request_id = id("retagged.native.request");
         assert!(encoder.encode_for_cells(&wrong_id, std::slice::from_ref(&cell)).is_err());
         let mut changed_bytes = original_request.clone();
-        changed_bytes.input_features_q24.push(0);
+        changed_bytes.input_features_q24.push(/*value*/ 0);
         changed_bytes.input_digest = canonical_shared_encoder_input_digest_v1(&changed_bytes.input_features_q24);
         assert!(encoder.encode_for_cells(&changed_bytes, std::slice::from_ref(&cell)).is_err());
         let observed = replay.observe_cell_head(&live.store, &live.control, &profile, &mut encoder,
@@ -92,8 +93,6 @@ async fn valid_generations(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV
         std::assert_eq!(receipt.metric_sequence, 2);
         std::assert_eq!(receipt.results[0].drive_q24, expected);
         std::assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
-        let historical_cost = driver.work().clone();
-        std::assert_eq!(driver.work(), &historical_cost);
         drop(driver);
         std::assert_eq!(issuer.authority.claim(&signed, &plan.final_use_binding()).err(),
             Some(FinalUseError::AlreadyClaimed));
@@ -111,7 +110,7 @@ async fn valid_generations(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV
         std::assert_eq!(again_driver.work().projection_invocations, 0);
         assert!(again_driver.execution_receipt().is_none());
         drop(again_driver);
-        issuer.readback(plan.digest(), 2)?;
+        issuer.readback(plan.digest(), /*expected_sequence*/ 2)?;
     }
     Ok(())
 }
