@@ -89,9 +89,10 @@ def buildifier_formatter_group(
             cwd=REPO_ROOT,
         ).split(b"\0")
     )
+    format_paths = {os.fsdecode(path) for path in repository_files if path}
     retained = retained_temporal_reference_paths(
-        {os.fsdecode(path) for path in repository_files if path}
-    )
+        format_paths
+    ) | retained_ndu_research_reference_paths(format_paths)
     buildifier_files: list[str] = []
     for encoded_path in repository_files:
         if not encoded_path:
@@ -670,7 +671,7 @@ def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
 
 
 def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
-    """Preserve fourteen historical inputs after validating their complete freezes."""
+    """Preserve registered historical inputs after validating their complete freezes."""
     root = Path("research/ndu_portfolio_continuation_20261229")
     old_names = {
         "basis/runtime/research_count_confidence_tests.rs",
@@ -682,6 +683,8 @@ def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
     freezes = (
         (
             "controlled_drift_ledger_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
             "hepta.controlled-drift-ledger.source-freeze.v1",
             "6f50987dab9f754eae9a131b68be80a1e97d8c25c67d300b3e607c6d7a0b4103",
             24,
@@ -689,6 +692,8 @@ def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
         ),
         (
             "restart_family_source_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
             "hepta.restart-family.source-freeze.v1",
             "55bbd720448140232b9bc08fe86046bd1229ccf84cdc5be2c0783756ebdd485d",
             29,
@@ -700,14 +705,131 @@ def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
                 "source/research_restart_family_boundaries_tests.rs",
             },
         ),
+        (
+            "calibrated_history_d2_source_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
+            "hepta.research.calibrated-history.source-freeze.v1",
+            "3f2e5736d5aa25e9d470ef5127549819c8a4edf90d2ad374a04fd6e43a3edc35",
+            36,
+            {
+                "basis/main/moment_ndu.rs",
+                "basis/main/moment_ndu_enclosure.rs",
+                "basis/main/moment_ndu_interval.rs",
+                "basis/main/moment_ndu_range_v2.rs",
+                "basis/main/research_moment_graph.rs",
+                "basis/main/research_moment_graph_input.rs",
+                "basis/main/research_moment_history_types.rs",
+                "basis/main/work_control.rs",
+                "basis/occupancy/after/lib.rs",
+                "basis/occupancy/after/research_moment_graph.rs",
+                "basis/occupancy/after/research_weighted_occupancy.rs",
+                "basis/occupancy/after/research_weighted_occupancy_binding.rs",
+                "basis/occupancy/after/research_weighted_occupancy_core.rs",
+                "basis/occupancy/basis/BUILD.bazel",
+                "basis/occupancy/basis/stochastic_finite_ndu.rs",
+                "basis/occupancy/basis/types_digest.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_enumerate.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_input.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_numeric.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_test_fixtures.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_tests.rs",
+            },
+        ),
+        (
+            "weighted_occupancy_kernel_source_v1",
+            "FREEZE_V1.json",
+            "member_count_excluding_this_freeze",
+            "hepta.occupancy.d2.source-freeze.v1",
+            "609278dcb875fb9eaf5703af65498de8bf6453b390c2eeb9e2c1d11cec07618f",
+            31,
+            {
+                "after/lib.rs",
+                "after/research_moment_graph.rs",
+                "after/research_weighted_occupancy.rs",
+                "after/research_weighted_occupancy_binding.rs",
+                "after/research_weighted_occupancy_core.rs",
+                "after/research_weighted_occupancy_tests.rs",
+                "basis/BUILD.bazel",
+                "basis/moment_ndu.rs",
+                "basis/neuron_cell_kernel.rs",
+                "basis/neuron_cell_types.rs",
+                "basis/neuron_inference_control.rs",
+                "basis/research_moment_graph_input.rs",
+                "basis/research_moment_history_types.rs",
+                "basis/stochastic_finite_ndu.rs",
+                "basis/types_digest.rs",
+                "basis/work_control.rs",
+                "before/lib.rs",
+                "before/research_moment_graph.rs",
+            },
+        ),
+        (
+            "hia_process_record_observe_source_v1",
+            "ROOT_PUBLICATION_HANDOFF_V1.json",
+            "payload_files",
+            "hepta.process-record-observe.root-source-preparation-handoff.v1",
+            "76f2810e3cb8f8f31976ffa391bbbe8d47cf3e6e8ff8a7aeb9b3d4fe60a9e797",
+            34,
+            {
+                "integrated/after/src/mcp/runtime/jobs.rs",
+                "integrated/after/src/mcp/runtime/jobs_inventory_source.rs",
+                "integrated/after/src/mcp/server.rs",
+                "integrated/after/src/mcp/server_tests.rs",
+                "integrated/before/src/mcp/runtime/jobs.rs",
+                "integrated/before/src/mcp/runtime/jobs_inventory_source.rs",
+                "integrated/before/src/mcp/server.rs",
+                "integrated/before/src/mcp/server_tests.rs",
+                "source_packet/source/src/mcp/runtime/jobs_record_observe.rs",
+                "source_packet/source/src/mcp/runtime/jobs_record_observe_tests.rs",
+                "source_packet/source/src/mcp/server_process_record_observe_tests.rs",
+            },
+        ),
+        (
+            "terminal_kernel_coherence_source_v1",
+            "PUBLICATION_HANDOFF_V1.json",
+            "payload_count",
+            "hepta.source.publication_handoff.v1",
+            "3f3b0ff5616171f1265b1bd8fd476089817e5fb341f221f8dcec22c31484744d",
+            24,
+            {
+                "after/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "before/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_check.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_driver.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_test_fixtures.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_tests.rs",
+            },
+        ),
+        (
+            "time_uniform_confidence_actual_v1",
+            "PUBLICATION_INDEX_V1.json",
+            "files_excluding_this_index",
+            "hepta.frozen-actual-publication-index.v1",
+            "5e1f37bd1900e1ee1e5edc84602037917184cbe9dd88e3cb85d658816fc8e857",
+            114,
+            {
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence_tests.rs",
+                "frozen_source_v2/basis/fixed_n/source/research_count_confidence.rs",
+                "frozen_source_v2/basis/fixed_n/source/research_count_confidence_tests.rs",
+                "frozen_source_v2/source/research_time_uniform_confidence.rs",
+                "frozen_source_v2/source/research_time_uniform_confidence_tests.rs",
+            },
+        ),
     )
     retained = set()
-    for directory, schema, digest, count, names in freezes:
+    for directory, manifest_name, count_field, schema, digest, count, names in freezes:
         directory = root / directory
         selected = paths & {(directory / name).as_posix() for name in names}
         if not selected:
             continue
-        manifest = REPO_ROOT / directory / "SOURCE_FREEZE_V1.json"
+        manifest = REPO_ROOT / directory / manifest_name
         try:
             raw = manifest.read_bytes()
             if hashlib.sha256(raw).hexdigest() != digest:
@@ -715,7 +837,7 @@ def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
             document = json.loads(raw)
             if (
                 document.get("schema") != schema
-                or document.get("payload_count") != count
+                or document.get(count_field) != count
                 or len(document.get("files", ())) != count
             ):
                 raise ValueError("invalid retained NDU research freeze")
@@ -838,6 +960,8 @@ def scoped_formatter_groups(
             )
         )
     build = [path for path in paths if is_buildifier_input(path)]
+    frozen_builds = retained_ndu_research_reference_paths(set(build))
+    build = [path for path in build if path not in frozen_builds]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (
