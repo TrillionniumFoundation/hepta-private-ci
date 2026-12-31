@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.bridge20.root-completion-acceptance.v1",
+  "status": "PASS_FIXED_SYNTHETIC_BRIDGE20_WITH_COMPLETE_ORIGINALS",
+  "source_packet": "7ca1e6c7f02997f4cafcdbe5f3dce74d291370b6",
+  "root_source_acceptance": "10cd7d3cd37b3854747d2dd45154924d5f521ce8",
+  "root_concrete_source_metadata": "18ce1a49219f3091fdaa6eaeba57ff2c67267076",
+  "actual_authorization": "1c0673b3f1778d298b7775751957c9a5499b569c",
+  "original_pre_dispatch_authorization_retained": "b5ef436d95dabd7da92de72575629597961bcd0b",
+  "actual_carrier": "82cc9b728f7837c767f8f5ccbf6616b08a6e81b6",
+  "root_full_archive_readback": "22a675eb3ad5aa67517e90a2d75c0b0f8ae7001b",
+  "actual_readback_chunk": "95574e",
+  "actual_readback_exit": 0,
+  "authoritative_execution": {
+    "chunk_id": "99c187",
+    "exit_code": 0,
+    "scientific_invocations": 1,
+    "scientific_leader_pid_in_namespace": 5,
+    "echild_complete": true
+  },
+  "archive": {
+    "filename": "BRIDGE20_COMPLETE_ORIGINALS_V1.zip",
+    "bytes": 205601,
+    "sha256": "855b938ac761f80a84743ec63c345817f3338392b342c11db16ba6816b06908e",
+    "members": 105,
+    "expanded_bytes": 807725,
+    "library_file_id": "libfile_fde3_f-72de06ea5164819187b7aa5d808b232c_8da960a3c0b48191a74898256d846263"
+  },
+  "results": {
+    "candidate_calls": 20,
+    "positive_returns": 8,
+    "expected_refusals": 12,
+    "independent_exact_reference_rows": 8,
+    "originals": 44,
+    "scientific_original_bytes": 311949,
+    "positive_binary64_source_words_compared": 2048,
+    "retained_diagnostic_checks": 140,
+    "source_packet_exact_members": 41,
+    "source_before_after_equal": true,
+    "environment_identity_files_equal": 15
+  },
+  "observed_timing": {
+    "scientific_summary_ns": 94145643,
+    "scientific_terminal_ns": 94417733,
+    "supervised_seconds": 0.23522577499534236,
+    "capture_gate_seconds": 1.250168469
+  },
+  "data_only_identity_correction": {
+    "git_blob": "def3028eff2f66f32675bc1a13741b58d29960ca",
+    "original_failure_retained": true,
+    "actual_correction_chunk": "9ef682",
+    "actual_correction_exit": 0,
+    "reason": "Library xattrs are name/value rows, not a mapping. The corrected user.* attributes were set and reread exactly.",
+    "scientific_reexecutions": 0,
+    "library_reuploads": 0
+  },
+  "qualification_scope": {
+    "version": "legacy uniform-mixed categorical256 probability bridge",
+    "finite_exact_counts_and_retention": true,
+    "unsmoothed_bridge32_not_executed_by_this_cohort": true,
+    "natural_samples": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "natural_calibration": null,
+    "real_task_utility_improvement": null,
+    "whole_tree_memory_hard_limit": null,
+    "resource_scope": "PER_PROCESS_AS_ONLY"
+  },
+  "publication_authorized": true,
+  "publication_instructions": "Publish exact source, independent source reviews, both pre-dispatch authorization history records, original actual evidence and this completion receipt through normal fast-forward commits. Preserve independent concurrent upstream work. Keep complete original Library archive and all failure/correction history; do not replay science."
+}

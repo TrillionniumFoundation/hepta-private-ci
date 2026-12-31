@@ -1,0 +1,9 @@
+# 工厂身份准入的最小修订
+
+原e9686aec的数学递推、误差和残差实现经限定独立静审未发现阻断。审阅指出，仅检查MappingProxyType不能证明对象来自已验证工厂，也不能证明嵌套对象不可变。
+
+本次仅增加Budget持有的工厂对象和成功solution身份登记：constant_field、compact_field返回的不可变对象登记到该Budget；solve必须以is匹配该登记；成功完成并记录的solution才登记，query必须以is匹配其所属Budget的成功登记。普通新建proxy或复制dict再包proxy不能冒用该路径。qualifier仍将直接使用两个工厂，不从任意外部proxy恢复模型对象。
+
+这是本次受信任Python程序的API身份条件，不是针对同进程任意Python篡改私有注册表的安全沙箱。序列化的系数表也不能未经新的来源验证直接构造成本次活solution。数学表达式、四solve/349步、全部残差、误差核、目标和预算未变。完整64行文本差量保留在FACTORY_IDENTITY_REVISION.diff。
+
+两份源码的AST/文本diff独立在HeptaRuntime ROG执行一次：9da1482e-22a3-4686-8e87-a5728cd9860c，job1a2cd6720ce-13a23-553e，0.030192934秒，实际affinity[0]、AS128MiB、峰RSS20,844,544B；明确succeeded/exit0、日志完整，0导入目标、0ODE、0参数文件。原e968 AST记录保留原身份，不套到本次新字节。

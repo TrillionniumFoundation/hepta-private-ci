@@ -27,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from hepta_legacy_documents import legacy_path_hits
+from hepta_ci_merge_identity import verify_event_merge
 from hepta_workflow_commands import verify_owner_self_tests
 from hepta_workflow_commands import verify_synthetic_merge
 
@@ -650,11 +651,61 @@ def pull_request_changed_paths():
     git("cat-file", "-e", source + "^{commit}")
     actual = git("rev-parse", "HEAD")
     if actual != source:
-        parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
+        event_sha = os.environ.get("GITHUB_SHA", "")
+        need(re.fullmatch(r"[0-9a-f]{40}", event_sha), "immutable event merge SHA")
+        expected_tree = git("merge-tree", "--write-tree", base, source)
         need(
-            len(parents) == 2 and parents == [base, source],
-            "checkout is neither source head nor exact synthetic merge",
+            re.fullmatch(r"[0-9a-f]{40}", expected_tree), "exact recomputed merge tree"
         )
+        # The immutable object itself must exist and match the event tuple.
+        # Equal environment strings alone do not establish this identity.
+        event_commit = {
+            "sha": git("rev-parse", event_sha + "^{commit}"),
+            "parents": [
+                {"sha": parent}
+                for parent in git(
+                    "rev-list", "--parents", "-n", "1", event_sha
+                ).split()[1:]
+            ],
+            "tree": {"sha": git("rev-parse", event_sha + "^{tree}")},
+        }
+        try:
+            verify_event_merge(
+                event_commit,
+                event_sha=event_sha,
+                base=base,
+                source=source,
+                expected_tree=expected_tree,
+            )
+        except ValueError as error:
+            die("pull-request event object identity: " + str(error))
+        tested = event_sha
+        if os.environ.get("HEPTA_CI_LANE") == "base-merge":
+            # The architecture lane builds a local synthetic commit with its own
+            # metadata. Its tree was bound to the immutable event by the shared
+            # identity step; retain both identities instead of equating their SHAs.
+            need(
+                os.environ.get("GITHUB_PROSPECTIVE_MERGE_SHA") == event_sha
+                and os.environ.get("GITHUB_PROSPECTIVE_MERGE_TREE") == expected_tree,
+                "synthetic checkout requires the verified event tree binding",
+            )
+            tested = os.environ.get("TESTED_SHA", "")
+            need(re.fullmatch(r"[0-9a-f]{40}", tested), "exact synthetic tested SHA")
+        parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
+        try:
+            verify_event_merge(
+                {
+                    "sha": actual,
+                    "parents": [{"sha": parent} for parent in parents],
+                    "tree": {"sha": git("rev-parse", "HEAD^{tree}")},
+                },
+                event_sha=tested,
+                base=base,
+                source=source,
+                expected_tree=expected_tree,
+            )
+        except ValueError as error:
+            die("pull-request merge identity: " + str(error))
     process = subprocess.run(
         [
             "git",

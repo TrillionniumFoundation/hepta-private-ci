@@ -140,9 +140,10 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # A full fallback keeps the complete feature-unified build on every shard
+    # and partitions tests with nextest. Cold builds need the same job envelope;
+    # hepta_ci_exec still enforces its existing 3600-second command limit.
+    timeout-minutes: 120
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"

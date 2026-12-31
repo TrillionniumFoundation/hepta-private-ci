@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout
 from copy import deepcopy
+import importlib.util
 import io
 import json
 import os
@@ -334,6 +335,218 @@ class SyntheticTreeBindingTests(unittest.TestCase):
         process, exported = self.bind()
         self.assertEqual(process.returncode, 0, process.stderr)
         self.assertEqual(exported, f"TESTED_SHA={EVENT}\nHEPTA_CI_LANE=base-merge\n")
+
+
+class DocumentationEventIdentityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            "docs_merge_identity_under_test", ROOT / "scripts/hepta-docs.py"
+        )
+        cls.docs = importlib.util.module_from_spec(spec)
+        with patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
+            spec.loader.exec_module(cls.docs)
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name) / "repo"
+        self.root.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.name", "CI identity control")
+        self.git("config", "user.email", "ci-control@example.invalid")
+        self.git("config", "commit.gpgsign", "false")
+        self.git("commit", "--allow-empty", "-qm", "seed")
+        self.seed = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "source")
+        (self.root / "source.txt").write_text("source\n")
+        self.git("add", "source.txt")
+        self.git("commit", "-qm", "source")
+        self.source = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "base", self.seed)
+        (self.root / "base.txt").write_text("base\n")
+        self.git("add", "base.txt")
+        self.git("commit", "-qm", "base")
+        self.base = self.git("rev-parse", "HEAD")
+        self.tree = self.git("merge-tree", "--write-tree", self.base, self.source)
+        self.event_sha = self.merge("event merge")
+        self.git("checkout", "-q", "--detach", self.event_sha)
+        self.event = {
+            "number": 8906,
+            "repository": {"id": self.docs.REPO_ID, "full_name": REPO},
+            "pull_request": {
+                "base": {"sha": self.base},
+                "head": {"sha": self.source},
+            },
+        }
+        self.event_path = self.root.parent / "event.json"
+
+    def git(self, *args):
+        return subprocess.run(
+            ["git", *args], cwd=self.root, text=True, capture_output=True, check=True
+        ).stdout.strip()
+
+    def merge(self, message, *, parents=None, tree=None):
+        args = ["commit-tree", tree or self.tree, "-m", message]
+        for parent in parents if parents is not None else [self.base, self.source]:
+            args.extend(["-p", parent])
+        return self.git(*args)
+
+    def changed_paths(self, **environment):
+        self.event_path.write_text(json.dumps(self.event), encoding="utf-8")
+        env = {
+            "GITHUB_EVENT_PATH": str(self.event_path),
+            "GITHUB_SHA": self.event_sha,
+            **environment,
+        }
+        with (
+            patch.object(self.docs, "ROOT", self.root),
+            patch.dict(os.environ, env, clear=True),
+            redirect_stdout(io.StringIO()),
+        ):
+            return self.docs.pull_request_changed_paths()
+
+    def test_event_checkout_uses_shared_identity_and_ignores_a_moved_pull_ref(self):
+        self.git("update-ref", "refs/pull/8906/merge", self.seed)
+        with patch.object(
+            self.docs, "verify_event_merge", wraps=identity.verify_event_merge
+        ) as verify:
+            self.assertEqual(self.changed_paths(), {"source.txt"})
+            self.assertEqual(verify.call_count, 2)
+            self.assertEqual(verify.call_args.kwargs["event_sha"], self.event_sha)
+        self.git("checkout", "-q", "--detach", self.source)
+        self.assertEqual(self.changed_paths(GITHUB_SHA=""), {"source.txt"})
+
+    def test_wrong_event_base_or_source_remains_rejected(self):
+        for role in ("base", "head"):
+            with self.subTest(role=role):
+                original = self.event["pull_request"][role]["sha"]
+                self.event["pull_request"][role]["sha"] = self.seed
+                with self.assertRaises(SystemExit):
+                    self.changed_paths()
+                self.event["pull_request"][role]["sha"] = original
+
+    def test_wrong_parent_order_or_count_remains_rejected(self):
+        for parents in (
+            [self.source, self.base],
+            [self.base],
+            [self.base, self.source, self.seed],
+        ):
+            with self.subTest(parents=parents):
+                commit = self.merge("wrong parents", parents=parents)
+                self.git("checkout", "-q", "--detach", commit)
+                with self.assertRaises(SystemExit):
+                    self.changed_paths(GITHUB_SHA=commit)
+
+    def test_matching_parents_with_the_wrong_tree_cannot_supply_qualification(self):
+        commit = self.merge(
+            "wrong tree", tree=self.git("rev-parse", self.seed + "^{tree}")
+        )
+        self.git("checkout", "-q", "--detach", commit)
+        with self.assertRaises(SystemExit):
+            self.changed_paths(GITHUB_SHA=commit)
+
+    def test_missing_or_different_event_sha_has_no_moving_ref_fallback(self):
+        self.git("update-ref", "refs/pull/8906/merge", self.event_sha)
+        for value in ("", self.seed, "f" * 40):
+            with self.subTest(event_sha=value), self.assertRaises(SystemExit):
+                self.changed_paths(GITHUB_SHA=value)
+
+    def test_synthetic_checkout_keeps_distinct_event_and_tested_identities(self):
+        synthetic = self.merge("local synthetic commit")
+        self.assertNotEqual(synthetic, self.event_sha)
+        self.git("checkout", "-q", "--detach", synthetic)
+        bindings = {
+            "HEPTA_CI_LANE": "base-merge",
+            "TESTED_SHA": synthetic,
+            "GITHUB_PROSPECTIVE_MERGE_SHA": self.event_sha,
+            "GITHUB_PROSPECTIVE_MERGE_TREE": self.tree,
+        }
+        self.assertEqual(self.changed_paths(**bindings), {"source.txt"})
+        for key, value in (
+            ("TESTED_SHA", ""),
+            ("TESTED_SHA", self.event_sha),
+            ("GITHUB_PROSPECTIVE_MERGE_SHA", self.seed),
+            (
+                "GITHUB_PROSPECTIVE_MERGE_TREE",
+                self.git("rev-parse", self.seed + "^{tree}"),
+            ),
+            ("GITHUB_SHA", ""),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(SystemExit):
+                self.changed_paths(**{**bindings, key: value})
+
+    def test_synthetic_rejects_consistent_strings_for_missing_or_wrong_event_objects(
+        self,
+    ):
+        synthetic = self.merge("local synthetic for adversarial event")
+        self.git("checkout", "-q", "--detach", synthetic)
+        wrong_parents = self.merge(
+            "wrong event parents", parents=[self.source, self.base]
+        )
+        wrong_tree = self.merge(
+            "wrong event tree", tree=self.git("rev-parse", self.seed + "^{tree}")
+        )
+        for event in ("f" * 40, self.seed, wrong_parents, wrong_tree):
+            with self.subTest(event=event), self.assertRaises(SystemExit):
+                self.changed_paths(
+                    GITHUB_SHA=event,
+                    HEPTA_CI_LANE="base-merge",
+                    TESTED_SHA=synthetic,
+                    GITHUB_PROSPECTIVE_MERGE_SHA=event,
+                    GITHUB_PROSPECTIVE_MERGE_TREE=self.tree,
+                )
+
+
+class QualificationHistoryWorkflowTests(unittest.TestCase):
+    def test_exact_event_object_is_requested_only_for_the_merge_lane(self):
+        workflow = (
+            ROOT / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text()
+        block = workflow.split("      - name: Fetch exact qualification history\n", 1)[
+            1
+        ].split("      - name:", 1)[0]
+        script = textwrap.dedent(block.split("        run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            executable = root / "python3"
+            executable.write_text(
+                "#!" + sys.executable + "\nimport json, os, sys\n"
+                "with open(os.environ['ARGUMENT_LOG'], 'w') as f: json.dump(sys.argv[1:], f)\n",
+                encoding="utf-8",
+            )
+            executable.chmod(0o755)
+            for lane in ("source-head", "base-merge"):
+                with self.subTest(lane=lane):
+                    log = root / "arguments.json"
+                    env = {
+                        **os.environ,
+                        "PATH": str(root) + os.pathsep + os.environ["PATH"],
+                        "LANE": lane,
+                        "SOURCE_SHA": SOURCE,
+                        "BASE_SHA": BASE,
+                        "EVENT_MERGE_SHA": EVENT,
+                        "ARGUMENT_LOG": str(log),
+                    }
+                    result = subprocess.run(
+                        ["bash", "-c", script],
+                        cwd=root,
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    expected = [
+                        "scripts/hepta_ci_history.py",
+                        "--full-history",
+                        "--commit",
+                        SOURCE,
+                        "--commit",
+                        BASE,
+                    ]
+                    if lane == "base-merge":
+                        expected += ["--commit", EVENT]
+                    self.assertEqual(json.loads(log.read_text()), expected)
 
 
 if __name__ == "__main__":
