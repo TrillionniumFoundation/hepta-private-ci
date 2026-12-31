@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.hcsn.shuffled-ap-r3.independent-review.v1",
+  "status": "PASS_WITH_INTERPRETATION_LIMITS",
+  "protocol_sha256": "a29d771de671a568bc5a6fc429549d6e57fc47b710d77b85b1250a82596121db",
+  "source_sha256": "8b428196ad085e0a7f3c1e2eb9d028a4f70bd92b096f36e3d88823cc4ec5c5a7",
+  "method_sha256": "17866b2a6d87e5fb97cd8ed1ba703858dcefb1bb991727742200379877317a02",
+  "checks": {
+    "source_and_input_pins": 47,
+    "frozen_zip_byte_exact": true,
+    "saved_diff_exact": true,
+    "train_rows": 1000,
+    "val_rows": 495,
+    "labels_changed": 902,
+    "class_counts_preserved": true,
+    "train_val_disjoint": true,
+    "permutation_sha256": "7ebe38238f0ebb665e447978254026dfc4826a8df35c051a5ab40fae1cc9b994",
+    "analytic_updates": 512,
+    "projection_calls": 516,
+    "stationarity_checks": 4,
+    "charged_primary_MAC": 1975645007,
+    "actual_candidate_npz_banks": 4,
+    "native_chunk_receipts_bound_to_actual_bytes": 40,
+    "model_tensors": 13,
+    "non_target_tensors_unchanged_per_bank": 11,
+    "development_forward_batches": 5,
+    "selected_historical_forward_batches": 1,
+    "maximum_recorded_materialization_error": 5.968558980384842e-13,
+    "objective_traces_monotone": true,
+    "review_fit_encoder_gpu_native_calls": 0
+  },
+  "results": {
+    "validation_correct": [
+      62,
+      97,
+      141,
+      193
+    ],
+    "parent_validation_correct": 407,
+    "validation_total": 495,
+    "candidates_accepted": 0,
+    "selected": "parent",
+    "historical_selected_parent_correct": 2909,
+    "historical_total": 3498,
+    "historical_predictions_equal_parent": true,
+    "rejected_candidates_historically_evaluated": false
+  },
+  "limitations": [
+    "One deterministic posthoc label permutation, not a population significance test.",
+    "Historical 3498 and validation labels have already been exposed; no independent prospective holdout.",
+    "No backpropagation or explicit parameter-gradient call; analytically equivalent to a preconditioned gradient iteration, not strictly gradient-free.",
+    "Same charged primary MAC budget, not equal total FLOP or wall-clock cost; scalar projection, materialization, and evaluation are outside the charge.",
+    "Historical 2909/3498 is the selected parent fallback; it is not the historical accuracy of every rejected shuffled candidate.",
+    "Offline selection fallback is not a crash-safe or production rollback claim.",
+    "PenDigits HCSN classification and logscore NDU are not real trading wealth, profit, or market efficacy."
+  ],
+  "archive_reference": {
+    "sha256": "49c539818b9eb1be8bb03f6b347c0000b2eed7056f8e9aa3f191828fe5d68600",
+    "bytes": 11105135,
+    "entries": 76
+  },
+  "review_actions": "READ_ONLY_SAVED_ARTIFACT_VERIFICATION_NO_NEW_FIT_NO_ENCODER_NO_NATIVE_CALL_NO_PRODUCTION_CHANGE"
+}
