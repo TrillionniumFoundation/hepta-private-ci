@@ -1,0 +1,926 @@
+{
+ "binding": {
+  "isolated": true,
+  "rejected": 44
+ },
+ "finite": {
+  "exact_substitutions": 600,
+  "units": {
+   "accepted": 2808,
+   "exponent_overflow": 864,
+   "unit_mismatch": 3264
+  },
+  "words": {
+   "check": 160,
+   "conflict": 3232,
+   "produce": 200,
+   "undefined": 128,
+   "unit_mismatch": 160,
+   "waiting": 216
+  }
+ },
+ "graph": {
+  "coupled": {
+   "cycle_wait": "7",
+   "same_blank": "3"
+  },
+  "direct_equal": 768,
+  "distinct_keys": {
+   "either": 331,
+   "number": 329,
+   "unit": 125
+  },
+  "examples": {
+   "cycle_wait": [
+    {
+     "index": 0,
+     "key": 192,
+     "phase": "unit",
+     "round": 0,
+     "status": "waiting"
+    },
+    {
+     "index": 1,
+     "key": 193,
+     "phase": "unit",
+     "round": 0,
+     "status": "waiting"
+    },
+    {
+     "index": 0,
+     "key": 192,
+     "phase": "number",
+     "round": 0,
+     "status": "waiting"
+    },
+    {
+     "index": 1,
+     "key": 193,
+     "phase": "number",
+     "round": 0,
+     "status": "waiting"
+    }
+   ],
+   "disagree": [
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 176,
+     "op": "add",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 177,
+     "op": "sub",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 240,
+     "op": "add",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 241,
+     "op": "sub",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 176,
+     "op": "add",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 177,
+     "op": "sub",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "key": 2225,
+     "phase": "number",
+     "round": 0,
+     "status": "conflict"
+    }
+   ],
+   "negative_ratio": [
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      2
+     ],
+     "key": 95,
+     "op": "div",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 1
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 127,
+     "op": "div",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      2
+     ],
+     "key": 95,
+     "op": "div",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 1
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 127,
+     "op": "div",
+     "phase": "number",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    }
+   ],
+   "two_paths": [
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 176,
+     "op": "add",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 177,
+     "op": "sub",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 240,
+     "op": "add",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 241,
+     "op": "sub",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 176,
+     "op": "add",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 177,
+     "op": "sub",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 2
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 240,
+     "op": "add",
+     "phase": "number",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    },
+    {
+     "index": 1,
+     "inputs": [
+      3,
+      4
+     ],
+     "key": 241,
+     "op": "sub",
+     "phase": "number",
+     "round": 1,
+     "status": "check",
+     "target": 2
+    }
+   ],
+   "zero_identity": [
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      0
+     ],
+     "key": 210,
+     "op": "div",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 1
+    },
+    {
+     "index": 1,
+     "inputs": [
+      2,
+      0
+     ],
+     "key": 209,
+     "op": "sub",
+     "phase": "unit",
+     "round": 0,
+     "status": "produce",
+     "target": 1
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 242,
+     "op": "mul",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 0
+    },
+    {
+     "index": 1,
+     "inputs": [
+      2,
+      1
+     ],
+     "key": 241,
+     "op": "sub",
+     "phase": "unit",
+     "round": 1,
+     "status": "check",
+     "target": 0
+    },
+    {
+     "index": 0,
+     "key": 1490,
+     "phase": "number",
+     "round": 0,
+     "status": "undefined"
+    },
+    {
+     "index": 1,
+     "inputs": [
+      2,
+      0
+     ],
+     "key": 1233,
+     "op": "sub",
+     "phase": "number",
+     "round": 0,
+     "status": "produce",
+     "target": 1
+    },
+    {
+     "index": 0,
+     "inputs": [
+      0,
+      1
+     ],
+     "key": 1522,
+     "op": "mul",
+     "phase": "number",
+     "round": 1,
+     "status": "check",
+     "target": 0
+    },
+    {
+     "index": 1,
+     "inputs": [
+      2,
+      1
+     ],
+     "key": 1265,
+     "op": "sub",
+     "phase": "number",
+     "round": 1,
+     "status": "check",
+     "target": 0
+    }
+   ]
+  },
+  "forward": {
+   "chain": {
+    "paused": 36,
+    "same": 36
+   },
+   "conflict": {
+    "paused": 36,
+    "same": 36
+   },
+   "permuted": {
+    "paused": 36,
+    "same": 36
+   },
+   "redundant": {
+    "paused": 36,
+    "same": 36
+   },
+   "single": {
+    "paused": 220,
+    "same": 260
+   }
+  },
+  "record_sha": "fedfe54d838edf49e0c98bc8f36f009b67eb3d809076ca9ef1b8f30f9083853f",
+  "residual": {
+   "bad_dim": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_fact": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_id": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_output": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_rel": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_source": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "bad_value": {
+    "answer": null,
+    "status": "invalid"
+   },
+   "cycle_bad": {
+    "answer": null,
+    "status": "conflict"
+   },
+   "cycle_solved": {
+    "answer": [
+     "5",
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "cycle_wait": {
+    "answer": null,
+    "status": "unresolved"
+   },
+   "declared_conflict": {
+    "answer": null,
+    "status": "unit_mismatch"
+   },
+   "dimension_context": {
+    "answer": null,
+    "status": "unit_mismatch"
+   },
+   "dimension_only": {
+    "answer": null,
+    "status": "unit_mismatch"
+   },
+   "disagree": {
+    "answer": null,
+    "status": "conflict"
+   },
+   "disconnected": {
+    "answer": null,
+    "status": "unresolved"
+   },
+   "floating_zero": {
+    "answer": null,
+    "status": "undefined"
+   },
+   "fully_known": {
+    "answer": null,
+    "status": "conflict"
+   },
+   "inferred_conflict": {
+    "answer": null,
+    "status": "unit_mismatch"
+   },
+   "inverse": {
+    "answer": [
+     "3",
+     [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "lists": {
+    "answer": [
+     "-1/2",
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "max_graph": {
+    "answer": [
+     "1",
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "max_id": {
+    "answer": [
+     "0",
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "negative_ratio": {
+    "answer": [
+     "-35/3",
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "no_facts": {
+    "answer": [
+     "-3",
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "numeric_limit": {
+    "answer": null,
+    "status": "capacity"
+   },
+   "only_dimension": {
+    "answer": null,
+    "status": "unresolved"
+   },
+   "overflow": {
+    "answer": null,
+    "status": "exponent_overflow"
+   },
+   "parse_zero": {
+    "answer": null,
+    "status": "zero"
+   },
+   "same_blank": {
+    "answer": null,
+    "status": "unresolved"
+   },
+   "same_known": {
+    "answer": [
+     "0",
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "square": {
+    "answer": null,
+    "status": "unresolved"
+   },
+   "too_many_facts": {
+    "answer": null,
+    "status": "capacity"
+   },
+   "too_many_ids": {
+    "answer": null,
+    "status": "capacity"
+   },
+   "two_known_mismatch": {
+    "answer": null,
+    "status": "unit_mismatch"
+   },
+   "two_paths": {
+    "answer": [
+     "5",
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "typed": {
+    "answer": [
+     "15",
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "unknown": {
+    "answer": null,
+    "status": "unknown"
+   },
+   "zero_conflict": {
+    "answer": null,
+    "status": "conflict"
+   },
+   "zero_divisor": {
+    "answer": null,
+    "status": "undefined"
+   },
+   "zero_identity": {
+    "answer": [
+     "8",
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "status": "ok"
+   },
+   "zero_impossible": {
+    "answer": null,
+    "status": "undefined"
+   }
+  },
+  "solved": {
+   "chain": {
+    "ok": 72
+   },
+   "conflict": {
+    "conflict": 72
+   },
+   "permuted": {
+    "ok": 72
+   },
+   "redundant": {
+    "ok": 72
+   },
+   "single": {
+    "ok": 460,
+    "undefined": 20
+   }
+  },
+  "stats": {
+   "calls": {
+    "accepted": 687,
+    "number_checked": 2149,
+    "number_extra_paths": 33,
+    "number_inferred": 1993,
+    "number_words": 5778,
+    "quantities": 4286,
+    "solves": 809,
+    "unit_checked": 2324,
+    "unit_extra_paths": 133,
+    "unit_inferred": 1857,
+    "unit_reads": 8604,
+    "unit_words": 5522
+   },
+   "failures": {
+    "capacity": 3,
+    "conflict": 76,
+    "exponent_overflow": 1,
+    "invalid": 7,
+    "undefined": 23,
+    "unit_mismatch": 5,
+    "unknown": 1,
+    "unresolved": 5,
+    "zero": 1
+   },
+   "quantity": {
+    "accepted": 7419,
+    "failures": {
+     "capacity": 1,
+     "conflict": 0,
+     "exponent_overflow": 0,
+     "invalid": 1,
+     "model_changed": 0,
+     "native": 0,
+     "unit_mismatch": 0,
+     "unknown": 0,
+     "zero": 1
+    },
+    "gates": 4286,
+    "graphs": 7422,
+    "issued": 4286,
+    "nodes_ok": 4285,
+    "number": {
+     "add": 854,
+     "calls": 15994,
+     "capacity": 1,
+     "digit_add": 56435,
+     "digit_mul": 12274,
+     "digit_sub": 46615,
+     "div": 18152,
+     "euclidean_divisions": 16408,
+     "gcd": 9916,
+     "invalid": 1,
+     "last_batch": null,
+     "last_status": "ok",
+     "mul": 10480,
+     "native": 0,
+     "nondecimal": 0,
+     "ok": 15991,
+     "rational_nodes": 4286,
+     "skipped_nodes": 0,
+     "sub": 1054,
+     "zero": 1
+    }
+   }
+  },
+  "trace_sha": "2c2fcd607a009b0b03691622465c9a5f1cc40dc7b01736d44cf698b48938940d"
+ },
+ "mapping": [
+  "sum",
+  "remaining",
+  "product",
+  "quotient",
+  "increase",
+  "decrease",
+  "rate_times_count",
+  "per_unit",
+  "more",
+  "fewer",
+  "times",
+  "share",
+  "combine",
+  "difference",
+  "unit_conversion",
+  "ratio"
+ ],
+ "runs": [
+  {
+   "answers": "fedfe54d838edf49e0c98bc8f36f009b67eb3d809076ca9ef1b8f30f9083853f",
+   "identity": {
+    "controller": "b751a73a75065a5ed314d3e6570c205c49d75a85b1038739b5422390e72977ee",
+    "controller_source": "logic",
+    "number": {
+     "asm": "03471e4be1717ceab485fbaba8c49d4eed4b459318922bf7ca51cb988fd03bd3",
+     "core": "aadbbd876306731e7dc2cef9b0c5ab2e0bb15ad1a520f988b4e9327db048f8bc",
+     "elf": "31ccf1d58f8858aa800d63cbb65697de334b33dcb37c88a4472e31a3ae8d7cc2",
+     "kind": "cell",
+     "model": "3ce20f360358aec03eac1b00556a44e71a38da3977ecba4c9bef9826664b7287",
+     "object": "6eea57dbe5445edad7bed6746a8381bcc18aaed440df0ba84f500272ac9e7ba7",
+     "source": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d"
+    },
+    "unit": {
+     "asm": "e75b9ea469ec001cc3c23eb5b0e9aa3493e9ffc3be3b110201ea635e9b6b317f",
+     "core": "4ff5499118065da109b27b27f7ec9ce45ca665c3240a6122d3ff6fb4737e9484",
+     "elf": "547197b7f229a1112e3251dbf704adc7b0aa976e6f06870a7a1a849d55469194",
+     "elf_bytes": 26440,
+     "model": "ffcb6fb7ebf85c327d0b63337305e670f29828393877790a016da722dd7f7bf4",
+     "object": "04235f653aab44f6b85c0b91c548405972a9b122ee28917919e62e719c3b0cff",
+     "source": "eaae8e375d148cf970c9b878a923ac03b76d95c68dafa48586c40877dca7889d"
+    },
+    "units": "2b5f5a42e506e988fe9c0f1f7d642a0ba62672964328e23ef1acebd7c58d71c1",
+    "units_source": "logic"
+   },
+   "input": {
+    "tier": "logic"
+   },
+   "traces": "2c2fcd607a009b0b03691622465c9a5f1cc40dc7b01736d44cf698b48938940d"
+  },
+  {
+   "answers": "fedfe54d838edf49e0c98bc8f36f009b67eb3d809076ca9ef1b8f30f9083853f",
+   "identity": {
+    "controller": "b751a73a75065a5ed314d3e6570c205c49d75a85b1038739b5422390e72977ee",
+    "controller_source": "input",
+    "number": {
+     "asm": "03471e4be1717ceab485fbaba8c49d4eed4b459318922bf7ca51cb988fd03bd3",
+     "core": "aadbbd876306731e7dc2cef9b0c5ab2e0bb15ad1a520f988b4e9327db048f8bc",
+     "elf": "31ccf1d58f8858aa800d63cbb65697de334b33dcb37c88a4472e31a3ae8d7cc2",
+     "kind": "cell",
+     "model": "3ce20f360358aec03eac1b00556a44e71a38da3977ecba4c9bef9826664b7287",
+     "object": "6eea57dbe5445edad7bed6746a8381bcc18aaed440df0ba84f500272ac9e7ba7",
+     "source": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d"
+    },
+    "unit": {
+     "asm": "e75b9ea469ec001cc3c23eb5b0e9aa3493e9ffc3be3b110201ea635e9b6b317f",
+     "core": "4ff5499118065da109b27b27f7ec9ce45ca665c3240a6122d3ff6fb4737e9484",
+     "elf": "547197b7f229a1112e3251dbf704adc7b0aa976e6f06870a7a1a849d55469194",
+     "elf_bytes": 26440,
+     "model": "ffcb6fb7ebf85c327d0b63337305e670f29828393877790a016da722dd7f7bf4",
+     "object": "04235f653aab44f6b85c0b91c548405972a9b122ee28917919e62e719c3b0cff",
+     "source": "eaae8e375d148cf970c9b878a923ac03b76d95c68dafa48586c40877dca7889d"
+    },
+    "units": "2b5f5a42e506e988fe9c0f1f7d642a0ba62672964328e23ef1acebd7c58d71c1",
+    "units_source": "input"
+   },
+   "input": {
+    "controller": "b751a73a75065a5ed314d3e6570c205c49d75a85b1038739b5422390e72977ee",
+    "image": "9b317e9b6c1412cea4e1d57c6a9a48249fb9d2672dca080c7df9e89ad8341eb8",
+    "logical": "93cfe35ab6c0b27f68a578c58c5a725b364f54799df64c6460b520ddb2333b6b",
+    "projection_min": 0.9433525204658508,
+    "refs": "87c7ef2cf177ba04e289285d8d043b407f256f64018a0fd536d1dfc5b015744f",
+    "tier": "0.5B",
+    "units": "2b5f5a42e506e988fe9c0f1f7d642a0ba62672964328e23ef1acebd7c58d71c1"
+   },
+   "traces": "2c2fcd607a009b0b03691622465c9a5f1cc40dc7b01736d44cf698b48938940d"
+  },
+  {
+   "answers": "fedfe54d838edf49e0c98bc8f36f009b67eb3d809076ca9ef1b8f30f9083853f",
+   "identity": {
+    "controller": "b751a73a75065a5ed314d3e6570c205c49d75a85b1038739b5422390e72977ee",
+    "controller_source": "input",
+    "number": {
+     "asm": "f6bad6a3ef8fccd8be7ab26a91603314cbc4f2ada1cde3314fa98138ac320458",
+     "core": "5ffa556d683668c495196bd3c61098c5f9bc40255a0a849506dea68fe2d9fbb7",
+     "elf": "724666aa6cbd3ea748261af9e00a5e86755b886c70f87111a659f71fa0e8ad37",
+     "full_plane": "de90d0f5a7edd5b366a5abcec19084e83d7270b4a184617316d6a45301502e28",
+     "kind": "1B",
+     "manifest": "24ea2d34195a44b4524bafd63c3a0740d0b7772347a6060d379bc0aabd093be2",
+     "model": "43e4f47962a74ddc242de4a40e6e1c5cee22ac4d61274f8e72d925982243a9e6",
+     "object": "d73598a90c1a93cb970288bc39c9a784da8f55fdb218834a7f4030bc5646e2af",
+     "source": "60437e0e5d8850d970ee7ef82bf723be78a18f2c812a3290e4c2a025cd413bb7"
+    },
+    "unit": {
+     "asm": "e75b9ea469ec001cc3c23eb5b0e9aa3493e9ffc3be3b110201ea635e9b6b317f",
+     "core": "4ff5499118065da109b27b27f7ec9ce45ca665c3240a6122d3ff6fb4737e9484",
+     "elf": "547197b7f229a1112e3251dbf704adc7b0aa976e6f06870a7a1a849d55469194",
+     "elf_bytes": 26440,
+     "model": "ffcb6fb7ebf85c327d0b63337305e670f29828393877790a016da722dd7f7bf4",
+     "object": "04235f653aab44f6b85c0b91c548405972a9b122ee28917919e62e719c3b0cff",
+     "source": "eaae8e375d148cf970c9b878a923ac03b76d95c68dafa48586c40877dca7889d"
+    },
+    "units": "2b5f5a42e506e988fe9c0f1f7d642a0ba62672964328e23ef1acebd7c58d71c1",
+    "units_source": "input"
+   },
+   "input": {
+    "controller": "b751a73a75065a5ed314d3e6570c205c49d75a85b1038739b5422390e72977ee",
+    "image": "cba842bfdda5118b9791e83689dc19081d17585a083d084f108d116762173ce8",
+    "logical": "b97d9e1f1c50c83b28d28c928176701ea042178acf61aabd8f7f6bde0987ab11",
+    "projection_min": 0.9429280161857605,
+    "refs": "a8977087d325a7b8301c6cc7a987a93e7d90d692b9291676a747044371deef67",
+    "tier": "1B",
+    "units": "2b5f5a42e506e988fe9c0f1f7d642a0ba62672964328e23ef1acebd7c58d71c1"
+   },
+   "traces": "2c2fcd607a009b0b03691622465c9a5f1cc40dc7b01736d44cf698b48938940d"
+  }
+ ],
+ "schema": "quantity-equations-v1"
+}
