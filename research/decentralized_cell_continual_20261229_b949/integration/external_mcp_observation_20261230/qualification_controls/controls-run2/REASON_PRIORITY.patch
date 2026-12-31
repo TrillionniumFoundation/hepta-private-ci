@@ -1,0 +1,11 @@
+--- run1/driver.py
++++ run2/driver.py
+@@ -248,7 +248,7 @@
+         name, command, minimum = stage
+         seconds = full.remaining_seconds(state["started_monotonic"], time.monotonic())
+         reason = "qualification_budget_exhausted" if seconds <= 0 else None
+-        if name in CLI_STAGES:
++        if reason is None and name in CLI_STAGES:
+             if not admitted.get("02-same-source-cli-build") or retained_binary is None:
+                 reason = "same_source_cli_build_not_admitted"
+             elif full.observed_binary(binary) != retained_binary:

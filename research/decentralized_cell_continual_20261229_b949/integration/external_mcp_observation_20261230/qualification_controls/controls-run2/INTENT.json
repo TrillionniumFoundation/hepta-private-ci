@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.external-qualification-orchestration-controls.v1",
+  "kind": "synthetic-orchestration-only-no-rust-no-model-no-science",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/home/agent/representation-external-mcp-b949/qualification/candidate/scripts",
+    "-p",
+    "test_hepta_external_mcp_ubuntu_qualification.py",
+    "-v"
+  ],
+  "expected_tests": 12,
+  "source_before": {
+    "candidate/scripts/hepta_external_mcp_ubuntu_qualification.py": {
+      "bytes": 20723,
+      "sha256": "f487a5483c33ff42526e7ed373610e3750326d8a72952bd45b7f6162922a814b"
+    },
+    "candidate/scripts/test_hepta_external_mcp_ubuntu_qualification.py": {
+      "bytes": 13661,
+      "sha256": "cc51c4a28e56e088d8cbaace28d5f8f9b09538e706f6596b75a2b77582ae29e5"
+    },
+    "reference/scripts/hepta_cell_ubuntu_qualification.py": {
+      "bytes": 17732,
+      "sha256": "92ddd667c5293e45bbe9a37e6a4a18c7a1d2f5effbd031b9184bf4d0386fafac"
+    },
+    "reference/scripts/hepta_ci_exec.py": {
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1"
+    }
+  },
+  "started_at": "2026-12-31T04:19:18.357904+00:00",
+  "reason": "original run1 exposed expiry reason overwritten by missing CLI reason; only new driver reason priority fixed"
+}
