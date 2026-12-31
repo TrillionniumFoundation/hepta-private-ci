@@ -62,12 +62,24 @@ class Budget:
 class StrictOracle(S.Oracle):
     def __init__(self, budget):
         self.global_budget = budget
+        self.attempt_log = []
         super().__init__(maximum_calls=budget.maximum_strict,
                          maximum_seconds=budget.maximum_seconds, started=budget.started)
 
     def observe(self, z, purpose):
         self.global_budget.request("strict")
-        return super().observe(z, purpose)
+        started = time.perf_counter()
+        record = {"purpose": purpose, "coordinates": list(map(str, z)), "status": "started"}
+        self.attempt_log.append(record)
+        try:
+            result = super().observe(z, purpose)
+            record["status"] = "completed"
+            return result
+        except Exception as error:
+            record.update(status="failed", error_type=type(error).__name__, error=str(error))
+            raise
+        finally:
+            record["seconds"] = time.perf_counter() - started
 
 
 def physical_theta(z):
@@ -85,12 +97,14 @@ class FastObserver:
         if mode not in ("r11_binary64", "r11_hia_gaussian"):
             raise ValueError("Unknown fast observation mode")
         self.mode, self.budget = mode, budget
+        bias_values = S.ZERO if observation_bias is None else S.vector(observation_bias)
+        self.observation_bias = np.asarray(bias_values, dtype=np.float64)
+        if not np.all(np.isfinite(self.observation_bias)):
+            raise ValueError("Seven finite observation biases required")
         self.kernel = load("hcsn_fast_inverse_kernel_" + mode + "_" + str(id(self)), KERNEL_PATH)
         self.native = SERVICE.ServiceGaussian(SERVICE_PATH.parent) if mode == "r11_hia_gaussian" else None
-        self.observation_bias = np.zeros(7) if observation_bias is None else np.asarray(observation_bias, dtype=float)
-        if self.observation_bias.shape != (7,) or not np.all(np.isfinite(self.observation_bias)):
-            raise ValueError("Seven finite observation biases required")
         self.calls, self.cdf_calls, self.logcdf_calls = [], 0, 0
+        self.attempt_log = []
         self.maximum_abs_gaussian_argument = 0.
         self.kernel.Phi, self.kernel.logPhi = self.phi, self.logphi
 
@@ -124,32 +138,44 @@ class FastObserver:
         self.budget.request("fast")
         started = time.perf_counter()
         before_cdf, before_log = self.cdf_calls, self.logcdf_calls
-        params = [self.kernel.Dual(float(v), np.empty(0, dtype=np.float64))
-                  for v in physical_theta(z)]
-        model = self.kernel.FullHX(params)
-        cache, values = {}, []
-        for item in S.C.DESIGN["observations"]:
-            asset = item["asset"]
-            if asset not in cache:
-                x = self.kernel.log(model.b.coerce(float(asset)) / model.b)
-                if not x.v > .002:
-                    raise ValueError("Fast observation must remain in the raw continuation branch")
-                equity = model.raw_equity(x)
-                if not equity.v > 0:
-                    raise ValueError("Fast observation equity is not positive")
-                first, discounted = model.first_hit(x, model.m)
-                cache[asset] = ((equity / (equity + model.b)).v, first.v, discounted.v)
-            values.append(cache[asset][S.C.M.CHANNELS.index(item["channel"])])
-        result = np.asarray(values, dtype=np.float64) + self.observation_bias
-        if not np.all(np.isfinite(result)):
-            raise ValueError("Non-finite fast observation")
-        self.calls.append({
-            "purpose": purpose, "coordinates": list(z), "values": result.tolist(),
-            "model_constructions": 1, "distinct_asset_evaluations": len(cache),
-            "cdf_calls": self.cdf_calls - before_cdf, "logcdf_calls": self.logcdf_calls - before_log,
-            "seconds": time.perf_counter() - started,
-        })
-        return result
+        attempt = {"purpose": purpose, "coordinates": list(z), "status": "started"}
+        self.attempt_log.append(attempt)
+        try:
+            params = [self.kernel.Dual(float(v), np.empty(0, dtype=np.float64))
+                      for v in physical_theta(z)]
+            model = self.kernel.FullHX(params)
+            cache, values = {}, []
+            for item in S.C.DESIGN["observations"]:
+                asset = item["asset"]
+                if asset not in cache:
+                    x = self.kernel.log(model.b.coerce(float(asset)) / model.b)
+                    if not x.v > .002:
+                        raise ValueError("Fast observation must remain in the raw continuation branch")
+                    equity = model.raw_equity(x)
+                    if not equity.v > 0:
+                        raise ValueError("Fast observation equity is not positive")
+                    first, discounted = model.first_hit(x, model.m)
+                    cache[asset] = ((equity / (equity + model.b)).v, first.v, discounted.v)
+                values.append(cache[asset][S.C.M.CHANNELS.index(item["channel"])])
+            result = np.asarray(values, dtype=np.float64) + self.observation_bias
+            if not np.all(np.isfinite(result)):
+                raise ValueError("Non-finite fast observation")
+            self.calls.append({
+                "purpose": purpose, "coordinates": list(z), "values": result.tolist(),
+                "model_constructions": 1, "distinct_asset_evaluations": len(cache),
+                "cdf_calls": self.cdf_calls - before_cdf, "logcdf_calls": self.logcdf_calls - before_log,
+                "seconds": time.perf_counter() - started,
+            })
+            return result
+        except Exception as error:
+            attempt.update(status="failed", error_type=type(error).__name__, error=str(error))
+            raise
+        finally:
+            if attempt["status"] == "started":
+                attempt["status"] = "completed"
+            attempt.update(seconds=time.perf_counter() - started,
+                           cdf_calls=self.cdf_calls-before_cdf,
+                           logcdf_calls=self.logcdf_calls-before_log)
 
 
 class HybridInverse:
@@ -157,8 +183,10 @@ class HybridInverse:
         self.strict, self.fast = strict_engine, fast_observer
         self.A = np.asarray(S.C.DESIGN["preconditioner"], dtype=np.float64)
         self.center_fast = None
+        self.last_result = None
 
     def solve(self, target, *, tolerance=TOLERANCE):
+        self.last_result = None
         target = S.vector(target)
         tolerance = S.real_decimal(tolerance)
         if Decimal(tolerance) <= 0:
@@ -171,6 +199,7 @@ class HybridInverse:
             "admission": gate, "trace": [], "applied": False, "initial": list(S.ZERO),
             "truth_access": False,
         }
+        self.last_result = row
         if gate["status"] != "admitted":
             row.update(status=gate["status"], updates=0, new_strict_calls=0,
                        new_fast_calls=0, seconds=time.perf_counter() - started)
