@@ -170,6 +170,20 @@ async fn developer_attachment_reaches_physical_provider_terminal_observation() {
     assert_eq!(records.len(), 1);
     let record = &records[0];
     assert_eq!(record.outcome, PromptRuntimeTerminalOutcomeV1::Delivered);
+    if PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1 {
+        assert!(matches!(
+            record.completed_output,
+            Some(PromptRuntimeCompletedOutputV1 {
+                response_id_digest,
+                response_items_digest,
+                token_usage_digest,
+            }) if response_id_digest == digest("response-id")
+                && response_items_digest == digest("response-items")
+                && token_usage_digest == digest("token-usage")
+        ));
+    } else {
+        assert_eq!(record.completed_output, None);
+    }
     assert_eq!(
         record.provider_request_digest,
         Digest32::from_str(wire.as_str()).unwrap_or_else(|error| panic!("{error}"))
@@ -455,3 +469,6 @@ async fn absent_attachment_is_cached_without_repeated_owner_calls() {
     }
     assert_eq!(calls.load(Ordering::SeqCst), 1);
 }
+
+#[path = "completed_terminal_tests.rs"]
+mod completed_terminals;

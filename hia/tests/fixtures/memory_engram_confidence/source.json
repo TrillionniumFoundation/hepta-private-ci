@@ -1,0 +1,50 @@
+{
+  "schema": "codex.hia.memory-engram-confidence-original-rust.v1",
+  "source_authority": {
+    "revision": "20b6b7023f0c3308001e6ac40769129c9ee5b4c1",
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "bytes": 59590,
+    "sha256": "0b3035fac229248519008b9d28e8326c9a2936c2f4ab99f5176deb345dfabe9d",
+    "git_blob": "ab77ef9090225dd7d8cd842fb428e54fdef237e7"
+  },
+  "fixed_type_authority": {
+    "path": "codex-rs/hepta-types/src/fixed.rs",
+    "bytes": 5451,
+    "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+    "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+  },
+  "original_function": {
+    "name": "active_confidence",
+    "bytes": 1110,
+    "sha256": "0e1b30b4336e9dd171d6abce1141830ae16604302ea0963a089bc271d36da2dd"
+  },
+  "scope": "The exact original u128 function and original FixedQ32/ProbabilityQ32 source execute in Rust. A two-field ActiveEngramNodeV1 is the complete read projection used only to transport original typed arguments; this oracle does not execute a product owner or a state transition.",
+  "files": [
+    {
+      "name": "active_confidence.rs",
+      "bytes": 1110,
+      "sha256": "0e1b30b4336e9dd171d6abce1141830ae16604302ea0963a089bc271d36da2dd"
+    },
+    {
+      "name": "fixed.rs",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "name": "reference.rs",
+      "bytes": 2581,
+      "sha256": "70e92a86baf8315335ebb2b8df8a48296ed8da7713ea1e1432c31eaa5044e537"
+    }
+  ],
+  "source_recovery": "The raw gate reads the exact source and type blobs from the admitted complete repository at the explicit original ancestor. It performs no fetch and requires complete size/SHA/Git-blob equality plus exact retained function bytes.",
+  "profiles": [
+    {
+      "opt_level": 0,
+      "overflow_checks": true
+    },
+    {
+      "opt_level": 2,
+      "overflow_checks": false
+    }
+  ]
+}

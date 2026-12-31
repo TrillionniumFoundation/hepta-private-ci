@@ -1,0 +1,328 @@
+{
+  "abi": "borrowed-buffers-u32-v1",
+  "caller_scope": "FleetAuthorityPort library methods preserve the original owner/witness authority calls before entering LeaseLedger. No default binary construction was found in the fixed base; opt-in library routing does not prove product execution.",
+  "encoding": {
+    "endian": "little",
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "grant": {
+      "bytes": 880,
+      "text": [
+        "allocation_id",
+        "request_id",
+        "principal_id",
+        "host_id",
+        "failure_domain_id",
+        "semantic_digest"
+      ],
+      "words": [
+        "host_generation",
+        "authority_epoch",
+        "lease_generation",
+        "expires_at_ms",
+        "cpu_millis",
+        "memory_bytes",
+        "accelerator_millis",
+        "revoked:0|1"
+      ]
+    },
+    "host": {
+      "bytes": 320,
+      "text": [
+        "host_id",
+        "failure_domain_id"
+      ],
+      "words": [
+        "generation",
+        "observed_at_ms",
+        "valid_until_ms",
+        "cpu_millis",
+        "memory_bytes",
+        "accelerator_millis"
+      ]
+    },
+    "reply": {
+      "echo": "complete request bytes after header",
+      "header_bytes": 64,
+      "invalid": "u32::MAX",
+      "on_invalid_or_short": "No output or workspace write",
+      "short_output": "u32::MAX-1",
+      "words": [
+        "schema",
+        "operation",
+        "status",
+        "a",
+        "b",
+        "c",
+        "d",
+        "reserved=0"
+      ]
+    },
+    "request_header": [
+      "schema:u64",
+      "operation:u64"
+    ],
+    "symbol": "codex_hia_fleet_lease",
+    "text_slot": {
+      "bytes": 136,
+      "length": "u64 original UTF-8 byte length",
+      "padding": "zeros after prefix; no normalization",
+      "prefix": "first min(length,128) exact bytes",
+      "proof": "All new identities reject length outside 1..128 before equality and ASCII checks; digest rejects length !=64. Stored owner values are admitted by original private-state API. Invalid oversized input never needs its omitted suffix to select the original error."
+    },
+    "version": 1,
+    "workspace_bytes": 0
+  },
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "fold_transport_rows": 256,
+  "historical_qualification_transferred": false,
+  "operations": [
+    {
+      "body": "six u64: left three axes, right three axes",
+      "bytes": 64,
+      "id": 1,
+      "name": "resource_add",
+      "result": "0 + exact three sums, or ArithmeticOverflow; checked in CPU/memory/accelerator order"
+    },
+    {
+      "body": "six u64: usage three axes, capacity three axes",
+      "bytes": 64,
+      "id": 2,
+      "name": "resource_fits",
+      "result": "0 + a boolean; all original full u64 values"
+    },
+    {
+      "body": "host_count, current_present; new host; optional current host (all-zero when absent)",
+      "bytes": 672,
+      "id": 3,
+      "name": "host_admission",
+      "result": "Insert or Unchanged; original new identity\u2192host capacity\u2192generation/conflict\u2192new-host count order"
+    },
+    {
+      "body": "now, grant_count, host_present, current_grant_present; new grant; optional host; optional current grant",
+      "bytes": 2128,
+      "id": 4,
+      "name": "issue_preflight",
+      "result": "NeedCapacity or Unchanged; original validate_grant\u2192host\u2192clock\u2192host-generation/failure-domain\u2192expiry\u2192current equivalence/conflict\u2192grant count; revoked ignored only in original equivalent comparison"
+    },
+    {
+      "body": "now, expected_generation, authority_epoch, disposition(0 revoke/1 renew), requested_expiry(0 for revoke), current_present, host_present; requested allocation/digest text; optional current grant; optional host",
+      "bytes": 1544,
+      "id": 5,
+      "name": "renew_revoke_preflight",
+      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity\u2192digest\u2192lookup\u2192generation\u2192authority/digest\u2192disposition order; no lower observed_at check is added to renew."
+    },
+    {
+      "body": "count, now, incoming CPU/memory/accelerator sums, target-host text; original iterator-order rows of host text, expiry, three resources, revoked flag",
+      "bytes": "192 + 176*count (count 0..256)",
+      "id": 6,
+      "name": "commitment_fold",
+      "result": "Exact accumulated resources or ArithmeticOverflow. HIA owns host match/revoked/expiry filtering and three-axis checked sums. 256 is transport chunk size only; all original 16384 grants are processed, no ledger input bound is lowered."
+    }
+  ],
+  "original_source_manifest": "hia/tests/fixtures/fleet_lease/manifest.json",
+  "original_source_manifest_sha256": "6ee29a35ad35b73564c4fc5e893381a33bb25e9c2549dc62475d359b3b3c9350",
+  "owner_grant_limit": 16384,
+  "owner_host_limit": 256,
+  "owner_sequence": {
+    "admit_host": "Native decision first; unchanged returns immediately, insert performs the original map insertion.",
+    "failure": "Any domain or native-protocol failure returns before mutation. Resources::fits retains bool API and must fail closed if transport is invalid; no host fallback computation is substituted.",
+    "issue": "Preflight; unchanged constructs receipt from unchanged current grant. Otherwise original commitment iteration (chunked through HIA), HIA checked add and fits, then original revoked=false, receipt and insert order.",
+    "renew_revoke": "Preflight before any mutation. Unchanged returns same receipt. Revoke mutates only after checked next generation. Renew only computes commitments if original lease is expired; HIA checked add/fits precede the original two-field update and receipt."
+  },
+  "public_error_extension": "NativeBoundary exists only under the hia-native feature to report malformed/failed native transport. The default API retains the original fourteen variants, and every original domain value/Debug text is unchanged. Resources::fits keeps its bool signature and rejects malformed native output as false.",
+  "qualification_sources": [
+    {
+      "bytes": 1481,
+      "git_blob": "ec1fb21baa1134da04d2675c2d29eb6aac3e9f5d",
+      "path": "codex-rs/hepta-fleet/Cargo.toml",
+      "sha256": "6d3153e59256fd284f9683cb6d7c78aeab690f7f5fd97d37ded9fb0c14b4453d"
+    },
+    {
+      "bytes": 259,
+      "git_blob": "039751bd61d24c661d22f2c89a5360c917b50a1d",
+      "path": "codex-rs/hepta-fleet/BUILD.bazel",
+      "sha256": "aa7a88a47f9dd557dcc348266f7071659562b7a14ea9a2aba26e03d0a1a39545"
+    },
+    {
+      "bytes": 2669,
+      "git_blob": "618668c1a99002c87e2b362c2d8157ed4e45eb05",
+      "path": "codex-rs/hepta-fleet/src/lib.rs",
+      "sha256": "0efb82642e0cb7b5393904b29878a09160ad77b074ee43eeb7403ee16d2a34f3"
+    },
+    {
+      "bytes": 17039,
+      "git_blob": "fd92de0193e2dd356d4c67827fa8b48f3c7d7768",
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "sha256": "725f209c3f7f83597f998b3a66fb6cffe5224fc8fa0fc6397631e612dfa9e64a"
+    },
+    {
+      "bytes": 11453,
+      "git_blob": "fb22f233cc34c9faac021ebf272318e287adc673",
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "sha256": "27199209e1fab94746d80cac999613e7fe97360cdc46a94a81b214cc252f3975"
+    },
+    {
+      "bytes": 12133,
+      "git_blob": "1949ec6dda808441a64e36d1fb1bcf2f477f7709",
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "sha256": "3fe0f1fecc244d4eaa09dddc4fd12a289071bf772cf358357ffd9cb607fa3aee"
+    },
+    {
+      "bytes": 13486,
+      "git_blob": "94d32f988d5eacfecfbc1bf4c14d5d05d041f064",
+      "path": "codex-rs/hepta-fleet/src/lease_native.rs",
+      "sha256": "30e6372274bf1d1f4719926b230fc36cabe05ec936ed1274a99e6fcd04319daa"
+    },
+    {
+      "bytes": 6985,
+      "git_blob": "e0bfc2c4c58389c56d78158b7ab081353e719a95",
+      "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+      "sha256": "9d91ca9f0a1c53352cfbfa4dffe9af1c44e7c376e417f501bf248390bd9b1514"
+    },
+    {
+      "bytes": 10104,
+      "git_blob": "5ad7d10e06c72c4f14b8aef313762f7b9e496212",
+      "path": "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+      "sha256": "2eb568c3e0012b60caf0925c96cc325af2fc594673d63e87fcc9e2eaf443a5ad"
+    },
+    {
+      "bytes": 4187,
+      "git_blob": "ba7dc8e8f7bd029ba0131f4410544a9655d9d107",
+      "path": "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+      "sha256": "1b15351cbdd4fa833dc61e99102e0972740e9586885fd85d760157c264c6146d"
+    },
+    {
+      "bytes": 5622,
+      "git_blob": "1f3ca0f05bd9d65cb6a9a1c616d88fa2e0ced757",
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "sha256": "b401890a8a0dd5365b7c756871b1f6b2ff61bdd3376ba566caaa48e670f69899"
+    },
+    {
+      "bytes": 17433,
+      "git_blob": "60b75eb496ad7ec02781fe828a06be07714c0e43",
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "sha256": "6c3a3371b2d3f671c2167b7e317aa8de5c8e6616a13c02c439a3b4fe56118694"
+    },
+    {
+      "bytes": 30050,
+      "git_blob": "cfbf402b07fdced67b38f9087d8dc22e3f386b7c",
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "sha256": "7909eacb9827be43e05a6502307f85494621eea48d12108aeaafa85693796e7d"
+    },
+    {
+      "bytes": 1583,
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a",
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "bytes": 536,
+      "git_blob": "2ce8fc9604b7adccb141c2e180c57a896f1dbbe0",
+      "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+      "sha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482"
+    },
+    {
+      "bytes": 5813,
+      "git_blob": "fc641d0a27474ccb564319762fa67be539560c49",
+      "path": "hia/toolchain.json",
+      "sha256": "de85bfbfd518b2b10f13dc2ec7e054042d051941ab98ef595f33765aab9d2078"
+    },
+    {
+      "bytes": 291664,
+      "git_blob": "0952f34fdd67f634df7a32d95ca7e8377b481eb3",
+      "path": "hia/joint_module_roles.json",
+      "sha256": "84171d63def8640cce2007aac42faa109635286fbf459a2d5bdafe24a1adab79"
+    },
+    {
+      "bytes": 149616,
+      "git_blob": "3b7654e2e6f53255873da6abbd59f5c71fcaa5a0",
+      "path": "hia/validate.py",
+      "sha256": "e241144fcedf31443bf9bcd762ab60d446961efe609bb89232d6f84efdd67f7b"
+    },
+    {
+      "bytes": 24455,
+      "git_blob": "e6a82b6518008054c5ef6e4ba653d24aa09cdaca",
+      "path": "hia/BUILD.bazel",
+      "sha256": "f1c2cf7fdb3e99e2aed48799c294438cd17445c8eb9a9e0709ecf47b77a4908e"
+    },
+    {
+      "bytes": 14226,
+      "git_blob": "b6b60db9b518cbeeaf2b2266cce31d50b30d61b2",
+      "path": "hia/tests/test_fleet_lease_abi.py",
+      "sha256": "b007fbc17d1a32540be5fd99b5463117a4648965cb2fc89ec8bc712e2d532aca"
+    },
+    {
+      "bytes": 7513,
+      "git_blob": "343013b4e2f43fb538198fc5fcb853b2dca471ee",
+      "path": "hia/tests/fleet_lease_oracle.py",
+      "sha256": "b043a6f15f075787cde4aa54b1ce800b2876493870b43f6989a0b43c9efa41bd"
+    },
+    {
+      "bytes": 9334,
+      "git_blob": "d8054323a52ab5b0ab83b1c844cb1f86f0e36b02",
+      "path": "hia/tests/fleet_lease_driver.rs.txt",
+      "sha256": "be9685c60e0fb7ade7fa8a15d440806a12e57ea49397d04c1b9f58161ebf0501"
+    },
+    {
+      "bytes": 13065,
+      "git_blob": "9a0e40d6824af3a4c79455db5a5b5be8c545c81d",
+      "path": "hia/tests/fleet_lease_cases.py",
+      "sha256": "83597f450c5b400717bf8b3d3845ef0c393f201dec44110391fb732653af02c6"
+    },
+    {
+      "bytes": 5468,
+      "git_blob": "c7f02b6a41f64236628a41113b8da15202ce8678",
+      "path": "hia/tests/fleet_lease_codec.py",
+      "sha256": "f4b9e294bc597ff85f97035ba8ad9ebd1040f0dafa76d48c76f173288a5e502a"
+    },
+    {
+      "bytes": 7697,
+      "git_blob": "56857f0304ca89b0801f998b40945e9a6c5efa38",
+      "path": "hia/tests/fleet_lease_raw.py",
+      "sha256": "ad23fc00355fd75f8373984828dbde947244ebe9f7a2b8468731364a810a39d1"
+    },
+    {
+      "bytes": 7288,
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d",
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0"
+    },
+    {
+      "bytes": 10344,
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a",
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87"
+    },
+    {
+      "bytes": 2598,
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf",
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337"
+    },
+    {
+      "bytes": 30729,
+      "git_blob": "1baddaa0e6927fc039720c4bd2ee5c5af5f15060",
+      "path": "hia/tests/test_network_host_abi.py",
+      "sha256": "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c"
+    }
+  ],
+  "reply_header_bytes": 64,
+  "schema": "codex.hia.fleet-lease-buffer-contract.v1",
+  "semantic_reference_revision": "af251193763b37ded8d1fd8bf1383cc4ce09afd9",
+  "semantic_reference_tree": "36436ffb2137a6cf7c4c33c40471c412a56de615",
+  "source_bytes": 54840,
+  "source_git_blob": "efb5822e104d2226d100c3f929649069cae55d59",
+  "source_sha256": "be2a3596634cfb516300c76081ded78d6dba9b5ece677805779ca13f94475fc4",
+  "symbol": "codex_hia_fleet_lease",
+  "typed_admission": "Reject unknown status, wrong command/schema/length, any request-echo mismatch, nonzero reserved/padding, malformed boolean, incompatible action, and changed next-generation/expiry/state-binding fields. Domain errors cannot be turned into a mutation. Add actual malformed/coordinate response regression cases; do not rely solely on a success flag.",
+  "validation": {
+    "default_binary_composition_proved": false,
+    "historical_qualification_transferred": false,
+    "raw_current_locked_abi": "NOT_RUN",
+    "raw_gate": "hia/tests/test_fleet_lease_abi.py",
+    "required": "Fresh original compiler preparation/build/capture; complete original/default/native owner differential ABI gate; original complete Fleet default/native crate tests; required scoped fix/fmt and ordinary Bazel lock gates on their actual committed identities.",
+    "source_state": "SOURCE_ONLY",
+    "whole_fleet_owner_qualified": false
+  },
+  "workspace_bytes": 0
+}

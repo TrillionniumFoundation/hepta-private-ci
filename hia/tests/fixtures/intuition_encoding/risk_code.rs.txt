@@ -1,0 +1,7 @@
+const fn risk_code(value: RiskClass) -> u8 {
+    match value {
+        RiskClass::Low => 0,
+        RiskClass::Elevated => 1,
+        RiskClass::High => 2,
+    }
+}

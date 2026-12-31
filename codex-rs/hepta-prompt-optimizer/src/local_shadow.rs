@@ -9,6 +9,7 @@
 //! support; authorize selection or activation; or represent the learning-ledger
 //! canonical abstain arm.
 
+#[cfg(not(feature = "hia-native"))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -22,6 +23,10 @@ use crate::PromptCandidate;
 
 #[path = "local_shadow_digest.rs"]
 mod digest;
+#[cfg(feature = "hia-native")]
+#[path = "local_shadow_native.rs"]
+mod native;
+#[cfg(not(feature = "hia-native"))]
 #[path = "local_shadow_validation.rs"]
 mod validation;
 use digest::ProposalDigestInput;
@@ -29,6 +34,7 @@ use digest::digest_candidate_input;
 use digest::digest_hard_constraints;
 use digest::digest_interactions;
 use digest::digest_proposal;
+#[cfg(not(feature = "hia-native"))]
 use validation::validate_input_structure;
 
 /// Maximum total local candidates, including the one local baseline.
@@ -233,12 +239,22 @@ impl fmt::Display for LocalShadowError {
 
 impl StdError for LocalShadowError {}
 
+/// Execute the original bounded LocalShadow validation and greedy plan in HIA.
+/// Typed Rust verifies the returned witnesses before binding original objects.
+#[cfg(feature = "hia-native")]
+pub fn calculate_local_shadow(
+    input: LocalShadowInput,
+) -> Result<LocalShadowProposal, LocalShadowError> {
+    native::calculate(input)
+}
+
 /// Calculate a deterministic, authority-free proposal over the supplied input.
 ///
 /// Factor candidates, interactions, and hard constraints must already be in
 /// canonical order. If `maximum_selected_factors` is greater than one, every
 /// unordered factor pair needs an explicit interaction edge, including pairs
 /// whose caller-supplied marginal is zero.
+#[cfg(not(feature = "hia-native"))]
 pub fn calculate_local_shadow(
     input: LocalShadowInput,
 ) -> Result<LocalShadowProposal, LocalShadowError> {
@@ -330,6 +346,7 @@ pub fn calculate_local_shadow(
     })
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn marginal_gain(
     candidate: &PromptCandidate,
     selected: &BTreeSet<StableId>,
@@ -358,6 +375,7 @@ fn marginal_gain(
     Ok(marginal)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn hard_constraints_allow(
     candidate_id: &StableId,
     selected: &BTreeSet<StableId>,
@@ -382,18 +400,22 @@ fn hard_constraints_allow(
     })
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn invalid(reason: InvalidInput) -> LocalShadowError {
     LocalShadowError::InvalidInput(reason)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn insufficient(reason: InsufficientEvidence) -> LocalShadowError {
     LocalShadowError::InsufficientEvidence(reason)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn integrity(reason: IntegrityMismatch) -> LocalShadowError {
     LocalShadowError::IntegrityMismatch(reason)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn arithmetic(reason: ArithmeticInvariant) -> LocalShadowError {
     LocalShadowError::ArithmeticInvariant(reason)
 }

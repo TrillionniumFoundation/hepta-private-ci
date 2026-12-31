@@ -1,0 +1,157 @@
+{
+  "schema": "codex.hia.agent-run-start-cancel.original-reference.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "revision": "8c9f4b0ffe38bd4768ec09d830b68f3a7dd77ed5",
+  "original_path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+  "original_bytes": 29410,
+  "original_sha256": "af82e42df181a4f07d145c575853a6bac7c602a16dfafe02b9e8a60eadc9b2d9",
+  "original_git_blob": "1a9f842fab44b1682123440e6d31de22d44bc833",
+  "full_fixture": "lane_b_runtime.rs.txt",
+  "projection": "original_owner.rs",
+  "projection_is_original_git_blob": false,
+  "projection_scope": "Container fields only; all start/cancel/active-count and validation/deadline/revision/receipt function slices are exact. Frozen type declarations are exact; the unused ApprovedMemoryInputV1 type in standalone execution is an opaque scaffold.",
+  "blocks": [
+    {
+      "name": "start_run",
+      "start_byte": 5834,
+      "end_byte": 7018,
+      "bytes": 1184,
+      "sha256": "3df57d0412caa1fa7ce6a22ae27e7dabe9b70729cdd6c0e8fe915cf704df5623"
+    },
+    {
+      "name": "cancel_run",
+      "start_byte": 12535,
+      "end_byte": 14994,
+      "bytes": 2459,
+      "sha256": "28ae722980d85bae3ae84e4508d342e7c2b2fecc747d2ecfc21dc3f52849165a"
+    },
+    {
+      "name": "active_run_count",
+      "start_byte": 22858,
+      "end_byte": 23024,
+      "bytes": 166,
+      "sha256": "f7e695835d4d784ed8b306a80e12aecb3f5356549dd216c5e27a06a1281c97ec"
+    },
+    {
+      "name": "validate_snapshot",
+      "start_byte": 23216,
+      "end_byte": 23448,
+      "bytes": 232,
+      "sha256": "153f480c367720151faf4f814d770430002c328e0c857592f484d2573ed8f8b3"
+    },
+    {
+      "name": "validate_snapshot_fields",
+      "start_byte": 23449,
+      "end_byte": 24107,
+      "bytes": 658,
+      "sha256": "7da1d9b17fc30a1906c4dec8704c5609283822ca97563291d16de95d81bd48b6"
+    },
+    {
+      "name": "validate_identity",
+      "start_byte": 25353,
+      "end_byte": 25696,
+      "bytes": 343,
+      "sha256": "461e5daa6d388aa983a6cd5b5cdb71de91d948a075817a5aee0f5f232ba5d257"
+    },
+    {
+      "name": "validate_digest",
+      "start_byte": 25697,
+      "end_byte": 26057,
+      "bytes": 360,
+      "sha256": "80306f1380dcb863169cc2bc970a661c3265da6a8549445bf65cad8900c241d8"
+    },
+    {
+      "name": "validate_cancel_reason",
+      "start_byte": 26058,
+      "end_byte": 26334,
+      "bytes": 276,
+      "sha256": "145f7aa7a8e519f5c53b779f158e78d9d42c27bd2c504220e3a15b9a8ebf8357"
+    },
+    {
+      "name": "require_revision",
+      "start_byte": 26335,
+      "end_byte": 26545,
+      "bytes": 210,
+      "sha256": "6e28bfbb26f05d4b0a74daf0326ec02c6d1931ed853cd71cf6b1231afca1ccc8"
+    },
+    {
+      "name": "expire_record",
+      "start_byte": 26964,
+      "end_byte": 28211,
+      "bytes": 1247,
+      "sha256": "a8c9f53dd0aafc72609301cb991761a4626d331f38b07b7d8781e40b3278c407"
+    },
+    {
+      "name": "cancel_ack_deadline",
+      "start_byte": 28212,
+      "end_byte": 28387,
+      "bytes": 175,
+      "sha256": "a945b2d245397aed95137959e25989b694721337e058b640696e24f7bd05d78a"
+    },
+    {
+      "name": "advance_revision",
+      "start_byte": 28388,
+      "end_byte": 28599,
+      "bytes": 211,
+      "sha256": "310ae43f84b07cad23c57438b71ad37d922a1ff0a6a63bdc064b96caead4fa4d"
+    },
+    {
+      "name": "receipt",
+      "start_byte": 28600,
+      "end_byte": 29349,
+      "bytes": 749,
+      "sha256": "7517ee50ee356d2da56c74ab341b682ead720c0f234fee3986935f693a9ab29b"
+    },
+    {
+      "name": "RunPhase",
+      "start_byte": 763,
+      "end_byte": 958,
+      "bytes": 195,
+      "sha256": "4f3fbbcc2186b38cd048342efc5862294f4a3bb207b649439335d023cb4309e9"
+    },
+    {
+      "name": "RunSnapshot",
+      "start_byte": 1648,
+      "end_byte": 1981,
+      "bytes": 333,
+      "sha256": "d5b68f6046512924e7285b59b8fd434d719d636064202135c3c2495265745c32"
+    },
+    {
+      "name": "RunReceipt",
+      "start_byte": 2634,
+      "end_byte": 3117,
+      "bytes": 483,
+      "sha256": "12ae19b013f53f25e6abcbf3a9ff719679228e19f61898f7265222bfdc610cf6"
+    },
+    {
+      "name": "CancellationDisposition",
+      "start_byte": 3118,
+      "end_byte": 3279,
+      "bytes": 161,
+      "sha256": "aaa1f628e59690ac50d750ecc30eb5d0a8c308cd4ad8f657900c8c1411009ef9"
+    },
+    {
+      "name": "AgentRunError",
+      "start_byte": 3280,
+      "end_byte": 3772,
+      "bytes": 492,
+      "sha256": "02115da8d7863c11f508806f8665480dfe6bd5e7bdab0fbbe25c02a5b6146335"
+    },
+    {
+      "name": "RunRecord",
+      "start_byte": 3773,
+      "end_byte": 4117,
+      "bytes": 344,
+      "sha256": "289e1ab1fde8478dd82a5960d206f5662b2c2021bb4f74e51540ea2ef09c78ac"
+    },
+    {
+      "name": "RunPhase_impl",
+      "start_byte": 959,
+      "end_byte": 1379,
+      "bytes": 420,
+      "sha256": "8401ca75ba3dbbb867b1ad919f56182b179c8a8a7fbffc409a371e551e28555e"
+    }
+  ],
+  "projection_sha256": "5a2cec94da1e8bac40276438c63a28487aad30e439f7b4c0939cdf635f280148",
+  "types_sha256": "0c974b5b4c989a2945f5a7e2c6451d2132af9b3fb5cc6238723137796bcac872"
+}

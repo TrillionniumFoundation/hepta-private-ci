@@ -1,0 +1,137 @@
+
+use std::fmt;
+// Only uninspected candidate identifiers/gain use storage-only scaffolding.
+// The original request and candidate declarations, real Vec and every executed
+// comparison are retained. Typed crate tests separately use all real types.
+type StableId = String;
+type FixedQ32 = i64;
+#[derive(Clone, Copy, Eq, Hash, Ord, PartialEq, PartialOrd)]
+pub struct Digest32([u8; 32]);
+
+impl Digest32 {
+    pub const ZERO: Self = Self([0; 32]);
+    pub const fn from_array(bytes: [u8; 32]) -> Self {
+        Self(bytes)
+    }
+    pub fn is_zero(self) -> bool {
+        self == Self::ZERO
+    }
+}
+impl fmt::Debug for Digest32 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_tuple("Digest32")
+            .field(&self.to_string())
+            .finish()
+    }
+}
+impl fmt::Display for Digest32 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for byte in self.0 {
+            write!(formatter, "{byte:02x}")?;
+        }
+        Ok(())
+    }
+}
+const MAX_CANDIDATES: usize = 4_096;
+const MAX_SELECTED: usize = 128;
+const MAX_BUDGET: u64 = 1_000_000;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PromptCandidate {
+    pub candidate_id: StableId,
+    pub factor_id: StableId,
+    pub realization_id: StableId,
+    pub admitted: bool,
+    pub legal: bool,
+    pub expected_gain: FixedQ32,
+    pub cost: u64,
+    pub registry_digest: Digest32,
+    pub support_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OptimizationRequest {
+    pub decision_id: StableId,
+    pub objective_digest: Digest32,
+    pub registry_snapshot_digest: Digest32,
+    pub budget: u64,
+    pub maximum_selected: usize,
+    pub candidates: Vec<PromptCandidate>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Error {
+    CandidateLimitExceeded,
+    SelectionLimitExceeded,
+    BudgetLimitExceeded,
+    DuplicateCandidate(String),
+    EmptyDigest(&'static str),
+    ZeroCost(String),
+    RegistrySnapshotMismatch(String),
+    Arithmetic,
+    FactorGraph(String),
+}
+
+fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
+    if request.candidates.len() > MAX_CANDIDATES {
+        return Err(Error::CandidateLimitExceeded);
+    }
+    if request.maximum_selected == 0 || request.maximum_selected > MAX_SELECTED {
+        return Err(Error::SelectionLimitExceeded);
+    }
+    if request.budget > MAX_BUDGET {
+        return Err(Error::BudgetLimitExceeded);
+    }
+    if request.objective_digest.is_zero() {
+        return Err(Error::EmptyDigest("objective"));
+    }
+    if request.registry_snapshot_digest.is_zero() {
+        return Err(Error::EmptyDigest("registry snapshot"));
+    }
+    Ok(())
+}
+
+pub fn evaluate(words: [u64; 16]) -> u64 {
+    assert_eq!(words[0], 1);
+    assert_eq!(words[1], 1);
+    assert_eq!([words[5], words[14], words[15]], [0; 3]);
+    let digest = |start: usize| {
+        let mut raw = [0; 32];
+        for (index, word) in words[start..start + 4].iter().enumerate() {
+            raw[index * 8..index * 8 + 8].copy_from_slice(&word.to_le_bytes());
+        }
+        Digest32::from_array(raw)
+    };
+    let count = usize::try_from(words[2]).expect("original Vec length");
+    assert!(count <= 4097, "bounded real-Vec corpus only");
+    let candidate = PromptCandidate {
+        candidate_id: "oracle.candidate".to_owned(),
+        factor_id: "oracle.factor".to_owned(),
+        realization_id: "oracle.realization".to_owned(),
+        admitted: true,
+        legal: true,
+        expected_gain: 1_i64 << 32,
+        cost: 1,
+        registry_digest: digest(10),
+        support_digest: Digest32::from_array([1; 32]),
+    };
+    let request = OptimizationRequest {
+        decision_id: "oracle.decision".to_owned(),
+        objective_digest: digest(6),
+        registry_snapshot_digest: digest(10),
+        budget: words[4],
+        maximum_selected: usize::try_from(words[3]).expect("original usize selection"),
+        candidates: vec![candidate; count],
+    };
+    assert_eq!(request.candidates.len(), count);
+    match validate_request(&request) {
+        Ok(()) => 0,
+        Err(Error::CandidateLimitExceeded) => 1,
+        Err(Error::SelectionLimitExceeded) => 2,
+        Err(Error::BudgetLimitExceeded) => 3,
+        Err(Error::EmptyDigest("objective")) => 4,
+        Err(Error::EmptyDigest("registry snapshot")) => 5,
+        other => panic!("unexpected original validator result: {other:?}"),
+    }
+}

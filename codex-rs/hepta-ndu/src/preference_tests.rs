@@ -8,7 +8,9 @@ use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 use super::NduSolverIterationReceipt;
+use super::NduSolverTerminationReceipt;
 use super::PreferenceState;
+use super::RESIDUAL_TOLERANCE_RAW;
 use super::SolveDisposition;
 use super::UpdateGeneration;
 use super::solve_preference_target;
@@ -71,12 +73,18 @@ fn damped_preference_update_emits_local_solver_receipts() {
     );
     assert_eq!(
         termination.maximum_residual_raw,
-        receipts
-            .iter()
-            .map(|receipt| receipt.residual_raw)
+        std::iter::once(initial_residual_raw)
+            .chain(receipts.iter().map(|receipt| receipt.residual_raw))
             .max()
-            .expect("maximum residual")
-            .max(initial_residual_raw)
+            .expect("initial and step residuals")
+    );
+    // Initial residual is 1. An eta of 1/4 leaves exactly 3/4 after one step.
+    assert_eq!(receipts[0].residual_raw, 3_i64 << 30);
+    assert_eq!(termination.maximum_residual_raw, FixedQ32::ONE.raw());
+    assert!(
+        receipts
+            .windows(2)
+            .all(|pair| pair[1].residual_raw <= pair[0].residual_raw)
     );
     assert!(receipts.iter().all(|receipt| receipt.validate().is_ok()));
 }
@@ -278,6 +286,7 @@ fn impossible_local_receipt_invariants_are_rejected() {
         residual_raw: 0,
         projection_count: 0,
         state_digest: Digest32::of_bytes(b"state"),
+        source: None,
     };
 
     assert_eq!(
@@ -320,4 +329,41 @@ fn eta_outside_registered_bounds_fails() {
         )),
         NduError::InvalidEta
     );
+}
+
+#[test]
+fn nonzero_residual_at_tolerance_is_revision_stable_no_op() {
+    let initial = must(PreferenceState::genesis(
+        id("agent-tolerance-noop"),
+        SubjectClass::Agent,
+        vec![AxisValue {
+            axis: id("quality"),
+            value: FixedQ32::ZERO,
+        }],
+    ));
+    let initial_digest = initial.state_digest;
+
+    let (terminal, termination, receipts) = must(solve_preference_target(
+        initial.clone(),
+        vec![AxisValue {
+            axis: id("quality"),
+            value: FixedQ32::from_raw(RESIDUAL_TOLERANCE_RAW),
+        }],
+        FixedQ32::from_raw(1_i64 << 30),
+    ));
+
+    assert_eq!(terminal, initial);
+    assert_eq!(
+        termination,
+        NduSolverTerminationReceipt {
+            disposition: SolveDisposition::Converged,
+            iterations: 0,
+            terminal_residual_raw: RESIDUAL_TOLERANCE_RAW,
+            maximum_residual_raw: RESIDUAL_TOLERANCE_RAW,
+            projection_count: 0,
+            predecessor_digest: initial_digest,
+            terminal_state_digest: initial_digest,
+        }
+    );
+    assert!(receipts.is_empty());
 }

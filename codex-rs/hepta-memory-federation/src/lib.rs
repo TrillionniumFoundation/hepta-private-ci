@@ -11,6 +11,9 @@
 
 mod v2;
 
+#[cfg(feature = "hia-native")]
+mod terminal_plan;
+
 #[cfg(feature = "legacy-v1")]
 #[deprecated(
     since = "0.0.0",

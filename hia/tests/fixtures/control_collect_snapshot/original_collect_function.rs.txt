@@ -1,0 +1,108 @@
+pub fn collect_snapshot(
+    mut request: SnapshotRequestV1,
+    mut owner_summaries: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    require_digest(request.objective_digest, "objective")?;
+    require_digest(request.configuration_digest, "configuration")?;
+    require_digest(request.revocation_frontier_digest, "revocation frontier")?;
+    require_digest(request.snapshot_policy_digest, "snapshot policy")?;
+    if request.maximum_owner_age_micros == 0 {
+        return Err(PlannerError::InvalidTime("maximum owner age"));
+    }
+    if request.expires_at_micros <= request.collected_at_micros {
+        return Err(PlannerError::InvalidTime("snapshot expiry"));
+    }
+    if request.required_owner_ids.len() > MAX_OWNERS || owner_summaries.len() > MAX_OWNERS {
+        return Err(PlannerError::LimitExceeded("owners"));
+    }
+
+    request.required_owner_ids.sort();
+    reject_duplicate_ids(&request.required_owner_ids, PlannerError::DuplicateOwner)?;
+    let required_owner_set_digest = digest_owner_set(&request.required_owner_ids);
+    owner_summaries.sort_by(|left, right| left.owner_id.cmp(&right.owner_id));
+    for window in owner_summaries.windows(2) {
+        if window[0].owner_id == window[1].owner_id {
+            return Err(PlannerError::DuplicateOwner(window[0].owner_id.to_string()));
+        }
+    }
+
+    let mut stale_owner_ids = Vec::new();
+    let mut unavailable_owner_ids = Vec::new();
+    let mut expiry = request.expires_at_micros;
+    for summary in &owner_summaries {
+        if request
+            .required_owner_ids
+            .binary_search(&summary.owner_id)
+            .is_err()
+        {
+            return Err(PlannerError::DuplicateOwner(format!(
+                "unexpected owner summary outside required-owner set: {}",
+                summary.owner_id
+            )));
+        }
+        require_digest(summary.configuration_digest, "owner configuration")?;
+        require_digest(summary.source_frontier_digest, "owner source frontier")?;
+        require_digest(summary.support_digest, "owner support")?;
+        if summary.objective_digest != request.objective_digest {
+            return Err(PlannerError::MixedObjective);
+        }
+        if summary.body_generation != request.body_generation {
+            return Err(PlannerError::MixedBodyGeneration);
+        }
+        if summary.configuration_digest != request.configuration_digest {
+            return Err(PlannerError::MixedConfiguration);
+        }
+        if summary.observed_at_micros > request.collected_at_micros {
+            return Err(PlannerError::FutureOwnerSummary(
+                summary.owner_id.to_string(),
+            ));
+        }
+        let age = request
+            .collected_at_micros
+            .checked_sub(summary.observed_at_micros)
+            .ok_or(PlannerError::Arithmetic)?;
+        if summary.expires_at_micros <= request.collected_at_micros
+            || age > request.maximum_owner_age_micros
+        {
+            stale_owner_ids.push(summary.owner_id.clone());
+        }
+        if summary.readiness != OwnerReadinessV1::Ready {
+            unavailable_owner_ids.push(summary.owner_id.clone());
+        }
+        expiry = expiry.min(summary.expires_at_micros);
+    }
+
+    let present: BTreeSet<_> = owner_summaries
+        .iter()
+        .map(|summary| summary.owner_id.clone())
+        .collect();
+    let missing_owner_ids: Vec<_> = request
+        .required_owner_ids
+        .iter()
+        .filter(|owner| !present.contains(*owner))
+        .cloned()
+        .collect();
+    stale_owner_ids.sort();
+    stale_owner_ids.dedup();
+    unavailable_owner_ids.sort();
+    unavailable_owner_ids.dedup();
+
+    let mut snapshot = GlobalStateSnapshotV1 {
+        objective_digest: request.objective_digest,
+        body_generation: request.body_generation,
+        configuration_digest: request.configuration_digest,
+        revocation_frontier_digest: request.revocation_frontier_digest,
+        snapshot_policy_digest: request.snapshot_policy_digest,
+        maximum_owner_age_micros: request.maximum_owner_age_micros,
+        required_owner_set_digest,
+        collected_at_micros: request.collected_at_micros,
+        expires_at_micros: expiry,
+        owner_summaries,
+        missing_owner_ids,
+        stale_owner_ids,
+        unavailable_owner_ids,
+        snapshot_digest: Digest32::ZERO,
+    };
+    snapshot.snapshot_digest = digest_snapshot(&snapshot);
+    Ok(snapshot)
+}

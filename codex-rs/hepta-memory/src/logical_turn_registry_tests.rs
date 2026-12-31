@@ -774,3 +774,6 @@ fn registry_policy_is_explicitly_local_only() {
         assert!(!crate::LOGICAL_TURN_REGISTRY_PRODUCTION_CALLER);
     }
 }
+
+#[path = "logical_turn_settlement_tests.rs"]
+mod settlement_tests;

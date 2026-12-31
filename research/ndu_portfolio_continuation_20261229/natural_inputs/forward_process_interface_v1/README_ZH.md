@@ -1,5 +1,24 @@
 # 三类真实 HCSN forward process：执行、恢复与共享预算资格
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot forward-process-interface-v1 --destination /tmp/forward-process-interface-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `forward-process-interface-v1` | `actual_rog_v1/source/science_repo` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 ## 已完成的范围
 
 本阶段把三个已经训练的真实过程接入同一个可执行接口，并实际验证前置扣账、真实输出返回、跨进程恢复和失效处理。真实执行发生在 ROG 的只读 PyTorch 环境。19 项主资格、3 项独立子进程资格以及 26 个负例全部通过；本阶段没有重新训练模型。

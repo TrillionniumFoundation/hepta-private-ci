@@ -1,0 +1,7 @@
+    let abstain = stable_id("abstain")?;
+    if !feasible_candidates
+        .iter()
+        .any(|candidate| candidate.candidate_id == abstain)
+    {
+        return Err(PlannerError::AbstainUnavailable);
+    }

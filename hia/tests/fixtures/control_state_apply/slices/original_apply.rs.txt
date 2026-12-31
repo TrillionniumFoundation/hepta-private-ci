@@ -1,0 +1,38 @@
+pub fn apply(
+    state: &ControlState,
+    intent: ControlIntent,
+) -> Result<(ControlState, ControlReceipt), Error> {
+    if state.configuration_digest.is_zero() {
+        return Err(Error::EmptyDigest("configuration"));
+    }
+    if intent.payload_digest.is_zero() {
+        return Err(Error::EmptyDigest("intent payload"));
+    }
+    if state.authority_epoch == 0 || intent.expected_authority_epoch == 0 {
+        return Err(Error::ZeroAuthorityEpoch);
+    }
+    if intent.expected_revision != state.revision {
+        return Err(Error::StaleRevision);
+    }
+    if intent.expected_authority_epoch != state.authority_epoch {
+        return Err(Error::StaleAuthorityEpoch);
+    }
+    let next_mode = transition(state.mode, intent.action)?;
+    let next_revision = state.revision.next().map_err(|_| Error::RevisionOverflow)?;
+    let next = ControlState {
+        revision: next_revision,
+        authority_epoch: state.authority_epoch,
+        mode: next_mode,
+        configuration_digest: state.configuration_digest,
+    };
+    let state_digest = digest_state(&next, &intent);
+    let receipt = ControlReceipt {
+        operation_id: intent.operation_id,
+        previous_revision: state.revision,
+        next_revision,
+        mode: next_mode,
+        state_digest,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    Ok((next, receipt))
+}

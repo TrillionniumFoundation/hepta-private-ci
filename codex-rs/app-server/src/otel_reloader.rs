@@ -5,6 +5,7 @@ use codex_otel::OtelProvider;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::task::JoinHandle;
+use tokio::task::JoinSet;
 use tokio_util::sync::CancellationToken;
 use tracing::Subscriber;
 use tracing::info;
@@ -55,9 +56,11 @@ where
     let mut auth_changes = auth_manager.auth_change_receiver();
 
     tokio::spawn(async move {
+        let mut shutdown_tasks = JoinSet::new();
         loop {
             tokio::select! {
                 _ = shutdown_token.cancelled() => break,
+                _ = shutdown_tasks.join_next(), if !shutdown_tasks.is_empty() => {},
                 changed = auth_changes.changed() => {
                     if changed.is_err() {
                         break;
@@ -95,7 +98,7 @@ where
                         continue;
                     }
                     if let Some(previous_provider) = std::mem::replace(&mut provider, next_provider) {
-                        drop(tokio::task::spawn_blocking(move || previous_provider.shutdown()));
+                        shutdown_tasks.spawn_blocking(move || previous_provider.shutdown());
                     }
                     info!(
                         event.name = "codex.app_server.otel_reloaded",
@@ -106,7 +109,11 @@ where
         }
 
         if let Some(provider) = provider {
-            let _ = tokio::task::spawn_blocking(move || provider.shutdown()).await;
+            shutdown_tasks.spawn_blocking(move || provider.shutdown());
         }
+        // A retired provider may still be exporting after the current provider
+        // has shut down. Keep the runtime alive until every shutdown has joined;
+        // a best-effort failure must not skip the remaining shutdowns.
+        while shutdown_tasks.join_next().await.is_some() {}
     })
 }

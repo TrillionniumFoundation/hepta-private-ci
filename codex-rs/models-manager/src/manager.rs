@@ -613,6 +613,7 @@ fn requested_model_is_available(
     })
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn find_model_by_longest_prefix(model: &str, candidates: &[ModelInfo]) -> Option<ModelInfo> {
     let mut best: Option<ModelInfo> = None;
     for candidate in candidates {
@@ -631,6 +632,7 @@ fn find_model_by_longest_prefix(model: &str, candidates: &[ModelInfo]) -> Option
     best
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn find_model_by_namespaced_suffix(model: &str, candidates: &[ModelInfo]) -> Option<ModelInfo> {
     // Retry metadata lookup for a single namespaced slug like `namespace/model-name`.
     //
@@ -657,8 +659,12 @@ pub(crate) fn construct_model_info_from_candidates(
 ) -> ModelInfo {
     // First use the normal longest-prefix match. If that misses, allow a narrowly scoped
     // retry for namespaced slugs like `custom/gpt-5.3-codex`.
+    #[cfg(not(feature = "hia-native"))]
     let remote = find_model_by_longest_prefix(model, candidates)
         .or_else(|| find_model_by_namespaced_suffix(model, candidates));
+    #[cfg(feature = "hia-native")]
+    let remote = crate::hia_native_model_metadata_lookup::select_index(model, candidates)
+        .map(|index| candidates[index].clone());
     let model_info = if let Some(remote) = remote {
         ModelInfo {
             slug: model.to_string(),

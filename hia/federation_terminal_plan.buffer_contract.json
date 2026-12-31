@@ -1,0 +1,58 @@
+{
+  "schema": "codex.hia.federation-terminal-plan-buffer-contract.v1",
+  "module": "federation_terminal_plan",
+  "source_bytes": 13070,
+  "source_sha256": "757a7718e13fbbaca4b37bae77250f9c71ef19c0519c5c523fb0262d5851b496",
+  "semantic_reference_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+  "semantic_reference_tree": "17bea794b8fe9e3c3551036877563f9312558910",
+  "original_source_manifest": "hia/tests/fixtures/federation_terminal_plan/manifest.json",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "maximum_results": 512,
+  "request": {
+    "bytes": 144,
+    "header_words": [
+      "schema=1",
+      "authority: current=0, revoked=1, stale=2",
+      "maximum_results=1..512",
+      "remote_item_count=0..512",
+      "remote_completeness: complete=0, partial=1, empty=2",
+      "query_deadline:u64",
+      "lease_expiry:u64",
+      "response_expiry:u64",
+      "authority_expiry:u64",
+      "reserved=0"
+    ],
+    "query_generation_offset": 80,
+    "response_generation_offset": 112,
+    "generation_bytes": 32,
+    "workspace_bytes": 0,
+    "shape": "All horizons and both generation digests are nonzero. Complete requires nonempty items; Empty requires zero items. Partial permits zero items."
+  },
+  "reply": {
+    "bytes": 208,
+    "header_words": [
+      "schema=1",
+      "retained_prefix_count",
+      "truncated_items",
+      "completeness: complete=0, partial=1, empty=2",
+      "validity: valid=0, stale=1, revoked=2",
+      "expires_unix_ms:u64",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "request_echo_offset": 64,
+    "request_echo_bytes": 144,
+    "tail": "Bytes after 208 are unchanged."
+  },
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": 208,
+    "precedence": "Exact input/workspace extent, all schema/enum/count/horizon/digest/shape checks, output capacity, then decisions. Invalid and short do not write output."
+  },
+  "semantic_order": "Revocation overrides stale validity. A stale or revoked observation exposes no items and reports Partial with zero truncated count. Otherwise take the original leading minimum(remote_count, maximum_results) items. Remote Partial remains Partial including zero items; then empty, truncated and original completeness precedence applies. Expiry is the original unsigned minimum of response, lease, query and authority horizons.",
+  "numeric_domain": "Complete original u64 expiry representation and 32-byte generation comparison; original item and maximum-results limits unchanged.",
+  "host_scope": "Typed framing and reply admission, then moving an unchanged prefix using the HIA count. ABI failures are invariant panics without Rust fallback.",
+  "caller_scope": "After the original V2 terminal response and authority validation and post-I/O horizon checks in execute_once, HIA selects the retained prefix length, omitted count, completeness, revocation/staleness validity and the four-way unsigned expiry. The existing owner moves the unchanged prefix and retains authentication, transport, stop/deadline races, receipts and final result validation. No whole federation owner or deployment qualification is claimed.",
+  "historical_qualification_transferred": false
+}

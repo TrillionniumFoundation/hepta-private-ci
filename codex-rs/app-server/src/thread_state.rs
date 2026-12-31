@@ -22,6 +22,7 @@ use codex_rollout::state_db::StateDbHandle;
 use codex_utils_path_uri::LegacyAppPathString;
 use std::collections::HashMap;
 use std::collections::HashSet;
+use std::future::Future;
 use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
 use std::sync::Weak;
@@ -29,6 +30,7 @@ use tokio::sync::Mutex;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::sync::watch;
+use tokio::task::JoinHandle;
 use tracing::error;
 
 type PendingInterruptQueue = Vec<ConnectionRequestId>;
@@ -324,6 +326,13 @@ struct ThreadStateManagerInner {
     thread_ids_by_connection: HashMap<ConnectionId, HashSet<ThreadId>>,
 }
 
+#[derive(Default)]
+struct ListenerTasks {
+    registration_closed: bool,
+    tasks: Vec<JoinHandle<()>>,
+    shutdown_complete: Option<watch::Receiver<bool>>,
+}
+
 #[derive(Clone, Copy, Default)]
 pub(crate) struct ConnectionCapabilities {
     pub(crate) request_attestation: bool,
@@ -332,6 +341,8 @@ pub(crate) struct ConnectionCapabilities {
 #[derive(Clone, Default)]
 pub(crate) struct ThreadStateManager {
     state: Arc<Mutex<ThreadStateManagerInner>>,
+    // Registration and drain ownership change together before shutdown can suspend.
+    listener_tasks: Arc<StdMutex<ListenerTasks>>,
     // Extension event sinks are synchronous, so they need an await-free way to
     // enqueue work on the active per-thread listener.
     listener_commands:
@@ -463,28 +474,91 @@ impl ThreadStateManager {
         }
     }
 
-    pub(crate) async fn clear_all_listeners(&self) {
-        let thread_states = {
-            let state = self.state.lock().await;
-            state
-                .threads
-                .iter()
-                .map(|(thread_id, thread_entry)| (*thread_id, thread_entry.state.clone()))
-                .collect::<Vec<_>>()
+    fn listener_task_registry(&self) -> std::sync::MutexGuard<'_, ListenerTasks> {
+        self.listener_tasks.lock().unwrap_or_else(|poisoned| {
+            let mut listeners = poisoned.into_inner();
+            // Keep the existing joins available to teardown, but do not admit
+            // another task after an interrupted registry mutation.
+            listeners.registration_closed = true;
+            error!("thread listener registry was poisoned; registration is closed");
+            listeners
+        })
+    }
+
+    /// Registers a listener or its unload continuation under the shutdown barrier.
+    /// A rejected future is dropped without polling once teardown has started.
+    pub(crate) fn spawn_listener_task(
+        &self,
+        task: impl Future<Output = ()> + Send + 'static,
+    ) -> bool {
+        let mut listeners = self.listener_task_registry();
+        if listeners.registration_closed {
+            return false;
+        }
+        listeners.tasks.retain(|task| !task.is_finished());
+        listeners.tasks.push(tokio::spawn(task));
+        true
+    }
+
+    pub(crate) async fn clear_all_listeners(&self) -> Result<(), watch::error::RecvError> {
+        let mut shutdown_complete = {
+            let mut listeners = self.listener_task_registry();
+            if let Some(shutdown_complete) = &listeners.shutdown_complete {
+                shutdown_complete.clone()
+            } else {
+                listeners.registration_closed = true;
+                let listener_tasks = std::mem::take(&mut listeners.tasks);
+                // A command or event handler can await while it holds thread state.
+                // Cancel every owned task before the drain takes those locks.
+                for task in &listener_tasks {
+                    task.abort();
+                }
+                let manager = self.clone();
+                let (completion_tx, completion_rx) = watch::channel(/*init*/ false);
+                // This drain owns the real joins even if every current waiter is cancelled.
+                // Its shared completion is published under the same registration lock.
+                drop(tokio::spawn(async move {
+                    let thread_states = {
+                        let state = manager.state.lock().await;
+                        state
+                            .threads
+                            .iter()
+                            .map(|(thread_id, thread_entry)| {
+                                (*thread_id, thread_entry.state.clone())
+                            })
+                            .collect::<Vec<_>>()
+                    };
+                    for (thread_id, thread_state) in thread_states {
+                        manager.unregister_listener_command_tx(thread_id);
+                        let mut thread_state = thread_state.lock().await;
+                        tracing::debug!(
+                            thread_id = %thread_id,
+                            listener_generation = thread_state.listener_generation,
+                            had_listener = thread_state.cancel_tx.is_some(),
+                            had_active_turn = thread_state.active_turn_snapshot().is_some(),
+                            "clearing thread listener during app-server shutdown"
+                        );
+                        thread_state.clear_listener();
+                    }
+                    for task in listener_tasks {
+                        if let Err(err) = task.await
+                            && !err.is_cancelled()
+                        {
+                            error!("thread listener failed during shutdown: {err}");
+                        }
+                    }
+                    drop(manager);
+                    let _ = completion_tx.send(/*value*/ true);
+                }));
+                listeners.shutdown_complete = Some(completion_rx.clone());
+                completion_rx
+            }
         };
 
-        for (thread_id, thread_state) in thread_states {
-            self.unregister_listener_command_tx(thread_id);
-            let mut thread_state = thread_state.lock().await;
-            tracing::debug!(
-                thread_id = %thread_id,
-                listener_generation = thread_state.listener_generation,
-                had_listener = thread_state.cancel_tx.is_some(),
-                had_active_turn = thread_state.active_turn_snapshot().is_some(),
-                "clearing thread listener during app-server shutdown"
-            );
-            thread_state.clear_listener();
+        while !*shutdown_complete.borrow_and_update() {
+            shutdown_complete.changed().await?;
         }
+        Ok(())
     }
 
     pub(crate) async fn unsubscribe_connection_from_thread(
@@ -618,3 +692,7 @@ impl ThreadStateManager {
             .map(|thread_entry| thread_entry.has_connections_watcher.subscribe())
     }
 }
+
+#[cfg(test)]
+#[path = "thread_listener_shutdown_tests.rs"]
+mod listener_shutdown_tests;

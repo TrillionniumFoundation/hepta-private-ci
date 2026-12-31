@@ -1,0 +1,298 @@
+use codex_protocol::config_types::Personality;
+use codex_protocol::openai_models::ModelInfo;
+use codex_protocol::openai_models::ModelsResponse;
+use serde::Deserialize;
+use serde_json::Value;
+use serde_json::json;
+use std::collections::BTreeMap;
+use std::fmt::Debug;
+use std::fs::File;
+use std::io::BufRead;
+use std::io::BufReader;
+use std::io::BufWriter;
+use std::io::Write;
+use std::sync::Arc;
+use std::sync::Mutex;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LookupCase {
+    id: String,
+    query: String,
+    candidates: Vec<Value>,
+    config: LookupConfig,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LookupConfig {
+    model_context_window: Option<i64>,
+    model_auto_compact_token_limit: Option<i64>,
+    tool_output_token_limit: Option<u64>,
+    base_instructions: Option<String>,
+    personality_enabled: bool,
+    personality: Option<Personality>,
+    model_catalog: Option<LookupCatalog>,
+}
+
+// Preserve every typed ModelInfo field in the optional fixture catalog.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LookupCatalog {
+    models: Vec<Value>,
+}
+
+impl LookupConfig {
+    fn materialize(self) -> config::ModelsManagerConfig {
+        config::ModelsManagerConfig {
+            model_context_window: self.model_context_window,
+            model_auto_compact_token_limit: self.model_auto_compact_token_limit,
+            tool_output_token_limit: self
+                .tool_output_token_limit
+                .map(|value| usize::try_from(value).expect("original 64-bit usize input")),
+            base_instructions: self.base_instructions,
+            personality_enabled: self.personality_enabled,
+            personality: self.personality,
+            model_catalog: self.model_catalog.map(|catalog| ModelsResponse {
+                models: catalog.models.into_iter().map(lookup_parse_model).collect(),
+            }),
+        }
+    }
+}
+
+#[derive(Clone)]
+struct LookupWarnings(Arc<Mutex<Vec<Value>>>);
+
+#[derive(Default)]
+struct LookupFields(BTreeMap<String, String>);
+
+impl tracing::field::Visit for LookupFields {
+    fn record_debug(&mut self, field: &tracing::field::Field, value: &dyn Debug) {
+        self.0.insert(field.name().to_owned(), format!("{value:?}"));
+    }
+}
+
+impl tracing::Subscriber for LookupWarnings {
+    fn enabled(&self, _: &tracing::Metadata<'_>) -> bool {
+        true
+    }
+
+    fn new_span(&self, _: &tracing::span::Attributes<'_>) -> tracing::span::Id {
+        tracing::span::Id::from_u64(1)
+    }
+
+    fn record(&self, _: &tracing::span::Id, _: &tracing::span::Record<'_>) {}
+
+    fn record_follows_from(&self, _: &tracing::span::Id, _: &tracing::span::Id) {}
+
+    fn event(&self, event: &tracing::Event<'_>) {
+        let mut fields = LookupFields::default();
+        event.record(&mut fields);
+        let metadata = event.metadata();
+        self.0.lock().expect("warning capture mutex").push(json!({
+            "level": metadata.level().as_str(),
+            "target": metadata.target(),
+            "name": metadata.name(),
+            "fields": fields.0,
+        }));
+    }
+
+    fn enter(&self, _: &tracing::span::Id) {}
+
+    fn exit(&self, _: &tracing::span::Id) {}
+}
+
+fn lookup_full_model(model: &ModelInfo) -> Value {
+    let mut value = serde_json::to_value(model).expect("serialize complete ModelInfo");
+    value.as_object_mut().expect("ModelInfo object").insert(
+        "used_fallback_model_metadata".to_owned(),
+        Value::Bool(model.used_fallback_model_metadata),
+    );
+    json!({
+        "serialized": value,
+        "debug": format!("{model:?}"),
+    })
+}
+
+fn lookup_parse_model(raw: Value) -> ModelInfo {
+    let internal = raw
+        .get("used_fallback_model_metadata")
+        .and_then(Value::as_bool)
+        .expect("explicit original internal ModelInfo field");
+    let mut model: ModelInfo =
+        serde_json::from_value(raw).expect("complete original ModelInfo input");
+    model.used_fallback_model_metadata = internal;
+    model
+}
+
+fn lookup_config_snapshot(value: &config::ModelsManagerConfig) -> Value {
+    json!({
+        "model_context_window": value.model_context_window,
+        "model_auto_compact_token_limit": value.model_auto_compact_token_limit,
+        "tool_output_token_limit": value.tool_output_token_limit.map(|n| u64::try_from(n).expect("usize input")),
+        "base_instructions": value.base_instructions,
+        "personality_enabled": value.personality_enabled,
+        "personality": value.personality,
+        "model_catalog": value.model_catalog,
+        "debug": format!("{value:?}"),
+    })
+}
+
+#[cfg(feature = "hia-native")]
+static LOOKUP_NATIVE_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+#[cfg(feature = "hia-native")]
+unsafe extern "C" {
+    fn __real_codex_hia_model_metadata_lookup(
+        source: *const u8,
+        source_len: u64,
+        output: *mut u8,
+        output_len: u64,
+        workspace: *mut u8,
+        workspace_len: u64,
+    ) -> u64;
+}
+
+#[cfg(feature = "hia-native")]
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __wrap_codex_hia_model_metadata_lookup(
+    source: *const u8,
+    source_len: u64,
+    output: *mut u8,
+    output_len: u64,
+    workspace: *mut u8,
+    workspace_len: u64,
+) -> u64 {
+    LOOKUP_NATIVE_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    // SAFETY: GNU ld wraps only the fixed actual symbol. The real bridge has
+    // already checked these live slices; all six ABI arguments are forwarded
+    // unchanged, without inspecting data or constructing a replacement result.
+    unsafe {
+        __real_codex_hia_model_metadata_lookup(
+            source,
+            source_len,
+            output,
+            output_len,
+            workspace,
+            workspace_len,
+        )
+    }
+}
+
+fn lookup_observed_native_calls() -> u64 {
+    #[cfg(feature = "hia-native")]
+    {
+        LOOKUP_NATIVE_CALLS.load(std::sync::atomic::Ordering::SeqCst)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        0
+    }
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<_> = std::env::args_os().collect();
+    assert_eq!(args.len(), 3, "input and complete output paths");
+    assert_eq!(usize::BITS, 64, "original usize domain");
+    let input = BufReader::new(File::open(&args[1])?);
+    let output = File::options()
+        .write(true)
+        .create_new(true)
+        .open(&args[2])?;
+    let mut output = BufWriter::new(output);
+    let mut records = 0_u64;
+    let mut native_capture_calls = 0_u64;
+    let mut constructor_calls = 0_u64;
+    let mut warnings_observed = 0_u64;
+    let mut kinds = [0_u64; 3];
+    let mut over_one_mib = 0_u64;
+    let mut largest_frame = 0_u64;
+    for line in input.lines() {
+        let case: LookupCase = serde_json::from_str(&line?)?;
+        let candidates: Vec<ModelInfo> = case
+            .candidates
+            .into_iter()
+            .map(lookup_parse_model)
+            .collect();
+        let config = case.config.materialize();
+        let candidates_before = candidates.clone();
+        let config_before = lookup_config_snapshot(&config);
+        let native_before = lookup_observed_native_calls();
+        let reply_words = manager::lookup_oracle_selection(&case.query, &candidates);
+        let native_after_capture = lookup_observed_native_calls();
+        assert_eq!(
+            native_after_capture - native_before,
+            u64::from(cfg!(feature = "hia-native")),
+            "actual selection capture must use the real fixed symbol exactly once",
+        );
+        #[cfg(feature = "hia-native")]
+        {
+            native_capture_calls += 1;
+        }
+        let kind = usize::try_from(reply_words[1])?;
+        assert!(kind < kinds.len());
+        kinds[kind] += 1;
+        largest_frame = largest_frame.max(reply_words[6]);
+        if reply_words[6] > 1_048_576 {
+            over_one_mib += 1;
+        }
+        let warnings = LookupWarnings(Arc::new(Mutex::new(Vec::new())));
+        let retained_warnings = warnings.0.clone();
+        let actual = tracing::subscriber::with_default(warnings, || {
+            manager::lookup_oracle_construct(&case.query, &candidates, &config)
+        });
+        constructor_calls += 1;
+        assert_eq!(
+            lookup_observed_native_calls() - native_after_capture,
+            u64::from(cfg!(feature = "hia-native")),
+            "actual complete constructor must use the real fixed symbol exactly once",
+        );
+        let events = retained_warnings
+            .lock()
+            .expect("complete captured warnings")
+            .clone();
+        warnings_observed += u64::try_from(events.len())?;
+        assert_eq!(
+            candidates, candidates_before,
+            "whole candidate objects changed"
+        );
+        let config_after = lookup_config_snapshot(&config);
+        assert_eq!(config_after, config_before, "whole config changed");
+        let result = json!({
+            "id": case.id,
+            "query": case.query,
+            "selection": {"reply_words": reply_words},
+            "model_info": lookup_full_model(&actual),
+            "warnings": events,
+            "config": config_after,
+            "candidates_unchanged": true,
+            "config_unchanged": true,
+        });
+        serde_json::to_writer(&mut output, &result)?;
+        output.write_all(b"\n")?;
+        records += 1;
+    }
+    output.flush()?;
+    assert!(records > 0 && kinds.iter().all(|n| *n > 0));
+    assert!(over_one_mib > 0);
+    println!(
+        "model_metadata_lookup_whole_object={}",
+        json!({
+            "passed": true,
+            "cases": records,
+            "complete_real_object_outputs_written": true,
+            "actual_complete_constructor_calls": constructor_calls,
+            "actual_native_capture_calls": native_capture_calls,
+            "actual_native_constructor_calls": lookup_observed_native_calls() - native_capture_calls,
+            "actual_native_total_calls": lookup_observed_native_calls(),
+            "actual_native_total_counter_installed": cfg!(feature = "hia-native"),
+            "counter_scope": "test executable GNU ld fixed-symbol wrapper forwards all arguments to the unchanged real implementation",
+            "actual_warning_events": warnings_observed,
+            "selection_kind_counts": kinds,
+            "frames_over_one_mib": over_one_mib,
+            "largest_source_frame_bytes": largest_frame,
+            "input_candidates_and_config_unchanged": true,
+        })
+    );
+    Ok(())
+}

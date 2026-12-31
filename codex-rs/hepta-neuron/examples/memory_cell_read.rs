@@ -83,6 +83,25 @@ fn state_file(path: &Path, bootstrap: bool) -> Result<File, Box<dyn Error>> {
 
 fn run() -> Result<(), Box<dyn Error>> {
     let args = std::env::args_os().collect::<Vec<_>>();
+    let driver_profile = if cfg!(feature = "hia-native") {
+        "hia-native"
+    } else {
+        "rust-reference"
+    };
+    if args.len() == 2 && args[1] == "--describe" {
+        let executable = read_bounded(&std::env::current_exe()?, /*limit*/ 256 << 20)?;
+        println!(
+            "{}",
+            json!({
+                "schema":"hepta.memory.driver-profile.v1", "driver_profile":driver_profile,
+                "runtime_sha256":Digest32::of_bytes(&executable).to_string(),
+                "numeric_profile_sha256":Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1).to_string(),
+                "artifact_format":"HMCELL3", "serving_admission":false,
+                "operation_id_replay":false,
+            })
+        );
+        return Ok(());
+    }
     if args.len() != 6 {
         return Err(
             "usage: memory_cell_read ARTIFACT MANIFEST QUERIES STATE_DIR bootstrap|recover".into(),
@@ -299,6 +318,11 @@ fn run() -> Result<(), Box<dyn Error>> {
             "schema":"hepta.memory.native-qualification.v1", "calibration_admitted":false,
             "mode":if bootstrap {"bootstrap"} else {"recover"}, "process_id":std::process::id(),
             "runtime_sha256":runtime_digest.to_string(), "device_profile":device_profile,
+            "driver_profile":driver_profile, "generation":generation.get(),
+            "numeric_profile_sha256":Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1).to_string(),
+            "queries_sha256":Digest32::of_bytes(&query_bytes).to_string(),
+            "host_selection_sha256":Digest32::of_bytes(&selection).to_string(),
+            "owner_executions":rows.len(),
             "weights_sha256":artifact.digest().to_string(), "source_set_sha256":source_set.to_string(),
             "manifest_sha256":Digest32::of_bytes(&manifest_bytes).to_string(),
             "sequence_before":sequence_before, "sequence_after":anchor.sequence,

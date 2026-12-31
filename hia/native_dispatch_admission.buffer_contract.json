@@ -1,0 +1,260 @@
+{
+  "schema": "codex.hia.native-dispatch-admission-buffer-contract.v1",
+  "semantic_reference_revision": "a33deef4920516731fd06d3256148daf31046211",
+  "semantic_reference_tree": "c4818e5b48fd276b2247cc5c36f662e44551a1ff",
+  "source_bytes": 22486,
+  "source_sha256": "07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "request": {
+    "bytes": 1952,
+    "encoding": "little-endian u64 metadata and bounded UTF-8 byte prefixes",
+    "header": [
+      "schema=1",
+      "reserved=0"
+    ],
+    "strings": [
+      {
+        "field": "thread_id",
+        "offset": 16,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": true
+      },
+      {
+        "field": "model_provider",
+        "offset": 160,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": true
+      },
+      {
+        "field": "context_digest",
+        "offset": 304,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": true
+      },
+      {
+        "field": "owner_context_digest",
+        "offset": 448,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_payload_digest",
+        "offset": 592,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_request_digest",
+        "offset": 736,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "app_server_version",
+        "offset": 880,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "protocol_id",
+        "offset": 1024,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_source_admission_digest",
+        "offset": 1168,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_home_digest",
+        "offset": 1312,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_session_id",
+        "offset": 1456,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_revocation_head_sha256",
+        "offset": 1600,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      },
+      {
+        "field": "codex_authority_witness_sha256",
+        "offset": 1744,
+        "record_bytes": 144,
+        "layout": [
+          "present=0|1",
+          "true_byte_length",
+          "prefix[128]"
+        ],
+        "required": false
+      }
+    ],
+    "numbers": [
+      {
+        "field": "codex_connection_id",
+        "offset": 1888,
+        "record_bytes": 16,
+        "layout": [
+          "present=0|1",
+          "value:u64"
+        ]
+      },
+      {
+        "field": "codex_deadline_ms",
+        "offset": 1904,
+        "record_bytes": 16,
+        "layout": [
+          "present=0|1",
+          "value:u64"
+        ]
+      },
+      {
+        "field": "codex_authority_epoch",
+        "offset": 1920,
+        "record_bytes": 16,
+        "layout": [
+          "present=0|1",
+          "value:u64"
+        ]
+      },
+      {
+        "field": "codex_revocation_revision",
+        "offset": 1936,
+        "record_bytes": 16,
+        "layout": [
+          "present=0|1",
+          "value:u64"
+        ]
+      }
+    ],
+    "padding": "Absent metadata/prefixes and bytes beyond each actual string length are semantically ignored but remain reply-bound. Host zero initializes them.",
+    "oversize": "True u64 byte lengths are retained; only the first 128 bytes are copied. Semantic rejection retains the original error order."
+  },
+  "reply": {
+    "bytes": 1984,
+    "words_at_0_8": [
+      "schema=1",
+      "status=0..20"
+    ],
+    "source_echo": {
+      "offset": 16,
+      "bytes": 1952
+    },
+    "reserved_zero": {
+      "offset": 1968,
+      "bytes": 16
+    },
+    "tail": "Bytes after the exact 1984-byte reply are untouched."
+  },
+  "workspace_bytes": 0,
+  "returns": {
+    "invalid": 4294967295,
+    "short": 4294967294,
+    "written": 1984,
+    "precedence": "Source/workspace extent, schema/reserved, mandatory/optional presence flags, output capacity, original semantic decisions. Invalid/short never writes output."
+  },
+  "statuses": {
+    "0": "Ok",
+    "1": "InvalidIdentity(native thread)",
+    "2": "InvalidIdentity(native provider)",
+    "3": "InvalidDigest(native context)",
+    "4": "InvalidDigest(native owner context)",
+    "5": "InvalidIdentity(native codex dispatch binding)",
+    "6": "InvalidIdentity(native codex extended dispatch binding)",
+    "7": "InvalidIdentity(native codex authority frontier binding)",
+    "8": "InvalidDigest(native codex payload)",
+    "9": "InvalidDigest(native codex request)",
+    "10": "InvalidIdentity(native app server version)",
+    "11": "InvalidIdentity(native app server protocol)",
+    "12": "InvalidDigest(native codex source admission)",
+    "13": "InvalidDigest(native codex home)",
+    "14": "InvalidIdentity(native codex connection)",
+    "15": "InvalidIdentity(native codex session)",
+    "16": "InvalidIdentity(native codex deadline)",
+    "17": "InvalidIdentity(native codex authority epoch)",
+    "18": "InvalidIdentity(native codex revocation revision)",
+    "19": "InvalidDigest(native codex revocation head)",
+    "20": "InvalidDigest(native codex authority witness)"
+  },
+  "semantic_order": [
+    "thread, provider, context, optional owner context",
+    "all-or-none basic binding; extended binding requires complete basic; frontier binding requires complete extended",
+    "payload, request, app version, protocol, source admission, home, connection, session, deadline, authority epoch, revocation revision, revocation head, authority witness"
+  ],
+  "string_domains": {
+    "identity": "1..128 UTF-8 bytes, all ASCII alphanumeric or ._:-",
+    "digest": "Exactly 64 lowercase hexadecimal bytes, not all zero",
+    "version": "1..128 UTF-8 bytes; reject ASCII controls 0..31 and 127; non-ASCII UTF-8 is allowed"
+  },
+  "numeric_domain": "Present numeric values are nonzero u64; u64::MAX is valid. None is distinct from Some(0). No clamping, signed cast or host-side semantic prevalidation.",
+  "host_scope": "Fixed framing, true byte lengths, bounded copies and strict reply admission only. ABI failure panics without a Rust fallback.",
+  "caller_scope": "Replace only NativeJournal::apply(Event::Dispatch) pure predicate after existing record lookup and Reserved-state check. Record mutation, revision arithmetic, serialization, append, replay and the sole existing Rust writer are unchanged."
+}

@@ -27,6 +27,7 @@ mod provider;
 mod provider_effect;
 mod qualification_receipt;
 mod receipt;
+mod retrieval_selector;
 mod stable_id;
 mod verified_use_witness;
 
@@ -322,3 +323,6 @@ pub use receipt::PolicyStamp;
 pub use receipt::Sha256Digest;
 pub use receipt::ToolAction;
 pub use receipt::ToolActionSource;
+
+pub use retrieval_selector::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1;
+pub use retrieval_selector::CognitiveRetrievalAssignmentSelectorV1;
