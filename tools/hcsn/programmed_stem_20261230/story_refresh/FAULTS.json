@@ -1,0 +1,79 @@
+{
+ "coherent_loss": [
+  {
+   "conflicting_addresses": 113,
+   "fault": "state",
+   "post_generations": 4,
+   "read_accepted": true,
+   "wrong_as_source": 1,
+   "wrong_bits": 427
+  },
+  {
+   "conflicting_addresses": 113,
+   "fault": "probe",
+   "post_generations": 4,
+   "read_accepted": true,
+   "wrong_as_source": 1,
+   "wrong_bits": 427
+  },
+  {
+   "conflicting_addresses": 113,
+   "fault": "register",
+   "post_generations": 0,
+   "read_accepted": true,
+   "wrong_as_source": 1,
+   "wrong_bits": 427
+  },
+  {
+   "conflicting_addresses": 113,
+   "fault": "replay",
+   "post_generations": 0,
+   "read_accepted": true,
+   "wrong_as_source": 1,
+   "wrong_bits": 427
+  },
+  {
+   "conflicting_addresses": 113,
+   "fault": "nibbles",
+   "post_generations": 0,
+   "read_accepted": true,
+   "wrong_as_source": 1,
+   "wrong_bits": 427
+  }
+ ],
+ "controls": {
+  "boolean": "missing_or_invalid_time",
+  "collapsed": "ambiguous_refresh",
+  "expired_hia": {
+   "reason": "expired",
+   "refreshed": 1
+  },
+  "expired_latest": {
+   "reason": "expired",
+   "refreshed": 1
+  },
+  "expired_register": {
+   "reason": "expired",
+   "refreshed": 0
+  },
+  "expired_replay": {
+   "reason": "expired",
+   "refreshed": 0
+  },
+  "failed_native": "timer_fault",
+  "invalid_code": "refused",
+  "large_kick": "step_residual",
+  "locked": "generation_limit",
+  "negative": "missing_or_invalid_time",
+  "repeat": "missing_or_invalid_time",
+  "short": "missing_or_invalid_time",
+  "skip": "missing_or_invalid_time"
+ },
+ "identity": {
+  "bits_per_single_source": 4,
+  "minimum_disagreement": 16,
+  "packed_bytes_11": 6,
+  "pairs": 55,
+  "retained": 1024
+ }
+}
