@@ -5,17 +5,16 @@ use std::path::Path;
 use std::path::PathBuf;
 
 use codex_apply_patch::CODEX_CORE_APPLY_PATCH_ARG1;
-#[cfg(unix)]
-use codex_exec_server::CODEX_ARG0_EXEC_HELPER_ARG1;
-use codex_exec_server::CODEX_FS_HELPER_ARG1;
 use codex_install_context::InstallContext;
 use codex_sandboxing::landlock::CODEX_LINUX_SANDBOX_ARG0;
 use codex_utils_home_dir::find_codex_home;
-#[cfg(target_os = "windows")]
-use codex_windows_sandbox::CODEX_WINDOWS_SANDBOX_ARG1;
 #[cfg(unix)]
 use std::os::unix::fs::symlink;
 use tempfile::TempDir;
+
+mod dispatch;
+
+use dispatch::DispatchRoute;
 
 const APPLY_PATCH_ARG0: &str = "apply_patch";
 const MISSPELLED_APPLY_PATCH_ARG0: &str = "applypatch";
@@ -58,16 +57,20 @@ impl Arg0PathEntryGuard {
 }
 
 pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
-    // Determine if we were invoked via the special alias.
+    // Select the startup route before running the original route handlers.
     let mut args = std::env::args_os();
     let argv0 = args.next().unwrap_or_default();
-    let exe_name = Path::new(&argv0)
-        .file_name()
-        .and_then(|s| s.to_str())
-        .unwrap_or("");
+    let argv1 = args.next().unwrap_or_default();
+    let route = match dispatch::select(&argv0, &argv1) {
+        Ok(route) => route,
+        Err(error) => {
+            eprintln!("Error: HIA argument dispatch failed: {error}");
+            std::process::exit(1);
+        }
+    };
 
     #[cfg(unix)]
-    if exe_name == EXECVE_WRAPPER_ARG0 {
+    if route == DispatchRoute::ExecveWrapper {
         let mut args = std::env::args();
         let _ = args.next();
         let file = match args.next() {
@@ -92,26 +95,25 @@ pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
         }
     }
 
-    if exe_name == CODEX_LINUX_SANDBOX_ARG0 {
+    if route == DispatchRoute::LinuxSandbox {
         // Safety: [`run_main`] never returns.
         codex_linux_sandbox::run_main();
-    } else if exe_name == APPLY_PATCH_ARG0 || exe_name == MISSPELLED_APPLY_PATCH_ARG0 {
+    } else if route == DispatchRoute::ApplyPatchAlias {
         codex_apply_patch::main();
     }
 
-    let argv1 = args.next().unwrap_or_default();
     #[cfg(unix)]
-    if argv1 == CODEX_ARG0_EXEC_HELPER_ARG1 {
+    if route == DispatchRoute::ExecHelper {
         codex_exec_server::run_arg0_exec_helper_main();
     }
-    if argv1 == CODEX_FS_HELPER_ARG1 {
+    if route == DispatchRoute::FsHelper {
         codex_exec_server::run_fs_helper_main();
     }
     #[cfg(target_os = "windows")]
-    if argv1 == CODEX_WINDOWS_SANDBOX_ARG1 {
+    if route == DispatchRoute::WindowsSandbox {
         codex_windows_sandbox::run_windows_sandbox_wrapper_main();
     }
-    if argv1 == CODEX_CORE_APPLY_PATCH_ARG1 {
+    if route == DispatchRoute::ApplyPatchArgument {
         let patch_arg = args.next().and_then(|s| s.to_str().map(str::to_owned));
         let exit_code = match patch_arg {
             Some(patch_arg) => {

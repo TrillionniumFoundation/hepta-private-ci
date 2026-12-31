@@ -407,4 +407,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_RETRIEVAL").is_some() {
         link_native("learning_ledger_retrieval");
     }
+    if std::env::var_os("CARGO_FEATURE_ARG0_DISPATCH").is_some() {
+        link_native("arg0_dispatch");
+    }
 }

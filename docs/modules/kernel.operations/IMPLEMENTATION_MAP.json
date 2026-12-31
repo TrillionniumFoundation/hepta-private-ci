@@ -293,7 +293,8 @@
     },
     {
       "operation": "automation_operation_consumer",
-      "nativeSymbol": "AutomationStore::dispatch_authorized_effect",
+      "nativeSymbol": "AutomationStore::execute_authorized_taskflow_effect",
+    "sourceSemantics": "The delegated automation consumer enters AutomationStore::execute_authorized_taskflow_effect with AuthorizedEffectDriver or AutomationStore::execute_authorized_taskflow_effect_async with AsyncAuthorizedEffectDriver. Both Rust methods are async; the distinction is the provider driver interface. The existing AutomationStore retains durable step and final-use admission, provider-attempt and observation recording, terminal projection, and crash recovery. This current-source navigation correction does not establish HIA owner migration, product execution, activation, release, or renewed historical qualification.",
       "sourcePath": "codex-rs/hepta-automation/src/authorized_effect.rs",
       "state": "second_operation_intent_consumer_source_implemented",
       "authority": "kernel.authority_final_use_consumed",

@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "arg0-dispatch",
     feature = "fleet-lease",
     feature = "control-finalize",
     feature = "federation-terminal-plan",
@@ -180,6 +181,11 @@ impl Error for NativeAbiError {}
     feature = "learning-ledger-retrieval"
 ))]
 mod borrowed;
+
+#[cfg(feature = "arg0-dispatch")]
+mod arg0_dispatch;
+#[cfg(feature = "arg0-dispatch")]
+pub use arg0_dispatch::arg0_dispatch;
 #[cfg(feature = "wire-negotiation")]
 mod wire;
 

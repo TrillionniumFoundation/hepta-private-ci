@@ -5978,6 +5978,33 @@
       "source_git_blob": "f711bfcb29afe8d0e18c7327241083ba64b3f22d",
       "source_sha256": "f5e28c6cb3c00d94d981e567f1cf79111a4a0941d26c66af4e74b82f783b7603",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "arg0_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/arg0_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "CLI argv0 alias and argv1 helper dispatch decision. HIA compares the original admitted argument bytes and chooses the route; Rust retains OS path normalization, handler execution, environment loading and process lifecycle. Native errors reject the request without Rust route fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-arg0",
+          "path": "codex-rs/arg0",
+          "link_feature": "arg0-dispatch"
+        }
+      ],
+      "raw_abi_gate": "test_arg0_dispatch_abi.py",
+      "abi_contract": "hia/arg0_dispatch.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "989556cb0de5d5014a70f1cdd5de567db84695cc",
+      "source_origin": "New HIA implementation of the original codex-rs/arg0 dispatcher; reconstructed after executor replacement and independently rebuilt.",
+      "source_git_blob": "36f5a50bfc66a830dbfa8b92042087aa1038005e",
+      "source_sha256": "f77e24692752a47f9161cc91d849e6560fbbecefb5e354429c8df8cf9e91040d",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

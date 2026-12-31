@@ -16,6 +16,8 @@ _GNU = [
 
 # The native graph must share one physical Types and bridge instance.
 _REPLACEMENTS = {
+    "//codex-rs/apply-patch:apply-patch": "//codex-rs/apply-patch:apply-patch-hia-gnu",
+    "//codex-rs/arg0:arg0": "//codex-rs/arg0:arg0-hia-gnu",
     "//codex-rs/utils/hia-native:hia-native": "//codex-rs/utils/hia-native:hia-native-gnu",
     "//codex-rs/hepta-types:hepta-types": "//codex-rs/hepta-types:hepta-types-hia-gnu",
     "//codex-rs/hepta-cognitive-types:hepta-cognitive-types": "//codex-rs/hepta-cognitive-types:hepta-cognitive-types-hia-gnu",
@@ -24,6 +26,7 @@ _WORKSPACE_LABELS = {Label(original): replacement for original, replacement in _
 _BRIDGE = "//codex-rs/utils/hia-native:hia-native-gnu"
 _BRIDGE_FEATURES = [
     "hia-native",
+    "arg0-dispatch",
     "types-fixed",
     "types-identity",
     "numeric-rescale",
@@ -42,15 +45,40 @@ _ROLES = {
     "types": ("codex-rs/hepta-types", "hepta-types-hia-gnu", "codex_hepta_types", ["hia-native"], [_BRIDGE]),
     "cognitive-types": ("codex-rs/hepta-cognitive-types", "hepta-cognitive-types-hia-gnu", "codex_hepta_cognitive_types", [], []),
     "retrieval": ("codex-rs/hepta-memory-retrieval", "hepta-memory-retrieval-hia-gnu", "codex_hepta_memory_retrieval", ["hia-native"], [_BRIDGE]),
+    "apply-patch": ("codex-rs/apply-patch", "apply-patch-hia-gnu", "codex_apply_patch", ["hia-native"], []),
+    "arg0": ("codex-rs/arg0", "arg0-hia-gnu", "codex_arg0", ["hia-native"], [_BRIDGE]),
 }
 
-def _workspace_edge(dependency):
-    original = Label(dependency)
-    if original not in _WORKSPACE_LABELS:
-        fail("GNU HIA dependency closure must explicitly admit workspace edge {}".format(dependency))
-    return _WORKSPACE_LABELS[original]
+# Cargo's arg0 native feature enables apply-patch's native feature, but does
+# not enable native features in the other route handlers. Keep their exact
+# default targets and admit each edge only for the role that owns it.
+_ROLE_PASSTHROUGH = {
+    "apply-patch": [
+        "//codex-rs/exec-server:exec-server",
+        "//codex-rs/utils/absolute-path:absolute-path",
+        "//codex-rs/utils/path-uri:path-uri",
+    ],
+    "arg0": [
+        "//codex-rs/exec-server:exec-server",
+        "//codex-rs/install-context:install-context",
+        "//codex-rs/linux-sandbox:linux-sandbox",
+        "//codex-rs/sandboxing:sandboxing",
+        "//codex-rs/shell-escalation:shell-escalation",
+        "//codex-rs/utils/absolute-path:absolute-path",
+        "//codex-rs/utils/home-dir:home-dir",
+        "//codex-rs/windows-sandbox-rs:windows-sandbox-rs",
+    ],
+}
 
-def _dependencies(data, explicit_optional, normal_dev = False):
+def _workspace_edge(dependency, passthrough):
+    original = Label(dependency)
+    if original in _WORKSPACE_LABELS:
+        return _WORKSPACE_LABELS[original]
+    if original in passthrough:
+        return dependency
+    fail("GNU HIA dependency closure must explicitly admit workspace edge {}".format(dependency))
+
+def _dependencies(data, explicit_optional, normal_dev = False, passthrough = {}):
     # Preserve external Cargo and platform selects. Optional workspace edges
     # omitted from the default resolver are supplied explicitly.
     kinds = ["deps", "dev_deps"] if normal_dev else ["deps"]
@@ -59,12 +87,12 @@ def _dependencies(data, explicit_optional, normal_dev = False):
     for kind in kinds:
         for dependency in data.get(kind, []):
             if not dependency.startswith("@crates//:"):
-                shared[_workspace_edge(dependency)] = True
+                shared[_workspace_edge(dependency, passthrough)] = True
         for platform, dependencies in data.get(kind + "_by_platform", {}).items():
             branch = by_platform.setdefault(platform, {})
             for dependency in dependencies:
                 if not dependency.startswith("@crates//:"):
-                    branch[_workspace_edge(dependency)] = True
+                    branch[_workspace_edge(dependency, passthrough)] = True
     result = all_crate_deps(normal = True, normal_dev = normal_dev, cargo_only = True)
     result += sorted(shared.keys())
     branches = {
@@ -80,7 +108,7 @@ def hia_gnu_crate(role):
     """Declare one fixed feature-closed variant in its actual owning package.
 
     Args:
-        role: One of bridge, types, cognitive-types, or retrieval.
+        role: One of bridge, types, cognitive-types, retrieval, apply-patch, or arg0.
     """
     if role not in _ROLES:
         fail("unknown GNU HIA consumer role {}".format(role))
@@ -88,9 +116,10 @@ def hia_gnu_crate(role):
     if native.package_name() != package:
         fail("GNU HIA role {} belongs to {}, not {}".format(role, package, native.package_name()))
     data = DEP_DATA[package]
+    passthrough = {Label(dependency): True for dependency in _ROLE_PASSTHROUGH.get(role, [])}
     sources = native.glob(["src/**/*.rs"], exclude = data["binaries"].values())
     build_deps = []
-    if role == "bridge":
+    if role in ["bridge", "apply-patch"]:
         cargo_build_script(
             name = name + "-build-script",
             srcs = ["build.rs"],
@@ -124,13 +153,28 @@ def hia_gnu_crate(role):
         srcs = sources,
         crate_features = features,
         aliases = crate_aliases(data, RESOLVED_PLATFORMS, replacements = _REPLACEMENTS),
-        deps = _dependencies(data, explicit_optional) + build_deps,
+        deps = _dependencies(data, explicit_optional, passthrough = passthrough) + build_deps,
         edition = "2024",
         rustc_env = {"BAZEL_PACKAGE": package},
         target_compatible_with = _GNU,
         tags = ["manual"],
         visibility = ["//visibility:public"],
     )
+    if role == "arg0":
+        # Compile the complete owner's tests with the native feature, including
+        # its Rust-oracle comparisons. These tests have no source-tree fixtures.
+        rust_test(
+            name = name + "-owner-tests",
+            crate = ":" + name,
+            crate_features = features,
+            aliases = crate_aliases(data, RESOLVED_PLATFORMS, normal = True, normal_dev = True, replacements = _REPLACEMENTS),
+            deps = _dependencies(data, explicit_optional, normal_dev = True, passthrough = passthrough),
+            args = ["--include-ignored"],
+            rustc_env = {"BAZEL_PACKAGE": package},
+            target_compatible_with = _GNU,
+            tags = ["manual"],
+            visibility = ["//visibility:public"],
+        )
     if role == "retrieval":
         binary = name + "-owner-tests-bin"
         rust_test(

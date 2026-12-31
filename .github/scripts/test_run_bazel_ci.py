@@ -134,12 +134,16 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         )
         gnu_owner = "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-hia-gnu-owner-tests-bin"
         other_package = "//codex-rs/fake:hepta-memory-retrieval-hia-gnu-owner-tests-bin"
+        arg0 = "//codex-rs/arg0:arg0-unit-tests-bin"
+        arg0_gnu_owner = "//codex-rs/arg0:arg0-hia-gnu-owner-tests"
+        arg0_other_package = "//codex-rs/fake:arg0-hia-gnu-owner-tests"
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
             f"{unit}\n{retrieval}\n{gnu_owner}\n{other_package}\n"
+            f"{arg0}\n{arg0_gnu_owner}\n{arg0_other_package}\n"
             f"{native}\n{cross}\n{unix_process}\n",
             encoding="utf-8",
         )
@@ -171,6 +175,8 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                         unit,
                         retrieval,
                         other_package,
+                        arg0,
+                        arg0_other_package,
                         *integration,
                     ],
                 )
