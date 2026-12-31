@@ -1,0 +1,41 @@
+{
+  "schema": "fixed-law-probability-optimizer.source-candidate.v1",
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_REVIEW",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_freeze": {
+    "blob": "a329b40f884cfa96eefa2888c848decb95b8624f",
+    "sha256": "6d6db638362963fe56e4558143a22276ce58aaa44b1e70b4face0aacf27467b6"
+  },
+  "author_readback": {
+    "blob": "3382c55cd9e0b2f447e60506b7b8952e9662adb9",
+    "sha256": "735ade85ff6730512fb4f7d3416648cfa7ba47e68377a7b5a5b9306b6afe0484"
+  },
+  "runtime_entrypoints": [
+    "fixed_law_probability_optimizer_v1.optimize",
+    "fixed_law_probability_optimizer_v1.evaluate_at"
+  ],
+  "qualification_entry": "fixed_law_probability_optimizer_v1.fixtures.invoke",
+  "reference_path": "reference/independent_decimal.py",
+  "self_contained_python_dependency_closure": true,
+  "external_runtime_only": "Python standard library",
+  "proposed_candidate_calls": 20,
+  "proposed_max_reference_point_calls": 20,
+  "proposed_reference_analytic_calls": 5,
+  "maximum_complete_points": 20,
+  "maximum_candidate_backups": 22,
+  "maximum_reference_roots": 27,
+  "maximum_reference_h_evaluations": 7560,
+  "actual_candidate_calls": 0,
+  "actual_reference_calls": 0,
+  "actual_model_calls": 0,
+  "actual_run": null,
+  "git_ref_changes": 0,
+  "execution_permission": "DENY_ALL",
+  "natural_calibration_error": null,
+  "actual_online_planning_fee": null,
+  "notes": [
+    "M4 and probability floor1/16; not the full HCSN256-class log domain.",
+    "Qualified global gap is for this complete declared finite support catalog only.",
+    "Author's unfrozen cache-reset history is explicit; prior source/actual evidence remains unchanged."
+  ]
+}
