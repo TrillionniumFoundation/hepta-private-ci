@@ -13,10 +13,15 @@ use crate::cell_types::*;
 
 #[path = "cell_owner_fence.rs"]
 mod fence;
+#[path = "cell_owner_adoption.rs"]
+mod adoption;
+pub use adoption::{CellDefinitionAdoptionReceiptV1, CellDefinitionAdoptionV1,
+    PreparedCellDefinitionAdoptionV1};
 
 struct Partition<K: CellKernelV1> {
     snapshot: CellOwnerSnapshotV1<K>,
     receipts: Vec<CellDecisionReceiptV1>,
+    adoptions: Vec<CellDefinitionAdoptionReceiptV1>,
     pending: Option<CellInferenceAdmissionV1<K>>,
     fence: Option<crate::cell_fence::RetainedParentFenceV1>,
 }
@@ -47,6 +52,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             if partition.snapshot.revision != 0
                 || partition.snapshot.checkpoint.is_some()
                 || !partition.receipts.is_empty()
+                || !partition.adoptions.is_empty()
             {
                 return Err(CellExecutionError::CommitConflict);
             }
@@ -108,6 +114,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
                 checkpoint: None,
             },
             receipts: Vec::new(),
+            adoptions: Vec::new(),
             pending: None,
             fence: None,
         });
@@ -162,6 +169,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| p.snapshot.scope == admission.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        if partition.adoptions.iter().any(|r| r.operation_id() == &admission.operation_id) {
+            return Err(CellExecutionError::OperationConflict);
+        }
         if let Some(receipt) = partition
             .receipts
             .iter()
@@ -193,7 +203,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::InvalidInput);
         }
-        if partition.receipts.len() == self.max_receipts_per_partition
+        if partition.receipts.len() + partition.adoptions.len() == self.max_receipts_per_partition
             || partition.snapshot.revision == u64::MAX
         {
             return Err(CellExecutionError::CapacityExceeded);
@@ -254,7 +264,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::OperationConflict);
         }
-        if partition.receipts.len() == self.max_receipts_per_partition
+        if partition.receipts.len() + partition.adoptions.len() == self.max_receipts_per_partition
             || partition.snapshot.revision == u64::MAX
         {
             return Err(CellExecutionError::CapacityExceeded);
@@ -371,6 +381,9 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        if partition.adoptions.iter().any(|r| r.operation_id() == operation_id) {
+            return Err(CellExecutionError::OperationConflict);
+        }
         match partition
             .receipts
             .iter()
@@ -436,6 +449,9 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        if partition.adoptions.iter().any(|r| r.operation_id() == operation_id) {
+            return Err(CellExecutionError::OperationConflict);
+        }
         match partition
             .receipts
             .iter()
