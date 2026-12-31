@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.rank2.global_result_public_projection.v1",
+  "projection_is_not_raw_receipt": true,
+  "source": "Original reports read and SHA-verified before the local executor went offline; exact archives retained in Library.",
+  "candidate_sha256": "579ea3716bd21974a1d8eda2fe368993b689ffb63ba7f76bf966ed35a75c8a13",
+  "construction_freeze_sha256": "c3dc7e2f3fcec8e61c1a37c14bab3b1a90846e2fee50cef81acaf4c9ca4964fa",
+  "construction_result_sha256": "42183b79580bb62a416b280a824c94abf902085a2b62554b5ccd8e1376cf5641",
+  "strict_result_sha256": "31b0aa16a31154bb189610068af678570ee81e6248cc162089a15460f6e61222",
+  "strict_freeze_sha256": "a982c6b42596db81f004e5be633d1ff3f4503be83dfbfadb10f79125ab6d9585",
+  "scalar": {
+    "u": 0.02214299653798212,
+    "reciprocal": 45.16100602213839,
+    "global_minimum": [
+      "2218.148932232993647833",
+      "2218.148932232993647834"
+    ],
+    "exact_gap_approx": 3.121954814522438e-39,
+    "stored_u_proxy_gap_upper_approx": 5.580575413497697e-31,
+    "full_positive_domain_covered": true,
+    "columns": 764,
+    "lines": 32088,
+    "breakpoints": 855,
+    "segments_completed": 856,
+    "interior_segments": 1,
+    "bisections": 64,
+    "global_convexity_assumed": false,
+    "exact_float_gauge_orthogonality_assumed": false
+  },
+  "strict": {
+    "probability_admissions": 6,
+    "strict_argmax": 6,
+    "groups": 6,
+    "min_probability_lower": "0.900985592590726185",
+    "preactivation_min": [
+      "5.999999872741786828",
+      "5.999999873091143559"
+    ],
+    "admission_floor": "5.5",
+    "design_floor_6_passed": false,
+    "body_norm": [
+      "43.358112712540615700",
+      "43.358112712540615701"
+    ],
+    "head_norm": [
+      "18.390839909566660544",
+      "18.390839909566660545"
+    ],
+    "joint_norm": [
+      "47.097228480800077784",
+      "47.097228480800077785"
+    ],
+    "joint_squared": [
+      "2218.148930572686002844",
+      "2218.148930572686002845"
+    ],
+    "joint_norm_reduction": [
+      "2.175843737361455350",
+      "2.175843737361455352"
+    ],
+    "joint_norm_reduction_percent": [
+      "4.415888109691407404",
+      "4.415888109691407409"
+    ],
+    "head_formula_words": 764,
+    "unchanged_other_fields": 8,
+    "binding_keys": 90,
+    "distinct_paths": 88,
+    "bound_bytes_unchanged": true
+  },
+  "work": {
+    "global_solves": 1,
+    "new_candidates": 1,
+    "new_svd": 0,
+    "new_inverse_gelu": 0,
+    "gradient_calls": 0,
+    "f64_reference_groups": 6,
+    "receiver_calls": 3,
+    "strict_interval_groups": 6,
+    "strict_selected_multiplications": 24643584,
+    "strict_selected_additions": 24643584,
+    "strict_rational_gelu": 168,
+    "strict_exp_endpoints": 84,
+    "optimized_native_forwards": 0
+  },
+  "cost": {
+    "construction": {
+      "wall_seconds": 11.889830963999884,
+      "cpu_seconds": 11.247656,
+      "rss_kib": 110160
+    },
+    "strict": {
+      "wall_seconds": 11.941321354000138,
+      "cpu_seconds": 9.728314,
+      "rss_kib": 94576
+    },
+    "local_cpu": true,
+    "threads": 1,
+    "memory_limit_bytes": 536870912,
+    "wall_cpu_limit_seconds": 180,
+    "nested_costs_do_not_sum": true,
+    "logical_io_bytes": null,
+    "physical_io_bytes": null
+  },
+  "packets": {
+    "rank2_bytes": 37122,
+    "dense_bytes": 2359492,
+    "three_receivers_all_ten_fields_equal": true,
+    "new_timing_pairs": 0
+  },
+  "scope": {
+    "exposed_examples": 3,
+    "arrangements": 6,
+    "holdout_groups": 0,
+    "stored_f32_global_optimality": false,
+    "full_llm_encoder": false,
+    "complete_generation": false,
+    "multihost_production": false,
+    "actual_storage_gap_audit": false
+  },
+  "library_retained_archives": {
+    "source_sha256": "f382c2f8a9578b9947f81204c01ff8c896bd7626e47ca1118bebe9bc149510a7",
+    "execution_sha256": "03065f9947f963d57c34f3fab1b09a4290d397d702077c871ca6e04a7698d387",
+    "strict_public_sha256": "b5215ee433998a76a004e9fdf1334eef621a647d91f536412b5401b4a2b82d53",
+    "strict_private_sha256": "bd08f73dc5d6cd8f35a1c85d5143ff8e40c6f93b98f93c7c94d5227d0f6501bc",
+    "all_four_library_saved": true
+  }
+}
