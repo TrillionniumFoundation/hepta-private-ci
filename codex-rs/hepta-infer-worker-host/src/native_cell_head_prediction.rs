@@ -26,13 +26,10 @@ impl NativeCellHeadPredictionAttemptV1 {
     pub fn elapsed_micros(&self) -> u64 { self.elapsed_micros }
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug)]
 pub enum NativeCellHeadPredictionErrorV1 {
-    #[error("original Native source: {0}")]
-    Source(#[from] E),
-    #[error("current adopted head: {0}")]
-    Head(#[from] CellHeadAdoptionErrorV1),
-    #[error("head attempt rejected at final admission: {source}")]
+    Source(E),
+    Head(CellHeadAdoptionErrorV1),
     AfterPrediction {
         cost: NativeCellHeadPredictionAttemptV1,
         source: Box<NativeCellHeadPredictionErrorV1>,
@@ -42,6 +39,33 @@ impl NativeCellHeadPredictionErrorV1 {
     pub fn attempt(&self) -> Option<&NativeCellHeadPredictionAttemptV1> {
         match self { Self::AfterPrediction { cost, .. } => Some(cost), _ => None }
     }
+}
+
+
+impl std::fmt::Display for NativeCellHeadPredictionErrorV1 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Source(source) => write!(f, "original Native source: {source}"),
+            Self::Head(source) => write!(f, "current adopted head: {source}"),
+            Self::AfterPrediction { source, .. } =>
+                write!(f, "head attempt rejected at final admission: {source}"),
+        }
+    }
+}
+impl std::error::Error for NativeCellHeadPredictionErrorV1 {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Source(source) => Some(source),
+            Self::Head(source) => Some(source),
+            Self::AfterPrediction { source, .. } => Some(source.as_ref()),
+        }
+    }
+}
+impl From<E> for NativeCellHeadPredictionErrorV1 {
+    fn from(source: E) -> Self { Self::Source(source) }
+}
+impl From<CellHeadAdoptionErrorV1> for NativeCellHeadPredictionErrorV1 {
+    fn from(source: CellHeadAdoptionErrorV1) -> Self { Self::Head(source) }
 }
 
 pub struct NativeCellHeadPredictionV1 {
