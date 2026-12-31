@@ -1,0 +1,74 @@
+{
+  "actual_candidates": 0,
+  "actual_npz_loads": 0,
+  "actual_optimizations": 0,
+  "all_executing_sources_unchanged": true,
+  "binding": {
+    "adapter_calls": 11,
+    "core_calls_inside_tiny_adapter_cases": 4,
+    "cost": {
+      "child_peak_rss_kib": 33996,
+      "cpu_seconds": 1.568738,
+      "wall_seconds": 1.6333600250000018
+    },
+    "expected_adapter_rejections": 8,
+    "mock_operator_calls": 4,
+    "operator": {
+      "bytes": 5773,
+      "sha256": "51f4993cff7e439fef5830e6ded5aab38bce57a6c32cec1e57c475a43a07ab39"
+    },
+    "result": {
+      "bytes": 125734,
+      "sha256": "368eab24d8b94c250e2ca7477b63a98e009c589f7e5876028bef34abcd0a37ab"
+    },
+    "successful_adapter_calls": 3,
+    "test_groups": 11
+  },
+  "core": {
+    "actual_api_entries": 49,
+    "cost": {
+      "child_peak_rss_kib": 14336,
+      "cpu_seconds": 0.530931,
+      "wall_seconds": 0.6149912199998653
+    },
+    "expected_rejected_entries": 14,
+    "lossless_compact_result": {
+      "bytes": 55715,
+      "sha256": "d8613c78b9d0940da995d0946dbb50e575bb56f391d97b64751cd7f37f5aae33"
+    },
+    "nonempty_trace_entry_rejections_without_owned_trace": 1,
+    "operator": {
+      "bytes": 3404,
+      "sha256": "6f19fe73ad3cf6aa7442d414b99a4fdd0b38d0d7a32bad9649fc78e554c5fe06"
+    },
+    "parsed_json_equivalence_verified": true,
+    "raw_result": {
+      "bytes": 81302,
+      "sha256": "f34809da92ce7ae619177c0379057d9b671d4c62ab41567e6d4e22fd5da38f30"
+    },
+    "successful_entries": 35,
+    "test_groups": 12,
+    "trace_records": 48
+  },
+  "counter_note": "Core raw audit_calls counts 48 trace records; one deliberate nonempty-trace entry rejection is separate. Original records and source bytes were preserved; the core suite was not repeated.",
+  "model_forwards": 0,
+  "passed": true,
+  "real_cli": {
+    "control": {
+      "bytes": 3675,
+      "sha256": "18d32afd7db053e1b3150fe9a4350ff5df1ebf36490b1cc092e183895895cf0d"
+    },
+    "cost": {
+      "outer_cpu_seconds": 0.26218499999999995,
+      "outer_peak_child_rss_kib": 26984,
+      "outer_wall_seconds": 0.29534281000087503
+    },
+    "expected_schema_rejections": 1,
+    "file_audit_references_read": 0,
+    "npz_loads": 0,
+    "real_children": 1,
+    "real_operator_invocations": 1
+  },
+  "schema": "hepta.kappa-domination.qualification-summary.v1",
+  "scope": "Synthetic qualification only; root has accepted the core mathematics/source. File binding source review and actual read-only run remain pending."
+}

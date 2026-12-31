@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.all-kappa-ideal.aggregate-gain-bound.v1",
+  "status": "completed",
+  "inputs": {
+    "uniform": {
+      "filename": "UNIFORM_STORAGE_PUBLIC_RESULTS.json",
+      "bytes": 81543,
+      "sha256": "9921cd4933d1c6078b28798e2eb15994d4d54f5f84fd6657098ecc00e55ff75f"
+    },
+    "kappa": {
+      "filename": "KAPPA_DOMINATION_PUBLIC_RESULTS.json",
+      "bytes": 57942,
+      "sha256": "4232482833d6dce91fc0ba373821d9e0798f4a561cdec231e4bcaf0bcb3fe20d"
+    }
+  },
+  "parent_id": "ef47f59bc310b85d4c999108669dd2b8a861370708cffdc4e90db2bcbaacfa6e",
+  "artifact_sha256": {
+    "analytic": "e698ea5a5e3697c9ce0dadb83aef0fe3c3d763f79706df6661b82b50fc728b19",
+    "analytic_manifest": "6616a9e00a3eae306dd9ffbf357574f88650264e69018e0ed488caac68f75733",
+    "candidate_manifest": "d2eaf6aa2b13d90d4059d2f8b394729ae619469a9d51886fbf4c4d3240db276c",
+    "coefficients": "83e4d6cc6551fceec8a5f02c6bdafb9367764f89aea1097470c273d503061241",
+    "global_public": "42183b79580bb62a416b280a824c94abf902085a2b62554b5ccd8e1376cf5641",
+    "global_witness": "5b2a2b6e7523e7583d1d14f760288e756816c2ce6cc0875c18082af06ff9a16f",
+    "input": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "input_manifest": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+    "strict_public": "31b0aa16a31154bb189610068af678570ee81e6248cc162089a15460f6e61222",
+    "strict_witness": "ddafbadc02505937e45f46a8e6a4f3d22603a2495d9b4fb3818dfdf51d9c50c1"
+  },
+  "inherited_provenance_bindings": 90,
+  "dimensions": {
+    "feature": 768,
+    "selected": 764,
+    "constraints": 42
+  },
+  "squared_norms": {
+    "a0": {
+      "numerator_hex": "0x8fecfd6aee4f6bddb39c51a4b0f98988f1",
+      "denominator_hex": "0x400000000000000000000000000000000",
+      "decimal_lower": "35.981435461802771294",
+      "decimal_upper": "35.981435461802771295"
+    },
+    "a1": {
+      "numerator_hex": "0x1000decc170e5c037b53f88afe23dbeb9ccb1",
+      "denominator_hex": "0x4000000000000000000000000000000",
+      "decimal_lower": "4195195.188907232148200819",
+      "decimal_upper": "4195195.188907232148200820"
+    },
+    "v": {
+      "numerator_hex": "0x44f1fd85e6c7bf9a5a2d00b6a581",
+      "denominator_hex": "0x100000000000000000000000000000",
+      "decimal_lower": "0.016832342457222481",
+      "decimal_upper": "0.016832342457222482"
+    },
+    "w": {
+      "numerator_hex": "0x2c65ef30fbb7a9d6c2236dbbc821faf5",
+      "denominator_hex": "0x100000000000000000000000000000000",
+      "decimal_lower": "0.173430394610220387",
+      "decimal_upper": "0.173430394610220388"
+    },
+    "parent_body": {
+      "numerator_hex": "0x17d48465646bbf9",
+      "denominator_hex": "0x1000000000000",
+      "decimal_lower": "381.282323257702930874",
+      "decimal_upper": "381.282323257702930875"
+    },
+    "parent_head": {
+      "numerator_hex": "0x2c62d231c94f",
+      "denominator_hex": "0x1000000000000",
+      "decimal_lower": "0.173382889895318470",
+      "decimal_upper": "0.173382889895318471"
+    }
+  },
+  "candidate_energy": {
+    "numerator_hex": "0x8aa262050630f994fb4dda4c9",
+    "denominator_hex": "0x10000000000000000000000",
+    "decimal_lower": "2218.148930572686002844",
+    "decimal_upper": "2218.148930572686002845"
+  },
+  "candidate_u": {
+    "numerator_hex": "0x16aca757dd429d",
+    "denominator_hex": "0x400000000000000",
+    "decimal_lower": "0.022142996537982118",
+    "decimal_upper": "0.022142996537982119"
+  },
+  "scope": {
+    "left": {
+      "numerator_hex": "0x0",
+      "denominator_hex": "0x1"
+    },
+    "right": {
+      "numerator_hex": "0x1",
+      "denominator_hex": "0x1"
+    },
+    "has_positive_u": true,
+    "full_positive_domain_covered": true
+  },
+  "ideal_lower_scope": "all_feasible_kappa",
+  "formula": "L_all = max(0, L_h - g * V * max(0,-s)^2)",
+  "g": {
+    "numerator_hex": "0x44f1fd85e6c7bf9a5a2d00b6a581",
+    "denominator_hex": "0x100000000000000000000000000000",
+    "decimal_lower": "0.016832342457222481890472745398899045",
+    "decimal_upper": "0.016832342457222481890472745398899046"
+  },
+  "s": {
+    "numerator_hex": "-0x9a8de816c401d0d1bf63bd81c71ec655d",
+    "denominator_hex": "0x89e3fb0bcd8f7f34b45a016d4b0200000000000000",
+    "decimal_lower": "-0.000000000016310482559918152103384089",
+    "decimal_upper": "-0.000000000016310482559918152103384088"
+  },
+  "V": 201,
+  "dominated_columns": 563,
+  "total_columns": 764,
+  "L_h": {
+    "numerator_hex": "0xdda9cd962c87229222a01288d241dddd856d01e76c8bf35b33cd912922fec35883e2fe9a2081963224f7978cb697a4d68483bc494239dac023cc9bfcd0860ade4024bd44ba7173f73cc6f97f7371f8270e1b88815c029dff4e47122252ec316ed6ed4f1b2b224269f77f93dcccf42abc894d14237817d831befc9c85b8e56769d68db07ded3eb35c53701ec9d519c908c4f9439f9e9518d1607f1c441e4ea951af2a61de5",
+    "denominator_hex": "0x19951ef4ef0e368b4d85cda68759e34d3e8c0f1986cad0b01f61b9b01553816692728117eedc97de0826af1988e04c53a472f0de85df67b6f7f5cc3312b3a3f697713f8a2a2886c35dfaddfd903fc9ce4d98feaf853e2b33c21c85f0d43f0c506abfbf343ff23b64cd2af17b37712accb657400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "decimal_lower": "2218.148932232993647833071919889923342567",
+    "decimal_upper": "2218.148932232993647833071919889923342568"
+  },
+  "maximum_deficit": {
+    "numerator_hex": "0x9a8de816c401d0d1bf63bd81c71ec655d",
+    "denominator_hex": "0x89e3fb0bcd8f7f34b45a016d4b0200000000000000",
+    "decimal_lower": "0.000000000016310482559918152103384088",
+    "decimal_upper": "0.000000000016310482559918152103384089"
+  },
+  "gain_upper": {
+    "numerator_hex": "0x49430ec4b35551372b276cef04ff9b3c8ba105ab6f1748c8abc62faf0074865178d1",
+    "denominator_hex": "0x113c7f6179b1efe6968b402da9604000000000000000000000000000000000000000000000000000000000",
+    "decimal_lower": "0.000000000000000000000900065750641215",
+    "decimal_upper": "0.000000000000000000000900065750641216"
+  },
+  "L_all": {
+    "numerator_hex": "0x3bb2a2fb2f6c8d081e7fc9e1f0ad7129178fec80ed425b116e2b220ff7d1020c03dd3e21893a4820ca6d7e4888046d703d953d781484c5dda5f50932c6f1813df83bf483f7b23c33fccfcd7600ceff88355e93951b93bedf9c03236259a9aeca47b6ca6197e55e49c3e6f4d888a008ca8ba8efa62a7e007df8bcfe9f0a369335307b0900fb17727e67634ff27552fb82f639f614acaa129d2a0b8b69714812204ebc3690fa7e89508aecf71efc65397c7a965",
+    "denominator_hex": "0x6e3caf0f535e84066026a7f1d4ff79893ff833b9091907ccdd7138dbf35682c7f04707d8a092fbe75a438c86f21a916b7db81d43eb2494e3eda3fe79e5ea361cf099965b95c14d87605e66aef7612cb41a378eb4c7e7a8a6e20349c05fc541f0dd642f3b8b6125833a6e44eedb7333a8e71160eb64122558b9a87fc64b59e37400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "decimal_lower": "2218.148932232993647833071019824172701352",
+    "decimal_upper": "2218.148932232993647833071019824172701353"
+  },
+  "original_domination_passed": false,
+  "original_unmodified_lower_transfer_valid": false,
+  "additive_corrected_full_positive_domain_lower_valid": true,
+  "requires_sealed_same_geometry_audits_and_gain_theorem": true,
+  "finite_pipeline_candidate_evidence_inherited": true,
+  "new_candidates": 0,
+  "NPZ_reads": 0,
+  "model_forwards": 0,
+  "optimizer_calls": 0,
+  "packet_decodes": 0,
+  "whole_model_optimality_claimed": false,
+  "all_F32_parameter_optimality_claimed": false,
+  "source_before": {
+    "calculation": {
+      "filename": "compute_actual_gain_bound.py",
+      "bytes": 7923,
+      "sha256": "a75d76b4653022b0f7101a3f3ac40b908ade1e8e8b138675a2923e367c5af560"
+    },
+    "theory": {
+      "filename": "THEORY_ZH.md",
+      "bytes": 2652,
+      "sha256": "9e4fe50e6fc2753b02a82e311abe2f14950953722a10dd7a22a9174c6bd2c92f"
+    },
+    "independent_review": {
+      "filename": "AGGREGATE_KAPPA_GAIN_BOUND_V1_ZH.md",
+      "bytes": 3145,
+      "sha256": "76aa7164bb9179853a11e10286d881519a1358a97fc60a80200d56ba19a1ff18"
+    }
+  },
+  "source_after": {
+    "calculation": {
+      "filename": "compute_actual_gain_bound.py",
+      "bytes": 7923,
+      "sha256": "a75d76b4653022b0f7101a3f3ac40b908ade1e8e8b138675a2923e367c5af560"
+    },
+    "theory": {
+      "filename": "THEORY_ZH.md",
+      "bytes": 2652,
+      "sha256": "9e4fe50e6fc2753b02a82e311abe2f14950953722a10dd7a22a9174c6bd2c92f"
+    },
+    "independent_review": {
+      "filename": "AGGREGATE_KAPPA_GAIN_BOUND_V1_ZH.md",
+      "bytes": 3145,
+      "sha256": "76aa7164bb9179853a11e10286d881519a1358a97fc60a80200d56ba19a1ff18"
+    }
+  },
+  "source_and_input_identities_unchanged": true,
+  "work": {
+    "file_reads": 4,
+    "file_bytes_read": 278970,
+    "rational_checks": 19,
+    "rational_operations_attempted": 5,
+    "rational_operations_completed": 5,
+    "max_canonical_fraction_bits": 1426
+  },
+  "source_identity_reads": {
+    "files": 6,
+    "bytes": 27440
+  },
+  "internal_cost": {
+    "wall_seconds": 0.009008909999465686,
+    "cpu_seconds": 0.009006547000000004,
+    "peak_RSS_KiB": 11520,
+    "scope": "calculation body including sealed aggregate/source reads; excludes interpreter startup and output serialization",
+    "physical_IO_bytes": null
+  }
+}

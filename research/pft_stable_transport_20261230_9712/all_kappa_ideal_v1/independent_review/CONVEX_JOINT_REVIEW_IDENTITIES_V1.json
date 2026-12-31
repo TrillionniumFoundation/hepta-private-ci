@@ -1,0 +1,125 @@
+{
+  "aggregate_proposition": "L_all=max(0,L_old-gvv*V*max(0,-s)^2) for the same bound geometry and a full-domain slack lower bound, with gvv=0 handled separately. This review does not calculate a real-instance correction.",
+  "blocking_math_findings": [],
+  "checks": {
+    "author_grid_values_reported_and_counted_not_rerun": 1030,
+    "control_cases": 29,
+    "distance_square_formula": true,
+    "existing_success_records_checked": 21,
+    "final_work_snapshot_matches_trace": true,
+    "gap_formula": true,
+    "legacy_reference_segment_total": 38,
+    "new_segment_total": 21,
+    "nonempty_trace_entry_rejection": 1,
+    "successful_controls": 21,
+    "support_formula": true,
+    "traced_expected_rejections": 7
+  },
+  "documents": {
+    "AGGREGATE_KAPPA_GAIN_BOUND_V1_ZH.md": {
+      "bytes": 3145,
+      "lines": 38,
+      "sha256": "76aa7164bb9179853a11e10286d881519a1358a97fc60a80200d56ba19a1ff18"
+    },
+    "CONVEX_JOINT_INDEPENDENT_REVIEW_V1_ZH.md": {
+      "bytes": 7135,
+      "lines": 57,
+      "sha256": "3aac0e003872040a3217bf3d5db48acd0bbe12fbf6197e08331258b5df467264"
+    }
+  },
+  "legacy_kernel_byte_identical_to_original": true,
+  "nonblocking_execution_limitations": [
+    {
+      "file": "run_qualification.py",
+      "finding": "Qualification operator handles TimeoutExpired but not complete Popen/KeyboardInterrupt cleanup and receipt persistence. Historical successful qualification remains valid.",
+      "id": "Q1",
+      "required_for_future_actual": "Use a separately frozen robust operator with startup, interrupt, timeout, missing-result and partial-work paths; no repeat of this successful qualification is required."
+    }
+  ],
+  "review_model_forwards": 0,
+  "review_new_candidates": 0,
+  "review_new_solver_calls": 0,
+  "review_npz_loads": 0,
+  "review_old_solver_calls": 0,
+  "reviewed_files": [
+    {
+      "bytes": 5490,
+      "lines": 72,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/THEORY_ZH.md",
+      "read_mode": "full_text_read",
+      "sha256": "8d01a138cbb84121f345fbfa7ee799451735adad774f9f8eb327240c84b6f23d"
+    },
+    {
+      "bytes": 6385,
+      "lines": 148,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/convex_joint.py",
+      "read_mode": "full_text_read",
+      "sha256": "c6b4f0ec1d439e7569255a30e8c5eaf7ffb93f93c67378361684274bd8b76657"
+    },
+    {
+      "bytes": 15817,
+      "lines": 369,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/frozen_scalar.py",
+      "read_mode": "full_text_read",
+      "sha256": "df2fd2127c6f87bbcaeabdda0aef0ea1859cc3db4f04d62ca0b3f58f117f60f9"
+    },
+    {
+      "bytes": 6346,
+      "lines": 114,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/test_convex_joint.py",
+      "read_mode": "full_text_read",
+      "sha256": "7db1e8a8d19a0897c5d402883a77418cfb959eca4ecc7381f8b35c65d2051846"
+    },
+    {
+      "bytes": 3120,
+      "lines": 52,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/run_qualification.py",
+      "read_mode": "full_text_read",
+      "sha256": "c72a53aa3aa28fcc66928d7df1505dc076f67450ab5d4f35f1c9c98ce02ae1ad"
+    },
+    {
+      "bytes": 1938,
+      "lines": 13,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/QUALIFICATION_PROTOCOL_ZH.md",
+      "read_mode": "full_text_read",
+      "sha256": "bef5d7f71c6771cda3dd0f5cd2012298c130c57f269ee904b2a1711d2eae7c42"
+    },
+    {
+      "bytes": 2414,
+      "lines": 17,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/QUALIFICATION_RESULTS_ZH.md",
+      "read_mode": "full_text_read",
+      "sha256": "b2b60d3358779a58e558e6334ad050775d2e9dfc6444c544dd9c33e21c94a4fc"
+    },
+    {
+      "bytes": 211,
+      "lines": 7,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/FROZEN_SCALAR_SOURCE_IDENTITY.json",
+      "read_mode": "bytes_identity_only",
+      "sha256": "3b72d5d826ba5f845a404010365b92e252c500b57488fa60bf98bf0515f023d9"
+    },
+    {
+      "bytes": 1228,
+      "lines": 42,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/QUALIFICATION_FREEZE_V1.json",
+      "read_mode": "parsed_and_checked_existing_records",
+      "sha256": "53ec410f0f6199503db5c59f838b501fc7d286dd09a67aa0c086a6f636c488c8"
+    },
+    {
+      "bytes": 281351,
+      "lines": 8196,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/qualification_v1/RESULTS.json",
+      "read_mode": "parsed_and_checked_existing_records",
+      "sha256": "0cd8027c6b27393d220bc7af09f93a1048001356e3ab9222d9f1323c4d4c8aa0"
+    },
+    {
+      "bytes": 3391,
+      "lines": 107,
+      "path": "/dev/shm/pft971240-global-20261231/convex_joint_solver_v1/qualification_v1/OPERATOR.json",
+      "read_mode": "parsed_and_checked_existing_records",
+      "sha256": "da29057d99c1b506ad63461b65b788d06744d02a7dbcf9562d2bd970ea32ca0c"
+    }
+  ],
+  "schema": "hepta.convex-joint.independent-review.v1",
+  "verdict": "accept_exact_ideal_math_and_implementation_with_stated_domain"
+}
