@@ -1,22 +1,23 @@
 {
   "schema": "hepta.cell-ubuntu-qualification-request.v1",
-  "request_id": "cell-continual-native-round10-adoption-public-mcp-20261230-b949",
+  "request_id": "cell-continual-native-round11-mcp-training-fix-20261230-b949",
   "source_mode": "exact_event_head",
-  "purpose": "Qualify original Cell partition/bundle adoption, retained training Replay and independently revoked next-input use, actual next-request numeric output, and bounded real MCP capture/replay together with the existing two-matrix encoder and strict dual update gates.",
-  "integration_source_parent": "578d07935c547ef93b6b86994ae099575265b8b3",
-  "pre_activation_evidence_commit": "d5607d021ddc36ad08e8c9e3e525ae0f5a32c7db",
-  "previous_source": "3ace02f432189cd09e35619469708c59909ab342",
-  "previous_run": 52870483688,
-  "previous_job": 163674417225,
+  "purpose": "Qualify original adoption/next-request consumption plus unique original MCP call training through the selected two-matrix encoder, dual objective and writable Cell owner, after fixing undeclared Worker error derives.",
+  "integration_source_parent": "272030d44967cd44a8ead9f5e539e3ef8d2e580b",
+  "pre_activation_evidence_commit": "13496cb86e2007f3025e56e4653d68606187d0e6",
+  "previous_source": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+  "previous_run": 52880171570,
+  "previous_job": 163706689641,
   "previous_attempt": 1,
-  "previous_terminal": "success",
+  "previous_terminal": "failure",
   "previous_rust_tests": {
-    "passed": 1070,
-    "failed": 0
+    "passed": 695,
+    "failed_assertions": 0,
+    "compile_blocked_stages": 4
   },
   "previous_postprocess": {
-    "fix_exit_code": 0,
-    "fmt_exit_code": 0,
+    "status": "not_started",
+    "reason": "all_native_stages_must_pass",
     "retested": false
   },
   "native_stage_targets": [
@@ -26,22 +27,27 @@
     "native_q24_encoder",
     "native_public_mcp_projection"
   ],
-  "minimum_native_stage_tests": 18,
+  "minimum_native_stage_tests": 20,
   "minimum_worker_capture_stage_tests": 6,
-  "expected_roster_path": "research/decentralized_cell_continual_20261229_b949/integration/ubuntu_native_round10_20261230/EXPECTED_ROSTER.json",
+  "expected_roster_path": "research/decentralized_cell_continual_20261229_b949/integration/ubuntu_native_round11_20261230/EXPECTED_ROSTER.json",
   "expected_roster_is_not_execution_result": true,
   "local_python_control_tests": {
     "passed": 13,
     "failed": 0,
     "rust_commands_executed": 0,
     "source_unchanged": true,
-    "tool_receipt_path": "research/decentralized_cell_continual_20261229_b949/integration/ubuntu_native_round10_20261230/CONTROLS_EXECUTION_TOOL_RECEIPT.json",
-    "separate_mock_stdout_body_recovered": false
+    "original_child_exit_code": 0,
+    "observer_wrapper_exit_code": 1,
+    "observer_parser_reconciled_from_complete_original_logs": true,
+    "readback_path": "research/decentralized_cell_continual_20261229_b949/integration/ubuntu_native_round11_20261230/CONTROLS_LOG_READBACK.json",
+    "separate_mock_stdout_body_recovered": true,
+    "test_rerun": false
   },
   "original_shared_budget_seconds": 6600,
   "same_source_cli_required": true,
   "workflow_changed": false,
   "dependencies_changed": false,
   "mac_unknown_job_is_not_replayed": true,
-  "commands_are_fixed_in_reviewed_workflow": true
+  "commands_are_fixed_in_reviewed_workflow": true,
+  "last_successful_source": "3ace02f432189cd09e35619469708c59909ab342"
 }

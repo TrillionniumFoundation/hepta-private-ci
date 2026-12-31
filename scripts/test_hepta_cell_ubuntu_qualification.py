@@ -97,7 +97,7 @@ class AdmissionTests(unittest.TestCase):
         )
         original = terminal_record(stage)
         self.assertTrue(qualification.passed(original, stage, FROZEN))
-        for passed_tests in (0, 3, 14, 15, 17):
+        for passed_tests in (0, 3, 14, 15, 17, 18, 19):
             with self.subTest(passed_tests=passed_tests):
                 record = {**copy.deepcopy(original), "observed_passed_tests": passed_tests}
                 self.assertFalse(qualification.passed(record, stage, FROZEN))
@@ -108,7 +108,7 @@ class AdmissionTests(unittest.TestCase):
             with self.subTest(omitted_target=omitted_target):
                 record = {**copy.deepcopy(original), "command": old_command}
                 self.assertFalse(qualification.passed(record, stage, FROZEN))
-        for old_minimum in (3, 15):
+        for old_minimum in (3, 15, 18):
             record = {**copy.deepcopy(original), "minimum_tests": old_minimum}
             self.assertFalse(qualification.passed(record, stage, FROZEN))
 
