@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.theta-mode-q48.inference-consumer.protocol.v1",
+  "base_commit": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "upstream_model_sha256": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+  "native_image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "native_source_sha256": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+  "compiler_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "seed": 20261230,
+  "dtype_device": "F64 CPU Linux x86-64, explicit torch.no_grad",
+  "acceptance_atol_rtol": [2e-9, 2e-11],
+  "purpose": "Execute the existing validated scalar HIA image inside an explicit full-model inference consumer, comparing every returned tensor against the actual frozen original IntegratedHX.",
+  "full_cases_batch_time_width_dt_state": [[1, 1, 1, 0.125, "default"], [2, 7, 3, 0.125, "nonzero"], [1, 16, 3, 0.03125, "default"], [1, 12, 2, 1.0, "nonzero"], [1, 9, 1, 0.125, "high_q"]],
+  "high_q_initial_range": [2048, 2048.5],
+  "resume_case": {"batch": 1, "time": 17, "width": 3, "dt": 0.125, "state": "high_q", "prefix_steps": 7, "fresh_os_process": true, "save_and_reload": "strict state_dict plus F64 three-tensor carried state, width and dt", "comparisons": ["native monolithic versus original", "cross-process prefix/suffix composition versus original", "cross-process composition versus native monolithic"]},
+  "host_rejections": ["grad_enabled", "float32", "non_cpu", "wrong_initial_shape", "nonfinite_drive", "negative_q", "q_above_bound", "negative_drive", "drive_above_bound", "zero_rate", "nonfinite_weight", "zero_dt", "gain_above_one", "first_step_output_bound", "later_step_output_bound"],
+  "host_guard_acceptance": "Every invalid argument is rejected before an offending ctypes call. The later-step output-bound case performs 111 valid first-step calls, then rejects before the next call. No input mutation is allowed.",
+  "planned_check_count": 21,
+  "expected_valid_native_calls": 25197,
+  "state_precision": "Keep original F64 state API and report max native-word to F64 export/requantization delta. Q48 integers above 2^53 need not survive bit-for-bit; continuation is an approximate F64 contract, not exact Q48 state persistence. A typed HIA checkpoint must retain u64 words and coefficient/profile identity.",
+  "evidence_policy": "Create-only result directory; snapshot new source/protocol before first execution, retain failures and process return code; record binary and frozen-source hashes before/after; do not rerun prior native/49-check/15-check suites.",
+  "scope": "HIA executes only one positive scalar Q48 recurrence. Host performs validation, integer output-domain precheck, quantization, exp/expm1 coefficients, loops and weighted readout; remaining model is Torch. No gradients, automatic detach, fallback, training, quality/performance claim, complete-model HIA, durable owner or RSI claim."
+}

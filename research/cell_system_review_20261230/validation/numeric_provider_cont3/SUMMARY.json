@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.cell.numeric-provider-cont3-summary.v1",
+  "baseline_head": "995b8928f27d51a05ace1cfd6d0f97861e640618",
+  "baseline_tree": "fdccee9cb2634ed33103b6331a22f9717716dc79",
+  "execution_host": "HeptaRuntime rog Linux",
+  "tested_source_sha256": "944f9cb76bfcf201e71e1ec42037ba89917bc7d8d73a28589cad232f6becbe36",
+  "normalized_source_sha256": "9dd1ee1fa110f46d514c1d9877a248b68910dd0a5e3bcf01c4ebf0c218179a95",
+  "first_test_attempt": {
+    "neuron_passed": 4,
+    "neuron_skipped": 393,
+    "worker_host_passed": 5,
+    "worker_host_skipped": 178,
+    "failed": 0,
+    "all_16_source_hashes_unchanged": true
+  },
+  "first_normalization": {
+    "exit_code": 101,
+    "reason": "ENOSPC after package-cache lock wait",
+    "all_16_tested_source_hashes_unchanged": true
+  },
+  "normalization_recovery": {
+    "fix_exit_code": 0,
+    "fmt_exit_code": 0,
+    "CARGO_INCREMENTAL": "0",
+    "changed_paths": [
+      "codex-rs/hepta-neuron/src/hcsn_numeric_affine.rs",
+      "codex-rs/hepta-neuron/src/hcsn_numeric_projected.rs",
+      "codex-rs/hepta-neuron/src/hcsn_numeric_projected_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_runtime_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_provider_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_cell_v1.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_cell_test_support.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_cell_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_cell_fault_tests.rs"
+    ],
+    "unexpected_tracked_edits": [],
+    "tests_rerun": false
+  },
+  "actual_provider_observations": [
+    {
+      "polarity": 1,
+      "latency_micros": 167,
+      "process_rss_bytes": 73674752,
+      "numeric_vec_payload_bytes": 512
+    },
+    {
+      "polarity": -1,
+      "latency_micros": 83,
+      "process_rss_bytes": 75968512,
+      "numeric_vec_payload_bytes": 512
+    }
+  ],
+  "scope": {
+    "real_affine": "32x32 Q24 with bounded L1 rows",
+    "real_bridge": "existing FinalUse, Assigned, dual WALs, Cell staged commit",
+    "recurrent_fixture": "width4, one block",
+    "cold_retry": "same-process close/reopen",
+    "issuer_selection_admission_calibration": "explicit fixtures, not deployed authority",
+    "queue_clock": "deterministic monotonic fixture",
+    "latency": "provider call, not full local HCSN/Cell service time",
+    "memory": "RSS sample and numeric Vec payload, not peak allocator measurement",
+    "prediction": "fixed zero external baseline"
+  },
+  "not_established": [
+    "Product Agentd routing or adoption",
+    "Live Cell split or route CAS",
+    "Learned provider/full RSI",
+    "Whole-model HIA"
+  ],
+  "prior_hcsn_and_ingress_tests_rerun": false
+}

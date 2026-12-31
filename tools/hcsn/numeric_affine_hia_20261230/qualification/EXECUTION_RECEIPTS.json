@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.numeric-affine.native-execution-receipts.v1",
+  "compiler_pin": {
+    "head": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "tree": "189b18b3532ac745743e4deed2d560ec10250f27",
+    "status": ""
+  },
+  "stages": [
+    {
+      "name": "first_build_missing_sparse_ABI_resource",
+      "status": {
+        "at_unix_ms": 1798696226862,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2caa64c4f-13a23-1cad",
+        "launch_nonce": "7d88a993870c71f00783f1780adb6101",
+        "log_bytes": {
+          "stderr": {
+            "seen": 2408,
+            "stored": 2408
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "audit_recorded": true,
+        "job_id": "1a2caa64c4f-13a23-1cad",
+        "stderr": {
+          "eof": true,
+          "next_offset": 2408,
+          "offset": 0,
+          "size": 2408,
+          "text": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-native-affine-v1/source/qualify.py\", line 193, in <module>\n    run(args.compiler, args.output)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-native-affine-v1/source/qualify.py\", line 63, in run\n    build = build_program_machine(core.as_dict(), image, kind=\"shared\", linker=\"cc\")\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/hepta/hia_program_native.py\", line 1106, in build_program_machine\n    image = emit_program_machine(program, target=target, machine_plan=machine_plan,\n                                 foreign_buffer_exports=foreign_buffer_exports)\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/hepta/hia_program_native.py\", line 784, in emit_program_machine\n    return _emit_program_machine_scoped(program, target=target, machine_plan=machine_plan,\n                                        foreign_buffer_exports=foreign_buffer_exports)\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/hepta/hia_program_native.py\", line 800, in _emit_program_machine_scoped\n    return _emit_program_machine_with_encoding(\n        program, target=target, machine_plan=machine_plan,\n        foreign_buffer_exports=foreign_buffer_exports, _source_capture=source_capture)\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/hepta/hia_program_native.py\", line 852, in _emit_program_machine_with_encoding\n    before = _implementation_hash()\n  File \"/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/hepta/hia_program_native.py\", line 106, in _implementation_hash\n    digest.update(b'core-lowering-abi\\0' + _source_resource_path('docs/HIA_CORE_LOWERING_ABI.json').read_bytes() + b'\\0')\n                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 778, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/hepta-cell-audit-fa4e20ba-hia-compiler-62649/docs/HIA_CORE_LOWERING_ABI.json'\n"
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "sparse_docs_fetch_timeout",
+      "status": {
+        "at_unix_ms": 1798696454853,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 124,
+        "job_id": "1a2caa7f350-13a23-1cf5",
+        "launch_nonce": "6ed8176612ee87311c3f52e212e91b1d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "timed_out",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": true
+      },
+      "streams": {
+        "audit_recorded": true,
+        "job_id": "1a2caa7f350-13a23-1cf5",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "qualified_after_exact_pinned_ABI_materialization",
+      "status": {
+        "at_unix_ms": 1798696691211,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2caad2a6d-13a23-1ddd",
+        "launch_nonce": "d44f8c6503e0721342050d6810494477",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3895,
+            "stored": 3895
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "audit_recorded": true,
+        "job_id": "1a2caad2a6d-13a23-1ddd",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 3895,
+          "offset": 0,
+          "size": 3895,
+          "text": "{\"boundary_mac_cases\": 597, \"build_sha256\": \"ab6f92900372c29d29164c1ef546af3c01adfbafe55fa1ee895efb43b152aa6e\", \"compile_wall_seconds\": 0.08458145798067562, \"compiler_after\": {\"head\": \"62649f3b05e84ef1309837de52958ca6df8fb923\", \"status\": \"\", \"tree\": \"189b18b3532ac745743e4deed2d560ec10250f27\"}, \"compiler_before\": {\"head\": \"62649f3b05e84ef1309837de52958ca6df8fb923\", \"status\": \"\", \"tree\": \"189b18b3532ac745743e4deed2d560ec10250f27\"}, \"compiler_modules\": {\"hepta\": {\"path\": \"hepta/__init__.py\", \"sha256\": \"43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec\"}, \"hepta.hia_agent_assembly\": {\"path\": \"hepta/hia_agent_assembly.py\", \"sha256\": \"2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7\"}, \"hepta.hia_core_api\": {\"path\": \"hepta/hia_core_api.py\", \"sha256\": \"fb097d6cfbe509554b8a011c327f698e047629d77e74f0e9307604bf03d976d8\"}, \"hepta.hia_program_native\": {\"path\": \"hepta/hia_program_native.py\", \"sha256\": \"6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c\"}}, \"core_sha256\": \"d8bd04b70ba589f904eb7d579a1d0b60e1a367032a75007d9a8490fa8c354b7c\", \"evidence_sha256\": \"784ef6a47b9ca7d63946bd6eff611ec6f28fcab6a9a76c82eaf28e35c55ad8ad\", \"evidence_uncompressed_sha256\": \"4415f2b85f8099e57a72935c16622db4d474b3b32969477bf4faee5cb981d015\", \"guard_children\": [{\"args\": [16777217], \"export\": \"bias\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-16777217], \"export\": \"bias\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-9223372036854775808], \"export\": \"bias\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [281474976710657, 0, 0], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-281474976710657, 0, 0], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [0, 16777217, 0], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [0, 0, -16777217], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [281474976710656, 1, 1], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-281474976710656, -1, 1], \"export\": \"mac\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [281474976710657], \"export\": \"round\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-281474976710657], \"export\": \"round\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}, {\"args\": [-9223372036854775808], \"export\": \"round\", \"returncode\": -6, \"stderr\": \"\", \"stdout\": \"\"}], \"host_work\": [\"matrix/row iteration\", \"row L1 admission\", \"array storage and ABI transport\"], \"image_bytes\": 15392, \"image_sha256\": \"8d45da02447fe22facf51362925e935681124df39202ff7faef0a388ae4823e2\", \"matrix_cases\": 134, \"matrix_output_values\": 4288, \"max_integer_error\": 0, \"native_call_trace_sha256\": \"0743ea5a8090690a292f9f9ee2180fb777930653fcf1569990f903cc6deaca99\", \"native_calls_by_export\": {\"bias\": 4297, \"mac\": 149813, \"round\": 16372}, \"not_established\": [\"whole matrix loop native\", \"installed provider or Cell owner uses this ELF\", \"whole HCSN native\", \"self-hosted compiler\", \"backend refinement proof\", \"RSI task improvement\"], \"passed\": true, \"peak_parent_rss_kib\": 51996, \"platform\": \"Linux-7.0.0-48-generic-x86_64-with-glibc2.43\", \"primitive_cases_retained\": 24690, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\", \"qualification_parent_cpu_seconds\": 0.590104096, \"qualification_wall_seconds\": 14.021980823978083, \"schema\": \"hepta.hcsn.numeric-affine-q24.native-result.v1\", \"scientific_model_forward_calls\": 0, \"source_sha256\": {\"MATHEMATICS_ZH.md\": \"eb20fa1e36ad63fd4a6a9e3e87478c1f4eb4dedbe0f8e9024dfd553d3c66a015\", \"PROTOCOL.json\": \"83bc6d4655d03cb2afda0b8b86f38b30b61b08ddc677fa7f706e5f929986e9a5\", \"affine_q24.hepta\": \"23db960267ceb86d3f247c3bf82c4b88cbe706c08dd11a78bf5e91495dcb539e\", \"qualify.py\": \"8f1858615dd120047a310ee3acdcf9691f69ee71861f2d9705eb59d9baedbb1f\"}, \"sources_unchanged\": true, \"successful_native_calls\": 170482}\n"
+        }
+      }
+    }
+  ],
+  "resolved_abi_git_blobs": [
+    {
+      "path": "docs/HIA_CORE_LOWERING_ABI.json",
+      "sha": "c44d5f4b25c81455aff0b4af1a9790a61b526be5"
+    },
+    {
+      "path": "docs/HIA_CORE_EMITTER_ABI.json",
+      "sha": "0b7e457dce794039351a5cb96a47c3bea0f42004"
+    },
+    {
+      "path": "docs/HIA_BYTE_WRAPPER_ABI.json",
+      "sha": "f7fc56ef15b09ff456e6869548bbfbca75fe52d5"
+    },
+    {
+      "path": "docs/HIA_MACHINE_OBJECT_ABI.json",
+      "sha": "e08d0fbb89fde64832bf1f95152cf0434589d3e6"
+    }
+  ],
+  "evidence_zip": {
+    "bytes": 1144772,
+    "sha256": "eecda241d7983b990465617ffc8335fc4c6fe8fc63206a6e7678c88228f5e95d",
+    "git_blob_sha": "7d0d5e56754577eb56c5cc791b17ee3bd871fdce"
+  },
+  "interpretation": "The first attempt made no native calls; exact ABI resources were restored without editing compiler code. The second run passed. Parent CPU excludes child CPU."
+}

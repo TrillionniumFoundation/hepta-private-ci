@@ -76,6 +76,8 @@ pub struct PlasticityRuntimeHandleV1 {
 }
 
 impl PlasticityRuntimeHandleV1 {
+    /// `now` is retained for caller compatibility, not used as an admission
+    /// clock. The native owner samples Unix milliseconds after dequeueing.
     pub async fn propose_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,
@@ -95,6 +97,8 @@ impl PlasticityRuntimeHandleV1 {
             .map_err(|_| PlasticityRuntimeCallErrorV1::Closed)?
     }
 
+    /// Like parameter proposals, queued topology requests are checked against
+    /// the native owner's processing time, not the caller's captured `now`.
     pub async fn propose_topology(
         &self,
         request: TopologyPlasticityProductRequestV1,
@@ -249,14 +253,18 @@ pub(crate) fn compose_plasticity_runtime_v1(
 }
 
 #[cfg(test)]
-pub(crate) fn spawn_plasticity_runtime_v1(
+pub(crate) fn spawn_plasticity_runtime_v1<C>(
     state: Arc<AgentdState>,
     owner: Option<PlasticityRuntimeOwnerV1>,
     cancellation: CancellationToken,
-) -> tokio::task::JoinHandle<Result<(), AgentdError>> {
+    clock: C,
+) -> tokio::task::JoinHandle<Result<(), AgentdError>>
+where
+    C: FnMut() -> Result<u64, AgentdError> + Send + 'static,
+{
     tokio::spawn(async move {
         match owner {
-            Some(owner) => owner.run(state, cancellation).await,
+            Some(owner) => owner.run_with_clock(state, cancellation, clock).await,
             None => {
                 // Plasticity is opt-in. The absence of an explicitly composed
                 // owner means this generation has no proposal writer.
@@ -269,10 +277,23 @@ pub(crate) fn spawn_plasticity_runtime_v1(
 
 impl PlasticityRuntimeOwnerV1 {
     pub(crate) async fn run(
-        mut self,
+        self,
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
     ) -> Result<(), AgentdError> {
+        self.run_with_clock(state, cancellation, crate::authbus_ingress::now_ms)
+            .await
+    }
+
+    async fn run_with_clock<C>(
+        mut self,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+        mut clock: C,
+    ) -> Result<(), AgentdError>
+    where
+        C: FnMut() -> Result<u64, AgentdError> + Send,
+    {
         loop {
             let command = tokio::select! {
                 _ = cancellation.cancelled() => return Ok(()),
@@ -285,17 +306,26 @@ impl PlasticityRuntimeOwnerV1 {
                 return Ok(());
             };
 
-            let ready = state.plasticity_admission_ready()?;
+            if !state.plasticity_admission_ready()? {
+                match command {
+                    PlasticityRuntimeCommandV1::Parameter { response, .. } => {
+                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
+                    }
+                    PlasticityRuntimeCommandV1::Topology { response, .. } => {
+                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
+                    }
+                }
+                continue;
+            }
+            // Queue delay must not extend a receipt or signer's validity. A
+            // clock failure terminates this owner before either writer is called.
+            let now = clock()?;
             match command {
                 PlasticityRuntimeCommandV1::Parameter {
                     request,
-                    now,
+                    now: _submitted_at,
                     response,
                 } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
                     let result = propose_agentd_plasticity_v1(
                         *request,
                         &self.artifacts,
@@ -312,13 +342,9 @@ impl PlasticityRuntimeOwnerV1 {
                 }
                 PlasticityRuntimeCommandV1::Topology {
                     request,
-                    now,
+                    now: _submitted_at,
                     response,
                 } => {
-                    if !ready {
-                        let _ = response.send(Err(PlasticityRuntimeCallErrorV1::Unavailable));
-                        continue;
-                    }
                     let result = propose_agentd_topology_plasticity_v1(
                         *request,
                         &self.artifacts,

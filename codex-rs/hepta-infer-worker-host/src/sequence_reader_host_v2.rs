@@ -216,3 +216,12 @@ impl SequenceReaderHostV2 {
 mod cell_bridge;
 pub use cell_bridge::CellSequenceBridgeErrorV1;
 pub use cell_bridge::CellSequenceDispatchV1;
+
+#[path = "hcsn_numeric_cell_v1.rs"]
+mod hcsn_numeric_cell;
+pub use hcsn_numeric_cell::HcsnNumeric32BridgeErrorV1;
+pub use hcsn_numeric_cell::HcsnNumeric32DispatchV1;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "hcsn_readout_owner_tests.rs"]
+mod hcsn_readout_tests;

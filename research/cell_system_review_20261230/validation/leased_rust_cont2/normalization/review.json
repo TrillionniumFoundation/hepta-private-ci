@@ -1,0 +1,32 @@
+{
+  "changed_paths": [
+    "codex-rs/hepta-neuron/BUILD.bazel",
+    "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_checkpoint.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_golden_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_math.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_model.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_owner_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_readback_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_smoke_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_leased_update_tests.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "diff_raw_bytes": 118080,
+  "diff_raw_sha256": "30e999ee036d2d4ce58fd7a788b69ba00438abf37dd7dd90134cb8e0a66424a5",
+  "golden_f64_bits_identical": true,
+  "golden_literal_f64_sequence_sha256": "7ba5cd0fef461d8c47a9217e9553c12a9edbfdc5588987b5e99658374098f14f",
+  "golden_numeric_tokens": 617,
+  "golden_rewritten_literals": 331,
+  "other_clippy_fix": "Remove one redundant first.clone() in hcsn_leased_tests.rs; formatting includes module/import ordering and layout.",
+  "schema": "hepta.leased-rust-normalization-review.v1",
+  "scope_only": true,
+  "smoke64_binary_unchanged": true,
+  "tests_rerun_after_fix_or_fmt": false,
+  "warnings_left_in_preexisting_source": [
+    "cell_temporal_split_fault_tests.rs:47 type_complexity",
+    "cell_temporal_split_fault_tests.rs:435 cloned_ref_to_slice_refs"
+  ]
+}

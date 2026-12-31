@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.readonly-compute-probe.v1",
+  "started_at": "2026-12-31T06:12:13.992432+00:00",
+  "finished_at": "2026-12-31T06:12:19.694775+00:00",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "evaluate",
+    "--provider",
+    "kaggle",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "1800",
+    "--json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.7023346640053205,
+  "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-31T06:12:19.663962+00:00\",\"failure_diagnostic\":{\"api_error_code\":401,\"api_error_status\":\"UNAUTHENTICATED\",\"http_status\":401,\"remote_effect_unknown\":true,\"rpc_action\":\"refresh\"},\"observed_at\":\"2026-12-31T06:12:14.285251+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-31T06:12:19.456879+00:00\",\"failure_diagnostic\":{\"api_error_code\":401,\"api_error_status\":\"UNAUTHENTICATED\",\"http_status\":401,\"remote_effect_unknown\":true,\"rpc_action\":\"refresh\"},\"observed_at\":\"2026-12-31T06:12:14.286769+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"tomas\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-31T06:12:18.987191+00:00\",\"failure_diagnostic\":{\"api_error_code\":401,\"api_error_status\":\"UNAUTHENTICATED\",\"http_status\":401,\"remote_effect_unknown\":true,\"rpc_action\":\"refresh\"},\"observed_at\":\"2026-12-31T06:12:14.287257+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}}],\"elapsed_seconds\":5.38,\"observed_at\":\"2026-12-31T06:12:19.664281+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n",
+  "stderr": "",
+  "action_scope": "read-only evaluate; no plan, allocate, bind, execute or cancellation"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hcsn.registered-numeric32-qualification.v1",
+  "status": "frozen-before-first-run",
+  "baseline_head": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "package": "codex-hepta-neuron",
+  "selector": "test(hcsn_numeric_ingress::tests)",
+  "expected_test_count": 6,
+  "old_hcsn_tests_rerun": false,
+  "profile": {
+    "source_profiles": ["hnmf-ppm-toward-zero-v1", "signed-q24-nearest-ties-even-v1", "signed-q32-nearest-ties-even-v1"],
+    "target_profile": "signed-q24-nearest-ties-even-v1",
+    "unit": "dimensionless",
+    "shape": [32],
+    "target_minimum_raw": -16777216,
+    "target_maximum_raw": 16777216,
+    "event_bytes": 361,
+    "normalization": "exact immutable registry definition, not an arbitrary nonzero digest",
+    "registry": "exact immutable generation identity; authentication remains with host",
+    "rounding_oracle": "independently enumerated signed Q32 half ties, endpoints and adjacent values",
+    "error_bound_check": "exact rational equality to one half Q24 ULP"
+  },
+  "tests": [
+    "registered_q32_conversion_reaches_real_staging_but_no_pending_or_dispatch",
+    "registry_and_source_schema_are_required_without_widening_input_budget",
+    "malformed_envelopes_and_stale_context_do_not_change_owner_or_witness",
+    "original_source_and_conversion_are_bound_even_when_q24_values_are_equal",
+    "existing_pending_retries_require_exact_input_and_survive_cold_reopen",
+    "wrapper_preserves_checkpoint_semantics_but_rejects_old_body_lineage"
+  ],
+  "invariants": [
+    "actual CellPopulationRun preparation and file-backed witness/journal",
+    "full owner snapshots and complete journal/witness bytes equal before and after read-only operations",
+    "no model port, NumericControl, manufactured model receipt or resource sample",
+    "readiness gate BackendContractMissing; no public dispatch token from adapter",
+    "original operation id retained across changed source and conversion provenance",
+    "existing explicit pending admission retains exact/conflicting retry semantics after cold reopen",
+    "no automatic input-budget widening or old encoder alias"
+  ],
+  "scope_exclusions": [
+    "not a deployed Agentd owner",
+    "not a complete real inference provider",
+    "not authority/source authenticity or registry freshness qualification",
+    "not completed-inference replay or worker FinalUse qualification",
+    "not full-model HIA, training or RSI",
+    "not a local HCSN compute-cost measurement"
+  ],
+  "failures": "retain first compile/runtime failures; do not weaken profile, lineage, guard or equality checks to pass",
+  "normalization": "after scoped tests, run scoped fix and fmt; do not rerun tests after final normalization"
+}

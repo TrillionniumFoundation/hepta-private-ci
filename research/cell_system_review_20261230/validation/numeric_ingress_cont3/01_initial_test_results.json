@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.registered-numeric32-ingress-validation.v1",
+  "baseline_head": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "baseline_tree": "e8cbea63b5465b52143710f80c3fc09b6f0e2d76",
+  "bundle_sha256": "6467a786af54bd406e4661f3237a4db3d5cd71cfe6aa881f35fbaccbf646e0d9",
+  "source_files": {
+    "codex-rs/hepta-neuron/src/lib.rs": "32a8f8a8ad03f95717c106b4d1025a5df359233ea1deaf5aa501f20ab2f63e07",
+    "codex-rs/hepta-neuron/src/hcsn_numeric_ingress.rs": "f78f6f6bb3b668ba7609b0529ff5c319d89fa0c4e9cd547c98ed18e48d186ca5",
+    "codex-rs/hepta-neuron/src/hcsn_numeric_profile.rs": "b09c2cf0c18be911cfdf59a781dfb553304ae676715e272497846c2003b83c22",
+    "codex-rs/hepta-neuron/src/hcsn_numeric_ingress_tests.rs": "ebef30724e1c828b33c5f80964db6ee9de78f2e4f41172cde4bf2e99630b0f8a",
+    "codex-rs/hepta-neuron/src/hcsn_numeric_test_support.rs": "d7305129f5ef591874d2e11f99b4f1b372631a5116369093a3327256d627c252",
+    "codex-rs/hepta-neuron/fixtures/hcsn_numeric_ingress/README_ZH.md": "e29e73385e1d76d22f58fd531b09120b6a6f685ad8e772a2617c1e51f9614f88",
+    "codex-rs/hepta-neuron/fixtures/hcsn_numeric_ingress/RUST_PROTOCOL.json": "5cb463f15d68ab21ab1755d07870f3ef8ef4943fea681fa2684668cee3e04074"
+  },
+  "expected_tests": 6,
+  "cargo_target_dir": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont2-target",
+  "cargo_build_jobs": 4,
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--locked",
+    "--retries",
+    "0",
+    "--cargo-profile",
+    "ci-test",
+    "--success-output",
+    "immediate",
+    "-E",
+    "test(hcsn_numeric_ingress::tests)"
+  ],
+  "returncode": 0,
+  "wall_seconds": 14.265430931991432,
+  "logs": {
+    "stdout": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-numeric-ingress-v1-evidence/test.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-numeric-ingress-v1-evidence/test.stdout.log.gz",
+      "gzip_bytes": 36
+    },
+    "stderr": {
+      "path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-numeric-ingress-v1-evidence/test.stderr.log",
+      "bytes": 3483,
+      "sha256": "77d79bcf8b543a6457c847c16d27b510233434f67f9432f4a1aaa7dbbb769e30",
+      "gzip": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-numeric-ingress-v1-evidence/test.stderr.log.gz",
+      "gzip_bytes": 1067
+    }
+  },
+  "six_tests_passed": true,
+  "source_unchanged": true,
+  "passed": true
+}

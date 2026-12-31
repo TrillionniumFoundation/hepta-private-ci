@@ -112,6 +112,7 @@ async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_write
             Arc::clone(&state),
             owner,
             cancellation.clone(),
+            || Ok(50),
         );
         let _stop_on_drop = StopOwnerOnDrop {
             cancellation: cancellation.clone(),
@@ -157,3 +158,6 @@ async fn plasticity_owner_rejects_each_closed_prerequisite_without_durable_write
         assert_eq!(proposal_file_bytes(&files), before);
     }
 }
+
+#[path = "plasticity_runtime_clock_tests.rs"]
+mod clock_tests;

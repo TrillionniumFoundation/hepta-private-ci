@@ -1,0 +1,650 @@
+{
+  "schema": "hepta.theta-q48.exact-state.qualification.v1",
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "source_sha256": {
+    "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+    "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+    "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+    "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+    "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+    "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+    "tools/hcsn/streaming_theta_20261230/native/qualify_inference_adapter.py": "217c0eaf2133f0ea34a30712f7fc72bf1a71fadb35ff2396391c1a90afd02eed",
+    "tools/hcsn/streaming_theta_20261230/native/INFERENCE_PROTOCOL.json": "4fb44cabae1b9b1d210075c9eb0c49f9627a2fadcbcbc0f51d4be50e51e9987c",
+    "tools/hcsn/streaming_theta_20261230/native/theta_mode_q48.hepta": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+    "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+    "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+    "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+  },
+  "protocol_sha256": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+  "checks": [
+    {
+      "name": "codec_exact_roundtrip",
+      "passed": true,
+      "details": {
+        "words": [
+          0,
+          1,
+          16777215,
+          9007199254740991,
+          9007199254740992,
+          1152921504606846975,
+          1152921504606846976
+        ],
+        "bytes": 492,
+        "sha256": "235729db78753043ffd2ee916d6770157c6d1356a439eca8db6f3b691993a1c3",
+        "profile_fingerprint": "915bbd363df17022bd81153983e9b733146e438fae1dd746fef551e3a3d88754",
+        "immutable": true
+      }
+    },
+    {
+      "name": "codec_reject_version",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "unsupported state codec version or flags"
+      }
+    },
+    {
+      "name": "codec_reject_flags",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "unsupported state codec version or flags"
+      }
+    },
+    {
+      "name": "codec_reject_zero_batch",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "invalid checkpoint shape or count"
+      }
+    },
+    {
+      "name": "codec_reject_count_over_cap",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "invalid checkpoint shape or count"
+      }
+    },
+    {
+      "name": "codec_reject_count_mismatch",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint shape/profile/count mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_truncated",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint exact byte length mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_trailing_bytes",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint exact byte length mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_integrity",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint integrity digest mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_out_of_range_word",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint word outside positive Q48 domain"
+      }
+    },
+    {
+      "name": "codec_reject_duplicate_mode_id",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "mode identities must be unique u64 integers"
+      }
+    },
+    {
+      "name": "codec_reject_coefficient_mismatch",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "coefficient/rate/duration identity mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_nan_rate",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "rates and weights must be finite F64 values"
+      }
+    },
+    {
+      "name": "codec_reject_zero_dt",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "duration must be finite positive F64"
+      }
+    },
+    {
+      "name": "codec_reject_fraction_bits",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "unsupported numerical profile"
+      }
+    },
+    {
+      "name": "codec_reject_expected_shape",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint expected shape mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_expected_image",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint profile identity mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_expected_mode_order",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint profile identity mismatch"
+      }
+    },
+    {
+      "name": "codec_reject_expected_weights",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "checkpoint profile identity mismatch"
+      }
+    },
+    {
+      "name": "cap_profile_mode_cap",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "profile mode counts outside limits"
+      }
+    },
+    {
+      "name": "cap_default_state_cap",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape exceeds the bounded codec profile"
+      }
+    },
+    {
+      "name": "consumer_reject_nonzero_f64",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "only default all-zero F64 initialization is allowed; use exact words otherwise",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_grad_enabled",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact native memory requires explicit no_grad or inference_mode",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_shape",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_image_binding",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_source_binding",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_mode_binding",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_weights_binding",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_dt_binding",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact carried-state shape or profile identity mismatch",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "consumer_reject_output_bound",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "exact native memory next quantized state exceeds its bound",
+        "native_calls": 0
+      }
+    },
+    {
+      "name": "exact_boundary_native_and_fresh_process",
+      "passed": true,
+      "details": {
+        "initial_word": 1152921504606846976,
+        "prefix_word": 1152921504606846975,
+        "resumed_word": 1152921504606846976,
+        "exact_codec_equality": true,
+        "parent_native_calls": 3,
+        "child_receipt": {
+          "pid": 21,
+          "native_calls": 1,
+          "profile": "db223db74fa305fa3ff611a537b08bd7daf64061bf48682ae0fb214e80227ecb",
+          "input_codec_sha256": "b7107dcf08996552f88208dc80c4ace952e528b1aa1431e013cc9eaa2502bc07",
+          "output_codec_sha256": "4627aa9dcb541a08fea84b984bc49f630b0fe09b8d8f22ce857c1911fedb1d5a",
+          "source_sha256": {
+            "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+            "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+            "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+            "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+            "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+            "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+            "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+            "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+            "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+          },
+          "sources_unchanged": true,
+          "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+          "image_unchanged": true,
+          "fixture_sha256": "d4a27940098155b91d1077022d428b906d427b1da7ddd16405a1b6e677d4411b",
+          "returncode": 0,
+          "parent_pid": 2
+        }
+      }
+    },
+    {
+      "name": "full_1_3_2_0.125_default",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 3.3202607330196088e-15,
+            "max_error_over_budget": 1.6599273901853876e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 4.427014310692812e-15,
+            "max_error_over_budget": 2.2109838190229283e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 1.0241807402167069e-14,
+            "max_error_over_budget": 5.112240747827584e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.5265566588595902e-16,
+            "max_error_over_budget": 7.630946221499965e-08
+          }
+        },
+        "native_calls": 666,
+        "returned_type": "ExactQ48State",
+        "final_codec_sha256": "9fd092405aa425cdfc64581357ba9769ad7554ba237a4852dbe65a6ff420067c"
+      }
+    },
+    {
+      "name": "full_2_13_3_0.125_nonzero",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 1.0769163338864018e-14,
+            "max_error_over_budget": 5.3707181532799175e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 1.3322676295501878e-14,
+            "max_error_over_budget": 6.632719044879288e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 4.241051954068098e-14,
+            "max_error_over_budget": 2.100706946696866e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 4.961309141293668e-16,
+            "max_error_over_budget": 2.480451417631617e-07
+          }
+        },
+        "native_calls": 8658,
+        "returned_type": "ExactQ48State",
+        "final_codec_sha256": "cc2ccba39cf596b14a82133f89bc33afa3f1cd04b28fac0b0488ec776105a37e"
+      }
+    },
+    {
+      "name": "full_1_9_1_0.125_high",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 5.684341886080801e-13,
+            "max_error_over_budget": 4.048084752434039e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 4.21913475620667e-05
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 3.0468072509393096e-11,
+            "max_error_over_budget": 0.0007090863838145695
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.7763568394002505e-14,
+            "max_error_over_budget": 7.516373478639912e-06
+          }
+        },
+        "native_calls": 999,
+        "returned_type": "ExactQ48State",
+        "final_codec_sha256": "014fce993713a89a633af7ed36856c693bef28295f14ec5632dceec9575d80ad"
+      }
+    },
+    {
+      "name": "full_model_exact_checkpoint_fresh_process",
+      "passed": true,
+      "details": {
+        "whole_vs_original": {
+          "/hidden": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 4.3383859591203496e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1368683772161603e-12,
+            "max_error_over_budget": 4.5412355266702035e-05
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 6.366462912410498e-11,
+            "max_error_over_budget": 0.0014814645620076722
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.552713678800501e-14,
+            "max_error_over_budget": 1.261572810087689e-05
+          }
+        },
+        "resumed_vs_original": {
+          "/hidden": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 4.3383859591203496e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1368683772161603e-12,
+            "max_error_over_budget": 4.5412355266702035e-05
+          },
+          "/state/0": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.766435077822193e-08
+          },
+          "/state/1": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 5.5173718775508874e-08
+          },
+          "/state/2": {
+            "max_abs_error": 6.366462912410498e-11,
+            "max_error_over_budget": 0.0014814645620076722
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.552713678800501e-14,
+            "max_error_over_budget": 1.261572810087689e-05
+          }
+        },
+        "resumed_vs_monolithic": {
+          "/hidden": {
+            "max_abs_error": 4.440892098500626e-16,
+            "max_error_over_budget": 2.1717034772462093e-07
+          },
+          "/raw_features": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 5.534572953568958e-08
+          },
+          "/state/0": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.766435077822193e-08
+          },
+          "/state/1": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 5.5173718775508874e-08
+          },
+          "/state/2": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.7763568394002505e-15,
+            "max_error_over_budget": 7.867168717609136e-07
+          }
+        },
+        "same_partition_child_vs_parent": {
+          "/hidden": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/raw_features": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          }
+        },
+        "same_partition_exact_codec_equality": true,
+        "child_receipt": {
+          "pid": 38,
+          "native_calls": 2442,
+          "profile": "19b27100e8d8db2261e2a58dff30be9e3dbcde8fc206c9b7f25a9f20cd8e35e6",
+          "input_codec_sha256": "5025094a82a4f841a69e5d94c18c83f502f513d2eca03ffa47b51da4599d73e9",
+          "output_codec_sha256": "87a0e2ceb1ebfbc2f5c48abaac379f2fe5c94f0333f029a57520afd0fbde40e3",
+          "source_sha256": {
+            "tools/hcsn/streaming_theta_20261230/native/exact_state.py": "e86656dad21b4f13fccca9041a7037b12bd64703ba46d496d9ae1f0ab695b179",
+            "tools/hcsn/streaming_theta_20261230/native/exact_inference_adapter.py": "2d71bd55b4116330cd6c35bbcfe0285c988f124d605fbf8177d20975191edecb",
+            "tools/hcsn/streaming_theta_20261230/native/exact_qualification_cases.py": "9b14c1aa9ccd7c19967f4212604a69766106e2d1875017c3515b614e10df736b",
+            "tools/hcsn/streaming_theta_20261230/native/qualify_exact_state.py": "e86f4e95034acb3d2eb1918dba2e31cd7569b114cac509b9601dcc7904e726ca",
+            "tools/hcsn/streaming_theta_20261230/native/EXACT_PROTOCOL.json": "2824da0c8e46ee03d35b2da41ce5bfcbb3595f2e455e4fdf8fd4744ea7233f42",
+            "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+            "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+            "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+            "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+          },
+          "sources_unchanged": true,
+          "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+          "image_unchanged": true,
+          "fixture_sha256": "3dc4c5d3a07b86266070074abb607eb2c6dfbb67d861c68fde8573f9b32fa05d",
+          "returncode": 0,
+          "parent_pid": 2
+        },
+        "monolithic_vs_partition_max_word_delta": 0
+      }
+    }
+  ],
+  "parent_native_calls": 18762,
+  "child_native_calls": 2443,
+  "total_native_calls": 21205,
+  "sources_unchanged": true,
+  "image_unchanged": true,
+  "wall_seconds": 19.510801526999785,
+  "passed": true
+}

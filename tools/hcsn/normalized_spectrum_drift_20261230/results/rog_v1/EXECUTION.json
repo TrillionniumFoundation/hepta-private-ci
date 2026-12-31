@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.normalized-spectrum-drift.execution.v1",
+  "provider": "hepta-runtime-rog",
+  "dispatch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-c",
+        "import json,os,resource,runpy,time\nfrom pathlib import Path\nstart=time.perf_counter()\ntry:\n runpy.run_path('/home/qian-qi/hepta-cell-audit-fa4e20ba-spectrum-v1/entry.py',run_name='__main__')\nfinally:\n r=resource.getrusage(resource.RUSAGE_SELF)\n p={'schema':'hepta.hcsn.spectrum.host-resources.v1','provider':'hepta-runtime-rog','python_pid':os.getpid(),'wall_seconds':time.perf_counter()-start,'user_cpu_seconds':r.ru_utime,'system_cpu_seconds':r.ru_stime,'maximum_resident_kib':r.ru_maxrss,'blas_threads':os.environ.get('OPENBLAS_NUM_THREADS'),'cpu_quota_percent_requested':100,'memory_max_bytes_requested':536870912,'timeout_seconds_requested':600,'colab_plan_status':'NO_READY_ACCOUNT:EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING','workload_request_id':'hcsn-spectrum-drift-fa4e20ba-v1'}\n Path('HOST_RESOURCES.json').write_text(json.dumps(p,indent=2)+'\\n')\n print(json.dumps({'host_resources':p}),flush=True)"
+      ],
+      "created_unix_ms": 1798691543049,
+      "cwd": "/home/qian-qi/hepta-cell-audit-fa4e20ba-spectrum-v1",
+      "env_keys": [
+        "HEPTA_PRIVATE_INPUT_ROOT",
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2ca5ed809-13a23-1207",
+      "idempotency_key": "hepta-cell-spectrum-fa4e20ba-v1-rog-qualified-fallback",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ca5ed809-13a23-1207",
+      "request_digest": "ef5522afc67226e0d15991b28c073d8b940123dd2391905325976b64416ee4dd",
+      "request_fingerprint": 17245728486429174000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2ca5ed809-13a23-1207"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2ca5ed809-13a23-1207"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798691547425,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2ca5ed809-13a23-1207",
+    "launch_nonce": "097871db2ad80ad1b9e8b82ccfd3ad2f",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 803,
+        "stored": 803
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "preferred_colab_plan": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "sunfo",
+              "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+              "active_runtime_count": 1,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [
+                "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+              ],
+              "capacity_observation": {
+                "allocation_guarantee": false,
+                "atomic_snapshot": false,
+                "list_count": 1,
+                "reason": "TWO_READOUTS_AGREE",
+                "reported_count": 1,
+                "schema": "hepta.inventory.capacity.v1",
+                "status": "consistent"
+              },
+              "completed_at": "2026-12-31T04:29:54.828033+00:00",
+              "observed_at": "2026-12-31T04:29:39.545847+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 15.283,
+          "observed_at": "2026-12-31T04:29:54.828375+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  },
+  "readback": {
+    "raw_sha256": "0942ce6cb40a139e391d1ae6c2ba35d1949c30d4b4f68ff22bb1530fc7e0a915",
+    "gzip_sha256": "38b19a9b94e1884486d492604ac0428c39fcafd1987a65e1585ce3b99b627389",
+    "bytes": 851220,
+    "gzip_bytes": 90209,
+    "source_bundle_sha256": "0d07be53cd191202d2b457af0a01f93ea0cd3a4192e1edd1e886bdef64e04986",
+    "independently_recounted": {
+      "passed": 669,
+      "total": 669,
+      "accepted_forward_calls": 1280,
+      "pre_forward_state_refusals": 16
+    }
+  },
+  "local_workspace_recovery": {
+    "observed_missing": true,
+    "cause": "not established",
+    "recovered_from": "remote exact source bundle and original remote result",
+    "experiment_repeated_for_recovery": false
+  }
+}

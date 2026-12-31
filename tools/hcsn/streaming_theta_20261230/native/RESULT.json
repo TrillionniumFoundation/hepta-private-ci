@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.theta-mode-q48.native-experiment.v1",
+  "compiler_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "compiler_before": {
+    "commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "clean": true
+  },
+  "compiler_after": {
+    "commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "clean": true
+  },
+  "compiler_modules": {
+    "hepta": {
+      "path": "hepta/__init__.py",
+      "sha256": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec"
+    },
+    "hepta.hia_agent_assembly": {
+      "path": "hepta/hia_agent_assembly.py",
+      "sha256": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7"
+    },
+    "hepta.hia_core_api": {
+      "path": "hepta/hia_core_api.py",
+      "sha256": "fb097d6cfbe509554b8a011c327f698e047629d77e74f0e9307604bf03d976d8"
+    },
+    "hepta.hia_program_native": {
+      "path": "hepta/hia_program_native.py",
+      "sha256": "6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c"
+    }
+  },
+  "sources_sha256": {
+    "tools/hcsn/streaming_theta_20261230/native/validate_native.py": "4522e2d58e81a88e86374fca09f80fc53fbe91f943db1c7e3c7d21520b3bbd0b",
+    "tools/hcsn/streaming_theta_20261230/native/build_source.py": "ddd61e2dc2351315d93a240bbe5602638542a091510c0df9e4ff97b6ad3102e4",
+    "tools/hcsn/streaming_theta_20261230/native/theta_mode_q48.hepta": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+    "tools/hcsn/theta_memory_20261229/memory.py": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b"
+  },
+  "source_bytes_unchanged": true,
+  "source_sha256": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+  "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "image_bytes": 15128,
+  "static_operations": 49,
+  "boundary_cases": 1893,
+  "random_integer_cases": 20000,
+  "valid_native_calls": 192389,
+  "native_guard_processes": [
+    {
+      "inputs": [
+        1152921504606846977,
+        0,
+        0,
+        0
+      ],
+      "returncode": -6
+    },
+    {
+      "inputs": [
+        0,
+        281474976710657,
+        0,
+        0
+      ],
+      "returncode": -6
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        281474976710657,
+        0
+      ],
+      "returncode": -6
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        0,
+        281474976710657
+      ],
+      "returncode": -6
+    },
+    {
+      "inputs": [
+        1152921504606846976,
+        281474976710656,
+        281474976710656,
+        281474976710656
+      ],
+      "returncode": -6
+    }
+  ],
+  "theta_bank_modes": 111,
+  "sequences": [
+    {
+      "dt": 0.0001,
+      "steps": 512,
+      "max_output_absolute_error_vs_f64": 7.971956428320937e-13,
+      "max_quantization_envelope_diagnostic": 1.9117999498488707e-12,
+      "max_empirical_f64_comparison_slack": 1.4551915228366852e-11,
+      "final_state_max": 0.40118650769126063
+    },
+    {
+      "dt": 0.125,
+      "steps": 512,
+      "max_output_absolute_error_vs_f64": 2.646771690706373e-13,
+      "max_quantization_envelope_diagnostic": 8.467018045781297e-13,
+      "max_empirical_f64_comparison_slack": 5.620985666728641e-11,
+      "final_state_max": 30.95939149229804
+    },
+    {
+      "dt": 1.0,
+      "steps": 512,
+      "max_output_absolute_error_vs_f64": 4.050093593832571e-13,
+      "max_quantization_envelope_diagnostic": 2.267321544654811e-12,
+      "max_empirical_f64_comparison_slack": 1.8067867875069395e-10,
+      "final_state_max": 259.9875916792721
+    }
+  ],
+  "scope": "positive raw-memory scalar Q48 step; host coefficients, loops and readout",
+  "accepted_domain": "q <= 2^60; decay,drive,gain <= 2^48; floor((q*decay+drive*gain)/2^48) <= 2^60; all inputs u64",
+  "floating_comparison": "F64 diagnostics, not a proved IEEE or ideal-ODE error bound",
+  "compiler_hosted_python": true,
+  "direct_machine_code": true,
+  "whole_bank_native": false,
+  "native_refinement_proved": false,
+  "runtime_installed": false,
+  "rsi_efficacy_tested": false
+}

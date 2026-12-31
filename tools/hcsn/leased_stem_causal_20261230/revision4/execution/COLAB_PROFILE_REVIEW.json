@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.compute.long-private-profile-readonly-evidence.v1",
+  "discovery_job_id": "1a2caa16912-13a23-1c07",
+  "job_status": {
+    "at_unix_ms": 1798695906445,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2caa16912-13a23-1c07",
+    "launch_nonce": "885334df546ae667451817306236d500",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 10830,
+        "stored": 10830
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "entrypoints": [
+    {
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "resolved": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8",
+      "referenced_python_paths": [
+        "/home/qian-qi/.hepta-kaggle-adoption-releases/v10-private-inputs-diagnose-46c1-20261204-v3/bootstrap_fixed.py",
+        "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py"
+      ]
+    }
+  ],
+  "plan_help": {
+    "returncode": 0,
+    "stdout": "usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]\n                               [--account ACCOUNT] [--accelerator {T4,cpu}]\n                               [--timeout TIMEOUT] [--json]\n                               --request-id REQUEST_ID --source SOURCE\n                               [--artifact ARTIFACT] [--internet]\n                               [--dataset-source DATASET_SOURCE]\n                               [--kernel-source KERNEL_SOURCE]\n                               [--model-source MODEL_SOURCE]\n                               [--competition-source COMPETITION_SOURCE]\n                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]\n                               [--colab-resource-profile {public-ml-600s-work1g-art32m-v1,private-ml-cpu600-as16g-art96m-v1,private-owned-encoder-cpu1560-as16g-art96m-v1}]\n                               [--colab-private-inputs-v1]\n                               [--colab-private-inputs-cpu600-v1]\n                               [--colab-private-owned-encoder-v1]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n  --request-id REQUEST_ID\n  --source SOURCE\n  --artifact ARTIFACT\n  --internet            Explicitly allow network access for this frozen Kaggle\n                        task\n  --dataset-source DATASET_SOURCE\n  --kernel-source KERNEL_SOURCE\n  --model-source MODEL_SOURCE\n  --competition-source COMPETITION_SOURCE\n  --private-input-manifest PRIVATE_INPUT_MANIFEST\n                        Complete task-owned private dataset declaration\n  --colab-resource-profile {public-ml-600s-work1g-art32m-v1,private-ml-cpu600-as16g-art96m-v1,private-owned-encoder-cpu1560-as16g-art96m-v1}\n                        Closed public-ML, private CPU600 or independent owned-\n                        provider1560 resource contract\n  --colab-private-inputs-v1\n                        Explicit versioned CPU/60s private-file and child-\n                        process contract\n  --colab-private-inputs-cpu600-v1\n                        Independent private CPU600/16GiB-AS contract; requires\n                        its named resource profile\n  --colab-private-owned-encoder-v1\n                        Independent owned preparation900 + private science600;\n                        parent1560\n",
+    "stderr": ""
+  },
+  "source_root": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2",
+  "resource_profile_excerpts": "9:dd|LEGACY = \"legacy-600s-32m-v1\"\n10:9a|RESEARCH = \"research-3600s-128m-v1\"\n11:34|PUBLIC_ML = \"public-ml-600s-work1g-art32m-v1\"\n12:56|PRIVATE_CPU600 = \"private-ml-cpu600-as16g-art96m-v1\"\n13:f9|PRIVATE_CPU600_SCHEMA = \"hepta-colab-private-inputs-cpu600-v1\"\n14:69|PRIVATE_OWNED_ENCODER = \"private-owned-encoder-cpu1560-as16g-art96m-v1\"\n15:e8|PRIVATE_OWNED_ENCODER_SCHEMA = \"hepta-colab-private-inputs-owned-encoder-v1\"\n16:f7|NAMES = (LEGACY, RESEARCH, PUBLIC_ML, PRIVATE_CPU600, PRIVATE_OWNED_ENCODER)\n17:ee|LIMITS = {\n18:7a|    LEGACY: (600, 32 << 20, 8 << 20),\n19:1b|    RESEARCH: (3600, 128 << 20, 8 << 20),\n20:a6|    PUBLIC_ML: (600, 32 << 20, 8 << 20),\n21:53|    PRIVATE_CPU600: (600, 96 << 20, 8 << 20),\n22:6d|    PRIVATE_OWNED_ENCODER: (1560, 96 << 20, 2 << 20),\n23:14|}\n195:84|def router_fields(selector):\n196:76|    # Absent selector means byte-identical old intents; explicit legacy/research\n197:8d|    # are not new router APIs and must not silently gain different semantics.\n198:2d|    if selector is None:\n199:b3|        return {}\n200:d3|    if type(selector) is not str or selector not in (PUBLIC_ML, PRIVATE_CPU600, PRIVATE_OWNED_ENCODER):\n201:b7|        raise ResourceProfileError(\"COLAB_RESOURCE_PROFILE_UNSUPPORTED\")\n202:7d|    return {\"colab_resource_profile\": selector,\n203:3b|            \"colab_resource_contract\": contract(selector)}\n204:c5|\n205:c5|\n206:22|def validate_router_request(selector, provider, private_manifest, private_protocol,\n207:14|                            private600_protocol=False, owned_encoder_protocol=False):\n208:b0|    if any(type(v) is not bool for v in (private_protocol, private600_protocol, owned_encoder_protocol)):\n209:f5|        raise ResourceProfileError(\"PRIVATE_PROTOCOL_FLAG_INVALID\")\n210:bf|    if sum((private_protocol, private600_protocol, owned_encoder_protocol)) > 1:\n211:af|        raise ResourceProfileError(\"PRIVATE_PROTOCOL_FLAGS_CONFLICT\")\n212:17|    fields = router_fields(selector)\n213:30|    if owned_encoder_protocol:\n214:fb|        if selector != PRIVATE_OWNED_ENCODER or provider != \"colab\" or private_manifest is None:\n215:dd|            raise ResourceProfileError(\"OWNED_ENCODER_EXPLICIT_PROFILE_AND_INPUTS_REQUIRED\")\n216:e2|    elif selector == PRIVATE_OWNED_ENCODER:\n217:89|        raise ResourceProfileError(\"OWNED_ENCODER_EXPLICIT_PROTOCOL_REQUIRED\")\n218:e8|    if private600_protocol:\n219:ce|        if (selector != PRIVATE_CPU600 or provider != \"colab\"\n220:a1|                or private_manifest is None):\n221:ae|            raise ResourceProfileError(\"PRIVATE600_EXPLICIT_PROFILE_AND_INPUTS_REQUIRED\")\n222:51|    elif selector == PRIVATE_CPU600:\n223:c3|        raise ResourceProfileError(\"PRIVATE600_EXPLICIT_PROTOCOL_REQUIRED\")\n224:55|    if fields and selector not in (PRIVATE_CPU600, PRIVATE_OWNED_ENCODER):\n225:d2|        if provider != \"colab\":\n226:78|            raise ResourceProfileError(\"PUBLIC_RESOURCE_REQUIRES_EXPLICIT_COLAB\")\n227:f0|        if private_manifest is not None or private_protocol or private600_protocol or owned_encoder_protocol:\n228:5f|            raise ResourceProfileError(\"PUBLIC_RESOURCE_PRIVATE_INPUTS_FORBIDDEN\")\n229:ba|    return fields",
+  "owned_profile_excerpts": "1:52|\"\"\"Independent owned-provider preparation plus CPU600 private-input protocol.\n15:09|SCHEMA = 'hepta-colab-private-inputs-owned-encoder-v1'\n16:40|TASK_WALL_SECONDS = 1560\n17:56|PREPARATION_ARTIFACTS = ('HEPTA_PROVIDER_PREPARATION.json', 'HEPTA_PROVIDER_INVENTORY.json')\n18:0f|SCIENCE_SOURCE_SHA256 = '7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5'\n21:c5|PREPARATION_CONTRACT = json.loads(\"{\\\"schema\\\":\\\"hepta-owned-encoder-preparation-contract-v1\\\",\\\"recipe_sha256\\\":\\\"70c8699187fb6a726e0bdd9cc41b299f4ca2c701e3dd9f0b135a02be9a284b59\\\",\\\"source\\\":{\\\"bytes\\\":78359,\\\"sha256\\\":\\\"53461aebeb9da19c21cc65d4a144936cbd4ba4147461a92bbb5b6de3e36b8213\\\"},\\\"task_wall_seconds\\\":1560,\\\"preparation_wall_seconds\\\":900,\\\"scientific_wall_seconds\\\":600,\\\"reap_and_publication_seconds\\\":60,\\\"observation_seconds\\\":1980,\\\"preparation_CPU\\\":[240,250],\\\"preparation_AS\\\":4294967296,\\\"preparation_FSIZE\\\":2147483648,\\\"preparation_NOFILE\\\":64,\\\"preparation_CORE\\\":0,\\\"preparation_affinity\\\":1,\\\"preparation_nice\\\":15,\\\"initial_payload_attempts\\\":56,\\\"maximum_HTTP_requests_including_redirects\\\":336,\\\"complete_download_body_bytes\\\":1882954537,\\\"old_runtime_reuse\\\":false,\\\"foundation_forward_calls_in_preparation\\\":0}\")\n22:8a|OWNED_INPUT_NAMES = frozenset([\"SCIENCE_SOURCES.json\",\"CURRENT.f32\",\"BANK_ORIGINALS.tar.gz\",\"QUALIFIED_COHORT.json\",\"ROOT_QUALIFICATION.json\",\"ENCODER_REQUEST.json\"])\n25:f3|MAX_FILES, MAX_FILE, MAX_TOTAL, MAX_BUNDLE = 16, 4 << 20, 8 << 20, 9 << 20\n26:e5|PROCESS_PROFILE = {\n27:07|    'name': 'private-cpu-process-600-as16g-v1', 'wall_seconds': 600,\n28:2f|    'cpu_soft_seconds': 550, 'cpu_hard_seconds': 560,\n29:42|    'address_space_bytes': 16 << 30, 'file_bytes': 4 << 20,\n30:0c|    'nofile': 64, 'core_bytes': 0, 'nice': 15, 'affinity_count': 1,\n31:37|    'scope': 'scientific-child-process', 'cgroup_enforced': False,\n32:bb|    'aggregate_memory_or_CPU_quota_claimed': False,\n33:14|}",
+  "router_wall_cap_excerpts": "438:22|            raise RouterError('COLAB_PRIVATE_PROFILE_PROTOCOL_PAIR_REQUIRED')\n439:30|        if intent.get('kaggle_internet') or any(refs.values()):\n440:7a|            raise RouterError('COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED')\n441:19|    elif provider == \"colab\" and (intent.get(\"kaggle_internet\") or any(refs.values()) or intent.get(\"private_input_manifest_sha256\")):\n442:f5|        raise RouterError(\"COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED\")\n443:af|    try:\n444:d6|        payload.decode(\"utf-8\")\n445:3d|    except UnicodeError:\n446:85|        raise RouterError(\"SOURCE_MUST_BE_UTF8\") from None\n447:c2|    if provider == \"colab\":\n448:4f|        if len(payload) > 262144:\n449:75|            raise RouterError(\"COLAB_SOURCE_LIMIT_EXCEEDED\")\n450:6f|        wall_cap = 1560 if intent.get('colab_resource_profile') == resources.PRIVATE_OWNED_ENCODER else 600\n451:d6|        if not 1 <= intent[\"timeout\"] <= wall_cap:\n452:f3|            raise RouterError(\"COLAB_PROFILE_WALL_LIMIT_EXCEEDED\")\n453:95|        if len(intent[\"artifacts\"]) > 32 or set(intent[\"artifacts\"]) & {\"stdout\", \"stderr\"}:\n454:47|            raise RouterError(\"COLAB_ARTIFACT_CONTRACT_INVALID\")\n455:c5|\n456:c5|\n457:17|EVIDENCE_BODY_LIMIT = 65536\n458:88|EVIDENCE_EVENT_LIMIT = 32\n459:a2|EVIDENCE_STAGES = frozenset({\"SDK_PARAMETERS\", \"ASSIGNMENT_GET\", \"ASSIGNMENT_POST\",\n460:e8|                             \"ASSIGNMENT_RESULT\", \"OWNERSHIP_VERIFY\"})\n461:cc|EVIDENCE_PHASES = frozenset({\"begin\", \"parameters_ready\", \"dispatch_intent\", \"response\",\n462:91|                             \"exception\", \"complete\", \"evidence_write_failed\"})\n463:06|EVIDENCE_BODY_STATES = frozenset({\"hashed\", \"omitted_over_limit\", \"not_cached\", \"unavailable\"})\n464:2d|EVIDENCE_HEX = re.compile(r\"^[0-9a-f]{64}$\")\n465:0f|EVIDENCE_CLASS = re.compile(r\"^[A-Za-z_][A-Za-z0-9_.]{0,159}$\")\n[... 1942 more lines, 2407 total]",
+  "conclusion": {
+    "scope": "Current supported hepta-compute Colab private profiles",
+    "requested_science_cpu_seconds": 1200,
+    "requested_science_wall_seconds": 1800,
+    "matching_supported_profile_found": false,
+    "owned1560_science_cpu_soft_seconds": 550,
+    "owned1560_science_cpu_hard_seconds": 560,
+    "owned1560_science_wall_seconds": 600,
+    "owned1560_total_task_wall_seconds": 1560,
+    "research3600_is_not_current_private_router_api": true,
+    "cloud_plan_or_execute_or_binding_performed": false
+  }
+}

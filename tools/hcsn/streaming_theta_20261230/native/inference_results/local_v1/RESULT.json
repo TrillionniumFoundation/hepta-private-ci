@@ -1,0 +1,566 @@
+{
+  "schema": "hepta.theta-mode-q48.inference-consumer.qualification.v1",
+  "python": "3.12.16",
+  "torch": "2.10.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 20261230,
+  "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+  "source_sha256": {
+    "tools/hcsn/streaming_theta_20261230/native/inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+    "tools/hcsn/streaming_theta_20261230/native/qualify_inference_adapter.py": "217c0eaf2133f0ea34a30712f7fc72bf1a71fadb35ff2396391c1a90afd02eed",
+    "tools/hcsn/streaming_theta_20261230/native/INFERENCE_PROTOCOL.json": "4fb44cabae1b9b1d210075c9eb0c49f9627a2fadcbcbc0f51d4be50e51e9987c",
+    "tools/hcsn/streaming_theta_20261230/native/build_source.py": "ddd61e2dc2351315d93a240bbe5602638542a091510c0df9e4ff97b6ad3102e4",
+    "tools/hcsn/streaming_theta_20261230/native/validate_native.py": "4522e2d58e81a88e86374fca09f80fc53fbe91f943db1c7e3c7d21520b3bbd0b",
+    "tools/hcsn/streaming_theta_20261230/native/theta_mode_q48.hepta": "e154cf0f0bb1db21729b2295e109e59bf1f17de2598182c4354715f67eda154e",
+    "tools/hcsn/streaming_theta_20261230/native/README.md": "43e3cd618cb6f48bafd3f3b25241339f93f5f97d58e550e4ab882b52562243de",
+    "tools/hcsn/streaming_theta_20261230/native/RESULT.json": "d1a194abad751f668dadc6481f5bf00f926c16891044df06364d13b725911a28",
+    "tools/hcsn/integrated_operator_20261229_r2/model.py": "ea541d6f86582b2484487cbc3326b5262bb4c95228a4d1313e95214715c9d239",
+    "tools/hcsn/streaming_theta_20261230/adapter.py": "33c473f424e716df73e06cc49b871fde2578535e233fd11d576e812884207378",
+    "tools/hcsn/streaming_theta_20261230/memory.py": "d4701cc2b20311d1d15a2dfe0272844b2dfa4cc5030e83b29a1c3095561496f5"
+  },
+  "acceptance_atol_rtol": [
+    2e-09,
+    2e-11
+  ],
+  "checks": [
+    {
+      "name": "full_1_1_1_0.125_default",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 1.2073675392798577e-15,
+            "max_error_over_budget": 6.032373966501773e-07
+          },
+          "/raw_features": {
+            "max_abs_error": 1.6930901125533637e-15,
+            "max_error_over_budget": 8.461523970189899e-07
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 4.309053114326389e-15,
+            "max_error_over_budget": 2.1532550348121986e-06
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 4.163336342344337e-17,
+            "max_error_over_budget": 2.0796758342788255e-08
+          }
+        },
+        "statistics": {
+          "valid_native_calls": 111,
+          "max_export_requantize_word_delta": 0,
+          "last_export_requantize_word_delta": 0,
+          "max_export_requantize_physical_delta": 0.0
+        }
+      }
+    },
+    {
+      "name": "full_2_7_3_0.125_nonzero",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 7.271960811294775e-15,
+            "max_error_over_budget": 3.627474615900766e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 9.048317650695026e-15,
+            "max_error_over_budget": 4.514076583924949e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 2.6867397195928788e-14,
+            "max_error_over_budget": 1.3326965830288135e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.3480163086352377e-16,
+            "max_error_over_budget": 1.673775097008026e-07
+          }
+        },
+        "statistics": {
+          "valid_native_calls": 4662,
+          "max_export_requantize_word_delta": 0,
+          "last_export_requantize_word_delta": 0,
+          "max_export_requantize_physical_delta": 0.0
+        }
+      }
+    },
+    {
+      "name": "full_1_16_3_0.03125_default",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 1.446759378964657e-14,
+            "max_error_over_budget": 7.230394589784343e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 1.8318679906315083e-14,
+            "max_error_over_budget": 9.145990508778195e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 4.7933879088191134e-14,
+            "max_error_over_budget": 2.3912280440221888e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 6.869504964868156e-16,
+            "max_error_over_budget": 3.433866795985543e-07
+          }
+        },
+        "statistics": {
+          "valid_native_calls": 5328,
+          "max_export_requantize_word_delta": 0,
+          "last_export_requantize_word_delta": 0,
+          "max_export_requantize_physical_delta": 0.0
+        }
+      }
+    },
+    {
+      "name": "full_1_12_2_1.0_nonzero",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 5.88418203051333e-15,
+            "max_error_over_budget": 2.9211661206188914e-06
+          },
+          "/raw_features": {
+            "max_abs_error": 7.216449660063518e-15,
+            "max_error_over_budget": 3.5729528879077726e-06
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 6.838973831690964e-14,
+            "max_error_over_budget": 3.288886098490544e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 2.3592239273284576e-16,
+            "max_error_over_budget": 1.1787387448399293e-07
+          }
+        },
+        "statistics": {
+          "valid_native_calls": 2664,
+          "max_export_requantize_word_delta": 0,
+          "last_export_requantize_word_delta": 0,
+          "max_export_requantize_physical_delta": 0.0
+        }
+      }
+    },
+    {
+      "name": "full_1_9_1_0.125_high_q",
+      "passed": true,
+      "details": {
+        "comparison": {
+          "/hidden": {
+            "max_abs_error": 5.684341886080801e-13,
+            "max_error_over_budget": 3.916715157938887e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 4.076624100469508e-05
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 3.0468072509393096e-11,
+            "max_error_over_budget": 0.0007089064851422769
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.7763568394002505e-14,
+            "max_error_over_budget": 7.4718236471196986e-06
+          }
+        },
+        "statistics": {
+          "valid_native_calls": 999,
+          "max_export_requantize_word_delta": 64,
+          "last_export_requantize_word_delta": 63,
+          "max_export_requantize_physical_delta": 2.2737367544323206e-13
+        }
+      }
+    },
+    {
+      "name": "fresh_process_f64_checkpoint_continuation",
+      "passed": true,
+      "details": {
+        "monolithic_vs_original": {
+          "/hidden": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 5.111087103251707e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 9.094947017729282e-13,
+            "max_error_over_budget": 4.659204985021829e-05
+          },
+          "/state/0": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/1": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/state/2": {
+            "max_abs_error": 5.729816621169448e-11,
+            "max_error_over_budget": 0.0013333203942759919
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.552713678800501e-14,
+            "max_error_over_budget": 1.2439881488868661e-05
+          }
+        },
+        "resumed_vs_original": {
+          "/hidden": {
+            "max_abs_error": 7.958078640513122e-13,
+            "max_error_over_budget": 5.111087103251707e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 9.094947017729282e-13,
+            "max_error_over_budget": 4.659204985021829e-05
+          },
+          "/state/0": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.766416053245648e-08
+          },
+          "/state/1": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 5.519212396732578e-08
+          },
+          "/state/2": {
+            "max_abs_error": 5.729816621169448e-11,
+            "max_error_over_budget": 0.0013333203942759919
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 3.552713678800501e-14,
+            "max_error_over_budget": 1.3209571125691596e-05
+          }
+        },
+        "resumed_vs_monolithic": {
+          "/hidden": {
+            "max_abs_error": 2.2737367544323206e-13,
+            "max_error_over_budget": 1.6192381897308417e-05
+          },
+          "/raw_features": {
+            "max_abs_error": 2.2737367544323206e-13,
+            "max_error_over_budget": 1.280071582316952e-05
+          },
+          "/state/0": {
+            "max_abs_error": 5.551115123125783e-17,
+            "max_error_over_budget": 2.766416053245648e-08
+          },
+          "/state/1": {
+            "max_abs_error": 1.1102230246251565e-16,
+            "max_error_over_budget": 5.519212396732578e-08
+          },
+          "/state/2": {
+            "max_abs_error": 4.547473508864641e-13,
+            "max_error_over_budget": 1.0584947355048233e-05
+          },
+          "/distance": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/channels": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/preact": {
+            "max_abs_error": 0.0,
+            "max_error_over_budget": 0.0
+          },
+          "/logits": {
+            "max_abs_error": 1.0658141036401503e-14,
+            "max_error_over_budget": 4.098877352765021e-06
+          }
+        },
+        "parent_pid": 2,
+        "child_returncode": 0,
+        "child_receipt": {
+          "pid": 23,
+          "statistics": {
+            "valid_native_calls": 3330,
+            "max_export_requantize_word_delta": 64,
+            "last_export_requantize_word_delta": 63,
+            "max_export_requantize_physical_delta": 2.2737367544323206e-13
+          },
+          "image_sha256": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1",
+          "checkpoint_sha256": "33075b432084c34f50e56114b45628414b9033186070267b51f1504ddc731cf7"
+        },
+        "checkpoint_bytes": 41717,
+        "checkpoint_output_sha256": "a2a2ca3f57fafe55aa537337c936a1375689ccedaf42cacc5b502d9956fdd5f3",
+        "monolithic_statistics": {
+          "valid_native_calls": 5661,
+          "max_export_requantize_word_delta": 64,
+          "last_export_requantize_word_delta": 61,
+          "max_export_requantize_physical_delta": 2.2737367544323206e-13
+        },
+        "prefix_statistics": {
+          "valid_native_calls": 2331,
+          "max_export_requantize_word_delta": 64,
+          "last_export_requantize_word_delta": 64,
+          "max_export_requantize_physical_delta": 2.2737367544323206e-13
+        }
+      }
+    },
+    {
+      "name": "host_reject_grad_enabled",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory requires explicit no_grad or inference_mode",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_float32",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory requires F64 CPU tensors",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_non_cpu",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory requires F64 CPU tensors",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_wrong_initial_shape",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory initial state shape mismatch",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_nonfinite_drive",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory requires finite inputs and buffers",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_negative_q",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory q must lie in [0,4096]",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_q_above_bound",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory q must lie in [0,4096]",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_negative_drive",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory drive must lie in [0,1]",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_drive_above_bound",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory drive must lie in [0,1]",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_zero_rate",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory rates must be positive",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_nonfinite_weight",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory requires finite inputs and buffers",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_zero_dt",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory dt must be a finite positive Python scalar",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_gain_above_one",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory coefficients must lie in [0,1]",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_first_step_output_bound",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory next quantized state exceeds its bound",
+        "valid_native_calls_before_rejection": 0
+      }
+    },
+    {
+      "name": "host_reject_later_step_output_bound",
+      "passed": true,
+      "details": {
+        "rejected": true,
+        "message": "native memory next quantized state exceeds its bound",
+        "valid_native_calls_before_rejection": 111
+      }
+    }
+  ],
+  "valid_native_calls_in_parent": 21867,
+  "valid_native_calls_in_child": 3330,
+  "valid_native_calls_total": 25197,
+  "sources_unchanged": true,
+  "image_unchanged": true,
+  "wall_seconds_including_original_and_new_process": 5.779292797999915,
+  "passed": true
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.leased-physical-readout.protocol.v4",
+  "entropy": 2026123004,
+  "replicas": 18,
+  "steps": 48,
+  "training_queries": [
+    15,
+    23,
+    31,
+    39,
+    47
+  ],
+  "counts": {
+    "train": 64,
+    "validation": 32,
+    "test_id": 128,
+    "test_shift": 128
+  },
+  "split_codes": {
+    "train": 210,
+    "validation": 220,
+    "test_id": 230,
+    "test_shift": 240
+  },
+  "damping": 0.08,
+  "horizon": 2,
+  "regimes": {
+    "id": {
+      "omega": 0.32,
+      "observation_sigma": 0.65,
+      "elapsed": [
+        0.5,
+        1,
+        1.5
+      ]
+    },
+    "shift": {
+      "omega": 0.48,
+      "observation_sigma": 0.9,
+      "elapsed": [
+        0.25,
+        0.75,
+        1.75
+      ]
+    }
+  },
+  "task": "Same causal OU generator, entirely new entropy and split codes. New trajectories, not new task families. Prior holdout labels and predictions never enter training or selection.",
+  "physical_metric": "Direct unscaled q60 plus eight train-feature-only hidden coordinates and receipt/missing/bias. Physical oldStem uses its actual four unscaled q aggregates. Hidden has no final tanh; Gaussian EMA/lag/now have no finite global feature box. Only train mean centering; no training std normalization in constrained arms.",
+  "arms": [
+    "legacy_stem",
+    "legacy_diff",
+    "legacy_ema64",
+    "bounded_stem",
+    "bounded_stem_zero",
+    "bounded_stem_frozen",
+    "bounded_modes",
+    "bounded_modes_zero",
+    "bounded_modes_frozen",
+    "bounded_compact",
+    "bounded_ema64",
+    "bounded_lag23",
+    "bounded_now"
+  ],
+  "legacy_ridge": [
+    1e-12,
+    1e-10,
+    1e-8,
+    0.000001,
+    0.0001,
+    0.01,
+    1,
+    100
+  ],
+  "norm_budgets": [
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "ridge_floor": 0.000001,
+  "fitting": "Each arm: 71 F32 slots, 320 training labels, one SVD, eight candidates. Legacy controls retain V3 standardized ridge. Constrained arms solve raw centered ridge with fixed lambda0 and nonbias L2 norm <= B, total multiplier tau >= lambda0. Validation MSE selects candidate; first-index ties. KKT and duality values are F64 diagnostics, not interval certificates.",
+  "storage": "Cast nonbias weights to F32 and check their exact rational squared norm <= B^2. If outside, at most four deterministic inward corrections multiply by 1-2^-20 then recast and recheck. This storage correction is not an exact convex minimizer. Recompute unpenalized intercept from training means and stored nonbias weights, then cast F32. Report corrections, norm, bias and prediction drift. No prediction or MSE clipping.",
+  "hidden_selection": "V3 greedy modified Gram-Schmidt on centered training hidden features, eight distinct indices, no target labels. Same frozen indices for qbank, legacy difference and compact. No validation or test selection.",
+  "selection": "Select retrained zero/frozen comparator by validation MSE for bounded_stem and bounded_modes. Save and reload all 18 heads, indices, choices and profile identities before generating any test.",
+  "action_penalty": 0.2,
+  "action_contract": "V3 separately named bounded3 F64 policy with exactly actions [-1,0,1], scores -2*a*prediction-1.2*a*a, divided by common positive max(1,maxabs). No fourth sentinel. Record raw/bounded and Q24 action mismatches. No production adoption or PRED [-8,8] claim.",
+  "primary_contrasts": "bounded_modes versus legacy_stem, legacy_diff and its own selected retrained stateless comparator; MSE and action cost; ID and shift: twelve prespecified tests.",
+  "practical_margins": {
+    "mse": 0.01,
+    "action_cost": 0.005
+  },
+  "statistics": "All 18 independent training replicas. One-sided exact sign tests above practical margin, Bonferroni alpha=.05/12. At least 15/18 successes: p=.0037689208984375. Per-replica success .9 gives per-gate power .9018031586, not twelve-gate joint power. All replicas retained; t intervals descriptive. This protocol does not retrospectively control all V2/V3/V4 research selection.",
+  "interventions": "Fixed bounded_stem, bounded_modes and legacy_diff heads evaluated on zero/frozen/cyclic preterminal state swaps with own current input and clocks. Retrained controls primary; fixed-head destructive shifts diagnostic.",
+  "controls": [
+    "known_process_kalman",
+    "hidden_state_oracle",
+    "last_observation",
+    "zero_prior"
+  ],
+  "cost": "916992 actual forwards: 912384 ordinary plus 4608 swap. 234 SVD,1872 candidates,59904 candidate validation rows.1152 training trajectories/5760 labels,576 validation and4608 test trajectories;304128 linear feature events.13 trained+9 fixed+2 selected+4 analytical=28 methods. Mechanical separate;zero gradient/native HIA calls.",
+  "compute": "Prioritize supported HeptaRuntime Colab/Kaggle readiness and resource fit. Known private CPU550/wall600 profile unsuitable for full V4 given measured V2 costs. If no qualified longer profile, preserve incompatibility/refusals and execute bounded ROG. No implicit partitioning or fewer replicas; partitioning requires another frozen protocol before task seeds.",
+  "scope": "Mechanism-driven bounded-sensitivity revision after preserved V3 failure. No whole-system stability, architecture superiority, PRED range, Cell owner integration or RSI claim. Equal slots and candidate counts do not imply equal compute or geometry.",
+  "freeze": "No task seeds before complete source, protocol and manual mechanical freeze. Create-only output. Retain all failures and prior results. Subsequent scientific changes require a new version and split.",
+  "recovery": "Offline workspace interrupted the unqualified draft. This remote reconstruction receives a fresh source freeze. No previous V4 task seed or mechanical execution occurred."
+}

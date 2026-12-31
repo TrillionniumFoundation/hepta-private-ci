@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.readout-transfer.normalization-observation.v1",
+  "job_id": "1a2cac5ae9b-13a23-20cd",
+  "host": "rog",
+  "idempotency_key": "hepta-cell-audit-fa4e20ba-cont3-readout-fix-fmt-v1",
+  "last_confirmed_launch": "launched",
+  "terminal_state": "unconfirmed",
+  "tests_passed_before_normalization": 6,
+  "tests_or_normalization_relaunched": false,
+  "readout_test_job": "1a2cabda6dd-13a23-1ff6",
+  "expected_results_path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-readout-transfer-normalization/RESULTS.json",
+  "expected_normalized_source_path": "/home/qian-qi/hepta-cell-audit-fa4e20ba-cont3-readout-transfer-normalization/normalized_source.json.gz",
+  "tool_failure": "Subsequent h process_start/status group and independent h_host_health requests timed out at MCP transport; this is not a Rust command result",
+  "health_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  }
+}

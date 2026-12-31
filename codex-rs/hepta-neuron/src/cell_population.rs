@@ -286,6 +286,9 @@ pub use staged::CellPreparedDispatchV1;
 #[path = "cell_population_genesis.rs"]
 mod genesis;
 
+#[path = "cell_population_hcsn_readout.rs"]
+mod hcsn_readout;
+
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]
 mod tests;

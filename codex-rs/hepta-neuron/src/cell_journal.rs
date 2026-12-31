@@ -46,6 +46,9 @@ pub use readback::CellOwnerJournalReadbackV1;
 #[path = "cell_journal_genesis.rs"]
 mod genesis;
 
+#[path = "cell_journal_hcsn_readout.rs"]
+mod hcsn_readout;
+
 #[path = "cell_journal_fence.rs"]
 mod fence;
 #[path = "cell_journal_fence_codec.rs"]
@@ -114,7 +117,7 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
             if max_records < 1 + 3 * specs.len() || genesis.payload.len() > MAX_FRAME_BYTES {
                 return Err(CellExecutionError::CapacityExceeded);
             }
-            genesis::header(&specs, genesis.receipt.genesis_digest)?
+            genesis::header(&specs, genesis.receipt.identity())?
         } else {
             header(&specs)?
         };

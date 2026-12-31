@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn.leased-rust-cell-qualification.v1",
+  "status": "Predeclared; execution results are recorded separately.",
+  "crate": "codex-hepta-neuron",
+  "source_model_sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+  "source_affine_sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+  "phase_1": {
+    "profile": "explicit dyadic F32 W4 L2; exact receipt enabled",
+    "events": 5,
+    "oracle_f64_comparisons": 575,
+    "absolute_tolerance": 2e-12,
+    "test_filter": "hcsn_leased",
+    "test_functions": 11,
+    "child_entry_note": "One function returns without work unless its parent test invokes it in a fresh subprocess; the parent requires real continuation and exact codec bytes."
+  },
+  "phase_2": {
+    "profile": "unaltered default Stem.direct(smoke), W64 L2, receipt disabled",
+    "f32_parameters": 37380,
+    "events": 4,
+    "elapsed_seconds": [
+      0,
+      0,
+      1,
+      17.375
+    ],
+    "oracle_f64_comparisons": 1664,
+    "absolute_tolerance": 2e-12,
+    "test_filter": "hcsn_leased_default_smoke64",
+    "new_test_functions": 1,
+    "fixture_sha256": "e18780523ade101fde349499ed04ecaafec9c3bd6b0cd1d175d1b6d69815966c",
+    "repeated_parent_test": "hcsn_leased_fresh_process_replays_and_continues_all_state_bits",
+    "repeat_reason": "After phase 1, independent review found the child rollback negative case could reject on deadline expiry. Keep its deadline valid and require StateTransitionRejected, then rerun only the parent subprocess test."
+  },
+  "exact_requirements": [
+    "Same-environment complete F64 state and checkpoint codec bit preservation.",
+    "Actual File and independent witness owner cold replay.",
+    "Fresh subprocess continuation matches parent-precomputed entire checkpoint bytes.",
+    "Monotonic rollback rejected after journal reopen.",
+    "Readout candidate proposal leaves owner snapshot and journal/witness bytes unchanged.",
+    "Malformed lengths/counts, NaN, state-domain violations, checksum/profile/encoder mismatch and signal overflow rejected."
+  ],
+  "repeat_policy": "Retain every initial failure. Run newly added tests after the first frozen suite; broaden only for a specific integration risk or required crate gate. Never relax the predeclared numerical tolerance to obtain a pass.",
+  "claim_limits": [
+    "Owner test external numeric control, calibration and resource figures are fixtures, not deployed or measured production behavior.",
+    "Integer timestamp is authoritative; accumulated F64 physical_time is not a bit-exact integer elapsed-time counter.",
+    "Normalized 15-mode leased memory is distinct from raw 111-mode theta convolution.",
+    "No new authority, live adoption or generalized split/successor is introduced by this kernel patch.",
+    "No whole-model HIA, F64 strict-contraction, general RSI convergence or benchmark superiority is implied."
+  ]
+}
