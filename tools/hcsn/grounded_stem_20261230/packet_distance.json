@@ -1,0 +1,187 @@
+{
+  "distance": {
+    "pairs": 516636,
+    "histogram": {
+      "4": 78292,
+      "5": 438344
+    },
+    "informationPairsChecked": 10
+  },
+  "core": {
+    "n": 5,
+    "clean": 1017,
+    "single": 157635,
+    "double": 9773370,
+    "swapped": 3945
+  },
+  "wire": {
+    "n": 6,
+    "clean": 1017,
+    "single": 189162,
+    "double": 14660055,
+    "swapped": 4930
+  },
+  "universe": {
+    "n5": {
+      "total": 33554432,
+      "clean": 1017,
+      "changed": 157635,
+      "rejected": 33395780
+    },
+    "flushStateTransitions": 65120,
+    "n6Derived": {
+      "total": 1073741824,
+      "accepted": 190179,
+      "rejected": 1073551645
+    }
+  },
+  "streaming": {
+    "thirdWordNonzeroSyndrome": {
+      "1": 32,
+      "2": 587,
+      "3": 31125
+    },
+    "distinctSets": 31728,
+    "thirdWordResiduals": 32746,
+    "fourthWordResiduals": 2035,
+    "peakBitsTypedInput": 15
+  },
+  "limits": {
+    "invalidAddress": 11,
+    "malformed": 123071,
+    "wrongLength": 434259,
+    "threeSubstitutions": {
+      "from": 1,
+      "received": [
+        2,
+        0,
+        2,
+        2,
+        1
+      ],
+      "to": {
+        "address": 2,
+        "changed": true
+      }
+    },
+    "insertAndDelete": {
+      "from": 35,
+      "received": [
+        3,
+        2,
+        1,
+        7,
+        11
+      ],
+      "to": {
+        "address": 67,
+        "changed": false
+      }
+    },
+    "hiddenFlushPlusCoreError": {
+      "observed": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        30
+      ],
+      "core": {
+        "address": 1,
+        "changed": true
+      },
+      "wire": null
+    }
+  },
+  "vectors": [
+    {
+      "address": 1,
+      "wire": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        31
+      ]
+    },
+    {
+      "address": 31,
+      "wire": [
+        31,
+        0,
+        31,
+        31,
+        31,
+        31
+      ]
+    },
+    {
+      "address": 32,
+      "wire": [
+        0,
+        1,
+        1,
+        2,
+        4,
+        31
+      ]
+    },
+    {
+      "address": 35,
+      "wire": [
+        3,
+        1,
+        2,
+        1,
+        7,
+        31
+      ]
+    },
+    {
+      "address": 67,
+      "wire": [
+        3,
+        2,
+        1,
+        7,
+        11,
+        31
+      ]
+    },
+    {
+      "address": 511,
+      "wire": [
+        31,
+        15,
+        16,
+        1,
+        6,
+        31
+      ]
+    },
+    {
+      "address": 1000,
+      "wire": [
+        8,
+        31,
+        23,
+        19,
+        27,
+        31
+      ]
+    },
+    {
+      "address": 1017,
+      "wire": [
+        25,
+        31,
+        6,
+        2,
+        10,
+        31
+      ]
+    }
+  ]
+}
