@@ -259,3 +259,15 @@ UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UN
 原R9 compiler/wrapper部分窗口为0.089397820/0.252706039秒；R10为0.023611217/0.071088804秒。wrapper计时在imports、配置读取、目录创建之后开始，在最终manifest及receipt写入之前结束；RUSAGE_SELF是累计CPU，不能除以上述窗口解释并行度。原R8求解成本另记，新增ODE调用0不等于基础包围免费。
 
 只读检查器首版因CORE_SHA转录为59字符在身份检查拒绝，未进入字段检查；恢复原64字符固定身份后，以新结果文件取得282项通过。首版失败源码/JSON保留在执行证据，不改写为成功。最终检查器 SHA256 `57b6ca556af3df43cb4b8dce5488d5c61330619c8a90913fd92eaaff3231dc0e`，结果 SHA256 `13734eb1126ee304a25d440d66fdee84284a71fb09d6fa1db6e1c8a8f3791359`。完整范围和原UUID见 [R9/R10报告](r9_r10_saved_review/R9_R10_SAVED_RESULT_REVIEW_ZH.md)、[282项结果](r9_r10_saved_review/R9_R10_SAVED_RESULT_RECHECK_V2.json)和[只读检查器](r9_r10_saved_review/recheck_saved_r9_r10.py)。
+
+## 17. Regime HIA 原始调用归档与 V2 独立复核
+
+原科学实现固定于 `0dd9807fb9c952073545444ebdaa62d13532c4fd`；归档 1,222,262 字节，SHA256 `27840da4ffa4ad624433a55308ed9085e7aa2241fe647541d97a737a1bc21120`。恢复时旧临时工作目录及尚未发布的 1,977 项检查器原文件已不存在。本次重新从保存文件恢复原科学 ZIP，编写独立 V2，保留两者身份，不从历史摘要声称恢复旧源码。
+
+V2 实际第二次运行 exit 0，2,084/2,084 项检查通过。覆盖 ZIP 完整身份、330 个唯一安全成员/CRC、329 项 manifest、12 份固定 Git 来源、完整两份 181 个 F32 模型、实际 Q16 字段、105 次主进程与 1 次冷进程调用、全部两个缓冲区的输入/返回身份与独立整数公式、17 个拒绝的状态不变，以及冷 checkpoint 继续和最终身份。12 个安装 admission workload 观测单列，检查完成数、图像及终止状态，不被混入 106 次 owned 算术核对。
+
+独立 Fraction 参照仅使用两模型各32步的保存观察与原 F32 字节，不导入上游模型或求解器。最大分量误差 `6.204850290106185e−8`，最大 L1 误差 `5.308319139881658e−7`；最大质量缺失15个Q30单位，满足原K=12解析上界23。有限步骤小误差不代替全历史一致误差或机器码 lowering 证明。原主/冷 admission 子进程 wall 分别为1,111,341,995和454,866,972 ns；原完整资格79.619秒和外部成本缺失另记，净收益与采用仍未证明。
+
+首轮 V2 实际exit 1，在 `main-call-42/trace-link` 处失败（1,623/1,624）。原 JSON 排序顺序不同于实际 control→candidate 执行；修正固定顺序及严格 `>` 符号比较后通过。两份失败原件已保留于本任务设备备份，待同原执行材料归档；没有修改原数据或科学模型。最终检查器 SHA256 `3e5c3bf49312d202736a5b36e8e856cb67b9b8441976d647c5f0b2aed81f6f9f`；实际结果 SHA256 `f11b46207a867a5977104b954c993521812bc9d098a1f1cf590542ab0fe2799d`。检查器0.624929秒计时截止结果写出前，不是原生性能。
+
+新增科学样本、native 和 provider 调用均为0。原 regime panel 的逐族保持失败、真实观察来源、同目标任务提升、发布/采用/下一任务收益和全系统RSI分别验收。见 [完整报告](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_REVIEW_ZH.md)、[2,084项实际结果](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_RECHECK_V2.json)、[只读检查器](regime_native_saved_review/recheck_native_archive_v2.py)及[实际失败与修订身份](regime_native_saved_review/EXECUTION_HISTORY.json)。
