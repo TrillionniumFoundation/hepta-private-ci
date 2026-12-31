@@ -19,7 +19,7 @@ if CPU not in ALLOWED:raise RuntimeError("CPU outside inherited affinity")
 os.sched_setaffinity(0,{CPU})
 for _key in ("OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","NUMEXPR_NUM_THREADS"):
     os.environ[_key]="1"
-import argparse,hashlib,json,platform,runpy,stat,traceback,zipfile
+import argparse,hashlib,json,runpy,stat,traceback,zipfile
 from contextlib import redirect_stdout,redirect_stderr
 from pathlib import Path
 from uuid import UUID,uuid4
@@ -396,7 +396,7 @@ def main():
         "single_process_runpy":True,"child_processes_started":0,
         "quiescence_requires_external_terminal":True,"source":{},"writes":[],
         "gates":{},"failures":[],"postflight_failures":[],
-        "runtime":{"python":sys.version,"platform":platform.platform(),"pid":os.getpid(),"ppid":os.getppid()},
+        "runtime":{"python":sys.version,"sys_platform":sys.platform,"uname":dict(zip(("sysname","nodename","release","version","machine"),os.uname())),"pid":os.getpid(),"ppid":os.getppid()},
         "persistence_scope":"Fsynced stages and complete tables/channels. Default-alarm/OS kill "
             "may lose the latest RAM suffix or final archive. No child process is spawned."}
     try:
