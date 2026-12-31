@@ -1,0 +1,67 @@
+--- recovered_parent/nir_contract.py
++++ explicit_rog_v2/nir_contract.py
+@@ -1,14 +1,14 @@
+ """Fixed source-only contract; no model or project import."""
+ from pathlib import Path
+-SCHEMA = "ndu.natural-image-two-action.v1"
+-KEY = "ndu-natural-image-two-action-29c21622-v1"
++SCHEMA = "ndu.natural-image-two-action.rog.v2"
++KEY = "ndu-natural-image-two-action-rog-29c21622-v2"
+ TASK_ROOT = Path("/home/qian-qi/HeptaRuntimeTasks") / KEY
+ SOURCE = TASK_ROOT / "source_package"
+ INTERPRETER = "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python"
+ ORIGINAL_ROOT = "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/image_state_actual_rog_v1"
+ ARCHIVES = {
+- "private": dict(path=ORIGINAL_ROOT+"/image_state_private_results.zip",bytes=4935850,sha256="4013e3658c21cf8fe0aaffcfa248cee5e13375852ad555eaff37f3e803cf3e0b"),
+- "public": dict(path=ORIGINAL_ROOT+"/image_state_public_results.zip",bytes=48668,sha256="48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a")}
++ "private": dict(path=str(TASK_ROOT/"asset_inputs/private.zip"),bytes=4935850,sha256="4013e3658c21cf8fe0aaffcfa248cee5e13375852ad555eaff37f3e803cf3e0b"),
++ "public": dict(path=str(TASK_ROOT/"asset_inputs/public.zip"),bytes=48668,sha256="48d7c001e32521164f55c0419cbbd35919b8492d2254f712aa44b44814f91e6a")}
+ SUBSET = dict(bytes=1148663,sha256="db5c13d3e8b857dce0afca031f3d981497070391b4dc88077aabc9f363189a84")
+ ENVIRONMENT = dict(python="3.12.3",torch="2.9.1+cpu",numpy="2.3.5",byteorder="little",device="cpu",dtype="float32",scan_mode="sequential")
+ N, H, W, PREFIX = 8, 28, 28, 14
+--- recovered_parent/nir_entry.py
++++ explicit_rog_v2/nir_entry.py
+@@ -63,6 +63,6 @@
+             except BaseException:
+                 passed=False;code=1
+                 sys.stderr.write(traceback.format_exc())
+-        signal.setitimer(signal.ITIMER_REAL,0)
++        # Keep the hard close timer armed through interpreter shutdown.
+     return code
+ 
+--- recovered_parent/nir_model.py
++++ explicit_rog_v2/nir_model.py
+@@ -29,6 +29,9 @@
+     originals,dataset,pixels,asset_before=assets(source,writer)
+     import numpy as np
+     import torch
++    writer.json("ENVIRONMENT_OBSERVED.json",dict(python=platform.python_version(),torch=str(torch.__version__),numpy=str(np.__version__),
++        byteorder=sys.byteorder,executable=sys.executable,physical_executable=str(Path(sys.executable).resolve()),
++        torch_imported=True,numpy_imported=True,model_imports_so_far=0,environment_admitted=False))
+     I.require(platform.python_version()==C.ENVIRONMENT["python"] and torch.__version__==C.ENVIRONMENT["torch"] and np.__version__==C.ENVIRONMENT["numpy"],"Frozen runtime versions")
+     I.require(sys.byteorder=="little","Little-endian runtime")
+     torch.set_num_threads(1);torch.set_num_interop_threads(1)
+--- recovered_parent/nir_saved.py
++++ explicit_rog_v2/nir_saved.py
+@@ -86,7 +86,12 @@
+     I.require(process["passed"] is True and process["exit_code"]==0 and type(process["exit_code"]) is int,"Producer terminal process")
+     I.require(I.exact(process["clock"]["limits"],C.LIMITS["producer"]),"Actual resource contract")
+     result=get("RESULT.json");I.require(result["schema"]==C.SCHEMA+".producer-result" and result["observations_complete"] is True,"Producer result")
++    observed=get("ENVIRONMENT_OBSERVED.json")
++    I.require(set(observed)=={"python","torch","numpy","byteorder","executable","physical_executable","torch_imported","numpy_imported","model_imports_so_far","environment_admitted"},"Exact preliminary environment observation")
++    I.require(observed["torch_imported"] is True and observed["numpy_imported"] is True and type(observed["model_imports_so_far"]) is int and observed["model_imports_so_far"]==0 and observed["environment_admitted"] is False,"Pre-model environment observation stage")
+     environment=get("ENVIRONMENT.json")
++    for k in ("python","torch","numpy","byteorder","executable","physical_executable"):
++        I.require(I.exact(observed[k],environment[k]),"Observed environment precedes and matches admitted execution")
+     for k,v in C.ENVIRONMENT.items():I.require(I.exact(environment[k],v),"Environment")
+     I.require(environment["torch_threads"]==1 and type(environment["torch_threads"]) is int and environment["interop_threads"]==1 and type(environment["interop_threads"]) is int and environment["deterministic"] is True,"Execution configuration")
+     runtime=get("RUNTIME_BEFORE.json");I.require(I.exact(runtime,get("RUNTIME_AFTER.json")) and set(runtime)=={"python","torch_init","numpy_init","linear","torch_C"},"Observed runtime file generations")
+@@ -203,7 +208,7 @@
+         by_class[str(label)]=dict(count=len(ids),continue_vs_hold_mse_gain=qwire(sum((gains["HOLD"][i] for i in ids),F(0))/len(ids)))
+     required={"REQUEST.json","ROOT_REVIEW.original.json","SOURCE_BEFORE.json","SOURCE_AFTER.json","SOURCE_ORIGINALS.zip",
+        "assets/private.zip","assets/public.zip","INPUT.u8","LABELS.u8","OFFICIAL_INDICES.u32le","ASSET_BEFORE.json","ASSET_AFTER.json",
+-       "MODELS.json","ENVIRONMENT.json","RUNTIME_BEFORE.json","RUNTIME_AFTER.json","WEIGHTS_BEFORE.f32","WEIGHTS_BEFORE.json","WEIGHTS_AFTER.f32","WEIGHTS_AFTER.json",
++       "MODELS.json","ENVIRONMENT.json","ENVIRONMENT_OBSERVED.json","RUNTIME_BEFORE.json","RUNTIME_AFTER.json","WEIGHTS_BEFORE.f32","WEIGHTS_BEFORE.json","WEIGHTS_AFTER.f32","WEIGHTS_AFTER.json",
+        "TENSOR_INDEX.json","CALL_TRACE.json","QUALITY_APPROX.json","RESULT.json","PROCESS.json","FILE_INDEX.json"}
+     required|={name+".f32" for name in shapes}
+     required|={"events/"+str(i).zfill(2)+"_"+suffix+".json" for i in range(6) for suffix in ("before","after")}

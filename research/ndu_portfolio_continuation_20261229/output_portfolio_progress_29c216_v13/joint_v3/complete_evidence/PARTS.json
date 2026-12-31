@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.complete-archive.transport-parts.v1",
+  "archive": "COMPLETE_ORIGINALS.zip",
+  "bytes": 17577518,
+  "sha256": "d493bd7a3e274bee8a8199654b76f7d994318f66a010ac07f084385d23ba8a67",
+  "parts": [
+    {
+      "path": "COMPLETE_ORIGINALS.zip.part00",
+      "offset": 0,
+      "bytes": 9437184,
+      "sha256": "cb17260a9968322ab179097dfc6be5827c8deeccbc165d63fc54eef00bc98a54",
+      "git_blob_sha": "4812d277018248e049d9b7526cee23d2072025fa"
+    },
+    {
+      "path": "COMPLETE_ORIGINALS.zip.part01",
+      "offset": 9437184,
+      "bytes": 8140334,
+      "sha256": "fa138b305e885b829de0d295e5841b561f873bd6af006ed7aefebbb0cf18b489",
+      "git_blob_sha": "3ca0b153ef3a2d2f27471284c808454d4a8a6e6f"
+    }
+  ],
+  "reconstruction": "Concatenate parts in the registered order. Verify each part and the complete archive bytes and SHA-256 before opening.",
+  "reason": "MCP request body limit is 16 MiB; original whole archive exceeds the limit after base64 encoding.",
+  "original_archive_unchanged": true
+}

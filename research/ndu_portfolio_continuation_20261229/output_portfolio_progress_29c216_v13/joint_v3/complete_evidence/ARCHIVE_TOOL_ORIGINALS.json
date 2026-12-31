@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ndu.joint-v3.archive-tool-originals.v1",
+  "build_request": {
+    "cmd": "python3 -E -s -S -B /workspace/library-files/hepta_private_ci_29c216_recovery2/native_donor/archive_builder/build_complete_evidence.py --spec /workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/joint_v3_actual_peer_v1/ARCHIVE_SPEC.json --out /workspace/library-files/hepta_private_ci_29c216_recovery2/joint_v3_complete_evidence_v1",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "max_output_tokens": 3000,
+    "yield_time_ms": 10000
+  },
+  "prebuild_identity_result": {
+    "chunk_id": "40338c",
+    "wall_time_seconds": 0.509361953,
+    "exit_code": 0,
+    "original_token_count": 357,
+    "output": "builder 7083 a67f544890bb94770d2f8e801ccc9032302ff8019c67a6e07cf4fe4e9a4f2461\nARCHIVE_BUILD_NORMAL.json 480 d5b7c770096abec0c9c351c460c6e16d0b35623f0adea7df5a0bc3f7d8fd6554\nARCHIVE_SPEC.json 1571 a7c09a70258789a9ec79568fd84b981ee43d9101ba20ea78c685d73b39e8221f\nREVIEW_ZH.md 6476 ca8690a15a05904ac91b56f536b6e28b4b384e46295e5959a3de517ca7fe70e1\nTOOL_ORIGINALS.json 244864 28829b9782d68d00ceb4bde9f6a66ea09b4fe742a74382d3c915b0e9f21f9bac\nVERIFICATION.json 1714234 d079ffe3d58d2c1ea9ba2f2e099bfcdb42a145d8e80fed2ee16a93d9db113d95\nVERIFY_METADATA.py 36164 3eb602a1c1f7e03a4cf2639439f001edcbe2d83b6118b592c199ff8566293f93\nentry actual_and_external_execution /workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3\nentry source /workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3/source_package\nentry source_delivery /workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3_delivery\nentry source_account_delta_peer /workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/joint_owner_v3_account_delta_peer_v1\nentry actual_byte_peer /workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/joint_v3_actual_peer_v1\nentry archive_builder /workspace/library-files/hepta_private_ci_29c216_recovery2/native_donor/archive_builder/build_complete_evidence.py\n"
+  },
+  "build_response": {
+    "chunk_id": "1dd105",
+    "wall_time_seconds": 3.93893855,
+    "exit_code": 0,
+    "original_token_count": 122,
+    "output": "{\"all_sources_stable\": true, \"archive\": {\"bytes\": 17577518, \"sha256\": \"d493bd7a3e274bee8a8199654b76f7d994318f66a010ac07f084385d23ba8a67\"}, \"complete_CRC_SHA_EOF\": true, \"logical_bytes\": 26957631, \"logical_files\": 355, \"manifest\": {\"bytes\": 236633, \"sha256\": \"dcde0733be6ec4a798d645bc092a5c961133e07b00d548293e3868eac890a1f4\"}, \"mathematical_calls\": 0, \"passed\": true, \"schema\": \"hepta-complete-evidence-build-v1\", \"source_mutations\": 0, \"unique_bytes\": 24605578, \"unique_objects\": 288}\n"
+  },
+  "manifest_shape_response": {
+    "chunk_id": "77b77d",
+    "wall_time_seconds": 0.034581584,
+    "exit_code": 0,
+    "original_token_count": 358,
+    "output": "keys ['directories', 'logical_bytes', 'logical_file_count', 'logical_files', 'mathematical_calls', 'object_bytes', 'object_count', 'reconstruction', 'schema', 'source_mutations', 'specification']\ndirectories list 20\nfirst actual_and_external_execution\nlogical_bytes int 26957631\nlogical_file_count int 355\nlogical_files dict 355\nfirst [('actual_and_external_execution/EXTERNAL_NORMAL.json', {'captured_token': [65056, 131755, 1532, 1798695242556297364, 1798695242556297364, 33188, 1000, 1000, 1], 'object': 'objects/d0393c61d3427bbad0bdd36461032163e1fbabdaff7ceb4ccbe6b25f31539675', 'pin': {'bytes': 1532, 'sha256': 'd0393c61d3427bbad0bdd36461032163e1fbabdaff7ceb4ccbe6b25f31539675'}, 'source': '/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/EXTERNAL_NORMAL.json'})]\nmathematical_calls int 0\nobject_bytes int 24605578\nobject_count int 288\nreconstruction str Each logical file is the complete unmodified bytes of its named object.\nschema str hepta-complete-content-addressed-originals-v1\nsource_mutations int 0\nspecification dict 2\nfirst [('bytes', 1571)]\nZIP 289 ['MANIFEST.json', 'objects/0070395aeaeddc6cbfc9158f86b10deee73a2a4e802cfb5866abe6f82018a6c9', 'objects/00bb98f6cc06191a44351936485ebd76662c1ad8d7741034c600415b01d4ae4a', 'objects/05b87d55fa1b54b7aadf13779f7c054e497470bf983d0e69548439a61bbd185d', 'objects/061b287e359da4fe2d2d22db5011d6557b1cb8f7448ce5d632e0eaebf558d110']\n"
+  },
+  "readback_request": {
+    "cmd": "python3 -E -s -S -B /workspace/library-files/hepta_private_ci_29c216_recovery2/joint_v3_complete_evidence_v1/READBACK_COMPLETE.py",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "max_output_tokens": 2500,
+    "yield_time_ms": 10000
+  },
+  "readback_response": {
+    "chunk_id": "4abdab",
+    "wall_time_seconds": 1.9379439330000001,
+    "exit_code": 0,
+    "original_token_count": 68,
+    "output": "{\"archive\": {\"bytes\": 17577518, \"sha256\": \"d493bd7a3e274bee8a8199654b76f7d994318f66a010ac07f084385d23ba8a67\"}, \"logical_files\": 355, \"members\": 289, \"passed\": true, \"result\": {\"bytes\": 217731, \"sha256\": \"01d75015a94835f2fb19718f207f9c26bcd4bb99339432c89c888e84dfb791ae\"}}\n"
+  }
+}
