@@ -1,0 +1,77 @@
+--- a/cpu600_stage_contract_v1.py
++++ b/cpu600_stage_contract_v1.py
+@@ -23,6 +23,17 @@
+     "stage_phase_receipts.py": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4",
+     "stage_upload_diagnostics.py": "16a44081f282c8ce38eb0a68d7c1c86cc850fea8aab1a668954b4eab5ac4edb5",
+ }
++# Retain the legacy family verbatim. The second family differs only in
++# Ledger.problem first-error retention and the runner's matching adapter marker.
++# No caller-supplied source hashes or mixed adapter/runner pairs are admitted.
++SOURCE_ABIS = {
++    "private-owned-encoder-v1": dict(PINS),
++    "current-contract-base-282018-v24-r2": {
++        **PINS,
++        "hepta_colab.py": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
++        "remote_runner.py": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
++    },
++}
+ DISPATCHER_SHA = "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264"
+ PROCESS = {
+     "name": "private-cpu-process-600-as16g-v1", "wall_seconds": 600,
+@@ -125,6 +136,29 @@
+     return result.timestamp()
+ 
+ 
++def source_pins(job):
++    """Select one complete, immutable CPU600 source family from saved identity."""
++    need(type(job) is dict and type(job.get("runner_sha256")) is str,
++         "ORIGINAL_SOURCE_FAMILY")
++    saved = job.get("private_input")
++    need(type(saved) is dict and type(saved.get("phase_capture")) is dict
++         and type(saved.get("contract")) is dict, "ORIGINAL_SOURCE_FAMILY")
++    declaration, capture = saved["contract"], saved["phase_capture"]
++    need(declaration.get("schema") == "hepta-colab-private-inputs-cpu600-v1",
++         "ORIGINAL_SOURCE_FAMILY")
++    matched = []
++    for pins in SOURCE_ABIS.values():
++        expected = {"schema": "hepta-colab-stage-receipts-v1",
++                    "adapter_source_sha256": pins["hepta_colab.py"],
++                    "sink_source_sha256": pins["stage_phase_receipts.py"]}
++        if (job["runner_sha256"] == pins["remote_runner.py"]
++                and exact(capture, expected)
++                and declaration.get("protocol_sha256") == pins["colab_private_cpu600.py"]):
++            matched.append(pins)
++    need(len(matched) == 1, "ORIGINAL_SOURCE_FAMILY")
++    return dict(matched[0])
++
++
+ def private_contract(value):
+     need(type(value) is dict and set(value) == {
+         "schema", "protocol_sha256", "process_profile", "archive", "files",
+@@ -223,11 +257,12 @@
+ def failure(job, raw, diagnostics, phase_api):
+     """Reuses the pinned original chain decoder; no missing-event inference."""
+     private_contract(job["private_input"]["contract"])
++    pins = source_pins(job)
+     capture = {"schema": "hepta-colab-stage-receipts-v1",
+-               "adapter_source_sha256": PINS["hepta_colab.py"],
+-               "sink_source_sha256": PINS["stage_phase_receipts.py"]}
++               "adapter_source_sha256": pins["hepta_colab.py"],
++               "sink_source_sha256": pins["stage_phase_receipts.py"]}
+     need(exact(job["private_input"].get("phase_capture"), capture)
+-         and job.get("runner_sha256") == PINS["remote_runner.py"],
++         and job.get("runner_sha256") == pins["remote_runner.py"],
+          "ORIGINAL_SOURCE_FAMILY")
+     need(job.get("state") == "unknown" and type(job.get("submit_attempts")) is int
+          and job["submit_attempts"] == 1 and job.get("cancel_requested_at") is None
+--- a/cpu600_stage_io_v1.py
++++ b/cpu600_stage_io_v1.py
+@@ -445,7 +445,7 @@
+            "ORIGINAL_REGISTERED_RUNNER_REQUIRED")
+     release = Path(plan.command[5]).parent
+     pins = {}
+-    for name, sha in c.PINS.items():
++    for name, sha in c.source_pins(job).items():
+         raw, identity = read_file(api, release / name, 262144, budget, private=False)
+         c.need(identity["sha256"] == sha, "ORIGINAL_SOURCE_CHANGED")
+         pins[name] = identity
