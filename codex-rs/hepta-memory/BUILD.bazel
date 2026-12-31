@@ -13,6 +13,9 @@ codex_rust_crate(
         "@platforms//os:macos": ["--test-threads=1"],
         "//conditions:default": [],
     }),
+    unit_test_dependency_replacements = {
+        "//codex-rs/state:state": "//codex-rs/state:state-test-support",
+    },
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
