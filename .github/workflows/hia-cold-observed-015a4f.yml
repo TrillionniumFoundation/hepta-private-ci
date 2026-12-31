@@ -1,0 +1,218 @@
+name: HIA fixed cold comparison 015a4f
+on:
+  push:
+    branches: ["work/hia-cold-observed-015a4f"]
+    paths: [".github/workflows/hia-cold-observed-015a4f.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hia-cold-observed-015a4f
+  cancel-in-progress: false
+jobs:
+  cold:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/work/hia-cold-observed-015a4f'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      SOURCE_SHA: "d7bc925db964cfb660a3ad889e2d8b90aad34bd9"
+      SOURCE_TREE: "68b97e600067de588bbc48c94fcbb4db25f562cd"
+      COMPILER_SHA: "dc7c2d68440cc030426054e19665b6f20a85290a"
+      COMPILER_TREE: "4d61e95c141b8bfe27dc668a64954e0be8e26a41"
+    steps:
+      - name: Check out the exact H7 product source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: d7bc925db964cfb660a3ad889e2d8b90aad34bd9
+          path: source
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+      - name: Check out the unchanged source-pinned compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          token: ${{ secrets.HEPTA_READ_TOKEN || github.token }}
+      - name: Install original native host dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils
+      - name: Preserve immutable source and host identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import ast, hashlib, json, os, platform, shutil, subprocess, sys
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          out = Path(os.environ["RUNNER_TEMP"]) / "hia-cold-observed-015a4f"
+          out.mkdir(mode=0o700)
+          def git(path, *args):
+              return subprocess.check_output(["git", "-C", str(path), *args], text=True).strip()
+          snapshots = {}
+          for name, revision, tree in (("source", "SOURCE_SHA", "SOURCE_TREE"),
+                                       ("compiler", "COMPILER_SHA", "COMPILER_TREE")):
+              directory = root / name
+              observed = {"revision": git(directory, "rev-parse", "HEAD"),
+                          "tree": git(directory, "rev-parse", "HEAD^{tree}"),
+                          "status": git(directory, "status", "--porcelain=v1", "--untracked-files=all")}
+              if observed != {"revision": os.environ[revision], "tree": os.environ[tree], "status": ""}:
+                  raise ValueError("fixed source identity differs: " + name)
+              snapshots[name] = observed
+          lock = json.loads((root / "source/hia/toolchain.json").read_bytes())
+          if lock["repository"] != "https://github.com/TrillionniumFoundation/Hepta" or lock["revision"] != os.environ["COMPILER_SHA"]:
+              raise ValueError("original compiler lock differs")
+          expected = {
+              "source/hia/native_source_preparation.py": "4006ec35c1a67097ec3dbb8d5e60986727666668cc3806bfa701b53a9e5460ee",
+              "source/hia/toolchain.json": "cb12cde2e71d0770b7b94f5b42cb32d8e55e121bbe5b5a24f88a679008134f59",
+              "compiler/tools/replay_hia_selfhost_cold.py": "732e93ce69fc997e9d9cb11aed89d015045f0a2f06c1962ea1134cc9359da38b",
+              "compiler/tools/qualify_hia_selfhost.py": "09160d19c49d537af90df8f22e9649699e5b40f8bcade96556c4ed5cc62c800d",
+          }
+          hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in expected}
+          if hashes != expected:
+              raise ValueError("original cold source bytes differ")
+          nodes = ast.parse((root / "compiler/tools/qualify_hia_selfhost.py").read_bytes()).body
+          values = {}
+          for node in nodes:
+              if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+                  if node.targets[0].id in ("QUALIFICATION_WORKERS", "QUALIFICATION_FAMILIES"):
+                      values[node.targets[0].id] = ast.literal_eval(node.value)
+          if values["QUALIFICATION_WORKERS"] != 2 or len(values["QUALIFICATION_FAMILIES"]) != 19:
+              raise ValueError("original phase inventory or parallelism differs")
+          host = {"platform": platform.platform(), "machine": platform.machine(),
+                  "python": sys.version, "python_executable": sys.executable,
+                  "python_sha256": hashlib.sha256(Path(sys.executable).resolve().read_bytes()).hexdigest(),
+                  "affinity": sorted(os.sched_getaffinity(0)), "ld": shutil.which("ld"),
+                  "cc": shutil.which("cc"), "stat": Path("/proc/stat").read_text(),
+                  "cpuinfo": Path("/proc/cpuinfo").read_text(),
+                  "free_bytes": shutil.disk_usage(out).free}
+          request = {"schema": "hepta.hia.fixed-cold-comparison.v1", "sources": snapshots,
+                     "critical_source_sha256": hashes, "host": host,
+                     "qualification_seconds": 180, "cleanup_seconds": 3,
+                     "original_host_oracle_workers": 2, "original_phase_count": 38,
+                     "native_execution_qualified": False, "whole_native_delivery_qualified": False,
+                     "driver_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"]}
+          (out / "request.json").write_text(json.dumps(request, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Execute the original cold preparation without modified limits
+        id: original
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys, time
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          out = Path(os.environ["RUNNER_TEMP"]) / "hia-cold-observed-015a4f"
+          before = json.loads((out / "request.json").read_bytes())
+          command = ["python3", "-B", str(root / "source/hia/native_source_preparation.py"),
+                     "--hepta-root", str(root / "compiler"), "--output", str(out / "producer")]
+          (out / "command.json").write_text(json.dumps({"argv": command, "cwd": str(root)}, indent=2) + "\n")
+          started = time.monotonic()
+          with (out / "stdout.log").open("wb") as stdout, (out / "stderr.log").open("wb") as stderr:
+              result = subprocess.run(command, cwd=root, stdout=stdout, stderr=stderr)
+          elapsed = time.monotonic() - started
+          hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                    for name in before["critical_source_sha256"]}
+          snapshots = {}
+          for name in before["sources"]:
+              snapshots[name] = {}
+              for key, args in (("revision", ("rev-parse", "HEAD")),
+                                ("tree", ("rev-parse", "HEAD^{tree}")),
+                                ("status", ("status", "--porcelain=v1", "--untracked-files=all"))):
+                  snapshots[name][key] = subprocess.check_output(
+                      ["git", "-C", str(root / name), *args], text=True).strip()
+          custody = hashes == before["critical_source_sha256"] and snapshots == before["sources"]
+          record = {"schema": "hepta.hia.fixed-cold-execution.v1", "returncode": result.returncode,
+                    "elapsed_seconds": elapsed, "critical_source_sha256_after": hashes,
+                    "sources_after": snapshots, "sources_unchanged": custody,
+                    "host_stat_after": Path("/proc/stat").read_text(),
+                    "whole_native_delivery_qualified": False}
+          (out / "completion.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          print(json.dumps({"returncode": result.returncode, "elapsed_seconds": elapsed,
+                            "sources_unchanged": custody}, sort_keys=True))
+          raise SystemExit(0 if result.returncode == 0 and custody else 1)
+          PY
+      - name: Seal every available original output with a verified manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, stat, zipfile
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "hia-cold-observed-015a4f"
+          root.mkdir(exist_ok=True)
+          rows = {}
+          archive = root.parent / "hia-cold-observed-015a4f.zip"
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+              for path in sorted(root.rglob("*")):
+                  metadata = path.lstat()
+                  if stat.S_ISDIR(metadata.st_mode):
+                      continue
+                  if not stat.S_ISREG(metadata.st_mode):
+                      raise ValueError("unexpected nonregular evidence path: " + str(path))
+                  name = path.relative_to(root).as_posix()
+                  raw = path.read_bytes()
+                  rows[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                                "mode": stat.S_IMODE(metadata.st_mode)}
+                  target.write(path, name)
+              target.writestr("MANIFEST.json", json.dumps({
+                  "schema": "hepta.hia.complete-cold-output-archive.v1", "files": rows,
+                  "scope": "all files produced by this original command and its unchanged source export",
+                  "whole_native_delivery_qualified": False}, indent=2, sort_keys=True) + "\n")
+          with zipfile.ZipFile(archive) as target:
+              if set(target.namelist()) != set(rows) | {"MANIFEST.json"} or len(target.namelist()) != len(rows) + 1:
+                  raise ValueError("archive inventory differs")
+              for name, expected in rows.items():
+                  raw = target.read(name)
+                  if len(raw) != expected["bytes"] or hashlib.sha256(raw).hexdigest() != expected["sha256"]:
+                      raise ValueError("archive payload differs: " + name)
+                  if stat.S_IMODE(target.getinfo(name).external_attr >> 16) != expected["mode"]:
+                      raise ValueError("archive mode differs: " + name)
+          digest = hashlib.sha256()
+          with archive.open("rb") as source:
+              for block in iter(lambda: source.read(1 << 20), b""):
+                  digest.update(block)
+          receipt = {"archive": archive.name, "bytes": archive.stat().st_size,
+                     "sha256": digest.hexdigest(), "payloads": len(rows),
+                     "all_payloads_read_back_verified": True,
+                     "whole_native_delivery_qualified": False}
+          (root.parent / "hia-cold-observed-015a4f-archive.json").write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Retain complete original cold evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: "hia-cold-observed-015a4f-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: |
+            ${{ runner.temp }}/hia-cold-observed-015a4f.zip
+            ${{ runner.temp }}/hia-cold-observed-015a4f-archive.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Require the actual original command result
+        if: always()
+        env:
+          ORIGINAL_OUTCOME: "${{ steps.original.outcome }}"
+        shell: bash
+        run: |
+          test "$ORIGINAL_OUTCOME" = success
