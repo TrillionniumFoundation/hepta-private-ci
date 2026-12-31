@@ -1,0 +1,637 @@
+hia-asm.v2 hepta.hia.program.v9 hepta_decimal
+# Quantized model starts at byte 76. Each word is an unsigned centered Q20
+# coefficient. A four-byte terminal pad permits the final unaligned v9 load.
+fn weighted(src:readbuf,plane:usize,x:usize,q:usize) -> (u64) effects(read,trap) entry(init)
+block init(*)
+  head:usize = const 76
+  stride:usize = const 5120
+  width:usize = const 4
+  a:usize = int.mul.checked(plane,stride)
+  b:usize = int.mul.checked(q,width)
+  c:usize = int.add.checked(head,a)
+  at:usize = int.add.checked(c,b)
+  zero:usize = const 0
+  empty:u64 = const 0
+  jump row(src,at,x,zero,empty)
+block row(s:readbuf,i:usize,chosen:usize,r:usize,total:u64)
+  word:u64 = buffer.load.u64.le(s,i)
+  mask:u64 = const 4294967295
+  w:u64 = bit.and(word,mask)
+  hi:u64 = const 434499
+  lo:u64 = const 134571
+  match:bool = compare.eq(r,chosen)
+  u:u64 = select(match,hi,lo)
+  product:u64 = int.mul.checked(u,w)
+  acc:u64 = int.add.checked(total,product)
+  one:usize = const 1
+  jumpby:usize = const 512
+  endrow:usize = const 10
+  next:usize = int.add.checked(i,jumpby)
+  rr:usize = int.add.checked(r,one)
+  more:bool = compare.lt(rr,endrow)
+  branch more row(s,next,chosen,rr,acc) ready(acc)
+block ready(result:u64)
+  ret(result)
+end
+
+# Seven-axis Hamming gate. Weight 128 at distance zero, one for each nearest
+# neighbour, zero for all distances >= 2. Normalization divisor is 129.
+fn score(src:readbuf,plane:usize,x:usize,q:usize) -> (u64) effects(read,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  empty:u64 = const 0
+  jump point(src,plane,x,q,zero,empty)
+block point(s:readbuf,p:usize,r:usize,j:usize,k:usize,acc:u64)
+  one:usize = const 1
+  nil:usize = const 0
+  n:usize = const 8
+  shifted:usize = int.shl.checked(one,k)
+  mask:usize = int.shr.checked(shifted,one)
+  near:usize = bit.xor(j,mask)
+  v:u64 = call weighted(s,p,r,near)
+  here:bool = compare.eq(k,nil)
+  main:u64 = const 128
+  alt:u64 = const 1
+  amplitude:u64 = select(here,main,alt)
+  y:u64 = int.mul.checked(v,amplitude)
+  z:u64 = int.add.checked(acc,y)
+  it:usize = int.add.checked(k,one)
+  more:bool = compare.lt(it,n)
+  branch more point(s,p,r,j,it,z) ready(z)
+block ready(final:u64)
+  ret(final)
+end
+
+# Address: (operation planes, x, c concatenated with y). Zero-centred
+# margin is one half. Code 255 represents an uncertain or invalid output.
+fn readcell(src:readbuf,op:usize,x:usize,y:usize,c:usize) -> (usize) effects(read,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  two:usize = const 2
+  five:usize = const 5
+  eight:usize = const 8
+  ten:usize = const 10
+  extended:bool = compare.eq(op,two)
+  count:usize = select(extended,eight,five)
+  first:usize = int.mul.checked(op,five)
+  row:usize = int.mul.checked(c,ten)
+  col:usize = int.add.checked(row,y)
+  jump bit(src,first,x,col,count,zero,zero)
+block bit(s:readbuf,p:usize,r:usize,j:usize,n:usize,k:usize,code:usize)
+  value:u64 = call score(s,p,r,j)
+  min:u64 = const 476803719896236032
+  max:u64 = const 477371067896168448
+  low:bool = compare.le(value,min)
+  high:bool = compare.ge(value,max)
+  confident:bool = bool.or(low,high)
+  empty:usize = const 0
+  one:usize = const 1
+  power:usize = int.shl.checked(one,k)
+  setbit:usize = select(high,power,empty)
+  bits:usize = bit.or(code,setbit)
+  kk:usize = int.add.checked(k,one)
+  pp:usize = int.add.checked(p,one)
+  branch confident advance(s,pp,r,j,n,kk,bits) miss()
+block advance(asrc:readbuf,ap:usize,ar:usize,aj:usize,an:usize,ak:usize,ab:usize)
+  more:bool = compare.lt(ak,an)
+  branch more bit(asrc,ap,ar,aj,an,ak,ab) done(ab)
+block done(out:usize)
+  mask:usize = const 15
+  shift:usize = const 4
+  limit:usize = const 10
+  digit:usize = bit.and(out,mask)
+  carry:usize = int.shr.checked(out,shift)
+  dok:bool = compare.lt(digit,limit)
+  cok:bool = compare.lt(carry,limit)
+  valid:bool = bool.and(dok,cok)
+  reject:usize = const 255
+  answer:usize = select(valid,out,reject)
+  ret(answer)
+block miss()
+  uncertain:usize = const 255
+  ret(uncertain)
+end
+
+# All multi-digit control is in v9. Result bytes are least significant first.
+fn finish(dst:mutbuf,sign:usize) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  end:usize = const 64
+  signbyte:u8 = int.cast(sign) {"mode":"checked"}
+  _ = buffer.store(dst,end,signbyte)
+  jump trim(dst,end)
+block trim(d:mutbuf,n:usize)
+  one:usize = const 1
+  k:usize = int.sub.checked(n,one)
+  x:u8 = buffer.load(d,k)
+  z:u8 = const 0
+  big:bool = compare.gt(n,one)
+  empty:bool = compare.eq(x,z)
+  more:bool = bool.and(big,empty)
+  branch more trim(d,k) done(d,n)
+block done(out:mutbuf,len:usize)
+  at:usize = const 65
+  size:u8 = int.cast(len) {"mode":"checked"}
+  _ = buffer.store(out,at,size)
+  ok:u32 = const 0
+  ret(ok)
+end
+
+fn addsub(src:readbuf,dst:mutbuf,kind:usize,n:usize) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  offx:usize = const 12
+  offy:usize = const 44
+  zero:usize = const 0
+  jump digits(src,dst,kind,n,offx,offy,zero,zero,zero)
+block digits(s:readbuf,d:mutbuf,op:usize,lim:usize,left:usize,right:usize,i:usize,state:usize,neg:usize)
+  ax:usize = int.add.checked(left,i)
+  ay:usize = int.add.checked(right,i)
+  x0:u8 = buffer.load(s,ax)
+  y0:u8 = buffer.load(s,ay)
+  x:usize = int.cast(x0) {"mode":"checked"}
+  y:usize = int.cast(y0) {"mode":"checked"}
+  u:usize = call readcell(s,op,x,y,state)
+  mask:usize = const 15
+  shift:usize = const 4
+  bad:usize = const 255
+  limit:usize = const 1
+  lo:usize = bit.and(u,mask)
+  hi:usize = int.shr.checked(u,shift)
+  valid:bool = compare.ne(u,bad)
+  byte:u8 = int.cast(lo) {"mode":"checked"}
+  _ = buffer.store(d,i,byte)
+  next:usize = int.add.checked(i,limit)
+  branch valid progress(s,d,op,lim,left,right,next,hi,neg) error()
+block progress(ps:readbuf,pd:mutbuf,pop:usize,plim:usize,pl:usize,pr:usize,pi:usize,pc:usize,pneg:usize)
+  more:bool = compare.lt(pi,plim)
+  branch more digits(ps,pd,pop,plim,pl,pr,pi,pc,pneg) last(ps,pd,pop,plim,pl,pr,pc,pneg)
+block last(ls:readbuf,ld:mutbuf,lop:usize,llim:usize,lx:usize,ly:usize,lc:usize,ln:usize)
+  nil:usize = const 0
+  one:usize = const 1
+  sub:bool = compare.eq(lop,one)
+  borrowed:bool = compare.eq(lc,one)
+  reverse:bool = bool.and(sub,borrowed)
+  high:usize = select(sub,nil,lc)
+  hb:u8 = int.cast(high) {"mode":"checked"}
+  _ = buffer.store(ld,llim,hb)
+  branch reverse swap(ls,ld,lop,llim,ly,lx,ln) final(ld,ln)
+block swap(rs:readbuf,rd:mutbuf,rop:usize,rlim:usize,rx:usize,ry:usize,rn:usize)
+  reset:usize = const 0
+  flipped:usize = const 1
+  first:bool = compare.eq(rn,reset)
+  branch first digits(rs,rd,rop,rlim,rx,ry,reset,reset,flipped) error()
+block final(dest:mutbuf,minus:usize)
+  done:u32 = call finish(dest,minus)
+  ret(done)
+block error()
+  fault:u32 = const 2
+  ret(fault)
+end
+
+fn multiply(src:readbuf,dst:mutbuf,n:usize,m:usize) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  jump pair(src,dst,n,m,zero,zero,zero)
+block pair(s:readbuf,d:mutbuf,rows:usize,cols:usize,i:usize,j:usize,c:usize)
+  left:usize = const 12
+  right:usize = const 44
+  xi:usize = int.add.checked(left,i)
+  yj:usize = int.add.checked(right,j)
+  k:usize = int.add.checked(i,j)
+  a:u8 = buffer.load(s,xi)
+  b:u8 = buffer.load(s,yj)
+  tmp:u8 = buffer.load(d,k)
+  x:usize = int.cast(a) {"mode":"checked"}
+  y:usize = int.cast(b) {"mode":"checked"}
+  prior:usize = int.cast(tmp) {"mode":"checked"}
+  mul:usize = const 2
+  u:usize = call readcell(s,mul,x,y,c)
+  miss:usize = const 255
+  live:bool = compare.ne(u,miss)
+  branch live merge(s,d,rows,cols,i,j,k,prior,u) error()
+block merge(ms:readbuf,md:mutbuf,mn:usize,mm:usize,mi:usize,mj:usize,mk:usize,old:usize,word:usize)
+  mask:usize = const 15
+  shift:usize = const 4
+  add:usize = const 0
+  lo:usize = bit.and(word,mask)
+  hi:usize = int.shr.checked(word,shift)
+  v:usize = call readcell(ms,add,lo,old,add)
+  digit:usize = bit.and(v,mask)
+  carry:usize = int.shr.checked(v,shift)
+  invalid:usize = const 255
+  valid:bool = compare.ne(v,invalid)
+  branch valid join(ms,md,mn,mm,mi,mj,mk,digit,hi,carry) error()
+block join(js:readbuf,jd:mutbuf,jn:usize,jm:usize,ji:usize,jj:usize,jk:usize,small:usize,big:usize,bump:usize)
+  nil:usize = const 0
+  w:usize = call readcell(js,nil,big,bump,nil)
+  ten:usize = const 10
+  ok:bool = compare.lt(w,ten)
+  value:u8 = int.cast(small) {"mode":"checked"}
+  _ = buffer.store(jd,jk,value)
+  one:usize = const 1
+  jnext:usize = int.add.checked(jj,one)
+  branch ok advance(js,jd,jn,jm,ji,jnext,w) error()
+block advance(asrc:readbuf,ad:mutbuf,an:usize,am:usize,ai:usize,aj:usize,ac:usize)
+  more:bool = compare.lt(aj,am)
+  branch more pair(asrc,ad,an,am,ai,aj,ac) nextrow(asrc,ad,an,am,ai,ac)
+block nextrow(ns:readbuf,nd:mutbuf,nn:usize,nm:usize,ni:usize,nc:usize)
+  high:usize = int.add.checked(ni,nm)
+  newbyte:u8 = int.cast(nc) {"mode":"checked"}
+  _ = buffer.store(nd,high,newbyte)
+  step:usize = const 1
+  inext:usize = int.add.checked(ni,step)
+  reset:usize = const 0
+  another:bool = compare.lt(inext,nn)
+  branch another pair(ns,nd,nn,nm,inext,reset,reset) final(nd,reset)
+block final(out:mutbuf,pos:usize)
+  done:u32 = call finish(out,pos)
+  ret(done)
+block error()
+  fault:u32 = const 2
+  ret(fault)
+end
+
+# Public wire kind 0..2 is an expression, 3..5 is a single diagnostic digit.
+# Header values and all operand slots are checked before using them for indexing.
+fn decimal(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  sl:usize = buffer.len(src)
+  dl:usize = buffer.len(dst)
+  expected:usize = const 92240
+  capacity:usize = const 66
+  a:bool = compare.eq(sl,expected)
+  b:bool = compare.eq(dl,capacity)
+  sizes:bool = bool.and(a,b)
+  branch sizes header(src,dst) bad()
+block header(hs:readbuf,hd:mutbuf)
+  iz:usize = const 0
+  io:usize = const 8
+  ix:usize = const 9
+  iy:usize = const 10
+  ic:usize = const 11
+  magic:u64 = buffer.load.u64.le(hs,iz)
+  expect:u64 = const 4120867623820937544
+  tag:bool = compare.eq(magic,expect)
+  byteop:u8 = buffer.load(hs,io)
+  bytex:u8 = buffer.load(hs,ix)
+  bytey:u8 = buffer.load(hs,iy)
+  bytec:u8 = buffer.load(hs,ic)
+  kind:usize = int.cast(byteop) {"mode":"checked"}
+  n:usize = int.cast(bytex) {"mode":"checked"}
+  m:usize = int.cast(bytey) {"mode":"checked"}
+  c:usize = int.cast(bytec) {"mode":"checked"}
+  six:usize = const 6
+  max:usize = const 32
+  kop:bool = compare.lt(kind,six)
+  l1:bool = compare.gt(n,iz)
+  l2:bool = compare.le(n,max)
+  r1:bool = compare.gt(m,iz)
+  r2:bool = compare.le(m,max)
+  goodx:bool = bool.and(l1,l2)
+  goody:bool = bool.and(r1,r2)
+  goodlen:bool = bool.and(goodx,goody)
+  goodtag:bool = bool.and(kop,tag)
+  good:bool = bool.and(goodlen,goodtag)
+  branch good check(hs,hd,kind,n,m,c,iz) bad()
+block check(s:readbuf,d:mutbuf,op:usize,nx:usize,ny:usize,state:usize,i:usize)
+  left:usize = const 12
+  right:usize = const 44
+  kx:usize = int.add.checked(i,left)
+  ky:usize = int.add.checked(i,right)
+  x:u8 = buffer.load(s,kx)
+  y:u8 = buffer.load(s,ky)
+  cx:bool = compare.lt(i,nx)
+  cy:bool = compare.lt(i,ny)
+  nine:u8 = const 9
+  empty:u8 = const 0
+  limitx:u8 = select(cx,nine,empty)
+  limity:u8 = select(cy,nine,empty)
+  validx:bool = compare.le(x,limitx)
+  validy:bool = compare.le(y,limity)
+  allowed:bool = bool.and(validx,validy)
+  one:usize = const 1
+  next:usize = int.add.checked(i,one)
+  branch allowed progress(s,d,op,nx,ny,state,next) bad()
+block progress(ps:readbuf,pd:mutbuf,po:usize,px:usize,py:usize,pc:usize,pi:usize)
+  size:usize = const 32
+  more:bool = compare.lt(pi,size)
+  branch more check(ps,pd,po,px,py,pc,pi) decide(ps,pd,po,px,py,pc)
+block decide(ds:readbuf,dd:mutbuf,dk:usize,dx:usize,dy:usize,dc:usize)
+  z:u8 = const 0
+  _ = buffer.fill(dd,z)
+  three:usize = const 3
+  unit:bool = compare.ge(dk,three)
+  branch unit single(ds,dd,dk,dx,dy,dc) formula(ds,dd,dk,dx,dy,dc)
+block single(us:readbuf,ud:mutbuf,uk:usize,ux:usize,uy:usize,uc:usize)
+  num:usize = const 1
+  top:usize = const 9
+  five:usize = const 5
+  offset:usize = const 3
+  uop:usize = int.sub.checked(uk,offset)
+  tinyx:bool = compare.eq(ux,num)
+  tinyy:bool = compare.eq(uy,num)
+  tiny:bool = bool.and(tinyx,tinyy)
+  large:bool = compare.eq(uk,five)
+  upper:usize = select(large,top,num)
+  safe:bool = compare.le(uc,upper)
+  ok:bool = bool.and(tiny,safe)
+  branch ok probe(us,ud,uop,uc) bad()
+block probe(rs:readbuf,rd:mutbuf,rk:usize,rc:usize)
+  ax:usize = const 12
+  ay:usize = const 44
+  first:u8 = buffer.load(rs,ax)
+  second:u8 = buffer.load(rs,ay)
+  rx:usize = int.cast(first) {"mode":"checked"}
+  ry:usize = int.cast(second) {"mode":"checked"}
+  val:usize = call readcell(rs,rk,rx,ry,rc)
+  where:usize = const 0
+  packed:u8 = int.cast(val) {"mode":"checked"}
+  _ = buffer.store(rd,where,packed)
+  miss:usize = const 255
+  missing:bool = compare.eq(val,miss)
+  fault:u32 = const 2
+  success:u32 = const 0
+  status:u32 = select(missing,fault,success)
+  ret(status)
+block formula(fs:readbuf,fd:mutbuf,fk:usize,fx:usize,fy:usize,fc:usize)
+  neutral:usize = const 0
+  normal:bool = compare.eq(fc,neutral)
+  branch normal route(fs,fd,fk,fx,fy) bad()
+block route(ts:readbuf,td:mutbuf,tk:usize,tx:usize,ty:usize)
+  two:usize = const 2
+  prod:bool = compare.eq(tk,two)
+  longer:bool = compare.gt(tx,ty)
+  span:usize = select(longer,tx,ty)
+  branch prod times(ts,td,tx,ty) linear(ts,td,tk,span)
+block times(ms:readbuf,md:mutbuf,mx:usize,my:usize)
+  ans:u32 = call multiply(ms,md,mx,my)
+  ret(ans)
+block linear(ls:readbuf,ld:mutbuf,lk:usize,len:usize)
+  result:u32 = call addsub(ls,ld,lk,len)
+  ret(result)
+block bad()
+  rejected:u32 = const 1
+  ret(rejected)
+end
+
+# Diagnostic and local weight transaction. These two entry points receive
+# plane, source digit, query address, desired sign in the four command bytes.
+fn coordinate(src:readbuf) -> (bool) effects(read,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  first:usize = const 8
+  second:usize = const 9
+  third:usize = const 10
+  fourth:usize = const 11
+  expected:u64 = const 4120867623820937544
+  magic:u64 = buffer.load.u64.le(src,zero)
+  p:u8 = buffer.load(src,first)
+  x:u8 = buffer.load(src,second)
+  j:u8 = buffer.load(src,third)
+  t:u8 = buffer.load(src,fourth)
+  planes:u8 = const 18
+  rows:u8 = const 10
+  cols:u8 = const 128
+  signs:u8 = const 2
+  a:bool = compare.eq(magic,expected)
+  b:bool = compare.lt(p,planes)
+  c:bool = compare.lt(x,rows)
+  d:bool = compare.lt(j,cols)
+  e:bool = compare.lt(t,signs)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  acc:bool = bool.and(ab,cd)
+  ok:bool = bool.and(acc,e)
+  ret(ok)
+end
+
+fn projection(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  sl:usize = buffer.len(src)
+  dl:usize = buffer.len(dst)
+  u:usize = const 92240
+  v:usize = const 8
+  a:bool = compare.eq(sl,u)
+  b:bool = compare.eq(dl,v)
+  ok:bool = bool.and(a,b)
+  branch ok check(src,dst) bad()
+block check(cs:readbuf,cd:mutbuf)
+  valid:bool = call coordinate(cs)
+  branch valid execute(cs,cd) bad()
+block execute(s:readbuf,d:mutbuf)
+  first:usize = const 8
+  second:usize = const 9
+  third:usize = const 10
+  p:u8 = buffer.load(s,first)
+  x:u8 = buffer.load(s,second)
+  j:u8 = buffer.load(s,third)
+  plane:usize = int.cast(p) {"mode":"checked"}
+  row:usize = int.cast(x) {"mode":"checked"}
+  col:usize = int.cast(j) {"mode":"checked"}
+  got:u64 = call score(s,plane,row,col)
+  start:usize = const 0
+  _ = buffer.store.u64.le(d,start,got)
+  success:u32 = const 0
+  ret(success)
+block bad()
+  err:u32 = const 1
+  ret(err)
+end
+
+# Copy-on-write, one physical query column in one bit plane. Opposite
+# transitions use exact opposite integer updates. No writes to src.
+fn revise(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  sl:usize = buffer.len(src)
+  dl:usize = buffer.len(dst)
+  total:usize = const 92240
+  a:bool = compare.eq(sl,total)
+  b:bool = compare.eq(dl,total)
+  ok:bool = bool.and(a,b)
+  branch ok check(src,dst) bad()
+block check(cs:readbuf,cd:mutbuf)
+  valid:bool = call coordinate(cs)
+  branch valid decode(cs,cd) bad()
+block decode(s:readbuf,d:mutbuf)
+  first:usize = const 8
+  second:usize = const 9
+  third:usize = const 10
+  fourth:usize = const 11
+  p:u8 = buffer.load(s,first)
+  x:u8 = buffer.load(s,second)
+  j:u8 = buffer.load(s,third)
+  t:u8 = buffer.load(s,fourth)
+  plane:usize = int.cast(p) {"mode":"checked"}
+  row:usize = int.cast(x) {"mode":"checked"}
+  col:usize = int.cast(j) {"mode":"checked"}
+  current:u64 = call score(s,plane,row,col)
+  low:u64 = const 476803719896236032
+  high:u64 = const 477371067896168448
+  minus:bool = compare.le(current,low)
+  plus:bool = compare.ge(current,high)
+  one:u8 = const 1
+  want:bool = compare.eq(t,one)
+  needed:bool = select(want,minus,plus)
+  digits:u8 = const 10
+  narrow:u8 = const 20
+  broad:u8 = const 100
+  mul:bool = compare.ge(p,digits)
+  top:u8 = select(mul,broad,narrow)
+  legal:bool = compare.lt(j,top)
+  allowed:bool = bool.and(needed,legal)
+  branch allowed begin(s,d,plane,row,col,want) bad()
+block begin(bs:readbuf,bd:mutbuf,bp:usize,bx:usize,bq:usize,bwant:bool)
+  size:usize = const 92240
+  _ = buffer.copy(bd,bs,size)
+  up:u64 = const 2174623155
+  down:u64 = const 2120344141
+  lower:u64 = const 2145066687
+  higher:u64 = const 2149900609
+  main:u64 = select(bwant,up,down)
+  other:u64 = select(bwant,lower,higher)
+  head:usize = const 76
+  stride:usize = const 5120
+  width:usize = const 4
+  off:usize = int.mul.checked(bp,stride)
+  qoff:usize = int.mul.checked(bq,width)
+  start:usize = int.add.checked(head,off)
+  addr:usize = int.add.checked(start,qoff)
+  initial:usize = const 0
+  jump change(bs,bd,bx,addr,initial,main,other)
+block change(isrc:readbuf,idst:mutbuf,ix:usize,ia:usize,ir:usize,im:u64,io:u64)
+  chosen:bool = compare.eq(ix,ir)
+  shift:u64 = select(chosen,im,io)
+  word:u64 = buffer.load.u64.le(isrc,ia)
+  mask:u64 = const 4294967295
+  raw:u64 = bit.and(word,mask)
+  upper:u64 = bit.not(mask)
+  keep:u64 = bit.and(word,upper)
+  shifted:u64 = int.add.checked(raw,shift)
+  bottom:u64 = const 2147483648
+  ceiling:u64 = const 6442450944
+  left:bool = compare.ge(shifted,bottom)
+  right:bool = compare.lt(shifted,ceiling)
+  safe:bool = bool.and(left,right)
+  branch safe write(isrc,idst,ix,ia,ir,im,io,keep,shifted) bad()
+block write(ws:readbuf,wd:mutbuf,wx:usize,wa:usize,wr:usize,wm:u64,wo:u64,wb:u64,wv:u64)
+  bias:u64 = const 2147483648
+  value:u64 = int.sub.checked(wv,bias)
+  replacement:u64 = bit.or(wb,value)
+  _ = buffer.store.u64.le(wd,wa,replacement)
+  step:usize = const 512
+  unit:usize = const 1
+  ten:usize = const 10
+  nxt:usize = int.add.checked(wa,step)
+  nrow:usize = int.add.checked(wr,unit)
+  more:bool = compare.lt(nrow,ten)
+  branch more change(ws,wd,wx,nxt,nrow,wm,wo) done()
+block done()
+  success:u32 = const 0
+  ret(success)
+block bad()
+  err:u32 = const 1
+  ret(err)
+end
+
+# Convert an IEEE-754 binary32 bit pattern to a centred Q20 unsigned word.
+# Normal number times 2^20 is (2^23 + fraction) times 2^(exp - 130).
+# Exponents below 106 always round to zero. Exponents 138 and above
+# exceed the admissible profile. Exact halfway rounds to an even integer.
+fn convert(raw:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  signmask:u64 = const 2147483648
+  expmask:u64 = const 255
+  mantmask:u64 = const 8388607
+  hidden:u64 = const 8388608
+  shift:u64 = const 23
+  zero:u64 = const 0
+  maxexp:u64 = const 138
+  signbit:u64 = bit.and(raw,signmask)
+  neg:bool = compare.ne(signbit,zero)
+  temp:u64 = int.shr.checked(raw,shift)
+  exponent:u64 = bit.and(temp,expmask)
+  fraction:u64 = bit.and(raw,mantmask)
+  mantissa:u64 = bit.or(fraction,hidden)
+  valid:bool = compare.lt(exponent,maxexp)
+  branch valid small(neg,exponent,mantissa) bad()
+block small(sn:bool,se:u64,sm:u64)
+  minexp:u64 = const 106
+  tiny:bool = compare.lt(se,minexp)
+  rawzero:u64 = const 0
+  branch tiny sign(sn,rawzero) normal(sn,se,sm)
+block normal(nn:bool,ne:u64,nm:u64)
+  split:u64 = const 130
+  right:bool = compare.lt(ne,split)
+  branch right reduce(nn,ne,nm) extend(nn,ne,nm)
+block extend(en:bool,ee:u64,em:u64)
+  center:u64 = const 130
+  by:u64 = int.sub.checked(ee,center)
+  left:u64 = int.shl.checked(em,by)
+  jump sign(en,left)
+block reduce(rn:bool,re:u64,rm:u64)
+  one:u64 = const 1
+  z:u64 = const 0
+  base:u64 = const 130
+  d:u64 = int.sub.checked(base,re)
+  scale:u64 = int.shl.checked(one,d)
+  half:u64 = int.shr.checked(scale,one)
+  lowmask:u64 = int.sub.checked(scale,one)
+  whole:u64 = int.shr.checked(rm,d)
+  remainder:u64 = bit.and(rm,lowmask)
+  last:u64 = bit.and(whole,one)
+  odd:bool = compare.ne(last,z)
+  tie:bool = compare.eq(remainder,half)
+  above:bool = compare.gt(remainder,half)
+  raise:bool = bool.and(odd,tie)
+  up:bool = bool.or(above,raise)
+  inc:u64 = select(up,one,z)
+  rounded:u64 = int.add.checked(whole,inc)
+  jump sign(rn,rounded)
+block sign(minus:bool,magnitude:u64)
+  offset:u64 = const 2147483648
+  positive:u64 = int.add.checked(offset,magnitude)
+  negative:u64 = int.sub.checked(offset,magnitude)
+  result:u64 = select(minus,negative,positive)
+  ret(result)
+block bad()
+  invalid:u64 = const 4294967296
+  ret(invalid)
+end
+
+fn quantize(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  sl:usize = buffer.len(src)
+  dl:usize = buffer.len(dst)
+  len:usize = const 92160
+  zero:usize = const 0
+  a:bool = compare.eq(sl,len)
+  b:bool = compare.eq(dl,len)
+  valid:bool = bool.and(a,b)
+  branch valid process(src,dst,zero,len) bad()
+block process(s:readbuf,d:mutbuf,i:usize,end:usize)
+  word:u64 = buffer.load.u64.le(s,i)
+  bits:u64 = const 32
+  mask:u64 = const 4294967295
+  lo:u64 = bit.and(word,mask)
+  hi:u64 = int.shr.checked(word,bits)
+  x:u64 = call convert(lo)
+  y:u64 = call convert(hi)
+  okx:bool = compare.le(x,mask)
+  oky:bool = compare.le(y,mask)
+  ok:bool = bool.and(okx,oky)
+  branch ok write(s,d,i,end,x,y) bad()
+block write(ws:readbuf,wd:mutbuf,wi:usize,wend:usize,wx:u64,wy:u64)
+  width:u64 = const 32
+  upper:u64 = int.shl.checked(wy,width)
+  pair:u64 = bit.or(wx,upper)
+  _ = buffer.store.u64.le(wd,wi,pair)
+  stride:usize = const 8
+  nxt:usize = int.add.checked(wi,stride)
+  more:bool = compare.lt(nxt,wend)
+  branch more process(ws,wd,nxt,wend) done()
+block done()
+  success:u32 = const 0
+  ret(success)
+block bad()
+  err:u32 = const 1
+  ret(err)
+end
