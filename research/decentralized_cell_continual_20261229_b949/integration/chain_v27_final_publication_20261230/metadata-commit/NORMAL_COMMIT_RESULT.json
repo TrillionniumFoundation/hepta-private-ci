@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/usr/bin/git",
+    "--no-replace-objects",
+    "-c",
+    "protocol.allow=never",
+    "-c",
+    "core.hooksPath=/Users/qianqi/hepta-chain-native-partition-v2-20261230-b949/.githooks",
+    "commit",
+    "--file",
+    "/Users/qianqi/hepta-chain-native-v2-original-history-b949/review-packages/v27-normal-metadata-commit-retry1/COMMIT_MESSAGE.txt"
+  ],
+  "exit_code": 0,
+  "stdout": "[feature/chain-native-partition-v2-20261230-b949 264ee8849] Register bounded Native Head V2 source successor under retained HOLD\n 2 files changed, 2 insertions(+)\n create mode 100644 config/pon/pq-current-source-successor-v27.json\n create mode 100644 docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V27.json\n",
+  "stderr": "{\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-native-partition-v2-20261230-b949\", \"remote_policy_mutated\": false}\n",
+  "actor": "ProfHepta",
+  "head": "264ee88493062598a507d50c68f8c590554a4cf8",
+  "index_tree": "f5acb0d8dc4f8fe98b2e7f86eb4868d8ebbf6e04",
+  "source_commit": "689ff256444616133a7ddfdfd39000e26a764a20",
+  "expected_metadata_tree": "f5acb0d8dc4f8fe98b2e7f86eb4868d8ebbf6e04",
+  "original_hooks_enabled": true,
+  "hooks_changed": false,
+  "protected_policy_changed": false,
+  "push_attempted": false,
+  "metadata_child_committed": true,
+  "clean": true
+}

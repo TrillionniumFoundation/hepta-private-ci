@@ -1,0 +1,469 @@
+{
+  "base_head": "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+  "clock": {
+    "cold_complete_result_matches": true,
+    "cold_recorded_forward_calls": 66,
+    "declared_failed_forward_bounds": [
+      84850,
+      84916
+    ],
+    "episodes": 768,
+    "failed_bytes_equal_recovery_prefix": true,
+    "forward_calls_executed_by_this_review": 0,
+    "independent_mirror_pairs": 384,
+    "main_recorded_forward_calls": 99840,
+    "maximum_elementary_log_loss_recompute_delta": 4.440892098500626e-16,
+    "mean_log_loss": {
+      "ewma_equal": 0.5898709433162699,
+      "ewma_fast": 0.6929594627433119,
+      "ewma_mix": 0.6070812058476819,
+      "ewma_slow": 0.630805996216109,
+      "hcsn_equal": 0.6141433815000916,
+      "hcsn_fast": 0.5856026664139361,
+      "hcsn_mix": 0.5839402116582365,
+      "hcsn_slow": 0.6248350631224747,
+      "last": 1.1842458395862028,
+      "majority": 0.7223743617620265,
+      "uniform": 0.6931471805599339,
+      "unknown_bayes": 0.5742751336912085
+    },
+    "observed_events": 49152,
+    "original_episode_files": 24,
+    "original_failed_complete_rows": 664,
+    "original_failed_partial_row_bytes": 52030,
+    "pair_equal_weight_mean_log_loss": {
+      "ewma_equal": 0.5949831871869196,
+      "ewma_fast": 0.6975493865829002,
+      "ewma_mix": 0.6103618820811534,
+      "ewma_slow": 0.6321413377930823,
+      "hcsn_equal": 0.618587562407547,
+      "hcsn_fast": 0.5898504980279512,
+      "hcsn_mix": 0.5907369734469216,
+      "hcsn_slow": 0.6316932706101889,
+      "last": 1.1836529791623607,
+      "majority": 0.7325059824645184,
+      "uniform": 0.6931471805599454,
+      "unknown_bayes": 0.5809352826931176
+    },
+    "records_and_primary_totals_match": true,
+    "recovered_complete_failed_files": 20,
+    "terminal_correct": {
+      "ewma_equal": 632,
+      "ewma_fast": 636,
+      "ewma_mix": 606,
+      "ewma_slow": 558,
+      "hcsn_equal": 626,
+      "hcsn_fast": 628,
+      "hcsn_mix": 640,
+      "hcsn_slow": 558,
+      "last": 604,
+      "majority": 498,
+      "uniform": 384,
+      "unknown_bayes": 644
+    }
+  },
+  "evidence": {
+    "all_mirror_pairs_checked": true,
+    "cold_recorded_forward_calls": 130,
+    "correctness": {
+      "all": {
+        "erased_fast": {
+          "accuracy": 0.5,
+          "correct": 384,
+          "episodes": 768,
+          "negative_predictions": 768,
+          "positive_predictions": 0,
+          "ties": 768,
+          "wrong": 384
+        },
+        "erased_slow": {
+          "accuracy": 0.5,
+          "correct": 384,
+          "episodes": 768,
+          "negative_predictions": 768,
+          "positive_predictions": 0,
+          "ties": 768,
+          "wrong": 384
+        },
+        "ewma_fast": {
+          "accuracy": 0.8255208333333334,
+          "correct": 634,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 134
+        },
+        "ewma_slow": {
+          "accuracy": 0.6901041666666666,
+          "correct": 530,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 238
+        },
+        "hcsn_fast": {
+          "accuracy": 0.8177083333333334,
+          "correct": 628,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 140
+        },
+        "hcsn_slow": {
+          "accuracy": 0.6979166666666666,
+          "correct": 536,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 232
+        },
+        "known_family_router": {
+          "accuracy": 0.8984375,
+          "correct": 690,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 78
+        },
+        "known_process_bayes": {
+          "accuracy": 0.9283854166666666,
+          "correct": 713,
+          "episodes": 768,
+          "negative_predictions": 385,
+          "positive_predictions": 383,
+          "ties": 2,
+          "wrong": 55
+        },
+        "last": {
+          "accuracy": 0.7447916666666666,
+          "correct": 572,
+          "episodes": 768,
+          "negative_predictions": 384,
+          "positive_predictions": 384,
+          "ties": 0,
+          "wrong": 196
+        },
+        "majority": {
+          "accuracy": 0.51171875,
+          "correct": 393,
+          "episodes": 768,
+          "negative_predictions": 391,
+          "positive_predictions": 377,
+          "ties": 14,
+          "wrong": 375
+        }
+      },
+      "forced_switch": {
+        "erased_fast": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "erased_slow": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "ewma_fast": {
+          "accuracy": 0.9296875,
+          "correct": 238,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 18
+        },
+        "ewma_slow": {
+          "accuracy": 0.484375,
+          "correct": 124,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 132
+        },
+        "hcsn_fast": {
+          "accuracy": 0.9296875,
+          "correct": 238,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 18
+        },
+        "hcsn_slow": {
+          "accuracy": 0.515625,
+          "correct": 132,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 124
+        },
+        "known_family_router": {
+          "accuracy": 0.9296875,
+          "correct": 238,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 18
+        },
+        "known_process_bayes": {
+          "accuracy": 1.0,
+          "correct": 256,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 0
+        },
+        "last": {
+          "accuracy": 0.75,
+          "correct": 192,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 64
+        },
+        "majority": {
+          "accuracy": 0.00390625,
+          "correct": 1,
+          "episodes": 256,
+          "negative_predictions": 129,
+          "positive_predictions": 127,
+          "ties": 2,
+          "wrong": 255
+        }
+      },
+      "markov": {
+        "erased_fast": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "erased_slow": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "ewma_fast": {
+          "accuracy": 0.8046875,
+          "correct": 206,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 50
+        },
+        "ewma_slow": {
+          "accuracy": 0.609375,
+          "correct": 156,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 100
+        },
+        "hcsn_fast": {
+          "accuracy": 0.7890625,
+          "correct": 202,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 54
+        },
+        "hcsn_slow": {
+          "accuracy": 0.6015625,
+          "correct": 154,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 102
+        },
+        "known_family_router": {
+          "accuracy": 0.7890625,
+          "correct": 202,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 54
+        },
+        "known_process_bayes": {
+          "accuracy": 0.796875,
+          "correct": 204,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 52
+        },
+        "last": {
+          "accuracy": 0.828125,
+          "correct": 212,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 44
+        },
+        "majority": {
+          "accuracy": 0.54296875,
+          "correct": 139,
+          "episodes": 256,
+          "negative_predictions": 133,
+          "positive_predictions": 123,
+          "ties": 10,
+          "wrong": 117
+        }
+      },
+      "static": {
+        "erased_fast": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "erased_slow": {
+          "accuracy": 0.5,
+          "correct": 128,
+          "episodes": 256,
+          "negative_predictions": 256,
+          "positive_predictions": 0,
+          "ties": 256,
+          "wrong": 128
+        },
+        "ewma_fast": {
+          "accuracy": 0.7421875,
+          "correct": 190,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 66
+        },
+        "ewma_slow": {
+          "accuracy": 0.9765625,
+          "correct": 250,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 6
+        },
+        "hcsn_fast": {
+          "accuracy": 0.734375,
+          "correct": 188,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 68
+        },
+        "hcsn_slow": {
+          "accuracy": 0.9765625,
+          "correct": 250,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 6
+        },
+        "known_family_router": {
+          "accuracy": 0.9765625,
+          "correct": 250,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 6
+        },
+        "known_process_bayes": {
+          "accuracy": 0.98828125,
+          "correct": 253,
+          "episodes": 256,
+          "negative_predictions": 129,
+          "positive_predictions": 127,
+          "ties": 2,
+          "wrong": 3
+        },
+        "last": {
+          "accuracy": 0.65625,
+          "correct": 168,
+          "episodes": 256,
+          "negative_predictions": 128,
+          "positive_predictions": 128,
+          "ties": 0,
+          "wrong": 88
+        },
+        "majority": {
+          "accuracy": 0.98828125,
+          "correct": 253,
+          "episodes": 256,
+          "negative_predictions": 129,
+          "positive_predictions": 127,
+          "ties": 2,
+          "wrong": 3
+        }
+      }
+    },
+    "counts_match": true,
+    "episodes": 768,
+    "forward_calls_executed_by_this_review": 0,
+    "independent_mirror_pairs": 384,
+    "native_recorded_events": 130,
+    "native_recorded_exports": 2080,
+    "panel_recorded_forward_calls": 101376,
+    "raw_bytes": 2595435,
+    "raw_sha256": "9fe41d3abc058b5f520db97cfba8e56b8598bb4ea9c24fb884cb7121b324e890",
+    "total_recorded_forward_calls": 101766,
+    "transitions_match": true
+  },
+  "manifests": {
+    "clock_organ_20261230": {
+      "all_bytes_and_pins_match": true,
+      "execution_source_pins": 11,
+      "index_files": 37,
+      "manifest_files": 59
+    },
+    "evidence_cell_20261230": {
+      "all_bytes_and_pins_match": true,
+      "execution_source_pins": 8,
+      "index_files": 10,
+      "manifest_files": 20
+    }
+  },
+  "reviewed_at_utc": "2026-12-31T03:49:25.752929+00:00",
+  "reviewer_source_sha256": "99e454081e3e884daed00804f131d2bb66d1a85000f9d67833413650b7da0032",
+  "schema": "hepta.root-latest-hcsn-original-record-review.v1",
+  "scope": "Original-byte, recorded-count and score recalculation only; no model import, construction, replay, fit or simulation.",
+  "source_head": "50e89500d0c1b33963646dd19b5f794614865ff4"
+}
