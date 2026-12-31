@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.fixed85.bellman-example-findings.v1",
+  "reviewer": "/root",
+  "files": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/finite_moment_ndu_probe.rs",
+      "finding_id": "B8-FINITE",
+      "note": "入口拒绝额外参数，stdin最多读2,097,153字节，传给有限DAG求解器；成功结果必须是DENY_ALL。输出绑定摘要、profile原字、状态/动作区间及根策略差。8MiB输出上限在完整String构造后检查，不能据此单独声称全过程峰值内存上限；原模型大小约束仍取决于库合同。此入口没有encoder、训练或策略激活。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/moment_ndu_enclosure_probe.rs",
+      "finding_id": "B8-BUDGET",
+      "note": "至多256行，每行有独立point solve（可选）和独立enclosure预算，均1,000ms/100,000操作。solver_operations与enclosure_operations分开输出，不能只把后者当作整行成本；输入读入和文本格式化也不在WorkControl算术次数中。该入口用new_monotone_range_v2，对旧F施加参数域约束，并未调用新概率单纯形风险包络。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/moment_ndu_probe.rs",
+      "finding_id": "B8-PROFILE",
+      "note": "至多1,024行、每行32,768字节，整个批次共享30,000ms/2,000,000操作控制；每行完成数累加后再checkpoint。使用旧MomentNduProfileV1::new。value/residual_error_estimate打印是旧求解器结果，不可重标为新风险包络或严格区间证明。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/moment_ndu_range_v2_probe.rs",
+      "finding_id": "B8-PROFILE",
+      "note": "与point probe同样的输入/行/批操作界，实质差异为new_monotone_range_v2构造器。旧限制域单调性和新q>=0包络是不同语义；同一个profile词序不能隐含把旧目标换成新目标。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/stationary_ndu_enclosure_probe.rs",
+      "finding_id": "B8-FIXED",
+      "note": "固定四状态、每状态两动作、47输入字段。先对有限模型求值，再核三种配置：原贪心策略、逐状态反转策略、零值向量；每例输出74字段并包含完整动作根区间与误差界。这是有限模型误差评估，不是可变神经权重下的全局最优。每行solve预算2s/1M，三个enclosure各2s/100K；不能当作整个64行批只有2s预算。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/stationary_ndu_probe.rs",
+      "finding_id": "B8-FIXED",
+      "note": "固定四状态两动作，maximum_sweeps=1000、bellman_tolerance=1e-11；明确输出status以及ideal_value_error_if_exact/ideal_policy_loss_if_exact。状态和条件性ideal字段必须保留，不能只挑一个小残差宣布达到完整区间精度。每行30s/10M预算，不是整个64行批共享预算。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/stationary_policy_interval_probe.rs",
+      "finding_id": "B8-STATUS",
+      "note": "只接受显式有限模型及给定基准策略，不调用最优值oracle。maximum_sweeps=512，target_width=1e-10，minimum_advantage=1e-12；区分target_width、stagnation和sweep_limit，打印优势/值区间及完整宽度历史。该实现提议策略而未激活。history.len()-1在本层依赖库始终返回非空历史的合同，当前源码阅读没有证明库合同或发现生产反例。"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/stochastic_finite_ndu_probe.rs",
+      "finding_id": "B8-FINITE",
+      "note": "固定随机有限DAG入口有输入摘要/profile绑定、全部状态/动作区间、根策略差和操作数，显式拒绝非DENY_ALL。它处理显式已给出的随机分布，没有学习真实多模态共同情景或测量硬件成本；8MiB检查同样位于完整输出构造之后。"
+    }
+  ],
+  "shared_findings": [
+    "逐行println的六个入口可能在后续行失败前已输出前缀；调用方必须核进程终态、双流与完整预声明行数，不能把前缀结果视为整个批次成功。",
+    "本次八个完整静态阅读合计28,275字节、776行；0编译、0测试、0科学调用，没有借此增加原实际菜单计数。",
+    "新概率单纯形包络接入Rust/HIA时需独立算子版本和输出schema；旧new_monotone_range_v2不是新水位截顶算法。"
+  ]
+}
