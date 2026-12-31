@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.fixed85.full-semantic-context-source.v1",
+  "fixed_commit": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "source_files": [
+    {
+      "path": "codex-rs/core/src/context/internal_model_context.rs",
+      "sha": "90d688cb58e657e115cdcea2ea59aeff2a7b7b70",
+      "size": 4158,
+      "cargo_package_root": "codex-rs/core",
+      "content": "//! Hidden user-context fragment for extension-owned model steering.\n\nuse super::ContextualUserFragment;\nuse codex_protocol::models::ContentItemKind;\nuse std::error::Error;\nuse std::fmt;\n\nconst CONTEXT_START_MARKER: &str = \"<codex_internal_context\";\nconst CONTEXT_END_MARKER: &str = \"</codex_internal_context>\";\nconst LEGACY_GOAL_CONTEXT_START_MARKER: &str = \"<goal_context>\";\nconst LEGACY_GOAL_CONTEXT_END_MARKER: &str = \"</goal_context>\";\nconst SOURCE_ATTR_START: &str = \" source=\\\"\";\nconst SOURCE_ATTR_END: &str = \"\\\">\";\n\n/// Source label for hidden internal model context.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct InternalContextSource(String);\n\nimpl InternalContextSource {\n    /// Creates a source label for an internal model-context fragment.\n    ///\n    /// Sources are intentionally constrained so the value can be embedded in the\n    /// wrapper without escaping and still remain easy to audit in stored history.\n    pub fn new(source: impl Into<String>) -> Result<Self, InvalidInternalContextSource> {\n        let source = source.into();\n        if is_valid_source(&source) {\n            Ok(Self(source))\n        } else {\n            Err(InvalidInternalContextSource { source })\n        }\n    }\n\n    /// Creates a source label from a trusted static string.\n    pub fn from_static(source: &'static str) -> Self {\n        Self::new(source)\n            .unwrap_or_else(|_| panic!(\"invalid static internal context source: {source}\"))\n    }\n\n    pub fn as_str(&self) -> &str {\n        &self.0\n    }\n}\n\n/// Error returned when an internal model-context source is invalid.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct InvalidInternalContextSource {\n    source: String,\n}\n\nimpl fmt::Display for InvalidInternalContextSource {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        let source = &self.source;\n        write!(\n            f,\n            \"invalid internal model context source {source:?}; expected [a-z][a-z0-9_]*\"\n        )\n    }\n}\n\nimpl Error for InvalidInternalContextSource {}\n\n/// Hidden runtime-owned context injected into model input.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct InternalModelContextFragment {\n    source: InternalContextSource,\n    body: String,\n}\n\nimpl InternalModelContextFragment {\n    /// Creates hidden model context with an extension-owned source label.\n    pub fn new(source: InternalContextSource, body: impl Into<String>) -> Self {\n        Self {\n            source,\n            body: body.into(),\n        }\n    }\n}\n\nimpl ContextualUserFragment for InternalModelContextFragment {\n    fn content_kind(&self) -> ContentItemKind {\n        ContentItemKind(format!(\"{}.internal_context\", self.source.as_str()))\n    }\n\n    fn role(&self) -> &'static str {\n        \"user\"\n    }\n\n    fn markers(&self) -> (&'static str, &'static str) {\n        Self::type_markers()\n    }\n\n    fn type_markers() -> (&'static str, &'static str) {\n        (CONTEXT_START_MARKER, CONTEXT_END_MARKER)\n    }\n\n    fn matches_text(text: &str) -> bool {\n        let trimmed = text.trim();\n        if matches_legacy_goal_context(trimmed) {\n            return true;\n        }\n\n        let Some(rest) = trimmed.strip_prefix(CONTEXT_START_MARKER) else {\n            return false;\n        };\n        let Some(rest) = rest.strip_prefix(SOURCE_ATTR_START) else {\n            return false;\n        };\n        let Some((source, body_and_close)) = rest.split_once(SOURCE_ATTR_END) else {\n            return false;\n        };\n\n        is_valid_source(source) && body_and_close.ends_with(CONTEXT_END_MARKER)\n    }\n\n    fn body(&self) -> String {\n        let source = self.source.as_str();\n        let body = &self.body;\n        format!(\" source=\\\"{source}\\\">\\n{body}\\n\")\n    }\n}\n\nfn matches_legacy_goal_context(text: &str) -> bool {\n    text.starts_with(LEGACY_GOAL_CONTEXT_START_MARKER)\n        && text.ends_with(LEGACY_GOAL_CONTEXT_END_MARKER)\n}\n\nfn is_valid_source(source: &str) -> bool {\n    let mut chars = source.chars();\n    let Some(first) = chars.next() else {\n        return false;\n    };\n    first.is_ascii_lowercase()\n        && chars.all(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit() || ch == '_')\n}\n",
+      "bytes": 4158,
+      "sha256": "f5cf87835ffad3de6a8ece56aa218ecd8d3444b9878e79fed88f620bcf110a3d"
+    },
+    {
+      "path": "codex-rs/core/src/context/compaction_summary.rs",
+      "sha": "5c576275f9e2322e0bcca6fd2484bcbf325aba40",
+      "size": 802,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use super::ContextualUserFragment;\nuse codex_protocol::models::ContentItemKind;\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub(crate) struct CompactionSummary {\n    summary: String,\n}\n\nimpl CompactionSummary {\n    pub(crate) fn new(summary: impl Into<String>) -> Self {\n        Self {\n            summary: summary.into(),\n        }\n    }\n}\n\nimpl ContextualUserFragment for CompactionSummary {\n    fn content_kind(&self) -> ContentItemKind {\n        ContentItemKind(\"compaction.summary\".to_string())\n    }\n\n    fn role(&self) -> &'static str {\n        \"user\"\n    }\n\n    fn markers(&self) -> (&'static str, &'static str) {\n        Self::type_markers()\n    }\n\n    fn type_markers() -> (&'static str, &'static str) {\n        (\"\", \"\")\n    }\n\n    fn body(&self) -> String {\n        self.summary.clone()\n    }\n}\n",
+      "bytes": 802,
+      "sha256": "f41b7f9529c70cb414227dff5e376385daa8d3ff4e85d00bd8a64c37e8dc9ff0"
+    },
+    {
+      "path": "codex-rs/core/src/context/contextual_user_message.rs",
+      "sha": "b4b57bd6c7900ed28f577558d95f71af373ea1e2",
+      "size": 2366,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use codex_protocol::items::HookPromptItem;\nuse codex_protocol::items::parse_hook_prompt_fragment;\nuse codex_protocol::models::ContentItem;\n\nuse super::AdditionalContextUserFragment;\nuse super::ContextualUserFragment;\nuse super::InternalModelContextFragment;\nuse super::LegacyApplyPatchExecCommandWarning;\nuse super::LegacyModelMismatchWarning;\nuse super::LegacyUnifiedExecProcessLimitWarning;\nuse super::RecommendedPluginsInstructions;\nuse super::SubagentNotification;\nuse super::TurnAborted;\nuse super::UserInstructions;\nuse super::UserShellCommand;\nuse super::world_state::EnvironmentsState;\n\nconst CONTEXTUAL_USER_FRAGMENT_MATCHERS: &[fn(&str) -> bool] = &[\n    UserInstructions::matches_text,\n    EnvironmentsState::matches_text,\n    AdditionalContextUserFragment::matches_text,\n    codex_skills_extension::is_skill_prompt_fragment,\n    UserShellCommand::matches_text,\n    TurnAborted::matches_text,\n    SubagentNotification::matches_text,\n    InternalModelContextFragment::matches_text,\n    RecommendedPluginsInstructions::matches_text,\n    LegacyUnifiedExecProcessLimitWarning::matches_text,\n    LegacyApplyPatchExecCommandWarning::matches_text,\n    LegacyModelMismatchWarning::matches_text,\n];\n\nfn is_standard_contextual_user_text(text: &str) -> bool {\n    CONTEXTUAL_USER_FRAGMENT_MATCHERS\n        .iter()\n        .any(|matches_text| matches_text(text))\n}\n\npub(crate) fn is_contextual_user_fragment(content_item: &ContentItem) -> bool {\n    let ContentItem::InputText { text } = content_item else {\n        return false;\n    };\n    parse_hook_prompt_fragment(text).is_some() || is_standard_contextual_user_text(text)\n}\n\npub(crate) fn parse_visible_hook_prompt_message(\n    id: Option<&str>,\n    content: &[ContentItem],\n) -> Option<HookPromptItem> {\n    let mut fragments = Vec::new();\n\n    for content_item in content {\n        let ContentItem::InputText { text } = content_item else {\n            return None;\n        };\n        if let Some(fragment) = parse_hook_prompt_fragment(text) {\n            fragments.push(fragment);\n            continue;\n        }\n        if is_standard_contextual_user_text(text) {\n            continue;\n        }\n        return None;\n    }\n\n    if fragments.is_empty() {\n        return None;\n    }\n\n    Some(HookPromptItem::from_fragments(id, fragments))\n}\n\n#[cfg(test)]\n#[path = \"contextual_user_message_tests.rs\"]\nmod tests;\n",
+      "bytes": 2366,
+      "sha256": "f192e7664bb9a43e13671b463230dde64d3e28b5cbb2304d1aa06fb1d03c8996"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/context_window_guidance.rs",
+      "sha": "6228a06b7f77bc3030315452733beaa0a5a1bfad",
+      "size": 1468,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use super::PreviousSectionState;\nuse super::WorldStateSection;\nuse crate::context::ContextWindowGuidance;\nuse crate::context::ContextualUserFragment;\n\n/// Model-visible guidance for managing the current context window.\n#[derive(Clone, Debug, PartialEq, Eq)]\npub(crate) struct ContextWindowGuidanceState {\n    message: String,\n}\n\nimpl ContextWindowGuidanceState {\n    pub(crate) fn new(message: &str) -> Self {\n        Self {\n            message: message.to_string(),\n        }\n    }\n}\n\nimpl WorldStateSection for ContextWindowGuidanceState {\n    const ID: &'static str = \"context_window_guidance\";\n    type Snapshot = String;\n\n    fn snapshot(&self) -> Self::Snapshot {\n        self.message.clone()\n    }\n\n    fn matches_legacy_fragment(role: &str, text: &str) -> bool {\n        role == \"developer\" && ContextWindowGuidance::matches_text(text)\n    }\n\n    fn has_retained_fragment_matcher() -> bool {\n        true\n    }\n\n    fn matches_retained_fragment(role: &str, text: &str) -> bool {\n        Self::matches_legacy_fragment(role, text)\n    }\n\n    fn render_diff(\n        &self,\n        previous: PreviousSectionState<'_, Self::Snapshot>,\n    ) -> Option<Box<dyn ContextualUserFragment>> {\n        if matches!(previous, PreviousSectionState::Known(message) if message == &self.message) {\n            return None;\n        }\n\n        Some(Box::new(ContextWindowGuidance::new(&self.message)))\n    }\n}\n\n#[cfg(test)]\n#[path = \"context_window_guidance_tests.rs\"]\nmod tests;\n",
+      "bytes": 1468,
+      "sha256": "7689678e6f81045d156f4e1725d94e724f5fdc5b266b56716adb0227fbd6c6cd"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/model.rs",
+      "sha": "c353034160fa601ad6077bc9215c8ae39d80cf28",
+      "size": 1958,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use super::PreviousSectionState;\nuse super::WorldStateSection;\nuse crate::context::ContextualUserFragment;\nuse crate::context::ModelSwitchInstructions;\n\n/// Model identity and the instructions needed when that identity changes.\n#[derive(Clone, Debug)]\npub(crate) struct ModelInstructionsState {\n    model: String,\n    previous_model: Option<String>,\n    instructions: String,\n}\n\nimpl ModelInstructionsState {\n    pub(crate) fn new(model: &str, previous_model: Option<&str>, instructions: String) -> Self {\n        Self {\n            model: model.to_string(),\n            previous_model: previous_model.map(str::to_string),\n            instructions,\n        }\n    }\n}\n\nimpl WorldStateSection for ModelInstructionsState {\n    const ID: &'static str = \"model\";\n    type Snapshot = String;\n\n    fn snapshot(&self) -> Self::Snapshot {\n        self.model.clone()\n    }\n\n    fn matches_legacy_fragment(role: &str, text: &str) -> bool {\n        role == \"developer\" && ModelSwitchInstructions::matches_text(text)\n    }\n\n    fn has_retained_fragment_matcher() -> bool {\n        true\n    }\n\n    fn matches_retained_fragment(role: &str, text: &str) -> bool {\n        Self::matches_legacy_fragment(role, text)\n    }\n\n    fn render_diff(\n        &self,\n        previous: PreviousSectionState<'_, Self::Snapshot>,\n    ) -> Option<Box<dyn ContextualUserFragment>> {\n        let model_changed = match previous {\n            PreviousSectionState::Known(previous) => previous != &self.model,\n            PreviousSectionState::Unknown | PreviousSectionState::Absent => self\n                .previous_model\n                .as_deref()\n                .is_some_and(|previous| previous != self.model),\n        };\n\n        (model_changed && !self.instructions.is_empty()).then(|| {\n            Box::new(ModelSwitchInstructions::new(self.instructions.clone()))\n                as Box<dyn ContextualUserFragment>\n        })\n    }\n}\n\n#[cfg(test)]\n#[path = \"model_tests.rs\"]\nmod tests;\n",
+      "bytes": 1958,
+      "sha256": "a187af3bcf0a324e2f3fe9789b3921fbcbbd405e6237e179b42035c9b41a5ee6"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/tools.rs",
+      "sha": "f43c3420fd57467b754d5877bd1c3b1cd54c2a61",
+      "size": 6088,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use super::PreviousSectionState;\nuse super::WorldStateContextFragment;\nuse super::WorldStateSection;\nuse crate::context::ContextualUserFragment;\nuse crate::context::environment_context::push_xml_escaped_text;\nuse codex_extension_api::RenderedWorldStateFragment;\nuse codex_protocol::models::ContentItemKind;\nuse codex_protocol::protocol::TOOLS_CLOSE_TAG;\nuse codex_protocol::protocol::TOOLS_OPEN_TAG;\nuse std::collections::BTreeMap;\n\nconst MAX_RENDERED_FRAGMENT_BYTES: usize = 4 * 1024;\nconst MAX_NAMESPACE_DESCRIPTION_CHARS: usize = 250;\nconst OMITTED_LINE_RESERVE_BYTES: usize = 64;\n\n/// Deferred tool namespaces visible to the model for one sampling step.\n#[derive(Debug, Default)]\npub(crate) struct ToolsState {\n    deferred_namespaces: BTreeMap<String, String>,\n}\n\nimpl ToolsState {\n    pub(crate) fn new(deferred_namespaces: impl IntoIterator<Item = (String, String)>) -> Self {\n        Self {\n            deferred_namespaces: deferred_namespaces\n                .into_iter()\n                .map(|(namespace, description)| {\n                    let description = description\n                        .lines()\n                        .next()\n                        .unwrap_or_default()\n                        .trim()\n                        .chars()\n                        .take(MAX_NAMESPACE_DESCRIPTION_CHARS)\n                        .collect();\n                    (namespace, description)\n                })\n                .collect(),\n        }\n    }\n}\n\nimpl WorldStateSection for ToolsState {\n    const ID: &'static str = \"tools\";\n    // Object-valued entries let RFC 7386 patches add and remove namespaces individually.\n    type Snapshot = BTreeMap<String, String>;\n\n    fn snapshot(&self) -> Self::Snapshot {\n        self.deferred_namespaces.clone()\n    }\n\n    fn should_persist(&self) -> bool {\n        !self.deferred_namespaces.is_empty()\n    }\n\n    fn render_diff(\n        &self,\n        previous: PreviousSectionState<'_, Self::Snapshot>,\n    ) -> Option<Box<dyn ContextualUserFragment>> {\n        let current = self.snapshot();\n        if matches!(previous, PreviousSectionState::Known(previous) if previous == &current)\n            || self.deferred_namespaces.is_empty()\n                && matches!(\n                    previous,\n                    PreviousSectionState::Absent | PreviousSectionState::Unknown\n                )\n        {\n            return None;\n        }\n\n        let body = match previous {\n            PreviousSectionState::Absent | PreviousSectionState::Unknown => {\n                render_namespace_groups(\n                    &[(\"Deferred tool namespaces\", &self.deferred_namespaces)],\n                    self.deferred_namespaces.is_empty(),\n                )\n            }\n            PreviousSectionState::Known(previous) => {\n                let added = self\n                    .deferred_namespaces\n                    .iter()\n                    .filter(|(namespace, description)| {\n                        previous.get(*namespace) != Some(*description)\n                    })\n                    .map(|(namespace, description)| (namespace.clone(), description.clone()))\n                    .collect();\n                let removed = previous\n                    .iter()\n                    .filter(|(namespace, _)| !self.deferred_namespaces.contains_key(*namespace))\n                    .map(|(namespace, description)| (namespace.clone(), description.clone()))\n                    .collect();\n                render_namespace_groups(\n                    &[\n                        (\"Added deferred tool namespaces\", &added),\n                        (\"Removed deferred tool namespaces\", &removed),\n                    ],\n                    self.deferred_namespaces.is_empty(),\n                )\n            }\n        };\n        Some(Box::new(WorldStateContextFragment {\n            fragment: RenderedWorldStateFragment::new(\n                \"developer\",\n                (TOOLS_OPEN_TAG, TOOLS_CLOSE_TAG),\n                body,\n            ),\n            content_kind: ContentItemKind(\"tools.deferred_namespaces\".to_string()),\n        }))\n    }\n}\n\nfn render_namespace_groups(\n    groups: &[(&'static str, &BTreeMap<String, String>)],\n    current_is_empty: bool,\n) -> String {\n    let body_budget =\n        MAX_RENDERED_FRAGMENT_BYTES.saturating_sub(TOOLS_OPEN_TAG.len() + TOOLS_CLOSE_TAG.len());\n    let empty_state = current_is_empty.then_some(\"No deferred tool namespaces remain.\\n\");\n    let fixed_bytes = 1\n        + groups\n            .iter()\n            .filter(|(_, namespaces)| !namespaces.is_empty())\n            .map(|(label, _)| label.len() + \":\\n\".len() + OMITTED_LINE_RESERVE_BYTES)\n            .sum::<usize>()\n        + empty_state.map_or(0, str::len);\n    let mut remaining_entry_bytes = body_budget.saturating_sub(fixed_bytes);\n    let mut rendered = \"\\n\".to_string();\n\n    for (label, namespaces) in groups {\n        if namespaces.is_empty() {\n            continue;\n        }\n        rendered.push_str(label);\n        rendered.push_str(\":\\n\");\n        let mut omitted = 0usize;\n        for (namespace, description) in *namespaces {\n            let entry = rendered_namespace(namespace, description);\n            if entry.len() <= remaining_entry_bytes {\n                remaining_entry_bytes -= entry.len();\n                rendered.push_str(&entry);\n            } else {\n                omitted += 1;\n            }\n        }\n        if omitted > 0 {\n            rendered.push_str(\"... \");\n            rendered.push_str(&omitted.to_string());\n            rendered.push_str(\" additional namespaces omitted.\\n\");\n        }\n    }\n    if let Some(empty_state) = empty_state {\n        rendered.push_str(empty_state);\n    }\n    rendered\n}\n\nfn rendered_namespace(namespace: &str, description: &str) -> String {\n    let mut rendered = \"- \".to_string();\n    push_xml_escaped_text(&mut rendered, namespace);\n    if !description.is_empty() {\n        rendered.push_str(\": \");\n        push_xml_escaped_text(&mut rendered, description);\n    }\n    rendered.push('\\n');\n    rendered\n}\n\n#[cfg(test)]\n#[path = \"tools_tests.rs\"]\nmod tests;\n",
+      "bytes": 6088,
+      "sha256": "4d2056ecb0956c06095b9ae817a28b29a2961d57a4c8a0d93579514902492bab"
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_usage_hint.rs",
+      "sha": "7739b51af1eae38adecdbebe24a8bbf0af44a104",
+      "size": 947,
+      "cargo_package_root": "codex-rs/core",
+      "content": "use super::ContextualUserFragment;\nuse codex_protocol::models::ContentItemKind;\n\n/// Configured multi-agent instructions emitted as a standalone developer message.\n#[derive(Clone, Debug, PartialEq, Eq)]\npub(crate) struct MultiAgentUsageHint {\n    text: String,\n}\n\nimpl MultiAgentUsageHint {\n    pub(crate) fn new(text: &str) -> Self {\n        Self {\n            text: text.to_string(),\n        }\n    }\n}\n\nimpl ContextualUserFragment for MultiAgentUsageHint {\n    fn content_kind(&self) -> ContentItemKind {\n        ContentItemKind(\"multi_agent.usage_hint\".to_string())\n    }\n\n    fn role(&self) -> &'static str {\n        \"developer\"\n    }\n\n    fn requires_separate_message(&self) -> bool {\n        true\n    }\n\n    fn markers(&self) -> (&'static str, &'static str) {\n        Self::type_markers()\n    }\n\n    fn type_markers() -> (&'static str, &'static str) {\n        (\"\", \"\")\n    }\n\n    fn body(&self) -> String {\n        self.text.clone()\n    }\n}\n",
+      "bytes": 947,
+      "sha256": "ae8828c954b364f5132a657d3f4e112f00b403936375ae78305ab8e2bd229e7c"
+    },
+    {
+      "path": "codex-rs/protocol/src/thread_id.rs",
+      "sha": "2e0f21561b7bdc8f58f330e8a7132a3f70a95257",
+      "size": 2817,
+      "cargo_package_root": "codex-rs/protocol",
+      "content": "use std::fmt::Display;\n\nuse schemars::JsonSchema;\nuse schemars::r#gen::SchemaGenerator;\nuse schemars::schema::Schema;\nuse serde::Deserialize;\nuse serde::Serialize;\nuse ts_rs::TS;\nuse uuid::Uuid;\n\n#[derive(Debug, Clone, Copy, PartialEq, Eq, TS, Hash)]\n#[ts(type = \"string\")]\n/// Identifier for a Codex thread.\n///\n/// Codex-generated thread IDs are UUIDv7, and some use cases rely on that.\npub struct ThreadId {\n    pub(crate) uuid: Uuid,\n}\n\n/// Identifier encoded in a rollout filename.\n///\n/// Rollout IDs use the same UUID representation as thread IDs. Ordinary rollout files use the\n/// thread ID as their rollout ID; \\`thread/revert\\` creates a new rollout file with a distinct\n/// rollout ID while preserving the thread ID.\npub type RolloutId = ThreadId;\n\nimpl ThreadId {\n    pub fn new() -> Self {\n        Self {\n            uuid: Uuid::now_v7(),\n        }\n    }\n\n    /// Construct an identifier from a UUID's 128-bit representation.\n    pub fn from_u128(value: u128) -> Self {\n        Self {\n            uuid: Uuid::from_u128(value),\n        }\n    }\n\n    pub fn from_string(s: &str) -> Result<Self, uuid::Error> {\n        Ok(Self {\n            uuid: Uuid::parse_str(s)?,\n        })\n    }\n}\n\nimpl TryFrom<&str> for ThreadId {\n    type Error = uuid::Error;\n\n    fn try_from(value: &str) -> Result<Self, Self::Error> {\n        Self::from_string(value)\n    }\n}\n\nimpl TryFrom<String> for ThreadId {\n    type Error = uuid::Error;\n\n    fn try_from(value: String) -> Result<Self, Self::Error> {\n        Self::from_string(value.as_str())\n    }\n}\n\nimpl From<ThreadId> for String {\n    fn from(value: ThreadId) -> Self {\n        value.to_string()\n    }\n}\n\nimpl Default for ThreadId {\n    fn default() -> Self {\n        Self::new()\n    }\n}\n\nimpl Display for ThreadId {\n    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n        Display::fmt(&self.uuid, f)\n    }\n}\n\nimpl Serialize for ThreadId {\n    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>\n    where\n        S: serde::Serializer,\n    {\n        serializer.collect_str(&self.uuid)\n    }\n}\n\nimpl<'de> Deserialize<'de> for ThreadId {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: serde::Deserializer<'de>,\n    {\n        let value = String::deserialize(deserializer)?;\n        let uuid = Uuid::parse_str(&value).map_err(serde::de::Error::custom)?;\n        Ok(Self { uuid })\n    }\n}\n\nimpl JsonSchema for ThreadId {\n    fn schema_name() -> String {\n        \"ThreadId\".to_string()\n    }\n\n    fn json_schema(generator: &mut SchemaGenerator) -> Schema {\n        <String>::json_schema(generator)\n    }\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn test_thread_id_default_is_not_zeroes() {\n        let id = ThreadId::default();\n        assert_ne!(id.uuid, Uuid::nil());\n    }\n}\n",
+      "bytes": 2817,
+      "sha256": "6f1f15040fd6cd6e63ecedd632fad5d7efd7d9404356d54a22f521157c127b7d"
+    }
+  ],
+  "semantic_rows": [
+    {
+      "path": "codex-rs/core/src/context/internal_model_context.rs",
+      "git_blob": "90d688cb58e657e115cdcea2ea59aeff2a7b7b70",
+      "bytes": 4158,
+      "sha256": "f5cf87835ffad3de6a8ece56aa218ecd8d3444b9878e79fed88f620bcf110a3d",
+      "line_count": 134,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取内部用户上下文类型。来源标签限制为ASCII小写开头及小写/数字/下划线，正文仅包裹为文本；matches_text按边界和标签形状识别并兼容旧goal_context。该标签不是调用来源认证，正文不是充分神经状态；未推断端到端输入可信性。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/compaction_summary.rs",
+      "git_blob": "5c576275f9e2322e0bcca6fd2484bcbf325aba40",
+      "bytes": 802,
+      "sha256": "f41b7f9529c70cb414227dff5e376385daa8d3ff4e85d00bd8a64c37e8dc9ff0",
+      "line_count": 37,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取compaction summary片段，仅保存String、user角色和compaction.summary类别，空标记直接返回摘要正文。没有完整生成状态、模型缓存、随机态或成本账户的保存接口。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/contextual_user_message.rs",
+      "git_blob": "b4b57bd6c7900ed28f577558d95f71af373ea1e2",
+      "bytes": 2366,
+      "sha256": "f192e7664bb9a43e13671b463230dde64d3e28b5cbb2304d1aa06fb1d03c8996",
+      "line_count": 75,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取上下文片段识别与可见hook message提取。只接受InputText；忽略已识别的标准上下文片段，提取hook fragments，任意不匹配/非文本项使hook解析返回None。这是展示/分类逻辑，不能作为完整多模态训练轨迹或授权来源证明；外置测试未读未跑。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/context_window_guidance.rs",
+      "git_blob": "6228a06b7f77bc3030315452733beaa0a5a1bfad",
+      "bytes": 1468,
+      "sha256": "7689678e6f81045d156f4e1725d94e724f5fdc5b266b56716adb0227fbd6c6cd",
+      "line_count": 54,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取context guidance world-state diff，完整message作为快照，相同已知值省略，否则输出developer fragment，支持保留旧fragment匹配。该状态是可见窗口指导文本，不保存剩余实际算力或神经动力学状态；外置测试未读未跑。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/model.rs",
+      "git_blob": "c353034160fa601ad6077bc9215c8ae39d80cf28",
+      "bytes": 1958,
+      "sha256": "a187af3bcf0a324e2f3fe9789b3921fbcbbd405e6237e179b42035c9b41a5ee6",
+      "line_count": 65,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取model world-state。快照只取model字符串；已知前值不同或未知/不存在时previous_model不同才输出非空切换指令。指令文本本身变化但model不变不会由本section触发diff；这是既有身份选择合同，不据此推断全部模型版本/权重一致。外置测试未读未跑。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/world_state/tools.rs",
+      "git_blob": "f43c3420fd57467b754d5877bd1c3b1cd54c2a61",
+      "bytes": 6088,
+      "sha256": "4d2056ecb0956c06095b9ae817a28b29a2961d57a4c8a0d93579514902492bab",
+      "line_count": 170,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取deferred tools快照及diff。描述只留首行trim后250字符，BTreeMap按namespace保存；渲染预算4KiB并报告省略数，逐项XML转义；新增/移除diff与空状态分开。该可见投影会省略内容，不等于完整工具能力schema、权限、实际费用或可重放动作集合；外置测试未读未跑。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/core/src/context/multi_agent_usage_hint.rs",
+      "git_blob": "7739b51af1eae38adecdbebe24a8bbf0af44a104",
+      "bytes": 947,
+      "sha256": "ae8828c954b364f5132a657d3f4e112f00b403936375ae78305ab8e2bd229e7c",
+      "line_count": 42,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取多agent usage hint，保存原text并输出独立developer消息、空标记和固定content kind。不实施spawn预算、并发准入、持续owner或资源释放。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    },
+    {
+      "path": "codex-rs/protocol/src/thread_id.rs",
+      "git_blob": "2e0f21561b7bdc8f58f330e8a7132a3f70a95257",
+      "bytes": 2817,
+      "sha256": "6f1f15040fd6cd6e63ecedd632fad5d7efd7d9404356d54a22f521157c127b7d",
+      "line_count": 121,
+      "semantic_status": "FULL_TEXT_SOURCE_SEMANTIC_READ",
+      "semantic_reader": "/root",
+      "finding": "全文读取ThreadId/别名RolloutId与内联测试。新建使用UUIDv7；from_string、serde和from_u128不限定v7。thread/revert可保线程id而换rolloutid；id标识并不编码生成状态或模型代际。内联测试仅阅读，未执行。",
+      "retained_package": "ndu_r376_repository_context8_282018_v1"
+    }
+  ],
+  "tests_executed": 0,
+  "compiler_invocations": 0
+}
