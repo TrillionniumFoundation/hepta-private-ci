@@ -520,7 +520,10 @@ impl AgentdClient {
         signed_grant: SignedFinalUseGrant,
         command_id: String,
     ) -> Result<AutomationEffectSnapshot, AgentdError> {
-        if wire_payload.is_empty() || wire_payload.len() > crate::AutomationEffectWireProfile::ExactPublicPacketV1.maximum_payload_bytes() {
+        if wire_payload.is_empty()
+            || wire_payload.len()
+                > crate::AutomationEffectWireProfile::ExactPublicPacketV1.maximum_payload_bytes()
+        {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload is empty or too large".to_string(),
             ));
@@ -536,24 +539,30 @@ impl AgentdClient {
             ));
         }
         let wire_profile = if capabilities.capabilities.iter().any(|capability| {
-            capability.id == crate::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1 && capability.major == 1
+            capability.id == crate::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1
+                && capability.major == 1
         }) {
             crate::AutomationEffectWireProfile::ExactPublicPacketV1
         } else {
             crate::AutomationEffectWireProfile::InlineV1
         };
         if wire_payload.len() > wire_profile.maximum_payload_bytes() {
-            return Err(AgentdError::Invalid("automation effect exceeds the advertised wire profile".to_string()));
+            return Err(AgentdError::Invalid(
+                "automation effect exceeds the advertised wire profile".to_string(),
+            ));
         }
         match self
-            .send_with_wire_profile(AgentdRequest::automation_execute_effect(
-                self.request_id(),
-                self.spawn_generation,
-                intent,
-                encode_hex(wire_payload),
-                signed_grant,
-                command_id,
-            ), wire_profile)
+            .send_with_wire_profile(
+                AgentdRequest::automation_execute_effect(
+                    self.request_id(),
+                    self.spawn_generation,
+                    intent,
+                    encode_hex(wire_payload),
+                    signed_grant,
+                    command_id,
+                ),
+                wire_profile,
+            )
             .await?
             .payload
         {
@@ -726,11 +735,14 @@ impl AgentdClient {
     }
 
     async fn send(&self, request: AgentdRequest) -> Result<AgentdResponse, AgentdError> {
-        self.send_with_wire_profile(request, crate::AutomationEffectWireProfile::InlineV1).await
+        self.send_with_wire_profile(request, crate::AutomationEffectWireProfile::InlineV1)
+            .await
     }
 
     async fn send_with_wire_profile(
-        &self, request: AgentdRequest, wire_profile: crate::AutomationEffectWireProfile,
+        &self,
+        request: AgentdRequest,
+        wire_profile: crate::AutomationEffectWireProfile,
     ) -> Result<AgentdResponse, AgentdError> {
         let request_frame_limit = wire_profile.request_frame_bytes(&request);
         let expected_request_id = request.request_id;

@@ -86,13 +86,22 @@ fn unknown_or_incomplete_representation_is_rejected() -> Result<(), HcsnPenTaskR
     }
     let mut extended = wire.to_vec();
     extended.push(0);
-    assert_eq!(HcsnPenTaskResultV1::decode(&extended), Err(HcsnPenTaskResultErrorV1::Length));
+    assert_eq!(
+        HcsnPenTaskResultV1::decode(&extended),
+        Err(HcsnPenTaskResultErrorV1::Length)
+    );
     let mut wrong_schema = wire;
     wrong_schema[7] = b'2';
-    assert_eq!(HcsnPenTaskResultV1::decode(&wrong_schema), Err(HcsnPenTaskResultErrorV1::Schema));
+    assert_eq!(
+        HcsnPenTaskResultV1::decode(&wrong_schema),
+        Err(HcsnPenTaskResultErrorV1::Schema)
+    );
     let mut wrong_encoding = wire;
     wrong_encoding[232] = 2;
-    assert_eq!(HcsnPenTaskResultV1::decode(&wrong_encoding), Err(HcsnPenTaskResultErrorV1::OutputEncoding));
+    assert_eq!(
+        HcsnPenTaskResultV1::decode(&wrong_encoding),
+        Err(HcsnPenTaskResultErrorV1::OutputEncoding)
+    );
     Ok(())
 }
 
@@ -115,9 +124,13 @@ fn non_finite_outputs_are_rejected_by_both_directions() -> Result<(), HcsnPenTas
 }
 
 #[test]
-fn finite_output_and_spike_count_are_preserved_bit_for_bit() -> Result<(), HcsnPenTaskResultErrorV1> {
+fn finite_output_and_spike_count_are_preserved_bit_for_bit() -> Result<(), HcsnPenTaskResultErrorV1>
+{
     let mut value = result();
-    for (index, bits) in [0x8000_0000_u32, 1, 0x7f7f_ffff, 0xff7f_ffff].into_iter().enumerate() {
+    for (index, bits) in [0x8000_0000_u32, 1, 0x7f7f_ffff, 0xff7f_ffff]
+        .into_iter()
+        .enumerate()
+    {
         value.output[index * 4..index * 4 + 4].copy_from_slice(&bits.to_le_bytes());
     }
     value.output[40..].copy_from_slice(&u16::MAX.to_le_bytes());

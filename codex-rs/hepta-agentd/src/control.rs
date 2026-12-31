@@ -103,20 +103,26 @@ impl Drop for AgentdControlServer {
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
-    let wire_profile = state.automation_effect_host()
+    let wire_profile = state
+        .automation_effect_host()
         .map(|host| host.wire_profile())
         .unwrap_or(crate::AutomationEffectWireProfile::InlineV1);
     let mut reader = BufReader::new(reader).take(wire_profile.maximum_request_frame_bytes() + 1);
     let mut frame = Vec::new();
     let count = reader.read_until(b'\n', &mut frame).await?;
-    if count == 0 || count as u64 > wire_profile.maximum_request_frame_bytes() || !frame.ends_with(b"\n") {
+    if count == 0
+        || count as u64 > wire_profile.maximum_request_frame_bytes()
+        || !frame.ends_with(b"\n")
+    {
         return Err(AgentdError::Protocol(
             "agentd control request must be one bounded newline JSON frame".to_string(),
         ));
     }
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     if count as u64 > wire_profile.request_frame_bytes(&request) {
-        return Err(AgentdError::Protocol("agentd request exceeded its method frame bound".to_string()));
+        return Err(AgentdError::Protocol(
+            "agentd request exceeded its method frame bound".to_string(),
+        ));
     }
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(

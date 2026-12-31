@@ -14,30 +14,48 @@ pub(super) struct OwnedProcessGroup {
 
 impl OwnedProcessGroup {
     pub(super) fn from_child(child: &tokio::process::Child) -> Option<Self> {
-        let pid = child.id().and_then(|value| i32::try_from(value).ok()).and_then(Pid::from_raw)?;
+        let pid = child
+            .id()
+            .and_then(|value| i32::try_from(value).ok())
+            .and_then(Pid::from_raw)?;
         Some(Self { pid: Some(pid) })
     }
 
     pub(super) async fn wait_for_exit(&self) -> std::io::Result<()> {
-        let pid = self.pid.ok_or_else(|| std::io::Error::other("native process ownership is closed"))?;
+        let pid = self
+            .pid
+            .ok_or_else(|| std::io::Error::other("native process ownership is closed"))?;
         loop {
-            let status = rustix::process::waitid(WaitId::Pid(pid),
-                WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT)
-                .map_err(std::io::Error::from)?;
-            if status.is_some() { return Ok(()); }
+            let status = rustix::process::waitid(
+                WaitId::Pid(pid),
+                WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
+            )
+            .map_err(std::io::Error::from)?;
+            if status.is_some() {
+                return Ok(());
+            }
             tokio::time::sleep(Duration::from_millis(5)).await;
         }
     }
 
     pub(super) fn terminate_before_reap(&mut self) -> bool {
-        let Some(pid) = self.pid.take() else { return true; };
+        let Some(pid) = self.pid.take() else {
+            return true;
+        };
         // ECHILD means the leader is no longer ours to wait for. In particular,
         // do not signal a possibly reused PGID after an outside reaper acted.
-        if rustix::process::waitid(WaitId::Pid(pid),
-            WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT).is_err()
-        { return false; }
-        matches!(rustix::process::kill_process_group(pid, Signal::KILL),
-            Ok(()) | Err(rustix::io::Errno::SRCH))
+        if rustix::process::waitid(
+            WaitId::Pid(pid),
+            WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
+        )
+        .is_err()
+        {
+            return false;
+        }
+        matches!(
+            rustix::process::kill_process_group(pid, Signal::KILL),
+            Ok(()) | Err(rustix::io::Errno::SRCH)
+        )
     }
 }
 

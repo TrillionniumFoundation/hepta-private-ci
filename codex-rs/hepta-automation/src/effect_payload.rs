@@ -35,7 +35,10 @@ impl AuthorizedEffectPayloadRetentionV1 {
     pub(crate) fn select(self, bytes: &[u8]) -> Result<Option<&[u8]>, TaskFlowError> {
         match self {
             Self::DigestOnly => Ok(None),
-            Self::ExactPublicPacket if !bytes.is_empty() && bytes.len() <= MAX_AUTHORIZED_EFFECT_PUBLIC_PACKET_BYTES => {
+            Self::ExactPublicPacket
+                if !bytes.is_empty()
+                    && bytes.len() <= MAX_AUTHORIZED_EFFECT_PUBLIC_PACKET_BYTES =>
+            {
                 Ok(Some(bytes))
             }
             Self::ExactPublicPacket => Err(TaskFlowError::Invalid(
@@ -57,7 +60,9 @@ pub(crate) async fn insert_packet(
 ) -> Result<(), TaskFlowError> {
     AuthorizedEffectPayloadRetentionV1::ExactPublicPacket.select(payload)?;
     if Sha256Digest::for_bytes(payload) != *digest {
-        return Err(TaskFlowError::Conflict("exact packet digest changed".to_string()));
+        return Err(TaskFlowError::Conflict(
+            "exact packet digest changed".to_string(),
+        ));
     }
     // The preceding attempt INSERT has already obtained the write lock. A
     // concurrent writer cannot spend the same retained-byte allowance.
@@ -69,19 +74,30 @@ pub(crate) async fn insert_packet(
     .fetch_one(&mut **transaction)
     .await
     .map_err(|_| TaskFlowError::Unavailable)?;
-    if rows >= MAX_RETAINED_PACKETS || bytes < 0
-        || bytes.checked_add(payload.len() as i64).is_none_or(|sum| sum > MAX_RETAINED_BYTES)
+    if rows >= MAX_RETAINED_PACKETS
+        || bytes < 0
+        || bytes
+            .checked_add(payload.len() as i64)
+            .is_none_or(|sum| sum > MAX_RETAINED_BYTES)
     {
-        return Err(TaskFlowError::Conflict("exact packet recovery capacity exhausted".to_string()));
+        return Err(TaskFlowError::Conflict(
+            "exact packet recovery capacity exhausted".to_string(),
+        ));
     }
     sqlx::query(
         "INSERT INTO taskflow_effect_packet_payload_v1
          (owner_agent_id, run_id, step_id, attempt, payload_digest, payload)
          VALUES (?, ?, ?, ?, ?, ?)",
     )
-    .bind(owner.as_str()).bind(run).bind(step).bind(i64::from(attempt))
-    .bind(digest.as_str()).bind(payload)
-    .execute(&mut **transaction).await.map_err(|_| TaskFlowError::Unavailable)?;
+    .bind(owner.as_str())
+    .bind(run)
+    .bind(step)
+    .bind(i64::from(attempt))
+    .bind(digest.as_str())
+    .bind(payload)
+    .execute(&mut **transaction)
+    .await
+    .map_err(|_| TaskFlowError::Unavailable)?;
     Ok(())
 }
 
@@ -96,11 +112,16 @@ impl AutomationStore {
         pending: &AuthorizedEffectPending,
         fence: &TaskFlowFence,
     ) -> Result<Option<Vec<u8>>, TaskFlowError> {
-        let step = self.read_taskflow_step(
-            &pending.run_id, &pending.step_id, pending.attempt, fence,
-        ).await?.ok_or_else(|| TaskFlowError::Conflict("effect step is absent".to_string()))?;
-        if step.intent_digest != pending.intent_digest || step.payload_digest != pending.payload_digest {
-            return Err(TaskFlowError::Conflict("packet recovery step binding differs".to_string()));
+        let step = self
+            .read_taskflow_step(&pending.run_id, &pending.step_id, pending.attempt, fence)
+            .await?
+            .ok_or_else(|| TaskFlowError::Conflict("effect step is absent".to_string()))?;
+        if step.intent_digest != pending.intent_digest
+            || step.payload_digest != pending.payload_digest
+        {
+            return Err(TaskFlowError::Conflict(
+                "packet recovery step binding differs".to_string(),
+            ));
         }
         let row = sqlx::query(
             "SELECT a.intent_digest, a.payload_digest, a.binding_digest,
@@ -116,11 +137,18 @@ impl AutomationStore {
               AND p.step_id = a.step_id AND p.attempt = a.attempt
              WHERE a.owner_agent_id = ? AND a.run_id = ? AND a.step_id = ? AND a.attempt = ?",
         )
-        .bind(self.taskflow_owner_agent_id().as_str()).bind(&pending.run_id)
-        .bind(&pending.step_id).bind(i64::from(pending.attempt))
-        .fetch_optional(self.taskflow_pool()).await.map_err(|_| TaskFlowError::Unavailable)?;
-        let Some(row) = row else { return Ok(None); };
-        let bad_row = || TaskFlowError::Corrupt("exact packet recovery binding or bytes differ".to_string());
+        .bind(self.taskflow_owner_agent_id().as_str())
+        .bind(&pending.run_id)
+        .bind(&pending.step_id)
+        .bind(i64::from(pending.attempt))
+        .fetch_optional(self.taskflow_pool())
+        .await
+        .map_err(|_| TaskFlowError::Unavailable)?;
+        let Some(row) = row else {
+            return Ok(None);
+        };
+        let bad_row =
+            || TaskFlowError::Corrupt("exact packet recovery binding or bytes differ".to_string());
         let payload: Option<Vec<u8>> = row.try_get("payload").map_err(|_| bad_row())?;
         let payload = payload.ok_or_else(bad_row)?;
         let key: Option<String> = row.try_get("provider_effect_key").map_err(|_| bad_row())?;
@@ -135,9 +163,15 @@ impl AutomationStore {
             ("grant_id", pending.grant_id.as_str()),
         ] {
             let actual: String = row.try_get(field).map_err(|_| bad_row())?;
-            if actual != expected { return Err(bad_row()); }
+            if actual != expected {
+                return Err(bad_row());
+            }
         }
-        if key.as_deref() != pending.provider_effect_key.as_ref().map(|value| value.as_str())
+        if key.as_deref()
+            != pending
+                .provider_effect_key
+                .as_ref()
+                .map(codex_hepta_contracts::ProviderEffectKey::as_str)
             || u64::try_from(epoch).ok() != Some(pending.authority_epoch)
             || u64::try_from(started).ok() != Some(pending.started_at_ms)
             || Sha256Digest::for_bytes(&payload) != pending.payload_digest

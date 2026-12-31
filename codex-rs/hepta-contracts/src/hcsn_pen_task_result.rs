@@ -56,9 +56,7 @@ impl std::error::Error for HcsnPenTaskResultErrorV1 {}
 impl HcsnPenTaskResultV1 {
     /// Encode the versioned, fixed-width representation in field declaration
     /// order. A consumer can use its SHA-256 as the existing task output digest.
-    pub fn encode(
-        &self,
-    ) -> Result<[u8; HCSN_PEN_TASK_RESULT_BYTES_V1], HcsnPenTaskResultErrorV1> {
+    pub fn encode(&self) -> Result<[u8; HCSN_PEN_TASK_RESULT_BYTES_V1], HcsnPenTaskResultErrorV1> {
         self.validate_output()?;
         let mut wire = [0_u8; HCSN_PEN_TASK_RESULT_BYTES_V1];
         wire[..8].copy_from_slice(MAGIC);
@@ -96,8 +94,15 @@ impl HcsnPenTaskResultV1 {
         for (digest, source) in digests.iter_mut().zip(wire[8..232].chunks_exact(32)) {
             digest.copy_from_slice(source);
         }
-        let [network, parameters, task_id, artifact_id_sha256, model_sha256, manifest_sha256, input_sha256] =
-            digests;
+        let [
+            network,
+            parameters,
+            task_id,
+            artifact_id_sha256,
+            model_sha256,
+            manifest_sha256,
+            input_sha256,
+        ] = digests;
         let mut output = [0_u8; 42];
         output.copy_from_slice(&wire[OUTPUT_OFFSET..]);
         let result = Self {

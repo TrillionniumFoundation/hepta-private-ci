@@ -94,7 +94,10 @@ impl AutomationStore {
         started_at_ms: u64,
         retained_payload: Option<&[u8]>,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
-        let mut transaction = self.taskflow_pool().begin().await
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
             .map_err(|_| TaskFlowError::Unavailable)?;
         let inserted = sqlx::query(
             "INSERT INTO taskflow_effect_dispatch_attempts (
@@ -125,11 +128,20 @@ impl AutomationStore {
             Ok(_) => {
                 if let Some(payload) = retained_payload {
                     crate::effect_payload::insert_packet(
-                        &mut transaction, self.taskflow_owner_agent_id(), run_id,
-                        step_id, attempt, payload_digest, payload,
-                    ).await?;
+                        &mut transaction,
+                        self.taskflow_owner_agent_id(),
+                        run_id,
+                        step_id,
+                        attempt,
+                        payload_digest,
+                        payload,
+                    )
+                    .await?;
                 }
-                transaction.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
+                transaction
+                    .commit()
+                    .await
+                    .map_err(|_| TaskFlowError::Unavailable)?;
                 let attempt = self
                     .effect_dispatch_attempt(run_id, step_id, attempt)
                     .await?
@@ -141,7 +153,10 @@ impl AutomationStore {
                 Ok(EffectDispatchStart::Inserted(attempt))
             }
             Err(error) if is_constraint(&error) => {
-                transaction.rollback().await.map_err(|_| TaskFlowError::Unavailable)?;
+                transaction
+                    .rollback()
+                    .await
+                    .map_err(|_| TaskFlowError::Unavailable)?;
                 let existing = self
                     .effect_dispatch_attempt(run_id, step_id, attempt)
                     .await?

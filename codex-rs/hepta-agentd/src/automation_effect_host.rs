@@ -51,19 +51,19 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 
 mod pon;
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
+#[path = "automation_effect_host/pon_control_tests.rs"]
+pub(crate) mod pon_control_tests;
 mod pon_deadline;
-#[cfg(any(target_os = "linux", target_os = "macos"))]
-mod pon_process_group;
-mod pon_observation;
 #[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
 #[path = "automation_effect_host/pon_host_tests.rs"]
 mod pon_host_tests;
 #[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
 #[path = "automation_effect_host/pon_native_interop_tests.rs"]
 pub(crate) mod pon_native_interop_tests;
-#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
-#[path = "automation_effect_host/pon_control_tests.rs"]
-pub(crate) mod pon_control_tests;
+mod pon_observation;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod pon_process_group;
 use pon::AgentdProviderAdapter;
 use pon_deadline::EffectWindow;
 
@@ -149,7 +149,10 @@ impl AgentdAutomationEffectHost {
         }
     }
 
-    fn open_http(identity: &AgentdIdentity, config: AutomationEffectHostFileV1) -> Result<Self, AgentdError> {
+    fn open_http(
+        identity: &AgentdIdentity,
+        config: AutomationEffectHostFileV1,
+    ) -> Result<Self, AgentdError> {
         if config.schema_version != AUTOMATION_EFFECT_HOST_SCHEMA_VERSION {
             return Err(AgentdError::Invalid(
                 "unsupported automation effect host schema".to_string(),
@@ -213,8 +216,12 @@ impl AgentdAutomationEffectHost {
         let adapter =
             HttpProviderEffectAdapter::new(provider_config).map_err(AgentdError::Invalid)?;
 
-        let authority = open_authority(identity, config.final_use_signer_id,
-            final_use_verifying_key, &config.final_use_revocations_file)?;
+        let authority = open_authority(
+            identity,
+            config.final_use_signer_id,
+            final_use_verifying_key,
+            &config.final_use_revocations_file,
+        )?;
 
         Ok(Self {
             agent_id: identity.agent_id.clone(),
@@ -261,7 +268,8 @@ impl AgentdAutomationEffectHost {
             .final_use_binding()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         let not_after_ms = signed_grant.grant.expires_at_unix_ms.min(
-            run.lease_expires_at_ms.ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?,
+            run.lease_expires_at_ms
+                .ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?,
         );
         let mut driver = ConfiguredAuthorizedEffectDriver {
             adapter: self.adapter.clone(),
@@ -356,17 +364,31 @@ impl AgentdAutomationEffectHost {
         let payload = match self.adapter.retention() {
             codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::DigestOnly => None,
             codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::ExactPublicPacket => store
-                .authorized_taskflow_effect_packet(&pending, &fence).await
-                .map_err(|error| AgentdError::Protocol(format!("read exact effect packet: {error}")))?,
+                .authorized_taskflow_effect_packet(&pending, &fence)
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("read exact effect packet: {error}"))
+                })?,
         };
-        let window = EffectWindow::new(entered_at, now_ms, run.lease_expires_at_ms
-            .ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?);
-        let lookup = self.adapter.lookup(&provider_intent, payload.as_deref(), window).await;
+        let window = EffectWindow::new(
+            entered_at,
+            now_ms,
+            run.lease_expires_at_ms
+                .ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?,
+        );
+        let lookup = self
+            .adapter
+            .lookup(&provider_intent, payload.as_deref(), window)
+            .await;
         let observed_at_ms = match self.adapter.retention() {
             codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::DigestOnly => now_ms,
             codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::ExactPublicPacket => {
-                if !window.is_current() { return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate); }
-                window.current_time_ms().ok_or_else(|| AgentdError::Protocol("effect clock unavailable".to_string()))?
+                if !window.is_current() {
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
+                }
+                window
+                    .current_time_ms()
+                    .ok_or_else(|| AgentdError::Protocol("effect clock unavailable".to_string()))?
             }
         };
         match lookup {
@@ -437,7 +459,9 @@ impl AgentdAutomationEffectHost {
     pub(crate) fn wire_profile(&self) -> crate::AutomationEffectWireProfile {
         match &self.adapter {
             AgentdProviderAdapter::Http(_) => crate::AutomationEffectWireProfile::InlineV1,
-            AgentdProviderAdapter::Pon(_) => crate::AutomationEffectWireProfile::ExactPublicPacketV1,
+            AgentdProviderAdapter::Pon(_) => {
+                crate::AutomationEffectWireProfile::ExactPublicPacketV1
+            }
         }
     }
 
@@ -446,7 +470,9 @@ impl AgentdAutomationEffectHost {
         intent: &AuthorizedEffectIntent,
         wire_payload: &[u8],
     ) -> Result<(), AgentdError> {
-        if wire_payload.is_empty() || wire_payload.len() > self.wire_profile().maximum_payload_bytes() {
+        if wire_payload.is_empty()
+            || wire_payload.len() > self.wire_profile().maximum_payload_bytes()
+        {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload is empty or too large".to_string(),
             ));
@@ -538,7 +564,9 @@ struct ConfiguredAuthorizedEffectDriver {
 }
 
 impl AuthorizedEffectDriver for ConfiguredAuthorizedEffectDriver {
-    fn recovery_payload_retention(&self) -> codex_hepta_automation::AuthorizedEffectPayloadRetentionV1 {
+    fn recovery_payload_retention(
+        &self,
+    ) -> codex_hepta_automation::AuthorizedEffectPayloadRetentionV1 {
         self.adapter.retention()
     }
 
@@ -568,22 +596,22 @@ impl AuthorizedEffectDriver for ConfiguredAuthorizedEffectDriver {
         let adapter = self.adapter.clone();
         let window = self.window;
         let wire_payload = request.wire_payload.to_vec();
-        let spawn = thread::Builder::new()
-            .name("hepta-automation-provider-effect".to_string())
-            .spawn(move || {
-                let runtime = match tokio::runtime::Builder::new_current_thread()
-                    .enable_all()
-                    .build()
-                {
-                    Ok(runtime) => runtime,
-                    Err(_) => return ProviderThreadOutcome::BeforeContact,
-                };
-                ProviderThreadOutcome::Dispatch(
-                    runtime
-                        .block_on(adapter.dispatch_with_payload(&provider_intent, &wire_payload, window)),
-                )
-            })
-            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
+        let spawn =
+            thread::Builder::new()
+                .name("hepta-automation-provider-effect".to_string())
+                .spawn(move || {
+                    let runtime = match tokio::runtime::Builder::new_current_thread()
+                        .enable_all()
+                        .build()
+                    {
+                        Ok(runtime) => runtime,
+                        Err(_) => return ProviderThreadOutcome::BeforeContact,
+                    };
+                    ProviderThreadOutcome::Dispatch(runtime.block_on(
+                        adapter.dispatch_with_payload(&provider_intent, &wire_payload, window),
+                    ))
+                })
+                .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
         match spawn.join() {
             Ok(ProviderThreadOutcome::BeforeContact) => {
                 Err(AuthorizedEffectDriverError::BeforeProviderContact)
@@ -653,20 +681,34 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
 }
 
 fn open_authority(
-    identity: &AgentdIdentity, signer_id: String, verifying_key: [u8; 32], revocations_file: &Path,
+    identity: &AgentdIdentity,
+    signer_id: String,
+    verifying_key: [u8; 32],
+    revocations_file: &Path,
 ) -> Result<FinalUseAuthority, AgentdError> {
     if !revocations_file.is_absolute() {
-        return Err(AgentdError::Invalid("final_use_revocations_file must be absolute".to_string()));
+        return Err(AgentdError::Invalid(
+            "final_use_revocations_file must be absolute".to_string(),
+        ));
     }
     let initial_revocations = read_revocations_file(revocations_file)?;
-    let root = identity.layout.automation_root().join("final-use-authority");
+    let root = identity
+        .layout
+        .automation_root()
+        .join("final-use-authority");
     fs::create_dir_all(&root)?;
-    #[cfg(unix)] {
+    #[cfg(unix)]
+    {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
     }
-    FinalUseAuthority::open_state_dir(&root, signer_id, verifying_key, initial_revocations)
-        .map_err(|error| AgentdError::Protocol(format!("open automation final-use authority state: {error}")))
+    FinalUseAuthority::open_state_dir(&root, signer_id, verifying_key, initial_revocations).map_err(
+        |error| {
+            AgentdError::Protocol(format!(
+                "open automation final-use authority state: {error}"
+            ))
+        },
+    )
 }
 
 fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> {

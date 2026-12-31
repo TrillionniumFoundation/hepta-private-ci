@@ -67,54 +67,88 @@ where
 
 pub(super) fn lower_hex(value: &str, bytes: usize) -> bool {
     value.len() == bytes * 2
-        && value.bytes().all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
 /// Decode the exact ordinary CLI wrapper, never a resource-owned wrapper.
 /// The pinned binary and original stdin packet remain the producer binding.
 pub(super) fn parse(bytes: &[u8]) -> Option<NativeObservationV3> {
-    if bytes.is_empty() || bytes.len() > 65_536 { return None; }
+    if bytes.is_empty() || bytes.len() > 65_536 {
+        return None;
+    }
     let envelope: CliObservationV1 = serde_json::from_slice(bytes).ok()?;
     let value = envelope.result;
-    if envelope.clock_scope != "local-wall" || envelope.production_activation
+    if envelope.clock_scope != "local-wall"
+        || envelope.production_activation
         || value.schema != "pon-native-exact-packet-observation-v3"
-        || !value.local_target_only || value.global_absence_authority
-        || value.confirmation_authority || value.finality_authority
-        || value.execution_authority || value.production_activation
-        || !lower_hex(&value.block, 32) || !lower_hex(&value.active_tip, 32)
+        || !value.local_target_only
+        || value.global_absence_authority
+        || value.confirmation_authority
+        || value.finality_authority
+        || value.execution_authority
+        || value.production_activation
+        || !lower_hex(&value.block, 32)
+        || !lower_hex(&value.active_tip, 32)
         || !lower_hex(&value.active_tip_chainwork_hex, 64)
         || value.generation > i64::MAX as u64
         || value.active_tip_height > i64::MAX as u64
         || value.active_membership_sql_budget != 1024
-    { return None; }
+    {
+        return None;
+    }
     if value.stored_exact != value.block_height.is_some()
         || value.stored_exact != value.block_chainwork_hex.is_some()
         || value.stored_exact != value.active_membership_sql_lookups.is_some()
-        || value.block_height.is_some_and(|height| height > i64::MAX as u64)
-        || value.block_chainwork_hex.as_ref().is_some_and(|work| !lower_hex(work, 64))
-        || value.active_membership_sql_lookups.is_some_and(|used| used > value.active_membership_sql_budget)
+        || value
+            .block_height
+            .is_some_and(|height| height > i64::MAX as u64)
+        || value
+            .block_chainwork_hex
+            .as_ref()
+            .is_some_and(|work| !lower_hex(work, 64))
+        || value
+            .active_membership_sql_lookups
+            .is_some_and(|used| used > value.active_membership_sql_budget)
         || (value.active_chain_member && !value.stored_exact)
         || value.active_chain_member != value.active_depth.is_some()
         || value.active_chain_member != value.active_work_depth_hex.is_some()
         || (!value.active_chain_member && value.accepted_task.is_some())
-    { return None; }
+    {
+        return None;
+    }
     if value.active_chain_member {
         let height = value.block_height?;
         if value.active_tip_height.checked_sub(height) != value.active_depth
             || (value.block == value.active_tip) != (value.active_depth == Some(0))
-        { return None; }
+        {
+            return None;
+        }
         let block_work = value.block_chainwork_hex.as_ref()?;
         let depth = value.active_work_depth_hex.as_ref()?;
         if !lower_hex(depth, 64)
-            || work_difference(&value.active_tip_chainwork_hex, block_work).as_deref() != Some(depth.as_str())
-        { return None; }
+            || work_difference(&value.active_tip_chainwork_hex, block_work).as_deref()
+                != Some(depth.as_str())
+        {
+            return None;
+        }
     }
-    if let Some(task) = &value.accepted_task {
-        if task.schema_version != 1 || !task.accepted_in_exact_packet
+    if let Some(task) = &value.accepted_task
+        && (task.schema_version != 1
+            || !task.accepted_in_exact_packet
             || task.current_status != "settled"
-            || [&task.task_id, &task.owner, &task.provider, &task.output_sha256, &task.accept_tx_id]
-                .iter().any(|digest| !lower_hex(digest, 32))
-        { return None; }
+            || [
+                &task.task_id,
+                &task.owner,
+                &task.provider,
+                &task.output_sha256,
+                &task.accept_tx_id,
+            ]
+            .iter()
+            .any(|digest| !lower_hex(digest, 32)))
+    {
+        return None;
     }
     Some(value)
 }
@@ -122,7 +156,9 @@ pub(super) fn parse(bytes: &[u8]) -> Option<NativeObservationV3> {
 // Chain Work::bytes is fixed-width big endian. This checks only consistency
 // of a reported integer difference; it grants no probabilistic finality.
 fn work_difference(left: &str, right: &str) -> Option<String> {
-    if !lower_hex(left, 64) || !lower_hex(right, 64) { return None; }
+    if !lower_hex(left, 64) || !lower_hex(right, 64) {
+        return None;
+    }
     let mut output = [0_u8; 64];
     let mut borrow = 0_i16;
     for index in (0..64).rev() {
@@ -132,7 +168,9 @@ fn work_difference(left: &str, right: &str) -> Option<String> {
         borrow = i16::from(difference < 0);
         output[index] = difference.rem_euclid(256) as u8;
     }
-    if borrow != 0 { return None; }
+    if borrow != 0 {
+        return None;
+    }
     Some(output.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 

@@ -31,7 +31,11 @@ fn exact_current_shape_preserves_local_retention_across_reorg() {
     value["result"]["block_height"] = json!(null);
     value["result"]["block_chainwork_hex"] = json!(null);
     value["result"]["active_membership_sql_lookups"] = json!(null);
-    assert!(!parse(&serde_json::to_vec(&value).unwrap()).unwrap().stored_exact);
+    assert!(
+        !parse(&serde_json::to_vec(&value).unwrap())
+            .unwrap()
+            .stored_exact
+    );
 }
 
 #[test]
@@ -40,17 +44,29 @@ fn incomplete_wrong_wrapper_and_unknown_versions_are_rejected() {
     for key in original["result"].as_object().unwrap().keys() {
         let mut value = original.clone();
         value["result"].as_object_mut().unwrap().remove(key);
-        assert!(parse(&serde_json::to_vec(&value).unwrap()).is_none(), "missing {key}");
+        assert!(
+            parse(&serde_json::to_vec(&value).unwrap()).is_none(),
+            "missing {key}"
+        );
     }
     for (pointer, replacement) in [
-        ("/result/schema", json!("pon-native-exact-packet-observation-v2")),
+        (
+            "/result/schema",
+            json!("pon-native-exact-packet-observation-v2"),
+        ),
         ("/result/accepted_task/schema_version", json!(2)),
-        ("/result/accepted_task/accepted_in_exact_packet", json!(false)),
+        (
+            "/result/accepted_task/accepted_in_exact_packet",
+            json!(false),
+        ),
         ("/result/accepted_task/current_status", json!("pending")),
         ("/result/accepted_task/provider", json!("FF".repeat(32))),
         ("/result/global_absence_authority", json!(true)),
         ("/result/active_depth", json!(2)),
-        ("/result/active_work_depth_hex", json!(format!("{:0128x}", 19))),
+        (
+            "/result/active_work_depth_hex",
+            json!(format!("{:0128x}", 19)),
+        ),
         ("/result/active_chain_member", json!(false)),
         ("/result/stored_exact", json!(false)),
         ("/result/active_membership_sql_lookups", json!(1025)),
@@ -59,7 +75,10 @@ fn incomplete_wrong_wrapper_and_unknown_versions_are_rejected() {
     ] {
         let mut value = original.clone();
         *value.pointer_mut(pointer).unwrap() = replacement;
-        assert!(parse(&serde_json::to_vec(&value).unwrap()).is_none(), "{pointer}");
+        assert!(
+            parse(&serde_json::to_vec(&value).unwrap()).is_none(),
+            "{pointer}"
+        );
     }
     let mut value = original.clone();
     value["result"]["unexpected"] = json!(null);
@@ -67,6 +86,9 @@ fn incomplete_wrong_wrapper_and_unknown_versions_are_rejected() {
     assert!(parse(&serde_json::to_vec(&original["result"]).unwrap()).is_none());
     assert!(parse(&serde_json::to_vec(&json!({"result":original})).unwrap()).is_none());
     let duplicate = serde_json::to_string(&original).unwrap().replacen(
-        "\"stored_exact\":true", "\"stored_exact\":false,\"stored_exact\":true", 1);
+        "\"stored_exact\":true",
+        "\"stored_exact\":false,\"stored_exact\":true",
+        1,
+    );
     assert!(parse(duplicate.as_bytes()).is_none());
 }

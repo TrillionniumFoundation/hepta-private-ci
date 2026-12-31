@@ -9,6 +9,7 @@ import platform
 import time
 import traceback
 import uuid
+import warnings
 
 import mpmath as mp
 import numpy as np
@@ -70,61 +71,92 @@ def main(output, source_commit):
         "scope": "The five previously published numeric calibration targets and two admission controls, not a new generalization panel. No BP or parameter-gradient calculation during proposals. Frozen A and domain proof have prior derivative/precomputation cost.",
         "performance_scope": "One sequential run per mode; shared strict and fast centers are included. No statistical speed or whole-network claim.",
     }
-    oracles, fast_observers = [], []
+    oracles, fast_observers, contexts = [], [], []
     try:
         for mode in ("strict_interval", "r11_binary64", "r11_hia_gaussian"):
             budget.check()
             mode_started = time.perf_counter()
+            record = {"mode": mode, "results": [], "summary": [], "state": "starting"}
+            result["modes"].append(record)
             oracle = H.StrictOracle(budget)
             oracles.append(oracle)
+            context = {"record": record, "oracle": oracle, "fast": None, "started": mode_started}
+            contexts.append(context)
             engine = H.S.TargetInverse(oracle)
             fast = None if mode == "strict_interval" else H.FastObserver(mode, budget)
+            context["fast"] = fast
             if fast is not None:
                 fast_observers.append(fast)
             hybrid = None if fast is None else H.HybridInverse(engine, fast)
-            rows, summaries = [], []
+            record["state"] = "running_targets"
             for target in targets:
                 budget.check()
-                value = (engine.solve(target["target"], tolerance=H.TOLERANCE)
-                         if hybrid is None else hybrid.solve(target["target"]))
-                rows.append({"name": target["name"], "result": value})
-                summaries.append(row_summary(target, value, hybrid is None))
-                print(json.dumps({"mode": mode, **summaries[-1]}), flush=True)
-            record = {
-                "mode": mode, "results": rows, "summary": summaries,
-                "strict_calls": oracle.calls, "strict_completed_calls": len(oracle.calls),
-                "fast_calls": [] if fast is None else fast.calls,
-                "fast_completed_calls": 0 if fast is None else len(fast.calls),
-                "gaussian_calls": None if fast is None else {
-                    "cdf": fast.cdf_calls, "logcdf": fast.logcdf_calls,
-                    "native_calls": None if fast.native is None else fast.native.calls,
-                    "maximum_abs_argument": fast.maximum_abs_gaussian_argument,
-                },
-                "seconds_including_shared_centers": time.perf_counter() - mode_started,
-            }
-            result["modes"].append(record)
-        # An explicitly biased fast evaluator is a new negative control, not a fallback.
+                record["active_target"] = target["name"]
+                target_record = {"name": target["name"], "state": "started"}
+                record["results"].append(target_record)
+                try:
+                    value = (engine.solve(target["target"], tolerance=H.TOLERANCE)
+                             if hybrid is None else hybrid.solve(target["target"]))
+                    target_record["result"] = value
+                except Exception as error:
+                    target_record.update(state="failed", error_type=type(error).__name__, error=str(error))
+                    raise
+                finally:
+                    if hybrid is not None and hybrid.last_result is not None:
+                        target_record["result"] = hybrid.last_result
+                target_record["state"] = "completed"
+                summary = row_summary(target, value, hybrid is None)
+                record["summary"].append(summary)
+                print(json.dumps({"mode": mode, **summary}), flush=True)
+            record["state"] = "completed"
+            context["finished"] = time.perf_counter()
+            record.pop("active_target", None)
+        # This negative candidate is attached before its optional endpoint diagnostic.
+        negative_record = {"state": "starting", "target_name": "clean_d2",
+                           "bias": [0., 1e-10, 0., 0., 0., 0., 0.], "result": None}
+        result["negative_control"] = negative_record
         bad_started = time.perf_counter()
         oracle = H.StrictOracle(budget)
         oracles.append(oracle)
+        context = {"record": negative_record, "oracle": oracle, "fast": None, "started": bad_started}
+        contexts.append(context)
         engine = H.S.TargetInverse(oracle)
         bias = np.zeros(7); bias[1] = 1e-10
         fast = H.FastObserver("r11_binary64", budget, observation_bias=bias)
+        context["fast"] = fast
         fast_observers.append(fast)
         hybrid = H.HybridInverse(engine, fast)
         target = next(row for row in targets if row["name"] == "clean_d2")
-        negative = hybrid.solve(target["target"])
+        try:
+            negative = hybrid.solve(target["target"])
+            negative_record["result"] = negative
+        finally:
+            if hybrid.last_result is not None:
+                negative_record["result"] = hybrid.last_result
+        negative_record["state"] = "endpoint_diagnostic"
         apparent = None
         if negative.get("candidate") is not None and H.S.in_box(negative["candidate"]):
             values = fast.observe(negative["candidate"], "biased_endpoint_diagnostic")
             delta = hybrid.A @ (np.asarray(target["target"], dtype=float) - values)
             apparent = float(np.max(np.abs(delta)))
-        result["negative_control"] = {
-            "target_name": target["name"], "bias": bias.tolist(), "result": negative,
-            "approximate_preconditioned_endpoint_residual": apparent,
-            "strict_calls": oracle.calls, "fast_calls": fast.calls,
-            "seconds_including_shared_centers": time.perf_counter() - bad_started,
-        }
+        negative_record["approximate_preconditioned_endpoint_residual"] = apparent
+        negative_record["state"] = "completed"
+        context["finished"] = time.perf_counter()
+        # Public bias input must reject complex/boolean/shape/nonfinite values before native setup.
+        count_before = budget.fast_requests
+        invalid = [np.zeros(7, dtype=np.complex128), [True] + [0.] * 6,
+                   [float("nan")] + [0.] * 6, [0.] * 6]
+        guards = []
+        for value in invalid:
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always")
+                try:
+                    H.FastObserver("r11_binary64", budget, observation_bias=value)
+                    rejected = False
+                except ValueError:
+                    rejected = True
+            guards.append({"type": type(value).__name__, "rejected": rejected, "warnings": len(caught)})
+        result["bias_input_guards"] = {"cases": guards, "new_fast_requests": budget.fast_requests-count_before}
         checks = {
             "three_modes_completed": len(result["modes"]) == 3,
             "strict_baseline_five_targets": all(row["accepted"] for row in result["modes"][0]["summary"][:5]),
@@ -138,6 +170,8 @@ def main(output, source_commit):
             "biased_candidate_rejected_without_applying": negative["status"] == "rejected_by_strict_residual"
                 and not negative["applied"] and negative["committed_coordinates"] == list(H.S.ZERO),
             "biased_apparent_residual_below_tolerance": apparent is not None and apparent <= float(H.TOLERANCE),
+            "bias_inputs_rejected_before_queries": all(row["rejected"] and row["warnings"] == 0 for row in guards)
+                and budget.fast_requests == count_before,
             "source_bytes_unchanged": inventory() == before,
             "within_frozen_budget": budget.strict_requests <= 60 and budget.fast_requests <= 40
                 and time.perf_counter() - budget.started <= 180,
@@ -148,6 +182,22 @@ def main(output, source_commit):
         result["failure"] = {"type": type(error).__name__, "message": str(error),
                              "traceback": traceback.format_exc()}
         result["accepted"] = False
+    # All completed and failed requests remain reachable even if a mode ended halfway.
+    for context in contexts:
+        record, oracle, fast = context["record"], context["oracle"], context["fast"]
+        record["strict_calls"] = oracle.calls
+        record["strict_attempt_log"] = oracle.attempt_log
+        record["strict_completed_calls"] = len(oracle.calls)
+        record["fast_calls"] = [] if fast is None else fast.calls
+        record["fast_attempt_log"] = [] if fast is None else fast.attempt_log
+        record["fast_completed_calls"] = 0 if fast is None else len(fast.calls)
+        record["gaussian_calls"] = None if fast is None else {
+            "cdf": fast.cdf_calls, "logcdf": fast.logcdf_calls,
+            "native_calls": None if fast.native is None else fast.native.calls,
+            "maximum_abs_argument": fast.maximum_abs_gaussian_argument,
+        }
+        record["seconds_including_shared_centers"] = context.get("finished", time.perf_counter())-context["started"]
+        record["time_scope"] = "Elapsed interval for this mode, including shared centers, initialization, queries and logging; completed modes exclude later modes."
     result["strict_attempted_requests"] = budget.strict_requests
     result["fast_attempted_requests"] = budget.fast_requests
     result["strict_completed_requests"] = sum(len(oracle.calls) for oracle in oracles)

@@ -38,10 +38,14 @@ impl AutomationEffectWireProfile {
     /// the original frame budget; all other methods retain the original ceiling.
     pub fn request_frame_bytes(self, request: &AgentdRequest) -> u64 {
         match (self, &request.method) {
-            (Self::ExactPublicPacketV1, AgentdMethod::AutomationExecuteEffect { wire_payload_hex, .. })
-                if wire_payload_hex.len() <= 2 * MAX_AUTHORIZED_EFFECT_PUBLIC_PACKET_BYTES => {
-                    MAX_CONTROL_FRAME_BYTES + wire_payload_hex.len() as u64
-                }
+            (
+                Self::ExactPublicPacketV1,
+                AgentdMethod::AutomationExecuteEffect {
+                    wire_payload_hex, ..
+                },
+            ) if wire_payload_hex.len() <= 2 * MAX_AUTHORIZED_EFFECT_PUBLIC_PACKET_BYTES => {
+                MAX_CONTROL_FRAME_BYTES + wire_payload_hex.len() as u64
+            }
             _ => MAX_CONTROL_FRAME_BYTES,
         }
     }

@@ -102,10 +102,17 @@ impl AgentdState {
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
-                    if host.wire_profile() == crate::AutomationEffectWireProfile::ExactPublicPacketV1 {
-                        capabilities.push(crate::AgentdCapability::new(
-                            crate::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1, 1, 0,
-                        ).map_err(AgentdError::Protocol)?);
+                    if host.wire_profile()
+                        == crate::AutomationEffectWireProfile::ExactPublicPacketV1
+                    {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                crate::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1,
+                                1,
+                                0,
+                            )
+                            .map_err(AgentdError::Protocol)?,
+                        );
                     }
                 }
                 if self.evidence.get().is_some() {
@@ -1104,7 +1111,10 @@ fn effect_snapshot(
     })
 }
 
-fn decode_effect_wire_hex(value: &str, profile: crate::AutomationEffectWireProfile) -> Result<Vec<u8>, AgentdError> {
+fn decode_effect_wire_hex(
+    value: &str,
+    profile: crate::AutomationEffectWireProfile,
+) -> Result<Vec<u8>, AgentdError> {
     if value.is_empty()
         || value.len() > profile.maximum_payload_bytes().saturating_mul(2)
         || !value.len().is_multiple_of(2)
