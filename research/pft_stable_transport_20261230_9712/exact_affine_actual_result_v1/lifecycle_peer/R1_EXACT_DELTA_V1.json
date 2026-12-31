@@ -1,0 +1,95 @@
+{
+  "schema": "pft.exact-affine.colab-independent-r1-delta.v1",
+  "source_parent_tree": "b1e901b152fdc3939479bfaca895757fb255781b",
+  "before_manifest_sha256": "0cb41ba632f2de60f7ea62659b6e2530ea64a1becc2880afb812dad3879aa147",
+  "after_manifest": {
+    "path": "SOURCE_REVIEW_MANIFEST_V1.json",
+    "bytes": 2748,
+    "sha256": "e8e73a31eac937f5d7df5c2969345c076fd1a711519af1baf7bd75445d7a16c0",
+    "read_coverage": "full_text"
+  },
+  "exact_text_comparison": "equal line counts; exactly five source lines gain four leading spaces; all other characters identical",
+  "source_differences": [
+    {
+      "path": "source/affine_actual_run.py",
+      "old_sha256": "e5e32a300e5d0025b9178f5634770a339ad958731d163b93f365e69440a27a52",
+      "new_sha256": "e9f0025a814ac0ce06b3226e133621a95ec367158099f3719f6fd8718a442ee7",
+      "old_bytes": 19193,
+      "new_bytes": 19201,
+      "changes": [
+        {
+          "line": 62,
+          "old": "        IO[\"bytes_read\"] += len(raw)",
+          "new": "            IO[\"bytes_read\"] += len(raw)"
+        },
+        {
+          "line": 63,
+          "old": "        IO[\"reads_returned\"] += 1",
+          "new": "            IO[\"reads_returned\"] += 1"
+        }
+      ],
+      "all_changes_indent_plus_four": true
+    },
+    {
+      "path": "affine_colab_operator.py.in",
+      "old_sha256": "8edccb78862be0b1d24fd8785d55799d48c9a9280752849ee6a55722e17e0629",
+      "new_sha256": "a81b9ec13103bb78b63083d4d919818b1212bcf7c667387ef98f298cd964309b",
+      "old_bytes": 21918,
+      "new_bytes": 21926,
+      "changes": [
+        {
+          "line": 79,
+          "old": "        READS[\"returned\"] += 1",
+          "new": "            READS[\"returned\"] += 1"
+        },
+        {
+          "line": 80,
+          "old": "        READS[\"bytes\"] += len(raw)",
+          "new": "            READS[\"bytes\"] += len(raw)"
+        }
+      ],
+      "all_changes_indent_plus_four": true
+    },
+    {
+      "path": "build_affine_colab_bundle.py",
+      "old_sha256": "5b2941e7d702c46fde399566e885e95112e04826f2f21d742aeb45543e99a789",
+      "new_sha256": "0c63fd1540f2f522bb56bfe5c49fca4eb50001bd0d66f16ee848357d9adb7856",
+      "old_bytes": 12713,
+      "new_bytes": 12717,
+      "changes": [
+        {
+          "line": 66,
+          "old": "        READS[\"bytes\"] += len(raw)",
+          "new": "            READS[\"bytes\"] += len(raw)"
+        }
+      ],
+      "all_changes_indent_plus_four": true
+    }
+  ],
+  "manifest_comparison": {
+    "exact_same_roster": true,
+    "identity_changes": [
+      "source/affine_actual_run.py",
+      "affine_colab_operator.py.in",
+      "build_affine_colab_bundle.py"
+    ],
+    "all_other_original_fields_unchanged": true,
+    "only_added_fields": {
+      "root_revision": "v1r1-returned-read-accounting-only",
+      "parent_review_manifest_sha256": "0cb41ba632f2de60f7ea62659b6e2530ea64a1becc2880afb812dad3879aa147"
+    }
+  },
+  "verdict": "accepted_static; close-failure read-accounting issue closed",
+  "execution": {
+    "source_imports": 0,
+    "builder_runs": 0,
+    "qualification_runs": 0,
+    "core_calls": 0,
+    "model_calls": 0,
+    "numeric_capsule_decodes": 0,
+    "npz_decodes": 0,
+    "H_calls": 0,
+    "cloud_tasks": 0,
+    "commit_or_ref_writes": 0
+  }
+}

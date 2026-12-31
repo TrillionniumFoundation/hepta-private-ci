@@ -1,0 +1,150 @@
+{
+  "schema": "pft.exact-affine.actual-numerical-static-peer.v1",
+  "conclusion": "no_open_numerical_binding_blocker_after_required_R1_driver_delta",
+  "report": {
+    "path": "NUMERICAL_BINDING_STATIC_PEER_V1_ZH.md",
+    "bytes": 8566,
+    "sha256": "5d9aa1e1e5bf24525f55bea3b67d0b41da56bd5b7d4de96f37756ccd259535aa"
+  },
+  "original_review_tree": "7156c93ebfc9dac785b9a3b4a89fcb99c6cd20f8",
+  "complete_prepared_tree": "b1e901b152fdc3939479bfaca895757fb255781b",
+  "original_ten_blobs_unchanged": true,
+  "full_text_read": [
+    {
+      "path": "EXECUTION_PROTOCOL.json",
+      "blob": "e9889f07d7bb17438c4a177b4b97b607f24b5058",
+      "bytes": 5785,
+      "sha256": "044ca50f57f3cf2a993315849810b5baee08acc5760cd01db199ee3e963b49da",
+      "lines": 128
+    },
+    {
+      "path": "source/affine_actual_inputs.py",
+      "blob": "243116c0e29b4608c1f5d87261e4fa13e4e2c5b6",
+      "bytes": 15706,
+      "sha256": "01b960339666bad8e0e142165436b7b0bc16d48f7bcb2e6280a0c67aa1be4d1b",
+      "lines": 328
+    },
+    {
+      "path": "source/affine_actual_run.py",
+      "blob": "ba3ebc71ec0edae20731630b68000eeeb080fb04",
+      "bytes": 19193,
+      "sha256": "e5e32a300e5d0025b9178f5634770a339ad958731d163b93f365e69440a27a52",
+      "lines": 367
+    },
+    {
+      "path": "source/affine_actual_spec.py",
+      "blob": "d32c21060cf6156203ce9b8e3baa4404d955814a",
+      "bytes": 6193,
+      "sha256": "1bfb7eef2eb77531b6650ba5bdd153fcee112e716df28ae1011b84d686feb0c2",
+      "lines": 82
+    },
+    {
+      "path": "source/affine_contract.py",
+      "blob": "6336f31e04366bafbbe5bdfe52e6ff1047cfd5a6",
+      "bytes": 9383,
+      "sha256": "dd5a40cff35c586a1c3b6a4f882fa310b3196c41cbf8fa6af4ac9d35fa65b060",
+      "lines": 228
+    },
+    {
+      "path": "source/affine_lift.py",
+      "blob": "6f9570615e43fb44831c984bf7c9a18501644839",
+      "bytes": 8116,
+      "sha256": "9fc99cd72ce7923e35a8c8da1a020bfd196b9728f930888b726688a037366c20",
+      "lines": 145
+    },
+    {
+      "path": "source/affine_linear.py",
+      "blob": "250766880b31c4ff4c59371d5c9d49dd9e97f945",
+      "bytes": 5686,
+      "sha256": "6d66bd12659b6181f531ea0286e2b66e59f7cfffc2d083dd3796ad3d3a4dc1c2",
+      "lines": 143
+    },
+    {
+      "path": "OPERATION_BOUND_ZH.md",
+      "blob": "176b40416e71b5f8c13dfc9d42d9ab85049df5e2",
+      "bytes": 6313,
+      "sha256": "6aca361875d78f63660ba37813e1499f5755401606b15c5e73b3c7ac30b4e13f"
+    },
+    {
+      "path": "README_ZH.md",
+      "blob": "4eb72e169ef3c109c5740162389deee682674e93",
+      "bytes": 7360,
+      "sha256": "91db2ef7c0c81647d8100d38e044acd062e2cfa26c867cec2066e5aa1150af38"
+    },
+    {
+      "path": "SOURCE_REVIEW_MANIFEST_V1.json",
+      "blob": "ec609867ab26c962181cf096a0fc9eacf1ee429d",
+      "bytes": 2588,
+      "sha256": "0cb41ba632f2de60f7ea62659b6e2530ea64a1becc2880afb812dad3879aa147"
+    }
+  ],
+  "partial_operator_read": {
+    "path": "affine_colab_operator.py.in",
+    "blob": "177a7e46e9d719e077d5d5908c4010d05f2942e7",
+    "bytes": 21918,
+    "sha256": "8edccb78862be0b1d24fd8785d55799d48c9a9280752849ee6a55722e17e0629",
+    "line_ranges": [
+      [
+        173,
+        238
+      ],
+      [
+        323,
+        359
+      ]
+    ],
+    "full_lifecycle_review": false
+  },
+  "fixed_input_read": {
+    "blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+    "bytes": 86463,
+    "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316",
+    "scope": "complete source JSON byte identity; selected lineage and all44 constraint records checked; embedded base64 retained as text only",
+    "target_hex_string_matches": 36,
+    "constraint_metadata_matches": 44
+  },
+  "required_R1": {
+    "driver": {
+      "from": "e5e32a300e5d0025b9178f5634770a339ad958731d163b93f365e69440a27a52",
+      "to": {
+        "bytes": 19201,
+        "sha256": "e9f0025a814ac0ce06b3226e133621a95ec367158099f3719f6fd8718a442ee7"
+      },
+      "old_text": "        with os.fdopen(fd, \"rb\", closefd=False) as stream:\n            raw = stream.read(cap + 1)\n        IO[\"bytes_read\"] += len(raw)\n        IO[\"reads_returned\"] += 1\n",
+      "new_text": "        with os.fdopen(fd, \"rb\", closefd=False) as stream:\n            raw = stream.read(cap + 1)\n            IO[\"bytes_read\"] += len(raw)\n            IO[\"reads_returned\"] += 1\n",
+      "verification_scope": "exact original Git source plus root-specified indentation delta, SHA matches root provided final; not filesystem reread"
+    },
+    "root_reported_operator_sha256": "a81b9ec13103bb78b63083d4d919818b1212bcf7c667387ef98f298cd964309b",
+    "root_reported_builder_sha256": "0c63fd1540f2f522bb56bfe5c49fca4eb50001bd0d66f16ee848357d9adb7856",
+    "root_reported_manifest_sha256": "e8e73a31eac937f5d7df5c2969345c076fd1a711519af1baf7bd75445d7a16c0",
+    "operator_builder_full_R1_peer": "separate reviewer",
+    "filesystem_amendment_read": "H returned path_not_found; no local source read claimed"
+  },
+  "reviewer_execution": {
+    "module_imports": 0,
+    "ast_compile": 0,
+    "builder": 0,
+    "qualification": 0,
+    "core": 0,
+    "model": 0,
+    "capsule_base64_decodes": 0,
+    "numeric_array_decodes": 0,
+    "npz": 0,
+    "cloud": 0,
+    "commits": 0,
+    "refs": 0
+  },
+  "static_work_bounds": {
+    "core_success": 910648,
+    "core_unreachable_early_stop": 702029,
+    "prep_binary_operations": 33828,
+    "expected_first_f32_words": 6400,
+    "unchanged_core_stored_f32_words": 384
+  },
+  "persistence": {
+    "functions_store": true,
+    "library_uploaded": false,
+    "git_payload": "unreferenced only",
+    "note": "root owns final publication and execution; no actual-result claim"
+  }
+}
