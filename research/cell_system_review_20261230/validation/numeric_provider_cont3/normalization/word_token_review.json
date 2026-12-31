@@ -1,0 +1,406 @@
+{
+  "method": "Static word-token comparison; full byte diff retained; not a test rerun.",
+  "clippy_fix_lines": [],
+  "word_token_edits": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/hcsn_numeric_cell_test_support.rs",
+      "edits": [
+        {
+          "old": [],
+          "new": [
+            "File",
+            "use",
+            "std",
+            "fs",
+            "OpenOptions",
+            "use",
+            "std",
+            "fs"
+          ],
+          "old_context": [
+            "BTreeMap",
+            "use",
+            "std",
+            "fs",
+            "self",
+            "File",
+            "OpenOptions",
+            "use"
+          ],
+          "new_context": [
+            "BTreeMap",
+            "use",
+            "std",
+            "fs",
+            "File",
+            "use",
+            "std",
+            "fs",
+            "OpenOptions",
+            "use",
+            "std",
+            "fs",
+            "self",
+            "use",
+            "std",
+            "path"
+          ]
+        },
+        {
+          "old": [
+            "File",
+            "OpenOptions"
+          ],
+          "new": [],
+          "old_context": [
+            "use",
+            "std",
+            "fs",
+            "self",
+            "File",
+            "OpenOptions",
+            "use",
+            "std",
+            "path",
+            "Path"
+          ],
+          "new_context": [
+            "use",
+            "std",
+            "fs",
+            "self",
+            "use",
+            "std",
+            "path",
+            "Path"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "std",
+            "sync"
+          ],
+          "old_context": [
+            "use",
+            "std",
+            "sync",
+            "Arc",
+            "OnceLock",
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control"
+          ],
+          "new_context": [
+            "use",
+            "std",
+            "sync",
+            "Arc",
+            "use",
+            "std",
+            "sync",
+            "OnceLock",
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control"
+          ],
+          "old_context": [
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control",
+            "Assignment",
+            "InferenceRequest",
+            "Reservation",
+            "use",
+            "codex_hepta_infer_core"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control",
+            "Assignment",
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control",
+            "InferenceRequest",
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control"
+          ],
+          "old_context": [
+            "codex_hepta_infer_core",
+            "durable_control",
+            "Assignment",
+            "InferenceRequest",
+            "Reservation",
+            "use",
+            "codex_hepta_infer_core",
+            "neuron_feature_request_digest_v1"
+          ],
+          "new_context": [
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control",
+            "InferenceRequest",
+            "use",
+            "codex_hepta_infer_core",
+            "durable_control",
+            "Reservation",
+            "use",
+            "codex_hepta_infer_core",
+            "neuron_feature_request_digest_v1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "codex_hepta_neuron",
+            "use",
+            "codex_hepta_types",
+            "ContractRegistryV1",
+            "Digest32",
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1"
+          ],
+          "new_context": [
+            "codex_hepta_neuron",
+            "use",
+            "codex_hepta_types",
+            "ContractRegistryV1",
+            "use",
+            "codex_hepta_types",
+            "Digest32",
+            "use",
+            "codex_hepta_types",
+            "Generation"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "use",
+            "codex_hepta_types",
+            "ContractRegistryV1",
+            "Digest32",
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1"
+          ],
+          "new_context": [
+            "ContractRegistryV1",
+            "use",
+            "codex_hepta_types",
+            "Digest32",
+            "use",
+            "codex_hepta_types",
+            "Generation",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileDefinitionV1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "codex_hepta_types",
+            "ContractRegistryV1",
+            "Digest32",
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1"
+          ],
+          "new_context": [
+            "Digest32",
+            "use",
+            "codex_hepta_types",
+            "Generation",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileV1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "ContractRegistryV1",
+            "Digest32",
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1",
+            "RegistryKindV1"
+          ],
+          "new_context": [
+            "Generation",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileV1",
+            "use",
+            "codex_hepta_types",
+            "NumericSignalV1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "Digest32",
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1",
+            "RegistryKindV1",
+            "StableId"
+          ],
+          "new_context": [
+            "NumericProfileDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "NumericProfileV1",
+            "use",
+            "codex_hepta_types",
+            "NumericSignalV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryDefinitionV1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "Generation",
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1",
+            "RegistryKindV1",
+            "StableId",
+            "use"
+          ],
+          "new_context": [
+            "NumericProfileV1",
+            "use",
+            "codex_hepta_types",
+            "NumericSignalV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryKindV1"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "NumericProfileDefinitionV1",
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1",
+            "RegistryKindV1",
+            "StableId",
+            "use",
+            "super"
+          ],
+          "new_context": [
+            "NumericSignalV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryKindV1",
+            "use",
+            "codex_hepta_types",
+            "StableId"
+          ]
+        },
+        {
+          "old": [],
+          "new": [
+            "use",
+            "codex_hepta_types"
+          ],
+          "old_context": [
+            "NumericProfileV1",
+            "NumericSignalV1",
+            "RegistryDefinitionV1",
+            "RegistryKindV1",
+            "StableId",
+            "use",
+            "super",
+            "use"
+          ],
+          "new_context": [
+            "RegistryDefinitionV1",
+            "use",
+            "codex_hepta_types",
+            "RegistryKindV1",
+            "use",
+            "codex_hepta_types",
+            "StableId",
+            "use",
+            "super",
+            "use"
+          ]
+        }
+      ]
+    }
+  ]
+}
