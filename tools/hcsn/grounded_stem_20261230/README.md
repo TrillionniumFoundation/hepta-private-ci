@@ -6,6 +6,8 @@
 
 ## 当前验收进度
 
+[第十小时核验](CHECKPOINT_10H_ZH.md)覆盖[六代实体编辑](meta_physical_zh.md)、[独立日语测试](meta_ja_results_zh.md)、[延迟后查关系](depth_delay_zh.md)、[12 级延迟与位置注意力和 θ 对照](depth_register_zh.md)、[双状态条件证明](delay_bound_zh.md)以及[桌面和 Android 实测](district_hosts_zh.md)。手写语言线索有明显作用，策略跨域严格改进仍未通过。按实际证据保留[整数额度门](budget_gate_zh.md)作为候选。
+
 [联合检查点](joint_physical_zh.md)在同一模型中保留五个进度区域及关系、光学和原角色。另测[独立撤销](joint_typed_zh.md)、[两种反馈路径](joint_select_zh.md)、[Calc 和媒体](district_results_zh.md)。[扩展测试](inventory_extended_zh.md)与[最新主线差异](transfer_delta_zh.md)分别记录实现复验和上线条件。
 
 [第九小时核验](CHECKPOINT_09H_ZH.md)包含[物理知识读出](knowledge_physical_zh.md)、[三轮实体反馈](progress_physical_zh.md)、[五域预选与回退](progress_select_results_zh.md)和[未知后继反例](unknown_zh.md)。首批外部问答与持续改进均未达标。
