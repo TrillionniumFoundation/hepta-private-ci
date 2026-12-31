@@ -162,12 +162,16 @@ class ActualNextestCountNounControls(unittest.TestCase):
             with self.subTest(mutation=index):
                 self.refuse("06-native-model-only", lambda text: text, record_change=mutation)
 
-    def test_actual_slow_progress_is_preserved_and_retry_or_count_change_is_refused(self):
-        actual = observe("04-native-regression")
-        self.assertGreater(actual["slow_count"], 0)
-        self.assertGreaterEqual(actual["slow_progress_events"], actual["slow_count"])
-        self.refuse("04-native-regression", lambda text: text.replace("TRY 1 SLOW", "TRY 2 SLOW", 1))
-        self.refuse("04-native-regression", lambda text: re.sub(r"(?m)^(\s*Summary[^\n]*?) \([1-9]\d* slow\)", r"\1", text, count=1))
+    def test_absent_slow_events_cannot_be_invented_by_summary_or_retry_rows(self):
+        for stage in CASES:
+            actual = observe(stage)
+            self.assertEqual((actual["slow_count"], actual["slow_progress_events"]), (0, 0))
+        self.refuse("04-native-regression", lambda text: text.replace("18 passed,", "18 passed (1 slow),", 1))
+        binary = CASES["06-native-model-only"]["binary"]
+        name = CASES["06-native-model-only"]["tests"][0]
+        self.refuse("06-native-model-only", lambda text: text.replace(
+            runner_line(text, "PASS"),
+            f"    TRY 2 SLOW [>60.000s] {binary} {name}\n" + runner_line(text, "PASS"), 1))
 
     def test_expected_binary_and_complete_case_set_remain_binding(self):
         wanted = copy.deepcopy(CASES["06-native-model-only"])
