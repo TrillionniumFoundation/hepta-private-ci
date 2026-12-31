@@ -1,0 +1,92 @@
+{
+  "adaptive_calibration_claimed": false,
+  "base_commit": "6e5fed6ce09d198b2f3332e2e0bca40ad6a59a60",
+  "base_tree": "32388854872e60f3eda003973e33013032d65a26",
+  "cases": {
+    "01-finite-count": {
+      "binary": "codex-hepta-bellman-operator",
+      "tests": [
+        "research_count_confidence::tests::exact_square_and_neighboring_sample_counts",
+        "research_count_confidence::tests::singleton_missing_samples_and_saturation_are_distinct",
+        "research_count_confidence::tests::maximum_domain_retains_minimal_outward_dyadic_radius",
+        "research_count_confidence::tests::invalid_inputs_are_not_rescued_by_degenerate_laws",
+        "research_count_confidence::tests::common_failure_budget_is_exact_at_boundaries",
+        "research_count_confidence::tests::all_exponents_are_checked_before_budget_rejection"
+      ]
+    },
+    "02-drift-ledger": {
+      "binary": "codex-hepta-bellman-operator",
+      "tests": [
+        "research_drift_ledger::tests::hand_anchor_and_outward_combination",
+        "research_drift_ledger::tests::unsampled_rows_receive_drift_and_inputs_stay_unchanged",
+        "research_drift_ledger::tests::saturation_retains_uncertainty_and_new_samples_dilute_it",
+        "research_drift_ledger::tests::zero_samples_singletons_and_scope_are_checked_before_return",
+        "research_drift_ledger::tests::maximum_admitted_counts_and_precision_remain_exact",
+        "research_drift_ledger::tests::invalid_domains_counts_and_precisions_are_refused",
+        "research_drift_ledger::tests::duplicate_missing_and_late_invalid_rows_cannot_partially_update",
+        "research_drift_ledger::tests::the_single_sample_clock_rejects_two_simultaneous_increments",
+        "research_drift_ledger::tests::exhaustive_binary_law_paths_bound_the_actual_history_distance",
+        "research_drift_ledger::tests::candidate_and_proxy_bounds_affect_only_the_comparison"
+      ]
+    }
+  },
+  "drift_finite_prefixes_expected": 55550,
+  "drift_source": "dda22492fbf09716310c5bd915d485ec9eeb4e22",
+  "finite_public_api_calls_expected": 22,
+  "finite_source": "4a5424643b5e002ef8f731ffdec821910bcea628",
+  "model_calls": 0,
+  "native_commands": [
+    [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "--lib",
+      "research_count_confidence::tests::",
+      "--test-threads=1"
+    ],
+    [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "--lib",
+      "research_drift_ledger::tests::",
+      "--test-threads=1"
+    ]
+  ],
+  "native_expected": 16,
+  "no_tests_after_fix_or_fmt": true,
+  "planned_environment": {
+    "cargo_build_jobs": 2,
+    "claimed_rog_environment": false,
+    "job_timeout_minutes": 120,
+    "just": "1.51.0",
+    "nextest": "0.9.103",
+    "profile": "local",
+    "runner": "ubuntu-24.04",
+    "rust": "1.96.0",
+    "shared_timeout_seconds": 6600,
+    "uv": "0.11.3"
+  },
+  "postprocess": [
+    [
+      "just",
+      "fix",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "6e5fed6ce09d198b2f3332e2e0bca40ad6a59a60"
+    ]
+  ],
+  "sampling_experiment": false,
+  "schema": "hepta.finite-drift-native-source-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}
