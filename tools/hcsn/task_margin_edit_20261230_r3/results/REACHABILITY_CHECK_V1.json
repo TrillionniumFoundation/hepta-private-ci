@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hcsn.task-margin-reachability-independent-check.v1",
+  "execution_id": "3b9a1d64-a2e5-452c-a8b3-73affc3bd746",
+  "utc": "2026-12-31T06:15:10.643841+00:00",
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "source_commit": "36dfe373f20fa2e26eaf835b95d5a27e210aa703",
+  "reachability_execution_id": "8203fbd9-ce6a-4a1a-b970-1403858ead2d",
+  "input_archive_sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9",
+  "result_sha256": "9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4",
+  "verifier_sha256": "f9a1cd92436a7a6f1dac7eae0351916b4fb06ad2e646090f6f5fdf1fc85b204e",
+  "solver_calls": 0,
+  "core_forward_calls": 0,
+  "new_seeds": 0,
+  "decoded_heldout_or_calibration": false,
+  "checks": {
+    "hcsn": {
+      "selected_seeds": [
+        12010000,
+        12010004,
+        12010007,
+        12010010
+      ],
+      "selected_old_errors": 8,
+      "protected_rows": 354,
+      "dynamic_rows": 256,
+      "old_correct_static_rows": 90,
+      "exact_dual_lower_bound": "996071269458566256530273501545913631649240878020261765/679686149757802410496441620704710384741847335436288",
+      "dual_lower_bound_rounded_down": 1465.4870778424772,
+      "minimum_exact_dual_slack": "0",
+      "dual_inequalities_pass": true,
+      "required_budget_four_infeasible_for_fixed_constraints": true,
+      "actual_stored_cost_exact": "121804999543873596697347253/75557863725914323419136",
+      "actual_stored_cost_rounded_up": 1612.075746155562,
+      "all_stored_margin_checks_pass": true,
+      "stored_budget_rejected": true,
+      "static_training_accuracy_before": 0.703125,
+      "static_training_accuracy_after": 0.875,
+      "changed_dynamic_predictions": 0,
+      "lost_original_correct_static": 0,
+      "field_sha256": "b78ee45e9f29e32c4173f7513377e28f1863a07cfe79bf221e85ff02f6369189"
+    },
+    "ewma": {
+      "selected_seeds": [
+        12010000,
+        12010004,
+        12010007,
+        12010010
+      ],
+      "selected_old_errors": 8,
+      "protected_rows": 354,
+      "dynamic_rows": 256,
+      "old_correct_static_rows": 90,
+      "exact_dual_lower_bound": "4188502753522596687633268666659201662908094575/18202965773128028181863501559289755295809536",
+      "dual_lower_bound_rounded_down": 230.10001808089083,
+      "minimum_exact_dual_slack": "0",
+      "dual_inequalities_pass": true,
+      "required_budget_four_infeasible_for_fixed_constraints": true,
+      "actual_stored_cost_exact": "9560708389707574263424383/37778931862957161709568",
+      "actual_stored_cost_rounded_up": 253.06984391165383,
+      "all_stored_margin_checks_pass": true,
+      "stored_budget_rejected": true,
+      "static_training_accuracy_before": 0.703125,
+      "static_training_accuracy_after": 0.875,
+      "changed_dynamic_predictions": 0,
+      "lost_original_correct_static": 0,
+      "field_sha256": "d99fcf1cd8a873183d32ef8b50fdd74158df87516bd788ed98b18642ba0a33b1"
+    }
+  },
+  "all_checks_pass": true,
+  "elapsed_seconds": 0.1980924289964605,
+  "scope": "Stored rows and this fixed repair/protection set only. No optimizer, unseen-task retention, unrounded-feature enclosure or alternative-repair impossibility."
+}
