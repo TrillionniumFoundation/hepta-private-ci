@@ -1,0 +1,28 @@
+--- a/tools/hcsn/task_edit_20261230_r2/model.py
++++ b/tools/hcsn/task_edit_20261230_r2/model.py
+@@ -154,1 +154,3 @@
+     field = immutable(raw, "<f4")
++    if not np.isfinite(field).all():
++        raise ValueError("Stored readout must remain finite after F32 conversion")
+@@ -160,1 +162,3 @@
+ def score(field, design):
++    if np.iscomplexobj(field) or np.iscomplexobj(design):
++        raise ValueError("Real readout and design required before conversion")
+@@ -182,1 +186,3 @@
+ def field_hash(field):
++    if np.iscomplexobj(field):
++        raise ValueError("Real readout required before conversion")
+--- a/tools/hcsn/task_edit_20261230_r2/editing.py
++++ b/tools/hcsn/task_edit_20261230_r2/editing.py
+@@ -20,1 +20,3 @@
+     """Use training rows only; return all four predetermined direct solutions."""
++    if np.iscomplexobj(design) or np.iscomplexobj(labels):
++        raise ValueError("Real training design and labels required before conversion")
+@@ -117,1 +119,3 @@
+     """
++    if np.iscomplexobj(matrix):
++        raise ValueError("Real stored rows required before conversion")
+@@ -149,1 +153,3 @@
+ def retention_geometry(design, kinds):
++    if np.iscomplexobj(design):
++        raise ValueError("Real protected design required before decomposition")

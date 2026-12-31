@@ -1,0 +1,113 @@
+{
+  "text": {
+    "base": "70f93f43c4935dae9f8cd9477c18f974f9a02642",
+    "source_files": 2,
+    "insertions": 6,
+    "added_lines": 12,
+    "all_original_lines_retained_in_order": true,
+    "changes": [
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/model.py",
+        "original_before_line": 155,
+        "new_before_line": 155,
+        "added": [
+          "    if not np.isfinite(field).all():",
+          "        raise ValueError(\"Stored readout must remain finite after F32 conversion\")"
+        ]
+      },
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/model.py",
+        "original_before_line": 161,
+        "new_before_line": 163,
+        "added": [
+          "    if np.iscomplexobj(field) or np.iscomplexobj(design):",
+          "        raise ValueError(\"Real readout and design required before conversion\")"
+        ]
+      },
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/model.py",
+        "original_before_line": 183,
+        "new_before_line": 187,
+        "added": [
+          "    if np.iscomplexobj(field):",
+          "        raise ValueError(\"Real readout required before conversion\")"
+        ]
+      },
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/editing.py",
+        "original_before_line": 21,
+        "new_before_line": 21,
+        "added": [
+          "    if np.iscomplexobj(design) or np.iscomplexobj(labels):",
+          "        raise ValueError(\"Real training design and labels required before conversion\")"
+        ]
+      },
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/editing.py",
+        "original_before_line": 118,
+        "new_before_line": 120,
+        "added": [
+          "    if np.iscomplexobj(matrix):",
+          "        raise ValueError(\"Real stored rows required before conversion\")"
+        ]
+      },
+      {
+        "path": "tools/hcsn/task_edit_20261230_r2/editing.py",
+        "original_before_line": 150,
+        "new_before_line": 154,
+        "added": [
+          "    if np.iscomplexobj(design):",
+          "        raise ValueError(\"Real protected design required before decomposition\")"
+        ]
+      }
+    ],
+    "syntax_parse_executed": false,
+    "tests_executed": 0
+  },
+  "ast": {
+    "schema": "hepta.task-edit-input-boundary-static-source-review.v1",
+    "base_commit": "70f93f43c4935dae9f8cd9477c18f974f9a02642",
+    "production": [
+      {
+        "file": "model.py",
+        "syntax_valid": true,
+        "removed_only_new_guards": [
+          "frozen_field",
+          "score",
+          "field_hash"
+        ],
+        "remaining_ast_equals_original": true,
+        "sha256": "df71b216c966e570b8d0f8458f357dd7b69e4e19800d05be6952e340cb8c5339",
+        "git_blob": "0416b2331450e12d7cb97afb9cc5a1406ead193a"
+      },
+      {
+        "file": "editing.py",
+        "syntax_valid": true,
+        "removed_only_new_guards": [
+          "fit_candidates",
+          "exact_stored_rank_witness",
+          "retention_geometry"
+        ],
+        "remaining_ast_equals_original": true,
+        "sha256": "fb9f39ec7fbe1fd3626de06524f42d74a91c79989b3b90d164a764763516e418",
+        "git_blob": "aeb37206aa803d74f140616ab13bbacc1d73659f"
+      }
+    ],
+    "test_syntax_valid": true,
+    "test_names": [
+      "test_f32_overflow_refused_before_return_or_archive",
+      "test_finite_f32_boundary_keeps_exact_immutable_roundtrip",
+      "test_score_rejects_complex_field_and_design_before_cast",
+      "test_field_hash_rejects_complex_before_materialization",
+      "test_fit_rejects_complex_design_or_labels_before_fitting",
+      "test_rank_witness_rejects_complex_before_reduction",
+      "test_protection_geometry_rejects_complex_before_svd",
+      "test_real_score_and_rank_preserve_exact_results"
+    ],
+    "tests_executed": 0,
+    "model_imports": 0,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "scope": "ast.parse and byte hashes only; no import or execution of repository modules"
+  }
+}

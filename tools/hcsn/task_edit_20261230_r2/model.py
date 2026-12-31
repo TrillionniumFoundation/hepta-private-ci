@@ -152,12 +152,16 @@ def frozen_field(value):
     if np.iscomplexobj(raw) or raw.shape != (2, 24) or not np.isfinite(raw).all():
         raise ValueError("Finite real two-by-24 readout required")
     field = immutable(raw, "<f4")
+    if not np.isfinite(field).all():
+        raise ValueError("Stored readout must remain finite after F32 conversion")
     if not np.array_equal(field[0], -field[1]):
         raise ValueError("Stored binary field must be exactly centered")
     return field
 
 
 def score(field, design):
+    if np.iscomplexobj(field) or np.iscomplexobj(design):
+        raise ValueError("Real readout and design required before conversion")
     values = np.asarray(design, dtype=np.float64) @ np.asarray(field, dtype=np.float64).T
     return values[..., 1] - values[..., 0]
 
@@ -180,4 +184,6 @@ def loads_fields(raw, binding):
 
 
 def field_hash(field):
+    if np.iscomplexobj(field):
+        raise ValueError("Real readout required before conversion")
     return hashlib.sha256(np.asarray(field, dtype="<f4").tobytes()).hexdigest()

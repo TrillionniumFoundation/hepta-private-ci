@@ -18,6 +18,8 @@ MAX_STORED_SCORE_COEFFICIENT_ERROR = 1e-3
 
 def fit_candidates(design, labels, kinds, row_ids, prior, representation):
     """Use training rows only; return all four predetermined direct solutions."""
+    if np.iscomplexobj(design) or np.iscomplexobj(labels):
+        raise ValueError("Real training design and labels required before conversion")
     h, y = np.asarray(design, dtype=np.float64), np.asarray(labels, dtype=np.float64)
     kinds, row_ids = np.asarray(kinds), np.asarray(row_ids, dtype=np.int64)
     if h.ndim != 2 or h.shape[1] != 24 or y.shape != (len(h),) or not np.isfinite(h).all():
@@ -115,6 +117,8 @@ def exact_stored_rank_witness(matrix):
     This is only linear algebra on a finite panel. It is not a rank certificate
     for an unrounded state map or for an unknown population of histories.
     """
+    if np.iscomplexobj(matrix):
+        raise ValueError("Real stored rows required before conversion")
     h = np.asarray(matrix, dtype=np.float64)
     modulus = 2147483647
     rows = []
@@ -147,6 +151,8 @@ def exact_stored_rank_witness(matrix):
 
 
 def retention_geometry(design, kinds):
+    if np.iscomplexobj(design):
+        raise ValueError("Real protected design required before decomposition")
     protected = np.asarray(design)[np.asarray(kinds) != "static"]
     rms = np.sqrt(np.maximum(np.mean(protected * protected, axis=0), 1e-12))
     singular = np.linalg.svd(protected / rms, compute_uv=False)

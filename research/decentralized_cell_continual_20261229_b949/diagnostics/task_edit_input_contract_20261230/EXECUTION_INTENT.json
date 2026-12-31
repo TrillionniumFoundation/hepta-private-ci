@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.task-edit-real-input-boundary-control-intent.v1",
+  "base_commit": "70f93f43c4935dae9f8cd9477c18f974f9a02642",
+  "audit_commit": "753100df25a6cf6e9cf1ac39cd3ddbba9859f3e4",
+  "execution_status": "NOT_RUN_SOURCE_FREEZE_ONLY",
+  "planned_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "tools.hcsn.task_edit_20261230_r2.test_input_contract",
+    "-v"
+  ],
+  "working_directory": "fixed candidate repository root",
+  "planned_controls": 8,
+  "maximum_wall_seconds_for_future_control_subprocess": 60,
+  "planned_model_calls": 0,
+  "planned_fit_calls": 0,
+  "planned_svd_calls": 0,
+  "forbidden_calls": [
+    "CLOCK.load_cells",
+    "CLOCK.Stem.step",
+    "ObservationBank",
+    "editing.leaf",
+    "editing.merge",
+    "editing.transport",
+    "editing.ridge_recover",
+    "editing.objective",
+    "numpy.linalg.svd"
+  ],
+  "required_receipts": [
+    "exact candidate source commit and blob pins",
+    "runtime and NumPy version",
+    "original stdout",
+    "original stderr",
+    "actual process exit status",
+    "8 collected top-level test names; no skips",
+    "source byte identities before and after",
+    "all forbidden-call mocks uncalled"
+  ],
+  "current_controls_executed": 0,
+  "unchanged_original_results": [
+    "tools/hcsn/task_edit_20261230_r2/PRE_RUN_CHECK.json"
+  ],
+  "excluded": [
+    "registered train/calibration/heldout episodes",
+    "old test_protocol rerun",
+    "model or recurrent-state construction",
+    "fitting even on synthetic rows",
+    "new HIA/native execution",
+    "CI activation",
+    "Runtime dependency installation"
+  ]
+}
