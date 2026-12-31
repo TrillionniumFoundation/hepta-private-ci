@@ -44,13 +44,19 @@
     "unchanged_parent_classes": 2799,
     "composition_sha256": "c697ae42cbc4032484f0e708005de47850821119acaf5b80186d80a363d42e35",
     "observed_by_build_agent": true,
-    "root_original_receipt_read": false
+    "root_original_receipt_read": true
   },
   "combined_qualification": {
     "expected_checks": 791,
-    "result": "UNKNOWN_MCP_TIMEOUT",
-    "launch_acknowledged": false,
-    "passed": null,
+    "actual_checks": 791,
+    "result": "PASS",
+    "launch_acknowledged": true,
+    "passed": true,
+    "original_receipt": {
+      "bytes": 16707,
+      "sha256": "368818f2e73987b855dea94245a64528eedf6ce852f8255de3ba8e86db238f5b"
+    },
+    "original_durable_job_reconciled": true,
     "rerun_with_new_key": false
   },
   "release_compatibility": {
@@ -68,8 +74,8 @@
     ],
     "old_observation_rejected_as_stale": true,
     "fresh_observation_fixture_is_host_mock": true,
-    "entrypoint_executed": false,
-    "actual_release_verified": false,
+    "entrypoint_executed": true,
+    "actual_release_verified": true,
     "handoff": {
       "bytes": 5932,
       "sha256": "23f047aa3ce425b71d182f669a15331bb87b99cc246d368f8cf008f64c6b7598"
@@ -81,10 +87,122 @@
     "actual_driver_regression": {
       "bytes": 4478,
       "sha256": "fe279e29610671325d4721145950940c4b7382f177136a00a5139fb13664ff30"
+    },
+    "actual_a2": {
+      "schema": "hepta.razr025.actual-a2-release-public-summary.v1",
+      "original_wrapper": {
+        "bytes": 4940,
+        "sha256": "6ec09d846bfbd3f594ab0f4d7eaf1ab304f4fc8cfb42edac48210b717ecbc1e5"
+      },
+      "original_state": {
+        "bytes": 24939,
+        "sha256": "d11199b043065ea3c19500a6075e0ce7275538caf76501ec7878bbddd0a8dc96"
+      },
+      "original_result": {
+        "bytes": 3932,
+        "sha256": "5e9f429e26e4e3a5cf1906873ddeb562cff9d8d575a3ca085715a178f09fbe16"
+      },
+      "original_compatibility_provenance": {
+        "bytes": 1775,
+        "sha256": "df8a428df7e4ee51a122418f96b8f9adf443bbdb23d64f8c4ad34c12aede4a35"
+      },
+      "passed": true,
+      "owned_release_verified": true,
+      "outer_status": "OWN_HELPER_DISPLAY_TASK_ABSENCE_VERIFIED",
+      "physical_change_latched": false,
+      "new_phone_inputs": 0,
+      "new_stop_requests": 0,
+      "original_start_taps": 1,
+      "original_helper_terminal_and_two_fresh_absence_batches_verified": true,
+      "input_authority_extended": false,
+      "old_history_reconstructed": false,
+      "app_cleanup_claimed": false,
+      "business": {
+        "phase": "START_REJECTED_BEFORE_RUN",
+        "active": false,
+        "cleanup_known": false,
+        "goal_verified": false,
+        "business_started": false,
+        "business_launch_attempted": false,
+        "runtime_verified": false,
+        "target_verified": false,
+        "business_result_claimed": false
+      },
+      "business_task_created": false,
+      "historical_failed_attempts_retained": true,
+      "scope": "Original025 pre-handoff refusal and its owned helper only; no new business success."
     }
   },
   "general_foundation_model_claimed": false,
   "autonomous_rsi_claimed": false,
   "new_npu_execution_claimed": false,
-  "final_cleanup_complete": false
+  "final_cleanup_complete": false,
+  "unsigned_build": {
+    "schema": "hepta.razr026.actual-unsigned-build-public-summary.v1",
+    "original": {
+      "bytes": 9854,
+      "sha256": "4306751177509fc35f144a1cbc2b62abc51698f7e2adde479bd361cd5346d2ca"
+    },
+    "passed": true,
+    "version_code": 568766026,
+    "version_name": "0.568766026.0-hcsn-local-bg",
+    "unsigned_apk": {
+      "bytes": 58918768,
+      "sha256": "7f6ede0756bab4a3efd980ee90527cff41b1c3821bdc9367b70ddd3b52f59265"
+    },
+    "production_dex": {
+      "bytes": 8823636,
+      "sha256": "6fb3a5c24a9142e807c48b9f7424d4d501ac63a9d6a965bd1a64e14e18a66c5b"
+    },
+    "compiled_jar": {
+      "bytes": 8343561,
+      "sha256": "860d6402e95fa6de28ab1eaa8920c7c3d9541521663afc017ac9318b699cec91"
+    },
+    "composition": {
+      "bytes": 14505,
+      "sha256": "c697ae42cbc4032484f0e708005de47850821119acaf5b80186d80a363d42e35"
+    },
+    "method_closure": {
+      "bytes": 2196,
+      "sha256": "7efb5aa15dd097bc47804201317fc1eb1d5505b9d3204c4559f924266c15c796"
+    },
+    "class_delta": {
+      "bytes": 2109,
+      "sha256": "10951a9c3f231aa1d566c0a68eaedbf86117ce18514445235af3e165d40157fa"
+    },
+    "class_count": 2806,
+    "modified_existing_class_count": 5,
+    "added_class_count": 2,
+    "unchanged_class_count": 2799,
+    "apk_entries": 48,
+    "changed_existing_entries": [
+      "AndroidManifest.xml",
+      "assets/hepta-build-identity.json",
+      "classes.dex"
+    ],
+    "unchanged_apk_entries": 45,
+    "new_payload_count": 0,
+    "existing_native_and_model_payloads_byte_identical_to025": true,
+    "manifest_permissions_or_components_added": false,
+    "strict_abi_exemptions": 0,
+    "json_abi_jar_and_apk_passed": true,
+    "synthetic_class_and_dex_closure_passed": true,
+    "native_hia_verification_inherited_unchanged_from025": true,
+    "new_hia_device_qualification_claimed": false,
+    "leased316_npu_included": false,
+    "source_restoration_claimed": false,
+    "consumer_source_role": "Inherited025 reference; operational026 controller binding pending",
+    "signed": false,
+    "installed": false,
+    "phone_calls": 0,
+    "business_phone_qualified": false,
+    "general_foundation_completion_claimed": false
+  },
+  "root_signing_preparation": {
+    "full_source_review_complete": true,
+    "prepared_signing_input": false,
+    "source_staging_result": "UNKNOWN_MCP_TIMEOUT",
+    "signer_invocations": 0,
+    "install_invocations": 0
+  }
 }
