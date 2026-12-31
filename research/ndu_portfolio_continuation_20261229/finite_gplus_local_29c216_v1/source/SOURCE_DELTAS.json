@@ -1,0 +1,195 @@
+{
+  "schema": "ndu.gplus.finite-control.preexecution-deltas.v1",
+  "input": {
+    "parent": {
+      "filename": "INPUT.json",
+      "sha": "0de861d19e9f333df6bdcf245750bf12029774e4",
+      "bytes": 37148,
+      "full_fetch_equal": true,
+      "actual": null,
+      "case_count": 8,
+      "declared_complete_policy_count": 81
+    },
+    "final": {
+      "filename": "INPUT.json",
+      "sha": "dbd06c9b13e9b863c14ad83fb6ab431ca8a3afb5",
+      "bytes": 37151,
+      "full_fetch_equal": true,
+      "actual": null,
+      "case_count": 8,
+      "declared_complete_policy_count": 81,
+      "sha256": "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8"
+    },
+    "case_id": "own_vs_optimal",
+    "operations": [
+      {
+        "path": "nodes.S.actions.Stop.fee",
+        "old": [
+          "0",
+          "1"
+        ],
+        "new": [
+          "1",
+          "32"
+        ]
+      },
+      {
+        "path": "nodes.S.actions.Stop.units",
+        "old": 0,
+        "new": 1
+      },
+      {
+        "path": "requests.request0.setup_fee",
+        "old": [
+          "0",
+          "1"
+        ],
+        "new": [
+          "1",
+          "64"
+        ]
+      },
+      {
+        "path": "requests.request1.setup_fee",
+        "old": [
+          "0",
+          "1"
+        ],
+        "new": [
+          "1",
+          "32"
+        ]
+      }
+    ],
+    "structural_counts_unchanged": true
+  },
+  "api_metadata": [
+    {
+      "file": "gplus_kernel.py",
+      "parent": "5813a9fe7a229750ceca71e1e9fb4e8b837dfbad",
+      "final": "bbf5e8fea2cb56bb915ccdf686e0d9b9b16c58dd",
+      "old_text": "    budget.bump(\"cases_started\")\n    pp, vv, positive, zeros = _operands",
+      "new_text": "    require(type(budget) is KernelBudget, \"New bounded arithmetic before any method call\")\n    budget.bump(\"cases_started\")\n    pp, vv, positive, zeros = _operands",
+      "scope": "API/metadata exactness only; numerical algorithm unchanged"
+    },
+    {
+      "file": "READ_SAVED.py",
+      "parent": "a4f180796b22e8a6376dfde80c876cf802e61977",
+      "final": "6e15c5e914930e9af8a291020cf86282b238a934",
+      "old_text": "    need(receipt == expected_receipt and\n",
+      "new_text": "    need(E.same(receipt, expected_receipt) and\n",
+      "scope": "API/metadata exactness only; numerical algorithm unchanged"
+    }
+  ],
+  "input_compact": [
+    {
+      "filename": "case_input.py",
+      "parent": "3bf2f2521d297dea9a69d08dce17f8e0dc244467",
+      "sha": "d8ad25ecb562dc10f3dab2925f734abc4d81f2d2",
+      "operations": [
+        [
+          "7ee77697fc296e9923c3f7e8856039b8b6fcedb37833d5d2e0707911ff66fee2",
+          "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8"
+        ],
+        [
+          "INPUT_BYTES = 37148",
+          "INPUT_BYTES = 37151"
+        ]
+      ]
+    },
+    {
+      "filename": "bounded_runtime.py",
+      "parent": "d09ee8d773b3ef9071ec7368ff338b169ac888bc",
+      "sha": "0886ea1bda860ee398386b539e6af883d0dae320",
+      "operations": [
+        [
+          "7ee77697fc296e9923c3f7e8856039b8b6fcedb37833d5d2e0707911ff66fee2",
+          "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8"
+        ],
+        [
+          "json.dumps(obj, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False)",
+          "json.dumps(obj, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True, allow_nan=False)"
+        ]
+      ]
+    }
+  ],
+  "negative_registry": {
+    "parent": {
+      "filename": "MUTATIONS.json",
+      "sha": "9a07ec82bc01ee5d119a5cb64699c3a7db578dc7",
+      "bytes": 6557,
+      "sha256": "f5ec3194cb71fd71799103714b3fbb0e2c02c2e728d75bfdda55a864eba96fe5",
+      "full_fetch_equal": true,
+      "actual": null
+    },
+    "final": {
+      "filename": "MUTATIONS.json",
+      "sha": "fb5440f70a774a72493eb81f8ed7d1d3d1fa616f",
+      "bytes": 6688,
+      "sha256": "9a28d14b9e4172272da62b22cda5373308707227d9e3690f39c8bbb078e87883",
+      "full_fetch_equal": true,
+      "actual": null
+    },
+    "final_changed_records": [
+      {
+        "id": "N07",
+        "kind": "inactive_boundary_equality_made_strict",
+        "case_id": "exact_support_boundary",
+        "operation": {
+          "path": [
+            "optimal",
+            "nodes",
+            2,
+            "actions",
+            1,
+            "risk",
+            "lower_point",
+            "certificate",
+            "prefixes",
+            0,
+            "support_checks",
+            1,
+            "relation"
+          ],
+          "value": "INACTIVE_STRICT_GT"
+        },
+        "expected_code": "PREFIX_COMPLETE_RELATIONS"
+      },
+      {
+        "id": "N10",
+        "kind": "repeated_child_distinct_post_fee_merged",
+        "case_id": "branch_cost_inside",
+        "operation": {
+          "path": [
+            "optimal",
+            "nodes",
+            1,
+            "actions",
+            1,
+            "risk",
+            "boxes",
+            1,
+            "lower"
+          ],
+          "value": [
+            "-1",
+            "2"
+          ]
+        },
+        "expected_code": "INTERVAL_INPUT_JOIN"
+      }
+    ],
+    "count": 16
+  },
+  "final_entry_registry_hash_change": {
+    "old": "f5ec3194cb71fd71799103714b3fbb0e2c02c2e728d75bfdda55a864eba96fe5",
+    "new": "9a28d14b9e4172272da62b22cda5373308707227d9e3690f39c8bbb078e87883",
+    "files": [
+      "RUN_FINITE.py",
+      "READ_SAVED.py"
+    ]
+  },
+  "old_blobs_preserved": true,
+  "old_review_scope_not_overwritten": true,
+  "actual": null
+}

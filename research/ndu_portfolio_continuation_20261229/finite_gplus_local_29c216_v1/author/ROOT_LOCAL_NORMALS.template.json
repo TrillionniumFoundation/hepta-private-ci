@@ -1,0 +1,191 @@
+{
+  "schema": "ndu.gplus.root-local.normal-templates.v1",
+  "source_manifest": {
+    "filename": "SOURCE_MANIFEST.json",
+    "sha": "a91a57bdd2817781c867dbebed2ca2b51a801e3c",
+    "bytes": 3430,
+    "sha256": "497e901fd84d8e88e6b33de6b37735aa7038870c77b8efe90df324f9cc3186e3",
+    "full_fetch_equal": true,
+    "actual": null
+  },
+  "status": "SOURCE_ONLY",
+  "root_approved": false,
+  "actual": null,
+  "root_dispatch_only": true,
+  "owner_shell": {
+    "literal_prefix": "set -o pipefail\ntimeout --signal=TERM --kill-after=5s 210s ",
+    "rendered_rule": "prefix + shlex.join(['python3','-E','-s','-S','-B','-u'] + complete sys.argv) + ' 2> ' + shlex.quote(stderr_path) + ' | tee ' + shlex.quote(stdout_path)",
+    "trailing_newline": false,
+    "external_logs": "Both paths absolute/canonical and outside source and output; stdout and stderr distinct. Create external parent directories before launch; output directory itself must not exist.",
+    "preserve_all_tool_returns": true,
+    "unknown_effect_policy": "No key/job replay after unknown execution; retain original response and diagnose separately."
+  },
+  "producer": {
+    "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-producer",
+    "cwd": "/",
+    "argv": [
+      "python3",
+      "-E",
+      "-s",
+      "-S",
+      "-B",
+      "-u",
+      "ROOT_STAGED_SOURCE_ABSOLUTE/RUN_FINITE.py",
+      "--out",
+      "ROOT_NEW_PRODUCER_OUTPUT_ABSOLUTE",
+      "--source-sha",
+      "ROOT_FINAL_LOCAL_MANIFEST_SHA256",
+      "--review",
+      "ROOT_ACTUAL_PRODUCER_REVIEW_ABSOLUTE",
+      "--review-sha",
+      "ROOT_ACTUAL_PRODUCER_REVIEW_SHA256"
+    ],
+    "review_template": {
+      "schema": "ndu.gplus.finite-control.local-root-review.v1",
+      "mode": "producer",
+      "approved": false,
+      "source_manifest_sha256": null,
+      "input_sha256": "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8",
+      "producer_observation": null
+    },
+    "actual": null,
+    "normal_template": {
+      "tool": "exec_command",
+      "request": {
+        "cmd": "ROOT_RENDER_EXACT_SHELL_USING_THE_ARGV_ABOVE_AND_SHLEX_QUOTING",
+        "workdir": "/",
+        "shell": "/bin/bash",
+        "login": false,
+        "tty": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 12000
+      },
+      "external_stdout_path": null,
+      "external_stderr_path": null,
+      "actual": null
+    }
+  },
+  "reader": {
+    "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-reader",
+    "cwd": "/",
+    "argv": [
+      "python3",
+      "-E",
+      "-s",
+      "-S",
+      "-B",
+      "-u",
+      "ROOT_STAGED_SOURCE_ABSOLUTE/READ_SAVED.py",
+      "--out",
+      "ROOT_NEW_READER_OUTPUT_ABSOLUTE",
+      "--source-sha",
+      "ROOT_FINAL_LOCAL_MANIFEST_SHA256",
+      "--review",
+      "ROOT_ACTUAL_READER_REVIEW_ABSOLUTE",
+      "--review-sha",
+      "ROOT_ACTUAL_READER_REVIEW_SHA256",
+      "--producer",
+      "ROOT_COMPLETE_PRODUCER_ORIGINALS_DIRECTORY"
+    ],
+    "review_template": {
+      "schema": "ndu.gplus.finite-control.local-root-review.v1",
+      "mode": "reader",
+      "approved": false,
+      "source_manifest_sha256": null,
+      "input_sha256": "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8",
+      "producer_observation": null
+    },
+    "observation_to_fill_only_after_actual": {
+      "runtime_kind": "root_local_process",
+      "execution_id": null,
+      "exit_code": null,
+      "complete": false,
+      "durable": false,
+      "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-producer",
+      "receipt": null,
+      "output_manifest": null,
+      "process": null,
+      "stdout": {
+        "path": null,
+        "pin": null
+      },
+      "stderr": {
+        "path": null,
+        "pin": null
+      },
+      "local_identity": null,
+      "exec_originals": null
+    },
+    "actual": null,
+    "normal_template": {
+      "tool": "exec_command",
+      "request": {
+        "cmd": "ROOT_RENDER_EXACT_SHELL_USING_THE_ARGV_ABOVE_AND_SHLEX_QUOTING",
+        "workdir": "/",
+        "shell": "/bin/bash",
+        "login": false,
+        "tty": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 12000
+      },
+      "external_stdout_path": null,
+      "external_stderr_path": null,
+      "actual": null
+    }
+  },
+  "external_original_contract": {
+    "schema": "ndu.gplus.root-local.capture.v1",
+    "execution_id_formula": "local:<boot_id>:<pid>:<start_ticks>",
+    "local_identity_keys": [
+      "hostname",
+      "boot_id",
+      "pid",
+      "start_ticks",
+      "pid_namespace"
+    ],
+    "self_observation_not_scheduler_attestation": true,
+    "proc_stat_rule": "Split at the last ')' then field22 is tail[19]; strict int rejects bool. Retain complete raw /proc/self/stat and boot_id text.",
+    "capture_fields": [
+      "schema",
+      "identity",
+      "proc_stat_original",
+      "boot_id_original",
+      "argv",
+      "cwd",
+      "interpreter",
+      "python_version",
+      "flags",
+      "resources"
+    ],
+    "process_join": [
+      "local_identity",
+      "local_before",
+      "local_after"
+    ],
+    "external_records_max": 24,
+    "external_record_shape": {
+      "kind": "exec_command OR write_stdin",
+      "request": {
+        "path": null,
+        "pin": null
+      },
+      "response": {
+        "path": null,
+        "pin": null
+      }
+    },
+    "request_role_bytes_cap": 65536,
+    "response_role_bytes_cap": 1048576,
+    "complete_stdout_bytes_cap": 1048576,
+    "response_json": "Exact structured exec_command/write_stdin return object, not a rendered/truncated chat string. Finite numeric wall_time_seconds is metadata only. Mathematical JSON continues to forbid float.",
+    "external_verification": "First exact shell request; later only empty same-session polls; unique final exit 0; concatenate ALL response.output UTF-8 bytes exactly equals tee stdout; separate complete stderr is empty.",
+    "external_record_preservation": "Each original request/response is pinned and copied as EXECnn_REQUEST/RESPONSE.original.json into the saved-reader output.",
+    "final_reader_actual": "Root independently repeats the same external launch/log/terminal join for the reader itself. Reader output is not its own external execution attestation."
+  },
+  "important": [
+    "Replace every ROOT_* placeholder with the actual canonical path/pin before any run.",
+    "Root review approved remains false in this template; root must write an independent actual review after full source and peer admission.",
+    "Only after producer actual completes construct reader producer_observation from all actual exec/poll bytes and final artifact pins.",
+    "Separate reader invocation and external final admission; its own source PROCESS is not external attestation."
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "schema": "ndu.probability-constrained-jump.future-finite-check-plan.v1",
+  "status": "PAPER_PLAN_ONLY_NOT_RUNNABLE_NORMAL",
+  "theory": {
+    "suggested_filename": "THEORY_AND_AUDIT_ZH.md",
+    "git_blob_sha": "8e0fced0e25387af4f5b732189d4804ff0b0e41f",
+    "bytes": 33045,
+    "sha256": "674c32c387d63c912ff1bdeb245a590faecc3476ed5f1d30b4132c8705edf8f9",
+    "lines": 562,
+    "full_fetch_equal": true,
+    "status": "SOURCE_ONLY_AWAITING_INDEPENDENT_REVIEW",
+    "actual": null
+  },
+  "rational_encoding": "[numerator, positive denominator]; exact integers, no float",
+  "base_value": [
+    0,
+    1
+  ],
+  "steps": [
+    [
+      1,
+      16
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      64
+    ],
+    [
+      1,
+      128
+    ]
+  ],
+  "local_cases": [
+    {
+      "id": "J00",
+      "rates": [],
+      "differences": [],
+      "beta": [
+        0,
+        1
+      ],
+      "boundary": "no jumps; beta zero"
+    },
+    {
+      "id": "J01",
+      "rates": [],
+      "differences": [],
+      "beta": [
+        2,
+        1
+      ],
+      "boundary": "no jumps; positive beta"
+    },
+    {
+      "id": "J02",
+      "rates": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "differences": [
+        [
+          -1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "beta": [
+        0,
+        1
+      ],
+      "boundary": "nominal expectation branch"
+    },
+    {
+      "id": "J03",
+      "rates": [
+        [
+          1,
+          1
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          1
+        ]
+      ],
+      "beta": [
+        2,
+        1
+      ],
+      "boundary": "all jumps inactive"
+    },
+    {
+      "id": "J04",
+      "rates": [
+        [
+          1,
+          6
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "beta": [
+        2,
+        1
+      ],
+      "boundary": "same moments as J03; different constrained generator"
+    },
+    {
+      "id": "J05",
+      "rates": [
+        [
+          9,
+          16
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          1
+        ]
+      ],
+      "beta": [
+        5,
+        4
+      ],
+      "boundary": "exact tau=1 support equality"
+    },
+    {
+      "id": "J06",
+      "rates": [
+        [
+          1,
+          1
+        ]
+      ],
+      "differences": [
+        [
+          -1,
+          1
+        ]
+      ],
+      "beta": [
+        2,
+        1
+      ],
+      "boundary": "negative difference never clipped to zero"
+    },
+    {
+      "id": "J07",
+      "rates": [
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          2
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "beta": [
+        2,
+        1
+      ],
+      "boundary": "J04 permutation and explicitly retained zero rate"
+    }
+  ],
+  "ctmc_cases": [
+    {
+      "id": "Q1",
+      "generator": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Q2",
+      "generator": [
+        [
+          [
+            -1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            -1,
+            4
+          ]
+        ]
+      ]
+    }
+  ],
+  "ctmc_common": {
+    "uniformization_rate": [
+      1,
+      1
+    ],
+    "values": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "beta": [
+      2,
+      1
+    ],
+    "source_states": [
+      0,
+      1
+    ],
+    "poisson_max_retained_count": 16,
+    "law": "exact rational normalized truncated-Poisson mixture; never labelled exact exp(hQ)",
+    "tail_bound": "(h^17/17!)/(1-h/18)",
+    "true_ctmc_value_bound": "finite-law TV Lipschitz coefficient times certified Poisson tail"
+  },
+  "finite_record_counts": {
+    "local_finite_h": 32,
+    "ctmc_rational_proxy_finite_h": 16,
+    "total_finite_Gplus_records": 48,
+    "limit_generator_records": 8,
+    "counts_are_records_not_root_function_calls": true
+  },
+  "required_retention": [
+    "complete input including zero-rate entries and original ordering",
+    "all finite-h and limit support candidates with complete rejection reasons",
+    "exact source and actual normal/lifecycle identities once a real implementation is admitted",
+    "all q/tau intervals and square endpoint witnesses",
+    "base probability and complete Pearson rank-one expression",
+    "radial image operands and feasibility/value bounds",
+    "own-policy children for any future DP extension",
+    "rational uniformization matrices, coefficients, normalization and complete geometric tail",
+    "all failures and unaccepted cases"
+  ],
+  "negative_kinds": [
+    "negative_q",
+    "base_probability_omitted",
+    "positive_q_on_zero_nominal_rate",
+    "beta_zero_non_nominal_q",
+    "threshold_zero_intensity_mislabelled_strict_active",
+    "signed_negative_intensity_substituted_for_Gplus",
+    "different_joint_laws_collapsed_by_equal_two_moments",
+    "uniformization_tail_omitted_while_claiming_exact_exp"
+  ],
+  "not_yet_frozen": [
+    "executable producer and independent reader source pins",
+    "exact per-module and root/interval operation counts",
+    "single-file/total byte and archive bounds",
+    "CPU/address-space/work/absolute-close budgets",
+    "complete failure-preservation interface",
+    "formal runnable normal",
+    "root review and actual lifecycle"
+  ],
+  "source_profile_reuse": "only after exact final source identity and new input-domain review; no previous actual is inherited as a new run",
+  "execution": {
+    "implemented": false,
+    "executed": false,
+    "normal": null,
+    "producer_actual": null,
+    "independent_reader_actual": null,
+    "root_admission": null,
+    "H_calls": 0,
+    "project_or_mathematical_program_calls": 0
+  }
+}

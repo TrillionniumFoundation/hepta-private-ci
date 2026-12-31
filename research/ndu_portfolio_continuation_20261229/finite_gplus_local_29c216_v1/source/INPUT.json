@@ -1,0 +1,1936 @@
+{
+  "schema": "ndu.gplus.finite-control.fixed-suite.v1",
+  "target_identity": "ndu.output-control.finite-h-fuel.Gplus-gamma.fixed-mu.v1",
+  "tolerance": [
+    "1",
+    "1000"
+  ],
+  "registered_cases": [
+    "two_stage_reset",
+    "own_vs_optimal",
+    "truncated_zero_nominal",
+    "noop_discount",
+    "branch_cost_inside",
+    "terminal_reset",
+    "beta_zero_full_graph",
+    "exact_support_boundary"
+  ],
+  "policy_counts": [
+    32,
+    4,
+    2,
+    2,
+    3,
+    4,
+    32,
+    2
+  ],
+  "cases": [
+    {
+      "id": "two_stage_reset",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "1",
+        "2"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 2,
+      "fuel": 1,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 2,
+          "k": 1,
+          "b": 6,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowA",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "A",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "B",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A",
+          "n": 1,
+          "k": 1,
+          "b": 4,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowU",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "C",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "D",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "n": 1,
+          "k": 1,
+          "b": 4,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "E"
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "n": 1,
+          "k": 0,
+          "b": 3,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-7",
+            "8"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowU",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "F",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "n": 0,
+          "k": 1,
+          "b": 2,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "G"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "n": 0,
+          "k": 1,
+          "b": 2,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "F",
+          "n": 0,
+          "k": 0,
+          "b": 1,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "8"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "G",
+          "n": 0,
+          "k": 0,
+          "b": 1,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 2,
+          "k": 1,
+          "b": 6,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "own_vs_optimal",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "1",
+        "2"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 2,
+      "fuel": 0,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "1",
+            "64"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "1",
+            "32"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 2,
+          "k": 0,
+          "b": 4,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Flow",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "A",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Flow",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "T",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "0",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 2,
+          "k": 0,
+          "b": 4,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "1",
+                "32"
+              ],
+              "units": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truncated_zero_nominal",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "4",
+        "1"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 1,
+      "fuel": 0,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Flow",
+              "kind": "flow",
+              "pre_fee": [
+                "0",
+                "1"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "L",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "Z",
+                  "p": [
+                    "0",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e2",
+                  "child": "H",
+                  "p": [
+                    "1",
+                    "4"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e3",
+                  "child": "H",
+                  "p": [
+                    "1",
+                    "4"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "Z",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "H",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "0",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noop_discount",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "1",
+        "2"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 1,
+      "fuel": 0,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Flow",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "20"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "T",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "branch_cost_inside",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "2",
+        "1"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 1,
+      "fuel": 0,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowA",
+              "kind": "flow",
+              "pre_fee": [
+                "0",
+                "1"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "T",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "T",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "1",
+                    "4"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            },
+            {
+              "id": "FlowB",
+              "kind": "flow",
+              "pre_fee": [
+                "0",
+                "1"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "T",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "1",
+                    "8"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminal_reset",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "1",
+        "2"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 0,
+      "fuel": 1,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 0,
+          "k": 1,
+          "b": 1,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "T"
+            }
+          ]
+        },
+        {
+          "id": "T",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 0,
+          "k": 1,
+          "b": 1,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "U"
+            }
+          ]
+        },
+        {
+          "id": "U",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beta_zero_full_graph",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "0",
+        "1"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 2,
+      "fuel": 1,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 2,
+          "k": 1,
+          "b": 6,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowA",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "A",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "B",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A",
+          "n": 1,
+          "k": 1,
+          "b": 4,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowU",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "C",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "D",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "n": 1,
+          "k": 1,
+          "b": 4,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "E"
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "n": 1,
+          "k": 0,
+          "b": 3,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-7",
+            "8"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "FlowU",
+              "kind": "flow",
+              "pre_fee": [
+                "1",
+                "16"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "F",
+                  "p": [
+                    "1",
+                    "1"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "n": 0,
+          "k": 1,
+          "b": 2,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Reset",
+              "kind": "reset",
+              "fee": [
+                "1",
+                "8"
+              ],
+              "units": 1,
+              "child": "G"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "n": 0,
+          "k": 1,
+          "b": 2,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "F",
+          "n": 0,
+          "k": 0,
+          "b": 1,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "8"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "G",
+          "n": 0,
+          "k": 0,
+          "b": 1,
+          "clock": [
+            "1",
+            "2"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 2,
+          "k": 1,
+          "b": 6,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "2"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exact_support_boundary",
+      "h": [
+        "1",
+        "4"
+      ],
+      "rho": [
+        "1",
+        "1"
+      ],
+      "beta": [
+        "10",
+        "3"
+      ],
+      "gamma": [
+        "4",
+        "5"
+      ],
+      "horizon": 1,
+      "fuel": 0,
+      "requests": [
+        {
+          "id": "request0",
+          "root": "R",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "id": "request1",
+          "root": "S",
+          "weight": [
+            "1",
+            "2"
+          ],
+          "setup_fee": [
+            "0",
+            "1"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "R",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            },
+            {
+              "id": "Flow",
+              "kind": "flow",
+              "pre_fee": [
+                "0",
+                "1"
+              ],
+              "pre_units": 1,
+              "atoms": [
+                {
+                  "id": "e0",
+                  "child": "L",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                },
+                {
+                  "id": "e1",
+                  "child": "H",
+                  "p": [
+                    "1",
+                    "2"
+                  ],
+                  "post_fee": [
+                    "0",
+                    "1"
+                  ],
+                  "post_units": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "L",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "-3",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "H",
+          "n": 0,
+          "k": 0,
+          "b": 0,
+          "clock": [
+            "1",
+            "4"
+          ],
+          "quality": [
+            "0",
+            "1"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        },
+        {
+          "id": "S",
+          "n": 1,
+          "k": 0,
+          "b": 2,
+          "clock": [
+            "0",
+            "1"
+          ],
+          "quality": [
+            "-1",
+            "4"
+          ],
+          "actions": [
+            {
+              "id": "Stop",
+              "kind": "stop",
+              "fee": [
+                "0",
+                "1"
+              ],
+              "units": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

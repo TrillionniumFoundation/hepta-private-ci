@@ -1,0 +1,149 @@
+{
+  "schema": "ndu.root.finite-local-actual-admission.v1",
+  "decision": "ADMIT_FIXED_EIGHT_GRAPH_ACTUAL",
+  "source_manifest_sha256": "497e901fd84d8e88e6b33de6b37735aa7038870c77b8efe90df324f9cc3186e3",
+  "source_peer_git": "e957555a1b120e2a5f44e20cff1f54cdab5d16d5",
+  "source_author_flags_preserved": true,
+  "observed": {
+    "producer": {
+      "exit_code": 0,
+      "local_identity": {
+        "boot_id": "c28d4f8a-1df4-4034-9a90-8aec29f941d4",
+        "hostname": "a01aba155389",
+        "pid": 5,
+        "pid_namespace": "pid:[4026533041]",
+        "start_ticks": 134963
+      },
+      "trace": [
+        {
+          "kind": "exec_command",
+          "request": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/PRODUCER_EXEC00_REQUEST.json",
+            "pin": {
+              "bytes": 878,
+              "sha256": "9a9d3c226e1c764ed97ec72ef8ac513c0e458e8e48b1b70a7bab5d95accc0841"
+            }
+          },
+          "response": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/PRODUCER_EXEC00_RESPONSE.json",
+            "pin": {
+              "bytes": 110,
+              "sha256": "bbb74ff07af1223ee28315942624073ecbb836286378829500205ae5de6375df"
+            }
+          }
+        },
+        {
+          "kind": "write_stdin",
+          "request": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/PRODUCER_EXEC01_REQUEST.json",
+            "pin": {
+              "bytes": 79,
+              "sha256": "573a26d6ef44e6686d34dc11749962e66ae3506c2eb6c0dadae8973903d33548"
+            }
+          },
+          "response": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/PRODUCER_EXEC01_RESPONSE.json",
+            "pin": {
+              "bytes": 680,
+              "sha256": "6b7e1c4a49cac9cb61a8261bb496160bee469568eab1a491abbad1b5bfb82947"
+            }
+          }
+        }
+      ],
+      "files": 62,
+      "manifest_payload_bytes": 2595125,
+      "stdout_bytes": 532,
+      "stderr_bytes": 0,
+      "elapsed_ns": 1577885768,
+      "result_pin": {
+        "bytes": 1866,
+        "sha256": "aeee842d9b821c5b1a3dfbd94939b85b1aaff022600cad603de94df91027b13a"
+      },
+      "receipt_pin": {
+        "bytes": 532,
+        "sha256": "480732cfe40c8f7d35289b9290bf349b1b372f963dd33a37e8723bfda2396634"
+      },
+      "all_bytes_read": true
+    },
+    "reader": {
+      "exit_code": 0,
+      "local_identity": {
+        "boot_id": "c28d4f8a-1df4-4034-9a90-8aec29f941d4",
+        "hostname": "a01aba155389",
+        "pid": 5,
+        "pid_namespace": "pid:[4026532972]",
+        "start_ticks": 141198
+      },
+      "trace": [
+        {
+          "kind": "exec_command",
+          "request": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/READER_EXEC00_REQUEST.json",
+            "pin": {
+              "bytes": 969,
+              "sha256": "64930fb272446066a9cec51101643dfbfef6c960e2556b73b8a61f8f9f688cb3"
+            }
+          },
+          "response": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/READER_EXEC00_RESPONSE.json",
+            "pin": {
+              "bytes": 110,
+              "sha256": "fadd0238f923199ae83fb6014ce60dce071cd9956eec0ab50b71a1db686567bb"
+            }
+          }
+        },
+        {
+          "kind": "write_stdin",
+          "request": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/READER_EXEC01_REQUEST.json",
+            "pin": {
+              "bytes": 79,
+              "sha256": "09c2a1bc223924093b3f5b6a1fb9d1195e813b3d3bab05e47facd852b9ac2e9b"
+            }
+          },
+          "response": {
+            "path": "/workspace/library-files/hepta_private_ci_29c216_restored/finite_local_497e/tool_records/READER_EXEC01_RESPONSE.json",
+            "pin": {
+              "bytes": 678,
+              "sha256": "2ddf53994f99f8540baa0ea0ecb20917944aa22c63d0477e0120a612efa8af80"
+            }
+          }
+        }
+      ],
+      "files": 43,
+      "manifest_payload_bytes": 564913,
+      "stdout_bytes": 530,
+      "stderr_bytes": 0,
+      "elapsed_ns": 1799780559,
+      "result_pin": {
+        "bytes": 6992,
+        "sha256": "134de3a63f04f5346193eaf746c1886d1326b0b58449f3caca628f265fe6d2cd"
+      },
+      "receipt_pin": {
+        "bytes": 530,
+        "sha256": "3dcc12ae9b5d8c0766c493c03a70f4dd1a274df9fab33203a1c2a55848f8a8df"
+      },
+      "all_bytes_read": true
+    }
+  },
+  "cases": 8,
+  "complete_policies": 81,
+  "specific_non_noop_rejections": 16,
+  "max_conditional_gap_upper": [
+    "7",
+    "990352031428304219919299379200"
+  ],
+  "structural_stats": {
+    "actions": 1049,
+    "coordinate_relations": 1314,
+    "nodes": 682,
+    "prefixes": 734,
+    "root_pairs": 252,
+    "rows": 450,
+    "tables": 89
+  },
+  "primitive_counters": "Range checked only",
+  "scope": "Fixed finite G+ table controller only; no 564-node training, shared actor, codecs or HIA qualification",
+  "gpu_or_cloud_actual": false,
+  "new_scientific_reruns_during_readback": 0
+}

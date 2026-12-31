@@ -1,0 +1,339 @@
+{
+  "schema": "ndu.gplus.finite-control.negative-registry.v1",
+  "negative_count": 16,
+  "cases": [
+    {
+      "id": "N01",
+      "kind": "nominal_probability_changed",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "input",
+          "p",
+          0
+        ],
+        "value": [
+          "1",
+          "1"
+        ]
+      },
+      "expected_code": "ORIGINAL_OPERANDS"
+    },
+    {
+      "id": "N02",
+      "kind": "zero_coordinate_mapping_lost",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "zero_indices"
+        ],
+        "value": []
+      },
+      "expected_code": "ZERO_MAPPING"
+    },
+    {
+      "id": "N03",
+      "kind": "support_prefix_inventory_omitted",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "certificate",
+          "prefixes"
+        ],
+        "value": []
+      },
+      "expected_code": "PREFIX_INVENTORY"
+    },
+    {
+      "id": "N04",
+      "kind": "selected_prefix_outside_registry",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "certificate",
+          "selected_prefix_index"
+        ],
+        "value": 999
+      },
+      "expected_code": "INTEGER"
+    },
+    {
+      "id": "N05",
+      "kind": "raw_centered_summary_counterfeit",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "certificate",
+          "constants",
+          "C"
+        ],
+        "value": [
+          "-1",
+          "1"
+        ]
+      },
+      "expected_code": "SELECTED_JOIN"
+    },
+    {
+      "id": "N06",
+      "kind": "wrong_root_endpoint",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "value_root",
+          "upper"
+        ],
+        "value": [
+          "0",
+          "1"
+        ]
+      },
+      "expected_code": "Q96_GRID"
+    },
+    {
+      "id": "N07",
+      "kind": "inactive_boundary_equality_made_strict",
+      "case_id": "exact_support_boundary",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          2,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "certificate",
+          "prefixes",
+          0,
+          "support_checks",
+          1,
+          "relation"
+        ],
+        "value": "INACTIVE_STRICT_GT"
+      },
+      "expected_code": "PREFIX_COMPLETE_RELATIONS"
+    },
+    {
+      "id": "N08",
+      "kind": "wrong_point_value",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "lower_point",
+          "value",
+          "lower"
+        ],
+        "value": [
+          "1",
+          "1"
+        ]
+      },
+      "expected_code": "OPTIMUM_VALUE"
+    },
+    {
+      "id": "N09",
+      "kind": "recursive_operand_not_child",
+      "case_id": "truncated_zero_nominal",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          3,
+          "actions",
+          1,
+          "risk",
+          "boxes",
+          0,
+          "lower"
+        ],
+        "value": [
+          "0",
+          "1"
+        ]
+      },
+      "expected_code": "INTERVAL_INPUT_JOIN"
+    },
+    {
+      "id": "N10",
+      "kind": "repeated_child_distinct_post_fee_merged",
+      "case_id": "branch_cost_inside",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          1,
+          "actions",
+          1,
+          "risk",
+          "boxes",
+          1,
+          "lower"
+        ],
+        "value": [
+          "-1",
+          "2"
+        ]
+      },
+      "expected_code": "INTERVAL_INPUT_JOIN"
+    },
+    {
+      "id": "N11",
+      "kind": "own_children_replaced_by_optimal",
+      "case_id": "own_vs_optimal",
+      "operation": {
+        "path": [
+          "policies",
+          0,
+          "nodes",
+          2,
+          "actions",
+          1,
+          "risk",
+          "boxes"
+        ],
+        "copy_from": [
+          "optimal",
+          "nodes",
+          2,
+          "actions",
+          1,
+          "risk",
+          "boxes"
+        ]
+      },
+      "expected_code": "INTERVAL_INPUT_JOIN"
+    },
+    {
+      "id": "N12",
+      "kind": "reset_illegally_discounted",
+      "case_id": "terminal_reset",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          2,
+          "actions",
+          1,
+          "decomposition",
+          "discount"
+        ],
+        "value": [
+          "4",
+          "5"
+        ]
+      },
+      "expected_code": "EXACT_JOIN"
+    },
+    {
+      "id": "N13",
+      "kind": "reset_fee_double_debit",
+      "case_id": "terminal_reset",
+      "operation": {
+        "path": [
+          "optimal",
+          "nodes",
+          2,
+          "actions",
+          1,
+          "value",
+          "lower"
+        ],
+        "value": [
+          "-1",
+          "1"
+        ]
+      },
+      "expected_code": "EXACT_JOIN"
+    },
+    {
+      "id": "N14",
+      "kind": "policy_enumeration_omitted",
+      "case_id": "own_vs_optimal",
+      "operation": {
+        "path": [
+          "policies"
+        ],
+        "value": []
+      },
+      "expected_code": "POLICY_INVENTORY"
+    },
+    {
+      "id": "N15",
+      "kind": "fixed_external_mu_result_changed",
+      "case_id": "own_vs_optimal",
+      "operation": {
+        "path": [
+          "optimal",
+          "initial",
+          "lower"
+        ],
+        "value": [
+          "0",
+          "1"
+        ]
+      },
+      "expected_code": "EXACT_JOIN"
+    },
+    {
+      "id": "N16",
+      "kind": "counterfeit_success_label",
+      "case_id": "own_vs_optimal",
+      "operation": {
+        "path": [
+          "status"
+        ],
+        "value": "PASS"
+      },
+      "expected_code": "EXACT_JOIN"
+    }
+  ]
+}

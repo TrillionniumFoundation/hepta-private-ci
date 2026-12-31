@@ -1,0 +1,247 @@
+{
+  "schema": "ndu.gplus.finite-control.local-execution-contract.v1",
+  "status": "SOURCE_ONLY",
+  "actual": null,
+  "root_approved": false,
+  "target_identity": "ndu.output-control.finite-h-fuel.Gplus-gamma.fixed-mu.v1",
+  "runtime": "root_local_process: Linux /proc, Python >=3.11, standard library only; root-owned exec_command and write_stdin, not GitHub Actions / H / Colab",
+  "per_process": {
+    "work_wall_seconds": 120,
+    "close_wall_seconds": 60,
+    "absolute_wall_seconds": 180,
+    "cpu_soft_seconds": 90,
+    "cpu_hard_seconds": 120,
+    "address_space_bytes": 268435456,
+    "cpus": 1,
+    "nice_minimum": 15,
+    "file_size_rlimit_bytes": 4194304,
+    "artifact_bytes_cap": 3145728,
+    "total_written_bytes_cap": 83886080,
+    "file_count_cap": 128,
+    "nofile": 64,
+    "external_step_timeout_seconds": 210,
+    "external_shell_kill_after_seconds": 5,
+    "external_memory_cap_bytes": null,
+    "external_memory_cap_implemented": false,
+    "resource_scope": "Python RLIMIT_CPU/AS/FSIZE/NOFILE, affinity and nice are set by the reviewed runtime and retained before/after. The real owner shell enforces timeout 210s with kill-after 5s. There is no asserted tool-level 512MiB limit."
+  },
+  "case_count": 8,
+  "complete_table_policy_count": 81,
+  "declared_structural_counts": {
+    "states": 41,
+    "action_slots": 60,
+    "tables": 89,
+    "table_nodes": 682,
+    "table_actions": 1049,
+    "interval_calls": 225,
+    "point_calls": 450,
+    "beta_zero_point_calls": 198,
+    "root_constructions": 252
+  },
+  "source_only_counts_not_measured": true,
+  "format": "Complete compact JSON, canonical rational strings, all prefixes and negative bases retained",
+  "size_estimate": {
+    "method": "Static object/field counts and two-layer Q96 rational sizes; no candidate execution",
+    "expected_order": "A few MiB of complete mathematical JSON across 24 files",
+    "not_a_completion_guarantee": true,
+    "actual_bytes": null
+  },
+  "producer": {
+    "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-producer",
+    "cwd": "/",
+    "argv": [
+      "python3",
+      "-E",
+      "-s",
+      "-S",
+      "-B",
+      "-u",
+      "ROOT_STAGED_SOURCE_ABSOLUTE/RUN_FINITE.py",
+      "--out",
+      "ROOT_NEW_PRODUCER_OUTPUT_ABSOLUTE",
+      "--source-sha",
+      "ROOT_FINAL_LOCAL_MANIFEST_SHA256",
+      "--review",
+      "ROOT_ACTUAL_PRODUCER_REVIEW_ABSOLUTE",
+      "--review-sha",
+      "ROOT_ACTUAL_PRODUCER_REVIEW_SHA256"
+    ],
+    "review_template": {
+      "schema": "ndu.gplus.finite-control.local-root-review.v1",
+      "mode": "producer",
+      "approved": false,
+      "source_manifest_sha256": null,
+      "input_sha256": "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8",
+      "producer_observation": null
+    },
+    "actual": null,
+    "normal_template": {
+      "tool": "exec_command",
+      "request": {
+        "cmd": "ROOT_RENDER_EXACT_SHELL_USING_THE_ARGV_ABOVE_AND_SHLEX_QUOTING",
+        "workdir": "/",
+        "shell": "/bin/bash",
+        "login": false,
+        "tty": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 12000
+      },
+      "external_stdout_path": null,
+      "external_stderr_path": null,
+      "actual": null
+    }
+  },
+  "reader": {
+    "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-reader",
+    "cwd": "/",
+    "argv": [
+      "python3",
+      "-E",
+      "-s",
+      "-S",
+      "-B",
+      "-u",
+      "ROOT_STAGED_SOURCE_ABSOLUTE/READ_SAVED.py",
+      "--out",
+      "ROOT_NEW_READER_OUTPUT_ABSOLUTE",
+      "--source-sha",
+      "ROOT_FINAL_LOCAL_MANIFEST_SHA256",
+      "--review",
+      "ROOT_ACTUAL_READER_REVIEW_ABSOLUTE",
+      "--review-sha",
+      "ROOT_ACTUAL_READER_REVIEW_SHA256",
+      "--producer",
+      "ROOT_COMPLETE_PRODUCER_ORIGINALS_DIRECTORY"
+    ],
+    "review_template": {
+      "schema": "ndu.gplus.finite-control.local-root-review.v1",
+      "mode": "reader",
+      "approved": false,
+      "source_manifest_sha256": null,
+      "input_sha256": "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8",
+      "producer_observation": null
+    },
+    "observation_to_fill_only_after_actual": {
+      "runtime_kind": "root_local_process",
+      "execution_id": null,
+      "exit_code": null,
+      "complete": false,
+      "durable": false,
+      "operation_key": "ndu-finite-gplus-control-local-29c21622-v1-producer",
+      "receipt": null,
+      "output_manifest": null,
+      "process": null,
+      "stdout": {
+        "path": null,
+        "pin": null
+      },
+      "stderr": {
+        "path": null,
+        "pin": null
+      },
+      "local_identity": null,
+      "exec_originals": null
+    },
+    "actual": null,
+    "normal_template": {
+      "tool": "exec_command",
+      "request": {
+        "cmd": "ROOT_RENDER_EXACT_SHELL_USING_THE_ARGV_ABOVE_AND_SHLEX_QUOTING",
+        "workdir": "/",
+        "shell": "/bin/bash",
+        "login": false,
+        "tty": false,
+        "yield_time_ms": 1000,
+        "max_output_tokens": 12000
+      },
+      "external_stdout_path": null,
+      "external_stderr_path": null,
+      "actual": null
+    }
+  },
+  "pre_execution": [
+    "Root full source review and independent local-profile delta peer; all author templates stay false/null",
+    "Root may perform AST-only validation; author did not import, run or AST-parse any source",
+    "Stage exact flat local manifest members, no __pycache__ or extra files; complete parent c441 archive remains inside the source as provenance",
+    "Create actual root review outside source; fill source hash only after final local manifest exists",
+    "Use exact fixed owner shell from cwd '/', preserving raw exec/poll request+response objects and tee stdout/separate stderr",
+    "Complete producer exit/artifacts/full logs and source joins before filling reader observation",
+    "Reader is a separate new process with its own output namespace, root review, logs and external terminal readback"
+  ],
+  "preservation": [
+    "Create-only output directory and every artifact; source full original bytes and before/after tokens",
+    "Complete local /proc observations before/after are bound through PROCESS and the actual stdout receipt",
+    "Original INPUT, all 8 positive cases and full 16 non-no-op mutations retained without deletion",
+    "All exec/poll requests and responses kept as complete structured originals; root raw logs remain external",
+    "Work expiration arms a nonextendable close before raising; ordinary failures do the same before writing",
+    "Hard close or external kill can leave only fsynced prefix and external logs; missing complete close cannot be admitted"
+  ],
+  "not_claimed": [
+    "GitHub Actions / H / Colab actual identity",
+    "Tool-level 512MiB memory enforcement",
+    "Old20case or parent c441 actual PASS inheritance",
+    "564-node contract execution",
+    "Joint gradient/JVP/VJP or trained actor",
+    "True encoder/model/codec improvement"
+  ],
+  "operation_namespace": "ndu-finite-gplus-control-local-29c21622-v1",
+  "parent_source_manifest_sha256": "c441e97763319a5f62a80599ae31aefdbd5f7e961c33b0f2498ec8a250accb7e",
+  "source_manifest_schema": "ndu.gplus.finite-control.local-source.v1",
+  "local_originals_contract": {
+    "schema": "ndu.gplus.root-local.capture.v1",
+    "execution_id_formula": "local:<boot_id>:<pid>:<start_ticks>",
+    "local_identity_keys": [
+      "hostname",
+      "boot_id",
+      "pid",
+      "start_ticks",
+      "pid_namespace"
+    ],
+    "self_observation_not_scheduler_attestation": true,
+    "proc_stat_rule": "Split at the last ')' then field22 is tail[19]; strict int rejects bool. Retain complete raw /proc/self/stat and boot_id text.",
+    "capture_fields": [
+      "schema",
+      "identity",
+      "proc_stat_original",
+      "boot_id_original",
+      "argv",
+      "cwd",
+      "interpreter",
+      "python_version",
+      "flags",
+      "resources"
+    ],
+    "process_join": [
+      "local_identity",
+      "local_before",
+      "local_after"
+    ],
+    "external_records_max": 24,
+    "external_record_shape": {
+      "kind": "exec_command OR write_stdin",
+      "request": {
+        "path": null,
+        "pin": null
+      },
+      "response": {
+        "path": null,
+        "pin": null
+      }
+    },
+    "request_role_bytes_cap": 65536,
+    "response_role_bytes_cap": 1048576,
+    "complete_stdout_bytes_cap": 1048576,
+    "response_json": "Exact structured exec_command/write_stdin return object, not a rendered/truncated chat string. Finite numeric wall_time_seconds is metadata only. Mathematical JSON continues to forbid float.",
+    "external_verification": "First exact shell request; later only empty same-session polls; unique final exit 0; concatenate ALL response.output UTF-8 bytes exactly equals tee stdout; separate complete stderr is empty.",
+    "external_record_preservation": "Each original request/response is pinned and copied as EXECnn_REQUEST/RESPONSE.original.json into the saved-reader output.",
+    "final_reader_actual": "Root independently repeats the same external launch/log/terminal join for the reader itself. Reader output is not its own external execution attestation."
+  },
+  "owner_shell": {
+    "literal_prefix": "set -o pipefail\ntimeout --signal=TERM --kill-after=5s 210s ",
+    "rendered_rule": "prefix + shlex.join(['python3','-E','-s','-S','-B','-u'] + complete sys.argv) + ' 2> ' + shlex.quote(stderr_path) + ' | tee ' + shlex.quote(stdout_path)",
+    "trailing_newline": false,
+    "external_logs": "Both paths absolute/canonical and outside source and output; stdout and stderr distinct. Create external parent directories before launch; output directory itself must not exist.",
+    "preserve_all_tool_returns": true,
+    "unknown_effect_policy": "No key/job replay after unknown execution; retain original response and diagnose separately."
+  }
+}
