@@ -422,4 +422,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_ARG0_DISPATCH").is_some() {
         link_native("arg0_dispatch");
     }
+    if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_SUPPORT_NORMALIZE").is_some() {
+        link_native("knowledge_support_normalize");
+    }
 }
