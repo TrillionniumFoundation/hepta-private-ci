@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.stable-joint-circuit-control-result.v1",
+  "request_id": "b949-stable-joint-circuit-edit-controls-20261230-v1",
+  "source_commit": "9f73fab7f7337eb0efb5620f2882f12d58b76903",
+  "source_manifest_before": {
+    "bytes": 1340,
+    "sha256": "969c9a5f733ef2a237fec0294d1b2c237b34a71ffbf19a9b75208378444d6a16"
+  },
+  "source_manifest_after": {
+    "bytes": 1340,
+    "sha256": "969c9a5f733ef2a237fec0294d1b2c237b34a71ffbf19a9b75208378444d6a16"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_stable_joint_circuit_edit"
+  ],
+  "cwd": "/home/agent/hepta-stable-joint-circuit-edit-20261230-b949",
+  "started_at_utc": "2026-12-31T05:16:23.635795+00:00",
+  "ended_at_utc": "2026-12-31T05:16:23.991635+00:00",
+  "duration_ns": 355805299,
+  "subprocess_timeout_seconds": 20,
+  "timed_out": false,
+  "exit_code": 0,
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_before": {
+    "stable_joint_circuit_edit.py": {
+      "bytes": 15659,
+      "sha256": "cf6fc1a0d25a3a7359e8070b06095907560dbde91d22f84e64754ad5f013e9fa"
+    },
+    "test_stable_joint_circuit_edit.py": {
+      "bytes": 15915,
+      "sha256": "bcf8e596c6a75682f3b2721b6b26efd66d0ff03ec38bc53ea7643704e4cab638"
+    },
+    "run_controls_once.py": {
+      "bytes": 5167,
+      "sha256": "8738d5f55a6593463c99916d4120b21bb207b5108eaf35180b2a61bd4178d40e"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8846,
+      "sha256": "305bc7e80dec1b4f8570f8e6d0f3ba50f097b6e451d2fc977bddee2b1b2683c7"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 1961,
+      "sha256": "48925767230d2078f4f57eb042184dad5c0190f576911f16078f4e0ef8f32287"
+    }
+  },
+  "source_after": {
+    "stable_joint_circuit_edit.py": {
+      "bytes": 15659,
+      "sha256": "cf6fc1a0d25a3a7359e8070b06095907560dbde91d22f84e64754ad5f013e9fa"
+    },
+    "test_stable_joint_circuit_edit.py": {
+      "bytes": 15915,
+      "sha256": "bcf8e596c6a75682f3b2721b6b26efd66d0ff03ec38bc53ea7643704e4cab638"
+    },
+    "run_controls_once.py": {
+      "bytes": 5167,
+      "sha256": "8738d5f55a6593463c99916d4120b21bb207b5108eaf35180b2a61bd4178d40e"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8846,
+      "sha256": "305bc7e80dec1b4f8570f8e6d0f3ba50f097b6e451d2fc977bddee2b1b2683c7"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 1961,
+      "sha256": "48925767230d2078f4f57eb042184dad5c0190f576911f16078f4e0ef8f32287"
+    }
+  },
+  "source_unchanged": true,
+  "stdout": {
+    "bytes": 534,
+    "sha256": "aed52c7924fd7d62dea18b9eef2fe7833a4699b35427ba82a1f6917f607b6752"
+  },
+  "stderr": {
+    "bytes": 1152,
+    "sha256": "60aa2d5230b8260a05cc28b5161eb75c179ac6745431c6598338adcb8b629158"
+  },
+  "actual_top_level_controls": 6,
+  "successful_control_names": [
+    "test_01_piecewise_cap_matches_all_signed_halfspaces",
+    "test_02_zero_crossing_uses_full_feasible_interval",
+    "test_03_common_domain_and_weighted_contraction_caps",
+    "test_04_fixed_point_bound_and_strict_cost_gate",
+    "test_05_joint_interference_and_aligned_regularized_objective",
+    "test_06_invalid_contracts_zero_curvature_and_quantized_boundary"
+  ],
+  "actual_row_oracle_configurations": 450,
+  "control_run_accepted": true,
+  "model_calls": 0,
+  "training_runs": 0,
+  "production_owner_writes": 0,
+  "hia_executions": 0,
+  "scope": "finite exact-rational mathematical controls; no empirical task-quality evidence"
+}
