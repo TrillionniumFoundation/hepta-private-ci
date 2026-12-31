@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [df3f5810](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/df3f58100c20be2fb38b35b4ebab4eda7898fa8b)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [36dfe373](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/36dfe373f20fa2e26eaf835b95d5a27e210aa703)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第十六小时核验](CHECKPOINT_16H_ZH.md)涵盖[逐字节逆转与不可达证明](pf_minimum_cpu_zh.md)、[分化](pf_divide_cpu_zh.md)、[反馈长度外推](pf_feedback_cpu_zh.md)、[两图权重回放](sail_physical_zh.md)、[语音预算内失败](pacap_score_zh.md)、[工作簿](japp_cpu_zh.md)与[Android 受限接收](jphone_live_zh.md)。窗口后另有[双语算术留出](gsm_results_zh.md)。
 
 [第十五小时核验](CHECKPOINT_15H_ZH.md)含 [0.1B 实体补丁](redial_install_zh.md)、[精简推理](redial_stage_zh.md)、[双机溢出和逆转](redial_transaction_zh.md)、[一处 F32 编辑后重新规划](compose_replan_zh.md)、[多步回输及三轨实测](pf_complete_cpu_zh.md)、[语音失败分析](pacoustic_score_zh.md)及[三项直接赋权](pf_saturation_result_zh.md)。窗口后另有[条件扩样](pf_tail_result_zh.md)和[真实路线 L](sail_l_results_zh.md)。
 
