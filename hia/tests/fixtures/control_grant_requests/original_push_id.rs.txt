@@ -1,0 +1,5 @@
+fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
+    let raw = value.as_str().as_bytes();
+    push_len(bytes, raw.len());
+    bytes.extend_from_slice(raw);
+}

@@ -149,3 +149,53 @@ fn minimum_and_maximum_thresholds_share_the_receipt_validation_path() {
     );
     assert_eq!(below_range.failed_metrics, [observations.metrics[0].kind]);
 }
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn native_metric_arithmetic_errors_are_not_saturated_or_accepted() {
+    use crate::FixedQ32Error;
+
+    for direction in [
+        RoleMetricDirectionV1::AtLeast,
+        RoleMetricDirectionV1::AtMost,
+    ] {
+        for error in [
+            FixedQ32Error::NativeBoundary,
+            FixedQ32Error::DivisionByZero,
+            FixedQ32Error::InvalidRange,
+            FixedQ32Error::ProbabilityOutOfRange(u64::MAX),
+        ] {
+            let result = direction.accepts_native_with(
+                /*actual*/ 0,
+                /*threshold*/ 0,
+                /*tolerance*/ 0,
+                |_, _, _, _| Err(error),
+            );
+            assert!(matches!(
+                result,
+                Err(RoleMetricPolicyErrorV1::NativeArithmetic(actual)) if actual == error
+            ));
+        }
+    }
+}
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn native_metric_overflow_saturates_only_in_the_operation_direction() {
+    use crate::FixedQ32Error;
+
+    for (direction, threshold, actual, operation) in [
+        (RoleMetricDirectionV1::AtLeast, i64::MIN, i64::MIN, 1),
+        (RoleMetricDirectionV1::AtMost, i64::MAX, i64::MAX, 0),
+    ] {
+        for tolerance in [1, i64::MAX] {
+            let result =
+                direction.accepts_native_with(actual, threshold, tolerance, |op, a, b, c| {
+                    assert!(op == operation && a == threshold as u64);
+                    assert!(b == tolerance as u64 && c == 0);
+                    Err(FixedQ32Error::Overflow)
+                });
+            assert!(matches!(result, Ok(true)));
+        }
+    }
+}

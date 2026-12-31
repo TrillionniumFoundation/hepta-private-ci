@@ -10,10 +10,35 @@ name = "codex_hepta_control_plane"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/control-prepare-plan",
+    "codex-utils-hia-native/control-ndu-binding",
+    "codex-utils-hia-native/control-finalize",
+    "codex-utils-hia-native/control-collect-snapshot",
+    "codex-utils-hia-native/control-grant-requests",
+    "codex-utils-hia-native/control-state-apply",
+    "codex-utils-hia-native/control-owner-set-digest",
+    "codex-utils-hia-native/control-grant-request-digest",
+    "codex-utils-hia-native/control-prepared-plan-digest",
+    "codex-utils-hia-native/control-ndu-evaluation-digest",
+    "codex-utils-hia-native/control-snapshot-digest",
+    "codex-utils-hia-native/control-plan-receipt-digest",
+    "codex-utils-hia-native/control-candidate-digest",
+    "codex-utils-hia-native/control-planner-journal",
+    "codex-utils-hia-native/control-journal-anchor",
+    "codex-utils-hia-native/fd-sync",
+    "codex-hepta-ndu/hia-native",
+    "codex-hepta-types/hia-native",
+]
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }

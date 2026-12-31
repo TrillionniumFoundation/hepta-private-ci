@@ -551,7 +551,8 @@ async fn evid_03_broken_predecessor_fails_reopen() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let observed = now_ms();
+    // Reserve the synthetic lineage timeline before the real append clock.
+    let observed = now_ms().saturating_sub(/*rhs*/ 1);
     let (issuer, key) = issuer("principal:lineage", 16);
     let base = evidence(
         "evidence:lineage-base",
@@ -968,7 +969,8 @@ async fn correction_and_revocation_are_append_only_and_non_resurrecting() {
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
-    let observed = now_ms();
+    // Reserve the synthetic lineage timeline before the real append clock.
+    let observed = now_ms().saturating_sub(/*rhs*/ 3);
     let (issuer, key) = issuer("principal:reviewer", 20);
     let base = evidence(
         "evidence:revocable",
@@ -1037,7 +1039,8 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
-    let observed = now_ms();
+    // Reserve the synthetic lineage timeline before the real append clock.
+    let observed = now_ms().saturating_sub(/*rhs*/ 4);
 
     let (owner, owner_key) = issuer("principal:lineage-owner", 22);
     let base = evidence(
@@ -1224,7 +1227,8 @@ async fn predecessor_traversal_fails_closed_beyond_256_edges() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
-    let observed = now_ms();
+    // Reserve the synthetic lineage timeline before the real append clock.
+    let observed = now_ms().saturating_sub(/*rhs*/ 300);
     let (issuer, key) = issuer("principal:traversal-bound", 52);
     let base = evidence(
         "evidence:traversal:0",

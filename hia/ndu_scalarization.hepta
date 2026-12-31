@@ -1,0 +1,408 @@
+hia-asm.v1 hepta.hia.program.v9 codex_ndu_scalarization
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  valid:bool = call(source) {"function":"valid_frame"}
+  branch valid capacity(source,output) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p72:usize = const() {"value":72}
+  nword:u64 = buffer.load.u64.le(cs,p8)
+  dword:u64 = buffer.load.u64.le(cs,p16)
+  n:usize = int.cast(nword) {"mode":"checked"}
+  d:usize = int.cast(dword) {"mode":"checked"}
+  payload:usize = int.mul.checked(n,p8)
+  size:usize = int.add.checked(p72,payload)
+  actual:usize = buffer.len(co)
+  enough:bool = compare.ge(actual,size)
+  branch enough run(cs,co,n,d,size) short()
+block run(rs:readbuf,ro:mutbuf,rn:usize,rd:usize,rsize:usize)
+  _ = call(ro,rn,rd,rsize) {"function":"initialize"}
+  _ = call(rs,ro,rn,rd) {"function":"score"}
+  written:u32 = int.cast(rsize) {"mode":"checked"}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn axis_field(source:readbuf,index:usize,field:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize,field:usize)
+  header:usize = const() {"value":24}
+  stride:usize = const() {"value":24}
+  offset:usize = int.mul.checked(index,stride)
+  start:usize = int.add.checked(header,offset)
+  at:usize = int.add.checked(start,field)
+  value:u64 = buffer.load.u64.le(source,at)
+  ret(value)
+end
+fn cell_field(source:readbuf,axes:usize,candidate:usize,axis:usize,field:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,axes:usize,candidate:usize,axis:usize,field:usize)
+  header:usize = const() {"value":24}
+  row_size:usize = const() {"value":24}
+  stride:usize = const() {"value":16}
+  axis_bytes:usize = int.mul.checked(axes,row_size)
+  payload:usize = int.add.checked(header,axis_bytes)
+  row:usize = int.mul.checked(candidate,axes)
+  index:usize = int.add.checked(row,axis)
+  offset:usize = int.mul.checked(index,stride)
+  start:usize = int.add.checked(payload,offset)
+  at:usize = int.add.checked(start,field)
+  value:u64 = buffer.load.u64.le(source,at)
+  ret(value)
+end
+fn valid_frame(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  length:usize = buffer.len(source)
+  header:usize = const() {"value":24}
+  enough:bool = compare.ge(length,header)
+  branch enough shape(source,length) no()
+block shape(ss:readbuf,sl:usize)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  version:u64 = buffer.load.u64.le(ss,p0)
+  count:u64 = buffer.load.u64.le(ss,p8)
+  dimensions:u64 = buffer.load.u64.le(ss,p16)
+  one:u64 = const() {"value":1}
+  max_n:u64 = const() {"value":128}
+  max_d:u64 = const() {"value":8}
+  vok:bool = compare.eq(version,one)
+  nok:bool = compare.le(count,max_n)
+  dlow:bool = compare.ge(dimensions,one)
+  dhigh:bool = compare.le(dimensions,max_d)
+  a:bool = bool.and(vok,nok)
+  b:bool = bool.and(dlow,dhigh)
+  ok:bool = bool.and(a,b)
+  branch ok extent(ss,sl,count,dimensions) no()
+block extent(es:readbuf,el:usize,enw:u64,edw:u64)
+  en:usize = int.cast(enw) {"mode":"checked"}
+  ed:usize = int.cast(edw) {"mode":"checked"}
+  e24:usize = const() {"value":24}
+  e16:usize = const() {"value":16}
+  e0:usize = const() {"value":0}
+  ab:usize = int.mul.checked(ed,e24)
+  start:usize = int.add.checked(e24,ab)
+  cells:usize = int.mul.checked(en,ed)
+  cb:usize = int.mul.checked(cells,e16)
+  expected:usize = int.add.checked(start,cb)
+  exact:bool = compare.eq(el,expected)
+  branch exact axes(es,en,ed,e0) no()
+block axes(as:readbuf,an:usize,ad:usize,ai:usize)
+  more_axes:bool = compare.lt(ai,ad)
+  zero_axis:usize = const() {"value":0}
+  branch more_axes axis(as,an,ad,ai) rows(as,an,ad,zero_axis)
+block axis(xs:readbuf,xn:usize,xd:usize,xi:usize)
+  x0:usize = const() {"value":0}
+  x8:usize = const() {"value":8}
+  x16:usize = const() {"value":16}
+  xone:u64 = const() {"value":1}
+  xzero:u64 = const() {"value":0}
+  direction:u64 = call(xs,xi,x0) {"function":"axis_field"}
+  present:u64 = call(xs,xi,x8) {"function":"axis_field"}
+  weight:u64 = call(xs,xi,x16) {"function":"axis_field"}
+  dir_ok:bool = compare.le(direction,xone)
+  present_ok:bool = compare.le(present,xone)
+  exists:bool = compare.eq(present,xone)
+  cleared:bool = compare.eq(weight,xzero)
+  canonical:bool = bool.or(exists,cleared)
+  xa:bool = bool.and(dir_ok,present_ok)
+  xok:bool = bool.and(xa,canonical)
+  xstep:usize = const() {"value":1}
+  xnext:usize = int.add.checked(xi,xstep)
+  branch xok axes(xs,xn,xd,xnext) no()
+block rows(rs:readbuf,rn:usize,rd:usize,ri:usize)
+  more_rows:bool = compare.lt(ri,rn)
+  rzero:usize = const() {"value":0}
+  branch more_rows cells(rs,rn,rd,ri,rzero) yes()
+block cells(cs:readbuf,cn:usize,cd:usize,ci:usize,cj:usize)
+  more_cells:bool = compare.lt(cj,cd)
+  cstep:usize = const() {"value":1}
+  cnext:usize = int.add.checked(ci,cstep)
+  branch more_cells cell(cs,cn,cd,ci,cj) rows(cs,cn,cd,cnext)
+block cell(bs:readbuf,bn:usize,bd:usize,bi:usize,bj:usize)
+  b0:usize = const() {"value":0}
+  b8:usize = const() {"value":8}
+  bone:u64 = const() {"value":1}
+  bzero:u64 = const() {"value":0}
+  bp:u64 = call(bs,bd,bi,bj,b0) {"function":"cell_field"}
+  bv:u64 = call(bs,bd,bi,bj,b8) {"function":"cell_field"}
+  bpok:bool = compare.le(bp,bone)
+  bexists:bool = compare.eq(bp,bone)
+  bcleared:bool = compare.eq(bv,bzero)
+  bcanonical:bool = bool.or(bexists,bcleared)
+  bok:bool = bool.and(bpok,bcanonical)
+  bstep:usize = const() {"value":1}
+  bnext:usize = int.add.checked(bj,bstep)
+  branch bok cells(bs,bn,bd,bi,bnext) no()
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn initialize(output:mutbuf,count:usize,axes:usize,size:usize) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,count:usize,axes:usize,size:usize)
+  zero:usize = const() {"value":0}
+  jump clear(output,count,axes,size,zero)
+block clear(co:mutbuf,cn:usize,cd:usize,cs:usize,ci:usize)
+  more:bool = compare.lt(ci,cs)
+  branch more word(co,cn,cd,cs,ci) header(co,cn,cd)
+block word(wo:mutbuf,wn:usize,wd:usize,ws:usize,wi:usize)
+  zero_word:u64 = const() {"value":0}
+  eight:usize = const() {"value":8}
+  _ = buffer.store.u64.le(wo,wi,zero_word)
+  next:usize = int.add.checked(wi,eight)
+  jump clear(wo,wn,wd,ws,next)
+block header(ho:mutbuf,hn:usize,hd:usize)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  version:u64 = const() {"value":1}
+  nw:u64 = int.cast(hn) {"mode":"checked"}
+  dw:u64 = int.cast(hd) {"mode":"checked"}
+  _ = buffer.store.u64.le(ho,p0,version)
+  _ = buffer.store.u64.le(ho,p8,nw)
+  _ = buffer.store.u64.le(ho,p16,dw)
+  _ = buffer.store.u64.le(ho,p40,nw)
+  _ = buffer.store.u64.le(ho,p48,dw)
+  ret()
+end
+fn error(output:mutbuf,packed:u64,completed:usize,candidate:usize) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,packed:u64,completed:usize,candidate:usize)
+  shift:u64 = const() {"value":32}
+  mask:u64 = const() {"value":4294967295}
+  status:u64 = int.shr.checked(packed,shift)
+  axis:u64 = bit.and(packed,mask)
+  done:u64 = int.cast(completed) {"mode":"checked"}
+  index:u64 = int.cast(candidate) {"mode":"checked"}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,p24,status)
+  _ = buffer.store.u64.le(output,p32,done)
+  _ = buffer.store.u64.le(output,p40,index)
+  _ = buffer.store.u64.le(output,p48,axis)
+  ret()
+end
+fn validate_weights(source:readbuf,axes:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,axes:usize)
+  start:usize = const() {"value":0}
+  initial:u64 = const() {"value":0}
+  jump loop(source,axes,start,initial)
+block loop(ls:readbuf,ld:usize,li:usize,lsum:u64)
+  more:bool = compare.lt(li,ld)
+  branch more weight(ls,ld,li,lsum) sum(ld,lsum)
+block weight(ws:readbuf,wd:usize,wi:usize,wsum:u64)
+  p8:usize = const() {"value":8}
+  present:u64 = call(ws,wi,p8) {"function":"axis_field"}
+  zero:u64 = const() {"value":0}
+  missing:bool = compare.eq(present,zero)
+  branch missing absent(wi) range(ws,wd,wi,wsum)
+block absent(ai:usize)
+  missing_tag:u64 = const() {"value":4294967296}
+  missing_axis:u64 = int.cast(ai) {"mode":"checked"}
+  missing_code:u64 = bit.or(missing_tag,missing_axis)
+  ret(missing_code)
+block range(rs:readbuf,rd:usize,ri:usize,rsum:u64)
+  p16:usize = const() {"value":16}
+  value:u64 = call(rs,ri,p16) {"function":"axis_field"}
+  one:u64 = const() {"value":4294967296}
+  in_range:bool = compare.le(value,one)
+  branch in_range add(rs,rd,ri,rsum,value) invalid(ri)
+block invalid(ii:usize)
+  invalid_tag:u64 = const() {"value":8589934592}
+  invalid_axis:u64 = int.cast(ii) {"mode":"checked"}
+  invalid_code:u64 = bit.or(invalid_tag,invalid_axis)
+  ret(invalid_code)
+block add(bs:readbuf,bd:usize,bi:usize,bsum:u64,bv:u64)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(bi,step)
+  total:u64 = int.add.checked(bsum,bv)
+  jump loop(bs,bd,next,total)
+block sum(sd:usize,sum_total:u64)
+  sum_one:u64 = const() {"value":4294967296}
+  exact:bool = compare.eq(sum_total,sum_one)
+  sum_tag:u64 = const() {"value":12884901888}
+  sum_axis:u64 = int.cast(sd) {"mode":"checked"}
+  sum_bad:u64 = bit.or(sum_tag,sum_axis)
+  sum_ok:u64 = const() {"value":0}
+  code:u64 = select(exact,sum_ok,sum_bad)
+  ret(code)
+end
+fn multiply_weight(value:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(value:u64,weight:u64)
+  sign:u64 = const() {"value":9223372036854775808}
+  zero:u64 = const() {"value":0}
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  one:u64 = const() {"value":1}
+  half:u64 = const() {"value":2147483648}
+  negative:bool = compare.ge(value,sign)
+  negated:u64 = int.sub.wrap(zero,value)
+  magnitude:u64 = select(negative,negated,value)
+  low:u64 = bit.and(magnitude,mask)
+  high:u64 = int.shr.checked(magnitude,shift)
+  product_low:u64 = int.mul.checked(low,weight)
+  product_high:u64 = int.mul.checked(high,weight)
+  carry:u64 = int.shr.checked(product_low,shift)
+  quotient:u64 = int.add.checked(product_high,carry)
+  remainder:u64 = bit.and(product_low,mask)
+  parity:u64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie:bool = compare.eq(remainder,half)
+  tie_up:bool = bool.and(tie,odd)
+  above:bool = compare.gt(remainder,half)
+  round_up:bool = bool.or(above,tie_up)
+  increment:u64 = select(round_up,one,zero)
+  rounded:u64 = int.add.checked(quotient,increment)
+  inverted:u64 = int.sub.wrap(zero,rounded)
+  result:u64 = select(negative,inverted,rounded)
+  ret(result)
+end
+fn score_row(source:readbuf,output:mutbuf,axes:usize,candidate:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,axes:usize,candidate:usize)
+  start:usize = const() {"value":0}
+  initial:u64 = const() {"value":0}
+  jump loop(source,output,axes,candidate,start,initial)
+block loop(ls:readbuf,lo:mutbuf,ld:usize,li:usize,lj:usize,lsum:u64)
+  more:bool = compare.lt(lj,ld)
+  branch more presence(ls,lo,ld,li,lj,lsum) done(lo,li,lsum)
+block presence(ps:readbuf,po:mutbuf,pd:usize,pi:usize,pj:usize,psum:u64)
+  p0:usize = const() {"value":0}
+  present:u64 = call(ps,pd,pi,pj,p0) {"function":"cell_field"}
+  zero:u64 = const() {"value":0}
+  missing:bool = compare.eq(present,zero)
+  branch missing absent(pj) calculate(ps,po,pd,pi,pj,psum)
+block absent(aj:usize)
+  absent_tag:u64 = const() {"value":17179869184}
+  absent_axis:u64 = int.cast(aj) {"mode":"checked"}
+  absent_code:u64 = bit.or(absent_tag,absent_axis)
+  ret(absent_code)
+block calculate(cs:readbuf,co:mutbuf,cd:usize,ci:usize,cj:usize,csum:u64)
+  c0:usize = const() {"value":0}
+  c8:usize = const() {"value":8}
+  c16:usize = const() {"value":16}
+  value:u64 = call(cs,cd,ci,cj,c8) {"function":"cell_field"}
+  weight:u64 = call(cs,cj,c16) {"function":"axis_field"}
+  direction:u64 = call(cs,cj,c0) {"function":"axis_field"}
+  weighted:u64 = call(value,weight) {"function":"multiply_weight"}
+  one:u64 = const() {"value":1}
+  sign:u64 = const() {"value":9223372036854775808}
+  subtract:bool = compare.eq(direction,one)
+  plus:u64 = int.add.wrap(csum,weighted)
+  minus:u64 = int.sub.wrap(csum,weighted)
+  result:u64 = select(subtract,minus,plus)
+  sa:u64 = bit.and(csum,sign)
+  sb:u64 = bit.and(weighted,sign)
+  sr:u64 = bit.and(result,sign)
+  same:bool = compare.eq(sa,sb)
+  different:bool = compare.ne(sa,sb)
+  changed:bool = compare.ne(sa,sr)
+  operands:bool = select(subtract,different,same)
+  overflow:bool = bool.and(operands,changed)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(cj,step)
+  branch overflow arithmetic(cj) loop(cs,co,cd,ci,next,result)
+block arithmetic(ej:usize)
+  error_tag:u64 = const() {"value":21474836480}
+  error_axis:u64 = int.cast(ej) {"mode":"checked"}
+  error_code:u64 = bit.or(error_tag,error_axis)
+  ret(error_code)
+block done(do_:mutbuf,di:usize,dsum:u64)
+  header:usize = const() {"value":72}
+  stride:usize = const() {"value":8}
+  offset:usize = int.mul.checked(di,stride)
+  at:usize = int.add.checked(header,offset)
+  _ = buffer.store.u64.le(do_,at,dsum)
+  success:u64 = const() {"value":0}
+  ret(success)
+end
+fn score(source:readbuf,output:mutbuf,count:usize,axes:usize) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,count:usize,axes:usize)
+  weights:u64 = call(source,axes) {"function":"validate_weights"}
+  zero:u64 = const() {"value":0}
+  ok:bool = compare.eq(weights,zero)
+  start:usize = const() {"value":0}
+  branch ok nonempty(source,output,count,axes,start) weights_error(output,weights,start,count)
+block weights_error(wo:mutbuf,wcode:u64,wstart:usize,wn:usize)
+  _ = call(wo,wcode,wstart,wn) {"function":"error"}
+  ret()
+block nonempty(ns:readbuf,no_:mutbuf,nn:usize,nonempty_axes:usize,ni:usize)
+  exists:bool = compare.gt(nn,ni)
+  branch exists rows(ns,no_,nn,nonempty_axes,ni) empty(no_,nn,nonempty_axes,ni)
+block empty(eo:mutbuf,en:usize,ed:usize,ei:usize)
+  empty_tag:u64 = const() {"value":25769803776}
+  empty_axis:u64 = int.cast(ed) {"mode":"checked"}
+  empty_code:u64 = bit.or(empty_tag,empty_axis)
+  _ = call(eo,empty_code,ei,en) {"function":"error"}
+  ret()
+block rows(rs:readbuf,ro:mutbuf,rn:usize,rd:usize,ri:usize)
+  more:bool = compare.lt(ri,rn)
+  branch more row(rs,ro,rn,rd,ri) done(ro,rn)
+block row(bs:readbuf,bo:mutbuf,bn:usize,bd:usize,bi:usize)
+  row_code:u64 = call(bs,bo,bd,bi) {"function":"score_row"}
+  row_zero:u64 = const() {"value":0}
+  row_ok:bool = compare.eq(row_code,row_zero)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(bi,step)
+  branch row_ok rows(bs,bo,bn,bd,next) row_error(bo,row_code,bi)
+block row_error(failure_output:mutbuf,fcode:u64,fi:usize)
+  _ = call(failure_output,fcode,fi,fi) {"function":"error"}
+  ret()
+block done(do_:mutbuf,dn:usize)
+  p32:usize = const() {"value":32}
+  nw:u64 = int.cast(dn) {"mode":"checked"}
+  _ = buffer.store.u64.le(do_,p32,nw)
+  _ = call(do_,dn) {"function":"select_maximum"}
+  ret()
+end
+fn select_maximum(output:mutbuf,count:usize) -> () effects(read,write,trap) entry(entry)
+block entry(output:mutbuf,count:usize)
+  header:usize = const() {"value":72}
+  initial:u64 = buffer.load.u64.le(output,header)
+  start:usize = const() {"value":1}
+  initial_index:u64 = const() {"value":1}
+  initial_count:u64 = const() {"value":1}
+  jump loop(output,count,start,initial,initial_index,initial_count)
+block loop(lo:mutbuf,ln:usize,li:usize,best:u64,index:u64,ties:u64)
+  more:bool = compare.lt(li,ln)
+  branch more item(lo,ln,li,best,index,ties) done(lo,index,ties)
+block item(io:mutbuf,in_:usize,ii:usize,ibest:u64,iindex:u64,ities:u64)
+  header_at:usize = const() {"value":72}
+  stride:usize = const() {"value":8}
+  offset:usize = int.mul.checked(ii,stride)
+  at:usize = int.add.checked(header_at,offset)
+  value:u64 = buffer.load.u64.le(io,at)
+  sign:u64 = const() {"value":9223372036854775808}
+  value_key:u64 = bit.xor(value,sign)
+  best_key:u64 = bit.xor(ibest,sign)
+  greater:bool = compare.gt(value_key,best_key)
+  equal:bool = compare.eq(value,ibest)
+  one:u64 = const() {"value":1}
+  incremented:u64 = int.add.checked(ities,one)
+  when_not_better:u64 = select(equal,incremented,ities)
+  next_ties:u64 = select(greater,one,when_not_better)
+  next_best:u64 = select(greater,value,ibest)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(ii,step)
+  next_word:u64 = int.cast(next) {"mode":"checked"}
+  next_index:u64 = select(greater,next_word,iindex)
+  jump loop(io,in_,next,next_best,next_index,next_ties)
+block done(do_:mutbuf,di:u64,dt:u64)
+  p56:usize = const() {"value":56}
+  p64:usize = const() {"value":64}
+  done_one:u64 = const() {"value":1}
+  done_zero:u64 = const() {"value":0}
+  unique:bool = compare.eq(dt,done_one)
+  recommendation:u64 = select(unique,di,done_zero)
+  _ = buffer.store.u64.le(do_,p56,recommendation)
+  _ = buffer.store.u64.le(do_,p64,dt)
+  ret()
+end

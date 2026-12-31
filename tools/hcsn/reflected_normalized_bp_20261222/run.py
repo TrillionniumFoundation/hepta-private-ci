@@ -75,7 +75,7 @@ def main():
     invoke("build_normalized", [*common, HERE / "normalized.rs", "-o", normalized], output)
     invoke("build_tests", [*common, "--test", HERE / "normalized.rs", "-o", tests], output)
     invoke("tests", [tests, "--test-threads=1"], output)
-    write(output / "BUILD.json", {"status": "passed", "binary_sha256": sha(normalized), "original_binary_sha256": sha(original), "test_binary_sha256": sha(tests)})
+    write(output / "BUILD_RECEIPT.json", {"status": "passed", "binary_sha256": sha(normalized), "original_binary_sha256": sha(original), "test_binary_sha256": sha(tests)})
     if all(inputs):
         initial, fit, development = [str(path.resolve()) for path in inputs]
         preflight = output / "preflight"

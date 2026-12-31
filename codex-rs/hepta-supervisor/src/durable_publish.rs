@@ -35,6 +35,24 @@ pub(crate) fn write_atomic(
 /// Replace one already-synchronized staging file within the same directory.
 /// Unix synchronizes the parent directory; Windows uses write-through replace.
 pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) -> io::Result<()> {
+    validate_parent(staging, destination)?;
+    publish_same_directory(staging, destination, component)
+}
+
+/// Keep publication order while letting the journal's admitted owner obtain
+/// the parent-directory acknowledgement on its borrowed descriptor.
+#[cfg(all(unix, feature = "hia-native"))]
+pub(crate) fn publish_at_with_sync(
+    staging: &Path,
+    destination: &Path,
+    component: &str,
+    sync: impl FnOnce(&std::fs::File) -> io::Result<()>,
+) -> io::Result<()> {
+    validate_parent(staging, destination)?;
+    publish_same_directory_with_sync(staging, destination, component, sync)
+}
+
+fn validate_parent(staging: &Path, destination: &Path) -> io::Result<()> {
     let parent = staging.parent().ok_or_else(|| {
         io::Error::new(io::ErrorKind::InvalidInput, "durable staging has no parent")
     })?;
@@ -44,11 +62,21 @@ pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) ->
             "durable replacement must remain in the staging directory",
         ));
     }
-    publish_same_directory(staging, destination, component)
+    Ok(())
 }
 
 #[cfg(unix)]
 fn publish_same_directory(staging: &Path, destination: &Path, component: &str) -> io::Result<()> {
+    publish_same_directory_with_sync(staging, destination, component, std::fs::File::sync_all)
+}
+
+#[cfg(unix)]
+fn publish_same_directory_with_sync(
+    staging: &Path,
+    destination: &Path,
+    component: &str,
+    sync: impl FnOnce(&std::fs::File) -> io::Result<()>,
+) -> io::Result<()> {
     crate::durability::check(component, "rename")?;
     std::fs::rename(staging, destination)?;
     let parent = destination.parent().ok_or_else(|| {
@@ -58,7 +86,7 @@ fn publish_same_directory(staging: &Path, destination: &Path, component: &str) -
         )
     })?;
     crate::durability::check(component, "directory_sync")?;
-    std::fs::File::open(parent)?.sync_all()
+    sync(&std::fs::File::open(parent)?)
 }
 
 #[cfg(windows)]

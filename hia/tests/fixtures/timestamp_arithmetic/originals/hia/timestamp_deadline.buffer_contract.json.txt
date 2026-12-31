@@ -1,0 +1,449 @@
+{
+  "schema": "codex.hia.timestamp-deadline-buffer-contract.v1",
+  "module": "timestamp_deadline",
+  "entry": "f0",
+  "native_symbol": "codex_hia_timestamp_deadline",
+  "baseline": {
+    "commit": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+    "tree": "11c16e89b1f18b8a8c43a8c685265f31fe2ec2a0"
+  },
+  "operation": "codex_utils_time::Timestamp::expires_after(std::time::Duration)",
+  "request": {
+    "bytes": 64,
+    "endianness": "little",
+    "words": [
+      "schema=1",
+      "timestamp_seconds_twos_complement_i64",
+      "timestamp_nanoseconds",
+      "duration_seconds_u64",
+      "duration_nanoseconds",
+      "reserved_zero",
+      "reserved_zero",
+      "reserved_zero"
+    ]
+  },
+  "reply": {
+    "bytes": 64,
+    "words": [
+      "schema=1",
+      "present_0_or_1",
+      "result_seconds_twos_complement_i64_or_zero",
+      "result_nanoseconds_or_zero",
+      "echo_timestamp_seconds",
+      "echo_timestamp_nanoseconds",
+      "echo_duration_seconds",
+      "echo_duration_nanoseconds"
+    ]
+  },
+  "abi": {
+    "source_bytes": 64,
+    "output_maximum_bytes": 1048576,
+    "workspace_bytes": 0,
+    "success": 64,
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "validation_order": [
+      "extents",
+      "all_schema_and_operand_shapes",
+      "output_capacity",
+      "complete_deadline_decision"
+    ],
+    "failure_writes": false,
+    "success_write_bytes": 64,
+    "source_mutated": false
+  },
+  "timestamp": {
+    "minimum_seconds": -8334601228800,
+    "maximum_seconds": 8210266876799,
+    "maximum_nanoseconds_exclusive": 2000000000,
+    "explicit_leap_rule": "nanoseconds >= 1000000000 requires seconds.rem_euclid(60) == 59"
+  },
+  "duration": {
+    "canonical_fraction_maximum_exclusive": 1000000000,
+    "maximum_admitted_nanoseconds": 9223372036854775807000000,
+    "maximum_admitted_seconds": 9223372036854775,
+    "maximum_admitted_fraction_at_boundary": 807000000,
+    "greater_than_signed_millisecond_limit": "successful absent result"
+  },
+  "leap_semantics": {
+    "preserved_if": "explicit leap timestamp and duration_seconds == 0 and timestamp_nanoseconds + duration_nanoseconds < 2000000000",
+    "otherwise": "nonnegative ordinary calendar addition from timestamp seconds and timestamp_nanoseconds % 1000000000"
+  },
+  "result_policy": {
+    "duration_limit_or_calendar_overflow": "present=0 and zero result words",
+    "valid_deadline": "present=1 and complete seconds/nanoseconds",
+    "short_precedes_absent_decision": true
+  },
+  "native_host": {
+    "role": "encode operands, call HIA, validate complete reply and operand echoes, construct Timestamp",
+    "deadline_recalculation": false,
+    "runtime_fallback": false
+  },
+  "default_projection": {
+    "cargo_restores_original_bytes": true,
+    "lib_restores_original_bytes": true,
+    "original_time_tests_untouched": true
+  },
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_revision": "550ceb4bb925a9704f2d26bfef1199dcf87460ab",
+  "semantic_reference": "550ceb4bb925a9704f2d26bfef1199dcf87460ab:codex-rs/utils/time/src/lib.rs::Timestamp::expires_after, checked_add, duration_from_std",
+  "source_bytes": 10726,
+  "source_sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
+  "source_git_blob": "b3ba2e86b4b27b97b9fafddf39b6329f1243d514",
+  "request_bytes": 64,
+  "response_bytes": 64,
+  "workspace_bytes": 0,
+  "original_source_manifest_sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+  "qualification_requirements": {
+    "profiles": [
+      "original-checked",
+      "original-optimized",
+      "current-default-checked",
+      "current-default-optimized",
+      "current-native-checked",
+      "current-native-optimized"
+    ],
+    "actual_symbols": [
+      "f0",
+      "codex_hia_timestamp_deadline"
+    ],
+    "complete_original_time_crate": true,
+    "full_default_and_native_owner_tests_required": true,
+    "actual_runtime_fallback_allowed": false
+  },
+  "historical_qualification_transferred": false,
+  "whole_owner_complete": false,
+  "scope": "Complete existing nonnegative standard-duration Timestamp::expires_after decision. Other Timestamp operations, complete caller integration, whole crate execution and full product migration require their own actual qualification.",
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423987,
+      "sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "git_blob": "8e6db899b92eb94897be584238c1740d80764bc0"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23649,
+      "sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "git_blob": "a52b4ceaebe12f5b681e9d1b78cef7840b691aef"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5268,
+      "sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
+      "git_blob": "e58878f8ecd4b5d5b910d837544431e1c5d73928"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 16235,
+      "sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
+      "git_blob": "379601c8ecae946117b535273b7559d6fee002ce"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 27668,
+      "sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
+      "git_blob": "9084b10ffdb44baee3b1f271ef0fe106f6bab0c7"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_deadline.rs",
+      "bytes": 562,
+      "sha256": "056390e39e0be710b3335bf6efd1da88f40b0471ce1e54a8af3fa5b40da0e14c",
+      "git_blob": "f1e4221c6872d16010be7ece5bff892db635dbda"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/timestamp_validation.rs",
+      "bytes": 563,
+      "sha256": "2a8b562b8c43394f35b7435b2818d79d5cc2f032f13cffa7f0b8325d19003630",
+      "git_blob": "f96c34c771b2217fef51241d77ca1797e6acac85"
+    },
+    {
+      "path": "codex-rs/utils/time/BUILD.bazel",
+      "bytes": 117,
+      "sha256": "c1dd95f2ed759f0b5014b59ef109867d2e4bb27bc7ef870a3294709e7972916f",
+      "git_blob": "b725da93b52392313965396f58c617d68275b00b"
+    },
+    {
+      "path": "codex-rs/utils/time/Cargo.toml",
+      "bytes": 989,
+      "sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
+      "git_blob": "08bb75c002001ad54fecb52840bb2d81be3cb414"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_deadline.rs",
+      "bytes": 2867,
+      "sha256": "377331f8012c33e45d89d4a4552bb46cba3e3255201f7afbd42422f5ae7fbe0d",
+      "git_blob": "5060fc06b91a717acad4e98a3c80174d66c3795a"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_deadline_tests.rs",
+      "bytes": 5821,
+      "sha256": "c4d0a323b83764cb761b63aec74cd29cf333b393569bb528080f793a1daec2fd",
+      "git_blob": "1a1d9b0a568801b78cd68f43ec3dcd3489bb4b67"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation.rs",
+      "bytes": 2708,
+      "sha256": "da1719fab159ff304863528c4f990257f923295d7e86003b4f0a7ecef90ff2ec",
+      "git_blob": "969036d43cf7f7355aa6daceaaa01c5f08338cec"
+    },
+    {
+      "path": "codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs",
+      "bytes": 5803,
+      "sha256": "2e5db22f8e6ef42efcdfa53455fe366d8186554c54cbb542f81d0bced63b7a05",
+      "git_blob": "c084b6b46233436cf5068984039e0732756fa3d8"
+    },
+    {
+      "path": "codex-rs/utils/time/src/lib.rs",
+      "bytes": 16057,
+      "sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
+      "git_blob": "e747ddedd67626dab08537a39e28352971bacd68"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local.rs",
+      "bytes": 6962,
+      "sha256": "ed14c53ca771b38eff5c666c16a80034620fc386a67df42aea0c4bea11dc546f",
+      "git_blob": "5efe3d870a42cd5cc6d7f0c033e75b0dc23c5973"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile.rs",
+      "bytes": 2809,
+      "sha256": "204a61d21c03adb9318d140065a9259de5bbe9a66e6871e39d689fb5ee1684c2",
+      "git_blob": "7c7ef6ad010937c5d0cedef694a793e64a63ba28"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_mobile_tests.rs",
+      "bytes": 1936,
+      "sha256": "28b6ff175b61cfb7816720e30fb00b9e2849b48a17fd883f7087128922d16cc6",
+      "git_blob": "12e08df036fad99033ac2e51d2b41a7edf029a0b"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_posix_compat.rs",
+      "bytes": 10098,
+      "sha256": "1a022d9277606a9dc8fd047d283f2e7f97b3484e4b1940b226e86e009b5e9d8a",
+      "git_blob": "a82181baa21f0d9ddb6ea3b4c41369eecfac5544"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_tests.rs",
+      "bytes": 7352,
+      "sha256": "c197ec143538b4e89bd380ae5878e231872a2911fe604c6146e2908d7925bc14",
+      "git_blob": "1d5f5ee533244df72ae7d6e22ee52a5748aa9e83"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix.rs",
+      "bytes": 5436,
+      "sha256": "a2b9c395ef5ef1dc37c40a017b9f47e6b118d5ca9c02f7c1129e5b3441969a7d",
+      "git_blob": "5e4e5c9dc21f41a4dddbed178ff0c2198a0727fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_unix_tests.rs",
+      "bytes": 2698,
+      "sha256": "e25e5f8cfbc3dcce38a1d5d358c8c6178116105f400545e904e2f48e3a5deaad",
+      "git_blob": "0eafba456a9d407355f4f6683c09c86159789884"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_wasm.rs",
+      "bytes": 553,
+      "sha256": "13dea3ef0ee8c9ea8e3fdbb6ca0e06f91b40a53b9037b971ec5db31cd7e06ecb",
+      "git_blob": "bb628b1602392d2069df5a3bb18430770ad957ae"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows.rs",
+      "bytes": 1843,
+      "sha256": "d4e74a6b71f81fc309b56fbc419242f32c75f81e005a4d44c0ec0cc41293f956",
+      "git_blob": "2e5c85182af7e4f6d56fa25c77831085e2ff6774"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules.rs",
+      "bytes": 4941,
+      "sha256": "8637eba29c2ff3c6faf7c9283967d2d26e606dda4b9bfc81e17f0fd23d17b4d2",
+      "git_blob": "6b6610bf17d8aa8c583e1db58352947de2a4f699"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_windows_rules_tests.rs",
+      "bytes": 5373,
+      "sha256": "1d9c307c1424f3f9fb96f8907e9783ad7c157f0245776f2926b8d68639a08f67",
+      "git_blob": "ef96f5c7da767b8e75de5c974a5c68848fa26e78"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone.rs",
+      "bytes": 11318,
+      "sha256": "d018a9435da7719e84541587e4da173d33c05a3d21322d35c2150e44da7f0ed8",
+      "git_blob": "4eb870db8b4a2ac6257a5e55b7713309d320b336"
+    },
+    {
+      "path": "codex-rs/utils/time/src/local_zone_tests.rs",
+      "bytes": 5698,
+      "sha256": "d4f261f622d8f54a3ed526214da2be839aac6af5f0ed71bf771438af2d1023ab",
+      "git_blob": "a8172804e4507a0ef0eadd72587ba6f80ac720fc"
+    },
+    {
+      "path": "codex-rs/utils/time/src/parse.rs",
+      "bytes": 6931,
+      "sha256": "e591cf39739a65fafe50999595c94f1c7372e327c307b61eba37ab5d642f6914",
+      "git_blob": "05517af1fdfdbe024ba24b5fd8485e4e4e067f51"
+    },
+    {
+      "path": "codex-rs/utils/time/src/timestamp_tests.rs",
+      "bytes": 13866,
+      "sha256": "15b7fc839cca0972e9884bb9ae9eec0646082bfc3d8ece7f1559e0f6cc02985a",
+      "git_blob": "7bbd2f2d88ef9ec7dc475bee6f7f5a99f8d15bfb"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 22959,
+      "sha256": "681f6ba4e9fba9a1210d66595344ca2829488891ab655cacf5fd2ce884fc13f4",
+      "git_blob": "7857d731113fd67332f384d8a7833c5f45b3f116"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 35549,
+      "sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
+      "git_blob": "f3ac5844f4da38b9fc991bc8eb5b09feb29cece9"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18452,
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "9df61627da769d270246cc0668ac546c2a198bb13620f27d89cfe723686a3347",
+      "git_blob": "5c8bbc2c9d2f0f984f64282e8678b778c12d9401"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 269374,
+      "sha256": "67ebcb8a3c7b125a290d5456c8942e61a02b56aa50928fd9c7e78832e09a2cad",
+      "git_blob": "0b57bce6baf8515ba7ff3d4dfedb833ba049f286"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337",
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0",
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/cases.py",
+      "bytes": 3768,
+      "sha256": "6fe33b1bb76dd3cf98f1d2002cd80a538d3b7434d15f5e3f1cf78f017b8dfcdd",
+      "git_blob": "d6a494f19310acb4e9214bae3d97f188928de2f5"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/default_projection.json",
+      "bytes": 7709,
+      "sha256": "b58769da1e88aa22f28a9c0bbe4db25ecdcc9eefef20586ceb3b1e616c01c7ee",
+      "git_blob": "8240b4444cb5e2f581495cd97f7ea78d94eb00f3"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/driver.rs.txt",
+      "bytes": 4815,
+      "sha256": "3dedd2c9ddbad55f02ec2b2ac6b081897d397d3f1955847d9598b3a025d84391",
+      "git_blob": "61fe6b0752e5fc018fc6054f1693622d9b3212a2"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/original-commit.raw",
+      "bytes": 317,
+      "sha256": "69ec7ca432dbe8322a7fb4d2477241e4fdcaf00678d67a5ed47d3152c8eaf090",
+      "git_blob": "41b9df6b32c8057f9bee8ce7a8a0d83cf3ba92d9"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/originals.json",
+      "bytes": 10190,
+      "sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+      "git_blob": "62cd6349f8d7827eb7155941b5ebbad9de6f35a1"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87",
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_timestamp_deadline_abi.py",
+      "bytes": 11332,
+      "sha256": "fa65fe99c72384bd0b29e2491649042c1040927f42715625399b73d2323104ae",
+      "git_blob": "7f58d96f80f69d6bc1f2c4c675e303ae280d31ae"
+    },
+    {
+      "path": "hia/tests/test_timestamp_deadline_discovery.py",
+      "bytes": 4687,
+      "sha256": "c79eacd5f088601ce451ebc7966899a8202fb35bf47f94e0d06dcb2786fe50d6",
+      "git_blob": "6775866799d33830333e3c8f421ed6351154e45d"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_common.py",
+      "bytes": 4895,
+      "sha256": "ec42a9f7d2b8d0b6563306f909b558b12abe87abd7c4ba773cdb94207f660386",
+      "git_blob": "9ecf03f83731193509c6d5c1d75807fbc13e88ad"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_oracle.py",
+      "bytes": 13624,
+      "sha256": "d86876731ef8017a6bf3238b57505ee728d00457a40b79b9547b9bc0b3a2ca5c",
+      "git_blob": "31b5e083062dc429ddbb4ac457f50680b48afdd1"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_raw.py",
+      "bytes": 14282,
+      "sha256": "3510bcea4a58fc0e836e5de38f1ed27d0cc67c1446dd5617076e0a43043a8e2b",
+      "git_blob": "bdc5b1cdf620969165198212de7c6f23272b0459"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_sources.py",
+      "bytes": 4312,
+      "sha256": "59fdac054d7d4b4f4fa2a8a42e57d7522fd74f64ac3fca80c23022f09bb51169",
+      "git_blob": "41d39781b96a21ac0965c85eb766c57f9af974a4"
+    },
+    {
+      "path": "hia/timestamp_deadline.hepta",
+      "bytes": 10726,
+      "sha256": "6091933f4563dbe22cb191a0b5891152ee58ebc222ad7f0ab2064f806031df41",
+      "git_blob": "b3ba2e86b4b27b97b9fafddf39b6329f1243d514"
+    },
+    {
+      "path": "hia/timestamp_validation.hepta",
+      "bytes": 6287,
+      "sha256": "a51a5ccdd6d7a74006724b1624c8e4da6a957d3a2d0bed8ed9fa5e6810e9d88b",
+      "git_blob": "51ecf57e2a4ab60ad3905820c061e72feeaaf2fc"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5463,
+      "sha256": "5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a",
+      "git_blob": "49a0907f309fffd47bcc430f83f6b108c3d97de2"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 118143,
+      "sha256": "4ef4b85a6170a09ffa99b25f12089029cacdeac95983d29a2e5cd1de908270f4",
+      "git_blob": "1c370bc5461eb67459bb4e80e5ef77d546a119f6"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "codex.hia.app-thread-status-source-oracle.v1",
+  "original_revision": "f46cb805edc6235d354ec45ae23ee1a82d681cd7",
+  "original_path": "codex-rs/app-server/src/thread_status.rs",
+  "original_git_blob": "4f0a83e7056b987b52ae372a49ade989a5c527e6",
+  "original_sha256": "bb89187e4e1cddf27e34bb49223bac046a07afaf54f40ab0e51824cf1c6716c8",
+  "oracle_path": "hia/tests/oracles/app_thread_status_f46.rs",
+  "oracle_sha256": "aa216c87e7f96d0b2b2bbf4899ec49dec21af13d983ac858949b03cb9ba342a6",
+  "oracle_bytes": 10744,
+  "source_fragments": {
+    "state.upsert_thread": {
+      "sha256": "13e8ae9494fad73d36cdd88a24d0b5f1f4170c9c42f7266618b02f2abae29a81",
+      "bytes": 583,
+      "original_text": "    fn upsert_thread(\n        &mut self,\n        thread_id: String,\n        emit_notification: bool,\n    ) -> Option<ThreadStatusChangedNotification> {\n        let previous_status = self.status_for(&thread_id);\n        let runtime = self\n            .runtime_by_thread_id\n            .entry(thread_id.clone())\n            .or_default();\n        runtime.is_loaded = true;\n        self.update_status_watcher_for_thread(&thread_id);\n        if emit_notification {\n            self.status_changed_notification(thread_id, previous_status)\n        } else {\n            None\n        }\n    }"
+    },
+    "state.remove_thread": {
+      "sha256": "beba38cb05dfa44e84b6a8b6dd9f8a232a8fab90b68f39dcf350fc5bc2d91cbc",
+      "bytes": 583,
+      "original_text": "    fn remove_thread(&mut self, thread_id: &str) -> Option<ThreadStatusChangedNotification> {\n        let previous_status = self.status_for(thread_id);\n        self.runtime_by_thread_id.remove(thread_id);\n        self.update_status_watcher(thread_id, &ThreadStatus::NotLoaded);\n        if previous_status.is_some() && previous_status != Some(ThreadStatus::NotLoaded) {\n            Some(ThreadStatusChangedNotification {\n                thread_id: thread_id.to_string(),\n                status: ThreadStatus::NotLoaded,\n            })\n        } else {\n            None\n        }\n    }"
+    },
+    "state.update_runtime": {
+      "sha256": "6d06015d77299cc062e9ea901d3e503eeb9cd13f77c789934a756dab7c1362bf",
+      "bytes": 583,
+      "original_text": "    fn update_runtime<F>(\n        &mut self,\n        thread_id: &str,\n        mutate: F,\n    ) -> Option<ThreadStatusChangedNotification>\n    where\n        F: FnOnce(&mut RuntimeFacts),\n    {\n        let previous_status = self.status_for(thread_id);\n        let runtime = self\n            .runtime_by_thread_id\n            .entry(thread_id.to_string())\n            .or_default();\n        runtime.is_loaded = true;\n        mutate(runtime);\n        self.update_status_watcher_for_thread(thread_id);\n        self.status_changed_notification(thread_id.to_string(), previous_status)\n    }"
+    },
+    "state.status_for": {
+      "sha256": "ed5336e48d7d9da31a26eacfbbb740a92f545c133f750e91c3a2272c3c65d999",
+      "bytes": 174,
+      "original_text": "    fn status_for(&self, thread_id: &str) -> Option<ThreadStatus> {\n        self.runtime_by_thread_id\n            .get(thread_id)\n            .map(loaded_thread_status)\n    }"
+    },
+    "state.loaded_status_for_thread": {
+      "sha256": "9c0baf4728288d48203d8915e59ee66e3d2706bedc5e4c4f3f093ac7cf57b8f2",
+      "bytes": 162,
+      "original_text": "    fn loaded_status_for_thread(&self, thread_id: &str) -> ThreadStatus {\n        self.status_for(thread_id)\n            .unwrap_or(ThreadStatus::NotLoaded)\n    }"
+    },
+    "state.status_changed_notification": {
+      "sha256": "236c798320aa499ba1722bd23011222773d51493c2cbf8867895af6ac1b2c8f9",
+      "bytes": 392,
+      "original_text": "    fn status_changed_notification(\n        &self,\n        thread_id: String,\n        previous_status: Option<ThreadStatus>,\n    ) -> Option<ThreadStatusChangedNotification> {\n        let status = self.status_for(&thread_id)?;\n\n        if previous_status.as_ref() == Some(&status) {\n            return None;\n        }\n\n        Some(ThreadStatusChangedNotification { thread_id, status })\n    }"
+    },
+    "RuntimeFacts": {
+      "sha256": "ca8401fcef631b0f8a161d08faa9eede05d940d5cae444a0509a5d36f15ec716",
+      "bytes": 193,
+      "original_text": "#[derive(Clone, Default)]\nstruct RuntimeFacts {\n    is_loaded: bool,\n    running: bool,\n    pending_permission_requests: u32,\n    pending_user_input_requests: u32,\n    has_system_error: bool,\n}"
+    },
+    "loaded_thread_status": {
+      "sha256": "81070547ec3d557a5960083a153f91ec99a328f46570d2ba31cf27d2abc69996",
+      "bytes": 641,
+      "original_text": "fn loaded_thread_status(runtime: &RuntimeFacts) -> ThreadStatus {\n    if !runtime.is_loaded {\n        return ThreadStatus::NotLoaded;\n    }\n\n    let mut active_flags = Vec::new();\n    if runtime.pending_permission_requests > 0 {\n        active_flags.push(ThreadActiveFlag::WaitingOnApproval);\n    }\n    if runtime.pending_user_input_requests > 0 {\n        active_flags.push(ThreadActiveFlag::WaitingOnUserInput);\n    }\n\n    if runtime.running || !active_flags.is_empty() {\n        return ThreadStatus::Active { active_flags };\n    }\n\n    if runtime.has_system_error {\n        return ThreadStatus::SystemError;\n    }\n\n    ThreadStatus::Idle\n}"
+    },
+    "resolve_thread_status": {
+      "sha256": "cc6b82de2a83be56253baed9ae45490e7cdda5229660c01b97d9bb3ecee109b2",
+      "bytes": 532,
+      "original_text": "pub(crate) fn resolve_thread_status(\n    status: ThreadStatus,\n    has_in_progress_turn: bool,\n) -> ThreadStatus {\n    // Running-turn events can arrive before the watch runtime state is observed by\n    // the listener loop. In that window we prefer to reflect a real active turn as\n    // `Active` instead of `Idle`/`NotLoaded`.\n    if has_in_progress_turn && matches!(status, ThreadStatus::Idle | ThreadStatus::NotLoaded) {\n        return ThreadStatus::Active {\n            active_flags: Vec::new(),\n        };\n    }\n\n    status\n}"
+    },
+    "pending_counter": {
+      "sha256": "03394fc4c322e745a5189d0ce88302ea93ae996d9289b00d77705486ca7155e4",
+      "bytes": 361,
+      "original_text": "    fn pending_counter(\n        runtime: &mut RuntimeFacts,\n        guard_type: ThreadWatchActiveGuardType,\n    ) -> &mut u32 {\n        match guard_type {\n            ThreadWatchActiveGuardType::Permission => &mut runtime.pending_permission_requests,\n            ThreadWatchActiveGuardType::UserInput => &mut runtime.pending_user_input_requests,\n        }\n    }"
+    },
+    "ThreadWatchActiveGuardType": {
+      "sha256": "8e8143c388cdf02192421ed2c4517de577355cf582c9cd15b032e823510956d8",
+      "bytes": 89,
+      "original_text": "#[derive(Clone, Copy)]\nenum ThreadWatchActiveGuardType {\n    Permission,\n    UserInput,\n}"
+    },
+    "closure.started": {
+      "sha256": "26cf7cc276519bb08fabbe5d6291af07ee1f26aa703fe69355df86d4cc8bca47",
+      "bytes": 141,
+      "original_text": "|runtime| {\n            runtime.is_loaded = true;\n            runtime.running = true;\n            runtime.has_system_error = false;\n        }"
+    },
+    "closure.stopped": {
+      "sha256": "c10c750f7b4bdf1db83e97880280f6642f76b1499b725997a024dfe2e48fb815",
+      "bytes": 164,
+      "original_text": "|runtime| {\n            runtime.running = false;\n            runtime.pending_permission_requests = 0;\n            runtime.pending_user_input_requests = 0;\n        }"
+    },
+    "closure.shutdown": {
+      "sha256": "09db59c976ae55f7f1c7c236b69e56b5efdd055bd32d0e5f347515ffe4688b40",
+      "bytes": 203,
+      "original_text": "|runtime| {\n            runtime.running = false;\n            runtime.pending_permission_requests = 0;\n            runtime.pending_user_input_requests = 0;\n            runtime.is_loaded = false;\n        }"
+    },
+    "closure.error": {
+      "sha256": "2e38b25a69b18c593fea6ac00d8347343ca94935637e23c759ebd0dca097768f",
+      "bytes": 209,
+      "original_text": "|runtime| {\n            runtime.running = false;\n            runtime.pending_permission_requests = 0;\n            runtime.pending_user_input_requests = 0;\n            runtime.has_system_error = true;\n        }"
+    },
+    "closure.requested": {
+      "sha256": "b4bfe5a00040efa56587968f2ba1bfda0cf21b74806e070baa46a56b04e8cc53",
+      "bytes": 179,
+      "original_text": "|runtime| {\n            runtime.is_loaded = true;\n            let counter = Self::pending_counter(runtime, guard_type);\n            *counter = counter.saturating_add(1);\n        }"
+    },
+    "closure.released": {
+      "sha256": "4dca073382f5304f7ed503a8e270f93ae82d6ae784349a143ff01e8e0a139eab",
+      "bytes": 141,
+      "original_text": "|runtime| {\n            let counter = Self::pending_counter(runtime, guard_type);\n            *counter = counter.saturating_sub(1);\n        }"
+    }
+  },
+  "test_only_substitutions": [
+    "ThreadStatus/ThreadActiveFlag carry the same four/two variants without serde traits.",
+    "The watch sink is a no-op; actual watch behavior is covered by the original App product tests.",
+    "ABI operation dispatch feeds the original closures and methods; no HIA status/counter calculation is used."
+  ],
+  "actual_Rust_execution": false
+}

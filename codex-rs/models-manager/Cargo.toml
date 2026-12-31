@@ -9,12 +9,23 @@ doctest = false
 name = "codex_models_manager"
 path = "src/lib.rs"
 
+[features]
+# Checked native HIA components for Linux x86-64 GNU.
+hia-native = [
+    "codex-utils-template/hia-native",
+    "codex-utils-time/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/model-cache-freshness",
+    "codex-utils-hia-native/model-metadata-lookup",
+]
+
 [lints]
 workspace = true
 
 [dependencies]
 time = { workspace = true }
 codex-utils-time = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-collaboration-mode-templates = { workspace = true }
 codex-http-client = { workspace = true }
 codex-login = { workspace = true }

@@ -128,6 +128,15 @@
       "rustVariants": [
         "ObjectiveError::UntrustedAuthorityEscalation"
       ]
+    },
+    {
+      "code": "OBJ-E010",
+      "stableMeaning": "admitted native execution boundary or returned Objective result is invalid",
+      "outcomeClass": "integrity_rejected",
+      "retryable": false,
+      "rustVariants": [
+        "ObjectiveError::NativeBoundary"
+      ]
     }
   ],
   "nonErrorOutcomes": [

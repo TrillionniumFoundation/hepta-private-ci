@@ -2,6 +2,13 @@ common --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 common --repo_env=BAZEL_NO_APPLE_CPP_TOOLCHAIN=1
 # Dependency telemetry must not transmit private repository or CI metadata.
 common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+# Frozen HIA oracle crates are test data, not workspace Bazel packages.
+# Keep their original BUILD files available to parent-package filegroups.
+common --deleted_packages=hia/tests/fixtures/compact_loss_accounting/files/codex-rs/hepta-compact-engine
+common --deleted_packages=hia/tests/fixtures/control_state_apply/files/codex-rs/hepta-control-plane
+common --deleted_packages=hia/tests/fixtures/neuron_temporal_trace/originals/codex-rs/hepta-cognitive-types
+common --deleted_packages=hia/tests/fixtures/neuron_temporal_trace/originals/codex-rs/hepta-infer-core
+
 # Dummy xcode config so we don't need to build xcode_locator in repo rule.
 common --xcode_version_config=//:disable_xcode
 
@@ -231,6 +238,13 @@ common:ci-windows-cross --extra_toolchains=//:windows_gnullvm_tests_on_msvc_host
 common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
+
+# Build V8 on its matching CI runner; cache/download availability is optional.
+# Target triples, artifact ABI, and sandbox variants stay selected by the matrix.
+common:ci-v8-native --config=ci-v8
+# Limit local compiler concurrency on the hosted Linux runners.
+common:ci-v8-native --extra_execution_platforms=//:rbe
+common:ci-v8-native --jobs=2
 
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.

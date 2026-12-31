@@ -102,6 +102,9 @@ class CognitiveMigrationCheckoutTests(unittest.TestCase):
             self.assertNotEqual(schema_oracle(checkout), EXPECTED)
             for migration in sorted((checkout / MIGRATIONS).glob("*.sql")):
                 with self.subTest(migration=migration.name):
+                    self.assertNotIn(
+                        b"\r", (ROOT / MIGRATIONS / migration.name).read_bytes()
+                    )
                     canonical = (
                         (ROOT / MIGRATIONS / migration.name)
                         .read_bytes()

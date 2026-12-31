@@ -706,51 +706,84 @@ where
                 ensure_lease_within_live_authority(&authority_observation, lease)?;
             }
 
-            let stale_generation = response.generation_vector_digest
-                != query.generation_vector_digest
-                || matches!(
+            #[cfg(not(feature = "hia-native"))]
+            let (items, truncated_items, completeness, validity, expires_unix_ms) = {
+                let stale_generation = response.generation_vector_digest
+                    != query.generation_vector_digest
+                    || matches!(
+                        authority_observation.state,
+                        FederationAuthorityStateV2::StaleGeneration
+                    );
+                let revoked = matches!(
                     authority_observation.state,
-                    FederationAuthorityStateV2::StaleGeneration
+                    FederationAuthorityStateV2::Revoked
                 );
-            let revoked = matches!(
-                authority_observation.state,
-                FederationAuthorityStateV2::Revoked
-            );
-            let maximum_results =
-                usize::try_from(query.maximum_results).unwrap_or(MAX_FEDERATED_RESULTS_V2);
-            let remote_item_count = response.items.len();
-            let mut items = if stale_generation || revoked {
-                Vec::new()
-            } else {
-                response.items
+                let maximum_results =
+                    usize::try_from(query.maximum_results).unwrap_or(MAX_FEDERATED_RESULTS_V2);
+                let remote_item_count = response.items.len();
+                let mut items = if stale_generation || revoked {
+                    Vec::new()
+                } else {
+                    response.items
+                };
+                items.truncate(maximum_results);
+                let truncated_items = if stale_generation || revoked {
+                    0
+                } else {
+                    remote_item_count.saturating_sub(items.len())
+                };
+                let completeness = if stale_generation || revoked {
+                    FederatedCompletenessV2::Partial
+                } else if matches!(response.completeness, FederatedCompletenessV2::Partial) {
+                    // Partial coverage remains partial even when the peer returned
+                    // no items. Relabeling Partial + [] as Empty would erase the
+                    // distinction between incomplete coverage and a valid empty
+                    // result.
+                    FederatedCompletenessV2::Partial
+                } else if items.is_empty() {
+                    FederatedCompletenessV2::Empty
+                } else if truncated_items > 0 {
+                    FederatedCompletenessV2::Partial
+                } else {
+                    response.completeness
+                };
+                let validity = if revoked {
+                    FederatedValidityV2::Revoked
+                } else if stale_generation {
+                    FederatedValidityV2::StaleGeneration
+                } else {
+                    FederatedValidityV2::Valid
+                };
+                let expires_unix_ms = response
+                    .expires_unix_ms
+                    .min(lease.expires_unix_ms)
+                    .min(query.deadline_unix_ms)
+                    .min(authority_observation.authority_expires_unix_ms);
+                (
+                    items,
+                    u32::try_from(truncated_items).unwrap_or(u32::MAX),
+                    completeness,
+                    validity,
+                    expires_unix_ms,
+                )
             };
-            items.truncate(maximum_results);
-            let truncated_items = if stale_generation || revoked {
-                0
-            } else {
-                remote_item_count.saturating_sub(items.len())
-            };
-            let completeness = if stale_generation || revoked {
-                FederatedCompletenessV2::Partial
-            } else if matches!(response.completeness, FederatedCompletenessV2::Partial) {
-                // Partial coverage remains partial even when the peer returned
-                // no items. Relabeling Partial + [] as Empty would erase the
-                // distinction between incomplete coverage and a valid empty
-                // result.
-                FederatedCompletenessV2::Partial
-            } else if items.is_empty() {
-                FederatedCompletenessV2::Empty
-            } else if truncated_items > 0 {
-                FederatedCompletenessV2::Partial
-            } else {
-                response.completeness
-            };
-            let validity = if revoked {
-                FederatedValidityV2::Revoked
-            } else if stale_generation {
-                FederatedValidityV2::StaleGeneration
-            } else {
-                FederatedValidityV2::Valid
+            #[cfg(feature = "hia-native")]
+            let (items, truncated_items, completeness, validity, expires_unix_ms) = {
+                let plan = crate::terminal_plan::terminal_plan(
+                    &query,
+                    lease,
+                    &response,
+                    &authority_observation,
+                );
+                let mut items = response.items;
+                items.truncate(plan.retained);
+                (
+                    items,
+                    plan.truncated,
+                    plan.completeness,
+                    plan.validity,
+                    plan.expires_unix_ms,
+                )
             };
             FederatedResultV2 {
                 query_id: query.query_id,
@@ -758,11 +791,7 @@ where
                 query_binding_digest,
                 generation_vector_digest: query.generation_vector_digest,
                 observed_frontier: Some(response.observed_frontier),
-                expires_unix_ms: response
-                    .expires_unix_ms
-                    .min(lease.expires_unix_ms)
-                    .min(query.deadline_unix_ms)
-                    .min(authority_observation.authority_expires_unix_ms),
+                expires_unix_ms,
                 items,
                 coverage: FederatedCoverageV2 {
                     requested_peers: 1,
@@ -774,7 +803,7 @@ where
                     )),
                     truncated_peers: 0,
                     omitted_peer_candidates: 0,
-                    truncated_items: u32::try_from(truncated_items).unwrap_or(u32::MAX),
+                    truncated_items,
                     failures: FederatedFailureCoverageV2::default(),
                 },
                 completeness,

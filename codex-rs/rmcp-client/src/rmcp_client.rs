@@ -1589,18 +1589,21 @@ mod tests {
     async fn active_time_timeout_pauses_while_elicitation_is_pending() {
         let pause_state = ElicitationPauseState::new();
         let pause = pause_state.enter();
-        tokio::spawn(async move {
-            time::sleep(Duration::from_millis(75)).await;
-            drop(pause);
-        });
-
-        let result =
+        let (complete, completed) = tokio::sync::oneshot::channel();
+        let operation =
             active_time_timeout(Duration::from_millis(50), pause_state.subscribe(), async {
-                time::sleep(Duration::from_millis(90)).await;
-                "done"
-            })
-            .await;
+                completed.await.expect("operation should be completed")
+            });
+        tokio::pin!(operation);
 
-        assert_eq!(Ok("done"), result);
+        assert!(futures::poll!(&mut operation).is_pending());
+        time::sleep(Duration::from_millis(75)).await;
+        assert!(futures::poll!(&mut operation).is_pending());
+
+        // Only release the operation once the pause has ended. Neither the
+        // operation nor the active timer is polled between these two actions.
+        drop(pause);
+        complete.send("done").expect("operation should be pending");
+        assert_eq!(Ok("done"), operation.await);
     }
 }

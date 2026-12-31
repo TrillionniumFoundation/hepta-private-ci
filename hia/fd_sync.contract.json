@@ -1,0 +1,38 @@
+{
+  "schema": "codex.hia.fd-sync-contract.v1",
+  "profile": "inherited-fd-sync-v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "entry": "codex_hia_fd_sync",
+  "signature": "u32(i32 fd)",
+  "descriptor": "borrowed and stable until synchronous return",
+  "success": "zero only after the kernel acknowledges fsync",
+  "error": "positive Linux errno 1..4095",
+  "retry": "EINTR is retried by HIA policy; every other errno is terminal",
+  "policy": {
+    "entry": "codex_hia_fd_sync_policy_v1",
+    "input": "16 little-endian bytes: phase u64, raw syscall result u64",
+    "initial": [
+      0,
+      0
+    ],
+    "result_phase": 1,
+    "request": 4294967295,
+    "invalid": 4294967294
+  },
+  "effects": [
+    "fsync on the supplied live descriptor"
+  ],
+  "excluded": [
+    "open",
+    "close",
+    "seek",
+    "rename",
+    "record encoding",
+    "recovery",
+    "clock",
+    "single-writer ownership"
+  ],
+  "cancellation": "No cancellation return before the pending syscall completes; the Rust caller retains descriptor ownership.",
+  "adapter": "Linux x86-64 syscall 74; one syscall per HIA request; source-declared final symbol names",
+  "fallback": false
+}

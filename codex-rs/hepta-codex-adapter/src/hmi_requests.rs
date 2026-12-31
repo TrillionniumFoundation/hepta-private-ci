@@ -270,7 +270,12 @@ impl HmiRequestsV1 {
                 return Ok(());
             }
             let scope = output_scope(&self.shared, &state);
-            terminal(&mut state, scope, HmiTerminalStatusV1::Interrupted, None);
+            terminal(
+                &mut state,
+                scope,
+                HmiTerminalStatusV1::Interrupted,
+                /*error*/ None,
+            );
         }
         Ok(())
     }

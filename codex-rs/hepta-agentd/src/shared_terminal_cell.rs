@@ -40,11 +40,22 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+#[path = "shared_terminal_retrieval_dataset.rs"]
+mod retrieval_dataset;
+#[path = "shared_terminal_retrieval_history.rs"]
+pub(crate) mod retrieval_history;
+#[path = "shared_terminal_retrieval_publication_history.rs"]
+mod retrieval_publication_history;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
+pub use retrieval_dataset::SharedRetrievalDatasetEvidenceV1;
+pub use retrieval_dataset::SharedRetrievalDatasetHistoryV1;
+pub use retrieval_dataset::SharedRetrievalDatasetV1;
+pub use retrieval_dataset::SharedRetrievalOutcomeRelationV1;
+pub use retrieval_publication_history::SharedRetrievalPublicationHistoryV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {
@@ -90,6 +101,8 @@ pub struct SharedTerminalCandidateV1 {
     dataset: DatasetSnapshotReceiptV3,
     source: SharedExperienceUseV1,
     source_relation: SharedTerminalSourceRelationV1,
+    retrieval_dataset: Option<Box<SharedRetrievalDatasetV1>>,
+    retrieval_training_profile: Option<TerminalCellProfileV1>,
     payload_digest: Digest32,
     payload_bytes: u64,
 }
@@ -109,6 +122,19 @@ impl SharedTerminalCandidateV1 {
         ledger: &LedgerWriter,
         now: u64,
     ) -> Result<(), SharedTerminalCellError> {
+        if self.requires_retrieval_owner() {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval candidate requires original retrieval owner",
+            ));
+        }
+        self.revalidate_original_ledger(ledger, now)
+    }
+
+    fn revalidate_original_ledger(
+        &self,
+        ledger: &LedgerWriter,
+        now: u64,
+    ) -> Result<(), SharedTerminalCellError> {
         ledger.revalidate_dataset_snapshot(&self.dataset, now)?;
         self.source_relation
             .revalidate(&self.source, ledger, &self.dataset, now)
@@ -122,8 +148,10 @@ impl SharedTerminalCandidateV1 {
         bytes.extend_from_slice(self.source.policy_id().as_str().as_bytes());
         bytes.extend_from_slice(&self.source.policy_revision().to_be_bytes());
         bytes.extend_from_slice(self.source.source_support_digest().as_str().as_bytes());
-        self.source_relation
-            .bind_replay_use(Digest32::of_bytes(&bytes))
+        let original = self
+            .source_relation
+            .bind_replay_use(Digest32::of_bytes(&bytes));
+        self.bind_retrieval_lineage(original)
     }
 }
 
@@ -304,7 +332,11 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner, clock.now()?)?;
+        let published = if candidate.requires_retrieval_owner() {
+            prepared.publish_retaining_history(owner, clock.now()?)?
+        } else {
+            prepared.publish(owner, clock.now()?)?
+        };
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
@@ -319,6 +351,156 @@ impl AgentdSharedReplayHostV1 {
             candidate,
             published,
         })
+    }
+
+    pub(crate) async fn publish_with_history_and_ledger_check<F>(
+        &self,
+        candidate: SharedTerminalCandidateV1,
+        owner: &mut LearningArtifactOwnerService,
+        request: LearningArtifactPublishRequestV1,
+        history: &retrieval_history::RetrievalHistoryConfiguration,
+        clock: SharedTerminalClockV1,
+        mut check_ledger: F,
+    ) -> Result<PublishedSharedTerminalCandidateV1, SharedTerminalCellError>
+    where
+        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
+    {
+        if !history.enabled || !candidate.requires_retrieval_owner() {
+            return self
+                .publish_with_ledger_check(candidate, owner, request, clock, check_ledger)
+                .await;
+        }
+        let operation_id = request.operation_id.clone();
+        let prepared = PreparedTerminalPublicationV1::prepare(
+            &candidate.artifact,
+            candidate.source_use_digest(),
+            request,
+        )
+        .map_err(
+            |source| match Self::stored_acknowledgment(owner, &operation_id) {
+                Some(receipt) => {
+                    SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
+                        receipt: Box::new(receipt),
+                        source: Box::new(source.into()),
+                    }
+                }
+                None => source.into(),
+            },
+        )?;
+        if let Err(source) = self
+            .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+            .await
+        {
+            return Err(Self::publication_error(
+                prepared.request(),
+                owner,
+                history.enabled,
+                source,
+            ));
+        }
+        let persisted_at = if history.enabled && candidate.requires_retrieval_owner() {
+            let prepared_at = clock.now().map_err(|source| {
+                Self::publication_error(prepared.request(), owner, true, source)
+            })?;
+            let original_time = retrieval_history::retain(
+                &candidate,
+                owner,
+                self.consumer.agent_id(),
+                prepared.request(),
+                prepared_at,
+            )
+            .map_err(|source| Self::publication_error(prepared.request(), owner, true, source))?;
+            history.after_persist().map_err(|source| {
+                Self::publication_error(prepared.request(), owner, true, source)
+            })?;
+            // Synchronization can cross expiry or withdrawal. Repeat the original
+            // live Memory/dual-Ledger/admission checks after the durable write.
+            if let Err(source) = self
+                .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                .await
+            {
+                return Err(Self::publication_error(
+                    prepared.request(),
+                    owner,
+                    true,
+                    source,
+                ));
+            }
+            Some(original_time)
+        } else {
+            None
+        };
+        let original_request = prepared.request().clone();
+        let now = clock.now().map_err(|source| {
+            Self::publication_error(&original_request, owner, history.enabled, source)
+        })?;
+        let published = if let Some(prepared_at) = persisted_at {
+            prepared.publish_with_persisted_history(owner, now, prepared_at)
+        } else if candidate.requires_retrieval_owner() {
+            prepared.publish_retaining_history(owner, now)
+        } else {
+            prepared.publish(owner, now)
+        }
+        .map_err(|source| {
+            Self::publication_error(&original_request, owner, history.enabled, source.into())
+        })?;
+        self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+            .await
+            .map_err(|source| {
+                SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
+                    receipt: Box::new(published.receipt().clone()),
+                    source: Box::new(source),
+                }
+            })?;
+        Ok(PublishedSharedTerminalCandidateV1 {
+            candidate,
+            published,
+        })
+    }
+
+    fn publication_error(
+        request: &LearningArtifactPublishRequestV1,
+        owner: &LearningArtifactOwnerService,
+        history_enabled: bool,
+        source: SharedTerminalCellError,
+    ) -> SharedTerminalCellError {
+        let receipt = match owner.acknowledged_publication_receipt(request) {
+            Ok(Some(receipt)) => receipt,
+            current => {
+                let original = history_enabled
+                    .then(|| Self::stored_acknowledgment(owner, &request.operation_id))
+                    .flatten();
+                match original {
+                    Some(receipt) => receipt,
+                    None => {
+                        return match current {
+                            Ok(_) => source,
+                            Err(error) => SharedTerminalPublicationErrorV1::from(error).into(),
+                        };
+                    }
+                }
+            }
+        };
+        SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
+            receipt: Box::new(receipt),
+            source: Box::new(source),
+        }
+    }
+
+    fn stored_acknowledgment(
+        owner: &LearningArtifactOwnerService,
+        operation_id: &StableId,
+    ) -> Option<ArtifactPublicationReceiptV1> {
+        let saved = owner.publication_history(operation_id).ok().flatten()?;
+        if &saved.binding().operation_id != operation_id {
+            return None;
+        }
+        let history = SharedRetrievalPublicationHistoryV1::decode(saved.bytes()).ok()?;
+        if history.operation_id() != operation_id {
+            return None;
+        }
+        let receipt = history.original_acknowledgment(owner).ok()?;
+        (&receipt.operation_id == operation_id).then_some(receipt)
     }
 
     /// Reopen the actual published snapshot and payload. The V2 manifest, its
@@ -358,14 +540,18 @@ impl AgentdSharedReplayHostV1 {
         self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
             .await?;
         let now = clock.now()?;
-        let current = owner
-            .current_registry_view(now)
-            .map_err(SharedTerminalPublicationErrorV1::from)?;
-        let loaded = publication
+        let current = if publication.published.requires_anchored_owner() {
+            owner.anchored_current_registry_view(now)
+        } else {
+            owner.current_registry_view(now)
+        }
+        .map_err(SharedTerminalPublicationErrorV1::from)?;
+        let mut loaded = publication
             .published
             .load(snapshot, payload, current, now)?;
         self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
             .await?;
+        loaded.revalidate_anchored_owner(owner, clock.now()?)?;
         Ok(PublishedSharedTerminalModelV1 {
             candidate: publication.candidate,
             loaded,
@@ -418,7 +604,12 @@ impl AgentdSharedReplayHostV1 {
                 return Err(error);
             }
         };
-        let current = match owner.current_registry_view(now) {
+        let current_result = if model.loaded.requires_anchored_owner() {
+            owner.anchored_current_registry_view(now)
+        } else {
+            owner.current_registry_view(now)
+        };
+        let current = match current_result {
             Ok(current) => current,
             Err(error) => {
                 model.loaded.close();

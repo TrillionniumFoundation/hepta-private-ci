@@ -10,6 +10,8 @@ use codex_hepta_intuition::RiskClass;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 use super::*;
 
@@ -193,4 +195,31 @@ fn intuition_policy_admission_explicit_compatibility_does_not_fabricate_a_receip
     )
     .expect_err("compatibility failure");
     assert!(matches!(error, AgentdError::Protocol(_)));
+}
+
+#[test]
+fn intuition_policy_admission_failure_after_final_binding_retains_original_receipt() {
+    let expected = slow_path_receipt();
+    let admitted = finish_canonical_admission(
+        Ok(AgentdIntelligenceAdmittedOutcomeV1::SlowPath),
+        Some(expected.clone()),
+    )
+    .expect("complete authenticated policy envelope binding fixture");
+    // This tests the shared error envelope only; a slow-path result does not
+    // enter the physical Ready caller or establish a production permission.
+    let error = admitted.retain_post_policy_failure(AgentdError::Protocol(
+        "actual downstream submission outcome unavailable".to_owned(),
+    ));
+    let AgentdError::IntuitionPolicy(service) = error else {
+        panic!("lost acknowledged policy envelope after final admission");
+    };
+    assert_eq!(service.acknowledged_policy_receipt(), Some(&expected));
+    let AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy { receipt, source } = *service
+    else {
+        panic!("lost post-policy error classification");
+    };
+    assert_eq!(receipt, expected);
+    assert!(matches!(*source, AgentdError::Protocol(ref detail)
+        if detail == "actual downstream submission outcome unavailable"));
+    assert_eq!(admitted.policy_receipt(), Some(&expected));
 }

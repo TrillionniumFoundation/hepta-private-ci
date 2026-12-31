@@ -1,6 +1,7 @@
 use crate::auth::SharedAuthProvider;
 use crate::common::ResponseStream;
 use crate::common::ResponsesApiRequest;
+use crate::dispatch_metadata::RequestDispatchGuard;
 use crate::dispatch_metadata::RequestDispatchMetadata;
 use crate::encoded_body_observer::EncodedRequestBodyObserver;
 use crate::endpoint::session::EndpointSession;
@@ -61,6 +62,13 @@ impl<T: HttpTransport> ResponsesClient<T> {
             sse_telemetry: sse,
             redact_response_diagnostics: self.redact_response_diagnostics,
         }
+    }
+
+    /// Rechecks actual host configuration after encoding/auth and before every send.
+    /// The provider retry policy is unchanged; each retry checks the same observation.
+    pub fn with_dispatch_guard(mut self, guard: Arc<dyn RequestDispatchGuard>) -> Self {
+        self.session = self.session.with_dispatch_guard(guard);
+        self
     }
 
     /// Keeps response metrics while excluding provider-controlled diagnostic payloads.
@@ -242,3 +250,7 @@ enum StreamRetryMode {
     ProviderDefault,
     SingleTransportAttempt(RequestDispatchMetadata),
 }
+
+#[cfg(test)]
+#[path = "responses_dispatch_guard_tests.rs"]
+mod dispatch_guard_tests;

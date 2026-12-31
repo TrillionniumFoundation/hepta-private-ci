@@ -14,6 +14,8 @@ mod durability;
 mod durable_publish;
 mod error;
 mod lease;
+#[cfg(any(feature = "hia-native", test))]
+mod lifecycle_transition;
 mod lock_telemetry;
 mod matrix;
 mod model;
@@ -38,6 +40,8 @@ mod signed_intent;
 mod supervisor;
 mod supervisor_qualification;
 mod tick;
+#[cfg(feature = "hia-native")]
+mod tick_native;
 mod writer_handoff;
 
 #[cfg(all(test, feature = "qualification"))]

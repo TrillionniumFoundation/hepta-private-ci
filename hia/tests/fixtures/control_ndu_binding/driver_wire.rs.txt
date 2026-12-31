@@ -1,0 +1,52 @@
+use crate::planner::*;
+use codex_hepta_types::{Digest32,Generation,StableId};
+pub struct Reader<'a> { bytes: &'a [u8], at: usize }
+impl<'a> Reader<'a> {
+    pub fn new(bytes: &'a [u8]) -> Self { Self { bytes, at: 0 } }
+    pub fn take(&mut self, size: usize) -> &'a [u8] {
+        let end=self.at.checked_add(size).expect("wire size");
+        let value=self.bytes.get(self.at..end).expect("wire extent");self.at=end;value
+    }
+    pub fn q(&mut self)->u64 {u64::from_le_bytes(self.take(8).try_into().expect("word"))}
+    pub fn count(&mut self)->usize {usize::try_from(self.q()).expect("usize64")}
+    pub fn id(&mut self)->StableId {
+        let size=self.count();StableId::new(std::str::from_utf8(self.take(size)).expect("ASCII")).expect("ID")
+    }
+    pub fn digest(&mut self)->Digest32 {Digest32::from_array(self.take(32).try_into().expect("digest"))}
+    pub fn end(&self) {assert_eq!(self.at,self.bytes.len());}
+}
+pub fn records(raw:&[u8])->Vec<&[u8]> {
+    let mut reader=Reader::new(raw);let count=reader.count();let mut values=Vec::new();
+    for _ in 0..count {let n=reader.count();values.push(reader.take(n));} reader.end();values
+}
+pub fn write_records(records:&[Vec<u8>])->Vec<u8> {
+    let mut out=(records.len() as u64).to_le_bytes().to_vec();
+    for value in records {out.extend_from_slice(&(value.len() as u64).to_le_bytes());out.extend_from_slice(value);}
+    out
+}
+
+pub fn binding(raw: &[u8]) -> NduPlanEvaluationInputV1 {
+    let mut r=Reader::new(raw);
+    let objective_digest=r.digest();let evaluation_policy_digest=r.digest();
+    let evaluation_digest=r.digest();let uncertainty_digest=r.digest();
+    let body_generation=Generation::new(r.q()).expect("generation");
+    let disposition=disposition(r.q());
+    let advisory_candidate_id=match r.q(){0=>None,1=>Some(r.id()),_=>panic!("presence")};
+    let count=r.count();let evaluated_candidate_ids=(0..count).map(|_|r.id()).collect();
+    let count=r.count();let rejected_candidate_ids=(0..count).map(|_|r.id()).collect();
+    let count=r.count();let pareto_candidate_ids=(0..count).map(|_|r.id()).collect();
+    r.end();
+    NduPlanEvaluationInputV1 {objective_digest,body_generation,evaluation_policy_digest,evaluation_digest,
+        evaluated_candidate_ids,rejected_candidate_ids,pareto_candidate_ids,advisory_candidate_id,
+        uncertainty_digest,disposition}
+}
+pub fn disposition(value:u64)->PlanningEvaluationDispositionV1 {
+    match value {
+        0=>PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain,
+        1=>PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
+        2=>PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath,
+        3=>PlanningEvaluationDispositionV1::ScalarizedRecommendation,
+        4=>PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath,
+        _=>panic!("disposition"),
+    }
+}

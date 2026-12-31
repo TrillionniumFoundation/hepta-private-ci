@@ -1,0 +1,533 @@
+hia-asm.v1 hepta.hia.program.v9 codex_agentd_intuition_parity
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  workspace_size:usize = buffer.len(workspace)
+  minimum:usize = const() {"value":320}
+  empty:usize = const() {"value":0}
+  source_ok:bool = compare.ge(source_size,minimum)
+  workspace_ok:bool = compare.eq(workspace_size,empty)
+  shape_ok:bool = bool.and(source_ok,workspace_ok)
+  branch shape_ok analyze(source,output) invalid()
+block analyze(asource:readbuf,aoutput:mutbuf)
+  result:u64 = call(asource) {"function":"analyze_packet"}
+  invalid_result:u64 = const() {"value":18446744073709551615}
+  valid:bool = compare.ne(result,invalid_result)
+  branch valid capacity(asource,aoutput,result) invalid()
+block capacity(csource:readbuf,coutput:mutbuf,cresult:u64)
+  csize:usize = buffer.len(csource)
+  reply_prefix:usize = const() {"value":320}
+  required:usize = int.add.checked(csize,reply_prefix)
+  available:usize = buffer.len(coutput)
+  fits:bool = compare.ge(available,required)
+  branch fits emit(csource,coutput,cresult,required) short()
+block emit(esource:readbuf,eoutput:mutbuf,eresult:u64,erequired:usize)
+  _ = call(esource,eoutput,eresult) {"function":"emit_reply"}
+  written:u32 = int.cast(erequired) {"mode":"checked"}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn analyze_packet(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  version_at:usize = const() {"value":0}
+  version:u64 = buffer.load.u64.le(source,version_at)
+  operation_at:usize = const() {"value":8}
+  operation:u64 = buffer.load.u64.le(source,operation_at)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  version_ok:bool = compare.eq(version,one)
+  operation_ok:bool = compare.le(operation,two)
+  fields_ok:bool = bool.and(version_ok,operation_ok)
+  branch fields_ok dispatch(source,operation) invalid()
+block dispatch(ds:readbuf,dop:u64)
+  zero:u64 = const() {"value":0}
+  beginning:bool = compare.eq(dop,zero)
+  branch beginning begin(ds) continuation(ds)
+block begin(bs:readbuf)
+  beginning_result:u64 = call(bs) {"function":"analyze_begin"}
+  ret(beginning_result)
+block continuation(cs:readbuf)
+  continuation_result:u64 = call(cs) {"function":"analyze_continuation"}
+  ret(continuation_result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn analyze_begin(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  size:usize = buffer.len(source)
+  exact_size:usize = const() {"value":320}
+  exact:bool = compare.eq(size,exact_size)
+  branch exact fields(source) invalid()
+block fields(fs:readbuf)
+  canonical_at:usize = const() {"value":16}
+  canonical:u64 = buffer.load.u64.le(fs,canonical_at)
+  authenticated_at:usize = const() {"value":24}
+  authenticated:u64 = buffer.load.u64.le(fs,authenticated_at)
+  probability_at:usize = const() {"value":32}
+  probability:u64 = buffer.load.u64.le(fs,probability_at)
+  canonical_length_at:usize = const() {"value":48}
+  canonical_length:u64 = buffer.load.u64.le(fs,canonical_length_at)
+  authenticated_length_at:usize = const() {"value":56}
+  authenticated_length:u64 = buffer.load.u64.le(fs,authenticated_length_at)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  id_max:u64 = const() {"value":128}
+  probability_max:u64 = const() {"value":4294967296}
+  canonical_tag_ok:bool = compare.le(canonical,four)
+  authenticated_tag_ok:bool = compare.le(authenticated,two)
+  canonical_selected:bool = compare.eq(canonical,zero)
+  authenticated_selected:bool = compare.eq(authenticated,zero)
+  canonical_nonempty:bool = compare.ge(canonical_length,one)
+  canonical_bounded:bool = compare.le(canonical_length,id_max)
+  canonical_id_ok:bool = bool.and(canonical_nonempty,canonical_bounded)
+  probability_ok:bool = compare.le(probability,probability_max)
+  canonical_selected_ok:bool = bool.and(canonical_id_ok,probability_ok)
+  canonical_empty:bool = compare.eq(canonical_length,zero)
+  probability_zero:bool = compare.eq(probability,zero)
+  canonical_terminal_ok:bool = bool.and(canonical_empty,probability_zero)
+  canonical_meta_ok:bool = select(canonical_selected,canonical_selected_ok,canonical_terminal_ok)
+  authenticated_nonempty:bool = compare.ge(authenticated_length,one)
+  authenticated_bounded:bool = compare.le(authenticated_length,id_max)
+  authenticated_id_ok:bool = bool.and(authenticated_nonempty,authenticated_bounded)
+  authenticated_empty:bool = compare.eq(authenticated_length,zero)
+  authenticated_meta_ok:bool = select(authenticated_selected,authenticated_id_ok,authenticated_empty)
+  tags_ok:bool = bool.and(canonical_tag_ok,authenticated_tag_ok)
+  metadata_ok:bool = bool.and(canonical_meta_ok,authenticated_meta_ok)
+  all_ok:bool = bool.and(tags_ok,metadata_ok)
+  branch all_ok classify(fs,canonical,authenticated,canonical_length,authenticated_length,probability) invalid()
+block classify(cs:readbuf,cc:u64,ca:u64,cl:u64,al:u64,cp:u64)
+  selected_tag:u64 = const() {"value":0}
+  selected:bool = compare.eq(cc,selected_tag)
+  branch selected selected_class(cs,ca,cl,al,cp) terminal_class(cc,ca)
+block terminal_class(tc:u64,ta:u64)
+  abstained:u64 = const() {"value":1}
+  slow:u64 = const() {"value":2}
+  outer_abstained:u64 = const() {"value":3}
+  inner_abstained:bool = compare.eq(tc,abstained)
+  is_outer_abstained:bool = compare.eq(tc,outer_abstained)
+  is_abstained:bool = bool.or(inner_abstained,is_outer_abstained)
+  expected:u64 = select(is_abstained,abstained,slow)
+  class_matches:bool = compare.eq(expected,ta)
+  class_match_reason:u64 = const() {"value":1}
+  class_mismatch_reason:u64 = const() {"value":2}
+  terminal_result:u64 = select(class_matches,class_match_reason,class_mismatch_reason)
+  ret(terminal_result)
+block selected_class(ss:readbuf,sa:u64,scl:u64,sal:u64,sp:u64)
+  selected_auth:u64 = const() {"value":0}
+  auth_selected:bool = compare.eq(sa,selected_auth)
+  branch auth_selected lengths(ss,scl,sal,sp) class_mismatch()
+block lengths(ls:readbuf,ll:u64,lr:u64,lp:u64)
+  same_length:bool = compare.eq(ll,lr)
+  branch same_length ids(ls,ll,lp) id_mismatch()
+block ids(isource:readbuf,ilength:u64,iprobability:u64)
+  left_at:usize = const() {"value":64}
+  right_at:usize = const() {"value":192}
+  id_size:usize = int.cast(ilength) {"mode":"checked"}
+  ids_equal:bool = call(isource,left_at,right_at,id_size) {"function":"bytes_equal"}
+  branch ids_equal nonzero(iprobability) id_mismatch()
+block nonzero(np:u64)
+  zero_probability:u64 = const() {"value":0}
+  positive:bool = compare.gt(np,zero_probability)
+  continue_reason:u64 = const() {"value":0}
+  zero_probability_reason:u64 = const() {"value":4}
+  selected_result:u64 = select(positive,continue_reason,zero_probability_reason)
+  ret(selected_result)
+block class_mismatch()
+  class_bad:u64 = const() {"value":2}
+  ret(class_bad)
+block id_mismatch()
+  id_bad:u64 = const() {"value":3}
+  ret(id_bad)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn analyze_continuation(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  header_reserved_start:usize = const() {"value":32}
+  header_reserved_end:usize = const() {"value":64}
+  header_ok:bool = call(source,header_reserved_start,header_reserved_end) {"function":"zero_range"}
+  state_ok:bool = call(source) {"function":"state_valid"}
+  position_at:usize = const() {"value":24}
+  position:u64 = buffer.load.u64.le(source,position_at)
+  processed_at:usize = const() {"value":88}
+  processed:u64 = buffer.load.u64.le(source,processed_at)
+  position_ok:bool = compare.eq(position,processed)
+  first_ok:bool = bool.and(header_ok,state_ok)
+  all_ok:bool = bool.and(first_ok,position_ok)
+  branch all_ok dispatch(source) invalid()
+block dispatch(ds:readbuf)
+  operation_at:usize = const() {"value":8}
+  operation:u64 = buffer.load.u64.le(ds,operation_at)
+  finish_tag:u64 = const() {"value":2}
+  finishing:bool = compare.eq(operation,finish_tag)
+  branch finishing finish(ds) feed(ds)
+block finish(fs:readbuf)
+  finish_size:usize = buffer.len(fs)
+  exact_finish_size:usize = const() {"value":320}
+  finish_count_at:usize = const() {"value":16}
+  finish_count:u64 = buffer.load.u64.le(fs,finish_count_at)
+  finish_total_at:usize = const() {"value":80}
+  finish_total:u64 = buffer.load.u64.le(fs,finish_total_at)
+  finish_processed_at:usize = const() {"value":88}
+  finish_processed:u64 = buffer.load.u64.le(fs,finish_processed_at)
+  zero:u64 = const() {"value":0}
+  finish_extent_ok:bool = compare.eq(finish_size,exact_finish_size)
+  finish_count_ok:bool = compare.eq(finish_count,zero)
+  finish_complete:bool = compare.eq(finish_total,finish_processed)
+  finish_first_ok:bool = bool.and(finish_extent_ok,finish_count_ok)
+  finish_ok:bool = bool.and(finish_first_ok,finish_complete)
+  branch finish_ok final_decision(fs) invalid()
+block final_decision(fds:readbuf)
+  first_seen_at:usize = const() {"value":96}
+  first_seen:u64 = buffer.load.u64.le(fds,first_seen_at)
+  no_first:u64 = const() {"value":0}
+  unique_reason:u64 = const() {"value":7}
+  missing_reason:u64 = const() {"value":8}
+  seen:bool = compare.ne(first_seen,no_first)
+  final_result:u64 = select(seen,unique_reason,missing_reason)
+  ret(final_result)
+block feed(es:readbuf)
+  count_at:usize = const() {"value":16}
+  count:u64 = buffer.load.u64.le(es,count_at)
+  total_at:usize = const() {"value":80}
+  total:u64 = buffer.load.u64.le(es,total_at)
+  previous_at:usize = const() {"value":88}
+  previous:u64 = buffer.load.u64.le(es,previous_at)
+  one:u64 = const() {"value":1}
+  packet_max:u64 = const() {"value":64}
+  count_nonzero:bool = compare.ge(count,one)
+  count_bounded:bool = compare.le(count,packet_max)
+  remaining:u64 = int.sub.checked(total,previous)
+  count_available:bool = compare.le(count,remaining)
+  count_first_ok:bool = bool.and(count_nonzero,count_bounded)
+  count_ok:bool = bool.and(count_first_ok,count_available)
+  branch count_ok extent(es,count) invalid()
+block extent(xs:readbuf,xc:u64)
+  count_size:usize = int.cast(xc) {"mode":"checked"}
+  row_size:usize = const() {"value":144}
+  fixed_size:usize = const() {"value":320}
+  rows_size:usize = int.mul.checked(count_size,row_size)
+  expected_size:usize = int.add.checked(fixed_size,rows_size)
+  actual_size:usize = buffer.len(xs)
+  exact_extent:bool = compare.eq(actual_size,expected_size)
+  branch exact_extent scan(xs) invalid()
+block scan(ss:readbuf)
+  scanned:u64 = call(ss) {"function":"scan_rows"}
+  ret(scanned)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn state_valid(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  version_at:usize = const() {"value":64}
+  version:u64 = buffer.load.u64.le(source,version_at)
+  phase_at:usize = const() {"value":72}
+  phase:u64 = buffer.load.u64.le(source,phase_at)
+  total_at:usize = const() {"value":80}
+  total:u64 = buffer.load.u64.le(source,total_at)
+  processed_at:usize = const() {"value":88}
+  processed:u64 = buffer.load.u64.le(source,processed_at)
+  first_at:usize = const() {"value":96}
+  first:u64 = buffer.load.u64.le(source,first_at)
+  length_at:usize = const() {"value":104}
+  length:u64 = buffer.load.u64.le(source,length_at)
+  probability_at:usize = const() {"value":112}
+  probability:u64 = buffer.load.u64.le(source,probability_at)
+  reason_at:usize = const() {"value":120}
+  reason:u64 = buffer.load.u64.le(source,reason_at)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  maximum_length:u64 = const() {"value":128}
+  maximum_probability:u64 = const() {"value":4294967296}
+  version_ok:bool = compare.eq(version,one)
+  phase_ok:bool = compare.eq(phase,zero)
+  processed_ok:bool = compare.le(processed,total)
+  first_ok:bool = compare.le(first,processed)
+  length_nonempty:bool = compare.ge(length,one)
+  length_bounded:bool = compare.le(length,maximum_length)
+  probability_nonzero:bool = compare.ge(probability,one)
+  probability_bounded:bool = compare.le(probability,maximum_probability)
+  reason_ok:bool = compare.eq(reason,zero)
+  reserved_start:usize = const() {"value":128}
+  reserved_end:usize = const() {"value":192}
+  reserved_ok:bool = call(source,reserved_start,reserved_end) {"function":"zero_range"}
+  ok0:bool = bool.and(version_ok,phase_ok)
+  ok1:bool = bool.and(processed_ok,first_ok)
+  ok2:bool = bool.and(length_nonempty,length_bounded)
+  ok3:bool = bool.and(probability_nonzero,probability_bounded)
+  ok4:bool = bool.and(reason_ok,reserved_ok)
+  ok5:bool = bool.and(ok0,ok1)
+  ok6:bool = bool.and(ok2,ok3)
+  ok7:bool = bool.and(ok5,ok6)
+  result:bool = bool.and(ok7,ok4)
+  ret(result)
+end
+fn scan_rows(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  count_at:usize = const() {"value":16}
+  count:u64 = buffer.load.u64.le(source,count_at)
+  prior_first_at:usize = const() {"value":96}
+  prior_first:u64 = buffer.load.u64.le(source,prior_first_at)
+  target_length_at:usize = const() {"value":104}
+  target_length:u64 = buffer.load.u64.le(source,target_length_at)
+  zero:u64 = const() {"value":0}
+  jump loop(source,count,prior_first,target_length,zero,zero)
+block loop(ls:readbuf,lc:u64,lp:u64,lt:u64,index:u64,new_first:u64)
+  more:bool = compare.lt(index,lc)
+  branch more row(ls,lc,lp,lt,index,new_first) done(lc,new_first)
+block row(rs:readbuf,rc:u64,rp:u64,rt:u64,ri:u64,rf:u64)
+  row_index:usize = int.cast(ri) {"mode":"checked"}
+  row_width:usize = const() {"value":144}
+  rows_at:usize = const() {"value":320}
+  row_displacement:usize = int.mul.checked(row_index,row_width)
+  row_at:usize = int.add.checked(rows_at,row_displacement)
+  row_length:u64 = buffer.load.u64.le(rs,row_at)
+  length_one:u64 = const() {"value":1}
+  length_max:u64 = const() {"value":128}
+  row_nonempty:bool = compare.ge(row_length,length_one)
+  row_bounded:bool = compare.le(row_length,length_max)
+  row_valid:bool = bool.and(row_nonempty,row_bounded)
+  branch row_valid length(rs,rc,rp,rt,ri,rf,row_at,row_length) invalid()
+block length(ks:readbuf,kc:u64,kp:u64,kt:u64,ki:u64,kf:u64,ka:usize,kl:u64)
+  length_matches:bool = compare.eq(kl,kt)
+  branch length_matches id(ks,kc,kp,kt,ki,kf,ka) advance(ks,kc,kp,kt,ki,kf)
+block id(ids:readbuf,idc:u64,idp:u64,idt:u64,idi:u64,idf:u64,ida:usize)
+  id_offset:usize = const() {"value":16}
+  target_at:usize = const() {"value":192}
+  id_at:usize = int.add.checked(ida,id_offset)
+  id_length:usize = int.cast(idt) {"mode":"checked"}
+  id_matches:bool = call(ids,id_at,target_at,id_length) {"function":"bytes_equal"}
+  branch id_matches matching(ids,idc,idp,idt,idi,idf,ida) advance(ids,idc,idp,idt,idi,idf)
+block matching(ms:readbuf,mc:u64,mp:u64,mt:u64,mi:u64,mf:u64,ma:usize)
+  not_seen:u64 = const() {"value":0}
+  previous_hit:bool = compare.ne(mp,not_seen)
+  local_hit:bool = compare.ne(mf,not_seen)
+  duplicate:bool = bool.or(previous_hit,local_hit)
+  branch duplicate duplicate_found(mi,mf) probability(ms,mc,mp,mt,mi,ma)
+block duplicate_found(di:u64,df:u64)
+  duplicate_step:u64 = const() {"value":1}
+  duplicate_reason:u64 = const() {"value":6}
+  duplicate_consumed:u64 = int.add.checked(di,duplicate_step)
+  duplicate_result:u64 = call(duplicate_reason,duplicate_consumed,df) {"function":"pack_result"}
+  ret(duplicate_result)
+block probability(ps:readbuf,pc:u64,pp:u64,pt:u64,pi:u64,pa:usize)
+  probability_offset:usize = const() {"value":8}
+  probability_at:usize = int.add.checked(pa,probability_offset)
+  row_probability:u64 = buffer.load.u64.le(ps,probability_at)
+  probability_max:u64 = const() {"value":4294967296}
+  probability_valid:bool = compare.le(row_probability,probability_max)
+  branch probability_valid compare_probability(ps,pc,pp,pt,pi,row_probability) invalid()
+block compare_probability(qs:readbuf,qc:u64,qp:u64,qt:u64,qi:u64,qv:u64)
+  canonical_probability_at:usize = const() {"value":112}
+  canonical_probability:u64 = buffer.load.u64.le(qs,canonical_probability_at)
+  match_step:u64 = const() {"value":1}
+  match_index:u64 = int.add.checked(qi,match_step)
+  probability_matches:bool = compare.eq(qv,canonical_probability)
+  branch probability_matches loop(qs,qc,qp,qt,match_index,match_index) probability_mismatch(match_index)
+block probability_mismatch(pmi:u64)
+  probability_mismatch_reason:u64 = const() {"value":5}
+  probability_mismatch_result:u64 = call(probability_mismatch_reason,pmi,pmi) {"function":"pack_result"}
+  ret(probability_mismatch_result)
+block advance(ns:readbuf,nc:u64,np:u64,nt:u64,ni:u64,nf:u64)
+  next_step:u64 = const() {"value":1}
+  next_index:u64 = int.add.checked(ni,next_step)
+  jump loop(ns,nc,np,nt,next_index,nf)
+block done(dc:u64,first_local:u64)
+  continue_reason:u64 = const() {"value":0}
+  done_result:u64 = call(continue_reason,dc,first_local) {"function":"pack_result"}
+  ret(done_result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn pack_result(reason:u64,consumed:u64,first:u64) -> (u64) effects(trap) entry(entry)
+block entry(reason:u64,consumed:u64,first:u64)
+  consumed_scale:u64 = const() {"value":256}
+  first_scale:u64 = const() {"value":65536}
+  consumed_field:u64 = int.mul.checked(consumed,consumed_scale)
+  first_field:u64 = int.mul.checked(first,first_scale)
+  low:u64 = int.add.checked(reason,consumed_field)
+  result:u64 = int.add.checked(low,first_field)
+  ret(result)
+end
+fn bytes_equal(source:readbuf,left:usize,right:usize,size:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,left:usize,right:usize,size:usize)
+  start:usize = const() {"value":0}
+  jump loop(source,left,right,size,start)
+block loop(ls:readbuf,ll:usize,lr:usize,ln:usize,index:usize)
+  more:bool = compare.lt(index,ln)
+  branch more compare_bytes(ls,ll,lr,ln,index) equal()
+block compare_bytes(cs:readbuf,cl:usize,cr:usize,cn:usize,ci:usize)
+  left_at:usize = int.add.checked(cl,ci)
+  right_at:usize = int.add.checked(cr,ci)
+  left_byte:u8 = buffer.load(cs,left_at)
+  right_byte:u8 = buffer.load(cs,right_at)
+  same:bool = compare.eq(left_byte,right_byte)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(ci,step)
+  branch same loop(cs,cl,cr,cn,next) unequal()
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block unequal()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn zero_range(source:readbuf,start:usize,end_at:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,end_at:usize)
+  jump loop(source,start,end_at)
+block loop(ls:readbuf,index:usize,stop:usize)
+  more:bool = compare.lt(index,stop)
+  branch more inspect(ls,index,stop) yes()
+block inspect(isource:readbuf,ii:usize,it:usize)
+  byte:u8 = buffer.load(isource,ii)
+  zero:u8 = const() {"value":0}
+  step:usize = const() {"value":1}
+  empty:bool = compare.eq(byte,zero)
+  next:usize = int.add.checked(ii,step)
+  branch empty loop(isource,next,it) no()
+block yes()
+  accepted:bool = const() {"value":true}
+  ret(accepted)
+block no()
+  rejected:bool = const() {"value":false}
+  ret(rejected)
+end
+fn emit_reply(source:readbuf,output:mutbuf,result:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,result:u64)
+  mask:u64 = const() {"value":255}
+  shift8:u64 = const() {"value":8}
+  shift16:u64 = const() {"value":16}
+  reason:u64 = bit.and(result,mask)
+  consumed_shifted:u64 = int.shr.checked(result,shift8)
+  consumed:u64 = bit.and(consumed_shifted,mask)
+  first_local:u64 = int.shr.checked(result,shift16)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  seven:u64 = const() {"value":7}
+  pending:bool = compare.eq(reason,zero)
+  class_match:bool = compare.eq(reason,one)
+  unique_match:bool = compare.eq(reason,seven)
+  matched:bool = bool.or(class_match,unique_match)
+  terminal_phase:u64 = select(matched,one,two)
+  phase:u64 = select(pending,zero,terminal_phase)
+  operation_at:usize = const() {"value":8}
+  operation:u64 = buffer.load.u64.le(source,operation_at)
+  beginning:bool = compare.eq(operation,zero)
+  branch beginning initial(source,output,phase,reason,consumed,operation) subsequent(source,output,phase,reason,consumed,operation,first_local)
+block initial(bs:readbuf,bo:mutbuf,bphase:u64,breason:u64,bconsumed:u64,bop:u64)
+  begin_total_at:usize = const() {"value":40}
+  begin_total:u64 = buffer.load.u64.le(bs,begin_total_at)
+  begin_length_at:usize = const() {"value":48}
+  begin_length:u64 = buffer.load.u64.le(bs,begin_length_at)
+  begin_probability_at:usize = const() {"value":32}
+  begin_probability:u64 = buffer.load.u64.le(bs,begin_probability_at)
+  initial_zero:u64 = const() {"value":0}
+  begin_target:usize = const() {"value":64}
+  jump emit(bs,bo,bphase,breason,bconsumed,bop,begin_total,initial_zero,initial_zero,begin_length,begin_probability,begin_target)
+block subsequent(ss:readbuf,so:mutbuf,sphase:u64,sreason:u64,sconsumed:u64,sop:u64,sfirst_local:u64)
+  state_total_at:usize = const() {"value":80}
+  state_total:u64 = buffer.load.u64.le(ss,state_total_at)
+  state_processed_at:usize = const() {"value":88}
+  state_processed:u64 = buffer.load.u64.le(ss,state_processed_at)
+  state_first_at:usize = const() {"value":96}
+  state_first:u64 = buffer.load.u64.le(ss,state_first_at)
+  state_length_at:usize = const() {"value":104}
+  state_length:u64 = buffer.load.u64.le(ss,state_length_at)
+  state_probability_at:usize = const() {"value":112}
+  state_probability:u64 = buffer.load.u64.le(ss,state_probability_at)
+  absent_local:u64 = const() {"value":0}
+  local_seen:bool = compare.ne(sfirst_local,absent_local)
+  updated_first:u64 = int.add.checked(state_processed,sfirst_local)
+  first:u64 = select(local_seen,updated_first,state_first)
+  processed:u64 = int.add.checked(state_processed,sconsumed)
+  continuation_target:usize = const() {"value":192}
+  jump emit(ss,so,sphase,sreason,sconsumed,sop,state_total,processed,first,state_length,state_probability,continuation_target)
+block emit(es:readbuf,eo:mutbuf,ephase:u64,ereason:u64,econsumed:u64,eop:u64,etotal:u64,eprocessed:u64,efirst:u64,elength:u64,eprobability:u64,etarget:usize)
+  _ = call(eo) {"function":"zero_reply_prefix"}
+  version:u64 = const() {"value":1}
+  header_version:usize = const() {"value":0}
+  _ = buffer.store.u64.le(eo,header_version,version)
+  header_operation:usize = const() {"value":8}
+  _ = buffer.store.u64.le(eo,header_operation,eop)
+  header_phase:usize = const() {"value":16}
+  _ = buffer.store.u64.le(eo,header_phase,ephase)
+  header_consumed:usize = const() {"value":24}
+  _ = buffer.store.u64.le(eo,header_consumed,econsumed)
+  header_processed:usize = const() {"value":32}
+  _ = buffer.store.u64.le(eo,header_processed,eprocessed)
+  header_first:usize = const() {"value":40}
+  _ = buffer.store.u64.le(eo,header_first,efirst)
+  header_reason:usize = const() {"value":48}
+  _ = buffer.store.u64.le(eo,header_reason,ereason)
+  state_version:usize = const() {"value":64}
+  _ = buffer.store.u64.le(eo,state_version,version)
+  state_phase:usize = const() {"value":72}
+  _ = buffer.store.u64.le(eo,state_phase,ephase)
+  out_state_total_at:usize = const() {"value":80}
+  _ = buffer.store.u64.le(eo,out_state_total_at,etotal)
+  out_state_processed_at:usize = const() {"value":88}
+  _ = buffer.store.u64.le(eo,out_state_processed_at,eprocessed)
+  out_state_first_at:usize = const() {"value":96}
+  _ = buffer.store.u64.le(eo,out_state_first_at,efirst)
+  out_state_length_at:usize = const() {"value":104}
+  _ = buffer.store.u64.le(eo,out_state_length_at,elength)
+  out_state_probability_at:usize = const() {"value":112}
+  _ = buffer.store.u64.le(eo,out_state_probability_at,eprobability)
+  state_reason:usize = const() {"value":120}
+  _ = buffer.store.u64.le(eo,state_reason,ereason)
+  target_output:usize = const() {"value":192}
+  target_size:usize = const() {"value":128}
+  _ = call(es,eo,etarget,target_output,target_size) {"function":"copy_bytes"}
+  echo_source:usize = const() {"value":0}
+  echo_output:usize = const() {"value":320}
+  echo_size:usize = buffer.len(es)
+  _ = call(es,eo,echo_source,echo_output,echo_size) {"function":"copy_bytes"}
+  ret()
+end
+fn zero_reply_prefix(output:mutbuf) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf)
+  start:usize = const() {"value":0}
+  jump loop(output,start)
+block loop(lo:mutbuf,index:usize)
+  stop:usize = const() {"value":320}
+  more:bool = compare.lt(index,stop)
+  branch more clear(lo,index) done()
+block clear(co:mutbuf,ci:usize)
+  zero:u8 = const() {"value":0}
+  step:usize = const() {"value":1}
+  _ = buffer.store(co,ci,zero)
+  next:usize = int.add.checked(ci,step)
+  jump loop(co,next)
+block done()
+  ret()
+end
+fn copy_bytes(source:readbuf,output:mutbuf,start:usize,destination:usize,size:usize) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,start:usize,destination:usize,size:usize)
+  initial:usize = const() {"value":0}
+  jump loop(source,output,start,destination,size,initial)
+block loop(ls:readbuf,lo:mutbuf,lstart:usize,ldest:usize,lsize:usize,index:usize)
+  more:bool = compare.lt(index,lsize)
+  branch more copy(ls,lo,lstart,ldest,lsize,index) done()
+block copy(cs:readbuf,co:mutbuf,cstart:usize,cdest:usize,csize:usize,ci:usize)
+  source_at:usize = int.add.checked(cstart,ci)
+  output_at:usize = int.add.checked(cdest,ci)
+  octet:u8 = buffer.load(cs,source_at)
+  _ = buffer.store(co,output_at,octet)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(ci,step)
+  jump loop(cs,co,cstart,cdest,csize,next)
+block done()
+  ret()
+end

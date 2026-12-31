@@ -1,0 +1,54 @@
+    fn finalize_exit(
+        &mut self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        runtime: &AgentRuntime<D::Process>,
+        exit: crate::ProcessExit,
+    ) -> Result<(), SupervisorError> {
+        let record = self.record(agent_id)?;
+        let fenced = runtime.fenced || record.lifecycle.generation != runtime.generation;
+        let lease = ProcessLease {
+            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+            agent_id: agent_id.clone(),
+            spawn_generation: runtime.spawn_generation,
+            release_id: runtime.release_id.clone(),
+            identity: runtime.identity.clone(),
+        };
+        slot.exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
+            .finish(record.layout.run_root(), &lease)?;
+        let mut generation = runtime.generation;
+        if !fenced {
+            let target = match record.lifecycle.lifecycle {
+                AgentLifecycle::Starting
+                    if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+                {
+                    Some(AgentLifecycle::Failed)
+                }
+                AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
+                AgentLifecycle::Running => Some(AgentLifecycle::Failed),
+                AgentLifecycle::Draining | AgentLifecycle::Failed => Some(AgentLifecycle::Stopped),
+                AgentLifecycle::Stopped => None,
+            };
+            if let Some(target) = target {
+                let next =
+                    self.registry
+                        .compare_and_transition(agent_id, runtime.generation, target)?;
+                generation = next.generation;
+                slot.event(next.generation, SupervisorEventKind::Lifecycle(target));
+            }
+        }
+        if !runtime.fenced && fenced {
+            slot.event(
+                runtime.generation,
+                SupervisorEventKind::GenerationFenced {
+                    runtime: runtime.generation,
+                    registry: record.lifecycle.generation,
+                },
+            );
+        }
+        slot.event(generation, SupervisorEventKind::Exited(exit));
+        slot.observed_exit = None;
+        slot.exit_lease_removal = None;
+        Ok(())
+    }

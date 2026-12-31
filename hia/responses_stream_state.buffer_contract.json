@@ -1,0 +1,317 @@
+{
+  "schema": "codex.hia.responses-stream-state-buffer-contract.v1",
+  "symbol": "codex_hia_responses_stream_state",
+  "source": "hia/responses_stream_state.hepta",
+  "source_sha256": "ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3",
+  "source_bytes": 15206,
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "input": {
+    "bytes": 64,
+    "endian": "little",
+    "words": [
+      {
+        "offset": 0,
+        "name": "version",
+        "values": [
+          1
+        ]
+      },
+      {
+        "offset": 8,
+        "name": "phase",
+        "range": [
+          0,
+          6
+        ]
+      },
+      {
+        "offset": 16,
+        "name": "retained_error",
+        "values": [
+          0,
+          1
+        ]
+      },
+      {
+        "offset": 24,
+        "name": "opcode",
+        "range": [
+          0,
+          10
+        ]
+      },
+      {
+        "offset": 32,
+        "name": "evidence",
+        "valid_bits": 7
+      },
+      {
+        "offset": 40,
+        "name": "reserved",
+        "values": [
+          0
+        ]
+      },
+      {
+        "offset": 48,
+        "name": "reserved",
+        "values": [
+          0
+        ]
+      },
+      {
+        "offset": 56,
+        "name": "reserved",
+        "values": [
+          0
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "retained_error_slot": 1,
+    "current_payload": 2,
+    "pending_send_ticket": 4,
+    "rules": [
+      "bit 0 equals retained_error",
+      "bit 1 is set exactly for opcodes 0, 1, 5, 6, 7, 8",
+      "bit 2 is set exactly for phases 2, 3, 4, 5",
+      "all higher bits are zero",
+      "retained_error is zero in phases 4, 5, 6",
+      "phase 6 rejects every opcode"
+    ]
+  },
+  "phases": {
+    "0": "Poll",
+    "1": "Frame",
+    "2": "AwaitMetadataSend",
+    "3": "AwaitEventSend",
+    "4": "AwaitCompletedSend",
+    "5": "AwaitTerminalSend",
+    "6": "Terminal"
+  },
+  "opcodes": {
+    "0": "PollFrame",
+    "1": "PollTransportError",
+    "2": "PollEof",
+    "3": "PollTimeout",
+    "4": "SkipFrame",
+    "5": "SaveError",
+    "6": "SendMetadata",
+    "7": "SendEvent",
+    "8": "SendCompleted",
+    "9": "SendSucceeded",
+    "10": "SendFailed"
+  },
+  "actions": {
+    "0": "ProcessFrame",
+    "1": "SendTransportError",
+    "2": "SendSavedError",
+    "3": "SendMissingCompleted",
+    "4": "SendIdleTimeout",
+    "5": "PollNext",
+    "6": "StoreLatestError",
+    "7": "SendMetadata",
+    "8": "SendEvent",
+    "9": "SendCompleted",
+    "10": "ResumeFrame",
+    "11": "Stop"
+  },
+  "transitions": [
+    {
+      "phase": 0,
+      "opcode": 0,
+      "action": 0,
+      "next_phase": 1,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 0,
+      "opcode": 1,
+      "action": 1,
+      "next_phase": 5,
+      "next_retained": 0
+    },
+    {
+      "phase": 0,
+      "opcode": 2,
+      "retained_error": 0,
+      "action": 3,
+      "next_phase": 5,
+      "next_retained": 0
+    },
+    {
+      "phase": 0,
+      "opcode": 2,
+      "retained_error": 1,
+      "action": 2,
+      "next_phase": 5,
+      "next_retained": 0
+    },
+    {
+      "phase": 0,
+      "opcode": 3,
+      "action": 4,
+      "next_phase": 5,
+      "next_retained": 0
+    },
+    {
+      "phase": 1,
+      "opcode": 4,
+      "action": 5,
+      "next_phase": 0,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 1,
+      "opcode": 5,
+      "action": 6,
+      "next_phase": 0,
+      "next_retained": 1
+    },
+    {
+      "phase": 1,
+      "opcode": 6,
+      "action": 7,
+      "next_phase": 2,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 1,
+      "opcode": 7,
+      "action": 8,
+      "next_phase": 3,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 1,
+      "opcode": 8,
+      "action": 9,
+      "next_phase": 4,
+      "next_retained": 0
+    },
+    {
+      "phase": 2,
+      "opcode": 9,
+      "action": 10,
+      "next_phase": 1,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 3,
+      "opcode": 9,
+      "action": 5,
+      "next_phase": 0,
+      "next_retained": "unchanged"
+    },
+    {
+      "phase": 4,
+      "opcode": 9,
+      "action": 11,
+      "next_phase": 6,
+      "next_retained": 0
+    },
+    {
+      "phase": 5,
+      "opcode": 9,
+      "action": 11,
+      "next_phase": 6,
+      "next_retained": 0
+    },
+    {
+      "phases": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "opcode": 10,
+      "action": 11,
+      "next_phase": 6,
+      "next_retained": 0
+    }
+  ],
+  "output": {
+    "bytes": 96,
+    "request_echo": {
+      "offset": 0,
+      "bytes": 64
+    },
+    "words": [
+      {
+        "offset": 64,
+        "name": "action",
+        "range": [
+          0,
+          11
+        ]
+      },
+      {
+        "offset": 72,
+        "name": "next_phase",
+        "range": [
+          0,
+          6
+        ]
+      },
+      {
+        "offset": 80,
+        "name": "next_retained_error",
+        "values": [
+          0,
+          1
+        ]
+      },
+      {
+        "offset": 88,
+        "name": "reserved",
+        "values": [
+          0
+        ]
+      }
+    ]
+  },
+  "returns": {
+    "success": 96,
+    "invalid": 4294967295,
+    "short_output": 4294967294
+  },
+  "memory": {
+    "input": "read only; exactly 64 bytes",
+    "workspace": "any capacity, every byte unchanged",
+    "output": "only first 96 bytes written on success; all bytes unchanged on refusal",
+    "validation_order": "validate the entire request, including transition legality, before output capacity",
+    "ownership": "three borrowed buffers must be non-overlapping; arbitrary buffer aliasing is outside this entry contract"
+  },
+  "scope": "Pure stream control decisions. Rust retains payload ownership, JSON parsing, transport polling, timers, channel effects, metadata extraction and diagnostics.",
+  "qualification": {
+    "native_abi": "pending",
+    "ordinary_entry_sequences": "pending",
+    "whole_product_native": false
+  },
+  "source_authority": {
+    "revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+    "path": "codex-rs/codex-api/src/sse/responses.rs",
+    "blob": "301e98005658abe75e43ea499881319aae368cf8",
+    "owner": "process_sse_with_treatment",
+    "preserved": [
+      "EOF sends the last saved business error, or missing-completed when absent",
+      "transport and timeout send the current error and discard earlier errors",
+      "bad JSON and no-event frames retain saved errors",
+      "a business error replaces the saved error without sending",
+      "metadata sends resume the same frame",
+      "ordinary event send failure stops",
+      "completed send success or failure stops without another poll"
+    ],
+    "sha256": "848a53239e9ad8c5325d6792238c62367c1020645c5dd1de0f343448419a3c35",
+    "bytes": 69206,
+    "github_source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/918b8065094a87d18cab06ebe080d551caa8ed96/codex-rs/codex-api/src/sse/responses.rs",
+    "provenance": "GitHub fetch_file at the exact revision/path returned the pinned blob; complete UTF-8 content independently matched the fixed byte count, Git blob and SHA256.",
+    "fixture": {
+      "path": "hia/tests/fixtures/responses_stream_state_original.rs.gz",
+      "bytes": 11397,
+      "sha256": "77924755b6f3731f9eced3ab14ac526c946340de86262b0ca4d2e58f1c470cdb",
+      "format": "gzip, complete original UTF-8 source"
+    }
+  }
+}

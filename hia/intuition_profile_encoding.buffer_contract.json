@@ -1,0 +1,70 @@
+{
+  "schema": "codex.hia.intuition-profile-encoding-buffer-contract.v1",
+  "module": "intuition_profile_encoding",
+  "source_bytes": 25337,
+  "source_sha256": "89b05300dd6fb249629eca6087a76e57e3e12f93fa2ea8d3c1e6837f08b68b9b",
+  "semantic_reference": "e89169b3154d62a3798496eb8aa608229952c8a0:codex-rs/hepta-intuition/src/{qualified,runtime_commitment}.rs",
+  "original_manifest": "hia/tests/fixtures/intuition_profile_encoding/manifest.json",
+  "request": {
+    "header_bytes": 32,
+    "words": [
+      "schema=1",
+      "operation=0 profile / 1 qualification",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "endian": "little",
+    "profile_id_at": 32,
+    "id_slot": "u64 length plus 128 zero-padded original StableId ASCII bytes",
+    "digests_at": 168,
+    "digest_count": 11,
+    "scalar_words_at": 520,
+    "scalar_order": [
+      "generation:u64 nonzero",
+      "valid_from:u64",
+      "expires_after:u64 >= valid_from",
+      "minimum_confidence:0..2^32 inclusive",
+      "maximum_ece_ppm:full u32",
+      "maximum_ood_false_acceptance_ppm:full u32",
+      "maximum_in_domain_score:0..2^32 inclusive",
+      "risk_rule:transport 13001..13003"
+    ],
+    "profile_bytes": 584,
+    "qualification_bytes": 616,
+    "qualification_profile_digest_at": 584,
+    "qualification_profile_digest": "Computed by the original standard hash over this same HIA-admitted profile preimage; the typed caller supplies it only after original shape validation. The HIA kernel does not implement SHA-256.",
+    "risk_rule_mapping": "HIA maps transport 13001/13002/13003 to canonical byte 0/1/2; the typed adapter only inversely admits the returned enum."
+  },
+  "reply": {
+    "header_bytes": 64,
+    "words": [
+      "schema=1",
+      "operation echo",
+      "source length",
+      "payload length",
+      0,
+      0,
+      0,
+      0
+    ],
+    "layout": "header, exact full source echo, canonical payload",
+    "strict_inverse": "Every original typed field, domain and width is decoded and compared before hashing; no fallback. Source immutability and unused output sentinel checked."
+  },
+  "maximum_source_bytes": 616,
+  "maximum_reply_bytes": 1225,
+  "workspace_bytes": 0,
+  "buffer_limit": 1048576,
+  "abi_rejection": {
+    "4294967295": "Invalid schema/op/shape/type/ID/padding/reserved or nonempty workspace; no writes.",
+    "4294967294": "Valid source with insufficient output capacity; no writes.",
+    "priority": "Input validation then complete dry sizing then output capacity then first write."
+  },
+  "whole_owner_migrated": false,
+  "retained_host_boundaries": [
+    "Original public profile-shape validation and exact error order",
+    "Standard SHA2 and digest chaining",
+    "Authentication, trust and signature verification",
+    "RNG and scorer/model execution",
+    "All writers and authority"
+  ]
+}

@@ -1,6 +1,9 @@
 //! Exact Float32 producer frames. Expected pins must come from the caller.
-use codex_hepta_types::{Digest32, Generation, StableId};
-use serde::{Deserialize, Serialize};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use serde::Deserialize;
+use serde::Serialize;
 
 pub type Result<T> = std::result::Result<T, String>;
 pub const Q24: i64 = 1 << 24;

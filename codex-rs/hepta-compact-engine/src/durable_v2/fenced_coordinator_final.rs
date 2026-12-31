@@ -146,6 +146,17 @@ impl MemoryCheckpointCoordinatorV2 {
             .await
     }
 
+    pub async fn read_current_checkpoint(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        now_unix_seconds: u64,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, CompactionCoordinatorErrorV2> {
+        self.inner
+            .read_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+            .await
+    }
+
     pub async fn recover_current_checkpoint(
         &self,
         scope_id: &str,

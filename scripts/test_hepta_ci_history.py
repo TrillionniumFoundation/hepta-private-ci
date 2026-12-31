@@ -220,6 +220,101 @@ class ExactHistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fetch_environment(self.checkout)
 
+    def blobless_checkout(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowAnySHA1InWant", "true")
+        self.checkout = self.root / "blobless-checkout"
+        self.git(
+            self.root,
+            "clone",
+            "-q",
+            "--no-tags",
+            "--no-checkout",
+            "--depth=1",
+            "--filter=blob:none",
+            "--branch",
+            "candidate",
+            self.source.as_uri(),
+            str(self.checkout),
+        )
+        self.git(self.checkout, "config", "maintenance.auto", "false")
+
+    def physical_objects(self):
+        # Enumerating stored objects never asks a promisor remote for an object.
+        return dict(
+            line.split()
+            for line in self.git(
+                self.checkout,
+                "cat-file",
+                "--batch-all-objects",
+                "--batch-check=%(objectname) %(objecttype)",
+            ).splitlines()
+        )
+
+    @patch.dict(os.environ, {"GH_TOKEN": ""})
+    def test_blobless_snapshot_uses_explicit_authenticated_shallow_fetch(self):
+        os.environ.pop("GIT_NO_LAZY_FETCH", None)
+        self.blobless_checkout()
+        self.assertNotIn(self.base, self.physical_objects())
+        before_config = self.git(self.checkout, "config", "--local", "--list")
+        before_refs = self.git(self.checkout, "show-ref")
+        with patch(
+            "scripts.hepta_ci_history.fetch_environment", wraps=fetch_environment
+        ) as authentication:
+            prepare(self.checkout, [self.head, self.base])
+        self.assertEqual(authentication.call_count, 1)
+        physical = self.physical_objects()
+        self.assertEqual(physical[self.base], "commit")
+        self.assertNotIn(self.common, physical)
+        self.assertNotIn(self.unrelated, physical)
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
+        self.assertEqual(
+            self.git(self.checkout, "config", "--local", "--list"), before_config
+        )
+        self.assertEqual(self.git(self.checkout, "show-ref"), before_refs)
+        self.assertEqual(
+            self.git(self.checkout, "rev-parse", "--is-shallow-repository"), "true"
+        )
+        self.archives_unselected()
+        self.git(
+            self.checkout,
+            "remote",
+            "set-url",
+            "origin",
+            (self.root / "unavailable-origin").as_uri(),
+        )
+        with patch(
+            "scripts.hepta_ci_history.fetch_environment", wraps=fetch_environment
+        ) as authentication:
+            prepare(self.checkout, [self.head, self.base])
+        authentication.assert_not_called()
+
+    @patch.dict(os.environ, {"GH_TOKEN": ""})
+    def test_transport_success_without_commit_objects_stops_without_lazy_fetch(self):
+        from scripts import hepta_ci_history as history
+
+        os.environ.pop("GIT_NO_LAZY_FETCH", None)
+        self.blobless_checkout()
+        self.assertNotIn(self.base, self.physical_objects())
+        original = history.git
+        fetches = []
+
+        def without_objects(repository, *arguments, **kwargs):
+            if arguments[0] == "fetch":
+                fetches.append(arguments)
+                return ""
+            return original(repository, *arguments, **kwargs)
+
+        with (
+            patch.object(history, "git", side_effect=without_objects),
+            self.assertRaisesRegex(ValueError, "not a commit object"),
+        ):
+            prepare(self.checkout, [self.head, self.base])
+        self.assertEqual(len(fetches), 1)
+        self.assertIn("--depth=1", fetches[0])
+        self.assertIn("--filter=blob:none", fetches[0])
+        self.assertNotIn(self.base, self.physical_objects())
+
 
 if __name__ == "__main__":
     unittest.main()

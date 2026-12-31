@@ -366,3 +366,204 @@ async fn valid_history_exceeding_memo_capacity_still_verifies_and_checks_uncache
     );
     cold.pool.close().await;
 }
+
+#[tokio::test]
+async fn projection_reuse_rechecks_each_current_stored_identity_and_rolls_back() {
+    for entity in [true, false] {
+        let temp = TempDir::new().expect("projection memo directory");
+        let owner = agent_id(200);
+        let owner_layout = layout(&temp, &owner);
+        let store = CognitiveStore::open(&owner_layout).await.expect("store");
+        let access = CognitiveAccess::agent_private(owner);
+        let scope = CognitiveScope::AgentPrivate;
+        let facts = facts();
+        let mut receipts = Vec::new();
+        for index in 0..2 {
+            let content = format!("projection memo {index}");
+            receipts.push(
+                store
+                    .remember_with_kg(
+                        &access,
+                        &source(
+                            scope.clone(),
+                            &format!("projection-source-{index}"),
+                            &content,
+                        ),
+                        &MemoryDraft {
+                            stable_key: format!("projection-memory-{index}"),
+                            revision: revision(scope.clone(), &content),
+                        },
+                        &facts,
+                    )
+                    .await
+                    .expect("actual repeated current scoped identities"),
+            );
+        }
+        receipts.sort_by(|left, right| {
+            left.memory
+                .id
+                .memory_id
+                .as_str()
+                .cmp(right.memory.id.memory_id.as_str())
+        });
+        let later = receipts.last().expect("second current memory");
+        // The query visits the other valid memory first and warms the same
+        // expected key. The later stored row must still be compared exactly.
+        tamper_stored_id(
+            &store,
+            later.memory.id.memory_id.as_str(),
+            1,
+            if entity { "spare" } else { "relation" },
+            entity,
+        )
+        .await;
+        let before: (i64, i64) = sqlx::query_as(
+            "SELECT (SELECT COUNT(*) FROM memory_heads), (SELECT COUNT(*) FROM kg_projection_generation_receipts)",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("before failed projection");
+        let result = store
+            .remember_with_kg(
+                &access,
+                &source(scope.clone(), "projection-trigger-source", "trigger"),
+                &MemoryDraft {
+                    stable_key: "projection-trigger-memory".to_string(),
+                    revision: revision(scope, "trigger"),
+                },
+                &facts,
+            )
+            .await;
+        let expected = if entity {
+            "KG entity identity does not match its canonical scoped key"
+        } else {
+            "KG relation identity does not match its canonical endpoints"
+        };
+        assert!(
+            matches!(result, Err(CognitiveStoreError::Corrupt(message)) if message == expected)
+        );
+        let after: (i64, i64) = sqlx::query_as(
+            "SELECT (SELECT COUNT(*) FROM memory_heads), (SELECT COUNT(*) FROM kg_projection_generation_receipts)",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("after failed projection");
+        assert_eq!(after, before);
+        store.pool.close().await;
+    }
+}
+
+#[tokio::test]
+async fn warmed_generation_calculation_rechecks_mutable_receipt_and_restores_graph() {
+    let temp = TempDir::new().expect("generation calculation directory");
+    let owner = agent_id(/*suffix*/ 201);
+    let owner_layout = layout(&temp, &owner);
+    let store = CognitiveStore::open(&owner_layout).await.expect("store");
+    let access = CognitiveAccess::agent_private(owner);
+    let facts = facts();
+    let _receipt = append_agent_history(
+        &store, &access, /*previous*/ None, /*index*/ 0, &facts,
+    )
+    .await;
+    let mut transaction = store.pool.begin().await.expect("fault transaction");
+    let (scope, generation, original_digest): (String, i64, String) = sqlx::query_as(
+        "SELECT projection_scope, generation, generation_sha256
+         FROM kg_projection_generation_semantics ORDER BY generation DESC LIMIT 1",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .expect("actual persisted generation receipt");
+    let expected = crate::cognitive_kg_store::load_canonical_generation_tx(
+        &mut transaction,
+        &scope,
+        generation,
+    )
+    .await
+    .expect("warm complete generation calculation from all actual rows");
+    let ddl: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_schema
+         WHERE type = 'trigger' AND name = 'kg_projection_generation_semantics_no_update'",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .expect("exact immutable trigger");
+    sqlx::query("DROP TRIGGER kg_projection_generation_semantics_no_update")
+        .execute(&mut *transaction)
+        .await
+        .expect("only test fault injection disables trigger");
+    let mut wrong_digest = original_digest.clone();
+    wrong_digest.replace_range(
+        ..1,
+        if original_digest.starts_with('0') {
+            "1"
+        } else {
+            "0"
+        },
+    );
+    sqlx::query(
+        "UPDATE kg_projection_generation_semantics SET generation_sha256 = ?
+         WHERE projection_scope = ? AND generation = ?",
+    )
+    .bind(&wrong_digest)
+    .bind(&scope)
+    .bind(generation)
+    .execute(&mut *transaction)
+    .await
+    .expect("changed current stored claim with identical complete graph inputs");
+    let rejected = crate::cognitive_kg_store::load_canonical_generation_tx(
+        &mut transaction,
+        &scope,
+        generation,
+    )
+    .await;
+    assert!(
+        matches!(rejected, Err(CognitiveStoreError::Corrupt(message))
+        if message == "persisted KG generation digest does not match canonical hepta-kg reconstruction")
+    );
+    sqlx::query(
+        "UPDATE kg_projection_generation_semantics SET generation_sha256 = ?
+         WHERE projection_scope = ? AND generation = ?",
+    )
+    .bind(&original_digest)
+    .bind(&scope)
+    .bind(generation)
+    .execute(&mut *transaction)
+    .await
+    .expect("repair exact current claim");
+    let repaired = crate::cognitive_kg_store::load_canonical_generation_tx(
+        &mut transaction,
+        &scope,
+        generation,
+    )
+    .await
+    .expect("repaired complete graph");
+    assert_eq!(repaired, expected);
+    transaction
+        .rollback()
+        .await
+        .expect("restore original schema and data");
+    let restored_ddl: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_schema
+         WHERE type = 'trigger' AND name = 'kg_projection_generation_semantics_no_update'",
+    )
+    .fetch_one(&store.pool)
+    .await
+    .expect("trigger restored by rollback");
+    assert_eq!(restored_ddl, ddl);
+    store.pool.close().await;
+    drop(store);
+    let reopened = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("full original reopen checks");
+    let mut transaction = reopened.pool.begin().await.expect("reopened transaction");
+    let actual = crate::cognitive_kg_store::load_canonical_generation_tx(
+        &mut transaction,
+        &scope,
+        generation,
+    )
+    .await
+    .expect("all original rows reloaded after repair");
+    assert_eq!(actual, expected);
+    transaction.rollback().await.expect("read-only transaction");
+    reopened.pool.close().await;
+}

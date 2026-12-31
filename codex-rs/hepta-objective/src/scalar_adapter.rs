@@ -82,5 +82,6 @@ pub(crate) fn scalar_conflict(
             Err(ObjectiveError::UnsupportedConstraintLanguage)
         }
         FeasibilityOutcomeV1::Exhausted => Err(ObjectiveError::FeasibilityBudgetExhausted),
+        FeasibilityOutcomeV1::NativeBoundary => Err(ObjectiveError::NativeBoundary),
     }
 }

@@ -1,4 +1,5 @@
 """Read-only verification of the original development publication; no model execution."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -30,9 +31,12 @@ def read_json(raw):
     return json.loads(raw, object_pairs_hook=pairs)
 
 def main():
-    raw = ARCHIVE.read_bytes()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, default=ARCHIVE)
+    args = parser.parse_args()
+    raw = args.archive.read_bytes()
     require(len(raw) == 1422110 and digest(raw) == ZIP_SHA, "complete original ZIP identity")
-    with zipfile.ZipFile(ARCHIVE) as archive:
+    with zipfile.ZipFile(args.archive) as archive:
         names = archive.namelist()
         require(len(names) == len(set(names)) == 73, "original member count/uniqueness")
         for name in names:
