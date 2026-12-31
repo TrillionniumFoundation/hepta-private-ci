@@ -1,0 +1,450 @@
+{
+  "inspect_a": {
+    "id": "ridge_q28_packed161_inspect_a",
+    "ops": [
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_a_a",
+          "ridge_q28_packed161_inspect_a_a_hi",
+          "ridge_q28_packed161_inspect_a_i"
+        ],
+        "attrs": {
+          "function": "packed_read"
+        },
+        "op": "call",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v1",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": -268435456
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v2",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_a_v1",
+          "ridge_q28_packed161_inspect_a_v2"
+        ],
+        "attrs": {},
+        "op": "compare.ge",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v3",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": 268435456
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v4",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_a_v1",
+          "ridge_q28_packed161_inspect_a_v4"
+        ],
+        "attrs": {},
+        "op": "compare.le",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v5",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_a_v3",
+          "ridge_q28_packed161_inspect_a_v5"
+        ],
+        "attrs": {},
+        "op": "bool.and",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v6",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": 1
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v7",
+            "type": "usize"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_a_i",
+          "ridge_q28_packed161_inspect_a_v7"
+        ],
+        "attrs": {},
+        "op": "int.add.checked",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_a_v8",
+            "type": "usize"
+          }
+        ]
+      }
+    ],
+    "params": [
+      {
+        "name": "ridge_q28_packed161_inspect_a_a",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_a_hi",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_b",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_s",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_s_hi",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_o",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_n",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_r",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_tol",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_nt",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_nr",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_a_i",
+        "type": "usize"
+      }
+    ],
+    "term": {
+      "cond": "ridge_q28_packed161_inspect_a_v6",
+      "else": {
+        "args": [],
+        "target": "ridge_q28_packed161_reject_domain"
+      },
+      "op": "branch",
+      "then": {
+        "args": [
+          "ridge_q28_packed161_inspect_a_a",
+          "ridge_q28_packed161_inspect_a_a_hi",
+          "ridge_q28_packed161_inspect_a_b",
+          "ridge_q28_packed161_inspect_a_s",
+          "ridge_q28_packed161_inspect_a_s_hi",
+          "ridge_q28_packed161_inspect_a_o",
+          "ridge_q28_packed161_inspect_a_n",
+          "ridge_q28_packed161_inspect_a_r",
+          "ridge_q28_packed161_inspect_a_tol",
+          "ridge_q28_packed161_inspect_a_nt",
+          "ridge_q28_packed161_inspect_a_nr",
+          "ridge_q28_packed161_inspect_a_v8"
+        ],
+        "target": "ridge_q28_packed161_validate_a"
+      }
+    }
+  },
+  "inspect_b": {
+    "id": "ridge_q28_packed161_inspect_b",
+    "ops": [
+      {
+        "args": [],
+        "attrs": {
+          "value": 8
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v1",
+            "type": "usize"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_i",
+          "ridge_q28_packed161_inspect_b_v1"
+        ],
+        "attrs": {},
+        "op": "int.mul.checked",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v2",
+            "type": "usize"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_b",
+          "ridge_q28_packed161_inspect_b_v2"
+        ],
+        "attrs": {},
+        "op": "buffer.load.u64.le",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v3",
+            "type": "u64"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_v3"
+        ],
+        "attrs": {
+          "mode": "wrap"
+        },
+        "op": "int.cast",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v4",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": -268435456
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v5",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_v4",
+          "ridge_q28_packed161_inspect_b_v5"
+        ],
+        "attrs": {},
+        "op": "compare.ge",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v6",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": 268435456
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v7",
+            "type": "i64"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_v4",
+          "ridge_q28_packed161_inspect_b_v7"
+        ],
+        "attrs": {},
+        "op": "compare.le",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v8",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_v6",
+          "ridge_q28_packed161_inspect_b_v8"
+        ],
+        "attrs": {},
+        "op": "bool.and",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v9",
+            "type": "bool"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "attrs": {
+          "value": 1
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v10",
+            "type": "usize"
+          }
+        ]
+      },
+      {
+        "args": [
+          "ridge_q28_packed161_inspect_b_i",
+          "ridge_q28_packed161_inspect_b_v10"
+        ],
+        "attrs": {},
+        "op": "int.add.checked",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_inspect_b_v11",
+            "type": "usize"
+          }
+        ]
+      }
+    ],
+    "params": [
+      {
+        "name": "ridge_q28_packed161_inspect_b_a",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_a_hi",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_b",
+        "type": "readbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_s",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_s_hi",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_o",
+        "type": "mutbuf"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_n",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_r",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_tol",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_nt",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_nr",
+        "type": "usize"
+      },
+      {
+        "name": "ridge_q28_packed161_inspect_b_i",
+        "type": "usize"
+      }
+    ],
+    "term": {
+      "cond": "ridge_q28_packed161_inspect_b_v9",
+      "else": {
+        "args": [],
+        "target": "ridge_q28_packed161_reject_domain"
+      },
+      "op": "branch",
+      "then": {
+        "args": [
+          "ridge_q28_packed161_inspect_b_a",
+          "ridge_q28_packed161_inspect_b_a_hi",
+          "ridge_q28_packed161_inspect_b_b",
+          "ridge_q28_packed161_inspect_b_s",
+          "ridge_q28_packed161_inspect_b_s_hi",
+          "ridge_q28_packed161_inspect_b_o",
+          "ridge_q28_packed161_inspect_b_n",
+          "ridge_q28_packed161_inspect_b_r",
+          "ridge_q28_packed161_inspect_b_tol",
+          "ridge_q28_packed161_inspect_b_nt",
+          "ridge_q28_packed161_inspect_b_nr",
+          "ridge_q28_packed161_inspect_b_v11"
+        ],
+        "target": "ridge_q28_packed161_validate_b"
+      }
+    }
+  },
+  "reject_domain": {
+    "id": "ridge_q28_packed161_reject_domain",
+    "ops": [
+      {
+        "args": [],
+        "attrs": {
+          "value": 3
+        },
+        "op": "const",
+        "out": [
+          {
+            "name": "ridge_q28_packed161_reject_domain_v1",
+            "type": "u32"
+          }
+        ]
+      }
+    ],
+    "params": [],
+    "term": {
+      "op": "ret",
+      "values": [
+        "ridge_q28_packed161_reject_domain_v1"
+      ]
+    }
+  }
+}
