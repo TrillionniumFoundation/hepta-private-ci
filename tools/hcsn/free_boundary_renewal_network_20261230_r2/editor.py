@@ -22,6 +22,7 @@ def edit_refractory(network, parameters, base_result, output_directory):
     result = {"target": target_value, "interval": [.12, .28], "trace": [],
               "status": "started", "parameter_index": [1, 9],
               "update_rule": "interval-value bisection; no BP or GD updates"}
+    network.last_edit_result = result
     rf = network.oracle
     # The imported model may use a private dynamic module; get canonicalization
     # through the already bound evaluate function rather than module registration.
@@ -86,6 +87,8 @@ def edit_refractory(network, parameters, base_result, output_directory):
         return result
     candidate = phi.copy()
     candidate[1, 9] = chosen
+    result["candidate_parameters"] = candidate.tolist()
+    result["candidate_h"] = chosen
     directory = Path(output_directory)
     directory.mkdir(parents=True, exist_ok=True)
     artifact = directory / "REFRACTORY_PARAMETERS.npy"
