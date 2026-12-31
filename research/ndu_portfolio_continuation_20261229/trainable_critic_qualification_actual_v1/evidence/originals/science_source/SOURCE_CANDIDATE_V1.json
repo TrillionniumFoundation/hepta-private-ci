@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.trainable-critic-qualification-candidate.v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "source_root": "/workspace/scratch/ca8ebade3ce1/general_persistent/trainable_critic_qualification_source_v1",
+  "controls": [
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "bytes": 16213,
+      "lines": 96,
+      "sha256": "e223c2aafdb38e30a75eff0ba113ad7402476c697ce8f1feff2d0a5de3d600ee",
+      "git_blob_sha1": "8ac0f6674d4123cad1217d6746dfa6a5cf825d1f"
+    },
+    {
+      "path": "SOURCE_LOCATIONS_V1.json",
+      "bytes": 28287,
+      "lines": 63,
+      "sha256": "2227af6e82fc60ea7a06d58df10f27e1adfdcf57d59818ee0c4ce55fda101216",
+      "git_blob_sha1": "538c2667a6e756895cc5cd6b969a5fab0870a13a"
+    }
+  ],
+  "source_payloads": 45,
+  "active_python": 20,
+  "archived_parent_python": 12,
+  "logical_groups": 22,
+  "largest_group_lines": 460,
+  "entry": {
+    "path": "RUN_QUALIFICATION.py",
+    "bytes": 789,
+    "lines": 17,
+    "sha256": "c420691e6577659235d4b9a085003f4419f3a819e4213c69defff25457690f81",
+    "git_blob_sha1": "b3e76d242e004bf240eb1164e31674cd8c9f3d11",
+    "python": "Runtime must pin the actual Python3.12 executable before invocation",
+    "argv_template": [
+      "-B",
+      "-I",
+      "/workspace/scratch/ca8ebade3ce1/general_persistent/trainable_critic_qualification_source_v1/RUN_QUALIFICATION.py",
+      "--source-root",
+      "/workspace/scratch/ca8ebade3ce1/general_persistent/trainable_critic_qualification_source_v1",
+      "--source-freeze",
+      "/workspace/scratch/ca8ebade3ce1/general_persistent/trainable_critic_qualification_source_v1/SOURCE_FREEZE_V1.json",
+      "--source-freeze-sha256",
+      "e223c2aafdb38e30a75eff0ba113ad7402476c697ce8f1feff2d0a5de3d600ee",
+      "--output",
+      "<FRESH_CREATE_ONLY_OUTPUT_ROOT>"
+    ]
+  },
+  "fixed_calls": {
+    "candidate": 32,
+    "positive": 10,
+    "rejection": 22,
+    "reference": 10,
+    "total": 42,
+    "reference_steps": 10970,
+    "full_shape_candidate_attempts": 2934,
+    "repeat": 0
+  },
+  "time": {
+    "per_call_ns": 5000000000,
+    "phase_ns": 240000000000,
+    "outer_tree_seconds": null,
+    "outer_binding_status": "PENDING_RUNTIME_TRANSPORT_AND_ROOT_FINAL_GATE"
+  },
+  "resources": {
+    "affinity_cpu_count": 1,
+    "rlimit_as_bytes": 536870912,
+    "rlimit_fsize_bytes": 2097152,
+    "aggregate_cgroup_limit": null
+  },
+  "artifacts": {
+    "normal_files": 134,
+    "total_file_cap": 135,
+    "single_file_bytes": 2097152,
+    "total_bytes": 33554432,
+    "normal_paper_bytes": 21430272
+  },
+  "critical_documents": [
+    "FIXTURE_WIRE_BOUNDS_V1_ZH.md",
+    "COMPARISON_RULES_V1_ZH.md",
+    "CALL_AND_ARTIFACT_BUDGET_V1.json",
+    "DERIVATION_MAP_V1.json",
+    "DEPENDENCY_GRAPH_V1.json",
+    "QUALIFICATION_PROTOCOL_V1_ZH.md"
+  ],
+  "reference_independent_review": {
+    "path": "/tmp/ndu-root-ca8ebade3ce1/trainable_reference_review_v1/ROOT_INDEPENDENT_SOURCE_REVIEW_V1.json",
+    "sha256": "f2ab1c704f900ec9cbe3c0968c9706f24bb669527bf247465d8b775b62d83dff",
+    "basis": "ROOT supplied report pin; current author did not relabel its own work as independent."
+  },
+  "execution": {
+    "fixture": 0,
+    "candidate": 0,
+    "reference": 0,
+    "runner": 0,
+    "python_ast": 0,
+    "scientific": 0,
+    "git": 0
+  },
+  "authority": "DENY_ALL",
+  "full_host_cost": null,
+  "physical_calibration": null,
+  "required_before_actual": [
+    "Independent qualification source/fixture-wire/retention review",
+    "Exact Runtime transport and new output namespace with measured affinity/rlimits and supervisor/ECHILD",
+    "ROOT explicit final once-only command authorization"
+  ],
+  "retention": "All original parent candidate/reference/fixture/qualifier sources remain unchanged. Previous failed and unknown experiments are not relabeled."
+}

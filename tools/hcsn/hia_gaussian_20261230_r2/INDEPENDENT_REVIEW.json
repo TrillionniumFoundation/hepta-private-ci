@@ -1,0 +1,121 @@
+{
+  "reviewed_commit": "356845a9baea65caa182222b5b336be24eb5802c",
+  "reviewed_sources": [
+    "coefficients.py",
+    "native.py",
+    "README_ZH.md",
+    "../leased_stem_20261230/hia_kernel.py"
+  ],
+  "scope": "Independent source and numerical-bound review. No HIA service compilation or native execution was performed by this reviewer.",
+  "host_check": {
+    "source_sha256": "b14e378cccd4ed9fe79d1db6e7e66c6aea7dcda840ba24dbcd1e15f6872b4c63",
+    "runtime_seconds": 0.2031267919999209,
+    "bounds": {
+      "cdf_uniform_absolute_bound": 3.801835167920514e-15,
+      "derivative_uniform_absolute_bound": 3.5162909199008363e-15
+    },
+    "points": 54,
+    "max_cdf_abs_error": 5.5386786663723985e-17,
+    "max_derivative_abs_error": 3.0587879208480523e-17,
+    "seams": [
+      {
+        "x": 1,
+        "tail_jump": 2.7755575615628914e-17,
+        "density_jump": 0
+      },
+      {
+        "x": 2,
+        "tail_jump": 1.734723475976807e-17,
+        "density_jump": 2.0816681711721685e-17
+      },
+      {
+        "x": 3,
+        "tail_jump": 2.168404344971009e-19,
+        "density_jump": 8.673617379884035e-19
+      },
+      {
+        "x": 4,
+        "tail_jump": 2.710505431213761e-20,
+        "density_jump": 0
+      },
+      {
+        "x": 5,
+        "tail_jump": 7.940933880509066e-22,
+        "density_jump": 3.1763735522036263e-21
+      },
+      {
+        "x": 6,
+        "tail_jump": 1.468245587281624e-23,
+        "density_jump": 9.016268676828002e-23
+      },
+      {
+        "x": 7,
+        "tail_jump": 7.270142102516845e-27,
+        "density_jump": 3.3927329811745276e-26
+      }
+    ],
+    "complex_inputs": [
+      {
+        "accepted": false,
+        "type": "ValueError",
+        "message": "real finite Gaussian argument in [-8,8] required",
+        "input_type": "complex",
+        "warnings": []
+      },
+      {
+        "accepted": true,
+        "value": 0.8413447460685429,
+        "input_type": "complex64",
+        "warnings": [
+          "Casting complex values to real discards the imaginary part",
+          "Casting complex values to real discards the imaginary part",
+          "Casting complex values to real discards the imaginary part"
+        ]
+      },
+      {
+        "accepted": false,
+        "type": "ValueError",
+        "message": "real finite Gaussian argument in [-8,8] required",
+        "input_type": "complex128",
+        "warnings": []
+      }
+    ],
+    "integer_transport_example": {
+      "u64_bits_decimal": "4591870180066957722",
+      "after_f64_round_trip_decimal": "4591870180066957824",
+      "difference": 102
+    }
+  },
+  "conclusions": {
+    "series_remainder": "Center integral includes alternating terms k=0..255. For c<=7.5, omitted k>=256 magnitudes decrease; the positive first omitted term bounds the integrated tail.",
+    "cauchy_remainder": "Radius 2 and h=1/2 give Q-tail M*h*(h/R)^32/[33*(1-h/R)] and density-tail M*(h/R)^32/(1-h/R), with M=density(c)*exp(c*R+R^2/2).",
+    "floating_coefficients": "Stored coefficient rounding and integer multiplication used for derivative constants are both enclosed against ideal analytic coefficient intervals.",
+    "horner": "gamma_64 covers 32 multiply/add pairs and conservatively the 31-degree derivative. The added gradual-underflow allowance is ample for this bounded h; nearest-ties-even, no overflow/FMA/reassociation remain assumptions on the arithmetic backend.",
+    "argument_transform": "Absolute value is a sign-bit operation. The rounded half-integer shift stays within [-1/2,1/2], with the declared 2^-54 absolute shift allowance; Gaussian and density Lipschitz bounds cover that coordinate error.",
+    "seams": "Neighboring pieces can have nonzero value/derivative seams; at most the sum of neighboring absolute error bounds. The derivative export approximates smooth Gaussian density, not an exact global derivative of the segmented floating program.",
+    "domain": "The source rejects raw nonfinite and |x|>8 bits through typed unsigned checked subtraction; unsigned bit comparisons select correct bins for nonnegative finite binary64 magnitudes. This relies on the actual compiler preserving trapping semantics.",
+    "abi": "Generated decimal integer constants are assembled from Python exact u64 bit integers as text. ctypes uint64 arguments/results match the declared HIA u64 ABI. JS Number is not valid for transporting those integers.",
+    "outstanding": "The new split-module text and service/compiler execution receipts remain the root agent's native qualification task; this review does not promote source analysis to backend refinement."
+  },
+  "concrete_issue": {
+    "path": "coefficients.evaluate and duplicated NativeGaussian.evaluate admission",
+    "input": "numpy.complex64(1+2j)",
+    "observed": "Host coefficient evaluator accepted it and discarded imaginary parts with three warnings; native wrapper repeats the same insufficient isinstance(x, complex) predicate.",
+    "status": "Reported to author; this review has not edited source."
+  },
+  "schema": "hepta.hcsn.gaussian-independent-source-review.v1",
+  "source_sha256": {
+    "tools/hcsn/hia_gaussian_20261230_r2/coefficients.py": "b14e378cccd4ed9fe79d1db6e7e66c6aea7dcda840ba24dbcd1e15f6872b4c63",
+    "tools/hcsn/hia_gaussian_20261230_r2/native.py": "ec051d6b57347e8156a7a3b9b3e122c7bddb1042698ac19934d6634d73b8f93d",
+    "tools/hcsn/hia_gaussian_20261230_r2/README_ZH.md": "e2bf230ad87970595f1cda685f20a0341c7265627c9a3bc0429053f6d8184c95",
+    "tools/hcsn/leased_stem_20261230/hia_kernel.py": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad"
+  },
+  "host_execution": {
+    "executor": "local audit CPU",
+    "session_id": 3635,
+    "exit_code": 0,
+    "scope": "Offline construction and host Horner/input-admission sanity only; no native compilation or invocation."
+  },
+  "follow_up_status": "The numbers.Real guard fix at 724279480ed2d5824063eb6ccc01e74e7205a85b passed the independent host/dummy regression in INDEPENDENT_GUARD_REVIEW.json. Original pre-fix evidence is retained above. Service native execution remains outside this review.",
+  "guard_follow_up_record": "INDEPENDENT_GUARD_REVIEW.json"
+}
