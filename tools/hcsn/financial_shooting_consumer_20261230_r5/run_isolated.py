@@ -229,7 +229,14 @@ def terminate_owned(child, identity):
         if current != identity or current["pgid"] != child.pid:
             records.append({"signal": sig.name, "sent": False, "reason": "IDENTITY_MISMATCH"})
             break
-        os.killpg(child.pid, sig)
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            records.append({"signal": sig.name, "sent": False,
+                            "reason": "PROCESS_GROUP_ALREADY_EXITED",
+                            "owned_group": child.pid, "identity": identity})
+            child.wait(timeout=grace)
+            break
         records.append({"signal": sig.name, "sent": True, "owned_group": child.pid,
                         "identity": identity})
         try:
@@ -400,7 +407,12 @@ def execute(args):
     finally:
         if gate_write is not None:
             os.close(gate_write)
-        record["cleanup"] = terminate_owned(child, child_identity)
+        try:
+            record["cleanup"] = terminate_owned(child, child_identity)
+        except BaseException as error:
+            record["cleanup_failure"] = {"type": type(error).__name__,
+                "message": str(error), "traceback": traceback.format_exc()}
+            record["science_accepted"] = False
         record["owned_worker_reaped"] = child is None or child.poll() is not None
         try:
             _, post_verified = verify_sources(args.root, args.manifest, args.manifest_sha256)

@@ -1,375 +1,453 @@
 {
-  "schema": "hepta.hcsn.financial-shooting.package-build.v1",
-  "scope": "Only source AST/hashes/data transport build; execute payload has not been run",
-  "science_runs": 0,
-  "initial_static_assembly": {
-    "execution_id": "5a713e6a-fe1d-426e-aa37-1ae663643410",
-    "root": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/root",
-    "scope": "Source AST/hashes and exact saved JSON copy only; no scientific import",
+  "schema": "hepta.hcsn.financial-shooting.package-build.v2",
+  "scope": "Only wrapper cleanup race repaired; scientific source unchanged; zero science",
+  "scientific_runs": 0,
+  "prior_packaging_receipt": {
+    "schema": "hepta.hcsn.financial-shooting.package-build.v1",
+    "scope": "Only source AST/hashes/data transport build; execute payload has not been run",
+    "science_runs": 0,
+    "initial_static_assembly": {
+      "execution_id": "5a713e6a-fe1d-426e-aa37-1ae663643410",
+      "root": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/root",
+      "scope": "Source AST/hashes and exact saved JSON copy only; no scientific import",
+      "new_financial_calls": 0,
+      "new_ODE_solves": 0,
+      "new_queries": 0,
+      "new_reset_calls": 0,
+      "files": [
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/financial_consumer.py",
+          "kind": "source",
+          "bytes": 20561,
+          "sha256": "8f67a412aa5fcd77b67670a47b891abd6671cdcaf86ca64b2ac7bb16ccf74192",
+          "git_blob_sha1": "a357c270b0c427b88ba900718df50a1925006df1",
+          "lines": 409,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md",
+          "kind": "source",
+          "bytes": 8752,
+          "sha256": "8509567642b7daf4f8ccaabd1a4567a4ffdd960ac41536f22ee75d3a1bddd67a",
+          "git_blob_sha1": "a584ea988cd27039a7d15f3efe87fd2d9f5156a0",
+          "lines": 147,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/PROTOCOL_ZH.md",
+          "kind": "source",
+          "bytes": 4223,
+          "sha256": "4201bb2e8ccba6f2862724f1e3be395b3e173d722f7380aa1f2e01f1f8945422",
+          "git_blob_sha1": "042594fa69d3e930fa00ed149d0bf2bc145fcc88",
+          "lines": 52,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/STATUS.json",
+          "kind": "source",
+          "bytes": 515,
+          "sha256": "2cbdc8ab13a8e68f47dc570bee12054c461724a5152901cb5706e5069aca7751",
+          "git_blob_sha1": "ab99ce71912d675d57eeead5fb24df9a4fddad54",
+          "lines": 10,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/__init__.py",
+          "kind": "source",
+          "bytes": 73,
+          "sha256": "6ae6b54a64973ccdeef2f052be2916580c2f5073359be774f73c70e21657ed14",
+          "git_blob_sha1": "b6dd43fe0c13d91f9b97fd74cf84fa5a0832f05f",
+          "lines": 1,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/qualify.py",
+          "kind": "source",
+          "bytes": 22247,
+          "sha256": "37d3af23a5e66c9b4200f8ca7cf0d2f317d0dd62b0428044443cd3a1acebe478",
+          "git_blob_sha1": "de2bdf45ca539fcb5a104c615d09261e59d0d652",
+          "lines": 381,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/review_saved.py",
+          "kind": "source",
+          "bytes": 12265,
+          "sha256": "9fd4ab6816d76f9f230295ded34793d0aeb83f6858c4d6d9df9d537020cde69e",
+          "git_blob_sha1": "cfb45969783ec815c5fd6845e8c7365c36148f00",
+          "lines": 236,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/QUALIFICATION_PROTOCOL_ZH.md",
+          "kind": "source",
+          "bytes": 6140,
+          "sha256": "1d3f7e028f4ed65ed14ec0229a2d9bfd9a68010381d78694b2cab66233a826af",
+          "git_blob_sha1": "1a49dd0d91a0405c4830d70336f43d147b3504d5",
+          "lines": 75,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_SOURCE_MANIFEST.json",
+          "kind": "source",
+          "bytes": 2266,
+          "sha256": "17e953f3ee3f8347e60fee2fd01df60e73696daf63aa30223cd72d029bf42002",
+          "git_blob_sha1": "8670faa6aa21834affa24e8b75003c8664edcdf1",
+          "lines": 67,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_STATIC_CHECK.json",
+          "kind": "source",
+          "bytes": 1207,
+          "sha256": "900315962d2ed9a27bee29dcde766ae7511a4cf0de4dc043e02fd40076e90c9b",
+          "git_blob_sha1": "f31e91a876d68bffbb9a5117d626d8a7fbab3933",
+          "lines": 34,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py",
+          "kind": "source",
+          "bytes": 11009,
+          "sha256": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
+          "git_blob_sha1": "9f923a60ffa27a8377080fe7e2fd28ea3eeb3bcd",
+          "lines": 235,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py",
+          "kind": "source",
+          "bytes": 74,
+          "sha256": "4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6",
+          "git_blob_sha1": "36e402efc0a626c68b10f45bc8a8c2d65fd6fa12",
+          "lines": 1,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md",
+          "kind": "source",
+          "bytes": 10427,
+          "sha256": "ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf",
+          "git_blob_sha1": "035078240187592ac7628bd0e5365dab7fecc89b",
+          "lines": 213,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py",
+          "kind": "source",
+          "bytes": 24260,
+          "sha256": "20943c90f3867dda71f2da32f4a0955df438e5df7ec037bd73f39fa22515aa9e",
+          "git_blob_sha1": "9184a2e102832a17c542891705e92a797a71282a",
+          "lines": 455,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/build_payload.py",
+          "kind": "source",
+          "bytes": 8956,
+          "sha256": "382ab860e7ab9508c085b906168a384f3697c7b3237454e7b20b8c16effe3ddd",
+          "git_blob_sha1": "ebaeddb5a826fd61ef7c5179a347d58a3d3a70b4",
+          "lines": 172,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/EXECUTION_ZH.md",
+          "kind": "source",
+          "bytes": 5814,
+          "sha256": "3b7c264d0f8cc38059572b50236688aa84072cb3c106ac4a48c7537ee58890a1",
+          "git_blob_sha1": "9c5d560319a70b985150ef4e720024a575b3b61e",
+          "lines": 58,
+          "ast_checked": false
+        },
+        {
+          "path": "inputs/FIELD.json",
+          "kind": "data",
+          "bytes": 6858811,
+          "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
+        },
+        {
+          "path": "inputs/FINANCIAL_RESULTS.json",
+          "kind": "data",
+          "bytes": 137855,
+          "sha256": "199ede83c488c61c2aa275ccb005c03a8b916ff29471d466008618c93e27a492"
+        }
+      ],
+      "seconds": 0.029286796983797103
+    },
+    "final_static_assembly": {
+      "execution_id": "aa82bcc5-93cb-48bc-b349-729c6ecbab92",
+      "root": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/root-v2",
+      "scope": "Source AST/hashes and exact saved JSON copy only; no scientific import",
+      "new_financial_calls": 0,
+      "new_ODE_solves": 0,
+      "new_queries": 0,
+      "new_reset_calls": 0,
+      "files": [
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/financial_consumer.py",
+          "kind": "source",
+          "bytes": 20561,
+          "sha256": "8f67a412aa5fcd77b67670a47b891abd6671cdcaf86ca64b2ac7bb16ccf74192",
+          "git_blob_sha1": "a357c270b0c427b88ba900718df50a1925006df1",
+          "lines": 409,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md",
+          "kind": "source",
+          "bytes": 8752,
+          "sha256": "8509567642b7daf4f8ccaabd1a4567a4ffdd960ac41536f22ee75d3a1bddd67a",
+          "git_blob_sha1": "a584ea988cd27039a7d15f3efe87fd2d9f5156a0",
+          "lines": 147,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/PROTOCOL_ZH.md",
+          "kind": "source",
+          "bytes": 4223,
+          "sha256": "4201bb2e8ccba6f2862724f1e3be395b3e173d722f7380aa1f2e01f1f8945422",
+          "git_blob_sha1": "042594fa69d3e930fa00ed149d0bf2bc145fcc88",
+          "lines": 52,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/STATUS.json",
+          "kind": "source",
+          "bytes": 515,
+          "sha256": "2cbdc8ab13a8e68f47dc570bee12054c461724a5152901cb5706e5069aca7751",
+          "git_blob_sha1": "ab99ce71912d675d57eeead5fb24df9a4fddad54",
+          "lines": 10,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/__init__.py",
+          "kind": "source",
+          "bytes": 73,
+          "sha256": "6ae6b54a64973ccdeef2f052be2916580c2f5073359be774f73c70e21657ed14",
+          "git_blob_sha1": "b6dd43fe0c13d91f9b97fd74cf84fa5a0832f05f",
+          "lines": 1,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/qualify.py",
+          "kind": "source",
+          "bytes": 22247,
+          "sha256": "37d3af23a5e66c9b4200f8ca7cf0d2f317d0dd62b0428044443cd3a1acebe478",
+          "git_blob_sha1": "de2bdf45ca539fcb5a104c615d09261e59d0d652",
+          "lines": 381,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/review_saved.py",
+          "kind": "source",
+          "bytes": 12265,
+          "sha256": "9fd4ab6816d76f9f230295ded34793d0aeb83f6858c4d6d9df9d537020cde69e",
+          "git_blob_sha1": "cfb45969783ec815c5fd6845e8c7365c36148f00",
+          "lines": 236,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/QUALIFICATION_PROTOCOL_ZH.md",
+          "kind": "source",
+          "bytes": 6140,
+          "sha256": "1d3f7e028f4ed65ed14ec0229a2d9bfd9a68010381d78694b2cab66233a826af",
+          "git_blob_sha1": "1a49dd0d91a0405c4830d70336f43d147b3504d5",
+          "lines": 75,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_SOURCE_MANIFEST.json",
+          "kind": "source",
+          "bytes": 2266,
+          "sha256": "17e953f3ee3f8347e60fee2fd01df60e73696daf63aa30223cd72d029bf42002",
+          "git_blob_sha1": "8670faa6aa21834affa24e8b75003c8664edcdf1",
+          "lines": 67,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_STATIC_CHECK.json",
+          "kind": "source",
+          "bytes": 1207,
+          "sha256": "900315962d2ed9a27bee29dcde766ae7511a4cf0de4dc043e02fd40076e90c9b",
+          "git_blob_sha1": "f31e91a876d68bffbb9a5117d626d8a7fbab3933",
+          "lines": 34,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py",
+          "kind": "source",
+          "bytes": 11009,
+          "sha256": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
+          "git_blob_sha1": "9f923a60ffa27a8377080fe7e2fd28ea3eeb3bcd",
+          "lines": 235,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py",
+          "kind": "source",
+          "bytes": 74,
+          "sha256": "4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6",
+          "git_blob_sha1": "36e402efc0a626c68b10f45bc8a8c2d65fd6fa12",
+          "lines": 1,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md",
+          "kind": "source",
+          "bytes": 10427,
+          "sha256": "ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf",
+          "git_blob_sha1": "035078240187592ac7628bd0e5365dab7fecc89b",
+          "lines": 213,
+          "ast_checked": false
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py",
+          "kind": "source",
+          "bytes": 24849,
+          "sha256": "876642a479eafc78f44748b2dfb9c5553f537ee420c3ec2dfa3a1748fb7b9562",
+          "git_blob_sha1": "8c96b65ebb9b7ed42862e0dc0094df70d4afcc99",
+          "lines": 465,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/build_payload.py",
+          "kind": "source",
+          "bytes": 8956,
+          "sha256": "382ab860e7ab9508c085b906168a384f3697c7b3237454e7b20b8c16effe3ddd",
+          "git_blob_sha1": "ebaeddb5a826fd61ef7c5179a347d58a3d3a70b4",
+          "lines": 172,
+          "ast_checked": true
+        },
+        {
+          "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/EXECUTION_ZH.md",
+          "kind": "source",
+          "bytes": 5997,
+          "sha256": "4e55df2bbc45fb6d1976f2c224fc1145299a006833f773500d6b452f68431bd1",
+          "git_blob_sha1": "1e3104b48efcf99238ea3a4a442db02edd13564f",
+          "lines": 58,
+          "ast_checked": false
+        },
+        {
+          "path": "inputs/FIELD.json",
+          "kind": "data",
+          "bytes": 6858811,
+          "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
+        },
+        {
+          "path": "inputs/FINANCIAL_RESULTS.json",
+          "kind": "data",
+          "bytes": 137855,
+          "sha256": "199ede83c488c61c2aa275ccb005c03a8b916ff29471d466008618c93e27a492"
+        }
+      ],
+      "seconds": 0.040967512992210686
+    },
+    "inspect_payload": {
+      "mode": "source/data transport build and AST only; zero science",
+      "request_id": "hcsn-financial-shooting-reset-20261230-v1",
+      "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+      "payload_action": "inspect",
+      "provider": "packaging inspection only",
+      "payload_bytes": 1908987,
+      "payload_sha256": "9a3953cb4dd37fc8c69cfc88b0ce13a113e213ca6560bc77805b0894acc980f3",
+      "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
+      "zlib_runtime_version": "1.3.1",
+      "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_inspect.py"
+    },
+    "execute_payload": {
+      "mode": "source/data transport build and AST only; zero science",
+      "request_id": "hcsn-financial-shooting-reset-20261230-v1",
+      "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+      "payload_action": "execute",
+      "provider": "HeptaRuntime Colab CPU",
+      "payload_bytes": 1908984,
+      "payload_sha256": "00ce390d0e4c914a466d6374a1189b3d9aa9a23173547d0f21595f6840c6e73a",
+      "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
+      "zlib_runtime_version": "1.3.1",
+      "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_execute.py"
+    },
+    "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
+    "source_assembly_jobs": [
+      "1a2cbff82fc-13a23-43e5",
+      "1a2cc0155ac-13a23-441e"
+    ],
+    "build_jobs": [
+      "1a2cc03bcc6-13a23-446d",
+      "1a2cc03adb8-13a23-446b"
+    ],
+    "reason_for_second_static_assembly": "Added postflight verification of every frozen source/data file; no science executed under either draft"
+  },
+  "cleanup_patch": {
+    "execution_id": "7747b567-d1ed-4cba-9e08-9207b262ce89",
+    "scope": "Narrow cleanup mock plus AST/source/data transport only",
+    "scientific_source_unchanged": true,
     "new_financial_calls": 0,
     "new_ODE_solves": 0,
     "new_queries": 0,
     "new_reset_calls": 0,
-    "files": [
+    "only_source_changed": [
+      "tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py"
+    ],
+    "runner": {
+      "bytes": 25417,
+      "sha256": "1ac869b53ea067ba6e482ceb7e0579699844937a5397212b626deecea5a940fe",
+      "git_blob_sha1": "0b34cf32c00b843db4cf745f1967b810b493700a",
+      "lines": 477
+    },
+    "diff": "--- 9280e0ad/run_isolated.py\n+++ cleanup_fix/run_isolated.py\n@@ -229,7 +229,14 @@\n         if current != identity or current[\"pgid\"] != child.pid:\n             records.append({\"signal\": sig.name, \"sent\": False, \"reason\": \"IDENTITY_MISMATCH\"})\n             break\n-        os.killpg(child.pid, sig)\n+        try:\n+            os.killpg(child.pid, sig)\n+        except ProcessLookupError:\n+            records.append({\"signal\": sig.name, \"sent\": False,\n+                            \"reason\": \"PROCESS_GROUP_ALREADY_EXITED\",\n+                            \"owned_group\": child.pid, \"identity\": identity})\n+            child.wait(timeout=grace)\n+            break\n         records.append({\"signal\": sig.name, \"sent\": True, \"owned_group\": child.pid,\n                         \"identity\": identity})\n         try:\n@@ -400,7 +407,12 @@\n     finally:\n         if gate_write is not None:\n             os.close(gate_write)\n-        record[\"cleanup\"] = terminate_owned(child, child_identity)\n+        try:\n+            record[\"cleanup\"] = terminate_owned(child, child_identity)\n+        except BaseException as error:\n+            record[\"cleanup_failure\"] = {\"type\": type(error).__name__,\n+                \"message\": str(error), \"traceback\": traceback.format_exc()}\n+            record[\"science_accepted\"] = False\n         record[\"owned_worker_reaped\"] = child is None or child.poll() is not None\n         try:\n             _, post_verified = verify_sources(args.root, args.manifest, args.manifest_sha256)\n",
+    "root": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/root-v3",
+    "cleanup_race_mock": {
+      "passed": true,
+      "actual_OS_signals": 0,
+      "mock_killpg_calls": 1,
+      "mock_wait_calls": 1,
+      "records": [
+        {
+          "signal": "SIGTERM",
+          "sent": false,
+          "reason": "PROCESS_GROUP_ALREADY_EXITED",
+          "owned_group": 314159,
+          "identity": {
+            "pid": 314159,
+            "pgid": 314159,
+            "start_ticks": 123456
+          }
+        }
+      ]
+    },
+    "manifest": {
+      "bytes": 5873,
+      "sha256": "e69a2e1aadf0e31b92bb98e28a5b5b4d529dd63e997a41fe41dc71573a5383b1",
+      "content": "{\n  \"schema\": \"hepta.hcsn.financial-shooting-owned-execution.v1\",\n  \"request_id\": \"hcsn-financial-shooting-reset-20261230-v1\",\n  \"science_commit\": \"b2107d9117126121a1ab6eb560dbe74095ed8078\",\n  \"numeric_dependencies\": [],\n  \"files\": [\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/financial_consumer.py\",\n      \"kind\": \"source\",\n      \"bytes\": 20561,\n      \"sha256\": \"8f67a412aa5fcd77b67670a47b891abd6671cdcaf86ca64b2ac7bb16ccf74192\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md\",\n      \"kind\": \"source\",\n      \"bytes\": 8752,\n      \"sha256\": \"8509567642b7daf4f8ccaabd1a4567a4ffdd960ac41536f22ee75d3a1bddd67a\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/PROTOCOL_ZH.md\",\n      \"kind\": \"source\",\n      \"bytes\": 4223,\n      \"sha256\": \"4201bb2e8ccba6f2862724f1e3be395b3e173d722f7380aa1f2e01f1f8945422\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/STATUS.json\",\n      \"kind\": \"source\",\n      \"bytes\": 515,\n      \"sha256\": \"2cbdc8ab13a8e68f47dc570bee12054c461724a5152901cb5706e5069aca7751\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/__init__.py\",\n      \"kind\": \"source\",\n      \"bytes\": 73,\n      \"sha256\": \"6ae6b54a64973ccdeef2f052be2916580c2f5073359be774f73c70e21657ed14\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/qualify.py\",\n      \"kind\": \"source\",\n      \"bytes\": 22247,\n      \"sha256\": \"37d3af23a5e66c9b4200f8ca7cf0d2f317d0dd62b0428044443cd3a1acebe478\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/review_saved.py\",\n      \"kind\": \"source\",\n      \"bytes\": 12265,\n      \"sha256\": \"9fd4ab6816d76f9f230295ded34793d0aeb83f6858c4d6d9df9d537020cde69e\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/QUALIFICATION_PROTOCOL_ZH.md\",\n      \"kind\": \"source\",\n      \"bytes\": 6140,\n      \"sha256\": \"1d3f7e028f4ed65ed14ec0229a2d9bfd9a68010381d78694b2cab66233a826af\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_SOURCE_MANIFEST.json\",\n      \"kind\": \"source\",\n      \"bytes\": 2266,\n      \"sha256\": \"17e953f3ee3f8347e60fee2fd01df60e73696daf63aa30223cd72d029bf42002\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_STATIC_CHECK.json\",\n      \"kind\": \"source\",\n      \"bytes\": 1207,\n      \"sha256\": \"900315962d2ed9a27bee29dcde766ae7511a4cf0de4dc043e02fd40076e90c9b\"\n    },\n    {\n      \"path\": \"tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py\",\n      \"kind\": \"source\",\n      \"bytes\": 11009,\n      \"sha256\": \"2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6\"\n    },\n    {\n      \"path\": \"tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py\",\n      \"kind\": \"source\",\n      \"bytes\": 74,\n      \"sha256\": \"4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6\"\n    },\n    {\n      \"path\": \"tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md\",\n      \"kind\": \"source\",\n      \"bytes\": 10427,\n      \"sha256\": \"ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py\",\n      \"kind\": \"source\",\n      \"bytes\": 25417,\n      \"sha256\": \"1ac869b53ea067ba6e482ceb7e0579699844937a5397212b626deecea5a940fe\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/build_payload.py\",\n      \"kind\": \"source\",\n      \"bytes\": 8956,\n      \"sha256\": \"382ab860e7ab9508c085b906168a384f3697c7b3237454e7b20b8c16effe3ddd\"\n    },\n    {\n      \"path\": \"tools/hcsn/financial_shooting_consumer_20261230_r5/EXECUTION_ZH.md\",\n      \"kind\": \"source\",\n      \"bytes\": 5997,\n      \"sha256\": \"4e55df2bbc45fb6d1976f2c224fc1145299a006833f773500d6b452f68431bd1\"\n    },\n    {\n      \"path\": \"inputs/FIELD.json\",\n      \"kind\": \"data\",\n      \"bytes\": 6858811,\n      \"sha256\": \"46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6\"\n    },\n    {\n      \"path\": \"inputs/FINANCIAL_RESULTS.json\",\n      \"kind\": \"data\",\n      \"bytes\": 137855,\n      \"sha256\": \"199ede83c488c61c2aa275ccb005c03a8b916ff29471d466008618c93e27a492\"\n    }\n  ],\n  \"fixed_data_origin\": {\n    \"field_source_commit\": \"93bbb130433dc0a2579e82bfa99a7682cee342ec\",\n    \"published_artifact_commit\": \"bfaa82c4aab297a397be453ef85e55054c0016ed\",\n    \"saved_arithmetic_review_commit\": \"0228cd6c93ed20e04e308b8fbbef1cf8eaf877e2\"\n  },\n  \"resources\": {\n    \"parent_address_space_min_bytes\": 268435456,\n    \"parent_address_space_max_bytes\": 4294967296,\n    \"child_address_space_bytes\": 536870912,\n    \"all_threads_one_observed_cpu\": true,\n    \"inner_science_seconds\": 180,\n    \"outer_child_seconds\": 240,\n    \"ready_seconds\": 30,\n    \"child_cpu_soft_hard_seconds\": [\n      200,\n      210\n    ],\n    \"child_single_file_bytes\": 67108864,\n    \"artifact_zip_bytes\": 33554432,\n    \"read_only_inspect_default\": true,\n    \"full_source_and_data_postflight_required\": true\n  },\n  \"transport\": {\n    \"source_encoding\": \"plaintext\",\n    \"compressed_objects\": \"only two fixed JSON data files\",\n    \"max_full_payload_bytes\": 4194304,\n    \"network_downloads\": false,\n    \"automatic_installs\": false,\n    \"automatic_science_retry\": false\n  },\n  \"scope\": {\n    \"scientific_financial_calls\": 0,\n    \"new_references\": 0,\n    \"main_solves\": 1,\n    \"main_queries\": 2,\n    \"admitted_reset\": 1,\n    \"actual_exp\": 1,\n    \"negative_controls\": 22,\n    \"synthetic_reset_rejection_attempts\": 15,\n    \"total_checks\": 10\n  },\n  \"saved_review\": {\n    \"source\": \"review_saved.py\",\n    \"new_financial_calls\": 0,\n    \"new_solves\": 0,\n    \"new_queries\": 0,\n    \"new_exp\": 0,\n    \"rational_formula_vertices\": 64,\n    \"separate_identity_required\": true\n  },\n  \"release\": \"Task-level release after complete-package review; unknown submissions must only be recovered\"\n}\n"
+    },
+    "builds": [
       {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/financial_consumer.py",
-        "kind": "source",
-        "bytes": 20561,
-        "sha256": "8f67a412aa5fcd77b67670a47b891abd6671cdcaf86ca64b2ac7bb16ccf74192",
-        "git_blob_sha1": "a357c270b0c427b88ba900718df50a1925006df1",
-        "lines": 409,
-        "ast_checked": true
+        "mode": "source/data transport build and AST only; zero science",
+        "request_id": "hcsn-financial-shooting-reset-20261230-v1",
+        "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+        "payload_action": "inspect",
+        "provider": "packaging inspection only",
+        "payload_bytes": 1909589,
+        "payload_sha256": "8555b0d5bc9a4e8137fbab9dddc0bf98cd54b2831c32bec672dd73692e25042b",
+        "manifest_sha256": "e69a2e1aadf0e31b92bb98e28a5b5b4d529dd63e997a41fe41dc71573a5383b1",
+        "zlib_runtime_version": "1.3.1",
+        "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_inspect_cleanup.py"
       },
       {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md",
-        "kind": "source",
-        "bytes": 8752,
-        "sha256": "8509567642b7daf4f8ccaabd1a4567a4ffdd960ac41536f22ee75d3a1bddd67a",
-        "git_blob_sha1": "a584ea988cd27039a7d15f3efe87fd2d9f5156a0",
-        "lines": 147,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/PROTOCOL_ZH.md",
-        "kind": "source",
-        "bytes": 4223,
-        "sha256": "4201bb2e8ccba6f2862724f1e3be395b3e173d722f7380aa1f2e01f1f8945422",
-        "git_blob_sha1": "042594fa69d3e930fa00ed149d0bf2bc145fcc88",
-        "lines": 52,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/STATUS.json",
-        "kind": "source",
-        "bytes": 515,
-        "sha256": "2cbdc8ab13a8e68f47dc570bee12054c461724a5152901cb5706e5069aca7751",
-        "git_blob_sha1": "ab99ce71912d675d57eeead5fb24df9a4fddad54",
-        "lines": 10,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/__init__.py",
-        "kind": "source",
-        "bytes": 73,
-        "sha256": "6ae6b54a64973ccdeef2f052be2916580c2f5073359be774f73c70e21657ed14",
-        "git_blob_sha1": "b6dd43fe0c13d91f9b97fd74cf84fa5a0832f05f",
-        "lines": 1,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/qualify.py",
-        "kind": "source",
-        "bytes": 22247,
-        "sha256": "37d3af23a5e66c9b4200f8ca7cf0d2f317d0dd62b0428044443cd3a1acebe478",
-        "git_blob_sha1": "de2bdf45ca539fcb5a104c615d09261e59d0d652",
-        "lines": 381,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/review_saved.py",
-        "kind": "source",
-        "bytes": 12265,
-        "sha256": "9fd4ab6816d76f9f230295ded34793d0aeb83f6858c4d6d9df9d537020cde69e",
-        "git_blob_sha1": "cfb45969783ec815c5fd6845e8c7365c36148f00",
-        "lines": 236,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/QUALIFICATION_PROTOCOL_ZH.md",
-        "kind": "source",
-        "bytes": 6140,
-        "sha256": "1d3f7e028f4ed65ed14ec0229a2d9bfd9a68010381d78694b2cab66233a826af",
-        "git_blob_sha1": "1a49dd0d91a0405c4830d70336f43d147b3504d5",
-        "lines": 75,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_SOURCE_MANIFEST.json",
-        "kind": "source",
-        "bytes": 2266,
-        "sha256": "17e953f3ee3f8347e60fee2fd01df60e73696daf63aa30223cd72d029bf42002",
-        "git_blob_sha1": "8670faa6aa21834affa24e8b75003c8664edcdf1",
-        "lines": 67,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_STATIC_CHECK.json",
-        "kind": "source",
-        "bytes": 1207,
-        "sha256": "900315962d2ed9a27bee29dcde766ae7511a4cf0de4dc043e02fd40076e90c9b",
-        "git_blob_sha1": "f31e91a876d68bffbb9a5117d626d8a7fbab3933",
-        "lines": 34,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py",
-        "kind": "source",
-        "bytes": 11009,
-        "sha256": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
-        "git_blob_sha1": "9f923a60ffa27a8377080fe7e2fd28ea3eeb3bcd",
-        "lines": 235,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py",
-        "kind": "source",
-        "bytes": 74,
-        "sha256": "4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6",
-        "git_blob_sha1": "36e402efc0a626c68b10f45bc8a8c2d65fd6fa12",
-        "lines": 1,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md",
-        "kind": "source",
-        "bytes": 10427,
-        "sha256": "ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf",
-        "git_blob_sha1": "035078240187592ac7628bd0e5365dab7fecc89b",
-        "lines": 213,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py",
-        "kind": "source",
-        "bytes": 24260,
-        "sha256": "20943c90f3867dda71f2da32f4a0955df438e5df7ec037bd73f39fa22515aa9e",
-        "git_blob_sha1": "9184a2e102832a17c542891705e92a797a71282a",
-        "lines": 455,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/build_payload.py",
-        "kind": "source",
-        "bytes": 8956,
-        "sha256": "382ab860e7ab9508c085b906168a384f3697c7b3237454e7b20b8c16effe3ddd",
-        "git_blob_sha1": "ebaeddb5a826fd61ef7c5179a347d58a3d3a70b4",
-        "lines": 172,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/EXECUTION_ZH.md",
-        "kind": "source",
-        "bytes": 5814,
-        "sha256": "3b7c264d0f8cc38059572b50236688aa84072cb3c106ac4a48c7537ee58890a1",
-        "git_blob_sha1": "9c5d560319a70b985150ef4e720024a575b3b61e",
-        "lines": 58,
-        "ast_checked": false
-      },
-      {
-        "path": "inputs/FIELD.json",
-        "kind": "data",
-        "bytes": 6858811,
-        "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
-      },
-      {
-        "path": "inputs/FINANCIAL_RESULTS.json",
-        "kind": "data",
-        "bytes": 137855,
-        "sha256": "199ede83c488c61c2aa275ccb005c03a8b916ff29471d466008618c93e27a492"
+        "mode": "source/data transport build and AST only; zero science",
+        "request_id": "hcsn-financial-shooting-reset-20261230-v1",
+        "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+        "payload_action": "execute",
+        "provider": "HeptaRuntime Colab CPU",
+        "payload_bytes": 1909586,
+        "payload_sha256": "e0050931fe830af98b805cb9f9a17c78127b80f7317a4a8d41e4b120296d05d5",
+        "manifest_sha256": "e69a2e1aadf0e31b92bb98e28a5b5b4d529dd63e997a41fe41dc71573a5383b1",
+        "zlib_runtime_version": "1.3.1",
+        "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_execute_cleanup.py"
       }
     ],
-    "seconds": 0.029286796983797103
+    "seconds": 0.4019961419980973
   },
-  "final_static_assembly": {
-    "execution_id": "aa82bcc5-93cb-48bc-b349-729c6ecbab92",
-    "root": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/root-v2",
-    "scope": "Source AST/hashes and exact saved JSON copy only; no scientific import",
-    "new_financial_calls": 0,
-    "new_ODE_solves": 0,
-    "new_queries": 0,
-    "new_reset_calls": 0,
-    "files": [
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/financial_consumer.py",
-        "kind": "source",
-        "bytes": 20561,
-        "sha256": "8f67a412aa5fcd77b67670a47b891abd6671cdcaf86ca64b2ac7bb16ccf74192",
-        "git_blob_sha1": "a357c270b0c427b88ba900718df50a1925006df1",
-        "lines": 409,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md",
-        "kind": "source",
-        "bytes": 8752,
-        "sha256": "8509567642b7daf4f8ccaabd1a4567a4ffdd960ac41536f22ee75d3a1bddd67a",
-        "git_blob_sha1": "a584ea988cd27039a7d15f3efe87fd2d9f5156a0",
-        "lines": 147,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/PROTOCOL_ZH.md",
-        "kind": "source",
-        "bytes": 4223,
-        "sha256": "4201bb2e8ccba6f2862724f1e3be395b3e173d722f7380aa1f2e01f1f8945422",
-        "git_blob_sha1": "042594fa69d3e930fa00ed149d0bf2bc145fcc88",
-        "lines": 52,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/STATUS.json",
-        "kind": "source",
-        "bytes": 515,
-        "sha256": "2cbdc8ab13a8e68f47dc570bee12054c461724a5152901cb5706e5069aca7751",
-        "git_blob_sha1": "ab99ce71912d675d57eeead5fb24df9a4fddad54",
-        "lines": 10,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/__init__.py",
-        "kind": "source",
-        "bytes": 73,
-        "sha256": "6ae6b54a64973ccdeef2f052be2916580c2f5073359be774f73c70e21657ed14",
-        "git_blob_sha1": "b6dd43fe0c13d91f9b97fd74cf84fa5a0832f05f",
-        "lines": 1,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/qualify.py",
-        "kind": "source",
-        "bytes": 22247,
-        "sha256": "37d3af23a5e66c9b4200f8ca7cf0d2f317d0dd62b0428044443cd3a1acebe478",
-        "git_blob_sha1": "de2bdf45ca539fcb5a104c615d09261e59d0d652",
-        "lines": 381,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/review_saved.py",
-        "kind": "source",
-        "bytes": 12265,
-        "sha256": "9fd4ab6816d76f9f230295ded34793d0aeb83f6858c4d6d9df9d537020cde69e",
-        "git_blob_sha1": "cfb45969783ec815c5fd6845e8c7365c36148f00",
-        "lines": 236,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/QUALIFICATION_PROTOCOL_ZH.md",
-        "kind": "source",
-        "bytes": 6140,
-        "sha256": "1d3f7e028f4ed65ed14ec0229a2d9bfd9a68010381d78694b2cab66233a826af",
-        "git_blob_sha1": "1a49dd0d91a0405c4830d70336f43d147b3504d5",
-        "lines": 75,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_SOURCE_MANIFEST.json",
-        "kind": "source",
-        "bytes": 2266,
-        "sha256": "17e953f3ee3f8347e60fee2fd01df60e73696daf63aa30223cd72d029bf42002",
-        "git_blob_sha1": "8670faa6aa21834affa24e8b75003c8664edcdf1",
-        "lines": 67,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/SCIENCE_STATIC_CHECK.json",
-        "kind": "source",
-        "bytes": 1207,
-        "sha256": "900315962d2ed9a27bee29dcde766ae7511a4cf0de4dc043e02fd40076e90c9b",
-        "git_blob_sha1": "f31e91a876d68bffbb9a5117d626d8a7fbab3933",
-        "lines": 34,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py",
-        "kind": "source",
-        "bytes": 11009,
-        "sha256": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
-        "git_blob_sha1": "9f923a60ffa27a8377080fe7e2fd28ea3eeb3bcd",
-        "lines": 235,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py",
-        "kind": "source",
-        "bytes": 74,
-        "sha256": "4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6",
-        "git_blob_sha1": "36e402efc0a626c68b10f45bc8a8c2d65fd6fa12",
-        "lines": 1,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md",
-        "kind": "source",
-        "bytes": 10427,
-        "sha256": "ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf",
-        "git_blob_sha1": "035078240187592ac7628bd0e5365dab7fecc89b",
-        "lines": 213,
-        "ast_checked": false
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/run_isolated.py",
-        "kind": "source",
-        "bytes": 24849,
-        "sha256": "876642a479eafc78f44748b2dfb9c5553f537ee420c3ec2dfa3a1748fb7b9562",
-        "git_blob_sha1": "8c96b65ebb9b7ed42862e0dc0094df70d4afcc99",
-        "lines": 465,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/build_payload.py",
-        "kind": "source",
-        "bytes": 8956,
-        "sha256": "382ab860e7ab9508c085b906168a384f3697c7b3237454e7b20b8c16effe3ddd",
-        "git_blob_sha1": "ebaeddb5a826fd61ef7c5179a347d58a3d3a70b4",
-        "lines": 172,
-        "ast_checked": true
-      },
-      {
-        "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/EXECUTION_ZH.md",
-        "kind": "source",
-        "bytes": 5997,
-        "sha256": "4e55df2bbc45fb6d1976f2c224fc1145299a006833f773500d6b452f68431bd1",
-        "git_blob_sha1": "1e3104b48efcf99238ea3a4a442db02edd13564f",
-        "lines": 58,
-        "ast_checked": false
-      },
-      {
-        "path": "inputs/FIELD.json",
-        "kind": "data",
-        "bytes": 6858811,
-        "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
-      },
-      {
-        "path": "inputs/FINANCIAL_RESULTS.json",
-        "kind": "data",
-        "bytes": 137855,
-        "sha256": "199ede83c488c61c2aa275ccb005c03a8b916ff29471d466008618c93e27a492"
-      }
-    ],
-    "seconds": 0.040967512992210686
-  },
-  "inspect_payload": {
-    "mode": "source/data transport build and AST only; zero science",
-    "request_id": "hcsn-financial-shooting-reset-20261230-v1",
-    "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
-    "payload_action": "inspect",
-    "provider": "packaging inspection only",
-    "payload_bytes": 1908987,
-    "payload_sha256": "9a3953cb4dd37fc8c69cfc88b0ce13a113e213ca6560bc77805b0894acc980f3",
-    "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
-    "zlib_runtime_version": "1.3.1",
-    "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_inspect.py"
-  },
-  "execute_payload": {
-    "mode": "source/data transport build and AST only; zero science",
-    "request_id": "hcsn-financial-shooting-reset-20261230-v1",
-    "science_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
-    "payload_action": "execute",
-    "provider": "HeptaRuntime Colab CPU",
-    "payload_bytes": 1908984,
-    "payload_sha256": "00ce390d0e4c914a466d6374a1189b3d9aa9a23173547d0f21595f6840c6e73a",
-    "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
-    "zlib_runtime_version": "1.3.1",
-    "path": "/home/qian-qi/work/hcsn-financial-shooting-reset-package-20261230-v1/payload_execute.py"
-  },
-  "manifest_sha256": "31821c49a438a4a4fe8f6d50ffcc4f2cb6373c950622449d2eb02409c5985960",
-  "source_assembly_jobs": [
-    "1a2cbff82fc-13a23-43e5",
-    "1a2cc0155ac-13a23-441e"
-  ],
-  "build_jobs": [
-    "1a2cc03bcc6-13a23-446d",
-    "1a2cc03adb8-13a23-446b"
-  ],
-  "reason_for_second_static_assembly": "Added postflight verification of every frozen source/data file; no science executed under either draft"
+  "cleanup_package_job_id": "1a2cc0cbef7-13a23-4582",
+  "original_readonly_inspection_scope": "PACKAGE_INSPECTION.json binds pre-cleanup wrapper 876642a4; no claim it executed the repaired wrapper"
 }
