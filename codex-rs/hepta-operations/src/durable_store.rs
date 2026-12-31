@@ -261,7 +261,7 @@ impl DurableOperationStore {
             .map_err(sqlx_error)?;
         let now = now_millis()?;
         ensure_clock_not_behind(&mut tx, now).await?;
-        recover_expired_leases_tx(&mut tx, now).await?;
+        recover_expired_leases_tx(&mut tx, now, LeaseRecoveryScope::All).await?;
         let candidate = sqlx::query(
             "SELECT o.scope_id, o.operation_id, o.owner_generation, o.fence, o.attempts
              FROM cross_owner_outbox o
@@ -1256,7 +1256,7 @@ impl DurableOperationStore {
             .map_err(sqlx_error)?;
         let now = now_millis()?;
         ensure_clock_not_behind(&mut tx, now).await?;
-        recover_expired_leases_tx(&mut tx, now).await?;
+        recover_expired_leases_tx(&mut tx, now, LeaseRecoveryScope::All).await?;
         tx.commit().await.map_err(sqlx_error)
     }
 }
@@ -1319,12 +1319,22 @@ async fn require_current_lease(
     Ok(status)
 }
 
-async fn recover_expired_leases_tx(
+pub(super) enum LeaseRecoveryScope<'a> {
+    All,
+    Operation {
+        scope_id: &'a StableId,
+        operation_id: &'a StableId,
+    },
+}
+
+pub(super) async fn recover_expired_leases_tx(
     tx: &mut Transaction<'_, Sqlite>,
     now: i64,
+    scope: LeaseRecoveryScope<'_>,
 ) -> Result<(), DurableOperationError> {
-    let unknown = Digest32::of_bytes(RECOVERY_UNKNOWN_DIGEST_DOMAIN);
-    sqlx::query(
+    // Select only static SQL strings; all dynamic values remain bound parameters.
+    // Exact recovery uses the original primary keys without optional-OR scans.
+    const ALL_SQL: [&str; 3] = [
         "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
          revision = revision + 1, updated_at_ms = ?
          WHERE state IN ('dispatching', 'dispatched') AND EXISTS (
@@ -1332,14 +1342,6 @@ async fn recover_expired_leases_tx(
              WHERE o.scope_id = operation_ledger.scope_id
                AND o.operation_id = operation_ledger.operation_id
                AND o.state = 'leased' AND o.lease_until_ms <= ?)",
-    )
-    .bind(unknown.as_array().as_slice())
-    .bind(now)
-    .bind(now)
-    .execute(&mut **tx)
-    .await
-    .map_err(sqlx_error)?;
-    sqlx::query(
         "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = fence + 1,
          worker_id = NULL, lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
          WHERE state = 'leased' AND lease_until_ms <= ? AND EXISTS (
@@ -1347,14 +1349,6 @@ async fn recover_expired_leases_tx(
              WHERE l.scope_id = cross_owner_outbox.scope_id
                AND l.operation_id = cross_owner_outbox.operation_id
                AND l.state = 'indeterminate')",
-    )
-    .bind(now)
-    .bind(now)
-    .bind(now)
-    .execute(&mut **tx)
-    .await
-    .map_err(sqlx_error)?;
-    sqlx::query(
         "UPDATE cross_owner_outbox SET state = 'queued', fence = fence + 1,
          worker_id = NULL, lease_until_ms = NULL, next_eligible_at_ms = ?, updated_at_ms = ?
          WHERE state = 'leased' AND lease_until_ms <= ? AND EXISTS (
@@ -1362,13 +1356,65 @@ async fn recover_expired_leases_tx(
              WHERE l.scope_id = cross_owner_outbox.scope_id
                AND l.operation_id = cross_owner_outbox.operation_id
                AND l.state = 'prepared')",
-    )
-    .bind(now)
-    .bind(now)
-    .bind(now)
-    .execute(&mut **tx)
-    .await
-    .map_err(sqlx_error)?;
+    ];
+    const OPERATION_SQL: [&str; 3] = [
+        "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
+         revision = revision + 1, updated_at_ms = ?
+         WHERE state IN ('dispatching', 'dispatched') AND EXISTS (
+             SELECT 1 FROM cross_owner_outbox o
+             WHERE o.scope_id = operation_ledger.scope_id
+               AND o.operation_id = operation_ledger.operation_id
+               AND o.state = 'leased' AND o.lease_until_ms <= ? AND o.destination = operation_ledger.destination) AND (destination, scope_id, operation_id) = (
+                 SELECT destination, scope_id, operation_id FROM operation_ledger
+                 WHERE scope_id = ? AND operation_id = ?)",
+        "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = fence + 1,
+         worker_id = NULL, lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
+         WHERE state = 'leased' AND lease_until_ms <= ? AND EXISTS (
+             SELECT 1 FROM operation_ledger l
+             WHERE l.scope_id = cross_owner_outbox.scope_id
+               AND l.operation_id = cross_owner_outbox.operation_id
+               AND l.state = 'indeterminate') AND (destination, scope_id, operation_id) = (
+                 SELECT destination, scope_id, operation_id FROM operation_ledger
+                 WHERE scope_id = ? AND operation_id = ?)",
+        "UPDATE cross_owner_outbox SET state = 'queued', fence = fence + 1,
+         worker_id = NULL, lease_until_ms = NULL, next_eligible_at_ms = ?, updated_at_ms = ?
+         WHERE state = 'leased' AND lease_until_ms <= ? AND EXISTS (
+             SELECT 1 FROM operation_ledger l
+             WHERE l.scope_id = cross_owner_outbox.scope_id
+               AND l.operation_id = cross_owner_outbox.operation_id
+               AND l.state = 'prepared') AND (destination, scope_id, operation_id) = (
+                 SELECT destination, scope_id, operation_id FROM operation_ledger
+                 WHERE scope_id = ? AND operation_id = ?)",
+    ];
+    let (statements, parameters) = match scope {
+        LeaseRecoveryScope::All => (ALL_SQL, None),
+        LeaseRecoveryScope::Operation {
+            scope_id,
+            operation_id,
+        } => (
+            OPERATION_SQL,
+            Some((scope_id.as_str(), operation_id.as_str())),
+        ),
+    };
+    let unknown = Digest32::of_bytes(RECOVERY_UNKNOWN_DIGEST_DOMAIN);
+    let mut query = sqlx::query(statements[0])
+        .bind(unknown.as_array().as_slice())
+        .bind(now)
+        .bind(now);
+    if let Some((scope_id, operation_id)) = parameters {
+        query = query.bind(scope_id).bind(operation_id);
+    }
+    query.execute(&mut **tx).await.map_err(sqlx_error)?;
+    let mut query = sqlx::query(statements[1]).bind(now).bind(now).bind(now);
+    if let Some((scope_id, operation_id)) = parameters {
+        query = query.bind(scope_id).bind(operation_id);
+    }
+    query.execute(&mut **tx).await.map_err(sqlx_error)?;
+    let mut query = sqlx::query(statements[2]).bind(now).bind(now).bind(now);
+    if let Some((scope_id, operation_id)) = parameters {
+        query = query.bind(scope_id).bind(operation_id);
+    }
+    query.execute(&mut **tx).await.map_err(sqlx_error)?;
     Ok(())
 }
 

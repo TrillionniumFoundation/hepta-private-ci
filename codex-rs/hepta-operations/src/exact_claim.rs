@@ -9,15 +9,18 @@ use crate::DurableOperationError;
 use crate::DurableOperationState;
 use crate::DurableOperationStore;
 use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
+use crate::durable_store::LeaseRecoveryScope;
 use crate::durable_store::ensure_clock_not_behind;
 use crate::durable_store::now_millis;
+use crate::durable_store::recover_expired_leases_tx;
 use crate::durable_store::validate_lease;
 
 impl DurableOperationStore {
     /// Claim one exact prepared operation rather than whichever destination row
     /// sorts first. Interactive product callers use this after `prepare_intent`
     /// so a final-use grant can never be accidentally consumed for an older
-    /// queued operation.
+    /// queued operation. Only this operation's expired lease is recovered:
+    /// entered dispatches become indeterminate and cannot be claimed again.
     pub async fn claim_operation(
         &self,
         scope_id: &StableId,
@@ -34,6 +37,15 @@ impl DurableOperationStore {
             .map_err(unavailable)?;
         let now = now_millis()?;
         ensure_clock_not_behind(&mut tx, now).await?;
+        recover_expired_leases_tx(
+            &mut tx,
+            now,
+            LeaseRecoveryScope::Operation {
+                scope_id,
+                operation_id,
+            },
+        )
+        .await?;
         let candidate = sqlx::query(
             "SELECT l.destination, l.state AS operation_state, l.owner_generation AS ledger_generation,
                     l.revision, o.state AS outbox_state, o.owner_generation AS outbox_generation,
