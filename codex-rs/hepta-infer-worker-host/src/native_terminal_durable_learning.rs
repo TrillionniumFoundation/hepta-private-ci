@@ -194,6 +194,7 @@ pub struct NativeDurableLearningRunOutputV1 {
 }
 
 /// These statuses never upgrade the physical model result or grant current use.
+#[derive(Debug)]
 pub enum NativeDurableCaptureV1 {
     NoAttempt {
         reason: String,

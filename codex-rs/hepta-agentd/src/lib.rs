@@ -309,6 +309,7 @@ pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
 pub use runtime::run;
+pub use runtime::run_until_shutdown;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;

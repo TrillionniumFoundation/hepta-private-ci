@@ -35,10 +35,20 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_until_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Embedded hosts supply an explicit stop signal; every exit still uses the
+/// original drain and task supervision. Stopping is not an effect receipt.
+pub async fn run_until_shutdown<S>(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
-) -> Result<(), AgentdError> {
+    shutdown: S,
+) -> Result<(), AgentdError>
+where
+    S: Future<Output = Result<(), AgentdError>> + Send,
+{
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let mut shared_terminal_runtime = config.take_shared_terminal_runtime();
@@ -334,7 +344,7 @@ pub async fn run(
     }
     tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })

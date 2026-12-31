@@ -25,6 +25,13 @@ pub(super) struct NativeCliOptions {
     pub final_use_authority_config: PathBuf,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
+    pub shared_learning: Option<SharedLearningCliOptions>,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct SharedLearningCliOptions {
+    pub path: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -36,6 +43,8 @@ pub(super) struct IntelligenceCliOptions {
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
+    let mut shared_learning_path = None;
+    let mut shared_learning_digest = None;
     let mut socket = None;
     let mut agent_id = None;
     let mut generation = None;
@@ -76,6 +85,18 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
             "--intelligence-envelope-digest" => intelligence_envelope_digest = Some(value),
             "--timeout-ms" => timeout_ms = value.parse()?,
+            "--shared-learning-config" => {
+                if shared_learning_path.is_some() {
+                    return Err("duplicate --shared-learning-config".into());
+                }
+                shared_learning_path = Some(PathBuf::from(value));
+            }
+            "--shared-learning-config-digest" => {
+                if shared_learning_digest.is_some() {
+                    return Err("duplicate --shared-learning-config-digest".into());
+                }
+                shared_learning_digest = Some(value.parse::<codex_hepta_types::Digest32>()?);
+            }
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
     }
@@ -105,6 +126,12 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 .into(),
         );
     }
+    let shared_learning = match (shared_learning_path, shared_learning_digest) {
+        (None, None) => None,
+        (Some(path), Some(digest)) if path.is_absolute() && !digest.is_zero() && intelligence.is_some() =>
+            Some(SharedLearningCliOptions { path, digest }),
+        _ => return Err("shared learning requires an absolute config, nonzero digest and all intelligence arguments".into()),
+    };
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -122,6 +149,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
         timeout_ms,
+        shared_learning,
     })))
 }
 
