@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.blocker-ledger.r2.v1",
   "task_date": "2026-12-30",
   "user_timezone": "America/New_York",
-  "observed_at_utc": "2026-12-31 12:11:55 UTC",
+  "observed_at_utc": "2026-12-31T12:53:00Z",
   "scope_document": "R2_RESEARCH_ZH.md",
   "all_original_goals_closed": false,
   "continuous_twenty_hour_claim": false,
@@ -165,10 +165,18 @@
     },
     {
       "id": "continuous_financial_feedback_with_reset",
-      "status": "field_and_constant_solver_qualified_financial_reset_open",
-      "evidence_commit": "cd0a961152013bdd93da42261c04750ce4fcb0ea",
-      "scope": "Full-domain field and constant-field shooting qualify separately. Frozen financial consumer's precise polynomial lift and finite/half-line reset x0/a/h error propagation pass static review; complete actual financial/reset qualification remains open.",
-      "dependency_commit": "d231d62ced8fcbe5f1a03336428bf6f17199e699"
+      "status": "scoped_actual_financial_reset_qualified",
+      "evidence_commit": "41faee828e1ed174cdb06dd2da8135a7a870f70f",
+      "scope": "One fixed ideal financial field; discounted first passage/reset with finite-domain and half-line x0/a/h derivatives. 10/10 gates; one solve,167 steps,two queries,one main reset/exp,22 rejection controls. Financial parameter derivatives and finite-time CDF/current remain open.",
+      "dependency_commit": "b2107d9117126121a1ab6eb560dbe74095ed8078",
+      "science_execution_id": "17afec4c-b43b-47f6-85a9-3b832662d5a8",
+      "saved_review_execution_id": "e9f2eaf5-83ac-4b2f-8dda-cefb2594cd69",
+      "provider": "HeptaRuntime ROG CPU fallback",
+      "durable_job_id": "1a2cc1404aa-13a23-4656",
+      "scientific_submissions": 1,
+      "cloud_scientific_submissions": 0,
+      "cloud_allocations": 0,
+      "owned_worker_reaped": true
     },
     {
       "id": "finite_state_cumulative_flow",
@@ -228,9 +236,9 @@
     },
     {
       "id": "positive_shooting_continuous_feedback",
-      "status": "constant_panel_qualified_financial_consumer_source_reviewed",
+      "status": "constant_panel_qualified_financial_consumer_qualified_separately",
       "evidence_commit": "06b5eeee15dac02adf8d382b61eb1b6d7396b5a4",
-      "scope": "One actual ROG execution, 5/5 checks and 12 constant-field value/derivative pairs pass; no financial/reset calls. Root rechecks all 24 saved scalar enclosures without solving. Financial consumer d231d62 source is independently reviewed; full financial qualification not yet executed.",
+      "scope": "Original constant panel remains 5/5 with 12 pairs and no financial/reset calls; its root 24-scalar review remains separate. The later actual financial/reset consumer is qualified at 41faee828e under its own identity.",
       "durable_job_id": "1a2cbdc8a80-13a23-3f92",
       "provider": "HeptaRuntime ROG CPU fallback",
       "payload_sha256": "c612d51f1fdc4af6d64287fd7d8490d4153204e7dd1fcf4cf614d002e137e271",
@@ -292,17 +300,44 @@
     },
     {
       "id": "stationary_rate_direct_scalar_edit",
-      "status": "complete_source_package_statically_reviewed_actual_pending",
-      "evidence_commit": "5830abce4b50514bbc2a75135d0a7c0e565a80d5",
+      "status": "actual_f64_f32_fields_qualified",
+      "evidence_commit": "d837901e3ebbeee009a50cab7164f9377aaa2994",
       "theory_commit": "d4ab74e64a443e74ebee14c4c6ca33d96704a0db",
-      "scope": "Core, 377-line qualifier and 437-line owned worker wrapper fully reviewed. Unique 180s science, fixed 256+768MiB same CPU, target0.5/F64 and F32 gates. Actual successful result not yet received.",
-      "manifest_sha256": "5bd8eb6cab8ae73568569a1bf16df2b3a0fab377a6d1372e75178d46ea13c0c2"
+      "scope": "8/8 gates;5 root queries,7 solves,10 queries,1006 steps. F64 rate0.5 error<=8.841113441e-13; F32<=2.459590534e-9. One ROG run 10.261038691s, parent256+worker768MiB same CPU. No global model training claim.",
+      "manifest_sha256": "5bd8eb6cab8ae73568569a1bf16df2b3a0fab377a6d1372e75178d46ea13c0c2",
+      "original_data_commit": "197852604896e6f8cda258b6ba81b0c17035573b",
+      "science_commit": "9927af0c2d28224a120741e2a7822b918aac02b0",
+      "request_id": "hcsn-stationary-rate-r8-20261230-v1",
+      "durable_job_id": "1a2cc06a942-13a23-44d8",
+      "scientific_submissions": 1,
+      "owned_worker_reaped": true,
+      "full_raw_archive_and_binary_readback": true
     },
     {
       "id": "coupled_stationary_bias_field",
-      "status": "new_proof_and_compiler_frozen_independent_review_and_input_pending",
-      "evidence_commit": "0515e0751ddec6eed06be6f039176be0a2e95b52",
-      "scope": "Invariant rate/drive box plus small-gain gives unique deterministic population stationary fixed point. Explicit target-to-local-drive-to-bias inverse, actual byte error propagation, protected multi-context affine subspace. Two-cell source frozen; no network simulation or field adoption."
+      "status": "actual_f64_f32_two_cell_fields_qualified",
+      "evidence_commit": "1483874e9e0a7cdde08308a1bb922c1c696fcac2",
+      "scope": "Actual48/24B fields; invariant box and actual q<0.163; unique deterministic stationary fixed-point error<=1.058820293e-12/1.260428272e-6. 0 new ODE/optimization/network iteration, no runtime adoption or transient closure.",
+      "peer_review_commit": "a09e9bff4977733fbb27471974b7c0533c4a2485",
+      "execution_id": "c67ec576-6107-41c0-b209-03827b407f4e",
+      "actual_execution_count": 1,
+      "full_binary_readback": true
+    },
+    {
+      "id": "physical_activity_clock_direct_edit",
+      "status": "actual_f64_f32_fields_qualified",
+      "evidence_commit": "bd508d59c00633754f6769b31a386e9f9af834db",
+      "peer_review_commit": "de22aabf9b74c4b0bf1804d334792e8854d922ed",
+      "execution_id": "6f37ed61-5609-4d68-8c80-bdfc545e01a2",
+      "scope": "Original drift bytes retained; fixed physical h; actual constant-clock fields16/8B target rate0.4 errors<=7.230349711e-13/5.826095693e-9. No new ODE/optimization or runtime adoption. General simultaneous drift/clock identification remains open.",
+      "actual_execution_count": 1,
+      "full_binary_readback": true
+    },
+    {
+      "id": "continuous_time_state_generator",
+      "status": "scientific_source_statically_reviewed_runner_and_actual_pending",
+      "evidence_commit": "91a95f434195d249c56f75e8a0da54df0572452d",
+      "scope": "Positive shared six-hit uniformization for the unchanged36 development points. Original39 reference subtree directly compared identical. No new scientific execution; global spatial CDF bound(23) remains open."
     }
   ],
   "cross_branch": {
@@ -361,5 +396,14 @@
     "returned": 7,
     "postchecker_run": false,
     "new_root_scientific_runs": 0
+  },
+  "current_user_date": "2026-12-31",
+  "r9_r10_binary_readback": {
+    "job_id": "1a2cc1d0b30-13a23-4778",
+    "state": "succeeded",
+    "files": 4,
+    "all_exact": true,
+    "seconds": 7.8583815559977666,
+    "new_scientific_executions": 0
   }
 }

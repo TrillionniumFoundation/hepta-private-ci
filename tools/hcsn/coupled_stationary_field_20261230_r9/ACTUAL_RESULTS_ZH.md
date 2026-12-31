@@ -40,3 +40,7 @@ F64 SHA256 为 `dbed0b0730ddd2fdea6b83171d47d4c0e828433edb4f87f2b0855122f6e1371a
 文本原件按固定提交逐字回读；二进制保留 Git blob 身份及完整 hex 原文。当前 GitHub connector 的 blob/fetch 接口对非 UTF-8 内容明确拒绝；其他任务还观测到 fetch_file(base64) 对二进制发生 replacement 转码。因此不能用该入口的转码结果宣称本次原始字节已直接下载读回。原始 Git blob SHA 与本地正确 Git object hash 单独核对；未增加科学执行。
 
 本目录原有独立静审对一般异步收敛的包络初始化条件保持有效。实际编译器没有调用该迭代结论。
+
+## 后续固定提交的原始字节回读
+
+通过已授权HeptaRuntime ROG的标准urllib，从本节固定提交的raw URL完整下载两个 .bin，均与本地实际产物逐字相等且SHA256相等。四文件联合只读任务1a2cc1d0b30-13a23-4778正常终止，耗时7.8583815559977666秒，新增科学执行0。见run_v1/BINARY_READBACK.json；先前连接器拒绝和转码限制仍保留，不混用该入口的转码内容。
