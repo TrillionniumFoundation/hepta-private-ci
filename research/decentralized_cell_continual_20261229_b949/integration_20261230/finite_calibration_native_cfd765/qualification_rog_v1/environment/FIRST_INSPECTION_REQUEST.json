@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import hashlib,json,os,pathlib,subprocess,time\nrepo=pathlib.Path(\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/moment_history_rust_checkout_prepare_v1/repo\")\ndef run(argv):\n p=subprocess.run(argv,cwd=repo,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10,check=False)\n return {\"argv\":argv,\"exit_code\":p.returncode,\"stdout\":p.stdout.decode(\"utf-8\",\"strict\"),\"stderr\":p.stderr.decode(\"utf-8\",\"strict\")}\ndef ident(p):\n h=hashlib.sha256()\n with p.open(\"rb\") as s:\n  for part in iter(lambda:s.read(1024*1024),b\"\"):h.update(part)\n return {\"path\":str(p),\"bytes\":p.stat().st_size,\"sha256\":h.hexdigest()}\nout={\"schema\":\"hepta.finite-calibration.readonly-environment.v1\",\"compiler_invocations\":0,\"test_invocations\":0,\"writes\":0,\"git\":[],\"files\":[]}\nfor args in [[\"rev-parse\",\"HEAD\"],[\"status\",\"--porcelain\",\"--untracked-files=all\"],[\"cat-file\",\"-t\",\"cfd765bee95f5beff7a4985ab5b9d11f890d0e39\"],[\"cat-file\",\"-t\",\"4a5424643b5e002ef8f731ffdec821910bcea628\"],[\"rev-parse\",\"--is-shallow-repository\"]]:\n out[\"git\"].append(run([\"/usr/bin/git\",*args]))\nfor rel in [\"justfile\",\"AGENTS.md\",\"codex-rs/Cargo.lock\",\"codex-rs/Cargo.toml\",\"codex-rs/rust-toolchain.toml\",\"codex-rs/.config/nextest.toml\",\"codex-rs/hepta-bellman-operator/Cargo.toml\",\"scripts/run-nextest.py\",\"scripts/format.py\"]:\n out[\"files\"].append(ident(repo/rel))\nfor p in [\"/home/qian-qi/.cargo/bin/just\",\"/home/qian-qi/.cargo/bin/cargo-nextest\",\"/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc\",\"/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo\",\"/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo-clippy\",\"/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt\"]:\n q=pathlib.Path(p);out[\"files\"].append(ident(q) if q.is_file() else {\"path\":p,\"exists\":False})\nprint(json.dumps(out,sort_keys=True))\n"
+  ],
+  "cwd": "/home/qian-qi",
+  "idempotency_key": "b949-finite-calibration-readonly-environment-cfd765-v1",
+  "timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "nice": 10
+}

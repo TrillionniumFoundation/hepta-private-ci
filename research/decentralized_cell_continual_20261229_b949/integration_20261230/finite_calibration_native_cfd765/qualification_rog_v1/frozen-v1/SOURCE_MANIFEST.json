@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.finite-calibration.rog-stage-source.v1",
+  "source_commit": "4a5424643b5e002ef8f731ffdec821910bcea628",
+  "source_tree": "1bdead691422cacae975e2911d0e16412c71b97d",
+  "parent_commit": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+  "host": "rog",
+  "execution_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/b949_finite_calibration_native_4a542_v1",
+  "candidate": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+      "bytes": 4550,
+      "git_blob": "8edc47c38dc91ebc959dd7caf2f82121c845b74a",
+      "sha256": "5b669bd55fb0f125a59ab6f6a139081347ff3f5a7143e13ca745c5a673b9e3ba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+      "bytes": 4055,
+      "git_blob": "764638669b9d7922f4f69142d02fdeb374b659a4",
+      "sha256": "3933998b932a995f03b7044da92c962f186d274619ba41cc4db739c7791aa402"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "bytes": 16511,
+      "git_blob": "af940d2f04976bc6474573e1c99ec3b3453b19da",
+      "sha256": "53d7f3b2aa66ef9cde555db5e36d950e1feae3670d4efa34b9f35a988a7386d3"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092"
+    },
+    {
+      "path": "justfile",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+    }
+  ],
+  "expected_test_names": [
+    "research_count_confidence::tests::exact_square_and_neighboring_sample_counts",
+    "research_count_confidence::tests::singleton_missing_samples_and_saturation_are_distinct",
+    "research_count_confidence::tests::maximum_domain_retains_minimal_outward_dyadic_radius",
+    "research_count_confidence::tests::invalid_inputs_are_not_rescued_by_degenerate_laws",
+    "research_count_confidence::tests::common_failure_budget_is_exact_at_boundaries",
+    "research_count_confidence::tests::all_exponents_are_checked_before_budget_rejection"
+  ],
+  "expected_test_binary": "codex-hepta-bellman-operator",
+  "allowed_mutations": [
+    "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+    "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+    "codex-rs/hepta-bellman-operator/src/lib.rs"
+  ],
+  "supervisor_sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048",
+  "limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "per_process_address_space_bytes": 17179869184,
+    "per_process_file_bytes": 1073741824,
+    "owned_tree_seconds": 540,
+    "outer_seconds": 600
+  },
+  "original_unknown_tests": "Do not execute; exact new module filter only.",
+  "calls": {
+    "confidence": 14,
+    "failure_budget": 8,
+    "total": 22
+  },
+  "environment_binding_status": "PENDING_ACTUAL_HOST_READBACK_NO_DISPATCH"
+}
