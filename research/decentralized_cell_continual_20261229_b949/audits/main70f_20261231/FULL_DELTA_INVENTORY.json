@@ -1,0 +1,2877 @@
+{
+  "schema": "hepta.main70f.complete-delta-inventory.v1",
+  "base": "50e89500d0c1b33963646dd19b5f794614865ff4",
+  "head": "70f93f43c4935dae9f8cd9477c18f974f9a02642",
+  "snapshot_utc": "2026-12-31T05:23:25Z",
+  "commit_count": 105,
+  "compare_api_files": 300,
+  "complete_changed_blobs": 475,
+  "full_bytes": 6806623,
+  "full_bytes_and_git_blobs_verified_before_environment_offline": true,
+  "completion": {
+    "missing": [],
+    "removedNdu": [],
+    "mismatch": [],
+    "compareFileCount": 300,
+    "fullDelta": 475
+  },
+  "original_verification": {
+    "chunk_id": "d1c3e7",
+    "wall_time_seconds": 0.134355665,
+    "exit_code": 0,
+    "original_token_count": 99,
+    "output": "{\"base\": \"50e89500d0c1b33963646dd19b5f794614865ff4\", \"head\": \"70f93f43c4935dae9f8cd9477c18f974f9a02642\", \"complete_merkle_delta_files\": 475, \"full_bytes_verified\": 6806623, \"git_compare_files_capped_at\": 300, \"large_root_recursive_reads_failed\": true, \"replacement\": \"top-level and changed subtrees compared completely; unchanged subtree identities retained\", \"new_scientific_execution\": false}\n"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "status": "modified",
+      "bytes": 16153,
+      "git_blob": "92eed2f687a1246bf3bce0ee528a775bdb103124"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_graph.rs",
+      "status": "added",
+      "bytes": 8246,
+      "git_blob": "0e65b5e1e1c5d3ea2d34b966a375609d6ec2ef52"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_graph_input.rs",
+      "status": "added",
+      "bytes": 5966,
+      "git_blob": "54b327dbed51557f949f06c73f599e90362a49e9"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_graph_tests.rs",
+      "status": "added",
+      "bytes": 8791,
+      "git_blob": "8259092e95a9540d07ff13abc6782e1b65357c57"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_history_types.rs",
+      "status": "added",
+      "bytes": 3309,
+      "git_blob": "29debe0316113ad0f03ec004f8cb2aa3d782ff26"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/stochastic_finite_ndu.rs",
+      "status": "modified",
+      "bytes": 7401,
+      "git_blob": "756ac191ca8d03a048daecb35cd9c47c01ed12c1"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/ARCHIVE_OPERATION_FAILURE.json",
+      "status": "added",
+      "bytes": 6318,
+      "git_blob": "f27b6c3d7074b445f9840ce3a671f034ff35f085"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/INDEPENDENT_ARCHIVE_REVIEW.json",
+      "status": "added",
+      "bytes": 26989,
+      "git_blob": "d7ab36811972b682a27b4e295f94c5427fe65dbe"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/INDEPENDENT_RECORD_REVIEW.json",
+      "status": "added",
+      "bytes": 80723,
+      "git_blob": "a19c702732cd2fc9e4343323caab7a596d15da2d"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/MANIFEST.json",
+      "status": "added",
+      "bytes": 15850,
+      "git_blob": "33d0d678ea4d600459faaad38767331a9bded092"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/POST_RUN_REVIEW_ZH.md",
+      "status": "added",
+      "bytes": 10085,
+      "git_blob": "cf958d4255ef7a8298d311aa1b01593706d81b05"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/PRE_RUN_REVIEW_ZH.md",
+      "status": "added",
+      "bytes": 8526,
+      "git_blob": "abfa220dce7b98a34927c28cfa4cb9ae96bcad01"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/PROTOCOL_ZH.md",
+      "status": "added",
+      "bytes": 9359,
+      "git_blob": "10c589f3260731132a12444bbe7ba29aed802e7f"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/README_ZH.md",
+      "status": "added",
+      "bytes": 15040,
+      "git_blob": "e17eed077984b35a4c86c9155ca62d9b96fcfd8a"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/STATE_RESULT_REVIEW.json",
+      "status": "added",
+      "bytes": 14247,
+      "git_blob": "5e359af59d486d0de60a37fd5a2e0c7904f9f20a"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/STATE_RESULT_REVIEW_ZH.md",
+      "status": "added",
+      "bytes": 7972,
+      "git_blob": "f0bacb45860afdea63b9355b8c3225ece65b5239"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/STATE_REVIEW_ZH.md",
+      "status": "added",
+      "bytes": 6752,
+      "git_blob": "b7ef6b75286a1426367921119fec0895af72164c"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/archive_results.py",
+      "status": "added",
+      "bytes": 7166,
+      "git_blob": "7a2611e1abe97345e47ba4988e93b17abf4ce8c5"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/codec.py",
+      "status": "added",
+      "bytes": 12826,
+      "git_blob": "5ce8156988b1397700971007abecfa93975f8b19"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/independent_result_review.py",
+      "status": "added",
+      "bytes": 22751,
+      "git_blob": "40996ad67e6b74cd0db354b669a4c379da48fe00"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/owner.py",
+      "status": "added",
+      "bytes": 11001,
+      "git_blob": "f3600d9940e39bca9d12afc579840b1277218b49"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/qualify.py",
+      "status": "added",
+      "bytes": 22393,
+      "git_blob": "31be3968699d5aa3e85d16a3c8be7cb572bbf2a1"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/results/EXECUTION.jsonl",
+      "status": "added",
+      "bytes": 877,
+      "git_blob": "410873969ae4448741a23178537be7d21b893e4e"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/results/INDEX.json",
+      "status": "added",
+      "bytes": 20294,
+      "git_blob": "641a7c9ec6fced1aff0d90e709ab39267a53a575"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/results/QUALIFICATION.json",
+      "status": "added",
+      "bytes": 412099,
+      "git_blob": "de2f836026c0b9baa216f0c46c5092bbe789dbcc"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/results/RAW_EVIDENCE.tar.gz",
+      "status": "added",
+      "bytes": 225548,
+      "git_blob": "f8086e1351e81bc92fa6f677624c7327274c09ef"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/state_result_review.py",
+      "status": "added",
+      "bytes": 29243,
+      "git_blob": "1de5d973b9efa02bce362164bc59e7dde296327a"
+    },
+    {
+      "path": "tools/hcsn/clock_organ_owner_20261230/worker.py",
+      "status": "added",
+      "bytes": 5254,
+      "git_blob": "c303ca87b0a451d84c0160db06d9922dc179871a"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/EXECUTION.json",
+      "status": "added",
+      "bytes": 2675,
+      "git_blob": "7726da228533a8ba8727f0cbbb54426372a84b8a"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/FAILED_RUN_V1.json",
+      "status": "added",
+      "bytes": 2646,
+      "git_blob": "4f357e0bfbd5ed9e82f4769edf6eeabb5b216bfc"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/PROTOCOL_ZH.md",
+      "status": "added",
+      "bytes": 5305,
+      "git_blob": "22676c74b8bb87b72b759edbc39b74bf1dad971d"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/README_ZH.md",
+      "status": "added",
+      "bytes": 8383,
+      "git_blob": "e8bc2c2f260528800bce10b4cf2aa1ee5be32991"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/RESULTS.json",
+      "status": "added",
+      "bytes": 14950,
+      "git_blob": "a259364104368f6f85a207fe0e96d1aaba4196ef"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/SOURCE_MANIFEST.json",
+      "status": "added",
+      "bytes": 1931,
+      "git_blob": "f0bf8e9c05de7ae3b7dc1c4824a9a64451ef9571"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/THEOREM_ZH.md",
+      "status": "added",
+      "bytes": 14533,
+      "git_blob": "7074d92e731b47cc7aea1da69dc867341b859ff9"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/model.py",
+      "status": "added",
+      "bytes": 9106,
+      "git_blob": "f419cf2f85327a3781c05b16cef234f6a1b33296"
+    },
+    {
+      "path": "tools/hcsn/feature_identifiability_20261230_r2/verify.py",
+      "status": "added",
+      "bytes": 17968,
+      "git_blob": "2af2674b0a572e864dc42c6611c5cadda5d81adf"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN.json",
+      "status": "added",
+      "bytes": 6214,
+      "git_blob": "20565c6669162bf9f95dda2d2b78bf90d463dc06"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN_EXECUTION.json",
+      "status": "added",
+      "bytes": 4932,
+      "git_blob": "85908fa04967194657b19c21449bdcdcd08da449"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/EXECUTION.json",
+      "status": "added",
+      "bytes": 5687,
+      "git_blob": "2089116b2e2aeb067be4e486a4b37b5d61f07d9f"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/FAILED_RUN_V1.json",
+      "status": "added",
+      "bytes": 4596,
+      "git_blob": "a7ef3f842c526b4b70cfd2c502cac4c3b3fcff8b"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/PROTOCOL_ZH.md",
+      "status": "added",
+      "bytes": 4528,
+      "git_blob": "1641e4d331b9ad692450401284e917ce909aec54"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/README_ZH.md",
+      "status": "added",
+      "bytes": 7488,
+      "git_blob": "abc205e295adc209e79c8b41f33ad7ca4c7cd98b"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/RESULTS.json",
+      "status": "added",
+      "bytes": 224011,
+      "git_blob": "ee5fd69d3531b3ea1fc3caed91abb62abc4ff9bc"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/THEOREM_ZH.md",
+      "status": "added",
+      "bytes": 6934,
+      "git_blob": "3be4cdcf647115a828e67a7708a002a16080fff3"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/design.py",
+      "status": "added",
+      "bytes": 4331,
+      "git_blob": "25f6cc181ff602d2fcfaf9e09c83208352c0c658"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/interval_ad.py",
+      "status": "added",
+      "bytes": 7964,
+      "git_blob": "405f52107237790e7bcffed4b4a5ee2fde478abc"
+    },
+    {
+      "path": "tools/hcsn/feature_window_inverse_20261230_r2/verify.py",
+      "status": "added",
+      "bytes": 11093,
+      "git_blob": "46cc57f55f38eae122db3c9adf459359b7b2214d"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/COEFFICIENTS.json",
+      "status": "added",
+      "bytes": 20536,
+      "git_blob": "47f9b64461825f6fe0328b70c41ea8926a29f979"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/INDEPENDENT_GUARD_REVIEW.json",
+      "status": "added",
+      "bytes": 7138,
+      "git_blob": "65017442c4261f0f13b812c6e5b2f126fb044162"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/INDEPENDENT_REVIEW.json",
+      "status": "added",
+      "bytes": 6142,
+      "git_blob": "26987c9f91445171add8c5cb7d61abff0e54d6bc"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/NATIVE_NUMERICS.json",
+      "status": "added",
+      "bytes": 62323,
+      "git_blob": "983a2e0d10fe75340980297fa3993271b58fbb5c"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/README_ZH.md",
+      "status": "added",
+      "bytes": 6336,
+      "git_blob": "68123229a809ea9c8673357843300c282898432f"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/SERVICE_BUILD.json",
+      "status": "added",
+      "bytes": 1333,
+      "git_blob": "9efc07542822ef2b3d8d8063309ba01a33110ffe"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/cdf.hepta",
+      "status": "added",
+      "bytes": 53903,
+      "git_blob": "46650ea03a4f788e541cbe05175ea4d82595f61f"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/cdf.measurements.json",
+      "status": "added",
+      "bytes": 240880,
+      "git_blob": "c621acfffb9329b1fb9f392c18a18aece185f972"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/cdf.so",
+      "status": "added",
+      "bytes": 67608,
+      "git_blob": "3958d56be48ab2d863a72f4c9027ab33ef9e6dc2"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/cdf.workload.json",
+      "status": "added",
+      "bytes": 7471,
+      "git_blob": "8557f3b71f50c54428978194cd3372a4c6e98d46"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/coefficients.py",
+      "status": "added",
+      "bytes": 5774,
+      "git_blob": "f0578d831036344b082b89c43af8f1ba722ac634"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/derivative.hepta",
+      "status": "added",
+      "bytes": 52387,
+      "git_blob": "0eb1c6768b888a9af9a53cb36e9b8bfc68e50202"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/derivative.measurements.json",
+      "status": "added",
+      "bytes": 244041,
+      "git_blob": "3065e4c636f62911046b0782c5ee6a1f6abe2411"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/derivative.so",
+      "status": "added",
+      "bytes": 63520,
+      "git_blob": "8df69c556e44b7ef1e9fdc9978605e5e1e4a67c8"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/derivative.workload.json",
+      "status": "added",
+      "bytes": 8120,
+      "git_blob": "277e4321b94c134ddd9b80acb12d96212b9bd519"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/independent_guard_review.py",
+      "status": "added",
+      "bytes": 22932,
+      "git_blob": "c480f698646dcb8ce898aed960f21b98676a0f21"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/native.py",
+      "status": "added",
+      "bytes": 7809,
+      "git_blob": "62847c62a398aacc80e21f4ceba4b72fb57974eb"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/qualify_native.py",
+      "status": "added",
+      "bytes": 9534,
+      "git_blob": "30420404eece8043936f951b3eb425bf9da3ad62"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/service.py",
+      "status": "added",
+      "bytes": 2906,
+      "git_blob": "39cfe0649fdd81ccc620352f160660bf97284abf"
+    },
+    {
+      "path": "tools/hcsn/hia_gaussian_20261230_r2/service_inputs.py",
+      "status": "added",
+      "bytes": 4341,
+      "git_blob": "40ea4aa77c14914708b08b981a1c50a6bd0711d8"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/DOMAIN_AND_ADJOINT_ZH.md",
+      "status": "added",
+      "bytes": 4313,
+      "git_blob": "1efcc0ff783960993f4a08698147359f488553dd"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/README_ZH.md",
+      "status": "added",
+      "bytes": 7745,
+      "git_blob": "7822a1c2eddb0c82ea59bc5178d417568a9ace90"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/RUN_CONTEXT.json",
+      "status": "added",
+      "bytes": 3750,
+      "git_blob": "b3231799892cb12fc114edd946d1fdcf00ae58ea"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "status": "added",
+      "bytes": 29881,
+      "git_blob": "eda39feaf6b0dc72d7c7362667e0d7113eaa9106"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/SHORT_RESULTS_ZH.md",
+      "status": "added",
+      "bytes": 2509,
+      "git_blob": "b70718cb290ace3efab003de19cd3b90796aacee"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/SOURCE_MANIFEST.json",
+      "status": "added",
+      "bytes": 1619,
+      "git_blob": "9b8c4d28932c77633c7f2650542f40163a9802fd"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/cases.py",
+      "status": "added",
+      "bytes": 2512,
+      "git_blob": "50bc121ade6aa7d5e95950afc9c06f1d41e0641d"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/model.py",
+      "status": "added",
+      "bytes": 9796,
+      "git_blob": "b6e6e0f3c331dfbb1d2cda8204e488d06bcd16d5"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/qualify.py",
+      "status": "added",
+      "bytes": 14546,
+      "git_blob": "f0264291eee5f4332031bb8de22961e9a6753bdb"
+    },
+    {
+      "path": "tools/hcsn/phase_adjoint_20261230_r2/qualify_interval.py",
+      "status": "added",
+      "bytes": 4616,
+      "git_blob": "40e77ac5ea13e79df369b74bc7810a2c2953ef28"
+    },
+    {
+      "path": "tools/hcsn/phase_orbit_20261230_r2/PROTOCOL_ZH.md",
+      "status": "added",
+      "bytes": 5637,
+      "git_blob": "7654c079766b1bc14c9ec3fb5ae9660895210a59"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/MATHEMATICS_ZH.md",
+      "status": "added",
+      "bytes": 6326,
+      "git_blob": "9de02a19c339a4f631d9138d6170838ea0cda8d0"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "status": "added",
+      "bytes": 2574,
+      "git_blob": "64cd3da2609b7fbb49e53ada206a88b5ea1103a3"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/PROTOCOL_ZH.md",
+      "status": "added",
+      "bytes": 11333,
+      "git_blob": "eb4bce2037122ef6022659a8f1c177b126691a91"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json",
+      "status": "added",
+      "bytes": 4224,
+      "git_blob": "22abd791c33ea32f48990c79cc99dd37bdc825e4"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/editing.py",
+      "status": "added",
+      "bytes": 8903,
+      "git_blob": "bb3991c994b8518ba04f5b30341dd4db05e3c8bd"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/model.py",
+      "status": "added",
+      "bytes": 8823,
+      "git_blob": "f63d119e01a013e5ccc1db40a2bc39ee0de0bb77"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/qualify.py",
+      "status": "added",
+      "bytes": 17081,
+      "git_blob": "d9ab05548b3d5e233f532710c0ec67d365710bb3"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/tasks.py",
+      "status": "added",
+      "bytes": 5156,
+      "git_blob": "86f6f41a3bcc6ad99a9c635024810a8b62e479fa"
+    },
+    {
+      "path": "tools/hcsn/task_edit_20261230_r2/test_protocol.py",
+      "status": "added",
+      "bytes": 5607,
+      "git_blob": "d9639fb42dc882bd2ef6a77c3e4551f1ecf4b734"
+    },
+    {
+      "path": "tools/parameter_field/COMPLETION_READOUT_ZH.md",
+      "status": "added",
+      "bytes": 5527,
+      "git_blob": "2fb68782900e043ff933d0076fa48c18547adb61"
+    },
+    {
+      "path": "tools/parameter_field/FEATURE_TRANSPORT.md",
+      "status": "added",
+      "bytes": 5014,
+      "git_blob": "dc7f12196c3bc806cdd64b9298af3f0929d1cce4"
+    },
+    {
+      "path": "tools/parameter_field/HARD_TARGET_READOUT_ZH.md",
+      "status": "added",
+      "bytes": 7352,
+      "git_blob": "629e726e50ce4311e0ca76d0e9a15c5a3f9a0874"
+    },
+    {
+      "path": "tools/parameter_field/completion_readout.py",
+      "status": "added",
+      "bytes": 8386,
+      "git_blob": "bc41bd064c94241d0498ed3822b75a6543e81a18"
+    },
+    {
+      "path": "tools/parameter_field/margin_readout.py",
+      "status": "added",
+      "bytes": 9844,
+      "git_blob": "91b0c253cb50a802225e00250c903e2ea6919f67"
+    },
+    {
+      "path": "tools/parameter_field/mergeable_readout.py",
+      "status": "modified",
+      "bytes": 8210,
+      "git_blob": "6075d6fb582731a8f08ab50593f28d4367e850ca"
+    },
+    {
+      "path": "tools/parameter_field/summary_transport.py",
+      "status": "added",
+      "bytes": 9148,
+      "git_blob": "ff00b17d5282032911334715bfc766cca601ded4"
+    },
+    {
+      "path": "tools/parameter_field/test_completion_readout.py",
+      "status": "added",
+      "bytes": 5742,
+      "git_blob": "ffe9bd08e05ff31de46b9c86da4f249735214b5d"
+    },
+    {
+      "path": "tools/parameter_field/test_margin_readout.py",
+      "status": "added",
+      "bytes": 8433,
+      "git_blob": "7dd4b6500674dedbd2440b9eeff028dfed185449"
+    },
+    {
+      "path": "tools/parameter_field/test_summary_transport.py",
+      "status": "added",
+      "bytes": 9164,
+      "git_blob": "c1b2bb0b2313de63ea6b0b0aafbfd3756c93471d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/PUBLICATION_MANIFEST_V1.json",
+      "status": "added",
+      "bytes": 47728,
+      "git_blob": "fb05794f918f62784c937fd90640fc4d516826ba"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/PUBLICATION_PRECONDITION_V1.json",
+      "status": "added",
+      "bytes": 848,
+      "git_blob": "a156ba0e1c49ec24c9c8023ed26e3561e803adee"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/README.md",
+      "status": "added",
+      "bytes": 7899,
+      "git_blob": "4b22c126e58e6215c214d991f644ebacdfe26f73"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/LINTED_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 1501,
+      "git_blob": "981e5a8ffb64b5ab306cac5dbb0791e74e74513b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/LINT_RECEIPT_V1.json",
+      "status": "added",
+      "bytes": 1547,
+      "git_blob": "87bb1f64da77dddc516eb88b170c77a10cef0306"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/PUBLIC_H_STATUS_V1.json",
+      "status": "added",
+      "bytes": 357,
+      "git_blob": "d29a37236294166219e9a010472a52cbdd30739f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/READBACK_SUMMARY_V2.json",
+      "status": "added",
+      "bytes": 3223,
+      "git_blob": "a268dd62fbe900b66f5d08acd9820dd8d6dbcb98"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/RESOURCE_AFTER_V1.json",
+      "status": "added",
+      "bytes": 551,
+      "git_blob": "a0b9973a4e6f10c6d04074fda34b5d543721eae3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/RESOURCE_BEFORE_V1.json",
+      "status": "added",
+      "bytes": 607,
+      "git_blob": "f5da44c357aea5d97ab3eaef93bde98fd6ccd8a8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/RUN_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 1436,
+      "git_blob": "faf51d4b4fcea25b663a83399fe14cec8d46f3d8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/SOURCE_AFTER_V1.json",
+      "status": "added",
+      "bytes": 3459,
+      "git_blob": "eff357a8e399deb2a0f2a0f8b905cdba69d77982"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/SOURCE_BEFORE_V1.json",
+      "status": "added",
+      "bytes": 5238,
+      "git_blob": "e7ae4129ea7cdb12a88c91cf24d074b31c00194d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/SUPERVISION_V1.json",
+      "status": "added",
+      "bytes": 794,
+      "git_blob": "e0b61d109746183518029ac8374a1bf27abebcc3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/history/HOST_STDERR_PREPARATION_V1.log",
+      "status": "added",
+      "bytes": 524,
+      "git_blob": "392a076f8262fa17d689c5f6faf6a4dca26a5097"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/history/PUBLIC_H_STATUS_PREPARATION_V1.json",
+      "status": "added",
+      "bytes": 195,
+      "git_blob": "0bb704eb2d407aa815f92bf75bf327ee90c8aa2a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/host.stderr.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/host.stdout.log",
+      "status": "added",
+      "bytes": 590,
+      "git_blob": "081e19083fa953b068b79ceb71a25382357a6f24"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/just_fix.stderr.log",
+      "status": "added",
+      "bytes": 3697,
+      "git_blob": "a357e02f8bbee28fb1a731124f2dd2b3d07eb12c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_lint/just_fix.stdout.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/PUBLIC_H_STATUS_V1.json",
+      "status": "added",
+      "bytes": 530,
+      "git_blob": "5a4625b55ed56fe32666571fcd8d0c4ed2c81886"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/RESOURCE_AFTER_V1.json",
+      "status": "added",
+      "bytes": 550,
+      "git_blob": "039a4f814b063b070cb02be78a2932cf42dc1a5a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/RESOURCE_BEFORE_V1.json",
+      "status": "added",
+      "bytes": 605,
+      "git_blob": "1c1e611a22fe928d69910e1471ddbe3f9917a80a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/RUN_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 1408,
+      "git_blob": "6d74e355066aa33438a932e136aee53be7da6779"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/SOURCE_AFTER_V1.json",
+      "status": "added",
+      "bytes": 3390,
+      "git_blob": "8061374f9e86b368ffcff680f14baaa149113d1b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/SOURCE_BEFORE_V1.json",
+      "status": "added",
+      "bytes": 5238,
+      "git_blob": "e7ae4129ea7cdb12a88c91cf24d074b31c00194d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/SUPERVISION_V1.json",
+      "status": "added",
+      "bytes": 794,
+      "git_blob": "5d73f84360b7447ec0f5e528df062ae206bb4712"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/TEST_RECEIPT_V1.json",
+      "status": "added",
+      "bytes": 1478,
+      "git_blob": "fe07733cd95f8e67b75f260f720d783773d44230"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/host.stderr.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/host.stdout.log",
+      "status": "added",
+      "bytes": 540,
+      "git_blob": "d1a5de138f327b320c9395cf0a64ac41cd9faf5a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/just_test.stderr.log",
+      "status": "added",
+      "bytes": 22263,
+      "git_blob": "df036e0820b0bb952ec5008a43c719e481e5105c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/actual_test/just_test.stdout.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/02_rustfmt_version.stdout.log",
+      "status": "added",
+      "bytes": 45,
+      "git_blob": "eeeb14b2eb3d343081b6e39af98f16eee9672331"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/03_just_fmt.stderr.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/03_just_fmt.stdout.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/FORMATTED_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 4596,
+      "git_blob": "99572865b9b1e908282f128c3cc1439dbc05ae09"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/lib.rs.patch",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/research_moment_graph.rs.patch",
+      "status": "added",
+      "bytes": 11456,
+      "git_blob": "ef5a2711069d491e1be1b8925a0a144f27dc72fc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/research_moment_graph_input.rs.patch",
+      "status": "added",
+      "bytes": 245,
+      "git_blob": "d66dc54eee2ca878d334b9fb6ec63375ccd63868"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/research_moment_graph_tests.rs.patch",
+      "status": "added",
+      "bytes": 9618,
+      "git_blob": "d6a94fa84dbf846a437fe3149d9272df7d3b5e19"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/research_moment_history_types.rs.patch",
+      "status": "added",
+      "bytes": 273,
+      "git_blob": "89389d9589776b901bd35c67aa7733a8e10f6bd1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/format/format_diffs/stochastic_finite_ndu.rs.patch",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v1/INVOCATION_INPUTS_V1.json",
+      "status": "added",
+      "bytes": 17520,
+      "git_blob": "84facc7dc3430229522d5dde3b18ea8743eca2e2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v1/PREFLIGHT_V1.json",
+      "status": "added",
+      "bytes": 856,
+      "git_blob": "1e947dd9a0873ec0c5ab7dc868f09a1931284aff"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v1/ROG_INVOCATION_V1.json",
+      "status": "added",
+      "bytes": 29926,
+      "git_blob": "47bf9949ca9fe325d24a7181b3e3612dc91bec1d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v1/RUN_LINT_V1.py",
+      "status": "added",
+      "bytes": 10794,
+      "git_blob": "0bb97d00a578b60696492fd4d44c1843c6b83fe4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/REVISION_V2.json",
+      "status": "added",
+      "bytes": 894,
+      "git_blob": "dd19e11091868ed69bd27bfbd6df279fe04e15ab"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/REVISION_V2.patch",
+      "status": "added",
+      "bytes": 4492,
+      "git_blob": "9bab24ed16e7362208b24a6624b4ec27ba74f528"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/ROG_INVOCATION_V2.json",
+      "status": "added",
+      "bytes": 31313,
+      "git_blob": "7473e70cceba4a0c99645e277aa945f383a88085"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/RUN_LINT_V2.py",
+      "status": "added",
+      "bytes": 12159,
+      "git_blob": "3b432efab87984a11f3377519d219ec464c74c09"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/SOURCE_FREEZE_V2.json",
+      "status": "added",
+      "bytes": 1096,
+      "git_blob": "d70bf8fa256920ef98e3f1e6870a0c245a9d4bf6"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/history/prepare_00.receipt.json",
+      "status": "added",
+      "bytes": 380,
+      "git_blob": "df9c37750ffde42eb7201070825255a3b9d7193c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/lint_source_v2/history/prepare_00.stderr.log",
+      "status": "added",
+      "bytes": 599,
+      "git_blob": "c327c70b49d1c0bfad4a6c05e32c98c63559b7e0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v1/METADATA_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 31946,
+      "git_blob": "f60029e4228befb371c82f009d753318747e10f3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v1/READ_ACTUAL_METADATA_V1.py",
+      "status": "added",
+      "bytes": 14742,
+      "git_blob": "359a7c72d66846e3fe5f8fb827cfb30c9f61335b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/INDEPENDENT_ACTUAL_REVIEW_V2.json",
+      "status": "added",
+      "bytes": 9427,
+      "git_blob": "57c6d094dad10dd7cb5558640ddf2d5490761988"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/METADATA_REVIEW_V2.json",
+      "status": "added",
+      "bytes": 31949,
+      "git_blob": "14af9f96438527d0d589f1424b0253d2998c5ac5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/READER_CORRECTION_V1.json",
+      "status": "added",
+      "bytes": 1147,
+      "git_blob": "fd019f9ba5d6c16951323e3992dd75a43c48de50"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/READER_REVISION_V2.patch",
+      "status": "added",
+      "bytes": 2820,
+      "git_blob": "9151841d3fe7a7f4c43a3d8b5602203cf7cd5154"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/READOUT_ZH.md",
+      "status": "added",
+      "bytes": 3060,
+      "git_blob": "51ca07f64da90c9a020ef6699f3b88d62f127c2c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/READ_ACTUAL_METADATA_V2.py",
+      "status": "added",
+      "bytes": 15061,
+      "git_blob": "7a0e45cd4defc0ad2247776fcd2ea7a3407ebd0c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/reviews/actual_v2/REVIEW_MANIFEST_V2.json",
+      "status": "added",
+      "bytes": 2194,
+      "git_blob": "5744f7fc0cc8b43959ba60383d770f21b4131d22"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/FREEZE_SOURCE_V1.py",
+      "status": "added",
+      "bytes": 4128,
+      "git_blob": "a6b52eec055b7329b370c064f9541499d33025a3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/RECOVERY_MANIFEST_V1.json",
+      "status": "added",
+      "bytes": 3353,
+      "git_blob": "191fcd5da26472d15bd5c1ab6d4ca08b05d1a042"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/SOURCE_BASIS_V1.json",
+      "status": "added",
+      "bytes": 3177,
+      "git_blob": "ce4d8bdf6ccdd78d3116939d5aa1de8fe87d5cef"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/SOURCE_CANDIDATE_V1.json",
+      "status": "added",
+      "bytes": 3341,
+      "git_blob": "e15ac4e3ec511cd2f9bcd2a2cb1d46db2f94278f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 4127,
+      "git_blob": "c35e9a04e03ab8990bfbdb660af898c50d510e41"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/SOURCE_METHOD_V1.md",
+      "status": "added",
+      "bytes": 6803,
+      "git_blob": "1eb99d9d70d3fec2a83e4af86e1e24d263d9539d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/basis/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "status": "added",
+      "bytes": 15481,
+      "git_blob": "fb383e1d277e189e03045ff05f6284066ac38068"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/basis/codex-rs/hepta-bellman-operator/src/stochastic_finite_ndu.rs",
+      "status": "added",
+      "bytes": 7109,
+      "git_blob": "6d11cce34946e27e756ae78209c368da914592e7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/patches/01_shared_counter.patch",
+      "status": "added",
+      "bytes": 3035,
+      "git_blob": "313534e3669b98ab691aadcd4ac1095bf45f1f34"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/patches/02_typed_history_adapter.patch",
+      "status": "added",
+      "bytes": 17991,
+      "git_blob": "25e26e0dd6974bbef6341517e679531d42831d8a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/patches/03_history_regressions.patch",
+      "status": "added",
+      "bytes": 8762,
+      "git_blob": "31f656be9b8aec922de7f4decf6af7db4fd2ed2c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "status": "added",
+      "bytes": 16153,
+      "git_blob": "92eed2f687a1246bf3bce0ee528a775bdb103124"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/research_moment_graph.rs",
+      "status": "added",
+      "bytes": 6787,
+      "git_blob": "023a47b45f4be2fb91cd9403cd9074a96c989d59"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/research_moment_graph_input.rs",
+      "status": "added",
+      "bytes": 5967,
+      "git_blob": "3ad772dbb85036536cac45a229e652da3d36a4a2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/research_moment_graph_tests.rs",
+      "status": "added",
+      "bytes": 8199,
+      "git_blob": "d44bf3cc121a0b79d14483ac1b37c9e5d3663934"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/research_moment_history_types.rs",
+      "status": "added",
+      "bytes": 3310,
+      "git_blob": "dcf9bfe2d33608c51320342edba9659c3a178b8c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/proposed/codex-rs/hepta-bellman-operator/src/stochastic_finite_ndu.rs",
+      "status": "added",
+      "bytes": 7401,
+      "git_blob": "756ac191ca8d03a048daecb35cd9c47c01ed12c1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/native_moment_history_adapter_v1/source_v1/reviews/INDEPENDENT_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 15308,
+      "git_blob": "888944d2cf9b4243865ccdb37cec0ad140e7f6c7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/PUBLICATION_MANIFEST_V1.json",
+      "status": "added",
+      "bytes": 6880,
+      "git_blob": "12ae3c95c0770d6561e02310049e5a9c9b861b2e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/README.md",
+      "status": "added",
+      "bytes": 2517,
+      "git_blob": "d79632396add2ef012555ec5cf849ed457938660"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/independent_review/CHECK_DELTA_IDENTITIES_V2.py",
+      "status": "added",
+      "bytes": 4463,
+      "git_blob": "4ae59fe107674ce7c9006a7798454b33cf19a7e1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/independent_review/DELTA_IDENTITY_REVIEW_V2.json",
+      "status": "added",
+      "bytes": 33272,
+      "git_blob": "d8fd6a4f1a2d6b727823a5e35ec9afe323695a8c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/independent_review/DELTA_REVIEW_V2.json",
+      "status": "added",
+      "bytes": 5748,
+      "git_blob": "72f07fe0e445cf8c3fe755f624c95e297466608a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/independent_review/REVIEW_MANIFEST_V2.json",
+      "status": "added",
+      "bytes": 888,
+      "git_blob": "78c9a5dc17262f13a29a6b882b7521303cc765fb"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/PORTFOLIO_SEMANTICS_AND_FINITE_CTMC_V2_ZH.md",
+      "status": "added",
+      "bytes": 14212,
+      "git_blob": "42d095ff347965d9b5325c68ab4650c2c82f2857"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/REVISION_V2.json",
+      "status": "added",
+      "bytes": 1086,
+      "git_blob": "67f28415a9bd19e53bea1b0a99eab04dc7f621f0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/REVISION_V2.patch",
+      "status": "added",
+      "bytes": 7840,
+      "git_blob": "ecb30f27dc4a7d74b56a77a8c1d0f9af7201af5c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/SOURCE_BASIS_V2.json",
+      "status": "added",
+      "bytes": 4334,
+      "git_blob": "bc5a04f741c519664e5c976da0257ce7277792c0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/SOURCE_FREEZE_V2.json",
+      "status": "added",
+      "bytes": 3732,
+      "git_blob": "8b86beaf40ea4d38294e36759c083014b698a306"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/basis/joint_feedback_model.py",
+      "status": "added",
+      "bytes": 6960,
+      "git_blob": "54bcc6cad6873412aaf05bee665e60d1ef5f21d4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/basis/moment_ndu.rs",
+      "status": "added",
+      "bytes": 8636,
+      "git_blob": "c51ff48aa0def707e826a12936906587c948046b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/basis/moment_ndu_range_v2.rs",
+      "status": "added",
+      "bytes": 3430,
+      "git_blob": "da634423c5ab0fb0b561e68a601175fb361e1d2e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/independent_review/CHECK_SOURCE_IDENTITIES_V1.py",
+      "status": "added",
+      "bytes": 4510,
+      "git_blob": "968fdff97695cfc89009b2f6a3c0bee5fd0d2efe"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/independent_review/INDEPENDENT_MATH_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 12462,
+      "git_blob": "ced07e49a85ef9a2cf791b2a522030cc83ccab7f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/independent_review/READOUT_ZH.md",
+      "status": "added",
+      "bytes": 2984,
+      "git_blob": "b1a2e0e490f8ea34ada7aa1adfa1ee876d92a65a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/independent_review/REVIEW_MANIFEST_V1.json",
+      "status": "added",
+      "bytes": 1110,
+      "git_blob": "2af3d74742c6cfabefc9ccbdbbeff8e21e703769"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/independent_review/SOURCE_IDENTITY_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 10536,
+      "git_blob": "182656842375ad4fad88ce683e0f11cfd6fccfd1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/PORTFOLIO_SEMANTICS_AND_FINITE_CTMC_V1_ZH.md",
+      "status": "added",
+      "bytes": 11304,
+      "git_blob": "dceffdb459c3096214efd175c9358b0cb4dcf1aa"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/SOURCE_BASIS_V1.json",
+      "status": "added",
+      "bytes": 4185,
+      "git_blob": "a7975651e332d7564f2be4641c18093a82c2bd52"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 1545,
+      "git_blob": "6f0bc9e6f827e013d1e117849e3780a335c92422"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/basis/joint_feedback_model.py",
+      "status": "added",
+      "bytes": 6960,
+      "git_blob": "54bcc6cad6873412aaf05bee665e60d1ef5f21d4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/basis/moment_ndu.rs",
+      "status": "added",
+      "bytes": 8636,
+      "git_blob": "c51ff48aa0def707e826a12936906587c948046b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/portfolio_semantics_ctmc_v2/source/history_v1/source/basis/moment_ndu_range_v2.rs",
+      "status": "added",
+      "bytes": 3430,
+      "git_blob": "da634423c5ab0fb0b561e68a601175fb361e1d2e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/PUBLICATION_MANIFEST_V1.json",
+      "status": "added",
+      "bytes": 159566,
+      "git_blob": "939e7b567bf8cb15fb22d28a4dd5d8e32483a3be"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/README.md",
+      "status": "added",
+      "bytes": 4613,
+      "git_blob": "787817b395eb9b9e806ad7649038a17f935bb887"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/PACKET.json",
+      "status": "added",
+      "bytes": 580736,
+      "git_blob": "3f8410241833b4ebbf586ce1e4b4f9fefea5bbb1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/PUBLIC_SOURCE.py",
+      "status": "added",
+      "bytes": 182014,
+      "git_blob": "36d6f9b13001a64fbfb5f0ce7b9e42b65ab90889"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/RUN_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 21380,
+      "git_blob": "d0cd55ed6ad0e5e04458bc3702e8b68b846c968c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/ARTIFACT_MANIFEST.json",
+      "status": "added",
+      "bytes": 20870,
+      "git_blob": "f74690440a222fb551fc0c248d5c60385ddaaf1e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/CHILD_GATE.json",
+      "status": "added",
+      "bytes": 1329,
+      "git_blob": "d88cef6d9c02228e88413734088bad19664e7e91"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/RUN_RECEIPT.json",
+      "status": "added",
+      "bytes": 39826,
+      "git_blob": "fcf2c22a1e356c687715bf5bca2b4f1733838fb6"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science.stderr.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science.stdout.log",
+      "status": "added",
+      "bytes": 323,
+      "git_blob": "d83d652929f01f00b555038c9a109c362103ce7d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/CASE_SEAL.json",
+      "status": "added",
+      "bytes": 14559,
+      "git_blob": "f47bde74f218bf3cd0e518a2df77a04e2efd314f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/HOST_TIMING.json",
+      "status": "added",
+      "bytes": 3101,
+      "git_blob": "e8fd496ce5a20270a3c12db6627c1e22c47515a2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/QUALIFICATION.json",
+      "status": "added",
+      "bytes": 72161,
+      "git_blob": "ef7f35f8cdb662abd5b905e6d87415c7a0240da6"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/REFERENCE_MODULE.json",
+      "status": "added",
+      "bytes": 6556,
+      "git_blob": "690397d22ba5ecb40a1c9df5ca5157c9286182cd"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/REFERENCE_SEAL.json",
+      "status": "added",
+      "bytes": 5178,
+      "git_blob": "2bf638c3bd9d69d2707259ef35b8650ac75829b3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/SOURCE_AFTER.json",
+      "status": "added",
+      "bytes": 16368,
+      "git_blob": "dceb7087c059e4eaaceda8f0272a34c39dfb94ca"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/SOURCE_BEFORE.json",
+      "status": "added",
+      "bytes": 16027,
+      "git_blob": "f8cc1d53debbf6b744b0af03f7957e8b419c8091"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/TERMINAL_GATE.json",
+      "status": "added",
+      "bytes": 18885,
+      "git_blob": "274d6c43b140dc21bd57c631d1b146561a47fb1a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P01_zero_critic_direction_compatibility/ENTERED.json",
+      "status": "added",
+      "bytes": 8155,
+      "git_blob": "e890d343931d2b211eb54353d223d8bd44707d7d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P01_zero_critic_direction_compatibility/OBSERVED.json",
+      "status": "added",
+      "bytes": 10160,
+      "git_blob": "851ddb172a80b1fcf1f5f7fcf5c6126d87d4cae8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P02_critic_only/ENTERED.json",
+      "status": "added",
+      "bytes": 855,
+      "git_blob": "fea1563cb428d604d410d281e18cdaf02e4d4c8e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P02_critic_only/OBSERVED.json",
+      "status": "added",
+      "bytes": 3977,
+      "git_blob": "15ff24828235a650ff87d2bc88357816d6d10311"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P03_nonsymmetric_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1342,
+      "git_blob": "ace816a14f489978a938e71fbee6a5dabeeecfe3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P03_nonsymmetric_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 4148,
+      "git_blob": "13313fe94d42708ec8b52b79f63765ce7406be76"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P04_first_order_birth_with_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1824,
+      "git_blob": "7c83d5cb6a9932a71a2ed185a3d015492e53dcd7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P04_first_order_birth_with_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 5511,
+      "git_blob": "6a37b94867eed4db21384b0b323b020f1c734a06"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P05_second_order_birth_with_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1828,
+      "git_blob": "5863e180d98eba4f7232413dfbbc6d0a4cdd8054"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P05_second_order_birth_with_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 5425,
+      "git_blob": "0d87a184946351af26d1506841b5dd8b208d1600"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P06_rare_positive_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1102,
+      "git_blob": "6de51b4d1e63099ab49ae696ad925e04ef46a5a5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P06_rare_positive_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 6119,
+      "git_blob": "4e047536f731b9ba0a0e65ec6275809c5b8e0a43"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P07_full_shape_all_directions/ENTERED.json",
+      "status": "added",
+      "bytes": 8170,
+      "git_blob": "93e17bbb7449f2e02bb478d9893cdc96b1aa3687"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P07_full_shape_all_directions/OBSERVED.json",
+      "status": "added",
+      "bytes": 10178,
+      "git_blob": "01434d2fd8e9ab084bc96549e9bc8ea1c1f4c252"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P08_genuine_degree_five/ENTERED.json",
+      "status": "added",
+      "bytes": 1336,
+      "git_blob": "4cfc2455293c03a535a8b6f4cb06230659df8302"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P08_genuine_degree_five/OBSERVED.json",
+      "status": "added",
+      "bytes": 4136,
+      "git_blob": "459f7687189c2a7a8d01a6118b48c2cf574a61e3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P09_antisymmetric_critic_direction/ENTERED.json",
+      "status": "added",
+      "bytes": 1345,
+      "git_blob": "465ebb15d273061564f199af84ba6d6d3ce371cc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P09_antisymmetric_critic_direction/OBSERVED.json",
+      "status": "added",
+      "bytes": 4143,
+      "git_blob": "c34452d75c0b693fc9fb812b934a7911d2e4ec6f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P10_full_64_bit_critic_direction/ENTERED.json",
+      "status": "added",
+      "bytes": 902,
+      "git_blob": "42dd88612d496e9ba6e86fc0e456beb6d460ac3a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/P10_full_64_bit_critic_direction/OBSERVED.json",
+      "status": "added",
+      "bytes": 4102,
+      "git_blob": "9b493eaff9c583d7113a6b09ef5e6daf29698d0b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R01_bool_not_fraction/ENTERED.json",
+      "status": "added",
+      "bytes": 1800,
+      "git_blob": "87c0a34227959bc6687b3a945a8ff7cd6d008bf7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R01_bool_not_fraction/OBSERVED.json",
+      "status": "added",
+      "bytes": 2663,
+      "git_blob": "ed5289e31486353adcd65bacea889dffbbb59a23"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R02_mutable_belief/ENTERED.json",
+      "status": "added",
+      "bytes": 1804,
+      "git_blob": "14783d727557c76d83761eebf9905d78ea322860"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R02_mutable_belief/OBSERVED.json",
+      "status": "added",
+      "bytes": 2622,
+      "git_blob": "8cb6fa27f3d64cacfcbd75d8f42f6242fd5520a6"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R03_state_count/ENTERED.json",
+      "status": "added",
+      "bytes": 1883,
+      "git_blob": "4eab6a58019b39a6f20dd71444f274c61891cf00"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R03_state_count/OBSERVED.json",
+      "status": "added",
+      "bytes": 2610,
+      "git_blob": "2d3e42ba7154c544a66d8f7fd2371018c62d248b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R04_duplicate_joint_id/ENTERED.json",
+      "status": "added",
+      "bytes": 1828,
+      "git_blob": "378df3c88c6c56b2e9e68eb4025e781039f10c4e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R04_duplicate_joint_id/OBSERVED.json",
+      "status": "added",
+      "bytes": 2653,
+      "git_blob": "badc66953aaf3e3ac3cb842173c18f4930e57cf1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R05_negative_belief/ENTERED.json",
+      "status": "added",
+      "bytes": 1817,
+      "git_blob": "12ff086e59d1dae88e610ae08f3a5e585f889ca0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R05_negative_belief/OBSERVED.json",
+      "status": "added",
+      "bytes": 2877,
+      "git_blob": "d701692671233f5136b012b7baf8bdb632a662ff"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R06_belief_mass/ENTERED.json",
+      "status": "added",
+      "bytes": 1820,
+      "git_blob": "d46ca633a71f626d0de88e8681720ae322da9a42"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R06_belief_mass/OBSERVED.json",
+      "status": "added",
+      "bytes": 2727,
+      "git_blob": "8e6c7e934a98c27e9ca196ea153ce747cb4cc8a2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R07_negative_kernel/ENTERED.json",
+      "status": "added",
+      "bytes": 1817,
+      "git_blob": "52e3736bb74d3b03c1c311cd09ddf3c3f001bad4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R07_negative_kernel/OBSERVED.json",
+      "status": "added",
+      "bytes": 2878,
+      "git_blob": "721c79c7c7733721519e82e454760cb8bb83dd3b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R08_kernel_mass/ENTERED.json",
+      "status": "added",
+      "bytes": 1820,
+      "git_blob": "e90f49ca023f5c61962b62c5c437a6b089a695d1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R08_kernel_mass/OBSERVED.json",
+      "status": "added",
+      "bytes": 2720,
+      "git_blob": "0fc9acb110e96d978d6305d3e83a370e1c3962e9"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R09_belief_tangent/ENTERED.json",
+      "status": "added",
+      "bytes": 1816,
+      "git_blob": "9b2955c2ce5af4753600f5fa45493fb6645b78dc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R09_belief_tangent/OBSERVED.json",
+      "status": "added",
+      "bytes": 2729,
+      "git_blob": "00a007115883b1377bda2f5ffeffe11ffdc5335a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R10_kernel_tangent/ENTERED.json",
+      "status": "added",
+      "bytes": 1815,
+      "git_blob": "2cf35e4787ed1f9a75ae37a2164f9e1cb1e6afec"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R10_kernel_tangent/OBSERVED.json",
+      "status": "added",
+      "bytes": 2718,
+      "git_blob": "d683fb27e93acdd6a489c3a5ba638892d4359a1b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R11_zero_radius/ENTERED.json",
+      "status": "added",
+      "bytes": 1815,
+      "git_blob": "235aaeddbd0070fca4faf08a637fe19d8436233b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R11_zero_radius/OBSERVED.json",
+      "status": "added",
+      "bytes": 2640,
+      "git_blob": "e3009b53249cd0e4c9b92382ed2049fd6974485a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R12_belief_endpoint/ENTERED.json",
+      "status": "added",
+      "bytes": 1819,
+      "git_blob": "796804e8b3cf5003623b9f2d3b7b16648839b36c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R12_belief_endpoint/OBSERVED.json",
+      "status": "added",
+      "bytes": 2936,
+      "git_blob": "0fd5e04414dd3268a65891b28f3320f74c12e316"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R13_kernel_endpoint/ENTERED.json",
+      "status": "added",
+      "bytes": 1817,
+      "git_blob": "a1554649a69988a0565811c3f4cac8f6ed839102"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R13_kernel_endpoint/OBSERVED.json",
+      "status": "added",
+      "bytes": 2936,
+      "git_blob": "2315af6c5c3212f9552db2101e879bae147be162"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R14_critic_box/ENTERED.json",
+      "status": "added",
+      "bytes": 1810,
+      "git_blob": "699fb5337e11add57c6b48068839fa67cae003c1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R14_critic_box/OBSERVED.json",
+      "status": "added",
+      "bytes": 2661,
+      "git_blob": "88ea5225e05796ef127c3b014abb80c7f86f7b53"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R15_kernel_tuple_shape/ENTERED.json",
+      "status": "added",
+      "bytes": 1808,
+      "git_blob": "09de15fe95f418cea11c30b40401532c0ba44985"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R15_kernel_tuple_shape/OBSERVED.json",
+      "status": "added",
+      "bytes": 3106,
+      "git_blob": "8da2a50da7d3307220047460a2bc2eebb805f22c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R16_critic_direction_shape/ENTERED.json",
+      "status": "added",
+      "bytes": 1577,
+      "git_blob": "085372091e58c2e9fe78a0cf5aa3bc11bb1e220a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R16_critic_direction_shape/OBSERVED.json",
+      "status": "added",
+      "bytes": 3152,
+      "git_blob": "22fc8465e7f5436ba665d006a3ba548bbc909398"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R17_critic_direction_bool/ENTERED.json",
+      "status": "added",
+      "bytes": 1804,
+      "git_blob": "bfb7d3e6280c14a76e0f8499e06daf3a75e6af87"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R17_critic_direction_bool/OBSERVED.json",
+      "status": "added",
+      "bytes": 2672,
+      "git_blob": "9fdc15d4ae40a256a0904d9c6dcbcb44790d2cc9"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R18_critic_direction_bits/ENTERED.json",
+      "status": "added",
+      "bytes": 1851,
+      "git_blob": "02f4ec0ac59c69543f81fef4a90feb8df3585dde"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R18_critic_direction_bits/OBSERVED.json",
+      "status": "added",
+      "bytes": 2708,
+      "git_blob": "c8ec4e4270e486036dd132a994386b7cf2ecea92"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R19_critic_endpoint_upper/ENTERED.json",
+      "status": "added",
+      "bytes": 1825,
+      "git_blob": "842bc7b512b0bf7b6d61b8af133138e4fedd29e5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R19_critic_endpoint_upper/OBSERVED.json",
+      "status": "added",
+      "bytes": 2726,
+      "git_blob": "0e78d0f8f2e069fb26c788abcaaef0ff57c47aee"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R20_critic_endpoint_lower/ENTERED.json",
+      "status": "added",
+      "bytes": 1826,
+      "git_blob": "ebd6dc79d60d74e5577180322e158d854040f8dc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R20_critic_endpoint_lower/OBSERVED.json",
+      "status": "added",
+      "bytes": 2726,
+      "git_blob": "2a39535694bb8c7c78e2acc6acc34e7b66ed537e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R21_mid_second_branch_budget/ENTERED.json",
+      "status": "added",
+      "bytes": 8177,
+      "git_blob": "dc772192ee6ce0d864bd95c3dc1372835323fde7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R21_mid_second_branch_budget/OBSERVED.json",
+      "status": "added",
+      "bytes": 3580,
+      "git_blob": "cf109f83f6d85d084d44974f8a0f2ea6bc2278cc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R22_preexpired_deadline/ENTERED.json",
+      "status": "added",
+      "bytes": 1815,
+      "git_blob": "1e7f88854d41cd0a9d527339f24797c3a78ae376"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/cases/R22_preexpired_deadline/OBSERVED.json",
+      "status": "added",
+      "bytes": 2806,
+      "git_blob": "d3bacb6946e1cb38b89b44b9ffce05d852a0144d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_01.json",
+      "status": "added",
+      "bytes": 3781,
+      "git_blob": "ead88705fcc8f7c2782492c9604277c1e57c8b4f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_02.json",
+      "status": "added",
+      "bytes": 5262,
+      "git_blob": "9c5ebf2848a3819675d89fc2beea32c2ba19baae"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_03.json",
+      "status": "added",
+      "bytes": 6758,
+      "git_blob": "5c2e20f149927200ecf910be060df3c050c2f19a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_04.json",
+      "status": "added",
+      "bytes": 8621,
+      "git_blob": "59ef76b39751897a96f1594b58190053ec8cf17b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_05.json",
+      "status": "added",
+      "bytes": 10496,
+      "git_blob": "cdc1ea11a61bd4275f376029cfe27ee199b202f2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_06.json",
+      "status": "added",
+      "bytes": 12399,
+      "git_blob": "4b33dff3a48a234b8cad02789e0f1a761e04d3f1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_07.json",
+      "status": "added",
+      "bytes": 15114,
+      "git_blob": "5cd8b138f4e358e4aaea1a4b0ad2a6b26bdaa2c1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_08.json",
+      "status": "added",
+      "bytes": 16603,
+      "git_blob": "5177a6a5cdc304461eb7439cd0698b7cb8e7bd9c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_09.json",
+      "status": "added",
+      "bytes": 18103,
+      "git_blob": "2b35fc143af04c8255b0cf7103f71875f2800c12"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_10.json",
+      "status": "added",
+      "bytes": 19602,
+      "git_blob": "37b1b4c75f4163ef6d1a7faf6623fdcffbcb233c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_11.json",
+      "status": "added",
+      "bytes": 20512,
+      "git_blob": "c7165cc8800a97cd6cec99a12641aec29b2c325d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_12.json",
+      "status": "added",
+      "bytes": 21418,
+      "git_blob": "238887394e9b04356d36f792864be0878720fad1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_13.json",
+      "status": "added",
+      "bytes": 22321,
+      "git_blob": "62289b71e01de9acddd0453bbbee56a566a70b99"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_14.json",
+      "status": "added",
+      "bytes": 23231,
+      "git_blob": "8a9322c28c9cc3ba9ae235160f33b2daeec49338"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_15.json",
+      "status": "added",
+      "bytes": 24139,
+      "git_blob": "c445241725c5a8cf456ef3b365d8016274c57ea8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_16.json",
+      "status": "added",
+      "bytes": 25044,
+      "git_blob": "2848e7374dff1ea388897488abd4aed31691bc1e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_17.json",
+      "status": "added",
+      "bytes": 25952,
+      "git_blob": "f939b92cbad4991bcdbc656f0645f8381f4983ae"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_18.json",
+      "status": "added",
+      "bytes": 26857,
+      "git_blob": "8b55744b8b68f7644bde6b9d2f22643a8db56ab5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_19.json",
+      "status": "added",
+      "bytes": 27765,
+      "git_blob": "e66fee5e011384229c923a8cd2c1b5527b20251f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_20.json",
+      "status": "added",
+      "bytes": 28673,
+      "git_blob": "2d64139121e6954238fd679fdff49c082932e6e6"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_21.json",
+      "status": "added",
+      "bytes": 29577,
+      "git_blob": "4199c68fb51509a77f1d4e980dde4ae8565a021a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_22.json",
+      "status": "added",
+      "bytes": 30486,
+      "git_blob": "1d30a155e55d9fbad41e6f085c5ddb87bbd17e45"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_23.json",
+      "status": "added",
+      "bytes": 31395,
+      "git_blob": "38f0ab06e601248eac8290889b303da829fc8119"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_24.json",
+      "status": "added",
+      "bytes": 32298,
+      "git_blob": "b8a5ae18dddb859a4d6b0c79cbf9c0796ca2907e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_25.json",
+      "status": "added",
+      "bytes": 33209,
+      "git_blob": "a2ad01ec619b1a909eee2bcdf3122e8574a63166"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_26.json",
+      "status": "added",
+      "bytes": 34124,
+      "git_blob": "bc15f813a9d74011c329710841d6ef9ed9dbf84c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_27.json",
+      "status": "added",
+      "bytes": 35039,
+      "git_blob": "761c7456405baefeefc0b6cbb9c26fe8ded75d65"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_28.json",
+      "status": "added",
+      "bytes": 35954,
+      "git_blob": "504be724e25da581578b836bd7e13e63f0c37859"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_29.json",
+      "status": "added",
+      "bytes": 36869,
+      "git_blob": "544c38190a1503af361fb8859ee1edc626e5e203"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_30.json",
+      "status": "added",
+      "bytes": 37784,
+      "git_blob": "587a39d27b64baff2cc53b8a0179dd7729b99961"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_31.json",
+      "status": "added",
+      "bytes": 38712,
+      "git_blob": "75774ee51ceb9241f16c0033e105e26757a4d34f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/candidate_32.json",
+      "status": "added",
+      "bytes": 39625,
+      "git_blob": "36968b3e14ba6ce7a5a8ec42d63e7587a19192f0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_01.json",
+      "status": "added",
+      "bytes": 5559,
+      "git_blob": "4bc2cd11f7c00a1c14eca468420f55e9dc0aa538"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_02.json",
+      "status": "added",
+      "bytes": 7383,
+      "git_blob": "337a3ad4edb62a8c7f567792df4787dbaf923cfc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_03.json",
+      "status": "added",
+      "bytes": 9233,
+      "git_blob": "b7e2e056fa3a2301c73f4455a8b58a300064537d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_04.json",
+      "status": "added",
+      "bytes": 11966,
+      "git_blob": "23ca1b4badb881f727986227a1b55fdc854a9d4e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_05.json",
+      "status": "added",
+      "bytes": 14593,
+      "git_blob": "1af124ce8519c2686a9179ccdf0bd4cf4db7320a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_06.json",
+      "status": "added",
+      "bytes": 17416,
+      "git_blob": "e07fddee203ddb666953acb694be75a285af8e19"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_07.json",
+      "status": "added",
+      "bytes": 22204,
+      "git_blob": "b9912d3c2ea8162931aee1e5fc3086e579690db4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_08.json",
+      "status": "added",
+      "bytes": 24143,
+      "git_blob": "a4837bfaf2ef6a8f6c8790bdc683e058db6a2cb3"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_09.json",
+      "status": "added",
+      "bytes": 25999,
+      "git_blob": "94c12d32135ef52c32ec0e838ad032d446dd1dcd"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/partial/reference_10.json",
+      "status": "added",
+      "bytes": 27847,
+      "git_blob": "daefeaaf7556d15103c3d6db24be403bdaba1d28"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P01_zero_critic_direction_compatibility/ENTERED.json",
+      "status": "added",
+      "bytes": 8079,
+      "git_blob": "30a975bda885a47cf711da3969cefdbd785fff40"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P01_zero_critic_direction_compatibility/OBSERVED.json",
+      "status": "added",
+      "bytes": 9551,
+      "git_blob": "5f4e6273ecb2fb0efc7d8a66bfd6a9891ab53ba9"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P02_critic_only/ENTERED.json",
+      "status": "added",
+      "bytes": 794,
+      "git_blob": "e7f004e71d25165ff4dd9da11910786e46ee4881"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P02_critic_only/OBSERVED.json",
+      "status": "added",
+      "bytes": 3018,
+      "git_blob": "c9ff22ad3ca597e5bfa6fa62ae703388a1d4109d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P03_nonsymmetric_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1281,
+      "git_blob": "eecdadc9a31333b3dd762a5a408308f6f1bffe46"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P03_nonsymmetric_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 3137,
+      "git_blob": "023bdc84b055983cf7fb0568a07511b26c3b955c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P04_first_order_birth_with_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1758,
+      "git_blob": "235b4743c925a91873fcb8a4cd6f5af9ba952623"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P04_first_order_birth_with_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 4905,
+      "git_blob": "78e069cf38fae2fdfa0b170fa880a58b57651532"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P05_second_order_birth_with_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1762,
+      "git_blob": "093ac7e1f017bde94e7251b168ae42e392d66573"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P05_second_order_birth_with_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 4782,
+      "git_blob": "300a260e09812142033c758385fb11b465192c22"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P06_rare_positive_moving_critic/ENTERED.json",
+      "status": "added",
+      "bytes": 1036,
+      "git_blob": "578abf7eaea1b29e360752e95b944bf93f808182"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P06_rare_positive_moving_critic/OBSERVED.json",
+      "status": "added",
+      "bytes": 5908,
+      "git_blob": "4b367d7cc49dab98b68d540416f43fa842f2bfef"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P07_full_shape_all_directions/ENTERED.json",
+      "status": "added",
+      "bytes": 8094,
+      "git_blob": "52faa56eac3afa53494289b11cfe33517b81fb6b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P07_full_shape_all_directions/OBSERVED.json",
+      "status": "added",
+      "bytes": 9448,
+      "git_blob": "217eb3a25cf62daf9eb335d38aa942986cdc4797"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P08_genuine_degree_five/ENTERED.json",
+      "status": "added",
+      "bytes": 1275,
+      "git_blob": "639662d052de142c8b261516ced39c7eebd9534d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P08_genuine_degree_five/OBSERVED.json",
+      "status": "added",
+      "bytes": 3226,
+      "git_blob": "5b7ca3b4809b6f23b81118c7644ddab7c17cc6c1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P09_antisymmetric_critic_direction/ENTERED.json",
+      "status": "added",
+      "bytes": 1284,
+      "git_blob": "692e51fa9ebfce8a05818d7042e489d0dd1b51e0"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P09_antisymmetric_critic_direction/OBSERVED.json",
+      "status": "added",
+      "bytes": 3134,
+      "git_blob": "fe7ce2bf83c3e4e4896e5c0fb361cba13bb15439"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P10_full_64_bit_critic_direction/ENTERED.json",
+      "status": "added",
+      "bytes": 826,
+      "git_blob": "26c361d1f855ac5c024727dcf45120e6f8760991"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/actual/science/reference/P10_full_64_bit_critic_direction/OBSERVED.json",
+      "status": "added",
+      "bytes": 3117,
+      "git_blob": "678f467b019ea2d9ff79e94c03e4d26e39958b5e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/INDEPENDENT_RESULT_CHECKS_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 3071,
+      "git_blob": "009eebfd5353ccb180e169af0d10f91d05d0a8b8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/PUBLIC_ROUTE_OBSERVATION_V1.json",
+      "status": "added",
+      "bytes": 1462,
+      "git_blob": "c42533c1fa02af5059bd26ae1ac8b9736b21127b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/ROOT_QUALIFICATION_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 30821,
+      "git_blob": "f6bf48d7d34d7be9708d8cc0aac0a30bf311b209"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/ROOT_REFERENCE_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 7885,
+      "git_blob": "053dcfb6693cf7954ada8af577b727d8e6ead731"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/TRAINABLE42_ENVIRONMENT.json",
+      "status": "added",
+      "bytes": 2029,
+      "git_blob": "fe523c63d3d9f2c3d0fbd845177b13077dcd7978"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/prerequisites/TRANSPORT_SOURCE_FREEZE_V2.json",
+      "status": "added",
+      "bytes": 4254,
+      "git_blob": "4fb3c51146e4a3147252e7988693e76bd98d3edb"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/AUTHOR_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 8178,
+      "git_blob": "3e24548a3b9e85285c790fbff1db7c627fee255f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/CALL_AND_ARTIFACT_BUDGET_V1.json",
+      "status": "added",
+      "bytes": 10592,
+      "git_blob": "3dc5100814b563c07c31f6ca4f926f0653543870"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/COMPARISON_RULES_V1_ZH.md",
+      "status": "added",
+      "bytes": 4527,
+      "git_blob": "65330ab1aefe9466224e1c6169b257b516aa5287"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/DEPENDENCY_GRAPH_V1.json",
+      "status": "added",
+      "bytes": 6879,
+      "git_blob": "60ce0fd990924cf7af6a43217f7132c2e135b49d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/DERIVATION_MAP_V1.json",
+      "status": "added",
+      "bytes": 18467,
+      "git_blob": "4c2bd7f4d650fcb81f424f1e8850f6e6da34c826"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/FINAL_LOCAL_IDENTITY_V1.json",
+      "status": "added",
+      "bytes": 27227,
+      "git_blob": "1ef1f9ccb49e3afdcfb657d33c758cc2847e458d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/FIXTURE_WIRE_BOUNDS_V1_ZH.md",
+      "status": "added",
+      "bytes": 7707,
+      "git_blob": "95ddc98e632e7548aad6e6011d0cceb29aee48eb"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "status": "added",
+      "bytes": 7036,
+      "git_blob": "f50ab273181a43f335b677bffbb2d917af2f1f8e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/RUN_QUALIFICATION.py",
+      "status": "added",
+      "bytes": 789,
+      "git_blob": "b3e76d242e004bf240eb1164e31674cd8c9f3d11"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/SOURCE_CANDIDATE_V1.json",
+      "status": "added",
+      "bytes": 3780,
+      "git_blob": "2677c0a4cc2f77223838ec3ab35dd79a476686e9"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 16213,
+      "git_blob": "8ac0f6674d4123cad1217d6746dfa6a5cf825d1f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/SOURCE_LOCATIONS_V1.json",
+      "status": "added",
+      "bytes": 28287,
+      "git_blob": "538c2667a6e756895cc5cd6b969a5fab0870a13a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/DEGREE5_REFERENCE_SOURCE_CANDIDATE_V1.json",
+      "status": "added",
+      "bytes": 3373,
+      "git_blob": "1c8e7d09a11dde5378c3123d0690a2f6200f1776"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/DEGREE5_REFERENCE_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 7283,
+      "git_blob": "93c76af4736412c020389fd624730f5e791bc581"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/HAND_ANCHORS_V1.json",
+      "status": "added",
+      "bytes": 3662,
+      "git_blob": "11bffdd49616fa4f84079864a27a837fb741b63b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/JOINT26_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 9946,
+      "git_blob": "1c13618eea54bea78e494ec4c67a4618fe0356f4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/METHOD_REFERENCE_AND_ANCHORS_V1_ZH.md",
+      "status": "added",
+      "bytes": 9437,
+      "git_blob": "76963c9113577f1e5588e86eee26d9027e8979f1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/basis/ROOT_CORE_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 2260,
+      "git_blob": "8bc95517c07a4e6ed15696d5d54ba54775b8d199"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/qualification_reference/fixtures.py",
+      "status": "added",
+      "bytes": 6535,
+      "git_blob": "7740b3c6bf79e0effce294574e943ecae3549dce"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/qualification_reference/polynomial_reference.py",
+      "status": "added",
+      "bytes": 7715,
+      "git_blob": "875d30676308b7675d8cf61e9b6e9f9a4032fe0a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/joint_mass_trainable_critic_v1/__init__.py",
+      "status": "added",
+      "bytes": 423,
+      "git_blob": "6ec259818786151741f50f0d3879f873e59ada49"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/joint_mass_trainable_critic_v1/contract.py",
+      "status": "added",
+      "bytes": 6464,
+      "git_blob": "60c4d138307274bc3d5d327c92a799121ad48116"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/joint_mass_trainable_critic_v1/core.py",
+      "status": "added",
+      "bytes": 6962,
+      "git_blob": "95b63d55e32a55cd77787720729367c586969485"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/joint_mass_trainable_critic_v1/work.py",
+      "status": "added",
+      "bytes": 6341,
+      "git_blob": "302562d2671259817830f56ac7cef10559d193b5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/__init__.py",
+      "status": "added",
+      "bytes": 62,
+      "git_blob": "18bca87911651e72839285137f94464f616910ed"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_admission.py",
+      "status": "added",
+      "bytes": 8351,
+      "git_blob": "9b59e7b9fad8692aa4db3ce11fdef1a858f9f3d4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_anchors.py",
+      "status": "added",
+      "bytes": 4496,
+      "git_blob": "c6144e06a1514b675b2918c8c8021083280a210e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_checks.py",
+      "status": "added",
+      "bytes": 7522,
+      "git_blob": "8f476bf1f311767f1ebc8bbe14787409179f3750"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_clock.py",
+      "status": "added",
+      "bytes": 1870,
+      "git_blob": "288ce8b931925df5bb27b4e067775a0ecf45e9ad"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_collect.py",
+      "status": "added",
+      "bytes": 8445,
+      "git_blob": "610a3d6a6fd40b8258af8fc75a304a6d587fbf25"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_compare.py",
+      "status": "added",
+      "bytes": 6708,
+      "git_blob": "aa664059db7f94d003539d9f3c62c4981602eb0f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_contract.py",
+      "status": "added",
+      "bytes": 5339,
+      "git_blob": "5d824aa9f155249e4d72e6384c321900f6ffc227"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_evidence.py",
+      "status": "added",
+      "bytes": 7240,
+      "git_blob": "74a992a4c50ec1c50a83bccf1c5f7850122cf535"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_oracle.py",
+      "status": "added",
+      "bytes": 5556,
+      "git_blob": "c06583c68dc6d8a073d26a5d1ac61741f8f68f00"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_run.py",
+      "status": "added",
+      "bytes": 6978,
+      "git_blob": "03b39beb45f358df41bc388d3e9251d12538f3fd"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/q_wire.py",
+      "status": "added",
+      "bytes": 2728,
+      "git_blob": "d8f1c4be3907cc5551b66977f19077446ed68953"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/science_repo/trainable_critic_qualification_v1/qualify.py",
+      "status": "added",
+      "bytes": 7448,
+      "git_blob": "71e03e4511246292d44c9ce28fb96984fcf6136c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/RUN_QUALIFICATION.py.source",
+      "status": "added",
+      "bytes": 771,
+      "git_blob": "e328b49a789bfff93b95f1ddbbc137a39112772a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/__init__.py.source",
+      "status": "added",
+      "bytes": 78,
+      "git_blob": "e9cceecabc9c8920ed863624bfda08cc94f024c7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_admission.py.source",
+      "status": "added",
+      "bytes": 8292,
+      "git_blob": "346f9b8fbdb0fa570ea5363636b349a221e23506"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_checks.py.source",
+      "status": "added",
+      "bytes": 9770,
+      "git_blob": "deec176bd6d33752f9f233e0ae6bfb8810508844"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_clock.py.source",
+      "status": "added",
+      "bytes": 1870,
+      "git_blob": "288ce8b931925df5bb27b4e067775a0ecf45e9ad"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_collect.py.source",
+      "status": "added",
+      "bytes": 8260,
+      "git_blob": "8c5150ce873cacc9e824feefe64031486c6732c4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_contract.py.source",
+      "status": "added",
+      "bytes": 3594,
+      "git_blob": "3f5c0314b26fe4e7c4b91fc79869cdea8414ded8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_evidence.py.source",
+      "status": "added",
+      "bytes": 7240,
+      "git_blob": "74a992a4c50ec1c50a83bccf1c5f7850122cf535"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_oracle.py.source",
+      "status": "added",
+      "bytes": 5372,
+      "git_blob": "d38aca8d9c5ebdfd1ffad36233e2d157693428ee"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_run.py.source",
+      "status": "added",
+      "bytes": 6738,
+      "git_blob": "0ced609f8d6af737fdf408bd1e3201988f3b5131"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/q_wire.py.source",
+      "status": "added",
+      "bytes": 2718,
+      "git_blob": "536d0b58f94f86c9168aa25ee8d74bbbdb899e5b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/science_source/source_history/joint26_qualification/qualify.py.source",
+      "status": "added",
+      "bytes": 7417,
+      "git_blob": "255e47a1d84aa205fb52d99b18e31e6f0dd3e052"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/AUTHORIZATION_BASIS_V1.json",
+      "status": "added",
+      "bytes": 1139,
+      "git_blob": "c1fe576d8ee2192af3624f286ac23c92326266ef"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/BUILD_BUNDLE.py",
+      "status": "added",
+      "bytes": 12620,
+      "git_blob": "af082716ee35801f262894abf52cf5c93818861a"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/CAPACITY_V1_ZH.md",
+      "status": "added",
+      "bytes": 2103,
+      "git_blob": "30e0edfac23f17502e29fcbe12ea7146adbf1805"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/ORIGINAL_SOURCE_BINDINGS_V1.json",
+      "status": "added",
+      "bytes": 16697,
+      "git_blob": "8bea91edb5181402053ee920c190c82fd80f391f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/PUBLIC_ENTRY.py.in",
+      "status": "added",
+      "bytes": 4711,
+      "git_blob": "7cc0148fc3db3297431b6eaabb829b413b3aa30d"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/RUN_TASK.py",
+      "status": "added",
+      "bytes": 272,
+      "git_blob": "79bb2604089d5ab51acfe95d1eca79fbd3cd525c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "status": "added",
+      "bytes": 5188,
+      "git_blob": "95f64dc1b19263d679035dc1d2eccdcf6c81947b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/actions_io.py",
+      "status": "added",
+      "bytes": 7876,
+      "git_blob": "c534998bd2d3569e1e4f76af6cbaa322c9cd30da"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/archive_io.py",
+      "status": "added",
+      "bytes": 7556,
+      "git_blob": "8afd8d72f07147ec907c98ddbb03b2cebbb20fe8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/completion_supervisor.py",
+      "status": "added",
+      "bytes": 10622,
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/result_checks.py",
+      "status": "added",
+      "bytes": 8016,
+      "git_blob": "43cb9de869ba0154826d5ad47c3f84125e63ff23"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/science_child.py",
+      "status": "added",
+      "bytes": 1320,
+      "git_blob": "f49a6813012db48a1f270ea35b85ed2216f1da4f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/transport_binding.py",
+      "status": "added",
+      "bytes": 8155,
+      "git_blob": "52fbba8af18b894401b48c5b9b165b10ff245e12"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/evidence/originals/transport/transport_driver.py",
+      "status": "added",
+      "bytes": 9415,
+      "git_blob": "dc91606baa3debae25cabd0c06fc2ad19ed466cc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/independent_actual_review/ACCESS_GAP_V1.json",
+      "status": "added",
+      "bytes": 3803,
+      "git_blob": "2d3d182419bdb52cffc18d4926c06ba03aab0cd9"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/independent_actual_review/INDEPENDENT_ACTUAL_REVIEW_V2.json",
+      "status": "added",
+      "bytes": 16429,
+      "git_blob": "7bcd81a5095f1db65f1d06f53c1a10f013046b6e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/independent_actual_review/READOUT_ZH.md",
+      "status": "added",
+      "bytes": 5915,
+      "git_blob": "78982c4881a035f56f75257f0e6751d0835a8fcc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/independent_actual_review/REVIEW_MANIFEST_V2.json",
+      "status": "added",
+      "bytes": 4042,
+      "git_blob": "330933c8b346be9e4cd74f523298dff37375c40c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/BINARY_READ_RECEIPTS_V1.json",
+      "status": "added",
+      "bytes": 14029,
+      "git_blob": "4242ccbe167e614eee2908e85654970a775bd892"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/PUBLIC_LIFECYCLE_V1.json",
+      "status": "added",
+      "bytes": 2490,
+      "git_blob": "56a5f451f0e7c789d7e5c3876fe23976a4c74771"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/READBACK_TOOL_RECEIPT_V1.json",
+      "status": "added",
+      "bytes": 434,
+      "git_blob": "557de418bd3b5619a4691c4074523f137882c9cb"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/collection/EXPECTED_COLLECTION_V1.json",
+      "status": "added",
+      "bytes": 1109,
+      "git_blob": "7b4ae6d096a042e03d6f586281e8b85f1875c213"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/collection/TRAINABLE42_DELIVERY.json",
+      "status": "added",
+      "bytes": 33444,
+      "git_blob": "1925d83367903cfae1727ec64fc2fa7a315b5655"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/collection/stderr.log",
+      "status": "added",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/collection/stdout.log",
+      "status": "added",
+      "bytes": 1061,
+      "git_blob": "2990da06419588da68764f49f64d6b6ef0dfd740"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/actual/readback_v1/ARTIFACT_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 183182,
+      "git_blob": "c7ddec149035594c81294f3353c4494e2d5cc74e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/environment/PUBLIC_ROUTE_OBSERVATION_V1.json",
+      "status": "added",
+      "bytes": 1462,
+      "git_blob": "c42533c1fa02af5059bd26ae1ac8b9736b21127b"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/environment/TRAINABLE42_ENVIRONMENT.json",
+      "status": "added",
+      "bytes": 2029,
+      "git_blob": "fe523c63d3d9f2c3d0fbd845177b13077dcd7978"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/source_reviews/GENERAL_RESULT_CHECKS_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 3071,
+      "git_blob": "009eebfd5353ccb180e169af0d10f91d05d0a8b8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/source_reviews/ROOT_QUALIFICATION_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 30821,
+      "git_blob": "f6bf48d7d34d7be9708d8cc0aac0a30bf311b209"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/source_reviews/ROOT_REFERENCE_SOURCE_REVIEW_V1.json",
+      "status": "added",
+      "bytes": 7885,
+      "git_blob": "053dcfb6693cf7954ada8af577b727d8e6ead731"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/AUTHORIZATION_BASIS_V1.json",
+      "status": "added",
+      "bytes": 1139,
+      "git_blob": "c1fe576d8ee2192af3624f286ac23c92326266ef"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/BUILD_BUNDLE.py",
+      "status": "added",
+      "bytes": 12640,
+      "git_blob": "9d64cfe47b533486d8de80f6cf3ff129f34687e5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/BUILD_CAPACITY_FAILURE_V1.json",
+      "status": "added",
+      "bytes": 1800,
+      "git_blob": "1993497b3caedca4e5d993305af7db80605dd6ff"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/BUILD_CONFIG_V1.json",
+      "status": "added",
+      "bytes": 1392,
+      "git_blob": "dd2d64ca3e8c11914130b5c0779a274614528660"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/CAPACITY_V1_ZH.md",
+      "status": "added",
+      "bytes": 2103,
+      "git_blob": "30e0edfac23f17502e29fcbe12ea7146adbf1805"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/DIAGNOSE_BUILD_CAPACITY_V1.py",
+      "status": "added",
+      "bytes": 12849,
+      "git_blob": "cb2ba948e6411dca556cc74b1d74191d0adef945"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/ORIGINAL_SOURCE_BINDINGS_V1.json",
+      "status": "added",
+      "bytes": 16697,
+      "git_blob": "8bea91edb5181402053ee920c190c82fd80f391f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/PARENT_DERIVATION_V1.patch",
+      "status": "added",
+      "bytes": 38202,
+      "git_blob": "3b7df57647ab9f3b6772b5815ff07e13402fb958"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/PUBLIC_ENTRY.py.in",
+      "status": "added",
+      "bytes": 4730,
+      "git_blob": "3cbbbef75068e5661c06cb89c59840dc33d105e2"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/RUN_TASK.py",
+      "status": "added",
+      "bytes": 272,
+      "git_blob": "79bb2604089d5ab51acfe95d1eca79fbd3cd525c"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "status": "added",
+      "bytes": 4739,
+      "git_blob": "3ca6be2b07cccb98aac57efac8ed69d0fbcb4bd4"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/TRANSPORT_SOURCE_FREEZE_V1.json",
+      "status": "added",
+      "bytes": 3836,
+      "git_blob": "73a2e4fb31bf7f62bf784527b25255fab9404dd7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/actions_io.py",
+      "status": "added",
+      "bytes": 7876,
+      "git_blob": "c534998bd2d3569e1e4f76af6cbaa322c9cd30da"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/archive_io.py",
+      "status": "added",
+      "bytes": 7556,
+      "git_blob": "8afd8d72f07147ec907c98ddbb03b2cebbb20fe8"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/completion_supervisor.py",
+      "status": "added",
+      "bytes": 10622,
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/BUILD_RUN.py",
+      "status": "added",
+      "bytes": 14065,
+      "git_blob": "eaf81b814e52609fbd5cfb5a2692cca7e29fa6d1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/RUN_LOCAL.py",
+      "status": "added",
+      "bytes": 427,
+      "git_blob": "f7d38ea5668c651fea1d5b37d04d77c61fa4c274"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/actions_io.py",
+      "status": "added",
+      "bytes": 7843,
+      "git_blob": "20b949bc0c4c559c5cf5af6e1e70965f72130e67"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/completion_supervisor.py",
+      "status": "added",
+      "bytes": 10622,
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/local_binding.py",
+      "status": "added",
+      "bytes": 8468,
+      "git_blob": "447d4949e7b8bf326bb8dd2981f97bc4d8be34e5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/local_driver.py",
+      "status": "added",
+      "bytes": 9018,
+      "git_blob": "5853de9e754a52fabb841e1cf332cc2581a5c448"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/history/result_checks.py",
+      "status": "added",
+      "bytes": 7974,
+      "git_blob": "dab471003ec782e3c55dc8f733d6a774da741084"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/result_checks.py",
+      "status": "added",
+      "bytes": 8016,
+      "git_blob": "43cb9de869ba0154826d5ad47c3f84125e63ff23"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/science_child.py",
+      "status": "added",
+      "bytes": 1320,
+      "git_blob": "f49a6813012db48a1f270ea35b85ed2216f1da4f"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/transport_binding.py",
+      "status": "added",
+      "bytes": 8155,
+      "git_blob": "52fbba8af18b894401b48c5b9b165b10ff245e12"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v1_history/transport_driver.py",
+      "status": "added",
+      "bytes": 9415,
+      "git_blob": "dc91606baa3debae25cabd0c06fc2ad19ed466cc"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/BUILD_CONFIG_V2.json",
+      "status": "added",
+      "bytes": 1677,
+      "git_blob": "51a90177fe7dc3573ad32d6e7fb126adbf95bb59"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/PREFLIGHT_READBACK_V1.json",
+      "status": "added",
+      "bytes": 96278,
+      "git_blob": "14a1c1cb10134bf7f61244cf6aaf139950b71ab7"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/PREFLIGHT_SOURCE_V1.py",
+      "status": "added",
+      "bytes": 10006,
+      "git_blob": "85c3e55d44b5a980f6010ef20d5be7e51774db47"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/READBACK_ACTUAL_V1.py",
+      "status": "added",
+      "bytes": 13358,
+      "git_blob": "3301a6b2a103649a011d8a901ee30cf470007f60"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/REVISION_V2.patch",
+      "status": "added",
+      "bytes": 3546,
+      "git_blob": "94a61ff552fb6fe5e38c14412a77a9c290105063"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/TRANSPORT_SOURCE_FREEZE_V2.json",
+      "status": "added",
+      "bytes": 4254,
+      "git_blob": "4fb3c51146e4a3147252e7988693e76bd98d3edb"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/bundle_v1/BUILD_RECEIPT_V1.json",
+      "status": "added",
+      "bytes": 34502,
+      "git_blob": "3ae8c70dd3bf75600156fa5f18693ee38342c7ea"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/bundle_v1/COLLECT_INVOCATION_V1.json",
+      "status": "added",
+      "bytes": 448,
+      "git_blob": "0882a9722619fbe3af8ce53777a32904feb5ba90"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/bundle_v1/EXECUTE_INVOCATION_V1.json",
+      "status": "added",
+      "bytes": 413,
+      "git_blob": "1f02c6b01465681c100dc9c9e4b9221fb6e3e69e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/bundle_v1/PLAN_INVOCATION_V1.json",
+      "status": "added",
+      "bytes": 894,
+      "git_blob": "9f6951e2f94f9bde58939fedae3a202b82494561"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/BUILD_RUN.py",
+      "status": "added",
+      "bytes": 14065,
+      "git_blob": "eaf81b814e52609fbd5cfb5a2692cca7e29fa6d1"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/RUN_LOCAL.py",
+      "status": "added",
+      "bytes": 427,
+      "git_blob": "f7d38ea5668c651fea1d5b37d04d77c61fa4c274"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/actions_io.py",
+      "status": "added",
+      "bytes": 7843,
+      "git_blob": "20b949bc0c4c559c5cf5af6e1e70965f72130e67"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/completion_supervisor.py",
+      "status": "added",
+      "bytes": 10622,
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/local_binding.py",
+      "status": "added",
+      "bytes": 8468,
+      "git_blob": "447d4949e7b8bf326bb8dd2981f97bc4d8be34e5"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/local_driver.py",
+      "status": "added",
+      "bytes": 9018,
+      "git_blob": "5853de9e754a52fabb841e1cf332cc2581a5c448"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/trainable_critic_qualification_actual_v1/retained_public/transport_v2/history/result_checks.py",
+      "status": "added",
+      "bytes": 7974,
+      "git_blob": "dab471003ec782e3c55dc8f733d6a774da741084"
+    }
+  ]
+}

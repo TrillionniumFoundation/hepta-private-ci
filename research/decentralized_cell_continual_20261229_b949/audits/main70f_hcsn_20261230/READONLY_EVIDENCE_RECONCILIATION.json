@@ -1,0 +1,387 @@
+{
+  "schema": "hepta.independent-main70f-hcsn-readonly-audit.v1",
+  "source_commit": "70f93f43c4935dae9f8cd9477c18f974f9a02642",
+  "baseline_commit": "50e89500d0c1b33963646dd19b5f794614865ff4",
+  "verified_files": 82,
+  "verified_bytes": 2388573,
+  "new_model_calls": 0,
+  "new_training_or_qualification_executions": 0,
+  "new_hia_or_native_library_calls": 0,
+  "method": "stdlib-only byte/hash checks, JSON aggregation and immutable SQLite reads of temporary exact archived copies",
+  "clock": {
+    "archive_sha256": "4ab01ee8ff6df51205bfd40d1cf501c8e7efd091b9e4e9e1fe36fb7cdc179594",
+    "archive_original_members": 53,
+    "archive_original_bytes": 1631546,
+    "member_sizes_and_hashes_match_index": true,
+    "two_direct_copies_match_archive": true,
+    "immutable_three_database_event_and_complete_state_equality": true,
+    "event_count_each": 25,
+    "revision_each": 25,
+    "state_sha256": "9a64855a6c687a4a24de84e695b648d30ebf9a8fd34085244265053aecb775c3",
+    "state_top_level_keys": [
+      "cumulative_losses",
+      "identity",
+      "organ",
+      "schema"
+    ],
+    "qualification_top_level_keys": [
+      "schema",
+      "owner_protocol_commit",
+      "started_utc",
+      "ended_utc",
+      "elapsed_seconds",
+      "runtime",
+      "source_sha256_before",
+      "source_sha256_after",
+      "owner_identity",
+      "checks",
+      "expected_rejections",
+      "actual_driver_forward_calls",
+      "actual_subprocess_forward_calls",
+      "actual_total_forward_calls",
+      "planned_total_forward_calls",
+      "discarded_precommit_forwards",
+      "driver_work_sha256",
+      "processes",
+      "final_reference_checkpoint",
+      "error",
+      "passed",
+      "limits"
+    ],
+    "no_original_shared_memory_directory_read": true,
+    "no_clock_restore_or_step_called": true
+  },
+  "hia": {
+    "service_measurements": {
+      "cdf": {
+        "exact_source_and_elf_pins_match": true,
+        "observed_counts": {
+          "baseline_native": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "candidate_native": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "baseline_vm": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "candidate_vm": {
+            "returned": 54,
+            "trapped": 5
+          }
+        },
+        "all_return_u64_values_match_without_float_conversion": true,
+        "same_baseline_candidate_artifact": true,
+        "measurement_metric": "artifact_bytes",
+        "measurement_outcome": "unchanged",
+        "improvement_ratio": 0.0,
+        "universal_equivalence_or_native_refinement_proved": false
+      },
+      "derivative": {
+        "exact_source_and_elf_pins_match": true,
+        "observed_counts": {
+          "baseline_native": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "candidate_native": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "baseline_vm": {
+            "returned": 54,
+            "trapped": 5
+          },
+          "candidate_vm": {
+            "returned": 54,
+            "trapped": 5
+          }
+        },
+        "all_return_u64_values_match_without_float_conversion": true,
+        "same_baseline_candidate_artifact": true,
+        "measurement_metric": "artifact_bytes",
+        "measurement_outcome": "unchanged",
+        "improvement_ratio": 0.0,
+        "universal_equivalence_or_native_refinement_proved": false
+      }
+    },
+    "numerics_execution_id": "9b9c3458-942c-4cb5-b3d0-7205c5bb40e0",
+    "numerics_reported_calls": [
+      8138,
+      8138
+    ],
+    "numerics_checks": {
+      "native_horner_bits_match": true,
+      "independent_samples_within_derived_bounds": true,
+      "invalid_host_scalars_rejected_without_coercion": true,
+      "isolated_r11_values": true,
+      "isolated_r11_jacobians": true,
+      "r11_native_derivatives_match_two_step_fd": true,
+      "source_kernel_unchanged": true
+    },
+    "new_native_execution": false
+  },
+  "result_source_pin_comparisons": [
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_gauge_20261230/gauge.py",
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/PROTOCOL_ZH.md",
+      "sha256": "21b092026d5974680c7c4621e42a467d09ddf370675fc2105e684de00f310779",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/SOURCE_MANIFEST.json",
+      "sha256": "f34f1f01492e5a389b734c03b0a850e1a3a4089bc7d957ff41cd828019ba86b0",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/THEOREM_ZH.md",
+      "sha256": "f5856544e3117eb97d5d7ae061808237b43125f9bcce59232ee7a266a25b6d65",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/model.py",
+      "sha256": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/verify.py",
+      "sha256": "4b12f94efbecb7f13742d9afedf4b0cc55b13d0811df16a8ddd73a40900ec4db",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "feature_identifiability_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_identifiability_20261230_r2/model.py",
+      "sha256": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/design.py",
+      "sha256": "d0ed30fccd4f3d24041473a9c5ced9d211c3761cd61756cb98c7716ef47dc2ab",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN.json",
+      "sha256": "1c80b68c78dfb54f61999145d2a0f0b5628d274101d30935ad8e0c5f316e8ff7",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/PROTOCOL_ZH.md",
+      "sha256": "be569bd8ca27d4b34f1c86555dfdd6d0434ac4949cfd522f6b3ee3f4eceeb61b",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/interval_ad.py",
+      "sha256": "2af4792223a24714dd19fa3ec0b625cffd7b0f82e4d40d7e9f7c8b39dbaf5009",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/verify.py",
+      "sha256": "58336e7f4ab7c3dbd823ddf56e6f43668a64ca6f64f26a25f2e28c85bf65f18d",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "feature_window_inverse_20261230_r2/RESULTS.json",
+      "source": "tools/hcsn/feature_window_inverse_20261230_r2/THEOREM_ZH.md",
+      "sha256": "ff9efbe9317ab4813e566c4ec59b307403f959a29d4e1958d286c3029f502389",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_adjoint_20261230_r2/model.py",
+      "sha256": "08296a4342476e164d4ae2c1dc8d513161fca0150c403cb986721779f99cd8ca",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_adjoint_20261230_r2/cases.py",
+      "sha256": "ac95be1fd5bec9f7569af0852f57624d3d5b9e44742c05795f64ab2893de7683",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_adjoint_20261230_r2/qualify.py",
+      "sha256": "f96d3a319d858b74e456e370e839346c9ebc3bd05e91fb66542f6b0861728bbf",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_network_20261230/feature_chart.py",
+      "sha256": "045465e951a6630b30b488ac4b47b871445e2bb2caebf95d5daff814bc9c710e",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_network_20261230/model.py",
+      "sha256": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/feature_gauge_20261230/gauge.py",
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "phase_adjoint_20261230_r2/SHORT_RESULTS.json",
+      "source": "tools/hcsn/phase_network_20261230/PERIODIC_TRAINING.json",
+      "sha256": "393f61fd500e3213c4aadc4615cbaaa2c5e74157e16661bbe28cd91f3df9b93a",
+      "status": "unchanged_dependency_not_in_materialized_delta"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/model.py",
+      "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/editing.py",
+      "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/tasks.py",
+      "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/qualify.py",
+      "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/test_protocol.py",
+      "sha256": "67c2182b09e3f69c8759f1d4969f3398c2e13aea1a33201a852b57ce9c493a39",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/PROTOCOL_ZH.md",
+      "sha256": "1c1414e2e4d3223897245860d355ab1ac916cae1653d9ad85b07f0a8430256dd",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "task_edit_20261230_r2/PRE_RUN_CHECK.json",
+      "source": "tools/hcsn/task_edit_20261230_r2/MATHEMATICS_ZH.md",
+      "sha256": "a5605c7273e409cf76f81fe3488eea7efce5a293abcf5cff6aefea3330645eab",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "hia_gaussian_20261230_r2/NATIVE_NUMERICS.json",
+      "source": "service.py",
+      "sha256": "c1b8a95a982b94dbc84b979ee5afa9cfbcea1b1949e781a34aaeb4c2fdd0ea5c",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "hia_gaussian_20261230_r2/NATIVE_NUMERICS.json",
+      "source": "coefficients.py",
+      "sha256": "cf3ed9de101ca8f75a5f7aed332bf668b12a6ac582830b91d6da1f3aab6e9f6e",
+      "status": "exact_available_source_match"
+    },
+    {
+      "result": "hia_gaussian_20261230_r2/NATIVE_NUMERICS.json",
+      "source": "qualify_native.py",
+      "sha256": "c21ab7e78a36d8da54ce30cbf1098683a2efed2762a193b0b5ed2b0323d3df17",
+      "status": "exact_available_source_match"
+    }
+  ],
+  "result_source_pin_comparison_counts": {
+    "unchanged_dependency_not_in_materialized_delta": 12,
+    "exact_available_source_match": 25
+  },
+  "adjoint": {
+    "execution_id": "0288ece3-f609-4ae3-b82a-28459badb116",
+    "recorded_calls": 100,
+    "method_counts": {
+      "adjoint": 4,
+      "variational": 4,
+      "forward": 92
+    },
+    "recorded_method_seconds": {
+      "adjoint": 6.46587655999997,
+      "variational": 2.2566732880000018,
+      "forward": 67.73736289600004
+    },
+    "checks": {
+      "all_case_checks": true,
+      "all_jump_and_coupling_checks": true,
+      "source_bytes_unchanged": true,
+      "declared_call_budget": true
+    },
+    "completed_result_files_in_audited_delta": [
+      "tools/hcsn/phase_adjoint_20261230_r2/SHORT_RESULTS.json"
+    ]
+  },
+  "task_edit": {
+    "reported_mechanical_exit_code": 0,
+    "reported_core_calls": 58,
+    "reported_registered_seeds_executed": 0,
+    "completed_result_files_in_audited_delta": []
+  },
+  "orbit_files": [
+    "tools/hcsn/phase_orbit_20261230_r2/PROTOCOL_ZH.md"
+  ]
+}
