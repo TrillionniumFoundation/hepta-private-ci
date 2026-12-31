@@ -88,7 +88,7 @@
 
 ## 快速复核
 
-在本目录执行下列校验只需要标准库和仓内相邻目录。verify_release.py 同时复核清单、网页原始记录与组合结果的计数，默认列出外部依赖缺项。用 --vm、--v11、--miniwob、--roles、--decision 和 --math 分别指定 VM、V11、MiniWoB HTML、Rust 工作区 codex-rs、包含该工作区的源码根目录和[固定数学包](main_delta_zh.md)的 science_repo 根目录，可检查全部外部清单。完整单测按 [依赖清单](interfaces.md) 准备固定 VM、Linux x86-64 的 HIA 算子、相同的仓库根和本目录导入路径。仓库中没有第三方原始录音或手机演示数据。
+[全清单复核](release_roots_zh.md)在固定增量上检查 193 个清单和 2,051 项引用。预测器九源默认从仓库根读取，稀疏检出时可用 --predictor_main 指定源根。verify_release.py 同时复核清单、网页原始记录与组合结果的计数，默认列出外部依赖缺项。用 --vm、--v11、--miniwob、--roles、--decision 和 --math 分别指定 VM、V11、MiniWoB HTML、Rust 工作区 codex-rs、包含该工作区的源码根目录和[固定数学包](main_delta_zh.md)的 science_repo 根目录，可检查全部外部清单。完整单测按 [依赖清单](interfaces.md) 准备固定 VM、Linux x86-64 的 HIA 算子、相同的仓库根和本目录导入路径。仓库中没有第三方原始录音或手机演示数据。
 
 ~~~bash
 python verify_release.py
