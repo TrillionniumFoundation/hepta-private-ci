@@ -1,0 +1,68 @@
+{
+  "schema": "pft.hcsn.minimal-guards-qualification-plan.v1",
+  "status": "PLANNED_UNEXECUTED",
+  "reviewed_main_commit": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "candidate_sources": [
+    {
+      "path": "model.py",
+      "bytes": 8434,
+      "sha256": "9adca7cf1d78581e0866efcfcc6cf6eba902c705e19bb1ad8c2a1f37c427b54e"
+    },
+    {
+      "path": "raw.py",
+      "bytes": 7699,
+      "sha256": "57b4437d5512d763c7e9bd1ef564a63b9da85952b2d9379cd3696c09d76dc25f"
+    }
+  ],
+  "unchanged_dependencies": [
+    {
+      "path": "tools/hcsn/integer_mass_bellman_20261231/compiler.py",
+      "bytes": 7724,
+      "sha256": "184a35ad9857d02de8de9badb6d1911d4410b71b9d939fb4fc810e536b8a9901",
+      "git_blob_sha": "b5ca56fbe1db20b7eb216e32b87a909a9f399858"
+    },
+    {
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/layout.py",
+      "bytes": 2108,
+      "sha256": "f514a41e290b00a19142936680fce87f232deccdf388baa304c28da66a2d9d11",
+      "git_blob_sha": "c4f059bc76c7fc8ff1190b9c3db60c0263e642ba"
+    }
+  ],
+  "planned_cases": {
+    "clock_canonical_roundtrip": 2,
+    "clock_oversize_before_sha_and_json": 2,
+    "parser_reason_positive": 7,
+    "parser_inconsistent_reason_rejection": 8,
+    "total": 19
+  },
+  "resource_caps": {
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "outer_wall_seconds": 20,
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 2097152,
+    "open_files": 64,
+    "core_bytes": 0,
+    "affinity_cpu_count": 1,
+    "nice": 15
+  },
+  "execution_binding": {
+    "checker_sha256": null,
+    "supervisor_sha256": null,
+    "python_version": null,
+    "host_identity": null,
+    "status": "UNBOUND_PLAN_REQUIRES_FROZEN_CHECKER_SUPERVISOR_AND_HOST"
+  },
+  "actual_execution": {
+    "qualification_runs": 0,
+    "native_calls": 0,
+    "LLM_model_loads": 0,
+    "LLM_forwards": 0,
+    "Gram_calls": 0
+  },
+  "retained_history": {
+    "native_qualification_calls": 526,
+    "repeat_authorized": false
+  },
+  "meaning": "A finite test plan for two input guards; incomplete execution binding cannot authorize a run."
+}

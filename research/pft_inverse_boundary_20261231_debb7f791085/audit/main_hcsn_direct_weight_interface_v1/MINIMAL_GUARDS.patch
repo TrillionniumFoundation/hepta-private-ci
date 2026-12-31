@@ -1,0 +1,54 @@
+--- a/tools/hcsn/clock_memory_20261231/model.py
++++ b/tools/hcsn/clock_memory_20261231/model.py
+@@ -4,7 +4,10 @@
+ import hashlib
+ import json
+ 
+-def canonical(value):
++# Bounds from the declared canonical gene/state fields: <= 1,050,648 / 1,257,605 bytes.
++MAX_SERIALIZED_BYTES = 1 << 21
++
++def canonical(value):
+     return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+ 
+ def sha(data):
+@@ -156,7 +159,9 @@
+ def restore(gene,data,*,expected_state,expected_cursor):
+     if expected_cursor is not None:
+         integer(expected_cursor,0,2**63-1)
+-    if type(gene) is not Gene or type(data) is not bytes or sha(data)!=digest_label(expected_state):
++    if (type(gene) is not Gene or type(data) is not bytes
++            or not 0 < len(data) <= MAX_SERIALIZED_BYTES
++            or sha(data)!=digest_label(expected_state)):
+         raise ValueError("external state identity mismatch")
+     obj=json.loads(data)
+     if type(obj) is not dict or set(obj)!={"schema","gene","rows"}:
+@@ -174,7 +179,8 @@
+     return state
+ 
+ def restore_gene(data,*,expected_identity):
+-    if type(data) is not bytes or sha(data)!=digest_label(expected_identity):
++    if (type(data) is not bytes or not 0 < len(data) <= MAX_SERIALIZED_BYTES
++            or sha(data)!=digest_label(expected_identity)):
+         raise ValueError("external gene identity mismatch")
+     obj=json.loads(data)
+     if type(obj) is not dict or obj.get("schema")!="hepta.authored-clock-memory-gene.v1":
+--- a/tools/hcsn/integer_mass_bellman_native_20261231/raw.py
++++ b/tools/hcsn/integer_mass_bellman_native_20261231/raw.py
+@@ -74,7 +74,15 @@
+             or row["reason"] not in L.REASONS or row["action"]>2 or row["rank"]>=L.ROWS[row["depth"]]
+             or row["total"]!=sum(row["masses"]) or row["scale"]<1):
+             raise ValueError("invalid frame structure")
+-        if row["action"]<2:
++        reason=row["reason"]
++        if ((reason==1 and (row["total"]!=0 or row["action"]!=0))
++            or (reason==2 and row["depth"]!=0)
++            or (reason>=3 and row["depth"]==0)
++            or (reason==3 and (not prune or row["action"]==2))
++            or (reason in (5,7) and row["action"]==2)
++            or (reason in (4,6) and row["action"]!=2)):
++            raise ValueError("reason conflicts with returned frame or query fields")
++        if row["action"]<2:
+             if row["rank"]!=row["action"] or row["children"]!=[0xffffffff]*2:raise ValueError("terminal rank differs")
+             row["children"]=None
+         else:
