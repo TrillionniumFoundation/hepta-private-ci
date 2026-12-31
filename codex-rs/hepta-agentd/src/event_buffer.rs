@@ -5,6 +5,10 @@ use crate::AgentdEvent;
 use crate::AgentdEventKind;
 use crate::EventBatch;
 
+#[cfg(feature = "hia-native")]
+#[path = "event_buffer_native.rs"]
+mod native;
+
 pub(crate) struct EventBuffer {
     capacity: usize,
     next_cursor: u64,
@@ -34,6 +38,22 @@ impl EventBuffer {
         self.events.push_back(AgentdEvent { cursor, kind });
     }
 
+    pub(crate) fn batch_checked(
+        &self,
+        after_cursor: u64,
+        limit: usize,
+    ) -> Result<EventBatch, AgentdError> {
+        #[cfg(feature = "hia-native")]
+        {
+            native::batch(self, after_cursor, limit)
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            Ok(self.batch(after_cursor, limit))
+        }
+    }
+
+    #[cfg(any(not(feature = "hia-native"), test))]
     pub(crate) fn batch(&self, after_cursor: u64, limit: usize) -> EventBatch {
         let oldest_cursor = self
             .events

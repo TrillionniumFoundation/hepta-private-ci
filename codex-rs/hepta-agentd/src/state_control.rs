@@ -734,7 +734,7 @@ impl AgentdState {
                         .events
                         .lock()
                         .map_err(poisoned_state)?
-                        .batch(after_cursor, usize::from(limit));
+                        .batch_checked(after_cursor, usize::from(limit))?;
                     AgentdPayload::Events(batch)
                 }
             }

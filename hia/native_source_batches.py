@@ -122,12 +122,17 @@ def expected_names(build):
         from native_link_receipt_backend import AUXILIARY as receipt, MODE as receipt_mode
         require(build["link_receipt_backend"] == receipt_mode, "unknown native link receipt selection")
         names.append(receipt)
+    if "fd_link_receipt_backend" in build:
+        from native_fd_link_receipt_backend import AUXILIARY as fd_receipt, MODE as fd_receipt_mode
+        require(build["fd_link_receipt_backend"] == fd_receipt_mode, "unknown native FD receipt selection")
+        names.append(fd_receipt)
     require(len(names) == len(set(names)), "duplicate locked source batch member")
     return names
 
 
 def source_path(name):
     return {"native_link_receipt_kernel": "experimental/native_link_receipt/emit.hepta",
+            "native_fd_link_receipt_kernel": "experimental/native_fd_link_receipt/emit.hepta",
             "native_archive_kernel": "experimental/native_archive/archive_emit.hepta",
             "native_elf_naming_kernel": "experimental/native_elf_naming/normalize.hepta",
             "native_source_layout_kernel": "experimental/native_source_package_layout/layout.hepta",

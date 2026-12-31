@@ -480,6 +480,10 @@ fn hia_admit_producer(
         &hia_json_hash(report, "receipt_cargo_helper_sha256"),
     );
     hia_checked(
+        &root.join("cargo_native_fd_link_receipt.rs"),
+        &hia_json_hash(report, "fd_receipt_cargo_helper_sha256"),
+    );
+    hia_checked(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
     );
@@ -1263,6 +1267,9 @@ fn hia_admit_producer_batches(
     if hia_link_receipt_selected(report) {
         expected.push("native_link_receipt_kernel".to_owned());
     }
+    if hia_fd_link_receipt_selected(report) {
+        expected.push("native_fd_link_receipt_kernel".to_owned());
+    }
     assert_eq!(
         expected.iter().collect::<BTreeSet<_>>().len(),
         expected.len(),
@@ -1538,6 +1545,9 @@ fn hia_admit_producer_batches(
             let path = match name {
                 "native_link_receipt_kernel" => {
                     root.join("experimental/native_link_receipt/emit.hepta")
+                }
+                "native_fd_link_receipt_kernel" => {
+                    root.join("experimental/native_fd_link_receipt/emit.hepta")
                 }
                 "native_archive_kernel" => {
                     root.join("experimental/native_archive/archive_emit.hepta")

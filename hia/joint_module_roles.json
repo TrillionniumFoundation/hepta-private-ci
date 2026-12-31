@@ -4766,7 +4766,7 @@
         }
       ],
       "raw_abi_gate": "test_control_grant_requests_abi.py",
-      "source_git_blob": "5635b7ad0d05c8a03f4e5965ac4e7878d48071dd",
+      "source_git_blob": "29af406644a1f922befc8af14a9663616acf525a",
       "source_sha256": "a1d3e4ff4ec27b08f0d27498e551d76846062f0c10d209fd80c1272a29868058",
       "authored_from_revision": "9829ec362bfd3e8f516b38d6c04aaed19451a453",
       "abi_contract": "hia/control_grant_requests.buffer_contract.json"
@@ -4882,7 +4882,7 @@
         }
       ],
       "raw_abi_gate": "test_control_state_apply_abi.py",
-      "source_git_blob": "9caa03c07b138633fe47047ab552766bebe86275",
+      "source_git_blob": "1b41705395d80e769a1f61d62b823849200ed35c",
       "source_sha256": "023673946e4e9974f59a251fba7e10491e67bf90231fa4e7e9dcf7e9622a6497",
       "authored_from_revision": "0da1f70e8f3e00b2dcd152c6ebb2c492c9e2f869",
       "abi_contract": "hia/control_state_apply.buffer_contract.json",
@@ -5822,6 +5822,32 @@
       "source_git_blob": "624913fb03af202148d6e779e37f3de21fc260b7",
       "source_sha256": "66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e",
       "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "event_buffer_batch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/event_buffer_batch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentdMethod::Events -> EventBuffer::batch_checked -> HIA event_buffer_batch. HIA selects the complete ordered index prefix and computes saturated cursor metadata. Rust validates the returned selection witness and retains event payloads, queue ownership, locks, UDS and JSON. ABI errors propagate Protocol without fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_event_buffer_batch_abi.py",
+      "abi_contract": "hia/event_buffer_batch.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "21829f5ae97d0557294bb3d3725b4b9a20fe09a9",
+      "source_origin": "New HIA implementation; exact current EventBuffer source retained in fixtures/event_buffer_batch",
+      "source_git_blob": "929a84a236c0888d2068f46b3f6dfbc0888895c5",
+      "source_sha256": "e2a8c8a6871a496b45b52cef707a60a2f17dddfaae32c88c1843e420287d1b7a",
       "historical_qualification_transferred": false
     }
   ],

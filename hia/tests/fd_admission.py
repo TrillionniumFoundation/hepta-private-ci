@@ -10,6 +10,7 @@ from fd_archive import PROFILES, adapter_text, members
 from fd_build import record_inputs
 from build import text_section
 from native_archive_admission import admit as admit_archive
+from native_fd_link_receipt_admission import admit as admit_fd_receipt
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 
@@ -95,6 +96,7 @@ def admit(directory, module="fd_transfer"):
             "FD instruction identity differs")
     require(members((directory / expected["archive"]).read_bytes()) ==
             {"adapter.o/": adapter, "policy.o/": policy}, "FD archive contents differ")
+    paths.update(admit_fd_receipt(directory, build))
     return paths
 
 

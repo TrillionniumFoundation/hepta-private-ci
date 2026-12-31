@@ -112,6 +112,7 @@ impl Error for NativeAbiError {}
     feature = "control-ndu-binding",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
+    feature = "event-buffer-batch",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "agent-run-context",
@@ -342,6 +343,11 @@ pub use learning_ledger_envelope::learning_ledger_envelope;
 mod learning_ledger_append;
 #[cfg(feature = "learning-ledger-append")]
 pub use learning_ledger_append::learning_ledger_append;
+
+#[cfg(feature = "event-buffer-batch")]
+mod event_buffer_batch;
+#[cfg(feature = "event-buffer-batch")]
+pub use event_buffer_batch::event_buffer_batch;
 
 #[cfg(feature = "agent-run-deadline")]
 mod agent_run_deadline;
