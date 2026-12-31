@@ -15,6 +15,14 @@ pub mod model_worker;
 
 pub mod final_use_authorizer;
 pub mod native_app_server;
+mod external_mcp_cell;
+pub use external_mcp_cell::ExternalMcpCellErrorV1;
+pub use external_mcp_cell::ExternalMcpCellObservationV1;
+pub use external_mcp_cell::ExternalMcpCellProfileV1;
+pub use external_mcp_cell::ExternalMcpCellProposalV1;
+pub use external_mcp_cell::ExternalMcpCellReplayV1;
+pub use external_mcp_cell::ExternalMcpQ24EncoderV1;
+pub use external_mcp_cell::PreparedExternalMcpQ24EncoderV1;
 pub mod neuron_microbatch;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;

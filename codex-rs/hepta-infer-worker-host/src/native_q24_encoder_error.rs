@@ -15,6 +15,7 @@ pub enum NativeQ24EncoderErrorV1 {
     Artifact(NativeQ24EncoderArtifactErrorV1),
     Source(CognitiveStoreError),
     Replay(NativeTurnReplayErrorV1),
+    ExternalReplay(codex_hepta_agentd::ExternalMcpReplayErrorV1),
     Original(NativeCellObservationErrorV1),
     Encoder(SharedEncoderError),
     Projection(ProjectionErrorV1),
@@ -30,6 +31,7 @@ impl std::error::Error for NativeQ24EncoderErrorV1 {
         match self {
             Self::Binding(_) => None,
             Self::Artifact(e) => Some(e), Self::Source(e) => Some(e),
+            Self::ExternalReplay(e) => Some(e),
             Self::Replay(e) => Some(e), Self::Original(e) => Some(e),
             Self::Encoder(e) => Some(e), Self::Projection(e) => Some(e),
             Self::Worker(e) => Some(e), Self::Runtime(e) => Some(e), Self::HostIo(e) => Some(e),
@@ -44,6 +46,7 @@ macro_rules! conversion {
 conversion!(NativeQ24EncoderArtifactErrorV1, Artifact);
 conversion!(CognitiveStoreError, Source);
 conversion!(NativeTurnReplayErrorV1, Replay);
+conversion!(codex_hepta_agentd::ExternalMcpReplayErrorV1, ExternalReplay);
 conversion!(NativeCellObservationErrorV1, Original);
 conversion!(SharedEncoderError, Encoder);
 conversion!(ProjectionErrorV1, Projection);
