@@ -1,0 +1,72 @@
+--- parent/ordinary_task_driver.py
++++ candidate/ordinary_task_driver.py
+@@ -2294,7 +2294,7 @@
+                  'automatic_retry', 'controller_locator_is_authority')),
+              'GeneralApp retired-owner permission worker not retired')
+         if handoff:
+-            _general_retired_runtime_handoff(start, end, identity, origin)
++            _general_retired_runtime_handoff(start, end, identity, origin, terminal, resource)
+     return consumed
+ 
+ def _general_post_absence(proof, receipt, identity, request, state, completed_origin=None, retired_origin=None):
+@@ -6228,7 +6228,7 @@
+         need(value is not None and value['completed'] is True,
+              'General recovery HOST quiet forbids Phone operations until the original 30 seconds finish')
+ 
+-def _general_retired_runtime_handoff(start, end, identity, origin):
++def _general_retired_runtime_handoff(start, end, identity, origin, terminal=None, resource=None):
+     """Original stopped-owner records only; never a live permission or absence proof."""
+     journal = identity['raw_journal']
+     def keys(value, names):
+@@ -6256,8 +6256,9 @@
+          'GeneralApp retired handoff Start identity differs')
+     for value, name, wanted in ((start, 'runtime_handoff_observed', False),
+             (start, 'root_handoff_is_pending', True), (start, 'serialized_evidence_is_authority', False),
+-            (end, 'serialized_evidence_is_authority', False), (end, 'runtime_handoff_observed', True)):
++            (end, 'serialized_evidence_is_authority', False)):
+         flag(value, name, wanted)
++    need(type(end['runtime_handoff_observed']) is bool, 'GeneralApp retired handoff observed flag malformed')
+     need(type(end.get('preparation_completed')) is bool and type(end.get('worker_admitted')) is bool
+          and (end.get('error') is None or type(end.get('error')) is str),
+          'GeneralApp retired handoff terminal types differ')
+@@ -6326,6 +6327,40 @@
+             flag(worker, key, False)
+     else:
+         need(end.get('worker') is None, 'GeneralApp retired handoff unadmitted worker differs')
++
++    if end['runtime_handoff_observed'] is False:
++        # Failed before runtime handoff: recognize only the original failed
++        # terminal pair. This is not an absence proof or runtime admission.
++        # The caller still validates the exact original bytes and independently
++        # validates the two current-absence samples before accepting cleanup.
++        need(end['preparation_completed'] is False and end['worker_admitted'] is False
++             and end['worker'] is None and end['worker_drained'] is True and end['retired'] is True
++             and end['runtime_handoff_initial'] is None and end['runtime_handoff_latest'] is None
++             and type(end['error']) is str and bool(end['error'].strip())
++             and end['started_elapsed_ms'] <= end['finished_elapsed_ms'] <= end['deadline_elapsed_ms'],
++             'GeneralApp retired pre-handoff failure is incomplete')
++        need(type(terminal) is dict and type(resource) is dict
++             and terminal.get('error') == end['error'] == resource.get('original_task_error')
++             and resource.get('error') == end['error']
++             and terminal.get('goal_verified') is False
++             and terminal.get('model_reported_complete') is False
++             and terminal.get('tool_workflow_complete') is False
++             and resource.get('business_goal_verified') is False
++             and terminal.get('cleanup_known') is False and resource.get('cleanup_known') is False
++             and terminal.get('steps') == [] and terminal.get('grounding_rejections') == []
++             and terminal.get('result_proof') is None
++             and all(type(terminal.get(k)) is int and terminal[k] == 0 for k in
++                     ('model_rounds', 'routing_model_requests', 'action_attempts', 'physical_input_count'))
++             and type(resource.get('action_attempts')) is int and resource['action_attempts'] == 0
++             and type(resource.get('physical_input_count')) is int and resource['physical_input_count'] == 0,
++             'GeneralApp retired pre-handoff original failure differs')
++        need(all(terminal.get(k) is None for k in
++                 ('calculator_tool_workflow', 'moto_notes_tool_workflow', 'notally_tool_workflow',
++                  'product_search_tool_workflow', 'hcsn_jd_query_workflow', 'hcsn_flight_preparation',
++                  'product_detail_tool_workflow', 'flight_city_tool_workflow', 'calendar_date_tool',
++                  'flight_query_tool_workflow', 'calendar_read_grant')),
++             'GeneralApp retired pre-handoff failure contains a business proof')
++        return
+ 
+     def validate_controller(proof):
+         need(type(proof) is dict, 'GeneralApp retired handoff observation absent')
