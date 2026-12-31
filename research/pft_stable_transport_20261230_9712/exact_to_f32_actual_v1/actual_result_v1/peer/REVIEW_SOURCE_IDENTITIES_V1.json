@@ -1,0 +1,104 @@
+{
+  "schema": "pft.affine-rne.independent-final-static-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "85188e39cc8d34cbb831efedf1688cfef25ec651",
+  "review_result": "No blocking defect in fixed source, under explicit trusted serial process and external terminal acceptance conditions",
+  "files": [
+    {
+      "path": "affine_rne_postprocess.py",
+      "blob_sha": "d4a070dc946ecd79746644e95e4adb09eaa31cd9",
+      "bytes": 24069,
+      "sha256": "be9d51643bbe210e0d8fac6632f00b69c1af4b4f3a328a5f4beff54ace91b264",
+      "read_scope": "full text static; no Python import or execution"
+    },
+    {
+      "path": "round_binary32_exact_draft.py",
+      "blob_sha": "940bc7f43ee62dfcc7a086901a7418ee19078590",
+      "bytes": 2541,
+      "sha256": "59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456",
+      "read_scope": "full text static; no Python import or execution"
+    },
+    {
+      "path": "EXECUTION_PROTOCOL_V1_ZH.md",
+      "blob_sha": "e68af2a69a80e1e83927d3608ba93deba9b8f5cd",
+      "bytes": 11095,
+      "sha256": "f8c0eeda526750c367cc5fa41d7cb7a7388f89513f7ae16d347c3cc2b2ccc683",
+      "read_scope": "full text static; no Python import or execution"
+    },
+    {
+      "path": "MATH_SNAPSHOT_DELTA_V1.json",
+      "blob_sha": "df920638bff7f06cee68e088f00bf6520dae3a98",
+      "bytes": 1229,
+      "sha256": "386b9102712f6db3801229840a4a6c5435c70265f063a557d5dcbc6564f38701",
+      "read_scope": "full text static; no Python import or execution"
+    },
+    {
+      "path": "PREPARED_FREEZE_V1.json",
+      "blob_sha": "5cfd015e0b55672f7f95d2182b026d139b9a8304",
+      "bytes": 1646,
+      "sha256": "c9529e0a502a7183e421b5cc70637797ca13fa51593ccbcf8c0187d8a72f9ee3",
+      "read_scope": "full text static; no Python import or execution"
+    },
+    {
+      "path": "PUBLIC_DELIVERY_MANIFEST_V1.json",
+      "blob_sha": "6f87f3fc9f9899399f3a32d852f29f77eeaec7a1",
+      "bytes": 1168,
+      "sha256": "26bcae4af10b83ce11164e36261e21f5d274705da74e065e52f53617f17cee03",
+      "read_scope": "full text static; no Python import or execution"
+    }
+  ],
+  "report": {
+    "path": "AFFINE_RNE_POSTPROCESS_FINAL_STATIC_PEER_V1_ZH.md",
+    "bytes": 9393,
+    "sha256": "8d6d2b5ae0ee1da8f8526fb6bfcdbc8aaae8cf6f8bab525a7622c813be8d0655"
+  },
+  "math_snapshot": {
+    "tree": "95136326a272aca9bc2ff073e4d9d4418ba6f281",
+    "blob_sha": "541f66735eadaf30d7520ef72a13fdea03ba0d51",
+    "bytes": 20357,
+    "sha256": "4a7d643d383c3cc808f5e07fefbebe338ab1bd060376f8e14d36907db9e0a454",
+    "comparison": {
+      "exact_ceil_leading_indent_transform": true,
+      "exceptions": [],
+      "nonempty_original_lines": 395,
+      "clock_failure_rethrow_only_body_addition": true
+    }
+  },
+  "additional_selected_source_reads": [
+    {
+      "blob_sha": "6336f31e04366bafbbe5bdfe52e6ff1047cfd5a6",
+      "scope": "problem_digest canonical serialization"
+    },
+    {
+      "blob_sha": "ba3ebc71ec0edae20731630b68000eeeb080fb04",
+      "scope": "actual input/result/summary serialization; R1 I/O counters do not change these fields"
+    },
+    {
+      "blob_sha": "6f9570615e43fb44831c984bf7c9a18501644839",
+      "scope": "lift result and exact fraction serialization"
+    }
+  ],
+  "reviewer_execution": {
+    "python_imports": 0,
+    "python_runs": 0,
+    "actual_archive_reads": 0,
+    "array_decodes": 0,
+    "rne_calls": 0,
+    "qualification_runs": 0,
+    "model_solver_native_cloud_calls": 0,
+    "git_commits": 0,
+    "git_refs": 0
+  },
+  "host_amendment": {
+    "source": "root messages; HOST_BINDING document and execution not independently read",
+    "H_source_staging": "MCP timeout, outcome unknown; no process_start or science dispatch reported",
+    "planned_host": "local Linux /usr/bin/python3 3.13.5",
+    "planned_external_observer": "Bash builtin time -p plus /usr/bin/timeout -k 2s 45s",
+    "display_resolution_seconds": 0.01,
+    "includes_timeout_supervision": true,
+    "RSS": null,
+    "internal_source_caps_unchanged": true,
+    "new_qualification_not_requested": true
+  },
+  "storage": "Existing Git-project artifact: unreferenced tree only; root owns publication"
+}
