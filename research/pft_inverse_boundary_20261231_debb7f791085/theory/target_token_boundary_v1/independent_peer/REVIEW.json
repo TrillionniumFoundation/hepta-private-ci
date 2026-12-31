@@ -1,0 +1,45 @@
+{
+  "schema": "pft.semantic-token-margin-math-peer.v1",
+  "status": "PASS_UNDER_STATED_CONTRACT",
+  "reviewed_git_blob": "264aed3913a36f50a4ae627fdf1257818f1e92ff",
+  "reviewed_bytes": 7518,
+  "reviewed_sha256": "b94b5ac3f00c83501fc438ac9c0bc411bf7f47d602dfa3f9eb32144fb00da816",
+  "full_previous_version_read": "ad4109cff77a974c795bbd672410cff6b5a0514d",
+  "final_diff": {
+    "changed_lines": [
+      59
+    ],
+    "change": "all constraint coefficients and RHS rational; rational N separately bound"
+  },
+  "checks": {
+    "full_vocabulary_compression_S": true,
+    "fixed_U_refusal": true,
+    "empty_competitor_handling": true,
+    "positive_margin_resolves_ties": true,
+    "tied_embedding_excluded": true,
+    "stop_prefix_and_cap_explicit": true,
+    "softmax_chain_bound": true,
+    "QP_unique_if_nonempty": true,
+    "KKT_no_strict_Slater_needed": true,
+    "rationality_all_data_condition": true,
+    "dual_signs": true,
+    "strict_2q_greater_N": true,
+    "native_error_dual_norm": true,
+    "sameT_subset_semantic_under_same_contract": true,
+    "collision_counterexample": true
+  },
+  "corrections_closed": [
+    "early-stop/cap premise",
+    "same target-prefix H and same auxiliary contract",
+    "all rational constraint coefficients/RHS including epsilon,E,f"
+  ],
+  "new_execution": {
+    "forward": 0,
+    "features": 0,
+    "Gram": 0,
+    "solver": 0,
+    "native": 0,
+    "numeric_experiments": 0
+  },
+  "capsule_bytes_independently_checked": false
+}
