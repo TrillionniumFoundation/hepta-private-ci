@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.hcsn.r16.final-api-driver-static-review.v1",
+  "reviewer": "/root/source_model",
+  "source_before_fix": "38bdbe9cae8d8263ad3772ee9353f4e6877d48c2",
+  "review_scope": "Full static reading plus one bounded AST/hash preparation; no numerical qualification.",
+  "checks": [
+    {
+      "id": "exact_time_domains",
+      "result": "pass",
+      "detail": "High-level Fraction time numerator/denominator limits 1080 leave four bits for the fixed tenth/fifth delay subtraction; derived direct times fit 1084 bits. All binary64 values in the fixed interval admit exact Fraction decoding. Zero time is handled without exponential seed construction."
+    },
+    {
+      "id": "poisson_recurrence",
+      "result": "pass",
+      "detail": "Positive-time S48 seed, nine squares, outward Q512 recurrence through K+1, midpoint conversion and geometric tail match original R5 formulas. The actual conversion envelope and farthest interval-endpoint coefficient ledger are checked. exp seed attempts/completions are separate."
+    },
+    {
+      "id": "fixed_panel_counts",
+      "result": "pass",
+      "detail": "Two zero and ten positive tables give 490 Taylor terms, 90 squares, 3530 Poisson updates and 4236 coefficient checks. Fixed active-time union sizes 0/1/2/2/7/12 and eight domain rejections match the loops. No CTMC generator or power constructor is called."
+    },
+    {
+      "id": "r10_same_object_composition",
+      "result": "pass",
+      "detail": "The complete 3738658-byte input is pinned by SHA and its original UUID; three drifts, coarse delta, fresh/mixed order, physical/inversion parameters and every one of 768 closed cells are checked. Correct count/mixed arithmetic constants are added to original exact bounds under the unchanged 1/50 gate. Saved maxima are independently recomputed as rational maxima; original R10 bytes are not edited."
+    },
+    {
+      "id": "sources_and_namespace",
+      "result": "pass",
+      "detail": "The seven-file set and original R5 arithmetic/model identities are checked. Only explicit arithmetic, bounds and Poisson libraries are imported after gates. ModuleType namespaces avoid undeclared package initializers; model.py is proof-bound but not imported."
+    },
+    {
+      "id": "actual_environment",
+      "result": "pass",
+      "detail": "Driver requires isolated nonoptimized CPython, one CPU, exact AS192MiB/CPU45,50/FSIZE16MiB, FE_TONEAREST and explicit gradual-underflow/conversion ABI observations. This is not a new NumPy matrix execution."
+    },
+    {
+      "id": "failure_prefix_fix",
+      "result": "pass_after_minimal_revision",
+      "detail": "The original dict comprehension could discard a completed coarse derive if fine failed. The authorized replacement preattaches bounds and per-grid started rows, saves each start, and saves each completed result. Exact formulas, two derive calls and all limits/gates are unchanged."
+    },
+    {
+      "id": "ordinary_prefixes",
+      "result": "pass",
+      "detail": "Each current coefficient/channel object is attached before work. Complete tables and channels are independent artifacts. Exceptions preserve current RAM prefixes through final save, subject to outer process survival; OS-kill suffix loss is explicitly stated."
+    },
+    {
+      "id": "final_acceptance",
+      "result": "pass_conditionally_on_outer_runner",
+      "detail": "All twelve named checks, computed status and no failures are required. Final result/receipt identities must be rechecked by the outer runner; it must also count complete runpy duration, including final result and receipt writes, against 30 seconds and preserve the unextended 60-second whole-program deadline."
+    }
+  ],
+  "source_manifest_identity": {
+    "bytes": 1730,
+    "sha256": "a91b0adde818f65980fd88ffa945303fef544f33209cfe4b5e23bb5c0985e7b0"
+  },
+  "ast_receipt": {
+    "accepted": true,
+    "ast_parse_calls": 2,
+    "ast_parsed_files": [
+      "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+      "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py"
+    ],
+    "derive_calls": 0,
+    "elapsed_seconds": 0.029339382017496973,
+    "files": [
+      {
+        "bytes": 9344,
+        "path": "tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+        "sha256": "18856699c5f4fc15ca1cc1c423a22f8fdc3b0fd276e4cddb467e025c36622d2f"
+      },
+      {
+        "bytes": 12830,
+        "path": "tools/hcsn/state_generator_20261230_r5/model.py",
+        "sha256": "8d4ad36875b1af0d83e6b732e1704c2347cb47ef4d19aa1fe3416fe1dff573b7"
+      },
+      {
+        "bytes": 4196,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+        "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36"
+      },
+      {
+        "bytes": 7325,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+        "sha256": "ed49416ba7c8dce6c372adb0ad8bf721dc923b4b745591a5ced929b950420087"
+      },
+      {
+        "bytes": 28983,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py",
+        "sha256": "ef217f34bc10bfa3591908230e9036603d8978f42a23d2615f790e24d5027204"
+      },
+      {
+        "bytes": 7477,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/UNIFORM_NUMERICS_ZH.md",
+        "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38"
+      },
+      {
+        "bytes": 4184,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/PROTOCOL_ZH.md",
+        "sha256": "c9b5d4b1ad1c773f923f3d0c999c5935746183218bfc965cc7f62c60ae53f0db"
+      }
+    ],
+    "manifest": {
+      "bytes": 1730,
+      "sha256": "a91b0adde818f65980fd88ffa945303fef544f33209cfe4b5e23bb5c0985e7b0"
+    },
+    "new_ODE_solves": 0,
+    "new_imported_scientific_modules": 0,
+    "new_matrix_powers": 0,
+    "new_poisson_tables": 0,
+    "other_source_action": "hash only; no repeated old bounds AST",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "resources": {
+      "AS": [
+        201326592,
+        201326592
+      ],
+      "CPU": [
+        10,
+        12
+      ],
+      "FSIZE": [
+        16777216,
+        16777216
+      ],
+      "affinity": [
+        2
+      ]
+    },
+    "revision": {
+      "bytes": 1105,
+      "new_sha256": "ef217f34bc10bfa3591908230e9036603d8978f42a23d2615f790e24d5027204",
+      "old_sha256": "7fa7b3c4a2d996629b207b08e7da7a1b755674d0009e310a57de502ce51bb2cf"
+    },
+    "schema": "hepta.hcsn.r16.final-api-driver-ast.v1",
+    "source_commit_before_fix": "38bdbe9cae8d8263ad3772ee9353f4e6877d48c2"
+  },
+  "remaining": "Resource wrapper and provider admission are separate pending gates. Current private CPU600 has an incompatible 4MiB FSIZE hard limit; this review authorizes no bypass or new science.",
+  "new_scientific_calls": 0
+}
