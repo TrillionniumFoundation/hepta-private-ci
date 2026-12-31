@@ -1,0 +1,102 @@
+{
+  "schema": "pft.unit9-CSE-stored-cost-arithmetic-review.v1",
+  "method": "Recompute existing samples only; no new timer/native/Gram/model invocation",
+  "parents": [
+    {
+      "parent": "configured_parent",
+      "medians_recomputed_exactly": {
+        "native_unit9": {
+          "including_serialization_cpu_ns": 6273114.5,
+          "including_serialization_wall_ns": 6451313.5,
+          "path_cpu_ns": 5772696,
+          "path_wall_ns": 6125710.5,
+          "serialization_wall_ns": 324996.5
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 2017549,
+          "including_serialization_wall_ns": 2106135.5,
+          "path_cpu_ns": 1306320,
+          "path_wall_ns": 1779179.5,
+          "serialization_wall_ns": 328834.5
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1831940.5,
+          "including_serialization_wall_ns": 2188343.5,
+          "path_cpu_ns": 1831940.5,
+          "path_wall_ns": 1884034.5,
+          "serialization_wall_ns": 305270.5
+        }
+      },
+      "ratio_recomputed": 3.063104676788364,
+      "source_and_output_equal_previous_Unit9": true,
+      "previous_ratio": 3.070828888100233,
+      "native_to_previous_wall_ratio": 1.5200348099565806,
+      "python_to_previous_wall_ratio": 1.5238678719353216,
+      "native_FFI_window_wall_ns": [
+        3917940,
+        4279326,
+        4615414,
+        4564969
+      ],
+      "native_FFI_window_median_ns": 4422147.5,
+      "mean_full_path_ns": 6401876.25,
+      "mean_FFI_window_ns": 4344412.25,
+      "mean_other_host_and_serialization_ns": 2057464,
+      "mean_best_python_ns": 2106729,
+      "hypothetical_remaining_FFI_budget_if_other_cost_fixed_ns": 49265,
+      "hypothetical_required_window_speedup_if_positive": 88.1845580026388,
+      "window_label": "ctypes + selected byte wrapper + core; not isolated ABI cost",
+      "counterfactual_not_a_measurement_or_prediction": true
+    },
+    {
+      "parent": "latest_retained",
+      "medians_recomputed_exactly": {
+        "native_unit9": {
+          "including_serialization_cpu_ns": 5971333,
+          "including_serialization_wall_ns": 6418187,
+          "path_cpu_ns": 5971333,
+          "path_wall_ns": 6083010.5,
+          "serialization_wall_ns": 297907
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 1921092.5,
+          "including_serialization_wall_ns": 2062033,
+          "path_cpu_ns": 1921092.5,
+          "path_wall_ns": 1752875,
+          "serialization_wall_ns": 305230
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1990057,
+          "including_serialization_wall_ns": 2277170,
+          "path_cpu_ns": 1904662,
+          "path_wall_ns": 1958048.5,
+          "serialization_wall_ns": 314051.5
+        }
+      },
+      "ratio_recomputed": 3.112552999879245,
+      "source_and_output_equal_previous_Unit9": true,
+      "previous_ratio": 3.1238138635746084,
+      "native_to_previous_wall_ratio": 1.5027775286749836,
+      "python_to_previous_wall_ratio": 1.5082144073130406,
+      "native_FFI_window_wall_ns": [
+        4341171,
+        4451367,
+        4511559,
+        4239431
+      ],
+      "native_FFI_window_median_ns": 4396269,
+      "mean_full_path_ns": 6414432.25,
+      "mean_FFI_window_ns": 4385882,
+      "mean_other_host_and_serialization_ns": 2028550.25,
+      "mean_best_python_ns": 2061228.75,
+      "hypothetical_remaining_FFI_budget_if_other_cost_fixed_ns": 32678.5,
+      "hypothetical_required_window_speedup_if_positive": 134.2130758755757,
+      "window_label": "ctypes + selected byte wrapper + core; not isolated ABI cost",
+      "counterfactual_not_a_measurement_or_prediction": true
+    }
+  ],
+  "all_samples_checked": true,
+  "new_native_calls": 0,
+  "new_Gram_evaluations": 0,
+  "statistical_significance_claimed": false
+}

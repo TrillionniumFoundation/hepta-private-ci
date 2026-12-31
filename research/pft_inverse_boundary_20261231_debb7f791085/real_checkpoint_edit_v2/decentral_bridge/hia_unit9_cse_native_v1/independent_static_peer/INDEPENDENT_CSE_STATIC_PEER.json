@@ -1,0 +1,36 @@
+{
+  "schema": "pft.unit9-local-cse-independent-static-review.v1",
+  "status": "NO_BLOCKING_ISSUE_FOUND_FOR_FIXED_CORE_LOCAL_REUSE",
+  "full_sources_read": [
+    {
+      "name": "transform_local_cse.py",
+      "eof": true,
+      "sha256": "c347fa6fb780bf63a9ac4961381f11da990065d7e341ff89991a524ae501bccd",
+      "size": 4308
+    },
+    {
+      "name": "check_cse_candidate.py",
+      "eof": true,
+      "sha256": "23f7453e7ef147f995fee941f204a21874a87537ff75aa071671c5803762b78d",
+      "size": 8026
+    }
+  ],
+  "original_core_sha256": "293523c2ad22ae8a197968c20dad76cc1d8829ad5cb52137ad6fa375f66a711f",
+  "complete_node_map_independently_read": false,
+  "original_node_count_reexecuted": false,
+  "not_covered": [
+    "official HIA validation",
+    "backend refinement",
+    "runtime resource/fuel equivalence",
+    "76-call new native qualification",
+    "performance"
+  ],
+  "new_executions": {
+    "transform": 0,
+    "structural_checker": 0,
+    "HIA_verifier": 0,
+    "HIA_compile": 0,
+    "native": 0,
+    "Gram": 0
+  }
+}
