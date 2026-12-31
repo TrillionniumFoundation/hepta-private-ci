@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.cache-backend.root-source-review.v1",
+  "source_commit": "06e933869d4a2e0323e6959dbc0013595f159525",
+  "source_tree": "176a836960f2b7adbe6f41f0996bb24de10b66f0",
+  "reviewed_files": 41,
+  "index_verified": 40,
+  "staged_source_files": 11,
+  "runtime_pins": 10,
+  "original_inputs_bound_to_prior_readonly_inventory": 43,
+  "scope": "Reviewed complete coordinator, capture, trace, comparator, contract, create-only staging, exact requests and retained controls. Source qualification authorizes only source/input staging and the zero-model effective-capability probe.",
+  "mathematical_and_execution_checks": [
+    "Both arms use identical installed-environment pins, original checkpoint/window/source identity and thread/affinity configuration; only B adds ATEN_CPU_CAPABILITY=default.",
+    "The unique dynamic capability line must equal each arm's actual API value; every other configuration byte must agree. Raw configurations remain intact and same-arm capture/preflight still compare complete fingerprints.",
+    "Original model forward returns the final block hidden tensor. Observation hooks return None and do not invoke modules; raw capture is within each original forward.",
+    "A must reproduce the exact r3 digest from both original cache computation and retained raw chain before B is permitted.",
+    "Same absolute work/guard clocks and literal file/call limits are preserved; accepted FINAL alone cannot supersede H terminal status, nonzero exit or late failure.",
+    "Existing SessionGuard and environment reader remain exact original bytes; no previous scientific request is resumed."
+  ],
+  "actual_controls": {
+    "passed": 16,
+    "unit_seconds": 0.1,
+    "wrapper_seconds": 0.69297912,
+    "exit_code": 0,
+    "source_before_after_equal": 10,
+    "numerical_imports": false
+  },
+  "root_reader": {
+    "schema": "hepta.cache-backend.root-static-review.v1",
+    "source_commit": "06e933869d4a2e0323e6959dbc0013595f159525",
+    "git_files": 41,
+    "index_entries": 40,
+    "staging_payload_files": 11,
+    "runtime_source_pins": 10,
+    "original_inputs_bound_to_previous_inventory": 43,
+    "control_source_unchanged": true,
+    "controls_observed": 16,
+    "test_execution_by_this_reader": false,
+    "new_model_calls": 0,
+    "new_fit_calls": 0,
+    "run_draft_sha256": "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+    "staging_payload_sha256": "99be6a4f98475b27113f4b9a1dc73644d7296a194131bbc19604466760391870",
+    "passed": true
+  },
+  "runtime_status": "NOT_DISPATCHED",
+  "staging_and_zero_model_qualification_authorized": true,
+  "model_capture_authorized": false,
+  "approved_run_sha256": null,
+  "unchanged_r3_cache_gate": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3",
+  "draft_sha256": "1fcbcc3022dd5ace9b553b2ffa3af51ff6a13380b4d34d5077c5321330f6300d",
+  "limits": "200 total maximum forward attempts only after separate review of actual zero-model qualification; 0 fit/backward/validation/test calls. Qualification has zero model calls.",
+  "applicability": "A/B dispatch sensitivity can be diagnosed, but historical causality, four-seed scientific acceptance and training quality do not follow from a successful probe."
+}
