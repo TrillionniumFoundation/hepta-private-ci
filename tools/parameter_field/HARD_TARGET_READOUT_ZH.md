@@ -99,3 +99,10 @@ f′(0)≤0，因此 τ≥0。把 g_j 降序排列，令 A={j:g_j>τ}，则
 当 parent 两行均为 1e16、hidden=1、目标 margin=3 时，实数最小修改为 (+1.5,−1.5)，Frobenius 范数约 2.12132；F64 物化实际变成 (+2,−2)，范数约 2.82843。只检查请求范数会错误接受 budget=2.2，尽管实际 margin=4 已满足。
 
 现在预算同时检查请求和 materialized F64 权重差，以上案例明确拒绝；budget=3 的案例仍通过。诊断新增 requested_update_frobenius_norm 与 materialized_update_frobenius_norm，update_frobenius_norm 指向实际 F64 差。独立测试包含该上舍入案例，原120个完整QP参照继续通过。F32或其他落盘格式仍须由实际消费者按实存权重另行检查。
+
+
+## 保护空间应检查实存权重差
+
+两行parent均为[1e16,1e15]、query=[1,−1]、Q=[1,1]ᵀ/sqrt(2)、margin=6时，F64物化可把理想修改±[1.5,−1.5]变为±[2,−1.5]。直接相减candidate@Q−parent@Q得到0，但实际(candidate−parent)@Q的Frobenius范数为0.5。
+
+现在同时检查请求修改和实存权重差乘原Q，使用相对于目标logit位移的明确数值容差；此案例被拒绝。仍保留原直接输出差诊断，并另列requested/materialized protected parameter change norm。实数保护公式、普通F64数值检查与后续F32完整消费者各有独立条件。

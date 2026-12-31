@@ -1,0 +1,249 @@
+{
+  "schema": "hepta.trainable-critic-qualification.dependency-graph.v1",
+  "status": "MANUAL_SOURCE_ONLY_NO_IMPORT_OR_AST",
+  "active_python_files": 20,
+  "nodes": [
+    {
+      "path": "RUN_QUALIFICATION.py",
+      "imports": [
+        "pathlib",
+        "sys"
+      ],
+      "loads": [
+        "trainable_critic_qualification_v1.qualify"
+      ],
+      "role": "CLI entry; only when __main__"
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/__init__.py",
+      "imports": [
+        ".contract",
+        ".core",
+        ".work"
+      ],
+      "role": "exact candidate exports"
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/contract.py",
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "fractions",
+        ".work"
+      ],
+      "role": "exact candidate nominal types/admission"
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/work.py",
+      "imports": [
+        "__future__",
+        "dataclasses",
+        "fractions",
+        "math",
+        "time"
+      ],
+      "role": "exact candidate arithmetic and Work guard"
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/core.py",
+      "imports": [
+        "__future__",
+        "fractions",
+        ".contract",
+        ".work"
+      ],
+      "role": "exact candidate algorithm"
+    },
+    {
+      "path": "qualification_reference/fixtures.py",
+      "imports": [
+        "fractions"
+      ],
+      "loaded_as": "_trainable_critic_qualification_fixed_fixtures_v1",
+      "role": "exact original ROOT case factory; invoked only in later approved science"
+    },
+    {
+      "path": "qualification_reference/polynomial_reference.py",
+      "imports": [
+        "fractions",
+        "time"
+      ],
+      "loaded_as": "_trainable_critic_qualification_degree5_reference_v1",
+      "role": "independent reference; delayed import after full candidate seal"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/__init__.py",
+      "imports": [],
+      "role": "passive namespace"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_contract.py",
+      "imports": [],
+      "role": "frozen names, counts, source set and caps"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_clock.py",
+      "imports": [
+        "signal",
+        "time",
+        ".q_contract"
+      ],
+      "role": "persistent 240-second phase"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_wire.py",
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "json",
+        ".q_contract"
+      ],
+      "role": "bounded exact JSON wire"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_evidence.py",
+      "imports": [
+        "hashlib",
+        "os",
+        "pathlib",
+        "re",
+        "stat",
+        "traceback",
+        ".q_contract",
+        ".q_wire"
+      ],
+      "role": "create-only original evidence/primary preservation"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_admission.py",
+      "imports": [
+        "hashlib",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "re",
+        "sys",
+        "types",
+        ".q_contract",
+        ".q_evidence",
+        ".q_wire"
+      ],
+      "role": "exact freeze/module identity",
+      "dynamic_loads": [
+        "joint_mass_trainable_critic_v1",
+        "_trainable_critic_qualification_fixed_fixtures_v1",
+        "_trainable_critic_qualification_degree5_reference_v1"
+      ]
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_checks.py",
+      "imports": [
+        "fractions",
+        ".q_contract"
+      ],
+      "role": "nominal input/output/error checks; not an oracle"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_anchors.py",
+      "imports": [
+        "fractions",
+        ".q_contract"
+      ],
+      "role": "predeclared hand anchors"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_compare.py",
+      "imports": [
+        "fractions",
+        ".q_anchors",
+        ".q_contract"
+      ],
+      "role": "post-seal exact comparisons using independent polynomial results"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_collect.py",
+      "imports": [
+        "time",
+        ".q_checks",
+        ".q_contract",
+        ".q_evidence",
+        ".q_wire"
+      ],
+      "role": "all 32 candidate calls and original retention"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_oracle.py",
+      "imports": [
+        "time",
+        ".q_checks",
+        ".q_compare",
+        ".q_contract",
+        ".q_evidence",
+        ".q_wire"
+      ],
+      "role": "10 delayed reference calls"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/q_run.py",
+      "imports": [
+        "time",
+        ".q_admission",
+        ".q_collect",
+        ".q_contract",
+        ".q_oracle",
+        ".q_wire"
+      ],
+      "role": "whole candidate seal then reference and source recheck"
+    },
+    {
+      "path": "science_repo/trainable_critic_qualification_v1/qualify.py",
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "resource",
+        "sys",
+        "time",
+        ".q_clock",
+        ".q_contract",
+        ".q_evidence",
+        ".q_run",
+        ".q_wire"
+      ],
+      "role": "resource gate, final file-set/flush/deadline and failed-exit retention"
+    }
+  ],
+  "nonruntime_dependencies": {
+    "frozen_documents": 7,
+    "basis_originals": 6,
+    "parent_source_archives": 12,
+    "all_frozen_payloads": 45
+  },
+  "identity_boundary": [
+    "No third-party numerical library is imported.",
+    "CPython/Linux standard library and its version/rlimits are an external Runtime binding; they are not vendor-copied here.",
+    "All package-local sources and the reference/fixture modules are pinned by SOURCE_FREEZE_V1.json.",
+    "Source-history .source files are data, not runtime Python modules.",
+    "No preloaded candidate/reference or .pyc cache is permitted.",
+    "Frozen source/module identity checks are not a sandbox against arbitrary hostile mutation of live Python globals."
+  ],
+  "order": [
+    "CLI and qualifier source load",
+    "full source/freeze and own-module identity",
+    "candidate and fixture modules load",
+    "all 32 candidate invocations, originals and partials",
+    "97-file inventory plus CASE_SEAL, then 98-file verification",
+    "reference module load",
+    "10 references plus comparisons",
+    "source/module/evidence readback and final resource/time/file-set/exit gates"
+  ],
+  "actual_execution": {
+    "python_import": 0,
+    "python_ast": 0,
+    "candidate": 0,
+    "reference": 0,
+    "fixture": 0,
+    "runner": 0
+  }
+}

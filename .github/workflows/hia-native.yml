@@ -14,6 +14,8 @@ on:
       - "scripts/codex_package/**"
       - "scripts/build_codex_package.py"
       - ".github/workflows/hia-native.yml"
+      - ".github/scripts/hepta_runner_disk.py"
+      - ".github/scripts/test_hepta_runner_disk.py"
       - ".github/actions/setup-rusty-v8/**"
       - ".github/scripts/rusty_v8_bazel.py"
   push:
@@ -29,6 +31,8 @@ on:
       - "scripts/codex_package/**"
       - "scripts/build_codex_package.py"
       - ".github/workflows/hia-native.yml"
+      - ".github/scripts/hepta_runner_disk.py"
+      - ".github/scripts/test_hepta_runner_disk.py"
       - ".github/actions/setup-rusty-v8/**"
       - ".github/scripts/rusty_v8_bazel.py"
 
@@ -78,6 +82,11 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
+
+      - name: Reclaim unused SDKs and verify runner disk capacity
+        run: >-
+          python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare
+          --output "${{ runner.temp }}/hia-native-disk-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-prepare.json"
 
       - name: Verify declared native consumer routes
         run: python3 -I source/hia/tests/test_consumer_manifest_routes.py
@@ -176,6 +185,13 @@ jobs:
         with:
           toolchain: "${{ steps.lock.outputs.rust }}"
 
+      - name: Admit the original SHA2 dependency custody
+        run: |
+          python3 -B source/hia/prepare_original_sha2_custody.py \
+            --rustc "$(rustup which --toolchain "${{ steps.lock.outputs.rust }}" rustc)" \
+            --output "${{ runner.temp }}/hia-original-sha2-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}" \
+            --github-env "$GITHUB_ENV"
+
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
         with:
           tool: just@1.51.0,nextest@0.9.154
@@ -202,7 +218,7 @@ jobs:
       - name: Install native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap apparmor-profiles
+          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap apparmor-profiles cmake clang libclang-dev protobuf-compiler
 
       - name: Load Ubuntu bwrap namespace profile
         run: |
@@ -230,8 +246,10 @@ jobs:
         working-directory: source
         run: |
           python3 scripts/test_hepta_ci_v8.py
+          python3 .github/scripts/test_hepta_runner_disk.py
           python3 hia/tests/test_validate.py
           python3 hia/tests/test_prepare_ndu_original_archives.py
+          python3 hia/tests/test_prepare_original_sha2_custody.py
           python3 hia/tests/test_validation_mode_compatibility.py
           python3 hia/tests/test_qualification_custody.py
           python3 hia/tests/test_validation_matrix.py
@@ -362,6 +380,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Record runner disk usage after validation
+        if: always()
+        continue-on-error: true
+        run: >-
+          python3 -B source/.github/scripts/hepta_runner_disk.py --phase after-tests
+          --output "${{ runner.temp }}/hia-native-disk-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-after-tests.json"
+
       - name: Collect bounded diagnostic files
         if: always()
         continue-on-error: true
@@ -380,7 +405,10 @@ jobs:
           producer = temporary / ("hia-source-producer-" + suffix)
           file_limit, total_limit, entry_limit = 16 * 1024**2, 64 * 1024**2, 4096
           patterns = [
+              (temporary, "hia-native-disk-" + suffix + "-*.json"),
               (temporary, "hia-ndu-original-archives-" + suffix + ".json"),
+              (temporary, "hia-original-sha2-" + suffix + "/preparation.json"),
+              (temporary, "hia-original-sha2-" + suffix + "/admission/toolchain-*.json"),
               (owners, "summary.json"), (producer, "preparation.json"),
               (producer, "cold.json"), (producer, "cold.cold/qualification.json"),
               (owners, "logs/*.stderr"), (owners, "logs/*.stdout"),
@@ -471,6 +499,9 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-agentd-inputs-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/
             ${{ runner.temp }}/hia-ndu-original-archives-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}.json
+            ${{ runner.temp }}/hia-native-disk-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-*.json
+            ${{ runner.temp }}/hia-original-sha2-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/preparation.json
+            ${{ runner.temp }}/hia-original-sha2-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/admission/toolchain-*.json
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
@@ -506,6 +537,9 @@ jobs:
         with:
           name: "hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
+            ${{ runner.temp }}/hia-native-disk-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}-*.json
+            ${{ runner.temp }}/hia-original-sha2-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/preparation.json
+            ${{ runner.temp }}/hia-original-sha2-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/admission/toolchain-*.json
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json

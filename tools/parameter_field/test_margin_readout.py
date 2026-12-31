@@ -162,6 +162,15 @@ class MarginReadoutTests(unittest.TestCase):
         self.assertGreaterEqual(info["materialized_f64_margin"], 3.)
 
 
+
+    def test_stored_protection_cannot_hide_behind_large_score_cancellation(self):
+        field = np.array([[1e16, 1e15], [1e16, 1e15]])
+        query = np.array([1., -1.])
+        protected = np.array([[1.], [1.]])/np.sqrt(2.)
+        with self.assertRaisesRegex(ValueError, "original-space protection"):
+            minimum_margin_patch(field, query, 0, 6., protected_basis=protected)
+
+
 if __name__ == "__main__":
     unittest.main()
 
