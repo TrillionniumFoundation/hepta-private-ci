@@ -397,12 +397,21 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
     let selected_payload: serde_json::Value = serde_json::from_slice(selected.payload())?;
     let ordinary_artifact = trace.finish()?;
     assert_eq!(ordinary_artifact.call_count(), 1);
-    assert_eq!(ordinary_artifact.source_terminal(), codex_hepta_codex_adapter::TerminalOutcome::Completed);
-    assert_eq!(ordinary_artifact.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        ordinary_artifact.source_terminal(),
+        codex_hepta_codex_adapter::TerminalOutcome::Completed
+    );
+    assert_eq!(
+        ordinary_artifact.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
     assert!(owner.get(REQUEST_ID)?.is_none());
     let ordinary_payload: serde_json::Value = serde_json::from_slice(ordinary_artifact.payload())?;
     assert_eq!(ordinary_payload["observedMcp"], selected_payload);
-    assert_eq!(ordinary_payload["contextDigest"], payload_digest.to_string());
+    assert_eq!(
+        ordinary_payload["contextDigest"],
+        payload_digest.to_string()
+    );
     assert_eq!(ordinary_payload["turnId"], binding.turn_id.as_str());
     let call = &selected_payload["calls"][0];
     assert_eq!(

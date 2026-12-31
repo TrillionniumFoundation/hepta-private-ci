@@ -87,7 +87,8 @@ impl PendingMcpCapture {
                 scope.maximum_pending_payload_bytes,
                 intent,
                 payload,
-            ).ok(),
+            )
+            .ok(),
         }
     }
 
@@ -98,7 +99,9 @@ impl PendingMcpCapture {
         event: &RemoteAppServerObservedEvent,
     ) {
         if let Some(paired) = &mut self.paired
-            && paired.observe(&binding.intent, &binding.turn_id, event).is_err()
+            && paired
+                .observe(&binding.intent, &binding.turn_id, event)
+                .is_err()
         {
             self.paired = None;
         }
@@ -110,7 +113,9 @@ impl PendingMcpCapture {
         parent_turn_digest: Digest32,
         remaining: usize,
     ) -> Result<NativeObservedMcpTurnV1> {
-        let paired = self.paired.ok_or("native MCP incomplete or refused capture")?
+        let paired = self
+            .paired
+            .ok_or("native MCP incomplete or refused capture")?
             .finish(remaining.min(self.scope.maximum_pending_payload_bytes))?;
         let context_digest = paired.context_digest();
         let call_count = paired.call_count();

@@ -71,14 +71,21 @@ pub(crate) struct BoundedCaptureBytes {
 
 impl BoundedCaptureBytes {
     pub(crate) fn new(maximum: usize) -> Self {
-        Self { bytes: Vec::new(), maximum, exceeded: false }
+        Self {
+            bytes: Vec::new(),
+            maximum,
+            exceeded: false,
+        }
     }
 
     pub(crate) fn encode<T: Serialize>(value: &T, maximum: usize) -> CaptureResult<Vec<u8>> {
         let mut writer = Self::new(maximum);
         serde_json::to_writer(&mut writer, value).map_err(|_| {
-            if writer.exceeded { ObservedMcpCaptureErrorV1::BudgetExceeded }
-            else { ObservedMcpCaptureErrorV1::Encoding }
+            if writer.exceeded {
+                ObservedMcpCaptureErrorV1::BudgetExceeded
+            } else {
+                ObservedMcpCaptureErrorV1::Encoding
+            }
         })?;
         Ok(writer.bytes)
     }
@@ -180,18 +187,34 @@ impl ObservedMcpPairingV1 {
         turn_id: &StableId,
         event: &RemoteAppServerObservedEvent,
     ) -> CaptureResult<()> {
-        validate_product_transport_binding(intent, event.connection_id(), event.server_version(), event.codex_home())?;
-        if self.request_digest != request_digest(intent) || self.context_digest != intent.payload_digest {
+        validate_product_transport_binding(
+            intent,
+            event.connection_id(),
+            event.server_version(),
+            event.codex_home(),
+        )?;
+        if self.request_digest != request_digest(intent)
+            || self.context_digest != intent.payload_digest
+        {
             return Err(ObservedMcpCaptureErrorV1::InvalidBinding("frozen request"));
         }
         let notification = match event.event() {
             AppServerEvent::ServerNotification(value) => value,
-            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => return Err(ObservedMcpCaptureErrorV1::StreamLost),
+            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => {
+                return Err(ObservedMcpCaptureErrorV1::StreamLost);
+            }
             AppServerEvent::ServerRequest(_) => return Ok(()),
         };
         let (thread, turn, item, started_at_ms) = match notification.as_ref() {
-            ServerNotification::ItemStarted(value) => (&value.thread_id, &value.turn_id, &value.item, Some(value.started_at_ms)),
-            ServerNotification::ItemCompleted(value) => (&value.thread_id, &value.turn_id, &value.item, None),
+            ServerNotification::ItemStarted(value) => (
+                &value.thread_id,
+                &value.turn_id,
+                &value.item,
+                Some(value.started_at_ms),
+            ),
+            ServerNotification::ItemCompleted(value) => {
+                (&value.thread_id, &value.turn_id, &value.item, None)
+            }
             _ => return Ok(()),
         };
         if turn == turn_id.as_str() && thread != intent.thread_id.as_str() {
@@ -200,7 +223,15 @@ impl ObservedMcpPairingV1 {
         if thread != intent.thread_id.as_str() || turn != turn_id.as_str() {
             return Ok(());
         }
-        let ThreadItem::McpToolCall { id, server, tool, arguments, status, .. } = item else {
+        let ThreadItem::McpToolCall {
+            id,
+            server,
+            tool,
+            arguments,
+            status,
+            ..
+        } = item
+        else {
             return Ok(());
         };
         // StableId currently enforces 128 bytes (hepta-types/identity.rs).
@@ -221,26 +252,41 @@ impl ObservedMcpPairingV1 {
         let index = self.calls.iter().position(|value| value.call_id == call_id);
         if let Some(started_at_ms) = started_at_ms {
             if *status != McpToolCallStatus::InProgress || started_at_ms < 0 {
-                return Err(ObservedMcpCaptureErrorV1::InvalidSequence("start status/time"));
+                return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
+                    "start status/time",
+                ));
             }
             if let Some(index) = index {
                 let previous = &self.calls[index];
-                if previous.action_digest != action_digest || previous.started_at_ms != started_at_ms {
-                    return Err(ObservedMcpCaptureErrorV1::InvalidSequence("changed start replay"));
+                if previous.action_digest != action_digest
+                    || previous.started_at_ms != started_at_ms
+                {
+                    return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
+                        "changed start replay",
+                    ));
                 }
             } else {
                 if self.calls.len() >= self.maximum_calls {
                     return Err(ObservedMcpCaptureErrorV1::BudgetExceeded);
                 }
                 self.metadata_bytes += 64 + call_id.as_str().len();
-                self.calls.push(PendingCall { call_id, action_digest, started_at_ms, completion: None });
+                self.calls.push(PendingCall {
+                    call_id,
+                    action_digest,
+                    started_at_ms,
+                    completion: None,
+                });
             }
             return Ok(());
         }
-        let index = index.ok_or(ObservedMcpCaptureErrorV1::InvalidSequence("completion without start"))?;
+        let index = index.ok_or(ObservedMcpCaptureErrorV1::InvalidSequence(
+            "completion without start",
+        ))?;
         let previous = &self.calls[index];
         if previous.action_digest != action_digest {
-            return Err(ObservedMcpCaptureErrorV1::InvalidSequence("action mismatch"));
+            return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
+                "action mismatch",
+            ));
         }
         let context = McpPreActionContextRefV1 {
             request_digest: self.request_digest,
@@ -249,13 +295,16 @@ impl ObservedMcpPairingV1 {
             call_id,
             context_digest: self.context_digest,
         };
-        let projected = project_observed_mcp_completion_v1(intent, &context, event)?
-            .ok_or(ObservedMcpCaptureErrorV1::InvalidSequence("missing projection"))?;
+        let projected = project_observed_mcp_completion_v1(intent, &context, event)?.ok_or(
+            ObservedMcpCaptureErrorV1::InvalidSequence("missing projection"),
+        )?;
         let source = projected.source();
         let action = projected.action();
         let outcome = projected.outcome();
         if outcome.completed_at_ms < previous.started_at_ms {
-            return Err(ObservedMcpCaptureErrorV1::InvalidSequence("completion precedes start"));
+            return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
+                "completion precedes start",
+            ));
         }
         // Preserve the existing native sidecar's exact selected-field encoding.
         let selected = json!({
@@ -288,7 +337,9 @@ impl ObservedMcpPairingV1 {
         let encoded = BoundedCaptureBytes::encode(&selected, self.maximum_payload_bytes)?;
         if let Some(previous) = &previous.completion {
             if previous != &encoded {
-                return Err(ObservedMcpCaptureErrorV1::InvalidSequence("changed completion replay"));
+                return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
+                    "changed completion replay",
+                ));
             }
         } else {
             if encoded.len() > self.maximum_payload_bytes - self.payload_bytes {
@@ -312,17 +363,33 @@ impl ObservedMcpPairingV1 {
             return Err(ObservedMcpCaptureErrorV1::Incomplete);
         }
         let mut encoded = BoundedCaptureBytes::new(maximum_bytes.min(self.maximum_payload_bytes));
-        encoded.write_all(b"{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[")
+        encoded
+            .write_all(
+                b"{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[",
+            )
             .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
         for (index, call) in self.calls.iter().enumerate() {
             if index != 0 {
-                encoded.write_all(b",").map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+                encoded
+                    .write_all(b",")
+                    .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
             }
-            encoded.write_all(call.completion.as_deref().ok_or(ObservedMcpCaptureErrorV1::Incomplete)?)
+            encoded
+                .write_all(
+                    call.completion
+                        .as_deref()
+                        .ok_or(ObservedMcpCaptureErrorV1::Incomplete)?,
+                )
                 .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
         }
-        encoded.write_all(b"]}").map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
-        Ok(ObservedMcpCallSequenceV1 { context_digest: self.context_digest, call_count: self.calls.len(), payload: encoded.bytes })
+        encoded
+            .write_all(b"]}")
+            .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+        Ok(ObservedMcpCallSequenceV1 {
+            context_digest: self.context_digest,
+            call_count: self.calls.len(),
+            payload: encoded.bytes,
+        })
     }
 }
 
@@ -335,8 +402,16 @@ pub struct ObservedMcpCallSequenceV1 {
 }
 
 impl ObservedMcpCallSequenceV1 {
-    pub fn context_digest(&self) -> Digest32 { self.context_digest }
-    pub fn call_count(&self) -> usize { self.call_count }
-    pub fn payload(&self) -> &[u8] { &self.payload }
-    pub fn into_payload(self) -> Vec<u8> { self.payload }
+    pub fn context_digest(&self) -> Digest32 {
+        self.context_digest
+    }
+    pub fn call_count(&self) -> usize {
+        self.call_count
+    }
+    pub fn payload(&self) -> &[u8] {
+        &self.payload
+    }
+    pub fn into_payload(self) -> Vec<u8> {
+        self.payload
+    }
 }

@@ -440,7 +440,6 @@ fn final_owner_budget_can_refuse_mcp_without_refusing_the_terminal_record() {
     assert_eq!(bounded.mcp_capture_refusals().unwrap(), 1);
 }
 
-
 #[test]
 fn shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest() {
     let owner = scoped_owner();
@@ -473,12 +472,19 @@ fn shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest() {
     let expected = format!("{{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[{selected}]}}").into_bytes();
     capture_events(&owner, &mut pending, vec![start(), complete()]);
     assert!(owner.get("message-a").unwrap().is_none());
-    owner.publish(&config(), "message-a", pending, &output).unwrap();
+    owner
+        .publish(&config(), "message-a", pending, &output)
+        .unwrap();
     let native = owner.get("message-a").unwrap().unwrap();
     let sidecar = native.mcp_observation().unwrap();
     assert_eq!(sidecar.payload(), expected);
-    assert_eq!(sidecar.digest(), Digest32::of_parts(&[
-        b"hepta.native.observed-mcp.v1", native.digest().as_array(),
-        context_digest.as_array(), Digest32::of_bytes(&expected).as_array(),
-    ]));
+    assert_eq!(
+        sidecar.digest(),
+        Digest32::of_parts(&[
+            b"hepta.native.observed-mcp.v1",
+            native.digest().as_array(),
+            context_digest.as_array(),
+            Digest32::of_bytes(&expected).as_array(),
+        ])
+    );
 }

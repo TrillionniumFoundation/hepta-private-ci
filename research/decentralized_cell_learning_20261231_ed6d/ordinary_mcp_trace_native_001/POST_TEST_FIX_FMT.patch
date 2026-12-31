@@ -1,0 +1,1458 @@
+--- tested/codex-rs/hepta-codex-adapter/src/observed_mcp_pairing.rs
++++ final/codex-rs/hepta-codex-adapter/src/observed_mcp_pairing.rs
+@@ -71,14 +71,21 @@
+ 
+ impl BoundedCaptureBytes {
+     pub(crate) fn new(maximum: usize) -> Self {
+-        Self { bytes: Vec::new(), maximum, exceeded: false }
++        Self {
++            bytes: Vec::new(),
++            maximum,
++            exceeded: false,
++        }
+     }
+ 
+     pub(crate) fn encode<T: Serialize>(value: &T, maximum: usize) -> CaptureResult<Vec<u8>> {
+         let mut writer = Self::new(maximum);
+         serde_json::to_writer(&mut writer, value).map_err(|_| {
+-            if writer.exceeded { ObservedMcpCaptureErrorV1::BudgetExceeded }
+-            else { ObservedMcpCaptureErrorV1::Encoding }
++            if writer.exceeded {
++                ObservedMcpCaptureErrorV1::BudgetExceeded
++            } else {
++                ObservedMcpCaptureErrorV1::Encoding
++            }
+         })?;
+         Ok(writer.bytes)
+     }
+@@ -180,18 +187,34 @@
+         turn_id: &StableId,
+         event: &RemoteAppServerObservedEvent,
+     ) -> CaptureResult<()> {
+-        validate_product_transport_binding(intent, event.connection_id(), event.server_version(), event.codex_home())?;
+-        if self.request_digest != request_digest(intent) || self.context_digest != intent.payload_digest {
++        validate_product_transport_binding(
++            intent,
++            event.connection_id(),
++            event.server_version(),
++            event.codex_home(),
++        )?;
++        if self.request_digest != request_digest(intent)
++            || self.context_digest != intent.payload_digest
++        {
+             return Err(ObservedMcpCaptureErrorV1::InvalidBinding("frozen request"));
+         }
+         let notification = match event.event() {
+             AppServerEvent::ServerNotification(value) => value,
+-            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => return Err(ObservedMcpCaptureErrorV1::StreamLost),
++            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => {
++                return Err(ObservedMcpCaptureErrorV1::StreamLost);
++            }
+             AppServerEvent::ServerRequest(_) => return Ok(()),
+         };
+         let (thread, turn, item, started_at_ms) = match notification.as_ref() {
+-            ServerNotification::ItemStarted(value) => (&value.thread_id, &value.turn_id, &value.item, Some(value.started_at_ms)),
+-            ServerNotification::ItemCompleted(value) => (&value.thread_id, &value.turn_id, &value.item, None),
++            ServerNotification::ItemStarted(value) => (
++                &value.thread_id,
++                &value.turn_id,
++                &value.item,
++                Some(value.started_at_ms),
++            ),
++            ServerNotification::ItemCompleted(value) => {
++                (&value.thread_id, &value.turn_id, &value.item, None)
++            }
+             _ => return Ok(()),
+         };
+         if turn == turn_id.as_str() && thread != intent.thread_id.as_str() {
+@@ -200,7 +223,15 @@
+         if thread != intent.thread_id.as_str() || turn != turn_id.as_str() {
+             return Ok(());
+         }
+-        let ThreadItem::McpToolCall { id, server, tool, arguments, status, .. } = item else {
++        let ThreadItem::McpToolCall {
++            id,
++            server,
++            tool,
++            arguments,
++            status,
++            ..
++        } = item
++        else {
+             return Ok(());
+         };
+         // StableId currently enforces 128 bytes (hepta-types/identity.rs).
+@@ -221,26 +252,41 @@
+         let index = self.calls.iter().position(|value| value.call_id == call_id);
+         if let Some(started_at_ms) = started_at_ms {
+             if *status != McpToolCallStatus::InProgress || started_at_ms < 0 {
+-                return Err(ObservedMcpCaptureErrorV1::InvalidSequence("start status/time"));
++                return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
++                    "start status/time",
++                ));
+             }
+             if let Some(index) = index {
+                 let previous = &self.calls[index];
+-                if previous.action_digest != action_digest || previous.started_at_ms != started_at_ms {
+-                    return Err(ObservedMcpCaptureErrorV1::InvalidSequence("changed start replay"));
++                if previous.action_digest != action_digest
++                    || previous.started_at_ms != started_at_ms
++                {
++                    return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
++                        "changed start replay",
++                    ));
+                 }
+             } else {
+                 if self.calls.len() >= self.maximum_calls {
+                     return Err(ObservedMcpCaptureErrorV1::BudgetExceeded);
+                 }
+                 self.metadata_bytes += 64 + call_id.as_str().len();
+-                self.calls.push(PendingCall { call_id, action_digest, started_at_ms, completion: None });
++                self.calls.push(PendingCall {
++                    call_id,
++                    action_digest,
++                    started_at_ms,
++                    completion: None,
++                });
+             }
+             return Ok(());
+         }
+-        let index = index.ok_or(ObservedMcpCaptureErrorV1::InvalidSequence("completion without start"))?;
++        let index = index.ok_or(ObservedMcpCaptureErrorV1::InvalidSequence(
++            "completion without start",
++        ))?;
+         let previous = &self.calls[index];
+         if previous.action_digest != action_digest {
+-            return Err(ObservedMcpCaptureErrorV1::InvalidSequence("action mismatch"));
++            return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
++                "action mismatch",
++            ));
+         }
+         let context = McpPreActionContextRefV1 {
+             request_digest: self.request_digest,
+@@ -249,13 +295,16 @@
+             call_id,
+             context_digest: self.context_digest,
+         };
+-        let projected = project_observed_mcp_completion_v1(intent, &context, event)?
+-            .ok_or(ObservedMcpCaptureErrorV1::InvalidSequence("missing projection"))?;
++        let projected = project_observed_mcp_completion_v1(intent, &context, event)?.ok_or(
++            ObservedMcpCaptureErrorV1::InvalidSequence("missing projection"),
++        )?;
+         let source = projected.source();
+         let action = projected.action();
+         let outcome = projected.outcome();
+         if outcome.completed_at_ms < previous.started_at_ms {
+-            return Err(ObservedMcpCaptureErrorV1::InvalidSequence("completion precedes start"));
++            return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
++                "completion precedes start",
++            ));
+         }
+         // Preserve the existing native sidecar's exact selected-field encoding.
+         let selected = json!({
+@@ -288,7 +337,9 @@
+         let encoded = BoundedCaptureBytes::encode(&selected, self.maximum_payload_bytes)?;
+         if let Some(previous) = &previous.completion {
+             if previous != &encoded {
+-                return Err(ObservedMcpCaptureErrorV1::InvalidSequence("changed completion replay"));
++                return Err(ObservedMcpCaptureErrorV1::InvalidSequence(
++                    "changed completion replay",
++                ));
+             }
+         } else {
+             if encoded.len() > self.maximum_payload_bytes - self.payload_bytes {
+@@ -312,17 +363,33 @@
+             return Err(ObservedMcpCaptureErrorV1::Incomplete);
+         }
+         let mut encoded = BoundedCaptureBytes::new(maximum_bytes.min(self.maximum_payload_bytes));
+-        encoded.write_all(b"{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[")
++        encoded
++            .write_all(
++                b"{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[",
++            )
+             .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+         for (index, call) in self.calls.iter().enumerate() {
+             if index != 0 {
+-                encoded.write_all(b",").map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+-            }
+-            encoded.write_all(call.completion.as_deref().ok_or(ObservedMcpCaptureErrorV1::Incomplete)?)
++                encoded
++                    .write_all(b",")
++                    .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
++            }
++            encoded
++                .write_all(
++                    call.completion
++                        .as_deref()
++                        .ok_or(ObservedMcpCaptureErrorV1::Incomplete)?,
++                )
+                 .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+         }
+-        encoded.write_all(b"]}").map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
+-        Ok(ObservedMcpCallSequenceV1 { context_digest: self.context_digest, call_count: self.calls.len(), payload: encoded.bytes })
++        encoded
++            .write_all(b"]}")
++            .map_err(|_| ObservedMcpCaptureErrorV1::BudgetExceeded)?;
++        Ok(ObservedMcpCallSequenceV1 {
++            context_digest: self.context_digest,
++            call_count: self.calls.len(),
++            payload: encoded.bytes,
++        })
+     }
+ }
+ 
+@@ -335,8 +402,16 @@
+ }
+ 
+ impl ObservedMcpCallSequenceV1 {
+-    pub fn context_digest(&self) -> Digest32 { self.context_digest }
+-    pub fn call_count(&self) -> usize { self.call_count }
+-    pub fn payload(&self) -> &[u8] { &self.payload }
+-    pub fn into_payload(self) -> Vec<u8> { self.payload }
+-}
++    pub fn context_digest(&self) -> Digest32 {
++        self.context_digest
++    }
++    pub fn call_count(&self) -> usize {
++        self.call_count
++    }
++    pub fn payload(&self) -> &[u8] {
++        &self.payload
++    }
++    pub fn into_payload(self) -> Vec<u8> {
++        self.payload
++    }
++}
+--- tested/codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs
++++ final/codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs
+@@ -29,9 +29,9 @@
+ use serde_json::json;
+ 
+ use crate::CodexOperationIntent;
+-use crate::TerminalOutcome;
+ use crate::TURN_START_METHOD_ID;
+ use crate::TURN_START_RPC_METHOD;
++use crate::TerminalOutcome;
+ use crate::observed_mcp_pairing::BoundedCaptureBytes;
+ use crate::observed_mcp_pairing::CaptureResult;
+ use crate::observed_mcp_pairing::MAX_CALL_METADATA;
+@@ -114,14 +114,23 @@
+         {
+             return Err(CaptureError::InvalidScope);
+         }
+-        validate_product_transport_binding(&intent, thread.connection_id(), thread.server_version(), thread.codex_home())?;
+-        let binding = intent.app_server_binding.as_ref().ok_or(CaptureError::InvalidBinding("source"))?;
++        validate_product_transport_binding(
++            &intent,
++            thread.connection_id(),
++            thread.server_version(),
++            thread.codex_home(),
++        )?;
++        let binding = intent
++            .app_server_binding
++            .as_ref()
++            .ok_or(CaptureError::InvalidBinding("source"))?;
+         if thread.method() != "thread/start"
+             || intent.method_id.as_str() != TURN_START_METHOD_ID
+             || thread.response().thread.id != intent.thread_id.as_str()
+             || thread.response().thread.session_id != binding.session_id.as_str()
+             || params.thread_id != intent.thread_id.as_str()
+-            || params.client_user_message_id.as_deref() != Some(binding.client_user_message_id.as_str())
++            || params.client_user_message_id.as_deref()
++                != Some(binding.client_user_message_id.as_str())
+         {
+             return Err(CaptureError::InvalidBinding("thread/request"));
+         }
+@@ -133,14 +142,31 @@
+             return Err(CaptureError::InvalidBinding("user input"));
+         }
+         let payload = BoundedCaptureBytes::encode(&params, scope.maximum_request_bytes)?;
+-        let reserved = HEADER_RESERVE + PAIRING_METADATA_BASE + scope.maximum_calls * MAX_CALL_METADATA;
+-        let payload_budget = scope.maximum_capture_bytes.checked_sub(reserved)
+-            .filter(|value| *value > 0).ok_or(CaptureError::BudgetExceeded)?;
+-        let pairing = ObservedMcpPairingV1::freeze_request(scope.maximum_calls, payload_budget, &intent, &payload)?;
++        let reserved =
++            HEADER_RESERVE + PAIRING_METADATA_BASE + scope.maximum_calls * MAX_CALL_METADATA;
++        let payload_budget = scope
++            .maximum_capture_bytes
++            .checked_sub(reserved)
++            .filter(|value| *value > 0)
++            .ok_or(CaptureError::BudgetExceeded)?;
++        let pairing = ObservedMcpPairingV1::freeze_request(
++            scope.maximum_calls,
++            payload_budget,
++            &intent,
++            &payload,
++        )?;
+         let capture = Self {
+-            scope, intent, request_id, params: Some(params), pairing: Some(pairing),
+-            turn_id: None, terminal: None, revocation, started,
+-            phase: Phase::Prepared, refusal: None,
++            scope,
++            intent,
++            request_id,
++            params: Some(params),
++            pairing: Some(pairing),
++            turn_id: None,
++            terminal: None,
++            revocation,
++            started,
++            phase: Phase::Prepared,
++            refusal: None,
+         };
+         capture.check_live()?;
+         Ok(capture)
+@@ -154,16 +180,31 @@
+     pub fn dispatch<'a>(
+         &'a mut self,
+         client: &'a RemoteAppServerClient,
+-    ) -> impl Future<Output = CaptureResult<RemoteAppServerObservedResponse<TurnStartResponse>>> + 'a {
++    ) -> impl Future<Output = CaptureResult<RemoteAppServerObservedResponse<TurnStartResponse>>> + 'a
++    {
+         let prepared = (|| {
+             self.check_live()?;
+             if self.phase != Phase::Prepared {
+-                return Err(self.refusal.clone().unwrap_or(CaptureError::DispatchAlreadyStarted));
+-            }
+-            validate_product_transport_binding(&self.intent, client.connection_id(), client.server_version(), client.codex_home())?;
+-            let params = self.params.take().ok_or(CaptureError::DispatchAlreadyStarted)?;
++                return Err(self
++                    .refusal
++                    .clone()
++                    .unwrap_or(CaptureError::DispatchAlreadyStarted));
++            }
++            validate_product_transport_binding(
++                &self.intent,
++                client.connection_id(),
++                client.server_version(),
++                client.codex_home(),
++            )?;
++            let params = self
++                .params
++                .take()
++                .ok_or(CaptureError::DispatchAlreadyStarted)?;
+             self.phase = Phase::DispatchStarted;
+-            Ok(ClientRequest::TurnStart { request_id: self.request_id.clone(), params })
++            Ok(ClientRequest::TurnStart {
++                request_id: self.request_id.clone(),
++                params,
++            })
+         })();
+         if let Err(error) = &prepared {
+             self.refuse(error.clone());
+@@ -173,9 +214,18 @@
+             // Recompute at first poll, not at future creation: both the local
+             // monotonic budget and the absolute intent deadline keep expiring.
+             let remaining = self.check_live().and_then(|()| now_ms()).and_then(|now| {
+-                let remaining = self.scope.maximum_duration.saturating_sub(self.started.elapsed())
+-                    .min(Duration::from_millis(self.intent.deadline_ms.saturating_sub(now)));
+-                if remaining.is_zero() { Err(CaptureError::Expired) } else { Ok(remaining) }
++                let remaining = self
++                    .scope
++                    .maximum_duration
++                    .saturating_sub(self.started.elapsed())
++                    .min(Duration::from_millis(
++                        self.intent.deadline_ms.saturating_sub(now),
++                    ));
++                if remaining.is_zero() {
++                    Err(CaptureError::Expired)
++                } else {
++                    Ok(remaining)
++                }
+             });
+             let remaining = match remaining {
+                 Ok(remaining) => remaining,
+@@ -184,7 +234,11 @@
+                     return Err(error);
+                 }
+             };
+-            let received = tokio::time::timeout(remaining, client.request_typed_observed_response::<TurnStartResponse>(request)).await;
++            let received = tokio::time::timeout(
++                remaining,
++                client.request_typed_observed_response::<TurnStartResponse>(request),
++            )
++            .await;
+             let observed = match received {
+                 Ok(Ok(value)) => value,
+                 Ok(Err(_)) => {
+@@ -198,11 +252,19 @@
+             };
+             let checked = (|| {
+                 self.check_live()?;
+-                validate_product_transport_binding(&self.intent, observed.connection_id(), observed.server_version(), observed.codex_home())?;
+-                if observed.method() != TURN_START_RPC_METHOD || observed.request_id() != &self.request_id {
++                validate_product_transport_binding(
++                    &self.intent,
++                    observed.connection_id(),
++                    observed.server_version(),
++                    observed.codex_home(),
++                )?;
++                if observed.method() != TURN_START_RPC_METHOD
++                    || observed.request_id() != &self.request_id
++                {
+                     return Err(CaptureError::InvalidBinding("turn response"));
+                 }
+-                StableId::new(observed.response().turn.id.clone()).map_err(|_| CaptureError::InvalidBinding("turn ID"))
++                StableId::new(observed.response().turn.id.clone())
++                    .map_err(|_| CaptureError::InvalidBinding("turn ID"))
+             })();
+             match checked {
+                 Ok(turn_id) => {
+@@ -232,32 +294,55 @@
+     fn observe_checked(&mut self, event: &RemoteAppServerObservedEvent) -> CaptureResult<()> {
+         self.check_live()?;
+         if !matches!(self.phase, Phase::Observing | Phase::SourceEnded) {
+-            return Err(self.refusal.clone().unwrap_or(CaptureError::DispatchResultUnknown));
+-        }
+-        validate_product_transport_binding(&self.intent, event.connection_id(), event.server_version(), event.codex_home())?;
+-        let turn_id = self.turn_id.as_ref().ok_or(CaptureError::DispatchResultUnknown)?;
++            return Err(self
++                .refusal
++                .clone()
++                .unwrap_or(CaptureError::DispatchResultUnknown));
++        }
++        validate_product_transport_binding(
++            &self.intent,
++            event.connection_id(),
++            event.server_version(),
++            event.codex_home(),
++        )?;
++        let turn_id = self
++            .turn_id
++            .as_ref()
++            .ok_or(CaptureError::DispatchResultUnknown)?;
+         let notification = match event.event() {
+-            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => return Err(CaptureError::StreamLost),
++            AppServerEvent::Lagged { .. } | AppServerEvent::Disconnected { .. } => {
++                return Err(CaptureError::StreamLost);
++            }
+             AppServerEvent::ServerRequest(_) => return Ok(()),
+             AppServerEvent::ServerNotification(value) => value,
+         };
+         if let ServerNotification::TurnCompleted(value) = notification.as_ref() {
+-            if value.turn.id == turn_id.as_str() && value.thread_id != self.intent.thread_id.as_str() {
++            if value.turn.id == turn_id.as_str()
++                && value.thread_id != self.intent.thread_id.as_str()
++            {
+                 return Err(CaptureError::InvalidBinding("terminal turn/thread"));
+             }
+-            if value.thread_id != self.intent.thread_id.as_str() || value.turn.id != turn_id.as_str() {
++            if value.thread_id != self.intent.thread_id.as_str()
++                || value.turn.id != turn_id.as_str()
++            {
+                 return Ok(());
+             }
+             let terminal = match value.turn.status {
+                 TurnStatus::Completed => TerminalOutcome::Completed,
+                 TurnStatus::Failed => TerminalOutcome::Failed,
+                 TurnStatus::Interrupted => TerminalOutcome::Interrupted,
+-                TurnStatus::InProgress => return Err(CaptureError::InvalidSequence("nonterminal source end")),
++                TurnStatus::InProgress => {
++                    return Err(CaptureError::InvalidSequence("nonterminal source end"));
++                }
+             };
+             if self.terminal.is_some_and(|old| old != terminal) {
+                 return Err(CaptureError::InvalidSequence("changed source end"));
+             }
+-            if !self.pairing.as_ref().is_some_and(ObservedMcpPairingV1::is_complete) {
++            if !self
++                .pairing
++                .as_ref()
++                .is_some_and(ObservedMcpPairingV1::is_complete)
++            {
+                 return Err(CaptureError::Incomplete);
+             }
+             self.terminal = Some(terminal);
+@@ -265,26 +350,41 @@
+             return Ok(());
+         }
+         let selected = match notification.as_ref() {
+-            ServerNotification::ItemStarted(value) => Some((&value.thread_id, &value.turn_id, &value.item)),
+-            ServerNotification::ItemCompleted(value) => Some((&value.thread_id, &value.turn_id, &value.item)),
++            ServerNotification::ItemStarted(value) => {
++                Some((&value.thread_id, &value.turn_id, &value.item))
++            }
++            ServerNotification::ItemCompleted(value) => {
++                Some((&value.thread_id, &value.turn_id, &value.item))
++            }
+             _ => None,
+         };
+         if self.phase == Phase::SourceEnded
+-            && selected.is_some_and(|(thread, turn, item)| thread == self.intent.thread_id.as_str() && turn == turn_id.as_str() && matches!(item, ThreadItem::McpToolCall { .. }))
++            && selected.is_some_and(|(thread, turn, item)| {
++                thread == self.intent.thread_id.as_str()
++                    && turn == turn_id.as_str()
++                    && matches!(item, ThreadItem::McpToolCall { .. })
++            })
+         {
+             return Err(CaptureError::InvalidSequence("MCP event after source end"));
+         }
+-        self.pairing.as_mut().ok_or(CaptureError::Incomplete)?.observe(&self.intent, turn_id, event)
+-    }
+-
+-    pub fn cancel(&mut self) { self.refuse(CaptureError::Cancelled); }
++        self.pairing
++            .as_mut()
++            .ok_or(CaptureError::Incomplete)?
++            .observe(&self.intent, turn_id, event)
++    }
++
++    pub fn cancel(&mut self) {
++        self.refuse(CaptureError::Cancelled);
++    }
+     pub fn revoke(&mut self) {
+         self.revocation.revoke();
+         self.refuse(CaptureError::Revoked);
+     }
+     /// The original receiver ended without an event. A later terminal cannot
+     /// repair this gap; the observer never opens a replacement stream.
+-    pub fn observation_gap(&mut self) { self.refuse(CaptureError::StreamLost); }
++    pub fn observation_gap(&mut self) {
++        self.refuse(CaptureError::StreamLost);
++    }
+ 
+     fn refuse(&mut self, error: CaptureError) {
+         self.params = None;
+@@ -295,9 +395,15 @@
+     }
+ 
+     fn check_live(&self) -> CaptureResult<()> {
+-        if let Some(error) = &self.refusal { return Err(error.clone()); }
+-        if self.revocation.0.load(Ordering::Acquire) { return Err(CaptureError::Revoked); }
+-        if self.started.elapsed() >= self.scope.maximum_duration || now_ms()? >= self.intent.deadline_ms {
++        if let Some(error) = &self.refusal {
++            return Err(error.clone());
++        }
++        if self.revocation.0.load(Ordering::Acquire) {
++            return Err(CaptureError::Revoked);
++        }
++        if self.started.elapsed() >= self.scope.maximum_duration
++            || now_ms()? >= self.intent.deadline_ms
++        {
+             return Err(CaptureError::Expired);
+         }
+         Ok(())
+@@ -308,10 +414,16 @@
+     /// work, or proof that every real action was visible in the upstream stream.
+     pub fn finish(mut self) -> CaptureResult<OrdinaryObservedMcpTraceArtifactV1> {
+         self.check_live()?;
+-        if self.phase != Phase::SourceEnded { return Err(CaptureError::Incomplete); }
++        if self.phase != Phase::SourceEnded {
++            return Err(CaptureError::Incomplete);
++        }
+         let terminal = self.terminal.ok_or(CaptureError::Incomplete)?;
+         let turn_id = self.turn_id.as_ref().ok_or(CaptureError::Incomplete)?;
+-        let source = self.intent.app_server_binding.as_ref().ok_or(CaptureError::InvalidBinding("source"))?;
++        let source = self
++            .intent
++            .app_server_binding
++            .as_ref()
++            .ok_or(CaptureError::InvalidBinding("source"))?;
+         let header = json!({
+             "schema": "hepta.observable_mcp_trace.v1",
+             "contextProfile": "turn_start_request.v1",
+@@ -325,22 +437,45 @@
+             "sourceTurnStatus": match terminal { TerminalOutcome::Completed => "completed", TerminalOutcome::Failed => "failed", TerminalOutcome::Interrupted => "interrupted" },
+         });
+         let mut prefix = BoundedCaptureBytes::encode(&header, HEADER_RESERVE - 16)?;
+-        if prefix.pop() != Some(b'}') { return Err(CaptureError::Encoding); }
+-        let pairs = self.pairing.take().ok_or(CaptureError::Incomplete)?.finish(self.scope.maximum_capture_bytes)?;
++        if prefix.pop() != Some(b'}') {
++            return Err(CaptureError::Encoding);
++        }
++        let pairs = self
++            .pairing
++            .take()
++            .ok_or(CaptureError::Incomplete)?
++            .finish(self.scope.maximum_capture_bytes)?;
+         let call_count = pairs.call_count();
+         let mut output = BoundedCaptureBytes::new(self.scope.maximum_capture_bytes);
+-        for bytes in [prefix.as_slice(), b",\"observedMcp\":", pairs.payload(), b"}"] {
+-            output.write_all(bytes).map_err(|_| CaptureError::BudgetExceeded)?;
++        for bytes in [
++            prefix.as_slice(),
++            b",\"observedMcp\":",
++            pairs.payload(),
++            b"}",
++        ] {
++            output
++                .write_all(bytes)
++                .map_err(|_| CaptureError::BudgetExceeded)?;
+         }
+         self.check_live()?;
+         let digest = Digest32::of_parts(&[b"hepta.observable_mcp_trace.v1", &output.bytes]);
+-        Ok(OrdinaryObservedMcpTraceArtifactV1 { payload: Arc::from(output.bytes), digest, terminal, call_count })
++        Ok(OrdinaryObservedMcpTraceArtifactV1 {
++            payload: Arc::from(output.bytes),
++            digest,
++            terminal,
++            call_count,
++        })
+     }
+ }
+ 
+ fn now_ms() -> CaptureResult<u64> {
+-    u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH).map_err(|_| CaptureError::Clock)?.as_millis())
+-        .map_err(|_| CaptureError::Clock)
++    u64::try_from(
++        SystemTime::now()
++            .duration_since(UNIX_EPOCH)
++            .map_err(|_| CaptureError::Clock)?
++            .as_millis(),
++    )
++    .map_err(|_| CaptureError::Clock)
+ }
+ 
+ /// Ordinary observed material only. Private construction and no Deserialize
+@@ -354,11 +489,21 @@
+ }
+ 
+ impl OrdinaryObservedMcpTraceArtifactV1 {
+-    pub fn payload(&self) -> &[u8] { &self.payload }
+-    pub fn digest(&self) -> Digest32 { self.digest }
+-    pub fn source_terminal(&self) -> TerminalOutcome { self.terminal }
+-    pub fn call_count(&self) -> usize { self.call_count }
+-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub fn payload(&self) -> &[u8] {
++        &self.payload
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn source_terminal(&self) -> TerminalOutcome {
++        self.terminal
++    }
++    pub fn call_count(&self) -> usize {
++        self.call_count
++    }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
+ }
+ 
+ #[cfg(test)]
+--- tested/codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs
++++ final/codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs
+@@ -29,7 +29,10 @@
+     TurnStartParams {
+         thread_id: "thread:test".into(),
+         client_user_message_id: Some("request:test".into()),
+-        input: vec![UserInput::Text { text: "authorized visible input".into(), text_elements: Vec::new() }],
++        input: vec![UserInput::Text {
++            text: "authorized visible input".into(),
++            text_elements: Vec::new(),
++        }],
+         environments: Some(Vec::new()),
+         ..Default::default()
+     }
+@@ -47,11 +50,23 @@
+ }
+ 
+ fn thread_observation() -> RemoteAppServerObservedResponse<ThreadStartResponse> {
+-    RemoteAppServerObservedResponse::from_test_response(thread_response(), "thread/start".into(), RequestId::Integer(1), CONNECTION, Some(VERSION.into()), Some(HOME.into()))
++    RemoteAppServerObservedResponse::from_test_response(
++        thread_response(),
++        "thread/start".into(),
++        RequestId::Integer(1),
++        CONNECTION,
++        Some(VERSION.into()),
++        Some(HOME.into()),
++    )
+ }
+ 
+ fn scope() -> OrdinaryMcpTraceScopeV1 {
+-    OrdinaryMcpTraceScopeV1 { maximum_request_bytes: 64 * 1024, maximum_calls: 4, maximum_capture_bytes: 64 * 1024, maximum_duration: Duration::from_secs(30) }
++    OrdinaryMcpTraceScopeV1 {
++        maximum_request_bytes: 64 * 1024,
++        maximum_calls: 4,
++        maximum_capture_bytes: 64 * 1024,
++        maximum_duration: Duration::from_secs(30),
++    }
+ }
+ 
+ fn intent(params: &TurnStartParams, connection: u64) -> CodexOperationIntent {
+@@ -67,7 +82,15 @@
+ 
+ fn frozen() -> OrdinaryMcpTraceCaptureV1 {
+     let params = params();
+-    OrdinaryMcpTraceCaptureV1::freeze(scope(), intent(&params, CONNECTION), &thread_observation(), params, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).unwrap()
++    OrdinaryMcpTraceCaptureV1::freeze(
++        scope(),
++        intent(&params, CONNECTION),
++        &thread_observation(),
++        params,
++        RequestId::Integer(2),
++        OrdinaryMcpTraceRevocationV1::default(),
++    )
++    .unwrap()
+ }
+ 
+ // Synthetic state controls only; public dispatch provenance is covered by the
+@@ -81,31 +104,66 @@
+ }
+ 
+ fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
+-    RemoteAppServerObservedEvent::from_test_event(AppServerEvent::ServerNotification(Box::new(notification)), CONNECTION, Some(VERSION.into()), Some(HOME.into()))
++    RemoteAppServerObservedEvent::from_test_event(
++        AppServerEvent::ServerNotification(Box::new(notification)),
++        CONNECTION,
++        Some(VERSION.into()),
++        Some(HOME.into()),
++    )
+ }
+ 
+ fn item(status: McpToolCallStatus) -> ThreadItem {
+     ThreadItem::McpToolCall {
+-        id: "call:test".into(), server: "files".into(), tool: "read".into(), status,
+-        arguments: json!({"path":"README.md"}), app_context: None,
+-        mcp_app_resource_uri: Some("excluded-uri".into()), plugin_id: None, read_only_hint: Some(true),
+-        result: Some(Box::new(McpToolCallResult { content: vec![json!({"type":"text","text":"visible result"})], structured_content: Some(json!({"excluded":true})), meta: None })),
+-        error: None, duration_ms: Some(10),
++        id: "call:test".into(),
++        server: "files".into(),
++        tool: "read".into(),
++        status,
++        arguments: json!({"path":"README.md"}),
++        app_context: None,
++        mcp_app_resource_uri: Some("excluded-uri".into()),
++        plugin_id: None,
++        read_only_hint: Some(true),
++        result: Some(Box::new(McpToolCallResult {
++            content: vec![json!({"type":"text","text":"visible result"})],
++            structured_content: Some(json!({"excluded":true})),
++            meta: None,
++        })),
++        error: None,
++        duration_ms: Some(10),
+     }
+ }
+ 
+ fn start() -> ServerNotification {
+-    ServerNotification::ItemStarted(ItemStartedNotification { item: item(McpToolCallStatus::InProgress), thread_id: "thread:test".into(), turn_id: "turn:test".into(), started_at_ms: 10 })
++    ServerNotification::ItemStarted(ItemStartedNotification {
++        item: item(McpToolCallStatus::InProgress),
++        thread_id: "thread:test".into(),
++        turn_id: "turn:test".into(),
++        started_at_ms: 10,
++    })
+ }
+ 
+ fn complete() -> ServerNotification {
+-    ServerNotification::ItemCompleted(ItemCompletedNotification { item: item(McpToolCallStatus::Completed), thread_id: "thread:test".into(), turn_id: "turn:test".into(), completed_at_ms: 20 })
++    ServerNotification::ItemCompleted(ItemCompletedNotification {
++        item: item(McpToolCallStatus::Completed),
++        thread_id: "thread:test".into(),
++        turn_id: "turn:test".into(),
++        completed_at_ms: 20,
++    })
+ }
+ 
+ fn terminal(status: TurnStatus) -> ServerNotification {
+     ServerNotification::TurnCompleted(TurnCompletedNotification {
+         thread_id: "thread:test".into(),
+-        turn: Turn { id: "turn:test".into(), items: Vec::new(), items_view: TurnItemsView::NotLoaded, error: None, status, started_at: None, completed_at: None, duration_ms: None },
++        turn: Turn {
++            id: "turn:test".into(),
++            items: Vec::new(),
++            items_view: TurnItemsView::NotLoaded,
++            error: None,
++            status,
++            started_at: None,
++            completed_at: None,
++            duration_ms: None,
++        },
+     })
+ }
+ 
+@@ -125,29 +183,69 @@
+             6 => intent.method_id = StableId::new("other-method").unwrap(),
+             _ => unreachable!(),
+         }
+-        let thread = RemoteAppServerObservedResponse::from_test_response(response, "thread/start".into(), RequestId::Integer(1), CONNECTION, Some(VERSION.into()), Some(HOME.into()));
+-        assert!(OrdinaryMcpTraceCaptureV1::freeze(scope(), intent, &thread, params, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).is_err());
++        let thread = RemoteAppServerObservedResponse::from_test_response(
++            response,
++            "thread/start".into(),
++            RequestId::Integer(1),
++            CONNECTION,
++            Some(VERSION.into()),
++            Some(HOME.into()),
++        );
++        assert!(
++            OrdinaryMcpTraceCaptureV1::freeze(
++                scope(),
++                intent,
++                &thread,
++                params,
++                RequestId::Integer(2),
++                OrdinaryMcpTraceRevocationV1::default()
++            )
++            .is_err()
++        );
+     }
+ }
+ 
+ #[test]
+ fn source_terminal_statuses_remain_observations_without_authority() {
+-    for (status, expected) in [(TurnStatus::Completed, TerminalOutcome::Completed), (TurnStatus::Failed, TerminalOutcome::Failed), (TurnStatus::Interrupted, TerminalOutcome::Interrupted)] {
++    for (status, expected) in [
++        (TurnStatus::Completed, TerminalOutcome::Completed),
++        (TurnStatus::Failed, TerminalOutcome::Failed),
++        (TurnStatus::Interrupted, TerminalOutcome::Interrupted),
++    ] {
+         let mut capture = observing();
+         capture.observe(&observed(start())).unwrap();
+         let charged_start = capture.pairing.as_ref().unwrap().retained_charge();
+         capture.observe(&observed(start())).unwrap();
+-        assert_eq!(capture.pairing.as_ref().unwrap().retained_charge(), charged_start);
++        assert_eq!(
++            capture.pairing.as_ref().unwrap().retained_charge(),
++            charged_start
++        );
+         capture.observe(&observed(complete())).unwrap();
+         let charged_complete = capture.pairing.as_ref().unwrap().retained_charge();
+         capture.observe(&observed(complete())).unwrap();
+-        assert_eq!(capture.pairing.as_ref().unwrap().retained_charge(), charged_complete);
++        assert_eq!(
++            capture.pairing.as_ref().unwrap().retained_charge(),
++            charged_complete
++        );
+         capture.observe(&observed(terminal(status))).unwrap();
+         let artifact = capture.finish().unwrap();
+-        assert_eq!((artifact.call_count(), artifact.source_terminal(), artifact.authority()), (1, expected, AuthorityPosture::DENY_ALL));
++        assert_eq!(
++            (
++                artifact.call_count(),
++                artifact.source_terminal(),
++                artifact.authority()
++            ),
++            (1, expected, AuthorityPosture::DENY_ALL)
++        );
+         let payload: Value = serde_json::from_slice(artifact.payload()).unwrap();
+-        assert_eq!(payload["observedMcp"]["calls"][0]["outcome"]["resultText"], json!(["visible result"]));
+-        assert_eq!(payload["observedMcp"]["calls"][0]["outcome"]["resultFieldsOmitted"], true);
++        assert_eq!(
++            payload["observedMcp"]["calls"][0]["outcome"]["resultText"],
++            json!(["visible result"])
++        );
++        assert_eq!(
++            payload["observedMcp"]["calls"][0]["outcome"]["resultFieldsOmitted"],
++            true
++        );
+         assert!(!String::from_utf8_lossy(artifact.payload()).contains("excluded"));
+         assert!(!String::from_utf8_lossy(artifact.payload()).contains("authorized visible input"));
+     }
+@@ -162,15 +260,24 @@
+         value.thread_id = "other-thread".into();
+     }
+     capture.observe(&observed(unrelated)).unwrap();
+-    capture.observe(&observed(terminal(TurnStatus::Completed))).unwrap();
++    capture
++        .observe(&observed(terminal(TurnStatus::Completed)))
++        .unwrap();
+     assert_eq!(capture.finish().unwrap().call_count(), 0);
+     let mut capture = observing();
+     let mut contradiction = start();
+-    if let ServerNotification::ItemStarted(value) = &mut contradiction { value.thread_id = "wrong-thread".into(); }
++    if let ServerNotification::ItemStarted(value) = &mut contradiction {
++        value.thread_id = "wrong-thread".into();
++    }
+     assert!(capture.observe(&observed(contradiction)).is_err());
+     assert!(capture.pairing.is_none());
+     let mut capture = observing();
+-    let wrong_connection = RemoteAppServerObservedEvent::from_test_event(observed(start()).event().clone(), CONNECTION + 1, Some(VERSION.into()), Some(HOME.into()));
++    let wrong_connection = RemoteAppServerObservedEvent::from_test_event(
++        observed(start()).event().clone(),
++        CONNECTION + 1,
++        Some(VERSION.into()),
++        Some(HOME.into()),
++    );
+     assert!(capture.observe(&wrong_connection).is_err());
+ }
+ 
+@@ -180,15 +287,40 @@
+         let mut capture = observing();
+         capture.observe(&observed(start())).unwrap();
+         let result = match change {
+-            0 => { let mut changed = start(); if let ServerNotification::ItemStarted(value) = &mut changed { value.started_at_ms += 1; } capture.observe(&observed(changed)) },
+-            1 => { let mut changed = complete(); if let ServerNotification::ItemCompleted(value) = &mut changed && let ThreadItem::McpToolCall { arguments, .. } = &mut value.item { *arguments = json!({"path":"other"}); } capture.observe(&observed(changed)) },
++            0 => {
++                let mut changed = start();
++                if let ServerNotification::ItemStarted(value) = &mut changed {
++                    value.started_at_ms += 1;
++                }
++                capture.observe(&observed(changed))
++            }
++            1 => {
++                let mut changed = complete();
++                if let ServerNotification::ItemCompleted(value) = &mut changed
++                    && let ThreadItem::McpToolCall { arguments, .. } = &mut value.item
++                {
++                    *arguments = json!({"path":"other"});
++                }
++                capture.observe(&observed(changed))
++            }
+             2 => capture.observe(&observed(terminal(TurnStatus::Completed))),
+-            3 => { capture.observe(&observed(complete())).unwrap(); let mut changed = complete(); if let ServerNotification::ItemCompleted(value) = &mut changed { value.completed_at_ms += 1; } capture.observe(&observed(changed)) },
++            3 => {
++                capture.observe(&observed(complete())).unwrap();
++                let mut changed = complete();
++                if let ServerNotification::ItemCompleted(value) = &mut changed {
++                    value.completed_at_ms += 1;
++                }
++                capture.observe(&observed(changed))
++            }
+             _ => unreachable!(),
+         };
+         assert!(result.is_err());
+         assert!(capture.pairing.is_none());
+-        assert!(capture.observe(&observed(terminal(TurnStatus::Completed))).is_err());
++        assert!(
++            capture
++                .observe(&observed(terminal(TurnStatus::Completed)))
++                .is_err()
++        );
+         assert!(capture.finish().is_err());
+     }
+     assert!(observing().observe(&observed(complete())).is_err());
+@@ -198,40 +330,90 @@
+ fn cancellation_revocation_expiry_and_stream_gap_block_late_export() {
+     for change in 0..5 {
+         let mut capture = observing();
+-        capture.observe(&observed(terminal(TurnStatus::Completed))).unwrap();
++        capture
++            .observe(&observed(terminal(TurnStatus::Completed)))
++            .unwrap();
+         let expected = match change {
+-            0 => { capture.cancel(); CaptureError::Cancelled },
+-            1 => { capture.revocation.clone().revoke(); CaptureError::Revoked },
+-            2 => { capture.intent.deadline_ms = 0; CaptureError::Expired },
+-            3 => { capture.started = capture.started.checked_sub(Duration::from_secs(60)).unwrap(); CaptureError::Expired },
+-            4 => { capture.observation_gap(); CaptureError::StreamLost },
++            0 => {
++                capture.cancel();
++                CaptureError::Cancelled
++            }
++            1 => {
++                capture.revocation.clone().revoke();
++                CaptureError::Revoked
++            }
++            2 => {
++                capture.intent.deadline_ms = 0;
++                CaptureError::Expired
++            }
++            3 => {
++                capture.started = capture
++                    .started
++                    .checked_sub(Duration::from_secs(60))
++                    .unwrap();
++                CaptureError::Expired
++            }
++            4 => {
++                capture.observation_gap();
++                CaptureError::StreamLost
++            }
+             _ => unreachable!(),
+         };
+         assert_eq!(capture.finish().err(), Some(expected));
+     }
+     let mut capture = observing();
+-    let gap = RemoteAppServerObservedEvent::from_test_event(AppServerEvent::Lagged { skipped: 1 }, CONNECTION, Some(VERSION.into()), Some(HOME.into()));
++    let gap = RemoteAppServerObservedEvent::from_test_event(
++        AppServerEvent::Lagged { skipped: 1 },
++        CONNECTION,
++        Some(VERSION.into()),
++        Some(HOME.into()),
++    );
+     assert_eq!(capture.observe(&gap), Err(CaptureError::StreamLost));
+-    assert_eq!(capture.observe(&observed(terminal(TurnStatus::Completed))), Err(CaptureError::StreamLost));
++    assert_eq!(
++        capture.observe(&observed(terminal(TurnStatus::Completed))),
++        Err(CaptureError::StreamLost)
++    );
+ }
+ 
+ #[test]
+ fn complete_encoding_and_metadata_overhead_are_in_the_budget() {
+     let mut small = scope();
+-    small.maximum_capture_bytes = HEADER_RESERVE + PAIRING_METADATA_BASE + small.maximum_calls * MAX_CALL_METADATA;
++    small.maximum_capture_bytes =
++        HEADER_RESERVE + PAIRING_METADATA_BASE + small.maximum_calls * MAX_CALL_METADATA;
+     let p = params();
+-    assert_eq!(OrdinaryMcpTraceCaptureV1::freeze(small, intent(&p, CONNECTION), &thread_observation(), p, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).err(), Some(CaptureError::BudgetExceeded));
++    assert_eq!(
++        OrdinaryMcpTraceCaptureV1::freeze(
++            small,
++            intent(&p, CONNECTION),
++            &thread_observation(),
++            p,
++            RequestId::Integer(2),
++            OrdinaryMcpTraceRevocationV1::default()
++        )
++        .err(),
++        Some(CaptureError::BudgetExceeded)
++    );
+     let mut capture = observing();
+     capture.observe(&observed(start())).unwrap();
+     assert!(capture.pairing.as_ref().unwrap().retained_charge() > PAIRING_METADATA_BASE);
+     capture.observe(&observed(complete())).unwrap();
+-    capture.observe(&observed(terminal(TurnStatus::Completed))).unwrap();
++    capture
++        .observe(&observed(terminal(TurnStatus::Completed)))
++        .unwrap();
+     capture.scope.maximum_capture_bytes = 100;
+     assert_eq!(capture.finish().err(), Some(CaptureError::BudgetExceeded));
+     let p = params();
+     let mut one_call = scope();
+     one_call.maximum_calls = 1;
+-    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(one_call, intent(&p, CONNECTION), &thread_observation(), p, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).unwrap();
++    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(
++        one_call,
++        intent(&p, CONNECTION),
++        &thread_observation(),
++        p,
++        RequestId::Integer(2),
++        OrdinaryMcpTraceRevocationV1::default(),
++    )
++    .unwrap();
+     capture.params = None;
+     capture.turn_id = Some(StableId::new("turn:test").unwrap());
+     capture.phase = Phase::Observing;
+@@ -242,14 +424,20 @@
+     {
+         *id = "second-call".into();
+     }
+-    assert_eq!(capture.observe(&observed(second)), Err(CaptureError::BudgetExceeded));
++    assert_eq!(
++        capture.observe(&observed(second)),
++        Err(CaptureError::BudgetExceeded)
++    );
+     assert!(capture.pairing.is_none());
+ }
+ 
+ type Socket = WebSocketStream<TcpStream>;
+ async fn read_json(socket: &mut Socket) -> Option<Value> {
+     loop {
+-        match tokio::time::timeout(PEER_DEADLINE, socket.next()).await.unwrap()? {
++        match tokio::time::timeout(PEER_DEADLINE, socket.next())
++            .await
++            .unwrap()?
++        {
+             Ok(Message::Text(text)) => return Some(serde_json::from_str(text.as_str()).unwrap()),
+             Ok(Message::Ping(bytes)) => socket.send(Message::Pong(bytes)).await.unwrap(),
+             Ok(Message::Close(_)) => return None,
+@@ -259,7 +447,14 @@
+ }
+ 
+ async fn reply(socket: &mut Socket, request: &Value, result: Value) {
+-    socket.send(Message::Text(json!({"id":request["id"],"result":result}).to_string().into())).await.unwrap();
++    socket
++        .send(Message::Text(
++            json!({"id":request["id"],"result":result})
++                .to_string()
++                .into(),
++        ))
++        .await
++        .unwrap();
+ }
+ 
+ // A real initialized RemoteAppServerClient, with no model/provider/tool process.
+@@ -280,64 +475,172 @@
+     let (release_tx, release_rx) = oneshot::channel();
+     let (replied_tx, replied_rx) = oneshot::channel();
+     let peer = tokio::spawn(async move {
+-        let mut socket = accept_async(listener.accept().await.unwrap().0).await.unwrap();
++        let mut socket = accept_async(listener.accept().await.unwrap().0)
++            .await
++            .unwrap();
+         let initialize = read_json(&mut socket).await.unwrap();
+         assert_eq!(initialize["method"], "initialize");
+-        reply(&mut socket, &initialize, json!({"userAgent":"codex_cli_rs/1.2.3 (test)","codexHome":HOME})).await;
+-        assert_eq!(read_json(&mut socket).await.unwrap()["method"], "initialized");
++        reply(
++            &mut socket,
++            &initialize,
++            json!({"userAgent":"codex_cli_rs/1.2.3 (test)","codexHome":HOME}),
++        )
++        .await;
++        assert_eq!(
++            read_json(&mut socket).await.unwrap()["method"],
++            "initialized"
++        );
+         let thread = read_json(&mut socket).await.unwrap();
+         assert_eq!(thread["method"], "thread/start");
+-        reply(&mut socket, &thread, serde_json::to_value(thread_response()).unwrap()).await;
+-        let Some(request) = read_json(&mut socket).await else { return 0; };
++        reply(
++            &mut socket,
++            &thread,
++            serde_json::to_value(thread_response()).unwrap(),
++        )
++        .await;
++        let Some(request) = read_json(&mut socket).await else {
++            return 0;
++        };
+         assert_eq!(request["method"], "turn/start");
+         seen_tx.send(request.clone()).unwrap();
+-        tokio::time::timeout(PEER_DEADLINE, release_rx).await.unwrap().unwrap();
+-        reply(&mut socket, &request, json!({"turn":{"id":"turn:test","items":[],"status":"inProgress","error":null}})).await;
++        tokio::time::timeout(PEER_DEADLINE, release_rx)
++            .await
++            .unwrap()
++            .unwrap();
++        reply(
++            &mut socket,
++            &request,
++            json!({"turn":{"id":"turn:test","items":[],"status":"inProgress","error":null}}),
++        )
++        .await;
+         replied_tx.send(()).unwrap();
+-        assert!(read_json(&mut socket).await.is_none(), "observer must not resend");
++        assert!(
++            read_json(&mut socket).await.is_none(),
++            "observer must not resend"
++        );
+         1
+     });
+-    let client = RemoteAppServerClient::connect_with_bounded_events(RemoteAppServerConnectArgs {
+-        endpoint: RemoteAppServerEndpoint::WebSocket { websocket_url: url, auth_token: None },
+-        client_name: "codex-app-server-client-test".into(), client_version: "0.0.0-test".into(),
+-        experimental_api: true, mcp_server_openai_form_elicitation: false,
+-        opt_out_notification_methods: Vec::new(), channel_capacity: 8,
+-    }, 32).await.unwrap();
+-    let thread = client.request_typed_observed_response(ClientRequest::ThreadStart { request_id: RequestId::Integer(1), params: ThreadStartParams::default() }).await.unwrap();
+-    TransportFixture { client, thread, seen: seen_rx, release: release_tx, replied: replied_rx, peer }
++    let client = RemoteAppServerClient::connect_with_bounded_events(
++        RemoteAppServerConnectArgs {
++            endpoint: RemoteAppServerEndpoint::WebSocket {
++                websocket_url: url,
++                auth_token: None,
++            },
++            client_name: "codex-app-server-client-test".into(),
++            client_version: "0.0.0-test".into(),
++            experimental_api: true,
++            mcp_server_openai_form_elicitation: false,
++            opt_out_notification_methods: Vec::new(),
++            channel_capacity: 8,
++        },
++        32,
++    )
++    .await
++    .unwrap();
++    let thread = client
++        .request_typed_observed_response(ClientRequest::ThreadStart {
++            request_id: RequestId::Integer(1),
++            params: ThreadStartParams::default(),
++        })
++        .await
++        .unwrap();
++    TransportFixture {
++        client,
++        thread,
++        seen: seen_rx,
++        release: release_tx,
++        replied: replied_rx,
++        peer,
++    }
+ }
+ 
+ #[tokio::test]
+ async fn dropping_unpolled_public_dispatch_consumes_the_request_without_sending() {
+-    let TransportFixture { client, thread, peer, .. } = transport().await;
++    let TransportFixture {
++        client,
++        thread,
++        peer,
++        ..
++    } = transport().await;
+     let p = params();
+-    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(scope(), intent(&p, client.connection_id()), &thread, p, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).unwrap();
++    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(
++        scope(),
++        intent(&p, client.connection_id()),
++        &thread,
++        p,
++        RequestId::Integer(2),
++        OrdinaryMcpTraceRevocationV1::default(),
++    )
++    .unwrap();
+     drop(capture.dispatch(&client));
+-    assert_eq!(capture.dispatch(&client).await.err(), Some(CaptureError::DispatchAlreadyStarted));
++    assert_eq!(
++        capture.dispatch(&client).await.err(),
++        Some(CaptureError::DispatchAlreadyStarted)
++    );
+     client.shutdown().await.unwrap();
+-    assert_eq!(tokio::time::timeout(PEER_DEADLINE, peer).await.unwrap().unwrap(), 0);
++    assert_eq!(
++        tokio::time::timeout(PEER_DEADLINE, peer)
++            .await
++            .unwrap()
++            .unwrap(),
++        0
++    );
+ }
+ 
+ #[tokio::test]
+ async fn revocation_before_first_poll_blocks_the_original_send() {
+-    let TransportFixture { client, thread, peer, .. } = transport().await;
++    let TransportFixture {
++        client,
++        thread,
++        peer,
++        ..
++    } = transport().await;
+     let p = params();
+     let revocation = OrdinaryMcpTraceRevocationV1::default();
+-    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(scope(), intent(&p, client.connection_id()), &thread, p, RequestId::Integer(2), revocation.clone()).unwrap();
++    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(
++        scope(),
++        intent(&p, client.connection_id()),
++        &thread,
++        p,
++        RequestId::Integer(2),
++        revocation.clone(),
++    )
++    .unwrap();
+     let dispatch = capture.dispatch(&client);
+     revocation.revoke();
+     assert_eq!(dispatch.await.err(), Some(CaptureError::Revoked));
+     assert_eq!(capture.finish().err(), Some(CaptureError::Revoked));
+     client.shutdown().await.unwrap();
+-    assert_eq!(tokio::time::timeout(PEER_DEADLINE, peer).await.unwrap().unwrap(), 0);
++    assert_eq!(
++        tokio::time::timeout(PEER_DEADLINE, peer)
++            .await
++            .unwrap()
++            .unwrap(),
++        0
++    );
+ }
+ 
+ #[tokio::test]
+ async fn cancelling_dispatched_public_future_never_resends_the_frozen_request() {
+-    let TransportFixture { client, thread, seen, release, replied, peer } = transport().await;
++    let TransportFixture {
++        client,
++        thread,
++        seen,
++        release,
++        replied,
++        peer,
++    } = transport().await;
+     let p = params();
+     let expected = serde_json::to_value(&p).unwrap();
+-    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(scope(), intent(&p, client.connection_id()), &thread, p, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).unwrap();
++    let mut capture = OrdinaryMcpTraceCaptureV1::freeze(
++        scope(),
++        intent(&p, client.connection_id()),
++        &thread,
++        p,
++        RequestId::Integer(2),
++        OrdinaryMcpTraceRevocationV1::default(),
++    )
++    .unwrap();
+     let mut dispatch = Box::pin(capture.dispatch(&client));
+     let sent = tokio::select! {
+         value = tokio::time::timeout(PEER_DEADLINE, seen) => value.unwrap().unwrap(),
+@@ -345,26 +648,55 @@
+     };
+     assert_eq!(sent["params"], expected);
+     drop(dispatch);
+-    assert_eq!(capture.dispatch(&client).await.err(), Some(CaptureError::DispatchAlreadyStarted));
++    assert_eq!(
++        capture.dispatch(&client).await.err(),
++        Some(CaptureError::DispatchAlreadyStarted)
++    );
+     release.send(()).unwrap();
+-    tokio::time::timeout(PEER_DEADLINE, replied).await.unwrap().unwrap();
++    tokio::time::timeout(PEER_DEADLINE, replied)
++        .await
++        .unwrap()
++        .unwrap();
+     client.shutdown().await.unwrap();
+-    assert_eq!(tokio::time::timeout(PEER_DEADLINE, peer).await.unwrap().unwrap(), 1);
+-}
+-
++    assert_eq!(
++        tokio::time::timeout(PEER_DEADLINE, peer)
++            .await
++            .unwrap()
++            .unwrap(),
++        1
++    );
++}
+ 
+ #[tokio::test]
+ async fn delayed_first_poll_does_not_extend_either_dispatch_deadline() {
+     // A held RPC response distinguishes fresh remaining time from V1's stale
+     // value. These are bounded real-clock controls, not virtual-time evidence.
+     for absolute_limit in [false, true] {
+-        let TransportFixture { client, thread, mut seen, release, replied, peer } = transport().await;
++        let TransportFixture {
++            client,
++            thread,
++            mut seen,
++            release,
++            replied,
++            peer,
++        } = transport().await;
+         let p = params();
+         let mut limited_scope = scope();
+         let mut bound = intent(&p, client.connection_id());
+-        if absolute_limit { bound.deadline_ms = now_ms().unwrap() + 3_000; }
+-        else { limited_scope.maximum_duration = Duration::from_secs(3); }
+-        let mut capture = OrdinaryMcpTraceCaptureV1::freeze(limited_scope, bound, &thread, p, RequestId::Integer(2), OrdinaryMcpTraceRevocationV1::default()).unwrap();
++        if absolute_limit {
++            bound.deadline_ms = now_ms().unwrap() + 3_000;
++        } else {
++            limited_scope.maximum_duration = Duration::from_secs(3);
++        }
++        let mut capture = OrdinaryMcpTraceCaptureV1::freeze(
++            limited_scope,
++            bound,
++            &thread,
++            p,
++            RequestId::Integer(2),
++            OrdinaryMcpTraceRevocationV1::default(),
++        )
++        .unwrap();
+         let started = capture.started;
+         let dispatch = capture.dispatch(&client);
+         tokio::time::sleep(Duration::from_secs(1)).await;
+@@ -374,13 +706,30 @@
+         let sent = seen.try_recv();
+         if sent.is_ok() {
+             release.send(()).unwrap();
+-            tokio::time::timeout(PEER_DEADLINE, replied).await.unwrap().unwrap();
+-        } else { drop(release); }
++            tokio::time::timeout(PEER_DEADLINE, replied)
++                .await
++                .unwrap()
++                .unwrap();
++        } else {
++            drop(release);
++        }
+         client.shutdown().await.unwrap();
+-        let actual_requests = tokio::time::timeout(PEER_DEADLINE, peer).await.unwrap().unwrap();
+-        assert!(first_poll_elapsed < Duration::from_millis(2_500), "fixture did not poll before expiry: {first_poll_elapsed:?}");
++        let actual_requests = tokio::time::timeout(PEER_DEADLINE, peer)
++            .await
++            .unwrap()
++            .unwrap();
++        assert!(
++            first_poll_elapsed < Duration::from_millis(2_500),
++            "fixture did not poll before expiry: {first_poll_elapsed:?}"
++        );
+         assert_eq!(actual_requests, 1);
+-        assert!(ended_elapsed < Duration::from_millis(3_750), "held RPC exceeded the original budget plus scheduling allowance: {ended_elapsed:?}");
+-        assert!(matches!(result, Ok(Err(CaptureError::Expired))), "absolute_limit={absolute_limit}, first_poll={first_poll_elapsed:?}, ended={ended_elapsed:?}, result={result:?}");
+-    }
+-}
++        assert!(
++            ended_elapsed < Duration::from_millis(3_750),
++            "held RPC exceeded the original budget plus scheduling allowance: {ended_elapsed:?}"
++        );
++        assert!(
++            matches!(result, Ok(Err(CaptureError::Expired))),
++            "absolute_limit={absolute_limit}, first_poll={first_poll_elapsed:?}, ended={ended_elapsed:?}, result={result:?}"
++        );
++    }
++}
+--- tested/codex-rs/hepta-infer-worker-host/src/native_mcp_capture.rs
++++ final/codex-rs/hepta-infer-worker-host/src/native_mcp_capture.rs
+@@ -87,7 +87,8 @@
+                 scope.maximum_pending_payload_bytes,
+                 intent,
+                 payload,
+-            ).ok(),
++            )
++            .ok(),
+         }
+     }
+ 
+@@ -98,7 +99,9 @@
+         event: &RemoteAppServerObservedEvent,
+     ) {
+         if let Some(paired) = &mut self.paired
+-            && paired.observe(&binding.intent, &binding.turn_id, event).is_err()
++            && paired
++                .observe(&binding.intent, &binding.turn_id, event)
++                .is_err()
+         {
+             self.paired = None;
+         }
+@@ -110,7 +113,9 @@
+         parent_turn_digest: Digest32,
+         remaining: usize,
+     ) -> Result<NativeObservedMcpTurnV1> {
+-        let paired = self.paired.ok_or("native MCP incomplete or refused capture")?
++        let paired = self
++            .paired
++            .ok_or("native MCP incomplete or refused capture")?
+             .finish(remaining.min(self.scope.maximum_pending_payload_bytes))?;
+         let context_digest = paired.context_digest();
+         let call_count = paired.call_count();
+--- tested/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs
++++ final/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs
+@@ -397,12 +397,21 @@
+     let selected_payload: serde_json::Value = serde_json::from_slice(selected.payload())?;
+     let ordinary_artifact = trace.finish()?;
+     assert_eq!(ordinary_artifact.call_count(), 1);
+-    assert_eq!(ordinary_artifact.source_terminal(), codex_hepta_codex_adapter::TerminalOutcome::Completed);
+-    assert_eq!(ordinary_artifact.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        ordinary_artifact.source_terminal(),
++        codex_hepta_codex_adapter::TerminalOutcome::Completed
++    );
++    assert_eq!(
++        ordinary_artifact.authority(),
++        codex_hepta_types::AuthorityPosture::DENY_ALL
++    );
+     assert!(owner.get(REQUEST_ID)?.is_none());
+     let ordinary_payload: serde_json::Value = serde_json::from_slice(ordinary_artifact.payload())?;
+     assert_eq!(ordinary_payload["observedMcp"], selected_payload);
+-    assert_eq!(ordinary_payload["contextDigest"], payload_digest.to_string());
++    assert_eq!(
++        ordinary_payload["contextDigest"],
++        payload_digest.to_string()
++    );
+     assert_eq!(ordinary_payload["turnId"], binding.turn_id.as_str());
+     let call = &selected_payload["calls"][0];
+     assert_eq!(
+--- tested/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_tests.rs
++++ final/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_tests.rs
+@@ -439,7 +439,6 @@
+     assert_eq!(bounded.capacity_refusals().unwrap(), 0);
+     assert_eq!(bounded.mcp_capture_refusals().unwrap(), 1);
+ }
+-
+ 
+ #[test]
+ fn shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest() {
+@@ -473,12 +472,19 @@
+     let expected = format!("{{\"schemaVersion\":1,\"contextProfile\":\"turn_start_request.v1\",\"calls\":[{selected}]}}").into_bytes();
+     capture_events(&owner, &mut pending, vec![start(), complete()]);
+     assert!(owner.get("message-a").unwrap().is_none());
+-    owner.publish(&config(), "message-a", pending, &output).unwrap();
++    owner
++        .publish(&config(), "message-a", pending, &output)
++        .unwrap();
+     let native = owner.get("message-a").unwrap().unwrap();
+     let sidecar = native.mcp_observation().unwrap();
+     assert_eq!(sidecar.payload(), expected);
+-    assert_eq!(sidecar.digest(), Digest32::of_parts(&[
+-        b"hepta.native.observed-mcp.v1", native.digest().as_array(),
+-        context_digest.as_array(), Digest32::of_bytes(&expected).as_array(),
+-    ]));
+-}
++    assert_eq!(
++        sidecar.digest(),
++        Digest32::of_parts(&[
++            b"hepta.native.observed-mcp.v1",
++            native.digest().as_array(),
++            context_digest.as_array(),
++            Digest32::of_bytes(&expected).as_array(),
++        ])
++    );
++}
