@@ -1,0 +1,11 @@
+# V8 配对复用后继：根源码审查
+
+完整SOURCE_ONLY包713540字节，blob 2b860ce86b858022d9944ca1523558892cbd0c7d，SHA256 8a32b7b174122d7c6e7003376e5469116610604e061eee78b7094386dbe17d88。根核46成员身份，全文审资格入口/config/资源与资格说明、restore与diff、relay/binders、build和normal just入口。没有改变原14件Rust源、13项normal contracts、Cargo.lock、V8 features/sandbox或正常时限。
+
+旧helper构建因官方release对象HTTP404返回child101，原失败保留。新路径使用现存且已完整哈希核对的同源V8 archive/bindings配对，不接入旧二进制、不关闭sandbox。原archive98170181字节/04132753764994f8ccf9544946bd5e60eb438e975fa942b9e4d5c6f9df874986，全部28原成员验证后仅恢复两件配对。
+
+readonly资格只运行固定HEAD、rustc -Vv和cargo tree --locked --offline。资格实际报告和12个source before/after必须通过后才运输。运输按1498页、94个create-only块，每个远端返回先完整保存，随后才下一远端动作；原archive前后身份和每块原整数metadata绑定。未知写回先核同路径，不重复创建。根实际确认本地/tmp可用2.8GiB，且V8 Base64 API存在。
+
+restore对运输总量、两读archive、展开成员、pair回读和写入总量设显式上限。restore结果文件的complete必须与实际H0、完整耐久双流和双EOF共同成立，不能单凭先于最终close写出的结果认定成功。
+
+所有实际前件通过后，保持helper→core→full→fix→fmt顺序，各步独立key且完整保留日志/源码/结果。每个后继只用实际qualification、restore和predecessor pins，不预填未来身份。fix/fmt后不重跑测试。本审查是SOURCE_ONLY，实际阶段结论另行记录；原404失败不被替换。
