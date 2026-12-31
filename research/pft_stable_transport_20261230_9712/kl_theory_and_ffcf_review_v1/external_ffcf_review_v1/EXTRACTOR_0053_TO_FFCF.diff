@@ -1,0 +1,33 @@
+--- 0053/extract_features.py
++++ ffcf/extract_features.py
+@@ -227,7 +227,8 @@
+                 logits, action = cell(**batch)
+             receipt.data["full_forwards"] += 1
+             expected = {"features": (1, 7, width), "action_input": (1, width+4), "action_prelinear": (1, 256),
+-                        "scorer1_input": (1, 7, width), "scorer1_preactivation": (1, 7, 4)}
++                        "scorer1_input": (1, 7, width), "scorer1_preactivation": (1, 7, 4),
++                        "scorer1_base_preactivation": (1, 7, 4)}
+             if set(captures) != set(expected) or any(tuple(captures[key].shape) != shape for key, shape in expected.items()):
+                 raise ValueError("Actual captured tensor shapes differ")
+             if logits.shape != (1, 7) or action.shape != (1, 2) or any(v.dtype != torch.float32 or not bool(torch.isfinite(v).all()) for v in [logits, action, *captures.values()]):
+@@ -312,7 +313,7 @@
+                    "parent_tensor_mask": sorted(state), "source_sha256": SOURCE_PINS, "input_sha256": DATA_PINS,
+                    "partition_row_ids": {role: [str(row["sample_id"])+":"+str(row["horizon_sec"]) for row in data] for role, data in rows.items()},
+                    "scorer1_preactivation_rows": first_rows,
+-                   "capture_scope": "scorer.1 input; actual scorer.1 pre-GELU rows 0..3; full scorer.3 input and actual action path",
++                   "capture_scope": "scorer.1 input; actual base Linear and complete scorer.1 pre-GELU rows 0..3; full scorer.3 input and actual action path",
+                    "dtype": "float32", "device": "cpu", "independent_evaluation_qualified": False, "development_labels_read": False}
+     captures, handles, arrays = {}, [], {}
+     def capture(key):
+@@ -328,6 +329,11 @@
+             raise ValueError("Unexpected scorer.1 output layout or hook count")
+         captures["scorer1_preactivation"] = result[..., first_rows].detach().cpu().clone()
+     handles.append(cell.model.scorer[1].register_forward_hook(capture_first_preactivation))
++    def capture_first_base_preactivation(module, arguments, result):
++        if "scorer1_base_preactivation" in captures or not isinstance(result, torch.Tensor) or result.shape != (1, 7, width):
++            raise ValueError("Unexpected scorer.1 base output layout or hook count")
++        captures["scorer1_base_preactivation"] = result[..., first_rows].detach().cpu().clone()
++    handles.append(cell.model.scorer[1].base.register_forward_hook(capture_first_base_preactivation))
+     try:
+         for role in DATA_COUNTS:
+             arrays.update(collect_panel(cell, tokenizer, dataset, rows[role], role, name, captures, receipt))

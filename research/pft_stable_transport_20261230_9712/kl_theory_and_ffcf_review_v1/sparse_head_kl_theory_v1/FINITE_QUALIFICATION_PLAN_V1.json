@@ -1,0 +1,446 @@
+{
+  "schema": "sparse-head-rational-reference-qualification-plan-v1",
+  "status": "design_only_not_implemented_not_executed",
+  "sources": [
+    {
+      "file": "SPARSE_HEAD_EXACT_KL_AND_PROTECTED_CONSTRUCTION_V1_ZH.md",
+      "bytes": 10932,
+      "sha256": "6ff0a3d12c2a98c2469fc3a7161b1bc0737efeb1429e6d24dbb1d5c848befa3a"
+    },
+    {
+      "file": "CONTINUAL_CAPACITY_AND_AMORTIZED_COST_V1_ZH.md",
+      "bytes": 5546,
+      "sha256": "4e86bd6b85380e68e313b63f446f648589ed4c4ddc81eb4fb71ba5b5941d1ffe"
+    }
+  ],
+  "observed": {
+    "qualification_dispatches": 0,
+    "test_groups_run": 0,
+    "api_calls_run": 0,
+    "model_forwards": 0,
+    "graph_calls": 0,
+    "real_npz_reads": 0,
+    "cloud_dispatches": 0,
+    "git_writes": 0
+  },
+  "source_freeze": null,
+  "authorization": "Design only. Root must review implementation, exact call roster, wrapper and freeze before qualification.",
+  "fixture_notation": "Fraction strings are human-readable planned constants, not final canonical wire.",
+  "limits": {
+    "max_matrix_axis": 32,
+    "max_small_parent_vocabulary": 32,
+    "max_edited_rows": 3,
+    "max_logical_owners": 4,
+    "max_local_physical_coordinates": 32,
+    "max_total_coordinate_roster": 128,
+    "max_fraction_canonical_bits": 512,
+    "max_checked_work_per_entry": 100000,
+    "max_message_bytes": 65536,
+    "max_aggregate_io_bytes": 262144,
+    "max_public_api_attempts": 64,
+    "max_internal_matrix_gate_calls": 16,
+    "max_independent_subset_candidates": 32,
+    "child_count": 1,
+    "cpu_count": 1,
+    "memory_mib": 256,
+    "cpu_soft_seconds": 15,
+    "cpu_hard_seconds": 16,
+    "wall_seconds": 30,
+    "cleanup_seconds": 5,
+    "max_artifacts_bytes": 1048576
+  },
+  "counting": "Caps are not observations. Final freeze must list exact planned attempts; trace counts every attempt/completion/rejection and all oracle, arithmetic, validation and metadata work.",
+  "oracle": {
+    "probability": "Enumerate all competitor subsets from original p/a; check candidate t and thresholds independently of sorted-prefix helpers, then full-vocabulary constraints/KKT/ratio inverse.",
+    "four_case_subset_candidates": 14,
+    "geometry": "Independent direct Fraction sums from original tiny H/K; never use production matrix helpers as oracle.",
+    "no_exp_log": "Use only exact positive exp(d) ratios. No numeric KL or native weights."
+  },
+  "groups": [
+    {
+      "id": "G1",
+      "name": "four_probability_hand_cases",
+      "cases": [
+        {
+          "id": "outside_max_not_mass",
+          "p": [
+            "1/2",
+            "1/6",
+            "1/6",
+            "1/6"
+          ],
+          "J": [
+            0
+          ],
+          "y": 0,
+          "alpha": "2",
+          "t": "1/2",
+          "q": [
+            "1/2",
+            "1/6",
+            "1/6",
+            "1/6"
+          ],
+          "a_O": "2/3",
+          "exp_d": [
+            "1"
+          ]
+        },
+        {
+          "id": "all_active",
+          "p": [
+            "1/10",
+            "2/5",
+            "1/2"
+          ],
+          "J": [
+            0,
+            1
+          ],
+          "y": 0,
+          "alpha": "2",
+          "t": "1/2",
+          "q": [
+            "1/2",
+            "1/4",
+            "1/4"
+          ],
+          "mu": [
+            "3/10",
+            "1/2"
+          ],
+          "exp_d": [
+            "10",
+            "5/4"
+          ]
+        },
+        {
+          "id": "inactive_unchanged",
+          "p": [
+            "1/10",
+            "1/10",
+            "4/5"
+          ],
+          "J": [
+            0,
+            1
+          ],
+          "y": 0,
+          "alpha": "2",
+          "t": "3/5",
+          "q": [
+            "3/5",
+            "1/10",
+            "3/10"
+          ],
+          "exp_d": [
+            "16",
+            "8/3"
+          ]
+        },
+        {
+          "id": "zero_multiplier_tie",
+          "p": [
+            "1/10",
+            "1/4",
+            "13/20"
+          ],
+          "J": [
+            0,
+            1
+          ],
+          "y": 0,
+          "alpha": "2",
+          "t": "1/2",
+          "q": [
+            "1/2",
+            "1/4",
+            "1/4"
+          ],
+          "strict_active": "outside",
+          "tie": 1
+        }
+      ],
+      "discriminates": [
+        "outside max versus mass",
+        "forward versus reverse KL",
+        "zero-multiplier ties",
+        "normalization"
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "one_order_change_and_ratio_inverse",
+      "plan": "Reuse G1 outputs for exact inverse checks; one legally rebound edited-row order change, compare by token identity. No factorial replay.",
+      "checks": [
+        "A=p_O+sum p_j*r_j",
+        "q_j=p_j*r_j/A",
+        "q_v=p_v/A outside",
+        "classification by competitor identity",
+        "logit_difference and numeric_KL absent"
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "probability_domain_and_type",
+      "reject": [
+        "zero/negative probability",
+        "not exactly normalized",
+        "float or bool",
+        "alpha<=1",
+        "target outside J or empty O"
+      ],
+      "invariant": "Inputs unchanged; attempted and failure retained, no completed increment."
+    },
+    {
+      "id": "G4",
+      "name": "global_protection_cancellation",
+      "owners": [
+        {
+          "coords": [
+            0
+          ],
+          "H": [
+            [
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "1"
+            ]
+          ]
+        },
+        {
+          "coords": [
+            1
+          ],
+          "H": [
+            [
+              "-1"
+            ]
+          ],
+          "K": [
+            [
+              "1"
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "A": "2",
+        "Q": "2",
+        "M": "0",
+        "T": "0",
+        "G": "2",
+        "Ginv": "1/2",
+        "E": [
+          "1/2",
+          "-1/2"
+        ],
+        "test_D": "2",
+        "delta": [
+          "1",
+          "-1"
+        ],
+        "energy": "2",
+        "local_protection": [
+          "1",
+          "-1"
+        ],
+        "global_protection": "0"
+      },
+      "discriminates": "Do not impose per-owner zero protection."
+    },
+    {
+      "id": "G5",
+      "name": "singular_Q_range_solution",
+      "owners": [
+        {
+          "coords": [
+            0
+          ],
+          "H": [
+            [
+              "1"
+            ]
+          ],
+          "K": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        },
+        {
+          "coords": [
+            1
+          ],
+          "H": [
+            [
+              "0"
+            ]
+          ],
+          "K": [
+            [
+              "1",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "Q": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "4",
+            "8"
+          ]
+        ],
+        "M": [
+          "1",
+          "2"
+        ],
+        "A": "1",
+        "T_free_zero": [
+          "1/2",
+          "0"
+        ],
+        "alternate_T": [
+          "1/10",
+          "1/5"
+        ],
+        "G": "1/2",
+        "E": [
+          "1",
+          "-1"
+        ]
+      },
+      "checks": [
+        "both QT=M",
+        "identical local K_sT/E_s",
+        "sum K_s^T E_s=0",
+        "sum H_s^T E_s=I",
+        "sum E_s^T E_s=G^-1"
+      ],
+      "no_claim": "Do not label RREF T itself Moore-Penrose."
+    },
+    {
+      "id": "G6",
+      "name": "PSD_range_and_G_gates",
+      "helper_cases": [
+        {
+          "name": "Q_indefinite",
+          "Q": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "M": [
+            "0",
+            "0"
+          ],
+          "A": "1",
+          "expected": "Q_not_PSD"
+        },
+        {
+          "name": "M_not_in_range",
+          "Q": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "M": [
+            "0",
+            "1"
+          ],
+          "A": "2",
+          "expected": "QT_inconsistent"
+        },
+        {
+          "name": "G_singular",
+          "Q": [
+            [
+              "1"
+            ]
+          ],
+          "M": [
+            "1"
+          ],
+          "A": "1",
+          "expected": "TARGET_GRAM_NOT_SPD"
+        },
+        {
+          "name": "zero_Q_valid",
+          "Q": [
+            [
+              "0"
+            ]
+          ],
+          "M": [
+            "0"
+          ],
+          "A": "1",
+          "expected_T": [
+            "0"
+          ],
+          "expected_G": "1"
+        }
+      ],
+      "scope": "Synthetic internal-gate records, not claims of actual feature provenance. G-singular refusal does not mean every endpoint is unreachable."
+    },
+    {
+      "id": "G7",
+      "name": "new_statistic_roles_and_roster",
+      "reject": [
+        "same-shaped A/Q/M role exchange",
+        "feature/protection order mismatch",
+        "missing/duplicate owner or overlapping coords",
+        "local H/K inconsistent with bound stat"
+      ],
+      "invariant": "No partial common solution, missing-block insertion or input mutation."
+    },
+    {
+      "id": "G8",
+      "name": "late_bit_budget_and_partial_work",
+      "late_case": {
+        "py": "1/2^510",
+        "pO": "1-1/2^510",
+        "alpha": "2^510",
+        "t": "2^510/(1+2^510)",
+        "exp_d": "2^510*(2^510-1)",
+        "expected": "Valid input then some later KKT/ratio Fraction exceeds 512 bits. Preserve observed first failure stage and partial work; do not invent which operation fails first."
+      },
+      "other": [
+        "dimension/message cap preflight",
+        "nonempty trace refusal without overwrite"
+      ],
+      "invariant": "No retry or precision/budget enlargement."
+    }
+  ],
+  "acceptance": {
+    "pass": "All 8 planned groups satisfy independent exact and failure properties; bounded terminal status, full counts/cost and source-before/after binding required.",
+    "not_proven": [
+      "real FP32 KL",
+      "new model edit",
+      "native greedy success",
+      "network performance",
+      "115-round speedup",
+      "old typed bridge compatibility"
+    ],
+    "no_repeat": "No old typed suite, existing model/graph or Pythia calls."
+  }
+}

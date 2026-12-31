@@ -1,0 +1,96 @@
+{
+  "method": "stdlib byte/hash/JSON declared-shape arithmetic only; no source import or execution",
+  "manifest_checks": [
+    {
+      "manifest": "cloud_experiment/SOURCE_MANIFEST.json",
+      "verified_paths": [
+        "NONLINEAR_SUFFIX_AND_OBSTRUCTION_ZH.md",
+        "OBSTRUCTION_REVIEW_RESULTS.json",
+        "OBSTRUCTION_REVIEW_ZH.md",
+        "README_ZH.md",
+        "RECENT_HCSN_EVIDENCE_RECONCILIATION_ZH.md",
+        "SCALAR_GELU_INVERSE_ZH.md",
+        "freeze_cloud_run.py",
+        "input_contract.py",
+        "nonlinear_first_layer.py",
+        "norm_boundary_regression.json",
+        "row_obstruction.py",
+        "row_obstruction_checks.json",
+        "runner_body.py"
+      ],
+      "not_acquired_or_claimed_verified": []
+    },
+    {
+      "manifest": "feature_extractor/MANIFEST.json",
+      "verified_paths": [
+        "extract_features.py",
+        "verify_admission.py",
+        "admit_extract.py",
+        "README_ZH.md",
+        "ARTIFACT_BUDGET.json",
+        "VALIDATION_SUMMARY.json"
+      ],
+      "not_acquired_or_claimed_verified": []
+    },
+    {
+      "manifest": "protected_solver/MANIFEST.json",
+      "verified_paths": [
+        "protected_row.py",
+        "independent_checks.py",
+        "README_ZH.md",
+        "test_weight_sum_guard.py",
+        "WEIGHT_SUM_GUARD_CHECK_RESULTS.json",
+        "WEIGHT_SUM_GUARD_ZH.md"
+      ],
+      "not_acquired_or_claimed_verified": [
+        "test_protected_row.py",
+        "NUMERICAL_NOTES_ZH.md",
+        "MARGIN_REVIEW_ZH.md",
+        "NUMERICAL_CHECK_RESULTS.json",
+        "MARGIN_REVIEW_RESULTS.json"
+      ]
+    }
+  ],
+  "shape_arithmetic": [
+    {
+      "kind": "one_parent_feature",
+      "arrays": 53,
+      "computed_payload_bytes": 3038457
+    },
+    {
+      "kind": "shared_head",
+      "arrays": 30,
+      "computed_payload_bytes": 966372
+    }
+  ],
+  "array_payload_increment_one_parent": 5488,
+  "declared_compression_bound_not_reexecuted": true,
+  "declared_total_bound_arithmetic_verified": 7347284,
+  "spare_bytes": 1041324,
+  "reused_sources": [
+    {
+      "path": "feature_extractor/admit_extract.py",
+      "bytes": 10212,
+      "sha256": "e7c66c5910c9d4ef867343d048862d66cba94c6dc3a4e29b2e1d1effd3749384",
+      "unchanged_from_0053": true
+    },
+    {
+      "path": "feature_extractor/verify_admission.py",
+      "bytes": 10025,
+      "sha256": "51d226be75c4caae3942d1b5be8a2d759eaf232c2485c6713daf73997f327736",
+      "unchanged_from_0053": true
+    }
+  ],
+  "source_files": 32,
+  "source_bytes": 231315,
+  "source_imports": 0,
+  "model_loads": 0,
+  "forwards": 0,
+  "solver_calls": 0,
+  "test_suite_runs": 0,
+  "npz_reads": 0,
+  "private_payload_reads": 0,
+  "bookkeeping_body_cpu_seconds": 0.007609557000000003,
+  "bookkeeping_body_wall_seconds": 0.007694955998886144,
+  "cost_scope": "this metadata-only successful body excludes interpreter/imports/earlier failed schema-assumption attempt/source acquisition/manual review/output write"
+}
