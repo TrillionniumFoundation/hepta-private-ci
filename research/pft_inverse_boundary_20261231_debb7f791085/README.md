@@ -3,16 +3,22 @@
 本目录保存本轮新推导、解析图数值执行、后续真实模型特征提取、独立复核、当前源码和 checkpoint 审计。**充分观测和明确参数合同下的局部编辑可以直接求解；一般输入/输出端点不唯一确定全权重。** 新结果关闭固定解析七观察图的误差前提、实际逆解和同条件成本核验；真实模型独立收益、物理去中心化净收益及全图HIA仍按各自状态记录。
 
 
-## 当前续研：实际特征与联合编辑边界
+## 当前续研：R7实际进展
 
-2026-12-31 的后续工作已推进到两个真实父模型共 **98 次完整前向**，两次完整基础快照校验，三份实际 NPZ 的 **491 项独立内容核验**。本次使用的是 321,908,995 参数的 Laya 选择/动作模型。早期“仅 header 读取”与“真实特征未执行”的记录保留其当时范围，当前状态见 [R3 实际进展](real_checkpoint_edit_v2/RESEARCH_PROGRESS_R3_ZH.md)。
+当前综合状态见[R7研究进度](real_checkpoint_edit_v2/RESEARCH_PROGRESS_R7_ZH.md)。本次新增结果包括：完整HIA Gram的48项合成资格与4项实际调用、两父原物理基B精确恢复、源级物理最优性界的2132项精确断言、锐logit振幅KL界与安全反解，以及正常Colab部署和SDK固定session修复。相关源码与有限资格已分批推送。
 
-- [实际产物核验](real_checkpoint_edit_v2/live_checkpoint/ACTUAL_V3_CONTENT_VERIFICATION_ZH.md)：两父各 32 构造、16 保护、1 开发输入；开发标签未读，合格独立 holdout 仍为零。
-- [联合端口必要条件](real_checkpoint_edit_v2/cloud_experiment/EXACT_JOINT_OBSTRUCTION_ZH.md)：第一层四行与末行共同编辑，保留交叉项；每父一项实际约束通过严格整数比较排除声明连续预算内的共同满足，不延伸为任意 FP32 程序或完整模型不可能性。
-- [分块软 L2 代表定理与检查](real_checkpoint_edit_v2/decentral_bridge/block_l2_v1/THEORY_AND_PROTOCOL_ZH.md)：完成 q=40 非正交、非零 prior、跨块耦合检查；物理多节点效率仍待实际测量。
-- [新增 WSP 原始资料核对](real_checkpoint_edit_v2/WEIGHT_SPACE_RESEARCH_UPDATE_20261231_ZH.md)：已知程序编译、数据拟合、编辑规则迁移与端点逆问题分别讨论。
+两父原模型共98次完整forward继续复用。真实B需要124位整数表示，旧62位HIA算子不能直接接纳；保持原值的三Gram桥正在独立验证。完整q224数据组成、4批物理先验、在线Colab终态核对、真实候选严格可行性和独立质量收益仍各自保留未完成状态。
 
-正常 Colab 候选任务的归档读回已完成，随后派发发生 HTTP 错误，状态为 `RECONCILIATION_REQUIRED`；没有将其计为编辑成功。严格加载诊断、提取器错误回执和固定 kernel 连接流程继续并行处理。原始结果、失败记录与来源身份保持不变。
+| 本轮材料 | 内容 |
+|---|---|
+| [完整原生HIA Gram](real_checkpoint_edit_v2/decentral_bridge/hia_full_gram_native_v1/FULL_GRAM_NATIVE_RESULTS_ZH.md) | 固定编译器、ABI、48+4实际调用与全阶段成本 |
+| [物理源级最优性下界](real_checkpoint_edit_v2/source_dual_gap_v1/OBSERVED_RESULTS_ZH.md) | 独立KKT、严格可行性、472组候选/乘子与2132断言 |
+| [锐KL振幅界](real_checkpoint_edit_v2/sharp_oscillation_kl_v1/) | 精确向外包围、双向KL与安全反解 |
+| [原预算理想后缀](real_checkpoint_edit_v2/ideal_suffix_enclosure_v1/OBSERVED_RESULTS_ZH.md) | 固定输入、完整首层与读出的严格不可达结论 |
+| [实际特征核验](real_checkpoint_edit_v2/live_checkpoint/ACTUAL_V3_CONTENT_VERIFICATION_ZH.md) | 32构造、16保护、1开发输入/父；独立holdout状态 |
+| [新增WSP资料](real_checkpoint_edit_v2/WEIGHT_SPACE_RESEARCH_UPDATE_20261231_ZH.md) | 程序编译、拟合、编辑规则迁移与端点逆问题 |
+
+原小预算否定结论、科学请求UNKNOWN、独立质量失败与有限成功均保留。当前main已有真实两机实验，其三个组都慢于单机；不能把它写成纯逻辑分片，也不能写成去中心化效率已证明。具体固定来源和后续阻塞见R7。
 
 ## 已完成的解析图科学结果
 
@@ -37,7 +43,7 @@
 | [structured_inverse](structured_inverse/README.md) | 3D F逆、1D G/R、线性消元与1D r；已执行源码、原始结果和严格验收 |
 | [synchronous_comparison](synchronous_comparison/README.md) | 匹配同步基线、完整比较、双方法纯Fraction端点审查 |
 | [端点反演数学](theory/inverse_theory_ZH.md) | 非唯一反例、受保护最小范数写入、事件时间导数、分布式统计量等价条件 |
-| [真实权重实验协议](theory/WEIGHT_EDITING_PROTOCOL_V1_ZH.md) | 绑定实际父/最新adapter、冻结特征、保护、直接写入与BP/LoRA对照；后续执行状态见R3 |
+| [真实权重实验协议](theory/WEIGHT_EDITING_PROTOCOL_V1_ZH.md) | 绑定实际父/最新adapter、冻结特征、保护、直接写入与BP/LoRA对照；后续执行状态见R7 |
 | [PFT源文审计](audit/pft_source_audit.md) | 当前JMLR分支完整状态、终端价值、伴随/微分成本及真实模型实验范围 |
 | [最新WSP研究](audit/editing_literature.md) | 已核primary来源、可重放编辑、目标构造与保护成本 |
 | [main Neuron/Cell](audit/main_neuron_audit.md) | 实际stem/原生子算子、时间规范、历史运行与明确的剩余目标 |
