@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.hcsn.observer.local-preparation-protocol.v1",
+  "authorization": "Parent authorized local isolated fixed-source preparation and fixture qualification during H connectivity failure; no installed service changes.",
+  "stage": "download_and_source_only",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "patch_sha256": "3085b97fc353a3faec9ca573000203bba7dacc1505ef826bbcff2d557f933825",
+  "source_preparer_sha256": "b6a8f675cb4e741a6cbe08f471a901aa4346ca3f9507ed302052e4c1e489eaf5",
+  "catalog_carrier": {
+    "commit": "5e3cfd8c35d6286168cd500a25440d4ce62add7b",
+    "path": "runtime_recovery/prepare_raw2_runtime.py",
+    "sha256": "b210a135f182b3c75573bd500499a633b2413faf2ea8bb1cf9e7ce26ba89073d",
+    "parse_only_not_execute": true
+  },
+  "toolchain_downloader_sha256": "826d50d9111af4df987ed21a43425be21321f1bd84ed91f4d365e4a08ba6912d",
+  "official_channel_manifest_sha256": "821ff14e4c4a1cbe1e8915f35aff0a3fbbdf8d293ad48ab8f31e3b0440c581f9",
+  "toolchain_files": [
+    {
+      "name": "rustc.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "8426a3d170a5879f5682f5fbdd024a1779b3951e7baba685af2d6dc32a6dfc15",
+      "max_bytes": 134217728
+    },
+    {
+      "name": "cargo.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e74edd2cf7d0f1f1383b4f00eb90c843750bc489e2ccf7214e6476678a907425",
+      "max_bytes": 134217728
+    },
+    {
+      "name": "rust-std.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "047ea7098803d3500fa1072e9cee5392697e21525559e4458128a2bf874aa382",
+      "max_bytes": 134217728
+    },
+    {
+      "name": "rustfmt-preview.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rustfmt-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "f1b2a7301513ffdd95ebf22ebbdd932e4d17fc806f748d93924740d0297b1396",
+      "max_bytes": 134217728
+    },
+    {
+      "name": "clippy-preview.tar.xz",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/clippy-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "ac779bc9839dd47180806b133e4e2563c4a34716284cd5b8fede8ef289f452ca",
+      "max_bytes": 134217728
+    },
+    {
+      "name": "rustup-init",
+      "url": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init",
+      "sha256": "dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13",
+      "max_bytes": 33554432
+    },
+    {
+      "name": "cargo-nextest-0.9.137.tar.gz",
+      "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.137/cargo-nextest-0.9.137-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "38fd6275e111b200bbbed1bd2ae91cbb0d7edd28504879875cff2b3d96f3f311",
+      "max_bytes": 16777216
+    }
+  ],
+  "limits": {
+    "source": {
+      "affinity": [
+        0
+      ],
+      "address_space_bytes": 268435456,
+      "cpu_seconds": 120,
+      "wall_seconds": 300,
+      "external_timeout_seconds": 330,
+      "external_kill_grace_seconds": 5,
+      "max_files": 2000,
+      "max_source_bytes": 67108864,
+      "threads": 8
+    },
+    "toolchain": {
+      "affinity": [
+        0
+      ],
+      "address_space_bytes": 134217728,
+      "cpu_seconds": 120,
+      "wall_seconds": 300,
+      "external_timeout_seconds": 330,
+      "external_kill_grace_seconds": 5,
+      "max_retained_bytes": 268435456,
+      "threads": 2
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "MALLOC_ARENA_MAX": "1"
+  },
+  "scope": {
+    "rust_installs": 0,
+    "rust_format": 0,
+    "compiles": 0,
+    "tests": 0,
+    "scientific_model_calls": 0,
+    "live_controller_reads": 0,
+    "service_deployments": 0,
+    "service_restarts": 0
+  },
+  "followup": "Wait for the concurrent short local science jobs to finish before extraction/install/compile. Bind actual source bytes, compiler versions, memory and wall budget before the separate test qualification.",
+  "remote_raw2_outcome": "UNKNOWN",
+  "original_hia_outcome": "UNKNOWN",
+  "status": "frozen_before_local_preparation"
+}
