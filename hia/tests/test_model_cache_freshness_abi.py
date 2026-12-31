@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six actual Rust cache configurations and both native HIA exports."""
+"""Six original Rust cache configurations, paired native dependencies, and both HIA exports."""
 import argparse
 import importlib.util
 import json
@@ -51,6 +51,7 @@ EXTRA_SOURCE_PATHS = (
     "codex-rs/utils/hia-native/src/borrowed.rs",
     "hia/tests/test_model_cache_freshness_abi.py",
     "hia/tests/test_model_cache_freshness_discovery.py",
+    "hia/tests/test_model_cache_freshness_dependencies.py",
     "hia/tests/model_cache_freshness_common.py",
     "hia/tests/model_cache_freshness_oracle.py",
     "hia/tests/model_cache_freshness_sources.py",
@@ -181,9 +182,10 @@ def main():
         schema="codex.hia.model-cache-freshness-abi.v1", passed=False, inputs={},
         skipped=0, retries=0, original_cases=0, native_calls=0,
         original_rust_cache_executed=False, current_default_and_native_cache_executed=False,
+        original_cache_with_native_dependencies_executed=False,
         whole_models_manager_owner_qualified=False, original_full_crate_tests_executed=False,
         full_product_migration=False,
-        semantic_reference="Complete fixed518f cache source and real Timestamp/ModelInfo types; six real Rust configurations with complete object, file and clock observations.",
+        semantic_reference="Complete fixed518f cache source and real Timestamp/ModelInfo types; all six original Rust configurations plus two historical-cache executions with the exact native dependency graph, with complete object, file and clock observations.",
     )
     started = time.monotonic()
     failure = None
