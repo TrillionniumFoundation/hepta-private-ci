@@ -1,0 +1,58 @@
+--- qualify_verified_handles_v1.py
++++ qualify_verified_handles_v2.py
+@@ -1,4 +1,4 @@
+-"""One bounded synthetic qualification child; prepared source must be reviewed first."""
++"""V2: bounded source/result reads; one child, no automatic rerun."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -15,7 +15,8 @@
+ REQUIRED = (
+     "legacy_bindings.py", "handle_records.py", "verified_handles.py", "handle_cli.py",
+     "handle_test_support.py", "test_verified_handles_v1.py",
+-    "qualify_verified_handles_v1.py", "wire_process_cleanup_v2.py",
++    "qualify_verified_handles_v1.py", "qualify_verified_handles_v2.py",
++    "wire_process_cleanup_v2.py", "QUALIFICATION_V2_BOUNDED_READ_NOTE_ZH.md",
+     "legacy/affine_exact.py", "legacy/ledger_model.py",
+     "legacy/envelope_ledger.py", "legacy/ledger_codec.py",
+     "API_SCOPE_V1_ZH.md", "QUALIFICATION_PROTOCOL_V1_ZH.md",
+@@ -25,10 +26,18 @@
+ WALL_SECONDS = 60.0
+ 
+ 
+-def identity(path, cap=MAX_FILE):
++def bounded_bytes(path, cap=MAX_FILE):
+     if path.is_symlink() or not path.is_file() or path.stat().st_size > cap:
+         raise RuntimeError("missing, symlink, or oversized file: " + str(path))
+-    data = path.read_bytes()
++    with path.open("rb") as stream:
++        data = stream.read(cap + 1)
++    if len(data) > cap:
++        raise RuntimeError("file exceeded bounded read cap: " + str(path))
++    return data
++
++
++def identity(path, cap=MAX_FILE):
++    data = bounded_bytes(path, cap)
+     return dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+ 
+ 
+@@ -121,7 +130,7 @@
+     cpu = None
+     try:
+         freeze_before = identity(freeze_path, 1048576)
+-        freeze = json.loads(freeze_path.read_bytes())
++        freeze = json.loads(bounded_bytes(freeze_path, 1048576))
+         if (type(freeze) is not dict or
+                 freeze.get("schema") != "hepta.verified-handles.source-freeze.v1" or
+                 freeze.get("status") != "prepared_not_executed" or
+@@ -146,8 +155,7 @@
+         except BaseException as error:
+             errors.append(dict(stage="freeze_after", type=type(error).__name__, error=str(error)))
+         try:
+-            identity(out/"CONTROLS.json")
+-            controls = json.loads((out/"CONTROLS.json").read_bytes())
++            controls = json.loads(bounded_bytes(out/"CONTROLS.json"))
+         except BaseException as error:
+             errors.append(dict(stage="controls", type=type(error).__name__, error=str(error)))
+ 

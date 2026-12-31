@@ -1,0 +1,123 @@
+{
+  "all_case_names": [
+    "duplicate_paths",
+    "tombstone_first",
+    "payload_intern_branches",
+    "restore_intern_and_poison",
+    "invalid_handles_and_close",
+    "payload_capacity_atomic",
+    "state_and_byte_capacity",
+    "late_wrapper_work",
+    "legacy_semantic_budget",
+    "hidden_lines_and_branches",
+    "binding_bytes_trace",
+    "real_cli"
+  ],
+  "cli_children": [
+    {
+      "complete_cpu_seconds": 0.081898,
+      "exit_code": 0,
+      "name": "valid_cli",
+      "process_started": true,
+      "terminal_confirmed": true,
+      "timed_out": false,
+      "wall_seconds": 0.11482677300045907
+    },
+    {
+      "complete_cpu_seconds": 0.253376,
+      "exit_code": 1,
+      "name": "invalid_cli",
+      "process_started": true,
+      "terminal_confirmed": true,
+      "timed_out": false,
+      "wall_seconds": 0.2713654310000493
+    }
+  ],
+  "cli_internal_api": {
+    "attempted": 9,
+    "completed": 8
+  },
+  "controls": {
+    "bytes": 345984,
+    "sha256": "429eb6f7f20952e7d3efe13afd41b3d75945a44ad15f3eecfe1b9af3aa66cd5f"
+  },
+  "counts_main": {
+    "api_attempted": 101,
+    "api_completed": 80,
+    "expected_rejections": 24,
+    "fixture_calls_attempted": 34,
+    "fixture_calls_completed": 33,
+    "fixture_json_bytes": 106676,
+    "fixture_json_encodings": 72
+  },
+  "counts_scope": {
+    "actual_npz_model_candidates": 0,
+    "new_synthetic_reference_legacy_calls_are_included": true,
+    "old_qualification_suites_rerun": 0
+  },
+  "freeze": {
+    "bytes": 2643,
+    "sha256": "99835d6fcc4b8e3738a885a70a1f33b16a54cd0c9e132c033c3d1e6afb19c66c"
+  },
+  "operator_receipt": {
+    "bytes": 8313,
+    "sha256": "61aed62fb66e725264350284bdcacac620ae52a8871d5e16dff43f7bc116bdb4"
+  },
+  "operator_wall_seconds": 0.751995855000132,
+  "qualification_cases": {
+    "attempted": 12,
+    "passed": 12
+  },
+  "schema": "hepta.verified-handles.qualification-summary.v2",
+  "source_files_checked_before_after": 16,
+  "status": "passed",
+  "successful_duplicate_apply_observations": {
+    "cli": 1,
+    "main": 5,
+    "scope": "completed apply with no legacy call; explicit identity controls in case source"
+  },
+  "unique_qualification_dispatches": 1,
+  "whole_child": {
+    "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+    "child_exit_code": 0,
+    "child_handle_available": true,
+    "child_terminal_received": true,
+    "cleanup_attempted": true,
+    "cleanup_completed": true,
+    "cleanup_errors": [],
+    "cleanup_kill_attempted": 0,
+    "cleanup_kill_sent": 0,
+    "cleanup_poll_attempted": 0,
+    "cleanup_poll_cap": 1000,
+    "cleanup_poll_completed": 0,
+    "cleanup_process_group_missing": false,
+    "cleanup_reap_completed": 0,
+    "cleanup_timeout_seconds": 5.0,
+    "cleanup_wait4_attempted": 0,
+    "cleanup_wait4_returned": 0,
+    "complete_child_cost_available": true,
+    "errors": [],
+    "normal_success": true,
+    "normal_terminal_received": true,
+    "observed_reaped_child_usage": {
+      "cpu_system_seconds": 0.101917,
+      "cpu_user_seconds": 0.467292,
+      "cumulative_reaped_child_peak_rss_kib": 16768
+    },
+    "observed_wait4_usage": {
+      "cpu_system_seconds": 0.101917,
+      "cpu_user_seconds": 0.467292,
+      "peak_rss_kib": 16768
+    },
+    "process_start_attempted": 1,
+    "process_started": 1,
+    "terminal_observed_stage": "normal_loop",
+    "terminal_unknown": false,
+    "wait4_attempted": 32,
+    "wait4_returned": 32,
+    "waited_process_peak_rss_kib": 16768,
+    "wall_timed_out": false,
+    "whole_child_tree_cpu_seconds": 0.569209,
+    "whole_child_tree_wall_seconds": 0.6538669980000122
+  }
+}
