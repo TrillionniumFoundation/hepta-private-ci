@@ -1,0 +1,25 @@
+# Native Owner Event 运行来源对齐
+
+本增量将 `tools/hcsn/leased_stem_20261230/model.py` 对齐到原事件资格实际使用的固定上游 `ce74c9f0c8a7d09748f91271f39b8fe4f5457853` 全文。候选为15886字节，SHA256 `886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1`，Git blob `c3feaf2f06fb22f424b668a4c3076c7284ff2ba9`。没有改写 Owner、新事件接口、来源守卫、runtime identity 公式或任何旧模型/数据库。
+
+## 为什么需要对齐
+
+Native Owner Event V1 的三阶段资格已实际通过，但研究发布分支的旧 model.py 为15362字节，严格来源守卫会拒绝该环境。完整17项来源检查为16同1异；加上原计划的AGENTS、R2和clock来源后20项仍只有这一个差异。13个新派生资格输入已在638c5937发布原字节。完整33项映射、解码文件及Git blob均核对；根独立重算33件来源身份，并从两个固定Git提交全文读取旧/新模型。
+
+## 唯一实现变化
+
+完整diff增加10行、删除2行；15个函数中只有Stem.edit的AST变化，其余模块AST相同。新增检查在proposal实际转成float32后拒绝非有限值和超过原max_norm的实际更新，并记录stored_update_norm与物化约束评估身份。原求解器、family切片、残差门、参数预算和只读加载规则保持原文。
+
+这里采用已经存在的固定上游正文；此前事件资格没有调用Stem.edit，不能把它记作这两条新增拒绝分支的动态测试。下一份独立激活/消费协议会另行验证实际编辑及新租约路径。本增量本身0候选导入、0模型forward、0训练、0资格重跑。
+
+## 持久对象与兼容性
+
+runtime identity覆盖完整model.py。按原NumPy2.3.5/x86_64/little编码重构，旧身份为`2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0`，对齐后为`a807389eda3ff4dbb142556dc4803024affc466e92242596dac998093e3e76fb`。这是字节编码复核，不是新机器运行。
+
+原旧HIA NPZ元数据与旧runtime相同；更新后按原加载规则拒绝。旧NPZ、State、Owner数据库和历史提交均保留，不自动改写成新profile。已实际通过的NumPy软件夹具绑定新runtime，并有21个数组原字节身份记录；它不代表旧HIA模型获准迁移。
+
+## 审阅与格式化
+
+根的ROOT_SOURCE_AND_FORMAT_REVIEW_V35.json核对两个远端正文、最小diff、函数AST、原字节及实际just fmt退出0。该命令在明确标识的合成文件投影运行，原配方不选择tools/hcsn下Python文件；它不提供Python lint、全仓CI或新提交动态资格。ROOT_CLOSURE_PIN_REVIEW_V35.json核对33个源/输入映射，完整工作线比对和实际来源信息单独保存在Library包。
+
+完整比对包为 `Hepta_Owner_Research_Runtime_Closure_Alignment_20261229_V1.zip`；Library ID为`libfile_fde3_f-d560f349dbb081918304cce8ec5a14e1_8da960a3c0b48191a74898256d846263`，76成员、454347字节，SHA256 `e09601e75782222c77e8bb6988d49578fd50d73d9567ded3a62e0364dd7c9a2b`。
