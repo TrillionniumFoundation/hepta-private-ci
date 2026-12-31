@@ -53,6 +53,16 @@ def process_identity(pid):
     return {"pid": int(pid), "pgid": os.getpgid(pid), "start_ticks": int(fields[19])}
 
 
+def owned_child_identity(child,parent_identity):
+    if process_identity(os.getpid()) != parent_identity:
+        raise RuntimeError("Owning parent identity changed")
+    fields = Path("/proc/"+str(child.pid)+"/stat").read_text().rsplit(")",1)[1].split()
+    group = os.getpgid(child.pid)
+    if int(fields[1]) != parent_identity["pid"] or int(fields[2]) != child.pid or group != child.pid:
+        raise RuntimeError("Worker is not this parent's direct session-leader child")
+    return {"pid":child.pid,"pgid":group,"start_ticks":int(fields[19])}
+
+
 def memory_snapshot():
     values = {}
     for line in Path("/proc/self/status").read_text().splitlines():
@@ -181,6 +191,10 @@ def worker(args):
     libc.fegetround.argtypes, libc.fegetround.restype = (), ctypes.c_int
     if libc.prctl(1, signal.SIGTERM, 0, 0, 0) != 0:
         raise OSError(ctypes.get_errno(), "PR_SET_PDEATHSIG failed")
+    actual_death_signal = ctypes.c_int(-1)
+    if (libc.prctl(2,ctypes.addressof(actual_death_signal),0,0,0) != 0
+            or actual_death_signal.value != int(signal.SIGTERM)):
+        raise RuntimeError("Actual PR_GET_PDEATHSIG does not match SIGTERM")
     if os.getppid() != args.parent_pid or libc.fegetround() != 0:
         raise RuntimeError("Owner changed or floating rounding mode is unregistered")
     work = Path(args.work).resolve()
@@ -199,7 +213,8 @@ def worker(args):
              "rlimit_cpu": list(resource.getrlimit(resource.RLIMIT_CPU)),
              "rlimit_fsize": list(resource.getrlimit(resource.RLIMIT_FSIZE)),
              "manifest_sha256": args.manifest_sha256, "verified_file_count": len(verified),
-             "parent_death_signal": "SIGTERM", "rounding_mode": libc.fegetround(),
+             "parent_death_signal":signal.Signals(actual_death_signal.value).name,
+              "parent_death_signal_number":actual_death_signal.value,"rounding_mode":libc.fegetround(),
              "scientific_module_imported": False}
     if (state["rlimit_as"] != [WORKER_BYTES, WORKER_BYTES]
             or state["rlimit_cpu"] != list(WORKER_CPU_SECONDS)
@@ -418,7 +433,9 @@ def execute(args):
     record = {"request_id":REQUEST_ID,"science_commit":SCIENCE_COMMIT,
               "stage":"preflight","science_gate_writes":0,"gate_write_intent":False,
               "timed_out":False,"cleanup":[],"source_manifest_sha256":args.manifest_sha256,
-              "science_accepted":False,"archive_failures":[]}
+              "science_accepted":False,"archive_failures":[],
+              "worker_creation_attempted":False,"worker_creation_returned":False,
+              "worker_creation_unknown":False}
     started = time.monotonic()
     def interrupted(signum,frame):
         raise TimeoutError("Owned parent termination signal "+str(signum))
@@ -476,11 +493,15 @@ def execute(args):
         with (work/"SCIENCE_STDOUT.txt").open("wb") as stdout,(work/"SCIENCE_STDERR.txt").open("wb") as stderr:
             child_started = time.monotonic()
             deadline = child_started+SCIENCE_WALL_SECONDS
+            record["worker_creation_intent"] = True
+            write_json(work/"WRAPPER_STATUS.json",record)
+            record["worker_creation_attempted"] = True
             child = subprocess.Popen(command,cwd=root,env=env,stdin=subprocess.DEVNULL,
                 stdout=stdout,stderr=stderr,pass_fds=(gate_read,),start_new_session=True)
+            record["worker_creation_returned"] = True
             os.close(gate_read)
             gate_read = None
-            child_identity = process_identity(child.pid)
+            child_identity = owned_child_identity(child,parent_identity)
             record["worker_identity"] = child_identity
             resource.setrlimit(resource.RLIMIT_AS,(parent_limit,parent_limit))
             resource.setrlimit(resource.RLIMIT_CPU,args.parent_cpu_limits)
@@ -510,6 +531,7 @@ def execute(args):
                     or state["rlimit_cpu"] != list(WORKER_CPU_SECONDS)
                     or state["rlimit_fsize"] != [WORKER_FILE_BYTES,WORKER_FILE_BYTES]
                     or state["scientific_module_imported"] is not False
+                    or state["parent_death_signal_number"] != int(signal.SIGTERM)
                     or state["rounding_mode"] != 0):
                 raise RuntimeError("Worker readiness receipt failed resource admission")
             handshake = {"request_id":REQUEST_ID,"manifest_sha256":args.manifest_sha256,
@@ -576,12 +598,22 @@ def execute(args):
                 except BaseException as error:
                     record["archive_failures"].append(failure(label+"_close",error))
                     record["science_accepted"] = False
+        record["worker_creation_returned"] = child is not None
+        record["worker_creation_unknown"] = record["worker_creation_attempted"] and child is None
+        if child is not None and child.poll() is None and child_identity is None:
+            try:
+                child_identity = owned_child_identity(child,parent_identity)
+                record["worker_identity"] = child_identity
+                record["worker_identity_recovered_from_direct_child"] = True
+            except BaseException as error:
+                record["worker_identity_recovery_failure"] = failure("direct_child_identity",error)
         try:
             record["cleanup"] = terminate_owned(child,child_identity)
         except BaseException as error:
             record["cleanup_failure"] = failure("owned_worker_cleanup",error)
             record["science_accepted"] = False
-        record["owned_worker_reaped"] = child is None or child.poll() is not None
+        record["owned_worker_reaped"] = (not record["worker_creation_attempted"] if child is None
+                                          else child.poll() is not None)
         if not record["owned_worker_reaped"]:
             record["science_accepted"] = False
         try:
@@ -619,7 +651,10 @@ def execute(args):
              "science_gate_writes":record["science_gate_writes"],
              "gate_write_intent":record["gate_write_intent"],
              "science_execution_id":record.get("science_execution_id"),
-             "owned_worker_reaped":record["owned_worker_reaped"],"archive":archive,
+             "owned_worker_reaped":record["owned_worker_reaped"],
+             "worker_creation_attempted":record["worker_creation_attempted"],
+             "worker_creation_returned":record["worker_creation_returned"],
+             "worker_creation_unknown":record["worker_creation_unknown"],"archive":archive,
              "elapsed_wrapper_seconds_including_archive":time.monotonic()-started,
              "archive_failures":record["archive_failures"]}
     try:
