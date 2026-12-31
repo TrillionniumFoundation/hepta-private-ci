@@ -230,6 +230,48 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         args,
                     )
 
+    def test_native_snapshot_generator_keeps_caller_configuration(self) -> None:
+        for runner_os, native_config, target in (
+            ("Linux", "ci-v8-native", "x86_64_unknown_linux_gnu"),
+            ("macOS", "ci-macos-native", "x86_64_apple_darwin"),
+        ):
+            env = {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                "RUNNER_OS": runner_os,
+                "BUILDBUDDY_API_KEY": "test-only-token",
+            }
+            args = [
+                "build",
+                f"--config={native_config}",
+                "--config=rusty-v8-upstream-libcxx",
+                "--config=v8-target-x64",
+                "--config=v8-native-mksnapshot",
+                f"//third_party/v8:rusty_v8_sandbox_release_pair_{target}",
+            ]
+            with self.subTest(runner_os=runner_os):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                    [
+                        args[0],
+                        "--config=buildbuddy-generic-native",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        *args[1:],
+                    ],
+                )
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        args, env | {"BUILDBUDDY_API_KEY": ""}
+                    ),
+                    args,
+                )
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        args + ["--remote_executor=grpcs://caller.example"], env
+                    ),
+                    "buildbuddy-generic",
+                )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",
