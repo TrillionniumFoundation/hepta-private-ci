@@ -1,0 +1,62 @@
+{
+  "checked_claims": [
+    "The inverse R32 bound is valid for every finite RNE output including gradual underflow.",
+    "Final-conversion error uses the joint stored-output norm and is counted once.",
+    "Pre-F32 body error has exact coefficient rho64=(1+delta)^4-1 and the stated full beta64.",
+    "Coercivity is derived on the actual stored sublevel without assuming ideal energy at most U.",
+    "The inherited head cutoff only restricts the domain; it does not duplicate the final F32 error.",
+    "V=0 is explicitly implemented; W=0 remains outside this interface.",
+    "All-feasible ideal lower bounds and admitted stored candidates remain external provenance premises."
+  ],
+  "files": [
+    {
+      "bytes": 9963,
+      "path": "storage_output_rounding_v2/THEORY_ZH.md",
+      "sha256": "2aa63275a83e7b933f70de1a12a45fbff1699bf4ce2c45cb5dd53e823c6c2f2b"
+    },
+    {
+      "bytes": 12010,
+      "path": "storage_output_rounding_v2/output_rounding_bounds.py",
+      "sha256": "8c06e50628ea4e89f9f04f099ef74f398b1742a4d322ad12c8780dd0faf3bbd3"
+    },
+    {
+      "bytes": 12447,
+      "path": "storage_output_rounding_v2/test_output_rounding.py",
+      "sha256": "f3ac6130d74b02752b948a38de91f120f0caf41342ec62f5454a353c1660dd40"
+    },
+    {
+      "bytes": 5717,
+      "path": "storage_output_rounding_v2/qualification_operator.py",
+      "sha256": "7f67b8b9b2a86e1f67a7d2409cb871052323584791f284f512b72fabfdfe4c97"
+    },
+    {
+      "bytes": 1054,
+      "path": "storage_output_rounding_v2/RECOVERY_HISTORY.json",
+      "sha256": "1d79311a28e04d1386d1505dee3d4f496a9ebf3df52c821d40f39851695e0bbf"
+    },
+    {
+      "bytes": 2514,
+      "path": "storage_output_rounding_v2/RECOVERY_RESULT_MANIFEST.json",
+      "sha256": "03f8b7eea6e9c0be8df89d346abe9c92456e5a6675765c1e060633b79fa99946"
+    },
+    {
+      "bytes": 5124,
+      "path": "storage_output_rounding_v2/recovery_qualification_v1/OPERATOR_RECEIPT.json",
+      "sha256": "f1e3a9e7006b804d877ca4fcabf3651053fda10ef4d623a674d408bff1027d9d"
+    }
+  ],
+  "qualification_accounting": {
+    "case_attempts": 24,
+    "distinct_cases": 12,
+    "old_22_23_6_suites_rerun": false,
+    "original_detailed_trace_available": false,
+    "recovery_complete_trace_available": true,
+    "rounds": 2
+  },
+  "remaining_execution_gate": "Read and freeze the minimal aggregate runner and its exact inherited-result bindings before one instantiation.",
+  "review_type": "independent algebra and implementation review, no rerun",
+  "reviewer": "root",
+  "schema": "hepta.root-static-review.v1",
+  "scientific_executions_in_review": 0,
+  "status": "accepted_for_aggregate_adapter_review"
+}

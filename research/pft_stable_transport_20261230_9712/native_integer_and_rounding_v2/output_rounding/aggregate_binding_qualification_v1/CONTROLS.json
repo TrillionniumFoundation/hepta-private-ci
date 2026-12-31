@@ -1,0 +1,222 @@
+{
+  "NPZ_reads": 0,
+  "candidate_constructions": 0,
+  "cases": [
+    {
+      "expected": "completed",
+      "name": "completed_public_receipts",
+      "outcome": "completed",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 89,
+        "checks_completed": 89,
+        "exact_records_attempted": 31,
+        "exact_records_completed": 31
+      }
+    },
+    {
+      "error": "prior child terminal unknown",
+      "expected": "rejected",
+      "name": "reject_unknown_terminal",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 17,
+        "checks_completed": 16,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "prior operator does not bind aggregate bytes",
+      "expected": "rejected",
+      "name": "reject_unlinked_result_bytes",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 22,
+        "checks_completed": 21,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "prior source/input identity mismatch: source:binding",
+      "expected": "rejected",
+      "name": "reject_changed_post_source",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 57,
+        "checks_completed": 56,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "parent identity mismatch",
+      "expected": "rejected",
+      "name": "reject_parent_identity",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 72,
+        "checks_completed": 71,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "ten-artifact identity mismatch",
+      "expected": "rejected",
+      "name": "reject_ten_artifact_identity",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 73,
+        "checks_completed": 72,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "six exact norms disagree",
+      "expected": "rejected",
+      "name": "reject_six_exact_norm_disagreement",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 79,
+        "checks_completed": 78,
+        "exact_records_attempted": 12,
+        "exact_records_completed": 12
+      }
+    },
+    {
+      "error": "candidate energy inconsistent",
+      "expected": "rejected",
+      "name": "reject_candidate_energy_disagreement",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 80,
+        "checks_completed": 79,
+        "exact_records_attempted": 22,
+        "exact_records_completed": 22
+      }
+    },
+    {
+      "error": "candidate u inconsistent",
+      "expected": "rejected",
+      "name": "reject_candidate_u_disagreement",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 81,
+        "checks_completed": 80,
+        "exact_records_attempted": 25,
+        "exact_records_completed": 25
+      }
+    },
+    {
+      "error": "full-family ideal lower inconsistent",
+      "expected": "rejected",
+      "name": "reject_ideal_all_lower_disagreement",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 82,
+        "checks_completed": 81,
+        "exact_records_attempted": 27,
+        "exact_records_completed": 27
+      }
+    },
+    {
+      "error": "invalid old lower transfer promotion",
+      "expected": "rejected",
+      "name": "reject_old_transfer_promoted",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 75,
+        "checks_completed": 74,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "prior core trace incomplete",
+      "expected": "rejected",
+      "name": "reject_incomplete_prior_core",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 70,
+        "checks_completed": 69,
+        "exact_records_attempted": 0,
+        "exact_records_completed": 0
+      }
+    },
+    {
+      "error": "canonical fraction invalid",
+      "expected": "rejected",
+      "name": "reject_noncanonical_fraction",
+      "outcome": "rejected",
+      "status": "passed",
+      "work": {
+        "checks_attempted": 79,
+        "checks_completed": 79,
+        "exact_records_attempted": 22,
+        "exact_records_completed": 21
+      }
+    }
+  ],
+  "cases_attempted": 13,
+  "cases_passed": 13,
+  "inner_cost": {
+    "peak_rss_kib": 12800,
+    "process_cpu_seconds": 0.019874423000000002,
+    "scope": "qualification body excluding interpreter startup; whole child measured by wrapper",
+    "wall_seconds": 0.021585225000308128
+  },
+  "inputs": [
+    {
+      "bytes": 41639,
+      "role": "aggregate",
+      "sha256": "024fa904be1fdf6555d9af06c705ea5f30e423fecd2bd02932f28f50df5616d7"
+    },
+    {
+      "bytes": 3025,
+      "role": "operator",
+      "sha256": "58366dcab4135e4612ff4a55f0ecde4ce55e2a981199bbd8eb0df24ad7e779b9"
+    }
+  ],
+  "model_forwards": 0,
+  "new_core_calls": 0,
+  "old_core_calls": 0,
+  "public_JSON_byte_reads": 89328,
+  "schema": "hepta.storage-output-rounding.new-binding-controls.v1",
+  "scope": "readonly validation of frozen public receipts plus in-memory mutated rejection cases; no old/new core execution",
+  "source_after": {
+    "aggregate_output_runner.py": {
+      "bytes": 17599,
+      "sha256": "13c7e3508b77698b917046853dc4dadefb7092e685aaf9a63a2da5a950ee3609"
+    },
+    "test_aggregate_output_binding.py": {
+      "bytes": 5903,
+      "sha256": "b587abeddf23907a199bc1d649aee72bf2a113eccc5274e8ae368378aed35ada"
+    }
+  },
+  "source_and_input_identities_unchanged": true,
+  "source_before": {
+    "aggregate_output_runner.py": {
+      "bytes": 17599,
+      "sha256": "13c7e3508b77698b917046853dc4dadefb7092e685aaf9a63a2da5a950ee3609"
+    },
+    "test_aggregate_output_binding.py": {
+      "bytes": 5903,
+      "sha256": "b587abeddf23907a199bc1d649aee72bf2a113eccc5274e8ae368378aed35ada"
+    }
+  },
+  "status": "passed"
+}

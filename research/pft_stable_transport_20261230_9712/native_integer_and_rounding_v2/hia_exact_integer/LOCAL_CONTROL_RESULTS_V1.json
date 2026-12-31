@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "counts": {
+    "u32_comparison_cases": 6689,
+    "u64_comparison_cases": 6689,
+    "u64_high_only_cases": 36,
+    "frozen_native_workload_local_cases": 96
+  },
+  "invalid_inputs_rejected": 4,
+  "source_before": [
+    {
+      "path": "build_sources.py",
+      "bytes": 6779,
+      "sha256": "3db8107d108a3d2f56f076cc25025ea5ad5e50fdb656bc77249c39a8de58c0f6"
+    },
+    {
+      "path": "test_local_integer.py",
+      "bytes": 4724,
+      "sha256": "3775699c430a9f7c6d605782a973e91d9a40cc246c3571f60271d3ecc9419b6f"
+    },
+    {
+      "path": "COMPARE_U32_PRODUCTS.core.json",
+      "bytes": 1910,
+      "sha256": "f60991c05edb13695f8440b658a12f025afeb248984072c97ae8e3e04be9cd33"
+    },
+    {
+      "path": "COMPARE_U64_PRODUCTS_PROPOSAL.core.json",
+      "bytes": 3946,
+      "sha256": "24448f579f54653e3bb8c390eb97161c656386309ff5c1fca4ab09baca142f29"
+    },
+    {
+      "path": "WORKLOAD_U32_V1.json",
+      "bytes": 13184,
+      "sha256": "d685967840d2c5e13650c192b4f88c4935a90fd72c0cfcd8da7aae3453c57751"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "build_sources.py",
+      "bytes": 6779,
+      "sha256": "3db8107d108a3d2f56f076cc25025ea5ad5e50fdb656bc77249c39a8de58c0f6"
+    },
+    {
+      "path": "test_local_integer.py",
+      "bytes": 4724,
+      "sha256": "3775699c430a9f7c6d605782a973e91d9a40cc246c3571f60271d3ecc9419b6f"
+    },
+    {
+      "path": "COMPARE_U32_PRODUCTS.core.json",
+      "bytes": 1910,
+      "sha256": "f60991c05edb13695f8440b658a12f025afeb248984072c97ae8e3e04be9cd33"
+    },
+    {
+      "path": "COMPARE_U64_PRODUCTS_PROPOSAL.core.json",
+      "bytes": 3946,
+      "sha256": "24448f579f54653e3bb8c390eb97161c656386309ff5c1fca4ab09baca142f29"
+    },
+    {
+      "path": "WORKLOAD_U32_V1.json",
+      "bytes": 13184,
+      "sha256": "d685967840d2c5e13650c192b4f88c4935a90fd72c0cfcd8da7aae3453c57751"
+    }
+  ],
+  "wall_ns": 325869575,
+  "process_cpu_ns": 325860069,
+  "maxrss_kib": 11904,
+  "scope": "local Python opcode interpreter against unbounded-integer oracle; not HIA admission or native execution",
+  "native_calls": 0,
+  "models": 0,
+  "npz_loads": 0
+}
