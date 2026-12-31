@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [190ee351](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/190ee3510770dfcc8a4cbb990c3b9193215584cc)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [45441a24](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/45441a2417dfdabac4acd086cc708d1e2d2f9c19)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第十八小时核验](CHECKPOINT_18H_ZH.md)含[两次原 VM 选址](nh_resident_zh.md)、[合成约束与原隐藏卷](nx_resident_zh.md)、[子代合并反例](guard_product_zh.md)、[连续反馈与稀疏后验复算](route_window_cpu_zh.md)、[注意力计票对照](vision_attention_zh.md)及[未见说话人交付](saycomp_scores_zh.md)。原始识别失败仍阻止自动晋级。
 
 [第十七小时核验](CHECKPOINT_17H_ZH.md)覆盖[实体反馈](feedback_zh.md)、[跨题库退化](feedback_sv_zh.md)、[第三来源](ap_results_zh.md)、[多机交付](joinrun_live_zh.md)、[反馈写回](joinrun_bank_zh.md)、[逐题切换](pair_physical_zh.md)与[双模态交付失败](audcard_scores_zh.md)。另见[主线增量审计](route_delta_ZH.md)、[48 列预算证书](route_joint_ZH.md)和[五档交付对照](audcard_gate_rated_zh.md)。后面三项晚于本次清单边界。
 
