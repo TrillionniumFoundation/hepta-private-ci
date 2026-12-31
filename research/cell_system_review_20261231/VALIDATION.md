@@ -184,7 +184,7 @@ canonical DEVELOPMENT原定只读memory retrieval ranking→真实outcome→dela
 Agentd消费端构建与本地HIA能力发现的限定观察见[CONSUMER_AND_HIA_LIMITATIONS.json](rust_readback_validation/CONSUMER_AND_HIA_LIMITATIONS.json)：43个直接非可选本地依赖、含开发/目标配置的保守167节点闭包只是依赖盘点；本轮未编译Agentd。隔离Mac的PATH和两个已观察bundle未确认正式HIA CLI，不代表其他位置不存在编译器。
 
 
-## 8. HX 固定 BASE：原始科学结果与独立产物审核
+## 9. HX 固定 BASE：原始科学结果与独立产物审核
 
 后续实际结果提交为 bfaa82c4aab297a397be453ef85e55054c0016ed；本审核读取固定 22d8988d0e3186328a0d6f5919c100c4e7e69e35 的产物。原科学源码 93bbb130433dc0a2579e82bfa99a7682cee342ec；一次 HeptaRuntime Colab CPU 科学执行，原资格12/12，accepted，科学37.542591072秒，原回执COLLECTED/released。早期STATUS的零执行是冻结时历史，不修改原文件来抹去该时序。
 
@@ -193,3 +193,24 @@ Agentd消费端构建与本地HIA能力发现的限定观察见[CONSUMER_AND_HIA
 新增审核科学调用为0。它核对原始字节、覆盖、保存结构和以保存解析包含为前提的精确代数；不声称独立重证导数区间包含、Taylor/Horner引理、任意参数场、HIA或Agentd资格。固定BASE的数值资格也不覆盖R4高hazard任务失败。原始失败尝试和最初展示检查差异均保留。
 
 完整数据见[HX_RAW_ARTIFACT_RECHECK.json](HX_RAW_ARTIFACT_RECHECK.json)、[HX_RAW_LEAF_RECHECK.json](HX_RAW_LEAF_RECHECK.json)；先期摘要结果及差异见[HX_PUBLISHED_RESULT_RECHECK.json](HX_PUBLISHED_RESULT_RECHECK.json)和[INITIAL](HX_PUBLISHED_RESULT_RECHECK_INITIAL.json)。复核源码与复现输入布局见[hx_review](hx_review/README.md)。
+
+
+## 10. 新公开 Stem 恢复材料：原结果与只读复核
+
+固定读取提交22a62c087c762fca659cab72eca42a950763a31f。当前35文件和历史589c5815的102文件全部按Git blob与SHA256核对；INPUTS、BASELINES、EPISODES三份gzip逐条读取，1,536条记录为768个独立镜像对，重算102个actor×family汇总。实际F32编辑为transition的12个字，168个参数总数不变。38项保存记录检查通过；本次forward/随机/训练/HIA/provider执行均为0。
+
+原numeric_base与numeric_h25任务保持门均失败：二者markov_iid相对原HCSN fast回退4.6875pp，h25另在high_hazard回退3.90625pp。均值和两者相同的1,362/1,536正确总数不覆盖逐族门。新增独立样本为0。原300.874901493秒已包含275.277742433秒baseline子进程，不能相加。
+
+原native摘要报告95次owned调用，其中60次Q30资格与35次集成，另9个admission cases不计入。旧438资格未继承；本次未取得该公开目录之外的原image/call logs，属于保存摘要和源字节审核。原semantic的rounded-reset mean展示上界比精确序列化端点误差小4.649912e−111；精确端点重算仍远低6.6e−6原门，接受结果不变。
+
+R5 nonnegative posterior的固定保存观察仍为UNKNOWN：取消意图不等于已终止/释放，LP调用次数为null，不填0。本次未fresh查询或重新派发。完整解释及实际标准库检查器见[STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)与[stem_review/README.md](stem_review/README.md)。
+
+## 11. 持续反馈与参数写入包围：数学复核
+
+本轮重新检查有限时间Volterra索引、再生卷积条件、饱和尾的三相分类及正均值积分，提出严格负c写入区间的频率上下界，并经独立公式审查。固定D/ε/L/a/h、固定c模型族是必要条件；有界静态内区余项进入额外指数界。时间离散、在线时变耦合和参数切换后的非再生状态另立义务。
+
+后续固定d4ab74e的R8 rate_core.py和理论已读：反向正一阶系统、32阶有理残差、完整52次残差项、固定c盒与返回浮点舍入有明确实现；STATUS仍为source_under_review/scientific_runs=0。未运行该core、积分、求根、随机过程或native写入，不报告新的数值资格。公式对象与实现计划见[HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md)。
+
+## 12. 原HIA请求后续只读观察
+
+UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UNKNOWN。一次误去除末尾换行的观察被幂等绑定拒绝，随后已按原字节恢复观察；该拒绝没有产生新操作。安装能力manifest的发现不改变原任务状态。26-op仍无native admission/execution。原请求身份、完整回执和执行环境保存在私密证据，公开结论不推测未返回的终态。

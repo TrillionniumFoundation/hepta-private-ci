@@ -17,6 +17,10 @@
 | [HX_RAW_ARTIFACT_RECHECK_ZH.md](HX_RAW_ARTIFACT_RECHECK_ZH.md) | 固定 BASE 的真实 Colab 结果、原 ZIP/完整叶覆盖/全部失败尝试及精确保存误差复核 |
 | [HX_PUBLISHED_RESULT_RECHECK_ZH.md](HX_PUBLISHED_RESULT_RECHECK_ZH.md) | 先期摘要与六源身份核验；保留近似展示的一个 ULP 差异 |
 | [hx_review/README.md](hx_review/README.md) | 纯标准库复核脚本、固定输入布局与复现范围 |
+| [STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md) | 新公开 belief/semantic/native 恢复材料、两项任务门失败与 38 项保存记录复核 |
+| [stem_review/README.md](stem_review/README.md) | 固定 137 文件索引、实际标准库检查器及复现输入布局 |
+| [HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md) | 有限时间展开、长期发放三相与尾漂移写入区间的频率包围 |
+| [FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md](FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md) | 新参数区间公式的独立复核及实际模型族限定 |
 | [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
 | [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
 | [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
@@ -36,7 +40,11 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
 
-并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7节。
+并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7、9节。
+
+最新公开的 belief 恢复材料另有 1,536 条轨迹：numeric_base 与 numeric_h25 都为 1,362 条正确，但原逐族任务门均失败，新增独立样本为 0。原 native 摘要报告 95 次 owned 调用；本次逐字节核验源码、模型和完整 gz 记录，没有再运行机器码。固定 22a62c0 的 35 文件与历史 589c5815 的 102 依赖、38 项保存记录检查一致。详见[恢复材料审核](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)。
+
+连续反馈的时间域与稳态公式进一步明确了 Cell 的工作区：负尾漂移可有有限均值持续发放；零尾漂移为无限均值临界；正尾漂移最终停止发放。新写入区间公式同时限制场误差与实际 c 的误差，内区余项和时间离散分别入账。后续 d4ab74e 中 R8 直接反演 core 仍为 source_under_review、scientific_runs=0；本目录不以源码冻结代替数值资格。
 
 ## 固定身份与发布
 

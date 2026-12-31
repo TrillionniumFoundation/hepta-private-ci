@@ -1,0 +1,476 @@
+{
+  "schema": "hepta.stem-recovery-published-record-recheck.v1",
+  "fixed_source_ref": "22a62c087c762fca659cab72eca42a950763a31f",
+  "audit_scope": "Saved bytes, exact identities, JSONL reaggregation and finite reported-budget arithmetic only.",
+  "audit_model_forward_calls": 0,
+  "audit_native_calls": 0,
+  "audit_rng_draws": 0,
+  "audit_training_calls": 0,
+  "audit_provider_calls": 0,
+  "new_independent_samples": 0,
+  "status": "passed_saved_record_checks",
+  "checks": [
+    {
+      "name": "fixed_git_blob_sha256_readback",
+      "passed": true,
+      "detail": {
+        "files": 35,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "protocol_result_byte_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "result_prior_review_byte_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "provenance_sidecar_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "historical_manifest_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "numeric_source_identity",
+      "passed": true,
+      "detail": {
+        "files": 6,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "native_source_identity",
+      "passed": true,
+      "detail": {
+        "files": 13,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "semantic_operator_source_identity",
+      "passed": true,
+      "detail": {
+        "files": 2
+      }
+    },
+    {
+      "name": "102_historical_files_pinned_readback",
+      "passed": true,
+      "detail": {
+        "commit": "589c5815f21d8612d0dcc931cd27a98addd58649",
+        "files": 102,
+        "extensions": {
+          ".py": 98,
+          ".npz": 2,
+          ".hepta": 2
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "name": "98_git_python_plus_2_local_empty_markers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw_hash.INPUTS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw_hash.BASELINES",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw_hash.EPISODES",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw_lengths_and_input_identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_saved_episode_and_baseline_bindings",
+      "passed": true,
+      "detail": {
+        "records": 1536,
+        "issues": []
+      }
+    },
+    {
+      "name": "exact_mirror_pairs_and_independent_seed_count",
+      "passed": true,
+      "detail": {
+        "pairs": 768,
+        "issues": []
+      }
+    },
+    {
+      "name": "all_actor_family_counts",
+      "passed": true,
+      "detail": {
+        "families": 6,
+        "actors": 17,
+        "actor_family_cells": 102
+      }
+    },
+    {
+      "name": "18_recorded_historical_count_references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "declared_deltas.numeric_base",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "declared_deltas.numeric_h25",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_finite_quality_gates_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hazard_edit_repairs_regressions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unknown_bayes_decision_equality_only",
+      "passed": true,
+      "detail": {
+        "decisions": 1536,
+        "max_score_difference": 6.363488923910587e-05
+      }
+    },
+    {
+      "name": "saved_logical_call_accounting",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery_scope_not_new_samples_or_adoption",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "elapsed_contains_baseline",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "weights.numeric_base",
+      "passed": true,
+      "detail": {
+        "artifact_sha256": "6b7c3b48c0550632a8d1b38d3d8afe1d2f3735bd4df00814cb8310ea9631bab7",
+        "raw_f32_sha256": "c323c8496a2c167d5f6cc291f3aa05520185323600b2a9c0608134d306a8c62a",
+        "identity": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+        "parameters": 168
+      }
+    },
+    {
+      "name": "weights.numeric_h25",
+      "passed": true,
+      "detail": {
+        "artifact_sha256": "4696fe09ac5ac02e9007203144ca2f9800b9fa09e6fe07cef4477f5d9d27a47d",
+        "raw_f32_sha256": "2601235b83f7d7eb68218e3728b8098f04085eef1bd17199e6df5ca2c2913343",
+        "identity": "599c7608fe14c868f19f9954e97862791582327a78ac670a3084af4112a53cf0",
+        "parameters": 168
+      }
+    },
+    {
+      "name": "actual_weight_edit_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_and_task_model_identity_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_summary_call_arithmetic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_reported_finite_precision_gate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_summary_binding_and_release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_recovery_does_not_inherit_old_qualification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "semantic_saved_f32_and_interval_budget_consistency",
+      "passed": true,
+      "detail": {
+        "cases": 6,
+        "intervals": 9,
+        "issues": []
+      }
+    },
+    {
+      "name": "semantic_saved_accept_reject_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "semantic_no_training_or_new_sample_claim",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "r5_saved_unknown_not_succeeded_or_released",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "source_scope": {
+    "fixed_files": 35,
+    "numeric_sources": 6,
+    "native_sources": 13,
+    "semantic_operator_sources": 2,
+    "historical_files": 102,
+    "historical_extensions": {
+      ".py": 98,
+      ".npz": 2,
+      ".hepta": 2
+    },
+    "local_import_markers": 2,
+    "strict_all_100_python_files_historical": false
+  },
+  "original_record_hashes": {
+    "INPUTS": {
+      "bytes": 264408,
+      "sha256": "6e0ebf8505954814e483ec29ec76d6a574aed7a60242c73294cb58ad3af2be49"
+    },
+    "BASELINES": {
+      "bytes": 689935,
+      "sha256": "102bd26fe479a37fcb39e45ea2bf8028f5894760ca68e8c5b7b80c5cc7781ce4"
+    },
+    "EPISODES": {
+      "bytes": 1155095,
+      "sha256": "acbff0d59e5c3296bc90977a9f061feb915570552c0231670740477ad078a388"
+    }
+  },
+  "task_rows": [
+    {
+      "candidate": "numeric_base",
+      "family": "static_iid",
+      "successful": 244,
+      "baseline_successful": 186,
+      "denominator": 256,
+      "delta_pp": "725/32",
+      "gate_minimum_pp": 5,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_base",
+      "family": "markov_iid",
+      "successful": 198,
+      "baseline_successful": 210,
+      "denominator": 256,
+      "delta_pp": "-75/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": false
+    },
+    {
+      "candidate": "numeric_base",
+      "family": "forced_iid",
+      "successful": 236,
+      "baseline_successful": 240,
+      "denominator": 256,
+      "delta_pp": "-25/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_base",
+      "family": "static_long_shift",
+      "successful": 234,
+      "baseline_successful": 166,
+      "denominator": 256,
+      "delta_pp": "425/16",
+      "gate_minimum_pp": 5,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_base",
+      "family": "markov_high_hazard",
+      "successful": 200,
+      "baseline_successful": 204,
+      "denominator": 256,
+      "delta_pp": "-25/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_base",
+      "family": "double_switch",
+      "successful": 250,
+      "baseline_successful": 246,
+      "denominator": 256,
+      "delta_pp": "25/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "static_iid",
+      "successful": 244,
+      "baseline_successful": 186,
+      "denominator": 256,
+      "delta_pp": "725/32",
+      "gate_minimum_pp": 5,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "markov_iid",
+      "successful": 198,
+      "baseline_successful": 210,
+      "denominator": 256,
+      "delta_pp": "-75/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": false
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "forced_iid",
+      "successful": 238,
+      "baseline_successful": 240,
+      "denominator": 256,
+      "delta_pp": "-25/32",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "static_long_shift",
+      "successful": 238,
+      "baseline_successful": 166,
+      "denominator": 256,
+      "delta_pp": "225/8",
+      "gate_minimum_pp": 5,
+      "family_gate_passed": true
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "markov_high_hazard",
+      "successful": 194,
+      "baseline_successful": 204,
+      "denominator": 256,
+      "delta_pp": "-125/32",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": false
+    },
+    {
+      "candidate": "numeric_h25",
+      "family": "double_switch",
+      "successful": 250,
+      "baseline_successful": 246,
+      "denominator": 256,
+      "delta_pp": "25/16",
+      "gate_minimum_pp": -2,
+      "family_gate_passed": true
+    }
+  ],
+  "aggregate_successes": {
+    "hcsn_fast": 1252,
+    "numeric_base": 1362,
+    "numeric_h25": 1362,
+    "unknown_bayes": 1362
+  },
+  "edit_changes": {
+    "repairs_by_family": {
+      "static_iid": 0,
+      "markov_iid": 0,
+      "forced_iid": 2,
+      "static_long_shift": 4,
+      "markov_high_hazard": 2,
+      "double_switch": 0
+    },
+    "regressions_by_family": {
+      "static_iid": 0,
+      "markov_iid": 0,
+      "forced_iid": 0,
+      "static_long_shift": 0,
+      "markov_high_hazard": 8,
+      "double_switch": 0
+    },
+    "total_repairs": 8,
+    "total_regressions": 8
+  },
+  "original_logical_call_counts": {
+    "historical_hcsn_core": 248832,
+    "numeric_transition": 247680,
+    "divided_rechecks": 24,
+    "caution": "These are source-defined logical counts, not all primitive/filter operations."
+  },
+  "original_elapsed_seconds": {
+    "baseline": 275.27774243300155,
+    "whole_recovery": 300.8749014929999,
+    "semantic_recovery": 15.915907359998528,
+    "baseline_is_part_of_whole": true,
+    "native_elapsed_not_in_public_summary": true
+  },
+  "native_original_report": {
+    "owned_calls": 95,
+    "qualification_calls": 60,
+    "integration_calls": 35,
+    "additional_admission_cases_not_execution_count": 9,
+    "raw_call_log_read": false,
+    "executable_image_bytes_read": false,
+    "reported_max_f64_abs_error": 3.972885976536583e-08
+  },
+  "semantic_decimal_display_observation": [
+    {
+      "case": "reset_rounded_parameters",
+      "quantity": "mean",
+      "difference": "581239/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "gate_still_passed": true
+    }
+  ],
+  "r5_status": {
+    "fixed_source": "a0f26b0d7d3348697b6d3c2f37f0d4451416f6e7",
+    "scientific_outcome": "unknown",
+    "scientific_lp_calls": null,
+    "scientific_resubmissions": 0,
+    "cancel_intent_recorded": true,
+    "stopped_confirmed": false,
+    "resource_release_confirmed": false,
+    "fresh_provider_observation_by_this_audit": false
+  },
+  "limitations": [
+    "This audit did not rerun models, interval/quadrature proofs, HIA compilation or native execution.",
+    "Same-seed recovery adds zero independent samples. 1536 records are 768 mirrored pairs, 128 pairs per family.",
+    "The 18 historical reference counts derive from the preserved observed-output reference; lost historical raw files are not recreated originals.",
+    "Divided posterior traces are absent; the 24-case bit-identity flag is not independently re-established here.",
+    "The native public summary is consistent with its published source and model bytes; its private raw calls and machine-code images were not fetched.",
+    "Protocol before-run flags do not supply an independently audited immutable timestamp.",
+    "R5 recovery observations are historical saved control records, not a fresh provider status observation."
+  ]
+}
