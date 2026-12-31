@@ -1,8 +1,8 @@
 {
   "schema": "hepta.published-head-adoption.source-scope.v1",
   "base_commit": "3ace02f432189cd09e35619469708c59909ab342",
-  "source_commit": "a80c50e85887cf258dd26a71cdd547d1d340741b",
-  "source_tree": "101f85c801f3b1fbf9be44b41350423b722eb070",
+  "source_commit": "ddc54166f9cb87e336ac616136c25af5c6a4f9a5",
+  "source_tree": "3e2b0f2751a9d7aa8dfd99b73439caed7f4c693b",
   "branch": "feature/native-head-adoption-20261230-b949",
   "stages": [
     {
@@ -29,6 +29,16 @@
       "commit": "a80c50e85887cf258dd26a71cdd547d1d340741b",
       "scope": "two independent-turn integration regressions and shared fixture extension",
       "full_readback_files": 8
+    },
+    {
+      "commit": "dd26c8735532c13f93577609f92382e408d80c63",
+      "scope": "two fresh single-revocation subcases and actual next-input old/new coefficient logits",
+      "full_readback_files": 2
+    },
+    {
+      "commit": "ddc54166f9cb87e336ac616136c25af5c6a4f9a5",
+      "scope": "source comment states three independent paired-turn fixtures",
+      "full_readback_files": 1
     }
   ],
   "files": [
@@ -58,7 +68,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/adoption_tests.rs",
-      "git_blob_sha1": "105421f65a66a9ccd51975a7ce949d9cd09d423d"
+      "git_blob_sha1": "8801b4933cfc990ed836d3644b836d39494499a5"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_q24_adoption_controls.rs",
@@ -70,7 +80,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_q24_adoption_next_request.rs",
-      "git_blob_sha1": "6ab03324716bd3a7567869ec8b86ce8ae3dc701f"
+      "git_blob_sha1": "699c102ef3ab237999e6422cd269fc64e8842c91"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/support/native_q24_live_fixture.rs",
@@ -126,7 +136,9 @@
     "final_file_blob_checks": 22,
     "git_apply_check_exit_code": 0,
     "meaning": "source identity and patch applicability only",
-    "check": "Generated full source delta checked against nine blob-verified modified baseline files and thirteen absent new paths; git apply --check returned 0."
+    "check": "Generated full source delta checked against nine blob-verified modified baseline files and thirteen absent new paths; git apply --check returned 0.",
+    "checked_source_commit": "dd26c8735532c13f93577609f92382e408d80c63",
+    "later_change": "The final source differs only by the paired-turn fixture count comment; its full content/blob was separately read back."
   },
   "native_validation": {
     "status": "NOT_EXECUTED_FOR_THIS_SOURCE",
@@ -149,12 +161,25 @@
     "final_lint_format": "After successful assigned tests, use repository just fix/fmt gates. Do not rerun tests after those final mutations."
   },
   "independence": {
-    "teacher_captures_per_new_test": 2,
     "actual_executed_captures_for_this_source": 0,
     "science_quality_experiments_started": 0,
     "source_dataset_retrains_started": 0,
     "cargo_or_bazel_dependency_changes": 0,
-    "declared_captures_if_both_new_tests_run": 4
+    "declared_captures_if_both_new_tests_run": 6,
+    "teacher_captures_by_new_top_level_test": [
+      {
+        "test": "adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "fresh_cases": 1,
+        "captures_per_case": 2,
+        "total_captures": 2
+      },
+      {
+        "test": "adoption_tests::adopted_native_use_rechecks_training_source_next_source_and_actual_withdrawal_owner",
+        "fresh_cases": 2,
+        "captures_per_case": 2,
+        "total_captures": 4
+      }
+    ]
   },
   "limits": [
     "Explicit in-process mutable owner context; no automatic CLI/provider installation.",
@@ -166,5 +191,12 @@
     "Numeric tensors, teacher labels, authority keys and calibration are explicit fixtures; no pretrained model or independent quality evidence.",
     "Prediction attempt cost excludes initial Replay reads and historical Encoder/capture work; no total PoUW accounting claim."
   ],
-  "validation_limit": "The next-source revocation in the second test occurs after training-source revocation; that final assertion is a both-revoked rejection, not an isolated next-source single-failure experiment."
+  "resolved_review_gap": {
+    "original_source": "a80c50e85887cf258dd26a71cdd547d1d340741b",
+    "finding": "The second source rejection was masked by an already revoked training source.",
+    "fix_source": "dd26c8735532c13f93577609f92382e408d80c63",
+    "isolation": "Fresh complete owner/capture/adoption fixture per Training or NextInput subcase; only one grant revoked; the other remains actually revalidated before and after failure; Source error with no head owner attempt.",
+    "numeric_difference": "The genuine next-generation batch is unchanged. Old serving evaluate must reject GenerationMismatch. Independent one-scalar raw-Q24 coefficient evaluation compares old/new logits on the same real feature; actual new-head logits equal the new arithmetic and differ from old.",
+    "result_status": "SOURCE_FIXED_NATIVE_EXECUTION_PENDING"
+  }
 }
