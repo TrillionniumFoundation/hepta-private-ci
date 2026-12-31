@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.leased-qnn.host-qualification.v2",
+  "passed": true,
+  "phone_operations": 0,
+  "qnn_runtime_calls": 0,
+  "real_htp_support_qualified": false,
+  "ordinary_app_admission_implemented": false,
+  "commands": [
+    {
+      "name": "numeric-compile",
+      "returncode": 0
+    },
+    {
+      "name": "numeric",
+      "returncode": 0
+    },
+    {
+      "name": "graph-compile",
+      "returncode": 0
+    },
+    {
+      "name": "graph",
+      "returncode": 0
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_host.so",
+      "bytes": 203304,
+      "sha256": "f66bdb8aae72395efb5c4b858cf08e827c6d776af836e3cf2de94e781ed4b47e"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_fp16_math.so",
+      "bytes": 191888,
+      "sha256": "d4c0813ffc6bf82c7dc43c32396fa6be01557e8e08c5b1fbfbbb3dd81df6ebae"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/sequences-f64.bin",
+      "bytes": 4854762,
+      "sha256": "2bba29ef17c67a2fba447ca0aed60e1fcb83743cafc0d4771af1b375cb49c3ac"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_half.h",
+      "bytes": 1329,
+      "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.c",
+      "bytes": 6660,
+      "sha256": "a17a5510e4d108b4374376cb2e1a68244c7feb9392f2ef5b6d5bece79993327d"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.h",
+      "bytes": 2605,
+      "sha256": "77cffd288522a70ca41179bd8c96c0c2496dabe07ac05e0e2bd8d213e73df7dc"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.c",
+      "bytes": 1044,
+      "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.h",
+      "bytes": 380,
+      "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_precision.c",
+      "bytes": 793,
+      "sha256": "7adf995ffc97174d165fa614fd420e4e23bd30d582e311e5f21fe705ebc066b1"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.c",
+      "bytes": 19313,
+      "sha256": "f04ce0b01c49d8bda8b23e99cdbcd970f43d2dac53b2a4030693448ff6d9267f"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.h",
+      "bytes": 2772,
+      "sha256": "decc5c497a0ac9a6891fed3f4d7cdc39805f696bbe30e98542944c543b10b8f0"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/tests/host_numeric_r5.c",
+      "bytes": 10188,
+      "sha256": "f9034aed1dcda7e4626c94f51cf6bc4855565dc34bafc895b54c67b0e7525202"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/tests/host_qnn_graph_r6.c",
+      "bytes": 21469,
+      "sha256": "dfdb10f207e9e2006f875899ef03c4e0c9db1b07ed658373c66fe7658bc74b90"
+    }
+  ],
+  "build_result": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/RESULT.json",
+    "bytes": 12070,
+    "sha256": "4d798b2892ea175668e1d224ac1b4bc8639a62e69da901e1d702aa6d39cc078e"
+  },
+  "numeric": {
+    "schema": "hepta.leased-qnn.host-numeric-qualification.v1",
+    "passed": true,
+    "host_assertions": 32483,
+    "qnn_runtime_calls": 0,
+    "phone_operations": 0,
+    "actual_htp_executed": false,
+    "synthetic_sequences": true,
+    "original_oracle_tolerance": [
+      3e-12,
+      3e-12
+    ],
+    "unchanged_mixed_tolerance": [
+      3e-05,
+      3e-05
+    ],
+    "profiles": [
+      {
+        "profile": "HOST_F32_SEPARATE",
+        "events": 1344,
+        "scalars": 557760,
+        "phone_scalars": 37632,
+        "violations": 0,
+        "phone_violations": 0,
+        "max_state_abs_error": 7.524128564639909e-08,
+        "max_feature_abs_error": 4.680712675231291e-07,
+        "max_original_output_abs_error": 4.044109704892662e-07,
+        "max_phone_output_abs_error": 5.601188952653047e-07,
+        "passes_unchanged_mixed_tolerance": true,
+        "actual_htp_rounding_simulated": false
+      },
+      {
+        "profile": "HOST_F32_FMA",
+        "events": 1344,
+        "scalars": 557760,
+        "phone_scalars": 37632,
+        "violations": 0,
+        "phone_violations": 0,
+        "max_state_abs_error": 8.556543973359254e-08,
+        "max_feature_abs_error": 4.841550731438105e-07,
+        "max_original_output_abs_error": 3.698036294963458e-07,
+        "max_phone_output_abs_error": 4.2387933985033044e-07,
+        "passes_unchanged_mixed_tolerance": true,
+        "actual_htp_rounding_simulated": false
+      },
+      {
+        "profile": "HOST_F16_STORAGE_F32_ACCUMULATION",
+        "events": 1344,
+        "scalars": 557760,
+        "phone_scalars": 37632,
+        "violations": 88771,
+        "phone_violations": 2573,
+        "max_state_abs_error": 0.00014230243718921232,
+        "max_feature_abs_error": 0.0008669108224970135,
+        "max_original_output_abs_error": 0.000726216556604542,
+        "max_phone_output_abs_error": 0.0009525030854424799,
+        "passes_unchanged_mixed_tolerance": false,
+        "actual_htp_rounding_simulated": false
+      },
+      {
+        "profile": "HOST_F16_EACH_PRODUCT_AND_ACCUMULATION",
+        "events": 1344,
+        "scalars": 557760,
+        "phone_scalars": 37632,
+        "violations": 176894,
+        "phone_violations": 3297,
+        "max_state_abs_error": 0.0006786143076744633,
+        "max_feature_abs_error": 0.0035475817674190946,
+        "max_original_output_abs_error": 0.0034168525605725586,
+        "max_phone_output_abs_error": 0.0038642965449293687,
+        "passes_unchanged_mixed_tolerance": false,
+        "actual_htp_rounding_simulated": false
+      }
+    ],
+    "stable_gain_all_f16_theta_negative": {
+      "frozen_modes": 5,
+      "weighted_memory_error": 0.07532272213976667
+    },
+    "f16_request_is_not_numerically_admitted": true,
+    "no_mobile_backend_adoption": true
+  },
+  "actual_host_numeric_library": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_host.so",
+    "bytes": 203304,
+    "sha256": "f66bdb8aae72395efb5c4b858cf08e827c6d776af836e3cf2de94e781ed4b47e"
+  },
+  "graph": {
+    "schema": "hepta.leased-qnn.synthetic-api-qualification.v1",
+    "passed": true,
+    "host_assertions": 9198,
+    "real_qnn_runtime_loaded": false,
+    "actual_graph_finalize_executed": false,
+    "synthetic_provider_and_profile": true,
+    "phone_operations": 0,
+    "precision_request_count": 2,
+    "no_precision_fallback": true,
+    "late_or_retired_outputs_discarded": true,
+    "context_free_before_static_storage_free": true
+  },
+  "fp32_math_unsupported": true,
+  "f32_controls_are_host_only": true,
+  "scope": "Actual compiled candidate C and immutable reference trajectories with explicit HOST arithmetic/API fixtures; no HTP device execution.",
+  "not_qualified": [
+    "F16 numerical adoption under unchanged tolerance",
+    "Either explicit tensor-I/O profile on real FP16-math HTP",
+    "ordinary App/HIA admission and JNI bridge",
+    "actual leased stem phone-head business workflow",
+    "NPU performance"
+  ]
+}

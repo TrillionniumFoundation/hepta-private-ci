@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.leased-qnn.host-build.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "qnn_runtime_calls": 0,
+  "actual_backend_validation_executed": false,
+  "actual_graph_finalize_executed": false,
+  "weights_modified": false,
+  "fallback_implemented": false,
+  "ordinary_app_admission_implemented": false,
+  "commands": [
+    {
+      "name": "host-compile",
+      "returncode": 0
+    },
+    {
+      "name": "android-compile",
+      "returncode": 0
+    },
+    {
+      "name": "android-symbols",
+      "returncode": 0
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+      "bytes": 142227128,
+      "sha256": "f3efa06beda3d4c46863f1bb37e6e563a5c39760f9ea5a311be7eeed05a6d095"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/lld",
+      "bytes": 66773808,
+      "sha256": "1c46a84a1c7144c12942997daf51d9ef5843cbd11898fd546f1e9d60600813fc"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-app-jni-r1/toolchain-additions/crtbegin_so.o",
+      "bytes": 3688,
+      "sha256": "17ff905ff94f31c0e51c6975b6111064e2655bba5c29a514a0734e757141ee81"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-app-jni-r1/toolchain-additions/crtend_so.o",
+      "bytes": 840,
+      "sha256": "60ac71634f21a7b2ba70e0c60deaaeee2058f4aa06b7000dc63677771a87c3b6"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_half.h",
+      "bytes": 1329,
+      "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.c",
+      "bytes": 6660,
+      "sha256": "a17a5510e4d108b4374376cb2e1a68244c7feb9392f2ef5b6d5bece79993327d"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_model.h",
+      "bytes": 2605,
+      "sha256": "77cffd288522a70ca41179bd8c96c0c2496dabe07ac05e0e2bd8d213e73df7dc"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.c",
+      "bytes": 1044,
+      "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_output_guard.h",
+      "bytes": 380,
+      "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_precision.c",
+      "bytes": 793,
+      "sha256": "7adf995ffc97174d165fa614fd420e4e23bd30d582e311e5f21fe705ebc066b1"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.c",
+      "bytes": 19313,
+      "sha256": "f04ce0b01c49d8bda8b23e99cdbcd970f43d2dac53b2a4030693448ff6d9267f"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/source-r5/lsq_qnn_bank.h",
+      "bytes": 2772,
+      "sha256": "decc5c497a0ac9a6891fed3f4d7cdc39805f696bbe30e98542944c543b10b8f0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/HTP/QnnHtpCommon.h",
+      "bytes": 3581,
+      "sha256": "bc5a92b9a0ce22d4608f269170a5c1c9d395e87b2818f845fb74c0986c688ecc"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/HTP/QnnHtpDevice.h",
+      "bytes": 6145,
+      "sha256": "924b839ddb1f911dd0872d5096845b2356adeda774521d3068a2519e0c948bb1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/HTP/QnnHtpGraph.h",
+      "bytes": 16672,
+      "sha256": "a07d96c9c1283a9c016041d4e7468153e562d16ab1fc59f485fabd44931e90ae"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/HTP/QnnHtpProfile.h",
+      "bytes": 24480,
+      "sha256": "33f77196cc27519dc115a02fca4490d997a15d50e4872465d71dbe59125a3ed2"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnBackend.h",
+      "bytes": 18040,
+      "sha256": "e6830dc4e5d00691cc42c2f09795d5c21c7a918e16573a83dabafd2b4d5f37c1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnCommon.h",
+      "bytes": 7877,
+      "sha256": "2c8d897e03fcee4db713b290b6c32a2b9f487993468b0d7f9d76f7d70a3fa7cf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnContext.h",
+      "bytes": 67868,
+      "sha256": "868be135c44c88e4ef9cf9450cf2259035b2f99471a6d0a7d1bc6509191ef16e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnDevice.h",
+      "bytes": 17636,
+      "sha256": "b7c27b27957103bfcfe7ad1a890df810b458bd88eb12d655e850547939779fb4"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnError.h",
+      "bytes": 4711,
+      "sha256": "0ac4a282886b24457090fac0e4198601fccd1166611b8d9bc0d3bed74032e7eb"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnGlobalConfig.h",
+      "bytes": 2494,
+      "sha256": "6a057b4e71ccf76e2c1dbd4b65341e2373feeb6739b602e05e96c4feca8e5a1a"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnGraph.h",
+      "bytes": 47310,
+      "sha256": "64393d832324496f36feb29a3504dfaf1abf503986e0207fb54cbe19c270327d"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnInterface.h",
+      "bytes": 30548,
+      "sha256": "5a45a07c5700efb39db6070bdea0c1c37e48c34a8d3a3de9623fb1b6bca58460"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnLog.h",
+      "bytes": 5929,
+      "sha256": "fa4691cf9dc20b6013c8eab6e906f85a15eea41bb95ce734503ca8ce500a5ad2"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnMem.h",
+      "bytes": 8376,
+      "sha256": "2aede1f7e604d5d0948a44b0cc10d86f7574b55eedf1836473b2f5df18a7a9bf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnOpDef.h",
+      "bytes": 33299,
+      "sha256": "71769d84c090b92713342fcb4edaa2b4175739b9b46bd9b7e32568ad1df00fd1"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnOpPackage.h",
+      "bytes": 24399,
+      "sha256": "3b7f3f06497b67d9fc8343189575f29db4f300d3abdb92b7daf8c950b11f52fc"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnProfile.h",
+      "bytes": 21864,
+      "sha256": "0aff7acd395485a8190c8dc68727e05b2fbc6d0cce003911a5e71f7e6533dcb7"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnProperty.h",
+      "bytes": 26785,
+      "sha256": "8bedb78c97e402db0deacab6890ae92a8964b248b3bf6a34b1ba3454e519c2bf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnSdkBuildId.h",
+      "bytes": 699,
+      "sha256": "e4dbb7a5c39221921d256cbb62591a22e1a131a61d570e0cd4108d8036faf7b4"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnSignal.h",
+      "bytes": 9077,
+      "sha256": "0033ff4c0939b85115be64e1e126b8d3b184146e6e912b9cd4d1ebfce689b9b3"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnTensor.h",
+      "bytes": 11343,
+      "sha256": "44cb3bbba83ca522b3c2b02be725b0ad8d9d4973f08ed8a0972fef7abd05b254"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/QnnTypes.h",
+      "bytes": 51096,
+      "sha256": "424b6dbad8f7c3a002e6b6f1fa6244b35ba1dbe5183964dc825bfe571476cd77"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemCommon.h",
+      "bytes": 1821,
+      "sha256": "672c6db2fc269b9c7bab2f49111aec06222d01fe4289c47bba31089041e973b0"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemContext.h",
+      "bytes": 22586,
+      "sha256": "96058184af960b97f4125355c7d37ccb71c4c0ffe4aefd2c6c7ed984289369e8"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemDlc.h",
+      "bytes": 8343,
+      "sha256": "6c18d88f8db2d340072669faa38f464751e1f170a7c675701a54942e0c2193bd"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemInterface.h",
+      "bytes": 11581,
+      "sha256": "b3a0a09b30b058742fb587c88daa1b0d40b197fd9b1755daba25f747dfd9379e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemLog.h",
+      "bytes": 3465,
+      "sha256": "50a12f15a0d8f4d10555ef05cac1313339a262f12df313d8a1b05a33a8872ec2"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-notes-r1/qairt-2.37-subset/include/QNN/System/QnnSystemTensor.h",
+      "bytes": 2681,
+      "sha256": "eb1a9e5d882c32cc8bb8d0be0098b572b4dec86048417665d61a4f7951faf2c5"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/EXPORT-MANIFEST.json",
+      "bytes": 25158,
+      "sha256": "0c99b76a6050df631a5b90fbc2f2dbae4b3f082cb21e058de4dac47776b4067e"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+      "bytes": 151768,
+      "sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le",
+      "bytes": 7952,
+      "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+    },
+    {
+      "path": "/tmp/hepta-leased-qnn-20261231-r1/parameters-r1/lsq_parameters.c",
+      "bytes": 910429,
+      "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    }
+  ],
+  "parameter_export": {
+    "path": "/tmp/hepta-leased-qnn-20261231-r1/parameters-r1/PARAMETER-EXPORT.json",
+    "bytes": 2631,
+    "sha256": "4c5ada795efd1430e7bb6582f3206bd93e39c52ed6bc814d2de1f86e92c66367"
+  },
+  "host_library": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_host.so",
+    "bytes": 203304,
+    "sha256": "f66bdb8aae72395efb5c4b858cf08e827c6d776af836e3cf2de94e781ed4b47e"
+  },
+  "android_library": {
+    "path": "/tmp/hepta-leased-qnn-precision-r5-e20-20261231-r1/build-r1/libhepta_leased_qnn_fp16_math.so",
+    "bytes": 191888,
+    "sha256": "d4c0813ffc6bf82c7dc43c32396fa6be01557e8e08c5b1fbfbbb3dd81df6ebae"
+  },
+  "load_alignment": [
+    16384,
+    16384,
+    16384,
+    16384
+  ],
+  "source_parameter_scalar_counts": {
+    "stem_f32": 37380,
+    "stem_f64": 30,
+    "separate_phone_head_f32": 1988
+  },
+  "precision_profiles": [
+    {
+      "profile": 3216,
+      "tensor_bits": 32,
+      "math_bits": 16
+    },
+    {
+      "profile": 1616,
+      "tensor_bits": 16,
+      "math_bits": 16
+    }
+  ],
+  "fp32_math_unsupported": true,
+  "hardware_precision_observed": false,
+  "graph_topology": {
+    "graphs": 11,
+    "nodes_per_graph": 1,
+    "tensors_per_graph": 4,
+    "operator": "FullyConnected"
+  },
+  "scope": "Cross-compiled FP16-math candidate and HOST ABI only; neither real HTP tensor-I/O profile has been executed."
+}
