@@ -76,3 +76,20 @@ decision = head.forward(head.initial_state)
 首轮140保存模型、60个独立穷举条件/398策略及边界检查，共6,581项通过。另在固定p=3/4、c=1/64的7先验下，以相同目标比较三步和无界停止，1,408策略独立穷举、57项通过。新schema的CPU资格、原HIA资格和真实外部收益分别记录；生产采用仍未成立。
 
 见[实现、单调证明、实际结果和HIA接口](ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)、[机器资格摘要](arbitrary_prior_qualification/QUALIFICATION.json)、[完整原执行归档](arbitrary_prior_qualification/ARBITRARY_PRIOR_RAW.zip)。原理论的泛用指数计数界已补强为本停止问题的N+1界，未更改输入法则或原半先验结果。
+
+## 当前 posterior 的精确条件重基
+
+```python
+from tools.hcsn.binary_stopping_field_20261231.arbitrary_rebase import (
+    propose_exact_rebase, verify_exact_rebase,
+)
+
+current = head.observe(head.initial_state, "positive")
+proposal = propose_exact_rebase(payload, current)
+assert verify_exact_rebase(payload, current, proposal.new_head, proposal.statement)
+rebased = LoadedArbitraryPriorHead(proposal.new_head)
+# 新轨道从原 current 的精确 posterior 出发；保存数组下标不一定为 0。
+```
+
+重基完整检查两份 canonical 头与条件未来允许转移图。它不修改真实 owner 当前状态、已付费用、总观察数或原绝对 deadline，也不签发原任务权限。尤其净索引是正负符号数之差，不能用它恢复总计数；改变先验通常改变 task identity。唯一冻结 CPU 资格含 16 原头、121 重基、2,357 项检查和 672 个独立穷举策略，原始结果与使用边界见[EXACT_REBASE_ZH.md](EXACT_REBASE_ZH.md)。
+

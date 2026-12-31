@@ -100,3 +100,10 @@ V2 首次因模型记录顺序关联错误而失败的源码和结果保留；�
 [固定b648研究矩阵](CURRENT_RESEARCH_STATE_MATRIX_ZH.md) 区分Dense64/renewal实际退化、Integer Bellman 526原生+6VM、Stopping 115原生+12VM、CTMC R16已执行和R17 science0。矩阵不追随之后的新头，也不是本次重跑全部资格。
 
 其后，本任务已发布[任意先验参数编译](../hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)：140个保存头、60独立穷举条件/398策略，6,581项检查通过；同目标7先验另核1,408策略，57项通过；从全停止出发最多N+1次策略求值。这是实际新增CPU参数构造，与前述只读复核分别计账，新schema尚无HIA或生产采用资格。
+
+## 精确条件重基：已完成的独立 CPU 实现
+
+任意先验停止场新增 `propose_exact_rebase` / `verify_exact_rebase`：以保存当前行的精确 posterior 重建轨道，并逐项验证可达 Q/V/T、成功率、动作及两符号转移。同一冻结协议的 16 个原头、121 个当前行共 2,357 项检查通过，121 个新头均已保存重开；另有 21 次独立稠密全策略求解、672 个策略作对照。完整原件、所有拒绝与一次真实退出记录见[精确条件重基报告](../hcsn_binary_stopping_field_20261231/EXACT_REBASE_ZH.md)。
+
+这闭合了静态二元 IID 模型中“条件未来如何精确改写先验”的数学与 CPU 实现缺口。`current_state` 只验证保存头内的有效行，原 owner 的真实当前性仍须独立证明；105 个 case 的 task identity 改变，不能沿用旧 objective-class 权限。净索引归零不重置观察次数、已付费用或绝对截止。可达图限定于 Loaded head 允许的最优策略转移；没有新增实际 Cell journal 迁移或 HIA 执行资格。原 N+1 策略求值界另经[独立静审](../hcsn_binary_stopping_field_20261231/STATIC_REVIEW_ZH.md)。
+
