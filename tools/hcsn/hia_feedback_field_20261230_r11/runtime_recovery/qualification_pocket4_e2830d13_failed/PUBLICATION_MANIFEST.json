@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.hcsn.observer.failed-qualification-publication.v1",
+  "accepted": false,
+  "phase": "no_default_check",
+  "host": "pocket4",
+  "job_id": "1a2cd5e16a9-13a23-54be",
+  "idempotency_key": "hcsn-observer-qualify-e2830d13-pocket4-20261231-v1",
+  "qualifier_source_sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "scientific_model_calls": 0,
+  "cargo_check_calls": 1,
+  "clippy_calls": 0,
+  "nextest_list_calls": 0,
+  "fixture_test_runs": 0,
+  "deployments": 0,
+  "original_hia_replays": 0,
+  "live_controller_reads": 0,
+  "original_archive": {
+    "bytes": 15580,
+    "sha256": "881c118efa87a91927d617d46c3fb0091da2ccf2ed22b361052cd61109b3e13f",
+    "git_blob": "28127922188d2af5eca8de1de1e5ec915cfabc3d"
+  },
+  "original_archive_members": [
+    {
+      "path": "VALIDATION.json",
+      "bytes": 13402,
+      "sha256": "b408791ebd09644bd966856bee5ccbdbdf95c476d1879c4c654ff338485fab61"
+    },
+    {
+      "path": "qualify_observer.py",
+      "bytes": 21733,
+      "sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a"
+    },
+    {
+      "path": "logs/nextest_version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/nextest_version.stdout",
+      "bytes": 171,
+      "sha256": "f9bbf8f98ffb4c662e103de86c7afbec7f846fb9eb4b8cb7e5d5e9c05a06ee8e"
+    },
+    {
+      "path": "logs/no_default_check.stderr",
+      "bytes": 12628,
+      "sha256": "c79ac0672bc75e83167e5ad44387af7341333e857f4e66f8e0fe48d5d62ca600"
+    },
+    {
+      "path": "logs/no_default_check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/rust_version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/rust_version.stdout",
+      "bytes": 36,
+      "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+    }
+  ],
+  "private_original_preserved": "Exact archive retained in authorized original runtime and personal Library; all eight member hashes independently rechecked.",
+  "public_redaction": {
+    "transform": "Replace only the provider home prefix with $PROVIDER_HOME/ in VALIDATION.json and logs/no_default_check.stderr; all diagnostic lines retained. TERMINAL_PUBLIC.json omits the launch nonce. Other original text members are unchanged.",
+    "raw_hashes_are_not_public_copy_hashes": true
+  },
+  "public_members": {
+    "COLLECTION_ORIGINAL.json": {
+      "bytes": 2162,
+      "git_blob": "017cca254513fdbf0301027e08593a10bed0ba71",
+      "sha256": "924127e6d8ce424d9c2bc2f0eac6347215bfac8d4baf49c12acef1f931620b97"
+    },
+    "TERMINAL_PUBLIC.json": {
+      "bytes": 676,
+      "git_blob": "4a80f0712837ba8b5d2db3d9cff1cd333b6a7c97",
+      "sha256": "8f46d9fe8ebce2cb068d59846ba04a1fd4a05ff966511bcfa93eaafc3d6d403c"
+    },
+    "TERMINAL_STDOUT_ORIGINAL.jsonl": {
+      "bytes": 2068,
+      "git_blob": "8cb3dd9ef63645e1ad23333f8f3f6f56b751e290",
+      "sha256": "60e274559246da654e3964281c98cbc5320929068390a9db63ceaa274484ebe6"
+    },
+    "VALIDATION.json": {
+      "bytes": 13414,
+      "git_blob": "d1d5721bc1cf336d4c1d5cf80a71de8d172a2b3b",
+      "sha256": "75608ce9996bd80ef08650a6dace596fb8fbdd9a07a1f635bc449efad6169259"
+    },
+    "logs/nextest_version.stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/nextest_version.stdout": {
+      "bytes": 171,
+      "git_blob": "dd1614345e0d9a8dd9b85d8ce8c08590f64c742c",
+      "sha256": "f9bbf8f98ffb4c662e103de86c7afbec7f846fb9eb4b8cb7e5d5e9c05a06ee8e"
+    },
+    "logs/no_default_check.stderr": {
+      "bytes": 12640,
+      "git_blob": "82ff6355d4ae7104059c651d921cdf230caf1e03",
+      "sha256": "11a9a292e966883390f8e1cb68de07e03bb84a50dd4bdf481c1314e3c789f6b1"
+    },
+    "logs/no_default_check.stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rust_version.stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rust_version.stdout": {
+      "bytes": 36,
+      "git_blob": "6a918f1ffa8e85538fc4c43679f0e746a349ba10",
+      "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+    },
+    "qualify_observer.py": {
+      "bytes": 21733,
+      "git_blob": "c5475e27fc107f70b98365631c3b1d46a948ef17",
+      "sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a"
+    }
+  },
+  "public_zip": {
+    "bytes": 17902,
+    "sha256": "2f4346d8f489abe98e142ee385da6e67c260868f7af725448345c97f699e655c",
+    "git_blob": "ec027a50e6719a8330ae12b3a594466872dc5b1e"
+  },
+  "elapsed_including_archive_seconds": 260.5338108310243,
+  "result_interpretation": "Compatibility compile failure before the 36 planned fixture executions; no fixture success or failure count is inferred.",
+  "followup": "A separately frozen formatting-only fix may receive a new qualification identity. This failed key is never replayed."
+}
