@@ -1,0 +1,45 @@
+{
+  "schema": "pft.fbsde-shared-weight-independent-review.v1",
+  "status": "MATHEMATICAL_REVIEW_PASSED_WITH_AUTHOR_TERMINOLOGY_CLARIFICATION",
+  "original_source": {
+    "commit": "63f35b8f3a6a78ad92d9dd8b05358d3725eaed08",
+    "git_blob_sha": "f3a87ff558fe16b710679f939971570a4a1ff7ca",
+    "bytes": 11927,
+    "sha256": "d164d9204278ebf5dd3c5e4194267e6e111903066d062e834387d099a982cd85",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/63f35b8f3a6a78ad92d9dd8b05358d3725eaed08/research/pft_inverse_boundary_20261231_debb7f791085/theory/fbsde_hard_endpoint_v1/FBSDE_TO_SHARED_WEIGHT_REALIZATION_ZH.md"
+  },
+  "revised_author_source": {
+    "bytes": 12248,
+    "sha256": "58d7b78a24f6a9ced9210a319afe92ea26e2817703cf150ea63239b2828d45a6",
+    "revision": "R1_terminology_only_original_equations_unchanged"
+  },
+  "full_source_read": true,
+  "reviewed_equations": [
+    "3 exact restricted excess cost",
+    "6 exact population feasibility",
+    "7 minimum whitened energy",
+    "8 Galerkin gap",
+    "10 parameter-shard cross blocks"
+  ],
+  "author_changes": [
+    "Mark limited mathematical independent review complete",
+    "Clarify squared correction-vector norm versus full incremental energy from the infeasible projection; add the exact cross-term identity"
+  ],
+  "formulas_3_6_7_8_10_unchanged": true,
+  "shared_theta": "deterministic, common across times/samples/cells; sample-specific random theta is a different admissible family",
+  "model_scope": "fixed progressive L2 features; does not cover edits that change features without a new argument",
+  "execution": {
+    "new_numerical_experiments": 0,
+    "models": 0,
+    "forwards": 0,
+    "Gram": 0,
+    "native": 0
+  },
+  "experimental_artifacts_independently_reread": false,
+  "remaining": [
+    "Real model feature-to-parameter mapping",
+    "Exact or empirically qualified Q/G/h/c",
+    "Deployment constraints and quality",
+    "Physical distributed execution and full cost"
+  ]
+}

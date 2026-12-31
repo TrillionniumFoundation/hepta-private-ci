@@ -1,6 +1,6 @@
 # 从 FBSDE 控制到共享权重：可实现性、精确代价差与分片耦合
 
-日期：2026-12-31（America/New_York）。状态：自含推导已完成，独立复核待完成。
+日期：2026-12-31（America/New_York）。状态：自含推导已完成，独立复核已完成（仅限定数学，见 independent_peer/FBSDE_SHARED_WEIGHT_REALIZATION_PEER_ZH.md）。
 
 本文补全“端点控制→可部署共享权重”的数学条件。以下为标准 Hilbert 空间投影和二次优化的自含推导及仓库接口对应，不主张基础方法首创。没有新增模型、特征提取、Gram 或 native 实验。
 
@@ -70,7 +70,15 @@ a=\mathcal K_S^\dagger\mathcal Ke_\perp .
 \(\langle P_Sv_*,z\rangle=\langle v_*,z\rangle=0\)，且伪逆最小范数性质给出 \(\langle a,z\rangle=0\)。所以候选垂直于受限可行集的所有方向，为其最小范数点。又
 \(v_{S,*}-v_*=a-e_\perp\)，其中 \(a\in S\)、\(e_\perp\perp S\)。代入 (2) 即得 (3)。证毕。
 
-第一项衡量控制离可实现族的距离，第二项是修复投影端点误差的费用。直接投影 FBSDE 控制通常改变端点。令 \(\beta_S=\|\mathcal K_S^\dagger\|\)，则
+第一项衡量控制离可实现族的距离，第二项是端点修正向量 \(a\) 的平方范数项。直接投影 FBSDE 控制通常改变端点。
+
+更精确地，由 \(\langle P_Sv_*,a\rangle=\|e_\perp\|^2\)，
+\[
+J(P_Sv_*+a)-J(P_Sv_*)=\|e_\perp\|^2+\frac12\|a\|^2.
+\]
+式 (3) 比较的是两个可行最优控制，而非从投影候选出发的全部增量费用。
+
+令 \(\beta_S=\|\mathcal K_S^\dagger\|\)，则
 \[
 \frac12\|e_\perp\|^2\le J_{S,*}-J_*
 \le\frac12(1+\beta_S^2\|\mathcal K\|^2)\|e_\perp\|^2. \tag{4}
