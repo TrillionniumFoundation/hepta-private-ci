@@ -63,8 +63,13 @@ fn generation(value: u64) -> Generation {
 }
 
 fn proposal(proposal_id: &str, window_digest: &[u8]) -> ParameterProposalV2 {
+    crate::propose_v2(proposal_request(proposal_id, window_digest))
+        .unwrap_or_else(|error| panic!("valid proposal: {error:?}"))
+}
+
+fn proposal_request(proposal_id: &str, window_digest: &[u8]) -> ParameterProposalRequestV2 {
     let selected = digest(b"selected-artifact");
-    crate::propose_v2(ParameterProposalRequestV2 {
+    ParameterProposalRequestV2 {
         proposal_id: id(proposal_id),
         proposer_id: id("proposer:durable"),
         evaluator_id: id("evaluator:durable"),
@@ -105,8 +110,7 @@ fn proposal(proposal_id: &str, window_digest: &[u8]) -> ParameterProposalV2 {
                 }],
             },
         ],
-    })
-    .unwrap_or_else(|error| panic!("valid proposal: {error:?}"))
+    }
 }
 
 #[test]
@@ -399,3 +403,6 @@ fn a_full_registry_can_recover_an_incomplete_tail() -> Result<(), Box<dyn StdErr
     assert_eq!(std::fs::read(&fixture.path)?, valid_bytes);
     Ok(())
 }
+
+#[path = "durable_registry_history_tests.rs"]
+mod history_tests;

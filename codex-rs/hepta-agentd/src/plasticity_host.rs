@@ -464,6 +464,10 @@ impl AgentdPlasticityAnchorStoreV1 {
         self.journal.issue_new_registry_fence().map_err(Into::into)
     }
 
+    pub(crate) const fn scope(&self) -> Digest32 {
+        self.journal.scope()
+    }
+
     pub const fn fence(&self) -> u64 {
         self.journal.state().writer_fence
     }

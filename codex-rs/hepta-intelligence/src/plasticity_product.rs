@@ -181,6 +181,9 @@ pub enum AnchoredPlasticityWriterErrorV1 {
     Registry(DurableProposalRegistryError),
 }
 
+#[path = "plasticity_product_history.rs"]
+mod history;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PlasticityWriterStateV1 {
     Healthy,

@@ -227,6 +227,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                             SharedTerminalRuntimeReplyV1::ParameterProposal(receipt) => Some(
                                 SharedTerminalRuntimeRecoveryV1::ParameterAcknowledged(receipt),
                             ),
+                            SharedTerminalRuntimeReplyV1::HistoricalParameter(receipt) => {
+                                receipt.map(SharedTerminalRuntimeRecoveryV1::HistoricalParameter)
+                            }
                             SharedTerminalRuntimeReplyV1::Publication(publication) => {
                                 Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
                                     publication.receipt().clone(),
@@ -325,6 +328,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                     },
                 )??;
                 Reply::ParameterProposal(Box::new(receipt))
+            }
+            Request::HistoricalParameter { query } => {
+                let proposals = self.parameter_plasticity.as_mut().ok_or(
+                    SharedTerminalRuntimeErrorV1::Binding("parameter plasticity not configured"),
+                )?;
+                let receipt = learning.with_writer(
+                    |_writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        proposals.historical(&query)
+                    },
+                )??;
+                Reply::HistoricalParameter(receipt.map(Box::new))
             }
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
