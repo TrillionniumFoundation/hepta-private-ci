@@ -734,3 +734,5 @@ async fn delayed_first_poll_does_not_extend_either_dispatch_deadline() {
     }
 }
 
+#[path = "ordinary_mcp_history_transport_tests.rs"]
+mod history_transport;
