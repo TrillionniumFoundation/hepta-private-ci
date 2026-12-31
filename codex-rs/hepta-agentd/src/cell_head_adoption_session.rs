@@ -4,7 +4,7 @@ use codex_hepta_learning_artifacts::{ArtifactSelectionVerifierV1, CellParameterB
     LearningArtifactOwnerService, SignedArtifactSelectionV1};
 use codex_hepta_memory::{CognitiveStore, SharedExperienceUseV1};
 use codex_hepta_neuron::{CellDefinitionAdoptionV1, CellPartitionOwnerV1, PreparedCellHeadUpdateV1};
-use crate::LoadedPublishedCellHeadV1;
+use crate::{CellHeadPublicationSourceV1, LoadedPublishedCellHeadV1};
 use super::{CellHeadAdoptionAdmissionV1, CellHeadAdoptionErrorV1, CellHeadAdoptionReceiptV1,
     PreparedPublishedCellHeadAdoptionV1};
 
@@ -34,6 +34,22 @@ impl PreparedPublishedCellHeadAdoptionV1 {
 }
 impl PublishedCellHeadAdoptionOwnerV1<'_> {
     pub fn prepared_update(&self) -> &PreparedCellHeadUpdateV1 { &self.plan.update }
+
+    /// Joins the actual publication lineage with a source adapter's original
+    /// non-authorizing source binding. Live permission is checked separately.
+    pub fn require_publication_source(
+        &self,
+        source: &CellHeadPublicationSourceV1,
+    ) -> Result<(), CellHeadAdoptionErrorV1> {
+        let manifest = &self.plan.binding.successor_manifest.manifest;
+        if source.dataset_digest != self.plan.update.request().dataset_digest
+            || !manifest.source_dataset_digests.contains(&source.dataset_digest)
+            || !manifest.lineage_digests.contains(&source.binding_digest())
+        {
+            return Err(CellHeadAdoptionErrorV1::Binding("original source publication lineage"));
+        }
+        Ok(())
+    }
 
     /// Native callers use their sealed proposal's original source capability.
     /// Other trusted hosts must separately admit the exact dataset/source join.

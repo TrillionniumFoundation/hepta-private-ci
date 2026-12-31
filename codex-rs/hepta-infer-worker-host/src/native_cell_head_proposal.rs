@@ -23,6 +23,11 @@ use super::NativeReplayCellObservationV1;
 use super::native_cell_request_bytes_profile_v1;
 use super::super::NativeReplayTurnV1;
 
+#[path = "native_cell_head_adoption.rs"]
+mod adoption;
+pub use adoption::NativeAdoptedCellHeadV1;
+pub use adoption::NativeCellHeadAdoptionErrorV1;
+
 pub struct NativeReplayCellProposalV1 {
     replay: NativeReplayTurnV1,
     proposal: CellHeadObservedProposalV1,
