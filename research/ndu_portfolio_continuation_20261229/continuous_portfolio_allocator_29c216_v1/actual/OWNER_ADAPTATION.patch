@@ -1,0 +1,136 @@
+--- parent/owner.py
++++ scalar/owner.py
+@@ -1,4 +1,4 @@
+-"""Bounded local owner for the independently reviewed Q128 oracle modules."""
++"""Bounded local owner for the independently reviewed scalar simplex allocator modules."""
+ import argparse
+ import hashlib
+ import json
+@@ -10,8 +10,8 @@
+ import sys
+ import time
+ 
+-SOURCE_SHA = "72cf520e49bdc6e67238fb0134ab892c9ed3d4070c4dce544ab8a013cb31851a"
+-INPUT_SHA = "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901"
++SOURCE_SHA = "70c41a4bf5576321b64c9423c7ead2112d172f5c9ba8d4814dc082cae41d5bdd"
++INPUT_SHA = "62898e14a2a0583a7f726115a968fe0bf9834d8ca7c2636e95db81ac5e0892a1"
+ MAX_FILE, MAX_TOTAL = 8 << 20, 160 << 20
+ 
+ 
+@@ -54,13 +54,13 @@
+ 
+ def source_snapshot(root):
+     raw, t = read(root / "SOURCE_MANIFEST.json", 65536)
+-    need(pin(raw)["sha256"] == SOURCE_SHA, "frozen oracle source manifest")
++    need(pin(raw)["sha256"] == SOURCE_SHA, "frozen scalar allocator source manifest")
+     manifest = json.loads(raw)
+-    rows = manifest["payload_files"]
++    rows = manifest["files"]
+     expected = {r["path"]: {"bytes": r["bytes"], "sha256": r["sha256"]} for r in rows}
+     expected["SOURCE_MANIFEST.json"] = pin(raw)
+     actual = {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file()}
+-    need(actual == set(expected) and len(actual) == 18, "exact oracle source namespace")
++    need(actual == set(expected) and len(actual) == 12, "exact scalar allocator source namespace")
+     result = {}
+     for name, value in expected.items():
+         body, state = read(root / name)
+@@ -113,7 +113,7 @@
+         self.close()
+         self.alarm = {"signal": int(signum), "phase": phase,
+                       "elapsed_ns": time.monotonic_ns() - self.started}
+-        raise TimeoutError("oracle owner work limit")
++        raise TimeoutError("scalar allocator owner work limit")
+ 
+     def work(self):
+         if self.deadline is not None or time.monotonic_ns() - self.started >= 120_000_000_000:
+@@ -147,7 +147,7 @@
+              "relative artifact name")
+         need(type(raw) is bytes and len(raw) <= MAX_FILE, "complete artifact cap")
+         total, names = self.reserved
+-        need(name not in names and len(names) < 128 and total + len(raw) <= MAX_TOTAL,
++        need(name not in names and len(names) < 256 and total + len(raw) <= MAX_TOTAL,
+              "nonrefundable output cap")
+         self.reserved = (total + len(raw), names | {name})
+         fd = os.open(str(self.root / name), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+@@ -175,7 +175,7 @@
+         if p.is_file():
+             raw, state = read(p)
+             total += len(raw)
+-            need(total <= MAX_TOTAL and len(files) < 128, "retained namespace cap")
++            need(total <= MAX_TOTAL and len(files) < 256, "retained namespace cap")
+             files[str(p.relative_to(root))] = {"pin": pin(raw), "token": state}
+     return files
+ 
+@@ -249,11 +249,11 @@
+         review = parse(review_raw)
+         need(set(review) == {"schema", "approved", "mode", "source_manifest_sha256",
+                              "owner_sha256", "parent_observation"} and
+-             review["schema"] == "ndu.q128.root-review.v1" and review["approved"] is True and
++             review["schema"] == "ndu.scalar4.root-review.v1" and review["approved"] is True and
+              review["mode"] == args.mode and review["source_manifest_sha256"] == SOURCE_SHA and
+              review["owner_sha256"] == args.owner_sha, "explicit source and owner review")
+         before = source_snapshot(source)
+-        original_input, _ = read(source / "FIXED_INPUTS.original.json", 65536)
++        original_input, _ = read(source / "FIXED_INPUTS.json", 65536)
+         need(pin(original_input)["sha256"] == INPUT_SHA, "original fixed input")
+         output.put("ROOT_REVIEW.original.json", review_raw)
+         output.put("OWNER.original.py", owner_raw)
+@@ -262,30 +262,30 @@
+         if args.mode == "producer":
+             need(args.producer is None and review["parent_observation"] is None, "producer separation")
+             sys.path.insert(0, str(source / "source"))
+-            import q4_oracle
++            import scalar_allocator
+             def put(name, raw):
+                 clock.work()
+                 clock.phase = "producer:emit:" + name
+-                need(len(raw) <= (3 << 20), "original mathematical single-file cap")
++                need(len(raw) <= (512 << 10), "original mathematical single-file cap")
+                 output.put("math/" + name, raw)
+                 clock.phase = "producer:next-evaluation"
+-            result = q4_oracle.produce_registered(original_input, put)
++            result = scalar_allocator.produce_registered(original_input, put)
+             summary = {"counts": result["result"]["counts"],
+-                       "output_budget_after_result": result["output_budget_after_result"]}
++                       "retained_after_result": result["retained_after_result"]}
+         else:
+             need(args.producer is not None, "saved producer required")
+             parent_before = parent_check(parent, review["parent_observation"], SOURCE_SHA, args.owner_sha)
+             sys.path.insert(0, str(source / "saved"))
+-            import verify_oracle
++            import verify_allocator
+             def saved_read(name):
+                 clock.work()
+                 clock.phase = "reader:" + name
+-                raw, state = read(parent / "math" / name, 3 << 20)
++                raw, state = read(parent / "math" / name, 512 << 10)
+                 need(encode({"pin": pin(raw), "token": state}) == encode(parent_before["math/" + name]),
+                      "stable full saved math original")
+                 return raw
+             names = [name[len("math/"):] for name in parent_before if name.startswith("math/")]
+-            summary = verify_oracle.verify_registered(original_input, saved_read, names)
++            summary = verify_allocator.verify_registered(original_input, saved_read, names)
+             need(encode(inventory(parent)) == encode(parent_before), "complete parent unchanged after read")
+             output.put("PRODUCER_FULL_OBSERVATION.json", encode(parent_before))
+         clock.phase = "close"
+@@ -295,7 +295,7 @@
+         output.put("SOURCE_AFTER.json", encode(after))
+         output.put("SUMMARY.json", encode(summary))
+         usage = resource.getrusage(resource.RUSAGE_SELF)
+-        process = {"schema": "ndu.q128.local-process.v1", "mode": args.mode, "status": "COMPLETE",
++        process = {"schema": "ndu.scalar4.local-process.v1", "mode": args.mode, "status": "COMPLETE",
+                    "source_manifest_sha256": SOURCE_SHA, "owner_sha256": args.owner_sha,
+                    "elapsed_ns": time.monotonic_ns() - clock.started,
+                    "user_cpu_seconds_hex": usage.ru_utime.hex(), "system_cpu_seconds_hex": usage.ru_stime.hex(),
+@@ -310,9 +310,9 @@
+         output.put("PROCESS.json", encode(process))
+         need(output.reserved == (sum(v["bytes"] for v in output.complete.values()), frozenset(output.complete)),
+              "no unreported partial reservation")
+-        manifest = {"schema": "ndu.q128.local-outputs.v1", "files": dict(output.complete)}
++        manifest = {"schema": "ndu.scalar4.local-outputs.v1", "files": dict(output.complete)}
+         manifest_pin = output.put("OUTPUT_MANIFEST.json", encode(manifest))
+-        receipt = {"schema": "ndu.q128.local-receipt.v1", "mode": args.mode, "passed": True,
++        receipt = {"schema": "ndu.scalar4.local-receipt.v1", "mode": args.mode, "passed": True,
+                    "source_manifest_sha256": SOURCE_SHA, "owner_sha256": args.owner_sha,
+                    "output_manifest": manifest_pin, "process": output.complete["PROCESS.json"],
+                    "summary": output.complete["SUMMARY.json"], "runtime": "local", "H_execution": False}

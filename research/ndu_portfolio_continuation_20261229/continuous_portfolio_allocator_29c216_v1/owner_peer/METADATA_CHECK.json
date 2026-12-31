@@ -1,0 +1,80 @@
+{
+  "schema": "ndu.scalar-owner.metadata-review.v1",
+  "checks": [
+    "owner frozen bytes",
+    "parent reviewed final bytes",
+    "source exact MF",
+    "manifest files and count",
+    "source AUTHOR_READSET.json",
+    "source AUTHOR_STATIC_REVIEW.json",
+    "source FIXED_INPUTS.json",
+    "source FUTURE_NORMAL.template.json",
+    "source IMPLEMENTATION_CONTRACT_ZH.md",
+    "source INTERFACE.json",
+    "source README.md",
+    "source RESOURCE_CONTRACT.json",
+    "source provenance/SCALAR_RISK_MULTIPLIER.original.md",
+    "source saved/verify_allocator.py",
+    "source source/scalar_allocator.py",
+    "both AST include Clock",
+    "both AST include Output",
+    "both AST include inventory",
+    "both AST include source_snapshot",
+    "both AST include main",
+    "parent function same need",
+    "parent function same encode",
+    "parent function same pin",
+    "parent function same token",
+    "parent function same read",
+    "parent function same sync_directory",
+    "parent function same parse",
+    "parent function same parent_check",
+    "Clock only diagnostic change",
+    "complete adaptation patch exact"
+  ],
+  "check_count": 30,
+  "owner": {
+    "bytes": 16544,
+    "sha256": "18c530f2e634000727b2f7445ba8af2e27786a992dcfe92cae32a9506904f8aa"
+  },
+  "parent_sha256": "01376d5b916d430ee3a279d2e3403454514c9264af818353a27eb1ce580a7885",
+  "source_manifest": {
+    "bytes": 3317,
+    "sha256": "70c41a4bf5576321b64c9423c7ead2112d172f5c9ba8d4814dc082cae41d5bdd"
+  },
+  "source_members": 12,
+  "source_bytes": 82104,
+  "new_source_imports": 0,
+  "candidate_calls": 0,
+  "math_functions_called": 0,
+  "H_calls": 0,
+  "Git_writes": 0,
+  "owner_directory_listing": [
+    "OWNER_ADAPTATION.patch",
+    "OWNER_PREPARATION_FAILURE.original.json",
+    "ROOT_INSTALL.json",
+    "SOURCE_ORIGINALS.zip",
+    "history",
+    "logs",
+    "owner.py",
+    "reviews",
+    "source_verified",
+    "tool_originals"
+  ],
+  "math_module_byte_pins": [
+    {
+      "path": "saved/verify_allocator.py",
+      "sha256": "847e7e045041992fbf71a5cc99b554d7df9cf3c4714ea4e27d1124b814069c8e"
+    },
+    {
+      "path": "source/scalar_allocator.py",
+      "sha256": "a72dacb82329e536af9a256edb40b800f2f42417ec7457a0f1bb0b143a1fe06d"
+    }
+  ],
+  "ast_scope": [
+    "scalar owner",
+    "parent Q128 owner"
+  ],
+  "actual": null
+}
+

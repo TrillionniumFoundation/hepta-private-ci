@@ -1,0 +1,93 @@
+{
+  "schema": "ndu.scalar-simplex.resource-contract.v1",
+  "status": "SOURCE_ONLY",
+  "input": {
+    "bytes": 9577,
+    "sha256": "62898e14a2a0583a7f726115a968fe0bf9834d8ca7c2636e95db81ac5e0892a1",
+    "cases": 5
+  },
+  "domain": {
+    "shares": 4,
+    "risk_rows_min": 1,
+    "risk_rows_max": 4,
+    "R": "positive_diagonal",
+    "feasible_set": "bare_simplex_only",
+    "extra_linear_budgets_supported": false
+  },
+  "algorithm": {
+    "supports_per_tau": 15,
+    "max_bordered_system_dimension": 5,
+    "midpoint_steps": 64,
+    "max_tau_calls_per_generic_case": 67,
+    "registered_total_tau_calls": 203,
+    "registered_total_support_systems": 3045,
+    "final_risk_roots": 10,
+    "isqrt_calls_per_root": 1,
+    "search_sqrt_calls": 0,
+    "saved_new_linear_solves": 0,
+    "saved_new_root_solves": 0
+  },
+  "words": {
+    "input_fraction_bits": 16,
+    "gap_target_bits": 48,
+    "stored_fraction_bits": 1024,
+    "producer_temporary_integer_bits_paper_bound": 4096,
+    "reader_integer_parse_bits": 2048,
+    "reader_temporary_integer_bits_paper_bound": 32768,
+    "scale_bits": 96,
+    "registered_linear_solution_bits_paper_bound": 403
+  },
+  "counters": {
+    "tracked_fraction_arithmetic_per_tau_hard_cap": 8192,
+    "tracked_fraction_arithmetic_per_tau_paper_bound": 6430,
+    "extra_tracked_arithmetic_whole_batch_paper_bound": 5000,
+    "tracked_fraction_arithmetic_whole_cap": 2000000,
+    "counts_exclude_gcd_comparison_serialization": true,
+    "saved_dynamic_fraction_count_recomputed": false
+  },
+  "bytes": {
+    "support_record": 24576,
+    "tau_file": 524288,
+    "case_or_root_result": 262144,
+    "successful_math_files": 210,
+    "raw_nonrefundable": 134217728,
+    "failure_prefix_reserved": 1048576,
+    "pending_original_reserved": 524288,
+    "root_input_bytes": 9577,
+    "simultaneous_raw_plus_same_cap_archive": 268435456,
+    "source_owner_logs_extra": true,
+    "relative_math_path_depth": 2
+  },
+  "source_interfaces_are_callbacks": true,
+  "runtime": {
+    "owner": null,
+    "work_seconds": null,
+    "close_seconds": null,
+    "absolute_seconds": null,
+    "cpu_soft_seconds": null,
+    "cpu_hard_seconds": null,
+    "address_space_bytes": null,
+    "normal": null,
+    "qualification": false
+  },
+  "runtime_requirements": [
+    "fresh source generation and input before/after",
+    "O_EXCL bounded callback and complete readback/directory fsync",
+    "at least 210 mathematical success files plus separate owner metadata/failure files",
+    "absolute work/close deadlines and strict process provenance",
+    "full source/normal/process/stdout/stderr retention",
+    "saved in independent process with no producer import"
+  ],
+  "actual": {
+    "producer": null,
+    "saved": null,
+    "case_results": null,
+    "performance": null
+  },
+  "root_flags": {
+    "source_reviewed": false,
+    "independent_reader_reviewed": false,
+    "runtime_admitted": false
+  }
+}
+

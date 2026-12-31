@@ -1,0 +1,96 @@
+{
+  "schema": "ndu.scalar-simplex.interface.v1",
+  "status": "SOURCE_ONLY",
+  "producer": {
+    "module": "source/scalar_allocator.py",
+    "entry": "produce_registered",
+    "arguments": [
+      "input_bytes: complete fixed raw bytes",
+      "put(name: fixed relative str, body: complete bytes) -> None"
+    ],
+    "returns": "JSON-native result + retained_after_result",
+    "failure": "AllocationFailure.prefix (JSON-native explicit rational pairs), pending_name, pending_bytes"
+  },
+  "saved": {
+    "module": "saved/verify_allocator.py",
+    "entry": "verify_registered",
+    "arguments": [
+      "input_bytes: same complete original",
+      "read(name) -> complete saved bytes",
+      "file_names: exact list of successful mathematical files"
+    ],
+    "imports_producer": false,
+    "linear_solver": false,
+    "isqrt": false
+  },
+  "fixed_input_sha256": "62898e14a2a0583a7f726115a968fe0bf9834d8ca7c2636e95db81ac5e0892a1",
+  "paths": {
+    "input": "INPUT.original.json",
+    "tau_pattern": "cases/c%02d_qp_%03d.json",
+    "case_pattern": "cases/c%02d_RESULT.json",
+    "result": "RESULT.json",
+    "case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "tau_indices_per_case": "0 through actual_trace_length-1, bounded by 66"
+  },
+  "output_schemas": {
+    "tau": "ndu.scalar-simplex.tau.v1",
+    "case": "ndu.scalar-simplex.case.v1",
+    "result": "ndu.scalar-simplex.result.v1",
+    "failure": "ndu.scalar-simplex.failure-prefix.v1",
+    "saved": "ndu.scalar-simplex.saved-verification.v1"
+  },
+  "fraction_wire": "reduced [canonical signed decimal numerator string, positive denominator string]",
+  "json": {
+    "ensure_ascii": true,
+    "allow_nan": false,
+    "sort_keys": true,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "newline": true,
+    "strict_saved_types": true
+  },
+  "objective": "r^T a - (1/2) a^T diag(R) a - beta(sqrt(1+||z0+La||^2)-1)",
+  "support_order": "integer masks 1 through 15, original coordinate order 0,1,2,3",
+  "rejection_order": [
+    "NEGATIVE_WEIGHT:i in ascending i",
+    "NEGATIVE_SLACK:i in ascending i"
+  ],
+  "terminations": [
+    "BETA_ZERO",
+    "EXACT_LOWER",
+    "EXACT_UPPER",
+    "EXACT_MIDPOINT",
+    "ITERATION_CAP"
+  ],
+  "target": [
+    "1",
+    "1000000000000"
+  ],
+  "statuses": [
+    "GAP_TARGET_MET",
+    "BUDGET_HOLD",
+    "ALL_GAP_TARGETS_MET"
+  ],
+  "all_invalid_supports_retained": true,
+  "clip_renormalization": false,
+  "full_L_and_z0": true,
+  "no_claims": [
+    "extra linear budget polytope",
+    "full correlated R",
+    "outer NDU/encoder training",
+    "real multimodal data",
+    "HIA implementation",
+    "elapsed-time/AS capacity",
+    "actual execution before root dispatch"
+  ],
+  "actual": null
+}
+
