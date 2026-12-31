@@ -4,6 +4,7 @@ import ctypes
 import hashlib
 import json
 import math
+from numbers import Real
 from pathlib import Path
 import platform
 import struct
@@ -136,7 +137,7 @@ class NativeGaussian:
         self.calls = [0, 0]
 
     def evaluate(self, x, derivative=False):
-        if isinstance(x, complex) or not math.isfinite(x) or abs(x) > 8:
+        if not isinstance(x, Real) or not math.isfinite(x) or abs(x) > 8:
             raise ValueError("real finite Gaussian argument in [-8,8] required")
         index = int(derivative)
         result = self.functions[index](bits(float(x)))

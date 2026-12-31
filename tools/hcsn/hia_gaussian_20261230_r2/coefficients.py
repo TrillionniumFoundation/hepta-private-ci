@@ -6,6 +6,7 @@ this offline source constructor, not by the HIA evaluation path.
 
 from fractions import Fraction
 import math
+from numbers import Real
 
 import mpmath as mp
 
@@ -116,7 +117,7 @@ def construct():
 
 def evaluate(x, table, derivative=False):
     """Independent host Horner arithmetic using the exact same stored constants."""
-    if isinstance(x, complex) or not math.isfinite(x) or abs(x) > 8:
+    if not isinstance(x, Real) or not math.isfinite(x) or abs(x) > 8:
         raise ValueError("real finite Gaussian argument in [-8,8] required")
     magnitude = abs(float(x))
     row = table["rows"][min(int(magnitude), 7)]
