@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.ndu.root.continuation.r378.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-shape52-qualified-f607-282018-v1",
+  "draft_pr": 8832,
+  "before_checkpoint_head": "ecc430117f268d79e3cd99e8ecc04c5cf6606f01",
+  "before_checkpoint_tree": "72793974ccd54afe81e33782e4225701d3052152",
+  "operation": "active parallel proof, audit, retained-state verification and accepted-state continuation",
+  "commitments": {
+    "hourly_automation_created": false,
+    "artificial_long_duration_experiment": false,
+    "complete_repository_audit_claim": false,
+    "all_blockers_closed_claim": false
+  },
+  "original_inputs": {
+    "dynamic": {
+      "path": "/workspace/scratch/282018167c22/ndu_r378_recovered_inputs_v2/ndu_r378_dynamic_full_original.private.zip",
+      "bytes": 3195335,
+      "sha256": "31dd75122aa7452fab40ad2434846f158f960f71d6c17e2bbb1d8efd7a70f3b0",
+      "library_file_id": "libfile_fde3_f-dde773f333c88191a96b2b5e05457d73_8da960a3c0b48191a74898256d846263",
+      "file_id": "file_00000000a0dc92a7bf542900e5ef2e1c",
+      "version": 0
+    },
+    "training": {
+      "path": "/workspace/scratch/282018167c22/ndu_r378_recovered_inputs_v2/ndu_r378_training_full_original.private.zip",
+      "bytes": 82788141,
+      "sha256": "ca8db37ec393acf80153bd41b4d0206b7f3b1ee3ce882a0f7636ee3ae47ee1a8",
+      "library_file_id": "libfile_fde3_f-df17f8f8155481918c9f8e83720afaff_8da960a3c0b48191a74898256d846263",
+      "file_id": "file_00000000ec5891fbb80a4dca20635be8",
+      "version": 0
+    }
+  },
+  "closed_in_this_stage": {
+    "continuous_simplex": {
+      "scope": "original 192-state finite domain; two-stage horizon at most two",
+      "gap": "3/4294967296",
+      "last_commit": "ecc430117f268d79e3cd99e8ecc04c5cf6606f01",
+      "source_members": 18,
+      "actual_members": 46,
+      "coefficient_intervals": 15759,
+      "actual_run_ordinal": 2,
+      "first_run_temporary_bytes_lost": true,
+      "all_15_state_byte_pins_match_first_run": true,
+      "packet_blob": "e79be5a1c530776d3cd52ca69948ae3ab27c1a74",
+      "library_file_id": "libfile_fde3_f-a1529fd931e08191bed78b1a94139ace_8da960a3c0b48191a74898256d846263",
+      "result_sha256": "68de7a42a649c0201660cde1ae89ae34b1e8d017554f44aa01264221820f46ae"
+    },
+    "training_saved_state": {
+      "last_commit": "4a4a2af2e9c3100cc647b82e7d0a4b0e9652491f",
+      "passed": true,
+      "source_sha256": "96725eef0c117b8b7cb95894fa8ef679fb1c71bc42c58fca547518dc6cbfd564",
+      "result_sha256": "0bb54638ec981e8e65d9251ecd5b9745dbc2b7c67ce363f74e5af4f42cff81d0",
+      "checks": 19384,
+      "tensor_byte_comparisons": 975,
+      "tensor_files": 34,
+      "candidates": 12,
+      "risk_nodes": 21,
+      "risk_leaves": 2464,
+      "new_model_calls": 0,
+      "paired_directions_and_accepted_states_bitwise_equal": true,
+      "qp_active_set": [],
+      "accepted_original_trial": 1,
+      "accepted_eta": "1/128"
+    },
+    "hmi_failure_retention": {
+      "last_commit": "77ac653f27d75cc98567085ac9784fdf96875c72",
+      "packet_blob": "3b76524b9951f915174d6e792c42bea396cebf9b",
+      "full_member_pins": 36,
+      "root_joins": 39,
+      "archive_full_members": 15,
+      "prepare_job": "1a2cc1c02c5-13a23-4755",
+      "prepare_exit": 1,
+      "first_error": "Git fetch curl56 connection reset, exit128",
+      "build_test_fix_fmt_calls": 0
+    },
+    "v8_guard": {
+      "last_commit": "a46564dac244785e05d45e609f89f46579d6eee6",
+      "empty_bypass_variable_presence_rejected": true,
+      "metadata_cases_passed": 24,
+      "total_metadata_cases": 24,
+      "normal_build_test_calls": 0
+    }
+  },
+  "pending": {
+    "training_resume": {
+      "agent": "conditional_owner_r376",
+      "directory": "ndu_r378_paired_resume_source_v1",
+      "status": "source under review",
+      "generation": "g001 to g002",
+      "rules": "load original CURRENT accepted full state; never repeat zero-head initialization; preserve fixed objective, strata, eta menu and actual counters"
+    },
+    "hmi_recovery": {
+      "status": "first prepare failed and preserved; separate source-only recovery planned",
+      "unknown_readonly_request_key": "ndu-r378-hmi-h4-rog-known-git-cache-readonly-282018-v1",
+      "no_replay_of_unknown": true
+    },
+    "v8_copy": {
+      "agent": "repository_audit_v3",
+      "status": "copy not dispatched; ROG pre-identity transport failed at first attempt",
+      "packet_blob": "05b49b0d903a42ac3652aacdafe58daff68e24bc",
+      "source_sha256": "d9d83a35de77805c7804c4e268c1b5f3c345a81b35f05847a02f8823d4950a5b",
+      "root_full_copy_owner_review": true,
+      "key": "ndu-capacity-b336-v8-sftp-original-copy-282018-v1",
+      "old_pieces_retained": 4,
+      "new_pieces_planned": 90,
+      "restore_not_dispatched": true,
+      "binder_first_error_patch_blob": "247da45dfecd3642228717837bb7a658570f7f25"
+    },
+    "policy_execution": {
+      "agent": "r361_proof_peer",
+      "status": "derive retained table execution and offline/online cost separation; no neural optimality claim"
+    },
+    "full_audit": {
+      "canonical_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+      "verified_coverage_before_new_batches": 1557,
+      "total": 3898
+    }
+  },
+  "latest_runtime_observation": {
+    "rog": "authenticated healthy",
+    "desktop": "ssh_failed",
+    "local_exec": "executor key changed during session recovery"
+  },
+  "tools": {
+    "helpers_source": "function helpers(){\nfunction utf8(s){const a=[];for(const ch of s){const c=ch.codePointAt(0);if(c<128)a.push(c);else if(c<2048)a.push(192|(c>>6),128|(c&63));else if(c<65536)a.push(224|(c>>12),128|((c>>6)&63),128|(c&63));else a.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));}return a;}\nfunction sha256(a){const K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];const m=Array.from(a),bits=BigInt(m.length)*8n;m.push(128);while(m.length%64!==56)m.push(0);for(let i=7;i>=0;i--)m.push(Number((bits>>BigInt(i*8))&255n));const H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];const R=(x,n)=>(x>>>n)|(x<<(32-n));for(let j=0;j<m.length;j+=64){const w=[];for(let i=0;i<16;i++)w[i]=((m[j+4*i]<<24)|(m[j+4*i+1]<<16)|(m[j+4*i+2]<<8)|m[j+4*i+3])>>>0;for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2],s0=R(x,7)^R(x,18)^(x>>>3),s1=R(y,17)^R(y,19)^(y>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const s1=R(e,6)^R(e,11)^R(e,25),ch=(e&f)^(~e&g),t1=(h+s1+ch+K[i]+w[i])>>>0,s0=R(a,2)^R(a,13)^R(a,22),maj=(a&b)^(a&c)^(b&c),t2=(s0+maj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}[a,b,c,d,e,f,g,h].forEach((x,i)=>H[i]=(H[i]+x)>>>0);}return H.map(x=>x.toString(16).padStart(8,\"0\")).join(\"\");}\nfunction pin(s){const b=utf8(s);return {bytes:b.length,sha256:sha256(b)};}\nfunction unwrap(r){if(r?.isError)throw Error(JSON.stringify(r));if(typeof r?.structuredContent?.content===\"string\")return r.structuredContent.content;if(typeof r?.content===\"string\")return r.content;const t=r?.content?.filter(x=>x.type===\"text\").map(x=>x.text).join(\"\\n\");if(t!==undefined)return t;throw Error(\"No text content\");}\nfunction obj(r){if(r?.isError)throw Error(JSON.stringify(r));if(r?.structuredContent&&typeof r.structuredContent.content!==\"string\")return r.structuredContent;const s=unwrap(r);try{return JSON.parse(s);}catch{return {text:s};}}\nfunction un64(s){const abc=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\",a=[];let v=0,n=0;for(const ch of s){if(ch===\"=\")break;const k=abc.indexOf(ch);if(k<0){if(/\\s/.test(ch))continue;throw Error(\"bad base64\");}v=(v<<6)|k;n+=6;if(n>=8){n-=8;a.push((v>>>n)&255);}}return a;}\nfunction decode(a){let s=\"\";for(let i=0;i<a.length;){let c=a[i++];if(c<128)s+=String.fromCharCode(c);else{let n=c<224?1:c<240?2:3;c&=n===1?31:n===2?15:7;for(let j=0;j<n;j++)c=(c<<6)|(a[i++]&63);s+=String.fromCodePoint(c);}}return s;}\nreturn {utf8,sha256,pin,unwrap,obj,un64,decode};}\n",
+    "git_publication_source": "async function publish(tools,store,load,files,tag,message){\n const h=eval(\"(\"+load(\"r344_helpers\")+\")\")(),repo=\"TrillionniumFoundation/hepta-private-ci\",branch=\"research/ndu-shape52-qualified-f607-282018-v1\",parent=load(\"r344_head\"),baseTree=load(\"r344_tree\");\n if(!parent||!baseTree||!files.length||new Set(files.map(f=>f.path)).size!==files.length)throw Error(\"publication inputs\");\n store(tag+\"_files\",files);let raw=await tools.mcp__codex_apps__github_fetch({url:\"https://api.github.com/repos/\"+repo+\"/git/ref/heads/\"+branch});store(tag+\"_before_raw\",raw);if(h.obj(raw).object.sha!==parent)throw Error(\"branch changed before candidate\");\n const entries=[];for(let i=0;i<files.length;i++){const f=files[i],p=h.pin(f.content);if(f.bytes!=null&&(p.bytes!==f.bytes||p.sha256!==f.sha256))throw Error(\"file expected pin \"+f.path);let blob=f.blob;if(!blob){raw=await tools.mcp__codex_apps__github_create_blob({repository_full_name:repo,content:f.content,encoding:\"utf-8\"});store(tag+\"_blob_\"+i+\"_raw\",raw);blob=h.obj(raw).sha;}if(!/^[0-9a-f]{40}$/.test(blob))throw Error(\"blob result\");entries.push({path:f.path,mode:\"100644\",type:\"blob\",sha:blob,bytes:p.bytes,sha256:p.sha256});}\n raw=await tools.mcp__codex_apps__github_create_tree({repository_full_name:repo,base_tree_sha:baseTree,tree_elements:entries.map(({path,mode,type,sha})=>({path,mode,type,sha}))});store(tag+\"_tree_raw\",raw);const tree=h.obj(raw).sha;\n raw=await tools.mcp__codex_apps__github_create_commit({repository_full_name:repo,parent_sha:parent,tree_sha:tree,message});store(tag+\"_commit_raw\",raw);const commit=h.obj(raw).sha,candidate={parent,tree,commit,files:entries};store(tag+\"_candidate\",candidate);\n const reads=await Promise.allSettled(files.map(f=>tools.mcp__codex_apps__github_fetch_file({repository_full_name:repo,ref:commit,path:f.path,encoding:\"utf-8\"})));reads.forEach((r,i)=>store(tag+\"_read_\"+i+\"_raw\",r));for(let i=0;i<reads.length;i++)if(reads[i].status!==\"fulfilled\"||h.unwrap(reads[i].value)!==files[i].content)throw Error(\"committed full readback \"+files[i].path);\n raw=await tools.mcp__codex_apps__github_compare_commits({repo_full_name:repo,base:parent,head:commit});store(tag+\"_compare_raw\",raw);const cmp=h.obj(raw);if(cmp.too_large||cmp.status!==\"ahead\"||cmp.ahead_by!==1||cmp.behind_by!==0||JSON.stringify(cmp.files.map(f=>f.filename).sort())!==JSON.stringify(files.map(f=>f.path).sort()))throw Error(\"candidate scope\");\n const changed=cmp.files.reduce((n,f)=>n+(f.additions||0)+(f.deletions||0),0);if(changed>=500)throw Error(\"per commit changed lines gate\");\n raw=await tools.mcp__codex_apps__github_update_ref({repository_full_name:repo,branch_name:branch,expected_sha:parent,sha:commit,force:false});store(tag+\"_update_raw\",raw);if(!h.obj(raw).success)throw Error(\"ref update unknown\");\n raw=await tools.mcp__codex_apps__github_fetch({url:\"https://api.github.com/repos/\"+repo+\"/git/ref/heads/\"+branch});store(tag+\"_after_raw\",raw);if(h.obj(raw).object.sha!==commit)throw Error(\"publication readback\");store(\"r344_head\",commit);store(\"r344_tree\",tree);\n const receipt={schema:\"hepta.root.git-publication.v2\",repository:repo,branch,...candidate,changed_lines:changed,complete_committed_utf8_readbacks:files.length,expected_parent:true,force:false,ref_readback:true};store(tag+\"_published\",receipt);\n raw=await tools.mcp__codex_apps__github_create_blob({repository_full_name:repo,content:JSON.stringify(receipt)+\"\\n\",encoding:\"utf-8\"});store(tag+\"_receipt_raw\",raw);const receiptBlob=h.obj(raw).sha;store(tag+\"_receipt_blob\",receiptBlob);\n const stateContent=JSON.stringify({branch,head:commit,tree,receipt_blob:receiptBlob,tag})+\"\\n\";\n const path=\"/workspace/scratch/282018167c22/ndu_r376_root_recovery/\"+tag+\".json\";\n const patch=\"*** Begin Patch\\n*** Add File: \"+path+\"\\n+\"+stateContent.trimEnd()+\"\\n*** End Patch\";\n store(tag+\"_local_receipt_write\",{deferred:true,reason:\"workspace environment reconnecting; authoritative publication receipt retained and read back through Git\"});\n const receiptRead=await tools.mcp__codex_apps__github_fetch_blob({repository_full_name:repo,blob_sha:receiptBlob});store(tag+\"_receipt_readback_raw\",receiptRead);if(h.unwrap(receiptRead)!==JSON.stringify(receipt)+\"\\n\")throw Error(\"receipt readback\");\n return {commit,tree,parent,changed_lines:changed,files:files.length,receipt_blob:receiptBlob};\n}\n",
+    "native_read_text_source": "async function(tools,load,path,expected){\n const h=eval(\"(\"+load(\"r344_helpers\")+\")\")();\n const quote=s=>\"'\"+s.replaceAll(\"'\",\"'\\\\''\")+\"'\";\n const program=\"from pathlib import Path\\nimport json,hashlib,sys\\nb=Path(sys.argv[1]).read_bytes()\\nassert len(b)<=8*1024*1024\\nprint(json.dumps({'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'content':b.decode('utf-8')}))\\n\";\n const r=await tools.exec_command({cmd:\"python -c \"+quote(program)+\" \"+quote(path),max_output_tokens:30000,yield_time_ms:1000});\n if(r.exit_code!==0)throw Error(\"native text read failed \"+path);\n const d=JSON.parse(r.output),pin=h.pin(d.content);\n if(pin.bytes!==d.bytes||pin.sha256!==d.sha256||(expected&&(expected.bytes!==pin.bytes||expected.sha256!==pin.sha256)))throw Error(\"native content pin \"+path);\n return d;\n}"
+  },
+  "publications": [
+    {
+      "tag": "r378_training_saved_checker_publication",
+      "commit": "dc3215d12758530c78ec8ea739fe82fc94925911",
+      "tree": "840cf162848569e071cda808874e8415e92f0d83",
+      "receipt_blob": "0ad47c97aa8877abac6cee975066ee1a94e9b1db"
+    },
+    {
+      "tag": "r378_training_saved_actual_publication",
+      "commit": "4a4a2af2e9c3100cc647b82e7d0a4b0e9652491f",
+      "tree": "ca1be80421e651f040311c7eab1da38b321339f5",
+      "receipt_blob": "f29a5fd83b21eb36ff44dc990e3be7891fb72dd5"
+    },
+    {
+      "tag": "r378_h4_hmi_failed_prepare_publication",
+      "commit": "77ac653f27d75cc98567085ac9784fdf96875c72",
+      "tree": "d7766cb86c2183224d40496ef158bcedc19fb10f",
+      "receipt_blob": "a2aa124a4aacfde3d1abb2ebc913ac1c09279ced"
+    },
+    {
+      "tag": "r378_simplex_v2_source_group_1",
+      "commit": "d3eedcc5fd0c6a066c8b3ff5ee2d6a3c62c386e6",
+      "tree": "d0e910b1514913f507e772cfefb8ad152b977aa9",
+      "receipt_blob": "f5fd20ed6d57321b828d7d78d6ca1bf8ff77abc4"
+    },
+    {
+      "tag": "r378_simplex_v2_source_group_2",
+      "commit": "d10240c21ba568ec9fb81eeea242d8f3d7c8acd3",
+      "tree": "6d5df591f883e79f7bdc5f82d5de09e96aa0e128",
+      "receipt_blob": "e732aead4b03a02b90a2190c1b611a2a7fbee078"
+    },
+    {
+      "tag": "r378_simplex_v2_source_group_3",
+      "commit": "57480555ffae24302d2dd960faf693ce0ccb257f",
+      "tree": "5994e2cf39a28f387f9ebbdd168a6fef907dd460",
+      "receipt_blob": "1b1338bd650078d376dce1e9d5dbc769b360ae83"
+    },
+    {
+      "tag": "r378_simplex_v2_source_group_4",
+      "commit": "cc765cb38bb9b8a46650a673028f0619551e5083",
+      "tree": "4b87b52cf395d90833dc7eae4e30bdec87ff0257",
+      "receipt_blob": "6b399cc04f7fab94c6c959e3a13d8ad26f42a1b3"
+    },
+    {
+      "tag": "r378_simplex_v2_actual_publication",
+      "commit": "ecc430117f268d79e3cd99e8ecc04c5cf6606f01",
+      "tree": "72793974ccd54afe81e33782e4225701d3052152",
+      "receipt_blob": "fcda9691f4966eba2ca54996b11124ed44ac0562"
+    }
+  ]
+}
