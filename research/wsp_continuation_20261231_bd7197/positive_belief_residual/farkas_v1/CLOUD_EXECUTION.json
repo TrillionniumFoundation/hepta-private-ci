@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hcsn.positive-farkas-cloud-supervisor.bd719729.v1",
+  "utc": "2026-12-31T10:55:42.452309+00:00",
+  "science_started": true,
+  "scientific_retry_count": 0,
+  "scientific_timeout_seconds": 180,
+  "supervisor_timeout_seconds": 240,
+  "child_exit_code": 0,
+  "bundle_sha256": "7febc6921641aef01e2cc83011e238ca14210e6880ce71b1d4b6d522ccbe3a05",
+  "source_freeze_sha256": "67fd8fa4b865293189594f19e08172d711c1f098d6f9b399bac3e48d3bc7f9af",
+  "supervisor_affinity": [
+    0
+  ],
+  "child_python": "/usr/bin/python3",
+  "child_started_utc": "2026-12-31T10:55:42.461264+00:00",
+  "child_pid": 745,
+  "scientific_process_seconds": 0.9207631699999865,
+  "status": "child_terminal",
+  "supervisor_seconds": 0.9299134530000117,
+  "result_sha256": "93432882b074d171134f001f5f9e856a19591697707ccd93e43be9c8079572d3",
+  "scientific_summary": {
+    "execution_id": "fecbda03-9f7c-4855-9b3d-8f4cbae75ac6",
+    "status": "completed",
+    "lp_call_attempts": 2,
+    "all_two_lp_attempted": true,
+    "certified_original_mu_infeasible": [
+      "hcsn",
+      "ewma"
+    ],
+    "elapsed_seconds": 0.24512050100000238,
+    "peak_rss_bytes": 83705856
+  },
+  "solver_summary": {
+    "hcsn": {
+      "status": 0,
+      "success": true,
+      "phase": "exact_certificate_checked",
+      "proved": true,
+      "gap_lower": 0.22606931159128532
+    },
+    "ewma": {
+      "status": 0,
+      "success": true,
+      "phase": "exact_certificate_checked",
+      "proved": true,
+      "gap_lower": 0.2257006157312415
+    }
+  }
+}

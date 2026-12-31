@@ -29,7 +29,12 @@
     "new_paired_model_forwards": 0,
     "new_evaluation_state": "BLOCKED_BEFORE_DISPATCH_BY_ORIGINAL_RESOURCE_GUARD",
     "original_resource_guard_unchanged": true,
-    "original_production_e5_gap_closed": false
+    "original_production_e5_gap_closed": false,
+    "latest_resource_read_utc": "2026-12-31T11:00:15Z",
+    "latest_available_memory_bytes": 6204551168,
+    "latest_resource_admission": false,
+    "supported_colab_private_base_transfer_available": false,
+    "cloud_route_audit_new_uploads_and_executions": 0
   },
   "runtime": {
     "pr": "https://github.com/TrillionniumFoundation/hepta-runtime/pull/764",
@@ -93,5 +98,43 @@
       "numeric_gate_passed": true
     }
   },
-  "modified_at_utc": "2026-12-31T10:46:22.376525+00:00"
+  "modified_at_utc": "2026-12-31T10:46:22.376525+00:00",
+  "posterior_residual_status": {
+    "original_primal_lp_count": 2,
+    "original_primal_status": "both solver-reported buffered infeasible",
+    "original_mu_infeasibility_proof": "INDEPENDENT_EXACT_IEEE_FRACTION_VERIFIED",
+    "new_farkas_lp_count": 2,
+    "new_farkas_cloud_state": "COLLECTED_RELEASE_CONFIRMED",
+    "new_candidates": 0,
+    "new_training_steps": 0,
+    "new_states": 0,
+    "r4_panel_reads": 0,
+    "production_adoptions": 0,
+    "result_sha256": "93432882b074d171134f001f5f9e856a19591697707ccd93e43be9c8079572d3",
+    "independent_review_sha256": "9ca5f11cefc5791757e6ae4a43289d6633fa8722281f27a745f6e8c3af415ce4",
+    "strict_gaps_lower": {
+      "hcsn": 0.22606931159128532,
+      "ewma": 0.2257006157312415
+    },
+    "necessary_budget_lower": {
+      "hcsn": 788.980226048095,
+      "ewma": 787.7000038121665
+    },
+    "budget": 4,
+    "support_rows": [
+      24020014,
+      24220078,
+      24220122
+    ],
+    "support_labels_match_truth": true,
+    "unbounded_budget_impossibility_claimed": false
+  },
+  "posterior_readout_adjustment_status": {
+    "state": "SEPARATELY_PLANNED",
+    "old_24_dimensional_readout_editable": true,
+    "posterior_coefficients_nonnegative": true,
+    "original_budget": 4,
+    "max_new_primal_lps": 2,
+    "evaluation_requires_f32_training_contract_pass_and_frozen_candidate": true
+  }
 }

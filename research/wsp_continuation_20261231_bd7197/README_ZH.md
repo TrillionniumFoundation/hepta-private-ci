@@ -27,6 +27,14 @@ Pocket4 的真实训练状态、完整 base 与 adapter 已核验。原生 WATCH
 
 这更新了“是否执行”的状态，没有改变本轮重建 checkpoint 的 0/10 胜静音、Pocket4 前向为零或生产采用为零。不同模型和场景的结果仍分别解释。
 
+## 新增可达性结果：固定读出族已被严格排除
+
+旧 24 维读出固定、仅增加 12 个非负 posterior residual 时，两次原 LP 对 1.1μ 缓冲系统报告不可行。随后另冻原 μ 的两次 Farkas 对偶 LP，在正常 Colab CPU 路线上完成并收集、释放；全部原 354 条和预算 4 保留。独立程序从原三个输入 ZIP 的 IEEE 字值重建 M、r、c，再以 Fraction 精确核验 λ≥0、ν≥0、Mᵀλ≤νc、λᵀr>4ν。
+
+HCSN/EWMA 的严格差值下界为 0.226069311591 / 0.225700615731，必要预算下界至少为 788.980226048095 / 787.700003812166，远高于 4。三个支持行 24020014、24220078、24220122 的要求均与真实标签一致；不依赖两条错误父符号保护行。两 ν 均为正，故结论仅排除当前预算下的固定读出非负残差族，不证明不限预算或所有 posterior 编辑都不可能，也不建议把预算升到该下界。
+
+该完成单元共 2 primal+2 dual LP，独立审核追加 LP=0；新候选、反传、状态、R4 面板读取和生产采用均为零。科学冻结、完整精确输入、结果及独立审核见 `positive_belief_residual/`。后继单元另立协议，允许同预算内最小旧读出变化、q 残差仍非负；任何新 F32 候选须先通过原 354 行、margin、预算和数值 guard，才能冻结并进入新的独立 seed 评价。
+
 ## 三类实际模型不能混用
 
 Pocket4 Laya 是包含 321,908,995 个 F16 权重标量的模型，另有三个 registered temperature buffer 值；本轮 parent/child adapter 分别有 2,313/2,379 个 F32 标量。E6 actor、自由边界 HCSN、重建 HCSN 与 Laya 的参数、状态和任务各自独立。本轮真实编辑对象是 ROG 的 `CURRENT.original_ndu.pt`，SHA-256：
@@ -102,6 +110,8 @@ TRAIN 静音 MSE 约 0.00492971，test 约 0.000162657，平均能量相差约 3
 正式评价按 85×2 计划完整 forward，原守卫因可用内存 4,302,426,112 bytes 低于 8 GiB，且 memory PSI 有压力而在派发前拒绝。实际 forward=0，覆盖率=0/85，新的 accuracy/NLL/PnL/NDU 仍未知。原 guard 未改，没有杀其他 owner 进程。新 cohort 标为 `SEALED_FUTURE_EVALUATION_ONLY`，不能拿来选择编辑位置或拟合。
 
 2026-12-31 05:08:33 America/New_York 的后续只读资源检查显示可用内存 7,524,794,368 bytes（约 7.01 GiB），仍低于原 8 GiB 门槛，full memory PSI avg10/avg60 均为 1.06。这次仅为资源读数，没有重试原评价或派发新 worker，见 `pocket4/FINAL_RESOURCE_READ.json`。
+
+06:00:15 America/New_York 的最新原 guard 只读检查为可用内存 6,204,551,168 bytes（约 5.78 GiB），full PSI avg10=1.00、avg60=.49，仍拒绝准入。原失败 dispatch=false/handle=false、unit inactive/dead、MainPID=0，没有重试或获取新 lease；摘要保存在 `positive_belief_residual/pocket_gate/`。云迁移能力也已查实：Colab 私有输入每文件≤4 MiB、总量≤8 MiB；通用私有输入≤64 MiB，均不接受这个643.8 MB base。现有大模型 preparation 绑定其他固定模型及合同，不能改作 Laya。新云路线检查上传、任务、模型调用均为零，详见 `pocket4/cloud_route_audit/`。
 
 私有源码及证据索引已发布到 [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)。本目录 `pocket4/` 仅包含公开结果投影，不包含原始 quotes、模型、凭据或账户值。
 

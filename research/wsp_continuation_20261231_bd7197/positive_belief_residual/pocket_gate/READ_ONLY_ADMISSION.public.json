@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.pocket4.read-only-admission.after-farkas.bd719729.v1",
+  "utc": "2026-12-31T11:00:15.315803+00:00",
+  "status": "READ_ONLY_COMPLETE",
+  "admit_new_worker": false,
+  "reasons": [
+    "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+    "HOST_FULL_MEMORY_PSI_PRESSURE"
+  ],
+  "mem_available_bytes": 6204551168,
+  "memory_PSI": "some avg10=1.00 avg60=0.50 avg300=0.75 total=4967113802\nfull avg10=1.00 avg60=0.49 avg300=0.69 total=4635570479\n",
+  "disk_available_bytes": 912705339392,
+  "viable_pending_evaluations": 0,
+  "manual_hold_exists": false,
+  "prior_failure": {
+    "dispatch_entered": false,
+    "dispatch_intent_exists": false,
+    "sha256": "6bb56ba9fd3a9916bd36b0bdc7686886e45efaac05e1f1e6ee8cb22bcc1de23e",
+    "status": "FAILED_NO_AUTOMATIC_RETRY",
+    "worker_directory_exists": false,
+    "worker_handle": false,
+    "worker_task_exists": false
+  },
+  "prior_unit": {
+    "exit_code": 0,
+    "properties": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "SubState": "dead"
+    },
+    "unit": "wsp-future-pair-bd719729-v1.service"
+  },
+  "model_imports": 0,
+  "model_forwards": 0,
+  "lease_acquires": 0,
+  "worker_dispatches": 0,
+  "automatic_retry": false,
+  "original_guard_verified": true,
+  "original_summary_sha256": "a88775bc88f1c6cf4ab2c66385cf1a245c8c0962e85d181f51ea8e596bb5aa56",
+  "source_sha256": [
+    "77eceb3d380982a3cb6755ae07edfd98527e6ffb362769396f57c6b2f99e9508",
+    "e2c35d7c7a339add9384807509a4d25d307c1f0364bf6440fcde8732d92f4c86",
+    "cefbcf097b0f53e9c0dbc63acd0accd1a07b5f793dd4bf4efb8b8a26fad9e12d",
+    "d684efc2f5e4393c9417704e076b088cf85277019df72ba1fc388274e22203d0"
+  ],
+  "heavy_lease_kernel_lock_count": 0,
+  "lease_acquire_probe_attempted": false
+}
