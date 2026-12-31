@@ -44,6 +44,8 @@ def pinned(path,expected):
     return raw
 
 def derive(original,baseline,baseline_functions,counters):
+    record=counters["domain"]
+    record["status"]="started"
     require(baseline["schema"]=="hepta.hcsn.finite-inverse-domain.saved-arithmetic.v1"
             and baseline["accepted"] is True and baseline["status"]=="completed",
             "Accepted baseline domain required")
@@ -63,12 +65,15 @@ def derive(original,baseline,baseline_functions,counters):
     require(old["J_sign"]==1 and gamma>0,"Positive original J branch required")
     counters["predeclared_box_attempts"]+=1
     beta=-c0-RHO
+    record.update(original_c=c0,fixed_radius=RHO,uniform_beta=beta)
     require(RHO>0 and C_MIN<c0-RHO<c0+RHO<C_MAX and beta>0,
             "Fixed-radius drift box invalid")
     lj=38*D*A*A/beta**6
     jfloor=gamma-lj*RHO
     m1=A/beta**2
     ml,mu=ml0-m1*RHO,mu0+m1*RHO
+    record.update(J_point_gap=gamma,J_lipschitz=lj,uniform_J_lower=jfloor,
+                  mean_domain=(ml,mu),uniform_mean_derivative_bound=m1)
     require(jfloor>0 and ml>0,"Uniform separation or positive mean failed")
     k=jfloor/mu**3
     cl,ch=chi0-k*RHO,clo0+k*RHO
@@ -92,7 +97,7 @@ def derive(original,baseline,baseline_functions,counters):
             and oldrl<common[0]<common[1]<oldrh,
     }
     counters["predeclared_boxes_evaluated"]+=1
-    return dict(accepted=all(gates.values()),gates=gates,
+    record.update(accepted=all(gates.values()),gates=gates,
         original_execution_id=original["execution_id"],
         baseline_execution_id=baseline["execution_id"],
         original_c=c0,fixed_radius=RHO,uniform_beta=beta,
@@ -107,14 +112,19 @@ def derive(original,baseline,baseline_functions,counters):
         inverse_s_c_coefficient=(1/rl-H)*m1/ml**2,
         target_domain="rl<r<rh and cl<F_infty/(1-r*h)^2<ch; exact open domain",
         scope="Unique ideal c/s in the specified rectangle. Common-rate normalized window expands; no entire-2D-domain containment claim.")
+    record["status"]="completed" if record["accepted"] else "fixed_domain_rejected"
+    return record
 
 
 def derive_newton(original,baseline,counters):
     """One analytic proposal for the unchanged R12 target; no moment solve."""
+    record=counters["saved_newton"]
+    record["status"]="started"
     old=baseline["domain"]
     c0=F(old["point_c"])
     rho=F(old["radius"])
     beta=-c0-rho
+    record.update(old_domain_radius=rho,old_domain_beta=beta,point_c=c0)
     require(beta>0 and rho>0,"Old domain monotone-field margin")
     q=original["financial"]["query"]["ideal_intervals"]
     ml0,mu0=(F(x) for x in q["r"])
@@ -137,6 +147,9 @@ def derive_newton(original,baseline,counters):
     jp_negative=mcu*vcu+2*vu*m2
     lj=max(jp_positive,jp_negative)
     jl,ju=jl0-lj*rho,ju0+lj*rho
+    record.update(mean_domain=(ml,mu),mean_c_upper=mcu,variance_upper=vu,
+                  variance_c_upper=vcu,J_prime_bounds=(-jp_negative,jp_positive),
+                  J_domain=(jl,ju),mean_cc_upper=m2,variance_cc_upper=v2)
     require(jl>0,"Positive whole-old-box J")
     cp_positive=jp_positive/ml**3
     cp_negative=jp_negative/ml**3+3*ju*mcu/ml**4
@@ -145,6 +158,9 @@ def derive_newton(original,baseline,counters):
     cbar,epsc=(cl0+cu0)/2,(cu0-cl0)/2
     dbar,epsd=(dl+du)/2,(du-dl)/2
     target=(cu0+F(old["normalized_target_domain"][1]))/2
+    record.update(normalized_target=target,point_cv2_derivative=(dl,du),
+                  cv2_second_derivative_bounds=(-cp_negative,cp_positive),
+                  cv2_second_derivative_absolute_upper=curvature)
     require(cl0<cu0<target and dl>0,"Frozen positive-side target")
     require(sys.float_info.radix==2 and sys.float_info.mant_dig==53
             and sys.float_info.rounds==1 and 1.0+2.0**-53==1.0,
@@ -152,26 +168,36 @@ def derive_newton(original,baseline,counters):
     counters["analytic_root_proposal_attempts"]+=1
     proposal=c0+(target-cbar)/dbar
     counters["analytic_root_proposals"]+=1
+    record["ideal_newton_proposal"]=proposal
     raw64=struct.pack("<d",float(proposal))
     value64=struct.unpack("<d",raw64)[0]
     records=[]
+    record["encoded_candidates"]=records
     for name,code,value in (("F64","d",value64),("F32","f",value64)):
-        raw=struct.pack("<"+code,value)
-        actual=F.from_float(struct.unpack("<"+code,raw)[0])
-        step=actual-c0
-        linear=abs(cbar-target+dbar*step)
-        error=epsc+epsd*abs(step)+linear+curvature*step**2/2
-        inside=c0-rho<actual<c0+rho
-        record=dict(format=name,bytes_hex=raw.hex(),actual_c=actual,
-            segment_inside_old_domain=inside,step=step,
-            point_C_half_width=epsc,point_derivative_half_width=epsd,
-            actual_encoding_linear_residual=linear,
-            curvature_term=curvature*step**2/2,
-            normalized_residual_upper=error,
-            root_distance_upper=error/F(old["absolute_cv2_derivative_lower"]),
-            actual_moments_queried=False,clock_written=False,adopted=False)
-        records.append(record)
-        counters["encoded_candidates_bounded"]+=1
+        counters["encoded_candidate_attempts"]+=1
+        item=dict(format=name,status="started",actual_moments_queried=False,
+                  clock_written=False,adopted=False)
+        records.append(item)
+        try:
+            raw=struct.pack("<"+code,value)
+            item["bytes_hex"]=raw.hex()
+            actual=F.from_float(struct.unpack("<"+code,raw)[0])
+            step=actual-c0
+            item.update(actual_c=actual,step=step,
+                segment_inside_old_domain=c0-rho<actual<c0+rho,
+                point_C_half_width=epsc,point_derivative_half_width=epsd)
+            linear=abs(cbar-target+dbar*step)
+            error=epsc+epsd*abs(step)+linear+curvature*step**2/2
+            item.update(actual_encoding_linear_residual=linear,
+                curvature_term=curvature*step**2/2,
+                normalized_residual_upper=error,
+                root_distance_upper=error/F(old["absolute_cv2_derivative_lower"]),
+                status="completed")
+            counters["encoded_candidates_bounded"]+=1
+        except BaseException as error:
+            item.update(status="failed",error=dict(type=type(error).__name__,
+                message=str(error),traceback=traceback.format_exc()))
+            raise
     gates={
         "same_R12_target":target==(F(old["ideal_cv2_interval"][1])
                                      +F(old["normalized_target_domain"][1]))/2,
@@ -185,7 +211,7 @@ def derive_newton(original,baseline,counters):
             counters["analytic_root_proposals"]==1
             and counters["encoded_candidates_bounded"]==2,
     }
-    return dict(accepted=all(gates.values()),gates=gates,
+    record.update(accepted=all(gates.values()),gates=gates,
         rate_target=F(21,50),normalized_target=target,
         fano_target=target*(1-F(21,50)*H)**2,
         old_domain_radius=rho,old_domain_beta=beta,
@@ -198,6 +224,8 @@ def derive_newton(original,baseline,counters):
         point_cv2_derivative=(dl,du),
         ideal_newton_proposal=proposal,encoded_candidates=records,
         scope="A saved-data bound on the unchanged R12 target. Actual encoded-point moment queries, clocks, rate/Fano gates and parameter-file qualification remain required; no whole-network result.")
+    record["status"]="completed" if record["accepted"] else "fixed_newton_bound_rejected"
+    return record
 
 
 def main():
@@ -222,7 +250,9 @@ def main():
         new_ODE_solves=0,new_financial_calls=0,new_forward_calls=0,
         optimization_calls=0,new_root_calls=0,parameter_fields_written=0,
         analytic_root_proposal_attempts=0,analytic_root_proposals=0,
-        encoded_candidates_bounded=0,adopted_by_runtime=False,
+        encoded_candidate_attempts=0,encoded_candidates_bounded=0,
+        domain=dict(status="not_started",accepted=False),
+        saved_newton=dict(status="not_started",accepted=False),adopted_by_runtime=False,
         monotonicity_basis_commit=MONOTONICITY_BASIS_COMMIT)
     try:
         pins=((a.input,ORIGINAL_SHA),(a.baseline_result,BASELINE_SHA),
@@ -239,6 +269,9 @@ def main():
         result["accepted"]=result["domain"]["accepted"] and result["saved_newton"]["accepted"]
         result["status"]="completed" if result["accepted"] else "fixed_protocol_rejected"
     except BaseException as e:
+        for stage in ("domain","saved_newton"):
+            if result[stage]["status"]=="started":
+                result[stage]["status"]="failed"
         result.update(status="failed",accepted=False,
             error=dict(type=type(e).__name__,message=str(e),traceback=traceback.format_exc()))
     result["elapsed_seconds_before_write"]=time.perf_counter()-started
