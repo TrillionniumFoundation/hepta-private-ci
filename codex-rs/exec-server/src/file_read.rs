@@ -57,15 +57,22 @@ impl FileReadHandleManager {
                 .cloned()
                 .ok_or_else(|| unknown_handle_error(handle_id))?
         };
+        let read_file = Arc::clone(&file);
         let result =
-            match tokio::task::spawn_blocking(move || read_block_at(&file, offset, len)).await {
+            match tokio::task::spawn_blocking(move || read_block_at(&read_file, offset, len)).await {
                 Ok(result) => result,
                 Err(error) => Err(io::Error::other(format!(
                     "file read task stopped unexpectedly: {error}"
                 ))),
             };
         if result.is_err() {
-            self.close(handle_id).await;
+            let mut handles = self.handles.lock().await;
+            if handles
+                .get(handle_id)
+                .is_some_and(|current| Arc::ptr_eq(current, &file))
+            {
+                handles.remove(handle_id);
+            }
         }
         result
     }
@@ -126,3 +133,7 @@ fn unknown_handle_error(handle_id: &str) -> io::Error {
         format!("unknown file read handle `{handle_id}`"),
     )
 }
+
+#[cfg(test)]
+#[path = "file_read_tests.rs"]
+mod tests;
