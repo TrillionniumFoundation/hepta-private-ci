@@ -31,6 +31,7 @@ codex_rust_crate(
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
         "//hia:agent_run_start_cancel_original_fixture",
+        "//hia:agentd_intuition_parity_original_fixture",
         "src/lane_b_context_original.rs.txt",
     ],
     crate_name = "codex_hepta_agentd",
@@ -64,6 +65,7 @@ rust_library(
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
         "//hia:agent_run_start_cancel_original_fixture",
+        "//hia:agentd_intuition_parity_original_fixture",
         "src/lane_b_context_original.rs.txt",
     ],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
@@ -203,4 +205,17 @@ exports_files(
         "tests/supervisord_product_e2e.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+rust_binary(
+    name = "agentd-intuition-parity-oracle",
+    testonly = True,
+    srcs = ["examples/agentd_intuition_parity_oracle.rs"],
+    compile_data = ["//hia:agentd_intuition_parity_original_fixture"],
+    crate_name = "agentd_intuition_parity_oracle",
+    crate_root = "examples/agentd_intuition_parity_oracle.rs",
+    edition = "2024",
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd"] + all_crate_deps(normal = True),
 )

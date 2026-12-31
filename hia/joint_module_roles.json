@@ -5952,6 +5952,32 @@
       "source_git_blob": "929a84a236c0888d2068f46b3f6dfbc0888895c5",
       "source_sha256": "e2a8c8a6871a496b45b52cef707a60a2f17dddfaae32c88c1843e420287d1b7a",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "agentd_intuition_parity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agentd_intuition_parity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "authenticate_canonical_intuition checks advisory/production parity before policy commit and again after the actual host result through one private sequential HIA BEGIN/FEED/FINISH chain. HIA owns terminal class, selected ID, exact Q32 probability, uniqueness and consumed position. Rust retains typed borrowing, packet transport, authentication, commit, clock, metrics and the original postcommit receipt; ABI errors propagate without a business fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agentd_intuition_parity_abi.py",
+      "abi_contract": "hia/agentd_intuition_parity.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "be16cb229fb64ff264adbddd4eab5a8ce27b88ca",
+      "source_origin": "New HIA implementation of the exact frozen current Agentd parity closure; original Rust types, closure and trace remain independent fixtures.",
+      "source_git_blob": "f711bfcb29afe8d0e18c7327241083ba64b3f22d",
+      "source_sha256": "f5e28c6cb3c00d94d981e567f1cf79111a4a0941d26c66af4e74b82f783b7603",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
