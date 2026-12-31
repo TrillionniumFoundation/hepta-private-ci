@@ -1,0 +1,1148 @@
+{
+  "Core_counts": {
+    "pft_unit_f64_gram9": {
+      "blocks": 34,
+      "blocks_detail": [
+        {
+          "id": "entry",
+          "opcodes": {
+            "bool.and": 1,
+            "buffer.len": 2,
+            "compare.eq": 1,
+            "compare.ge": 1,
+            "const": 2
+          },
+          "operations": 7
+        },
+        {
+          "id": "dimensions",
+          "opcodes": {
+            "bool.and": 3,
+            "buffer.load.u64.le": 2,
+            "compare.ge": 2,
+            "compare.le": 2,
+            "const": 5,
+            "int.cast": 2,
+            "int.mul.checked": 2
+          },
+          "operations": 18
+        },
+        {
+          "id": "exact_length",
+          "opcodes": {
+            "buffer.len": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.add.checked": 1,
+            "int.mul.checked": 2
+          },
+          "operations": 8
+        },
+        {
+          "id": "validate_test",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 3
+        },
+        {
+          "id": "validate_word",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 4,
+            "int.add.checked": 1,
+            "int.mul.checked": 1,
+            "int.shr.checked": 1
+          },
+          "operations": 9
+        },
+        {
+          "id": "validate_zero",
+          "opcodes": {
+            "bit.and": 1,
+            "compare.eq": 1,
+            "const": 2
+          },
+          "operations": 4
+        },
+        {
+          "id": "zero_encoding",
+          "opcodes": {
+            "compare.eq": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "validate_odd",
+          "opcodes": {
+            "bit.and": 1,
+            "compare.eq": 1,
+            "const": 1
+          },
+          "operations": 3
+        },
+        {
+          "id": "validate_shift",
+          "opcodes": {
+            "bit.and": 1,
+            "compare.le": 1,
+            "const": 3,
+            "int.shr.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "validate_coupled",
+          "opcodes": {
+            "compare.le": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "validate_high_shift",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 3,
+            "int.add.checked": 1,
+            "int.shl.checked": 1,
+            "int.sub.checked": 1
+          },
+          "operations": 7
+        },
+        {
+          "id": "zero_test",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2
+          },
+          "operations": 3
+        },
+        {
+          "id": "zero_write",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 3,
+            "int.add.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "row_test",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 1
+          },
+          "operations": 2
+        },
+        {
+          "id": "col_test",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 1
+          },
+          "operations": 2
+        },
+        {
+          "id": "col_prepare",
+          "opcodes": {
+            "bit.and": 4,
+            "buffer.load.u64.le": 1,
+            "buffer.store.u64.le": 5,
+            "compare.eq": 1,
+            "compare.ne": 1,
+            "const": 17,
+            "int.add.checked": 8,
+            "int.cast": 1,
+            "int.div.checked": 1,
+            "int.mul.checked": 9,
+            "int.shr.checked": 2,
+            "int.sub.checked": 1,
+            "select": 2
+          },
+          "operations": 53
+        },
+        {
+          "id": "pair_outer",
+          "opcodes": {
+            "compare.lt": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "pair_inner",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 1,
+            "int.add.checked": 1
+          },
+          "operations": 3
+        },
+        {
+          "id": "pair_gate",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 3,
+            "int.add.checked": 2,
+            "int.cast": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "pair_shift",
+          "opcodes": {
+            "buffer.load.u64.le": 4,
+            "call": 1,
+            "compare.eq": 1,
+            "compare.ge": 1,
+            "const": 9,
+            "int.add.checked": 9,
+            "int.cast": 1,
+            "int.mul.checked": 7,
+            "int.sub.checked": 1,
+            "select": 1
+          },
+          "operations": 35
+        },
+        {
+          "id": "pair_accumulate",
+          "opcodes": {
+            "call": 1,
+            "compare.eq": 1,
+            "const": 1
+          },
+          "operations": 3
+        },
+        {
+          "id": "pair_next",
+          "opcodes": {
+            "const": 1,
+            "int.add.checked": 2
+          },
+          "operations": 3
+        },
+        {
+          "id": "row_count",
+          "opcodes": {
+            "compare.eq": 1,
+            "const": 2,
+            "int.add.checked": 2,
+            "int.div.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 7
+        },
+        {
+          "id": "internal_product",
+          "opcodes": {
+            "const": 1,
+            "int.add.checked": 1
+          },
+          "operations": 2
+        },
+        {
+          "id": "internal_accumulate",
+          "opcodes": {
+            "const": 1,
+            "int.add.checked": 1
+          },
+          "operations": 2
+        },
+        {
+          "id": "success",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_length",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_dimensions",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_reserved",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_zero",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_odd",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_shift",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_coupled",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_count",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        }
+      ],
+      "opcodes": {
+        "bit.and": 7,
+        "bool.and": 4,
+        "buffer.len": 3,
+        "buffer.load.u64.le": 10,
+        "buffer.store.u64.le": 6,
+        "call": 2,
+        "compare.eq": 11,
+        "compare.ge": 4,
+        "compare.le": 4,
+        "compare.lt": 7,
+        "compare.ne": 1,
+        "const": 80,
+        "int.add.checked": 32,
+        "int.cast": 6,
+        "int.div.checked": 2,
+        "int.mul.checked": 27,
+        "int.shl.checked": 1,
+        "int.shr.checked": 4,
+        "int.sub.checked": 3,
+        "select": 3
+      },
+      "operations": 217
+    },
+    "unit53_shift_term": {
+      "blocks": 28,
+      "blocks_detail": [
+        {
+          "id": "entry",
+          "opcodes": {
+            "bool.and": 1,
+            "compare.le": 2,
+            "const": 2
+          },
+          "operations": 5
+        },
+        {
+          "id": "make_product",
+          "opcodes": {
+            "bit.and": 3,
+            "buffer.load.u64.le": 4,
+            "buffer.store.u64.le": 4,
+            "compare.lt": 1,
+            "const": 9,
+            "int.add.checked": 5,
+            "int.mul.checked": 12,
+            "int.shr.checked": 3
+          },
+          "operations": 41
+        },
+        {
+          "id": "clear_term",
+          "opcodes": {
+            "buffer.store.u64.le": 9,
+            "const": 11,
+            "int.mul.checked": 9
+          },
+          "operations": 29
+        },
+        {
+          "id": "scatter_0",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "target_0",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "low_0",
+          "opcodes": {
+            "bit.and": 1,
+            "bit.or": 1,
+            "buffer.load.u64.le": 1,
+            "buffer.store.u64.le": 1,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 1,
+            "int.mul.checked": 1,
+            "int.shl.checked": 1,
+            "int.shr.checked": 1,
+            "int.sub.checked": 1
+          },
+          "operations": 15
+        },
+        {
+          "id": "high_0",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "high_store_0",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 2,
+            "int.add.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 5
+        },
+        {
+          "id": "scatter_1",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "target_1",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "low_1",
+          "opcodes": {
+            "bit.and": 1,
+            "bit.or": 1,
+            "buffer.load.u64.le": 1,
+            "buffer.store.u64.le": 1,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 1,
+            "int.mul.checked": 1,
+            "int.shl.checked": 1,
+            "int.shr.checked": 1,
+            "int.sub.checked": 1
+          },
+          "operations": 15
+        },
+        {
+          "id": "high_1",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "high_store_1",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 2,
+            "int.add.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 5
+        },
+        {
+          "id": "scatter_2",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "target_2",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "low_2",
+          "opcodes": {
+            "bit.and": 1,
+            "bit.or": 1,
+            "buffer.load.u64.le": 1,
+            "buffer.store.u64.le": 1,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 1,
+            "int.mul.checked": 1,
+            "int.shl.checked": 1,
+            "int.shr.checked": 1,
+            "int.sub.checked": 1
+          },
+          "operations": 15
+        },
+        {
+          "id": "high_2",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "high_store_2",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 2,
+            "int.add.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 5
+        },
+        {
+          "id": "scatter_3",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "target_3",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "low_3",
+          "opcodes": {
+            "bit.and": 1,
+            "bit.or": 1,
+            "buffer.load.u64.le": 1,
+            "buffer.store.u64.le": 1,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 1,
+            "int.mul.checked": 1,
+            "int.shl.checked": 1,
+            "int.shr.checked": 1,
+            "int.sub.checked": 1
+          },
+          "operations": 15
+        },
+        {
+          "id": "high_3",
+          "opcodes": {
+            "compare.lt": 1,
+            "const": 2,
+            "int.add.checked": 1
+          },
+          "operations": 4
+        },
+        {
+          "id": "high_store_3",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 2,
+            "int.add.checked": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 5
+        },
+        {
+          "id": "finish",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 3,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "success",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_shift",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_product",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_target",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        }
+      ],
+      "opcodes": {
+        "bit.and": 7,
+        "bit.or": 4,
+        "bool.and": 1,
+        "buffer.load.u64.le": 13,
+        "buffer.store.u64.le": 21,
+        "compare.eq": 9,
+        "compare.le": 2,
+        "compare.lt": 9,
+        "const": 85,
+        "int.add.checked": 21,
+        "int.mul.checked": 34,
+        "int.shl.checked": 4,
+        "int.shr.checked": 7,
+        "int.sub.checked": 4
+      },
+      "operations": 221
+    },
+    "unit9_accumulate": {
+      "blocks": 21,
+      "blocks_detail": [
+        {
+          "id": "entry",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.eq": 1,
+            "const": 2,
+            "int.cast": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 6
+        },
+        {
+          "id": "copy",
+          "opcodes": {
+            "buffer.load.u64.le": 9,
+            "buffer.store.u64.le": 9,
+            "const": 20,
+            "int.add.checked": 10,
+            "int.mul.checked": 19
+          },
+          "operations": 67
+        },
+        {
+          "id": "sign_match",
+          "opcodes": {
+            "compare.eq": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "add",
+          "opcodes": {
+            "bit.and": 9,
+            "buffer.load.u64.le": 18,
+            "buffer.store.u64.le": 9,
+            "compare.eq": 1,
+            "const": 23,
+            "int.add.checked": 28,
+            "int.mul.checked": 19,
+            "int.shr.checked": 9
+          },
+          "operations": 116
+        },
+        {
+          "id": "compare_8",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 4,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 12
+        },
+        {
+          "id": "compare_7",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_6",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_5",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_4",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_3",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_2",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_1",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 5,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 13
+        },
+        {
+          "id": "compare_0",
+          "opcodes": {
+            "buffer.load.u64.le": 2,
+            "compare.eq": 1,
+            "const": 6,
+            "int.add.checked": 2,
+            "int.mul.checked": 3
+          },
+          "operations": 14
+        },
+        {
+          "id": "choose_larger",
+          "opcodes": {
+            "compare.gt": 1,
+            "select": 1
+          },
+          "operations": 2
+        },
+        {
+          "id": "subtract",
+          "opcodes": {
+            "buffer.load.u64.le": 18,
+            "buffer.store.u64.le": 9,
+            "compare.eq": 1,
+            "compare.lt": 9,
+            "const": 23,
+            "int.add.checked": 19,
+            "int.cast": 27,
+            "int.mul.checked": 19,
+            "int.sub.checked": 18,
+            "select": 36
+          },
+          "operations": 179
+        },
+        {
+          "id": "clear",
+          "opcodes": {
+            "buffer.store.u64.le": 9,
+            "const": 12,
+            "int.add.checked": 10,
+            "int.mul.checked": 10
+          },
+          "operations": 41
+        },
+        {
+          "id": "write_sign",
+          "opcodes": {
+            "buffer.load.u64.le": 1,
+            "compare.lt": 1,
+            "const": 4,
+            "int.add.checked": 2,
+            "int.mul.checked": 2
+          },
+          "operations": 10
+        },
+        {
+          "id": "commit_sign",
+          "opcodes": {
+            "buffer.store.u64.le": 1,
+            "const": 2,
+            "int.cast": 1,
+            "int.mul.checked": 1
+          },
+          "operations": 5
+        },
+        {
+          "id": "bad_carry",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_borrow",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        },
+        {
+          "id": "bad_top",
+          "opcodes": {
+            "const": 1
+          },
+          "operations": 1
+        }
+      ],
+      "opcodes": {
+        "bit.and": 9,
+        "buffer.load.u64.le": 65,
+        "buffer.store.u64.le": 37,
+        "compare.eq": 13,
+        "compare.gt": 1,
+        "compare.lt": 10,
+        "const": 134,
+        "int.add.checked": 87,
+        "int.cast": 29,
+        "int.mul.checked": 98,
+        "int.shr.checked": 9,
+        "int.sub.checked": 18,
+        "select": 37
+      },
+      "operations": 547
+    }
+  },
+  "Core_sha256": "2e8d026d9c01e6b6f9a2328ff1d5bd4a1960623b4fbc5498bab310cc4b4ef089",
+  "disassembly": {
+    "bytes": 330214,
+    "sha256": "53f4da857248d08525f01c0ae8a4ad6d7f80da605358ed2e71568f8a478f4488"
+  },
+  "dynamic_instruction_counts_or_cycles_measured": false,
+  "emitter_sha256": "32b2d3462726775686f43380a8c5667dcb67a623f1851b89fa2009135567078e",
+  "functions": {
+    "__hia_native_fn_0": {
+      "address": 4128,
+      "backward_jumps": [],
+      "calls": [
+        {
+          "address": 18030,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instructions": 2148,
+      "mnemonics": {
+        "add": 55,
+        "and": 8,
+        "call": 1,
+        "cmp": 99,
+        "ja": 34,
+        "jae": 11,
+        "jb": 59,
+        "je": 19,
+        "jmp": 44,
+        "jne": 34,
+        "leave": 4,
+        "mov": 1463,
+        "movabs": 150,
+        "mul": 34,
+        "or": 4,
+        "push": 1,
+        "ret": 4,
+        "rex": 20,
+        "shl": 4,
+        "shr": 7,
+        "sub": 39,
+        "test": 53,
+        "ud2": 1
+      },
+      "rbp_references": 1419
+    },
+    "__hia_native_fn_1": {
+      "address": 18037,
+      "backward_jumps": [],
+      "calls": [
+        {
+          "address": 42757,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instructions": 3994,
+      "mnemonics": {
+        "add": 189,
+        "and": 9,
+        "call": 1,
+        "cmp": 264,
+        "ja": 120,
+        "jae": 9,
+        "jb": 180,
+        "je": 14,
+        "jl": 9,
+        "jmp": 69,
+        "jne": 135,
+        "jo": 27,
+        "leave": 4,
+        "mov": 2260,
+        "movabs": 296,
+        "mul": 98,
+        "push": 1,
+        "ret": 4,
+        "rex": 24,
+        "shr": 9,
+        "sub": 122,
+        "test": 149,
+        "ud2": 1
+      },
+      "rbp_references": 2149
+    },
+    "__hia_native_fn_2": {
+      "address": 42764,
+      "backward_jumps": [
+        {
+          "address": 46256,
+          "target": "ad13 <__hia_native_fn_2+0x607>"
+        },
+        {
+          "address": 47371,
+          "target": "ad13 <__hia_native_fn_2+0x607>"
+        },
+        {
+          "address": 48037,
+          "target": "ad13 <__hia_native_fn_2+0x607>"
+        },
+        {
+          "address": 48916,
+          "target": "bbaf <__hia_native_fn_2+0x14a3>"
+        },
+        {
+          "address": 51683,
+          "target": "c04a <__hia_native_fn_2+0x193e>"
+        },
+        {
+          "address": 52894,
+          "target": "c9e8 <__hia_native_fn_2+0x22dc>"
+        },
+        {
+          "address": 56338,
+          "target": "cc20 <__hia_native_fn_2+0x2514>"
+        },
+        {
+          "address": 56756,
+          "target": "bf19 <__hia_native_fn_2+0x180d>"
+        }
+      ],
+      "calls": [
+        {
+          "address": 55067,
+          "target": "1020 <__hia_native_fn_0>"
+        },
+        {
+          "address": 55573,
+          "target": "4675 <__hia_native_fn_1>"
+        },
+        {
+          "address": 57320,
+          "target": "1010 <abort@plt>"
+        }
+      ],
+      "instructions": 2223,
+      "mnemonics": {
+        "add": 48,
+        "and": 11,
+        "call": 3,
+        "cmp": 66,
+        "div": 2,
+        "imul": 1,
+        "ja": 18,
+        "jae": 5,
+        "jb": 51,
+        "je": 22,
+        "jmp": 47,
+        "jne": 29,
+        "jo": 1,
+        "lea": 4,
+        "leave": 11,
+        "mov": 1626,
+        "movabs": 130,
+        "mul": 26,
+        "push": 1,
+        "ret": 11,
+        "rex": 27,
+        "shl": 3,
+        "shr": 6,
+        "sub": 20,
+        "test": 51,
+        "ud2": 1,
+        "xor": 2
+      },
+      "rbp_references": 1599
+    },
+    "abort@plt": {
+      "address": 4112,
+      "backward_jumps": [
+        {
+          "address": 4123,
+          "target": "1000 <abort@plt-0x10>"
+        }
+      ],
+      "calls": [],
+      "instructions": 3,
+      "mnemonics": {
+        "jmp": 2,
+        "push": 1
+      },
+      "rbp_references": 0
+    },
+    "abort@plt-0x10": {
+      "address": 4096,
+      "backward_jumps": [],
+      "calls": [],
+      "instructions": 3,
+      "mnemonics": {
+        "jmp": 1,
+        "nop": 1,
+        "push": 1
+      },
+      "rbp_references": 0
+    },
+    "pft_unit_f64_gram9": {
+      "address": 57327,
+      "backward_jumps": [],
+      "calls": [
+        {
+          "address": 57602,
+          "target": "a70c <__hia_native_fn_2>"
+        }
+      ],
+      "instructions": 70,
+      "mnemonics": {
+        "add": 4,
+        "call": 1,
+        "cmp": 4,
+        "ja": 2,
+        "jb": 2,
+        "jbe": 2,
+        "je": 6,
+        "jmp": 1,
+        "lea": 2,
+        "leave": 5,
+        "mov": 20,
+        "movabs": 6,
+        "push": 1,
+        "ret": 5,
+        "shl": 1,
+        "shr": 1,
+        "sub": 1,
+        "test": 6
+      },
+      "rbp_references": 18
+    }
+  },
+  "input_tool_bookends_passed": true,
+  "model_loads": 0,
+  "new_Gram_evaluations": 0,
+  "new_compiles": 0,
+  "objdump_sha256": "3df41b6f5929f1f3ae1d932ef6bffbde1333451808263bdccf2d6c43a14d5bd5",
+  "rbp_reference_count_is_not_executed_memory_access_count": true,
+  "schema": "pft.unit9-CSE-fixed-image-static-hotspot.v1",
+  "self_work_cpu_seconds": 0.016228155999999997,
+  "status": "READONLY_DISASSEMBLY_AND_SOURCE_COUNTS_COMPLETE",
+  "target_native_calls": 0,
+  "target_sha256": "2b06d136df5c4313ba97e70c20b3762c7fcb61338e00d98d7b247bc56adc6450",
+  "target_shared_image_loaded": false,
+  "tools_children_cpu_seconds": 0.009321999999999999,
+  "work_wall_seconds": 0.030877808982040733,
+  "command_argument_roles": [
+    "fixed objdump",
+    "-d",
+    "--no-show-raw-insn",
+    "-M",
+    "intel",
+    "fixed CSE SO"
+  ],
+  "rbp_count_scope": "Counts any instruction mentioning rbp, including push/mov prologue. It is not directly comparable to earlier bracketed-rbp memory counts or dynamic accesses."
+}
