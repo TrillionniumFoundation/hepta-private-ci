@@ -19,11 +19,12 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "218f0da3d61978ad440b1c758fc6ea04bfc954a0"
-      SOURCE_TREE: "8683ca6cbb6f37d6b38a0ed51e9933f703f26bbe"
+      SOURCE_SHA: "fd88e35330a5414fb3925ecf035dff8f25653cd4"
+      SOURCE_TREE: "a8c58f3c7ee18109807722bf113741541a61cca7"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
+      CARGO_BUILD_JOBS: "2"
       GIT_TERMINAL_PROMPT: "0"
       GIT_NO_LAZY_FETCH: "1"
       GIT_NO_REPLACE_OBJECTS: "1"
@@ -45,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: 218f0da3d61978ad440b1c758fc6ea04bfc954a0
+          ref: fd88e35330a5414fb3925ecf035dff8f25653cd4
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -83,14 +84,20 @@ jobs:
           components: rustfmt
       - name: Install DotSlash
         uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
-      - name: Install the repository-pinned just
+      - name: Install the repository-pinned just and nextest
         uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
         with:
-          tool: just@1.51.0
+          tool: just@1.51.0,nextest@0.9.154
       - name: Install the repository-pinned uv
         uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
         with:
           version: "0.11.3"
+      - name: Install GNU tools required by the original source controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update 2>&1 | tee "$RUNNER_TEMP/hia-maps-refresh-015a4f/gnu-apt-update.log"
+          sudo apt-get install -y build-essential binutils pkg-config coreutils 2>&1 | tee "$RUNNER_TEMP/hia-maps-refresh-015a4f/gnu-apt-install.log"
       - name: Materialize the driver outside product source
         shell: bash
         run: |
@@ -110,16 +117,17 @@ jobs:
           import time
           import traceback
           
-          SOURCE = "218f0da3d61978ad440b1c758fc6ea04bfc954a0"
-          TREE = "8683ca6cbb6f37d6b38a0ed51e9933f703f26bbe"
+          SOURCE = "fd88e35330a5414fb3925ecf035dff8f25653cd4"
+          TREE = "a8c58f3c7ee18109807722bf113741541a61cca7"
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
-          RESULT_REF = "refs/heads/work/hia-maps-result-015a4f"
+          RESULT_REF = "refs/heads/work/hia-maps-result-v6-015a4f"
           ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
           REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
           RECEIPT = REPORTS / "receipt.json"
           ALLOW = {
               "codex-rs/utils/hia-native/src/lib.rs",
+              "codex-rs/utils/hia-native/tests/sqlite_durable_session_v6_public_api.rs",
               "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral_observer_tests.rs",
               "scripts/check_codespell_evidence.py",
               "scripts/test_codespell_evidence.py",
@@ -129,12 +137,16 @@ jobs:
               "hia/core_test_support.py",
               "hia/app_server_test_support.py",
               "hia/supervisor_test_support.py",
+              "hia/sqlite_durable_session_v6_runtime.py",
+              "hia/tests/test_sqlite_durable_session_v6_runtime.py",
           }
           RUFF = [
               "hia/tests/test_consumer_manifest_routes.py",
               "hia/core_test_support.py",
               "hia/app_server_test_support.py",
               "hia/supervisor_test_support.py",
+              "hia/sqlite_durable_session_v6_runtime.py",
+              "hia/tests/test_sqlite_durable_session_v6_runtime.py",
           ]
           STABLE = (
               "module", "laneId", "owner", "deputy", "sourceRootPresent",
@@ -321,6 +333,7 @@ jobs:
               sys.path.insert(0, str(ROOT / "hia"))
               import validate
               import validation_matrix
+              import sqlite_durable_session_v6_runtime as sqlite_v6_runtime
               actual = validate.manifest(ROOT)
               plan = validation_matrix.plan(
                   actual, "native", compiler_prepared=True, native_archive=True,
@@ -346,6 +359,12 @@ jobs:
                   raise RuntimeError("official link owner inventory differs")
               if len(explicit) != 45 or len(link_sites) != 11 or not set(owners) <= native_junit:
                   raise RuntimeError("explicit/link/native JUnit inventories differ")
+              native_junit_count = sum(row["mode"] == "native" for row in plan["junit"].values())
+              if native_junit_count != 58 or plan["junit"].get(sqlite_v6_runtime.RUNTIME) != {
+                  "package": sqlite_v6_runtime.PACKAGE, "mode": "native",
+                  "features": [sqlite_v6_runtime.FEATURE], "v6_resource": True,
+              }:
+                  raise RuntimeError("complete native JUnit plan or actual V6 runtime obligation differs")
               value = {
                   "identity": identity(), "runtime_executed": False,
                   "complete_owner_count": len(owners), "explicit_consumer_package_count": len(explicit),
@@ -451,9 +470,23 @@ jobs:
                   ("rustfmt-version", ["rustfmt", "+1.96.0", "--version"]),
                   ("uv-version", ["uv", "--version"]),
                   ("just-version", ["just", "--version"]),
+                  ("gcc-version", ["gcc", "--version"]),
+                  ("cc-version", ["cc", "--version"]),
+                  ("ld-version", ["ld", "--version"]),
+                  ("ar-version", ["ar", "--version"]),
+                  ("nm-version", ["nm", "--version"]),
+                  ("readelf-version", ["readelf", "--version"]),
+                  ("objcopy-version", ["objcopy", "--version"]),
+                  ("pkg-config-version", ["pkg-config", "--version"]),
+                  ("true-version", ["true", "--version"]),
                   ("ruff-version", ["uv", "run", "--frozen", "--project", "scripts", "ruff", "--version"]),
               ]:
                   run(label, argv, timeout=300)
+              _, nextest_version = run(
+                  "nextest-version", ["cargo", "+1.96.0", "nextest", "--version"], timeout=300
+              )
+              if not re.match(r"^cargo-nextest 0\.9\.154(?:\s|$)", nextest_version):
+                  raise RuntimeError("nextest differs from the original pinned 0.9.154")
               before = {path: (ROOT / path).read_bytes() for path in ALLOW}
               results = []
               for label, argv in [
@@ -501,6 +534,18 @@ jobs:
                   ("app-support", sys.executable, "hia/tests", "test_app_server_test_support.py", 13, False),
                   ("supervisor-support", sys.executable, "hia/tests", "test_supervisor_test_support.py", 9, False),
                   ("codespell-tests", codespell_python, "scripts", "test_codespell_evidence.py", 29, True),
+                  ("sqlite-v6-runtime-tests", sys.executable, "hia/tests", "test_sqlite_durable_session_v6_runtime.py", 26, False),
+                  ("sqlite-v6-producer-tests", sys.executable, "hia/tests", "test_sqlite_durable_session_v6_producer.py", 6, False),
+                  ("sqlite-v6-ci-tests", sys.executable, "hia/tests", "test_sqlite_durable_session_v6_ci.py", 10, False),
+                  ("sqlite-v7-producer-tests", sys.executable, "hia/tests", "test_sqlite_owned_resource_v7_producer.py", 10, False),
+                  ("sqlite-v7-package-tests", sys.executable, "hia/tests", "test_sqlite_owned_resource_v7_package.py", 7, False),
+                  ("sqlite-v7-fixtures-tests", sys.executable, "hia/tests", "test_sqlite_owned_resource_v7_fixtures.py", 5, False),
+                  ("sqlite-v7-ci-tests", sys.executable, "hia/tests", "test_sqlite_owned_resource_v7_ci.py", 26, False),
+                  ("validation-mode-tests", sys.executable, "hia/tests", "test_validation_mode_compatibility.py", 4, False),
+                  ("qualification-custody-tests", sys.executable, "hia/tests", "test_qualification_custody.py", 4, False),
+                  ("qualification-transport-tests", sys.executable, "hia/tests", "test_qualification_transport.py", 5, False),
+                  ("validate-tests", sys.executable, "hia/tests", "test_validate.py", 35, False),
+                  ("validation-matrix-tests", sys.executable, "hia/tests", "test_validation_matrix.py", 53, False),
               ]:
                   passed.append(tests(*spec[:5], isolated=spec[5]))
               scan, _ = run(
