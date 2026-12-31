@@ -1,0 +1,24 @@
+{
+  "schema": "root-markov-v1-approval",
+  "plan_pin": {
+    "bytes": 4930,
+    "sha256": "25a90435838d285bbc9f3af1e5f736ae1197d60cdcabb3ab75268573d831ad6d"
+  },
+  "review_pin": {
+    "bytes": 2169,
+    "sha256": "311067fe993742a3572899b8ca1175302a946798f35319a47da36dda772e77c7"
+  },
+  "authorized": true,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/workspace/scratch/a05362eb1284/markov_interval_review_v1/run_qualification_supervised_v1.py",
+    "--plan",
+    "/workspace/scratch/a05362eb1284/markov_interval_review_v1/RUN_PLAN_V1.json",
+    "--plan-sha256",
+    "25a90435838d285bbc9f3af1e5f736ae1197d60cdcabb3ab75268573d831ad6d"
+  ],
+  "scope": "One exact frozen finite functional qualification after Library snapshot. Fixed original limits and inputs; preserve every failure. No automatic retry, budget change, native/model/Owner or remote execution.",
+  "unknown": "If launch is uncertain inspect original output and process; do not launch replacement."
+}

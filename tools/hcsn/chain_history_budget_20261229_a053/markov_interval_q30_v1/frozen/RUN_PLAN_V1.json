@@ -1,0 +1,145 @@
+{
+  "attempt": "a053-markov-q30-finite-functional-v1",
+  "candidate_invocation_scope": "only declared finite functional arithmetic and codec",
+  "child_argv_without_plan_hash": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/workspace/scratch/a05362eb1284/markov_interval_review_v1/qualify_markov_interval_v1.py",
+    "--plan",
+    "/workspace/scratch/a05362eb1284/markov_interval_review_v1/RUN_PLAN_V1.json",
+    "--plan-sha256"
+  ],
+  "child_environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "child_output": "/tmp/a053-markov-interval-first-v1/child",
+  "child_outputs": [
+    "INPUT_SEAL.json",
+    "WIDTH_BOUND_TABLE.json",
+    "TRANSITIONS.original.jsonl",
+    "CONTROLS.original.json",
+    "RESULT.json",
+    "FINAL_EVENT.json"
+  ],
+  "controller_outputs": [
+    "INTENT.json",
+    "CHILD.stdout",
+    "CHILD.stderr",
+    "RESULT.json",
+    "FINAL_EVENT.json"
+  ],
+  "diagnostic_transition_count": 642,
+  "does_not_qualify": [
+    "unknown or fitted parameters",
+    "real data calibration",
+    "extra-information baselines",
+    "arbitrary restored-state history",
+    "ordinary Owner or native integration",
+    "cryptanalysis",
+    "B05 test success",
+    "performance benchmark"
+  ],
+  "expected_normal_codec_roundtrips": 22062,
+  "expected_rejections": 42,
+  "expected_risk_comparisons": 44124,
+  "fixed_input_seal_precedes_import": true,
+  "grid_transition_count": 21420,
+  "input_root": "/workspace/scratch/a05362eb1284/markov_interval_review_v1",
+  "inputs": {
+    "EXPANDED_INPUTS_V1.jsonl": {
+      "bytes": 492507,
+      "sha256": "c43226d2efb7fc5dd8100a0147bb195b4cffff29cdb63f61d8128395931b704c"
+    },
+    "INPUT_FREEZE_RECEIPT_V1.json": {
+      "bytes": 650,
+      "sha256": "f37eb4a2f8a600a316284930eb990e4a1eb93c882119f32ad0009407fc6f352c"
+    },
+    "QUALIFICATION_INPUTS_V1.json": {
+      "bytes": 26788,
+      "sha256": "8ff0f7b0911d94cd378e1eac84567bca92e33d06b682fef2e40d068b45aee570"
+    },
+    "STATIC_PROOF_AND_SCOPE_V1_ZH.md": {
+      "bytes": 9259,
+      "sha256": "1b03c03053e424f17d6f27c5800dde7c1744e67e590b574638016b1c00ff40a3"
+    },
+    "freeze_inputs_v1.py": {
+      "bytes": 7851,
+      "sha256": "ae2fc397336a79299be9e430c11ec2b669920b1ed995d13c5676c94c6ed66b25"
+    },
+    "freeze_plan_v1.py": {
+      "bytes": 6863,
+      "sha256": "ba0088cb17e5506f304f119e992d83b143cac79be31b62e6edc4a8d3a249ec5b"
+    },
+    "markov_interval_q30_v1.py": {
+      "bytes": 3424,
+      "sha256": "d6581cebd7c9c101c5d3e38bd892ff90cd0270bc44444da361fee4cd681a9999"
+    },
+    "markov_reference_v1.py": {
+      "bytes": 1690,
+      "sha256": "5ee2cdd6c4d5c8d0f4e2e5c73e6203518658e717aef8ea40ad89044285c4f12d"
+    },
+    "owned_children_v3.py": {
+      "bytes": 5498,
+      "sha256": "caf326ebfb4934435a572a2e190b1e1c1117d5744ecd7fd59e8a14578839835c"
+    },
+    "qualify_markov_interval_v1.py": {
+      "bytes": 14739,
+      "sha256": "18daf966abc33d98df462e34dbe084f7afc7245b3938daf6c451b5bcd59e3c5b"
+    },
+    "run_qualification_supervised_v1.py": {
+      "bytes": 12872,
+      "sha256": "61b6af62df234fb6e595a1f2fdd2f195da2ccc6dab1edf79a4c389b3a92558f2"
+    }
+  },
+  "interpreter": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "limits": {
+    "child_as_bytes": 536870912,
+    "child_cpu_seconds": [
+      30,
+      35
+    ],
+    "child_wall_seconds": 45,
+    "derived_transition_serialization_maximum": 12675888,
+    "external_tool_observation_seconds": 90,
+    "file_bytes": 16777216,
+    "maximum_reference_rational_bits": 4097,
+    "memory_scope": "per-process RLIMIT_AS; child512MiB and controller128MiB, not cgroup aggregate",
+    "one_shared_logical_cpu": true,
+    "owned_cleanup_seconds": [
+      2,
+      5
+    ],
+    "supervisor_as_bytes_after_spawn": 134217728,
+    "supervisor_cpu_seconds_after_spawn": [
+      10,
+      12
+    ],
+    "supervisor_wall_seconds": 60,
+    "transition_output_bytes": 14680064
+  },
+  "maximum_candidate_launches": 1,
+  "normal_initial_states": 48,
+  "on_failure": "retain original partial outputs and exit; no automatic retry or budget/input changes",
+  "output_root": "/tmp/a053-markov-interval-first-v1",
+  "post_all_input_pin_checks": true,
+  "qualifies": [
+    "exact finite declared-model containment",
+    "certain decision",
+    "same-information conditional zero-one risk nonincrease",
+    "MIQ1 layout"
+  ],
+  "ratio_boundary_count": 12,
+  "reference_order": "per step candidate first, independent exact rational reference second; no reference-derived candidate inputs",
+  "retries": 0,
+  "schema": "a053.markov-interval.qualification-plan.v1",
+  "status_at_freeze": "SOURCE_ONLY_NOT_IMPORTED_OR_RUN",
+  "transition_count": 22062
+}
