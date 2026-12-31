@@ -1,0 +1,182 @@
+{
+  "schema": "a053.conditional-guard.finite-plan.v1",
+  "attempt": "a053-conditional-baseline-guard-finite-v1-20261231-01",
+  "status_at_freeze": "SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED",
+  "root": "/tmp/a053-conditional-baseline-guard-finite-v1",
+  "candidate": "source/conditional_baseline_guard_source_only_v1.py",
+  "reference": "source/reference_loss_enumeration_v1.py",
+  "qualifier": "source/qualify_conditional_guard_v1.py",
+  "supervisor": "source/supervise_conditional_guard_v1.py",
+  "inputs": "control/FIXED_INPUTS_V1.json",
+  "roster": "control/CALL_ROSTER_V1.json",
+  "output_namespace": "first_run_v1",
+  "candidate_initializations": 1,
+  "candidate_public_calls": 112,
+  "positive_cases": 68,
+  "negative_cases": 44,
+  "reference_initializations": 1,
+  "reference_calls_to_candidate": 0,
+  "reference_expected": {
+    "records": 112,
+    "positive_records": 68,
+    "negative_records": 44,
+    "probability_points": 340,
+    "state_loss_terms": 1360,
+    "candidate_calls": 0,
+    "cost_records": 42,
+    "missing_cost_records": 26
+  },
+  "reference_fraction_bits_cap": 4096,
+  "candidate_valid_cost_integer_bits_cap": 256,
+  "reference_point_positions": [
+    "lo",
+    "hi",
+    "(2lo+hi)/3",
+    "(lo+2hi)/3",
+    "(lo+hi)/2"
+  ],
+  "point_positions_are_not_statistical_samples": true,
+  "frozen_files": [
+    {
+      "path": "source/conditional_baseline_guard_source_only_v1.py",
+      "bytes": 5021,
+      "sha256": "31bc481cf5331ce8bb4f4ba4cd5c46387164d5091629738c1cc269d739f6527e"
+    },
+    {
+      "path": "source/reference_loss_enumeration_v1.py",
+      "bytes": 10468,
+      "sha256": "24de97537099848db712c89a2ff1e953734b58f392f3ec130bed4980e18ea292"
+    },
+    {
+      "path": "source/qualify_conditional_guard_v1.py",
+      "bytes": 10684,
+      "sha256": "8350fb7eaa83bfe713cdd403499b5ca1c7533638c0858f4f03bc894ea0ed59a6"
+    },
+    {
+      "path": "source/supervise_conditional_guard_v1.py",
+      "bytes": 13840,
+      "sha256": "cdbca91a9307987263a78aa2a0ae8255b2e521c8bee3952d2c0eb3aa9af2e176"
+    },
+    {
+      "path": "control/build_fixed_inputs_v1.py",
+      "bytes": 6688,
+      "sha256": "5e2ffdaaf25b408cd2805fb9b36cab087276016c8d90472463a6d6b8b00f3192"
+    },
+    {
+      "path": "control/FIXED_INPUTS_V1.json",
+      "bytes": 100287,
+      "sha256": "dbc2c8aea77f3f9561941812cd1f20ee2bd87001619f7adfd5cc60186cb7cd09"
+    },
+    {
+      "path": "control/CALL_ROSTER_V1.json",
+      "bytes": 23685,
+      "sha256": "c613209db8f953d652e092d947b99fdf33f548748860590284fcc2af1b59d47e"
+    },
+    {
+      "path": "control/PROTOCOL_V1_ZH.md",
+      "bytes": 3308,
+      "sha256": "2eb7bdea06de12b7a9e66434c486899631050acbeed61f58d0fe59827524651d"
+    },
+    {
+      "path": "control/ROOT_AUTHORIZATION_V1.json",
+      "bytes": 1662,
+      "sha256": "be5f434f366ffe8068021b8a106c7cfa2758f7abee07621e12b2e0a7374fac32"
+    },
+    {
+      "path": "control/freeze_preparation_v1.py",
+      "bytes": 8857,
+      "sha256": "d2b039db76a0e0e81e63fe6d10deee4f081df3f5da7ac6ca7fca9d9a47bd5744"
+    },
+    {
+      "path": "proof/SOURCE_ONLY_ORIGINAL_ARGUMENT_V1_ZH.md",
+      "bytes": 7482,
+      "sha256": "c593479004ea9039f72e79d621bc2d7830dae3087d3fc78e8f6fcc029c1090cd"
+    },
+    {
+      "path": "proof/FINITE_T_COVERAGE_COST_ARGUMENT_V1_ZH.md",
+      "bytes": 8362,
+      "sha256": "825b520a84d3eb264433318b2a3ae45133a9bc961fc98cd70f7f3ba3a1314ba3"
+    }
+  ],
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "limits": {
+    "address_space_per_process_bytes": 536870912,
+    "child_cpu_soft_seconds": 10,
+    "child_cpu_hard_seconds": 12,
+    "controller_cpu_soft_seconds": 10,
+    "controller_cpu_hard_seconds": 12,
+    "aggregate_cpu_postcheck_seconds": 10,
+    "child_wall_seconds": 20,
+    "outer_wall_seconds": 30,
+    "termination_grace_seconds": 1,
+    "kill_reap_grace_seconds": 2,
+    "single_file_bytes": 16777216,
+    "directory_postwrite_acceptance_bytes": 16777216
+  },
+  "child_argv_prefix": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/tmp/a053-conditional-baseline-guard-finite-v1/source/qualify_conditional_guard_v1.py",
+    "--plan",
+    "/tmp/a053-conditional-baseline-guard-finite-v1/control/PLAN_V1.json",
+    "--plan-sha256"
+  ],
+  "child_argv_last_argument": "actual plan SHA256 supplied externally; avoids self-referential hash",
+  "child_outputs": [
+    "SEALED_INPUTS.json",
+    "CANDIDATE_OUTPUTS.jsonl",
+    "CANDIDATE_SEAL.json",
+    "REFERENCE_RECORDS.jsonl",
+    "QUALIFICATION_RESULT.json"
+  ],
+  "normal_outputs": [
+    "INTENT.json",
+    "INPUTS_BEFORE.json",
+    "STDOUT.txt",
+    "STDERR.txt",
+    "INPUTS_AFTER.json",
+    "SUPERVISOR_RESULT.json",
+    "FINAL_EVENT.json",
+    "POST_FINAL_OBSERVATION.json",
+    "SEALED_INPUTS.json",
+    "CANDIDATE_OUTPUTS.jsonl",
+    "CANDIDATE_SEAL.json",
+    "REFERENCE_RECORDS.jsonl",
+    "QUALIFICATION_RESULT.json"
+  ],
+  "optional_failure_outputs": [
+    "CHILD_FAILURE.json"
+  ],
+  "normal_output_file_count": 13,
+  "run_order": [
+    "seal exact inputs",
+    "one candidate initialization and at most112 calls",
+    "seal original candidate outputs",
+    "one independent reference initialization",
+    "verify sealed outputs once",
+    "source identities after",
+    "owned reap and terminal gates"
+  ],
+  "failure_policy": "Stop at first unexpected candidate or reference fact; preserve partial output; no retry/new identity",
+  "new_labels": 0,
+  "new_scientific_samples": 0,
+  "old_heldout_rows": 0,
+  "old_panel_calls": 0,
+  "MIB1_calls": 0,
+  "rebind_calls": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "native_git_calls": 0,
+  "ordinary_actions": 0,
+  "external_truth_authenticated": false,
+  "candidate_SOURCE_ONLY_bytes_and_flags_preserved": true,
+  "library_before_execution_required": true
+}

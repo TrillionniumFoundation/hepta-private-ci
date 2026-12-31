@@ -1,0 +1,438 @@
+{
+  "schema": "a053.conditional-guard.saved-value-summary.v1",
+  "source": "read stored outputs only; no candidate or independent oracle recomputation",
+  "counts": {
+    "successes": 68,
+    "accuracy_keep": 27,
+    "cost_missing": 26,
+    "accuracy_override": 41,
+    "cost_override": 10,
+    "net_positive": 10,
+    "cost_keep": 32,
+    "net_negative": 28,
+    "accuracy_switch_but_cost_keep": 20,
+    "net_zero": 4,
+    "expected_rejections": 44
+  },
+  "exact_rejection_messages": {
+    "lower_units: exact integer outside declared domain": 6,
+    "upper_units: exact integer outside declared domain": 6,
+    "baseline: exact integer outside declared domain": 5,
+    "ordered posterior interval required": 1,
+    "history_id: bounded identity string required": 4,
+    "history_id: printable ASCII without spaces required": 3,
+    "state_snapshot_id: bounded identity string required": 1,
+    "baseline_id: bounded identity string required": 1,
+    "calibration_id: bounded identity string required": 1,
+    "epoch_contract_id: bounded identity string required": 1,
+    "screen_cost_upper: (numerator, denominator) tuple required": 3,
+    "switch_cost_upper: (numerator, denominator) tuple required": 3,
+    "screen_cost_upper: nonnegative bounded exact fraction required": 5,
+    "switch_cost_upper: nonnegative bounded exact fraction required": 4
+  },
+  "selected_saved_examples": [
+    {
+      "id": "P021",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": true,
+        "override": true,
+        "proposed_label": 1,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "switch_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "id": "P029",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": true,
+        "override": true,
+        "proposed_label": 1,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        "switch_cost_upper": {
+          "denominator": "8",
+          "numerator": "1"
+        }
+      }
+    },
+    {
+      "id": "P031",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "4",
+          "numerator": "-1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        "switch_cost_upper": {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      }
+    },
+    {
+      "id": "P033",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "switch_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "id": "P035",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": true,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "switch_cost_upper": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      }
+    },
+    {
+      "id": "P039",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": true,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "switch_cost_upper": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      }
+    },
+    {
+      "id": "P043",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "1",
+          "numerator": "-115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "1",
+          "numerator": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        },
+        "switch_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "id": "P047",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "numerator": "1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": true,
+        "override": true,
+        "proposed_label": 1,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "numerator": "28948022309329048855892746252171976963317496166410141009864396001978282409983"
+        },
+        "switch_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "id": "P049",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "numerator": "-28948022309329048855892746252171976963317496166410141009864396001978282409985"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "numerator": "28948022309329048855892746252171976963317496166410141009864396001978282409985"
+        },
+        "switch_cost_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      }
+    },
+    {
+      "id": "P053",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "net_benefit_claim": false,
+        "override": true,
+        "proposed_label": 1,
+        "tie_keeps_baseline": false
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "3",
+          "numerator": "-1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "3",
+          "numerator": "1"
+        },
+        "switch_cost_upper": {
+          "denominator": "6",
+          "numerator": "1"
+        }
+      }
+    },
+    {
+      "id": "P057",
+      "baseline": 0,
+      "accuracy_only": {
+        "conditional_zero_one_gain_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "net_benefit_claim": false,
+        "override": false,
+        "proposed_label": 0,
+        "tie_keeps_baseline": true
+      },
+      "cost_accounted": {
+        "actual_costs_authenticated": false,
+        "conditional_chosen_net_gain_lower": {
+          "denominator": "8",
+          "numerator": "-1"
+        },
+        "conditional_chosen_net_lower_is_nonnegative": false,
+        "override": false,
+        "proposed_label": 0,
+        "screen_cost_kept_on_fallback": true,
+        "screen_cost_upper": {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        "switch_cost_upper": {
+          "denominator": "16",
+          "numerator": "1"
+        }
+      }
+    }
+  ],
+  "original_metrics": {
+    "candidate_calls": 0,
+    "cost_records": 42,
+    "max_integer_bits": 260,
+    "missing_cost_records": 26,
+    "negative_records": 44,
+    "positive_records": 68,
+    "probability_points": 340,
+    "records": 112,
+    "state_loss_terms": 1360
+  },
+  "saved_assertions": 2436,
+  "failed_assertions": 0,
+  "child_returncode": 0,
+  "owned_group_final": {
+    "errno": 3,
+    "exists": false,
+    "pgid": 5
+  },
+  "signals": [],
+  "limits": {
+    "address_space_per_process_bytes": 536870912,
+    "aggregate_cpu_postcheck_seconds": 10,
+    "child_cpu_hard_seconds": 12,
+    "child_cpu_soft_seconds": 10,
+    "child_wall_seconds": 20,
+    "controller_cpu_hard_seconds": 12,
+    "controller_cpu_soft_seconds": 10,
+    "directory_postwrite_acceptance_bytes": 16777216,
+    "kill_reap_grace_seconds": 2,
+    "outer_wall_seconds": 30,
+    "single_file_bytes": 16777216,
+    "termination_grace_seconds": 1
+  },
+  "candidate_calls_by_summary": 0,
+  "scientific_samples": 0,
+  "old_panels_run": 0,
+  "B08_closed": false,
+  "B09_closed": false,
+  "B29_closed": false
+}

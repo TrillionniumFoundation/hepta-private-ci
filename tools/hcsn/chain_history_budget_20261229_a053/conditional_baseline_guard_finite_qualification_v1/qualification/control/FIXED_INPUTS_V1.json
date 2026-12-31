@@ -1,0 +1,3429 @@
+{
+  "schema": "a053.conditional-guard.fixed-author-inputs.v1",
+  "status": "FROZEN_BEFORE_CANDIDATE_IMPORT",
+  "case_count": 112,
+  "positive_cases": 68,
+  "negative_cases": 44,
+  "candidate_public_calls_if_complete": 112,
+  "reference_positive_records": 68,
+  "reference_points_per_positive_including_duplicates": 5,
+  "reference_probability_points_if_complete": 340,
+  "reference_actions_per_point": 2,
+  "reference_hidden_states_per_action": 2,
+  "reference_state_loss_terms_if_complete": 1360,
+  "cost_accounted_positive_records": 42,
+  "missing_cost_positive_records": 26,
+  "new_labels": 0,
+  "new_scientific_samples": 0,
+  "old_heldout_rows": 0,
+  "wire": "Only cost fields are tagged; tuple tags become tuples, native tags retain ordinary JSON types.",
+  "cases": [
+    {
+      "id": "P001",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 0,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-zero; baseline 0; both costs missing"
+    },
+    {
+      "id": "P002",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 0,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-zero; baseline 1; both costs missing"
+    },
+    {
+      "id": "P003",
+      "arguments": {
+        "lower_units": 1073741824,
+        "upper_units": 1073741824,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-one; baseline 0; both costs missing"
+    },
+    {
+      "id": "P004",
+      "arguments": {
+        "lower_units": 1073741824,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-one; baseline 1; both costs missing"
+    },
+    {
+      "id": "P005",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 536870912,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-half; baseline 0; both costs missing"
+    },
+    {
+      "id": "P006",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 536870912,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "point-half; baseline 1; both costs missing"
+    },
+    {
+      "id": "P007",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 1073741824,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "full-support; baseline 0; both costs missing"
+    },
+    {
+      "id": "P008",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "full-support; baseline 1; both costs missing"
+    },
+    {
+      "id": "P009",
+      "arguments": {
+        "lower_units": 536870911,
+        "upper_units": 536870913,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "strict-straddle; baseline 0; both costs missing"
+    },
+    {
+      "id": "P010",
+      "arguments": {
+        "lower_units": 536870911,
+        "upper_units": 536870913,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "strict-straddle; baseline 1; both costs missing"
+    },
+    {
+      "id": "P011",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 536870912,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "lower-half-including-tie; baseline 0; both costs missing"
+    },
+    {
+      "id": "P012",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 536870912,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "lower-half-including-tie; baseline 1; both costs missing"
+    },
+    {
+      "id": "P013",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 1073741824,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "upper-half-including-tie; baseline 0; both costs missing"
+    },
+    {
+      "id": "P014",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "upper-half-including-tie; baseline 1; both costs missing"
+    },
+    {
+      "id": "P015",
+      "arguments": {
+        "lower_units": 536870913,
+        "upper_units": 536870914,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "one-grid-above; baseline 0; both costs missing"
+    },
+    {
+      "id": "P016",
+      "arguments": {
+        "lower_units": 536870913,
+        "upper_units": 536870914,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "one-grid-above; baseline 1; both costs missing"
+    },
+    {
+      "id": "P017",
+      "arguments": {
+        "lower_units": 536870910,
+        "upper_units": 536870911,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "one-grid-below; baseline 0; both costs missing"
+    },
+    {
+      "id": "P018",
+      "arguments": {
+        "lower_units": 536870910,
+        "upper_units": 536870911,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "one-grid-below; baseline 1; both costs missing"
+    },
+    {
+      "id": "P019",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 1073741824,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "wide-positive; baseline 0; both costs missing"
+    },
+    {
+      "id": "P020",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "wide-positive; baseline 1; both costs missing"
+    },
+    {
+      "id": "P021",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "zero; mirrored baseline 0"
+    },
+    {
+      "id": "P022",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "zero; mirrored baseline 1"
+    },
+    {
+      "id": "P023",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-both; mirrored baseline 0"
+    },
+    {
+      "id": "P024",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-both; mirrored baseline 1"
+    },
+    {
+      "id": "P025",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-screen; mirrored baseline 0"
+    },
+    {
+      "id": "P026",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-screen; mirrored baseline 1"
+    },
+    {
+      "id": "P027",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-switch; mirrored baseline 0"
+    },
+    {
+      "id": "P028",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": null
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "missing-switch; mirrored baseline 1"
+    },
+    {
+      "id": "P029",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "strict-positive-net; mirrored baseline 0"
+    },
+    {
+      "id": "P030",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "strict-positive-net; mirrored baseline 1"
+    },
+    {
+      "id": "P031",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            4
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            4
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-positive-screen; mirrored baseline 0"
+    },
+    {
+      "id": "P032",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            4
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            4
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-positive-screen; mirrored baseline 1"
+    },
+    {
+      "id": "P033",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-screen-half; mirrored baseline 0"
+    },
+    {
+      "id": "P034",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-screen-half; mirrored baseline 1"
+    },
+    {
+      "id": "P035",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-switch-half; mirrored baseline 0"
+    },
+    {
+      "id": "P036",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            2
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "net-equality-switch-half; mirrored baseline 1"
+    },
+    {
+      "id": "P037",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            4
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "screen-too-large; mirrored baseline 0"
+    },
+    {
+      "id": "P038",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            4
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "screen-too-large; mirrored baseline 1"
+    },
+    {
+      "id": "P039",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            4
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "switch-too-large; mirrored baseline 0"
+    },
+    {
+      "id": "P040",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            4
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "switch-too-large; mirrored baseline 1"
+    },
+    {
+      "id": "P041",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "tiny-256bit-denominators; mirrored baseline 0"
+    },
+    {
+      "id": "P042",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "tiny-256bit-denominators; mirrored baseline 1"
+    },
+    {
+      "id": "P043",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            115792089237316195423570985008687907853269984665640564039457584007913129639935,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "max-256bit-numerator; mirrored baseline 0"
+    },
+    {
+      "id": "P044",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            115792089237316195423570985008687907853269984665640564039457584007913129639935,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "max-256bit-numerator; mirrored baseline 1"
+    },
+    {
+      "id": "P045",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            115792089237316195423570985008687907853269984665640564039457584007913129639935,
+            115792089237316195423570985008687907853269984665640564039457584007913129639935
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "max-both-reducible; mirrored baseline 0"
+    },
+    {
+      "id": "P046",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            115792089237316195423570985008687907853269984665640564039457584007913129639935,
+            115792089237316195423570985008687907853269984665640564039457584007913129639935
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "max-both-reducible; mirrored baseline 1"
+    },
+    {
+      "id": "P047",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            28948022309329048855892746252171976963317496166410141009864396001978282409983,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "just-below-net-threshold; mirrored baseline 0"
+    },
+    {
+      "id": "P048",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            28948022309329048855892746252171976963317496166410141009864396001978282409983,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "just-below-net-threshold; mirrored baseline 1"
+    },
+    {
+      "id": "P049",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            28948022309329048855892746252171976963317496166410141009864396001978282409985,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "just-above-net-threshold; mirrored baseline 0"
+    },
+    {
+      "id": "P050",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            28948022309329048855892746252171976963317496166410141009864396001978282409985,
+            57896044618658097711785492504343953926634992332820282019728792003956564819968
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "just-above-net-threshold; mirrored baseline 1"
+    },
+    {
+      "id": "P051",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            6
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "noncanonical-reducible-cost; mirrored baseline 0"
+    },
+    {
+      "id": "P052",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            3,
+            6
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "noncanonical-reducible-cost; mirrored baseline 1"
+    },
+    {
+      "id": "P053",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            3
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            6
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "different-denominator-net-equality; mirrored baseline 0"
+    },
+    {
+      "id": "P054",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            3
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            6
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "different-denominator-net-equality; mirrored baseline 1"
+    },
+    {
+      "id": "P055",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            7
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            7
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "different-denominator-positive-net; mirrored baseline 0"
+    },
+    {
+      "id": "P056",
+      "arguments": {
+        "lower_units": 134217728,
+        "upper_units": 268435456,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            7
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            7
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "different-denominator-positive-net; mirrored baseline 1"
+    },
+    {
+      "id": "P057",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 536870912,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 0; baseline 0"
+    },
+    {
+      "id": "P058",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 536870912,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 0; baseline 1"
+    },
+    {
+      "id": "P059",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 1073741824,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 1; baseline 0"
+    },
+    {
+      "id": "P060",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 1; baseline 1"
+    },
+    {
+      "id": "P061",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 536870912,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 2; baseline 0"
+    },
+    {
+      "id": "P062",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 2; baseline 1"
+    },
+    {
+      "id": "P063",
+      "arguments": {
+        "lower_units": 536870912,
+        "upper_units": 805306368,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 3; baseline 0"
+    },
+    {
+      "id": "P064",
+      "arguments": {
+        "lower_units": 268435456,
+        "upper_units": 536870912,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 3; baseline 1"
+    },
+    {
+      "id": "P065",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 0,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 4; baseline 0"
+    },
+    {
+      "id": "P066",
+      "arguments": {
+        "lower_units": 1073741824,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 4; baseline 1"
+    },
+    {
+      "id": "P067",
+      "arguments": {
+        "lower_units": 0,
+        "upper_units": 268435456,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 5; baseline 0"
+    },
+    {
+      "id": "P068",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 1073741824,
+        "baseline": 1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            8
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            1,
+            16
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": true
+      },
+      "purpose": "keep-with-screen-cost kind 5; baseline 1"
+    },
+    {
+      "id": "N001",
+      "arguments": {
+        "lower_units": true,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N002",
+      "arguments": {
+        "lower_units": 0.0,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N003",
+      "arguments": {
+        "lower_units": "0",
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N004",
+      "arguments": {
+        "lower_units": null,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N005",
+      "arguments": {
+        "lower_units": -1,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N006",
+      "arguments": {
+        "lower_units": 1073741825,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "lower_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range lower_units"
+    },
+    {
+      "id": "N007",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": false,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N008",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 1073741824.0,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N009",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": "1073741824",
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N010",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": null,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N011",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": -1,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N012",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 1073741825,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "upper_units: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range upper_units"
+    },
+    {
+      "id": "N013",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": true,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range baseline"
+    },
+    {
+      "id": "N014",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": -1,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range baseline"
+    },
+    {
+      "id": "N015",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 2,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range baseline"
+    },
+    {
+      "id": "N016",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0.0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range baseline"
+    },
+    {
+      "id": "N017",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": "1",
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline: exact integer outside declared domain"
+      },
+      "purpose": "exact-type/range baseline"
+    },
+    {
+      "id": "N018",
+      "arguments": {
+        "lower_units": 1073741824,
+        "upper_units": 0,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "ordered posterior interval required"
+      },
+      "purpose": "reversed endpoints"
+    },
+    {
+      "id": "N019",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N020",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N021",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "contains space",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: printable ASCII without spaces required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N022",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "line\nbreak",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: printable ASCII without spaces required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N023",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "中文",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: printable ASCII without spaces required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N024",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": null,
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N025",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": 7,
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "history_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N026",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "state_snapshot_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N027",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "baseline_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N028",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "calibration_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N029",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": ""
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "epoch_contract_id: bounded identity string required"
+      },
+      "purpose": "identity format; no authenticity claim"
+    },
+    {
+      "id": "N030",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N031",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "native",
+          "value": "0/1"
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N032",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "native",
+          "value": 0
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N033",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": []
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N034",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N035",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1,
+            2
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: (numerator, denominator) tuple required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N036",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            true,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N037",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            true
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N038",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            -1,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N039",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0.0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N040",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1.0
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N041",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            0
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N042",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            -1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N043",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            115792089237316195423570985008687907853269984665640564039457584007913129639936,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "switch_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    },
+    {
+      "id": "N044",
+      "arguments": {
+        "lower_units": 805306368,
+        "upper_units": 939524096,
+        "baseline": 0,
+        "screen_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            115792089237316195423570985008687907853269984665640564039457584007913129639936
+          ]
+        },
+        "switch_cost_upper": {
+          "wire_type": "tuple",
+          "items": [
+            0,
+            1
+          ]
+        },
+        "history_id": "author-fixed-history-not-real-labels",
+        "state_snapshot_id": "author-declared-Q30-interval",
+        "calibration_id": "none-author-arithmetic-only",
+        "baseline_id": "same-information-assumed-binary",
+        "epoch_contract_id": "declared-Markov-contract-not-authenticated"
+      },
+      "expect": {
+        "ok": false,
+        "error_type": "ValueError",
+        "error_message": "screen_cost_upper: nonnegative bounded exact fraction required"
+      },
+      "purpose": "cost format or domain; rejected 257-bit cases are not valid costs"
+    }
+  ]
+}
