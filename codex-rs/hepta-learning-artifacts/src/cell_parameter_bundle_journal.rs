@@ -237,3 +237,6 @@ fn frame_anchor(identity: Identity, previous: Option<Anchor>, payload: &[u8],
     Ok(next)
 }
 
+#[cfg(test)]
+#[path = "cell_parameter_bundle_journal_tests.rs"]
+mod tests;
