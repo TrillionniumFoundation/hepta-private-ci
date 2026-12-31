@@ -208,7 +208,7 @@ fn split_readback_retains_exact_q61_receipts_and_pending_without_dispatch() {
 
 #[test]
 fn split_readback_refuses_unwitnessed_suffix_and_torn_genesis_without_repair() {
-    let mut source = Source::new();
+    let source = Source::new();
     let children = children();
     let targets: Vec<_> = children
         .iter()
@@ -260,7 +260,7 @@ fn split_readback_refuses_unwitnessed_suffix_and_torn_genesis_without_repair() {
 
 #[test]
 fn split_readback_requires_original_source_targets_identity_and_acknowledged_head() {
-    let source = Source::new();
+    let mut source = Source::new();
     let children = children();
     let targets: Vec<_> = children
         .iter()
