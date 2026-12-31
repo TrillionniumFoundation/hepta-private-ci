@@ -1,0 +1,65 @@
+{
+  "schema": "pft.unit9-cse.root-publication-review.v1",
+  "reviewed_candidate_commit": "b188da78200efecb4a4c2cd8b67f44b1ed94e0e1",
+  "accepted_scope": "Fixed-source block-local CSE semantic relation; new native qualification and performance remain pending",
+  "independent_peer_tree": "8cb193df856f7156cf4202e2b973d3d11eadf82b",
+  "root_review": {
+    "complete_peer_report_read": true,
+    "all_four_peer_blob_identities_checked": true,
+    "peer_original_core_reconciliation_reexecuted_by_root": false,
+    "mathematical_and_scope_checks": [
+      "Same-block earlier retained SSA definitions establish reuse dominance including loop re-entry",
+      "Repeated checked integer multiplication cannot newly overflow after the same-input earlier multiplication succeeded",
+      "Loads, stores, buffer lengths and calls remain ordered; address-expression reuse is not load-value caching",
+      "Product mandatory-path reduction is 28 constants and 0 multiply nodes; four multiply reuses are conditional",
+      "No conversion of static operation or frame counts into measured runtime speed"
+    ]
+  },
+  "source_counts": {
+    "original_operations": 1227,
+    "retained_operations": 985,
+    "reused_operations": 242,
+    "constants_reused": 220,
+    "multiplications_reused": 22,
+    "blocks": 83,
+    "edges": 117,
+    "word_loads_preserved": 88,
+    "word_stores_preserved": 64,
+    "buffer_lengths_preserved": 3,
+    "calls_preserved": 2
+  },
+  "conditional_workload": {
+    "nonzero_input_rows": 32,
+    "columns": 32,
+    "product_terms": 16896,
+    "mandatory_saved_ssa_evaluations": 473088,
+    "mandatory_saved_default_emitter_sequences": 946176,
+    "all_static_saved_sequences": 572,
+    "actual_new_machine_code_observed": false
+  },
+  "prior_actual_performance": {
+    "full_native_over_best_python_median": [
+      3.0708288881,
+      3.1238138636
+    ],
+    "ratio_greater_than_one_means": "native slower",
+    "new_CSE_speed_measurement": false
+  },
+  "execution_ownership": {
+    "candidate_owned_by_concurrent_author": true,
+    "root_new_compile": 0,
+    "root_new_native": 0,
+    "root_new_Gram": 0,
+    "root_new_model": 0,
+    "root_new_H_process": 0,
+    "old_unknown_jobs_untouched": true
+  },
+  "remaining": [
+    "New official verifier/build/SO identity",
+    "New finite native qualification with raw allocations and authoritative terminal state",
+    "Same-workload full-path benchmark with strong Python and complete costs",
+    "Actual 128x44 feature domain, 12-call Gram composition, lift/rank/F32 integration",
+    "Real distributed workers, communication/failure costs and unseen-prefix retention"
+  ],
+  "storage": "Existing research-repository project artifact; Library repository-storage exception; no private transport/account data"
+}
