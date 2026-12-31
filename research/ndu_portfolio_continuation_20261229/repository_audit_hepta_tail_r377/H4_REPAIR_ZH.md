@@ -1,0 +1,9 @@
+# H4 恢复默认值修复
+
+原完整源码在当前研究分支 d7f72ed6cb1155b90405fd4a185addfaa8cd3e56 上读回，与固定基线的 28856 字节原件一致。根已全文审阅原文件和12行到13行的窄差异；候选完整文件28830字节，SHA256 bf08a9de1620cd651dabf0fbe47c4d9534e4edc343b6988e373ec4a4a75a0e7d。
+
+recover 在 marker 的schema/namespace/phase/agent等检查后调用 authority_for(Some(marker))。原 unwrap_or 提前求默认参数，会因无关的非法环境值或默认时钟读取失败而中断恢复。现在用match选择三项保存值；None仍按原顺序解析环境、读取时钟并saturating_add。
+
+qualification_token、fencing digest、authority constructor及存储后续检查均未改。这不是续租或外部权限授予。相同前缀10998字节、后缀17351字节。
+
+此提交把已审窄修应用到研究分支。编译、正常crate测试和fmt尚未运行，不报运行通过，也不声称已做断电或生产恢复实验。该缺陷的源代码原因已修，项目正常门仍需完成。完整16路径审计及调用链证据另行保存。

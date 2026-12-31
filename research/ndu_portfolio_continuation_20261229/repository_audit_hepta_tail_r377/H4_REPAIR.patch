@@ -1,0 +1,32 @@
+--- a/codex-rs/hepta-agentd/examples/h4_persistent_writer.rs
++++ b/codex-rs/hepta-agentd/examples/h4_persistent_writer.rs
+@@ -326,18 +326,19 @@
+                     .as_bytes(),
+             )
+         });
+-    let authority_epoch = marker
+-        .map(|marker| marker.authority_epoch)
+-        .unwrap_or(parse_u64_env("H4_AUTHORITY_EPOCH", 1)?);
+-    let owner_epoch = marker
+-        .map(|marker| marker.owner_epoch)
+-        .unwrap_or(parse_u64_env("H4_OWNER_EPOCH", 1)?);
+-    let expiry = marker
+-        .map(|marker| marker.lease_expires_at_unix_seconds)
+-        .unwrap_or(
++    let (authority_epoch, owner_epoch, expiry) = match marker {
++        Some(marker) => (
++            marker.authority_epoch,
++            marker.owner_epoch,
++            marker.lease_expires_at_unix_seconds,
++        ),
++        None => (
++            parse_u64_env("H4_AUTHORITY_EPOCH", 1)?,
++            parse_u64_env("H4_OWNER_EPOCH", 1)?,
+             now_unix_seconds()?
+                 .saturating_add(parse_u64_env("H4_LEASE_SECONDS", DEFAULT_LEASE_SECONDS)?),
+-        );
++        ),
++    };
+     let authority = ProductionAuthorityLease::from_verified_parts(
+         agent_id,
+         grant_digest,
