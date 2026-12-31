@@ -206,7 +206,7 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
 
     def test_matrix_plan_includes_full_owner_and_compiled_selection(self):
         import validation_matrix as matrix
-        data = {"owners": [{"package": policy.PACKAGE}],
+        data = {"lock": {"modules": []}, "owners": [{"package": policy.PACKAGE}],
                 "platform_components": [], "domain_abi_modules": []}
         for mode in matrix.MODES:
             plan = matrix.plan(data, mode, True)
