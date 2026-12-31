@@ -765,11 +765,35 @@ impl AgentdState {
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
-            admission,
-            authenticated_intuition,
-        )
-        .map(Some)
+        let (policy_receipt, original) = match authenticated_intuition {
+            Some(handoff) => (Some(handoff.receipt), handoff.original),
+            None => (None, None),
+        };
+        let admitted =
+            crate::intuition_policy_service::finish_canonical_admission(admission, policy_receipt)?;
+        if let Some(original) = original {
+            let publication = admitted
+                .ready_handoff(original)
+                .and_then(|ready| provider.publish_canonical_handoff(ready));
+            if let Err(source) = publication {
+                // The original intent is already retained by the Composer.
+                // Public error handling continues to expose only the existing
+                // acknowledged receipt, not private signature material.
+                let receipt = admitted.policy_receipt().cloned().ok_or_else(|| {
+                    AgentdError::Protocol(
+                        "agentd.intelligence.handoff.policy_receipt_missing".to_string(),
+                    )
+                })?;
+                return Err(
+                    crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                        receipt,
+                        source: Box::new(source),
+                    }
+                    .into(),
+                );
+            }
+        }
+        Ok(Some(admitted))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,

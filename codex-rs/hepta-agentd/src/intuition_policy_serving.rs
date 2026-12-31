@@ -15,9 +15,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::AgentdError;
+use crate::intelligence_handoff::CommittedIntuitionHandoffV1;
 use crate::intelligence_ingress::AgentdIntuitionProductInvocationV1;
 use crate::intelligence_product::AgentdIntelligenceProductOutcomeV1;
-use crate::intuition_policy::AgentdIntuitionDecisionReceiptV2;
 use crate::state::AgentdState;
 
 const REQUEST_METRIC: &str = "codex.hepta.intuition.policy.request";
@@ -81,7 +81,7 @@ pub(crate) fn authenticate_canonical_intuition(
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
     now: u64,
-) -> Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> {
+) -> Result<Option<CommittedIntuitionHandoffV1>, AgentdError> {
     let started = Instant::now();
     let profile = state.intuition_serving_profile;
     record_request(profile.as_str());
@@ -91,7 +91,7 @@ pub(crate) fn authenticate_canonical_intuition(
     );
     let _entered = span.enter();
 
-    let result: Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError> = (|| {
+    let result: Result<Option<CommittedIntuitionHandoffV1>, AgentdError> = (|| {
         let host = state.intuition_policy.get();
         state.require_intuition_host_configuration()?;
         let product = match (host.is_some(), product) {
@@ -144,6 +144,27 @@ pub(crate) fn authenticate_canonical_intuition(
             &policy_prepared.decision().decision.propensities,
         )?;
 
+        // Retain the original selected intent before the writer can mutate.
+        // Neither a later commit error nor failed admission may erase it. The
+        // host owner does not publish a ready handoff until context attachment.
+        let original = crate::AgentdOriginalDecisionHandoffV1::from_prepared(
+            state.identity(),
+            &policy_prepared,
+            expected_ledger_head,
+            decision_evidence.as_ref(),
+        )?;
+        if let Some(original) = &original {
+            state
+                .intelligence_invocation
+                .get()
+                .ok_or_else(|| {
+                    AgentdError::Invalid(
+                        "agentd.intelligence.handoff.composer_required".to_string(),
+                    )
+                })?
+                .retain_original_decision(std::sync::Arc::clone(original))?;
+        }
+
         // The commit samples the owner clock after acquiring the writer.
         let committed = state
             .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
@@ -179,7 +200,10 @@ pub(crate) fn authenticate_canonical_intuition(
                 .into(),
             );
         }
-        Ok(Some(committed))
+        Ok(Some(CommittedIntuitionHandoffV1 {
+            receipt: committed,
+            original,
+        }))
     })();
 
     record_result(profile, started.elapsed(), &result);
@@ -193,10 +217,11 @@ fn record_request(profile: &'static str) {
 fn record_result(
     profile: ServingProfile,
     elapsed: Duration,
-    result: &Result<Option<AgentdIntuitionDecisionReceiptV2>, AgentdError>,
+    result: &Result<Option<CommittedIntuitionHandoffV1>, AgentdError>,
 ) {
     match result {
-        Ok(Some(receipt)) => {
+        Ok(Some(committed)) => {
+            let receipt = &committed.receipt;
             let disposition = disposition_tag(&receipt.decision.decision.disposition);
             let durable_append = if receipt.learning.is_some() {
                 "true"

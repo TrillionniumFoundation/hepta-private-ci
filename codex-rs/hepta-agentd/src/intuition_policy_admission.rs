@@ -21,6 +21,31 @@ pub(crate) struct CanonicalIntuitionAdmissionV2 {
 }
 
 impl CanonicalIntuitionAdmissionV2 {
+    pub(crate) fn ready_handoff(
+        &self,
+        original: std::sync::Arc<crate::AgentdOriginalDecisionHandoffV1>,
+    ) -> Result<std::sync::Arc<crate::AgentdCanonicalReadyHandoffV1>, AgentdError> {
+        let (
+            AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                prepared,
+                run_receipt,
+            },
+            Some(policy_receipt),
+            Some(binding_digest),
+        ) = (&self.outcome, &self.policy_receipt, self.binding_digest)
+        else {
+            return Err(mismatch());
+        };
+        crate::AgentdCanonicalReadyHandoffV1::from_admitted(
+            original,
+            prepared.clone(),
+            run_receipt.clone(),
+            policy_receipt.clone(),
+            binding_digest,
+        )
+        .map(std::sync::Arc::new)
+    }
+
     pub(crate) fn disposition(&self) -> &'static str {
         match &self.outcome {
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",
