@@ -48,7 +48,7 @@
     "whole_worker_self_hosted": false,
     "whole_native_delivery_qualified": false,
     "native_qualification_saved_separately_in_runtime_repository": true,
-    "native_commit": "313065c3153ca5bf624a410a9618b5a5b58a69f2",
+    "native_commit": "aa8b72e8fd890363229709cb145a10df9bdcf3f1",
     "new_native_qualification_result_sha256": "3e50b403f3497c838504a23190f369363f1835d6e4b49117d28033cd1fe87071",
     "new_native_calls": 55,
     "native_gate_actual_law_counts": {
@@ -62,6 +62,18 @@
       "error": "FileNotFoundError at private_job_directory",
       "conclusion": "UNKNOWN remains; no replacement request",
       "read_date_utc": "2026-12-31"
+    },
+    "field96": {
+      "native_calls": 230,
+      "core_vm_calls": 41,
+      "real_same_target_restores": 2,
+      "core_rejections_without_writes": 219,
+      "abi_rejections_without_writes": 3,
+      "result_sha256": "f9d8cf7792fc79cd52e766caae22ea30b9011b9b6aac72f793cfe66010c3f885",
+      "independent_review_sha256": "05e8df553dfa89340fb6c6f99b04dcaac41903f5cd46e06fb6b9969502953990",
+      "atomic_cas_or_crash_safe": false,
+      "new_model_calls": 0,
+      "new_candidate_quality_established": false
     }
   },
   "publication": {
@@ -98,7 +110,7 @@
       "numeric_gate_passed": true
     }
   },
-  "modified_at_utc": "2026-12-31T11:48:36.968978+00:00",
+  "modified_at_utc": "2026-12-31T12:23:37.575461+00:00",
   "posterior_residual_status": {
     "original_primal_lp_count": 2,
     "original_primal_status": "both solver-reported buffered infeasible",
@@ -167,5 +179,60 @@
     "prior_review_sha256": "96499528697e11e49a86bba7508abb628d9caa4efe672a8911dc22df1ff6fa48",
     "current_note_sha256": "51631efd94d8b014796f92cf112cb83e9f9e9f4ed6bb920c9a883d701195385f",
     "new_experiments": 0
+  },
+  "joint_readout_cost_bounds": {
+    "source_freeze_sha256": "ac472c4e6765e4609523f241937ef9f9c08c9b76b744706f6eee838891675a73",
+    "result_sha256": "b169b0a0b06455d1b0c212a5a47369095948878122c0e605a7791961be862904",
+    "independent_review_sha256": "ac4b927f19f0e1b495048efabda931f2b182e3af0bc693c5e5803fa278b1239c",
+    "new_lp_calls": 0,
+    "new_model_calls": 0,
+    "new_samples": 0,
+    "cases": {
+      "hcsn": {
+        "original_mu_lower_bound_lower": 0.5514298606982373,
+        "stored_candidate_cost_upper": 0.5665910205558266,
+        "absolute_cost_gap_upper": 0.015161159857589139,
+        "relative_gap_to_lower_upper": 0.027494267064884035
+      },
+      "ewma": {
+        "original_mu_lower_bound_lower": 0.5494929625253656,
+        "stored_candidate_cost_upper": 0.5642674937781871,
+        "absolute_cost_gap_upper": 0.014774531252821336,
+        "relative_gap_to_lower_upper": 0.026887571380205463
+      }
+    },
+    "exact_optimum_attainment_claimed": false,
+    "ndu_global_optimality_claimed": false
+  },
+  "frozen_head_reachability": {
+    "theorem_document_sha256": "b6bf99cb640119303fa3f73ec56616829fb9cf7af6aad8586d3b89efb149d3de",
+    "independently_reviewed": true,
+    "actual_checkpoint_bound_evaluated": false,
+    "new_science_calls": 0
+  },
+  "fresh_validation": {
+    "state": "PLANNED_AWAITING_PROVIDER_ENTRY_ISOLATION_CHECK",
+    "scientific_source_freeze_sha256": "15341a79b5e2c1c8c0f3208c700b1e34bc5b8856485ae9b8c101a9115f407d99",
+    "scientific_protocol_sha256": "f7441e8631c5f774ec13dd8219af0ff285c639c3fb600b1a3ee187c8d6eacaa4",
+    "outer_bundle_freeze_sha256": "5ad6f1941eba6dda25192f5b93a1e5081ac652b3027c49d913cde680aee9ca5a",
+    "request_id": "hcsn-fresh-positive-bd719729-20261231-colab-v1",
+    "planned_payload_bytes": 173723,
+    "result_not_yet_established": true
+  },
+  "latest_source_only_main_read": {
+    "schema": "hepta.wsp.latest-main-source-only-observation.v1",
+    "read_time_utc": "2026-12-31T12:18:10Z",
+    "head": "9280e0ade83c469ea29c2626fd8ed883ff961b09",
+    "commit_time_utc": "2026-12-31T12:15:08Z",
+    "commit_message": "hcsn: freeze isolated fixed-FIELD qualification transport and resource gates",
+    "relative_module": "tools/hcsn/financial_shooting_consumer_20261230_r5",
+    "observed_status": "source_frozen_pending_review_and_qualification",
+    "observed_new_financial_calls": 0,
+    "observed_new_shooting_calls": 0,
+    "observed_new_reset_calls": 0,
+    "interpretation": "New source/transport/resource gates are frozen; no new scientific qualification result is established by this read.",
+    "changes_to_our_frozen_candidates": 0,
+    "new_jobs_from_this_read": 0,
+    "full_repository_complete_claimed": false
   }
 }

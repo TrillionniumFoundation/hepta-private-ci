@@ -47,6 +47,12 @@ HCSN 字段 SHA 为 `3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d06
 
 `POSTERIOR_RESIDUAL_INTERPRETATION_ZH.md` 给出非负 residual 的概率表示：纯 q 读出可写为重配先验的后验符号均值乘以历史混合似然比因子。与旧状态分数相加一般不是归一化 belief，也不自动构成 Bayes 融合或 NDU 价值。固定读出族的不可行证明与联合读出族的可行结果没有矛盾。
 
+## 进一步关闭的数学缺口
+
+原联合求解器返回的对偶量已经过单独精确修正和独立核验，未新增LP。对同一原μ、354行、RMS与F32/guard家族，HCSN最低成本位于[0.551429860698, 0.566591020556]，EWMA位于[0.549492962525, 0.564267493779]；实际候选相对最优成本的保守间隙分别不超过2.750%和2.689%。保存的浮点对偶原有4/6列精确微违例，经过接近1的有理缩放后60条不等式全部严格核验。两字段没有改变，这不是新数据收益、精确最优取得或NDU全局最优结论。完整原分数和独审在 `joint_cost_optimality/`。
+
+`FROZEN_HEAD_REACHABILITY_ZH.md` 另给固定表示、有效长度加权tanh读出在整个预算球上的误差下界；它可以在界已超过目标时排除同族无效训练。独审已通过并明确整球数值误差η必须统一有效。本轮未代入实际checkpoint计算该界，不把低feature RMS直接称作整个球不可达。
+
 ## 三类实际模型不能混用
 
 Pocket4 Laya 是包含 321,908,995 个 F16 权重标量的模型，另有三个 registered temperature buffer 值；本轮 parent/child adapter 分别有 2,313/2,379 个 F32 标量。E6 actor、自由边界 HCSN、重建 HCSN 与 Laya 的参数、状态和任务各自独立。本轮真实编辑对象是 ROG 的 `CURRENT.original_ndu.pt`，SHA-256：
@@ -146,7 +152,7 @@ REA 指 [Reverse Engineer Anything](https://github.com/morluto/rea)，可借用�
 
 低秩编辑以实际 `B@A` 算子及历史 parent 计预算；单看 A/B 范数会受缩放自由度影响。修改 encoder、reset、belief filter 或共享通道时，依赖它们的状态和缓存全部失效。只改一个标量并不意味着后续轨迹仍可缓存。
 
-Runtime [PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764) 的第一部分修复 retained Python research owner 的收据边界：175 个 malformed cases 中旧适配层接受 27 个，新层接受 0 个；289 项检查通过。它没有冒称当前 production Rust MCP 存在同一缺陷。原生 NDU 数值核的限定与后续资格也在该 PR 的独立实验目录中。
+Runtime [PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764) 的第一部分修复 retained Python research owner 的收据边界：175 个 malformed cases 中旧适配层接受 27 个，新层接受 0 个；289 项检查通过。它没有冒称当前 production Rust MCP 存在同一缺陷。原生 NDU 数值核的限定与后续资格也在该 PR 的独立实验目录中。随后追加的field96原语完成230次native、41次Core VM和两次真实旧字段同目标恢复；219次Core拒绝和3次ABI拒绝全部保留目标字节。调用者必须串行独占、保证有效非别名借用；它不提供原子CAS或崩溃恢复，也不替代新候选质量门。最新Runtime提交为 `aa8b72e8fd890363229709cb145a10df9bdcf3f1`。
 
 ## 可复核材料与执行边界
 
@@ -161,3 +167,5 @@ Runtime [PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/7
 本轮曾出现执行环境离线和临时目录丢失。真实 HCSN 原始源码/结果从 ROG 原件及会话保留字节恢复，哈希完全一致；Pocket4 原包在 workspace 与远端备份完整；compiler 原始执行包仍在持久 workspace。重新生成的摘要/图形、EOS helper 再资格以及 HIA 后续再资格均保留各自新身份，不伪造丢失报告。没有重训实际 HCSN 或 Pocket4 模型来填补文件丢失。
 
 `all_original_goals_closed=false`。当前外部阻塞包括 Pocket4 原资源准入、生产原始 terminal 证据，以及 installed HIA 请求的未知终态；科学阻塞包括未见数据收益、完整动态 NDU、六模块与实际 tensor 的因果语义映射和跨任务保持。所有生产权重采用计数为零。
+
+最后一次主线只读增量为 `9280e0ade83c469ea29c2626fd8ed883ff961b09`（12:18:10 UTC读取）。固定金融FIELD消费者仅增加运输/资源资格源码，STATUS仍为待资格、financial/shooting/reset新调用均为0。没有将计划次数计入实际进展；原候选与新seed输入不随main自动改变，见 `current_followthrough/latest_main_snapshot/`。
