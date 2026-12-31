@@ -1,0 +1,62 @@
+{
+  "schema": "strict-original-h-source-map-v1",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "existing_source": {
+    "path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_implicit_ndu.py",
+    "bytes": 6473,
+    "sha256": "b74950b89cdd5c33861a2c9a80058d53cc1acd85b141270022c54376c145aa7f",
+    "retained_copy": "original/training_implicit_ndu.py",
+    "full_text_read": true,
+    "semantics_read": [
+      "Profile",
+      "_h",
+      "80-step forward",
+      "residual diagnostic",
+      "implicit backward denominator"
+    ]
+  },
+  "parent_joint_public": {
+    "blob": "4b0b8e23593b0e251dbfad56daf0d99ca08a5ebd",
+    "bytes": 503658,
+    "sha256": "b8101c170e251e834e8107ca787a178bda88776df7f7c67728e97d84a9d5de22",
+    "frozen_parent_modified": false
+  },
+  "targets": {
+    "PROFILE_PARAMETER_REAL_LIFT": "A=1+exact(delta_word)*exact(rho_word), B=exact(delta_word)*exact(lambda_word)",
+    "SOURCE_COEFFICIENT_REAL_LIFT": "A=exact(source_a_word), B=exact(lambda_word); only fixed delta=1"
+  },
+  "words": {
+    "delta": "3ff0000000000000",
+    "rho": "3f947ae147ae147b",
+    "lambda": "3f747ae147ae147b",
+    "beta": "3fb999999999999a",
+    "source_a": "3ff051eb851eb852"
+  },
+  "code_to_proof": {
+    "dyadic_interval.py": "H3; integer directed arithmetic, explicit bounds",
+    "strict_h.py": "H1-H8; fixed targets, H and inverse",
+    "fraction_reference.py": "H9; independent cosh/log anchor enclosure",
+    "saved_law_adapter.py": "H10-H11; exactly normalized saved words, one node only",
+    "QUALIFY_STRICT_H.py": "fixed 42 cases; finite future implementation qualification"
+  },
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "models": 0,
+    "training": 0,
+    "provider": 0,
+    "hia": 0,
+    "h_numeric": 0,
+    "inverse": 0,
+    "risk": 0,
+    "isqrt": 0
+  },
+  "unavailable_claims": [
+    "Torch transcendental rounding",
+    "machine risk equality",
+    "unrounded waveform MSE",
+    "full recursive interval propagation",
+    "actual scalar qualification"
+  ]
+}
