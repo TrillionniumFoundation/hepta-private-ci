@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.parameter-flow.input-controls-intent.v1",
+  "source": [
+    {
+      "path": "original/tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4"
+    },
+    {
+      "path": "original/tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb"
+    },
+    {
+      "path": "original/tools/hcsn/feature_gauge_20261230/gauge.py",
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d"
+    },
+    {
+      "path": "original/tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+    },
+    {
+      "path": "candidate/tools/hcsn/parameter_flow_20261230/model.py",
+      "sha256": "f6880e137f968cbd9a4a908596a3e83c357698425d358bf4de1fe0ea7c2350ed"
+    },
+    {
+      "path": "candidate/tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb"
+    },
+    {
+      "path": "candidate/tools/hcsn/feature_gauge_20261230/gauge.py",
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d"
+    },
+    {
+      "path": "candidate/tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+    },
+    {
+      "path": "verify_original_and_candidate.py",
+      "sha256": "02730531a2df4b8b6b3940c651f569ce5b988d3bbefd53c37c653d765b698711"
+    },
+    {
+      "path": "candidate/tools/hcsn/parameter_flow_20261230/test_real_inputs.py",
+      "sha256": "5c2e7cf2772bf4731e180e27e382150ed6b4a718679a024d15d1b0a27ec7cd80"
+    }
+  ],
+  "commands": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "verify_original_and_candidate.py"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "candidate/tools/hcsn/parameter_flow_20261230",
+      "-p",
+      "test_real_inputs.py",
+      "-v"
+    ]
+  ],
+  "new_training_steps": 0,
+  "per_command_timeout_seconds": 30,
+  "environment_override": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

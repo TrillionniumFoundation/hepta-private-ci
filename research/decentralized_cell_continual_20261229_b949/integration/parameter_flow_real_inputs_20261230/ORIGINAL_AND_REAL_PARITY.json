@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.parameter-flow.real-input-regression.v1",
+  "base_commit": "b33629dd4317cc12ca359cb4fa611385dc905b7d",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "original_ast_preserved_except_four_new_domain_guards": true,
+  "actual_original_controls": [
+    {
+      "name": "complex_theta",
+      "accepted_after_discarding_imaginary_part": true,
+      "warnings": [
+        "Casting complex values to real discards the imaginary part"
+      ]
+    },
+    {
+      "name": "complex_input",
+      "accepted_after_discarding_imaginary_part": true,
+      "warnings": [
+        "Casting complex values to real discards the imaginary part"
+      ]
+    },
+    {
+      "name": "complex_target",
+      "accepted_after_discarding_imaginary_part": true,
+      "warnings": [
+        "Casting complex values to real discards the imaginary part"
+      ]
+    },
+    {
+      "name": "complex_channels",
+      "accepted_after_discarding_imaginary_part": true,
+      "warnings": [
+        "Casting complex values to real discards the imaginary part"
+      ]
+    },
+    {
+      "name": "complex_state",
+      "accepted_after_discarding_imaginary_part": true,
+      "warnings": [
+        "Casting complex values to real discards the imaginary part"
+      ]
+    }
+  ],
+  "valid_real_fields_exactly_equal": [
+    "outputs",
+    "state",
+    "margins",
+    "boundaries",
+    "assets",
+    "prediction",
+    "gradient",
+    "input_gradient",
+    "initial_gradient",
+    "loss"
+  ],
+  "original_real_results": {
+    "outputs": [
+      [
+        [
+          0.3261336836099076,
+          0.7758560446022235,
+          0.04538285330967831
+        ],
+        [
+          0.36513906212461855,
+          0.7475781742476972,
+          0.02754567682501316
+        ]
+      ],
+      [
+        [
+          0.32193857743068066,
+          0.7664900073668725,
+          0.032259801436199255
+        ],
+        [
+          0.35211385842296244,
+          0.7457240016761719,
+          0.027191170984372938
+        ]
+      ]
+    ],
+    "state": [
+      [
+        0.32193857743068066,
+        0.7664900073668725
+      ],
+      [
+        0.35211385842296244,
+        0.7457240016761719
+      ]
+    ],
+    "margins": [
+      [
+        0.22239999999999993,
+        0.281333199868622
+      ],
+      [
+        0.26513604203318886,
+        0.2825840312568266
+      ]
+    ],
+    "boundaries": [
+      [
+        67.44151539060373,
+        67.44151539060373
+      ],
+      [
+        67.44151539060373,
+        67.44151539060373
+      ]
+    ],
+    "assets": [
+      [
+        84.2392347521619,
+        89.35292553746409
+      ],
+      [
+        87.9173198509664,
+        89.46476091037036
+      ]
+    ],
+    "prediction": [
+      [
+        0.36513906212461855,
+        0.7475781742476972,
+        0.1377283841250658
+      ],
+      [
+        0.35211385842296244,
+        0.7457240016761719,
+        0.13595585492186468
+      ]
+    ],
+    "gradient": [
+      [
+        -0.7532090379944802,
+        0.5879613549133405,
+        0.3342338840813007,
+        -0.2355503706394609,
+        -0.13233910132774263,
+        1.0569809544802187,
+        -0.01407877363186766,
+        -0.0022829395782046407,
+        0.0050587954927591265
+      ],
+      [
+        1.1846705183742963,
+        -0.9315407424058486,
+        -0.6120312188948489,
+        0.36378834420162065,
+        0.20300803644147358,
+        -1.6225089183951182,
+        0.011721291901399545,
+        0.003472166609770162,
+        -0.007793891356113536
+      ]
+    ],
+    "input_gradient": [
+      -0.0036397486011973956,
+      0.0032669621875642714
+    ],
+    "initial_gradient": [
+      [
+        0.09491002270812576,
+        -0.006422501730520597
+      ],
+      [
+        0.01846079721799451,
+        0.02152972886979038
+      ]
+    ],
+    "loss": 0.07084190896868259
+  },
+  "new_training_or_optimization_steps": 0
+}

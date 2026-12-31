@@ -1,0 +1,38 @@
+--- a/tools/hcsn/parameter_flow_20261230/model.py
++++ b/tools/hcsn/parameter_flow_20261230/model.py
+@@ -66,6 +66,8 @@
+     a'=.5-(.5+h)a; z'=-.75z+.75[(3(1-c)+9p)/16+.25ha]; n'=ha.
+     n starts at zero in every interval. It counts expected events, not samples.
+     """
++    if np.iscomplexobj(channels) or np.iscomplexobj(initial) or np.iscomplexobj(dt):
++        raise ValueError("Real channels, state and step required")
+     channels, initial = np.asarray(channels, dtype=float), np.asarray(initial, dtype=float)
+     if (channels.shape != (3,) or initial.shape != (2,) or not np.isfinite(dt) or dt <= 0
+             or not np.isfinite(channels).all() or not np.isfinite(initial).all()
+@@ -105,6 +107,8 @@
+     """
+ 
+     def __init__(self, dt=.2):
++        if np.iscomplexobj(dt):
++            raise ValueError("Real step required")
+         if not np.isfinite(dt) or dt <= 0:
+             raise ValueError("Positive finite step required")
+         self.dt = dt
+@@ -117,6 +121,8 @@
+         self.coupling_center = np.array([.4, .7, .025])
+ 
+     def forward(self, theta, inputs, *, with_jacobian=False, derivative_mode="full"):
++        if np.iscomplexobj(theta) or np.iscomplexobj(inputs):
++            raise ValueError("Real parameters and inputs required")
+         theta, inputs = np.asarray(theta, dtype=float), np.asarray(inputs, dtype=float)
+         if theta.shape != (2, 9) or inputs.ndim != 1 or not inputs.size or not np.isfinite(inputs).all():
+             raise ValueError("Expected [2,9] parameters and a finite nonempty input sequence")
+@@ -151,6 +157,8 @@
+         return outputs[:, -1] * np.array([1., 1., 1 / self.dt])
+ 
+     def loss(self, theta, inputs, target, *, gradient=False, derivative_mode="full"):
++        if np.iscomplexobj(target):
++            raise ValueError("Real target required")
+         result = self.forward(theta, inputs, with_jacobian=gradient, derivative_mode=derivative_mode)
+         prediction = self.prediction(result["outputs"])
+         target = np.asarray(target, dtype=float)
