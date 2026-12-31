@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.cell.numeric-ingress-cont3-evidence-summary.v1",
+  "baseline_head": "42b63cadef56d2daf1ea12cbfdb1168d15951467",
+  "baseline_tree": "e8cbea63b5465b52143710f80c3fc09b6f0e2d76",
+  "execution_host": "HeptaRuntime rog",
+  "source_scope": "Seven candidate files layered on the fixed baseline; not the unmodified baseline commit.",
+  "tested_source_sha256": "6467a786af54bd406e4661f3237a4db3d5cd71cfe6aa881f35fbaccbf646e0d9",
+  "normalized_source_sha256": "3046ecb7b17a9cd109f688e7c4746b682dc2f09bdfaa686e22730daccae14527",
+  "tests": {
+    "package": "codex-hepta-neuron",
+    "selector": "test(hcsn_numeric_ingress::tests)",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 387,
+    "first_attempt_passed": true,
+    "source_unchanged_during_test": true,
+    "durable_job_id": "1a2ca8634fa-13a23-18b6"
+  },
+  "normalization": {
+    "scoped_fix_exit_code": 0,
+    "final_fmt_exit_code": 0,
+    "changed_source_files": 4,
+    "test_logic_edit": "Remove one redundant profile.clone() in a rejected-definition test; move profile instead.",
+    "unexpected_tracked_edits": [],
+    "tests_rerun_after_normalization": false,
+    "durable_job_id": "1a2ca87ced0-13a23-18dd"
+  },
+  "positive_scope": "Registered numeric32 input reaches real Cell opaque preparation / model-request staging; missing matching provider prevents new pending state and dispatch.",
+  "not_established": [
+    "Execution by a matching real inference provider",
+    "Complete HIA execution and deployed agentd routing",
+    "Live Cell split or full RSI closure"
+  ],
+  "prior_hcsn_numeric_tests_rerun": false,
+  "raw_logs_complete": true
+}
