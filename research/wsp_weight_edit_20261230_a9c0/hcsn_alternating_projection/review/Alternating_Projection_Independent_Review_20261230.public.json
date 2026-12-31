@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.wsp.alternating-projection-independent-review.v1",
+  "status": "NO_BLOCKING_MATH_OR_IMPLEMENTATION_DEFECT_FOUND",
+  "files": {
+    "METHOD_ZH.md": "4a7bf815318076e54d2ede32717a997ddca4b525f6debfb9578f58be8075413f",
+    "alternating_projection.py": "11156dce9ca1a673d801bd4dd84e4481ebb5a8556cf95ba6cbd6f0fe505966e0",
+    "PROTOCOL.private.json": "b9cf9fb5bce95f490a9282297e652936f55d6cda4bd51d671f7f9677ca416dc4"
+  },
+  "checks": {
+    "source_pins_verified": true,
+    "real_data_fit_calls": 0,
+    "toy_pairs": 12,
+    "toy_A_norm_ratio_max": 0.7353957279426869,
+    "toy_q_bound": 0.9796727140228144,
+    "toy_objective_increase_max": -6.5695877278086705,
+    "main_dense_MAC_charge": 1975645007,
+    "triangular_solves_plus_A_norm_MAC_per_iteration": 518420,
+    "declared_2_d_squared_k": 518420,
+    "no_root_source_edits": true
+  },
+  "real_data_fit_calls": 0,
+  "source_edits": 0,
+  "scope": [
+    "Correct scaled-set A-norm contraction proof",
+    "Correct projection-distance ridge objective and stationarity",
+    "Original TRAIN normalization including bias",
+    "Four fixed lambda and 128 updates each",
+    "Main dense MAC account verified; not total FLOPs",
+    "Frozen VAL rule and exposed historical test role preserved",
+    "Actual native F64 materialization and 13 tensor reload interface",
+    "SciPy planning not advertised as native HIA planning"
+  ],
+  "interpretation_addendum": "No explicit parameter-gradient, autodiff or BP call in the updates; algebraically F(theta)=theta-A^{-1} grad f(theta), so not gradient-free in the strict mathematical sense. No one-shot claim."
+}
