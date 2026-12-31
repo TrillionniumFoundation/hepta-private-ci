@@ -994,6 +994,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Arc::clone(&state),
         owner,
         cancellation.clone(),
+        || Ok(50),
     );
 
     let first = state
@@ -1070,6 +1071,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Arc::clone(&restarted_state),
         restarted_owner,
         restarted_cancellation.clone(),
+        || Ok(50),
     );
 
     let second = restarted_state

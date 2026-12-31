@@ -29,16 +29,16 @@ start a task or consume a service identity slot. Successful admission continues
 through the existing exact-predecessor generation and acknowledged-retirement
 checks; this API does not bypass them.
 
-The production TaskFlow constructor uses this boundary. Its concrete
-`AutomationStore` configuration must match the Agent identity and an attached
-owner must be present in the current runtime topology. The host attachment
-advertises `automation.task.v1` and `codex.thread.queue.add.v1`; the compiled
-scheduler declares those requirements independently rather than copying the
-selected port vectors. A mismatched port version is rejected before its loop can
-start. These names identify the in-process `AutomationTaskDraft` and
-`ThreadQueueAdd` adapter contract, not a newly negotiated remote protocol.
-An unavailable optional owner creates no idle placeholder task. Supplying no
-store while the owner is attached is rejected as inconsistent configuration.
+The production TaskFlow constructor currently uses
+`spawn_optional_service_generation`, the trusted compiled-in service path.
+It does not construct a module ABI selection or call
+`spawn_bound_optional_service`. Its concrete `AutomationStore` configuration
+must match the Agent identity, and an attached owner must be present in the
+current runtime topology. An unavailable optional owner creates no idle
+placeholder task. Supplying no store while the owner is attached is rejected as
+inconsistent configuration. The versioned ABI entry point and its rejection
+tests are available for a future constructor integration; they do not establish
+production port negotiation for TaskFlow.
 
 `AgentdState::attach_runtime_module_with_interface` keeps the concrete owner
 attachment and its port-bearing ABI in the existing registry. Module constructors
@@ -95,10 +95,9 @@ On Linux `/proc/self/exe` names the loaded image, including after unlink or path
 replacement. Other targets explicitly report `ExecutablePath`, a weaker
 observation that must not be treated as a kernel-attested loaded image. Neither
 kind authenticates build provenance, independent review, selection or release.
-Concrete versioned ports are now connected for the TaskFlow constructor described
-above. Other module constructors still need their own interface bindings before
-they can be advertised as a general hot-replacement ABI. An executable hash alone
-is not protocol compatibility.
+TaskFlow and other module constructors still need their own interface bindings
+before they can be advertised as consumers of the versioned hot-replacement ABI.
+An executable hash alone is not protocol compatibility.
 
 ## Running-service regressions
 
