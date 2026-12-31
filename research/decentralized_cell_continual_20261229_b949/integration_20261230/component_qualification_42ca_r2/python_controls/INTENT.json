@@ -1,0 +1,82 @@
+{
+  "status": "frozen-before-execution",
+  "source_manifest": {
+    "bytes": 2595,
+    "sha256": "824529af38eec97b1e9e02cbfe2058d42280ac1d5784cb9a845af0b38b2842ee",
+    "git_blob_sha1": "3595345ce725989781c57064fb159169d681c98b"
+  },
+  "source_before": {
+    "candidate-r2/.github/workflows/hepta-cell-components-ubuntu-qualification.yml": {
+      "bytes": 7440,
+      "sha256": "4346c66f19751f723fbbd1cb83b74c9e8b53c68b697811a9000d769ee552907d",
+      "git_blob_sha1": "c36e4800d1a5f630a7694a0a4309cc587b74fa8a"
+    },
+    "candidate-r2/research/decentralized_cell_continual_20261229_b949/integration_20261230/COMPONENT_QUALIFICATION_REQUEST.json": {
+      "bytes": 1505,
+      "sha256": "7c0eed7561f182eeaa3f4e3786c2fba342436ebbe881cafc46ab2d1fae79adc7",
+      "git_blob_sha1": "c901be0311696a2d0d34923fdbc5939d5e618210"
+    },
+    "candidate-r2/research/decentralized_cell_continual_20261229_b949/integration_20261230/COMPONENT_QUALIFICATION_SCOPE_ZH.md": {
+      "bytes": 3602,
+      "sha256": "a10d8286cfffffb769a983a835bf9db1fb9079d75f5d498bd945fe4639ef066e",
+      "git_blob_sha1": "2dcc11b4b897e806191241f992f81207bef5bb17"
+    },
+    "candidate-r2/scripts/hepta_cell_components_ubuntu_qualification.py": {
+      "bytes": 18258,
+      "sha256": "46599297eab38bf2789f1ca0878fa8a0d7ed0a8b3ea9feac6310c5b0031e8cb2",
+      "git_blob_sha1": "815daac532ab09708bacf81b8da24c525ffd5021"
+    },
+    "candidate-r2/scripts/test_hepta_cell_components_ubuntu_qualification.py": {
+      "bytes": 11397,
+      "sha256": "1f9bc3ddf9df1e8dc3e42aaf5ce0e1fbc7f4b30763db03f690f653785370215c",
+      "git_blob_sha1": "2e01e4091816fdfe40316312a01f047b661eb837"
+    },
+    "base/.github/workflows/hepta-cell-continual-ubuntu-qualification.yml": {
+      "bytes": 6935,
+      "sha256": "aa5ad737565d2789ed7fe4cfcefb5eecf33ffd25747db5099e8a6a3394a53ec6",
+      "git_blob_sha1": "43b7603d343ed950afc475d18a4b8b490411e127"
+    },
+    "base/scripts/hepta_cell_ubuntu_qualification.py": {
+      "bytes": 17732,
+      "sha256": "92ddd667c5293e45bbe9a37e6a4a18c7a1d2f5effbd031b9184bf4d0386fafac",
+      "git_blob_sha1": "b381dec2c2dc57ca1ba8085709172495ee9673dd"
+    },
+    "base/scripts/hepta_ci_exec.py": {
+      "bytes": 12863,
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "git_blob_sha1": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    },
+    "base/scripts/run-nextest.py": {
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob_sha1": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    },
+    "base/scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "base/justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    }
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_hepta_cell_components_ubuntu_qualification.py",
+    "-v"
+  ],
+  "cwd": "/home/agent/hepta-component-qualification-42ca-b949/candidate-r2",
+  "started_at": "2026-12-31T04:03:25.244324+00:00",
+  "minimum_python_controls": 8,
+  "rust_tests": 0,
+  "model_execution": 0,
+  "synthetic_process_receipts_are_not_native_results": true
+}
