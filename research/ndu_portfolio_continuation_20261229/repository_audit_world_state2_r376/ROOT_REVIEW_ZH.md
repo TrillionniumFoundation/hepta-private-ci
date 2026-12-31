@@ -1,0 +1,13 @@
+# 模型可见 world-state 与完整控制状态
+
+根完整阅读固定85f378d提交的另外11个world_state源文件，共32433字节、988行；逐文件源码、OID和语义结论在同包中。未读取的独立*_tests.rs不计覆盖，没有运行测试或修改生产代码。
+
+personality.rs提供直接例子：相同model/personality snapshot，在Absent历史下，personality_is_baked=true与false可产生不同render结果；instructions和previous状态也不在snapshot中。可见内容的快照不能单独等同于完整状态。AGENTS快照明确去除文件来源，多个说明模块只保留available/enabled bool或正文hash，服务于历史差分与缓存。
+
+完整permissions模块会在删除已批准前缀或其它权限变化时重发完整说明；compact模块只处理新增。不能仅凭compact差分断言整个系统缺少撤销，也不能把模型可见文字当成实际执行授权。Apps、插件及环境提示同样不含完整工具能力和资源状态。
+
+managed developer指令使用字节估算token并保留替换提示开销；Custom多agent提示有400-token截断策略。这些机制与实际token计费、完整原始约束、未来动作合法性有不同合同。
+
+动态输出组合的encoder可输出内容latent，同时配合有明确版本、合法动作、预算/权限、待完成任务及decoder状态的控制状态。充分性与误差条件须在真实条件law上核查，不能凭snapshot名称宣布成立。
+
+本批覆盖由1395增至1406 / 3898，剩余2492，仍为固定快照静态审计。所有下载但未全文阅读的其它文件未计入。
