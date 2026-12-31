@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.joint-edit.review-corrections.v1",
+  "reviewer": "representation_experiment",
+  "theory_before_sha256": "3441c4f95e55179ca97b860455910c18f9385df1f4f031c671cd4cb8ef6af436",
+  "theory_after_sha256": "b2f06cb1547fb020e9ca4086eba827c431742a38fd4e49cdcc14058c70fa82c2",
+  "production_code_changed": false,
+  "test_code_changed": false,
+  "new_test_executions": 0,
+  "corrections": [
+    "Use Euclidean 2-norm and its induced 2-to-2 Hessian operator norm for the general Taylor bound. A general norm requires the primal-to-dual operator bound.",
+    "27 denotes 9 baseline x 3 edit-set configurations for ONE fixed raw-row/anchor objective; all 432 subset comparisons remain exact."
+  ],
+  "original_stdout_field_interpretation": {
+    "independent_row_objective_cases": {
+      "observed_value": 27,
+      "meaning": "configurations of a single fixed objective"
+    },
+    "distinct_raw_row_objectives": 1
+  },
+  "review_counterexample": {
+    "objective": "J(x)=(x1^3+x2^3)/6",
+    "baseline": [
+      0,
+      0
+    ],
+    "d1": [
+      "1",
+      "1"
+    ],
+    "d2": [
+      "3/2",
+      "3/2"
+    ],
+    "incompatible_norm": "infinity input norm with infinity-to-infinity Hessian norm",
+    "claimed_L": 1,
+    "actual_interaction_remainder": "15/4",
+    "invalid_bound": "10/3"
+  },
+  "patch_sha256": "2770d008c0b13271f8becb6860dac7e2148f6f859574d3b13239496f80a315e4"
+}

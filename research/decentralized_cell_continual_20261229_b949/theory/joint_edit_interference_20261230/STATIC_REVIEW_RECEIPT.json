@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.joint-edit.independent-static-review.v1",
+  "source_pins": [
+    {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/joint_edit_interference.py",
+      "bytes": 6126,
+      "sha256": "0a20c9156ca1e9cd7453b9882defc3c09a0637b94f86b4e7ffc30acb69aae532",
+      "git_blob": "88ceafa2c973aab6f132d664c86c4345d9133efa",
+      "original_intent_path": "joint_edit_interference.py",
+      "matches_intent": true
+    },
+    {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/test_joint_edit_interference.py",
+      "bytes": 7080,
+      "sha256": "f32ecba7c33f698018947e9aa4dff2c70dceb04484d4ff052042a53614d482f4",
+      "git_blob": "b2208b526449f642780891ff1f9e1f32a70d42aa",
+      "original_intent_path": "test_joint_edit_interference.py",
+      "matches_intent": true
+    },
+    {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/THEORY_PRE_REVIEW_ZH.md",
+      "bytes": 6871,
+      "sha256": "3441c4f95e55179ca97b860455910c18f9385df1f4f031c671cd4cb8ef6af436",
+      "git_blob": "3b6a6bb73ce356e3c87bc0de1e3b33bf9eb10c08",
+      "original_intent_path": "THEORY_ZH.md",
+      "matches_intent": true
+    }
+  ],
+  "log_pins": [
+    {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/CONTROLS.stdout.txt",
+      "bytes": 75,
+      "sha256": "b0e556d1092b82c56ff8ce609acf278610015633223d590e03b0121db2703dcd",
+      "git_blob": "6824d217a688f2eec94e7bad07a1f8d76f0ef738",
+      "matches_execution_receipt": true
+    },
+    {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/CONTROLS.stderr.txt",
+      "bytes": 1577,
+      "sha256": "c4778cb976175dbdef555c9600a43b63c4b56d54cb27c1077408276b1b2eb377",
+      "git_blob": "ca7f30d9411797d6aace38887998446ec0a3584a",
+      "matches_execution_receipt": true
+    }
+  ],
+  "existing_execution": {
+    "started_utc": "2026-12-31T02:30:27.937729+00:00",
+    "finished_utc": "2026-12-31T02:30:28.132877+00:00",
+    "child_exit_code": 0,
+    "tests_passed": 9,
+    "raw_row_objectives": 1,
+    "baseline_edit_configurations": 27,
+    "all_subset_comparisons": 432
+  },
+  "findings": [
+    {
+      "id": "HESSIAN_NORM_COMPATIBILITY",
+      "status": "corrected_in_documentation_only_read_back",
+      "counterexample": "J=(x1^3+x2^3)/6; l_infinity induced same-space Hessian L=1; d1=(1,1), d2=(3/2,3/2); observed paper error 15/4 exceeds claimed bound 10/3",
+      "repair": "restrict to Euclidean norm / induced 2-to-2 Hessian norm, or explicitly use primal-to-dual norm"
+    },
+    {
+      "id": "ONE_OBJECTIVE_27_CONFIGURATIONS",
+      "status": "corrected_in_documentation_only_read_back",
+      "meaning": "3 weighted rows, anchor, lambda and Z fixed once; 9 baselines times 3 edit sets; not 27 independent objectives"
+    }
+  ],
+  "selector_deterministic_defect_found": false,
+  "actions": {
+    "tests_run_by_reviewer": 0,
+    "model_imports": 0,
+    "science_executions": 0,
+    "source_modifications": 0,
+    "original_logs_modified": false
+  },
+  "scope": "independent complete source and proof reading; existing receipts only",
+  "post_review_documentation": {
+    "theory": {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/THEORY_ZH.md",
+      "bytes": 7024,
+      "sha256": "b2f06cb1547fb020e9ca4086eba827c431742a38fd4e49cdcc14058c70fa82c2",
+      "git_blob": "b68d281df2104d408c6b57d50eb035c90a1e6cd2"
+    },
+    "patch": {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/REVIEW_CORRECTIONS.patch",
+      "bytes": 2373,
+      "sha256": "2770d008c0b13271f8becb6860dac7e2148f6f859574d3b13239496f80a315e4",
+      "git_blob": "18c71505e4a6d858aef7684d8f8d62b99330c773"
+    },
+    "corrections_receipt": {
+      "path": "/tmp/hepta-b949-root-20261230/joint-edit-interference-v1/REVIEW_CORRECTIONS.json",
+      "bytes": 1392,
+      "sha256": "17ed730519231e00464eba7c355f98aa5095a0050583d7cec6621dcfcdfde041",
+      "git_blob": "a5c1620f44fce8df89e8f66b12d8710d67c0772c"
+    },
+    "scope": "two documentation edits accepted and read back; production/test sources and original logs unchanged; no new controls"
+  },
+  "review_readback_note": "During final hash readback the root had already updated THEORY_ZH.md; its preserved THEORY_PRE_REVIEW_ZH.md matches original intent. Both versions are independently pinned here."
+}
