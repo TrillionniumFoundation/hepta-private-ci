@@ -1,0 +1,393 @@
+{
+  "actual_checkpoint_dtype_roster": null,
+  "actual_checkpoint_only_this_difference_proved": false,
+  "actual_checkpoint_roster_observed": false,
+  "all_before_after_sha_equal": true,
+  "analysis_prefix_cost": {
+    "cpu_seconds": 0.15834354500000003,
+    "wall_seconds": 0.15994150699771126
+  },
+  "constructor_ast_anchors": [
+    {
+      "attribute": "dense_h_to_4h",
+      "class": "GPTNeoXMLP",
+      "constructor": "nn.Linear(config.hidden_size, config.intermediate_size)",
+      "new_line": 41,
+      "old_line": 652
+    },
+    {
+      "attribute": "dense_4h_to_h",
+      "class": "GPTNeoXMLP",
+      "constructor": "nn.Linear(config.intermediate_size, config.hidden_size)",
+      "new_line": 42,
+      "old_line": 653
+    },
+    {
+      "attribute": "query_key_value",
+      "class": "GPTNeoXAttention",
+      "constructor": "nn.Linear(config.hidden_size, 3 * config.hidden_size, bias=config.attention_bias)",
+      "new_line": 181,
+      "old_line": 118
+    },
+    {
+      "attribute": "dense",
+      "class": "GPTNeoXAttention",
+      "constructor": "nn.Linear(config.hidden_size, config.hidden_size, bias=config.attention_bias)",
+      "new_line": 182,
+      "old_line": 119
+    },
+    {
+      "attribute": "input_layernorm",
+      "class": "GPTNeoXLayer",
+      "constructor": "nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)",
+      "new_line": 232,
+      "old_line": 673
+    },
+    {
+      "attribute": "post_attention_layernorm",
+      "class": "GPTNeoXLayer",
+      "constructor": "nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)",
+      "new_line": 233,
+      "old_line": 674
+    },
+    {
+      "attribute": "embed_in",
+      "class": "GPTNeoXModel",
+      "constructor": "nn.Embedding(config.vocab_size, config.hidden_size)",
+      "new_line": 298,
+      "old_line": 788
+    },
+    {
+      "attribute": "final_layer_norm",
+      "class": "GPTNeoXModel",
+      "constructor": "nn.LayerNorm(config.hidden_size, eps=config.layer_norm_eps)",
+      "new_line": 301,
+      "old_line": 791
+    }
+  ],
+  "cross_version_forward_equivalence_proved": false,
+  "expected_keys_and_shapes": {
+    "gpt_neox.embed_in.weight": [
+      50304,
+      128
+    ],
+    "gpt_neox.final_layer_norm.bias": [
+      128
+    ],
+    "gpt_neox.final_layer_norm.weight": [
+      128
+    ],
+    "gpt_neox.layers.0.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.0.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.0.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.0.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.0.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.0.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.0.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.0.post_attention_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.1.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.1.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.1.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.1.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.1.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.1.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.1.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.1.post_attention_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.2.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.2.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.2.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.2.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.2.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.2.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.2.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.2.post_attention_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.3.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.3.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.3.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.3.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.3.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.3.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.3.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.3.post_attention_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.4.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.4.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.4.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.4.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.4.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.4.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.4.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.4.post_attention_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.5.attention.dense.bias": [
+      128
+    ],
+    "gpt_neox.layers.5.attention.dense.weight": [
+      128,
+      128
+    ],
+    "gpt_neox.layers.5.attention.query_key_value.bias": [
+      384
+    ],
+    "gpt_neox.layers.5.attention.query_key_value.weight": [
+      384,
+      128
+    ],
+    "gpt_neox.layers.5.input_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.5.input_layernorm.weight": [
+      128
+    ],
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": [
+      128
+    ],
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": [
+      128,
+      512
+    ],
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": [
+      512
+    ],
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": [
+      512,
+      128
+    ],
+    "gpt_neox.layers.5.post_attention_layernorm.bias": [
+      128
+    ],
+    "gpt_neox.layers.5.post_attention_layernorm.weight": [
+      128
+    ],
+    "lm_head.weight": [
+      50304,
+      128
+    ]
+  },
+  "head_constructor_identical": true,
+  "head_lines": {
+    "new": 385,
+    "old": 966
+  },
+  "input_identities": {
+    "actual/RESULTS.json": {
+      "bytes": 5372,
+      "sha256": "6f205b740b030562db13b3a6e57a1b510031cbdffc585cd92ed03975b49c3d70"
+    },
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "official_source/pytorch/v2.14.1/torch/nn/modules/module.py": {
+      "bytes": 128414,
+      "sha256": "d139fc1dc9adb172c208b8b470fc405d8037612c0f08768d275c5bbcc284b9c9"
+    },
+    "official_source/transformers/v4.40.0/src/transformers/models/gpt_neox/configuration_gpt_neox.py": {
+      "bytes": 8974,
+      "sha256": "e3ea66370cc75993093581ec6606099967d75583902df72c3bbed4a7d06c5976"
+    },
+    "official_source/transformers/v4.40.0/src/transformers/models/gpt_neox/modeling_gpt_neox.py": {
+      "bytes": 64897,
+      "sha256": "fc61c702968b0a72bb13d091dbd185cfc834904be802da12daa0bdbee37a3742"
+    },
+    "official_source/transformers/v5.24.1/src/transformers/conversion_mapping.py": {
+      "bytes": 156565,
+      "sha256": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c"
+    },
+    "official_source/transformers/v5.24.1/src/transformers/core_model_loading.py": {
+      "bytes": 96699,
+      "sha256": "bc6889c76ac9826f8f509a4b896312e1fa1774876636cc6d2eba4aa87811f209"
+    },
+    "official_source/transformers/v5.24.1/src/transformers/modeling_utils.py": {
+      "bytes": 279723,
+      "sha256": "13cfe87b11350fd7f7397130ab72246513ed95615db04086dc2ae9807636e9e4"
+    },
+    "official_source/transformers/v5.24.1/src/transformers/models/gpt_neox/configuration_gpt_neox.py": {
+      "bytes": 4079,
+      "sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+    },
+    "official_source/transformers/v5.24.1/src/transformers/models/gpt_neox/modeling_gpt_neox.py": {
+      "bytes": 26557,
+      "sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+    },
+    "run_greedy_replay.py": {
+      "bytes": 28466,
+      "sha256": "52b33b7a24457f4db3f1a5dae95797ffa17f2a815fdbf1426dac0bf8f8faf6de"
+    }
+  },
+  "new_checkpoint_reads": 0,
+  "new_forwards": 0,
+  "new_model_instances": 0,
+  "new_tests_or_scientific_runs": 0,
+  "official_class_mapping": {
+    "source_patterns": "^embed_out\\.",
+    "target_patterns": "lm_head."
+  },
+  "official_class_mapping_line": 418,
+  "review_source_identity": {
+    "bytes": 7977,
+    "sha256": "0f0a1c580561f2d9286609ec9ce531585e107ba9ba0aed31df1ab68bf524531c"
+  },
+  "scope": "Predicted standard-module parameter schema from pinned source/config, not live-model/checkpoint discovery.",
+  "source_only_expected_key_count": 76,
+  "source_only_expected_numel": 14067712,
+  "status": "completed_source_only_analysis"
+}

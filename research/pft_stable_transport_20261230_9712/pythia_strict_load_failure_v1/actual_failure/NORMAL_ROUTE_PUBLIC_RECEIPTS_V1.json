@@ -1,0 +1,182 @@
+{
+  "accelerator": "cpu",
+  "cloud_billed_duration_seconds": null,
+  "cloud_execution_stopped": true,
+  "configuration": {
+    "network": "provider_default",
+    "visibility": "authenticated_account_runtime"
+  },
+  "currency_cost": null,
+  "omitted": [
+    "account identities",
+    "host/job/request identifiers",
+    "endpoint/kernel/session identifiers",
+    "remote paths"
+  ],
+  "phases": {
+    "collect": {
+      "controller_complete_wall_seconds": null,
+      "controller_cpu_seconds": null,
+      "controller_peak_rss_kib": null,
+      "normal_state": "COLLECTED",
+      "original_streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 13000,
+          "sha256": "740f5d43792961a7eac843b1f02a4a6207728e4269ea1d0b2ce4ac2bb6527af0"
+        }
+      },
+      "terminal": {
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 13000,
+            "stored": 13000
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    "execute": {
+      "controller_complete_wall_seconds": null,
+      "controller_cpu_seconds": null,
+      "controller_peak_rss_kib": null,
+      "normal_state": "REMOTE_TERMINAL",
+      "original_streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 10186,
+          "sha256": "09afaab024cd6e627164cd9eb4a81f2111318913b3f65dbbbde621ba8f507331"
+        }
+      },
+      "terminal": {
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 10186,
+            "stored": 10186
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    },
+    "plan": {
+      "controller_complete_wall_seconds": null,
+      "controller_cpu_seconds": null,
+      "controller_peak_rss_kib": null,
+      "normal_state": "PLANNED",
+      "original_streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 3967,
+          "sha256": "fa603006d25291903a6174d9414c2faa6c73eee71725f8b4a5be71e131f8eeca"
+        }
+      },
+      "terminal": {
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3967,
+            "stored": 3967
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "timed_out": false
+      }
+    }
+  },
+  "projection": true,
+  "provider": "colab",
+  "provider_terminal_state": "failed",
+  "raw_evidence_identity": {
+    "bytes": 507176,
+    "sha256": "9879e407472481010be10366b77bb5c6d30d8b87b3df607ca9c4dbff32c9796e"
+  },
+  "release": {
+    "kernel_submit_attempts": 1,
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1
+  },
+  "request_freeze_sha256": "0b1f1a0761b8729f6f25877425218c6b2debf9dbc48e021522b67368fb3dec7b",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "schema": "hepta.pythia-greedy.normal-route.public-projection.v1",
+  "source_sha256": "84bda1bc85edef9e28e92a3000f5037c258d09299d087fcca4d78d3b06004029"
+}

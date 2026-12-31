@@ -1,0 +1,131 @@
+{
+  "automatic_retry": false,
+  "candidate_constructions": 0,
+  "checkpoint": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+  },
+  "checkpoint_collected": false,
+  "cost_scope": "Each child has separate owned wait4 CPU/RSS and wall; parent source admission/hash/packing is separate. No unavailable cloud billing or controller cost is set to zero.",
+  "currency_cost": null,
+  "exception_gap": "The original catch discarded str(exc) and traceback. It refers to a private log, but stderr is empty and stdout contains only status/counts.",
+  "load_counts": {
+    "config_attempted": 1,
+    "config_completed": 1,
+    "model_init_attempted": 1,
+    "model_init_completed": 1,
+    "model_to_f32_cpu_attempted": 1,
+    "model_to_f32_cpu_completed": 1,
+    "safetensors_load_attempted": 1,
+    "safetensors_load_completed": 1,
+    "strict_state_load_attempted": 1,
+    "strict_state_load_completed": 0
+  },
+  "matching_tensors_may_have_been_copied": true,
+  "model_forward_attempts": 0,
+  "new_acquisition_attempts": 1,
+  "not_established": [
+    "successful strict model load",
+    "greedy replay",
+    "protection gates",
+    "candidate quality",
+    "generalization",
+    "decentralized efficiency"
+  ],
+  "old_fetch_status": "UNKNOWN unchanged",
+  "operator_self_cost_before_receipt": {
+    "cpu_seconds": 0.26231642899999996,
+    "peak_rss_kib": 112652,
+    "wall_seconds": 20.458692515000052
+  },
+  "possible_duplicate_acquisition_cost": true,
+  "processed_token_positions": 0,
+  "quality_admission": "NOT_EVALUATED",
+  "schema": "hepta.pythia-greedy.actual-failure-summary.v1",
+  "specific_runtimeerror_detail_available": false,
+  "status": "collected_released_scientific_load_failed",
+  "weight_bytes_read": true,
+  "whole_child_costs": {
+    "fetch": {
+      "automatic_retry": false,
+      "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+      "child_exit_code": 0,
+      "child_handle_available": true,
+      "child_terminal_received": true,
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cleanup_errors": [],
+      "cleanup_kill_attempted": 0,
+      "cleanup_kill_sent": 0,
+      "cleanup_poll_attempted": 0,
+      "cleanup_poll_cap": 1000,
+      "cleanup_poll_completed": 0,
+      "cleanup_process_group_missing": false,
+      "cleanup_reap_completed": 0,
+      "cleanup_timeout_seconds": 5.0,
+      "cleanup_wait4_attempted": 0,
+      "cleanup_wait4_returned": 0,
+      "complete_child_cost_available": true,
+      "errors": [],
+      "observed_reaped_child_usage": {
+        "cpu_system_seconds": 0.068565,
+        "cpu_user_seconds": 0.341605,
+        "cumulative_reaped_child_peak_rss_kib": 26384
+      },
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.068565,
+        "cpu_user_seconds": 0.341605,
+        "peak_rss_kib": 26384
+      },
+      "phase": "fetch",
+      "process_start_attempted": 1,
+      "process_started": 1,
+      "terminal_observed_stage": "normal_wait",
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 26384,
+      "whole_child_tree_cpu_seconds": 0.41017,
+      "whole_child_tree_wall_seconds": 0.8683071059999747
+    },
+    "science": {
+      "automatic_retry": false,
+      "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+      "child_exit_code": 1,
+      "child_handle_available": true,
+      "child_terminal_received": true,
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cleanup_errors": [],
+      "cleanup_kill_attempted": 0,
+      "cleanup_kill_sent": 0,
+      "cleanup_poll_attempted": 0,
+      "cleanup_poll_cap": 1000,
+      "cleanup_poll_completed": 0,
+      "cleanup_process_group_missing": false,
+      "cleanup_reap_completed": 0,
+      "cleanup_timeout_seconds": 5.0,
+      "cleanup_wait4_attempted": 0,
+      "cleanup_wait4_returned": 0,
+      "complete_child_cost_available": true,
+      "errors": [],
+      "observed_reaped_child_usage": {
+        "cpu_system_seconds": 0.965679,
+        "cpu_user_seconds": 13.835757000000001,
+        "cumulative_reaped_child_peak_rss_kib": 484416
+      },
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.965679,
+        "cpu_user_seconds": 13.835757,
+        "peak_rss_kib": 484416
+      },
+      "phase": "science",
+      "process_start_attempted": 1,
+      "process_started": 1,
+      "terminal_observed_stage": "normal_wait",
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 484416,
+      "whole_child_tree_cpu_seconds": 14.801435999999999,
+      "whole_child_tree_wall_seconds": 19.39975636700001
+    }
+  },
+  "wire_bytes_including_headers_tls": null
+}

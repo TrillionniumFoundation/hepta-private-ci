@@ -1,0 +1,66 @@
+{
+  "acquisition_attempted": 1,
+  "automatic_retry": false,
+  "body_byte_scope": "Only returned final-response read buffers. Intermediate bodies are closed without read; transport buffering/header/TLS/DNS bytes are unmeasured.",
+  "canonical_public_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors",
+  "checkpoint_committed": true,
+  "checkpoint_rehash_verified": true,
+  "completed_write_prefix_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "content_length": "28143920",
+  "cost_scope": "One independent acquisition attempt; HTTP redirects separately counted. No model work; parent must retain complete wait4 cost and unknown terminal cases.",
+  "disk_bytes_scope": "Bytes reported by completed write calls; an interrupted failing write may have an unreported tail.",
+  "disk_bytes_written": 28143920,
+  "downloaded_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "errors": [],
+  "expected": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+  },
+  "final_body_application_bytes_read": 28143920,
+  "final_host": "us.gcp.cdn.hf.co",
+  "forwards": 0,
+  "http_open_attempted": 2,
+  "http_response_headers_observed": 2,
+  "http_status": 200,
+  "last_http_status": 200,
+  "model_instances": 0,
+  "model_or_tokenizer_imports": 0,
+  "old_fetch_state": "UNKNOWN unchanged",
+  "package_installations": 0,
+  "possible_duplicate_cost_relative_to_old_unknown_fetch": true,
+  "read_attempted": 28,
+  "read_completed": 28,
+  "redirect_body_application_bytes_read": 0,
+  "redirects": [
+    {
+      "body_application_bytes_read": 0,
+      "host": "us.gcp.cdn.hf.co",
+      "path_sha256": "02c860e4c7b0fd353810e7daf847b05a20e3285e1e898ff5571381ad2a6faeef",
+      "query_recorded": false,
+      "status": 302
+    }
+  ],
+  "redirects_admitted": 1,
+  "redirects_attempted": 1,
+  "rehash_bytes_read": 28143920,
+  "resume_or_range_requests": false,
+  "schema": "hepta.greedy-model.public-checkpoint-fetch.v1",
+  "self_observed_cost_before_receipt": {
+    "cpu_seconds": 0.30068745,
+    "peak_rss_kib": 26384,
+    "wall_seconds": 0.7455921350000381
+  },
+  "source_after": {
+    "bytes": 12643,
+    "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+  },
+  "source_before": {
+    "bytes": 12643,
+    "sha256": "e38fcab1d764fed9f256b762d28bdc9ab4df980a3d59c58fec38cc903755735a"
+  },
+  "source_unchanged": true,
+  "status": "completed_fixed_public_checkpoint_acquisition",
+  "wire_bytes_including_headers_tls": null,
+  "write_attempted": 27,
+  "write_completed": 27
+}

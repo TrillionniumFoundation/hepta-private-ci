@@ -1,0 +1,147 @@
+{
+  "archive_members": [
+    "fetch/FETCH_EVENTS.jsonl",
+    "fetch/FETCH_RESULT.json",
+    "fetch/PROCESS_LIMITS.json",
+    "fetch/STDERR.private.txt",
+    "fetch/STDOUT.private.txt",
+    "science/OFFLINE_GUARD.json",
+    "science/PROCESS_LIMITS.json",
+    "science/STDERR.private.txt",
+    "science/STDOUT.private.txt",
+    "science/science/OUTPUT_MANIFEST.json",
+    "science/science/RESULTS.json",
+    "ARCHIVE_CONTENTS.json"
+  ],
+  "candidate_constructions": 0,
+  "checkpoint_archive_present": false,
+  "checkpoint_dtype_roster": null,
+  "checkpoint_identity": {
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+  },
+  "checkpoint_key_shape_roster": null,
+  "exact_exception_text_available": false,
+  "frozen_source_count": 24,
+  "new_checkpoint_deserializations_during_review": 0,
+  "new_model_calls_during_review": 0,
+  "new_weight_downloads_during_review": 0,
+  "operator_self_prefix_cpu_seconds": 0.26231642899999996,
+  "operator_self_prefix_wall_seconds": 20.458692515000052,
+  "original_failure": {
+    "reason": "see_private_controller_log",
+    "type": "RuntimeError"
+  },
+  "original_forward_counts": {
+    "attempted": 0,
+    "by_stage": {
+      "candidate_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_teacher": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_target": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      }
+    },
+    "completed": 0,
+    "model_invocation_attempted": 0,
+    "processed_token_positions": 0,
+    "returned_before_validation": 0,
+    "validated": 0
+  },
+  "original_identities": {
+    "OPERATOR_RESULT.json": {
+      "bytes": 20289,
+      "sha256": "efc2c7c630317666aef6bee4925e3b14431f913898eeda15fabbed3698d94014"
+    },
+    "RESULTS_ARCHIVE.zip": {
+      "bytes": 21427,
+      "sha256": "40f12f34d8dba96b9a555b9b279d58dbf36d4992d4b84f79d6d4f364f85830dd"
+    },
+    "unpacked/fetch/FETCH_RESULT.json": {
+      "bytes": 2659,
+      "sha256": "3de5372bcd13532dcb1c451e1f91c183894570a5953876e14907fe63c87a601c"
+    },
+    "unpacked/science/OFFLINE_GUARD.json": {
+      "bytes": 903,
+      "sha256": "dd6cc0ee10e792bf1843ea5c90193c28a1bba800ea1749530b3540ba9aa67d91"
+    },
+    "unpacked/science/STDERR.private.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unpacked/science/STDOUT.private.txt": {
+      "bytes": 929,
+      "sha256": "9b2bbde590ff39c0c46a534d0b5dbc3e7d231fcefb10656eaebce5b90ae1bbeb"
+    },
+    "unpacked/science/science/RESULTS.json": {
+      "bytes": 5372,
+      "sha256": "6f205b740b030562db13b3a6e57a1b510031cbdffc585cd92ed03975b49c3d70"
+    }
+  },
+  "original_load_counts": {
+    "config_attempted": 1,
+    "config_completed": 1,
+    "model_init_attempted": 1,
+    "model_init_completed": 1,
+    "model_to_f32_cpu_attempted": 1,
+    "model_to_f32_cpu_completed": 1,
+    "safetensors_load_attempted": 1,
+    "safetensors_load_completed": 1,
+    "strict_state_load_attempted": 1,
+    "strict_state_load_completed": 0
+  },
+  "original_source_before_after_equal": true,
+  "original_status": "execution_failed",
+  "partial_tensor_copy_count": null,
+  "prior_unknown_fetch_status": "UNKNOWN unchanged",
+  "scientific_gates": null,
+  "scope": "Read-only source/JSON review. Original failure retained; no actual tensor or numerical gates recomputed.",
+  "whole_child_costs": {
+    "fetch": {
+      "child_exit_code": 0,
+      "cleanup_kill_sent": 0,
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 26384,
+      "whole_child_tree_cpu_seconds": 0.41017,
+      "whole_child_tree_wall_seconds": 0.8683071059999747
+    },
+    "science": {
+      "child_exit_code": 1,
+      "cleanup_kill_sent": 0,
+      "terminal_unknown": false,
+      "waited_process_peak_rss_kib": 484416,
+      "whole_child_tree_cpu_seconds": 14.801435999999999,
+      "whole_child_tree_wall_seconds": 19.39975636700001
+    }
+  }
+}

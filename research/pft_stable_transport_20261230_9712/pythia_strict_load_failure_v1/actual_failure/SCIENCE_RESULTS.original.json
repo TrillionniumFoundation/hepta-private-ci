@@ -1,0 +1,152 @@
+{
+  "autograd_calls": 0,
+  "checkpoint_access_attempted": true,
+  "checkpoint_weights_read": true,
+  "completed": false,
+  "construction_attempts": 0,
+  "cost": {
+    "cpu_system_seconds": 0.9392389999999999,
+    "cpu_user_seconds": 12.690125,
+    "peak_rss_kib": 484416,
+    "wall_seconds_from_main_including_scientific_imports": 18.07612799100002
+  },
+  "executing_module_bindings": {
+    "greedy_core.py": "9949f35f41c309e5b442b449dbd05e2fa3396099950efa28cdcae44490426a73",
+    "greedy_io.py": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e",
+    "greedy_lineage.py": "8a4303fe32977f7c4ff3347b0838ac58eb1c599a8367e7d7bd44db404459aa53",
+    "prepare_public_inputs.py": "5b15551f21512db58c43e8808b19eb6a04f36659e675a366542968d1ec0fe85d"
+  },
+  "failure": {
+    "reason": "see_private_controller_log",
+    "type": "RuntimeError"
+  },
+  "finite_protected_greedy_replay_passed": false,
+  "forward_counts": {
+    "attempted": 0,
+    "by_stage": {
+      "candidate_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "candidate_teacher": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_free": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_protect": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      },
+      "parent_target": {
+        "attempted": 0,
+        "completed": 0,
+        "model_invocations": 0,
+        "validated": 0
+      }
+    },
+    "completed": 0,
+    "model_invocation_attempted": 0,
+    "processed_token_positions": 0,
+    "returned_before_validation": 0,
+    "validated": 0
+  },
+  "independent_holdout_reads": 0,
+  "load_counts": {
+    "config_attempted": 1,
+    "config_completed": 1,
+    "model_init_attempted": 1,
+    "model_init_completed": 1,
+    "model_to_f32_cpu_attempted": 1,
+    "model_to_f32_cpu_completed": 1,
+    "safetensors_load_attempted": 1,
+    "safetensors_load_completed": 1,
+    "strict_state_load_attempted": 1,
+    "strict_state_load_completed": 0
+  },
+  "optimizer_updates": 0,
+  "phase": "load_public_checkpoint",
+  "production_writes": 0,
+  "protocol_sha256": "a8dd3989466e4babe28f55545fc615db721e2bbcc5ab1dee9d8cbce14cd10f39",
+  "quality_admission": "NOT_EVALUATED",
+  "schema": "hepta.public_greedy_replay.result.v1",
+  "scope": "Four public synthetic sequences and 32 fitted protected prefixes only.",
+  "software": {
+    "machine": "x86_64",
+    "official_class_source_sha256": {
+      "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+      "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+      "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "requested_official_aliases": {
+      "transformers.GPTNeoXConfig": {
+        "resolved_class": "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig",
+        "source_sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "transformers.GPTNeoXForCausalLM": {
+        "resolved_class": "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM",
+        "source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "transformers.GPTNeoXTokenizerFast": {
+        "resolved_class": "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer",
+        "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    }
+  },
+  "source_manifest_sha256": "1dc0060aee67689fca80f836c720a5e77bb1393464659e7da5723ba02f3d0187",
+  "status": "execution_failed",
+  "tokenization_lineage": {
+    "current_model_asset_roster": [
+      "config.json"
+    ],
+    "model_compatibility_proven_by_preflight": false,
+    "new_tokenization_calls": 0,
+    "original_assets_manifest": {
+      "bytes": 984,
+      "sha256": "cdc53a4dba8a2b1ed7deaca4a02e471bc524d5e36e1b8c7f2e24028399c562e3"
+    },
+    "original_source_manifest": {
+      "bytes": 1238,
+      "sha256": "bb711a240f566be78cd19f60131685a208a5cd0b2b762124ae22916892da1542"
+    },
+    "preflight_report": {
+      "bytes": 15275,
+      "sha256": "151476aa26aebf56469846a4de500e57e928dc7a513c44664d45ef6d3e4854ac"
+    },
+    "prepared_inputs": {
+      "bytes": 12060,
+      "sha256": "54ae17f938ad30bb7dbaf630d680457485346c86eb2d874d7efad2b7c10ea065"
+    },
+    "scope": "reuse_completed_public_tokenization_only_no_model_qualification",
+    "software_lock": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "status": "bound_prior_tokenization_evidence",
+    "tokenizer_payload_reread_in_this_science": false
+  }
+}
