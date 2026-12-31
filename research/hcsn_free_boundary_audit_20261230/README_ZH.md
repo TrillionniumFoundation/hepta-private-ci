@@ -21,7 +21,9 @@
 
 resolvent 分支已有零流动性公开接口和完整九参数导数；主线 R11 公开域仍要求 liquidity≥1e-4。本轮没有把旧稳定商式重新记成新修复。integration 分支的 joint9 指九个联合 CTMC 状态，不代表九个金融参数均已被完整端到端训练。
 
-审计期间主线又合入 858c0c7a764929e712ab6c77d38cdf1699bf79e8 的[整网稳定性证明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/858c0c7a764929e712ab6c77d38cdf1699bf79e8/tools/hcsn/leased_stem_20261230/NETWORK_STABILITY_ZH.md)和[独立审查](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/858c0c7a764929e712ab6c77d38cdf1699bf79e8/tools/hcsn/leased_stem_20261230/NETWORK_STABILITY_REVIEW_ZH.md)。执行模型字节未变。该结果证明共同输入下有限层连续核的实数加权收缩，另保留零 elapsed、完整离散状态、普通范数暂态放大和真实 F64/HIA 相邻固定点等限制。它是并发主线成果，本轮没有重新认领其证明或原生实验。
+审计期间主线又合入 858c0c7a764929e712ab6c77d38cdf1699bf79e8 的[整网稳定性证明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/858c0c7a764929e712ab6c77d38cdf1699bf79e8/tools/hcsn/leased_stem_20261230/NETWORK_STABILITY_ZH.md)和[独立审查](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/858c0c7a764929e712ab6c77d38cdf1699bf79e8/tools/hcsn/leased_stem_20261230/NETWORK_STABILITY_REVIEW_ZH.md)。执行模型字节未变。该结果证明共同输入下有限层连续核的实数加权收缩，另保留零 elapsed、完整离散状态、普通范数暂态放大和真实 F64/HIA 相邻固定点等限制。它是并发主线成果，本轮没有重新认领其证明或原生实验。 随后的 cb67e7ef77f18b84588a99452404b4b5bc81b7bf 又加入同记忆谱的显式核心状态扰动界；其新增数值面板在该固定提交中仍标为待验，且不覆盖本轮 rates×1.3 的编辑。状态差界也不等于输出保持，这些范围在审计中分别保留。
+
+结束前又核读并发提交 [6db5d453977ac0d1445e3c9a9498f82e23d2b3bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6db5d453977ac0d1445e3c9a9498f82e23d2b3bc) 的 evidence_cell 数学、构造器和预固定协议。它直接填写两个小型连续证据细胞，仅用四个 time.bias 区分快慢时间尺度，预先声明三类带噪二元任务、状态抹除与 Bayes/EWMA 对照。该固定提交没有执行结果；三个角色读出复制同一二分类分数，不能记作三个独立语义能力。本轮没有认领该并发构造或替它填入尚未观察的准确率。
 
 ## 2. 金融对象与神经建模的准确对应
 
@@ -177,7 +179,36 @@ L_{\rm rad}=\frac1{16}\left[g_Hq_3+
 
 局部 Hopf 条件有解析推导与区间系数验证；这三条有限距离周期是 shooting/ODE 数值证据，不是区间 ODE 全局证明。轨道没有真实 default 首达或 reset，输出是连续风险周期；生理尖峰、爆发发放和全局周期唯一性仍需额外建模。
 
-金融特征有解析式，整个反馈神经时间流由 ODE 求解。该模块目前未与完整训练 tape 合并。严格全局收缩的同一自主系统不能同时拥有非平凡自发周期；稳定记忆模式和再生振荡模式需在配置与理论上分别定义。
+金融特征有解析式，整个反馈神经时间流由 ODE 求解。严格全局收缩的同一自主系统不能同时拥有非平凡自发周期；稳定记忆模式和再生振荡模式需在配置与理论上分别定义。
+
+### 连续耦合网络的完整训练接口
+
+新 [phase_network_20261230](../../tools/hcsn/phase_network_20261230/) 已把同类 HX 反馈与适应机制接入两层、四状态的受迫连续 ODE。每层实际资产参考固定，低层当前连续通道影响高层资产；各固定输入切换时刻保持状态与敏感度连续。它积分
+
+\[
+\dot S=F_yS+F_\eta,
+\]
+
+并把输入、初态及全部金融参数的敏感度传到同一个轨迹损失；不是逐点拟合静态 Call/Put。单细胞自主 Hopf 结论不会自动变成耦合受迫系统的长期定理。
+
+| 完整 ODE 实跑 | 结果 |
+| --- | ---: |
+| 两档16维金融梯度差分相对L2误差 | 5.37e-8 / 2.46e-8 |
+| 输入方向差分误差 | 1.87e-9 |
+| 初态方向差分误差 | 6.57e-8 |
+| 保持前向不变但冻结边界后的梯度相对误差 | 0.630843 |
+| 八步控制拟合损失 | 2.36769e-6 → 7.69317e-7 |
+
+独立的[完整 ODE 审阅](../../tools/hcsn/phase_network_20261230/INDEPENDENT_REVIEW_ZH.md)使用另一组金融参数、非教师目标、不同时间步长和初态，逐式核对向量场与跨层链式法则，10/10检查通过。它实际发现复数目标被 NumPy 静默转成实数的准入错误；实现已显式拒绝复数目标，修复后的模型和资格结果已重新执行。仓库复现脚本保留原执行 JSON，并为路径包装后的复跑记录新的执行身份。
+
+[七坐标接口](../../tools/hcsn/phase_network_20261230/FEATURE_CHART_ZH.md) 又将两个特征规范直接接到这个 ODE：十四参数、每段输入和四个初态的完整敏感度列保持一致。十项检查通过；规范化前后整个轨迹差1.14e-13，十四维损失差分相对L2误差1.55e-8/3.55e-8。不是把原九参数中的票息或期限导数直接丢掉；原端到规范端的边界依赖已由完整规范化Jacobian承接。
+
+七坐标接口的[独立审阅](../../tools/hcsn/phase_network_20261230/FEATURE_CHART_INDEPENDENT_REVIEW_ZH.md)进一步采用 m_ref=1.35、C_ref=5.4 的非默认单位、三段输入和独立目标，11/11项通过。所有损失方向差分最大相对误差4.65e-7；仅低层参数对高层目标的导数非零且与独立差分吻合。故意漏乘期限的负对照使预测偏差0.0165085，确认检查能暴露默认 m=1 隐藏的尺度错误。十四参数、三输入、四初态的完整敏感度形状为(3,4,21)。
+
+[一周期区间实验](../../tools/hcsn/phase_network_20261230/PERIODIC_TRAINING_ZH.md)把原 gain_ratio=1.04 的超临界单元逐式嵌入低层，高层保留原连续受驱动单元。原周期21.20577305末，低层返回误差1.86e-11；两条预声明参数方向、两档差分最大相对误差4.64e-7。四步完整十四坐标梯度使高层固定时间轨迹损失1.73920e-7降到8.80241e-8。参数扰动时周期读数、初态和观察时刻固定；这里没有求新周期的导数，高层也没有被报告为周期轨道。
+
+此实现使用前向变分方程。更大参数规模的反向伴随、自定义VJP、积分器成本及临界附近长时条件数仍需单独完成。当前是一条由随机首达解析特征驱动的确定性连续网络，真实随机事件与reset需要另设采样及事件动力学。
+
 
 ## 6. 无 BP 核心编辑：已完成的有限闭环
 
@@ -275,9 +306,11 @@ HIA适合承担：
 
 图表读取真实结果和固定金融核，保留保护轨迹外的漂移。[hcsn_cloud_results.json](hcsn_cloud_results.json) 与 [CLOUD_RECEIPT.json](CLOUD_RECEIPT.json) 记录已完成Colab交叉验证，15个上传源文件的SHA-256逐项匹配；Python3.13.18、NumPy2.4.6、SciPy1.16.3，科学脚本约5.71秒，已collect并释放资源。这是小型数值交叉验证，不是二十小时训练。
 
+[第二轮Colab结果](NEW_MODULES_CLOUD_RESULTS.json)及[回执](NEW_MODULES_CLOUD_RECEIPT.json)进一步固定25个源码文件：时间规范10项、七坐标规范12项、单细胞相变资格、漂移守卫10项、双前向守卫9项全部通过。六组周期数值解包含三档增益与两档积分容差；不是六个独立网络。载荷实际执行约19.46秒，资源已确认释放。这一轮不包含后续连续耦合ODE接口，其证据由该模块的ROG实跑、独立审阅及七坐标本地资格单独给出。
+
 Kaggle评估返回HTTP401，未提交任务。根AGENTS要求的codex-rs/just fmt已尝试，但物化子树没有codex-rs，命令未执行；未将其称作通过。没有改Rust文件。GitHub并发推送会取消旧提交的CI，最终CI状态另以实际查询为准。
 
-本地执行环境随后离线。已验证的首批代码、数学与云端证据已先推到main，后续通过HeptaRuntime远端恢复并发布。恢复文件必须匹配原源哈希；重新执行的结果按新执行环境单独记录。
+本地执行环境曾离线。首批代码、数学与云端证据已先推到main，随后通过HeptaRuntime远端恢复发布；环境恢复后又继续完成七坐标与连续耦合接线。恢复文件必须匹配原源哈希；重新执行的结果按新执行环境单独记录。
 
 复现基础命令：
 
@@ -285,6 +318,11 @@ Kaggle评估返回HTTP401，未提交任务。根AGENTS要求的codex-rs/just fm
 python3 -B tools/hcsn/parameter_flow_20261230/verify.py
 python3 -B tools/hcsn/parameter_gauge_20261230/verify.py
 python3 -B tools/hcsn/feature_gauge_20261230/verify.py --output /tmp/hcsn_feature_gauge.json
+python3 -B tools/hcsn/phase_network_20261230/qualify.py
+python3 -B tools/hcsn/phase_network_20261230/periodic_training.py
+python3 -B tools/hcsn/phase_network_20261230/independent_review.py
+python3 -B tools/hcsn/phase_network_20261230/feature_chart_independent_review.py
+python3 -B tools/hcsn/phase_network_20261230/verify_feature_chart.py --output /tmp/hcsn_phase_feature_chart.json
 python3 -B -m unittest tools.hcsn.replayed_feature_edit_20261230.test_editor -v
 python3 -B -m tools.hcsn.replayed_feature_edit_20261230.qualify --output /tmp/hcsn_edit_results.json
 python3 -B -m tools.hcsn.replayed_feature_edit_20261230.qualify_guard --output /tmp/hcsn_guard_results.json
@@ -297,7 +335,7 @@ python3 -B research/hcsn_free_boundary_audit_20261230/build_cloud_payload.py --o
 
 | 目标 | 完成标准 |
 | --- | --- |
-| 振荡模块接到网络训练 | 反馈ODE/事件定义、耦合层间边界、完整梯度与训练实证统一 |
+| 多层长期动力学与真实事件 | 已闭合有限时间连续耦合梯度；继续验证多层相变、长时训练、实际随机放电或reset的声明机制 |
 | 参数反演 | 消去两个已证特征规范后，剩余观测秩、误差与条件数可控 |
 | 未来任务保持 | 轨迹外预算、浮点执行、独立任务质量与动作结果共同达标 |
 | 多模态干细胞 | 原始文字/图像/音频/设备状态到类型化行动的持久状态闭环 |
