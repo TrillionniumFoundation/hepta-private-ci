@@ -14,9 +14,9 @@ class Stop(Exception):pass
 def need(value,why='syntax'):
     if not value:raise Stop(why)
 
-def image(work,key):
-    ref=json.loads((D/'GRAFT.json').read_text())[key]
-    raw=(work/'qlang'/('image'+key+'.u8')).read_bytes()
+def image(work,key,old=False):
+    ref=json.loads((D/('GRAFT.json' if old else 'REVISION.json')).read_text())[key]
+    raw=(work/('qlang' if old else 'qlang2')/('image'+key+'.u8')).read_bytes()
     if sha(raw)!=ref['image']:raise ValueError('unbound field')
     return np.frombuffer(raw,'u1').reshape((30,2048,28) if key=='05' else (38,2560,28))
 
@@ -55,6 +55,9 @@ class Field:
         raw=np.packbits(data[:-7168],bitorder='little').tobytes()
         n=int.from_bytes(raw[:2],'little')
         text=zlib.decompress(raw[2:2+n]).decode()
+        extra=int.from_bytes(raw[2+n:4+n],'little')
+        if extra:text+='\n'+zlib.decompress(raw[4+n:4+n+extra]).decode()
+        assert not any(raw[4+n+extra:])
         self.weights=tuple(int(v) for v in data[-7168:].reshape(-1,14)@(1<<np.arange(14)))
         assert len(self.weights)==512 and all(((v>>3)&511)==i for i,v in enumerate(self.weights))
         self.lex={}

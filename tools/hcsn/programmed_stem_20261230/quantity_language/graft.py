@@ -7,7 +7,9 @@ J=D.parent/'joint_scale'
 sys.path[:0]=[str(D),str(J)]
 from dense import tensor,read_manifest,execute,probes,h,Layout,sources
 from project import recover
-from vocab import field,body,VOCAB
+SECOND='--correct' in sys.argv
+if SECOND:from correct import field,body,VOCAB
+else:from vocab import field,body,VOCAB
 
 K='blocks.29.out.weight'
 class Child:
@@ -26,7 +28,7 @@ def save(p,b):
         p.chmod(0o444)
 def test(work,key,prog,store,dense):
     g=Layout(key)
-    folder=work/'qlang'
+    folder=work/('qlang2' if SECOND else 'qlang')
     orig=work/'joint'
     fld=field()
     x=folder/('matrix'+key+'.f32')
@@ -73,7 +75,21 @@ def test(work,key,prog,store,dense):
         delta=scores[:g.I].reshape(a.shape)-prev[:g.I].reshape(a.shape)
         save(folder/('image'+key+'.u8'),z.tobytes())
         save(folder/('scores'+key+'.f32'),scores.tobytes())
-        return dict(size=g.size,parent_image=r.manifest['metadata']['target'],tensor=K,
+        update={}
+        if SECOND:
+            ref=json.loads((D/'GRAFT.json').read_text())[key]
+            src=work/'qlang'
+            v1=np.fromfile(src/('matrix'+key+'.f32'),'<f4').reshape(modified.shape)
+            old=np.fromfile(src/('image'+key+'.u8'),'u1').reshape(z.shape)
+            assert h(v1.tobytes())==ref['overlay'] and h(old.tobytes())==ref['image']
+            frozen=(old==z)
+            previous=np.fromfile(src/('scores'+key+'.f32'),'<f4').reshape(-1,28)[:g.I].reshape(z.shape)
+            drift=abs(scores[:g.I].reshape(z.shape)-previous)
+            update=dict(previous_overlay=ref['overlay'],f32_changed=int((v1!=modified).sum()),
+                   target_bits=int((z!=old).sum()),rows=int((z!=old).any(2).sum()),
+                   unchanged_max_drift=float(drift[frozen].max()),
+                   changed_columns=int((v1!=modified).any(0).sum()),max_update=float(abs(modified-v1).max()))
+        return dict(size=g.size,revision=update,parent_image=r.manifest['metadata']['target'],tensor=K,
               previous=r.tensors[K]['payload_sha256'],overlay=payload,bytes=x.stat().st_size,
               f32_changed=int((parent!=modified).sum()),max_update=float(abs(parent-modified).max()),
               image=h(z.tobytes()),score=h(scores.tobytes()),field=h(fld.tobytes()),

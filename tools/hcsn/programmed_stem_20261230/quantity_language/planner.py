@@ -6,6 +6,7 @@ sys.path[:0]=[str(D),str(D.parent/'quantity_equations')]
 from lex import Field,image,need,Stop,AXES,ROLES
 from equation_cell import EquationCell,from_layers
 from dataclasses import dataclass
+from evidence import validate
 
 def dim(a):
     return tuple(int(v==('M' if a=='V' else a)) for v in AXES)
@@ -145,6 +146,7 @@ class Planner:
         return next(iter(choices),'1')
     def final(self,x,a,kind,unit=None):
         self.path=kind
+        self.answer_axis=a
         need(self.want is None or self.want==a,'answer_axis')
         k=self.g.output(x,a,self.select_scale(a) if unit is None else unit)
         return self.g.values,self.g.facts,k,self.g.dims
@@ -159,7 +161,6 @@ class Planner:
         if 'START' in self.q:
             need((inc or dec) and len(z)==2,'inverse_percent')
             k=self.g.unknown(b.axis)
-            change=self.g.op(2,k,p.x)
             # k +/- (k * p) is coupled. Use a known multiplicative factor.
             one=self.g.put('1')
             factor=(self.add if inc else self.sub)(one,p.x)
@@ -226,12 +227,17 @@ class Planner:
         return None
     def history(self,z):
         axis=z[0].axis
+        self.aligned=[t.role for t in z]
         need(all(p.axis==axis for p in z),'heterogeneous')
         need(not any(p.kind=='rate' for p in z),'unbound_rate')
         start='START' in self.q or 'before' in self.query
         combined=has(self.q,'TOTAL BOTH') or 'TOTAL' in self.tags
         compared='THAN' in self.tags and 'THAN' not in self.q
         cap=has(self.tags,'CAP FREE USED')
+        if axis!='B' and not has(self.tags,'FREE USED'):cap=False
+        if len(z)==2 and axis=='C' and 'CHANGE' in self.q:
+            if z[0].kind=='reduced':return self.final(self.sub(z[1].x,z[0].x),axis,'change')
+            return self.final(self.sub(z[0].x,z[1].x),axis,'change')
         moves=[self.f.change(p.role,axis,cap,combined,compared,not i and not start) for i,p in enumerate(z)]
         if start:
             # Inverse inventory narratives require a clear measured end state.
@@ -311,6 +317,7 @@ class Planner:
             if v.startswith('-'):
                 need(self.absolute,'negative')
                 v=v[1:]
+            validate(self,v)
             return v
         except Stop as exc:
             self.status=str(exc)
