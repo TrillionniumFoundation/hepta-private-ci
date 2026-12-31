@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.finite-calibration.native-source-pins.v1",
+  "base": {
+    "commit": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+    "tree": "64c4f060edf63bfcf9dfd270dc6d98db75a79d81",
+    "original_core_blob": "a5be1020c4de09030efa27d00adf5085671cc78e",
+    "original_tests_blob": "0314c018cec836e9a67a35d733af259dfcbd0238",
+    "original_lib_blob": "92eed2f687a1246bf3bce0ee528a775bdb103124"
+  },
+  "original_research_sources": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/finite_calibration_v1/source/source/research_count_confidence.rs",
+      "blob": "a5be1020c4de09030efa27d00adf5085671cc78e"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/finite_calibration_v1/source/source/research_count_confidence_tests.rs",
+      "blob": "0314c018cec836e9a67a35d733af259dfcbd0238"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/finite_calibration_v1/source/LIBRARY_EXPORTS_V1.rs.fragment",
+      "blob": "9fd62277fc925a038784c13a2f50beb25c1bbf89"
+    }
+  ],
+  "preserved_sources": [
+    {
+      "path": "AGENTS.md",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "blob": "5231fed894f15b6e5ba6255523709067ea656e3d"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/BUILD.bazel",
+      "blob": "4b3e7d8e9783e8e89689c2e93019c1ac9fc412c1"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "blob": "ffa6b061fda885aabe867895814c98ff1b3f4092"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "blob": "f6e76802cbc4c30923a7324a28086d9860588155"
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "justfile",
+      "blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    },
+    {
+      "path": "scripts/format.py",
+      "blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "defs.bzl",
+      "blob": "2192bc6d945bf42bf02393d4d196ab0817760226"
+    }
+  ],
+  "actual_nonexecuting_check": {
+    "schema": "hepta.finite-calibration.native-static-identity.v1",
+    "kind": "nonexecuting textual identity check; no Rust/parser/candidate import",
+    "source_algorithm_unchanged_except_doc_comment": true,
+    "test_bodies_unchanged_except_api_type_annotation_comments_and_whitespace": true,
+    "lib_delta_exactly_private_module_and_five_public_exports": true,
+    "candidate": [
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+        "bytes": 4550,
+        "git_blob": "8edc47c38dc91ebc959dd7caf2f82121c845b74a",
+        "sha256": "5b669bd55fb0f125a59ab6f6a139081347ff3f5a7143e13ca745c5a673b9e3ba"
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+        "bytes": 4055,
+        "git_blob": "764638669b9d7922f4f69142d02fdeb374b659a4",
+        "sha256": "3933998b932a995f03b7044da92c962f186d274619ba41cc4db739c7791aa402"
+      },
+      {
+        "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "bytes": 16511,
+        "git_blob": "af940d2f04976bc6474573e1c99ec3b3453b19da",
+        "sha256": "53d7f3b2aa66ef9cde555db5e36d950e1feae3670d4efa34b9f35a988a7386d3"
+      }
+    ],
+    "test_names": [
+      "exact_square_and_neighboring_sample_counts",
+      "singleton_missing_samples_and_saturation_are_distinct",
+      "maximum_domain_retains_minimal_outward_dyadic_radius",
+      "invalid_inputs_are_not_rescued_by_degenerate_laws",
+      "common_failure_budget_is_exact_at_boundaries",
+      "all_exponents_are_checked_before_budget_rejection"
+    ],
+    "source_declarations_only": true,
+    "rust_compiled": false,
+    "tests_run": 0,
+    "planned_confidence_calls": 14,
+    "planned_budget_calls": 8,
+    "planned_total_calls": 22
+  },
+  "actual_check_raw_stdout": "{\"schema\": \"hepta.finite-calibration.native-static-identity.v1\", \"kind\": \"nonexecuting textual identity check; no Rust/parser/candidate import\", \"source_algorithm_unchanged_except_doc_comment\": true, \"test_bodies_unchanged_except_api_type_annotation_comments_and_whitespace\": true, \"lib_delta_exactly_private_module_and_five_public_exports\": true, \"candidate\": [{\"path\": \"codex-rs/hepta-bellman-operator/src/research_count_confidence.rs\", \"bytes\": 4550, \"git_blob\": \"8edc47c38dc91ebc959dd7caf2f82121c845b74a\", \"sha256\": \"5b669bd55fb0f125a59ab6f6a139081347ff3f5a7143e13ca745c5a673b9e3ba\"}, {\"path\": \"codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs\", \"bytes\": 4055, \"git_blob\": \"764638669b9d7922f4f69142d02fdeb374b659a4\", \"sha256\": \"3933998b932a995f03b7044da92c962f186d274619ba41cc4db739c7791aa402\"}, {\"path\": \"codex-rs/hepta-bellman-operator/src/lib.rs\", \"bytes\": 16511, \"git_blob\": \"af940d2f04976bc6474573e1c99ec3b3453b19da\", \"sha256\": \"53d7f3b2aa66ef9cde555db5e36d950e1feae3670d4efa34b9f35a988a7386d3\"}], \"test_names\": [\"exact_square_and_neighboring_sample_counts\", \"singleton_missing_samples_and_saturation_are_distinct\", \"maximum_domain_retains_minimal_outward_dyadic_radius\", \"invalid_inputs_are_not_rescued_by_degenerate_laws\", \"common_failure_budget_is_exact_at_boundaries\", \"all_exponents_are_checked_before_budget_rejection\"], \"source_declarations_only\": true, \"rust_compiled\": false, \"tests_run\": 0, \"planned_confidence_calls\": 14, \"planned_budget_calls\": 8, \"planned_total_calls\": 22}\n"
+}

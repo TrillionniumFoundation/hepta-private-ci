@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.finite-calibration.native-qualification-plan.v1",
+  "status": "FROZEN_SOURCE_ONLY_NOT_DISPATCHED",
+  "source_base": {
+    "commit": "cfd765bee95f5beff7a4985ab5b9d11f890d0e39",
+    "tree": "64c4f060edf63bfcf9dfd270dc6d98db75a79d81",
+    "original_core_blob": "a5be1020c4de09030efa27d00adf5085671cc78e",
+    "original_tests_blob": "0314c018cec836e9a67a35d733af259dfcbd0238",
+    "original_lib_blob": "92eed2f687a1246bf3bce0ee528a775bdb103124"
+  },
+  "scope": "Exact six original finite-count controls through the actual crate public exports; no old unknown tests, no model or natural-calibration claim.",
+  "candidate_source_pins": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+      "bytes": 4550,
+      "git_blob": "8edc47c38dc91ebc959dd7caf2f82121c845b74a",
+      "sha256": "5b669bd55fb0f125a59ab6f6a139081347ff3f5a7143e13ca745c5a673b9e3ba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+      "bytes": 4055,
+      "git_blob": "764638669b9d7922f4f69142d02fdeb374b659a4",
+      "sha256": "3933998b932a995f03b7044da92c962f186d274619ba41cc4db739c7791aa402"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "bytes": 16511,
+      "git_blob": "af940d2f04976bc6474573e1c99ec3b3453b19da",
+      "sha256": "53d7f3b2aa66ef9cde555db5e36d950e1feae3670d4efa34b9f35a988a7386d3"
+    }
+  ],
+  "test_command": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--lib",
+    "research_count_confidence::tests::",
+    "--test-threads=1"
+  ],
+  "cwd": "codex-rs",
+  "expected_test_names": [
+    "research_count_confidence::tests::exact_square_and_neighboring_sample_counts",
+    "research_count_confidence::tests::singleton_missing_samples_and_saturation_are_distinct",
+    "research_count_confidence::tests::maximum_domain_retains_minimal_outward_dyadic_radius",
+    "research_count_confidence::tests::invalid_inputs_are_not_rescued_by_degenerate_laws",
+    "research_count_confidence::tests::common_failure_budget_is_exact_at_boundaries",
+    "research_count_confidence::tests::all_exponents_are_checked_before_budget_rejection"
+  ],
+  "expected_selected_tests": 6,
+  "planned_original_calls": {
+    "confidence": 14,
+    "failure_budget": 8,
+    "total": 22
+  },
+  "actual_calls": 0,
+  "original_nextest_profile": "local",
+  "default_profile_changes_allowed": false,
+  "original_unknown_tests": "Remain unexecuted and retain their prior status. Only the exact new module filter is allowed.",
+  "environment_plan": {
+    "status": "Actual supported executor or exact-source CI identity must be bound before dispatch.",
+    "preferred_scope": "Existing isolated Rust wrapper, following the original source acceptance resource envelope.",
+    "cpu_limit": 1,
+    "memory_max_bytes": 2147483648,
+    "process_address_space_bytes": 17179869184,
+    "owned_process_tree_timeout_seconds": 540,
+    "outer_timeout_seconds": 600,
+    "cold_build_caveat": "Record compile/setup failure or budget exhaustion as such; no silent timeout/profile/memory widening or whole-crate fallback.",
+    "parallelism": "Do not share a mutable checkout or target with the running journal qualification or the pending Agentd qualification."
+  },
+  "admission": {
+    "required": [
+      "exact fixed source commit/tree and parent",
+      "all candidate and preserved source blobs",
+      "clean initial source",
+      "actual just test exit zero",
+      "six unique full named cases and complete original Summary",
+      "no missing unrelated duplicate failed or retried admission",
+      "complete raw stdout/stderr and source/run identity",
+      "lockfiles unchanged"
+    ],
+    "parser": "Use the already independently reviewed official nextest PASS/Summary grammar including official slow annotations; do not infer actual case names from guessed JUnit schema.",
+    "failure": "Keep all original logs, status, retry records and incomplete stages. Never convert source review or compile-only output into test success."
+  },
+  "postprocess": {
+    "condition": "All six actual selected tests admitted",
+    "ordered_commands": [
+      [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      [
+        "just",
+        "fmt",
+        "--base",
+        "cfd765bee95f5beff7a4985ab5b9d11f890d0e39"
+      ]
+    ],
+    "fmt_requires_fix_pass": true,
+    "tests_after_postprocess": false,
+    "preserve_full_patch_and_before_after_identities": true,
+    "formatter_derivative_has_not_inherited_test_qualification": true
+  },
+  "archive": [
+    "source/parent/tree and expected scope",
+    "actual environment/tools/lock identities",
+    "dispatch and process identities",
+    "all raw logs and test receipts",
+    "exact names and count",
+    "failures or unstarted status",
+    "full fix/fmt patch and after-readback"
+  ],
+  "claims_forbidden": [
+    "natural data calibrated",
+    "physical execution cost measured",
+    "HIA route qualified",
+    "f64 point residual is a full error bound",
+    "whole NDU policy or foundation learning validated"
+  ]
+}
