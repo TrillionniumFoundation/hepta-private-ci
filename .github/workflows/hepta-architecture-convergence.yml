@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
-
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -28,6 +24,9 @@ env:
 jobs:
   qualification:
     name: Architecture convergence (${{ matrix.lane }})
+    concurrency:
+      group: hepta-architecture-qualification-${{ github.event.pull_request.head.ref || github.ref_name }}-${{ matrix.lane }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     strategy:
