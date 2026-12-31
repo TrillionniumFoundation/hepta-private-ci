@@ -1,90 +1,92 @@
-# 最新推进状态（2026-12-30 晚间）
+# 持续推进状态与原目标距离
 
-本节更新后续历史快照中的 queued、未执行及通道故障状态。历史失败和质量负结果完整保留。
+更新时间：2026-12-30 21:53 America/New_York。本文替换旧进度页中过期的 queued、未执行和恢复中状态；历史原件、失败与负结果仍在 Git 历史及各执行目录。目标保持为：授权可见 agent/MCP 轨迹进入持续更新的 Cell，形成具有实测全成本净收益的 Circuit，再验证表示学习、多任务迁移与基础模型路线。
 
-## 最新实际结果
+## 已完成的范围
 
-冻结源 3ace02f432189cd09e35619469708c59909ab342，原run 52870483688 / job 163674417225、attempt1：**1070 Rust通过、0失败；另12 Python控制通过**。预声明15项Native逐名匹配。fix/fmt均exit0，两锁不变。根独立核原ZIP及31成员、21份远端原记录与8阶段日志。89路径postprocess含4项代码级修复，未重测、未覆盖后继源码。
+实际工作覆盖原生轨迹接入与下一代权重采用、严格整数目标下降、有限 belief 更新、风险调整收益校准、异步 Circuit 条件及并发编辑干涉。自然文本结果仍未显示直接编辑全面优于 BP；最新主线六个 HCSN 研究目录也没有提供这一结论。下文把已执行的控制、后继源码资格、真实任务能力分别登记，前一批通过项不转贴给后一批。
 
-数学成果71231af：7+3项原始控制通过；2304对完整两层策略；非零风险固定例实际净增益3/68，反向、截断和成本拒绝控制保留。独立审阅无确定问题；真实分布与选择有效性前提仍须外部建立。
+## 原生接入与实际 CI
 
-MCP源25ef11d→044a22d已推且6+6全文回读；新增4个worker与1个真实MCP测试待执行。Cell采用f759a08→8befdf5→b9b375a已在独立分支提交及审阅；下一独立请求fixture和原训练Replay生命周期复验继续完善。以上后继源不属于3ace实测结果。
-
-finite belief的47件transport及141个允许输出名已冻结；Runtime环境预检实际Python3.14.4。具体环境、90/120秒监督与RUN末审仍待落实，28例尚未执行。原quadratic的inspect06恢复并exit0，但原科学任务01:01:25 UTC仍unknown/ConnectionError、仅一次提交、无artifact或metrics；不重投。Chain指定发布链路沿原身份恢复检查。
-
-## 历史快照原文
-
-### 持续推进记录与原目标距离（2026-12-30）
-
-本次更新于2026-12-30晚间 America/New_York。实际结果绑定受测源码；后续修改单列，目标仍是授权可见轨迹进入持续更新的Cell、形成具有实测净收益的Circuit，再检验基础模型路线。
-
-## 已取得的实际结果
-
-| 对象 | 固定源码/运行 | 实际结果与限制 |
+| 固定对象 | 实际结果 | 解释 |
 | --- | --- | --- |
-| 有限child支持NDU极值 | d9288f9；原包4cd732e | 1246/1246检查通过；25可行例中14项严格变窄，11不相容例保留；193原始成员 |
-| 直接价值界 | 9577aed；run52851541509 | 1560/1560；七树六项根界缩小；完整87成员原ZIP已在5c25847保存 |
-| 同行动耦合遗憾 | 1cb9cb0；run52857547449 | 1900/1900；八树16/22候选调用；T04界约0.9661→0但实际策略值不变，T03/T08真实正遗憾保留；完整95成员ZIP在39cc7f0 |
-| 异步Circuit准入/反例 | ff204b3；run52862471121 | 1054/1054、13例；191合成仿射块更新、18次截断；模型/训练/native/自然样本均0；完整7成员ZIP在39cc7f0 |
-| cbb3原生批次 | cbb3af5；run52857245870 | 1042 Rust通过、1失败：fixture非法width=4；完整28成员ZIP和失败日志在134c6b4 |
-| width修复后的原生批次 | 8c0964a；run52861619810 | 七阶段成功、1043 Rust通过、11 Python控制通过；随后fix=101、fmt=0，整体workflow仍失败；31成员原ZIP无JUnit |
-| 测试布局修复 | 56f8ac9 | 三个原测试子模块移support、两个父文件只改三条path；模块字节不变，待下一源实际编译 |
-| finite belief源码冻结 | main f6e3c95原V2 freezer | 43件源、25件Python AST、相对导入导出与唯一update调用点实际通过；0.5143秒、exit0；28例科学资格未运行 |
+| CI9：`3ace02f432189cd09e35619469708c59909ab342` | [run 52870483688](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52870483688)：1070 Rust、12 Python 控制通过；scoped fix、fmt 各 exit 0 | 原 ZIP 与日志已独立回读。89 路径后处理补丁另记身份，未覆盖后继源码 |
+| CI10：`f8835a1b7e1d07cae491a54484ba62fa2eeba337` | [run 52880171570](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52880171570)：695 Rust 通过，同源 CLI 构建成功；其余目标编译 exit 101 | Worker 两模块使用未声明的 `thiserror::Error`。最小改为手写 `Display/Error/From`，保留失败，没有新增依赖或删减测试 |
+| CI11：`1526946ea08eeb388925e570ac286d2c4ae7acb2` | [run 52884739967](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52884739967)：02:39:25 UTC 分配 runner，02:41:11 UTC 进入固定原生阶段，本页时仍运行 | 13 项 Python 控制已实际通过；预期 Rust 清单 1087 项不等于实际通过数。等待本次原日志、最终 fix/fmt 与补丁 |
 
-### 原生失败与后处理
+新的单次成功 MCP 调用模式进入 CI11 固定源：真实 manager 的公开工具事件进入原 capture/Memory/Replay，原请求完整绑定；必须恰有一对同 call/turn/server/tool/args 的开始与成功结束，允许中间进度，失败、零次、多次及未知映射在 encoder 前拒绝。旧 `FinalText` 默认路径保留。当前标签为已登记的 `[server, tool]`，不等于已学会工具参数或完整多步任务。
 
-[8c原作业](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52861619810)实际计数为语义/发布32、Neuron457、artifact219、Agentd330、Native Replay3、worker capture2，共1043。CLI构建另记；artifact两项既有skipped、worker176个filtered不算通过。
+权重仍由原 selected base/adapter 两矩阵、Q24 projection、独立 FinalUse 和 WAL 消费。后继包含当前 head 采用与下一次独立请求读取 selected head 的控制；资格以 CI11 实际结果为准。两个 owner 之间的持久原子提交仍需完成，单进程夹具不构成崩溃恢复证明。
 
-随后just fix的--tests编译把原父integration子模块当独立crate，use super::*报E0433。三份同类文件已最小移位，没有缩小fix范围或关闭autotests。原fix失败后fmt确实成功，产生**56路径**补丁，385026字节，SHA-256为48a78233bba922a8494a81ec256fd606277ab94c43018793289669a0a680b93b。该派生补丁未重测；提供者已对56件原基底孤立apply并逐件核输出身份，补丁没有覆盖后续新源码。两锁和同源CLI身份保持。根独立复核原ZIP的CRC、SHA、Git blob及31成员全部字节数/SHA/CRC，核读SUMMARY/08-fix/09-fmt；原包198122字节、展开1094699字节。
+## 推导与有界验证
 
-## 同次实际权重、更新与发布
+| 对象 | 实际证据 | 已解决的范围与条件 |
+| --- | --- | --- |
+| 有限 child 支持 NDU | 1246 项；25 可行例中 14 项界严格变窄，11 不相容例保留 | 有限支持的相容与资源边界 |
+| 直接价值界 / 同行动遗憾 | 1560 / 1900 项；七树六项界变窄；八树调用 16/22 个候选 | 界与调用成本改善，完整策略真实值未因此自动提高 |
+| 异步 Circuit | 1054 项、13 例、191 次仿射块更新、18 次截断 | 共同域、加权收缩、有限延迟、公平调度与漂移条件；模型训练及自然任务数为零 |
+| finite belief V2 | 实际 28 次更新：8 个独立整数参考与 20 个预期拒绝；111 个原文件已核对 | 共同有限联合模型内的功能资格；没有重复 P07 或自然任务泛化成绩 |
+| paired gain 校准 | 原 7 项控制、独立审阅；18 半径、193 多边形/3057 网格、675 二项项、4 矩批次 | 条件 IID、冻结候选下的同时界、可选停止与成本门；唯一事件 ID 不建立独立性 |
+| 多编辑交叉项 | 实际 9 项控制；一个固定行目标的 27 个 baseline/edit 配置、432 个精确子集损失比较 | 保留二次交叉项、共同成本及子集成本；不是模型训练或质量实验 |
 
-实际selected base/adapter两份权重、原PinnedQ24Projection、完整Native输入绑定、独立FinalUse和WAL已在d830251合入。完整字节进入两矩阵、不截断；这是有界字节profile，尚未装配自然语言tokenizer或预训练模型。原Native4096上限与具体矩阵容量分开，1024维夹具不能代表所有请求。
+finite belief 原件：[integration/finite_belief_runtime_v2_20261230](integration/finite_belief_runtime_v2_20261230)。并发编辑推导与原日志：[theory/joint_edit_interference_20261230/THEORY_ZH.md](theory/joint_edit_interference_20261230/THEORY_ZH.md)。
 
-21994dc同次组合已入e46da8b并经根逐段及精确diff审查：真实semantic发布/current冷读、另一份独立加载的同一head、实际encoder、sealed observation、真实未准入owner拒绝、可写owner候选、原请求重放、publication writer、CURRENT/ACK和新head冷读。复用原一次Native capture。mock teacher与受控权重的资格不等于生产模型质量；本批尚无Rust执行结果。
+固定二次目标的联合收益等于各编辑收益之和减去两两 `δ_iᵀ A δ_j`。两个单独有益的编辑可以合并后有害，两个单独有害的编辑也可以合并后有益；单个收益排序不能替代联合评估。整数参考检查最终共同权重，不要求每个中间编辑可安装，因此生产执行须原子安装整个获选集合。
 
-7a269fe已合入截断前Q24目标精确下降门。保存的反例说明：截断前目标下降不足以保证运行时整数输出损失下降。91736e双门已入a9d1cc3，050bcb5仅澄清保留内存与尝试计数注释：保留原trajectory rows、共用原CellHead整数算术；8个Neuron新回归和1个Native owner回归未执行。cd55c24已把同次组合接到明确双门API，核原样本/代际绑定、拒绝成本和重放零新增检查。统一源3ace02f432189cd09e35619469708c59909ab342已推入原研究分支并更新第九批请求；Native最低15项。提供者已核唯一push run52870483688/job163674417225，当前queued，实际结果仍待回读。通过后scoped fix/fmt另记身份。
+一般光滑目标的余项已按独立审阅修正为 Euclidean 2 范数及对应 Hessian 算子范数；旧正文、修正差量和无穷范数反例保留。没有因文字修正重跑测试。“27 cases”是同一目标的 27 配置，不是 27 独立数据集。
 
-## 最新main与finite belief
+## 最新 main 六目录 HCSN 审计
 
-main31c959d→f6e3c95新增29提交、60研究文件，无生产Rust/HIA或依赖锁变化。60原件完整取得；重点逐段审查物理核迁移、encoder/HCSN价值迁移、belief mass adjoint V2、CTMC uniformization四份正文，以及finite belief的14件活动Python、协议与合同。
+固定主线 `b33629dd4317cc12ca359cb4fa611385dc905b7d`。登记六子树 89 文件，完整读取 87 正文（两个 SVG 仅登记），核对 10 项依赖、108 项声明源码摘要和 leased stem 的 38 项 manifest。全文与逐项身份：[audit/latest_hcsn_b336_20261230/LATEST_RESEARCH_AUDIT_ZH.md](audit/latest_hcsn_b336_20261230/LATEST_RESEARCH_AUDIT_ZH.md)。
 
-既有ROOT审阅允许纯metadata下一阶段。实际恢复并逐件核43白名单原件、354947字节，按两个固定外部SHA运行原freezer一次，四输出全部回读。SOURCE_FREEZE_V2 SHA为2b1a24363ef39d49be046b4e9a3e0388d740b3a8e0aa361f1109e16d32bce201；25件AST含历史源码，科学update/reference/model/native/权重调用均0。历史DRAFT/V1失败记录不回写。下一步仍需具体运输、解释器、公开清单和Runtime RUN审查，然后唯一执行固定28例。
+| 路线 | 源码与原结果 | 对原目标的影响 |
+| --- | --- | --- |
+| ParameterFlow | 两层、八步、18 参数，reverse BPTT；原 12 步 teacher 优化降低目标 | 解析神经算子不意味着训练自然免反传 |
+| FeatureGauge | 去掉两个已知金融特征等价，局部 rank 7 | 特定冗余消除，不是全局可辨识性 |
+| PhaseFeedback / PhaseNetwork | 局部 Hopf、两 cell 单向耦合及 forward variational 梯度；仍梯度下降 | 有免反向传播的窄路线，不是免梯度的全面训练优势 |
+| SVD replay 编辑 | 固定 12 保护行、4 编辑行精确求解；102 留出行最大漂移约 0.057624 | 后加 0.001 门导致 102/102 fallback；零释放漂移来自全部拒绝，尚无可用质量增益 |
+| Leased stem | 37,380 F32 与 30 F64；ACT 的 hidden 64 列、theta 4 列权重全零 | 当前动作主要由 receipt/missing/constant 手设规则驱动，未提供学成 foundation 能力的证据 |
+| HIA 核 | 窄仿射核有数值对照；指数、投影、读出、receipt、SQLite 仍为 host Python | 算子与部署合同有用，整套原生训练/推理尚未闭合 |
 
-上述数学迁移依赖共同物理联合核、受控lumpability/共轭、共同有效覆盖、联合连续性或已知有限生成元。旧轨迹不能自动识别新encoder的新分区；条件数学界不等于自然任务覆盖率。
+实数接口问题已在独立 [b0d0a40](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b0d0a40e65fd3ad8640fbdf51b5cc0b180e2e45b) 修复：四处 guard 共八行，在 cast/金融核/forward/矩阵指数前拒绝复数。实际复现五个旧入口静默丢虚部；六项新控制通过；两时点有效实数实例的十个输出/梯度字段由 `np.array_equal` 无容差比较相等。金融核和反向算法未变，没有重贴旧十二步训练成绩。ROG 原 `just fmt --base b336…` 已 exit 0，无需格式化，源码前后相同；原日志随修复归档。
 
-## 原质量结果与BP
+## 自然文本质量与二次读出
 
-| 方法 | 测试Brier | NLL | 准确率 | 原耗时秒 |
+| 原方法 | Brier | NLL | 准确率 | 原耗时秒 |
 | --- | ---: | ---: | ---: | ---: |
-| 固定表示ridge | 0.815745 | 2.874576 | 32.314% | 3.615314 |
+| 固定表示 ridge | 0.815745 | 2.874576 | 32.314% | 3.615314 |
 | BP Brier | 0.782557 | 2.625358 | 36.296% | 7.667174 |
 | BP CE | 0.795207 | 2.432912 | 34.354% | 7.131104 |
 | matched bigram | 0.791632 | 2.318031 | 34.102% | 0.075633 |
 | full bigram | 0.789364 | 2.289403 | 34.161% | 0.080405 |
 
-这些方法表示/函数族不同，不能作纯优化器比较。固定仿射平方目标剩余差约4.19/5.10/6.75/6.22×10⁻¹²；重复求解无法填补表示、目标和路由缺口。context=8不利结果及约40.789%覆盖保留。
+表示/函数族不同，不能视为纯优化器比较。原仿射目标剩余差约 4–7×10⁻¹²；继续重复求解不能填补表示或路由缺口。context=8 的不利结果及约 40.789% 覆盖保留。
 
-原quadratic lift Colab请求只提交一次。三份原safe文件最新保存回执为21:00:18 UTC：RECONCILIATION_REQUIRED、outcome unknown、submit_attempts=1、artifacts={}、无metrics；恢复读取不是新终态。同一idempotency key的原inspect06先被“job start index unavailable; no new launch”、本次再被“request audit unavailable; dispatch refused”拒绝；没有新job或重投，不能把状态读取故障当作实验完成或运行中。
+原 quadratic Colab 对象已恢复 stage chain 与实际异常：第二个私有输入 archive PUT 在 offset 262144 失败，控制流尚未进入 scientific wrapper。随后同一 runtime 读取返回 `fixed_cloud_runtime_no_longer_exists`。这是运输/环境对象终态，没有科学指标，也不是模型失败。原请求没有重投，“一次提交”不表示训练一次。原件：[integration/quadratic_readonly_recovery_20261230](integration/quadratic_readonly_recovery_20261230)。
 
-固定表示二次头可直接求解；局部可编辑权重与全面替代BP不是同一命题。矩阵执行、局部严格下降、合法发布不能单独推出跨任务新能力。encoder/belief/继续价值/路由变化仍需可识别目标和留出任务的全成本净收益。
+独立新对象的前置包在 [8957f55](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8957f55e91f8fdaf76e1005fffd1bda972535b75)：保持四 seed、51,200 train exposures、26,149 validation、32 hidden 的 560 维二次 lift、单一 λ=10⁻⁶、validation-only、每 seed 一次 solve 与全成本上限。ROG 实际缺 Torch；Colab 正式 readiness 为 `ACCOUNT_OR_REQUEST_BUSY`，只证明账户锁未得，不证明认证/容量失败。
 
-## Circuit、HIA、PoUW与Chain
+独立审查确认：公共 `plan` 不分配，而 `execute` 连续 create→bind→submit→run，不能说成“只 provision 后先读依赖再停”。原 18 控制不 import Torch；worker 在 28 文件 pin 后 import Torch/threadpoolctl，再逐 seed 前向以核 cache。四 seed 完成均在首次 quadratic fit/solve 前，不在首次 model call 前。新对象仍未准入或执行；正在据此明确唯一完整尝试与运行内资格的分层，原失败请求和账户锁保持原约束。
 
-Circuit受控验证包含共同域/共同加权收缩、有限延迟、公平更新和漂移。各Cell分别收缩不保证电路收缩，局部loss下降也可能降低组合收益；全部负例保留。用户数带来轨迹与算力，但独立信息、迁移能力和净收益必须实测。共享表示、稀疏路由、同机执行可减少重复前向；新连边须满足真实收益、稳定性、权限与全部推理/验证/通信/保留成本。重复事件不算新独立useful work。
+## Chain 发布与端到端结算
 
-HIA可承载明确算子、固定单位、代际、ABI和资源合同，性能需同语义实测。Chain main已读660e56d、PR1120为8ec1f0e；五分区后继原本地20方法中17通过、3原生跳过。指定HeptaRuntime/ProfHepta发布路径仍阻塞，未通过其他通道绕过。局部Cell下降不能充当全局useful-work证明。
+早期分区修复已推送 [04a8c60](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/04a8c60c89644175c3341a8e7015af863f75b568)。本轮 native partition V2 原实际 18 pass、3 skip；缺精确 Linux ELF/manifest，没有新 Linux native 资格。
 
-## 未闭合对象与当前行动
+指定 HeptaRuntime/Mac/ProfHepta 路径已构造不可单独发布的 source `689ff256444616133a7ddfdfd39000e26a764a20`、tree `01b5e7d43154b69547a73c96f52ba802bc43db01`、直接父 `8ec1f0e…`，精确 30 路径 delta。branch 尚未前移；两 metadata 字节与父关系复核后，须通过原 `.githooks` 正常 commit/push。权限、原 hooks、持久 hook 配置未改。
 
-| 对象 | 下一项可核验结果 |
-| --- | --- |
-| 新Native组合/双门 | 3ace02f固定源实际资格；下一代bundle/CellState采用与下一请求消费另行推进 |
-| 中间MCP轨迹 | 同次真实manager的公开工具事件→有界capture→原Memory/Replay；当前原路径只有回合起止与最终输出 |
-| finite belief | 具体运输、Runtime RUN和一次28例原始结果 |
-| 表示质量 | 原quadratic作业终态、teacher离线rollout、跨来源稳定收益 |
-| Circuit净收益 | 自然任务、多Cell规模曲线与全成本 |
-| Chain集成 | 指定publisher、真实ELF、cold review、消费/撤销/结算 |
-| foundation model | 可训练表示、多任务迁移、长期保留、规模与质量实证 |
+隔离控制按版本记录：v3 metadata 41/41、publication 31/32；一项测试期望较晚 inventory 错误，实际先被 30 路径检查拒绝。v4 仅修正断言，三个针对性控制通过。不能拼成同一版本一次全套通过。该工作是普通发布完整性与功能验证，不建立共识、生产或抗量子资格。
 
-本地/tmp执行已恢复，旧目录未恢复，本地暂无Rust工具链。Rust继续由固定源Actions执行；源准备、原包核验与metadata在恢复目录完成。未知状态保持未知；测试条数和运行时长不替代长期目标闭合。
+## 未闭合 blocker
+
+| 对象 | 闭合条件 | 当前状态 |
+| --- | --- | --- |
+| 原生后继 | CI11 本源日志、最终 scoped fix/fmt、原始补丁身份 | 正在执行 |
+| 两 owner 持久采用 | 中断、恢复、并发下只显示一致代际，不丢已记账成本 | 未闭合 |
+| Chain 后继 | 原通道/hooks 接受 source+metadata；精确 ELF 后补三 native 项 | source 已构造，metadata 复核中 |
+| 表示质量 | 冻结二次 lift 实际结果及留出任务全成本净收益 | 新对象前置阶段 |
+| Useful work | 候选选择、样本依赖、漂移、奖励与全成本的可执行评价 | 条件数学已有，非 IID 与真实任务资格未闭合 |
+| Circuit | 多 Cell 任务与拓扑、延迟/通信/验证成本下的稳定收益 | 条件界及反例已有，规模实证未完成 |
+| HIA | 端到端原生执行、同语义性能、跨代状态/回滚一致性 | 窄核及合同已有，整套未闭合 |
+| Foundation model | 可训练表示、多来源多任务迁移、长期保留、规模曲线 | 无足以支持完成的证据 |
+
+首次范围清单为 Hepta 6,317 head、Chain 544 head；它不等于数千分支逐行全审。六目录审计只覆盖其冻结子树。工作继续按实际源码和原结果推进，没有创建定时续研任务，也不把等待或实验时长计作推导成果。
