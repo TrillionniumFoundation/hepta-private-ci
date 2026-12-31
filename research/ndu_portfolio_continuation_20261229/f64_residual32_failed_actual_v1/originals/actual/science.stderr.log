@@ -1,0 +1,40 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/qualify_f64.py", line 9, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_entry.py", line 95, in main
+    failure.reraise()
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_io.py", line 76, in reraise
+    raise self.error.with_traceback(self.traceback)
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_entry.py", line 40, in main
+    summary = run(root, freeze, before, writer, clock.checkpoint, live)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_run.py", line 23, in run
+    rows.append(call_one(cid, case, api, originals[cid], writer, checkpoint, live))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_calls.py", line 66, in call_one
+    failure.reraise()
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_io.py", line 76, in reraise
+    raise self.error.with_traceback(self.traceback)
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/science_repo/f64_residual_qualification_v1/q_calls.py", line 26, in call_one
+    result = api.enclose_residual(case.problem, **keywords)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/residual.py", line 97, in enclose_residual
+    logarithm = log_cosh_interval(point, a)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/transcendental.py", line 90, in log_cosh_interval
+    lo = _log_positive_interval(y_lower, a)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/transcendental.py", line 44, in _log_positive_interval
+    tail = a.divide(a.multiply(two, omitted_power), tail_den)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/arithmetic.py", line 159, in divide
+    return self._result(left.numerator * right.denominator,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/arithmetic.py", line 112, in _result
+    self.work.done()
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/arithmetic.py", line 77, in done
+    self.time_gate()
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v1/f64_residual32_work_v1/science_source/core/science_repo/f64_moment_residual_v1/arithmetic.py", line 66, in time_gate
+    raise ResidualDeadline(self.snapshot())
+f64_moment_residual_v1.arithmetic.ResidualDeadline: DEADLINE
