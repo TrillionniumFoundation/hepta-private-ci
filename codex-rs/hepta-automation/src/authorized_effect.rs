@@ -295,6 +295,13 @@ pub struct AuthorizedEffectRequest<'a> {
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Retain exact public packet bytes in the existing dispatch transaction.
+    /// Ordinary transports retain only their original digest. Opt-in does not
+    /// authorize an effect, a retry, or retention of unrelated request secrets.
+    fn recovery_payload_retention(&self) -> crate::AuthorizedEffectPayloadRetentionV1 {
+        crate::AuthorizedEffectPayloadRetentionV1::DigestOnly
+    }
+
     /// Return the provider occurrence key to pin before consuming final use.
     /// Internal drivers without a provider status owner can leave it absent.
     fn provider_effect_key(
@@ -744,6 +751,7 @@ impl AutomationStore {
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AuthorizedEffectError::BindingMismatch);
         }
+        let retained_payload = driver.recovery_payload_retention().select(wire_payload)?;
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
         let current = self
@@ -819,6 +827,7 @@ impl AutomationStore {
                 &nonce_digest,
                 command_id,
                 now_ms,
+                retained_payload,
             )
             .await?;
         let durable = match start {
@@ -1038,6 +1047,7 @@ impl AutomationStore {
                 &nonce_digest,
                 command_id,
                 now_ms,
+                None,
             )
             .await?;
         let durable = match start {

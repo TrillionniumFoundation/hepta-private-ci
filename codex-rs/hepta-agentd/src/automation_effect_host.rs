@@ -33,7 +33,6 @@ use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::ProviderEffectAck;
 use codex_hepta_contracts::ProviderEffectAckStatus;
-use codex_hepta_contracts::ProviderEffectAdapter;
 use codex_hepta_contracts::ProviderEffectDispatch;
 use codex_hepta_contracts::ProviderEffectIntent;
 use codex_hepta_contracts::ProviderEffectKey;
@@ -50,6 +49,23 @@ use serde::Deserialize;
 
 use crate::AgentdError;
 use crate::AgentdIdentity;
+
+mod pon;
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
+#[path = "automation_effect_host/pon_control_tests.rs"]
+pub(crate) mod pon_control_tests;
+mod pon_deadline;
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
+#[path = "automation_effect_host/pon_host_tests.rs"]
+mod pon_host_tests;
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
+#[path = "automation_effect_host/pon_native_interop_tests.rs"]
+pub(crate) mod pon_native_interop_tests;
+mod pon_observation;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+mod pon_process_group;
+use pon::AgentdProviderAdapter;
+use pon_deadline::EffectWindow;
 
 const AUTOMATION_EFFECT_HOST_SCHEMA_VERSION: u32 = 1;
 const MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES: u64 = 64 * 1024;
@@ -80,7 +96,7 @@ pub(crate) struct AgentdAutomationEffectHost {
     revocations_file: PathBuf,
     // Serialize refreshes; the durable authority owns the trusted head.
     revocation_refresh: Arc<Mutex<()>>,
-    adapter: HttpProviderEffectAdapter,
+    adapter: AgentdProviderAdapter,
 }
 
 impl std::fmt::Debug for AgentdAutomationEffectHost {
@@ -118,9 +134,25 @@ struct AutomationEffectHostFileV1 {
     final_use_revocations_file: PathBuf,
 }
 
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+enum AutomationEffectHostFile {
+    Http(AutomationEffectHostFileV1),
+    Pon(pon::PonHostFileV2),
+}
+
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let config = read_host_file(path)?;
+        match read_host_file(path)? {
+            AutomationEffectHostFile::Http(config) => Self::open_http(identity, config),
+            AutomationEffectHostFile::Pon(config) => pon::open_host(identity, config),
+        }
+    }
+
+    fn open_http(
+        identity: &AgentdIdentity,
+        config: AutomationEffectHostFileV1,
+    ) -> Result<Self, AgentdError> {
         if config.schema_version != AUTOMATION_EFFECT_HOST_SCHEMA_VERSION {
             return Err(AgentdError::Invalid(
                 "unsupported automation effect host schema".to_string(),
@@ -184,34 +216,12 @@ impl AgentdAutomationEffectHost {
         let adapter =
             HttpProviderEffectAdapter::new(provider_config).map_err(AgentdError::Invalid)?;
 
-        if !config.final_use_revocations_file.is_absolute() {
-            return Err(AgentdError::Invalid(
-                "final_use_revocations_file must be absolute".to_string(),
-            ));
-        }
-        let initial_revocations = read_revocations_file(&config.final_use_revocations_file)?;
-
-        let authority_root = identity
-            .layout
-            .automation_root()
-            .join("final-use-authority");
-        fs::create_dir_all(&authority_root)?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&authority_root, fs::Permissions::from_mode(0o700))?;
-        }
-        let authority = FinalUseAuthority::open_state_dir(
-            &authority_root,
+        let authority = open_authority(
+            identity,
             config.final_use_signer_id,
             final_use_verifying_key,
-            initial_revocations,
-        )
-        .map_err(|error| {
-            AgentdError::Protocol(format!(
-                "open automation final-use authority state: {error}"
-            ))
-        })?;
+            &config.final_use_revocations_file,
+        )?;
 
         Ok(Self {
             agent_id: identity.agent_id.clone(),
@@ -221,7 +231,7 @@ impl AgentdAutomationEffectHost {
             authority,
             revocations_file: config.final_use_revocations_file,
             revocation_refresh: Arc::new(Mutex::new(())),
-            adapter,
+            adapter: AgentdProviderAdapter::Http(adapter),
         })
     }
 
@@ -234,6 +244,7 @@ impl AgentdAutomationEffectHost {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
+        let entered_at = std::time::Instant::now();
         self.validate_intent(intent, wire_payload)?;
         self.refresh_revocations()?;
         if let Some(receipt) = store
@@ -256,10 +267,15 @@ impl AgentdAutomationEffectHost {
         let binding = intent
             .final_use_binding()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        let mut driver = HttpAuthorizedEffectDriver {
+        let not_after_ms = signed_grant.grant.expires_at_unix_ms.min(
+            run.lease_expires_at_ms
+                .ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?,
+        );
+        let mut driver = ConfiguredAuthorizedEffectDriver {
             adapter: self.adapter.clone(),
             provider_scope: self.provider_scope.clone(),
             destination_id: self.destination_id.clone(),
+            window: EffectWindow::new(entered_at, now_ms, not_after_ms),
         };
         store
             .execute_authorized_taskflow_effect(
@@ -287,6 +303,7 @@ impl AgentdAutomationEffectHost {
         attempt: u32,
         now_ms: u64,
     ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
+        let entered_at = std::time::Instant::now();
         let pending = store
             .authorized_taskflow_effect_attempt(run_id, step_id, attempt)
             .await
@@ -344,7 +361,37 @@ impl AgentdAutomationEffectHost {
             }
         }
         let provider_intent = self.provider_intent(&pending)?;
-        match self.adapter.lookup_for_intent(&provider_intent).await {
+        let payload = match self.adapter.retention() {
+            codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::DigestOnly => None,
+            codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::ExactPublicPacket => store
+                .authorized_taskflow_effect_packet(&pending, &fence)
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("read exact effect packet: {error}"))
+                })?,
+        };
+        let window = EffectWindow::new(
+            entered_at,
+            now_ms,
+            run.lease_expires_at_ms
+                .ok_or_else(|| AgentdError::Protocol("TaskFlow lease is missing".to_string()))?,
+        );
+        let lookup = self
+            .adapter
+            .lookup(&provider_intent, payload.as_deref(), window)
+            .await;
+        let observed_at_ms = match self.adapter.retention() {
+            codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::DigestOnly => now_ms,
+            codex_hepta_automation::AuthorizedEffectPayloadRetentionV1::ExactPublicPacket => {
+                if !window.is_current() {
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
+                }
+                window
+                    .current_time_ms()
+                    .ok_or_else(|| AgentdError::Protocol("effect clock unavailable".to_string()))?
+            }
+        };
+        match lookup {
             ProviderEffectLookup::Ack(ack) => {
                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
                     return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
@@ -356,7 +403,7 @@ impl AgentdAutomationEffectHost {
                         attempt,
                         &fence,
                         AuthorizedEffectRecovery::Observed(receipt),
-                        now_ms,
+                        observed_at_ms,
                     )
                     .await
                     .map_err(|error| {
@@ -409,12 +456,23 @@ impl AgentdAutomationEffectHost {
         })
     }
 
+    pub(crate) fn wire_profile(&self) -> crate::AutomationEffectWireProfile {
+        match &self.adapter {
+            AgentdProviderAdapter::Http(_) => crate::AutomationEffectWireProfile::InlineV1,
+            AgentdProviderAdapter::Pon(_) => {
+                crate::AutomationEffectWireProfile::ExactPublicPacketV1
+            }
+        }
+    }
+
     fn validate_intent(
         &self,
         intent: &AuthorizedEffectIntent,
         wire_payload: &[u8],
     ) -> Result<(), AgentdError> {
-        if wire_payload.is_empty() || wire_payload.len() > crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES {
+        if wire_payload.is_empty()
+            || wire_payload.len() > self.wire_profile().maximum_payload_bytes()
+        {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload is empty or too large".to_string(),
             ));
@@ -498,13 +556,20 @@ impl AgentdAutomationEffectHost {
     }
 }
 
-struct HttpAuthorizedEffectDriver {
-    adapter: HttpProviderEffectAdapter,
+struct ConfiguredAuthorizedEffectDriver {
+    adapter: AgentdProviderAdapter,
     provider_scope: String,
     destination_id: String,
+    window: EffectWindow,
 }
 
-impl AuthorizedEffectDriver for HttpAuthorizedEffectDriver {
+impl AuthorizedEffectDriver for ConfiguredAuthorizedEffectDriver {
+    fn recovery_payload_retention(
+        &self,
+    ) -> codex_hepta_automation::AuthorizedEffectPayloadRetentionV1 {
+        self.adapter.retention()
+    }
+
     fn provider_effect_key(
         &self,
         intent: &AuthorizedEffectIntent,
@@ -529,23 +594,24 @@ impl AuthorizedEffectDriver for HttpAuthorizedEffectDriver {
             .ok_or(AuthorizedEffectDriverError::BeforeProviderContact)?;
         let provider_intent = ProviderEffectIntent::new(key, request.intent.payload_digest.clone());
         let adapter = self.adapter.clone();
+        let window = self.window;
         let wire_payload = request.wire_payload.to_vec();
-        let spawn = thread::Builder::new()
-            .name("hepta-automation-provider-effect".to_string())
-            .spawn(move || {
-                let runtime = match tokio::runtime::Builder::new_current_thread()
-                    .enable_all()
-                    .build()
-                {
-                    Ok(runtime) => runtime,
-                    Err(_) => return ProviderThreadOutcome::BeforeContact,
-                };
-                ProviderThreadOutcome::Dispatch(
-                    runtime
-                        .block_on(adapter.dispatch_with_payload(&provider_intent, &wire_payload)),
-                )
-            })
-            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
+        let spawn =
+            thread::Builder::new()
+                .name("hepta-automation-provider-effect".to_string())
+                .spawn(move || {
+                    let runtime = match tokio::runtime::Builder::new_current_thread()
+                        .enable_all()
+                        .build()
+                    {
+                        Ok(runtime) => runtime,
+                        Err(_) => return ProviderThreadOutcome::BeforeContact,
+                    };
+                    ProviderThreadOutcome::Dispatch(runtime.block_on(
+                        adapter.dispatch_with_payload(&provider_intent, &wire_payload, window),
+                    ))
+                })
+                .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
         match spawn.join() {
             Ok(ProviderThreadOutcome::BeforeContact) => {
                 Err(AuthorizedEffectDriverError::BeforeProviderContact)
@@ -614,7 +680,38 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn read_host_file(path: &Path) -> Result<AutomationEffectHostFileV1, AgentdError> {
+fn open_authority(
+    identity: &AgentdIdentity,
+    signer_id: String,
+    verifying_key: [u8; 32],
+    revocations_file: &Path,
+) -> Result<FinalUseAuthority, AgentdError> {
+    if !revocations_file.is_absolute() {
+        return Err(AgentdError::Invalid(
+            "final_use_revocations_file must be absolute".to_string(),
+        ));
+    }
+    let initial_revocations = read_revocations_file(revocations_file)?;
+    let root = identity
+        .layout
+        .automation_root()
+        .join("final-use-authority");
+    fs::create_dir_all(&root)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
+    }
+    FinalUseAuthority::open_state_dir(&root, signer_id, verifying_key, initial_revocations).map_err(
+        |error| {
+            AgentdError::Protocol(format!(
+                "open automation final-use authority state: {error}"
+            ))
+        },
+    )
+}
+
+fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> {
     let bytes = read_protected_file(
         path,
         MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES,
@@ -784,7 +881,7 @@ fn hex_nibble(value: u8) -> Option<u8> {
 }
 
 #[cfg(all(test, unix))]
-mod tests {
+pub(crate) mod tests {
     use std::collections::BTreeSet;
     use std::os::unix::fs::PermissionsExt;
     use std::time::SystemTime;
@@ -828,14 +925,15 @@ mod tests {
     const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
     const WIRE: &[u8] = b"{\"effect\":\"deliver\"}";
 
-    struct Fixture {
+    pub(super) struct Fixture {
         _temp: tempfile::TempDir,
-        identity: AgentdIdentity,
-        store: AutomationStore,
+        pub(super) identity: AgentdIdentity,
+        pub(super) store: AutomationStore,
+        pub(super) registry: FleetRegistry,
     }
 
     impl Fixture {
-        async fn new() -> anyhow::Result<Self> {
+        pub(super) async fn new() -> anyhow::Result<Self> {
             let temp = tempfile::tempdir().context("temp root")?;
             let root = temp.path().canonicalize().context("canonical temp root")?;
             let fleet_path = root.join("fleet");
@@ -877,6 +975,7 @@ mod tests {
                 _temp: temp,
                 identity,
                 store,
+                registry,
             })
         }
     }
@@ -901,7 +1000,7 @@ mod tests {
         .context("definition")
     }
 
-    fn effect_intent(scope: &Sha256Digest) -> AuthorizedEffectIntent {
+    pub(crate) fn effect_intent(scope: &Sha256Digest) -> AuthorizedEffectIntent {
         AuthorizedEffectIntent {
             run_id: "agentd-product-effect-run".to_string(),
             step_id: "effect".to_string(),
@@ -918,27 +1017,34 @@ mod tests {
         }
     }
 
-    async fn prepare_effect(
+    pub(super) async fn prepare_effect(
         fixture: &Fixture,
+        now_ms: u64,
+        intent: &AuthorizedEffectIntent,
+    ) -> anyhow::Result<TaskFlowFence> {
+        prepare_effect_for_owner(&fixture.identity, &fixture.store, now_ms, intent).await
+    }
+
+    pub(crate) async fn prepare_effect_for_owner(
+        identity: &AgentdIdentity,
+        store: &AutomationStore,
         now_ms: u64,
         intent: &AuthorizedEffectIntent,
     ) -> anyhow::Result<TaskFlowFence> {
         let definition = definition()?;
         let fence = TaskFlowFence::new(
-            fixture.identity.agent_id.clone(),
+            identity.agent_id.clone(),
             "agentd-product-effect-owner",
             1,
             1,
             "agentd-product-effect-fence",
         )
         .context("fence")?;
-        fixture
-            .store
+        store
             .register_taskflow_definition(&definition, &fence, now_ms)
             .await
             .context("register definition")?;
-        fixture
-            .store
+        store
             .create_taskflow_run(
                 &intent.run_id,
                 &definition.workflow_id,
@@ -949,13 +1055,11 @@ mod tests {
             )
             .await
             .context("create run")?;
-        let claimed = fixture
-            .store
+        let claimed = store
             .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
             .await
             .context("claim run")?;
-        fixture
-            .store
+        store
             .apply_taskflow_command(
                 &TaskFlowCommand::new(
                     &intent.run_id,
@@ -970,8 +1074,7 @@ mod tests {
             .await
             .context("start run")?;
         let digest = intent.digest().context("intent digest")?;
-        fixture
-            .store
+        store
             .prepare_taskflow_step(
                 &intent.run_id,
                 &intent.step_id,
@@ -984,8 +1087,7 @@ mod tests {
             )
             .await
             .context("prepare step")?;
-        fixture
-            .store
+        store
             .claim_taskflow_step(
                 &intent.run_id,
                 &intent.step_id,
@@ -1012,7 +1114,7 @@ mod tests {
         }
     }
 
-    fn signed_final_use(
+    pub(crate) fn signed_final_use(
         intent: &AuthorizedEffectIntent,
         now_ms: u64,
         signing_key: &SigningKey,
@@ -1039,7 +1141,7 @@ mod tests {
         decode_hex_array::<32>(digest.as_str(), "digest").context("digest bytes")
     }
 
-    fn hex(bytes: &[u8]) -> String {
+    pub(crate) fn hex(bytes: &[u8]) -> String {
         const HEX: &[u8; 16] = b"0123456789abcdef";
         let mut output = String::with_capacity(bytes.len() * 2);
         for byte in bytes {

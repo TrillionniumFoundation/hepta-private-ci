@@ -269,3 +269,7 @@ async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+#[path = "automation_effect_host/pon_model_interop_tests.rs"]
+mod pon_interop;

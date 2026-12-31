@@ -93,7 +93,7 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
-                if self.automation_effect_host().is_some() {
+                if let Some(host) = self.automation_effect_host() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
@@ -102,6 +102,18 @@ impl AgentdState {
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
+                    if host.wire_profile()
+                        == crate::AutomationEffectWireProfile::ExactPublicPacketV1
+                    {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                crate::AGENTD_CAPABILITY_AUTOMATION_EXACT_PACKET_V1,
+                                1,
+                                0,
+                            )
+                            .map_err(AgentdError::Protocol)?,
+                        );
+                    }
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
@@ -617,7 +629,7 @@ impl AgentdState {
                         automation_effect_unavailable(),
                     );
                 };
-                let wire_payload = decode_effect_wire_hex(&wire_payload_hex)?;
+                let wire_payload = decode_effect_wire_hex(&wire_payload_hex, host.wire_profile())?;
                 let receipt = host
                     .execute(
                         store,
@@ -1099,9 +1111,12 @@ fn effect_snapshot(
     })
 }
 
-fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
+fn decode_effect_wire_hex(
+    value: &str,
+    profile: crate::AutomationEffectWireProfile,
+) -> Result<Vec<u8>, AgentdError> {
     if value.is_empty()
-        || value.len() > crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES.saturating_mul(2)
+        || value.len() > profile.maximum_payload_bytes().saturating_mul(2)
         || !value.len().is_multiple_of(2)
     {
         return Err(AgentdError::Invalid(
