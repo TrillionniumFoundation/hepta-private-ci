@@ -13,6 +13,7 @@ use codex_hepta_neuron::CellStateOwnerV1;
 use codex_hepta_neuron::CellUpdateOutcomeV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
 use codex_hepta_neuron::PreparedCellHeadUpdateV1;
+use codex_hepta_neuron::NativeMcpProjectionAttemptV1;
 use codex_hepta_neuron::TrajectoryHeadBatchV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -33,6 +34,7 @@ pub struct NativeReplayCellProposalV1 {
     proposal: CellHeadObservedProposalV1,
     trajectories: TrajectoryHeadBatchV1,
     encoder_attempt: NativeCellEncoderAttemptV1,
+    projection_attempt: Option<NativeMcpProjectionAttemptV1>,
 }
 
 impl NativeReplayCellObservationV1 {
@@ -61,7 +63,7 @@ impl NativeReplayCellObservationV1 {
             return Err(E::AfterEncoder {
                 cost: self.encoder_attempt.clone(),
                 source: Box::new(E::Binding("original observation and configured learning scope")),
-            });
+            }.with_projection_attempt(self.projection_attempt.as_ref()));
         }
         // The source owner performs both real-time and actual policy/revision
         // revalidation. Its result does not replace the writable Cell owner.
@@ -69,12 +71,13 @@ impl NativeReplayCellObservationV1 {
             definition, state_owner, request, features: &self.features, trajectories: &self.batch,
         }).await.map_err(|source| E::AfterEncoder {
             cost: self.encoder_attempt.clone(), source: Box::new(E::Proposal(source)),
-        })?;
+        }.with_projection_attempt(self.projection_attempt.as_ref()))?;
         Ok(NativeReplayCellProposalV1 {
             replay: self.replay.clone(),
             proposal,
             trajectories: self.batch.clone(),
             encoder_attempt: self.encoder_attempt.clone(),
+            projection_attempt: self.projection_attempt.clone(),
         })
     }
 }
@@ -84,6 +87,10 @@ impl NativeReplayCellProposalV1 {
     pub fn prepared(&self) -> Option<&PreparedCellHeadUpdateV1> { self.proposal.prepared() }
     pub fn trajectories(&self) -> &TrajectoryHeadBatchV1 { &self.trajectories }
     pub fn encoder_attempt(&self) -> &NativeCellEncoderAttemptV1 { &self.encoder_attempt }
+    /// Original parsing attempt retained for lineage, not a new parse on retry.
+    pub fn projection_attempt(&self) -> Option<&NativeMcpProjectionAttemptV1> {
+        self.projection_attempt.as_ref()
+    }
     pub fn update_cost(&self) -> Option<&CellHeadUpdateAttemptCostV1> {
         self.proposal.update_cost()
     }

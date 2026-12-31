@@ -97,6 +97,7 @@ pub use cell_observation::NativeCellEncoderAttemptV1;
 pub use cell_observation::NativeCellObservationErrorV1;
 pub use cell_observation::NativeCellObservationTargetV1;
 pub use cell_observation::NativeCellReplayProfileV1;
+pub use cell_observation::NativeCellReplayLabelModeV1;
 pub use cell_observation::NativeReplayCellObservationV1;
 pub use cell_observation::NativeReplayCellProposalV1;
 pub use cell_observation::NativeAdoptedCellHeadV1;
