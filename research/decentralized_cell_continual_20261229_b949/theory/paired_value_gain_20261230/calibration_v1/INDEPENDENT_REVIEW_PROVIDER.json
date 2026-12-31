@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.paired-gain-calibration.independent-review.v1",
+  "reviewer": "/root/provider_integration",
+  "review_kind": "Independent static mathematical and source review; no numerical module or test execution",
+  "verdict": "NO_BLOCKING_ARITHMETIC_DEFECT_FOUND_UNDER_EXPLICIT_CONDITIONAL_IID_AND_EXTERNAL_PREMISES",
+  "reviewed_files": [
+    {
+      "path": "paired_gain_calibration.py",
+      "bytes": 6999,
+      "sha256": "2ad6c3f6b5257a2dfe6abc22ffa5222ffa50c1bcfcadcf285aa5846345747518"
+    },
+    {
+      "path": "test_paired_gain_calibration.py",
+      "bytes": 7630,
+      "sha256": "d89854d4cbe76bfa3c60a20c7b149a69eb56c6523e4e1d5f0bf3e1837d01b9e5"
+    },
+    {
+      "path": "paired_value_gain.py",
+      "bytes": 5215,
+      "sha256": "4d96eef2cbb12d57f82c180190f69a37d9b66267a2cb2d379bbd5e57d4c0c9db"
+    },
+    {
+      "path": "paired_moment_gain.py",
+      "bytes": 1503,
+      "sha256": "ab0c12c7e6ce81036222bb44129570c8a1336cc5dba567db9137b42b6839796f"
+    }
+  ],
+  "proof_file": "PROOF_AND_SCOPE_ZH.md",
+  "tests_run_by_reviewer": 0,
+  "old_tests_rerun": 0,
+  "new_tests_run_by_reviewer": 0,
+  "scientific_candidate_calls": 0,
+  "source_edits_by_reviewer": [],
+  "files_authored_by_reviewer": [
+    "PROOF_AND_SCOPE_ZH.md",
+    "INDEPENDENT_REVIEW_PROVIDER.json"
+  ],
+  "mathematical_checks": [
+    "Conditional bounded-variable MGF and the two-sided Hoeffding constant",
+    "Sum over three statistics and both proposal/time axes is at most one global delta",
+    "Data-dependent selection/stopping on the already simultaneous event",
+    "Integer log2 ceiling and outward isqrt/Fraction radius, including fixed precision floor",
+    "Exact coherent-mean polygon clipping; indefinite Hessian and edge quadratic extrema",
+    "Degenerate line/point and empty feasible set handling",
+    "Variance identity and deterministic difference cap",
+    "Risk denominator sign through four endpoint ratios",
+    "Centered absolute old Phi input and beta*M^2/8 penalty bound",
+    "Positive/negative clipped inverse threshold directions and retained common old input",
+    "One internal fee difference and exactly one additional root-cost subtraction",
+    "External simultaneous validity event: failure at most delta+eta without independence",
+    "Complete joint TV transfer through variance Lipschitz bound M^2*epsilon",
+    "Analytic 3/68 census truth and -15/128 adaptive validation-reuse counterexample"
+  ],
+  "findings": [
+    {
+      "id": "FRESHNESS_REQUIRES_CONDITIONAL_INDEPENDENCE",
+      "severity": "REQUIRED_THEOREM_PREMISE_CLARIFICATION",
+      "source": "module header / statistical interpretation",
+      "finding": "Fresh common-law wording alone is insufficient. Given the full pre-freeze sigma-field, require a conditionally IID pair sequence with fixed law P_j, or prove a separate valid concentration premise.",
+      "counterexample": "A_i=-U for all i, U Bernoulli(1/2): identical marginals but coverage fails with probability one at j=1, delta=1/20, n=128 with the default radius below 1/4.",
+      "resolution": "Explicit conditional-IID hypothesis and complete analytic counterexample in proof sections1,2,11.1; numerical source unchanged."
+    },
+    {
+      "id": "CENTERED_ABSOLUTE_PHI",
+      "severity": "SEMANTIC_BOUNDARY_NOT_AN_ARITHMETIC_DEFECT",
+      "source": "calibrated_backup_gain old_argument",
+      "finding": "The absolute old input interval assumes Phi=mu-beta*(sqrt(1+variance)-1). A difference-only formula cannot establish this absolute centering.",
+      "resolution": "Definition and required constant shift for the uncentered alternative explicit in proof section7; no interchangeability claim."
+    },
+    {
+      "id": "GLOBAL_BUDGET_AND_EXTERNAL_BOUNDS",
+      "severity": "EXTERNAL_INTEGRATION_OPEN",
+      "source": "caller-provided proposal/delta/profile/fees/TV",
+      "finding": "The module does not issue unique proposal IDs, enforce no reset or certify fresh samples. It also does not cover separate random cost/profile/TV bounds.",
+      "resolution": "External inputs first assumed deterministically valid. If they hold jointly on E_ext with failure at most eta, all results hold on Omega intersect E_ext with failure at most delta+eta; no independence needed. E_ext must cover all selectable candidates/times."
+    },
+    {
+      "id": "FIXED_PRECISION_RADIUS",
+      "severity": "SCOPE_CLARIFICATION",
+      "source": "rational_radius",
+      "finding": "The ideal radius shrinks at sqrt(log(n)/n), but a fixed p-bit outward grid introduces an additive error below 2^-p and does not justify asymptotic zero width.",
+      "resolution": "Proof section2 distinguishes ideal and implemented radii; section3 proves exact outwardness. The actual implementation has a finite sample cap."
+    },
+    {
+      "id": "DETERMINISTIC_TEST_SCOPE",
+      "severity": "SCOPE_LIMIT",
+      "source": "all seven test functions",
+      "finding": "Repeated census, exact binomial sums and adversarial lookup controls are deterministic arithmetic, not natural sampling or model experiments.",
+      "resolution": "Proof section12 and no-execution status preserved."
+    }
+  ],
+  "guarantees_not_claimed": [
+    "Natural-sample coverage established by the arithmetic controls",
+    "Unconditional physical or model usefulness",
+    "Sampling authentication, permission, owner admission or reward eligibility",
+    "A real deployment-law TV certificate",
+    "New concentration theorem, LIL-optimal width or BP advantage",
+    "Freshness from identifiers, repeated census or caller-constructed PairedMomentBounds",
+    "Joint sharpness over the entire realizable three-moment set"
+  ],
+  "references": [
+    {
+      "authors": "Wassily Hoeffding",
+      "year": 1963,
+      "title": "Probability Inequalities for Sums of Bounded Random Variables",
+      "journal": "Journal of the American Statistical Association",
+      "volume": "58",
+      "issue": "301",
+      "pages": "13-30",
+      "doi": "10.1080/01621459.1963.10500830",
+      "publication_metadata_verified": true
+    },
+    {
+      "authors": "Steven R. Howard; Aaditya Ramdas; Jon McAuliffe; Jasjeet Sekhon",
+      "year": 2021,
+      "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+      "journal": "The Annals of Statistics",
+      "volume": "49",
+      "issue": "2",
+      "pages": "1055-1080",
+      "doi": "10.1214/20-AOS1991",
+      "publication_metadata_verified": true
+    }
+  ],
+  "reference_scope": "Only these two published works are cited; the 1962 author manuscript was not mislabeled as the 1963 published text.",
+  "pending_execution": "The author's new seven controls have not been executed by this reviewer; no test-pass claim is made."
+}
