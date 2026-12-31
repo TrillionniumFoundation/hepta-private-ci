@@ -10,12 +10,18 @@ use crate::cell_support::{digest, id};
 use crate::q24_artifacts::Q24Artifacts;
 use crate::q24_publication::{self, LIVE_MS, milliseconds};
 
+pub struct PublishedObservedHead {
+    pub head: LoadedPublishedCellHeadV1,
+    pub manifest: ValidatedArtifactManifestV2,
+    pub source: CellHeadPublicationSourceV1,
+}
+
 pub async fn publish_and_readback(
     fixture: &mut Q24Artifacts,
     live: &live::Live,
     proposal: &NativeReplayCellProposalV1,
     original_features: &SharedFeatureBatchV1,
-) -> TestResult<()> {
+) -> TestResult<PublishedObservedHead> {
     let prepared = proposal.prepared().ok_or("strict update retained no candidate")?;
     let candidate = prepared.candidate();
     let declaration = candidate.declaration();
@@ -74,11 +80,11 @@ pub async fn publish_and_readback(
     let files = fixture.publication.files_for_payload_at(&fixture.artifacts,
         &manifest.manifest.artifact_id, manifest.manifest.bytes_digest, milliseconds()?);
     let mut cold = LoadedPublishedCellHeadV1::load(&fixture.artifacts,
-        files.0, files.1, manifest, &source, milliseconds()?)?;
+        files.0, files.1, manifest.clone(), &source, milliseconds()?)?;
     std::assert_eq!(cold.declaration(), declaration);
     // A new numeric generation is not an excuse to relabel the original batch.
     assert!(cold.predict(&fixture.artifacts, original_features, milliseconds()?).is_err());
     std::assert_eq!(fixture.artifacts.registry().records().len(), registry_count + 1);
     std::assert_eq!(fixture.bundles.current(), Some(&bundle));
-    Ok(())
+    Ok(PublishedObservedHead { head: cold, manifest, source })
 }
