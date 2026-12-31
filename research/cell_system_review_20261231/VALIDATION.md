@@ -271,3 +271,23 @@ V2 实际第二次运行 exit 0，2,084/2,084 项检查通过。覆盖 ZIP 完�
 首轮 V2 实际exit 1，在 `main-call-42/trace-link` 处失败（1,623/1,624）。原 JSON 排序顺序不同于实际 control→candidate 执行；修正固定顺序及严格 `>` 符号比较后通过。两份失败原件已保留于本任务设备备份，待同原执行材料归档；没有修改原数据或科学模型。最终检查器 SHA256 `3e5c3bf49312d202736a5b36e8e856cb67b9b8441976d647c5f0b2aed81f6f9f`；实际结果 SHA256 `f11b46207a867a5977104b954c993521812bc9d098a1f1cf590542ab0fe2799d`。检查器0.624929秒计时截止结果写出前，不是原生性能。
 
 新增科学样本、native 和 provider 调用均为0。原 regime panel 的逐族保持失败、真实观察来源、同目标任务提升、发布/采用/下一任务收益和全系统RSI分别验收。见 [完整报告](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_REVIEW_ZH.md)、[2,084项实际结果](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_RECHECK_V2.json)、[只读检查器](regime_native_saved_review/recheck_native_archive_v2.py)及[实际失败与修订身份](regime_native_saved_review/EXECUTION_HISTORY.json)。
+
+## 18. CTMC R5 完整归档复核
+
+原结果ba65f02c、科学源91a95f43。外层ZIP8,350,220字节、SHA256 `029d2916828923c54cb472af6d80d0c8535f1af075f58fc9afed289fee973188`；内层8,341,086字节。V3实际exit0、63,101项通过，覆盖9/8成员、18份固定文本来源、4,980日志事件、6生成元/1,704行、24表/8,472权重、693,672已存power值解析、84,720已存dot terms和72累计分量。36固定点仍全过原coarse0.02/fine0.01门，最大保守误差约0.00816059/0.00143437。
+
+没有重新执行生成元幂递推、完整指数Taylor证明、ODE、模型或provider。V1误判日志无嵌套、V2误判NPY无padding，两份审核器失败保留，V3按真实schema修正。原科学14.530555、含内归档15.232922、wrapper15.505753秒为嵌套区间，不累加。完整限制见 [CTMC报告](CTMC_RAW_INDEPENDENT_REVIEW_ZH.md)、[机器结果](CTMC_RAW_READONLY_RECHECK_V3.json)。后来的R16时间域/算术资格按[固定研究矩阵](CURRENT_RESEARCH_STATE_MATRIX_ZH.md)单列，不追溯扩大R5量词。
+
+## 19. Regime 原面板重聚合
+
+原ZIP670,011字节、SHA256 `d3fae97045993bf4b274ae2d5de81f954fd51cc78360ac10668b1f41d8c340c2`。标准库检查器exit0、31,019项通过：全部2,560记录、1,280镜像seed clusters、8冻结评价源、INPUTS重构和14方法计数/NLL/成本/门相符，模型forward与新观察均0。
+
+Markov、高hazard相对原fast分别−4.6875、−3.90625个百分点，旧门保持失败。新四族准确率+3.3203125个百分点和NLL改善0.01860134547不覆盖失败；总体差11/1280而同时下界约−0.08320790，promotion_eligible/production_adoption均false。最终362+2,198无重号/缺口，但completed包没有原失败prefix和恢复batch，不能声称已独立核对历史输出原件。finish elapsed=0.0不是实验零成本，失败运行完整成本仍未知。见[面板报告](REGIME_PANEL_INDEPENDENT_REVIEW_ZH.md)及[实际结果](REGIME_PANEL_SAVED_RECHECK.json)。
+
+## 20. 后续任意先验：实际新参数构造
+
+`85860ef707d89eec61b70dfad0b8ff2b19b3c572` 已发布新编译器。全停止起点的继续集合单调增加，最多N+1次价值求值、策略阶段O(N²)有理运算；定位、T求解、loader重建、位数和输出另计。
+
+两协议先冻结后实际执行：140保存/重开头、60穷举条件/398策略与其他检查合计6,581/6,581；同p=3/4,c=1/64的7先验另核1,408策略，57/57。b=1/3的候选37/42，对三步413/512差799/10752。CPU窗口1.369533/7.982404秒截止写结果前，没有新增外部样本/provider/native/梯度或采用。
+
+14发布文件共434,605字节，13文本与240,500字节ZIP从固定提交全量读回相等；162成员保存两原运行的147权重、源码及结果。见[实现/证明](../hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)、[资格摘要](../hcsn_binary_stopping_field_20261231/arbitrary_prior_qualification/QUALIFICATION.json)。该CPU求解与旧CTMC/panel的“只读、0新科学调用”范围分别记账，新schema不继承旧HIA资格。

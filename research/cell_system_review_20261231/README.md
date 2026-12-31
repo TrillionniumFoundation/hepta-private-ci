@@ -90,3 +90,13 @@ R9 的分量固定点误差界分别约 `1.059e−12`、`1.260e−6`；R10 保�
 V2 首次因模型记录顺序关联错误而失败的源码和结果保留；修正只影响检查器，不改变原科学输入。此前 1,977 项未发布检查器的原文件未恢复，故本次使用新的明确身份。新增 native、provider 和独立科学样本均为 0；12 个安装 admission 观测另列，不与 106 次 owned 调用混计。完整报告、检查器和实际结果见 [Regime 原始归档审查](regime_native_saved_review/REGIME_NATIVE_ARCHIVE_REVIEW_ZH.md)。
 
 这一结果支持 PRED/Belief 某个解析 kernel 的有限原生正确性。它不关闭原逐族任务保持失败、全部成本净收益、真实采用或系统 RSI 的独立义务。第14节原工作区门是其当时快照，后续阶段以各自原测试回执验收。
+
+## CTMC、任务质量与后续状态
+
+[CTMC原始归档复核](CTMC_RAW_INDEPENDENT_REVIEW_ZH.md) 已完整读取8,350,220字节原ZIP，63,101项字节/结构/保存算术检查通过，36个固定点均保留原过门结果。没有重新生成矩阵幂或轨迹；旧state_barycentric R4与posterior-validation R4分别记录。
+
+[Regime完整面板复核](REGIME_PANEL_INDEPENDENT_REVIEW_ZH.md) 重聚合2,560记录、1,280镜像pairs和14个方法，31,019项检查通过。新四族有限均值改善仍未消除Markov和高hazard门失败；原失败prefix/恢复batch不在completed ZIP内，原件比较缺口明确保留。
+
+[固定b648研究矩阵](CURRENT_RESEARCH_STATE_MATRIX_ZH.md) 区分Dense64/renewal实际退化、Integer Bellman 526原生+6VM、Stopping 115原生+12VM、CTMC R16已执行和R17 science0。矩阵不追随之后的新头，也不是本次重跑全部资格。
+
+其后，本任务已发布[任意先验参数编译](../hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_IMPLEMENTATION_ZH.md)：140个保存头、60独立穷举条件/398策略，6,581项检查通过；同目标7先验另核1,408策略，57项通过；从全停止出发最多N+1次策略求值。这是实际新增CPU参数构造，与前述只读复核分别计账，新schema尚无HIA或生产采用资格。
