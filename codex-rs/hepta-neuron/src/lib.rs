@@ -97,6 +97,8 @@ pub use cell_journal::CellJournalPartitionV1;
 pub use cell_journal::CellOwnerJournalReadbackV1;
 pub use cell_journal::CellOwnerJournalV1;
 pub use cell_journal::CellPlasticityActionV1;
+pub use cell_journal::CellTemporalCohortMemberQueryV1;
+pub use cell_journal::CellTemporalCohortMomentsV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_journal::CellWitnessedEligibilityHistoryV1;
 pub use cell_journal::CellWitnessedHistoryV1;

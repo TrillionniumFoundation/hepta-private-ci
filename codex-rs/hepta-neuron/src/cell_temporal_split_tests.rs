@@ -8,6 +8,9 @@ use std::fs;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
+#[path = "cell_temporal_cohort_moments_tests.rs"]
+mod cohort_moments;
+
 #[path = "cell_split_readback_tests.rs"]
 mod typed_readback;
 
