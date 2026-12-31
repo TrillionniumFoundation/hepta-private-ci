@@ -22,8 +22,8 @@ FIXED_HASHES = {
   "tools/hcsn/state_generator_20261230_r5/STATUS.json": "c9f8fb98e7010471468c62d70d534eb6e75d09e200408150501f74ffaba5de7b"
 }
 COMPONENT_HASHES = {
-  "child.py": "e3f0f9e4056f889fbf4571b4aa0740439291c348a40b71b36f8b08d7e5e5e361",
-  "controller.py": "055fd27c33f9a5d8ffb0a9d70a4b87692b5991693d9d87e7557540402e097b93"
+  "child.py": "0c9180ef5f13c7171665eebbaae1e2e2e66c71983c51510f3877e0202b2a5918",
+  "controller.py": "17f021fb12516ee9120f7074c385837cef7e4c14a43866bcb823e6db190f8234"
 }
 
 def main(source_root, output):
@@ -60,6 +60,8 @@ def main(source_root, output):
     source=(
         '"""Frozen ctmc CPU payload; execute only after independent approval."""\n'
         'import json\n'
+        'import time\n'
+        'PAYLOAD_STARTED=time.perf_counter()\n'
         f"SOURCE_COMMIT={SOURCE_COMMIT!r}\n"
         f"REQUEST_ID={REQUEST_ID!r}\n"
         f"FILES=json.loads({literal(files)})\n"
