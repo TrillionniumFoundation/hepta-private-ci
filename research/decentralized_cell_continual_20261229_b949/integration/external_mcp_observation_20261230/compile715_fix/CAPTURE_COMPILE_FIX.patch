@@ -1,0 +1,10 @@
+--- a/codex-rs/hepta-agentd/src/external_mcp_public.rs
++++ b/codex-rs/hepta-agentd/src/external_mcp_public.rs
+@@ -139,1 +139,1 @@
+-pub(super) fn bounded<T: Serialize>(value: &T, maximum: usize) -> Result<Vec<u8>, &'static str> {
++pub(crate) fn bounded<T: Serialize>(value: &T, maximum: usize) -> Result<Vec<u8>, &'static str> {
+--- a/codex-rs/hepta-agentd/src/external_mcp_capture.rs
++++ b/codex-rs/hepta-agentd/src/external_mcp_capture.rs
+@@ -133,1 +133,1 @@
+-        let context = public::bounded(&(self.owner.as_str(), self.namespace, &occurrence,
++        let context = public::bounded(&(self.owner.as_str(), self.namespace.to_string(), &occurrence,

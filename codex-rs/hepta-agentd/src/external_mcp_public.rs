@@ -136,7 +136,7 @@ impl PublicLifecycle {
     }
 }
 
-pub(super) fn bounded<T: Serialize>(value: &T, maximum: usize) -> Result<Vec<u8>, &'static str> {
+pub(crate) fn bounded<T: Serialize>(value: &T, maximum: usize) -> Result<Vec<u8>, &'static str> {
     struct Bytes { value: Vec<u8>, maximum: usize }
     impl Write for Bytes {
         fn write(&mut self, value: &[u8]) -> std::io::Result<usize> {
