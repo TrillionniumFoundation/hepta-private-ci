@@ -1,0 +1,83 @@
+{
+  "schema": "adaptive-restart-preimplementation-contract-v1",
+  "status": "DESIGN_ONLY_NOT_EXECUTABLE",
+  "domain": {
+    "row_count_max": 64,
+    "outcomes_per_row_min": 1,
+    "outcomes_per_row_max": 16,
+    "sample_count_max": 1000000000,
+    "grid_exponent_min": 0,
+    "grid_exponent_max": 20,
+    "base_failure_bits_min": 1,
+    "base_failure_bits_max": 63,
+    "total_failure_bits_min": 1,
+    "total_failure_bits_max": 63,
+    "epoch_index": "u64 with checked additions and multiplication; accepted indices also satisfy (r+1)(r+2) <= 2^(63-base_k)."
+  },
+  "initialization": [
+    "All full counts and drift numerators start at zero; no nonzero history import in version one.",
+    "Fix row alphabets, target, base failure exponents and the global reserve before sampling.",
+    "Use the existing subtractive budget helper for sum(2^-base_k) <= 2^-total_k.",
+    "Open epoch zero at base_k+1, not base_k; reject when that exceeds 63."
+  ],
+  "segment_budget": {
+    "formula": "f=(r+1)(r+2); ell=bit_length(f-1); epoch_k=base_k+ell.",
+    "unit": "2^-63",
+    "row_reserved_units": "2^(63-base_k)",
+    "epoch_debit_units": "2^(63-epoch_k)",
+    "constraint": "Every opened epoch is permanently charged. No refunds or relabeling of old full-budget confidence sequences.",
+    "overflow_codes": [
+      "IndexOverflow",
+      "BudgetExhausted",
+      "RevisionOverflow",
+      "ClockOverflow"
+    ],
+    "failure_atomicity": "All checks precede the committed new table; a failed restart returns no partial new snapshot."
+  },
+  "data_clock": [
+    "A stopping decision after observing step t starts the new epoch at t+1.",
+    "Delayed labels retain their original generation epoch.",
+    "Every affected row drifts on each physical update, including unvisited rows.",
+    "An already generated sample over the old sample cap cannot be moved into a new epoch."
+  ],
+  "proposed_operations": {
+    "restart_batch": "Validate the current scope, epoch/revision, time, all new budgets and archival capacity; then commit zeroed selected rows and retain the spent budget history.",
+    "observe_and_advance": "Validate a genuinely new old-law sample, increment one row/outcome count, then update all affected drift numerators by min(N*Q,u+N*a).",
+    "compose": "Use private complete counts and fixed epoch_k to call the existing time-uniform core once; add rounded drift and temporary candidate/proxy bounds."
+  },
+  "work_and_capacity": {
+    "stored_count_coordinates_max": 1024,
+    "largest_per_row_grid_count": "N*Q < 2^50",
+    "largest_uncapped_drift_sum": "u+N*a < 2^51",
+    "assigned_budget_units_per_row": "<= 2^62",
+    "prohibited_loops": [
+      "over Q",
+      "over epoch r",
+      "over remaining budget units"
+    ],
+    "actual_stat_calls": "One per composed row, not free or inferred from a supplied result object.",
+    "new_implementation_primitive_limit": null,
+    "new_execution_time_limit": null,
+    "history_archive_limit": null,
+    "host_cost": null,
+    "requirement": "Implementation must declare finite work, cooperative deadline, archive/cost accounting and reject unsupported capacity before actual authorization."
+  },
+  "statistical_semantics": {
+    "n_zero": "No empirical division; use declared fallback and radius one, except singleton radius zero.",
+    "singleton": "Does not bypass type, scope, version or budget checks.",
+    "kind_statistical": "Means z < Q^2; radius may still equal one.",
+    "missing_labels": "Mathematical convex completion is supported by the theorem; this complete-count machine design rejects missing-label use until a separate API is implemented.",
+    "unknown_drift_or_candidate_bound": "Use a justified conservative upper bound (at most TV one), or deny a nontrivial guarantee; never replace unknown with zero."
+  },
+  "evaluation_contract": {
+    "common_event": "All rows, epochs and all audit times, plus any separately budgeted physical-drift event.",
+    "full_policy": "Complete deterministic observation-history policies on a fixed finite tree; unequal leaf depths allowed.",
+    "fixed_preference": "M>0, Delta>0, rho>lambda>=0, beta>=0, beta*M<=1, common closed payoff and deterministic-fee boxes.",
+    "regret": "2*E(root) + planning_error",
+    "strict_gain": "Estimated numerical gain must exceed old/new model and numerical bounds under the same target, environment and evaluation time.",
+    "unknown_additional_errors": "Physical transfer, fee, quantization, critic and solver errors remain explicit; null is not zero."
+  },
+  "execution_permission": "DENY_ALL",
+  "natural_coverage": null,
+  "actual_results": null
+}
