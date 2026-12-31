@@ -149,22 +149,7 @@ impl PublishedHcsnLatticeModelV1 {
                 manifest: pin,
             },
         )?;
-        let head = HcsnLatticeStoppingHeadV1::load(candidate.bytes(), m.bytes_digest)?;
-        let p = HcsnLatticeProfileV1::native_exact(&head)?;
-        if m.schema_profile_digest != p.schema
-            || m.runtime_tuple_digest != p.runtime
-            || m.device_profile_digest != p.device
-            || m.objective_class_digest != p.objective
-            || m.compatibility_digest != p.compatibility
-            || m.normalization_digest != p.normalization
-            || m.training_code_digest != p.authoring_code
-            || !m.lineage_digests.contains(&p.authoring_code)
-            || !m.lineage_digests.contains(&p.theory)
-        {
-            return Err(HcsnLatticeModelErrorV1::Binding(
-                "complete numerical or authoring profile",
-            ));
-        }
+        let head = validate_authored_lattice_head(m, candidate.bytes())?;
         let trust_digest = view.trust_digest();
         let mut cache = RevalidatingCandidate::new(candidate);
         cache.with_current(view, |_| ())?;
@@ -218,4 +203,40 @@ impl PublishedHcsnLatticeModelV1 {
         self.state = Some(model);
         Ok(output)
     }
+}
+
+/// The exact same byte/profile contract is required before initial publication
+/// and after authenticated registry loading. No training provenance is inferred.
+pub(crate) fn validate_authored_lattice_head(
+    m: &LearningArtifactManifestV2,
+    payload: &[u8],
+) -> Result<HcsnLatticeStoppingHeadV1, HcsnLatticeModelErrorV1> {
+    if !matches!(m.kind, ArtifactKind::Model | ArtifactKind::Parameters)
+        || m.provenance_mode != ProvenanceModeV1::DatasetIndependent
+        || !m.source_dataset_digests.is_empty()
+        || m.predecessor_ids.len() > 1
+        || m.encoded_size_bytes != payload.len() as u64
+        || payload.len() > 16_384
+    {
+        return Err(HcsnLatticeModelErrorV1::Binding(
+            "independent model or parameters family",
+        ));
+    }
+    let head = HcsnLatticeStoppingHeadV1::load(payload, m.bytes_digest)?;
+    let p = HcsnLatticeProfileV1::native_exact(&head)?;
+    if m.schema_profile_digest != p.schema
+        || m.runtime_tuple_digest != p.runtime
+        || m.device_profile_digest != p.device
+        || m.objective_class_digest != p.objective
+        || m.compatibility_digest != p.compatibility
+        || m.normalization_digest != p.normalization
+        || m.training_code_digest != p.authoring_code
+        || !m.lineage_digests.contains(&p.authoring_code)
+        || !m.lineage_digests.contains(&p.theory)
+    {
+        return Err(HcsnLatticeModelErrorV1::Binding(
+            "complete numerical or authoring profile",
+        ));
+    }
+    Ok(head)
 }

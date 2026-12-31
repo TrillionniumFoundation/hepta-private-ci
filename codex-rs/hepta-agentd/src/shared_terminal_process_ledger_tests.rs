@@ -53,7 +53,7 @@ pub(crate) fn descriptor(fixture: &Fixture, anchor: LedgerAnchor) -> Value {
             effective_at: now - 500,
             trust: LearningEvidenceTrustV1 {
                 scope_digest: digest("native-scope"),
-                objective_digest: digest("native-objective"),
+                objective_digest: fixture.signing.verifier.objective_digest(),
                 authority_epoch: 7,
                 signers: signers.clone(),
             },
@@ -97,7 +97,7 @@ pub(crate) fn descriptor(fixture: &Fixture, anchor: LedgerAnchor) -> Value {
             "expires_at":now+60_000,"signature":hex(&signed.signature),
             "distribution":{"distribution_id":"native-learning-distribution","generation":1,
                 "effective_at":now-500,"trust":{"scope_digest":digest("native-scope").to_string(),
-                    "objective_digest":digest("native-objective").to_string(),
+                    "objective_digest":fixture.signing.verifier.objective_digest().to_string(),
                     "authority_epoch":7,"signers":signers}}}
     })
 }

@@ -12,6 +12,20 @@ pub(super) enum Invocation {
     Run(Box<NativeCliOptions>),
     Lattice(LatticeCliOptions),
     StoppingComparison(StoppingComparisonCliOptions),
+    Authored(AuthoredCliOptions),
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum AuthoredOperation {
+    Publish,
+    Historical,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct AuthoredCliOptions {
+    pub operation: AuthoredOperation,
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -59,6 +73,15 @@ pub(super) struct IntelligenceCliOptions {
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
     let arguments = arguments.into_iter().collect::<Vec<_>>();
+    if arguments.windows(2).any(|p| {
+        p[0] == "--profile"
+            && matches!(
+                p[1].as_str(),
+                "hcsn-authored-publication" | "hcsn-authored-publication-history"
+            )
+    }) {
+        return parse_authored(arguments);
+    }
     if arguments
         .windows(2)
         .any(|p| p[0] == "--profile" && p[1] == "hcsn-stopping-comparison")
@@ -238,6 +261,42 @@ fn parse_stopping_comparison(arguments: Vec<String>) -> Result<Invocation> {
         return Err("stopping comparison requires an absolute pinned config".into());
     }
     Ok(Invocation::StoppingComparison(options))
+}
+
+fn parse_authored(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut operation, mut path, mut digest) = (None, None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate authored publication argument".into());
+        }
+        let value = args
+            .next()
+            .ok_or("missing authored publication argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-authored-publication" => {
+                operation = Some(AuthoredOperation::Publish)
+            }
+            "--profile" if value == "hcsn-authored-publication-history" => {
+                operation = Some(AuthoredOperation::Historical)
+            }
+            "--publication-config" => path = Some(PathBuf::from(value)),
+            "--publication-config-digest" => {
+                digest = Some(value.parse::<codex_hepta_types::Digest32>()?)
+            }
+            _ => return Err("unknown or mixed authored publication argument".into()),
+        }
+    }
+    let options = AuthoredCliOptions {
+        operation: operation.ok_or("explicit authored publication profile required")?,
+        config: path.ok_or("--publication-config required")?,
+        digest: digest.ok_or("--publication-config-digest required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() {
+        return Err("authored publication requires an absolute pinned config".into());
+    }
+    Ok(Invocation::Authored(options))
 }
 
 #[cfg(test)]

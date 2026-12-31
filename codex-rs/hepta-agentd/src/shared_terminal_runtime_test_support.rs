@@ -118,18 +118,42 @@ impl Fixture {
         mode: WitnessMode,
         configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
     ) -> Self {
-        Self::with_startup(mode, configure, Startup::Running).await
+        Self::with_startup(
+            mode,
+            configure,
+            Startup::Running,
+            digest("native-objective"),
+        )
+        .await
     }
 
     /// Cold-process fixtures leave Fleet promotion to the actual daemon probe.
     pub async fn starting(mode: WitnessMode) -> Self {
-        Self::with_startup(mode, std::convert::identity, Startup::Starting).await
+        Self::with_startup(
+            mode,
+            std::convert::identity,
+            Startup::Starting,
+            digest("native-objective"),
+        )
+        .await
+    }
+
+    pub async fn for_objective(mode: WitnessMode, objective: codex_hepta_types::Digest32) -> Self {
+        Self::with_startup(mode, std::convert::identity, Startup::Running, objective).await
+    }
+
+    pub async fn starting_for_objective(
+        mode: WitnessMode,
+        objective: codex_hepta_types::Digest32,
+    ) -> Self {
+        Self::with_startup(mode, std::convert::identity, Startup::Starting, objective).await
     }
 
     async fn with_startup(
         mode: WitnessMode,
         configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
         startup: Startup,
+        objective: codex_hepta_types::Digest32,
     ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
@@ -164,7 +188,13 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (writer, signing) =
+            owners::learning_for_objective(&canonical.join("learning"), mode, now, objective)
+                .expect("fixture objective owner");
+        let (learning, signing) = (
+            Arc::new(IntuitionPolicyLearningSink::new(writer)),
+            Signing(signing),
+        );
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),

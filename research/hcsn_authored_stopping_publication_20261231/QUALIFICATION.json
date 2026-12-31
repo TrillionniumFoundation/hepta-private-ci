@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.hcsn-authored-stopping-publication.qualification.v1",
+  "source_base": "2cefb344f9221dcc8770f89ca0ee71655b34803e",
+  "workspace": {
+    "kind": "original complete Cargo workspace",
+    "members": 190,
+    "manifests_and_locks_unchanged": true,
+    "all_workspace_tests_claimed": false
+  },
+  "runtime": {
+    "compiler": "Rust 1.96.0",
+    "execution": "exact Rust CPU decoding and evaluation of actual canonical HEAD bytes",
+    "cuda_training": false,
+    "production_credentials_created": false,
+    "fixture_authorities": "explicit synthetic test credentials"
+  },
+  "gate": {
+    "test_command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--bin",
+      "hepta-infer-worker",
+      "--offline",
+      "--locked",
+      "--test-threads=1",
+      "-E",
+      "test(lattice) | test(stopping) | test(authored) | test(pen_) | test(shared_terminal_runtime_tests) | test(cli::tests)"
+    ],
+    "run_id": "9f05c239-c728-4ab4-932d-db2e0c7888a8",
+    "passed": 87,
+    "failed": 0,
+    "skipped": 820,
+    "binaries": 4,
+    "seconds": 35.507,
+    "command_seconds": 87.43838451895863,
+    "stderr_sha256": "3a73b48311f9518ec8a98a2ae7379e65a8c4103746f8188dd29a792bbe4e8f4a",
+    "scoped_fix_exit": 0,
+    "scoped_fix_seconds": 53.93021650100127,
+    "final_fmt_exit": 0,
+    "all_21_candidate_sources_unchanged_after_tests_and_fix": true,
+    "unrelated_clippy_change_preserved_and_restored": true
+  },
+  "actual_worker": {
+    "bytes": 501070632,
+    "sha256": "13bef32a079962d08202005010e4a3b5e0674d6ba307097769fcbc5c19d089c7",
+    "compiled_from": "source bound WORKER_BUILD04; subsequent Fleet restart correction changes test code only",
+    "immutable_copy_unchanged": true
+  },
+  "qualified_boundaries": [
+    "Actual DatasetIndependent Parameters generation 1 baseline and generation 2 candidate, with source-bound payload/profile validation",
+    "Original Generator Decision commits baseline, candidate, explicit abstain, exact publication intent and signed CURRENT; same-owner witnessed ACK required",
+    "Current publication checks active original episode, current trust and whole ledger witness frontier under the shared writer mutex",
+    "Publication uses existing artifact owner and external CURRENT signature; no ledger append or new signer",
+    "Cold ordinary CLI publication, distinct-process actual persisted candidate query, distinct-process historical ACK under normal Fleet generations",
+    "Lost reply and expired Generator historical lookup without writes or renewal",
+    "Unacknowledged ledger tail blocks current publication while exact earlier acknowledged history remains readable",
+    "Wrong owner, altered operation, invalid CURRENT, missing ACK, changed admission and bounded-wire rejection"
+  ],
+  "prior_attempts": [
+    {
+      "stage": "BUILD01",
+      "result": "production worker compilation passed; tests not run"
+    },
+    {
+      "stage": "BUILD02",
+      "result": "82 passed, 4 failed, 820 skipped",
+      "cause": "authored Decision omitted required abstain option; original ledger refused the Decision"
+    },
+    {
+      "stage": "BUILD03",
+      "result": "owned job cancelled; zero tests",
+      "cause": "label replacement accidentally changed task-owned target directory; original job terminal cancellation retained"
+    },
+    {
+      "stage": "BUILD04",
+      "result": "corrected production worker build passed; zero tests",
+      "cause": "tool PATH date was accidentally rewritten; cargo nextest unavailable on that PATH"
+    },
+    {
+      "stage": "BUILD05",
+      "result": "86 passed, 1 failed, 820 skipped",
+      "cause": "second ordinary process attempted stale Fleet spawn generation; original fence refused cold start"
+    }
+  ],
+  "cold_restart_fix": "Test fixture follows Running -> Draining -> Stopped -> Starting using Fleet CAS and regenerates pinned process descriptors. No production fence bypass or credential mutation.",
+  "frontier_failure_injection": "Test-only restoration of the original witnessed prefix after a genuine second signed Decision and closed owners, followed by original loader recovery; no claim of an actual process crash.",
+  "artifacts": {
+    "baseline_sha256": "15cd567711ca98e3df27c62dcfa4fb99bf26213e83263f4bdadab235ddcf3728",
+    "baseline_bytes": 1230,
+    "candidate_sha256": "e6c90bf0dae86c27b17aefe2d5bfec81a4a6d157d261094a68582b9ee3aa9fd6",
+    "candidate_bytes": 1226,
+    "provenance": "DatasetIndependent",
+    "objective": "fixed supplied binary observation law, complete-episode utility, observation cost 1/64"
+  },
+  "not_established": [
+    "independent production evaluation",
+    "real user task outcome",
+    "independent Selector approval",
+    "active Parameters authority or final-use grant",
+    "Cell migration or generic HIA Cell execution",
+    "multimodal or device capability",
+    "general foundation-model capability or RSI improvement"
+  ],
+  "evidence_storage": "Complete private source snapshots, all failed/cancelled setup records, full logs and authoritative job receipts retained outside the public repository."
+}
