@@ -1,0 +1,23 @@
+{
+  "schema": "hcsn_joint9_source_binding_v1",
+  "source_commit": "a49a7fb0eb60f6136ce5cc98af21b37997a9d824",
+  "reviewed_main_snapshot": "f6e3c9529bd8f1e450b5b7be42dfb9327211b1cc",
+  "origin_files": [
+    {"path": "tools/hcsn/closed_loop_flow_20261230/features.py", "bytes": 3828, "sha256": "2bef9d71454ceedf67caa736f68aec5030bc30d2b3e6f406764d12fb1f713a2a"},
+    {"path": "tools/hcsn/closed_loop_flow_20261230/model.py", "bytes": 8477, "sha256": "cc6afa38a32c76f948568aaa923f6bb7adf4b71ae339c52e73494b5d1c4ba408"},
+    {"path": "tools/hcsn/closed_loop_flow_20261230/cases.py", "bytes": 3562, "sha256": "7332e09500c1797bbfe5457b9d778e5cbd01df9abce33196d93882096300f4e8"},
+    {"path": "tools/hcsn/closed_loop_flow_20261230/PROTOCOL.json", "bytes": 7518, "sha256": "f80eb90b8588a99e7f32803054451d6e206c6043672fe0a8d4abd96e6c74e35f"},
+    {"path": "research/hcsn_free_boundary_flow_20261230/cloud/colab_closed_loop/closed_loop.json", "bytes": 234276, "sha256": "378d16110cb2b1c38a5418d74d0729ebaa2125452140f9baf0f3f2b796caf43a"}
+  ],
+  "origin_verification": "Original raw texts fetched at the fixed source commit; bytes and SHA256 recomputed without importing or executing scientific code.",
+  "reused_interval": {"path": "tools/hcsn/drift_weight_program_20261230/interval.py", "bytes": 10166, "sha256": "63f6290a9e9a94b7c848b779b5ecc5a54d66fe6d4ba19cef3dd44a1d733a0631", "outward_fraction_bits": 192},
+  "readout_hex": [["0x1.43a58a7a76e8bp-4", "0x1.148932d1c35e4p-1"], ["0x1.ba41ad827cc60p-2", "0x1.5f9e52739ebe8p-6"], ["0x0.0p+0", "0x1.0000000000000p+0"]],
+  "readout_raw_array_sha256": "fb79ed0d896594f66b79697c69198221a9fe56b386062ada7896d75c6f12276c",
+  "phase_order": ["near", "far", "recovery"],
+  "channel_order": ["normalized_call", "put_first_hit"],
+  "state_index": "3 * first_cell_phase + second_cell_phase",
+  "parameter_index": "4 * receiving_cell + 2 * source_cell + channel",
+  "inherited_features": ["exact stored binary64 Call/Put coefficients", "three-phase rate rule", "biases 1/16,-1/16", "weight box absolute W <= 1/16", "recovery rate one"],
+  "new_model_choices": ["explicit nine-state interacting CTMC", "instantaneous phase-conditioned rates", "H=0", "constant external input", "full joint law, no mean-field closure"],
+  "excluded_claims": ["exact stochastic realization of the old probability ODE", "calibrated continuous first-passage discretization", "memory-enabled joint process", "original 128-dimensional speech checkpoint law", "net training advantage", "native HIA execution before its independent receipts"]
+}
