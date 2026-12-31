@@ -54,6 +54,9 @@ const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 #[path = "hcsn_pen_runtime_tests.rs"]
 mod pen_tests;
 
+#[cfg(test)]
+#[path = "hcsn_lattice_runtime_tests.rs"]
+mod lattice_tests;
 
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
