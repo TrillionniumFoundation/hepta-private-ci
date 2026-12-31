@@ -1,0 +1,138 @@
+{
+  "schema": "hepta-runtime-job-start-index-diagnostic-v1",
+  "decision": "PARTIAL_CAUSAL_DIAGNOSIS",
+  "fixed_public_source_commit": "41091c355af0eb91dc3d9eff1bc72ef3944e4ac2",
+  "deployed_source_identity": null,
+  "confirmed_live_root_cause": null,
+  "cloud_routing_restored": false,
+  "functional_patch": null,
+  "source_only": true,
+  "observations": [
+    {
+      "id": "OBS-01",
+      "kind": "original_response",
+      "source": "ROOT_PROBES.original.json/cloud_compute_help_restored_start_original",
+      "message": "job start index unavailable; no new launch",
+      "remote_new_launch": "explicitly_refused_for_this_call",
+      "job_id": null
+    },
+    {
+      "id": "OBS-02",
+      "kind": "original_response",
+      "source": "ROOT_PROBES.original.json/runtime_jobs_inventory_restored_0",
+      "inventory_complete": false,
+      "validation_pending": true,
+      "total": null,
+      "empty_jobs_is_no_jobs_proof": false
+    },
+    {
+      "id": "OBS-03",
+      "kind": "original_response",
+      "source": "ROOT_PROBES.original.json/runtime_jobs_inventory_restored_1",
+      "message": "durable inventory source time budget exceeded; no partial inventory returned",
+      "failing_phase": null,
+      "whole_observation_total_timeout_proven": false
+    },
+    {
+      "id": "OBS-04",
+      "kind": "independent_single_read_only_call",
+      "source": "KNOWN_PUBLIC_BOOTSTRAP_READ.original",
+      "message": "request audit unavailable; dispatch refused",
+      "tool": "read_multiple_files",
+      "remote_file_read_reached": false,
+      "body_returned": false
+    },
+    {
+      "id": "OBS-05",
+      "kind": "original_public_launcher",
+      "source": "ROOT_PROBES.original.json/cloud_entry_rog_abs_restored",
+      "ordinary_route": "v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py",
+      "bootstrap_content_verified": false
+    },
+    {
+      "id": "OBS-06",
+      "kind": "original_old_job_status",
+      "source": "ROOT_PROBES.original.json/old_law_job_status_restored_original",
+      "job_id": "1a2c8d5593f-49c7-27a6b",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "proves_new_launch_available": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "SRC-01",
+      "fact": "Full cold host/key ownership lookup precedes new job identity and remote launch",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        4778,
+        4917
+      ]
+    },
+    {
+      "id": "SRC-02",
+      "fact": "Unknown/new key scans complete original records before host/key selection",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        1195,
+        1259
+      ]
+    },
+    {
+      "id": "SRC-03",
+      "fact": "Inventory filtering/page-size does not replace complete all-host source validation",
+      "source": "src/mcp/runtime/jobs_inventory_pending.rs",
+      "lines": [
+        250,
+        347
+      ]
+    },
+    {
+      "id": "SRC-04",
+      "fact": "request audit admission occurs before router.call; inner failures mostly collapse to one public message",
+      "sources": [
+        "src/mcp/server.rs:4099-4253",
+        "src/mcp/runtime/request_audit.rs:1670-1743"
+      ]
+    },
+    {
+      "id": "SRC-05",
+      "fact": "Exact start-index error literal not found in complete retrieved jobs.rs; live implementation not bound",
+      "source": "src/mcp/runtime/jobs.rs",
+      "whole_literal_checked": true
+    }
+  ],
+  "candidate_causes_only": [
+    "deployed start-index ownership/integrity/availability refusal",
+    "inventory initial membership or source-read or final-fence or publication step time budget",
+    "optional predecessor-owner replay gate",
+    "audit directory/inode/record/namespace/I/O/coordinator/blocking-worker failure"
+  ],
+  "forbidden_inferences": [
+    "jobs=[] plus pending means no jobs",
+    "configuration allow_execute means index healthy",
+    "inventory timeout proves start-index root cause",
+    "official main is deployed binary",
+    "new refusal proves historical unknown jobs never ran",
+    "read-only failure proves cloud account authentication failure"
+  ],
+  "actions": {
+    "h_read_only_calls": 1,
+    "h_starts": 0,
+    "h_lists": 0,
+    "h_health": 0,
+    "h_writes": 0,
+    "pty": 0,
+    "cloud_allocation": 0,
+    "project_or_math_calls": 0,
+    "git_ref_mutations": 0
+  },
+  "must_not_do": [
+    "replay unknown identities",
+    "invent alternative keys or shell routes",
+    "drop original history",
+    "weaken complete-record validation",
+    "change credentials/permissions/policy"
+  ]
+}

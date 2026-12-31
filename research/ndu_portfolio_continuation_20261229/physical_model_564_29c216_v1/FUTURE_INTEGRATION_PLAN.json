@@ -1,0 +1,59 @@
+{
+  "schema": "ndu.four-coordinate.future-integration-plan.v1",
+  "source_only": true,
+  "actual": null,
+  "root_execution_admission": false,
+  "producer_generation": null,
+  "scope": "Only a future finite synthetic exact graph run after independent source review and a separate resource/lifecycle registration.",
+  "inputs": {
+    "file": "FIXED_INPUTS.json",
+    "sha256": "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+    "theta_registry_count": 13,
+    "allowed_registered_theta_only": true
+  },
+  "generation": {
+    "maximum_build_graph_calls": 13,
+    "maximum_complete_graph_serializations": 13,
+    "maximum_nodes": 7332,
+    "maximum_actions": 10582,
+    "maximum_reset_actions": 1898,
+    "maximum_flow_actions": 1352,
+    "maximum_atoms": 5408,
+    "all_three_primitive_directions_saved_at_every_graph": true,
+    "formula_scope": "conditional on fixed history, exact Fraction"
+  },
+  "preservation": {
+    "all_complete_graphs": true,
+    "no_equal_value_merge": true,
+    "no_discard_unselected_actions": true,
+    "no_clip_or_truncate": true,
+    "per_registered_graph_raw_cap_bytes": 16777216,
+    "all_13_graph_raw_reservation_bytes": 218103808,
+    "general_64bit_theta_graph_raw_cap_bytes": 33554432,
+    "additional_value_gradient_negative_source_lifecycle_caps": null
+  },
+  "execution_budget": {
+    "host": null,
+    "work_seconds": null,
+    "close_seconds": null,
+    "absolute_seconds": null,
+    "cpu_soft_seconds": null,
+    "cpu_hard_seconds": null,
+    "address_space_bytes": null,
+    "total_storage_bytes": null,
+    "reason": "Primitive byte/structure bounds do not establish Python memory/CPU or complete downstream output budget; the actual runner must separately register these."
+  },
+  "normal": null,
+  "further_qualification": {
+    "primitive_reader": "independently verify original graph equations, complete histories, clock/resources/fees, all 3 total derivatives without importing physical_model",
+    "risk": "independent outward roots, all legal actions, own children, beta0 separately",
+    "gradient": "own-policy moment forward vs scalar NDU reverse using total primitive directions; local physical VJP if separately implemented must not double-count",
+    "closed_form_oracle": "root d09c90fadf878ebe46fe1bc393bd2fce89837bb1 remains a separately reviewed future source, not part of this primitive implementation",
+    "fd": "12 additional registered parameter points; interval consistency is not a rigorous derivative truncation bound",
+    "original_tasks": "c76 Q1..Q8 and N01..N12 not marked passed here"
+  },
+  "new_project_function_calls_this_authoring": 0,
+  "new_mathematical_function_calls_this_authoring": 0,
+  "new_H_calls_this_authoring": 0,
+  "git_refs_modified": false
+}

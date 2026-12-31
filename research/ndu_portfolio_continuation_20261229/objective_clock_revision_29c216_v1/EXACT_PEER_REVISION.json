@@ -1,0 +1,37 @@
+{
+  "schema": "ndu.utility-origin.paper-exact-peer-revision.v1",
+  "old": {
+    "bytes": 8462,
+    "sha256": "4b8d07586ac8988c8feeff15ee0aa00e5e64567fd2fd190362e255b48109ab58",
+    "git_blob_sha": "b0c42c68791e6883d387d64b905bf6f1e4adf14b"
+  },
+  "final": {
+    "bytes": 9391,
+    "sha256": "4cbe8c7830f9387a19e3f95d401cb8c2a2ebcd45c45d5e8468793f13951607c7",
+    "git_blob_sha": "69bdbee8008347896c9df443cc9ac732d08fd0f7"
+  },
+  "replacements": [
+    {
+      "before": "命题：设某次等待不改变输出、可用信息或外生环境；等待后的任一条件 continuation 策略都能在当前状态直接执行，且其可行性和未来费用不更差。令 W 为其中最佳可转移策略的当前值，也允许当前立即 Stop。设该等待动作前置费用 c_pre>=0、每个分支后置费用至少 c_min>=0。则在 gamma=1 下，",
+      "after": "命题：对等待后的每个条件分支 i 及其 continuation 策略，要求存在一个由当前可见信息确定的策略转移映射。映射须保留完整条件续程树的名义联合 law、h/beta/gamma 和可见信息结构，保留全部动作可行性，使终端质量不降低、未来逐项费用不增加。允许用已明确证明的逐层支配替代精确同构。仅仅动作表在当前合法且费用不更高，不足以满足这一条件。记转移后策略当前值为 U_i，原等待后策略值为 V_i；令 W=max{U_i,当前立即 Stop 的值}。设等待动作前置费用 c_pre>=0、每个分支后置费用至少 c_min>=0。则在 gamma=1 下，"
+    },
+    {
+      "before": "证明：可转移性给 V_i<=W。逐分支减去 c_post_i>=c_min，再用保序和常数保持即得结论。若策略集合有限，W 为某个可执行策略取得；更一般情形可用 supremum 和 epsilon 最优策略陈述。没有把未来随机信息提前提供给当前策略。",
+      "after": "证明：对转移后的完整条件续程树按有限 rank 归纳；同一名义 law 与风险参数、终端质量和费用的逐层支配，经保序给 U_i>=V_i。有限分支的 W 是一个当前可执行策略的值；选择它只使用当前可见信息及预先确定的策略值，不能先观察尚未发生的等待分支。逐分支有 V_i-c_post_i<=W-c_min，再用保序和常数保持即得结论。若允许无限策略集合，可用 supremum 与 epsilon 最优策略表述相应界，不能在未证取得时声称严格最优选择已存在。"
+    },
+    {
+      "before": "可转移性是实质条件。等待若带来新观测、外生状态变化、能量恢复，或改变一个真实时间约束，便不属于该无操作命题；这种等待可能有正价值。固定图的 Reset 也不被一概判定无用，它可以改变工作状态。",
+      "after": "完整可转移性是实质条件。即使等待前后当前 raw、信息和外生环境相同，若内部 ready flag 改变未来同一动作的输出质量，完整续程支配也未必成立。等待若带来新观测、外生状态变化、能量恢复、工作状态改善，或改变一个真实时间约束，可能有正价值。固定图的 Reset 不被一概判定无用，它可以改变工作状态。"
+    },
+    {
+      "before": "对于目标学习，完整参数梯度同样包含质量、条件 law、费用和终端时间分布的影响。去掉 law 导数或把 origin detach 会使这个分解的梯度不再完整；反过来，完整梯度也不能替代目标选择本身。",
+      "after": "对于目标学习，完整参数梯度须按实际参数依赖处理质量、条件 law、费用和终端时间分布。若 law 或 origin 随所训练参数改变，公式应保留相应链式项；特定点的贡献仍可能恰为零。若使用固定经验 p，或 origin 与训练参数无关，则相应导数严格为零，value-only 路径在该特例合法。不能将这一特例套到本共享 theta 模型，也不能用完整梯度替代目标选择本身。"
+    }
+  ],
+  "all_other_bytes_unchanged": true,
+  "fixed_model_contract_or_actual_modified": false,
+  "reviewer_findings": [
+    "Require adapted complete continuation law/quality/cost transfer, not just legal action labels.",
+    "Retain legitimate fixed empirical law / parameter-independent origin cases."
+  ]
+}

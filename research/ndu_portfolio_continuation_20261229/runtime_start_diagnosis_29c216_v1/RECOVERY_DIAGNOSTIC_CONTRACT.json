@@ -1,0 +1,51 @@
+{
+  "schema": "proposed-redacted-management-diagnostic-v1",
+  "status": "DESIGN_ONLY_NOT_AN_EXISTING_API_OR_DISPATCH_NORMAL",
+  "deployment_binding_required": true,
+  "scope": "same failed request only; no unrelated job/request content",
+  "fields": {
+    "stage": "one of audit_admission,owner_predecessor,current_registry_lookup,inventory",
+    "build_identity": "public release/commit/binary descriptor or null",
+    "call_correlation": "exact already-owned request identity or null",
+    "safe_cause": "closed enum, no raw Error display",
+    "errno": "integer or null",
+    "elapsed_milliseconds": "strict nonnegative integer",
+    "verified_record_count": "strict nonnegative integer or null",
+    "verified_source_bytes": "strict nonnegative integer or null",
+    "total_records_known": "boolean",
+    "source_epoch_stable": "boolean or null",
+    "limit_kind": "step_wall,total_wall,source_bytes,retained_bytes,record_count,inode,schema,identity,queue,other",
+    "limit_value": "integer or null",
+    "used_value": "integer or null",
+    "intent_state": "not_entered,durable,unknown",
+    "remote_launch_state": "not_entered,entered,unknown"
+  },
+  "never_export": [
+    "credentials",
+    "raw request argv/env/stdin",
+    "unrelated job metadata",
+    "private root paths",
+    "headers/tokens",
+    "raw inner errors"
+  ],
+  "preserve_invariants": [
+    "no new intent/launch during observation",
+    "same absolute budgets",
+    "all original bytes/schemas before successful absence",
+    "no cache-miss-as-absence",
+    "same membership/epoch fences",
+    "no clock renewal by polling"
+  ],
+  "regression_design_only": [
+    "Force each proposed typed cause and verify only the approved fields cross the public boundary.",
+    "Verify tracing failure, blocked subscriber and dropped events never change admission or launch decision.",
+    "Cold missing key with unrelated invalid original must refuse, not return absence.",
+    "Pending inventory with zero rows remains incomplete; test timeout in membership/raw/final-fence/publication separately.",
+    "Change an already captured original and require refusal; additions follow the explicit captured/strict protocol.",
+    "Known original key remains the same identity; no alternative key, shell or host can bypass predecessor ownership.",
+    "Large integer metadata is retained as original text and parsed as exact integer where required."
+  ],
+  "executed": false,
+  "tests_passed": null,
+  "operator_authorization": null
+}
