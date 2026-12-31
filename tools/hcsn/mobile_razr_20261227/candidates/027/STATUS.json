@@ -13,7 +13,7 @@
   },
   "qualification": {
     "host_java_declarations_compiled": true,
-    "java_wrapper_compiled": false,
+    "java_wrapper_compiled": true,
     "android_build_executed": false,
     "arm_jni_link_executed": false,
     "device_027_execution": false,
@@ -23,7 +23,10 @@
     "full_rsi_qualified": false,
     "native_jni_bridge_scope_host_syntax_compiled": true,
     "original_r4_four_source_derivation_replayed": true,
-    "original_task_owner_survival_and_reconciliation_qualified": false
+    "original_task_owner_survival_and_reconciliation_qualified": false,
+    "original_phone_stem_exactly_reproduced": true,
+    "original_constant_components_qualified": true,
+    "native_host_contract_and_jni_fixture_compiled": true
   },
   "execution_limits": {
     "new_phone_operations_in_this_checkpoint": 0,
@@ -35,8 +38,8 @@
     "main_or_cover_input_authority": false
   },
   "access_state": {
-    "device_connector": "tunnel client unavailable",
-    "development_executor": "offline",
+    "device_connector": "gateway 404 tunnel_client_not_seen; no fresh phone observation",
+    "development_executor": "restored; local HOST execution available",
     "latest_background_setup_cleanup": "unknown until original identity reconciliation"
   },
   "source_recovery": {
@@ -44,7 +47,7 @@
     "native": "Six native bridge sources plus four exact R4 derived interfaces and JNI source. Actual HOST syntax and derivation replay passed; QNN/NDK linking and Android execution not performed."
   },
   "remaining": [
-    "Execute current HOST native/JNI concurrency and Java failure-boundary tests, retaining original results",
+    "Complete native HOST execution and original-owner survival tests; keep synthetic UID fixtures separate from real UID admission",
     "Finish actual App holder, library pins, profile/configuration and shared native admission",
     "Keep the original task owner alive for pending cleanup and wire actual Stop/reconciliation without releasing unknown resources",
     "Build and inspect with the original Android/NDK/QNN toolchain",
@@ -72,7 +75,7 @@
       "native-owner-contracts",
       "java-failure-contracts"
     ],
-    "status": "CURRENT_FOUR_JOB_REVISION_CONFIGURED_NOT_EXECUTED",
+    "status": "FOUR_JOB_GITHUB_RUN_QUEUED_NO_EXECUTED_STEPS_OBSERVED",
     "previous_two_job_run": {
       "run_id": 53052539814,
       "head_sha": "fa7fba78336e98fc22cf77858afac5dc781799cb",
@@ -80,15 +83,51 @@
       "observed_conclusion": null,
       "observed_at_utc": "2026-12-31T23:17:52Z"
     },
-    "phone_or_android_qualification": false
+    "phone_or_android_qualification": false,
+    "current_four_job_run": {
+      "run_id": 53055082267,
+      "head_sha": "fd1f4135ee4631dbc7097f9c2d373298fc2acaf3",
+      "observed_status": "queued",
+      "observed_conclusion": null,
+      "executed_steps_observed": 0
+    }
   },
   "host_contracts": {
     "native_source_manifest": "native/host-tests/HOST-SOURCE-MANIFEST.json",
-    "java_source_manifest": "java/host-tests/HOST-TEST-SOURCES-r2.json",
+    "java_source_manifest": "java/host-tests/HOST-TEST-SOURCES.json",
     "java_case_count_expected": 46,
-    "native_backend_fixture": "explicit synthetic backend; production registry and actual kernel UID in HOST child",
+    "native_backend_fixture": "explicit synthetic backend; default execution requires actual kernel UID >= 10000",
     "java_backend_fixture": "failure-only JNI, separate explicit android.os HOST ports",
-    "actual_new_tests_executed": false,
-    "full_app_owner_recovery_qualified": false
+    "actual_new_tests_executed": true,
+    "full_app_owner_recovery_qualified": false,
+    "java_actual_passed_cases": 46,
+    "native_actual_uid_path_status": "HOST compile and link passed; execution refused for kernel UID 1000 without sudo"
+  },
+  "local_host_results": {
+    "original_stem": {
+      "passed": true,
+      "result": "qualification/ORIGINAL-STEM-REPRODUCTION.original.json",
+      "runtime_identity_override": false,
+      "original_phone_asset_sha256": "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+    },
+    "java_failure_contracts": {
+      "passed": true,
+      "case_count": 46,
+      "result": "qualification/JAVA-FAILURE-CONTRACTS.actual.summary.json",
+      "android_execution": false
+    },
+    "constant_components": {
+      "passed": true,
+      "case_count": 18,
+      "result": "qualification/ORIGINAL-CONSTANT-COMPONENTS.actual.summary.json",
+      "actual_full_pipeline": "NOT_EXECUTED"
+    },
+    "independent_record_review": {
+      "passed": true,
+      "checks": 69,
+      "result": "qualification/INDEPENDENT-VERIFICATION.json",
+      "tests_reexecuted": false
+    },
+    "new_phone_operations": 0
   }
 }

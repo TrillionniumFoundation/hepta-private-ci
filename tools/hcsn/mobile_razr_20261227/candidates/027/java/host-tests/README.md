@@ -38,3 +38,8 @@ A successful result proves only the 46 listed HOST failure/parser tests. It does
 not prove App integration, Android execution, native QNN behavior, HTP precision,
 the 64-candidate deadline, surviving original-owner reconciliation, or a business
 task. The App cleanup-caller ownership path remains a separate required gate.
+
+If the runtime image has a real compiler module but omits JNI headers, supply
+--jni-include pointing to the exact original OpenJDK21u jni.h and linux/jni_md.h.
+Their two frozen Git objects, byte counts and SHA256 values are checked and the
+headers are snapshotted. This option does not claim to provide an Android NDK.

@@ -55,6 +55,19 @@ TEST_INPUTS = {
 JSON_IDENTITIES_SHA256 = "3774ab926954208db520c10e0c49ac7133566a78d5ecbd384554461fe66d5d71"
 DENSE_KERNEL = {"bytes":469,"sha256":"6f79bf2d676fe0a3d1c13c4552ccbeb65d9d4664998726248d3f26b557270241"}
 
+PINNED_JDK21U_HEADERS = {
+  "jni.h": {
+    "bytes": 76018,
+    "sha256": "99e64ebbe749e6df284f852f11b3c73f6ea97baf15120428f40f887fe0616e61",
+    "git_blob": "c85da1bc67f2e86f6d86644bf28511c1a4b6adc1"
+  },
+  "linux/jni_md.h": {
+    "bytes": 2208,
+    "sha256": "88cb5c33e306900dd35a78d5a439087123b8e91b0986bb5acb42cc9bd2fcc42e",
+    "git_blob": "6e583da7147e762f5ebb9789b23257d3aeef4694"
+  }
+}
+
 def need(ok, why):
     if not ok:
         raise RuntimeError(why)
@@ -80,6 +93,7 @@ def main():
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--json-identities", type=Path,
                         default=Path(__file__).resolve().parent/"AOSP-JSON-SOURCE-IDENTITIES.json")
+    parser.add_argument("--jni-include", type=Path, help="optional exact original OpenJDK21u HOST header sources")
     args = parser.parse_args()
     output = args.out.absolute()
     need(not output.exists(), "fresh owned HOST output directory required")
@@ -153,10 +167,23 @@ def main():
         cc = Path(shutil.which("cc") or "").resolve(strict=True)
         need(java.is_file() and cc.is_file(), "actual Java and C toolchain required")
         jdk = Path(os.environ.get("JAVA_HOME",str(java.parent.parent))).resolve(strict=True)
-        need((jdk/"include/jni.h").is_file() and (jdk/"include/linux/jni_md.h").is_file(),
+        include = jdk/"include"
+        header_origin = "INSTALLED_JDK"
+        if args.jni_include is not None:
+            include = output/"inputs"/"openjdk21u-headers"
+            for name,pin in PINNED_JDK21U_HEADERS.items():
+                data = read_pin(args.jni_include/name,pin)
+                blob = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+                need(blob == pin["git_blob"], "original OpenJDK HOST header Git object differs")
+                snapshot(args.jni_include/name,"openjdk21u-headers/"+name,pin)
+            header_origin = "PINNED_ORIGINAL_OPENJDK21U_SOURCE_HOST_ONLY"
+        need((include/"jni.h").is_file() and (include/"linux/jni_md.h").is_file(),
              "real JDK JNI headers required")
         record["toolchain"] = {"java":str(java),"java_sha256":digest(java.read_bytes()),
-                               "cc":str(cc),"cc_sha256":digest(cc.read_bytes()),"jdk":str(jdk)}
+                               "cc":str(cc),"cc_sha256":digest(cc.read_bytes()),"jdk":str(jdk),
+                               "jni_include":str(include),"jni_headers_origin":header_origin,
+                               "jni_header_sha256":digest((include/"jni.h").read_bytes()),
+                               "jni_md_sha256":digest((include/"linux/jni_md.h").read_bytes())}
         command("java-version",[java,"-version"],30)
         command("compiler-version",[java,"-m","jdk.compiler/com.sun.tools.javac.Main","-version"],30)
         javac = [java,"-m","jdk.compiler/com.sun.tools.javac.Main"]
@@ -173,7 +200,7 @@ def main():
                 "-classpath",json_classes,"-h",headers,"-d",classes,*sources,*ports,suite],90)
         library = output/"libhepta_host_failures_only.so"
         command("compile-failure-only-jni",[cc,"-std=c11","-fPIC","-shared","-Wall","-Wextra","-Werror",
-                "-I"+str(jdk/"include"),"-I"+str(jdk/"include/linux"),"-I"+str(headers),
+                "-I"+str(include),"-I"+str(include/"linux"),"-I"+str(headers),
                 tests["native/failure_only_jni.c"],"-o",library],60)
         result_path = command("run-host-java-tests",[java,"-Xcheck:jni","-cp",str(classes)+os.pathsep+str(json_classes),
                 "org.trillionnium.hepta.hcsn.renewal.HtpJavaHostTests",library],60)
