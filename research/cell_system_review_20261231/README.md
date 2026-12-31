@@ -147,3 +147,7 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 [总审计第11节](CELL_SYSTEM_REVIEW_ZH.md)接续有限额度6328检查、536状态及全部20件发布读回，归并三个源码候选：[Objective真实输入PR8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)、[typed/split Reader PR8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)、[current-cut聚合PR8919](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8919)。2026-12-31 23:33 UTC原CI仍queued，三者不在Rust已编译资格内。Stage12的[独审](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/23e8fb29c3aa42a39e4355f886eb11e40f3fb220/research/cell_system_review_20261231/STAGE12_R1_INDEPENDENT_REVIEW_ZH.md)保留6个portable测试的未执行状态。
 
 [有限观察预算/时钟审查](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)及[33源索引](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_SOURCE_INDEX.json)确认已有AuthBus预算owner，定位有效观察接受关系的缺口。费用结算、成功观察数、尝试、pending及绝对deadline分别保留；Program no-match不是派发前拒绝。新分析不创建第二个owner，也不新增科学或native执行。[验证第32节](VALIDATION.md)说明当前状态。
+
+## PRED 原失败族的实际诊断调用
+
+[冻结诊断与当前状态](pred_old_panel_diagnostic/README_ZH.md)保存R1三份源码、完整协议、R0/R1原文及root源码审查。唯一实际调用已经启动；执行器随后断连，原外层终态待核，实际完成量保持未知。它选择512条已见记录补逐步联合态，不是新holdout、不改权重和原十族门；[执行观察](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)禁止把断连记为失败、通过或零计算。当前不得重派原调用。

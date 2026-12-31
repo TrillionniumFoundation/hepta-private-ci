@@ -388,3 +388,11 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 三个未合并源码候选按各自固定head保留：PR8916 c8ea58d13037de322383c1380ee290b516aa3ade（4测试），PR8918 2ae29c0216dc18a16a35a51713df8589b880a835（2portable+6Linux测试），PR8919 23e8fb29c3aa42a39e4355f886eb11e40f3fb220（6portable测试）。2026-12-31 23:33 UTC各原blocking-ci仍queued：53048257875、53051483555、53054664040。无重派/取消、无Rust或格式门通过声明。新Stage12 R1完成production、测试、4原文件补丁和原语义的独立静审及10件完整读回；未用静审替代编译。
 
 总审计第11节另记录并发18a7c41的NDU V6：旧四模态JointOwner实际事务与新只读family、有号DAG源码分别保留资格。读取并发报告不产生新的模型或native执行。原private运行回执已在Library同一文件第3版保留，75个旧成员逐字不变，加原有限额度执行回执和公开发布/CI观察；未把私有原件推到Git。
+
+## 33. PRED 原失败族R1：已启动，原终态未观察
+
+[R1冻结包](pred_old_panel_diagnostic/R1_DELIVERY_MANIFEST.json)包含8件源码/协议/执行前记录，63424B；加manifest、完整R0/R1源码transport及原启动观察共11件211224B。Root全文读R0三源码/协议及R1最小diff，实际核8件本地bytes/SHA；结构比较确认仅sources/revision/supersedes/revision_changes变化，科学预算、oracle、scoring与原协议一致。R1修复提前禁用bytecode、独立核终端/原baseline元数据、最终回执后复检截止三个边界。
+
+唯一实际调用已启动，初始和第一次同身份轮询为running；随后exec-server断连，45秒恢复超时。**原outer exit、是否实验超时、actual科学调用数、completed_rows和accepted均为null/未知。** 传输错误不是科学失败证据，不补跑、不改预算、不将其计为0科学。后续必须只取原调用的外层终态与原输出。
+
+预注册数据为两个旧失败族512记录/256镜像对/32768观察；原regime actor、原权重、已知律oracle、概率域独立保存态核对、全部数组和成本均固定。CPU180秒/main截止240秒/外层245秒/总输出64MiB保持原值。原STATUS/协议/manifest的0执行字段是启动前冻结快照；当前观察另在[EXECUTION_OBSERVATION_R1.json](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)。没有新holdout、candidate训练、HIA资格或生产adoption。
