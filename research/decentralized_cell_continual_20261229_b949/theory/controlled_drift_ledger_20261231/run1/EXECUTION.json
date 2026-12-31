@@ -1,0 +1,86 @@
+{
+  "source_commit": "dda22492fbf09716310c5bd915d485ec9eeb4e22",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-E",
+    "-B",
+    "/home/agent/hepta-drift-ledger-b949/check_reference.py"
+  ],
+  "started_at_utc": "2026-12-31T07:18:27.094866+00:00",
+  "ended_at_utc": "2026-12-31T07:18:28.320833+00:00",
+  "source_before": {
+    "EXECUTION_INTENT.json": "e1dab890659f253e054f6fbf71204bff7e2c4f249f6fe973254fe1f3504b2a69",
+    "IMPLEMENTATION_AND_PROOF_ZH.md": "75e8d5e76919caad04523b9d5f955af31ac98f0bf1441757eeeae57f949bf6af",
+    "LIBRARY_EXPORTS.rs.fragment": "d0997d353f7c5cdf61eb7565368cf2b7c278b396f4f893e85b998ce8d71c52cb",
+    "RUNTIME_PIN.json": "d4b36a2ba4d705b1f656290c3e641501102a2e476b10f7dd7bed210811cc62a5",
+    "RUNTIME_READ_RECEIPT.json": "c350e28e3534d83fc369c5603dac3ebb7d766b187383546fa7534b708fcf5f6c",
+    "check_reference.py": "80ac3101b301f633952e7526dda06a1c249212d51e0666878043ed263aa54e0d",
+    "drift_reference.py": "0d7d9fa43440836617906b88e1a98e6fb40f5edd958b11ddf3f0966f07cdfbe4",
+    "research_drift_ledger.rs": "49063055adb17ee8cf83cb8358665a309b665ee1407cafcdda53123984ce737d",
+    "research_drift_ledger_tests.rs": "e4262c3b0b7325a5e52497e361f1afc99e36212d9f174454aeebe20653ddbebd",
+    "run_reference_once.py": "75ddd1cd5506b751dc05d4034af1e5e2efdfe967cd5a8b2ee3a8a8785177c9ea",
+    "SOURCE_MANIFEST.json": "32e438b1914e79dd49fa156341c381879d16cef34c8e6caba80d3385b9436c06"
+  },
+  "source_after": {
+    "EXECUTION_INTENT.json": "e1dab890659f253e054f6fbf71204bff7e2c4f249f6fe973254fe1f3504b2a69",
+    "IMPLEMENTATION_AND_PROOF_ZH.md": "75e8d5e76919caad04523b9d5f955af31ac98f0bf1441757eeeae57f949bf6af",
+    "LIBRARY_EXPORTS.rs.fragment": "d0997d353f7c5cdf61eb7565368cf2b7c278b396f4f893e85b998ce8d71c52cb",
+    "RUNTIME_PIN.json": "d4b36a2ba4d705b1f656290c3e641501102a2e476b10f7dd7bed210811cc62a5",
+    "RUNTIME_READ_RECEIPT.json": "c350e28e3534d83fc369c5603dac3ebb7d766b187383546fa7534b708fcf5f6c",
+    "check_reference.py": "80ac3101b301f633952e7526dda06a1c249212d51e0666878043ed263aa54e0d",
+    "drift_reference.py": "0d7d9fa43440836617906b88e1a98e6fb40f5edd958b11ddf3f0966f07cdfbe4",
+    "research_drift_ledger.rs": "49063055adb17ee8cf83cb8358665a309b665ee1407cafcdda53123984ce737d",
+    "research_drift_ledger_tests.rs": "e4262c3b0b7325a5e52497e361f1afc99e36212d9f174454aeebe20653ddbebd",
+    "run_reference_once.py": "75ddd1cd5506b751dc05d4034af1e5e2efdfe967cd5a8b2ee3a8a8785177c9ea",
+    "SOURCE_MANIFEST.json": "32e438b1914e79dd49fa156341c381879d16cef34c8e6caba80d3385b9436c06"
+  },
+  "source_unchanged": true,
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "optimize": 0,
+    "scope": "Executable and version pin; no model or Rust execution"
+  },
+  "runtime_binary_before": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "runtime_binary_after": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "returncode": 0,
+  "timed_out": false,
+  "output_bytes": 539,
+  "output_limit_is_post_execution_check": true,
+  "elapsed_seconds": 1.2260116550005478,
+  "child_result": {
+    "status": "passed",
+    "anchors": {
+      "new_sample_units": 27,
+      "exact_drift": "27/88",
+      "outward_radius": [
+        3,
+        8
+      ]
+    },
+    "refusal_cases": 21,
+    "binary_law_prefixes": 55550,
+    "complete_law_paths": 50000,
+    "calls": {
+      "advance": 55573,
+      "radius": 51661
+    },
+    "negative_unsampled_control_detected": true,
+    "max_update_sum_below_2_power_51": true,
+    "rust_tests_executed": 0,
+    "model_calls": 0,
+    "sampling_experiments": 0,
+    "elapsed_seconds": 1.0486425689996395,
+    "scope": "Exact arithmetic and finite path invariant only; no true-law drift estimate or statistical data."
+  },
+  "child_json_error": null,
+  "stdout_sha256": "968ce8df701f45879a233ffa075f46d8292cd92ed3c72e8ce3a524990d7839b7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "new_rust_tests": 0,
+  "new_models": 0,
+  "new_solvers": 0,
+  "tests_after_format": false,
+  "accepted": true
+}
