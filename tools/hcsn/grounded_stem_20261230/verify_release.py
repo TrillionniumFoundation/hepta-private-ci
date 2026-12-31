@@ -13,6 +13,7 @@ else:
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
+    "fourteen.sha256": "b62ecb514c13e1f973e524dcb8bf887ae7bef2d736d5ed0d1f0a40a45635fbfb",
     "thirteen.sha256": "44d221435e878aadc796a81ed3fb680101faff0b272af815f485608bac9e360e",
     "twelve.sha256": "04e986e55f3a3fab6aa32b77b9ab793d48b62240576846d7c8e74ffdde30f3c5",
     "ALARM_FROZEN.sha256": "c2dde97840d3b0e7efe29df20fca962c0c2ba390bf35a9b2efc9d16fda1b79ac",
