@@ -1,7 +1,35 @@
 {
-  "schema": "hepta.hcsn.r15.financial-science-sources.v1",
-  "driver_source_commit": "7883ea30eff7ac4b747c76b915f725e2df631d3b",
+  "driver_source_commit": "b95356dba05084d4cecd4fb625b8f62ca908c05c",
+  "inputs": {
+    "COMPACT_FIELD.json": {
+      "bytes": 1003249,
+      "sha256": "7871f2217a41c5f855de1645ea0c172acc7560f6071bc800e75afc18fb8288eb"
+    },
+    "DOMAIN_RESULTS.json": {
+      "bytes": 597456,
+      "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
+    },
+    "R11_RESULTS.json": {
+      "bytes": 179016,
+      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+    },
+    "VERIFICATION_RESULT.json": {
+      "bytes": 11081,
+      "sha256": "b1196aa544f094d0b4a9c5fdff5735ab82ef4fddd42523e27e3399664891db52"
+    }
+  },
   "library_source_commit": "bc30591efa8d295a93e47aa710b5625aaf0603f1",
+  "planned_resources": {
+    "file_bytes": 3137536,
+    "journal_events": 1500,
+    "journal_parts": 9,
+    "single_cpu": true,
+    "total_bytes": 31457280,
+    "worker_AS_bytes": 805306368
+  },
+  "schema": "hepta.hcsn.r15.financial-science-sources.v1",
+  "scientific_execution": "not_started",
+  "shared_scientific_seconds": 120,
   "sources": {
     "tools/hcsn/clock_shape_operator_20261231_r15/clock_shape.py": {
       "bytes": 11134,
@@ -20,8 +48,8 @@
       "sha256": "f261a684d295fae44bbda076b700980aa057718e9b684c7b3f2a94e04aca7807"
     },
     "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/qualify.py": {
-      "bytes": 35223,
-      "sha256": "1989317b551499e98c72866369a8b2e53cca0da6fb551f262d634f373c595bcb"
+      "bytes": 35303,
+      "sha256": "51e7f3aea3d413c444a9a6d9b08147f39ffda635314d5e12a61d58a04702a663"
     },
     "tools/hcsn/parameter_taylor_field_20261231_r14/error_kernels.py": {
       "bytes": 11168,
@@ -31,33 +59,5 @@
       "bytes": 20550,
       "sha256": "29895a9825680da3dc35aad3e7b4b6132c493bce864a7f22db6f5b2f49272476"
     }
-  },
-  "inputs": {
-    "COMPACT_FIELD.json": {
-      "bytes": 1003249,
-      "sha256": "7871f2217a41c5f855de1645ea0c172acc7560f6071bc800e75afc18fb8288eb"
-    },
-    "VERIFICATION_RESULT.json": {
-      "bytes": 11081,
-      "sha256": "b1196aa544f094d0b4a9c5fdff5735ab82ef4fddd42523e27e3399664891db52"
-    },
-    "R11_RESULTS.json": {
-      "bytes": 179016,
-      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
-    },
-    "DOMAIN_RESULTS.json": {
-      "bytes": 597456,
-      "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
-    }
-  },
-  "shared_scientific_seconds": 120,
-  "planned_resources": {
-    "worker_AS_bytes": 805306368,
-    "single_cpu": true,
-    "file_bytes": 3137536,
-    "total_bytes": 31457280,
-    "journal_parts": 9,
-    "journal_events": 1500
-  },
-  "scientific_execution": "not_started"
+  }
 }
