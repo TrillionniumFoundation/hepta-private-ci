@@ -953,6 +953,44 @@ def positive_report(path, count):
         require(value.get("raw_abi_passed") is True and value.get("machine_code_execution") is True
                   and value.get("retries") == 0, "LocalShadow execution evidence did not pass")
         observed = total
+    control_schemas = {
+        "codex.hia.control-prepare-plan-abi.v1": ("raw_frame_cases", "original-frame", False),
+        "codex.hia.control-ndu-binding-abi.v1": ("raw_frame_cases", "original-frame", True),
+        "codex.hia.control-collect-snapshot-abi.v1": ("raw_frame_cases", "original-frame", True),
+        "codex.hia.control-finalize-abi.v1": ("whole_object_cases", "original-whole-object", True),
+        "codex.hia.control-grant-requests-abi.v1": ("whole_object_cases", "original-whole-object", True),
+    }
+    if (count == "native_calls" and type(value.get("schema")) is str
+            and value["schema"] in control_schemas):
+        # These existing producers retain every domain count and a separately
+        # verified total. Preserve the report and admit only their exact schema.
+        cases_field, original_group, output_extent = control_schemas[value["schema"]]
+        groups = {"concurrent", "full-capacity", "malformed", "short-output",
+                  "source-extent", "workspace-extent", original_group}
+        if output_extent:
+            groups.add("output-extent")
+        if value["schema"] == "codex.hia.control-grant-requests-abi.v1":
+            groups.add("maximum-shape-rejections")
+        require(type(observed) is dict and set(observed) == groups,
+                f"control native call groups differ: {path}")
+        require(all(type(number) is int and number > 0 for number in observed.values()),
+                f"control native call counts must be positive integers: {path}")
+        total, verified = value.get("native_call_total"), value.get("verified_native_calls")
+        require(type(total) is int and type(verified) is int
+                and total == verified == sum(observed.values()),
+                f"control total, verified calls and complete grouped counts differ: {path}")
+        cases, typed = value.get(cases_field), value.get("typed_cases")
+        require(type(cases) is int and cases > 0 and type(typed) is int and typed > 0
+                and observed[original_group] == 2 * cases,
+                f"control original cases do not cover both native exports: {path}")
+        if cases_field == "whole_object_cases":
+            require(typed == cases, f"control whole-object and typed case counts differ: {path}")
+        require(all(value.get(name) is True for name in (
+                    "raw_abi_passed", "machine_code_execution", "original_profiles_equal"))
+                and all(type(value.get(name)) is int and value[name] == 0
+                        for name in ("retries", "skipped")),
+                f"control execution evidence did not pass without skips or retries: {path}")
+        observed = total
     if count == "checks" and isinstance(observed, list):
         # Current build admission records both accepted inputs and successful
         # rejection cases. accepted=False is an expected outcome, not a failure.

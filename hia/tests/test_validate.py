@@ -164,6 +164,167 @@ class ValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate.positive_report(report, "native_calls")
 
+    def control_grouped_reports(self):
+        # Exact consumed-field projections of original M8da AI395 reports.
+        # Complete immutable reports retain these SHA256 identities; replaying
+        # their fields is an admission regression, not a new native execution.
+        # prepare-plan: 1f93353adb206f8ee5a0c54a4ce4b4334b3a39f63540e5049b4dbb6d03b4d98e
+        # ndu-binding: 08f2dea2fec47e9f5555906870579e02e83fe50d8df9e4df77e92f52460e5bf1
+        # collect-snapshot: 0647823652cc7df2db40ecafd13440af6249f798e854e604636912c1eafed3d6
+        # finalize: 73635ef7a7be25850d5e266da9644d86dec8cf7664eee490adb06315aa3b975f
+        # grant-requests: 9dc5162dadadbde98949880627c6d7c589333a5f8f065bd234848de8fe53eed0
+        rows = (('prepare-plan',
+          'raw_frame_cases',
+          153,
+          71,
+          {'concurrent': 16,
+           'full-capacity': 24,
+           'malformed': 544,
+           'original-frame': 306,
+           'short-output': 40,
+           'source-extent': 56,
+           'workspace-extent': 40}),
+         ('ndu-binding',
+          'raw_frame_cases',
+          159,
+          134,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 208,
+           'original-frame': 318,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}),
+         ('collect-snapshot',
+          'raw_frame_cases',
+          1000,
+          467,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 224,
+           'original-frame': 2000,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}),
+         ('finalize',
+          'whole_object_cases',
+          854,
+          854,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 256,
+           'original-whole-object': 1708,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 10}),
+         ('grant-requests',
+          'whole_object_cases',
+          680,
+          680,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 412,
+           'maximum-shape-rejections': 188,
+           'original-whole-object': 1360,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}))
+        for name, cases_field, cases, typed, counts in rows:
+            total = sum(counts.values())
+            yield {"schema": f"codex.hia.control-{name}-abi.v1", "passed": True,
+                   "native_calls": counts, "native_call_total": total,
+                   "verified_native_calls": total, "typed_cases": typed, cases_field: cases,
+                   "raw_abi_passed": True, "machine_code_execution": True,
+                   "original_profiles_equal": True, "skipped": 0, "retries": 0}
+
+    def test_control_grouped_native_calls_preserve_complete_report_and_total(self):
+        report = self.root / "control-grouped.json"
+        for value in self.control_grouped_reports():
+            with self.subTest(schema=value["schema"]):
+                raw = json.dumps(value).encode()
+                report.write_bytes(raw)
+                self.assertEqual(validate.positive_report(report, "native_calls"),
+                    {"report": str(report), "sha256": validate.sha(report),
+                     "native_calls": value["native_call_total"]})
+                self.assertEqual(report.read_bytes(), raw)
+
+    def test_control_grouped_native_calls_reject_invalid_counts_and_totals(self):
+        report = self.root / "control-grouped-invalid.json"
+        for value in self.control_grouped_reports():
+            counts = value["native_calls"]
+            total = value["native_call_total"]
+            invalid = []
+            for key in ("native_calls", "native_call_total", "verified_native_calls"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+            for group in counts:
+                smaller = {key: number for key, number in counts.items() if key != group}
+                invalid.append((f"missing group {group}", {**value, "native_calls": smaller,
+                    "native_call_total": sum(smaller.values()),
+                    "verified_native_calls": sum(smaller.values())}))
+            invalid.append(("unexpected group", {**value, "native_calls": {**counts, "unknown": 2},
+                "native_call_total": total + 2, "verified_native_calls": total + 2}))
+            for number in (None, True, False, -1, 0, 2.0, "2", [], {}):
+                broken = {**value, "native_calls": {**counts, "concurrent": number}}
+                if isinstance(number, (int, float)):
+                    broken.update(native_call_total=total - counts["concurrent"] + number,
+                                  verified_native_calls=total - counts["concurrent"] + number)
+                invalid.append((f"group value {number!r}", broken))
+            for key in ("native_call_total", "verified_native_calls"):
+                for number in (None, True, False, -1, 0, total - 1, total + 1,
+                               float(total), str(total), [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            for shape in (None, True, False, total, [], [total], str(total), {}):
+                invalid.append((f"group shape {shape!r}", {**value, "native_calls": shape}))
+            for name, payload in invalid:
+                with self.subTest(schema=value["schema"], mutation=name):
+                    raw = json.dumps(payload).encode()
+                    report.write_bytes(raw)
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+                    self.assertEqual(report.read_bytes(), raw)
+
+    def test_control_grouped_native_calls_require_complete_execution_and_cases(self):
+        report = self.root / "control-grouped-evidence.json"
+        for value in self.control_grouped_reports():
+            cases = "whole_object_cases" if "whole_object_cases" in value else "raw_frame_cases"
+            invalid = []
+            for key in (cases, "typed_cases"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 0, 3.0, "3", [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            invalid.append(("wrong both-export count", {**value, cases: 4}))
+            if cases == "whole_object_cases":
+                invalid.append(("typed count differs", {**value, "typed_cases": 4}))
+            for key in ("raw_abi_passed", "machine_code_execution", "original_profiles_equal"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for flag in (None, False, 0, 1, "true"):
+                    invalid.append((f"{key} {flag!r}", {**value, key: flag}))
+            for key in ("retries", "skipped"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 1, 0.0, "0", [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            for name, payload in invalid:
+                with self.subTest(schema=value["schema"], mutation=name):
+                    report.write_text(json.dumps(payload))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
+    def test_control_grouped_native_calls_require_exact_successful_schema(self):
+        report = self.root / "control-grouped-schema.json"
+        for value in self.control_grouped_reports():
+            for changes in ({"schema": None}, {"schema": []}, {"schema": {}},
+                            {"schema": value["schema"].replace(".v1", ".v2")},
+                            {"schema": "unreviewed-schema"}, {"passed": False},
+                            {"status": "failed"}):
+                with self.subTest(schema=value["schema"], changes=changes):
+                    report.write_text(json.dumps({**value, **changes}))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
     def test_junit_rejects_zero_skip_failures_and_missing_case_records(self):
         log = self.root / "stderr"
         log.write_text("Summary: 1 test run, 1 passed, 0 skipped\n")

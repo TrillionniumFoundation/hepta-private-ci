@@ -1,0 +1,314 @@
+name: HIA union lock generation
+
+on:
+  push:
+    branches: [fix/hia-union-lock-49ff01]
+
+permissions:
+  contents: read
+
+jobs:
+  generate-locks:
+    if: github.ref == 'refs/heads/fix/hia-union-lock-49ff01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: 1.96.0
+      CARGO_TERM_COLOR: never
+      GIT_TERMINAL_PROMPT: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the exact push source
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Bind the source and preserve original locks
+        id: identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/hia-union-lock-49ff01-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$evidence"
+          export HIA_LOCK_EVIDENCE="$evidence"
+          printf 'HIA_LOCK_EVIDENCE=%s\n' "$evidence" >> "$GITHUB_ENV"
+          cat > "$evidence/runner.py" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import stat
+          import subprocess
+          import sys
+          import tempfile
+          import time
+          import traceback
+          
+          ROOT = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          OUT = Path(os.environ['HIA_LOCK_EVIDENCE']).resolve()
+          SOURCE = '3e96d6538f7b6d9797143ffdd2c29b9130d5f2db'
+          SOURCE_TREE = 'd638d75408606da64f6e22c0cfa2789a68dbe13b'
+          WORKFLOW = '.github/workflows/hia-union-lock-49ff01.yml'
+          LOCKS = ('codex-rs/Cargo.lock', 'MODULE.bazel.lock')
+          EXPECTED = {
+           'codex-rs/Cargo.toml': '92ee7cdd08c5127beb55e1bddbe2d857dc9b479e',
+           'codex-rs/hepta-ndu/Cargo.toml': '8285b0c88f63d629595c7607cacf6b3363824390',
+           'hia/validate.py': '8ddf09691aaf2e14e14e7613aeafeec7e87d6a8a',
+           'hia/tests/test_validate.py': 'a38ca3c7f4845c2a17bc353e362fdc253a9260bf',
+          }
+          INHERITED = {
+           'codex-rs/hepta-neuron/Cargo.toml': '014469bec9216b0a9441137b56eb10e5c0e6daa7',
+           'codex-rs/utils/hia-native/Cargo.toml': 'bb3c385c3ed9149ce3786c50c35b69426b63f53c',
+          }
+          def save(name, value):
+              path = OUT / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+          def identity(path):
+              raw = path.read_bytes()
+              return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),
+                      'git_blob':hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest(),
+                      'mode':stat.S_IMODE(path.stat().st_mode)}
+          def git(*args):
+              return subprocess.run(['git',*args],cwd=ROOT,check=True,capture_output=True,
+                                    env={**os.environ,'GIT_NO_LAZY_FETCH':'1'}).stdout
+          
+          def initialize():
+              state={'source_parent':SOURCE,'source_parent_tree':SOURCE_TREE,
+                     'head':git('rev-parse','HEAD').decode().strip(),
+                     'tree':git('rev-parse','HEAD^{tree}').decode().strip(),
+                     'parents':git('show','-s','--format=%P','HEAD').decode().split(),
+                     'github_sha':os.environ['GITHUB_SHA'],'github_ref':os.environ['GITHUB_REF'],
+                     'free_bytes_before':shutil.disk_usage(ROOT).free,'inputs':{}}
+              save('source-before.json',state)
+              assert os.environ['GITHUB_EVENT_NAME']=='push'
+              assert state['github_ref']=='refs/heads/fix/hia-union-lock-49ff01'
+              assert state['head']==state['github_sha'] and state['parents']==[SOURCE]
+              assert git('rev-parse',SOURCE+'^{tree}').decode().strip()==SOURCE_TREE
+              changed=set(git('diff-tree','--no-commit-id','--no-renames','--name-only','-r','-z',SOURCE,'HEAD').decode().strip('\0').split('\0'))
+              assert changed==set(EXPECTED)|{WORKFLOW},sorted(changed)
+              state['source_delta_paths']=sorted(changed)
+              assert git('status','--porcelain','--untracked-files=normal')==b''
+              assert (ROOT/'.bazelversion').read_text().strip()=='9.2.0'
+              for name,expected in {**EXPECTED,**INHERITED}.items():
+                  path=ROOT/name
+                  assert path.is_file() and not path.is_symlink()
+                  row=identity(path)
+                  assert row['git_blob']==expected,(name,row)
+                  assert git('rev-parse','HEAD:'+name).decode().strip()==expected
+                  state['inputs'][name]=row
+              (OUT/'source-tree.z').write_bytes(git('ls-tree','-rz','HEAD'))
+              (OUT/'source-delta.raw').write_bytes(git('diff-tree','--no-commit-id','--no-renames','--raw','-r',SOURCE,'HEAD'))
+              (OUT/'index-before.z').write_bytes(git('ls-files','--stage','-z'))
+              for name in LOCKS:
+                  dest=OUT/'before'/name
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(ROOT/name,dest)
+                  state['inputs'][name]=identity(ROOT/name)
+              private=Path(tempfile.mkdtemp(prefix='hul.',dir=os.environ['RUNNER_TEMP']))
+              private.chmod(0o700)
+              assert len(os.fsencode(private))<=48
+              state['private_temporary_root']=str(private)
+              save('source-before.json',state)
+              with open(os.environ['GITHUB_ENV'],'a') as stream:
+                  stream.write('GIT_NO_LAZY_FETCH=1\n')
+                  for name in ('TMPDIR','TEMP','TMP','HIA_VALIDATION_TMP_ROOT','HEPTA_TEST_SOCKET_TMPDIR','HEPTA_NATIVE_CAPTURE_TEST_TMPDIR'):
+                      stream.write(f'{name}={private}\n')
+          
+          def execute(name,command,cwd=ROOT,contains=None,expected_tests=None):
+              directory=OUT/'commands'
+              directory.mkdir(exist_ok=True)
+              row={'name':name,'command':command,'cwd':str(cwd),'status':'running','started_unix_ns':time.time_ns()}
+              save('commands/'+name+'.json',row)
+              started=time.monotonic()
+              with (directory/(name+'.stdout')).open('wb') as stdout,(directory/(name+'.stderr')).open('wb') as stderr:
+                  result=subprocess.run(command,cwd=cwd,stdout=stdout,stderr=stderr)
+              output=(directory/(name+'.stdout')).read_bytes()
+              errors=(directory/(name+'.stderr')).read_bytes()
+              text=(output+b'\n'+errors).decode(errors='replace')
+              row.update(returncode=result.returncode,elapsed_seconds=time.monotonic()-started,
+                         stdout={'bytes':len(output),'sha256':hashlib.sha256(output).hexdigest()},
+                         stderr={'bytes':len(errors),'sha256':hashlib.sha256(errors).hexdigest()})
+              accepted=result.returncode==0
+              if contains is not None:
+                  row['required_version_patterns']=contains
+                  row['versions_match']=all(re.search(p,text,re.MULTILINE) for p in contains)
+                  accepted=accepted and row['versions_match']
+              if expected_tests is not None:
+                  match=re.search(r'^Ran ([0-9]+) tests? in ',text,re.MULTILINE)
+                  row['executed_tests']=int(match.group(1)) if match else None
+                  row['skipped_footer']=bool(re.search(r'^OK \(.*skipped=[1-9]',text,re.MULTILINE))
+                  accepted=accepted and row['executed_tests']==expected_tests and not row['skipped_footer']
+              row['status']='passed' if accepted else 'failed'
+              save('commands/'+name+'.json',row)
+              print(json.dumps({'name':name,'returncode':result.returncode,'status':row['status'],'elapsed_seconds':row['elapsed_seconds']},sort_keys=True),flush=True)
+              if not accepted:
+                  print('\n'.join(text.splitlines()[-40:]),flush=True)
+              return accepted
+          
+          def finalize():
+              path=OUT/'source-before.json'
+              before=json.loads(path.read_text()) if path.exists() else {}
+              records={p.stem:json.loads(p.read_text()) for p in (OUT/'commands').glob('*.json')}
+              (OUT/'source-status-after.txt').write_bytes(git('status','--porcelain','--untracked-files=normal'))
+              (OUT/'locks.diff').write_bytes(git('diff','--binary','HEAD','--',*LOCKS))
+              for name in LOCKS:
+                  path=ROOT/name
+                  if path.is_file():
+                      dest=OUT/'after'/name
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copyfile(path,dest)
+              changed=set(filter(None,git('diff','--no-renames','--name-only','-z','HEAD').decode().split('\0')))
+              unexpected=sorted(changed-set(LOCKS))
+              same_head=git('rev-parse','HEAD').decode().strip()==before.get('head')==os.environ['GITHUB_SHA']
+              same_index=(OUT/'index-before.z').exists() and git('ls-files','--stage','-z')==(OUT/'index-before.z').read_bytes()
+              source_errors={}
+              for name,row in before.get('inputs',{}).items():
+                  if name not in LOCKS:
+                      try:
+                          assert identity(ROOT/name)==row
+                      except Exception as error:
+                          source_errors[name]=type(error).__name__+': '+str(error)
+              regular_locks=all((ROOT/name).is_file() and not (ROOT/name).is_symlink()
+                  and identity(ROOT/name)['mode']==before.get('inputs',{}).get(name,{}).get('mode') for name in LOCKS)
+              required={'rustc-version','cargo-version','just-version','nextest-version','bazel-version',
+                        'validation-tests','cargo-update-workspace','cargo-metadata-locked','bazel-lock-update','bazel-lock-check'}
+              complete=required==set(records) and all(r.get('status')=='passed' for r in records.values())
+              passed=complete and same_head and same_index and not source_errors and regular_locks and not unexpected
+              result={'passed':passed,'source':before,'commands':records,'expected_commands':sorted(required),
+                      'unexpected_tracked_changes':unexpected,'tracked_changes':sorted(changed),
+                      'head_unchanged':same_head,'index_unchanged':same_index,'source_input_errors':source_errors,
+                      'locks_remain_regular_files_with_original_modes':regular_locks,
+                      'free_bytes_after':shutil.disk_usage(ROOT).free,'locks_published':False,
+                      'native_qualification_claimed':False}
+              save('result.json',result)
+              files=[{'path':p.relative_to(OUT).as_posix(),**identity(p)} for p in sorted(OUT.rglob('*'))
+                     if p.is_file() and p.name!='artifact-manifest.json']
+              save('artifact-manifest.json',{'files':files})
+              print(json.dumps({k:v for k,v in result.items() if k not in ('source','commands')},indent=2))
+              return passed
+          
+          def main():
+              phase=sys.argv[1]
+              if phase=='initialize':
+                  initialize()
+                  return True
+              if phase=='rust-tools':
+                  results=[execute('rustc-version',['rustc','--version'],contains=[r'^rustc 1\.96\.0(?:\s|$)']),
+                           execute('cargo-version',['cargo','--version'],contains=[r'^cargo 1\.96\.0(?:\s|$)']),
+                           execute('just-version',['just','--version'],contains=[r'^just 1\.51\.0\s*$']),
+                           execute('nextest-version',['cargo','nextest','--version'],contains=[r'^cargo-nextest 0\.9\.154(?:\s|$)'])]
+                  return all(results)
+              if phase=='bazel-tools':
+                  return execute('bazel-version',['bazel','version'],contains=[
+                      r'^Bazelisk version:\s*v?1\.28\.1\s*$',r'^Build label:\s*9\.2\.0\s*$'])
+              if phase=='python':
+                  return execute('validation-tests',['python3','-B','-m','unittest','discover',
+                      '-s','hia/tests','-p','test_validate.py','-v'],expected_tests=57)
+              if phase=='cargo-update':
+                  return execute('cargo-update-workspace',['cargo','update','--workspace'],ROOT/'codex-rs')
+              if phase=='cargo-metadata':
+                  return execute('cargo-metadata-locked',['cargo','metadata','--locked','--format-version','1'],ROOT/'codex-rs')
+              if phase=='bazel-update':
+                  return execute('bazel-lock-update',['just','bazel-lock-update'])
+              if phase=='bazel-check':
+                  return execute('bazel-lock-check',['just','bazel-lock-check'])
+              if phase=='finalize':
+                  return finalize()
+              raise ValueError('unknown phase: '+phase)
+          
+          if __name__=='__main__':
+              try:
+                  success=main()
+              except BaseException as error:
+                  save('phase-'+sys.argv[1]+'-failure.json',{
+                      'error_type':type(error).__name__,'error':str(error),'traceback':traceback.format_exc()})
+                  raise
+              sys.exit(0 if success else 1)
+          PY
+          python3 "$evidence/runner.py" initialize
+
+      - name: Install the fixed Rust toolchain
+        id: rust_install
+        if: always() && steps.identity.outcome == 'success'
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+
+      - name: Install fixed original test tools
+        id: test_install
+        if: always() && steps.identity.outcome == 'success'
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.154
+
+      - name: Install Bazelisk without shared caches
+        id: bazel_install
+        if: always() && steps.identity.outcome == 'success'
+        uses: bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+        with:
+          bazelisk-version: 1.28.1
+          bazelisk-cache: false
+          disk-cache: false
+          repository-cache: false
+          cache-save: false
+
+      - name: Verify actual Rust and test tool versions
+        id: rust_tools
+        if: always() && steps.identity.outcome == 'success' && steps.rust_install.outcome == 'success' && steps.test_install.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" rust-tools
+
+      - name: Verify actual Bazel and Bazelisk versions
+        id: bazel_tools
+        if: always() && steps.identity.outcome == 'success' && steps.bazel_install.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" bazel-tools
+
+      - name: Run all 57 original and report regression tests
+        id: tests
+        if: always() && steps.identity.outcome == 'success' && steps.rust_tools.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" python
+
+      - name: Update only workspace dependency resolution
+        id: cargo_update
+        if: always() && steps.identity.outcome == 'success' && steps.rust_tools.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" cargo-update
+
+      - name: Resolve the generated Cargo lock without updates
+        id: cargo_metadata
+        if: always() && steps.identity.outcome == 'success' && steps.rust_tools.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" cargo-metadata
+
+      - name: Generate the Bazel lock with the original command
+        id: bazel_update
+        if: always() && steps.identity.outcome == 'success' && steps.bazel_tools.outcome == 'success' && steps.cargo_metadata.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" bazel-update
+
+      - name: Check the generated Bazel lock with the original command
+        id: bazel_check
+        if: always() && steps.identity.outcome == 'success' && steps.bazel_tools.outcome == 'success' && steps.cargo_metadata.outcome == 'success'
+        run: python3 "$HIA_LOCK_EVIDENCE/runner.py" bazel-check
+
+      - name: Preserve failures and require only the two lock changes
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/hia-union-lock-49ff01-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export HIA_LOCK_EVIDENCE="$evidence"
+          python3 "$evidence/runner.py" finalize
+
+      - name: Retain complete source, lock and command evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-union-lock-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-union-lock-49ff01-${{ github.run_id }}-${{ github.run_attempt }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

@@ -418,7 +418,9 @@ dotenvy = "0.15.7"
 dunce = "1.0.4"
 ed25519-dalek = { version = "3.0.0", features = ["alloc", "pkcs8"] }
 encoding_rs = "0.8.35"
-eventsource-stream = "0.2.3"
+# RUSTSEC-2026-0733 has no published fix; pin the upstream BOM byte-boundary
+# repair until a release includes https://github.com/jpopesculian/eventsource-stream/pull/10.
+eventsource-stream = { git = "https://github.com/jpopesculian/eventsource-stream", rev = "665393df292ced43b7932b67d54c79a68bebe301" }
 flate2 = "1.1.8"
 futures = { version = "0.3", default-features = false }
 gethostname = "1.1.0"
