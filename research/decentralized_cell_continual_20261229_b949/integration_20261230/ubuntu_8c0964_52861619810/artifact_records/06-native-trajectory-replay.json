@@ -1,0 +1,60 @@
+{
+  "after": {
+    "commit": "8c0964a9f1c156b17030dd0df975b90290415d75",
+    "dirty": false,
+    "parents": [
+      "28656c07b54d1bbfd41547f45b490c0ca76582e1",
+      "81b75f904ea074a1a340be9b0dc560193afb18ca"
+    ],
+    "tree": "998aac181ab37e217ebef6192d1f63f65ec5615c"
+  },
+  "base_sha": "a1aeb3e753f6ee8e2054cd3b082c493fb7c4a73b",
+  "before": {
+    "commit": "8c0964a9f1c156b17030dd0df975b90290415d75",
+    "dirty": false,
+    "parents": [
+      "28656c07b54d1bbfd41547f45b490c0ca76582e1",
+      "81b75f904ea074a1a340be9b0dc560193afb18ca"
+    ],
+    "tree": "998aac181ab37e217ebef6192d1f63f65ec5615c"
+  },
+  "command": [
+    "env",
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-target/debug/codex",
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "cell_head_native_trajectory",
+    "--test",
+    "native_turn_replay",
+    "--test",
+    "native_replay_cell_head",
+    "--test-threads=1"
+  ],
+  "command_exit_code": 0,
+  "elapsed_seconds": 20.059169096000005,
+  "exit_code": 0,
+  "finished_at": "2026-12-30T23:55:09.630234+00:00",
+  "job": "exact-source",
+  "lane": "source-head",
+  "log_bytes": 46001,
+  "log_file": "06-native-trajectory-replay.json.ed397fccf40c43028200bb0c3ef919ee.log",
+  "log_sha256": "4671a2ddf8a2d9fd43081e584f98d50556930295e8bac1c3f58e86b8d1efb8e9",
+  "minimum_tests": 3,
+  "observed_failed_tests": 0,
+  "observed_passed_tests": 3,
+  "output_limit_exceeded": false,
+  "returncode": 0,
+  "run_attempt": "1",
+  "run_id": "52861619810",
+  "schema_version": 1,
+  "source_sha": "8c0964a9f1c156b17030dd0df975b90290415d75",
+  "started_at": "2026-12-30T23:54:49.570560+00:00",
+  "status": "passed",
+  "tested_sha": "8c0964a9f1c156b17030dd0df975b90290415d75",
+  "timed_out": false,
+  "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+}

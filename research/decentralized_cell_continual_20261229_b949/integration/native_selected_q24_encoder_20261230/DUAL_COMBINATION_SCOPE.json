@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.native-selected-q24-encoder.dual-combination-source-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "cd55c24f7dc2b0ebffcc5a06545f9c4086ab9460",
+  "source_tree": "a7e1a413fcbf40ba5a5fcc2193093174b66dbd21",
+  "parent_commit": "a9d1cc37978fd6b38c943aa351f830ae3586c2b8",
+  "branch": "test/native-q24-dual-cell-20261230-b949",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/strict_combination.rs",
+      "git_blob": "dec8044b6d4472abb08569e6437314936fafcdcb",
+      "remote_full_content_readback": true,
+      "additions": 24,
+      "deletions": 4
+    }
+  ],
+  "independent_gate_review": {
+    "source_commit": "91736e53b9dd0ab76beb75dac4644eb1a590120d",
+    "docs_successor_same_rust": "6b63018baabec5ce4675015b8a32f47c77233e1a",
+    "reviewed_files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+        "git_blob": "85df826dfac65e84fd71766f775f3ccd5d331bf3"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/trajectory_head.rs",
+        "git_blob": "c18d9770bd7e368e2adf39847bd818e1292efddb"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "git_blob": "279e44d1387e16d5f70d07f28719a25b5e580ac2"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/anchored_head_ridge.rs",
+        "git_blob": "4be075677ff500f9b8b4aeb9b46b282c9d5ebebd"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_runtime_objective.rs",
+        "git_blob": "2bcbc17aae1dc55734a2de04736644c658947efa"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update_runtime.rs",
+        "git_blob": "19a5c9009579ecc7499a81ca1a5f69023e8cb6b1"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update_port.rs",
+        "git_blob": "461147724ca5397820fb79ae58bc00462f871f3f"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_runtime_objective_tests.rs",
+        "git_blob": "aff7246dba63f766983f85d4fed4df19172b3888"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_dual_q24_tests.rs",
+        "git_blob": "74288f7aace04b508e77bec4d03b52d2035b8fd1"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/trajectory_head_tests.rs",
+        "git_blob": "61fa0f223a63b9ad9c8f241428a7b41296658cd7"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs",
+        "git_blob": "4e92d40c216cab6b5520ebf1db80e1182792701b"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cell_head_observation_host.rs",
+        "git_blob": "320f65eb70e1d0a944b1dcaa5c81b084c31049d5"
+      }
+    ],
+    "original_row_loop": {
+      "old_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "new_blob": "85df826dfac65e84fd71766f775f3ccd5d331bf3",
+      "exact_equal": true,
+      "runtime_test": false
+    },
+    "positive_prior_raw_lambda_range": "1..=MAX_CELL_HEAD_Q24_V1",
+    "result": "no definite numerical, sealing, authority or rejection-path defect found in read-only review",
+    "documentation_issue": "Dual-mode working_bytes_upper_bound includes retained input rows although the existing generic comment says borrowed input storage is excluded; the author has agreed to clarify this in a separate comment-only successor."
+  },
+  "qualification": {
+    "command": "just test -p codex-hepta-agentd --test native_q24_encoder",
+    "expected_top_level_tests_on_linux": 11,
+    "owner_controls": 10,
+    "actual_native_combination_top_level_tests": 1,
+    "native_executed_for_this_source": false,
+    "rust_typecheck_executed_for_this_source": false,
+    "additional_teacher_captures_introduced": 0,
+    "changed_cargo_bazel_dependencies": false,
+    "changed_production_files": false
+  },
+  "acceptance_assertions": {
+    "represented_objective_strict_decrease": true,
+    "actual_output_regularized_objective_strict_decrease": true,
+    "actual_output_data_sse_strict_decrease": true,
+    "exact_dataset_and_source_candidate_head_ids": true,
+    "deny_all_numerical_authority": true,
+    "first_row_work": {
+      "checks": 1,
+      "rows_started": 1,
+      "rows_completed": 1,
+      "head_evaluations": 2
+    },
+    "retained_receipt_new_work": {
+      "checks": 0,
+      "rows_started": 0,
+      "rows_completed": 0,
+      "head_evaluations": 0,
+      "elapsed_micros": 0
+    },
+    "same_real_matrix_execution": true,
+    "same_original_native_observation": true,
+    "same_writable_cell_owner": true,
+    "same_explicit_publication_and_cold_readback": true
+  },
+  "limitations": [
+    "Source-only until the independently frozen combined source passes native qualification.",
+    "Synthetic fixture weight bytes and one observed terminal label do not establish model quality, pretrained competence or useful-work rewards.",
+    "Dual gates certify the exact retained finite dataset and fixed source prior, not independent evaluation, adoption, generalization or non-abstention.",
+    "No new cloud training submission, no original four-seed reconstruction and no changes to the unknown cloud request.",
+    "Existing representation/publication/history scopes retain their original source identities."
+  ]
+}

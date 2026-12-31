@@ -1,0 +1,162 @@
+{
+  "capacity": {
+    "locations": {
+      "temp": true,
+      "workspace": true
+    },
+    "minimum_free_bytes": 6442450944,
+    "passed": true
+  },
+  "cleanup": [
+    {
+      "path": "/usr/local/lib/android",
+      "removal": {
+        "command": [
+          "sudo",
+          "-n",
+          "rm",
+          "-rf",
+          "--one-file-system",
+          "--preserve-root=all",
+          "--",
+          "/usr/local/lib/android"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "size_before": {
+        "command": [
+          "sudo",
+          "-n",
+          "du",
+          "-sk",
+          "--",
+          "/usr/local/lib/android"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "11562348\t/usr/local/lib/android\n"
+      },
+      "skip_reason": null
+    },
+    {
+      "path": "/opt/ghc",
+      "skip_reason": "not installed"
+    },
+    {
+      "path": "/usr/local/.ghcup",
+      "removal": {
+        "command": [
+          "sudo",
+          "-n",
+          "rm",
+          "-rf",
+          "--one-file-system",
+          "--preserve-root=all",
+          "--",
+          "/usr/local/.ghcup"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "size_before": {
+        "command": [
+          "sudo",
+          "-n",
+          "du",
+          "-sk",
+          "--",
+          "/usr/local/.ghcup"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "3833296\t/usr/local/.ghcup\n"
+      },
+      "skip_reason": null
+    }
+  ],
+  "phase": "prepare",
+  "preserved_paths": [
+    "/usr/local/share/powershell",
+    "/usr/share/dotnet",
+    "/opt/hostedtoolcache",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci",
+    "/home/runner/work/_temp",
+    "/home/runner",
+    "/home/runner/work/_temp/hepta-cell-target",
+    "/usr/bin/python3.12",
+    "/usr/bin/bash",
+    "/home/runner/.cargo/bin/rustup",
+    "/home/runner/.cargo/bin/rustup",
+    "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "/usr/lib/llvm-18/bin/clang",
+    "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "/opt/microsoft/powershell/7/pwsh",
+    "/usr/local/bin/node"
+  ],
+  "runner_environment": "github-hosted",
+  "runner_os": "Linux",
+  "schema": "hepta-scoped-runner-disk.v1",
+  "snapshots": {
+    "after": {
+      "filesystems": {
+        "66305": {
+          "locations": [
+            "workspace",
+            "temp"
+          ],
+          "minimum_free_bytes": 106497839104
+        }
+      },
+      "locations": {
+        "temp": {
+          "device": "66305",
+          "free_bytes": 106497839104,
+          "path": "/home/runner/work/_temp",
+          "total_bytes": 154894188544,
+          "used_bytes": 48379572224
+        },
+        "workspace": {
+          "device": "66305",
+          "free_bytes": 106497839104,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+          "total_bytes": 154894188544,
+          "used_bytes": 48379572224
+        }
+      },
+      "observed_utc": "2026-12-30T23:41:08.717531+00:00"
+    },
+    "before": {
+      "filesystems": {
+        "66305": {
+          "locations": [
+            "workspace",
+            "temp"
+          ],
+          "minimum_free_bytes": 90732679168
+        }
+      },
+      "locations": {
+        "temp": {
+          "device": "66305",
+          "free_bytes": 90732679168,
+          "path": "/home/runner/work/_temp",
+          "total_bytes": 154894188544,
+          "used_bytes": 64144732160
+        },
+        "workspace": {
+          "device": "66305",
+          "free_bytes": 90732679168,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+          "total_bytes": 154894188544,
+          "used_bytes": 64144732160
+        }
+      },
+      "observed_utc": "2026-12-30T23:39:20.692266+00:00"
+    }
+  },
+  "status": "passed"
+}

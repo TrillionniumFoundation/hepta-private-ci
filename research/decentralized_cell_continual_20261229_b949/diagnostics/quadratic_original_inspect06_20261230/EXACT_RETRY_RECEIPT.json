@@ -1,0 +1,41 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "inspect",
+      "--request-id",
+      "b949-quadratic-frozen-four-seed-20261230-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-frozen-cloud-20261230-v1",
+    "idempotency_key": "b949-quadratic-original-inspect-06-20261230",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "response": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "McpServerError: request audit unavailable; dispatch refused"
+        }
+      ],
+      "structuredContent": {
+        "error": "McpServerError: request audit unavailable; dispatch refused",
+        "error_code": "UNAVAILABLE",
+        "error_data": {
+          "type": "json_rpc_error",
+          "code": -32603,
+          "message": "request audit unavailable; dispatch refused"
+        }
+      },
+      "isError": true
+    }
+  },
+  "new_provider_training_request": false,
+  "scientific_status": "unknown; latest existing original receipt remains RECONCILIATION_REQUIRED",
+  "note": "This is an exact idempotent inspect retry of the original job, not a resubmission. The server refused dispatch before returning a new job."
+}
