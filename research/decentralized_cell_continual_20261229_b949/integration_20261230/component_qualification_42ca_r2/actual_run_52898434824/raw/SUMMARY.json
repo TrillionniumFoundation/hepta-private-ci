@@ -1,0 +1,228 @@
+{
+  "admissions": {
+    "component_stages": {
+      "01-observed-turn-client": true,
+      "02-same-source-cli-build": true,
+      "03-adoption-next-request": false
+    },
+    "default_full_qualification_executed": false,
+    "no_tests_after_fix_or_fmt": true,
+    "postprocess": {}
+  },
+  "after_head_identity": {
+    "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "dirty": false,
+    "parents": [
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ],
+    "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+  },
+  "default_full_qualification_executed": false,
+  "derivative_identity": {
+    "base_commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "base_tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6",
+    "changed_files": {},
+    "patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "untracked_files": []
+  },
+  "independent_linux_result_not_a_mac_job_receipt": true,
+  "locks_after": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "locks_before": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "no_automatic_git_commit_or_push": true,
+  "postprocess_changes_retested": false,
+  "previous_mcp_failures_reclassified": false,
+  "production_base": "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c",
+  "schema": "hepta.cell-component-qualification.v1",
+  "scope": "observed-turn-client-4-and-adoption-3",
+  "setup_outcomes": "",
+  "stages": {
+    "01-observed-turn-client": {
+      "after": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-app-server-client",
+        "--lib",
+        "observed_turn_start::tests::",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 495.61578907600006,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T04:19:39.474703+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 114046,
+      "log_file": "01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log",
+      "log_sha256": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+      "minimum_tests": 4,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 4,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52898434824",
+      "schema_version": 1,
+      "source_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "started_at": "2026-12-31T04:11:23.858510+00:00",
+      "status": "passed",
+      "tested_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "02-same-source-cli-build": {
+      "after": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 344.55491314100004,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T04:25:24.041500+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 56025,
+      "log_file": "02-same-source-cli-build.json.f759460dc606462fb63d4933da1d810d.log",
+      "log_sha256": "850f656a7bd3774f13dbcb979e5a36b130979b9f70cb737e7e0fd84dfb2af235",
+      "minimum_tests": 0,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 0,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52898434824",
+      "schema_version": 1,
+      "source_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "started_at": "2026-12-31T04:19:39.486218+00:00",
+      "status": "passed",
+      "tested_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    },
+    "03-adoption-next-request": {
+      "after": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "base_sha": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+      "before": {
+        "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+        "dirty": false,
+        "parents": [
+          "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+        ],
+        "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+      },
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_q24_encoder",
+        "adoption_tests::",
+        "--test-threads=1"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 325.42549728799986,
+      "exit_code": 0,
+      "finished_at": "2026-12-31T04:30:50.258288+00:00",
+      "job": "exact-source",
+      "lane": "source-head",
+      "log_bytes": 58891,
+      "log_file": "03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log",
+      "log_sha256": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+      "minimum_tests": 3,
+      "observed_failed_tests": 0,
+      "observed_passed_tests": 3,
+      "output_limit_exceeded": false,
+      "returncode": 0,
+      "run_attempt": "1",
+      "run_id": "52898434824",
+      "schema_version": 1,
+      "source_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "started_at": "2026-12-31T04:25:24.832169+00:00",
+      "status": "passed",
+      "tested_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "timed_out": false,
+      "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs"
+    }
+  },
+  "status": "failed_or_incomplete",
+  "tested_source": {
+    "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "dirty": false,
+    "parents": [
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ],
+    "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+  }
+}

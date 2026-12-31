@@ -1,0 +1,81 @@
+{
+  "binary": "/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+  "default_full_qualification_executed": false,
+  "format_base": "cd2e213602ab13db218fd2ca5eb43e29c934fc1c",
+  "job": "exact-source",
+  "locks": {
+    "MODULE.bazel.lock": {
+      "bytes": 1750757,
+      "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+    },
+    "codex-rs/Cargo.lock": {
+      "bytes": 419848,
+      "sha256": "815483fa4686c77f131472625eea23abfa17b7405c67dc8d2d7aa1c4d3e684dd"
+    }
+  },
+  "previous_mcp_failures_reclassified": false,
+  "production_base": "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c",
+  "request_blob": "c901be0311696a2d0d34923fdbc5939d5e618210",
+  "request_content_is_not_executed": true,
+  "run_attempt": "1",
+  "run_id": "52898434824",
+  "schema": "hepta.cell-component-qualification.v1",
+  "scope": "observed-turn-client-4-and-adoption-3",
+  "source": {
+    "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "dirty": false,
+    "parents": [
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ],
+    "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+  },
+  "stages": [
+    {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-app-server-client",
+        "--lib",
+        "observed_turn_start::tests::",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 4,
+      "name": "01-observed-turn-client"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "minimum_tests": 0,
+      "name": "02-same-source-cli-build"
+    },
+    {
+      "command": [
+        "env",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE=/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_q24_encoder",
+        "adoption_tests::",
+        "--test-threads=1"
+      ],
+      "minimum_tests": 3,
+      "name": "03-adoption-next-request"
+    }
+  ],
+  "started_monotonic": 1225.699965447,
+  "status": "initialized",
+  "total_seconds": 6600
+}
