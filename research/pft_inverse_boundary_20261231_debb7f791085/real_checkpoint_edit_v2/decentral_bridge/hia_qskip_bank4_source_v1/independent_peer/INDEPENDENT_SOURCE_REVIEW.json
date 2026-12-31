@@ -1,0 +1,191 @@
+{
+  "schema": "pft.qskip-bank4-independent-source-review.v1",
+  "status": "NO_BLOCKER_FOUND_WITHIN_DECLARED_PRODUCER_DOMAIN",
+  "review_commit": "fe40ecc1d0978ec7dc03d84efb9b49278b65ba6a",
+  "reviewed_files": [
+    {
+      "name": "make_qskip_bank4.py",
+      "bytes": 4840,
+      "sha256": "bf90157b564f6b488cd041b172d66abb0fef57595bd7168c12dc77ed4e83df31",
+      "git_blob": "30b02e69a1ff05c8b9d9ee9cc81fe75b27be0996"
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 5440,
+      "sha256": "3d5aea637b5fef16252a58f1bc87ddc3bf644397f71cd12fd80e8fc0871ba5e0",
+      "git_blob": "4072aa1af151ea4adaa0e40855b0e7396f6a9122"
+    },
+    {
+      "name": "check_qskip_source.py",
+      "bytes": 5365,
+      "sha256": "ab3df6e349e99ed67eeda23513929f342e371ad3cd329e721276c90978c66c65",
+      "git_blob": "042d9ea3b768ac7088b2319c692e86731eb1cc7d"
+    },
+    {
+      "name": "STATIC_SOURCE_CHECK.json",
+      "bytes": 1668,
+      "sha256": "a07ddf4dfc041cc5d75f90f82c98ba9ea3182ef0c525fe6713f012e7306fc93b",
+      "git_blob": "b0512aa23e70f1a4eec0256a65c22f30dd762780"
+    },
+    {
+      "name": "make_unit53_bank4.original.py",
+      "bytes": 13823,
+      "sha256": "cbae6c708d22a92c4454bed5ef94ed6c8bf38eed8853247392bab2ddf9301b71",
+      "git_blob": "99e5e00b82215ab18eb341e06b2e04e1dfecd2ef"
+    },
+    {
+      "name": "raw_f64_bank4.original.core.json",
+      "bytes": 106090,
+      "sha256": "760c724db25024870c14f8724f858dd98fd29c8cee8408361fc123063b44214d",
+      "git_blob": "3927baa21d4174f2715e4aaa09cc6e9564116a2b"
+    },
+    {
+      "name": "qskip_bank4.core.json",
+      "bytes": 120422,
+      "sha256": "e20871e517b2d9426027323eec15cd5a26575b7c8c35edf7f6386dc36f537a47",
+      "git_blob": "f8f0b93e5a5dcf75127bac92a7dea3e912ba2243"
+    }
+  ],
+  "review_document": {
+    "bytes": 4900,
+    "sha256": "c906761d7286f96f14c77060a5a63d80b4c9a7790622398371afc17ae8c795b9"
+  },
+  "independent_source_comparison": {
+    "comparison": "lossless JSON numeric tokens; no source execution",
+    "schema": true,
+    "main_finalizer_exact": true,
+    "unchanged_blocks": [
+      {
+        "name": "entry",
+        "exact": true
+      },
+      {
+        "name": "multiply",
+        "exact": true
+      },
+      {
+        "name": "shift_gate",
+        "exact": true
+      },
+      {
+        "name": "shift_nonzero",
+        "exact": true
+      },
+      {
+        "name": "route",
+        "exact": true
+      },
+      {
+        "name": "route_1",
+        "exact": true
+      },
+      {
+        "name": "route_2",
+        "exact": true
+      },
+      {
+        "name": "route_3",
+        "exact": true
+      },
+      {
+        "name": "success",
+        "exact": true
+      },
+      {
+        "name": "bad_precondition",
+        "exact": true
+      },
+      {
+        "name": "bad_product",
+        "exact": true
+      },
+      {
+        "name": "bad_product_shift",
+        "exact": true
+      },
+      {
+        "name": "bad_bank_bound",
+        "exact": true
+      }
+    ],
+    "place_gates": [
+      {
+        "q": 0,
+        "ops": true,
+        "params": true,
+        "cond": true,
+        "failure": true
+      },
+      {
+        "q": 1,
+        "ops": true,
+        "params": true,
+        "cond": true,
+        "failure": true
+      },
+      {
+        "q": 2,
+        "ops": true,
+        "params": true,
+        "cond": true,
+        "failure": true
+      },
+      {
+        "q": 3,
+        "ops": true,
+        "params": true,
+        "cond": true,
+        "failure": true
+      }
+    ],
+    "top_literals": [
+      {
+        "q": 0,
+        "value": [
+          "2305843009213693952"
+        ]
+      },
+      {
+        "q": 1,
+        "value": [
+          "2305843009213693952"
+        ]
+      },
+      {
+        "q": 2,
+        "value": [
+          "2305843009213693952"
+        ]
+      },
+      {
+        "q": 3,
+        "value": [
+          "2305843009213693952"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "complete_generator_theory_checker_original_author_read": true,
+    "new_four_suffix_blocks_and_place_mapping_reviewed": true,
+    "main_finalizer_lossless_identity_checked": true,
+    "new_HIA_verifier_calls": 0,
+    "new_builds": 0,
+    "new_native_calls": 0,
+    "new_Gram_evaluations": 0,
+    "new_model_calls": 0,
+    "author_static_checker_reruns": 0,
+    "additional_carry_examples": "algebra-only; no fixture or Gram execution"
+  },
+  "remaining": [
+    "official HIA verifier",
+    "backend and native qualification",
+    "actual frame/code size",
+    "new source performance"
+  ],
+  "limits": [
+    "valid producer/full workspace/private-helper domain",
+    "no arbitrary invalid-helper trap equivalence",
+    "dynamic source-op estimate is not a wall-time claim"
+  ]
+}
