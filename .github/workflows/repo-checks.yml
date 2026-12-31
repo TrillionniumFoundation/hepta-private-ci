@@ -95,6 +95,11 @@ jobs:
       - name: Test formatter language routing
         run: python3 -m unittest scripts.test_format_starlark_scope scripts.test_hepta_format_scope
 
+      - name: Test verified V8 profile propagation
+        env:
+          PYTHONPATH: scripts
+        run: python3 -m unittest scripts.test_hepta_ci_v8 scripts.test_hepta_ci_v8_profile scripts.tests.test_hepta_ci_dependencies
+
       - name: Prettier (run `pnpm run format:fix` to fix)
         run: pnpm run format
 

@@ -47,6 +47,7 @@ class V8EnvironmentTests(unittest.TestCase):
         self.assertEqual(
             self.output.read_text(encoding="utf-8"),
             "EXISTING=preserved\n"
+            "HEPTA_CI_V8_ARTIFACT_PROFILE=ptrcomp_sandbox_release\n"
             "RUSTY_V8_ARCHIVE=/tmp/verified artifacts/v8.a.gz\n"
             "RUSTY_V8_SRC_BINDING_PATH=/tmp/verified artifacts/binding.rs\n",
         )
@@ -74,6 +75,14 @@ class V8EnvironmentTests(unittest.TestCase):
         self.resolve.side_effect = RuntimeError("checksum mismatch")
         with self.assertRaisesRegex(RuntimeError, "checksum mismatch"):
             hepta_ci_v8.configure_v8(ROOT, self.output)
+        self.assertEqual(self.output.read_text(), "EXISTING=preserved\n")
+
+    def test_unknown_artifact_profile_leaves_environment_unchanged(self) -> None:
+        with mock.patch("codex_package.v8.V8_ARTIFACT_PROFILE", "unrecognized"):
+            with self.assertRaisesRegex(
+                RuntimeError, "Unsupported verified V8 profile"
+            ):
+                hepta_ci_v8.configure_v8(ROOT, self.output)
         self.assertEqual(self.output.read_text(), "EXISTING=preserved\n")
 
     def test_partial_pair_and_environment_injection_are_rejected_before_writing(
