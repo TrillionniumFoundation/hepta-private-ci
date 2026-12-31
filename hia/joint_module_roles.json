@@ -5876,6 +5876,29 @@
       "source_sha256": "66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e",
       "authored_from_revision": "faeaaa0a547b3cbaa9962f65a6d2649db497f6ae",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "neuron_multimodal_affine",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_multimodal_affine.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing public MultimodalStemProjectionV1::project and F32LE binding composition preserve all metadata/input validation and immutable ownership; native HIA performs each complete Q24 affine row in original order with one final truncation toward zero. Host retains framing, missing masks, digests, shared Encoder ownership and physical driver. No full model execution, default dispatch, state writer, training quality or whole-owner rewrite is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_multimodal_affine_abi.py",
+      "source_revision": null,
+      "source_git_blob": "494937edf4be918fb7dace50034ae12b7766c729",
+      "source_sha256": "dd5ea84872edd38ec646112694f108b8de7dc36a71163e46edf69d1c2fcce148",
+      "authored_from_revision": "64fcde61f97fecbbb8c41d7c529df08f08fde262"
     }
   ],
   "platform_components": [

@@ -1802,6 +1802,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_tick_input_abi.py",
                           "test_neuron_f32_q24_abi.py",
                           "test_neuron_f32le_q24_abi.py",
+                          "test_neuron_multimodal_affine_abi.py",
                           "test_binary64_affine_abi.py",
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
@@ -1860,7 +1861,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_learning_ledger_append_abi.py",
                           "test_learning_ledger_retrieval_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
-            if script == "test_neuron_temporal_trace_abi.py":
+            if script in ("test_neuron_temporal_trace_abi.py", "test_neuron_multimodal_affine_abi.py"):
                 require("RUSTC" in base, "temporal original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script in ("test_model_cache_freshness_abi.py", "test_timestamp_deadline_abi.py",

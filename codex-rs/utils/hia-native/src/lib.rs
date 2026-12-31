@@ -165,6 +165,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-tick-input",
     feature = "neuron-f32-q24",
     feature = "neuron-f32le-q24",
+    feature = "neuron-multimodal-affine",
     feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
@@ -480,6 +481,10 @@ pub use neuron_f32_q24::neuron_f32_q24;
 mod neuron_f32le_q24;
 #[cfg(feature = "neuron-f32le-q24")]
 pub use neuron_f32le_q24::neuron_f32le_q24;
+#[cfg(feature = "neuron-multimodal-affine")]
+mod neuron_multimodal_affine;
+#[cfg(feature = "neuron-multimodal-affine")]
+pub use neuron_multimodal_affine::neuron_multimodal_affine;
 
 #[cfg(feature = "binary64-affine")]
 mod binary64_affine;

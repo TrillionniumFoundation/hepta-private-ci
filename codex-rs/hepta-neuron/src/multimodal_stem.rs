@@ -14,6 +14,11 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[cfg(feature = "hia-native")]
+#[path = "multimodal_stem_native.rs"]
+mod native;
+
+#[cfg(not(feature = "hia-native"))]
 const MULTIMODAL_Q24_SCALE: i128 = 1_i128 << 24;
 const MULTIMODAL_Q24_ONE: i64 = 1_i64 << 24;
 
@@ -143,35 +148,42 @@ impl ModalityProjectorV1 {
             });
         }
 
-        let mut output = Vec::with_capacity(self.output_width);
-        for row in 0..self.output_width {
-            let mut accumulator = i128::from(self.bias_q24[row])
-                .checked_mul(MULTIMODAL_Q24_SCALE)
-                .ok_or(MultimodalStemError::ArithmeticOverflow)?;
-            let row_start = row
-                .checked_mul(self.input_width)
-                .ok_or(MultimodalStemError::ArithmeticOverflow)?;
-            for (offset, feature) in features_q24.iter().copied().enumerate() {
-                let product = i128::from(feature)
-                    .checked_mul(i128::from(self.weights_q24[row_start + offset]))
-                    .ok_or(MultimodalStemError::ArithmeticOverflow)?;
-                accumulator = accumulator
-                    .checked_add(product)
-                    .ok_or(MultimodalStemError::ArithmeticOverflow)?;
-            }
-            let value = accumulator
-                .checked_div(MULTIMODAL_Q24_SCALE)
-                .ok_or(MultimodalStemError::ArithmeticOverflow)?;
-            let value =
-                i64::try_from(value).map_err(|_| MultimodalStemError::ArithmeticOverflow)?;
-            if !(-MAX_MULTIMODAL_Q24_V1..=MAX_MULTIMODAL_Q24_V1).contains(&value) {
-                return Err(MultimodalStemError::OutputRangeViolation {
-                    modality: self.modality_id.to_string(),
-                });
-            }
-            output.push(value);
+        #[cfg(feature = "hia-native")]
+        {
+            native::project(self, features_q24)
         }
-        Ok(output)
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut output = Vec::with_capacity(self.output_width);
+            for row in 0..self.output_width {
+                let mut accumulator = i128::from(self.bias_q24[row])
+                    .checked_mul(MULTIMODAL_Q24_SCALE)
+                    .ok_or(MultimodalStemError::ArithmeticOverflow)?;
+                let row_start = row
+                    .checked_mul(self.input_width)
+                    .ok_or(MultimodalStemError::ArithmeticOverflow)?;
+                for (offset, feature) in features_q24.iter().copied().enumerate() {
+                    let product = i128::from(feature)
+                        .checked_mul(i128::from(self.weights_q24[row_start + offset]))
+                        .ok_or(MultimodalStemError::ArithmeticOverflow)?;
+                    accumulator = accumulator
+                        .checked_add(product)
+                        .ok_or(MultimodalStemError::ArithmeticOverflow)?;
+                }
+                let value = accumulator
+                    .checked_div(MULTIMODAL_Q24_SCALE)
+                    .ok_or(MultimodalStemError::ArithmeticOverflow)?;
+                let value =
+                    i64::try_from(value).map_err(|_| MultimodalStemError::ArithmeticOverflow)?;
+                if !(-MAX_MULTIMODAL_Q24_V1..=MAX_MULTIMODAL_Q24_V1).contains(&value) {
+                    return Err(MultimodalStemError::OutputRangeViolation {
+                        modality: self.modality_id.to_string(),
+                    });
+                }
+                output.push(value);
+            }
+            Ok(output)
+        }
     }
 }
 
@@ -636,3 +648,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "multimodal_stem_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "multimodal_affine_tests.rs"]
+mod affine_tests;
