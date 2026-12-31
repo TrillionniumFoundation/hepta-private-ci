@@ -206,6 +206,7 @@ impl PreparedPublishedCellHeadAdoptionV1 {
     }
 
     /// Query original history only; this never installs or reactivates anything.
+    /// Return the original adoption receipt after both owner histories agree.
     /// A one-sided record is an explicit incomplete outcome, not success.
     pub fn acknowledged_receipt(
         &self,
@@ -222,10 +223,16 @@ impl PreparedPublishedCellHeadAdoptionV1 {
         )?;
         let bundle_receipt = bundles.replay_receipt(&self.expected_bundle_receipt);
         match (state_receipt, bundle_receipt) {
-            (Some(state), Ok(bundle)) => Ok(Some(CellHeadAdoptionReceiptV1 {
-                binding: self.binding.clone(), bundle: self.bundle_request.bundle.clone(),
-                bundle_receipt: bundle, state_receipt: state,
-            })),
+            (Some(state), Ok(mut bundle)) => {
+                // replay_receipt has checked every immutable field against the
+                // actual journal. Its disposition describes this readback;
+                // adoption history retains the original append disposition.
+                bundle.disposition = self.expected_bundle_receipt.disposition;
+                Ok(Some(CellHeadAdoptionReceiptV1 {
+                    binding: self.binding.clone(), bundle: self.bundle_request.bundle.clone(),
+                    bundle_receipt: bundle, state_receipt: state,
+                }))
+            },
             (None, Err(CellParameterBundleErrorV1::ReceiptMismatch))
                 if !bundles.records().iter().any(|b| b.bundle_id == self.bundle_request.bundle.bundle_id) => Ok(None),
             (Some(_), Err(_)) | (None, Ok(_)) | (None, Err(_)) => {

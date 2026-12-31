@@ -1,6 +1,7 @@
 //! Explicit in-process adoption plus a second source-built original request.
-//! Two top-level regressions use three independent paired-turn fixtures;
-//! neither regression is a held-out quality evaluation or a default CLI deployment.
+//! Three top-level nextest cases use independent paired-turn fixtures. Each
+//! process owns one immutable Codex home override. These are owner-transition
+//! regressions, not held-out quality evaluations or a default CLI deployment.
 use codex_hepta_agentd::CellHeadAdoptionErrorV1;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_neuron::CellStateOwnerV1;
@@ -93,66 +94,72 @@ enum RevokedSource {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn adopted_native_use_rechecks_training_source_next_source_and_actual_withdrawal_owner() -> TestResult<()> {
+async fn adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner() -> TestResult<()> {
+    revoked_source_case(RevokedSource::Training).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner() -> TestResult<()> {
+    revoked_source_case(RevokedSource::NextInput).await
+}
+
+async fn revoked_source_case(revoked: RevokedSource) -> TestResult<()> {
     tokio::task::LocalSet::new().run_until(async {
         let runtime = final_use::runtime()?;
-        for revoked in [RevokedSource::Training, RevokedSource::NextInput] {
-            // Every subcase owns fresh Native captures, Memory grants, artifact
-            // publication, adoption owners and a second original request.
-            let mut live = live::Live::start_pair().await?;
-            let result: TestResult<()> = async {
-                let mut case = AdoptionFixture::prepare(&live, &runtime).await?;
-                let adopted = adoption_controls::adopt(&mut case, &live).await?;
-                let next = adoption_next_request::consume(&mut live, &mut case, &adopted, &runtime).await?;
-                let state = case.state.owner.snapshot(&case.state.scope)?;
-                let bundle = case.fixture.bundles.current().cloned();
-                match revoked {
-                    RevokedSource::Training => {
-                        live.store.revoke_shared_experience(&live.owner, &case.original_grant).await?;
-                        assert!(adopted.revalidate_source(&live.store).await.is_err());
-                        next.observed.revalidate_source(&live.store).await?;
-                    }
-                    RevokedSource::NextInput => {
-                        live.store.revoke_shared_experience(&live.owner, &next.grant).await?;
-                        assert!(next.observed.revalidate_source(&live.store).await.is_err());
-                        adopted.revalidate_source(&live.store).await?;
-                    }
+        // A fresh top-level nextest process owns the actual Native capture,
+        // Memory grants, artifact publication and both original requests.
+        let mut live = live::Live::start_pair().await?;
+        let result: TestResult<()> = async {
+            let mut case = AdoptionFixture::prepare(&live, &runtime).await?;
+            let adopted = adoption_controls::adopt(&mut case, &live).await?;
+            let next = adoption_next_request::consume(&mut live, &mut case, &adopted, &runtime).await?;
+            let state = case.state.owner.snapshot(&case.state.scope)?;
+            let bundle = case.fixture.bundles.current().cloned();
+            match revoked {
+                RevokedSource::Training => {
+                    live.store.revoke_shared_experience(&live.owner, &case.original_grant).await?;
+                    assert!(adopted.revalidate_source(&live.store).await.is_err());
+                    next.observed.revalidate_source(&live.store).await?;
                 }
-                let mut current = adopted.receipt().current_use(
-                    (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
-                    &mut case.published.head, (&case.fixture.selector.verifier, &case.selection),
-                );
-                let rejected = next.observed.predict_adopted(
-                    &live.store, &live.control, &next.profile, &adopted, &mut current,
-                ).await.err().ok_or("the independently revoked source allowed use")?;
-                assert!(matches!(&rejected, NativeCellHeadPredictionErrorV1::Source(_)));
-                assert!(rejected.attempt().is_none());
-                drop(current);
-                // The other source remains authorized after the failed call;
-                // this is not a double-revocation rejection.
-                match revoked {
-                    RevokedSource::Training => next.observed.revalidate_source(&live.store).await?,
-                    RevokedSource::NextInput => adopted.revalidate_source(&live.store).await?,
+                RevokedSource::NextInput => {
+                    live.store.revoke_shared_experience(&live.owner, &next.grant).await?;
+                    assert!(next.observed.revalidate_source(&live.store).await.is_err());
+                    adopted.revalidate_source(&live.store).await?;
                 }
-                std::assert_eq!(case.state.owner.snapshot(&case.state.scope)?, state);
-                std::assert_eq!(case.fixture.bundles.current(), bundle.as_ref());
+            }
+            let mut current = adopted.receipt().current_use(
+                (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
+                &mut case.published.head, (&case.fixture.selector.verifier, &case.selection),
+            );
+            let rejected = next.observed.predict_adopted(
+                &live.store, &live.control, &next.profile, &adopted, &mut current,
+            ).await.err().ok_or("the independently revoked source allowed use")?;
+            assert!(matches!(&rejected, NativeCellHeadPredictionErrorV1::Source(_)));
+            assert!(rejected.attempt().is_none());
+            drop(current);
+            // The other source remains authorized after the failed call;
+            // this is not a double-revocation rejection.
+            match revoked {
+                RevokedSource::Training => next.observed.revalidate_source(&live.store).await?,
+                RevokedSource::NextInput => adopted.revalidate_source(&live.store).await?,
+            }
+            std::assert_eq!(case.state.owner.snapshot(&case.state.scope)?, state);
+            std::assert_eq!(case.fixture.bundles.current(), bundle.as_ref());
 
-                // Memory revocation and Artifact withdrawal are distinct real
-                // owner operations; neither simulates a cross-store rollback.
-                case.fixture.withdraw(case.proposal.publication_source().dataset_digest)?;
-                assert!(adopted.receipt().current_use(
-                    (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
-                    &mut case.published.head, (&case.fixture.selector.verifier, &case.selection),
-                ).revalidate().is_err());
-                std::assert_eq!(case.plan.acknowledged_receipt(&case.fixture.bundles,
-                    &case.state.owner, &case.transition)?.as_ref(), Some(adopted.receipt()));
-                std::assert_eq!(live.server.received_requests().await.unwrap_or_default().iter()
-                    .filter(|request| request.url.path().ends_with("/responses")).count(), 2);
-                Ok(())
-            }.await;
-            live.shutdown().await;
-            result?;
-        }
-        Ok(())
+            // Memory revocation and Artifact withdrawal are distinct real
+            // owner operations; neither simulates a cross-store rollback.
+            case.fixture.withdraw(case.proposal.publication_source().dataset_digest)?;
+            assert!(adopted.receipt().current_use(
+                (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
+                &mut case.published.head, (&case.fixture.selector.verifier, &case.selection),
+            ).revalidate().is_err());
+            std::assert_eq!(case.plan.acknowledged_receipt(&case.fixture.bundles,
+                &case.state.owner, &case.transition)?.as_ref(), Some(adopted.receipt()));
+            std::assert_eq!(live.server.received_requests().await.unwrap_or_default().iter()
+                .filter(|request| request.url.path().ends_with("/responses")).count(), 2);
+            Ok(())
+        }.await;
+        live.shutdown().await;
+        result
     }).await
 }
