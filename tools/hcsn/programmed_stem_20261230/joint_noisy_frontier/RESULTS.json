@@ -1,0 +1,219 @@
+{
+ "build": {
+  "core": "461e34676991af21240391526c482c00beca31c0237b4aa522c007b5c3f62227",
+  "elf": "0d0ee2e45edc3b2dc4428174fc9e11f958b93022c2a233b9313f6ae98ba9174d",
+  "elf_bytes": 38592,
+  "machine": "ccfd70a0ebe51fcb166fb39e26892195b3edb4de8bd1cac2400ae78a989a246c",
+  "object_bytes": 29976,
+  "source": "c7661503f35f380989cf3abf969c6b1083b74b709a1a32a0dc60fa9f0c4aec6f"
+ },
+ "concurrency": {
+  "owners": {
+   "committed": 1,
+   "fenced": 3
+  },
+  "record_limit": 64,
+  "recovery": {
+   "pages": {
+    "equal": 3,
+    "pages": 1
+   },
+   "witness": {
+    "equal": 3,
+    "witness": 1
+   }
+  },
+  "stale_rejected": true
+ },
+ "deployed": false,
+ "interrupted_then_rewound": {
+  "accepted_old_pair": true,
+  "acknowledged": false,
+  "earlier_vote_visible": false
+ },
+ "interruptions": {
+  "repair": [
+   {
+    "at": "page_pending",
+    "replayed_rows": 4
+   },
+   {
+    "at": "page_durable",
+    "replayed_rows": 0
+   },
+   {
+    "at": "witness_pending",
+    "replayed_rows": 4
+   },
+   {
+    "at": "witness_durable",
+    "replayed_rows": 0
+   }
+  ],
+  "write": [
+   {
+    "applied": false,
+    "at": "staged",
+    "epoch": 5,
+    "recovered": "equal",
+    "undo": false
+   },
+   {
+    "applied": false,
+    "at": "witness_pending",
+    "epoch": 5,
+    "recovered": "equal",
+    "undo": false
+   },
+   {
+    "applied": true,
+    "at": "witness_durable",
+    "epoch": 6,
+    "recovered": "pages",
+    "undo": false
+   },
+   {
+    "applied": true,
+    "at": "page_pending",
+    "epoch": 6,
+    "recovered": "pages",
+    "undo": false
+   },
+   {
+    "applied": true,
+    "at": "page_durable",
+    "epoch": 6,
+    "recovered": "equal",
+    "undo": false
+   },
+   {
+    "applied": true,
+    "at": "checked",
+    "epoch": 6,
+    "recovered": "equal",
+    "undo": false
+   },
+   {
+    "applied": false,
+    "at": "staged",
+    "epoch": 6,
+    "recovered": "equal",
+    "undo": true
+   },
+   {
+    "applied": false,
+    "at": "witness_pending",
+    "epoch": 6,
+    "recovered": "equal",
+    "undo": true
+   },
+   {
+    "applied": true,
+    "at": "witness_durable",
+    "epoch": 7,
+    "recovered": "pages",
+    "undo": true
+   },
+   {
+    "applied": true,
+    "at": "page_pending",
+    "epoch": 7,
+    "recovered": "pages",
+    "undo": true
+   },
+   {
+    "applied": true,
+    "at": "page_durable",
+    "epoch": 7,
+    "recovered": "equal",
+    "undo": true
+   },
+   {
+    "applied": true,
+    "at": "checked",
+    "epoch": 7,
+    "recovered": "equal",
+    "undo": true
+   }
+  ]
+ },
+ "paired_prefixes": {
+  "cases": 144,
+  "common_rollback": {
+   "actual_epoch": 14,
+   "honest_digest_at_old_epoch": "894cd46ede82b505925fb95f2aaf05d26b56afa175e5734b1495ceaa8941a68a",
+   "recovered_digest": "894cd46ede82b505925fb95f2aaf05d26b56afa175e5734b1495ceaa8941a68a",
+   "recovered_epoch": 6
+  },
+  "counts": {
+   "current_both": 1,
+   "held_before_repair": 132,
+   "restored_pages": 11,
+   "restored_witness": 11,
+   "stale_both_different": 110,
+   "stale_both_equal": 11
+  },
+  "external_floor": {
+   "current_blocked": 121,
+   "current_passed": 23,
+   "older_blocked": 64,
+   "older_passed": 80
+  },
+  "same_future": true,
+  "stale": {
+   "different_page": 83,
+   "same_epoch_old_lease": 21,
+   "same_page_old_epoch": 17
+  }
+ },
+ "rejected": [
+  "offline_pages",
+  "pages_epoch",
+  "pages_version",
+  "pages_chain",
+  "pages_event",
+  "pages_drop",
+  "pages_truncated",
+  "offline_witness",
+  "witness_epoch",
+  "witness_version",
+  "witness_chain",
+  "witness_event",
+  "witness_drop",
+  "witness_truncated",
+  "equal_height_fork",
+  "longer_fork",
+  "same_epoch_and_page_after_undo"
+ ],
+ "replay": {
+  "epochs": [
+   5,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   14
+  ],
+  "event_bytes": 456,
+  "last": {
+   "chain": "143376fe3b8f3aa1847aa6c833ee2e5e19ae3ac2cdfcff793598b23ba1e891bb",
+   "digest": "e98536f74f8e651ce371d146663a23ebe46f2954c6b5c6d822865c4688f2b29f",
+   "epoch": 14,
+   "seq": 11,
+   "version": "f1637600699801d439697be3d910c0c326cd6fb8b020581721e9b4e1b5273ced"
+  },
+  "readbacks": 9,
+  "replies": 222,
+  "sqlite_files": [
+   892928,
+   8192
+  ],
+  "stored_page_bytes": 860160
+ }
+}
