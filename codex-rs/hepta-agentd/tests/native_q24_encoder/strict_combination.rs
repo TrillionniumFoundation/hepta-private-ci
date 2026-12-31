@@ -12,7 +12,18 @@ use crate::q24_publication::milliseconds;
 use crate::state_support::{NativeCellState, PARAMETER_SCOPE};
 
 pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> TestResult<()> {
-    let (replay, grant, profile) = live.grant(PARAMETER_SCOPE, live::seconds()? + 3600).await?;
+    check_label_mode(live, runtime, NativeCellReplayLabelModeV1::FinalText).await
+}
+
+pub async fn check_label_mode(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1,
+    mode: NativeCellReplayLabelModeV1) -> TestResult<()>
+{
+    let (replay, grant, final_text) = live.grant(PARAMETER_SCOPE, live::seconds()? + 3600).await?;
+    let profile = match mode {
+        NativeCellReplayLabelModeV1::FinalText => final_text,
+        NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall =>
+            crate::mcp_training_tests::profile(live, PARAMETER_SCOPE, "native_projection")?,
+    };
     let mut fixture = Q24Artifacts::new(/*width*/ 1024)?;
     let mut learning = CurrentLearning::load(&mut fixture)?;
     let state = NativeCellState::from_current(
@@ -48,6 +59,18 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
     let mut issuer = final_use::Issuer::new(contract.generation, /*authorized*/ true)?;
     let signed = issuer.signed(&plan, milliseconds()? + 30_000)?;
     let mut encoder = prepared_encoder.into_shared_encoder(&mut issuer.worker, &signed)?;
+    if mode == NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall {
+        let unknown = crate::mcp_training_tests::profile(live, PARAMETER_SCOPE, "unknown_server")?;
+        let error = replay.observe_cell_head(&live.store, &live.control, &unknown, &mut encoder,
+            NativeCellObservationTargetV1 { contract: &contract, cell_id: &cell }).await
+            .err().ok_or("unknown MCP mapping entered Encoder")?;
+        assert!(error.encoder_attempt().is_none());
+        assert!(matches!(&error, NativeCellObservationErrorV1::AfterProjection { source, .. }
+            if matches!(source.as_ref(), NativeCellObservationErrorV1::Trajectory(
+                codex_hepta_neuron::TrajectoryHeadErrorV1::UnknownAction))));
+        let attempt = error.projection_attempt().ok_or("rejected mapping lost parse cost")?;
+        std::assert_eq!((attempt.decode_attempts(), attempt.events_checked()), (1, 2));
+    }
     let observed = replay.observe_cell_head(&live.store, &live.control, &profile, &mut encoder,
         NativeCellObservationTargetV1 { contract: &contract, cell_id: &cell }).await?;
     std::assert_eq!(observed.features().request_id(), &exact_request.request_id);
@@ -55,6 +78,24 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
     std::assert_eq!(observed.features().generation(), contract.generation);
     std::assert_eq!(observed.features().encoder_digest(), contract.encoder_digest);
     std::assert_eq!(observed.encoder_attempt().owner_calls, 1);
+    if mode == NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall {
+        let projection = live.observed.mcp_projection().ok_or("original public projection")?;
+        let record = live.control.native_record("native-q24.mcp-actual").ok_or("original durable Native record")?;
+        let record_digest = codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1(record)?;
+        let expected = codex_hepta_types::Digest32::of_parts(&[
+            b"hepta.native-cell.original-record-public-mcp-source.v1\0", record_digest.as_array(),
+            &(projection.payload().len() as u64).to_be_bytes(), projection.payload(),
+        ]);
+        let provenance = &observed.trajectories().provenance()[0];
+        std::assert_eq!(provenance.source_record_digest, expected);
+        std::assert_eq!(provenance.source.schema_digest, codex_hepta_neuron::native_mcp_single_call_schema_v1());
+        std::assert_eq!(provenance.action_id, crate::cell_support::id("left"));
+        let attempt = observed.projection_attempt().ok_or("actual parsing cost missing")?;
+        std::assert_eq!((attempt.payload_bytes(), attempt.decode_attempts(),
+            attempt.events_decoded(), attempt.events_checked()), (projection.payload().len() as u64, 1, 2, 2));
+    } else {
+        assert!(observed.projection_attempt().is_none());
+    }
 
     let request = state.request(observed.trajectories().digest(), observed.source_bytes())?;
     let unadmitted: CellPartitionOwnerV1 = CellPartitionOwnerV1::new(
@@ -64,6 +105,7 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
         &unadmitted, &request).await.is_err());
     let proposal = observed.propose(&live.store, &mut update_host, &state.definition,
         &state.owner, &request).await?;
+    std::assert_eq!(proposal.projection_attempt(), observed.projection_attempt());
     let prepared = proposal.prepared().ok_or("actual dual-gated Cell owner returned no candidate")?;
     std::assert_eq!(prepared.request(), &request);
     std::assert_eq!(prepared.candidate().head().generation(), request.candidate_generation);
@@ -95,6 +137,7 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
     let reused = observed.propose(&live.store, &mut update_host, &state.definition,
         &state.owner, &request).await?;
     std::assert_eq!(reused.prepared(), proposal.prepared());
+    std::assert_eq!(reused.projection_attempt(), observed.projection_attempt());
     let replay_cost = reused.update_cost().ok_or("retained receipt cost missing")?;
     std::assert_eq!((replay_cost.solver_invocations, replay_cost.objective_checks), (0, 0));
     assert!(replay_cost.replayed_receipt);

@@ -90,3 +90,11 @@ fn physical_profile_rejects_unsupported_host_without_a_source_only_fallback() {
             codex_hepta_types::Digest32::of_bytes(b"fixture:unsupported-process")),
         Err(codex_hepta_infer_worker_host::SequenceRuntimeErrorV1::UnsupportedPlatform));
 }
+
+#[cfg(target_os = "linux")]
+#[allow(dead_code)]
+#[path = "support/native_public_mcp_fixture.rs"]
+mod mcp_support;
+#[cfg(target_os = "linux")]
+#[path = "native_q24_encoder/mcp_training_tests.rs"]
+mod mcp_training_tests;
