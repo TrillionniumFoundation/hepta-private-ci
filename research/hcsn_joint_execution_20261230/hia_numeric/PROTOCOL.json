@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.hcsn.hia-joint9-protocol.v1",
+  "status_at_authoring": "SOURCE_ONLY_BUILD_AND_EXECUTION_PENDING",
+  "math_domain": {
+    "states": 9,
+    "scale": 2147483648,
+    "probability": "u64 entries <= S, exact sum S",
+    "kernel": "9x9 row-major u64 entries <= S, exact row sum S",
+    "payoff": "9 u64 entries <= S"
+  },
+  "layout": {
+    "joint9_step": {
+      "exact_bytes": 872,
+      "p_offset": 0,
+      "kernel_offset": 72,
+      "numerators_q62_offset": 720,
+      "probability_q31_offset": 792,
+      "residual_offset": 864
+    },
+    "joint9_dot": {
+      "exact_bytes": 152,
+      "p_offset": 0,
+      "payoff_offset": 72,
+      "numerator_q62_offset": 144
+    }
+  },
+  "rounding": {
+    "rule": "largest remainder; ties by lower joint-state index",
+    "max_l1_error": "40/(9*2147483648)",
+    "raw_numerators_exact": true
+  },
+  "program_returns": {
+    "success": 0,
+    "extent": 2,
+    "p_range": 3,
+    "p_mass": 4,
+    "value_range": 5,
+    "kernel_row_mass": 6
+  },
+  "qualification": {
+    "native_calls": 130,
+    "valid_step": 16,
+    "valid_dot": 16,
+    "unaligned_and_redzone": 8,
+    "invalid_step": 16,
+    "invalid_dot": 8,
+    "wrapper_extent": 2,
+    "recurrence": 64,
+    "recurrence_steps_per_kernel": 16,
+    "recurrence_kernels": 4,
+    "reference": "independent Python integers, sort-based rounding, exact Fraction recurrence",
+    "require_full_allocated_bytes": true,
+    "require_full_64bit_return": true,
+    "require_all_input_and_redzone_bytes_unchanged": true,
+    "reference_calls_are_not_native_calls": true,
+    "no_random_seeds_needed": true,
+    "no_warmup_or_unrecorded_native_calls": true,
+    "success_gate": "all 130 expected returns, full bytes, normalization, support and deterministic error bounds match"
+  },
+  "retention": {
+    "create_only": true,
+    "fsync_request_before_ffi": true,
+    "fsync_outcome_before_next_call": true,
+    "raw_journal_max_bytes": 67108864,
+    "journal_max_calls": 16384,
+    "raw_journal_retained": true,
+    "complete_gzip_roundtrip_required": true,
+    "no_retry_after_incomplete_or_retention_failed_call": true
+  },
+  "source_freeze": {
+    "file": "SOURCE_FREEZE.json",
+    "phase": "before any new native build or numerical execution"
+  },
+  "native_freeze": {
+    "file": "RUN_FREEZE.json",
+    "phase": "after exact admitted Core/build evidence/ELF retained, before numerical execution",
+    "external_sha256_required": true
+  },
+  "execution": {
+    "allowed": "parent-frozen source and binary, preferred HeptaRuntime Colab/Kaggle Linux x86-64 CPU worker",
+    "local_pilot": false,
+    "new_scientific_execution_before_parent_freeze_and_push": false,
+    "installed_adoption": false,
+    "compile_only_not_qualification": true
+  },
+  "timing": {
+    "all_native_calls_counted": true,
+    "report_ctypes_native_time": true,
+    "report_reference_journal_load_wall_time": true,
+    "no_speedup_claim": true
+  },
+  "not_claimed": [
+    "new HIA F64 primitive",
+    "closed form continuous first-passage network",
+    "backpropagation through integer rounding",
+    "gradient-free weight editing advantage",
+    "GPU HIA kernel",
+    "training or model superiority",
+    "universal backend refinement",
+    "all user blockers closed"
+  ]
+}
