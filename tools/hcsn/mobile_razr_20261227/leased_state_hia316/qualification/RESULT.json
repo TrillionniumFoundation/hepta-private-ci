@@ -1,0 +1,896 @@
+{
+  "schema": "hepta.hia316-state-owner-native-integration.v1",
+  "pass": true,
+  "scope": "Actual Android HIA JNI and Java component build; host native HIA executes inside actual state-owner contract tests. Dense and live Authority are synthetic host test ports.",
+  "inputs": {
+    "schema": "hepta.hia316-integration-inputs.v1",
+    "inputs": [
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-app-state-candidate-r2/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+        "bytes": 23311,
+        "sha256": "239fe0ff1eb8d3d9fae2a54b24749afc0aff90b3cf0a94b0834e0027cc7d2a9e"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-app-state-candidate-r2/tests-r3/LeasedStemStateRegression.java",
+        "bytes": 24548,
+        "sha256": "68c1019fca2d75c5df66a4d09ef918f564d120e1421970952fac89a45b6ba017"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-app-state-candidate-r2/tests-r3/LeasedStemHostFactoryPort.java",
+        "bytes": 550,
+        "sha256": "fc1247eb464ddb54f4d69706e8b9cae13dc9793378748aacda329c3dc46d4162"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-app-integration-candidate-r1/source-r2/org/trillionnium/hepta/local/LeasedStemHiaGate.java",
+        "bytes": 4060,
+        "sha256": "bafaff6e28fbac273adb9c65dd0f4cf42f8ad7e899c3b9514b0517d67e9bf455"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/build_hia316_r3.py",
+        "bytes": 14687,
+        "sha256": "9b66a79a1c2d2a8784571a733b3777828102e7270b9f8f121f877c14c8a6f6b5"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-source-r3/hia316_jni.c",
+        "bytes": 1405,
+        "sha256": "ed6491e62788baedc2be9ffec1f56d79b2fdadea03767b23f9c0aa6e20304abf"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-source-r3/hia_text.ld",
+        "bytes": 155,
+        "sha256": "247414befc27cc7e3a5ee8f0486519adf3fd0f30e15abab08509b612028958ac"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-r3/ARGV.json",
+        "bytes": 1338,
+        "sha256": "16cbc8cb420821345846e3b11a117de08b979d1a02266458c3299d3ebf7cdb42"
+      },
+      {
+        "path": "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar",
+        "bytes": 8183240,
+        "sha256": "4deb2717dffc446b62c1548795231a70a702639b38528182fa6e93327979cfd5"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar",
+        "bytes": 29641,
+        "sha256": "ea92a332c1f2405edbc35538231af3599e7e3fd0580b65b251a0704f77c381ff"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "bytes": 27768026,
+        "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+      },
+      {
+        "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "bytes": 16368,
+        "sha256": "2822f40b3921f1e6b3ef873e62c1ed6137077e9c934b2bfd1bed165064424441"
+      }
+    ],
+    "script": {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/build_native_integration.py",
+      "bytes": 21355,
+      "sha256": "ef3f51b0c9e4b529785cf4f3503826a62603c997dc2111bdda7699b14ca4a3bf"
+    },
+    "authority_and_evidence_declarations_unchanged": true,
+    "state_advance_contract_unchanged": true,
+    "phone_operations": 0
+  },
+  "runs": [
+    {
+      "name": "build-hia",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/build_hia316_r3.py",
+        "--out",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/native-hia"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/build-hia.log",
+        "bytes": 1976,
+        "sha256": "52a28cbaff5ff01f235099ada958355bdcc9115d0f13ad9d21c855547a074e55"
+      }
+    },
+    {
+      "name": "build-android-jni",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang",
+        "--target=aarch64-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/sysroot",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-short-enums",
+        "-fPIC",
+        "-shared",
+        "-nostdlib",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,--no-undefined",
+        "-Wl,-T,/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-source-r3/hia_text.ld",
+        "-I/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include",
+        "/home/qq/hepta-razr-final-e20-20261229/npu-app-jni-r1/toolchain-additions/crtbegin_so.o",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/native-hia/leased316.aarch64.o",
+        "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-hia316-candidate-r1/android-source-r3/hia316_jni.c",
+        "-lc",
+        "/home/qq/hepta-razr-final-e20-20261229/npu-app-jni-r1/toolchain-additions/crtend_so.o",
+        "-o",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/android/libhepta_hia_leased316.so"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/build-android-jni.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "java8",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-classpath",
+        "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/java8",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/LeasedStemHiaGate.java"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/java8.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "android-java",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-bootclasspath",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-encoding",
+        "UTF-8",
+        "-classpath",
+        "/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/android-java",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/LeasedStemHiaGate.java"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/android-java.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "build-host-jni",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-I/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/include",
+        "-I/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/include/linux",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests/host_hia316_jni.c",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/native-hia/leased316.host.so",
+        "-o",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/host/libhia316_test_jni.so"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/build-host-jni.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "tests-javac",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-classpath",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/leased-state-owner-hia316.jar:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/host/classes",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests/LeasedStemHostFactoryPort.java",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests/LeasedStemNativeFencePort.java",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests/LeasedStemStateRegression.java"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests-javac.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "tests-native-java",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Dhepta.hia316.host.library=/tmp/hepta-daf91a-hia316-integration-r1/candidate/host/libhia316_test_jni.so",
+        "-cp",
+        "/tmp/hepta-daf91a-hia316-integration-r1/candidate/host/classes:/tmp/hepta-daf91a-hia316-integration-r1/candidate/leased-state-owner-hia316.jar:/tmp/hepta-root021-final-e20-20261231/combined021-r1/build-r1/combined-app.jar:/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-gles-phone-head-r1/build-r1/leased-stem-gles-phone.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.local.LeasedStemStateRegression",
+        "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-phone-port-r1/reference-r1/leased-stem-java-f64.bin",
+        "/home/qq/hepta-razr-final-e20-20261229/hcsn-renewal-masked-readout-candidate-r2/experiment-r1/phone-readout-edited.f32le"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/tests-native-java.log",
+        "bytes": 10782,
+        "sha256": "69c8eb9d4911a3ecb5d064d5602a0b95a9bab469868b01154a82baadbaf1d9bd"
+      }
+    }
+  ],
+  "component": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/leased-state-owner-hia316.jar",
+    "bytes": 22234,
+    "sha256": "7115ee95647a12a4f49aeaf1f201babdb5cd035f93e92fa99dd2c9d05ace0850"
+  },
+  "android_library": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/android/libhepta_hia_leased316.so",
+    "bytes": 12312,
+    "sha256": "3bd6d71f607ff5fa3a66b1332ef7c2675a9ba6fcec299062ab1a8e959ac9fa96"
+  },
+  "source": [
+    {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+      "bytes": 23921,
+      "sha256": "d1a50ddb790946f0719ee16c61f01f69cdbdcb488c44c699633bfec17b6bfb1c"
+    },
+    {
+      "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/source/org/trillionnium/hepta/local/LeasedStemHiaGate.java",
+      "bytes": 4060,
+      "sha256": "bafaff6e28fbac273adb9c65dd0f4cf42f8ad7e899c3b9514b0517d67e9bf455"
+    }
+  ],
+  "state_patch": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/STATE-OWNER.patch",
+    "bytes": 6457,
+    "sha256": "ef7c8d45cd12c8db6fba9872fdd88d78621690a668ef9fb1081bb6c1a924be9b"
+  },
+  "native_hia_build": {
+    "path": "/tmp/hepta-daf91a-hia316-integration-r1/candidate/native-hia/SUMMARY.json",
+    "bytes": 2146,
+    "sha256": "564463764ce306e0c00cd5d1b0d918e7d5a308c95350e15e12344142ecdc39cc"
+  },
+  "native_hia_check_count": 1655,
+  "behavior": {
+    "pass": true,
+    "scope": "HOST actual classes and native HIA with synthetic dense and live-authority ports",
+    "phone_operations": 0,
+    "egl_calls": 0,
+    "hardware_numeric_claim": false,
+    "negative_controls": 46,
+    "checks": [
+      {
+        "pass": true,
+        "name": "actual portable payload pin"
+      },
+      {
+        "pass": true,
+        "name": "actual independent phone head pin"
+      },
+      {
+        "pass": true,
+        "name": "all candidates share original immutable parent object"
+      },
+      {
+        "pass": true,
+        "name": "candidates do not commit state"
+      },
+      {
+        "pass": true,
+        "name": "different options produce distinct uncommitted states"
+      },
+      {
+        "pass": true,
+        "name": "input and authority argument mutation cannot change candidate"
+      },
+      {
+        "pass": true,
+        "name": "phone scores are copied"
+      },
+      {
+        "pass": true,
+        "name": "selection and accepted invocation do not commit"
+      },
+      {
+        "pass": true,
+        "name": "candidate and actual receipt commit once together"
+      },
+      {
+        "pass": true,
+        "name": "verified success alone adds positive exact receipt"
+      },
+      {
+        "pass": true,
+        "name": "two candidate and one receipt forwards use actual model lifecycle"
+      },
+      {
+        "pass": true,
+        "name": "distinct F64 state and cumulative round count"
+      },
+      {
+        "pass": true,
+        "name": "committed state is not externally mutable"
+      },
+      {
+        "pass": true,
+        "name": "repeat effect never commits twice"
+      },
+      {
+        "pass": true,
+        "name": "replayed effect retains prior committed state"
+      },
+      {
+        "pass": true,
+        "name": "only independently verified failure adds negative fact"
+      },
+      {
+        "pass": true,
+        "name": "unknown or unexecuted effect never commits UNKNOWN"
+      },
+      {
+        "pass": true,
+        "name": "unknown or unexecuted is not a negative example UNKNOWN"
+      },
+      {
+        "pass": true,
+        "name": "unknown or unexecuted effect never commits NOT_EXECUTED"
+      },
+      {
+        "pass": true,
+        "name": "unknown or unexecuted is not a negative example NOT_EXECUTED"
+      },
+      {
+        "pass": true,
+        "name": "candidate fact coordinate rejected -1.0"
+      },
+      {
+        "pass": true,
+        "name": "candidate fact coordinate rejected 1.0"
+      },
+      {
+        "pass": true,
+        "name": "candidate fact coordinate rejected -0.0"
+      },
+      {
+        "pass": true,
+        "name": "candidate fact coordinate rejected NaN"
+      },
+      {
+        "pass": true,
+        "name": "old or truncated input refused"
+      },
+      {
+        "pass": true,
+        "name": "negative nonreceipt input refused"
+      },
+      {
+        "pass": true,
+        "name": "same option object cannot be evaluated twice"
+      },
+      {
+        "pass": true,
+        "name": "foreign candidate identity refused"
+      },
+      {
+        "pass": true,
+        "name": "verified uninvoked discard preserves state and consumed round"
+      },
+      {
+        "pass": true,
+        "name": "discarded candidate cannot be selected again"
+      },
+      {
+        "pass": true,
+        "name": "new round retains same parent and new identity"
+      },
+      {
+        "pass": true,
+        "name": "invoked action cannot be discarded as uninvoked"
+      },
+      {
+        "pass": true,
+        "name": "no-input discards cannot reset forty-round bound"
+      },
+      {
+        "pass": true,
+        "name": "discard budget is cumulative without fabricated facts"
+      },
+      {
+        "pass": true,
+        "name": "foreign observation cannot open round"
+      },
+      {
+        "pass": true,
+        "name": "future observation cannot open round"
+      },
+      {
+        "pass": true,
+        "name": "round cannot exceed original task deadline"
+      },
+      {
+        "pass": true,
+        "name": "monotonic regression refused"
+      },
+      {
+        "pass": true,
+        "name": "late candidate after actual model call discarded"
+      },
+      {
+        "pass": true,
+        "name": "late numeric return never commits"
+      },
+      {
+        "pass": true,
+        "name": "original task retirement during dense call refused"
+      },
+      {
+        "pass": true,
+        "name": "changed original scope cannot commit"
+      },
+      {
+        "pass": true,
+        "name": "live candidate-role authority remains mandatory"
+      },
+      {
+        "pass": true,
+        "name": "second owner of exact task is rejected"
+      },
+      {
+        "pass": true,
+        "name": "duplicate attach does not disturb original owner"
+      },
+      {
+        "pass": true,
+        "name": "candidate from another task cannot be selected"
+      },
+      {
+        "pass": true,
+        "name": "task states remain distinct objects"
+      },
+      {
+        "pass": true,
+        "name": "selection requires original worker thread"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 0"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 0"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 1"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 1"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 2"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 2"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 3"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 3"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 4"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 4"
+      },
+      {
+        "pass": true,
+        "name": "effect identity or scope mutation 5"
+      },
+      {
+        "pass": true,
+        "name": "invalid actual receipt does not become state 5"
+      },
+      {
+        "pass": true,
+        "name": "next round consumes original committed 316 state"
+      },
+      {
+        "pass": true,
+        "name": "old actual claim and attempt cannot cross rounds"
+      },
+      {
+        "pass": true,
+        "name": "duplicate claim leaves prior committed fact unchanged"
+      },
+      {
+        "pass": true,
+        "name": "late receipt computation cannot commit"
+      },
+      {
+        "pass": true,
+        "name": "late verified receipt does not leak partial candidate state"
+      },
+      {
+        "pass": true,
+        "name": "cancellation thread does not free running GL backend"
+      },
+      {
+        "pass": true,
+        "name": "cancel while actual model running discards late output"
+      },
+      {
+        "pass": true,
+        "name": "return to owner drains exact backend once"
+      },
+      {
+        "pass": true,
+        "name": "cleanup requires actual model close proof"
+      },
+      {
+        "pass": true,
+        "name": "native close failure is observable"
+      },
+      {
+        "pass": true,
+        "name": "close failure never becomes known cleanup"
+      },
+      {
+        "pass": true,
+        "name": "unknown cleanup retains task ownership"
+      },
+      {
+        "pass": true,
+        "name": "actual close confirms cleanup but task stays retired false"
+      },
+      {
+        "pass": true,
+        "name": "original CurrentTask is deliberately still live false"
+      },
+      {
+        "pass": true,
+        "name": "same original CurrentTask cannot attach a new model after close false"
+      },
+      {
+        "pass": true,
+        "name": "retired task history cannot be reset false"
+      },
+      {
+        "pass": true,
+        "name": "actual close confirms cleanup but task stays retired true"
+      },
+      {
+        "pass": true,
+        "name": "original CurrentTask is deliberately still live true"
+      },
+      {
+        "pass": true,
+        "name": "same original CurrentTask cannot attach a new model after close true"
+      },
+      {
+        "pass": true,
+        "name": "retired task history cannot be reset true"
+      },
+      {
+        "pass": true,
+        "name": "different fresh task still attaches after prior cleanup"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 0"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 0"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 1"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 1"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 2"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 2"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 3"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 3"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 4"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 4"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA accepts exact binary64 kind 5"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI/HIA rejects short binary64 kind 5"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA rejects signed-zero neutral fact"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA retains exact R2 lower state tolerance"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA rejects one-ULP below declared state tolerance"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA retains exact R2 upper state tolerance"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA rejects one-ULP above declared state tolerance"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt contains exact positive-zero unused coordinates"
+      },
+      {
+        "pass": true,
+        "name": "actual JNI bounds oversized input before HIA memory access"
+      },
+      {
+        "pass": true,
+        "name": "production attach requires exact gate"
+      },
+      {
+        "pass": true,
+        "name": "production native loader rejects unrelated artifact bytes"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 0"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 1"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 2"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 3"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 4"
+      },
+      {
+        "pass": true,
+        "name": "owner actually executes native HIA kind 5"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA candidate boundary refusal kind 0"
+      },
+      {
+        "pass": true,
+        "name": "candidate failure came from actual native nonfinite fence 0"
+      },
+      {
+        "pass": true,
+        "name": "HIA candidate refusal preserves exact committed bytes 0"
+      },
+      {
+        "pass": true,
+        "name": "candidate HIA boundary runs at intended model edge 0"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA candidate boundary refusal kind 1"
+      },
+      {
+        "pass": true,
+        "name": "candidate failure came from actual native nonfinite fence 1"
+      },
+      {
+        "pass": true,
+        "name": "HIA candidate refusal preserves exact committed bytes 1"
+      },
+      {
+        "pass": true,
+        "name": "candidate HIA boundary runs at intended model edge 1"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA candidate boundary refusal kind 4"
+      },
+      {
+        "pass": true,
+        "name": "candidate failure came from actual native nonfinite fence 4"
+      },
+      {
+        "pass": true,
+        "name": "HIA candidate refusal preserves exact committed bytes 4"
+      },
+      {
+        "pass": true,
+        "name": "candidate HIA boundary runs at intended model edge 4"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA candidate boundary refusal kind 2"
+      },
+      {
+        "pass": true,
+        "name": "candidate failure came from actual native nonfinite fence 2"
+      },
+      {
+        "pass": true,
+        "name": "HIA candidate refusal preserves exact committed bytes 2"
+      },
+      {
+        "pass": true,
+        "name": "candidate HIA boundary runs at intended model edge 2"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA candidate boundary refusal kind 3"
+      },
+      {
+        "pass": true,
+        "name": "candidate failure came from actual native nonfinite fence 3"
+      },
+      {
+        "pass": true,
+        "name": "HIA candidate refusal preserves exact committed bytes 3"
+      },
+      {
+        "pass": true,
+        "name": "candidate HIA boundary runs at intended model edge 3"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt boundary refusal kind 5"
+      },
+      {
+        "pass": true,
+        "name": "receipt failure came from actual native nonfinite fence 5"
+      },
+      {
+        "pass": true,
+        "name": "HIA receipt refusal retires without partial state commit 5"
+      },
+      {
+        "pass": true,
+        "name": "receipt HIA boundary runs at intended model edge 5"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt boundary refusal kind 1"
+      },
+      {
+        "pass": true,
+        "name": "receipt failure came from actual native nonfinite fence 1"
+      },
+      {
+        "pass": true,
+        "name": "HIA receipt refusal retires without partial state commit 1"
+      },
+      {
+        "pass": true,
+        "name": "receipt HIA boundary runs at intended model edge 1"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt boundary refusal kind 4"
+      },
+      {
+        "pass": true,
+        "name": "receipt failure came from actual native nonfinite fence 4"
+      },
+      {
+        "pass": true,
+        "name": "HIA receipt refusal retires without partial state commit 4"
+      },
+      {
+        "pass": true,
+        "name": "receipt HIA boundary runs at intended model edge 4"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt boundary refusal kind 2"
+      },
+      {
+        "pass": true,
+        "name": "receipt failure came from actual native nonfinite fence 2"
+      },
+      {
+        "pass": true,
+        "name": "HIA receipt refusal retires without partial state commit 2"
+      },
+      {
+        "pass": true,
+        "name": "receipt HIA boundary runs at intended model edge 2"
+      },
+      {
+        "pass": true,
+        "name": "actual HIA receipt boundary refusal kind 3"
+      },
+      {
+        "pass": true,
+        "name": "receipt failure came from actual native nonfinite fence 3"
+      },
+      {
+        "pass": true,
+        "name": "HIA receipt refusal retires without partial state commit 3"
+      },
+      {
+        "pass": true,
+        "name": "receipt HIA boundary runs at intended model edge 3"
+      },
+      {
+        "pass": true,
+        "name": "new 316 owner never impersonates old LocalInference64"
+      }
+    ]
+  },
+  "behavior_check_count": 149,
+  "phone_operations": 0,
+  "android_executed": false,
+  "production_modified": false,
+  "input_authority": false,
+  "live_authority_implemented": false,
+  "runtime_profile_adopted": false,
+  "remaining": [
+    "Original workflow live Authority implementation",
+    "Runtime profile and original App lifecycle consumption",
+    "Signed APK packaging and actual Android loaded-code validation",
+    "Real background app/device qualification"
+  ]
+}

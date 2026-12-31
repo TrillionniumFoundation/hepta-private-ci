@@ -1,0 +1,92 @@
+--- frozen-r2/GeneralAppLeasedStemState.java
++++ hia316-integrated/GeneralAppLeasedStemState.java
+@@ -30,6 +30,8 @@
+     private static final Set<String> TASKS=new HashSet<>();
+     // Successful cleanup frees a backend, never the original task's retired history.
+     private static final Map<String,Long> RETIRED_TASKS=new HashMap<>();
++    /** Numeric validation only; never an authority, dispatcher, or state owner. */
++    interface TensorFence { void require(double[] values,int kind); }
+     enum Fact { VERIFIED_SUCCESS, VERIFIED_FAILURE, UNKNOWN, NOT_EXECUTED }
+     interface Authority {
+         void requireTask(LocalInference.CurrentTask task,long started,long deadline)throws Exception;
+@@ -99,7 +101,7 @@
+     }
+ 
+     private final LocalInference.CurrentTask task;private final Authority authority;
+-    private final LeasedStemPhoneGlesMixed model;private final Clock clock;
++    private final LeasedStemPhoneGlesMixed model;private final Clock clock;private final TensorFence fence;
+     private final Thread worker=Thread.currentThread();private final Object commitLock=new Object();
+     private final long taskStarted;private volatile boolean retired,closed;
+     private LeasedStemPhoneGlesMixed.State committed;private Round active;
+@@ -110,19 +112,20 @@
+     private final IdentityHashMap<Object,Boolean> dispatches=new IdentityHashMap<>();
+ 
+     static GeneralAppLeasedStemState attach(LocalInference.CurrentTask task,long taskStarted,
+-            LeasedStemPhoneGlesMixed model,Authority authority)throws Exception{
+-        return attachInternal(task,taskStarted,model,authority,REAL_CLOCK);
+-    }
+-    /** Private clock seam only; production has one Android elapsed clock. */
++            LeasedStemPhoneGlesMixed model,Authority authority,LeasedStemHiaGate gate)throws Exception{
++        need(gate!=null,"EXACT_HIA316_REQUIRED");gate.requireIdentity();
++        return attachInternal(task,taskStarted,model,authority,gate,REAL_CLOCK);
++    }
++    /** Private test seams only; production requires the pinned native gate and Android clock. */
+     private static GeneralAppLeasedStemState attachInternal(LocalInference.CurrentTask task,long taskStarted,
+-            LeasedStemPhoneGlesMixed model,Authority authority,Clock clock)throws Exception{
+-        need(task!=null&&model!=null&&authority!=null&&clock!=null&&taskStarted>=0
++            LeasedStemPhoneGlesMixed model,Authority authority,TensorFence fence,Clock clock)throws Exception{
++        need(task!=null&&model!=null&&authority!=null&&fence!=null&&clock!=null&&taskStarted>=0
+                 &&task.taskDeadlineElapsedMillis>taskStarted
+                 &&task.taskDeadlineElapsedMillis-taskStarted<=600000L,"ORIGINAL_TASK_WINDOW");
+         need(CORE_SHA.equals(model.portableCorePayloadSha256())&&HEAD_SHA.equals(model.phoneHeadSha256())
+                 &&model.runtimeProfile().contains("explicit-shared-legacy-lease-v1")
+                 &&!model.retired()&&!model.closed(),"EXACT_SHARED_MIXED_RUNTIME");
+-        GeneralAppLeasedStemState result=new GeneralAppLeasedStemState(task,taskStarted,model,authority,clock);
++        GeneralAppLeasedStemState result=new GeneralAppLeasedStemState(task,taskStarted,model,authority,fence,clock);
+         result.current(task.taskDeadlineElapsedMillis);
+         synchronized(MODELS){
+             for(Iterator<Map.Entry<String,Long>> it=RETIRED_TASKS.entrySet().iterator();it.hasNext();)
+@@ -134,8 +137,8 @@
+         return result;
+     }
+     private GeneralAppLeasedStemState(LocalInference.CurrentTask task,long started,
+-            LeasedStemPhoneGlesMixed model,Authority authority,Clock clock){
+-        this.task=task;taskStarted=started;this.model=model;this.authority=authority;this.clock=clock;
++            LeasedStemPhoneGlesMixed model,Authority authority,TensorFence fence,Clock clock){
++        this.task=task;taskStarted=started;this.model=model;this.authority=authority;this.fence=fence;this.clock=clock;
+         lastElapsed=started;committedAt=started;committed=model.initial();validate(committed);
+         need(committed.cursor()==0&&committed.physicalTime()==0&&committed.receipt()==0
+                 &&committed.receiptCursor()==-1,"INITIAL_STATE_ONLY");
+@@ -184,6 +187,7 @@
+         round(r,Phase.EVALUATING,r.deadline);
+         double elapsed=(r.observedAt-committedAt)/1000.0;
+         need(elapsed>=0&&elapsed<=600,"CANDIDATE_PHYSICAL_TIME");
++        fence.require(x,0);validate(r.parent);
+         LeasedStemPhoneGlesMixed.Result numeric=model.step(x,r.parent,elapsed,r.nanoDeadline);forwards++;
+         round(r,Phase.EVALUATING,r.deadline);validateResult(numeric);
+         requireAdvance(r.parent,numeric.state(),elapsed,0);
+@@ -246,7 +250,8 @@
+             LeasedStemPhoneGlesMixed.State parent=r.selected.numeric.state();
+             double elapsed=(e.verifiedAt-r.observedAt)/1000.0;
+             double[] receiptInput=new double[32];receiptInput[0]=fact;
+-            LeasedStemPhoneGlesMixed.Result result=model.step(receiptInput,parent,elapsed,nano);forwards++;
++            fence.require(receiptInput,5);validate(parent);
++        LeasedStemPhoneGlesMixed.Result result=model.step(receiptInput,parent,elapsed,nano);forwards++;
+             current(e.numericDeadline);validateResult(result);requireAdvance(parent,result.state(),elapsed,fact);
+             synchronized(commitLock){
+                 need(!retired&&now()<e.numericDeadline&&active==r&&r.phase==Phase.DISPATCHED&&r.parent==committed
+@@ -312,12 +317,14 @@
+         need(r!=null,"NUMERIC_RESULT_REQUIRED");validate(r.state());
+         finiteArray(r.features(),71,"FEATURES71");finiteArray(r.output(),28,"ORIGINAL_READOUT28");
+         finiteArray(r.phoneOutput(),28,"INDEPENDENT_PHONE_READOUT28");
++        fence.require(r.features(),4);fence.require(r.output(),2);fence.require(r.phoneOutput(),3);
+     }
+     private void validate(LeasedStemPhoneGlesMixed.State s){
+         need(s!=null&&model.coreId().equals(s.coreId())&&s.cursor()>=0
+                 &&finite(s.physicalTime())&&s.physicalTime()>=0,"STATE_CORE_AND_CLOCK");
+         double[] p=s.packed();need(p.length==316,"DISTINCT_STATE316_REQUIRED");
+         for(double x:p)need(finite(x)&&x>=-1e-12&&x<=1+1e-12,"STATE316_FINITE_BOX");
++        fence.require(p,1);
+         need(s.receipt()>=-1&&s.receipt()<=1&&(s.receipt()==0?s.receiptCursor()==-1:
+                 s.receiptCursor()>=0&&s.receiptCursor()<s.cursor()),"RECEIPT_FRONTIER");
+     }
