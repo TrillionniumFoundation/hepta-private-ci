@@ -4,6 +4,12 @@ include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
+        link_native("native_turn_capture_state");
+    }
+    if std::env::var_os("CARGO_FEATURE_JOINT_ACTION_TABLE_OWNER").is_some() {
+        link_native("joint_action_table_owner");
+    }
     if std::env::var_os("CARGO_FEATURE_TIMESTAMP_ARITHMETIC").is_some() {
         link_native("timestamp_arithmetic");
     }
@@ -179,6 +185,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_F32LE_Q24").is_some() {
         link_native("neuron_f32le_q24");
     }
+    if std::env::var_os("CARGO_FEATURE_NEURON_MULTIMODAL_AFFINE").is_some() {
+        link_native("neuron_multimodal_affine");
+    }
     if std::env::var_os("CARGO_FEATURE_BINARY64_AFFINE").is_some() {
         link_native("binary64_affine");
     }
@@ -244,6 +253,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_AGENTD_INTUITION_PARITY").is_some() {
         link_native("agentd_intuition_parity");
+    }
+    if std::env::var_os("CARGO_FEATURE_WORLD_MODEL_PROBABILITIES").is_some() {
+        link_native("world_model_probabilities");
     }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
         link_native("agent_run_deadline");

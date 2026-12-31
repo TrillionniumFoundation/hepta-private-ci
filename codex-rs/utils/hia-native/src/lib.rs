@@ -52,6 +52,7 @@ impl Error for NativeAbiError {}
 
 #[cfg(any(
     feature = "arg0-dispatch",
+    feature = "joint-action-table-owner",
     feature = "fleet-lease",
     feature = "control-finalize",
     feature = "federation-terminal-plan",
@@ -115,6 +116,7 @@ impl Error for NativeAbiError {}
     feature = "prompt-portfolio-step",
     feature = "event-buffer-batch",
     feature = "agentd-intuition-parity",
+    feature = "world-model-probabilities",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "agent-run-context",
@@ -168,6 +170,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-tick-input",
     feature = "neuron-f32-q24",
     feature = "neuron-f32le-q24",
+    feature = "neuron-multimodal-affine",
     feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
@@ -374,6 +377,11 @@ pub use agentd_intuition_parity::ParityRowInput;
 #[cfg(feature = "agentd-intuition-parity")]
 pub use agentd_intuition_parity::agentd_intuition_parity;
 
+#[cfg(feature = "world-model-probabilities")]
+mod world_probabilities;
+#[cfg(feature = "world-model-probabilities")]
+pub use world_probabilities::world_model_probabilities;
+
 #[cfg(feature = "agent-run-deadline")]
 mod agent_run_deadline;
 #[cfg(feature = "agent-run-deadline")]
@@ -508,6 +516,11 @@ pub use neuron_f32_q24::neuron_f32_q24;
 mod neuron_f32le_q24;
 #[cfg(feature = "neuron-f32le-q24")]
 pub use neuron_f32le_q24::neuron_f32le_q24;
+
+#[cfg(feature = "neuron-multimodal-affine")]
+mod neuron_multimodal_affine;
+#[cfg(feature = "neuron-multimodal-affine")]
+pub use neuron_multimodal_affine::neuron_multimodal_affine;
 
 #[cfg(feature = "binary64-affine")]
 mod binary64_affine;
@@ -886,3 +899,15 @@ pub use timestamp_format::timestamp_format;
 mod timestamp_calendar;
 #[cfg(feature = "timestamp-calendar")]
 pub use timestamp_calendar::timestamp_calendar;
+
+#[cfg(feature = "joint-action-table-owner")]
+mod joint_action_table_owner;
+#[cfg(feature = "joint-action-table-owner")]
+pub use joint_action_table_owner::joint_action_table_owner;
+
+#[cfg(feature = "native-turn-capture-state")]
+mod native_turn_capture_state;
+#[cfg(feature = "native-turn-capture-state")]
+pub use native_turn_capture_state::NativeTurnCaptureStateAbiError;
+#[cfg(feature = "native-turn-capture-state")]
+pub use native_turn_capture_state::native_turn_capture_state;

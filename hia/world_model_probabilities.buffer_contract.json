@@ -1,0 +1,198 @@
+{
+  "schema": "codex.hia.world-model-probabilities-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_world_model_probabilities",
+  "source_bytes": 16568,
+  "source_sha256": "94d09c4409a2f13c791854252150a426c0328a9db287a213c75e70b681b00b75",
+  "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "compiler_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+  "scope": "Complete fixed-point largest-remainder branch probability projection for the existing world-model fit owner. No floating-point or joint distribution changes.",
+  "authority": {
+    "production_authority": false,
+    "whole_product_qualified": false,
+    "source_status": "SOURCE_ONLY_PENDING_FULL_CURRENT_LOCKED_NATIVE_GATE",
+    "historical_qualification_transferred": false
+  },
+  "input": {
+    "byte_order": "little-endian",
+    "header": [
+      "u64 version=1",
+      "u64 total in 1..65536",
+      "u64 branch_count in 1..1024",
+      "u64 reserved=0"
+    ],
+    "rows": "Exactly branch_count positive u64 counts in canonical ascending StableId order; each count <= total; sum(counts)=total; branch_count<=total.",
+    "extent": "32 + 8 * branch_count, exact",
+    "maximum_bytes": 8224
+  },
+  "output": {
+    "header": [
+      "u64 version=1",
+      "u64 total echo",
+      "u64 branch_count echo",
+      "u64 reserved=0"
+    ],
+    "rows": "Original order pairs (u64 count echo, u64 allocated Q32 probability).",
+    "extent": "32 + 16 * branch_count",
+    "maximum_bytes": 16416,
+    "probability_range": "0..2^32 inclusive",
+    "probability_sum": 4294967296
+  },
+  "workspace": {
+    "extent": "24 * branch_count",
+    "maximum_bytes": 24576,
+    "regions": [
+      "branch_count u64 probability words",
+      "branch_count u64 remainders",
+      "branch_count u64 original-index permutation"
+    ],
+    "caller_owned": true
+  },
+  "arithmetic": {
+    "numerator": "count * 2^32, at most 2^48",
+    "floor": "unsigned quotient numerator / total",
+    "remainder": "unsigned numerator % total",
+    "leftover": "2^32 - sum(floors), strictly less than branch_count",
+    "priority": "larger remainder first; equal remainder smaller canonical input index first",
+    "allocation": "add one Q32 raw unit to the first leftover priority rows; emit in original index order"
+  },
+  "return_values": {
+    "success": "exact output extent",
+    "invalid": 4294967295,
+    "short_capacity": 4294967294,
+    "precedence": "Validate complete input before output/workspace capacity; then emit success."
+  },
+  "mutation": {
+    "input": "never written",
+    "invalid": "no output or workspace writes",
+    "short_capacity": "no output or workspace writes",
+    "success": "only exact output and workspace prefixes may change; suffixes remain unchanged"
+  },
+  "typed_boundary": {
+    "native_failure": "WorldModelError::Arithmetic; no numerical fallback or retry",
+    "admission": "exact header/count echoes, returned extent, full tails, range and total mass; linear integer floor/ceil certificate plus stable priority extremes before constructing branches",
+    "retained_rust_responsibility": "Sample and group limits, existing operation checkpoints, state/action identities, evidence, digesting, model ownership, prediction and authoritative writes."
+  },
+  "original_reference": {
+    "commit": "28f09d8d1c0233f14adfb330b95ef279543b9491",
+    "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+    "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+    "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac",
+    "fixture": "hia/tests/fixtures/world_model_probabilities/world_model.rs.txt",
+    "function": "exact_probabilities",
+    "function_bytes_retained": true
+  },
+  "validation": {
+    "raw_gate": "test_world_model_probabilities_abi.py",
+    "profile": "current-locked",
+    "required_native_symbols": [
+      "f0",
+      "codex_hia_world_model_probabilities"
+    ],
+    "original_rust_version": "1.96.0",
+    "original_compile_timeout_seconds": 120,
+    "original_execution_timeout_seconds": 120,
+    "native_exports_concurrent_calls_each": 64,
+    "native_exports_concurrent_workers_each": 8,
+    "skips": 0,
+    "retries": 0,
+    "original_case_count": 137728,
+    "original_input_bytes": 17774320,
+    "original_input_sha256": "22ff08ada0bd1c5ad9fd185f491972e33c027fc0223de05c1519240f224f6901",
+    "boundary_cases_each_symbol": 67,
+    "expected_total_native_calls": 275718,
+    "return_register_observation": "Full u64 return register; each successful extent and u32 refusal code must have zero upper 32 bits."
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "bytes": 898,
+      "sha256": "71ad698e4842e31eb73ca822f9049a9d6d9c9036248e750e53d1a5e6adad1678",
+      "git_blob": "0cab45e0945b4c80c13b4254f70145955369b866"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+      "bytes": 18170,
+      "sha256": "b305d222c1533b1d6757209165964316880bfde45f37c10c880b0c8ec64e434d",
+      "git_blob": "d7408de83d8405345cf87bbae72691c55d4fcf98"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_tests.rs",
+      "bytes": 7872,
+      "sha256": "a73f45cad4779bf96200c3177ac783fee9deec24507ae5697d90fa8c78350a9d",
+      "git_blob": "290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_probabilities_native.rs",
+      "bytes": 6906,
+      "sha256": "64354500552b2e2b91f9d5c6e09d2fddd34ea75020048195eaf921837918d114",
+      "git_blob": "5caa8c4c315c8b5f4f5806a2c531fb6f878a7197"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_probabilities_native_tests.rs",
+      "bytes": 6255,
+      "sha256": "848634723b27f2fd67c632699cb5973995c1be0c6460056f4112cf2fa0a9d12e",
+      "git_blob": "7d65c031aaa74f9bc4139102963c4f21a975fb04"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5749,
+      "sha256": "30a7ce4ee67012d9a568b3c76a232d1ede9b5f7755a412cbd90300787b86a6a4",
+      "git_blob": "11d0fd702ac7fdf6a13173d9f0744248bcf2bae5"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 17834,
+      "sha256": "4b27f8768528a7d79d42941abdf5ad0d1d75099573f32d6c62fad7d5031271a2",
+      "git_blob": "6b888450781fb88c5000def58e7ec0b385bdb518"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 30713,
+      "sha256": "7edd2c04ca061ebc8c5c3605f465919b700fdcfafce1f3ca360840b47537c6e9",
+      "git_blob": "c65099a061de01da453a09aae2085c4148accf88"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/world_probabilities.rs",
+      "bytes": 587,
+      "sha256": "ba0d53febc869cd265303437c4d3d8ed454dc204770a43cde3cb26bc4a40b485",
+      "git_blob": "9eb9a439c4c37d861e84c8326483ef084f64082d"
+    },
+    {
+      "path": "hia/tests/world_model_probabilities_original.py",
+      "bytes": 6799,
+      "sha256": "e895698d091b2c504ffd72e404aaad1cf40ab6558480027ff372a96c44e497cb",
+      "git_blob": "5fd20f73207391e5652ca25b801e5365f6bb6a2b"
+    },
+    {
+      "path": "hia/tests/fixtures/world_model_probabilities/world_model.rs.txt",
+      "bytes": 17221,
+      "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac",
+      "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24"
+    },
+    {
+      "path": "hia/tests/test_world_model_probabilities_abi.py",
+      "bytes": 18767,
+      "sha256": "1d5cc7871780b41f8252f19d747333a771e7a44521eeaacc24cf140b53a7e458",
+      "git_blob": "e53b68530d15d25b7349b7bd87719a2f71f921ba"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5910,
+      "sha256": "a6c4bc963f59bb06481537163fd50515a869fd99b2dcbb9c7d3c3f1b88f4bea0",
+      "git_blob": "5b76e272b9a924166e47c7578cb952a71a2e1d8b"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 296572,
+      "sha256": "5eb69aca9f66bceb670c97c4d9821c4da7eb3278f9cc9d9b19292af7451b9c5a",
+      "git_blob": "bc6fe2a4719b90ea41aa3c24df87ae60fbc39f79"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 149891,
+      "sha256": "a2d01951b3f164bf50eb8ed594ea13baf2d19e5e69c8d45d97021a82b93648af",
+      "git_blob": "a77b809e069fdfcd77bcecbac456a57a2e382e65"
+    }
+  ]
+}

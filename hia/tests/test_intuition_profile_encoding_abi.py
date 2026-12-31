@@ -198,9 +198,12 @@ def run(args, report):
         track(report, library)
         result = work / (symbol + ".json")
         try:
+            # Keep allocator arenas within the fixed native address-space limit.
+            # Preserve the eight-worker workload and every process limit.
             command([sys.executable, "-B", Path(__file__), "--native-worker", "--library", library,
                      "--symbol", symbol, "--bound-input", bound, "--expected-output", expected,
-                     "--worker-report", result], work, "native-" + symbol, report, group="native")
+                     "--worker-report", result], work, "native-" + symbol, report, group="native",
+                    environment={"MALLOC_ARENA_MAX": "1"})
         finally:
             if result.exists():
                 track(report, result)

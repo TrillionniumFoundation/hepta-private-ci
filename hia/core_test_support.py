@@ -47,7 +47,7 @@ SOURCE_HASHES = {
     "codex-rs/core/BUILD.bazel": "fb4615f97228006887d83ae841f0a48a800db8c4b3df98407825dfaf348cb71c",
     "codex-rs/utils/cargo-bin/src/lib.rs": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     # Reviewed merged Memory scheduling; see nextest_source_review.json.
-    "codex-rs/.config/nextest.toml": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+    "codex-rs/.config/nextest.toml": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
     "codex-rs/core/tests/common/lib.rs": "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/core/tests/common/test_codex.rs": "fb116c4303b3a0a41a1ebefadc02774a0b20a4874897ece2cd320108955c5f2f",
     "codex-rs/core/tests/common/zsh_fork.rs": "c8ec104fe613f1b0695e9c0cc35120540a223a57f3cd5b0ac1c56699b631531f",
@@ -95,28 +95,16 @@ def file_record(path):
 
 def source_record(repo, config):
     paths = set(SOURCE_HASHES)
-    paths.update(
-        "codex-rs/" + directory + "/Cargo.toml" for directory in PACKAGE_PATHS.values()
-    )
-    paths.update(
-        "codex-rs/" + directory + "/" + source
-        for _, directory, source in SUPPORT.values()
-    )
-    paths.update(
-        "codex-rs/" + directory + "/src/lib.rs" for directory in DEPENDENCIES.values()
-    )
+    paths.update("codex-rs/" + directory + "/Cargo.toml" for directory in PACKAGE_PATHS.values())
+    paths.update("codex-rs/" + directory + "/" + source for _, directory, source in SUPPORT.values())
+    paths.update("codex-rs/" + directory + "/src/lib.rs" for directory in DEPENDENCIES.values())
     paths.update(("codex-rs/Cargo.toml", "codex-rs/Cargo.lock"))
     sources = {name: file_record(repo / name) for name in sorted(paths)}
     for name, expected in SOURCE_HASHES.items():
-        require(
-            sources[name]["sha256"] == expected,
-            "Core fixture source needs renewed review: " + name,
-        )
+        require(sources[name]["sha256"] == expected, "Core fixture source needs renewed review: " + name)
     workspace = tomllib.loads((repo / "codex-rs/Cargo.toml").read_text())
     for name, (package, directory, source) in SUPPORT.items():
-        cargo = tomllib.loads(
-            (repo / "codex-rs" / directory / "Cargo.toml").read_text()
-        )
+        cargo = tomllib.loads((repo / "codex-rs" / directory / "Cargo.toml").read_text())
         package_config = cargo.get("package", {})
         declared = [row for row in cargo.get("bin", []) if row.get("name") == name]
         edition = package_config.get("edition", "2015")
@@ -124,39 +112,29 @@ def source_record(repo, config):
             edition = workspace.get("workspace", {}).get("package", {}).get("edition")
         # Cargo also discovers src/bin/<name>.rs. Bind that exact source and
         # respect autobins, including the different 2015-edition default.
-        automatic = package_config.get(
-            "autobins",
-            edition in ("2018", "2021", "2024")
-            or edition == "2015"
-            and not any(
-                key in cargo for key in ("lib", "bin", "example", "test", "bench")
-            ),
-        )
-        implicit = (
-            not declared and automatic is True and source == "src/bin/" + name + ".rs"
-        )
-        require(
-            package_config.get("name") == package
-            and (len(declared) == 1 and declared[0].get("path") == source or implicit),
-            "Core helper manifest target differs: " + name,
-        )
+        automatic = package_config.get("autobins", edition in ("2018", "2021", "2024")
+                                       or edition == "2015" and not any(
+                                           key in cargo for key in ("lib", "bin", "example", "test", "bench")))
+        implicit = (not declared and automatic is True
+                    and source == "src/bin/" + name + ".rs")
+        require(package_config.get("name") == package
+                and (len(declared) == 1 and declared[0].get("path") == source or implicit),
+                "Core helper manifest target differs: " + name)
     core = tomllib.loads((repo / "codex-rs/core/Cargo.toml").read_text())
     cli = tomllib.loads((repo / "codex-rs/cli/Cargo.toml").read_text())
-    require(
-        core.get("package", {}).get("name") == PACKAGE
-        and isinstance(core.get("features", {}).get("hia-native"), list)
-        and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", []),
-        "Core helper native feature must follow its actual owner",
-    )
+    exec_manifest = tomllib.loads((repo / "codex-rs/exec/Cargo.toml").read_text())
+    require(core.get("package", {}).get("name") == PACKAGE
+            and isinstance(core.get("features", {}).get("hia-native"), list)
+            and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and "codex-exec/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and "codex-core/hia-native" in exec_manifest.get("features", {}).get("hia-native", []),
+            "Core helper native feature must follow its actual owner")
     original = tomllib.loads((repo / "codex-rs/.config/nextest.toml").read_text())
     configured = tomllib.loads(config.read_text())
     store = configured.pop("store", None)
-    require(
-        configured == original
-        and isinstance(store, dict)
-        and Path(store.get("dir", "")).is_absolute(),
-        "Core owner must keep the original nextest configuration and 60-second deadline",
-    )
+    require(configured == original and isinstance(store, dict)
+            and Path(store.get("dir", "")).is_absolute(),
+            "Core owner must keep the original nextest configuration and 60-second deadline")
     return {"sources": sources, "configuration": file_record(config)}
 
 
@@ -185,20 +163,11 @@ def support_command(native, target):
 
 
 def admit_artifacts(repo, target, native, path):
-    messages = [
-        json.loads(line) for line in path.read_text().splitlines() if line.strip()
-    ]
-    require(
-        messages and all(isinstance(item, dict) for item in messages),
-        "missing Core Cargo messages",
-    )
+    messages = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    require(messages and all(isinstance(item, dict) for item in messages), "missing Core Cargo messages")
     finished = [item for item in messages if item.get("reason") == "build-finished"]
-    require(
-        len(finished) == 1
-        and messages[-1] is finished[0]
-        and finished[0].get("success") is True,
-        "Core support Cargo build did not finish successfully",
-    )
+    require(len(finished) == 1 and messages[-1] is finished[0] and finished[0].get("success") is True,
+            "Core support Cargo build did not finish successfully")
     root, target = (repo / "codex-rs").resolve(strict=True), target.resolve(strict=True)
     units = {package: [] for package in PACKAGE_PATHS}
     binaries, bwrap_builds = {}, []
@@ -213,120 +182,62 @@ def admit_artifacts(repo, target, native, path):
         if package not in units:
             continue
         directory = root / PACKAGE_PATHS[package]
-        require(
-            identity.startswith("path+file://")
-            and Path(unquote(identity[len("path+file://") :])).resolve() == directory,
-            "Core helper artifact comes from another checkout",
-        )
+        require(identity.startswith("path+file://")
+                and Path(unquote(identity[len("path+file://"):])).resolve() == directory,
+                "Core helper artifact comes from another checkout")
         if "manifest_path" in item:
-            require(
-                Path(item["manifest_path"]).resolve() == directory / "Cargo.toml",
-                "Core helper artifact manifest differs",
-            )
+            require(Path(item["manifest_path"]).resolve() == directory / "Cargo.toml",
+                    "Core helper artifact manifest differs")
         if item.get("reason") == "build-script-executed":
             if package == "codex-bwrap":
-                require(
-                    "bwrap_available" in item.get("cfgs", [])
-                    and Path(item.get("out_dir", "")).is_absolute()
-                    and Path(item["out_dir"]).resolve().is_relative_to(target),
-                    "Core bubblewrap build did not compile the actual vendored backend",
-                )
+                require("bwrap_available" in item.get("cfgs", [])
+                        and Path(item.get("out_dir", "")).is_absolute()
+                        and Path(item["out_dir"]).resolve().is_relative_to(target),
+                        "Core bubblewrap build did not compile the actual vendored backend")
                 bwrap_builds.append(item)
             continue
-        artifact, features, profile = (
-            item.get("target", {}),
-            item.get("features"),
-            item.get("profile", {}),
-        )
+        artifact, features, profile = item.get("target", {}), item.get("features"), item.get("profile", {})
         source = Path(artifact.get("src_path", ""))
-        require(
-            source.is_absolute() and source.resolve().is_relative_to(directory),
-            "Core helper artifact source is outside its bound package",
-        )
-        require(
-            isinstance(features, list)
-            and all(isinstance(value, str) for value in features)
-            and len(set(features)) == len(features)
-            and not any(value.startswith("qualification") for value in features)
-            and profile.get("test") is False,
-            "Core helper used a test/qualification profile or malformed features",
-        )
-        expected = (
-            {"hia-native"} if native and package in (PACKAGE, "codex-cli") else set()
-        )
-        require(
-            set(features) == expected, "Core helper feature route differs: " + package
-        )
-        units[package].append(
-            {
-                "package_id": package_id,
-                "target": artifact,
-                "features": features,
-                "profile": profile,
-                "fresh": item.get("fresh"),
-            }
-        )
+        require(source.is_absolute() and source.resolve().is_relative_to(directory),
+                "Core helper artifact source is outside its bound package")
+        require(isinstance(features, list) and all(isinstance(value, str) for value in features)
+                and len(set(features)) == len(features)
+                and not any(value.startswith("qualification") for value in features)
+                and profile.get("test") is False,
+                "Core helper used a test/qualification profile or malformed features")
+        expected = {"hia-native"} if native and package in (PACKAGE, "codex-cli", "codex-exec") else set()
+        require(set(features) == expected, "Core helper feature route differs: " + package)
+        units[package].append({"package_id": package_id, "target": artifact, "features": features,
+                               "profile": profile, "fresh": item.get("fresh")})
         name = artifact.get("name")
         if name not in SUPPORT:
             continue
         expected_package, _, relative = SUPPORT[name]
-        require(
-            package == expected_package
-            and artifact.get("kind") == ["bin"]
-            and artifact.get("crate_types") == ["bin"]
-            and source.resolve() == directory / relative
-            and name not in binaries,
-            "unexpected or duplicate Core support binary",
-        )
+        require(package == expected_package and artifact.get("kind") == ["bin"]
+                and artifact.get("crate_types") == ["bin"]
+                and source.resolve() == directory / relative and name not in binaries,
+                "unexpected or duplicate Core support binary")
         executable = Path(item.get("executable") or "")
-        require(
-            executable.is_absolute()
-            and executable.resolve().is_relative_to(target)
-            and str(executable) in item.get("filenames", []),
-            "Core support ELF is not this Cargo artifact",
-        )
+        require(executable.is_absolute() and executable.resolve().is_relative_to(target)
+                and str(executable) in item.get("filenames", []), "Core support ELF is not this Cargo artifact")
         record = file_record(executable)
-        require(
-            record["bytes"] > 0 and record["mode"] & 0o111,
-            "Core support ELF is not executable",
-        )
+        require(record["bytes"] > 0 and record["mode"] & 0o111, "Core support ELF is not executable")
         with executable.open("rb") as stream:
             header = stream.read(64)
-        require(
-            len(header) == 64
-            and header[:7] == b"\x7fELF\x02\x01\x01"
-            and int.from_bytes(header[16:18], "little") in (2, 3)
-            and int.from_bytes(header[18:20], "little") == 62
-            and int.from_bytes(header[20:24], "little") == 1
-            and int.from_bytes(header[52:54], "little") == 64,
-            "Core support Cargo artifact is not a Linux x86-64 ELF",
-        )
-        binaries[name] = {
-            **record,
-            "package_id": package_id,
-            "target": artifact,
-            "features": features,
-            "profile": profile,
-        }
-    require(
-        set(binaries) == set(SUPPORT),
-        "all eight current Core support binaries are required",
-    )
-    require(
-        any(unit["target"].get("kind") == ["lib"] for unit in units[PACKAGE]),
-        "Core helper dependency library artifact is missing",
-    )
-    require(
-        len(bwrap_builds) == 1,
-        "Core bubblewrap build script receipt is missing or ambiguous",
-    )
-    return {
-        "binaries": binaries,
-        "units": units,
-        "native": native,
-        "bwrap_build": bwrap_builds[0],
-        "cargo_messages": file_record(path),
-    }
+        require(len(header) == 64 and header[:7] == b"\x7fELF\x02\x01\x01"
+                and int.from_bytes(header[16:18], "little") in (2, 3)
+                and int.from_bytes(header[18:20], "little") == 62
+                and int.from_bytes(header[20:24], "little") == 1
+                and int.from_bytes(header[52:54], "little") == 64,
+                "Core support Cargo artifact is not a Linux x86-64 ELF")
+        binaries[name] = {**record, "package_id": package_id, "target": artifact,
+                          "features": features, "profile": profile}
+    require(set(binaries) == set(SUPPORT), "all eight current Core support binaries are required")
+    require(any(unit["target"].get("kind") == ["lib"] for unit in units[PACKAGE]),
+            "Core helper dependency library artifact is missing")
+    require(len(bwrap_builds) == 1, "Core bubblewrap build script receipt is missing or ambiguous")
+    return {"binaries": binaries, "units": units, "native": native,
+            "bwrap_build": bwrap_builds[0], "cargo_messages": file_record(path)}
 
 
 def freeze_artifacts(admitted, directory):

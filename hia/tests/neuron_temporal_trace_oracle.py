@@ -77,18 +77,18 @@ def current_files(work, report):
     return rows
 
 
-def materialize(work, manifest, current, report):
-    drivers = {
-        leaf: (HERE / leaf).read_bytes() for leaf in (
-            "neuron_temporal_trace_driver.rs.txt",
-            "neuron_temporal_trace_root.rs.txt",
-            "neuron_temporal_trace_main.rs.txt",
-        )
-    }
+def materialize(work, manifest, current, report, *, owner=OWNER, driver_files=None):
+    names = driver_files or (
+        "neuron_temporal_trace_driver.rs.txt",
+        "neuron_temporal_trace_root.rs.txt",
+        "neuron_temporal_trace_main.rs.txt",
+    )
+    assert len(names) == 3 and len(set(names)) == 3
+    assert owner in manifest["files"] and owner in current
+    drivers = {leaf: (HERE / leaf).read_bytes() for leaf in names}
     for leaf in drivers:
         track(report, HERE / leaf)
-    assert drivers["neuron_temporal_trace_driver.rs.txt"].startswith(
-        b"\n// Test-only complete-object transport")
+    assert drivers[names[0]].startswith(b"\n// Test-only complete-object transport")
     roots = {}
     for version in ("original", "current-default", "current-native"):
         destination = work / version
@@ -103,9 +103,8 @@ def materialize(work, manifest, current, report):
                 copy_source(ROOT / "codex-rs" / leaf,
                             destination / "codex-rs" / leaf, report)
         for relative, suffix in (
-            (OWNER, drivers["neuron_temporal_trace_driver.rs.txt"]),
-            ("codex-rs/hepta-neuron/src/lib.rs",
-             drivers["neuron_temporal_trace_root.rs.txt"]),
+            (owner, drivers[names[0]]),
+            ("codex-rs/hepta-neuron/src/lib.rs", drivers[names[1]]),
         ):
             path = destination / relative
             prefix = path.read_bytes()
@@ -121,7 +120,7 @@ def materialize(work, manifest, current, report):
                 "generated": identity(path), "original_items_removed_or_rewritten": False,
             }
         main = destination / "oracle_main.rs"
-        main.write_bytes(drivers["neuron_temporal_trace_main.rs.txt"])
+        main.write_bytes(drivers[names[2]])
         track(report, main)
         roots[version] = destination
     return roots
@@ -165,7 +164,9 @@ def native_features(root):
     return manifests, features, active
 
 
-def compile_versions(work, rustc, cargo, library_dir, report):
+def compile_versions(work, rustc, cargo, library_dir, report, *, owner=OWNER,
+                     driver_files=None, module="neuron_temporal_trace",
+                     native_main_flags=(), native_link_args=(), scope=None):
     rustc, host = compiler(rustc, work, report)
     manifest = original(report)
     current = current_files(work, report)
@@ -186,12 +187,12 @@ def compile_versions(work, rustc, cargo, library_dir, report):
                 new_external = {k: v for k, v in after.get(section, {}).items()
                                 if k in dependencies.DIRECT}
                 assert old_external == new_external, leaf
-    roots = materialize(work, manifest, current, report)
+    roots = materialize(work, manifest, current, report, owner=owner, driver_files=driver_files)
     dependency_dir, external = dependencies.prepare(
         FIXTURE / "originals", work, rustc, host, cargo, report)
     library_dir = Path(library_dir).resolve(strict=True)
     archives = sorted(library_dir.glob("libcodex_hia_*.a"))
-    assert (library_dir / "libcodex_hia_neuron_temporal_trace.a") in archives
+    assert (library_dir / f"libcodex_hia_{module}.a") in archives
     for path in archives:
         track(report, path)
     native_link = [part for path in archives
@@ -265,11 +266,12 @@ def compile_versions(work, rustc, cargo, library_dir, report):
                     f"codex_hepta_neuron={compiled['codex_hepta_neuron']}",
                     root / "oracle_main.rs"]
             if native:
-                argv += ["-L", f"native={library_dir}", *native_link]
+                argv += [*native_main_flags, "-L", f"native={library_dir}", *native_link,
+                         *native_link_args]
             command([*argv, "-o", binary], work, f"link-{label}", report, compile=True)
             binaries[label] = binary
             report.setdefault("owner_binaries", {})[label] = track(report, binary)
-    report["standalone_scope"] = (
+    report["standalone_scope"] = scope or (
         "Whole actual TemporalTrace owner and actual full Types/CognitiveTypes/"
         "InferCore/Neuron crates, identical appended transport, two real Rust profiles. "
         "Current native uses its actual Cargo feature closure and real HIA archives. "

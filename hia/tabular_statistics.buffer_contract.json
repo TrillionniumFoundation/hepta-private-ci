@@ -4,8 +4,8 @@
   "symbol": "codex_hia_tabular_statistics",
   "source_bytes": 26956,
   "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484",
-  "scope": "The existing bounded tabular learner's per-cell count, signed i128 raw-value sum, signed i64 minimum and maximum, and ties-to-even mean. All observations are exact FixedQ32 raw values.",
-  "authority": "The existing learner retains sample and grid admission, ordering, evidence ownership, cancellation and operation checkpoints, evidence digests, artifact construction, persistence and selection. The module only transforms caller-owned numerical buffers.",
+  "scope": "The existing bounded tabular learner's per-cell count, signed i128 raw-value sum, signed i64 minimum and maximum, and ties-to-even mean. All observations are exact FixedQ32 raw values. The bounded world-model fit also delegates its count, signed i128 raw-outcome sum and ties-to-even mean to this same kernel.",
+  "authority": "The existing learner retains sample and grid admission, ordering, evidence ownership, cancellation and operation checkpoints, evidence digests, artifact construction, persistence and selection. The module only transforms caller-owned numerical buffers. The world-model owner retains sample/evidence admission, state/action and successor grouping, branch counts and probability projection, work checkpoints, lineage digests, prediction integrity and all authority decisions.",
   "input": {
     "exact_bytes": 72,
     "word_encoding": "Little-endian u64; signed values retain their complete two's-complement representation. The 16-byte sum is one little-endian signed i128.",
@@ -121,7 +121,7 @@
   "arithmetic": {
     "accumulation": "Two's-complement i128 accumulation uses four 32-bit limbs with bounded u64 carries. Full signed i64 samples are sign-extended.",
     "mean": "Magnitude division over bounded 32-bit limbs computes quotient and remainder. Round to nearest, with an exact half rounded to the even signed integer; retain i64::MIN and i64::MAX exactly.",
-    "bound": "The original controlled learner admits at most 1000000 samples; its compatibility entry retains the smaller 100000-sample bound in the caller.",
+    "bound": "The original controlled learner admits at most 1000000 samples; its compatibility entry retains the smaller 100000-sample bound in the caller. The world-model caller retains its original 16384 compatibility-sample and 65536 controlled-sample limits.",
     "admission": "Before rounding or writes, require minimum <= floor(sum/count) and ceil(sum/count) <= maximum. This checks the exact signed sum range using quotient and remainder."
   },
   "return_values": {
@@ -256,8 +256,8 @@
     },
     {
       "path": "hia/tests/test_tabular_statistics_abi.py",
-      "bytes": 14844,
-      "sha256": "27cf5e93387879b4c7851053d093854447235ddaa527ab2a8905a333e7c033fb"
+      "bytes": 15124,
+      "sha256": "bca0e511e579b62f9611ac02ec935e2e6026a3529e7afcd7ce5049e4cf085e91"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
@@ -268,6 +268,26 @@
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
       "bytes": 12026,
       "sha256": "d45c94fff4c17e60d12a0797c8932272040ce1f1672b408b96c07db73c6c3763"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+      "bytes": 18170,
+      "sha256": "b305d222c1533b1d6757209165964316880bfde45f37c10c880b0c8ec64e434d"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_tests.rs",
+      "bytes": 7872,
+      "sha256": "a73f45cad4779bf96200c3177ac783fee9deec24507ae5697d90fa8c78350a9d"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_statistics_native.rs",
+      "bytes": 5999,
+      "sha256": "f4d6285f26649f1e07381a44abea7a4edb43079b91f10e3262b8ec6a5e61b572"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/world_model_statistics_native_tests.rs",
+      "bytes": 4346,
+      "sha256": "d4612345670445a323deace1a2c1b620d0f30ea2230a02c92861591ee3318ff6"
     }
   ]
 }

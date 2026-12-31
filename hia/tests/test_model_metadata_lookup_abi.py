@@ -96,6 +96,8 @@ def admit_sources(library, args, report):
         "control_candidate_digest": "candidate-owned-slice-extents-v1",
         "model_metadata_lookup": PROFILE,
     }
+    if "native_turn_capture_state" in lock["modules"]:
+        expected_profiles["native_turn_capture_state"] = "worker-capture-state-owned-slice-extents-v1"
     assert lock["memory_profiles"] == build["toolchain"]["memory_profiles"] == expected_profiles
     assert lock["borrowed_buffer_capacity"] == 1_048_576
     assert lock.get("entry_profiles", {}).get("model_metadata_lookup", "borrowed-buffers-u32-v1") == "borrowed-buffers-u32-v1"

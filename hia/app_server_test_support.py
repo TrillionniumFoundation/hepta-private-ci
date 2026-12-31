@@ -49,7 +49,7 @@ SOURCE_HASHES = {
     fixture.SOURCE: fixture.SOURCE_SHA256,
     "codex-rs/utils/cargo-bin/src/lib.rs": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     # Reviewed merged Memory scheduling; see nextest_source_review.json.
-    "codex-rs/.config/nextest.toml": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+    "codex-rs/.config/nextest.toml": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
     "codex-rs/app-server/tests/suite/v2/turn_start_zsh_fork.rs": "148c89c2a4531f3a374bc0cc439090f794187b2856ad86c6f9b3b03d61242408",
     "codex-rs/core/tests/common/lib.rs": "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/app-server/tests/suite/zsh": "6f94e90693a7c6dcdc57bd8044786a7cdd0ccaa32f1815d5a1e47c3ce8a49d81",

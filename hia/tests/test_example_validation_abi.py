@@ -44,6 +44,7 @@ NEW_SOURCE_PATHS = (
     "hia/tests/fixtures/example_validation/cases.py",
     "hia/tests/fixtures/example_validation/originals.json",
     "hia/tests/fixtures/example_validation/original-commit.raw",
+    "hia/tests/fixtures/example_validation/default_projection.json",
 )
 INPUT_SHA256 = "7e209a1fc8fc1d525fe23f24dccccfe291d1fc8619b0d50fa0fa0f512e2f2667"
 INPUT_BYTES = 6697751

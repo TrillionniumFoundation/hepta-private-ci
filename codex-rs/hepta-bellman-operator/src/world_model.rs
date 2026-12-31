@@ -19,6 +19,14 @@ use codex_hepta_types::StableId;
 use crate::WorkControlError;
 use crate::WorkControlV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "world_model_statistics_native.rs"]
+mod statistics_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "world_model_probabilities_native.rs"]
+mod probabilities_native;
+
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 16_384;
 const MAX_QUALIFIED_SAMPLES: usize = 65_536;
 const MAX_STATE_ACTIONS: usize = 16_384;
@@ -116,7 +124,10 @@ impl From<WorkControlError> for WorldModelError {
 
 #[derive(Default)]
 struct Group {
+    #[cfg(not(feature = "hia-native"))]
     outcome_sum: i128,
+    #[cfg(feature = "hia-native")]
+    statistics: statistics_native::Statistics,
     count: u32,
     next_counts: BTreeMap<StableId, u32>,
     sample_digests: Vec<Digest32>,
@@ -194,14 +205,21 @@ fn fit_transition_model_inner(
         let group = groups
             .entry((sample.state_id.clone(), sample.action_id.clone()))
             .or_default();
-        group.outcome_sum = group
-            .outcome_sum
-            .checked_add(i128::from(sample.outcome.raw()))
-            .ok_or(WorldModelError::Arithmetic)?;
-        group.count = group
-            .count
-            .checked_add(1)
-            .ok_or(WorldModelError::Arithmetic)?;
+        #[cfg(feature = "hia-native")]
+        {
+            group.count = group.statistics.push(sample.outcome)?;
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            group.outcome_sum = group
+                .outcome_sum
+                .checked_add(i128::from(sample.outcome.raw()))
+                .ok_or(WorldModelError::Arithmetic)?;
+            group.count = group
+                .count
+                .checked_add(1)
+                .ok_or(WorldModelError::Arithmetic)?;
+        }
         group
             .next_counts
             .entry(sample.next_state_id.clone())
@@ -227,11 +245,17 @@ fn fit_transition_model_inner(
                     .ok_or(WorldModelError::Arithmetic)?,
             )?;
         }
+        #[cfg(feature = "hia-native")]
+        let mean_outcome = group.statistics.mean()?;
+        #[cfg(not(feature = "hia-native"))]
         let mean_outcome = FixedQ32::from_raw(round_ratio_i128(
             group.outcome_sum,
             i128::from(group.count),
         )?);
+        #[cfg(not(feature = "hia-native"))]
         let branches = exact_probabilities(group.count, group.next_counts)?;
+        #[cfg(feature = "hia-native")]
+        let branches = probabilities_native::project(group.count, group.next_counts)?;
         let estimate_digest = digest_estimate(
             &state_id,
             &action_id,
@@ -369,6 +393,7 @@ fn digest_prediction_surface(model: &TabularWorldModelV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn exact_probabilities(
     total: u32,
     counts: BTreeMap<StableId, u32>,
@@ -477,6 +502,7 @@ fn digest_sample(sample: &WorldModelSampleV1) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn round_ratio_i128(numerator: i128, denominator: i128) -> Result<i64, WorldModelError> {
     if denominator <= 0 {
         return Err(WorldModelError::Arithmetic);

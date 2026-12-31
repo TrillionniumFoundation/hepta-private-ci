@@ -185,7 +185,11 @@
     "timestamp_calendar",
     "event_buffer_batch",
     "agentd_intuition_parity",
-    "arg0_dispatch"
+    "arg0_dispatch",
+    "joint_action_table_owner",
+    "neuron_multimodal_affine",
+    "world_model_probabilities",
+    "native_turn_capture_state"
   ],
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -200,6 +204,7 @@
   "fd_sync_profile": "inherited-fd-sync-v1",
   "memory_profiles": {
     "control_candidate_digest": "candidate-owned-slice-extents-v1",
-    "model_metadata_lookup": "model-metadata-owned-slice-extents-v1"
+    "model_metadata_lookup": "model-metadata-owned-slice-extents-v1",
+    "native_turn_capture_state": "worker-capture-state-owned-slice-extents-v1"
   }
 }

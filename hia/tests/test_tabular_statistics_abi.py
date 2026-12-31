@@ -126,6 +126,10 @@ QUALIFICATION_PATHS = (
     'hia/tests/test_tabular_statistics_abi.py',
     'codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs',
     'codex-rs/hepta-bellman-operator/src/owner_terminal.rs',
+    'codex-rs/hepta-bellman-operator/src/world_model.rs',
+    'codex-rs/hepta-bellman-operator/src/world_model_tests.rs',
+    'codex-rs/hepta-bellman-operator/src/world_model_statistics_native.rs',
+    'codex-rs/hepta-bellman-operator/src/world_model_statistics_native_tests.rs',
 )
 
 def current_sources(source, report):

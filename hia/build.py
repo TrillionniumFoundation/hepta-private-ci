@@ -68,6 +68,8 @@ def admitted_memory_profiles(lock, *, seed_only):
                 if "control_candidate_digest" in lock["modules"] else {})
     if "model_metadata_lookup" in lock["modules"]:
         expected["model_metadata_lookup"] = "model-metadata-owned-slice-extents-v1"
+    if "native_turn_capture_state" in lock["modules"]:
+        expected["native_turn_capture_state"] = "worker-capture-state-owned-slice-extents-v1"
     if not isinstance(profiles, dict) or profiles != expected:
         if "model_metadata_lookup" in lock["modules"]:
             raise ValueError("memory profiles must exactly bind the admitted Candidate and model metadata modules")
@@ -88,6 +90,14 @@ def admitted_memory_profiles(lock, *, seed_only):
             raise ValueError("Model metadata extent profile requires its borrowed-buffer entry")
         if seed_only:
             raise ValueError("seed-only does not support model-metadata-owned-slice-extents-v1; use the complete B3 build")
+    if "native_turn_capture_state" in expected:
+        entries = lock.get("entry_profiles", {})
+        if (not isinstance(entries, dict)
+                or entries.get("native_turn_capture_state", "borrowed-buffers-u32-v1")
+                != "borrowed-buffers-u32-v1"):
+            raise ValueError("Worker capture state requires its borrowed-buffer entry")
+        if seed_only:
+            raise ValueError("seed-only does not support worker-capture-state-owned-slice-extents-v1; use the complete B3 build")
     return dict(profiles)
 
 
