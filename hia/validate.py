@@ -57,6 +57,7 @@ import qualification_custody as custody
 import qualification_transport as transport
 import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
+import sqlite_durable_session_v6_runtime as sqlite_v6_runtime
 import sqlite_owned_resource_v7_ci as sqlite_v7
 import patch_application_ci as application
 import patch_application_public_ci as application_public
@@ -2035,6 +2036,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           depends=(*prerequisites, target_ready),
                           check=lambda _: qualification.matrix_formal_report(
                               run, repo, report, caller, "complete_public_pairs", Path(base["RUSTC"]), lock, positive_report))
+            if v6_stage is not None:
+                sqlite_v6_runtime.owner_tests(
+                    run, repo, config, {**native_env, **v6_environment},
+                    (source, source_retained, obligations, rust, build, configured, claims["native"], v6_stage),
+                    owner_command, junit_result)
             if v7_stage is not None:
                 sqlite_v7.owner_tests(
                     run, repo, config, {**native_env, **v7_environment},

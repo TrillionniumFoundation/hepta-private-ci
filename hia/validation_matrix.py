@@ -9,6 +9,7 @@ import target_provenance
 import consumer_qualification as qualification
 import qualification_transport as transport
 import sqlite_durable_session_v6_ci as sqlite_v6
+import sqlite_durable_session_v6_runtime as sqlite_v6_runtime
 import sqlite_owned_resource_v7_ci as sqlite_v7
 import patch_application_ci as application
 
@@ -122,6 +123,11 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         names += ["exec-release-" + role + suffix for role in ("minimum", "latest")
                   for suffix in ("-download", "-version")]
     cases = {}
+    if v6 and "native" in modes:
+        names += [sqlite_v6_runtime.RUNTIME + suffix for suffix in
+                  ("-environment", "-compiled-custody", "-pretest", "-posthash")]
+        cases[sqlite_v6_runtime.RUNTIME] = {"package": sqlite_v6_runtime.PACKAGE, "mode": "native",
+                                           "features": [sqlite_v6_runtime.FEATURE], "v6_resource": True}
     if v7 and "native" in modes:
         names += [sqlite_v7.RUNTIME + suffix for suffix in ("-fixture-environment", "-compiled-custody", "-pretest", "-posthash")]
         cases[sqlite_v7.RUNTIME] = {"package": sqlite_v7.PACKAGE, "mode": "native",
@@ -419,6 +425,8 @@ def check_evidence(repo, root, summary):
         require(result[key] == recorded[key], "ABI report count differs: " + name)
     if expected.get("sqlite_durable_session_v6", False):
         sqlite_v6.replay(repo, root, summary)
+        if sqlite_v6_runtime.RUNTIME in expected["junit"]:
+            sqlite_v6_runtime.replay_runtime(repo, root, summary, validate.owner_command)
     if expected.get("sqlite_owned_resource_v7", False):
         sqlite_v7.replay(repo, root, summary)
         if sqlite_v7.RUNTIME in expected["junit"]:
