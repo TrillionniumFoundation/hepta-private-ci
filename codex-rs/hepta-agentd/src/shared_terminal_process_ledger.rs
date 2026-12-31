@@ -22,7 +22,7 @@ use crate::AgentdIdentity;
 use crate::IntuitionPolicyLearningSink;
 
 #[path = "shared_terminal_process_trust.rs"]
-mod trust;
+pub(crate) mod trust;
 use trust::Descriptor;
 
 const MAX_DESCRIPTOR_BYTES: u64 = 1_048_576;
@@ -132,7 +132,7 @@ fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-fn open_existing(path: &Path, writable: bool) -> Result<File, AgentdError> {
+pub(crate) fn open_existing(path: &Path, writable: bool) -> Result<File, AgentdError> {
     if !path.is_absolute() || path.canonicalize()? != path {
         return Err(AgentdError::Invalid(
             "shared learning path must be canonical".into(),

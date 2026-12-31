@@ -113,22 +113,22 @@ struct Principal {
     expires_at: u64,
 }
 
-fn parse<'de, D: Deserializer<'de>, T: FromStr>(de: D) -> Result<T, D::Error>
+pub(crate) fn parse<'de, D: Deserializer<'de>, T: FromStr>(de: D) -> Result<T, D::Error>
 where
     T::Err: Display,
 {
     String::deserialize(de)?.parse().map_err(D::Error::custom)
 }
 
-fn id<'de, D: Deserializer<'de>>(de: D) -> Result<StableId, D::Error> {
+pub(crate) fn id<'de, D: Deserializer<'de>>(de: D) -> Result<StableId, D::Error> {
     StableId::new(String::deserialize(de)?).map_err(D::Error::custom)
 }
 
-fn key<'de, D: Deserializer<'de>>(de: D) -> Result<[u8; 32], D::Error> {
+pub(crate) fn key<'de, D: Deserializer<'de>>(de: D) -> Result<[u8; 32], D::Error> {
     decode_hex(de)
 }
 
-fn signature<'de, D: Deserializer<'de>>(de: D) -> Result<[u8; 64], D::Error> {
+pub(crate) fn signature<'de, D: Deserializer<'de>>(de: D) -> Result<[u8; 64], D::Error> {
     decode_hex(de)
 }
 
