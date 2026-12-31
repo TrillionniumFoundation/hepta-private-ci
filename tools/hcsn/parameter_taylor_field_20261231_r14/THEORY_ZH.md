@@ -91,7 +91,7 @@ B_v\le\frac{19125}{128\,21^{10}}<9\cdot10^{-12}. \tag{3}
 \widehat m_k=\int_0^a\widehat R_k(x)dx,\quad
 \widehat v_k=\int_0^a\widehat W_k(x)dx.
 \]
-十四动态状态之外还须记录这些积分读出的数值成本，不把它们隐藏成零工作。取 z=d/rho∈[-1,1]后，P_m=sum mhat_k z^k，P_v=sum vhat_k z^k。缩放避免在高阶导数很大时要求无意义的统一绝对精度；rho 的小因子显式出现在三角耦合中。此处仅给接口，尚未实现或资格审查新的积分器。
+在逆坐标中，这些读出的积分区间是 u∈[L-a,L]，不是 u∈[0,a]。十四动态状态之外还须记录这些积分读出的数值成本，不把它们隐藏成零工作。取 z=d/rho∈[-1,1]后，P_m=sum mhat_k z^k，P_v=sum vhat_k z^k。缩放避免在高阶导数很大时要求无意义的统一绝对精度；rho 的小因子显式出现在三角耦合中。此处仅给接口，尚未实现或资格审查新的积分器。
 
 ## 5. 场近似与系数误差
 
@@ -126,11 +126,11 @@ B_v\le\frac{19125}{128\,21^{10}}<9\cdot10^{-12}. \tag{3}
 
 ## 8. 缩放后的残差传播
 
-本节提供后续积分器的误差接口，不是已经执行的误差结果。对P场，取 beta_s=-c0-rho-eta>0、lambda=beta_s/D。按k=0,...,6排序，式(4)的线性部分
+本节提供后续积分器的误差接口，不是已经执行的误差结果。对P场，取 beta0=-c0-eta、beta_s=beta0-rho>0、lambda=beta_s/D。以下明确使用中央参数 c0 的漂移 b_{P,c0}(x)=c0+epsilon[P(x)-P(L)]，不是整个参数盒的最弱漂移界。按k=0,...,6排序，式(4)的线性部分
 \[
-A(u)=b_P(L-u)I/D+\rho S/D
+A(u)=b_{P,c_0}(L-u)I/D+\rho S/D
 \]
-中S为向下移位矩阵。A是Metzler矩阵，其最大列和不超过-lambda，因此
+中S为向下移位矩阵。中央漂移满足 b_{P,c0}<=c0+eta=-beta0。A是Metzler矩阵，其最大列和不超过 (c0+eta+rho)/D=-lambda，最后一列少一个非负移位项。因此
 \[
 \|\Phi(u,t)\|_1\le e^{-\lambda(u-t)},\quad u\ge t. \tag{7}
 \]
@@ -148,7 +148,7 @@ E_W(u)\le e^{-\lambda u}e_{W0}+
 \]
 B_R、Btilde_R分别包围真实和数值R向量的1范数，平方项的交叉误差被完整计入。
 
-由系数正性和几何级数，P场可取
+先在中央场使用 beta0=beta_s+rho 的全阶界，再对非负系数求和：sum_{k>=0}rho^k/beta0^(k+1)=1/beta_s，sum_{k>=0}(k+1)(k+2)D rho^k/beta0^(k+3)=2D/beta_s^3。因此P场七维截断向量可取
 \[
 B_R\le1/\beta_s,\qquad B_W\le2D/\beta_s^3.
 \]
@@ -158,3 +158,7 @@ B_R\le1/\beta_s,\qquad B_W\le2D/\beta_s^3.
 \sup E_W\le\{e_W+2(B_R+\widetilde B_R)e_R/\lambda\}/\lambda.
 \]
 moment读出还需计入[0,a]轨迹误差积分及自身积分舍入。衰减传播不替代真实残差上界、拼接误差或运行原件。
+
+## 9. 独立审阅后的记号澄清
+
+fba9f1351850302b7e3d0739ddd02254c0acad30 的独立全文审阅和八项 Fraction 常数检查通过；本版按审阅意见明确了逆坐标读出区间、中央漂移和 beta0 的几何求和。未改变模型、rho、p6常数或门，未新增数值积分。独立检查脚本仍绑定原 d5088f8 理论字节，复现时应向其提供该冻结版，不能把历史检查身份套到新的文件字节。

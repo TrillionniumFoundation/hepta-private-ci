@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.blocker-ledger.r2.v1",
   "task_date": "2026-12-30",
   "user_timezone": "America/New_York",
-  "observed_at_utc": "2026-12-31T16:02:11Z",
+  "observed_at_utc": "2026-12-31 17:05:41 UTC",
   "scope_document": "R2_RESEARCH_ZH.md",
   "all_original_goals_closed": false,
   "continuous_twenty_hour_claim": false,
@@ -467,7 +467,7 @@
       "raw_bytes": 597456,
       "raw_sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d",
       "full_raw_and_twelve_files_readback": true,
-      "scope": "Fixed BASE ideal g monotonicity gives b_c<=c. Same old target, actual decoded F64/F32 c; no actual c/s file yet. Ideal proof does not assume saved P monotone or establish a whole-network editing advantage."
+      "scope": "Fixed BASE ideal g monotonicity gives b_c<=c. This execution wrote no joint fields; later distinct R13 execution qualified the same target's actual c/s files. No whole-network editing advantage."
     },
     {
       "id": "ctmc_uniform_r7_first_attempt",
@@ -503,8 +503,8 @@
       "zip_bytes_at_creation": 1387628,
       "zip_sha256_at_creation": "46cc5d18830dbf1b43b7509c51310fc2266dfb7fea853acc654f9ddc66eae6e5",
       "saved_terminal_review_gates": 14,
-      "new_replication_executed_as_of_this_record": false,
-      "scope": "0<=t<=1.2 and two fixed positive-anchor/mixed initial laws; ideal CTMC with exact refractory shift. Coarse absolute-transform-majorant lower is not a lower bound on actual time-domain error. Original SHA receipts do not replace lost raw bytes."
+      "scope": "0<=t<=1.2 and two fixed positive-anchor/mixed initial laws; ideal CTMC with exact refractory shift. Coarse absolute-transform-majorant lower is not a lower bound on actual time-domain error. Original SHA receipts do not replace lost raw bytes.",
+      "replication_followup_entry": "ctmc_uniform_durable_replication"
     },
     {
       "id": "hybrid_boundary_corner_repair",
@@ -549,7 +549,109 @@
         "EDIT_RESULTS.json:635432",
         "ZIP:25399924"
       ],
-      "scope": "Original fixed bisection algorithm exceeded its 180s scientific gate at tenth solve; 14 qualification gates absent, not passed. Does not disprove target attainability. A new Taylor-based zero-new-ODE compiler is only being frozen/reviewed, not executed here."
+      "scope": "Original fixed bisection algorithm exceeded its 180s gate. Fourteen original qualification gates absent, not passed. Later distinct R13 saved-data compiler qualified actual fields without new ODE; original R12 cost and archive loss remain."
+    },
+    {
+      "id": "joint_rate_fano_saved_compile_r13",
+      "status": "actual_f64_f32_joint_fields_qualified",
+      "evidence_commit": "01fb79caddaa509586652b002046642ca4e55218",
+      "source_commit": "64287927072222f7170b9536b81f504ac6761b53",
+      "execution_id": "61404fe9-7c6a-42d7-b132-b2ef905ba56d",
+      "durable_job_id": "1a2ccff5d0b-13a23-512f",
+      "gates_passed": 15,
+      "rate_target": "21/50",
+      "normalized_target_source": "same exact original R12 target; RESULTS.json /target/normalized",
+      "f64_field_hex": "bc9025459ba2dbbf1b901184de62f33f",
+      "f32_field_hex": "da14ddbef4169b3f",
+      "error_upper_display": {
+        "F64": {
+          "rate": "1.570e-12",
+          "fano": "5.425e-11",
+          "gate": "1e-9"
+        },
+        "F32": {
+          "rate": "7.490e-10",
+          "fano": "1.718e-8",
+          "gate": "1e-7"
+        }
+      },
+      "clock_proposals": 2,
+      "clock_encoding_attempts": 2,
+      "clock_encodings_completed": 2,
+      "parameter_write_attempts": 4,
+      "parameter_writes_completed": 4,
+      "qualified_copies": 2,
+      "new_ode_solves": 0,
+      "new_financial_calls": 0,
+      "new_newton_proposals": 0,
+      "new_root_calls": 0,
+      "new_forward_calls": 0,
+      "bp_calls": 0,
+      "gradient_descent_calls": 0,
+      "finite_difference_calls": 0,
+      "runtime_adopted": false,
+      "arithmetic_seconds": 0.09806090698111802,
+      "wrapper_seconds": 0.23556534500676207,
+      "prep_and_archive_seconds": 0.3206904509861488,
+      "raw_bytes": 37780,
+      "raw_sha256": "5576011c9f705d2ffc8853da3b61955b5c0ec81b7eaebd849f62ac660786a13b",
+      "zip_bytes": 401661,
+      "zip_sha256": "d95017986cd15285500a0c43d6d78abb18277a23acda2605b0a3aa2422f088e7",
+      "original_raw_full_readback": true,
+      "worker_reaped": true,
+      "scope": "Actual fixed-target c/s compilation using inherited intervals and actual bytes. Upstream financial field, R11 and prior Newton costs remain. No fair same-quality training speedup or arbitrary-parameter identification claim."
+    },
+    {
+      "id": "parameter_taylor_field_r14",
+      "status": "pure_theory_and_eight_exact_constant_checks_passed_coefficients_open",
+      "theory_commit": "d5088f835b6deeec359170714b20bd09a8814f5e",
+      "independent_review_commit": "fba9f1351850302b7e3d0739ddd02254c0acad30",
+      "fixed_radius": "1/200",
+      "polynomial_degree": 6,
+      "dynamic_states": 14,
+      "moment_integral_readouts": 14,
+      "mean_truncation_bound": "85/1239379455541248",
+      "variance_truncation_bound": "2125/237224973912192",
+      "constant_checks": 8,
+      "new_ode_solves": 0,
+      "new_coefficient_tables": 0,
+      "new_parameter_fields": 0,
+      "scope": "Fixed ideal financial field and c/s renewal observables; all-order positive Green derivatives, signed remainder, central-drift logarithmic norm and coefficient-field perturbation. Actual coefficients, residuals, multiple targets, encoding, HIA and full costs remain open."
+    },
+    {
+      "id": "hybrid_common_error_factor",
+      "status": "conditional_proof_independently_reviewed_numeric_low_frequency_open",
+      "theory_commit": "5cb7c67bd521d4db578d711f10857551b304e342",
+      "root_review_commit": "3b5ebb824a17ec17fdb319428794d536bbf826e6",
+      "new_science_calls": 0,
+      "new_transform_jets": 0,
+      "scope": "Same-upper-boundary hybrid/Brownian difference with common K0(s,ell), uniform high-frequency decay as initial x approaches zero, full renewal/reset and first-upper-exit future-event correction. Low frequency, actual fields, all-state numerical gates and changing contexts remain open."
+    },
+    {
+      "id": "signed_saved_time_bound_r8",
+      "status": "source_independently_reviewed_complete_pinned_input_and_wrapper_pending",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "independent_review_publication": "d5088f835b6deeec359170714b20bd09a8814f5e",
+      "time_cells": 128,
+      "planned_channel_centers": 768,
+      "coarse_gate": "1/50",
+      "new_signed_qualifier_runs": 0,
+      "scope": "Same original three coarse ideal CTMCs and two fixed initial laws over [0,6/5]; saved affine jets plus remainder, time coverage, tail and exit. No gate pass claimed."
+    },
+    {
+      "id": "ctmc_uniform_durable_replication",
+      "status": "v2_future_fenced_history_unknown_v3_independent_dispatch_authorized",
+      "v2_job_id": "1a2cce7d20f-13a23-5096",
+      "v2_future_original_launch_fenced": true,
+      "v2_historical_execution_outcome": "unknown",
+      "v2_current_process_quiescence_verified": false,
+      "v2_business_effects_reverted": false,
+      "v2_replay_authorized": false,
+      "v3_source_commit": "5cb7c67bd521d4db578d711f10857551b304e342",
+      "v3_root_review_commit": "3b5ebb824a17ec17fdb319428794d536bbf826e6",
+      "v3_payload_sha256": "ee7734b66632cf58af0db607ef558d7fda6ad6fecb5adfc475637c181c9652f2",
+      "v3_scientific_result_available_at_this_record": false,
+      "scope": "Independent v3 replication, unchanged scientific source/parameters/gates. Original v1 lost raw and v2 unknown history remain; any new cost and outcome have a new identity."
     }
   ],
   "cross_branch": {
