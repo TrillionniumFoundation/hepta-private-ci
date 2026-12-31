@@ -153,6 +153,34 @@ impl CellHeadV1 {
         let features = batch
             .features_for_cell(&self.cell_id)
             .ok_or(CellHeadError::CellNotInBatch)?;
+        let scores = self.evaluate_rows_q24(features)?;
+        let value_q24 = scores[self.action_width];
+        let uncertainty_q24 = scores[self.action_width + 1];
+        let action_logits_q24: Arc<[i64]> =
+            Arc::from(scores[..self.action_width].to_vec().into_boxed_slice());
+        let abstain = uncertainty_q24 > self.abstain_threshold_q24;
+        let action_digest = canonical_cell_head_action_digest_v1(
+            self,
+            batch,
+            action_logits_q24.as_ref(),
+            value_q24,
+            uncertainty_q24,
+            abstain,
+        );
+        Ok(CellHeadOutputV1 {
+            cell_id: self.cell_id.clone(),
+            head_digest: self.head_digest,
+            action_digest,
+            action_logits_q24,
+            value_q24,
+            uncertainty_q24,
+            abstain,
+        })
+    }
+    /// Shared native integer arithmetic for serving and admitted training rows.
+    /// This crate-private calculation creates no feature batch or use permission.
+    /// Serving keeps its original encoder/cell/generation checks before calling it.
+    pub(crate) fn evaluate_rows_q24(&self, features: &[i64]) -> Result<Vec<i64>, CellHeadError> {
         if features.len() != self.input_width {
             return Err(CellHeadError::FeatureWidthMismatch);
         }
@@ -184,31 +212,10 @@ impl CellHeadV1 {
             scores.push(score);
         }
 
-        let value_q24 = scores[self.action_width];
-        let uncertainty_q24 = scores[self.action_width + 1];
-        if uncertainty_q24 < 0 {
+        if scores[self.action_width + 1] < 0 {
             return Err(CellHeadError::OutputRangeViolation);
         }
-        let action_logits_q24: Arc<[i64]> =
-            Arc::from(scores[..self.action_width].to_vec().into_boxed_slice());
-        let abstain = uncertainty_q24 > self.abstain_threshold_q24;
-        let action_digest = canonical_cell_head_action_digest_v1(
-            self,
-            batch,
-            action_logits_q24.as_ref(),
-            value_q24,
-            uncertainty_q24,
-            abstain,
-        );
-        Ok(CellHeadOutputV1 {
-            cell_id: self.cell_id.clone(),
-            head_digest: self.head_digest,
-            action_digest,
-            action_logits_q24,
-            value_q24,
-            uncertainty_q24,
-            abstain,
-        })
+        Ok(scores)
     }
 }
 
