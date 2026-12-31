@@ -1,0 +1,177 @@
+name: Hepta Cell components Ubuntu qualification
+
+on:
+  push:
+    branches:
+      - research/hepta-components-qualification-r2-20261230-b949
+    paths:
+      - .github/workflows/hepta-cell-components-ubuntu-qualification.yml
+      - research/decentralized_cell_continual_20261229_b949/integration_20261230/COMPONENT_QUALIFICATION_REQUEST.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-cell-components-qualification-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  exact-source:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.ref == 'refs/heads/research/hepta-components-qualification-r2-20261230-b949'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.sha }}
+      TESTED_SHA: ${{ github.sha }}
+      HEPTA_CI_LANE: source-head
+      # Exact reviewed base before the ACK/adoption and observed-client changes.
+      # Preserve committed component edits in the final formatter scope.
+      HEPTA_FORMAT_BASE: cd2e213602ab13db218fd2ca5eb43e29c934fc1c
+      BASE_SHA: cd2e213602ab13db218fd2ca5eb43e29c934fc1c
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      GIT_TERMINAL_PROMPT: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout exact event source and complete Rust build inputs
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          # Keep original workspace/include/fixture resources. Omit unrelated
+          # research binaries without replacing any manifest or test profile.
+          sparse-checkout: |
+            .cargo
+            .github
+            codex-rs
+            docs
+            scripts
+            patches
+            tools
+            bazel
+            third_party
+
+      - name: Bind paths on the assigned hosted runner
+        id: paths
+        run: |
+          printf '%s\n' \
+            "QUALIFICATION_OUT=$RUNNER_TEMP/hepta-cell-components-qualification-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            "CARGO_TARGET_DIR=$RUNNER_TEMP/hepta-cell-components-target" >> "$GITHUB_ENV"
+
+      - name: Retain exact source, locks and one shared time budget
+        id: initialize
+        run: >-
+          python3 scripts/hepta_cell_components_ubuntu_qualification.py initialize
+          --output-dir "$QUALIFICATION_OUT"
+
+      - name: Record capacity and reclaim only hosted-runner SDK caches
+        id: capacity
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase prepare
+          --output "$QUALIFICATION_OUT/disk-before.json"
+
+      - name: Prepare original Linux native prerequisites
+        id: prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Install pinned Rust toolchain
+        id: rust
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt,rust-src
+
+      - name: Install original pinned test tools
+        id: test_tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Install original DotSlash
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+
+      - name: Bind stable DotSlash executable path
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+
+      - name: Install pinned formatter runtime
+        id: uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+        with:
+          version: "0.11.3"
+
+      - name: Resolve original checksum-verified V8 archive and bindings
+        id: v8
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Fetch only the fixed production and formatter commits and trees
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/hepta_ci_history.py --commit "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+          test "$(git rev-parse 42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c^{commit})" = "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+          git rev-parse 42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c 42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c^{tree} > "$QUALIFICATION_OUT/PRODUCTION_BASE.txt"
+          python3 scripts/hepta_ci_history.py --commit "$HEPTA_FORMAT_BASE"
+          test "$(git rev-parse "$HEPTA_FORMAT_BASE^{commit}")" = "$HEPTA_FORMAT_BASE"
+          git rev-parse "$HEPTA_FORMAT_BASE" "$HEPTA_FORMAT_BASE^{tree}" > "$QUALIFICATION_OUT/FORMAT_BASE.txt"
+
+      - name: Validate fail-closed qualification orchestration
+        id: controls
+        run: >-
+          python3 scripts/hepta_ci_exec.py
+          --output "$QUALIFICATION_OUT/00-controls.json"
+          --minimum-tests 8 --timeout-seconds 60 --
+          python3 -m unittest discover -s scripts
+          -p test_hepta_cell_components_ubuntu_qualification.py -v
+
+      - name: Execute the two named components then final scoped fix and fmt
+        id: components
+        # Shared 110 minutes include setup, component stages and postprocessing.
+        # The 120-minute job leaves evidence retention time. Test limits stay.
+        run: >-
+          python3 scripts/hepta_cell_components_ubuntu_qualification.py run
+          --output-dir "$QUALIFICATION_OUT"
+
+      - name: Collect completed, failed and unstarted evidence without re-execution
+        if: always()
+        env:
+          HEPTA_QUALIFICATION_SETUP_OUTCOMES: >-
+            {"paths":"${{ steps.paths.outcome }}","initialize":"${{ steps.initialize.outcome }}","capacity":"${{ steps.capacity.outcome }}","prerequisites":"${{ steps.prerequisites.outcome }}","rust":"${{ steps.rust.outcome }}","test_tools":"${{ steps.test_tools.outcome }}","uv":"${{ steps.uv.outcome }}","v8":"${{ steps.v8.outcome }}","history":"${{ steps.history.outcome }}","controls":"${{ steps.controls.outcome }}","components":"${{ steps.components.outcome }}"}
+        run: >-
+          python3 scripts/hepta_cell_components_ubuntu_qualification.py collect
+          --output-dir "$QUALIFICATION_OUT"
+
+      - name: Record final runner disk and target use
+        if: always()
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase after-tests
+          --output "$QUALIFICATION_OUT/disk-after.json"
+
+      - name: Retain exact-source receipts, raw logs and uncommitted final patch
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cell-components-ubuntu-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ env.QUALIFICATION_OUT }}
+          if-no-files-found: error
+          retention-days: 14
