@@ -69,6 +69,19 @@ mod strict_combination;
 #[path = "native_q24_encoder/physical_tests.rs"]
 mod physical_tests;
 
+#[cfg(target_os = "linux")]
+#[path = "support/native_q24_adoption_fixture.rs"]
+mod adoption_fixture;
+#[cfg(target_os = "linux")]
+#[path = "support/native_q24_adoption_controls.rs"]
+mod adoption_controls;
+#[cfg(target_os = "linux")]
+#[path = "support/native_q24_adoption_next_request.rs"]
+mod adoption_next_request;
+#[cfg(target_os = "linux")]
+#[path = "native_q24_encoder/adoption_tests.rs"]
+mod adoption_tests;
+
 #[cfg(not(target_os = "linux"))]
 #[test]
 fn physical_profile_rejects_unsupported_host_without_a_source_only_fallback() {
