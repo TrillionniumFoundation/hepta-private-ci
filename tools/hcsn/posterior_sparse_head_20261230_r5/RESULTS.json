@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.hcsn.sparse-head-saved-qualification.v1",
+  "execution_id": "1f739e3f-d52b-4c4a-9f3d-a8586cc8e426",
+  "utc": "2026-12-31T09:49:13.889483+00:00",
+  "python": "3.12.16",
+  "status": "completed",
+  "models": {
+    "hcsn": {
+      "rows": 384,
+      "constraints": 354,
+      "all_real_functions_equal": true,
+      "all_sparse_roundoff_checks": true,
+      "all_sparse_margins_pass": true,
+      "all_decisions_stable_for_sparse_and_original_dense_bound": true,
+      "maximum_sparse_error_upper": 3.969443904029251e-17,
+      "maximum_propagated_error_upper": 5.785670791426865e-17,
+      "minimum_signed_margin_excess_lower": 9.992490416169312e-06,
+      "original_fixed_metric_cost_upper": 0.4612720851965845,
+      "field_f32le_sha256": "d6da1a416a44e6f2fa7817b587db7cb6643c78e84f2d2291a33ea6c55d0df8cd",
+      "original_coefficient_bytes": 384,
+      "reduced_coefficient_bytes": 24,
+      "coefficient_count": 6,
+      "operation_counts_on_stored_features": {
+        "multiplications": 6,
+        "additions_and_subtractions": 8
+      }
+    },
+    "ewma": {
+      "rows": 384,
+      "constraints": 354,
+      "all_real_functions_equal": true,
+      "all_sparse_roundoff_checks": true,
+      "all_sparse_margins_pass": true,
+      "all_decisions_stable_for_sparse_and_original_dense_bound": true,
+      "maximum_sparse_error_upper": 6.331331124420117e-17,
+      "maximum_propagated_error_upper": 7.43243287490015e-17,
+      "minimum_signed_margin_excess_lower": 1.0002241292101801e-05,
+      "original_fixed_metric_cost_upper": 0.4686409411232564,
+      "field_f32le_sha256": "0d9a565cc8f317fccbfc24187752a1ce0c9e68dcd6b4d54fabab70a245c617c7",
+      "original_coefficient_bytes": 384,
+      "reduced_coefficient_bytes": 28,
+      "coefficient_count": 7,
+      "operation_counts_on_stored_features": {
+        "multiplications": 7,
+        "additions_and_subtractions": 9
+      }
+    }
+  },
+  "new_lp_calls": 0,
+  "new_core_calls": 0,
+  "new_filter_replays": 0,
+  "new_observations": 0,
+  "new_task_weights": 0,
+  "unseen_data_decoded": false,
+  "deployment_adopted": false,
+  "source_sha256": {
+    "qualify_saved.py": "f01ada5061db05f8380023d77632c18089e7c5afb23ee6a44edc531787be7f49",
+    "sparse_head.py": "5a66665c997f726bc32bb59cb2d6217ed091fb0feb789b971f82994a0fcb9a95",
+    "PROTOCOL.json": "1db795ec66951ea5339068b40824cc18dd11ddb02cf088bbb185e8454ebf2887",
+    "THEORY_ZH.md": "a0c6aabd300c414e84de7faf18f08f7dd2ba1b5cba899da9f7c88be2bce62a82"
+  },
+  "input_sha256": {
+    "posterior_archive": "19307dbe9abad7dfecdfb759d32b4a977bc0682eba7f4ef6c414d0bab682309d",
+    "training_archive": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9",
+    "fields": "b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade"
+  },
+  "all_passed": true,
+  "compiled_heads": {
+    "hcsn": {
+      "schema": "hepta.hcsn.frozen-sparse-head.v1",
+      "field_f32le_sha256": "d6da1a416a44e6f2fa7817b587db7cb6643c78e84f2d2291a33ea6c55d0df8cd",
+      "legacy_terms": [
+        {
+          "index": 0,
+          "coefficient_hex": "0x1.c5e6be0000000p+0"
+        },
+        {
+          "index": 3,
+          "coefficient_hex": "0x1.84213c0000000p-3"
+        },
+        {
+          "index": 4,
+          "coefficient_hex": "-0x1.0c82940000000p+6"
+        }
+      ],
+      "belief_terms": [
+        {
+          "hypothesis": 0,
+          "coefficient_hex": "0x1.e4cf160000000p-3"
+        },
+        {
+          "hypothesis": 2,
+          "coefficient_hex": "-0x1.11846c0000000p-1"
+        },
+        {
+          "hypothesis": 7,
+          "coefficient_hex": "-0x1.fe870c0000000p-3"
+        }
+      ],
+      "joint_order": "hypothesis-major plus,minus; p=(.6,.75,.9), h=(0,.02,.1,.3)",
+      "real_arithmetic_equivalent": true,
+      "numeric_f32_coefficient_bytes": 24,
+      "original_two_class_f32_bytes": 384,
+      "operation_counts_on_stored_features": {
+        "multiplications": 6,
+        "additions_and_subtractions": 8
+      },
+      "does_not_compress_filter_state": true
+    },
+    "ewma": {
+      "schema": "hepta.hcsn.frozen-sparse-head.v1",
+      "field_f32le_sha256": "0d9a565cc8f317fccbfc24187752a1ce0c9e68dcd6b4d54fabab70a245c617c7",
+      "legacy_terms": [
+        {
+          "index": 0,
+          "coefficient_hex": "0x1.ab88780000000p-2"
+        },
+        {
+          "index": 3,
+          "coefficient_hex": "0x1.ac4cec0000000p-6"
+        },
+        {
+          "index": 4,
+          "coefficient_hex": "-0x1.76c5080000000p-1"
+        },
+        {
+          "index": 11,
+          "coefficient_hex": "0x1.6d619c0000000p-7"
+        }
+      ],
+      "belief_terms": [
+        {
+          "hypothesis": 0,
+          "coefficient_hex": "0x1.0676760000000p-2"
+        },
+        {
+          "hypothesis": 2,
+          "coefficient_hex": "-0x1.59e83c0000000p-1"
+        },
+        {
+          "hypothesis": 7,
+          "coefficient_hex": "-0x1.84cc7e0000000p-3"
+        }
+      ],
+      "joint_order": "hypothesis-major plus,minus; p=(.6,.75,.9), h=(0,.02,.1,.3)",
+      "real_arithmetic_equivalent": true,
+      "numeric_f32_coefficient_bytes": 28,
+      "original_two_class_f32_bytes": 384,
+      "operation_counts_on_stored_features": {
+        "multiplications": 7,
+        "additions_and_subtractions": 9
+      },
+      "does_not_compress_filter_state": true
+    }
+  },
+  "elapsed_seconds": 0.8255521829996724
+}
