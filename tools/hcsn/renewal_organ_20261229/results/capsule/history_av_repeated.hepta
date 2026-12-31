@@ -1,0 +1,45 @@
+hia-asm.v1 hepta.hia.program.v9 repeated_event
+fn pulse(x:i64,a:i64,b:i64,c:i64) -> (i64) effects(trap) entry(start)
+block start(x:i64,a:i64,b:i64,c:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  neg:i64 = int.sub.checked(zero,one)
+  ma:bool = compare.lt(x,a)
+  pa:bool = compare.lt(a,x)
+  mb:bool = compare.lt(x,b)
+  pb:bool = compare.lt(b,x)
+  mc:bool = compare.lt(x,c)
+  pc:bool = compare.lt(c,x)
+  ua:i64 = select(ma,neg,zero)
+  sa:i64 = select(pa,one,ua)
+  ub:i64 = select(mb,neg,zero)
+  sb:i64 = select(pb,one,ub)
+  uc:i64 = select(mc,neg,zero)
+  sc:i64 = select(pc,one,uc)
+  ab:i64 = int.add.checked(sa,sb)
+  abc:i64 = int.add.checked(ab,sc)
+  ret(abc)
+end
+fn turn(now:i64,past:i64) -> (i64) effects(trap) entry(start)
+block start(now:i64,past:i64)
+  d:i64 = int.sub.checked(now,past)
+  ret(d)
+end
+fn pair(x:i64,y:i64,a:i64,b:i64) -> (i64) effects(trap) entry(start)
+block start(x:i64,y:i64,a:i64,b:i64)
+  v:i64 = int.sub.checked(x,y)
+  z:i64 = int.sub.checked(a,b)
+  p:i64 = int.add.checked(v,z)
+  n:i64 = int.sub.checked(v,z)
+  r:i64 = int.mul.checked(p,p)
+  s:i64 = int.mul.checked(n,n)
+  t:i64 = int.sub.checked(r,s)
+  ret(t)
+end
+fn high(total:i64,coarse:i64) -> (i64) effects(trap) entry(start)
+block start(total:i64,coarse:i64)
+  m:i64 = const() {"value":6}
+  all:i64 = int.mul.checked(m,total)
+  d:i64 = int.sub.checked(all,coarse)
+  ret(d)
+end
