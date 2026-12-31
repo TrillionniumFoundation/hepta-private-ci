@@ -861,6 +861,8 @@ mod tests;
 pub(crate) use tests::current_memory_prompt_invocation_fixture;
 #[cfg(test)]
 pub(crate) use tests::memory_request_fixture::memory_request_invocation_fixture;
+#[cfg(all(test, feature = "hia-native"))]
+pub(crate) use tests::parity_admission_fixture::prepare_parity_admission_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

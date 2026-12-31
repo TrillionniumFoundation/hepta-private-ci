@@ -113,6 +113,7 @@ impl Error for NativeAbiError {}
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
     feature = "event-buffer-batch",
+    feature = "agentd-intuition-parity",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "agent-run-context",
@@ -348,6 +349,21 @@ pub use learning_ledger_append::learning_ledger_append;
 mod event_buffer_batch;
 #[cfg(feature = "event-buffer-batch")]
 pub use event_buffer_batch::event_buffer_batch;
+
+#[cfg(feature = "agentd-intuition-parity")]
+mod agentd_intuition_parity;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::ParityAuthenticatedInput;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::ParityBoundaryError;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::ParityCanonicalInput;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::ParityOutcome;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::ParityRowInput;
+#[cfg(feature = "agentd-intuition-parity")]
+pub use agentd_intuition_parity::agentd_intuition_parity;
 
 #[cfg(feature = "agent-run-deadline")]
 mod agent_run_deadline;

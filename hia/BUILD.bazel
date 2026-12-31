@@ -625,3 +625,13 @@ filegroup(
     srcs = glob(["tests/fixtures/neuron_temporal_trace/**"]),
     visibility = ["//codex-rs/hepta-neuron:__pkg__"],
 )
+
+filegroup(
+    name = "agentd_intuition_parity_original_fixture",
+    srcs = [
+        "tests/fixtures/agentd_intuition_parity/original_parity_closure.rs",
+        "tests/fixtures/agentd_intuition_parity/parity_trace_oracle.rs",
+        "tests/fixtures/agentd_intuition_parity/trace-derivation.json",
+    ],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

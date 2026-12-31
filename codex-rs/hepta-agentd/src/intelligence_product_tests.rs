@@ -1130,3 +1130,7 @@ mod authority_read_tests;
 
 #[path = "intelligence_intuition_request_admission_tests.rs"]
 mod intuition_request_admission_tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "intelligence_parity_admission_fixture.rs"]
+pub(crate) mod parity_admission_fixture;

@@ -236,6 +236,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_EVENT_BUFFER_BATCH").is_some() {
         link_native("event_buffer_batch");
     }
+    if std::env::var_os("CARGO_FEATURE_AGENTD_INTUITION_PARITY").is_some() {
+        link_native("agentd_intuition_parity");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
         link_native("agent_run_deadline");
     }

@@ -1801,6 +1801,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_supervisor_lifecycle_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_event_buffer_batch_abi.py",
+                          "test_agentd_intuition_parity_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",
                           "test_neuron_temporal_trace_abi.py",
@@ -1876,6 +1877,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 command.extend(["--rustc", base["RUSTC"]])
             if script == "test_neuron_temporal_trace_abi.py":
                 require("RUSTC" in base, "temporal original requires the actual pinned Rust compiler")
+                command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
+            if script == "test_agentd_intuition_parity_abi.py":
+                require("RUSTC" in base, "Agentd original types require the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script in ("test_model_cache_freshness_abi.py", "test_timestamp_deadline_abi.py",
                           "test_model_metadata_lookup_abi.py", "test_timestamp_validation_abi.py", "test_timestamp_arithmetic_abi.py", "test_timestamp_epoch_abi.py", "test_timestamp_format_abi.py", "test_timestamp_calendar_abi.py"):

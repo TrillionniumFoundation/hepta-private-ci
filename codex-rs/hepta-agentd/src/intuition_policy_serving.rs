@@ -7,6 +7,7 @@
 use std::time::Duration;
 use std::time::Instant;
 
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_intelligence::AdvisoryDecisionV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
@@ -138,7 +139,7 @@ pub(crate) fn authenticate_canonical_intuition(
                 )
                 .map_err(AgentdError::from)?
         };
-        require_outcome_parity(
+        require_outcome_parity_checked(
             canonical,
             &policy_prepared.decision().decision.disposition,
             &policy_prepared.decision().decision.propensities,
@@ -148,8 +149,10 @@ pub(crate) fn authenticate_canonical_intuition(
         let committed = state
             .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
             .map_err(AgentdError::from)?;
+        #[cfg(all(test, feature = "hia-native"))]
+        parity_admission_tests::record_committed(&committed);
         let final_check = (|| {
-            require_outcome_parity(
+            require_outcome_parity_checked(
                 canonical,
                 &committed.decision.decision.disposition,
                 &committed.decision.decision.propensities,
@@ -333,6 +336,27 @@ fn agentd_error_reason(error: &AgentdError) -> &'static str {
     }
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "intuition_policy_parity_native.rs"]
+mod parity_native;
+
+fn require_outcome_parity_checked(
+    canonical: &AgentdIntelligenceProductOutcomeV1,
+    authenticated: &ProductionDispositionV1,
+    propensities: &[codex_hepta_intuition::CalibratedCandidatePropensityV1],
+) -> Result<(), AgentdError> {
+    #[cfg(feature = "hia-native")]
+    {
+        parity_native::require_outcome_parity(canonical, authenticated, propensities)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        require_outcome_parity(canonical, authenticated, propensities)
+    }
+}
+
+// Keep the exact original implementation as the non-native path and test oracle.
+#[cfg(any(not(feature = "hia-native"), test))]
 fn require_outcome_parity(
     canonical: &AgentdIntelligenceProductOutcomeV1,
     authenticated: &ProductionDispositionV1,
@@ -360,6 +384,7 @@ fn require_outcome_parity(
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn require_decision_parity(
     canonical: &AdvisoryDecisionV1,
     authenticated: &ProductionDispositionV1,
@@ -386,6 +411,10 @@ fn require_decision_parity(
         _ => false,
     }
 }
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "intuition_policy_parity_admission_tests.rs"]
+mod parity_admission_tests;
 
 #[cfg(test)]
 mod tests {
