@@ -89,10 +89,9 @@ impl DurableCellDefinitionOwnerV1 {
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
             file.write_all(&0_u32.to_be_bytes())
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            file.sync_all()
+            crate::durable_io::sync_all(&file)
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            directory
-                .sync_all()
+            crate::durable_io::sync_all(&directory)
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
         }
         let bytes = read_snapshot(&path)?;
@@ -133,15 +132,15 @@ impl DurableCellDefinitionOwnerV1 {
             // A replay after an indeterminate replacement must confirm both
             // the file and its directory before returning the receipt.
             let directory = open_parent_directory(&self.path)?;
-            fs::OpenOptions::new()
-                .read(true)
-                // FlushFileBuffers requires a writable handle on Windows.
-                .write(cfg!(windows))
-                .open(&self.path)?
-                .sync_all()
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            directory
-                .sync_all()
+            crate::durable_io::sync_all(
+                &fs::OpenOptions::new()
+                    .read(true)
+                    // FlushFileBuffers requires a writable handle on Windows.
+                    .write(cfg!(windows))
+                    .open(&self.path)?,
+            )
+            .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+            crate::durable_io::sync_all(&directory)
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
         }
         Ok(receipt)
@@ -255,7 +254,7 @@ fn persist_snapshot(
     path: &Path,
     owner: &CellDefinitionOwnerV1,
 ) -> Result<(), DurableDefinitionOwnerError> {
-    persist_snapshot_with_sync(path, owner, File::sync_all)
+    persist_snapshot_with_sync(path, owner, crate::durable_io::sync_all)
 }
 
 fn persist_snapshot_with_sync(
@@ -273,7 +272,7 @@ fn persist_snapshot_with_sync(
         .write(true)
         .open(&temp)?;
     file.write_all(&bytes)?;
-    file.sync_all()?;
+    crate::durable_io::sync_all(&file)?;
     drop(file);
     fs::rename(&temp, path).map_err(DurableDefinitionOwnerError::Indeterminate)?;
     sync_directory(&directory).map_err(DurableDefinitionOwnerError::Indeterminate)?;

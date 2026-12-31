@@ -203,8 +203,7 @@ impl CellArtifactPublicationV1 {
         file.0
             .write_all(bytes)
             .map_err(|error| CellArtifactOwnerErrorV1::Io(error.kind()))?;
-        file.0
-            .sync_all()
+        crate::durable_io::sync_all(&file.0)
             .map_err(|error| CellArtifactOwnerErrorV1::Io(error.kind()))?;
         let mut receipt = CellArtifactCasReceiptV1 {
             operation_id: self.operation_id.clone(),

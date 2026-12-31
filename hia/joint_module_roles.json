@@ -6061,8 +6061,13 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Supervisor restart journal staging file sync, unchanged-record file/parent confirmation and post-rename directory acknowledgement, durable inference-control parent-directory creation acknowledgement and encoded-record synchronization; and ordinary/segmented Ledger initialization, append, seal, recovery, independent witness, run-start journal, authorized parent-directory acknowledgement and feature-gated recovery nonce reservation synchronization. HIA owns fsync outcome and EINTR retry. Descriptor lifetime, locking, serialization, synchronization ordering, poisoning, publication, rename, recovery and clock remain with the existing Rust owners.",
+      "production_entry": "Supervisor restart journal staging file sync, unchanged-record file/parent confirmation and post-rename directory acknowledgement, durable inference-control parent-directory creation acknowledgement and encoded-record synchronization; and ordinary/segmented Ledger initialization, append, seal, recovery, independent witness, run-start journal, authorized parent-directory acknowledgement and feature-gated recovery nonce reservation synchronization. Artifact publication, definition and state snapshots, Cell payloads, PFT sidecars, publication history and orphan cleanup use the same native synchronization boundary at their existing acknowledgement points. HIA owns fsync outcome and EINTR retry. Descriptor lifetime, locking, serialization, synchronization ordering, poisoning, publication, rename, recovery and clock remain with the existing Rust owners.",
       "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "link_feature": "fd-sync"
+        },
         {
           "package": "codex-hepta-learning-ledger",
           "path": "codex-rs/hepta-learning-ledger",

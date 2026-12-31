@@ -138,9 +138,7 @@ fn sync_directory(path: &Path) -> Result<(), ArtifactStorageError> {
     if !directory.metadata()?.is_dir() {
         return Err(ArtifactStorageError::NotRegular);
     }
-    directory
-        .sync_all()
-        .map_err(|_| ArtifactStorageError::Indeterminate)
+    crate::durable_io::sync_all(&directory).map_err(|_| ArtifactStorageError::Indeterminate)
 }
 
 /// Persist complete sidecars only after checking every borrowed payload again.
@@ -221,7 +219,7 @@ pub(crate) fn persist_pft_parameter_shards_v1(
                     return Err(PftParameterShardErrorV1::PayloadMismatch.into());
                 }
                 // The clone and this sync refer to the same opened descriptor.
-                file.sync_all()
+                crate::durable_io::sync_all(&file)
                     .map_err(|_| ArtifactStorageError::Indeterminate)?;
             }
             Err(error) => return Err(error.into()),

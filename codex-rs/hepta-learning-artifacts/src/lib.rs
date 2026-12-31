@@ -18,6 +18,7 @@ mod closure_v2;
 mod dataset_revocation;
 mod decision_owner;
 mod durable_definition;
+mod durable_io;
 mod durable_snapshots;
 mod durable_state;
 mod error;

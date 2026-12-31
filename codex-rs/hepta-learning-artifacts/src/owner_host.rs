@@ -1396,7 +1396,7 @@ fn ensure_real_directory(root: &Path, name: &str) -> Result<(), ArtifactOwnerHos
 fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
     #[cfg(unix)]
     File::open(path)
-        .and_then(|directory| directory.sync_all())
+        .and_then(|directory| crate::durable_io::sync_all(&directory))
         .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
     #[cfg(not(unix))]
     let _ = path;
@@ -1405,8 +1405,7 @@ fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
 
 fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError> {
     #[cfg(unix)]
-    file.sync_all()
-        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    crate::durable_io::sync_all(file).map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
     #[cfg(not(unix))]
     let _ = file;
     Ok(())
@@ -1420,7 +1419,7 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
     match options.open(path) {
         Ok(mut file) => {
             file.write_all(bytes)
-                .and_then(|()| file.sync_all())
+                .and_then(|()| crate::durable_io::sync_all(&file))
                 .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
         }
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {

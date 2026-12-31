@@ -81,7 +81,7 @@ pub fn cleanup_zero_length_orphan_beneath(
     {
         let parent = path.parent().ok_or(ArtifactStorageError::InvalidPath)?;
         File::open(parent)
-            .and_then(|directory| directory.sync_all())
+            .and_then(|directory| crate::durable_io::sync_all(&directory))
             .map_err(|_| ArtifactStorageError::Indeterminate)?;
     }
 

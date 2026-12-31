@@ -82,7 +82,7 @@ impl DurableStateOwnerV1 {
         path: impl AsRef<Path>,
         snapshot: &StateCheckpointSnapshotV1,
     ) -> Result<Digest32, DurableStateError> {
-        Self::persist_with_directory_sync(path.as_ref(), snapshot, File::sync_all)
+        Self::persist_with_directory_sync(path.as_ref(), snapshot, crate::durable_io::sync_all)
     }
 
     fn persist_with_directory_sync(
@@ -123,7 +123,7 @@ impl DurableStateOwnerV1 {
             .write(true)
             .open(&temporary)?;
         file.write_all(&encoded)?;
-        file.sync_all()?;
+        crate::durable_io::sync_all(&file)?;
         drop(file);
         fs::rename(&temporary, path).map_err(DurableStateError::Indeterminate)?;
         sync_directory(&directory).map_err(DurableStateError::Indeterminate)?;

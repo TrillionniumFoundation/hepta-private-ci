@@ -488,7 +488,7 @@ pub(crate) fn write_new(
     guard
         .0
         .write_all(bytes)
-        .and_then(|()| guard.0.sync_all())
+        .and_then(|()| crate::durable_io::sync_all(&guard.0))
         .map_err(|_| ArtifactStorageError::Indeterminate)
 }
 

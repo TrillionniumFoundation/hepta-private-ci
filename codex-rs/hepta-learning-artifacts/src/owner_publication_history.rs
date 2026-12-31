@@ -212,7 +212,7 @@ impl LearningArtifactOwnerHost {
             return Err(Error::Indeterminate);
         }
         file.write_all(bytes)
-            .and_then(|()| file.sync_all())
+            .and_then(|()| crate::durable_io::sync_all(&file))
             .map_err(|_| Error::Indeterminate)?;
         verify_history_file(&file, &temporary)?;
         // This atomic no-overwrite operation publishes only already-synced bytes.
