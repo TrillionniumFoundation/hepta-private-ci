@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.representation-alias-ndu-independent-review.bd7197.v1",
+  "reviewer": "shadow_resume",
+  "utc": "2026-12-31 23:00:20 UTC",
+  "review_pass": true,
+  "review_kind": "independent symbolic proof and exact source identity review",
+  "source": {
+    "bytes": 7891,
+    "sha256": "2725c9564224c2641c7649dcf9c84a3b14c05e62bef0b5b32d19c333db32934c",
+    "git_blob": "ee09fae7cf1e95bafca5be7b587f703841f1fe8b",
+    "commit": "e71381ea3cb4db7cf0d193fa3f0d5edab91c2990",
+    "path": "research/wsp_continuation_20261231_bd7197/new_math_supplements/REPRESENTATION_ALIAS_NDU_GAP_ZH.md"
+  },
+  "reference": {
+    "bytes": 8150,
+    "sha256": "0862b6e4dbc453f1b195218eab6da7d8fe183b64769ff4cc64525829120d738c",
+    "git_blob": "fbdddf2fafa66e5d5b4c5870d016eea4bb567e81",
+    "source_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/2a6e77231603fe1f1fd2c031ebc0701f7213c52d/experiments/weight/hia_ndu_gate_20261231_bd7197/ndu128_reference.py"
+  },
+  "checks": [
+    {
+      "name": "Bayes risk identity",
+      "pass": true,
+      "proof": "For allowed history H, D=E[L|H] and Z=phi(H), R_H=(1-E|D|)/2 and R_Z=(1-E|E[D|Z]|)/2. Randomization independent of the environment cannot improve either Bayes risk."
+    },
+    {
+      "name": "Exact alias mass identity",
+      "pass": true,
+      "proof": "Conditional on Z, let u=E[D_+|Z], v=E[D_-|Z]. Then (u+v-|u-v|)/2=min(u,v); expectation gives g=E min(u,v)."
+    },
+    {
+      "name": "Positive mass lower bound",
+      "pass": true,
+      "proof": "For a positive probability shared state, unconditional positive/negative margin masses contribute min(A_z,B_z). Two opposite-sign sets of masses p_+,p_- and margins d_+,d_- imply g>=min(p_+ d_+,p_- d_-)."
+    },
+    {
+      "name": "Continuous zero probability boundary",
+      "pass": true,
+      "proof": "An isolated collision between zero probability histories does not prove g>0. Conditional opposite-sign mass on a positive probability representation set suffices. Near vectors require additional decoder regularity or quantization assumptions."
+    },
+    {
+      "name": "Three-gap decomposition",
+      "pass": true,
+      "proof": "Current risk minus full-history Bayes risk decomposes into representation gap, admissible-head approximation gap, and current-head optimization gap. Each term is nonnegative; infimum need not be attained."
+    },
+    {
+      "name": "Bernoulli F transfer",
+      "pass": true,
+      "proof": "For Y=0 when correct and Y=-1 otherwise, mean=a-1 and variance=a(1-a). Exact real beta=1/10 gives F'(a)=1+(2a-1)/(20 sqrt(1+a(1-a))). It lies in [19/20,21/20] on [0,1] and [1,21/20] on the two Bayes accuracies' interval [1/2,1]. Hence g<=F(a_H)-F(a_Z)<=(21/20)g."
+    },
+    {
+      "name": "F versus U",
+      "pass": true,
+      "proof": "For the explicitly conditional h(U)=1.02 U+0.005 log cosh(U), h' lies in [203/200,41/40], so (40/41)DeltaF<=DeltaU<=(200/203)DeltaF, yielding (40/41)g<=DeltaU<=(210/203)g. Original g<=DeltaU is not valid in general."
+    },
+    {
+      "name": "Native quantity identification",
+      "pass": true,
+      "proof": "The exact reference source fixes BETA=Fraction(1,10), population variance and F(candidate)-F(parent) ordering. It does not execute an HIA kernel or establish production evaluation/adoption of h."
+    },
+    {
+      "name": "Common law and constant cost",
+      "pass": true,
+      "proof": "All comparisons require the same target law, allowed information and one-step binary reward. A common history-independent cost shifts F equally but need not preserve nonlinear DeltaU. History-dependent costs can alter covariance with error and are correctly excluded."
+    },
+    {
+      "name": "Actual decoder and dynamic scope",
+      "pass": true,
+      "proof": "The upper (21/20)g bound concerns the two Bayes oracles. Restricted or current heads can have additional regret. The manuscript excludes asymmetric payoffs, continuation/reset, history-dependent costs and paired non-Bernoulli laws."
+    }
+  ],
+  "conditions": [
+    "One fixed target probability law; H contains only the information the strategy is permitted to observe.",
+    "Z is a fixed measurable function of H; only the decoder changes.",
+    "The Bayes posterior D is relative to the declared true target law. An internal q-bank posterior alone certifies only its modeled law.",
+    "The F profile uses the exact real beta=1/10; machine arithmetic needs its own error certificate.",
+    "The U bound is conditional on both sides using the stated same h; source review does not establish production execution of this h.",
+    "The binary terminal reward is unpaired and one-step. No continuation, reset or stopping is introduced.",
+    "The same constant cost may be applied to all histories and actions; varying costs require a new law analysis."
+  ],
+  "additional_observations": [
+    "Noninvertible representation is insufficient evidence of task information loss: opposite Bayes signs with positive conditional mass are necessary for strict g.",
+    "A stronger U lower factor 50/51 would follow if both F and U are certified nonpositive, but the manuscript deliberately uses valid global constants and needs no change.",
+    "At accuracy 1/2, F'=1 but h'>1, so U'<1; this independently confirms why the old g<=DeltaU statement cannot be retained.",
+    "The lack of an observed alias does not prove an allowed sparse or linear head can express the Bayes decoder."
+  ],
+  "not_established": [
+    "No actual checkpoint or encoder collision was inspected or identified by this review.",
+    "No empirical g, model quality gain or candidate adoption was measured.",
+    "No full Hepta dynamic NDU or production objective equivalence was proved here.",
+    "The historical THEORY_INDEPENDENT_REVIEW artifact was not newly recovered by this review; the F definition was independently checked against the preserved exact reference source.",
+    "The current original candidate quality failures and native shadow execution status are not changed."
+  ],
+  "execution": {
+    "model_calls": 0,
+    "cached_head_calls": 0,
+    "native_calls": 0,
+    "reference_history_enumerations": 0,
+    "panel_rows_read": 0,
+    "new_samples": 0,
+    "random_draws": 0,
+    "training_steps": 0,
+    "production_adoptions": 0,
+    "source_files_read": 2
+  },
+  "recommendation": "Accept the v2 manuscript as a conditional mathematical result. Do not describe it as an observed representation defect or a completed global trading-quality certificate."
+}
