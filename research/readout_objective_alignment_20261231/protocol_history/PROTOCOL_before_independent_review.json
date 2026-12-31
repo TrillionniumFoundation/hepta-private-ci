@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.research.frozen-readout-objective-alignment.protocol.v1",
+  "date": "2026-12-31",
+  "timezone": "America/New_York",
+  "status": "frozen-before-new-arm-fitting-and-before-official-test-access",
+  "scope": "Adaptive follow-up to the already known 75.92% -> 68.16% historical-development regression; not a preregistered arm of the earlier experiment.",
+  "git_base": "6cfe32e45411b6d7b7e9c7492ea76f368d882252",
+  "original_archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "original_archive_bytes": 21510946,
+  "reference_script_sha256": "eb0861790386b8dbefec02b8ff29cf541b4dc5573646c5910997e806dac0d34d",
+  "reference_protocol_sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034",
+  "cached_batch_npz_sha256": "18fba889954f0640d880cb95ddb02dc8c5910631ffb3aaa3b19a6a3ccdcc82e1",
+  "known_before_freeze": [
+    "All prior 64-control and 12-process Autograd results; these are not rerun.",
+    "Historical development baseline/ridge accuracy and CE; development has already been exposed.",
+    "Train-only feature ranges, class counts, prior-logit scale, rank, unique feature rows and baseline reproduction.",
+    "The archive predecessor declares official_test Not opened; global repository history/exposure is not proven.",
+    "Official UCI metadata identifies 30 training writers and 14 separate test writers. No official-test rows or labels have been read in this follow-up."
+  ],
+  "inputs": {
+    "fit_rows": 256,
+    "fit_row_ids": "(37*i+17)%1000 for i=0..255, exactly the existing retained order",
+    "old_prefix_rows": 128,
+    "new_suffix_rows": 128,
+    "development_rows": 1495,
+    "development_use": "Historical diagnostic only, decoded after all candidates are frozen; never used for tuning, eligibility, selection or stopping.",
+    "feature_shape": [256, 9],
+    "feature_transform": "None; original eight reflected-body features plus constant bias 1.",
+    "label_validation": "Exact retained CSV labels equal the pinned fixture labels at original sample IDs; ten class IDs unchanged.",
+    "prior": "Original 166-value initializer, coordinates 76..165 as 9x10 readout; first 608 body bytes never edited.",
+    "dtype": "float64",
+    "train_weights": "All 256 labels have unit weight. Both 128-row segments remain training data, not independent retention sets."
+  },
+  "hypotheses": {
+    "H0_identity": "Label, row, parameter-coordinate or baseline-logit mismatch would invalidate any learning conclusion; fail closed.",
+    "H1_calibration_only": "Positive temperature changes probabilities but cannot restore argmax errors; identical predictions are an exact control.",
+    "H2_common_mode": "With isotropic ridge and the same prior, subtracting a class-common target component cannot change fitted class contrasts; centered targets alone cannot explain or repair ranking loss.",
+    "H3_scale_and_prior": "Unit one-hot scores may conflict with pretrained logit scale and prior strength. Fixed train-RMS scaling and lambda=n isolate two predeclared changes; neither is selected after seeing diagnostics.",
+    "H4_minimum_margin_edit": "Moving each original logit vector only as far as needed to satisfy a unit true-label margin, then fitting that residual, can preserve useful prior structure better than replacing every logit by one-hot.",
+    "H5_protection": "Hard half-original-margin constraints guarantee unchanged correct argmax on the declared old training anchors when numerically verified; they do not guarantee unseen retention or overall improvement.",
+    "H6_objective_control": "A regularized softmax CE fit of the same 90 parameters tests whether a classification loss helps without changing the frozen encoder."
+  },
+  "fixed_constants": {
+    "classes": 10,
+    "lambda": 1.0,
+    "mean_loss_lambda_arm": 256.0,
+    "target_margin": 1.0,
+    "protected_margin_fraction": 0.5,
+    "scale_alpha": "||X W0 P||_F / ||Y P||_F, P=I-11^T/10; computed only from fixed training rows",
+    "temperature_log_bounds": [-5.0, 5.0],
+    "temperature_xatol": 1e-10,
+    "temperature_maxiter": 500,
+    "qp_maxiter": 2000,
+    "qp_ftol": 1e-12,
+    "qp_primal_tolerance": 1e-7,
+    "qp_scaled_kkt_tolerance": 1e-6,
+    "ce_maxiter": 4000,
+    "ce_maxfun": 20000,
+    "ce_gtol": 1e-9,
+    "ce_ftol": 1e-15,
+    "ce_scaled_gradient_tolerance": 1e-7,
+    "class_contrast_control_tolerance": 1e-10,
+    "baseline_feature_reproduction_tolerance": 5e-12
+  },
+  "arms_in_execution_order": [
+    {"name": "prior", "operation": "Unchanged W0; no fitting."},
+    {"name": "cached_onehot_ridge", "operation": "Load the exact prior experiment batch NPZ; do not rerun the old fit or Autograd cost comparison."},
+    {"name": "centered_onehot_control", "operation": "One augmented least-squares solve targeting Y-1/10 with original W0 and lambda=1; verify class contrasts against cached ridge."},
+    {"name": "temperature_cached_ridge", "operation": "Fit one positive temperature on the same 256 training labels by bounded scalar CE minimization; no calibration holdout claim and no argmax change allowed."},
+    {"name": "scale_matched_onehot", "operation": "Target rowmean(XW0)*1 + alpha*(Y-1/10); alpha fixed by the training-only formula; one lambda=1 solve."},
+    {"name": "onehot_mean_prior", "operation": "One one-hot ridge solve with lambda=256, exactly mean-SSE plus unit prior penalty; diagnostic, not a hyperparameter search."},
+    {"name": "margin_projected", "operation": "Project each prior training logit vector in Euclidean norm onto z_y-z_k>=1 for all k!=y; fit target residual with lambda=1 and prior W0."},
+    {"name": "margin_projected_protected", "operation": "Same quadratic objective and target as margin_projected; enforce every original correct first-128 sample's true-vs-other margin >=0.5 its original margin, using SLSQP with exact objective/constraint gradients and retained KKT diagnostics."},
+    {"name": "softmax_ce", "operation": "HIPS Autograd reverse-mode gradient and SciPy L-BFGS-B from W0; sum CE + 0.5*lambda*||W-W0||_F^2. The loss differs deliberately from squared loss; raw objective values across losses are not comparable."}
+  ],
+  "selection": {
+    "primary_candidate": "margin_projected_protected",
+    "fallback": "prior (NoUpdate) if the primary fails its predeclared numerical/anchor contract or does not improve the fixed official-test empirical correct count",
+    "other_arms": "Predeclared mechanism controls only; never replace the primary based on historical development or official-test results.",
+    "no_hyperparameter_or_seed_search": true,
+    "candidate_seal": "Write per-arm exact float64 bytes, hashes, source/protocol/input identities and eligibility before any official-test download/parse/forward or metric access."
+  },
+  "budget": {
+    "blas_openmp_threads": 1,
+    "fit_processes": "One new process per arm, fixed order, no timing repeats and no parallel training arms.",
+    "per_arm_process_wall_seconds": 60,
+    "feature_export_process_wall_seconds": 2400,
+    "compile_wall_seconds": 120,
+    "body_training_forwards": 0,
+    "body_vjps": 0,
+    "seeds": "None: deterministic fixed data, fixed methods and solver configuration.",
+    "cost_reporting": "Per-arm complete child wall/owned-child CPU/max RSS plus explicit inner import, construction, update, solver-verification and metric windows; all failures/timeouts retained. Single-run costs are not a stable speed benchmark. Shared original-feature cost is historical; new confirmation feature extraction is reported separately for all methods.",
+    "equity": "Same training labels, features, parameter scope, original prior and precision. Different objectives are the experimental intervention; equality of iteration counts or objective units is not claimed. Every trainable arm has the same wall ceiling, all consumed solver calls count."
+  },
+  "confirmation": {
+    "source": "UCI Pen-Based Recognition of Handwritten Digits, official pendigits.tes, all 3498 rows in published order; DOI 10.24432/C5MG6K, CC BY 4.0.",
+    "access": "After candidate seal only. Source bytes, URL, acquisition time and hashes retained. No row, class, writer or seed filtering.",
+    "encoding": "Reuse original pinned PenDigits preprocessing and exact archived reflected-body sources. First validate encoding against all existing fit/development fixture bytes and native exported features against the retained baseline before confirmation.",
+    "primary_endpoint": "Primary candidate empirical correct count minus unchanged-prior correct count on all official-test rows, with the complete paired right/wrong transition table.",
+    "secondary_endpoints": "Mean CE, per-class confusion/counts, class margins, old/new training outcomes, historical development outcomes, edit norm and all computation/verification costs; all predeclared arms shown.",
+    "independence": "Call this the official test not used for selection in this follow-up. The earlier archive declares it unopened, but global historical repository exposure is unknown. UCI's train/test writer split is distinct; absent per-row writer IDs, do not treat 3498 correlated examples as an unconditional IID utility confidence proof.",
+    "no_adaptation_after_confirmation": true,
+    "if_primary_fails": "Report the failure and NoUpdate; no second candidate, new seed, filtered subset, revised threshold or same-test retuning in this protocol."
+  },
+  "required_evidence": [
+    "Immutable original input/reference/cached-weight hashes and final read-only recheck.",
+    "Frozen protocol and source hashes, environment and exact commands.",
+    "Train-only audit of labels, feature normalization, original scale, prior and correct-to-wrong transitions.",
+    "Analytic derivation, projection KKT controls, exact common-mode/temperature negative controls and numerical solver gates.",
+    "All per-arm outcomes including failures, traces, resource receipts and raw candidate bytes.",
+    "Candidate seal before official-test access, full test predictions and fixed primary result.",
+    "No claim of a new optimizer, general BP replacement, foundation-model gain, independent old-prefix retention or production PoUW reward."
+  ],
+  "primary_sources": [
+    "https://jmlr.org/papers/v7/crammer06a.html",
+    "https://proceedings.mlr.press/v70/guo17a.html",
+    "https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits"
+  ]
+}
