@@ -128,6 +128,11 @@ def run():
     teacher = eta + rng.uniform(-.5, .5, (2, 8)) * model.SCALES
     inputs = np.array([-.5, .6, -.1, .4])
     target = net.forward(teacher, inputs)["states"][:, 2:]
+    complex_target_error = None
+    try:
+        net.loss(eta, inputs, target.astype(complex) + 1j)
+    except ValueError as error:
+        complex_target_error = str(error)
     primitive = primitive_comparison(net, eta)
     analytic = net.loss(eta, inputs, target, gradient=True)
     normalized_gradient = analytic["gradient"] * model.SCALES
@@ -149,7 +154,8 @@ def run():
                     gradient_error=errors(wrong["gradient"] * model.SCALES, last_fd))
     gauge = residual_financial_gauge(net, eta, inputs, target, analytic)
     training = optimize(net, eta, inputs, target)
-    acceptance = (max(primitive.values()) < 1e-9
+    acceptance = (complex_target_error == "Real target required"
+                  and max(primitive.values()) < 1e-9
                   and all(row["all_parameters"]["relative_l2"] < 2e-5
                           and max(layer["relative_l2"] for layer in row["per_layer"]) < 2e-5 for row in fd_rows)
                   and input_error["relative_l2"] < 2e-5 and initial_error["relative_l2"] < 2e-5
@@ -164,6 +170,8 @@ def run():
                   runtime_seconds=time.monotonic() - started, eta=eta.tolist(), teacher_eta=teacher.tolist(),
                   inputs=inputs.tolist(), target=target.tolist(), segment_duration=net.segment_duration,
                   initial=net.initial.tolist(), loss=analytic["loss"], normalized_gradient=normalized_gradient.tolist(),
+                  target_domain_check=dict(complex_target_rejected=complex_target_error == "Real target required",
+                                           observed_error=complex_target_error),
                   primitive_comparison=primitive, parameter_differences=fd_rows,
                   input_gradient=analytic["input_gradient"].tolist(), input_difference=input_error,
                   initial_gradient=analytic["initial_gradient"].tolist(), initial_difference=initial_error,

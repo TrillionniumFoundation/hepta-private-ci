@@ -1,0 +1,42 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "job_id": "1a2c9da0bb1-13a23-35b",
+  "idempotency_key": "phase-network-final-target-guard-20261230-3c210f35677b",
+  "state": "succeeded",
+  "exit_code": 0,
+  "output_complete": true,
+  "stderr_bytes": 0,
+  "provider": "Hepta runtime rog CPU final phase-network qualification with real-target guard",
+  "runtime_seconds_in_qualification": 12.551126427017152,
+  "results_sha256": "1149ae07ee875dafe4412be18564658723400b93b283e2a312d27d0af3976477",
+  "qualified_source_sha256": {
+    "tools/hcsn/phase_network_20261230/model.py": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711",
+    "tools/hcsn/phase_network_20261230/qualify.py": "0503229c61dc202a2012615647bf0e97cf4bdf2d0874a12fff1fb64501de45dc",
+    "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+    "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+  },
+  "preceding_source_commit": "b247c8a9a1f1b10d2bc3e61a1e239fb9b532b2a3",
+  "review_fix": "Reject complex targets before NumPy's real cast; the qualifier includes an explicit rejection check. Financial equations and variational equations were not changed.",
+  "prior_run": {
+    "job_id": "1a2c9d149eb-13a23-2c9",
+    "source_sha256": {
+      "tools/hcsn/phase_network_20261230/model.py": "52dcf33b6f2e43dd9a95b64460679ab90f585e97cbf7065502cb815d58386524",
+      "tools/hcsn/phase_network_20261230/qualify.py": "4bf8dd9c3f6c4169f7117b83ce35ad3a2959fd0dd832b0c3e05c1c3f4e53ceeb",
+      "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+      "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+      "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+    },
+    "scope": "Earlier real-target qualification; it did not cover rejection of complex targets and is not the final published results identity."
+  },
+  "real_domain_metrics_reproduced": true,
+  "independent_review": {
+    "file": "INDEPENDENT_REVIEW.json",
+    "original_execution_id": "d5bd5048-809a-45e1-bd5e-f63c032ed564",
+    "original_file_sha256": "48c9f72c00efc0ff0f775da4096c0a27593b2da94fffa1982a6780c8a2906b7c",
+    "source_hashes_match_final_files": true,
+    "scope": "Pointwise chain rule and finite-time continuous ODE sensitivity on a different non-teacher target; no semantic or autonomous bifurcation claim.",
+    "passed": true
+  }
+}

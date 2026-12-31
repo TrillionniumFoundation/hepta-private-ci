@@ -176,6 +176,8 @@ class PhaseNetwork:
                     guaranteed_log_distance_lower_bounds=lower_bounds)
 
     def loss(self, eta, inputs, target, *, initial=None, gradient=False, derivative_mode="full"):
+        if np.iscomplexobj(target):
+            raise ValueError("Real target required")
         result = self.forward(eta, inputs, initial=initial, gradient=gradient, derivative_mode=derivative_mode)
         target = np.asarray(target, dtype=float)
         result["prediction"] = result["states"][:, 2:]
