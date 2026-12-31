@@ -12,6 +12,9 @@ use crate::{TestResult, effect, host};
 use crate::cell_support::{digest, id};
 use crate::q24_publication::milliseconds;
 
+#[path = "native_q24_next_turn.rs"]
+mod next_turn;
+
 pub struct Live {
     pub host: host::DriverHost,
     pub control: DurableInferenceControl,
@@ -22,18 +25,27 @@ pub struct Live {
     pub saved: NativeStoredTurnV1,
     pub server: wiremock::MockServer,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
+    capture: Arc<NativeTurnObservationOwnerV1>,
 }
 
 impl Live {
     pub async fn start() -> TestResult<Self> {
+        Self::start_with_turns(/*maximum_turns*/ 1).await
+    }
+
+    pub async fn start_pair() -> TestResult<Self> {
+        Self::start_with_turns(/*maximum_turns*/ 2).await
+    }
+
+    async fn start_with_turns(maximum_turns: u8) -> TestResult<Self> {
         let server = responses::start_mock_server().await;
         let mut host = host::DriverHost::start(&server.uri()).await?;
         let root = host.root.path().canonicalize()?;
         let capture = Arc::new(NativeTurnObservationOwnerV1::new(
             host.identity.agent_id.clone(), host.identity.spawn_generation, "mock-model".into(),
-            NativeTurnCaptureCapacityV1 { maximum_records: 1, maximum_payload_bytes: 1024 * 1024 })?);
+            NativeTurnCaptureCapacityV1 { maximum_records: maximum_turns.into(), maximum_payload_bytes: 1024 * 1024 })?);
         let (authorizer, issuer) = effect::start(&root.join("q24-effect"),
-            host.identity.agent_id.to_string(), /*expected_claims*/ 1).await?;
+            host.identity.agent_id.to_string(), maximum_turns).await?;
         host.driver = host.driver.with_turn_start_authorizer(Arc::new(authorizer))
             .with_observation_owner(Arc::clone(&capture))?;
         let mut control = DurableInferenceControl::open(root.join("q24-original-native.journal"), /*capacity*/ 8)?;
@@ -57,7 +69,7 @@ impl Live {
         let consumer = FederationConsumerAccess::new(
             AgentId::parse("00000000-0000-4000-8000-000000000031")?,
             workspace_binding_digest(&root.join("q24-consumer")));
-        Ok(Self { host, control, store, owner, consumer, observed, saved, server, issuer })
+        Ok(Self { host, control, store, owner, consumer, observed, saved, server, issuer, capture })
     }
 
     pub async fn grant(&self, scope: &str, expires: i64)
