@@ -1,0 +1,20 @@
+--- a/basis/fixedlaw20_templates/q_store.py
++++ b/science_repo/fixed_law_multimodal_qualification_v1/q_store.py
+@@ -70,7 +70,7 @@
+             if self.identity(row["path"]) != row:
+                 raise ValueError("PRESEAL_IDENTITY")
+         return self.write("CANDIDATE_SEAL.json", dict(
+-            schema="fixed-law.candidate-seal.v1", phase=phase,
++            schema="multimodal-m9.candidate-seal.v1", phase=phase,
+             files=expected, details=value, candidate_count=20,
+             reference_imported=False, immutable_after_seal=True))
+ 
+@@ -85,7 +85,7 @@
+ 
+     def manifest(self, passed_before_final_exit, clock):
+         rows, total = self.scan()
+-        result = dict(schema="fixed-law.qualification-artifacts.v1",
++        result = dict(schema="multimodal-m9.qualification-artifacts.v1",
+             files_excluding_self=rows, bytes_including_self=0,
+             files_including_self=len(rows) + 1,
+             passed_before_final_exit=passed_before_final_exit,

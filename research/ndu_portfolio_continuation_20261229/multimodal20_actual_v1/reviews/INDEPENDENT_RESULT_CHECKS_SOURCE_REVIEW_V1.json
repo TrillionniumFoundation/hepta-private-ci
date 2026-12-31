@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.multimodal20.checker-independent-source-review.v1",
+  "status": "PASS_SOURCE_WITH_SCOPE",
+  "reviewer": "general_ndu_solver",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "conclusion": "未发现新的必须修订项。可供 ROOT 作具体一次执行的最后门输入；本报告不是执行授权或实际通过记录。",
+  "checker": {
+    "path": "transport/result_checks.py",
+    "blob": "9003d75f41371ba028428dba247a8834cf6f54f2",
+    "bytes": 22444,
+    "sha256": "5dfa2bc5118ac3ff77b031694150a01286eb4c591213c165aed8a456e6dc6c2a"
+  },
+  "basis_packets": [
+    {
+      "label": "initial95",
+      "blob": "9cc96a6f4b9c1fe3e772a41128393080399eecc4",
+      "bytes": 801688,
+      "sha256": "7c1e242b2dfdcc92b66d65f025d48652c2dcd25919bf61b5f857de27dc40b6ec",
+      "git_exact": true
+    },
+    {
+      "label": "concrete113",
+      "blob": "d8e7bcc1e39cabcf0cd98b3ca22e7cf4c1dfff89",
+      "bytes": 1099397,
+      "sha256": "f4116cc5b1191ff643b307cf9a5c205e033907dc9dfd6ec7ee430a3000fb6eba",
+      "git_exact": true
+    },
+    {
+      "label": "writer_contract",
+      "blob": "0609148a18146b2f12b6893e3486e9e6d118af30",
+      "bytes": 18976,
+      "sha256": "8ffbbe80f3c55c8b555495c2b5ccc61049608023db0ebc68a4d138994c23d448",
+      "git_exact": true
+    }
+  ],
+  "concrete_run": {
+    "blob": "b548dfa59d2a667cf7e61169b82ad4833fc30542",
+    "bytes": 10913,
+    "sha256": "9d66c1885e6a00485c0c560c29418592c7652497e000e4c694c4c4780c3b12ba"
+  },
+  "identity_artifact": {
+    "blob": "fc4055cce53263c2446e45ac114e8b85687f5021",
+    "bytes": 101697,
+    "sha256": "cf4b7e7c5ae35f5a3b0863870c7c2ce704d62d917232f8b8da3316917637114c"
+  },
+  "manual_checks": [
+    {
+      "id": "R01",
+      "status": "PASS",
+      "topic": "新检查器、原输出者与具体包身份",
+      "detail": "完整读 340 行 result_checks.py；95 件审阅输入在 concrete113 中逐字相同，90 科学原件未改。113 件 UTF-8 字节、SHA256、Git blob 均重算相符。"
+    },
+    {
+      "id": "R02",
+      "status": "PASS",
+      "topic": "精确正常与允许名单",
+      "detail": "从 q_contract 的静态 CASE_IDS/TOP_FILES 及固定 point_counts 独立列名，126 正常=13 顶层+80 case+33 reference；允许再加 FAILURE.json 得127。与 writer contract 和 OUTPUT_LIMITS 全相等。"
+    },
+    {
+      "id": "R03",
+      "status": "PASS",
+      "topic": "封存名单",
+      "detail": "84=20×4 case originals+SOURCE_BEFORE/RESOURCE_BEFORE/FIXTURES/IMPORTS_CANDIDATE。q_run 在全部20完成后封存，checker逐 pin 链接，reference 模块才导入。"
+    },
+    {
+      "id": "R04",
+      "status": "PASS",
+      "topic": "具体 CLI 与 writer 绑定",
+      "detail": "BUILD_RUN 只以 AST literal 形成名单，CLI 为 --bundle/--output。只读已生成 RUN 的 writer/source/science freeze pins；两被引用 contract 文件的三字段 pin 均一致。本审未执行 BUILD 或 AST。"
+    },
+    {
+      "id": "R05",
+      "status": "PASS",
+      "topic": "候选顺序和次数",
+      "detail": "固定20=10返回+10预期拒绝；3 optimize、17 evaluate；工厂恰1次；全部 INPUT/ENTERED/RETURNED/CHECK 与 FIXTURES、ordinal、单调时刻相连。"
+    },
+    {
+      "id": "R06",
+      "status": "PASS",
+      "topic": "真实 typed 原件",
+      "detail": "输入允许 deliberately invalid Fraction/float 形态，但 checker只取 name/operation/limit。返回 work 和 Decimal reference 是普通 tagged dict/list/tuple/int/string；不支持 Fraction 的 unpack 不会误拒这些实际字段。"
+    },
+    {
+      "id": "R07",
+      "status": "PASS",
+      "topic": "候选失败与留存",
+      "detail": "q_candidate 在检查前保存原 return/error/work。预期拒绝按真实 type/message 匹配；后续观察失败保留 local Failure 到 state。checker要求正常执行无 secondary，未把 expected error 清空。"
+    },
+    {
+      "id": "R08",
+      "status": "PASS",
+      "topic": "10个首拒错误",
+      "detail": "writer.errors 与原 ERRORS 十条逐字一致；拒绝不得有库数值增量或 range_reduction。未新增或运行拒绝案例。"
+    },
+    {
+      "id": "R09",
+      "status": "PASS",
+      "topic": "预算停止与未知下界",
+      "detail": "P10 limit128，27 reserved/155 attempted/28 metered 与原预声明门一致；零 evaluation_attempt、无完成点，lower/gap/selected 为 None，global_upper 为零。没有伪造已选策略或收敛。"
+    },
+    {
+      "id": "R10",
+      "status": "PASS",
+      "topic": "逐调用与累计工作",
+      "detail": "原 work 同返回/异常 attributes 逐字相接；按 before/after 七类库计数累计，保留 attempted 与 reserved 的区别。总 inverse=5，其他上界同 q_run；未把纸面上界当实测值。"
+    },
+    {
+      "id": "R11",
+      "status": "PASS",
+      "topic": "同一原任务范围",
+      "detail": "保持 paired synthetic scope、固定 eta、DENY_ALL、模型/训练/有限差分均零；未知自然校准和 online fee 均 None。"
+    },
+    {
+      "id": "R12",
+      "status": "PASS",
+      "topic": "11点参考顺序",
+      "detail": "原 q_reference 枚举前10案的1,1,1,1,1,1,1,1,3,0点。11 ENTERED/RETURNED/CHECK 均链接同 candidate input/return/seal，先保存原始返回再比较。"
+    },
+    {
+      "id": "R13",
+      "status": "PASS",
+      "topic": "参考返回 schema",
+      "detail": "独立 Decimal 返回 value/gradient/node arrays 均用 str，work为整数；partial_reference_work 在成功时保存完整work，partial_reference_value为None。checker字段与原写入一致。"
+    },
+    {
+      "id": "R14",
+      "status": "PASS",
+      "topic": "参考总账",
+      "detail": "纸面从固定图数核得5 backups、5 roots、1400 h，13 leaves、29 modality terms、28 logs、52 mixture products、7 mean terms、11 variance pairs、14/22 directional terms。checker与q_reference固定账一致。"
+    },
+    {
+      "id": "R15",
+      "status": "PASS",
+      "topic": "完整节点诊断",
+      "detail": "固定点有18 node values、35 node-gradient coordinates。q_numeric 的 value 后 gradient 标签序与 checker重建序相同，reference字符串逐项链接；Decimal1e-65保留仅诊断、outward_roundoff_proof=false。"
+    },
+    {
+      "id": "R16",
+      "status": "PASS",
+      "topic": "34个解析关系",
+      "detail": "q_anchors 的6基础锚17项、paired8项、两联合关系、3收费叶、2费用关系、最优值和预算未知关系合34；log4/exp4/sqrt1与原账一致，无额外 candidate/root/FD。"
+    },
+    {
+      "id": "R17",
+      "status": "PASS",
+      "topic": "付费支持覆盖限度",
+      "detail": "P09含三个实际付费 support 点及double fee。strictly_positive_double_support_fee_at_zero_weight_executed=false 原样核验；未把未执行的零权重收费子情形当已覆盖。"
+    },
+    {
+      "id": "R18",
+      "status": "PASS",
+      "topic": "独立参考不污染候选计数",
+      "detail": "q_run 在参考后复查全部库计数等于候选最终值；checker复核原累计值与参考独立work，未要求异种work相等。"
+    },
+    {
+      "id": "R19",
+      "status": "PASS",
+      "topic": "源码与模块来源",
+      "detail": "SOURCE_BEFORE/AFTER 是86项原freeze和原根；checker不改变它们。IMPORTS_CANDIDATE不得有独立oracle/q_reference/q_numeric/q_anchors，IMPORTS_FINAL要有oracle；普通模块来源门由原q_admission执行。"
+    },
+    {
+      "id": "R20",
+      "status": "PASS",
+      "topic": "资源和期限接线",
+      "detail": "原240s/cleanup绝对270s/outer300s保持；当前RUN绑定3.14.4、CPU0、AS512MiB、FSIZE4MiB。checker要求原两次资源记录一致于RUN，不宣称已实际测得；owned cgroup字段仍false/None。"
+    },
+    {
+      "id": "R21",
+      "status": "PASS",
+      "topic": "JSON与容量",
+      "detail": "原与运输 raw_json 均sorted ASCII compact+LF。Store单JSON2MiB、总8MiB/192files；reader按2MiB读原件且总8MiB，运输24MiB/224外层帽不冒充科学帽。"
+    },
+    {
+      "id": "R22",
+      "status": "PASS",
+      "topic": "清理和最终结果",
+      "detail": "原 q_entry 保留首错/secondary，flush/disarm后仍final_check。checker要求clean SECONDARY、inclusive126件manifest、前后inventory字节相同。内层 passed 仍需真实outer0/ECHILD和完整归档。"
+    },
+    {
+      "id": "R23",
+      "status": "PASS",
+      "topic": "读者能力边界",
+      "detail": "result_checks只JSON、文件原字节与metadata关系检查，不导入科学/构造fixture/重算根/评价参考。未将读取一个原 passed 等同于独立数值证明。"
+    },
+    {
+      "id": "R24",
+      "status": "PASS",
+      "topic": "独立性与结论范围",
+      "detail": "本审独立评价 Runtime 新检查器和 writer/RUN 接线；原科学资格与部分数学由本agent作者，不把它们重新自称独立数学审查。整体运输/实际门仍由ROOT和Runtime负责。"
+    }
+  ],
+  "mandatory_findings": [],
+  "coverage": {
+    "full_text_files": [
+      "transport/result_checks.py",
+      "transport/actions_io.py",
+      "transport/route_support.py",
+      "transport/transport_limits.py",
+      "BUILD_RUN.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/fixtures.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_contract.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_run.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_capture.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_points.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_candidate.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_reference.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_numeric.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_anchors.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_entry.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_store.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_clock.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_failure.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_admission.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/q_bounds.py",
+      "science_repo/fixed_law_multimodal_qualification_v1/actions_io.py"
+    ],
+    "partial_text": [
+      {
+        "path": "reference/independent_decimal.py",
+        "scope": "return/work/partial serialization and writer interface only; no new independent math review"
+      }
+    ],
+    "complete_packet_member_identity_count": 113,
+    "unchanged_initial_review_inputs": 95,
+    "unchanged_scientific_files": 90,
+    "scientific_freeze_rows": 86,
+    "outer_freeze_rows": 109,
+    "normal_files": 126,
+    "allowed_files": 127,
+    "preseal_files": 84
+  },
+  "qualifications": [
+    "本次没有实际输出可供核验；元数据 RUN/环境记录是已冻结输入，未新探测宿主。",
+    "参考 Decimal 诊断及原解析锚不被提升为新的向外误差证明。",
+    "原核心/资格沿既有ROOT源接受；此报告不重审全部90科学文件语义、不审完整113件运输。",
+    "任何运行/后续收取失败须保留原结果与UNKNOWN，不据本source peer重试。"
+  ],
+  "performed": {
+    "source_text_read": true,
+    "js_utf8_sha256_and_git_identity": true,
+    "static_name_set_comparison": true,
+    "python_ast": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "fixture_calls": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "git_ref_mutations": 0
+  }
+}
