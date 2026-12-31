@@ -12,12 +12,12 @@ os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
 import ast,hashlib,json,runpy,stat,traceback
 from pathlib import Path
 BASE=Path.home()/"work"/"hcsn-audit-3c210f35677b"
-PACKAGE=BASE/"R15F_5086fdb9_SOURCE_PACKAGE.json"
-PACKAGE_SHA="2dc47a3fba10cdd2b4de60198152b50a5633c042ce96b905804185905a5b7dde"
-STAGE=BASE/"r15f-fixed-materials-5086fdb9-20261231-v1"
+PACKAGE=BASE/"R15F_ba63bad2_SOURCE_PACKAGE.json"
+PACKAGE_SHA="810be3d48bdb9202ee835064a4d50654ae3058a4d8da9dc5532e47471c3251cb"
+STAGE=BASE/"r15f-fixed-materials-ba63bad2-20261231-v1"
 INPUTS=BASE/"r14-fixed-materials-fe71fe29-20261231-v1"/"inputs"
 DIRECTORY="tools/hcsn/clock_shape_operator_20261231_r15/financial_v1"
-BUILDER_SHA="182c1b39e2237a4430ab8f3428bdb5c1872a697ea0f4df91f9b6f4b15750b4bd"
+BUILDER_SHA="c209f453bffd0c11db2df45f0a8b11c82b810ae8e436b2830686ce482d853ddd"
 def need(v,m):
     if not v:raise ValueError(m)
 def pin(path):
@@ -31,7 +31,7 @@ def put(path,body):
 need(not STAGE.exists(),"Existing materialization identity: recover without replay")
 STAGE.mkdir(mode=0o700)
 record={"schema":"hepta.hcsn.r15.financial-materialization.v1","status":"started","accepted":False,
-    "source_commit":"5086fdb98890b46e3478f05c12779affde1a39c3","source_files":[],
+    "source_commit":"ba63bad2bf9bbadb718747660f7e0a2b61bdaaf0","source_files":[],
     "builder_call_attempted":False,"builder_returned":False,"builder_invocations":0,
     "scientific_calls":0,"wrapper_executions":0,"input_root_is_read_only":True,"failures":[]}
 def save():
@@ -41,7 +41,7 @@ def save():
 code=3;save()
 try:
     record["source_transport"]=pin(PACKAGE)
-    need(record["source_transport"]=={"bytes":181858,"sha256":PACKAGE_SHA},"Frozen source package")
+    need(record["source_transport"]=={"bytes":183129,"sha256":PACKAGE_SHA},"Frozen source package")
     packet=json.loads(PACKAGE.read_bytes())
     need(packet["source_commit"]==record["source_commit"] and set(packet["files"])==set(packet["pins"])
          and len(packet["files"])==11,"Exact material source namespace")
