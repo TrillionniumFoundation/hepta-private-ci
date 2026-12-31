@@ -1,0 +1,114 @@
+{
+  "schema": "pft.rkhs_nonlinear_endpoint.independent_peer.v1",
+  "original_tree": "5fc5426a06f54746cb21e4a2468f2f51cceaf7ce",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "inputs": [
+    {
+      "path": "FIXED_RKHS_NONLINEAR_ENDPOINT_CONTROL_V1_ZH.md",
+      "git_blob": "6fe4a9e74410c51c59195ed4615bb997b69b30dc",
+      "bytes": 25179,
+      "sha256": "3853e811027b1c871e6c1101588511158d00782634e0320f2969e58e058aa847",
+      "read_scope": "complete original UTF-8 text"
+    },
+    {
+      "path": "PRIMARY_SOURCE_READ_SCOPE_V1.json",
+      "git_blob": "d04d427cc4157898a41bf2c2f2c0fa4253f634ab",
+      "bytes": 2357,
+      "sha256": "4460ffe66f2c74a586742a3369d90cf7488998c452038ad0cffc213c84608706",
+      "read_scope": "complete original UTF-8 text"
+    },
+    {
+      "path": "REVIEW_MANIFEST_V1.json",
+      "git_blob": "f1cb8e0fd3cee7be0a148547f367d211c91413f8",
+      "bytes": 573,
+      "sha256": "398c708edd6916970a7e679b9854f6e623df51982a04c7b844224f510c08cf05",
+      "read_scope": "complete original UTF-8 text"
+    },
+    {
+      "path": "SOURCE_STATUS_V1.json",
+      "git_blob": "1563318dc137e0599da2be41f55b74c7033977f8",
+      "bytes": 1978,
+      "sha256": "4e8d53d6cf0ebc346a5e2d319639d427d66714ee8ab968985d20c0d2efba9487",
+      "read_scope": "complete original UTF-8 text"
+    }
+  ],
+  "main_manuscript_lines": 462,
+  "decision": "mathematical_body_accepted_with_explicit_stochastic_measurability_and_bibliographic_clarifications",
+  "findings": [
+    {
+      "id": "C1",
+      "kind": "explicit_mathematical_contract",
+      "status_in_original": "not_explicit",
+      "location": "section 8",
+      "required": "H-valued progressively measurable controls and bounded variation directions; dt x P equivalence; deterministic joint Borel sigma and measurable state derivatives; retain stated integrability and natural-filtration conditions",
+      "formula_changes_required": false
+    },
+    {
+      "id": "C2",
+      "kind": "bibliographic_correction",
+      "status_in_original": "author-preprint-only citation",
+      "location": "section 10 R2",
+      "required": "record published Applied Mathematics and Optimization 68(2),181-217 (2013), DOI10.1007/s00245-013-9203-7; separately identify arXiv v1 actually read",
+      "formula_changes_required": false
+    }
+  ],
+  "formula_errors_found": [],
+  "acceptance_scope": [
+    "fixed-known RKHS and metric",
+    "finite point state",
+    "global C0/C1 bounds",
+    "hard finite-energy feasibility prerequisite",
+    "range plus energy for singular/rank-changing lift",
+    "normal multipliers or separately retained abnormal branch",
+    "necessary soft stochastic system after measurability clarification",
+    "given-path static shared-parameter residual criterion"
+  ],
+  "not_established": [
+    "historical LLM parameter identification",
+    "all endpoint reachability",
+    "unique global optimizer",
+    "general nonlinear BVP solver",
+    "stochastic hard endpoint finite-energy limit",
+    "distributed training performance",
+    "actual numerical qualification"
+  ],
+  "prior_root_messages_used": [
+    {
+      "topic": "progressive measurability should be explicit",
+      "treatment": "independently checked against current definitions and primary control contract"
+    },
+    {
+      "topic": "R2 published institutional record",
+      "treatment": "opened and independently verified publication metadata"
+    }
+  ],
+  "actions": {
+    "scientific_processes_started": 0,
+    "qualifications_executed": 0,
+    "models_loaded": 0,
+    "forward_calls": 0,
+    "npz_reads": 0,
+    "solver_calls": 0,
+    "h_runtime_calls": 0,
+    "author_file_mutations": 0,
+    "git_commits": 0,
+    "git_ref_changes": 0,
+    "unreferenced_git_tree_preservation": "allowed and pending at identity composition"
+  },
+  "costs": {
+    "scientific_cpu_seconds": 0,
+    "scientific_wall_seconds": 0,
+    "tool_service_costs": null,
+    "language_model_review_cost": null
+  },
+  "preservation": {
+    "environment": "offline; no filesystem use",
+    "method": "functions store plus unreferenced Git payload",
+    "library_upload_performed": false
+  },
+  "report": {
+    "path": "INDEPENDENT_RKHS_ENDPOINT_REVIEW_V1_ZH.md",
+    "bytes": 22584,
+    "sha256": "341df8e2611f2eec579a1296eaff6e72f99bd0cf44c80164073b8dfe82e49c36"
+  }
+}
