@@ -1,0 +1,66 @@
+# Hepta Cell系统审计与研究索引
+
+本目录汇集2026-12-31的仓库审计、机制研究、局部实现、数学资格及执行证据。**Cell路线延续既有DEVELOPMENT规划：保留ownership、稳定organ port与恢复协议，完善可替换kernel及真实consumer。** 七功能族、十一角色、十七合法绑定是现有实现，不是本目录新建的全局计划。
+
+唯一全局开发计划仍为[docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。本文档集回答三个问题：能否构建以Cell为单位的可改进系统、如何选择干细胞与分化数量、哪些现有框架连接必须补齐。结论是可以沿当前基础推进，但真正RSI、自然任务优势和端到端经济性需要各自独立证据，不能由角色名称、局部算术或单次编辑推出。
+
+## 建议阅读顺序
+
+| 文档 | 解决的问题 |
+|---|---|
+| [CELL_SYSTEM_REVIEW_ZH.md](CELL_SYSTEM_REVIEW_ZH.md) | 总体判断、审计覆盖、七族进度、架构取舍、本轮交付与剩余依赖 |
+| [VALIDATION.md](VALIDATION.md) | 各固定版本实际执行了什么，哪些是静审、本地算术、UNKNOWN及科学门失败 |
+| [CELL_RUNTIME_AUDIT.md](CELL_RUNTIME_AUDIT.md) | 真实源码入口、owner/consumer断点及已有能力边界 |
+| [TYPED_LEARNING_BRIDGE_DESIGN.md](TYPED_LEARNING_BRIDGE_DESIGN.md) | 已发布Sparse历史eligibility来源API及尚未闭合的Agentd桥接 |
+| [PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md) | 原Cell commit与action关系、同一ledger及当前artifact owner的真实接线依赖 |
+| [CELL_FAMILY_EXPERIMENT_PLAN_ZH.md](CELL_FAMILY_EXPERIMENT_PLAN_ZH.md) | 七族的可检验机制、必要对照、项目接线点、HIA接口与失败条件 |
+| [HX_RAW_ARTIFACT_RECHECK_ZH.md](HX_RAW_ARTIFACT_RECHECK_ZH.md) | 固定 BASE 的真实 Colab 结果、原 ZIP/完整叶覆盖/全部失败尝试及精确保存误差复核 |
+| [HX_PUBLISHED_RESULT_RECHECK_ZH.md](HX_PUBLISHED_RESULT_RECHECK_ZH.md) | 先期摘要与六源身份核验；保留近似展示的一个 ULP 差异 |
+| [hx_review/README.md](hx_review/README.md) | 纯标准库复核脚本、固定输入布局与复现范围 |
+| [STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md) | 新公开 belief/semantic/native 恢复材料、两项任务门失败与 38 项保存记录复核 |
+| [stem_review/README.md](stem_review/README.md) | 固定 137 文件索引、实际标准库检查器及复现输入布局 |
+| [HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md) | 有限时间展开、长期发放三相与尾漂移写入区间的频率包围 |
+| [FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md](FEEDBACK_PARAMETER_BOUND_INDEPENDENT_REVIEW_ZH.md) | 新参数区间公式的独立复核及实际模型族限定 |
+| [neuroscience_notes.md](neuroscience_notes.md) | 十二篇原始研究；区分生物证据、工程类比和未证猜想 |
+| [MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md) | 非收缩变维迁移与异步延迟窗的分段误差包络 |
+| [HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md) | 六字26-op正部半径算术、两次调用和舍入上界 |
+| [R4_RESULT_IMPLICATIONS_ZH.md](R4_RESULT_IMPLICATIONS_ZH.md) | 原始冻结新数据结果、两候选拒绝及对stem/分化研究的影响 |
+| [R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md](R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md) | 冻结字段、终态q、镜像统计、数值参考与新seed结论边界 |
+| [R4_EXECUTION_REVIEW_ZH.md](posterior_r4_review/R4_EXECUTION_REVIEW_ZH.md) | 冷消费身份缺口、四行修复、六个构造反例与失败留证 |
+
+## 当前交付状态
+
+最终hepta-neuron在三crate精确源码投影内实测410/410、0 skipped；最终13文件已发布且逐字节等于测试源码。394与397是前两阶段递进回归，不与410累加。形态比较系统V2在heptaruntime Colab真实执行15项，全部通过，完整收集并释放资源。
+
+19-op与26-op分别完成17112、21087个本地算术输入核对。19-op原HIA身份仍UNKNOWN；26-op尚无native admission/execution。这些不构成Agentd生产资格或速度提升证明。
+
+R4冷输入三方身份修复已发布并读回，字段、任务、seed、门槛和预算未改。**其他会话已完成冻结旧源93a45fc的唯一ROG评价：768独立镜像对、1536 episode、252034次核心调用，两个候选均未通过任务门。** 高切换率场景HCSN回退4.6875个百分点，EWMA回退3.125个百分点；数值稳定性通过不能覆盖该失败。该执行优先尝试Colab/Kaggle但未获云分配，ROG准备与运行84.920244秒。本会话babf43版本的execute控制命令在CLI参数解析时exit 2，provider尚未执行、科学调用0；发现既有结果后停止重试。两份身份分别保留，不能把修补版写成已执行。见[R4实际结果及研究含义](R4_RESULT_IMPLICATIONS_ZH.md)与[VALIDATION.md](VALIDATION.md)。
+
+原始93a45fc结果的遗漏冷输入绑定已另做纯读取补检：原ZIP字节、七份固定来源blob、二十份manifest依赖，以及完整(64,32)小端F64输入与两处摘要一致，共60项身份检查通过；模型、过滤、生成器和原verify调用均为0。该补检保留旧验证器来源，不把它改称babf43执行，详见[原始冷输入身份补检](posterior_r4_review/RAW_COLD_INPUT_IDENTITY_RECHECK_ZH.md)。
+
+截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
+
+并发上游另有固定状态投影的真实Colab12例/36检查点通过、旧TRAIN的R5稀疏读出保持，以及其后实际完成的 ideal HX 固定 BASE 全域资格。HX 原资格 12/12，本轮另核 157 叶完整覆盖、313 尝试和 2,504 项保存误差代数；科学执行没有重复。它们分别是固定参考表资格、旧数据代数编译和固定参数的数值场资格，亦不改变 R4 的任务失败。详见[VALIDATION.md](VALIDATION.md)第7、9节。
+
+最新公开的 belief 恢复材料另有 1,536 条轨迹：numeric_base 与 numeric_h25 都为 1,362 条正确，但原逐族任务门均失败，新增独立样本为 0。原 native 摘要报告 95 次 owned 调用；本次逐字节核验源码、模型和完整 gz 记录，没有再运行机器码。固定 22a62c0 的 35 文件与历史 589c5815 的 102 依赖、38 项保存记录检查一致。详见[恢复材料审核](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)。
+
+连续反馈的时间域与稳态公式进一步明确了 Cell 的工作区：负尾漂移可有有限均值持续发放；零尾漂移为无限均值临界；正尾漂移最终停止发放。新写入区间公式同时限制场误差与实际 c 的误差，内区余项和时间离散分别入账。后续 d4ab74e 中 R8 直接反演 core 仍为 source_under_review、scientific_runs=0；本目录不以源码冻结代替数值资格。
+
+## 固定身份与发布
+
+| 身份 | 范围 |
+|---|---|
+| `8e5869608ec18e94b997001865ef5b191c901176` | 全树主审基线 |
+| `ec32807cbe5e5410f1e1dade0e5117c2612612c4` | 62个上游增量提交复核终点，含R4阴性结果与保存记录分析 |
+| `a9b8126b09d74db2e1088917d577de129f082508` | 最终13个Rust文件；与410回归字节一致 |
+| `014bd327fe8df5fcff06cce6970ba37529949e21` | 26-op材料第二阶段发布与10文件读回 |
+| `babf43ee70f29270bc89db8b8c0dc7796c5d0bf3` | R4冷输入修复；本会话此版本未进入科学执行 |
+| `742f2bcdcb176b895cf02c870610d81dc964bd99` | 27件验证/读回/投影证据发布 |
+
+逐文件完整清单保留在私密执行证据包；文件身份摘要与覆盖见[INVENTORY_SUMMARY.json](INVENTORY_SUMMARY.json)、[MODULE_SURFACE.json](MODULE_SURFACE.json)、[SOURCE_REVIEW_INDEX.json](SOURCE_REVIEW_INDEX.json)。42,298个tree entries的清点证明文件身份完整，不等于每一行都完成语义证明；分支清点不等于所有分支逐行审计。
+
+## 如何使用这些证据
+
+阅读每项结论时同时核对对象、固定源码、执行环境与范围。证明是充分条件；样例是有限检查；Rust回归、HIA原生资格、任务收益和真实owner采用分别验收。原始失败、UNKNOWN和未执行状态保留，不用一次新运行覆盖旧身份。
+
+首条完整改进闭环沿原规划的只读memory retrieval ranking→真实outcome→delayed correction展开，保持single writer、operation身份、独立评价和cold next-use。Cell tick时间不冒充外部action时钟；精确事实MEM不强套严格收缩；胶质/稳态类机制先作为横切功能检验。完成这个切片后，仍须用多代独立未来任务和同全成本对照证明改进器自身的贡献。

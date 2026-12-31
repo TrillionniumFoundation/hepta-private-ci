@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.process-record-observe.author-static-review.v1",
+  "status": "AUTHOR_REVIEW_COMPLETE_NOT_INDEPENDENT_OR_EXECUTED",
+  "author_role": "/root/restart_ledger",
+  "base_commit": "aa477e92f51562b90824619d19287f32532156f4",
+  "manual_point_count": 28,
+  "points": [
+    {
+      "id": "scope",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Only one selected controller receipt is added; no change to original HIA operation or UNKNOWN outcome.",
+      "evidence": "README_ZH.md; PROCESS_RECORD_OBSERVE_V1.patch"
+    },
+    {
+      "id": "visibility",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Tool joins existing runtime-only name gate and uses existing closed ProcessRefParams.",
+      "evidence": "server.rs tool block/name list; jobs.rs ProcessRefParams"
+    },
+    {
+      "id": "dispatch_owner",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Existing SessionOwnerBinding and normal request audit admission/completion remain unchanged; no metadata-observer exemption.",
+      "evidence": "server.rs existing call_tool"
+    },
+    {
+      "id": "controller_owner",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Existing installed owner root/process/lock validation runs before and after selected read.",
+      "evidence": "jobs_record_observe.rs observe; config.rs inventory_owner_is_current"
+    },
+    {
+      "id": "gate",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Existing registry RwLock try_read fails immediately on held writer/poison rather than waiting or retrying.",
+      "evidence": "jobs_record_observe.rs observe"
+    },
+    {
+      "id": "no_create",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Reader calls descriptor helpers rather than jobs_dir/record_path/load_record; helpers open without O_CREAT.",
+      "evidence": "jobs_record_observe.rs snapshot_in; jobs_inventory_source.rs open_at/Directories"
+    },
+    {
+      "id": "bounded_identity",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Existing <=128-byte ASCII name check plus <=4096-byte configured snapshot root gate constrain selected names/descriptor path.",
+      "evidence": "jobs_record_observe.rs identity/snapshot_in; config.rs valid_name"
+    },
+    {
+      "id": "inode",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Selected regular file requires current euid, exactly mode 0600, one link and nonzero <=4 MiB bytes.",
+      "evidence": "jobs_record_observe.rs safe_inode"
+    },
+    {
+      "id": "schema",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Full existing JobRecord parses, including private fields; storage unknown-field compatibility is unchanged.",
+      "evidence": "jobs_record_observe.rs snapshot_in; jobs.rs job_record_schema macro"
+    },
+    {
+      "id": "binding",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Original id, host, execution mode, SSH target and remote job directory must match existing current configuration checks.",
+      "evidence": "jobs_record_observe.rs snapshot_in/observe; jobs.rs check_binding/verify_host_binding"
+    },
+    {
+      "id": "digest",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Original lowercase 64-hex digest is retained only if present and valid; legacy absence stays null and is never recomputed.",
+      "evidence": "jobs_record_observe.rs projection"
+    },
+    {
+      "id": "launch_presence",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Second small Presence decode avoids treating the existing default launched as a physically present field.",
+      "evidence": "jobs_record_observe.rs projection"
+    },
+    {
+      "id": "launch_projection",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Only five launch words are returned; unknown launch strings and raw launch_error text are not returned.",
+      "evidence": "jobs_record_observe.rs projection"
+    },
+    {
+      "id": "original_identity",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Exact raw bytes and complete existing framed stamp receive separate SHA256 identities, not substitute request digests.",
+      "evidence": "jobs_record_observe.rs projection; jobs_inventory_source.rs stamp_digest"
+    },
+    {
+      "id": "double_read",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Both reads use the same retained descriptor and each n+1 take; digest mismatch refuses.",
+      "evidence": "jobs_record_observe.rs snapshot_in"
+    },
+    {
+      "id": "namespace",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Final FD, named record and held/named jobs/root identity comparisons reuse existing descriptor boundaries.",
+      "evidence": "jobs_record_observe.rs snapshot_in; jobs_inventory_source.rs named_stamp/Directories::finish"
+    },
+    {
+      "id": "concurrency_limit",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Two reads are explicitly not a linearizable snapshot against arbitrary same-account writers and do not cover every mmap race.",
+      "evidence": "jobs_record_observe.rs comment; CONTRACT_V1_ZH.md"
+    },
+    {
+      "id": "projection_secrecy",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Closed Projection omits command/args/cwd/env/stdin/SSH/paths/key/raw errors; safe Failure Display strings suppress lower-level data.",
+      "evidence": "jobs_record_observe.rs Projection/Fault"
+    },
+    {
+      "id": "nonterminal",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "All successful observations are controller-only, non-authoritative and historical unknown regardless of stored launch word.",
+      "evidence": "jobs_record_observe.rs Observation construction"
+    },
+    {
+      "id": "bounded_response",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Closed finite fields plus fixed name/digest bounds; explicit 8192-byte response cap follows serialization.",
+      "evidence": "jobs_record_observe.rs observe; CONTRACT_V1_ZH.md"
+    },
+    {
+      "id": "resource_limit",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Two (4 MiB+1) read attempts maximum; bounded input parsing is not an RSS cap or physical I/O proof.",
+      "evidence": "jobs_record_observe.rs snapshot_in; CONTRACT_V1_ZH.md"
+    },
+    {
+      "id": "deadline_limit",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Two cooperative snapshot elapsed checks do not promise a hard I/O, scheduling, owner/audit or whole-call deadline.",
+      "evidence": "jobs_record_observe.rs snapshot_in; CONTRACT_V1_ZH.md"
+    },
+    {
+      "id": "no_remote_or_mutation",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "New source call edges contain no scan, SSH/provider, job start/status/read/wait/cancel/retire/replay or registry-writing helper.",
+      "evidence": "jobs_record_observe.rs; jobs.rs new wrapper"
+    },
+    {
+      "id": "platform",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Unix child owns descriptors; non-Unix wrapper refuses without fallback filesystem operations.",
+      "evidence": "jobs.rs observe_job_record"
+    },
+    {
+      "id": "module_boundary",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "One private child/restricted re-export; large existing jobs/server bodies change by small insertion only; no added crates.",
+      "evidence": "INTEGRATION_IDENTITY_V1.json; PROCESS_RECORD_OBSERVE_V1.patch"
+    },
+    {
+      "id": "tests",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Separate reader and real in-memory MCP test source covers required owned fixtures; global runtime tests require nextest process isolation.",
+      "evidence": "QUALIFICATION_PLAN_V1.json; two new *_tests.rs files"
+    },
+    {
+      "id": "audit_scope",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Normal MCP audit may write, and OS reads may change atime; zero-create/write assertions concern selected reader job records.",
+      "evidence": "README_ZH.md; CONTRACT_V1_ZH.md; server integration test"
+    },
+    {
+      "id": "qualification_scope",
+      "status": "AUTHOR_SOURCE_REVIEW_ONLY",
+      "finding": "Author performed text review and metadata/object readback only. Format/build/lint/tests and actual installed-interface behavior remain unqualified.",
+      "evidence": "QUALIFICATION_PLAN_V1.json; AUTHOR_METADATA_READBACK_V1.json"
+    }
+  ],
+  "physical_source_groups": {
+    "new_reader": 219,
+    "new_reader_tests": 294,
+    "new_mcp_tests": 66,
+    "existing_production_insertions": 36,
+    "existing_test_wiring": 3
+  },
+  "compiler_format_status": "Unqualified: no formatter/compiler/linter was invoked. Runtime formatting can change exact bytes and requires a new bound revision.",
+  "review_scope": "Relevant full cached files and pinned architecture contracts; not a new full runtime repository audit.",
+  "activity": {
+    "metadata_only_python_used": true,
+    "immutable_git_blob_writes": true,
+    "git_refs": 0,
+    "rust_format": 0,
+    "rust_compile": 0,
+    "rust_tests": 0,
+    "candidate_or_scientific_execution": 0,
+    "h_provider": 0,
+    "ssh": 0,
+    "private_controller_reads": 0,
+    "live_api_observations": 0,
+    "deploy_reload": 0,
+    "record_launch_cancel_retire": 0
+  },
+  "next_gate": "ROOT independent source review followed by Runtime-owned qualification and publication gates.",
+  "original_hia_job_outcome": "UNKNOWN",
+  "source_dependencies": "Complete fixed hepta-runtime checkout; no new Cargo.toml/Cargo.lock or dependency changes."
+}

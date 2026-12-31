@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.research.calibrated-history.overlay.v1",
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba",
+  "target_crate": "codex-rs/hepta-bellman-operator",
+  "required_accepted_occupancy": {
+    "packet": "d05b4072a070b555dfade15cffe08b5aa678ac21",
+    "root_acceptance": "043cb13de778ad7b33651f2fde1feb6be14a403b",
+    "not_observed_on_pinned_main": true
+  },
+  "new_runtime": [
+    "research_calibrated_history.rs",
+    "research_calibrated_history_input.rs",
+    "research_calibrated_history_numeric.rs",
+    "research_calibrated_history_enumerate.rs"
+  ],
+  "new_tests": [
+    "research_calibrated_history_tests.rs",
+    "research_calibrated_history_test_fixtures.rs"
+  ],
+  "lib_action": "Append LIB_EXPORTS.fragment to the occupancy-integrated lib.rs. Do not replace lib.rs or overwrite concurrent integration.",
+  "dependency_action": "Use exact accepted occupancy modules and its narrow validated_research_moment_identity_v1 addition; no copied replacement occupancy arithmetic.",
+  "pinned_main_api_files": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/moment_ndu.rs",
+      "git_blob": "c51ff48aa0def707e826a12936906587c948046b",
+      "bytes": 8636,
+      "sha256": "44a1c75c0bb5031fb4bf96d4c785ebdd8ba44d6382903295f9120dc4c174e374",
+      "lines": 266,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/moment_ndu_interval.rs",
+      "git_blob": "4832126cd997cd08a6dd71e83019909854d01de0",
+      "bytes": 4504,
+      "sha256": "7d94afae15a6db0f355f88df8781b0589260919e9660d906c43d5ee508c27d04",
+      "lines": 148,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/moment_ndu_enclosure.rs",
+      "git_blob": "45011aa280621ab7a6e64a197b502bd4b74398d1",
+      "bytes": 6387,
+      "sha256": "9fe20947ead35b1a8ed1dceaa1d5ceb3adaf4fff8b0d464249ea09a86a9009f7",
+      "lines": 172,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/moment_ndu_range_v2.rs",
+      "git_blob": "da634423c5ab0fb0b561e68a601175fb361e1d2e",
+      "bytes": 3430,
+      "sha256": "e362eb300e1604d91de22e30706fe1337bcf7365d870865183f0c9123ac10599",
+      "lines": 90,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_graph.rs",
+      "git_blob": "0e65b5e1e1c5d3ea2d34b966a375609d6ec2ef52",
+      "bytes": 8246,
+      "sha256": "71fc402a0c01931c13e1ccc745aa591178ff72e46d012ec6410031276c1542c9",
+      "lines": 248,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_graph_input.rs",
+      "git_blob": "54b327dbed51557f949f06c73f599e90362a49e9",
+      "bytes": 5966,
+      "sha256": "8551a8deac451665604c4324dde3ac48894e584da1271aeed903cf4a25eedd2d",
+      "lines": 164,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/research_moment_history_types.rs",
+      "git_blob": "29debe0316113ad0f03ec004f8cb2aa3d782ff26",
+      "bytes": 3309,
+      "sha256": "b4290bd984567612dc14b651bc4526ea51f77e7cd43397836b6057e3c96a60c6",
+      "lines": 92,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+      "git_blob": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+      "bytes": 3472,
+      "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d",
+      "lines": 122,
+      "commit": "eebcaecc47895f96eabc7ed4deef4e6a08a14dba"
+    }
+  ],
+  "function": "solve_research_calibrated_history_controlled_v1",
+  "type_boundary": {
+    "task": "Original ResearchMomentTaskV1",
+    "calibration": "New typed declarations; caller assertions are not authentication",
+    "scope": "Original private-field ResearchOccupancyScopeV1 from actual binder",
+    "output": "Complete immutable-by-borrow solve result; public result fields do not grant authority"
+  },
+  "required_external_conditions": [
+    "Common current physical/approximate initial law and first/second joint-kernel semantics",
+    "First and second model identities, terminal-law/posterior coherence, visible-history admissibility and complete result labels",
+    "One simultaneous current calibration event covering all required rows/actions and adaptive choice",
+    "Fixed objective, parameters, Delta, deterministic fee-rate timing and complete lawful action menus",
+    "Any extra error valid uniformly across the enumerated policy class without double-counting interval-enclosed numerical error"
+  ],
+  "unresolved_inputs": [
+    "ResearchMomentTaskV1 carries marginal terminal count laws, not the full second latent transition model. The new module does not invent that missing physical linkage.",
+    "Calibration digests and known radii have no source-authentication proof here.",
+    "Full planning host cost and actual encoder/HCSN/decoder deployment remain unknown."
+  ],
+  "preserved_unknowns": {
+    "physical_calibration_verified": null,
+    "full_host_cost": null,
+    "authority": "DENY_ALL"
+  },
+  "read_only_source_scope": {
+    "ast": false,
+    "rustfmt": false,
+    "compile": false,
+    "tests": false,
+    "fixtures_evaluated": false,
+    "candidate_calls": 0,
+    "provider_calls": 0,
+    "native_calls": 0,
+    "ref_mutations": 0
+  },
+  "future_validation": {
+    "executor": "Runtime only",
+    "first_required": "Independent ROOT source review before any formatting/build/test operation",
+    "test_filter": "research_calibrated_history::tests::",
+    "named_tests": 12,
+    "public_calls": 16,
+    "expected_success": 10,
+    "expected_rejection": 6,
+    "full_suite_requested": false
+  },
+  "logical_groups": [
+    {
+      "group": "types-and-input",
+      "files": [
+        "research_calibrated_history.rs",
+        "research_calibrated_history_input.rs",
+        "LIB_EXPORTS.fragment"
+      ]
+    },
+    {
+      "group": "numeric-and-enumeration",
+      "files": [
+        "research_calibrated_history_numeric.rs",
+        "research_calibrated_history_enumerate.rs"
+      ]
+    },
+    {
+      "group": "fixed-tests",
+      "files": [
+        "research_calibrated_history_test_fixtures.rs",
+        "research_calibrated_history_tests.rs"
+      ]
+    },
+    {
+      "group": "proof-and-protocol",
+      "files": [
+        "METHOD_AND_BOUNDS_V1_ZH.md",
+        "QUALIFICATION_PLAN_V1_ZH.md"
+      ]
+    }
+  ],
+  "limitations": "This overlay solves its declared finite D=2 deterministic policy class conditionally. It does not change the production Cell path, calibrate natural inputs, optimize shared neural weights, dispatch owners, or certify full physical-cost improvement."
+}

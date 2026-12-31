@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.f64_rog.final_execution_gate.v3",
+  "status": "APPROVED_FRESH_ADMISSION_THEN_ONE_SCIENTIFIC_EXECUTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prior_scientific_source_gate": "f90637f25007167127d74415af3c6ae09cdf9b67",
+  "prior_source_review_retained": {
+    "manual_checks": 19,
+    "metadata_checks": 395,
+    "metadata_failures": 0
+  },
+  "native_publication_plan": "ea64854528f0d6018ef2fb2bdfbbe4cf59136518",
+  "native_receipt": "98752eb2ff4ea154e9787eb9a2a52bec4c108808",
+  "invocation_delta": "865d87590c9aacfa921b24ac60045223bb1e03d0",
+  "root_live_checks": [
+    {
+      "id": "native_admission",
+      "pass": true
+    },
+    {
+      "id": "approved_route",
+      "pass": true
+    },
+    {
+      "id": "member_0",
+      "pass": true
+    },
+    {
+      "id": "member_1",
+      "pass": true
+    },
+    {
+      "id": "member_2",
+      "pass": true
+    },
+    {
+      "id": "source_chunks",
+      "pass": true
+    },
+    {
+      "id": "source_commit",
+      "pass": true
+    },
+    {
+      "id": "packet_chunks",
+      "pass": true
+    },
+    {
+      "id": "packet_commit",
+      "pass": true
+    },
+    {
+      "id": "run_absent_write",
+      "pass": true
+    },
+    {
+      "id": "no_retries",
+      "pass": true
+    },
+    {
+      "id": "data_scope",
+      "pass": true
+    },
+    {
+      "id": "native_receipt",
+      "pass": true
+    },
+    {
+      "id": "python_exact",
+      "pass": true
+    },
+    {
+      "id": "sole_path_delta",
+      "pass": true
+    },
+    {
+      "id": "cwd_absent_observed",
+      "pass": true
+    },
+    {
+      "id": "unknown_preserved",
+      "pass": true
+    }
+  ],
+  "root_live_files": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_source_v2.py",
+      "sha256": "0f8ca84a7c1099a21726396162a5137dd40d70af8d5ab8f7c8f9afb6f007b807",
+      "size": 226011,
+      "version": "66306:37551844:226011:1798712091099248011:1798712100342190911"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_packet_v2.json",
+      "sha256": "888976f90147f5941d8bf464ae8a651af6d55d16e60805885f9a1a9f214dca5f",
+      "size": 745405,
+      "version": "66306:37552789:745405:1798712223918477457:1798712226233464904"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_run_v2.json",
+      "sha256": "07646f8591d12da754cd5aca960dc13f33a504bb12abdda79ddf4421d3bc2b8a",
+      "size": 36156,
+      "version": "66306:37552791:36156:1798712256226288220:1798712256226304706"
+    }
+  ],
+  "root_live_receipt": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_capsule_admission_v2.json",
+    "bytes": 9139,
+    "sha256": "8356fa0cc7726a82eb28c985212a02895c72bd2d7ca32d17eb8fc800f6d596ae",
+    "version": "66306:37552793:9139:1798712295297169005:1798712295298102492"
+  },
+  "source_admission_satisfied": true,
+  "original_111_mirror_not_claimed": true,
+  "source_admission_revision": "Replace the unresolved old 111-file metadata-mirror receipt condition with observed native atomic publication of the exact three required immutable objects. No scientific source/RUN/packet bytes, internal tree checks, sample, tolerance, budget, scientific key or actual cwd changed.",
+  "readiness": {
+    "script": "6888d33d6f168fb181fef0b3efd2bd24cfd8441c",
+    "invocation": "04fb89193fd6729fa548a917d584b3c750dd6abf",
+    "maximum_attempts": 1,
+    "effect": "Hash three exact source files and Python; check CPU0 and >=1GiB free; traverse parent without symlinks; create only the specified absent actual cwd as empty0700 and fsync; no candidate imports or execution.",
+    "authority_required": "succeeded/exit0, complete durable untruncated stdout/stderr, exact passed JSON, all source/Python identities and empty created cwd, no unexplained error/timeout/cancel."
+  },
+  "scientific": {
+    "invocation": "02c238bb5618f2189b03e0c4bf62ee6f4cf587aa",
+    "source": "0c3393e948acc84160d59866d8097d7caec9df1c",
+    "run": "927651524596e5a27b41c2ec57a6986e9a4102f6",
+    "packet": "5b38adff322a14c1638ddab5f5cfce03bb93c2f7",
+    "maximum_across_all_routes": 1,
+    "automatic_retries": 0,
+    "provider_allocations": 0,
+    "authority": "After the readiness conditions and the Runtime's existing science-submission ledger both show no prior scientific submission, submit this exact invocation once. No further user permission or ROOT ping is needed for this already-authorized conditional action."
+  },
+  "failure_handling": "Any readiness failure or UNKNOWN blocks science. Any scientific launch UNKNOWN retains the same original identity and must not be replayed or moved to a new key. Preserve complete raw failures and partial originals.",
+  "acceptance": "Original authoritative H success/exit0, complete process-tree termination, fixed original science gates and complete bounded original collection are all still required; ROOT reviews actual results afterwards.",
+  "original_mirror": {
+    "job": "1a2cb3e26fe-13a23-2a32",
+    "state": "UNKNOWN",
+    "retired": false,
+    "replayed": false
+  },
+  "static_scope": {
+    "candidates": 32,
+    "intended_returns": 10,
+    "intended_refusals": 22,
+    "native_or_neural_calls": 0
+  },
+  "scientific_executions_before_gate": 0,
+  "natural_calibration": null,
+  "full_physical_cost": null,
+  "full_project_complete": false
+}

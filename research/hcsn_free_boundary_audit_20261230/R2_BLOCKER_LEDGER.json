@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.blocker-ledger.r2.v1",
   "task_date": "2026-12-30",
   "user_timezone": "America/New_York",
-  "observed_at_utc": "2026-12-31T08:53:39Z",
+  "observed_at_utc": "2026-12-31 11:49:33 UTC",
   "scope_document": "R2_RESEARCH_ZH.md",
   "all_original_goals_closed": false,
   "continuous_twenty_hour_claim": false,
@@ -165,15 +165,19 @@
     },
     {
       "id": "continuous_financial_feedback_with_reset",
-      "status": "open",
-      "evidence_commit": "8e5869608ec18e94b997001865ef5b191c901176",
-      "scope": "State-dependent call/risk drift requires new first-passage primitives and sensitivities; frozen-window and autonomous-periodic results do not jointly close it."
+      "status": "field_and_constant_solver_qualified_financial_reset_open",
+      "evidence_commit": "cd0a961152013bdd93da42261c04750ce4fcb0ea",
+      "scope": "Full-domain field and constant-field shooting qualify separately. Frozen financial consumer's precise polynomial lift and finite/half-line reset x0/a/h error propagation pass static review; complete actual financial/reset qualification remains open.",
+      "dependency_commit": "d231d62ced8fcbe5f1a03336428bf6f17199e699"
     },
     {
       "id": "finite_state_cumulative_flow",
-      "status": "implementation_pending",
-      "evidence_commit": "99af76185bfd8b7d52616433b1bb0259862931e8",
-      "scope": "Weak-error theorem and fixed 12-case 41/77-state protocol proved; no numerical execution yet. Instantaneous flux and gradients remain separate."
+      "status": "scoped_complete_with_reference_cost",
+      "evidence_commit": "96fa08b6bd2cb48c859cb8828147f84a59b0f1bc",
+      "scope": "One actual Colab run: six shared models, 12 cases, all 36 fixed cumulative-count gates pass. All use total nodal defect; every split bound fails separately. Science 87.316727 seconds includes 70.264954 seconds of untruncated nodal reference. Root exact saved-scalar review passes 432 times and 36 gates without scientific replay.",
+      "root_review_execution_id": "bf509587-e453-4a11-8d10-725677737ecf",
+      "scientific_submissions": 1,
+      "resources_released": true
     },
     {
       "id": "fixed_initial_first_event_obstruction",
@@ -183,9 +187,113 @@
     },
     {
       "id": "posterior_unseen_retention",
-      "status": "protocol_preparation",
-      "evidence_commit": null,
-      "scope": "Successful stored fields are frozen. New observation histories and full inference cost comparison will be specified before execution; no new-data result yet."
+      "status": "fixed_candidates_rejected",
+      "evidence_commit": "cb69296b6b6f9591e090e7bb9cbfe6dd14bfaf41",
+      "scope": "One fixed 1536-episode execution, no reoptimization or retry. HCSN and EWMA high-hazard changes -4.6875 and -3.125 pp violate original -2 pp gate; both rejected. Mechanical and ideal-q decision gates pass. Root independently recomputes all saved method counts and paired comparisons. Known families with new observations, no population noninferiority claim.",
+      "data_commit": "c5623ed32d7597f9e06e07064596ab5c579cc114",
+      "root_review_execution_id": "618ae265-b82c-4040-8887-3e648c6a2ff4",
+      "scientific_submissions": 1,
+      "cloud_scientific_submissions": 0,
+      "provider": "HeptaRuntime ROG fallback",
+      "durable_job_id": "1a2cb8022c7-13a23-3233",
+      "task_adoption": false
+    },
+    {
+      "id": "posterior_known_law_decision_comparison",
+      "status": "proved_scoped",
+      "scope": "Under the declared correct HMM mixture and identical available information, exact posterior mean sign is Bayes-optimal for current binary state; excess risk identity. Does not assume actual task law matches the bank or claim new-data retention.",
+      "evidence_path": "tools/hcsn/task_margin_edit_20261230_r3/POSTERIOR_DECISION_THEOREM_ZH.md"
+    },
+    {
+      "id": "fixed_graph_partial_async_inverse",
+      "status": "scoped_complete_with_declared_interval_assumptions",
+      "evidence_commit": "2da669945b4c58f18825242166d84dc0fb23ea94",
+      "scope": "Concurrent branch's single Colab execution: 26 coordinate commits and 29 full graph observations, final posterior root bound 2.200908767865066e-14. Root independently verifies saved exact arithmetic without a graph or cloud rerun. One physical process and seven logical owners; physical decentralization remains open."
+    },
+    {
+      "id": "frozen_posterior_sparse_readout",
+      "status": "scoped_complete",
+      "evidence_commit": "7ced0ba24e8855f778283c75d26bfe5016b8198b",
+      "evidence_path": "tools/hcsn/posterior_sparse_head_20261230_r5/RESULTS.json",
+      "scope": "Same original F32 fields compile to six/seven exact real score terms. All 384 saved TRAIN decisions and 354 margins pass with propagated local roundoff; zero new LP, core, filter or observations. Numeric coefficient payload only shrinks; full filter state remains."
+    },
+    {
+      "id": "ideal_financial_full_domain_field",
+      "status": "scoped_complete",
+      "evidence_commit": "bfaa82c4aab297a397be453ef85e55054c0016ed",
+      "scope": "One Colab execution: 12/12, 157 continuous degree-20 patches on [0,16], 313 attempts with all 156 subdivisions retained, max uniform error <2e-13. Root independently checks 2504 saved error identities, full coverage and byte identity without new oracles.",
+      "root_review_execution_id": "7ca14c86-8a92-4bb7-be97-2c03e76ceecd",
+      "scientific_submissions": 1,
+      "resources_released": true
+    },
+    {
+      "id": "positive_shooting_continuous_feedback",
+      "status": "constant_panel_qualified_financial_consumer_source_reviewed",
+      "evidence_commit": "06b5eeee15dac02adf8d382b61eb1b6d7396b5a4",
+      "scope": "One actual ROG execution, 5/5 checks and 12 constant-field value/derivative pairs pass; no financial/reset calls. Root rechecks all 24 saved scalar enclosures without solving. Financial consumer d231d62 source is independently reviewed; full financial qualification not yet executed.",
+      "durable_job_id": "1a2cbdc8a80-13a23-3f92",
+      "provider": "HeptaRuntime ROG CPU fallback",
+      "payload_sha256": "c612d51f1fdc4af6d64287fd7d8490d4153204e7dd1fcf4cf614d002e137e271",
+      "science_execution_id": "4b976621-112a-4185-9073-f4da2328fef5",
+      "root_saved_review_execution_id": "ae8ee3b6-7c4f-42c3-aec6-62c31b473164",
+      "resources_released": true
+    },
+    {
+      "id": "positive_barycentric_state_projection",
+      "status": "single_execution_scientific_gate_failed_archive_pending",
+      "evidence_commit": "c55e33d0433666cfbec1573bfe14aba8e971b7a1",
+      "scope": "One fixed run completed. Preliminary saved results: split gates 21/36, all 12 complete cases rejected; original full archive and exact lower-error review pending. No retuning or replay; exit0 is not acceptance.",
+      "science_execution_id": "e6475acb-cef9-4c54-8ea8-dd6218b12ff5",
+      "durable_job_id": "1a2cbe48e53-13a23-405f",
+      "provider": "HeptaRuntime ROG CPU fallback"
+    },
+    {
+      "id": "posterior_nonnegative_residual",
+      "status": "single_cloud_submission_outcome_unknown",
+      "evidence_commit": "b21e39711d7a6949e72c68b879881b00be634c53",
+      "scope": "Original nonnegative residual request has no scientific terminal receipt; one official cancel remains unconfirmed. No replay or release. Saved-row analyses are separate and do not establish joint feasibility.",
+      "request_id": "hcsn-nonnegative-posterior-a0f26b0d-20261231-colab-v1",
+      "adapter_job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+      "scientific_submissions": 1,
+      "actual_lp_calls": null,
+      "actual_core_calls": null,
+      "resources_released": false,
+      "cancel_intent_persisted": true,
+      "cancel_delivery_confirmed": false
+    },
+    {
+      "id": "finite_time_continuous_feedback_volterra",
+      "status": "proved_scoped_rational_budgets_passed_integrals_open",
+      "evidence_commit": "9dd4dc916ebc58fe9bd4ae12ba9c97350d90a412",
+      "execution_id": "164446dd-9707-4e80-918d-1ee17699b05d",
+      "scope": "Finite-time Gamma convergence, same-forward state derivative, conditional renewal bounds and fixed finite-window tail. 11 exact budget checks; zero heat-kernel/integral/scientific forward evaluations. Independent static peer review found no mathematical blocker; probability structure and quadrature unqualified.",
+      "peer_review_commit": "7e5c673a30eb2f50c3a462fe4f7da84389dffdfd",
+      "peer_review_scope_commit": "9dd4dc916ebc58fe9bd4ae12ba9c97350d90a412"
+    },
+    {
+      "id": "saturated_financial_feedback_phase",
+      "status": "proved_scoped_saved_jet_bounds_and_static_review_complete",
+      "evidence_commit": "2a16ca72ea9b3116b268ed24b852e1ce5b48319d",
+      "execution_id": "b215e3a2-387c-46c7-b906-b3b918850041",
+      "scope": "Declared saturated field has strictly positive terminal drift in the original unbiased model. Explicit tail c gives three phases, unique negative-c rate root, full stationary state and bounded physical-clock interface. Saved 157-leaf jet arithmetic 6/6; no rate quadrature or parameter edit.",
+      "peer_review_commit": "8d159a70b0e1d171db533ff2c7688f9665c534db"
+    },
+    {
+      "id": "nonnegative_saved_row_necessary_conditions",
+      "status": "computed_no_single_row_obstruction_joint_problem_open",
+      "evidence_commit": "ce74c9f0c8a7d09748f91271f39b8fe4f5457853",
+      "execution_ids": [
+        "a56d1976-1d8c-4bc8-967e-2a6f25246183",
+        "8422923a-49b9-415f-a4db-8a5af0affcef"
+      ],
+      "scope": "All 708 original rows retain exact stored q/RMS/parent bytes. No single-row Farkas; maximum one-row cost bounds 0.7513173711727413 and 0.7441223031009072. No joint feasibility/infeasibility, new LP, data or candidate claim."
+    },
+    {
+      "id": "stationary_rate_direct_scalar_edit",
+      "status": "theory_reviewed_core_and_qualifier_in_progress",
+      "evidence_commit": "54db047a3af2a68b1782b7a5a7893cd7dbb71e66",
+      "theory_commit": "d4ab74e64a443e74ebee14c4c6ca33d96704a0db",
+      "scope": "Exact saturated-tail boundary for backward mean ODE and c derivative, stable residual propagation and relative field-error enclosure. Fixed scalar rate target and F64/F32 write protocol planned. Zero numerical qualifications or candidate adoption."
     }
   ],
   "cross_branch": {
@@ -205,5 +313,13 @@
     "lines": 435,
     "reexecuted": false,
     "scope": "Explicit finite Boolean guarded program to isolated integer fields and separable column repair; hard-threshold companion cell, not continuous HCSN training."
+  },
+  "concurrent_pft_async": {
+    "branch": "research/pft-joint-transport-20261229-9712",
+    "commit": "2da669945b4c58f18825242166d84dc0fb23ea94",
+    "merged": false,
+    "new_root_graph_runs": 0,
+    "new_root_cloud_runs": 0,
+    "root_saved_arithmetic_groups": 6
   }
 }

@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.hcsn.nonnegative-posterior-pending-execution.v1",
+  "observation_utc": "2026-12-31T10:59:57.849661+00:00",
+  "source_commit": "a0f26b0d7d3348697b6d3c2f37f0d4451416f6e7",
+  "scope": "Historical observation of the one submitted Colab request; not a scientific result and not authorization to replay.",
+  "request_id": "hcsn-nonnegative-posterior-a0f26b0d-20261231-colab-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "provider_request_id": "hc-89a1b4d96b7a596ee8e624d049f1ed1aa18505e4",
+  "adapter_job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+  "source_sha256": {
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/__init__.py": "7b0eb1b2251becf47f2e8ca14b107178772de4b8ea197eb9ead9bbe63ae604fe",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/contract.py": "6361e636940911743a6d672f43a1bb0c04ba150bdf5cb9a99d762c72d406055e",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/guard.py": "1e04070bac988246beefbfb59121e0f798559d832e429b96da57b006187afb3b",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/main.py": "8fa86bb243e081b1ed9696a235f5a6c955bfd43071cdc4b22a8dd322aa917e21",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/verify.py": "da881eb33823cd9809bd43c60c85064d7e77af9d5858940da71262e6b8c49951",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/execute.py": "6e0e4004e7d4f8a0b150e7df85d6c3bc0aa2840140517051a12488389804a97d",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/test_guard.py": "159a937ea3cbca324d60cee77d1a6b82ae52c9c3814cde65d5c6ec813f255512",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/PROTOCOL_ZH.md": "5722f313ac6b7789bdbae94f4c6de1a09352f6f677d26294a9de59e50399808e",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/SOURCE_MANIFEST.json": "83962928786f821e6262b3eab4f2098495fb5c7660946b81a4632b2af74e07b6",
+    "tools/hcsn/nonnegative_posterior_edit_20261230_r5/SOURCE_CHECK.json": "7630c78dab74cf9c66a876dd5e7a763807fa53857b27e890aeed95f5595b340b"
+  },
+  "runner_sha256": "1335db9103adac27f99cb8ae384268d66b0e33a1034fd4f449b71186d9048026",
+  "runner_bytes": 38427,
+  "input_archives": {
+    "training": {
+      "commit": "df3f58100c20be2fb38b35b4ebab4eda7898fa8b",
+      "path": "tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/df3f58100c20be2fb38b35b4ebab4eda7898fa8b/tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "fit": {
+      "commit": "0a388cfbdf00ccbcd9adc0450d42b63611de8180",
+      "path": "tools/hcsn/task_margin_edit_20261230_r3/results/POSTERIOR_REACHABILITY_V1.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0a388cfbdf00ccbcd9adc0450d42b63611de8180/tools/hcsn/task_margin_edit_20261230_r3/results/POSTERIOR_REACHABILITY_V1.zip",
+      "bytes": 195834,
+      "sha256": "19307dbe9abad7dfecdfb759d32b4a977bc0682eba7f4ef6c414d0bab682309d"
+    }
+  },
+  "requested_limits": {
+    "main_seconds": 90,
+    "checker_seconds": 90,
+    "combined_scientific_seconds": 180,
+    "external_supervision_seconds": 240,
+    "cpu_count": 1,
+    "wrapper_soft_as_bytes": 67108864,
+    "worker_as_bytes": 1006632960,
+    "application_soft_as_sum_bytes": 1073741824,
+    "lp_time_limit_each_seconds": 10
+  },
+  "provider_resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "scientific_execution_observed": false,
+  "scientific_lp_calls": null,
+  "scientific_core_calls": null,
+  "scientific_outcome": "unknown",
+  "scientific_fields_observed": [],
+  "scientific_artifact_observed": false,
+  "task_adoption": false,
+  "fresh_readiness": {
+    "colab": "One CPU account was ready with zero active runtimes; other two unavailable.",
+    "kaggle": "All three observed accounts rejected authentication with HTTP 401.",
+    "selected_account_identity_omitted": true
+  },
+  "plan": {
+    "state": "PLANNED",
+    "created_at": "2026-12-31T10:51:41.723533+00:00",
+    "digest": "eb8c03bce9325385b9208c883ed5163195266fb8f3df19436bd7b914fe01a7d9",
+    "source_sha256": "1335db9103adac27f99cb8ae384268d66b0e33a1034fd4f449b71186d9048026",
+    "timeout": 240
+  },
+  "control_plane": {
+    "execute_process_job_id": "1a2cbba78ec-13a23-3a8f",
+    "execute_process_exit": 0,
+    "execute_returned_router_state": "RECONCILIATION_REQUIRED",
+    "execute_process_exit_is_scientific_outcome": false,
+    "inspect_process_job_id": "1a2cbbdb23a-13a23-3b15",
+    "inspect_router_state": "RECONCILIATION_REQUIRED",
+    "collect_process_job_id": "1a2cbbeb9d5-13a23-3b42",
+    "collect_process_exit": 2,
+    "collect_error": "REMOTE_COMPLETION_UNCONFIRMED",
+    "bound_status_process_job_id": "1a2cbbf2651-13a23-3b58",
+    "ledger_read_process_job_id": "1a2cbbfff8a-13a23-3b74",
+    "manage_reconcile_process_job_id": "1a2cbc15c23-13a23-3bab"
+  },
+  "original_job": {
+    "job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+    "state": "unknown",
+    "submit_attempts": 1,
+    "created_at": 1798714364.7181797,
+    "dispatched_at": 1798714369.1079729,
+    "error_code": "RuntimeError",
+    "refresh_error": "FileNotFoundError",
+    "cloud_observation": "unavailable",
+    "cloud_execution_stopped": false,
+    "cloud_receipt": null,
+    "code_sha256": "1335db9103adac27f99cb8ae384268d66b0e33a1034fd4f449b71186d9048026",
+    "payload_sha256": "1807a46fa2dc988bdaca0fdf8da6e10c61cedc1e64f43af5f5d1d68c8f4a5883",
+    "runner_sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+    "events": [
+      {
+        "event": "queued",
+        "at": 1798714364.7186582,
+        "details": {}
+      },
+      {
+        "event": "dispatch_claimed",
+        "at": 1798714369.1080585,
+        "details": {}
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714381.683835,
+        "details": {
+          "error_code": "RuntimeError"
+        }
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714386.0055883,
+        "details": {
+          "error_code": "FileNotFoundError"
+        }
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714392.876058,
+        "details": {
+          "error_code": "FileNotFoundError"
+        }
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714543.5893078,
+        "details": {
+          "error_code": "FileNotFoundError"
+        }
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714611.8680267,
+        "details": {
+          "error_code": "FileNotFoundError"
+        }
+      },
+      {
+        "event": "observation_problem",
+        "at": 1798714636.6967664,
+        "details": {
+          "error_code": "FileNotFoundError"
+        }
+      }
+    ]
+  },
+  "owned_resources": {
+    "observed_at": "2026-12-31T10:59:57.849661+00:00",
+    "phase": "bound",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "release_confirmed": false
+  },
+  "collection": {
+    "scientific_package_expected": "NONNEGATIVE_POSTERIOR_PACKAGE_V1.zip",
+    "scientific_package_retrieved": false,
+    "missing_status_file_is_not_zero_execution_proof": true,
+    "original_iopub_file_present": false
+  },
+  "recovery_policy": {
+    "scientific_submit_calls": 1,
+    "scientific_replays": 0,
+    "rog_scientific_fallbacks": 0,
+    "no_ledger_or_runner_modification": true,
+    "original_request_inspect_collect_only": true,
+    "do_not_replay_unknown": true
+  },
+  "privacy": {
+    "account_alias_email_identity_hashes_endpoint_and_session_ids_omitted": true,
+    "raw_control_receipts_retained_in_authorized_runtime": true
+  },
+  "limitations": [
+    "No solver status, candidate, exact dual, Farkas witness or independent qualification has been observed.",
+    "Requested runtime limits are frozen; actual scientific enforcement and completion cannot be asserted without the original receipt.",
+    "The original request retains resource custody. Release is not yet confirmed.",
+    "Prior R4 and other scientific results are unchanged; this pending record is not a failed scientific panel."
+  ]
+}

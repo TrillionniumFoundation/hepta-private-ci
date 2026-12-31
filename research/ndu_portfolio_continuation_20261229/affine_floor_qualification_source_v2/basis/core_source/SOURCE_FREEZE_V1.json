@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.affine-observation-floor.core-source-freeze.v1",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "source_payloads": [
+    {
+      "path": "METHOD_API_AND_BOUNDS_V1_ZH.md",
+      "bytes": 5699,
+      "sha256": "3d847036cfb1dbf5b282a7dd3dfe615ec7ca50353aa56220b6ca96c739f79e33",
+      "lines": 51
+    },
+    {
+      "path": "basis/AFFINE_JOINT_OBSERVATION_FLOOR_V1_ZH.md",
+      "bytes": 11740,
+      "sha256": "683124da62d617659c931188716211100c6c79bef217f7c53f75807e52068f5c",
+      "lines": 138
+    },
+    {
+      "path": "basis/IMPLEMENTATION_CONTRACT_V1_ZH.md",
+      "bytes": 5576,
+      "sha256": "3ee2ec09b1ff1d53a59dd5ec7071e7ec4bcc8767fdbe346ecd4d41c41c73ff02",
+      "lines": 59
+    },
+    {
+      "path": "science_repo/affine_observation_floor_v1/__init__.py",
+      "bytes": 501,
+      "sha256": "caafdf880b351e311e7d868d0b6e40e9d67beeba9f6d4bc9f5d8fde6689c6e10",
+      "lines": 13
+    },
+    {
+      "path": "science_repo/affine_observation_floor_v1/bridge.py",
+      "bytes": 4693,
+      "sha256": "ebab629efcd9b36f71951b9f9c3e9d47092f8fd1c270de56f51d7033efa3eff9",
+      "lines": 96
+    },
+    {
+      "path": "science_repo/affine_observation_floor_v1/contract.py",
+      "bytes": 2030,
+      "sha256": "e960dacadac912e9634c2dbf51949701e9e76c7303cf194ffe4f0aa7b6d54e51",
+      "lines": 77
+    },
+    {
+      "path": "science_repo/affine_observation_floor_v1/core.py",
+      "bytes": 7378,
+      "sha256": "f9b96e0998e653eb5e031117389ee7b3e58ca5529e542e8c1c6a67f08631c909",
+      "lines": 162
+    },
+    {
+      "path": "science_repo/affine_observation_floor_v1/wire.py",
+      "bytes": 2892,
+      "sha256": "1a0ed8b7bc36df9f0031a3bd0ddd5214e725a197dddc2e28265fa20f09c00eb6",
+      "lines": 66
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_v1/__init__.py",
+      "bytes": 526,
+      "sha256": "aab4be3e93eb836d202616cf8557f5f260ce162652cdfb4ebb13b820b83a4e6a",
+      "lines": 14
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_v1/bounded.py",
+      "bytes": 8001,
+      "sha256": "bbbbb6c103c0150a8a63cc820d0a370d17f8b37687850cefeebe569d14b8c3d5",
+      "lines": 228
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_v1/contract.py",
+      "bytes": 3482,
+      "sha256": "1916876f926c16423b47fe2007362cb8c857e99309c2ff5b97aa5dde07421f58",
+      "lines": 140
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_v1/quantizer.py",
+      "bytes": 12010,
+      "sha256": "19cad22a3196d207951b8d483ae9b4cee1b1d232c495c45875b08c4a50abe1ce",
+      "lines": 262
+    },
+    {
+      "path": "science_repo/dyadic_endpoint_v1/wire.py",
+      "bytes": 5360,
+      "sha256": "1c6913c03d5007143adcfe4ea46b1a6152af7d01e171e8b2085749bd5bf12eb5",
+      "lines": 147
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/__init__.py",
+      "bytes": 423,
+      "sha256": "3a3ba80380d2ce22f58a18cef3eb8314cf0340509e7357a2f154d2c1df5a94ec",
+      "lines": 11
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/contract.py",
+      "bytes": 6464,
+      "sha256": "068fc69b819ad26fd3e2187e10add83edb9886611d197e3d7bec619de4c4b6a7",
+      "lines": 176
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/core.py",
+      "bytes": 6962,
+      "sha256": "35d38abdd82327495ed4ebcc0b4defd055f4f1d85c71aeeca4be757a2b360fcb",
+      "lines": 165
+    },
+    {
+      "path": "science_repo/joint_mass_trainable_critic_v1/work.py",
+      "bytes": 6341,
+      "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9",
+      "lines": 172
+    }
+  ],
+  "new_logic_group_lines": 414,
+  "unchanged_dependency_files": 9,
+  "theory_packet_blob": "a4ca59b78882a3dacfe65d5b7d1298ba062e0897",
+  "theory_review_blob": "d44dc436c5e2afc40e810adab5b095030ba541a8",
+  "bounds": {
+    "states": 4,
+    "outcomes": 4,
+    "q": 61,
+    "r": 60,
+    "q_plus_r_plus_3": 64,
+    "operation_limit": 8192,
+    "per_call_ns": 5000000000,
+    "per_wire_bytes": 16384
+  },
+  "scope": "Declared affine count model only; adapter validates grids against numeric backend but does not verify original upstream wire bytes.",
+  "actual_candidate_calls": 0,
+  "qualification_runner_status": "NOT_YET_WRITTEN",
+  "execution_gate": false
+}

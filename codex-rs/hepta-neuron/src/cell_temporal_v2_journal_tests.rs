@@ -248,3 +248,6 @@ mod mixed;
 
 #[path = "cell_temporal_split_tests.rs"]
 mod split;
+
+#[path = "cell_typed_readback_tests.rs"]
+mod typed_readback;

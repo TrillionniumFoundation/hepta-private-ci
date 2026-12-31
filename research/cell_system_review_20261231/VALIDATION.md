@@ -1,0 +1,216 @@
+# 验证状态与证据范围
+
+日期：2026-12-31。审计基线为 `8e5869608ec18e94b997001865ef5b191c901176`；上游增量复核至 `ec32807cbe5e5410f1e1dade0e5117c2612612c4`，共62个提交。功能发布头及本会话R4修补版本为 `babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；验证材料另已发布于 `742f2bcdcb176b895cf02c870610d81dc964bd99`。
+
+**已确认的是固定源码回归、有限数学/算术检查和发布字节核对。** 最终hepta-neuron回归为410/410、0 skipped；形态比较系统在Colab实测15项通过。19-op和26-op的本地算术审查分别覆盖17112和21087个输入，尚未取得新的HIA原生资格。R4冷消费修复已发布。其他会话固定旧源93a45fc的唯一ROG评价实际完成，**两个候选任务门均失败**；数值稳定门通过。本会话修补版execute的CLI解析exit 2，科学执行0，发现已存在结果后未重试。
+
+本文整理已有日志与回执，不重跑工具或实验。各行按固定输入、环境和资格边界分别记账，不相加为总通过数。架构判断见[CELL_SYSTEM_REVIEW_ZH.md](CELL_SYSTEM_REVIEW_ZH.md)。
+
+## 1. 统一验证表
+
+| 对象 | 实际状态 | 已有证据 | 不能据此推出 |
+|---|---|---|---|
+| Rust第一阶段：typed只读readback | Mac原生Rust回归完成 | 394/394；0 skipped；exit 0 | 全workspace或真实Agentd组合通过 |
+| Rust第二阶段：split-genesis readback | Mac原生Rust回归完成 | 397/397；0 skipped；exit 0 | 完整分裂部署与外部effect闭环 |
+| Rust最终集成 | Mac原生Rust回归完成 | **410/410；0 skipped；exit 0** | Agentd消费者、全部下游或RSI已闭合 |
+| 最终13个Rust文件 | 测试前后及发布字节一致 | a9b8126读回等于410回归源码 | 任意新树自动继承资格 |
+| 形态Fraction检查器V2 | Colab CPU执行并回收 | **15项；0失败/错误；exit 0** | 实际Agentd队列或线上迁移已认证 |
+| 19-op向上仿射Core | 本地解释器/Fraction对照完成 | **17112输入；0差异** | native admission或机器码执行 |
+| 19-op原HIA身份 | **UNKNOWN** | core/objective/cost无确认终态；workload文本被契约拒绝 | 启动成功或原生资格确定通过/失败 |
+| 26-op正部半径Core | 独立本地规格/解释器检查完成 | **21087输入；0差异**；另1024组合/4类变异 | 全输入等价、native或Agentd资格 |
+| 26-op源码与输入 | 发布并读回 | 2b01ef0/014bd3；10文件一致 | 已运行512输入的原生workload |
+| R4两份独立静审 | 科学与执行审查完成 | 原8个blob、20依赖、字段及统计/成本契约 | 注册种子已评价 |
+| R4冷输入身份修复 | 发布并读回 | 六个人工边界用例6/6；babf43ee两改动文件一致 | 完整R4科学checker已实跑 |
+| 并发上游state projection | 原Colab唯一执行完成 | 12例/36检查点均过原误差门；原产物已收集释放 | 廉价通用在线界、瞬时J或训练资格 |
+| 并发上游R5稀疏读出 | 旧TRAIN保存数据算术核对完成 | 384决策/354约束保持；6/7系数 | 新seed收益、全网速度或删去bank状态 |
+| 并发上游ideal HX field | 证明/协议source-only | 0科学/金融/interval/cloud执行；numerical_admission=false | 全域数值资格已通过 |
+| R4正式评价（其他会话） | **ROG完成；两候选任务门失败** | 原源93a45fc；1536 episode、252034核心调用、数值门通过 | 修补版babf43执行、HIA原生或总体非劣 |
+| 本会话R4控制尝试 | **CLI exit 2，科学执行0，未重试** | provider调用前参数解析拒绝；已有结果发布后停止重复执行 | 把PLANNED或控制命令提交算作科学派发 |
+
+## 2. Rust回归的实际范围
+
+三次测试均以 `just test --offline -p codex-hepta-neuron` 为目标。实际环境为Mac，最终记录为 `aarch64-apple-darwin`、rustc 1.96.0。工作区投影保留hepta-neuron、hepta-infer-core、hepta-types的精确源码；测试目标是hepta-neuron全crate，不是三个crate全部测试或整个仓库。
+
+| 递进版本 | 通过/运行/跳过 | nextest时间 | 原始记录 |
+|---|---:|---:|---|
+| 第一阶段 | 394/394/0 | 33.545秒 | [PHASE1_TEST.json](rust_readback_validation/PHASE1_TEST.json) |
+| 第二阶段 | 397/397/0 | 35.773秒 | [PHASE2_TEST.json](rust_readback_validation/PHASE2_TEST.json) |
+| 最终集成 | 410/410/0 | 36.207秒 | [FINAL_INTEGRATION_TEST.json](rust_readback_validation/FINAL_INTEGRATION_TEST.json) |
+
+时间是对应nextest记录，不是端到端产品延迟。394、397和410是递进回归，不能相加为1201个不同测试。最终410才是本次最终源码的已知回归。
+
+投影只调整workspace成员、无关patch表和十个引用未选包的nextest override；已保留profile的timeout/retry/group字节相同。完整投影差异留存，不能称全workspace通过。依据：[PROJECTION_VERIFICATION.json](rust_readback_validation/PROJECTION_VERIFICATION.json)、[WORKSPACE_PROJECTION.diff](rust_readback_validation/WORKSPACE_PROJECTION.diff)、[NEXTEST_PROJECTION.json](rust_readback_validation/NEXTEST_PROJECTION.json)。
+
+两份保存lockfile另做独立身份核查：投影27个package的name/version/source/checksum全部与原1525包lockfile一致，没有依赖版本漂移；这不等于Agentd完整依赖已解析或构建。见[LOCKFILE_COMPARISON.json](rust_readback_validation/LOCKFILE_COMPARISON.json)。第二阶段just fix/just fmt分别57.623/10.303秒，第三阶段31.766/2.739秒，全部exit 0。旧测试文件仍有type_complexity及cloned_ref_to_slice_refs两项warning。最终字段更名及格式化发生在410项回归之前，公开lint/fmt日志保留在同目录。
+
+最终测试相当于 `cd0a961152013bdd93da42261c04750ce4fcb0ea` 的三个目标crate加本轮修改。记录中的工作目录Git HEAD仍是8e586，精确源码覆盖身份由upstream证明与摘要给出；不能忽略覆盖，也不能称整个cd0a工作区执行过。
+
+最终13个文件测试前后SHA相等；提交 `a9b8126b09d74db2e1088917d577de129f082508` 全部从GitHub读回，与测试源码逐字节一致。证据：[FINAL_SOURCE_MANIFEST.json](FINAL_SOURCE_MANIFEST.json)、[FINAL_SOURCE_INDEPENDENT_CHECK.json](FINAL_SOURCE_INDEPENDENT_CHECK.json)、[UPSTREAM_CD0A_PROOF.json](rust_readback_validation/UPSTREAM_CD0A_PROOF.json)、[PUBLISHED_SOURCE_READBACK.json](PUBLISHED_SOURCE_READBACK.json)。
+
+真实文件测试覆盖typed/role/mixed readback、Q61低位、pending/receipt、双reader排writer、无效witness、未确认/torn尾、显式TemporalV2 split-genesis恢复与拒绝。Sparse历史eligibility支持Sparse、role-Sparse和mixed-Sparse，保留来源与帧锚点；Temporal和ProgramCell拒绝。历史Cell operation经后续commit/pending读取、冷重开、数值digest冒充frame anchor及witness漂移也有覆盖。
+
+`checkpoint_monotonic_micros`是Cell tick输入时钟，不是外部action dispatch/commit或feedback可用时间。外部归因需独立action-owner回执与对应关系。没有执行全workspace、Agentd消费者或其他下游；来源API不自动接通真实outcome、独立credit、candidate payload、后继采用和cold next-use。见[TYPED_LEARNING_BRIDGE_DESIGN.md](TYPED_LEARNING_BRIDGE_DESIGN.md)。
+
+## 3. 形态比较系统：Colab已执行
+
+冻结V2单文件源码SHA256为 `f587733d50efd88c8816fc3dda48abeb6d56945c3a43be668cb7229576e5109d`，11915字节。真实Colab CPU结果为15项测试、0失败、0错误、exit 0；测试时间0.034215664秒、包装总时间0.160297884秒；Python 3.13.18、Linux 6.6 x86_64。
+
+RESULT.json原始21988字节，SHA256为 `430b5723aba6687f3e67de3e0b3aa3e7dfcec55138247acd7c78441d2afb82a4`。预期产物已全部收集，missing为空，cloud execution stopped=true，release=confirmed/released。这是600秒/1GiB工作文件/32MiB产物契约内的短时资格运行，预算不是实际耗时。见[PUBLIC_RECEIPT.json](cloud_morphology/PUBLIC_RECEIPT.json)、[RESULT.json](cloud_morphology/RESULT.json)及同目录stdout/stderr。
+
+原V1因适配器额外塞入同脚本路径参数而在argparse阶段失败，数学检查未开始；失败、源码身份和释放状态均保留。V2只容许剔除一个相同脚本路径参数，仍拒绝未知flag。V2曾有一次plan因容量冲突未启动，后续只读对账后才以同一V2请求执行；plan不算数学运行。
+
+资格只覆盖声明的双轨比较/误差包络和有限消息记录。完整history、在途消息与epoch/fence切面是假设；面板不认证真实Agentd满足这些假设，agentd_qualified=false。精确MEM的identity/gain=1需单独记忆不变量。跨半径正部两例见[ROOT_BOUNDARY_REVIEW.json](ROOT_BOUNDARY_REVIEW.json)，不并入冻结Colab runner的15项身份。理论见[MORPHOLOGY_THEORY_ZH.md](MORPHOLOGY_THEORY_ZH.md)。
+
+## 4. HIA算术：本地检查与原生资格
+
+### 19-op向上仿射
+
+四字ABI `(A,x,q,b)`计算 `ceil(A*x/65536)+b`。Core先限制输入，再验证caller商的乘积和余数。最大输出73014444015<2^37，但可能超出下一次u32输入域。
+
+独立u64解释器核对17112个样例，0差异。规格函数复用生成器的Fraction参考，执行语义独立；不能表述为两份独立规格或全输入证明。见[HIA_AFFINE_INDEPENDENT_REVIEW.json](HIA_AFFINE_INDEPENDENT_REVIEW.json)、[independent_hia_affine_review.py](independent_hia_affine_review.py)。
+
+原x230 core/objective/cost三个请求保留UNKNOWN及原身份重观察回执，没有确认终态。workload的70668 UTF-8文本字符超过公布65536限制，被接口契约拒绝，未发出可用workload artifact。原记录明确core_admission=false、emitted_native=false、native_cases_executed=0、adopted=false。SSH可达或发现某开发bundle不能证明任务成功启动。只沿原身份观察，不用替代身份抹去UNKNOWN。依据：[HIA_MIGRATION_ATTEMPT.json](HIA_MIGRATION_ATTEMPT.json)。
+
+### 26-op正部半径切换
+
+六字u64 ABI `(A,H,z,b,S,side)`计算 `[ceil(A*H/65536)+b-S]_+`。输入域A≤2^20，H/b/S≤2^40−1，z≤2^44−1，side∈{0,1}；商和次序见证都由Core检查。只使用原19-op的六类算子。最大输出18691697672175<2^45；超过下一段40位输入域时须拒绝或另证不变量，不能截断后继续。
+
+本地独立Fraction规格与u64解释器检查21087个不同输入：4576返回、16511陷阱，0差异。另有1024个两次调用组合、四类guard/舍入变异检出及512条冻结workload输入。这些集合目的不同，不相加成native执行数。见[HIA_RADIUS_SWITCH_INDEPENDENT_REVIEW.json](HIA_RADIUS_SWITCH_INDEPENDENT_REVIEW.json)。
+
+两次调用处理段内衰减及迁移后的新半径。量化系数α=A/65536、χ=C/65536对应p=αχ、d=[αS_old+b−S_next]_+；纯向上整数舍入的附加量η=αε_phase+ε_migration<α+1≤17。系数量化的保守差额另计。S若向上量化，须采用新的整数参考半径且保持S≥R/(1−q)，不能称其包围相对原最小实数S的超额误差。该算术界不提供实际T的gain、R/B/D/q来源或队列完整性。
+
+这里H、M、b、S、η以共同整数单位u计，物理舍入预算为uη<17u。若R保留物理单位，半径条件是uS≥R/(1−q)；只有R也已除以u时才写S≥R/(1−q)。η不是无量纲收缩系数。
+
+材料发布于2b01ef0/014bd3，后者10文件读回一致，见[PUBLISHED_HIA_RADIUS_READBACK.json](PUBLISHED_HIA_RADIUS_READBACK.json)。native_admitted=false、native_executed=false、agentd_qualified=false、universal_equivalence_proved=false保持。详见[HIA_RADIUS_SWITCH_THEORY_ZH.md](HIA_RADIUS_SWITCH_THEORY_ZH.md)。
+
+两个Core均保留四项要求：core admission、behavior equivalence、encoding check、independent lowering refinement。历史固定gain CMOV标量资格、完整TemporalV2 borrowed-buffer资格和本轮Core属于不同对象，不相互替代。
+
+## 5. R4：冻结新数据结果拒绝；本会话重复执行在科学派发前停止
+
+### 静审和发布
+
+原R4快照4316505、复核快照014bd3的科学静审核对8个Git blob、20依赖、2606字节字段包、四个2×48 F32数组、六场景literal、seed段、原bank源码片段及统计/成本契约。没有执行科学函数或生成注册观测。证据：[R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md](R4_INDEPENDENT_SCIENCE_REVIEW_ZH.md)、[R4_SCIENCE_STATIC_REVIEW.json](R4_SCIENCE_STATIC_REVIEW.json)。
+
+执行/身份静审发现冷回执摘要未与实际COLD_INPUTS.npy和EPISODES首行绑定。四行补丁要求F64LE、(64,32)形状及三方完整字节哈希一致。六个字面数组边界用例中，仅不变输入被接受；改回执、改输入、同时改输入及回执、改形状、改dtype均被拒绝。6/6是构造身份谓词检查，没有运行注册样本或完整科学checker。见[R4_EXECUTION_REVIEW_ZH.md](posterior_r4_review/R4_EXECUTION_REVIEW_ZH.md)、[CONSTRUCTED_COUNTEREXAMPLES.json](posterior_r4_review/CONSTRUCTED_COUNTEREXAMPLES.json)。
+
+补丁及新SOURCE_ONLY_CHECK发布于 `babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`。两个实际改动文件从GitHub读回均匹配审查字节；verify SHA256为 `876c9ca95d48d581cc8aff34fe289ab2b4509b72446d96049899d8151d0404bc`。原protocol、字段、任务、seed、阈值、baseline和预算不变。见[PUBLISHED_READBACK.json](posterior_r4_review/PUBLISHED_READBACK.json)。原staging MANIFEST的merged=false保留历史，原八blob科学静审JSON不改成补丁后的资格。
+
+原始93a45fc结果的遗漏冷输入绑定已另做纯读取补检：原ZIP字节、七份固定来源blob、二十份manifest依赖，以及完整(64,32)小端F64输入与两处摘要一致，共60项身份检查通过；模型、过滤、生成器和原verify调用均为0。该补检保留旧验证器来源，不把它改称babf43执行，详见[原始冷输入身份补检](posterior_r4_review/RAW_COLD_INPUT_IDENTITY_RECHECK_ZH.md)。
+
+### 原始正式运行与本会话尝试分别记录
+
+正式结果已由其他会话发布于c5623ed，解释报告位于cb69296。实际源码为`93a45fc0561cd4c958dfc37cf56e2a69123aa64d`，字段来源0a388cf，科学execution_id为`d6dba7cb-66e1-4306-81a6-1ceac0d58249`；唯一实际provider为HeptaRuntime ROG CPU fallback。Colab账户容量/占用拒绝、三个Kaggle槽位401均发生在科学提交前；实际云科学提交0、云分配0。ROG运行完成、exit 0、计数finalized。完整原始结果见[RESULTS_ZH.md](../../tools/hcsn/posterior_validation_20261230_r4/RESULTS_ZH.md)、[SUMMARY.json](../../tools/hcsn/posterior_validation_20261230_r4/results/SUMMARY.json)及[INDEPENDENT_CHECK.json](../../tools/hcsn/posterior_validation_20261230_r4/results/INDEPENDENT_CHECK.json)。
+
+本会话另为babf43修补版准备同一冻结任务；原plan曾准入，但execute控制命令携带该CLI不支持的`--json`，在参数解析exit 2，provider尚未被调用。科学执行及正式新seed生成均为0。发现上游已有真实结果后，停止修正参数再执行，保留原失败和原身份，仅处理本请求预约。此前589c5815文档把“控制命令已提交”误写为“Colab科学execute已提交等待终态”；本次依据实际CLI回执纠正，历史失败不删除。
+
+截至UTC 10:19:11，原plan租约已到期，plan_reservation_active=false；provider effects/receipts均空，collect返回REQUEST_NOT_EXECUTED。历史router行保留PLANNED，没有执行取消操作或手动改数据库，也没有需要释放的provider作业。见[本会话执行终态](posterior_r4_review/R4_ABORTED_DUPLICATE_EXECUTION.json)。
+
+| 成本项目 | 原始93a45fc实际运行 | 本会话babf43尝试 |
+|---|---:|---:|
+| 独立pair / episode | 768 / 1536 | 0 / 0 |
+| 主观测事件 | 122880 | 0 |
+| 主面板核心step，含冻结消融 | 251904 | 0 |
+| cold核心step | 130 | 0 |
+| 总核心step | **252034** | **0** |
+| float bank update含cold | 122944 | 0 |
+| float hypothesis update含cold | 1475328 | 0 |
+| checker exact-reference event / hypothesis | 122880 / 1474560 | 0 / 0 |
+| 主程序 / checker | 51.051761 / 31.991187秒 | 未进入科学进程 |
+| 包装器顺序科学合计 / 外部准备与运行 | 84.524925 / 84.920244秒 | CLI解析失败0.115秒 |
+| LP / optimizer / calibration | 0 / 0 / 0 | 0 / 0 / 0 |
+
+原始运行实测应用RSS上界98,795,520字节，计入包装器与顺序worker，不包含共享provider服务。主程序与cold共享240秒，checker最多120秒、科学合计360秒；外部监督420秒，1 CPU。核心与bank子计时属于完整observe时间，不重复相加；共享面板不能推出两模型独立速度比。科学包1,566,730字节、SHA256 `72f2f01c5d18858c06842d2cd09d59d456af14c2beca1b7d7be5e138efaf395c`。
+
+| 冻结场景 | HCSN变化，百分点 | EWMA变化，百分点 | 各候选有限门 |
+|---|---:|---:|---|
+| static_iid | +8.59375 | +8.59375 | 通过 |
+| markov_iid | −0.78125 | −0.78125 | 通过 |
+| forced_iid | −0.78125 | 0 | 通过 |
+| static_long_shift | +22.65625 | +17.1875 | 通过 |
+| markov_high_hazard | **−4.6875** | **−3.125** | **均拒绝，低于−2** |
+| double_switch | 0 | 0 | 通过 |
+
+两候选的finite_panel_budget_pass与combined_finite_panel_and_numeric_pass均为false；ideal_q_decision_stability_pass均为true。最大q参考误差上界1.9027058504279563e−15，读出误差上界7.931367091695023e−15，ideal-q无法判定行0；这排除了本次q及存储行读出舍入作为已观察回退的解释，但未包围整个核心动力学误差。两候选均未被采用。详细基线、消融和后续研究含义见[R4_RESULT_IMPLICATIONS_ZH.md](R4_RESULT_IMPLICATIONS_ZH.md)。
+
+### 科学与失败边界
+
+六类任务已作为设计背景，本轮只验证新seed。每场景128个完整镜像pair，bootstrap为描述性。逐项95% Hoeffding半径0.24008069783，12主比较同时半径0.31058880835。
+
+finite gate为两个static场景各至少+5个百分点，其他四场景各不少于−2个百分点，按每candidate/场景单独检查。**通过finite gate不等于population noninferiority或deployment adoption。** 两候选、全部预定baseline及失败场景均保留；不事后选更强候选、改比较对象或重抽样。冻结模型为NumPy backend，成功执行也不自动成为HIA native或Agentd资格。
+
+core/bank子计时嵌在完整观察时间内，不能重复相加。共享运行不能推出HCSN/EWMA各自的独立吞吐优势；oracle及独审精确后验也需计入全成本。
+
+一般Python异常可通过finally保存当前计数；SIGTERM/SIGKILL可能绕过finally，最新ledger和gzip尾部不一定完整。wrapper记录last_persisted_ledger和counts_finalized=false，不能将它们写成失败时完整调用总数。stdout/stderr、已落盘逐例和原身份应保留。机械exit 0不等于科学gate通过，须分别报告checker、finite gate和数值稳定性。
+
+## 6. 下一阶段仍需的证据
+
+| 尚待闭合项 | 当前具备 | 还需要 |
+|---|---|---|
+| 原生算术资格 | 19/26-op契约、输入、本地参考检查 | 原身份终态、四项原生claim、冻结真实workload执行 |
+| 普通任务学习闭环 | owner历史提取、已有Agentd producer/adapter框架 | 真实outcome与action时钟对应、typed evidence、候选payload、独立评估、原owner采用及cold next-use |
+| 真实变维迁移 | 分段包络证明、有限反例和云检查 | 实际T/gain、完整history、在途消息、epoch/fence及重启记录 |
+| 新种子任务收益 | R4原始结果保留：两候选高切换率门失败 | 解释静态积累/动态适应冲突；新方案另定开发数据、冻结候选和独立未来验证，保留原失败 |
+| RSI | 版本/谱系/采用基础及可检验协议 | 改进器自身因果贡献、多代独立未来任务、同信息同全成本比较 |
+
+canonical DEVELOPMENT原定只读memory retrieval ranking→真实outcome→delayed correction是首个闭环切片。它复用既有ownership和稳定organ port；局部数值、回归或发布验证不替代端到端验收。原始完整回执/日志的公开投影与私有原件清单分别保留身份，发布文本不包含账号、会话或机器私有路径。
+
+## 7. 并发上游的新成果：分别保留来源和范围
+
+以下进展来自上游至96fa08b的新增提交，已读取固定结果/状态文本，不是本轮重新派发的实验，也不改变本轮Rust、形态Colab或R4身份。
+
+**固定状态投影。** 六组共享模型、12个初态/网格例、36检查点在原Colab唯一运行中全过事前粗格0.02/细格0.01门。粗格最大严格界0.008339318258066528，细格0.005239891348347053；科学87.316726802秒、外包装98.530105185秒；原请求已COLLECTED并release confirmed。全部36点使用总节点缺陷与真实参考表，廉价分项界0.08–0.8263没有任何点单独过门。它只认证指定参数、初态和网格下累计事件期望的包围，未认证瞬时J、梯度、持续耦合、一般初态或无oracle的廉价在线界。完整参考表是实际成本的重要部分，不能只报F64前向耗时。见[RESULTS_ZH.md](../../tools/hcsn/state_projection_20261230_r3/RESULTS_ZH.md)和[发布回执](../../tools/hcsn/state_projection_20261230_r3/results/PUBLISH_RECEIPT.json)。
+
+**R5稀疏读出。** 对旧TRAIN384条已保存h/q，HCSN6项24字节、EWMA7项28字节保持全部384决策与354约束；0新数据、0LP、0核心、0过滤调用。原字段、RMS度量成本和完整bank保留；这是代数编译，不是新训练或全网内存/延迟按比例降低。未做速度基准和HIA原生执行，R4面板不变。见[R5 README_ZH.md](../../tools/hcsn/posterior_sparse_head_20261230_r5/README_ZH.md)。
+
+**ideal HX field。** 新证明/协议固定声明域和参数，STATUS仍为source freeze：scientific_executions=financial_evaluations=interval_builds=cloud_jobs=0，numerical_admission=false。状态投影的已过面板不能替代该对象的全域数值资格。见[STATUS.json](../../tools/hcsn/financial_feedback_field_20261230_r4/STATUS.json)和[THEOREM_ZH.md](../../tools/hcsn/financial_feedback_field_20261230_r4/THEOREM_ZH.md)。
+
+## Agentd历史来源接线的进一步定位
+
+[PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md)与[25源索引](PHASE4_SOURCE_INDEX.json)把下一次实现缩到三条真实依赖：原Cell commit与Decision/action的耐久关系；同一个LedgerWriter的owner-native V2 admission；实际Artifact/CURRENT重新核验后接CellSparseHistory resolver。整个journal的当前shared head不能代替原动作commit frame。这里是构造链审计，尚无新Phase4生产实现。
+
+
+## 8. 最终固定截止ec32807：已有记录复核与事后归因
+
+最终增量审计固定到`ec32807cbe5e5410f1e1dade0e5117c2612612c4`，合计62个上游提交；后续并发Git更新保持其原父链，不自动扩张本报告语义覆盖。新增9d094f的保存算术复核没有重跑科学模型：R4重算1536条保存记录、768镜像对、150项方法计数及168组比较，原12项门保持两个候选拒绝；状态投影复核432个保存时点、4176个精确量及36组分解/门，仍依赖原参考区间。细网格并非每点都更好，因此不能宣称二阶收敛。见[保存R4统计复核](../../tools/hcsn/posterior_validation_20261230_r4/peer_review/ROOT_REVIEW_ZH.md)及[状态投影复核](../../tools/hcsn/state_projection_20261230_r3/peer_review/ROOT_REVIEW_ZH.md)。
+
+新增ec32807的事后记录分析只读取三个固定ZIP，0模型、生成器、过滤和优化调用。新high-hazard中，HCSN原16个回退有14个是改后旧特征贡献仍正确、q贡献令分数翻错；其余2个旧特征读出已错误。EWMA原12个回退均为q贡献把原正确贡献推过零。旧TRAIN的b-alone 16个失败全部是符号冲突，其中14个对真实标签也错，2个因原合同保留错误父预测而拒绝；这是不同于新high-hazard的另一批16个episode。对固定354行，任何无偏置单标量缩放κb都不能满足全部正margin，仅限这个保存数据问题。以上描述不能变成新独立检验或部署某个消融的许可。完整来源见[POSTHOC_RECORDS_ZH.md](../../tools/hcsn/posterior_validation_20261230_r4/POSTHOC_RECORDS_ZH.md)。
+
+在上述 ec32807 历史切点，93bbb130把ideal HX预执行来源替换为隔离的不可变表示；当时STATUS仍为scientific_executions=0、financial_evaluations=0、interval_builds=0、numerical_admission=false。新源码冻结不构成原生HIA或数值门通过，旧6fb987预执行冻结已明确禁止作为正式科学源。
+
+
+最后一次原HIA身份只读观察为UTC 10:19:13：原19-op job目录读取返回FileNotFoundError，未取得原生完成证据，仍记UNKNOWN。没有新请求、重新execute、全局selector修改或服务恢复操作；26-op也未获新的native admission。见[原HIA最终观察](posterior_r4_review/HIA_ORIGINAL_STATUS_FINAL.json)。
+
+
+Agentd消费端构建与本地HIA能力发现的限定观察见[CONSUMER_AND_HIA_LIMITATIONS.json](rust_readback_validation/CONSUMER_AND_HIA_LIMITATIONS.json)：43个直接非可选本地依赖、含开发/目标配置的保守167节点闭包只是依赖盘点；本轮未编译Agentd。隔离Mac的PATH和两个已观察bundle未确认正式HIA CLI，不代表其他位置不存在编译器。
+
+
+## 9. HX 固定 BASE：原始科学结果与独立产物审核
+
+后续实际结果提交为 bfaa82c4aab297a397be453ef85e55054c0016ed；本审核读取固定 22d8988d0e3186328a0d6f5919c100c4e7e69e35 的产物。原科学源码 93bbb130433dc0a2579e82bfa99a7682cee342ec；一次 HeptaRuntime Colab CPU 科学执行，原资格12/12，accepted，科学37.542591072秒，原回执COLLECTED/released。早期STATUS的零执行是冻结时历史，不修改原文件来抹去该时序。
+
+摘要审核19项通过、六份源码身份匹配，另保留 approximate 字段比 exact Fraction 正确转换值低一个 ULP 的展示差异。原始产物审核实际打开3,400,510字节ZIP、6,858,811字节FIELD/BUILD及4,314,621字节ATTEMPTS：18唯一成员，manifest17/17，15成员另匹配固定Git对象；157叶无缺口覆盖[0,16]，313尝试/626开始完成行、156失败粗片组成完整二分树，最大深度11；全部313条记录的8个保存误差项共2,504个Fraction等式匹配。最大叶索引49（attempt103，[5/4,11/8]）的exact界与FIELD、RESULTS、回执一致，严格小于2e−13。
+
+新增审核科学调用为0。它核对原始字节、覆盖、保存结构和以保存解析包含为前提的精确代数；不声称独立重证导数区间包含、Taylor/Horner引理、任意参数场、HIA或Agentd资格。固定BASE的数值资格也不覆盖R4高hazard任务失败。原始失败尝试和最初展示检查差异均保留。
+
+完整数据见[HX_RAW_ARTIFACT_RECHECK.json](HX_RAW_ARTIFACT_RECHECK.json)、[HX_RAW_LEAF_RECHECK.json](HX_RAW_LEAF_RECHECK.json)；先期摘要结果及差异见[HX_PUBLISHED_RESULT_RECHECK.json](HX_PUBLISHED_RESULT_RECHECK.json)和[INITIAL](HX_PUBLISHED_RESULT_RECHECK_INITIAL.json)。复核源码与复现输入布局见[hx_review](hx_review/README.md)。
+
+
+## 10. 新公开 Stem 恢复材料：原结果与只读复核
+
+固定读取提交22a62c087c762fca659cab72eca42a950763a31f。当前35文件和历史589c5815的102文件全部按Git blob与SHA256核对；INPUTS、BASELINES、EPISODES三份gzip逐条读取，1,536条记录为768个独立镜像对，重算102个actor×family汇总。实际F32编辑为transition的12个字，168个参数总数不变。38项保存记录检查通过；本次forward/随机/训练/HIA/provider执行均为0。
+
+原numeric_base与numeric_h25任务保持门均失败：二者markov_iid相对原HCSN fast回退4.6875pp，h25另在high_hazard回退3.90625pp。均值和两者相同的1,362/1,536正确总数不覆盖逐族门。新增独立样本为0。原300.874901493秒已包含275.277742433秒baseline子进程，不能相加。
+
+原native摘要报告95次owned调用，其中60次Q30资格与35次集成，另9个admission cases不计入。旧438资格未继承；本次未取得该公开目录之外的原image/call logs，属于保存摘要和源字节审核。原semantic的rounded-reset mean展示上界比精确序列化端点误差小4.649912e−111；精确端点重算仍远低6.6e−6原门，接受结果不变。
+
+R5 nonnegative posterior的固定保存观察仍为UNKNOWN：取消意图不等于已终止/释放，LP调用次数为null，不填0。本次未fresh查询或重新派发。完整解释及实际标准库检查器见[STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md](STEM_RECOVERY_PUBLISHED_RECHECK_ZH.md)与[stem_review/README.md](stem_review/README.md)。
+
+## 11. 持续反馈与参数写入包围：数学复核
+
+本轮重新检查有限时间Volterra索引、再生卷积条件、饱和尾的三相分类及正均值积分，提出严格负c写入区间的频率上下界，并经独立公式审查。固定D/ε/L/a/h、固定c模型族是必要条件；有界静态内区余项进入额外指数界。时间离散、在线时变耦合和参数切换后的非再生状态另立义务。
+
+后续固定d4ab74e的R8 rate_core.py和理论已读：反向正一阶系统、32阶有理残差、完整52次残差项、固定c盒与返回浮点舍入有明确实现；STATUS仍为source_under_review/scientific_runs=0。未运行该core、积分、求根、随机过程或native写入，不报告新的数值资格。公式对象与实现计划见[HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md](HCSN_FEEDBACK_INTERFACE_REVIEW_ZH.md)。
+
+## 12. 原HIA请求后续只读观察
+
+UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UNKNOWN。一次误去除末尾换行的观察被幂等绑定拒绝，随后已按原字节恢复观察；该拒绝没有产生新操作。安装能力manifest的发现不改变原任务状态。26-op仍无native admission/execution。原请求身份、完整回执和执行环境保存在私密证据，公开结论不推测未返回的终态。

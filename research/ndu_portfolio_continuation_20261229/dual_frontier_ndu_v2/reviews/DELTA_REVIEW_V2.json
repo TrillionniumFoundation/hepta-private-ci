@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.dual-frontier-ndu.independent-delta-review.v2",
+  "status": "PASS_THEORY_SOURCE_ONLY_WITH_SCOPE",
+  "reviewer": "general_ndu_solver",
+  "author": "ROOT",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope": "Independent full reading of the two revised immutable texts and exact textual/JSON comparisons with preserved V1. This is not a fresh identity assertion for a not-yet-supplied complete V2 package.",
+  "sources": [
+    {
+      "version": 1,
+      "path": "DUAL_FRONTIER_NDU_V1_ZH.md",
+      "git_blob": "552b4f003a1b05cc24b799984d7cefd21c26b4cd",
+      "bytes": 13233,
+      "sha256": "35c49c1b878dc08d13ec5eb80a4feef89ef230080ddb2d517b88030708bbb0a0"
+    },
+    {
+      "version": 2,
+      "path": "DUAL_FRONTIER_NDU_V2_ZH.md",
+      "git_blob": "eee0195ffac58c9de28518ca143a0440d7709c10",
+      "bytes": 15319,
+      "sha256": "2a50d1ebc8145e26c55c15e086cfb7886fa513e974b548a8367f7d1fb3110513",
+      "lines": 274
+    },
+    {
+      "version": 1,
+      "path": "PREIMPLEMENTATION_CONTRACT_V1.json",
+      "git_blob": "667145175b8379a48b077b3553fac152f09b5e80"
+    },
+    {
+      "version": 2,
+      "path": "PREIMPLEMENTATION_CONTRACT_V2.json",
+      "git_blob": "91aeb40f4cb3ed25d2902b204ba50a2c4b357c42",
+      "bytes": 4456,
+      "sha256": "f6e06bca9f148e37b011ee20ec1e8ec929c21c649af4984578d83ed111c83d3c",
+      "lines": 95
+    }
+  ],
+  "preserved_v1_review": {
+    "git_blob": "ca46455b4d24356cdc668565308f42a66b178252",
+    "status": "BLOCKED_R1_INTERVAL_DOMAIN",
+    "manifest": "1405eb59250ff476c514903d95a365dacc270269",
+    "identity": "32df676df04c34a02383a74fb7f33fc3323d90e3",
+    "manual_checks": 30,
+    "metadata_checks": 92
+  },
+  "exact_delta": {
+    "paper_unchanged_sections": [
+      {
+        "section": "## 1.",
+        "exact": true
+      },
+      {
+        "section": "## 2.",
+        "exact": true
+      },
+      {
+        "section": "## 3.",
+        "exact": true
+      },
+      {
+        "section": "## 4.",
+        "exact": true
+      },
+      {
+        "section": "## 5.",
+        "exact": true
+      },
+      {
+        "section": "## 7.",
+        "exact": true
+      },
+      {
+        "section": "## 8.",
+        "exact": true
+      }
+    ],
+    "paper_modified_parts": [
+      "status paragraph",
+      "Section6 numerical interval scope and new Section6.1 exact counterexample"
+    ],
+    "contract_changed_top_fields": [
+      "schema",
+      "status",
+      "interval_mode",
+      "future_qualification"
+    ],
+    "allowed_changed_top_fields": [
+      "schema",
+      "status",
+      "interval_mode",
+      "future_qualification"
+    ],
+    "changed_fields_exactly_expected": true,
+    "contract_unchanged_fields": [
+      {
+        "field": "fixed_scope",
+        "exact": true
+      },
+      {
+        "field": "record",
+        "exact": true
+      },
+      {
+        "field": "conditions",
+        "exact": true
+      },
+      {
+        "field": "recursion",
+        "exact": true
+      },
+      {
+        "field": "extra_error",
+        "exact": true
+      },
+      {
+        "field": "structure",
+        "exact": true
+      },
+      {
+        "field": "bindings",
+        "exact": true
+      },
+      {
+        "field": "actual",
+        "exact": true
+      },
+      {
+        "field": "execution_authorized",
+        "exact": true
+      },
+      {
+        "field": "natural_calibration",
+        "exact": true
+      },
+      {
+        "field": "encoder_sufficiency",
+        "exact": true
+      },
+      {
+        "field": "native_HIA_or_cell_owner",
+        "exact": true
+      },
+      {
+        "field": "global_shared_weight_optimality",
+        "exact": true
+      }
+    ],
+    "original_future_cases_preserved": true,
+    "new_future_cases": [
+      "Closed-box intersection before every endpoint backup; reject empty intersections; exact Section 6.1 counterexample with raw upper (64,0).",
+      "Use opposite nonoverlap directions for uncertain error dominance; do not infer upper dominance by comparing only error upper endpoints."
+    ]
+  },
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS",
+      "finding": "R1 closed: all child enclosures intersect [-M,0] before any backup or pruning; an empty intersection is rejected."
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "finding": "The independently enclosed parent is intersected with the proved invariant box at every level, rather than clipping only at the root."
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "finding": "The endpoint inequality now uses one verified nonnegative normalized q. Uncertain probabilities are explicitly outside this rule."
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "finding": "F-minus uses eU_new<=eL_old and F-plus uses eL_new>=eU_old, both together with vL_new>=vU_old."
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "finding": "For fixed nonnegative q, parent e lower/upper bounds propagate corresponding child and g endpoints with outward directions; e remains uncapped."
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "finding": "Both true-value endpoints use E(eU): lower vL-E(eU), upper vU+E(eU). This is conservative coverage, distinct from actual-coordinate dominance."
+    },
+    {
+      "id": "D07",
+      "status": "PASS",
+      "finding": "Inductively retained records cover each original policy in the appropriate actual-coordinate order. The maximum conservative upper bound of F-plus therefore still bounds the true global optimum; the selected F-minus policy attains its reported lower bound."
+    },
+    {
+      "id": "D08",
+      "status": "PASS",
+      "finding": "Exact Eq12 remains limited to exact coordinates. Revised text explicitly disclaims exact maximization/preservation of all original numerical endpoints, whose outward widths may vary."
+    },
+    {
+      "id": "D09",
+      "status": "PASS",
+      "finding": "The retained rational counterexample has mu=1/16, V=1023/256 and false raw upper=(17-sqrt1279)/32<0; intersection gives both children[0,0]. Hand proof only."
+    },
+    {
+      "id": "D10",
+      "status": "PASS",
+      "finding": "Sections1-5 and7-8 are byte-exact. Original two rational examples, complete policy/pasting/common-event assumptions and1088 mathematical-backup scope are unchanged."
+    },
+    {
+      "id": "D11",
+      "status": "PASS",
+      "finding": "Contract adds the domain, opposite error directions and two future cases; original scope, recursion, actual zero counters and all null/open claims remain unchanged."
+    },
+    {
+      "id": "D12",
+      "status": "PASS",
+      "finding": "V1 blocked review and immutable originals are retained. This acceptance does not overwrite the earlier defect or authorize implementation/science."
+    }
+  ],
+  "mandatory_findings_remaining": [],
+  "boundary": "Value/error enclosures, numerical outward arithmetic, physical calibration and E0 validity remain prerequisites of future implementation. No implementation, numerical convergence, natural calibration or shared-weight optimum is certified here.",
+  "actual": {
+    "AST": 0,
+    "import": 0,
+    "candidate": 0,
+    "reference": 0,
+    "numerical": 0,
+    "tests": 0,
+    "model": 0,
+    "native": 0,
+    "provider": 0,
+    "git_ref_mutations": 0
+  },
+  "original_sources_modified": false,
+  "execution_authorized": false
+}

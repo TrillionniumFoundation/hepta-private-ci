@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.hcsn.nonnegative-posterior-recovery-observation.v2",
+  "request_id": "hcsn-nonnegative-posterior-a0f26b0d-20261231-colab-v1",
+  "adapter_job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+  "source_commit": "a0f26b0d7d3348697b6d3c2f37f0d4451416f6e7",
+  "previous_pending_commit": "82ecbc6bd4c2ef4afcc537b65f900722ff9a2d89",
+  "last_router_observation_utc": "2026-12-31T11:01:45.738750+00:00",
+  "router_state": "RECONCILIATION_REQUIRED",
+  "normal_stream_reads": [
+    {
+      "stream": "stdout",
+      "job_id": "1a2cbc43606-13a23-3c15",
+      "control_exit": 2,
+      "error": "FileNotFoundError",
+      "scientific_bytes_observed": null
+    },
+    {
+      "stream": "stderr",
+      "job_id": "1a2cbc43fbd-13a23-3c18",
+      "control_exit": 2,
+      "error": "FileNotFoundError",
+      "scientific_bytes_observed": null
+    }
+  ],
+  "official_api_review": {
+    "adapter_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+    "manager_sha256": "1235eeaae7e373d1fef49b3ce977853757b953842d4a1d5d8312ee3cf36c1964",
+    "read": "Normal run read can return original nonterminal bytes marked unverified. Both original streams were absent.",
+    "cancel": "Persists the original cancellation intent and PUTs an identity-bound cancel.request.json. It neither executes science nor removes artifacts. A PUT is not stop evidence.",
+    "release": "Normal release rejects active or unknown ledger rows before any provider unassign.",
+    "close_unstarted": "Requires zero dispatch attempts and no dispatch event; this original request has one and is ineligible.",
+    "terminal_requirement": "Identity-verified terminal receipt and stopped process-group evidence are required before normal collect/release."
+  },
+  "scientific_submit_calls": 1,
+  "scientific_replays": 0,
+  "scientific_lp_calls": null,
+  "scientific_outcome": "unknown",
+  "scientific_archive_observed": false,
+  "resource_release_confirmed": false,
+  "no_ledger_runtime_dispatcher_profile_or_ssh_changes": true,
+  "scope": "Official cancellation of the original job and one subsequent inspect; no science dispatch. Original scientific counts remain null. No high-frequency repetition of unchanged absence observations.",
+  "pre_cancel_elapsed_wall_from_dispatch_seconds": 536.6300270557404,
+  "elapsed_is_observation_time_not_actual_scientific_runtime": true,
+  "cancel": {
+    "control_job_id": "1a2cbc5df22-13a23-3c58",
+    "control_exit_code": 0,
+    "original_job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+    "cancel_requested_at": 1798715073.7374105,
+    "state": "unknown",
+    "submit_attempts": 1,
+    "error_code": "RuntimeError",
+    "refresh_error": "ReadTimeout",
+    "cloud_execution_stopped": false,
+    "cloud_receipt": null,
+    "marker_delivery_confirmed": false,
+    "cancel_intent_persisted": true,
+    "scientific_resubmission": false,
+    "artifact_deletion": false
+  },
+  "post_cancel_original_inspection": {
+    "control_job_id": "1a2cbcdc0b2-13a23-3d77",
+    "utc": "2026-12-31T11:13:16.846565+00:00",
+    "router_state": "RECONCILIATION_REQUIRED",
+    "adapter_state": "unknown",
+    "cloud_execution_stopped": false,
+    "submit_attempts": 1,
+    "artifacts": {}
+  },
+  "next_action": "Only recover the original request after new evidence or provider restoration; normal collect/release requires the original verified terminal receipt. No replay, ledger rewrite or force-release.",
+  "owned_resource_last_fresh_observation_utc": "2026-12-31T10:59:57.849661+00:00",
+  "new_saved_record_analysis": {
+    "source_commit": "56294c9774ef14fb0fb5a409c592410b082750a3",
+    "execution_id": "a56d1976-1d8c-4bc8-967e-2a6f25246183",
+    "lp_calls": 0,
+    "scientific_outcomes_kept_separate": true
+  }
+}

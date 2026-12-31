@@ -1,0 +1,10 @@
+// Append after the pinned occupancy and calibrated-history exports; do not replace lib.rs.
+mod research_terminal_kernel;
+pub use research_terminal_kernel::ResearchTerminalKernelCompatibilityV1;
+pub use research_terminal_kernel::ResearchTerminalKernelErrorV1;
+pub use research_terminal_kernel::ResearchTerminalKernelFailureV1;
+pub use research_terminal_kernel::ResearchTerminalKernelHistoryPlanV1;
+pub use research_terminal_kernel::ResearchTerminalKernelModelV1;
+pub use research_terminal_kernel::ResearchTerminalKernelRowV1;
+pub use research_terminal_kernel::ResearchTerminalKernelWorkV1;
+pub use research_terminal_kernel::solve_research_terminal_kernel_history_controlled_v1;
