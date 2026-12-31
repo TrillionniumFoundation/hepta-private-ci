@@ -24,14 +24,14 @@ ZH=r"[\u4e00-\u9fff]"
 PRONOUN=r"\b(?:it|he|she|they|him|her|them|its|their)\b|他|她|它|该设备|该盘|此人|该组"
 FIRST_PAIR=r"\bformer\b|前者"
 LAST_PAIR=r"\blatter\b|后者"
-ORDINAL={"first":1,"second":2,"third":3,"fourth":4,"fifth":5,"sixth":6,"seventh":7,"eighth":8,
+ORDINAL_INDEX={"first":1,"second":2,"third":3,"fourth":4,"fifth":5,"sixth":6,"seventh":7,"eighth":8,
          **{"第"+s:i+1 for i,s in enumerate("一二三四五六七八")}}
 ORDER=re.compile(r"\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth)\b|第[一二三四五六七八]")
 def symbolic(s):
     if found(FIRST_PAIR,s):return Ref(FORMER)
     if found(LAST_PAIR,s):return Ref(LATTER)
     m=ORDER.search(s)
-    if m:return Ref(ORDINAL,rank=ORDINAL[m[0]])
+    if m:return Ref(ORDINAL,rank=ORDINAL_INDEX[m[0]])
     if found(PRONOUN,s):return Ref(SINGULAR)
     return None
 
