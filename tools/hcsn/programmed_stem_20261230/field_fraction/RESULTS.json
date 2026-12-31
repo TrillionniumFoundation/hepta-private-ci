@@ -1,0 +1,704 @@
+[
+ {
+  "ablation": {
+   "neutralized": {
+    "add": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    },
+    "all": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    },
+    "mul": {
+     "rejected": 3,
+     "values": [
+      null,
+      null,
+      null,
+      "2/3",
+      "1/3"
+     ]
+    },
+    "sub": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    }
+   },
+   "original": [
+    "1",
+    "-2",
+    [
+     "-3",
+     "2"
+    ],
+    "2/3",
+    "1/3"
+   ],
+   "restored": true
+  },
+  "aggregate": {
+   "add": 1039,
+   "calls": 3212,
+   "capacity": 34,
+   "digit_add": 956600,
+   "digit_mul": 426823,
+   "digit_sub": 1131494,
+   "div": 29580,
+   "euclidean_divisions": 23777,
+   "gcd": 7861,
+   "invalid": 27,
+   "last_batch": {
+    "add": 614,
+    "calls": 2508,
+    "capacity": 28,
+    "digit_add": 748346,
+    "digit_mul": 338070,
+    "digit_sub": 904777,
+    "div": 20497,
+    "euclidean_divisions": 17097,
+    "gcd": 5390,
+    "invalid": 0,
+    "mul": 6050,
+    "native": 0,
+    "nondecimal": 0,
+    "ok": 2370,
+    "rational_nodes": 2508,
+    "skipped_nodes": 0,
+    "sub": 640,
+    "zero": 110
+   },
+   "last_status": "ok",
+   "mul": 9179,
+   "native": 0,
+   "nondecimal": 6,
+   "ok": 2973,
+   "rational_nodes": 3312,
+   "skipped_nodes": 35,
+   "sub": 903,
+   "zero": 172
+  },
+  "batch": {
+   "add": 614,
+   "calls": 2508,
+   "capacity": 28,
+   "digit_add": 748346,
+   "digit_mul": 338070,
+   "digit_sub": 904777,
+   "div": 20497,
+   "euclidean_divisions": 17097,
+   "gcd": 5390,
+   "invalid": 0,
+   "mul": 6050,
+   "native": 0,
+   "nondecimal": 0,
+   "ok": 2370,
+   "rational_nodes": 2508,
+   "skipped_nodes": 0,
+   "sub": 640,
+   "zero": 110
+  },
+  "cases": {
+   "boundary": 14,
+   "fresh": 80,
+   "grid": 324
+  },
+  "digest": "c6265ea3b59cc2c97464cae56c19be8fc1240781dc22a6c5027175b6af57a385",
+  "display": {
+   "exact": 9,
+   "refusal": 5
+  },
+  "divmod": {
+   "capacity": 3,
+   "exact": 90,
+   "remainder": 270,
+   "zero": 55
+  },
+  "examples": [
+   [
+    [
+     "mul",
+     [
+      "div",
+      "1",
+      "3"
+     ],
+     "3"
+    ],
+    "1"
+   ],
+   [
+    [
+     "sub",
+     [
+      "add",
+      "1/3",
+      "1/6"
+     ],
+     "1/2"
+    ],
+    "0"
+   ],
+   [
+    [
+     "mul",
+     [
+      "rdiv",
+      "-7",
+      "11"
+     ],
+     [
+      "sub",
+      "-3",
+      "4"
+     ]
+    ],
+    "11"
+   ],
+   [
+    [
+     "div",
+     [
+      "mul",
+      [
+       "div",
+       "-1",
+       "3"
+      ],
+      "9"
+     ],
+     "-4"
+    ],
+    "3/4"
+   ],
+   [
+    [
+     "mul",
+     [
+      "div",
+      "-1",
+      "0"
+     ],
+     "0"
+    ],
+    null
+   ],
+   [
+    [
+     "sub",
+     [
+      "add",
+      "9999999999999999999999999999999999999999999999999999999999999999",
+      "1"
+     ],
+     "9999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    null
+   ],
+   [
+    [
+     "add",
+     [
+      "div",
+      "0.1",
+      "0.3"
+     ],
+     "-1/3"
+    ],
+    "0"
+   ],
+   [
+    [
+     "sub",
+     [
+      "div",
+      "1",
+      "3"
+     ],
+     [
+      "div",
+      "1",
+      "2"
+     ]
+    ],
+    "-1/6"
+   ]
+  ],
+  "fibonacci_euclidean_divisions": 305,
+  "identity": {
+   "asm": "03471e4be1717ceab485fbaba8c49d4eed4b459318922bf7ca51cb988fd03bd3",
+   "core": "aadbbd876306731e7dc2cef9b0c5ab2e0bb15ad1a520f988b4e9327db048f8bc",
+   "elf": "31ccf1d58f8858aa800d63cbb65697de334b33dcb37c88a4472e31a3ae8d7cc2",
+   "kind": "cell",
+   "model": "3ce20f360358aec03eac1b00556a44e71a38da3977ecba4c9bef9826664b7287",
+   "object": "6eea57dbe5445edad7bed6746a8381bcc18aaed440df0ba84f500272ac9e7ba7",
+   "source": "0be0ce6d4cfa0cfb6242db5cc5ed469f65275ec991c52a401752f198b542548d"
+  },
+  "invalid_literals": 26,
+  "limits": {
+   "accepted_depth": 12,
+   "accepted_operations": 63,
+   "cancellation_digits": 129,
+   "large_remainder_refused": true,
+   "left_refusal_skipped_sibling": true,
+   "reduced": "9999999999999999999999999999999999999999999999999999999999999999/4999999999999999999999999999999999999999999999999999999999999999"
+  },
+  "nested": {
+   "fraction": 205,
+   "integer": 17,
+   "refused": 2
+  },
+  "operations": {
+   "add": {
+    "fraction": 351,
+    "integer": 60,
+    "refused": 7
+   },
+   "diff": {
+    "fraction": 345,
+    "integer": 68,
+    "refused": 5
+   },
+   "div": {
+    "fraction": 271,
+    "integer": 90,
+    "refused": 57
+   },
+   "mul": {
+    "fraction": 279,
+    "integer": 132,
+    "refused": 7
+   },
+   "rdiv": {
+    "fraction": 272,
+    "integer": 89,
+    "refused": 57
+   },
+   "sub": {
+    "fraction": 345,
+    "integer": 68,
+    "refused": 5
+   }
+  },
+  "signed_divmod": [
+   {
+    "answer": [
+     "-3",
+     "2"
+    ],
+    "x": "-7",
+    "y": "3"
+   },
+   {
+    "answer": [
+     "-2",
+     "1"
+    ],
+    "x": "7",
+    "y": "-3"
+   },
+   {
+    "answer": [
+     "3",
+     "2"
+    ],
+    "x": "-7",
+    "y": "-3"
+   },
+   {
+    "answer": [
+     "2",
+     "1"
+    ],
+    "x": "7",
+    "y": "3"
+   },
+   {
+    "answer": [
+     "-1",
+     "7/6"
+    ],
+    "x": "-1/3",
+    "y": "3/2"
+   },
+   {
+    "answer": [
+     "1",
+     "1/6"
+    ],
+    "x": "-0.5",
+    "y": "-2/3"
+   }
+  ]
+ },
+ {
+  "ablation": {
+   "neutralized": {
+    "add": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    },
+    "all": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    },
+    "mul": {
+     "rejected": 3,
+     "values": [
+      null,
+      null,
+      null,
+      "2/3",
+      "1/3"
+     ]
+    },
+    "sub": {
+     "rejected": 4,
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      "1/3"
+     ]
+    }
+   },
+   "original": [
+    "1",
+    "-2",
+    [
+     "-3",
+     "2"
+    ],
+    "2/3",
+    "1/3"
+   ],
+   "restored": true
+  },
+  "aggregate": {
+   "add": 1039,
+   "calls": 3212,
+   "capacity": 34,
+   "digit_add": 956600,
+   "digit_mul": 426823,
+   "digit_sub": 1131494,
+   "div": 29580,
+   "euclidean_divisions": 23777,
+   "gcd": 7861,
+   "invalid": 27,
+   "last_batch": {
+    "add": 614,
+    "calls": 2508,
+    "capacity": 28,
+    "digit_add": 748346,
+    "digit_mul": 338070,
+    "digit_sub": 904777,
+    "div": 20497,
+    "euclidean_divisions": 17097,
+    "gcd": 5390,
+    "invalid": 0,
+    "mul": 6050,
+    "native": 0,
+    "nondecimal": 0,
+    "ok": 2370,
+    "rational_nodes": 2508,
+    "skipped_nodes": 0,
+    "sub": 640,
+    "zero": 110
+   },
+   "last_status": "ok",
+   "mul": 9179,
+   "native": 0,
+   "nondecimal": 6,
+   "ok": 2973,
+   "rational_nodes": 3312,
+   "skipped_nodes": 35,
+   "sub": 903,
+   "zero": 172
+  },
+  "batch": {
+   "add": 614,
+   "calls": 2508,
+   "capacity": 28,
+   "digit_add": 748346,
+   "digit_mul": 338070,
+   "digit_sub": 904777,
+   "div": 20497,
+   "euclidean_divisions": 17097,
+   "gcd": 5390,
+   "invalid": 0,
+   "mul": 6050,
+   "native": 0,
+   "nondecimal": 0,
+   "ok": 2370,
+   "rational_nodes": 2508,
+   "skipped_nodes": 0,
+   "sub": 640,
+   "zero": 110
+  },
+  "cases": {
+   "boundary": 14,
+   "fresh": 80,
+   "grid": 324
+  },
+  "digest": "c6265ea3b59cc2c97464cae56c19be8fc1240781dc22a6c5027175b6af57a385",
+  "display": {
+   "exact": 9,
+   "refusal": 5
+  },
+  "divmod": {
+   "capacity": 3,
+   "exact": 90,
+   "remainder": 270,
+   "zero": 55
+  },
+  "examples": [
+   [
+    [
+     "mul",
+     [
+      "div",
+      "1",
+      "3"
+     ],
+     "3"
+    ],
+    "1"
+   ],
+   [
+    [
+     "sub",
+     [
+      "add",
+      "1/3",
+      "1/6"
+     ],
+     "1/2"
+    ],
+    "0"
+   ],
+   [
+    [
+     "mul",
+     [
+      "rdiv",
+      "-7",
+      "11"
+     ],
+     [
+      "sub",
+      "-3",
+      "4"
+     ]
+    ],
+    "11"
+   ],
+   [
+    [
+     "div",
+     [
+      "mul",
+      [
+       "div",
+       "-1",
+       "3"
+      ],
+      "9"
+     ],
+     "-4"
+    ],
+    "3/4"
+   ],
+   [
+    [
+     "mul",
+     [
+      "div",
+      "-1",
+      "0"
+     ],
+     "0"
+    ],
+    null
+   ],
+   [
+    [
+     "sub",
+     [
+      "add",
+      "9999999999999999999999999999999999999999999999999999999999999999",
+      "1"
+     ],
+     "9999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    null
+   ],
+   [
+    [
+     "add",
+     [
+      "div",
+      "0.1",
+      "0.3"
+     ],
+     "-1/3"
+    ],
+    "0"
+   ],
+   [
+    [
+     "sub",
+     [
+      "div",
+      "1",
+      "3"
+     ],
+     [
+      "div",
+      "1",
+      "2"
+     ]
+    ],
+    "-1/6"
+   ]
+  ],
+  "fibonacci_euclidean_divisions": 305,
+  "identity": {
+   "asm": "f6bad6a3ef8fccd8be7ab26a91603314cbc4f2ada1cde3314fa98138ac320458",
+   "core": "5ffa556d683668c495196bd3c61098c5f9bc40255a0a849506dea68fe2d9fbb7",
+   "elf": "724666aa6cbd3ea748261af9e00a5e86755b886c70f87111a659f71fa0e8ad37",
+   "full_plane": "de90d0f5a7edd5b366a5abcec19084e83d7270b4a184617316d6a45301502e28",
+   "kind": "1B",
+   "manifest": "24ea2d34195a44b4524bafd63c3a0740d0b7772347a6060d379bc0aabd093be2",
+   "model": "43e4f47962a74ddc242de4a40e6e1c5cee22ac4d61274f8e72d925982243a9e6",
+   "object": "d73598a90c1a93cb970288bc39c9a784da8f55fdb218834a7f4030bc5646e2af",
+   "source": "60437e0e5d8850d970ee7ef82bf723be78a18f2c812a3290e4c2a025cd413bb7"
+  },
+  "invalid_literals": 26,
+  "limits": {
+   "accepted_depth": 12,
+   "accepted_operations": 63,
+   "cancellation_digits": 129,
+   "large_remainder_refused": true,
+   "left_refusal_skipped_sibling": true,
+   "reduced": "9999999999999999999999999999999999999999999999999999999999999999/4999999999999999999999999999999999999999999999999999999999999999"
+  },
+  "nested": {
+   "fraction": 205,
+   "integer": 17,
+   "refused": 2
+  },
+  "operations": {
+   "add": {
+    "fraction": 351,
+    "integer": 60,
+    "refused": 7
+   },
+   "diff": {
+    "fraction": 345,
+    "integer": 68,
+    "refused": 5
+   },
+   "div": {
+    "fraction": 271,
+    "integer": 90,
+    "refused": 57
+   },
+   "mul": {
+    "fraction": 279,
+    "integer": 132,
+    "refused": 7
+   },
+   "rdiv": {
+    "fraction": 272,
+    "integer": 89,
+    "refused": 57
+   },
+   "sub": {
+    "fraction": 345,
+    "integer": 68,
+    "refused": 5
+   }
+  },
+  "signed_divmod": [
+   {
+    "answer": [
+     "-3",
+     "2"
+    ],
+    "x": "-7",
+    "y": "3"
+   },
+   {
+    "answer": [
+     "-2",
+     "1"
+    ],
+    "x": "7",
+    "y": "-3"
+   },
+   {
+    "answer": [
+     "3",
+     "2"
+    ],
+    "x": "-7",
+    "y": "-3"
+   },
+   {
+    "answer": [
+     "2",
+     "1"
+    ],
+    "x": "7",
+    "y": "3"
+   },
+   {
+    "answer": [
+     "-1",
+     "7/6"
+    ],
+    "x": "-1/3",
+    "y": "3/2"
+   },
+   {
+    "answer": [
+     "1",
+     "1/6"
+    ],
+    "x": "-0.5",
+    "y": "-2/3"
+   }
+  ]
+ }
+]
