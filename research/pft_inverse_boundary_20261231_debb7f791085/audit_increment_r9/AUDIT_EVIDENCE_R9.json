@@ -1,0 +1,240 @@
+{
+  "schema": "pft.cross-repository-audit-r9.v1",
+  "scope": "Fixed-ref incremental inventory and selected full mathematical/source reviews; not a semantic audit of every changed file.",
+  "main_tip_observation_utc": "2026-12-31 21:28:40 UTC",
+  "main_tips": [
+    {
+      "repository": "hepta-private-ci",
+      "sha": "fdaa8797b3fc7a69c9d6d5d5f6c9c883b85166a8"
+    },
+    {
+      "repository": "hepta-papers",
+      "sha": "d627651b9670ccaa291eab4f1e040e99c467f9c4"
+    },
+    {
+      "repository": "Hepta",
+      "sha": "9a26894ff9da20a9da97e616205b28c9f58c65ad"
+    },
+    {
+      "repository": "hepta-runtime",
+      "sha": "e8ae5b5fd2dbf8ced7c7a443581cf4556198efed"
+    },
+    {
+      "repository": "HeptaTorch",
+      "sha": "6494132b7515fc587a609c150dd7dcf75587f4ce"
+    },
+    {
+      "repository": "heptatrader",
+      "sha": "51bb798efd594d556bd13e6ba0c64b165986656a"
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+    }
+  ],
+  "torch_inventory": {
+    "base": "1842ad54400049763646e0c9727b2e4121544925",
+    "head": "6494132b7515fc587a609c150dd7dcf75587f4ce",
+    "changed_files": 643,
+    "added": 641,
+    "modified": 2,
+    "removed": 0,
+    "tree_pairs": 115,
+    "unique_trees": 129,
+    "remaining": 0,
+    "semantic_all_changed_bodies": false
+  },
+  "ci_observations": [
+    {
+      "id": 53033591531,
+      "head_sha": "5df7a9d5a09760d514a36df74ff45b8c2cd06876",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-31T20:29:54Z",
+      "updated_at": "2026-12-31T20:29:54Z",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/actions/runs/53033591531"
+    },
+    {
+      "id": 53015340656,
+      "head_sha": "84080c3b85bf70be2fa73ae957f016853b077487",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-31T18:16:12Z",
+      "updated_at": "2026-12-31T20:02:36Z",
+      "url": "https://github.com/TrillionniumFoundation/HeptaTorch/actions/runs/53015340656"
+    },
+    {
+      "id": 52992067963,
+      "head_sha": "09ec47190688310adff9b43b14dc4bf64873669d",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-31T15:37:27Z",
+      "updated_at": "2026-12-31T17:40:04Z",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52992067963"
+    }
+  ],
+  "new_root_theory": {
+    "commit": "83c311a025fcfb37aa81a824a32546154538db07",
+    "readback": [
+      {
+        "path": "single_readout_closed_form_v1/SINGLE_READOUT_STRUCTURAL_CLOSED_FORM_ZH.md",
+        "status": "fulfilled",
+        "match": true,
+        "blob": "af1b14b4ab47ab651ac401c9a7f4a5f66062486f"
+      },
+      {
+        "path": "inexact_structural_pdhg_v1/INEXACT_PDHG_FINITE_GAP_ZH.md",
+        "status": "fulfilled",
+        "match": true,
+        "blob": "edde5b1e76d03e6409d93b2213c0b045fbbc5bc1"
+      },
+      {
+        "path": "inexact_structural_pdhg_v1/ROOT_INDEPENDENT_REVIEW_ZH.md",
+        "status": "fulfilled",
+        "match": true,
+        "blob": "1dcbf782e4e240eb5700bb7a135a884d0247050b"
+      }
+    ]
+  },
+  "native_raw_f64_bank4": {
+    "protocol_sha256": "57e165464b66594ed71a6f4387d67a20837ea148a0499d8cffe1594044f4f6cb",
+    "root_read_scope": "Full actual result, all samples, terminal/process/COST and four phase terminal/COST from persisted observed receipts. No complete raw allocation, oracle, or SO reread.",
+    "phases": [
+      {
+        "phase": "prepare",
+        "result_bytes": 2057,
+        "result_sha256": "4426d0daf89760474daa67b88865aeb3da8458de464c167e7f9f11d5fb5c84a4",
+        "exit_code": 0,
+        "terminal_confirmed": true,
+        "remaining_live_owned_members": [],
+        "children_cpu_seconds": {
+          "complete_supervisor_cost": true,
+          "scope": "reaped supervisor and recursively reaped bounded phase child; build additionally includes its owned compiler/linker",
+          "system_delta": 0.167121,
+          "total_delta": 0.387414,
+          "user_delta": 0.220293
+        },
+        "wall_seconds": 0.4580137669981923
+      },
+      {
+        "phase": "build",
+        "result_bytes": 14261,
+        "result_sha256": "5ff37cd19342cc2b6a2343433ec913e947a306a117e6d59fa42ca08bd7cefff8",
+        "exit_code": 0,
+        "terminal_confirmed": true,
+        "remaining_live_owned_members": [],
+        "children_cpu_seconds": {
+          "complete_supervisor_cost": true,
+          "scope": "reaped supervisor and recursively reaped bounded phase child; build additionally includes its owned compiler/linker",
+          "system_delta": 0.220161,
+          "total_delta": 1.049324,
+          "user_delta": 0.829163
+        },
+        "wall_seconds": 1.1199702020094264
+      },
+      {
+        "phase": "qualify",
+        "result_bytes": 68171,
+        "result_sha256": "e3d61509d0798c500c48f666a627e93ff303285ddc1a342de32db0e5f8da6734",
+        "exit_code": 0,
+        "terminal_confirmed": true,
+        "remaining_live_owned_members": [],
+        "children_cpu_seconds": {
+          "complete_supervisor_cost": true,
+          "scope": "reaped supervisor and recursively reaped bounded phase child; build additionally includes its owned compiler/linker",
+          "system_delta": 0.23493,
+          "total_delta": 0.537349,
+          "user_delta": 0.302419
+        },
+        "wall_seconds": 0.9113344660145231
+      },
+      {
+        "phase": "actual",
+        "result_bytes": 36491,
+        "result_sha256": "4455b42ef22a6fd5ea49f082d1041474d4c4bf3e0eee5b480fa39a12f03222a0",
+        "exit_code": 0,
+        "terminal_confirmed": true,
+        "remaining_live_owned_members": [],
+        "children_cpu_seconds": {
+          "complete_supervisor_cost": true,
+          "scope": "reaped supervisor and recursively reaped bounded phase child; build additionally includes its owned compiler/linker",
+          "system_delta": 0.19248099999999999,
+          "total_delta": 0.451588,
+          "user_delta": 0.259107
+        },
+        "wall_seconds": 0.6461778699886054
+      }
+    ],
+    "recursive_child_cpu_sum": 2.425675,
+    "observed_phase_wall_sum": 3.135496305010747,
+    "ratios": [
+      {
+        "parent": "configured_parent",
+        "sample_size": 4,
+        "ratio": 1.5121113668743305,
+        "medians": {
+          "native_raw_f64_bank4": {
+            "including_serialization_cpu_ns": 2469727,
+            "including_serialization_wall_ns": 2206547,
+            "path_cpu_ns": 1974819,
+            "path_wall_ns": 2025664,
+            "serialization_wall_ns": 180883
+          },
+          "python_columnsum": {
+            "including_serialization_cpu_ns": 1268343.5,
+            "including_serialization_wall_ns": 1589658.5,
+            "path_cpu_ns": 984896.5,
+            "path_wall_ns": 1416169,
+            "serialization_wall_ns": 173219
+          },
+          "python_rowwise": {
+            "including_serialization_cpu_ns": 1092223.5,
+            "including_serialization_wall_ns": 1459249,
+            "path_cpu_ns": 1092223.5,
+            "path_wall_ns": 1288439.5,
+            "serialization_wall_ns": 170809.5
+          }
+        },
+        "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9"
+      },
+      {
+        "parent": "latest_retained",
+        "sample_size": 4,
+        "ratio": 1.4464407487022912,
+        "medians": {
+          "native_raw_f64_bank4": {
+            "including_serialization_cpu_ns": 1998077,
+            "including_serialization_wall_ns": 2173074,
+            "path_cpu_ns": 1247269,
+            "path_wall_ns": 1993944,
+            "serialization_wall_ns": 183793.5
+          },
+          "python_columnsum": {
+            "including_serialization_cpu_ns": 1548564,
+            "including_serialization_wall_ns": 1695757,
+            "path_cpu_ns": 1000065.5,
+            "path_wall_ns": 1508390.5,
+            "serialization_wall_ns": 191078
+          },
+          "python_rowwise": {
+            "including_serialization_cpu_ns": 1289538.5,
+            "including_serialization_wall_ns": 1502359.5,
+            "path_cpu_ns": 975089,
+            "path_wall_ns": 1321256,
+            "serialization_wall_ns": 181103.5
+          }
+        },
+        "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31"
+      }
+    ]
+  },
+  "runtime_state": {
+    "local_executor": "offline observed after completed local work",
+    "first_cloud_prior": "unique execute dispatched; terminal unobserved after tunnel disconnection",
+    "other_cloud_priors": "prepared, not dispatched",
+    "old_science_reexecuted": false,
+    "automations_created": 0,
+    "all_blockers_closed": false,
+    "twenty_hours_claimed": false
+  }
+}
