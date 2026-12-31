@@ -1,0 +1,15 @@
+# 同次实际 Q24、严格 Cell 更新与发布
+
+源21994dc8ca56569a2ed1e15ebbd20df5fa57ac86，tree97d7b1a73d859a6ccb6671a7e5c45d27e1e196be，parent d8302518d26b86e2a4f9ff334f127bf924ec971f。15/15全文及Git blob读回；详见STRICT_COMBINATION_SCOPE.json。Rust/CI/fix/fmt未运行，Git apply-check仅检查补丁适用性。
+
+新增native_q24_learning_fixture.rs经原owner声明/发布语义记录、更新真实参数selection，并从同一实际head artifact独立cold-load第二句柄，供学习host使用。encoder与host不别名同一个mutable head。
+
+strict_combination.rs沿真实current_contract→observe_cell_head→sealed observation.propose把同次两矩阵输出送入原strict CellHeadObservationHost和实际可写CellPartitionOwner。真实未admit owner拒绝；合法候选带精确strict目标变化。重复提案复用同一候选，新增solver/objective次数为零；原encoder工作与WAL回执保留。
+
+native_q24_observed_publication.rs对同一prepared update、轨迹、dataset与source-use同时使用原prepare_update/prepare_trajectories。错误dataset或use拒绝；合法路径显式经过原writer publish、CURRENT、ACK和真实文件冷载。新head generation拒绝旧batch；bundle和Cell state不自动采用。发布前后重验来源，实际撤回Memory grant后续读取拒绝；没有跨Memory/Artifact的全局事务锁。
+
+旧NativeCellState仅提取from_current共用构造，保持SparseConfig width=5、原scope/frontier/admission/预算，activation_index仍与显式action row不同。未改正在修复的根test-root模块布局。
+
+仍是一个原Native capture，未增加teacher请求；顶层10 owner+1真实Native组合，内部控制不计训练样本。fixture参数、响应、issuer、初始head和calibration不代表生产ready或质量。此strict门只检查输出最终整数截断前的原ridge目标，不宣称runtime-SSE双门或任务收益。独立候选评价与采用权限仍缺实际材料。
+
+按QUALIFICATION_ZH.md在未来明确合并SHA上由唯一队列执行just target；旧8c结果不转记本源。精确argument-comment与去self-echo已处理。两生产文件只有参数注释；真实include_bytes源码/runtime指纹会相应改变。未新增依赖或Cargo/Bazel lock、构建图变更。
