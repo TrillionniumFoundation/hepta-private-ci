@@ -1,0 +1,406 @@
+{
+  "archival_scope": {
+    "frozen_source_saved": true,
+    "full_remote_archive_terminal": "UNKNOWN",
+    "missing_current_local_allocation_files": 164,
+    "missing_current_local_synthetic_oracles": 26,
+    "native_image_full_bytes_retrieved": false,
+    "original_archive_replayed": false,
+    "raw_allocation_independent_peer": "PENDING_RETRIEVAL",
+    "returned_receipts_saved": true
+  },
+  "build": {
+    "canonical_core_sha256": "e5a58b887168df964022c580df858ed849b193877e58048c9ea3d658b9d7c011",
+    "exports": [
+      "pft_unit_f64_bytes_gram9"
+    ],
+    "function_frames": {
+      "pft_unit_f64_bytes_gram9": 4800,
+      "unit53_add_bank4": 2208,
+      "unit9_finalize_bank4": 2336
+    },
+    "image": {
+      "bytes": 54776,
+      "sha256": "e4516ff09a2c86171dfed718502428decff1a2df6c432a4a52bf2ab28e254d8b"
+    },
+    "imports": [
+      "abort"
+    ],
+    "machine_text": {
+      "bytes": 41294,
+      "sha256": "5e6bcd4fc0e878746269562ef83129789670ce0f72289455c3c2d12e86507fea"
+    },
+    "parent_death_guarded_linker": false,
+    "self_hosted": false
+  },
+  "counts": {
+    "actual_bigint": 20,
+    "forwards": 0,
+    "models": 0,
+    "native": 82,
+    "official_build": 1,
+    "synthetic_bigint": 26,
+    "training": 0
+  },
+  "limitations": [
+    "This review hashes already returned receipts; native allocation binaries and synthetic oracle files are not present.",
+    "Reported guard/oracle passes are from the original executed harness, not an independent byte replay.",
+    "Four measured samples per method and parent; not statistical inference or full permutation counterbalancing.",
+    "FFI contains the wrapper and entire Core. Raw admission, accumulation and finalization are not individually timed.",
+    "CPU timer samples include zeros and millisecond-scale granularity; the primary metric is frozen total wall time.",
+    "The full remote archival request has unknown terminal state after tunnel loss; no replay was performed.",
+    "No full physical prior, Typed source replacement, distributed or training speedup is established."
+  ],
+  "mean_cost_attribution": [
+    {
+      "FFI_fraction": 0.5895454765244509,
+      "component_admission_accumulation_not_separately_timed": true,
+      "counterfactual_not_prediction": true,
+      "fixed_nonFFI_budget_to_tie_ns": 519286,
+      "mean_gap_ns": 840159,
+      "native_mean_FFI_ns": 1359445,
+      "native_mean_other_host_ns": 758398.75,
+      "native_mean_serialization_ns": 188076.75,
+      "native_mean_total_ns": 2305920.5,
+      "parent": "configured_parent",
+      "python_best_mean_total_ns": 1465761.5,
+      "required_FFI_reduction_fraction": 0.6180161757187677,
+      "required_FFI_speedup": 2.6179119021117456,
+      "serialization_fraction": 0.08156254736449067
+    },
+    {
+      "FFI_fraction": 0.6086125515034503,
+      "component_admission_accumulation_not_separately_timed": true,
+      "counterfactual_not_prediction": true,
+      "fixed_nonFFI_budget_to_tie_ns": 690939.25,
+      "mean_gap_ns": 643265.75,
+      "native_mean_FFI_ns": 1334205,
+      "native_mean_other_host_ns": 677227,
+      "native_mean_serialization_ns": 180775.5,
+      "native_mean_total_ns": 2192207.5,
+      "parent": "latest_retained",
+      "python_best_mean_total_ns": 1548941.75,
+      "required_FFI_reduction_fraction": 0.4821341173208016,
+      "required_FFI_speedup": 1.9310018934370858,
+      "serialization_fraction": 0.08246276869320081
+    }
+  ],
+  "outer_recursive_cpu_seconds_total": 2.425675,
+  "parents": [
+    {
+      "best_predeclared_python_baseline": "python_rowwise",
+      "input_sha256": "db8a846f49cddef99a7b3db29d3cd439e8bd39cb8fbfa2cb053a2b74bade3c94",
+      "medians": {
+        "native_raw_f64_bank4": {
+          "including_serialization_cpu_ns": 2469727,
+          "including_serialization_wall_ns": 2206547,
+          "path_cpu_ns": 1974819,
+          "path_wall_ns": 2025664,
+          "serialization_wall_ns": 180883
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1268343.5,
+          "including_serialization_wall_ns": 1589658.5,
+          "path_cpu_ns": 984896.5,
+          "path_wall_ns": 1416169,
+          "serialization_wall_ns": 173219
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 1092223.5,
+          "including_serialization_wall_ns": 1459249,
+          "path_cpu_ns": 1092223.5,
+          "path_wall_ns": 1288439.5,
+          "serialization_wall_ns": 170809.5
+        }
+      },
+      "native_over_best_python_including_serialization": 1.5121113668743305,
+      "output_bytes": 40652,
+      "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+      "parent": "configured_parent",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    {
+      "best_predeclared_python_baseline": "python_rowwise",
+      "input_sha256": "729fe4f859eec995514bf7f4c827576e29738bdd5c4de2b669d420e58dfd7332",
+      "medians": {
+        "native_raw_f64_bank4": {
+          "including_serialization_cpu_ns": 1998077,
+          "including_serialization_wall_ns": 2173074,
+          "path_cpu_ns": 1247269,
+          "path_wall_ns": 1993944,
+          "serialization_wall_ns": 183793.5
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1548564,
+          "including_serialization_wall_ns": 1695757,
+          "path_cpu_ns": 1000065.5,
+          "path_wall_ns": 1508390.5,
+          "serialization_wall_ns": 191078
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 1289538.5,
+          "including_serialization_wall_ns": 1502359.5,
+          "path_cpu_ns": 975089,
+          "path_wall_ns": 1321256,
+          "serialization_wall_ns": 181103.5
+        }
+      },
+      "native_over_best_python_including_serialization": 1.4464407487022912,
+      "output_bytes": 40653,
+      "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+      "parent": "latest_retained",
+      "shape": [
+        32,
+        32
+      ]
+    }
+  ],
+  "phase_records": [
+    {
+      "inner_cpu_seconds": 0.1876,
+      "inner_wall_seconds": 0.17349134798860177,
+      "native_invocations": 0,
+      "normal_H_complete_durable_exit0": true,
+      "observed_affinity_count": 1,
+      "observed_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          5,
+          6
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          128,
+          128
+        ]
+      },
+      "observed_nice": 15,
+      "observed_owned_group_terminal": true,
+      "observer_self_cpu_seconds": 0.0006326869999999998,
+      "outer_cost": {
+        "bytes": 1437,
+        "sha256": "cfa2025785950c50c0e461c8528c342f4515246c04f271d2a4c648bb9fc495fa"
+      },
+      "outer_recursive_cpu_seconds": 0.387414,
+      "outer_wall_seconds": 0.4580137669981923,
+      "peak_rss_bytes": 51650560,
+      "phase": "prepare",
+      "process": {
+        "bytes": 434,
+        "sha256": "5ff2fe099468f0ba9c875930123f129da4f792f2c9b991fb076086fa6c7601d3"
+      },
+      "result": {
+        "bytes": 2057,
+        "sha256": "4426d0daf89760474daa67b88865aeb3da8458de464c167e7f9f11d5fb5c84a4"
+      },
+      "status": "RAW_F64_BANK4_FIXTURES_PREPARED_NOT_NATIVE",
+      "terminal": {
+        "bytes": 908,
+        "sha256": "b3bfc63c84d8cf0cc96692d9bb5af0d4254eadd6ea575df5902c0767576ca288"
+      }
+    },
+    {
+      "inner_cpu_seconds": 0.7997879999999999,
+      "inner_wall_seconds": 0.782727056008298,
+      "native_invocations": 0,
+      "normal_H_complete_durable_exit0": true,
+      "observed_affinity_count": 1,
+      "observed_limits": {
+        "AS": [
+          1073741824,
+          1073741824
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          30,
+          31
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          128,
+          128
+        ]
+      },
+      "observed_nice": 15,
+      "observed_owned_group_terminal": true,
+      "observer_self_cpu_seconds": 0.0005912590000000002,
+      "outer_cost": {
+        "bytes": 1431,
+        "sha256": "5cd32139f88c9d9d9423474aaeab1995fe490937d2560396fcb0e778b0d1d956"
+      },
+      "outer_recursive_cpu_seconds": 1.049324,
+      "outer_wall_seconds": 1.1199702020094264,
+      "peak_rss_bytes": 56119296,
+      "phase": "build",
+      "process": {
+        "bytes": 438,
+        "sha256": "e26b5953d7dd34ecfcaeb3f6123ef2dba50a521575320ea224025012d81d75e1"
+      },
+      "result": {
+        "bytes": 14261,
+        "sha256": "5ff37cd19342cc2b6a2343433ec913e947a306a117e6d59fa42ca08bd7cefff8"
+      },
+      "status": "RAW_F64_BANK4_HOSTED_DIRECT_NATIVE_BUILT_NOT_EXECUTED",
+      "terminal": {
+        "bytes": 906,
+        "sha256": "6dfc232856bd79d03680ce5e005213500c57b63a8a97fb2950d94bee0980385a"
+      }
+    },
+    {
+      "inner_cpu_seconds": 0.324341,
+      "inner_wall_seconds": 0.5969905339879915,
+      "native_invocations": 72,
+      "normal_H_complete_durable_exit0": true,
+      "observed_affinity_count": 1,
+      "observed_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          20,
+          21
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          128,
+          128
+        ]
+      },
+      "observed_nice": 15,
+      "observed_owned_group_terminal": true,
+      "observer_self_cpu_seconds": 0.0006525120000000009,
+      "outer_cost": {
+        "bytes": 1436,
+        "sha256": "a8c4de5f09c56b4cc395dd4450ee5feda3b36bdd32ac78aaed18e7c31260da29"
+      },
+      "outer_recursive_cpu_seconds": 0.537349,
+      "outer_wall_seconds": 0.9113344660145231,
+      "peak_rss_bytes": 52011008,
+      "phase": "qualify",
+      "process": {
+        "bytes": 436,
+        "sha256": "74a9707e866f034888dc0b96cd1a2ad7bfd655d0b89a7652ee1499635653c1ee"
+      },
+      "result": {
+        "bytes": 68171,
+        "sha256": "e3d61509d0798c500c48f666a627e93ff303285ddc1a342de32db0e5f8da6734"
+      },
+      "status": "RAW_F64_BANK4_FINITE_NATIVE_QUALIFICATION_PASSED",
+      "terminal": {
+        "bytes": 908,
+        "sha256": "5645b81a35e37adaa642ea8d2419201d83456f43c51d7a264ccdaf695b04430b"
+      }
+    },
+    {
+      "inner_cpu_seconds": 0.252938,
+      "inner_wall_seconds": 0.3522329239931423,
+      "native_invocations": 10,
+      "normal_H_complete_durable_exit0": true,
+      "observed_affinity_count": 1,
+      "observed_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          10,
+          11
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          128,
+          128
+        ]
+      },
+      "observed_nice": 15,
+      "observed_owned_group_terminal": true,
+      "observer_self_cpu_seconds": 0.0006748349999999986,
+      "outer_cost": {
+        "bytes": 1445,
+        "sha256": "390fdeb51b26aa5b2c140a2f4aa81e25b96741690c062d842d80fa325785c272"
+      },
+      "outer_recursive_cpu_seconds": 0.451588,
+      "outer_wall_seconds": 0.6461778699886054,
+      "peak_rss_bytes": 51793920,
+      "phase": "actual",
+      "process": {
+        "bytes": 436,
+        "sha256": "c6defc6659321f0200a7f073b52d01bf0b07d54400d92aeb8d87b0fad05bcc41"
+      },
+      "result": {
+        "bytes": 36491,
+        "sha256": "4455b42ef22a6fd5ea49f082d1041474d4c4bf3e0eee5b480fa39a12f03222a0"
+      },
+      "status": "RAW_F64_BANK4_ACTUAL_PAIRED_COST_COMPLETE",
+      "terminal": {
+        "bytes": 908,
+        "sha256": "17123f20aa1a6aabd24a60d1eb5fcffbe94bf48270ccc729195610d4680852d9"
+      }
+    }
+  ],
+  "protocol": {
+    "bytes": 26972,
+    "sha256": "57e165464b66594ed71a6f4387d67a20837ea148a0499d8cffe1594044f4f6cb"
+  },
+  "qualification": {
+    "recorded_host_refusals": 20,
+    "recorded_refusal_passes": 46,
+    "recorded_valid_passes": 26
+  },
+  "retrospective_review": {
+    "cpu_ns": 18045163,
+    "new_Gram": 0,
+    "new_model": 0,
+    "new_native": 0,
+    "wall_ns": 25225007
+  },
+  "schema": "pft.raw-F64-bank4-public-observation-summary.v1",
+  "source_binding_preparation": {
+    "cpu_ns": 184826664,
+    "new_Gram": 0,
+    "new_model": 0,
+    "new_native": 0,
+    "original_full_B_finite_values": 344064,
+    "selected_exact_integer_equalities": 2048,
+    "wall_ns": 229864586
+  },
+  "source_freeze": {
+    "bytes": 5073,
+    "sha256": "eee431e0caf0a1c9d5ba9e9a9247074cf2ef93a033e8a62d207219c82e2f38d1"
+  },
+  "status": "FINITE_QUALIFICATION_AND_ACTUAL_COMPLETED_NEGATIVE_PERFORMANCE"
+}

@@ -1,0 +1,225 @@
+{
+  "actual_native_calls": 10,
+  "all_numeric_validation_before_workspace_writes": true,
+  "arbitrary_weights_supported": false,
+  "artifact_counting": "All candidate/run and candidate/observers prefix files plus final1MiB reserve, post-write checked.",
+  "artifact_total_limit_bytes": 16777216,
+  "candidate_id": "pft-hia-raw-f64-bank4-v1-20261231",
+  "canonical_words": 5610,
+  "compiler_commit": "4fd4ea8cb57663b5e5b43c10bc6ed4767c3fcb05",
+  "compiler_manifest": {
+    "bytes": 16100,
+    "sha256": "dbeec747ad32590b41b41a631aad0efdb1600601b50feabd862eccf5ccd537b2"
+  },
+  "cost_scope": {
+    "CPU_limits_note": "Per-process rlimits; linker inherits. Sum65/69 is not a claimed aggregate process-tree CPU quota.",
+    "actual_exact_bigint_Grams": 20,
+    "baseline": "Both start same original F64 bytes; unpack/ldexp/int admission then two frozen original bigint algorithms and unchanged globals",
+    "caching": "No per-algorithm decoded/packed/intermediate cache; same immutable raw bytes held for all paths; no packed bank4 intermediate run",
+    "new_bigint_Gram_total_upper_bound": 46,
+    "new_compile_cost_included_in_end_to_end_or_amortized_claim": false,
+    "new_compile_total_upper_bound": 1,
+    "new_native_total_upper_bound": 82,
+    "outer_cost": "recursive owned process costs; later packaging measured separately",
+    "prepare_exact_bigint_Grams": 26,
+    "qualify_new_bigint_Grams": 0,
+    "shared_serialization": "same host-wide decimal JSON for all paths",
+    "timing": "four measured same-source paths per algorithm; one warmup each is separately counted"
+  },
+  "denominator_exponent": 248,
+  "derived_from_private_protocol": {
+    "bytes": 26972,
+    "sha256": "57e165464b66594ed71a6f4387d67a20837ea148a0499d8cffe1594044f4f6cb"
+  },
+  "domain": "finite original IEEE754 binary64, abs(x)<1 and 2^124*x integer; both signed zeros accepted",
+  "explicit_nonclaims": [
+    "no new self-hosted compiler qualification",
+    "no full 768x224 physical prior",
+    "no Typed source admission replacement",
+    "no distributed training speedup",
+    "no Colab admission",
+    "no old R2/full48+4/Unit9/CSE rerun",
+    "no automatic performance conclusion from one-call design",
+    "no model loads, forwards or training",
+    "no general124-bit support"
+  ],
+  "external_exports": [
+    [
+      "pft_unit_f64_bytes_gram9",
+      46656
+    ]
+  ],
+  "external_refusals": 46,
+  "general124_domain": false,
+  "host_refusals": 20,
+  "input_schema": "pft.original-binary64-le-unit-Gram-source124.v1",
+  "internal_helpers_exported": false,
+  "internal_helpers_require_main_producer_preconditions": true,
+  "k_max": 33,
+  "m_max": 32,
+  "measured_order": [
+    [
+      "native_raw_f64_bank4",
+      "python_rowwise",
+      "python_columnsum"
+    ],
+    [
+      "python_columnsum",
+      "python_rowwise",
+      "native_raw_f64_bank4"
+    ],
+    [
+      "native_raw_f64_bank4",
+      "python_columnsum",
+      "python_rowwise"
+    ],
+    [
+      "python_rowwise",
+      "python_columnsum",
+      "native_raw_f64_bank4"
+    ]
+  ],
+  "measured_repetitions": 4,
+  "native_call_cap": 82,
+  "observation_state": "Executed only under the one frozen identity; public summary is not a new admission",
+  "phases": {
+    "actual": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        10,
+        11
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        128,
+        128
+      ],
+      "affinity_count": 1,
+      "nice": 15,
+      "wall_seconds": 30
+    },
+    "build": {
+      "AS": [
+        1073741824,
+        1073741824
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        30,
+        31
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        128,
+        128
+      ],
+      "affinity_count": 1,
+      "nice": 15,
+      "wall_seconds": 60
+    },
+    "prepare": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        5,
+        6
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        128,
+        128
+      ],
+      "affinity_count": 1,
+      "nice": 15,
+      "wall_seconds": 20
+    },
+    "qualify": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        20,
+        21
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        128,
+        128
+      ],
+      "affinity_count": 1,
+      "nice": 15,
+      "wall_seconds": 45
+    }
+  },
+  "qualification_calls": 72,
+  "records": [
+    {
+      "basis_array_identity": "135e74be84f8148eb34cdff82ce8a06a7a64a1b9595cd49b55097e8173e6a54f",
+      "bytes": 8208,
+      "expected_output_identity": {
+        "bytes": 40652,
+        "sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9"
+      },
+      "parent": "configured_parent",
+      "sha256": "db8a846f49cddef99a7b3db29d3cd439e8bd39cb8fbfa2cb053a2b74bade3c94"
+    },
+    {
+      "basis_array_identity": "f8f016ca68a77ca9b4d63f513c6ac2704d2ec827833d89e25ab4f7aed83979d9",
+      "bytes": 8208,
+      "expected_output_identity": {
+        "bytes": 40653,
+        "sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31"
+      },
+      "parent": "latest_retained",
+      "sha256": "729fe4f859eec995514bf7f4c827576e29738bdd5c4de2b669d420e58dfd7332"
+    }
+  ],
+  "required_free_bytes_before_first_phase": 17825792,
+  "schema": "pft.hia-raw-f64-bank4.rog.v1",
+  "scratch_words": 222,
+  "source_exponent": 124,
+  "source_input_max_bytes": 8464,
+  "source_owner": "unselected hosted Python reference wrapper from the fixed55 closure",
+  "unit_weights": true,
+  "valid_cases": 26,
+  "warmup_order": [
+    "native_raw_f64_bank4",
+    "python_rowwise",
+    "python_columnsum"
+  ],
+  "warmups_per_parent": 1,
+  "workspace_bytes": 46656
+}

@@ -1,0 +1,117 @@
+{
+  "check": {
+    "Gram_evaluations": 0,
+    "HIA_compile_calls": 0,
+    "added_main_blocks": [
+      "bad_grid_exp",
+      "bad_grid_fraction",
+      "bad_nonfinite",
+      "bad_range",
+      "bad_subnormal",
+      "col_coupled_high",
+      "col_coupled_route",
+      "col_large_exp",
+      "col_normal",
+      "col_normalized_bound",
+      "col_odd_shift",
+      "col_odd_step",
+      "col_odd_test",
+      "col_small_exp",
+      "col_store",
+      "internal_decode",
+      "validate_grid_bits",
+      "validate_grid_route",
+      "validate_min_exp",
+      "validate_range",
+      "validate_raw_zero",
+      "validate_zero_exp"
+    ],
+    "arithmetic_semantics_or_backend_refinement_proved_by_checker": false,
+    "functions": {
+      "pft_unit_f64_bytes_gram9": {
+        "blocks": 48,
+        "operations": 267
+      },
+      "unit53_add_bank4": {
+        "blocks": 18,
+        "operations": 152
+      },
+      "unit9_finalize_bank4": {
+        "blocks": 12,
+        "operations": 220
+      }
+    },
+    "native_calls": 0,
+    "official_HIA_verifier_calls": 0,
+    "private_helpers_exactly_unchanged": [
+      "unit53_add_bank4",
+      "unit9_finalize_bank4"
+    ],
+    "removed_main_blocks": [
+      "bad_coupled",
+      "bad_odd",
+      "bad_reserved",
+      "bad_shift",
+      "bad_zero",
+      "validate_coupled",
+      "validate_high_shift",
+      "validate_odd",
+      "validate_shift",
+      "validate_zero",
+      "zero_encoding"
+    ],
+    "replaced_main_blocks": [
+      "col_prepare",
+      "validate_word"
+    ],
+    "schema": "pft.raw-f64-bank4-source-structure-check.v1",
+    "status": "SOURCE_SSA_TYPES_EDGES_AND_FROZEN_BANK_HELPERS_CHECKED",
+    "unchanged_length_loop_zeroing_blocks": [
+      "entry",
+      "dimensions",
+      "exact_length",
+      "validate_test",
+      "zero_test",
+      "zero_write"
+    ]
+  },
+  "cpu_ns": 58237144,
+  "generation": {
+    "Gram_evaluations": 0,
+    "HIA_compile_calls": 0,
+    "HIA_verifier_calls": 0,
+    "bytes": 106090,
+    "functions": [
+      {
+        "blocks": 18,
+        "name": "unit53_add_bank4",
+        "operations": 152
+      },
+      {
+        "blocks": 12,
+        "name": "unit9_finalize_bank4",
+        "operations": 220
+      },
+      {
+        "blocks": 48,
+        "name": "pft_unit_f64_bytes_gram9",
+        "operations": 267
+      }
+    ],
+    "native_calls": 0,
+    "private_helper_names": [
+      "unit53_add_bank4",
+      "unit9_finalize_bank4"
+    ],
+    "sha256": "760c724db25024870c14f8724f858dd98fd29c8cee8408361fc123063b44214d",
+    "sole_public_entry": "pft_unit_f64_bytes_gram9",
+    "workspace_bytes": 46656
+  },
+  "new_Gram": 0,
+  "new_compiles": 0,
+  "new_native": 0,
+  "new_official_verifier": 0,
+  "schema": "pft.raw-F64-bank4-source-generation.v1",
+  "status": "SOURCE_ONLY_GENERATED_AND_STRUCTURALLY_CHECKED",
+  "wall_ns": 62848581
+}
