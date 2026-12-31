@@ -4,7 +4,7 @@ import json,sys
 D=Path(__file__).resolve().parent
 sys.path.insert(0,str(D))
 sys.path.insert(0,str(D.parent/'joint_belief_gate'))
-from gate import *
+from gate import load,consume,np,get,check,model,compact,evidence,tasks,prediction,observations,sha,estimate,budget
 from patch import lift,combine,lookup
 import hashlib
 PIN='5411b2c26e2eac71ec919c7657897b3f093cb19c'
