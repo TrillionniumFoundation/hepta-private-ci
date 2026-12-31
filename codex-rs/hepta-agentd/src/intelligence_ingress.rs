@@ -131,4 +131,27 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Retain exact original material before Agentd calls its learning writer.
+    /// An implementation must not discard an unresolved intent on a later
+    /// error. This host-only hook is never supplied by an objective wire caller.
+    fn retain_original_decision(
+        &self,
+        _original: std::sync::Arc<crate::AgentdOriginalDecisionHandoffV1>,
+    ) -> Result<(), AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.handoff.composer_required".to_string(),
+        ))
+    }
+
+    /// Publish only the typed result of the actual ContextAttached boundary.
+    /// Retention does not authorize a physical turn or learning append.
+    fn publish_canonical_handoff(
+        &self,
+        _ready: std::sync::Arc<crate::AgentdCanonicalReadyHandoffV1>,
+    ) -> Result<(), AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.handoff.composer_required".to_string(),
+        ))
+    }
 }
