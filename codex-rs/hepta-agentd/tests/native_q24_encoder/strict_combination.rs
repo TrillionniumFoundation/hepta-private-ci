@@ -1,5 +1,6 @@
-//! One exact physical observation reaches the real strict Cell update owner
-//! and explicit publication, without another driver, feature batch or row DTO.
+//! One exact physical observation reaches both native objective gates,
+//! the real writable Cell owner and explicit publication. No additional
+//! driver, feature batch, row DTO or teacher request is introduced.
 use codex_hepta_agentd::{CellHeadObservationHostV1, NativeQ24EncoderSelectionsV1};
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_neuron::{CellPartitionOwnerV1, CellStateOwnerV1};
@@ -25,7 +26,7 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
 
     // Distinct original load/readback handles for the exact same current head.
     // No aliasing of one mutable head or fabricated generation is necessary.
-    let mut update_host = CellHeadObservationHostV1::new_strict_q24(
+    let mut update_host = CellHeadObservationHostV1::new_dual_q24(
         &fixture.artifacts, &fixture.bundles,
         (&mut learning.head, &mut learning.semantics),
         (&fixture.selector.verifier, &learning.selection), state.config(&live.consumer),
@@ -63,7 +64,7 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
         &unadmitted, &request).await.is_err());
     let proposal = observed.propose(&live.store, &mut update_host, &state.definition,
         &state.owner, &request).await?;
-    let prepared = proposal.prepared().ok_or("actual strict Cell owner returned no candidate")?;
+    let prepared = proposal.prepared().ok_or("actual dual-gated Cell owner returned no candidate")?;
     std::assert_eq!(prepared.request(), &request);
     std::assert_eq!(prepared.candidate().head().generation(), request.candidate_generation);
     let change = prepared.q24_objective_change().ok_or("strict objective gate was not executed")?;
@@ -71,9 +72,22 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
     std::assert_eq!(change.statistics_digest(), observed.trajectories().statistics().digest()?);
     std::assert_eq!(change.source_head_digest(), prepared.candidate().declaration().source_head_digest);
     std::assert_eq!(change.candidate_head_digest(), prepared.candidate().head().head_digest());
+    let runtime_attempt = prepared.runtime_objective_attempt().ok_or("actual-output gate was not executed")?;
+    let runtime_change = prepared.runtime_objective_change().ok_or("actual-output gate rejected")?;
+    assert!(runtime_change.is_strict_decrease());
+    assert!(runtime_change.candidate_data_loss_q48() < runtime_change.source_data_loss_q48());
+    std::assert_eq!(runtime_change.dataset_digest(), observed.trajectories().digest());
+    std::assert_eq!(runtime_change.source_head_digest(), change.source_head_digest());
+    std::assert_eq!(runtime_change.candidate_head_digest(), change.candidate_head_digest());
+    std::assert_eq!(runtime_change.authority(), AuthorityPosture::DENY_ALL);
+    std::assert_eq!((runtime_attempt.checks(), runtime_attempt.rows_started(),
+        runtime_attempt.rows_completed(), runtime_attempt.head_evaluations()), (1, 1, 1, 2));
+    std::assert_eq!(runtime_attempt.retained_rows_bytes(), observed.trajectories().retained_rows_bytes());
     let cost = proposal.update_cost().ok_or("actual solver cost missing")?;
     std::assert_eq!(cost.solver_invocations, 1);
     std::assert_eq!(cost.objective_checks, 1);
+    std::assert_eq!(cost.runtime_objective.as_ref(), Some(runtime_attempt));
+    assert!(cost.elapsed_micros >= runtime_attempt.elapsed_micros());
     std::assert_eq!(proposal.publication_source().dataset_digest, observed.trajectories().digest());
     std::assert_eq!(proposal.authority(), AuthorityPosture::DENY_ALL);
     std::assert_eq!(state.owner.snapshot(&state.scope)?, original_state);
@@ -84,6 +98,12 @@ pub async fn check(live: &live::Live, runtime: &NativeQ24EncoderRuntimeV1) -> Te
     let replay_cost = reused.update_cost().ok_or("retained receipt cost missing")?;
     std::assert_eq!((replay_cost.solver_invocations, replay_cost.objective_checks), (0, 0));
     assert!(replay_cost.replayed_receipt);
+    let reused_runtime = replay_cost.runtime_objective.as_ref().ok_or("runtime receipt missing")?;
+    std::assert_eq!((reused_runtime.checks(), reused_runtime.rows_started(),
+        reused_runtime.rows_completed(), reused_runtime.head_evaluations(), reused_runtime.elapsed_micros()),
+        (0, 0, 0, 0, 0));
+    std::assert_eq!(reused_runtime.result(), runtime_attempt.result());
+    std::assert_eq!(reused_runtime.retained_rows_bytes(), runtime_attempt.retained_rows_bytes());
     let driver = encoder.into_driver();
     std::assert_eq!(driver.work().projection_invocations, 2);
     std::assert_eq!(driver.work().authorized_backend_entries, 1);
