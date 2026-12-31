@@ -1510,19 +1510,25 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             command = core_workspace.execution_command(command, runtime_state)
         if complete and owner["package"] == "codex-hepta-infer-worker-host":
             command.extend(["--test-threads", "2"])
-        run.stage(name, command, cwd=repo / "codex-rs",
-                  env=env, check=result, depends=deps)
+        executed = run.stage(name, command, cwd=repo / "codex-rs",
+                             env=env, check=result, depends=deps)
+        completed = [executed]
         if support_state is not None:
             # Retain input failures independently, including after a failing test.
-            run.stage(name + "-support-posthash", depends=support_dependencies,
+            completed.append(run.stage(name + "-support-posthash", depends=support_dependencies,
                 check=lambda _: support_module.recheck(
                     repo, owner_config, env, support_state,
                     **({"completed": True, "run": run} if support_module is core_test_support else
-                       {"completed": True} if support_module is app_server_test_support else {})))
+                       {"completed": True} if support_module is app_server_test_support else {}))))
         if runtime_state is not None:
             run.stage(name + "-runtime-posthash", depends=runtime_dependencies,
                 check=lambda _: core_workspace.recheck(
                     runtime_state, run=run, label=name, completed=True))
+        if complete and retained is not None and runtime_state is None:
+            run.stage(name + "-test-cache-release", depends=(retained, *completed),
+                check=lambda item: custody.release_test_binaries(
+                    run, retained['result']['preserved'], Path(env['CARGO_TARGET_DIR']),
+                    retained['result'].get('actual_ELFs_after_execution'), item))
 
 
 

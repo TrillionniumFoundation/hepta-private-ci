@@ -162,6 +162,58 @@ def verify_preserved(bundle, current_target):
             'non_test_binary_count': len(bundle['non_test_binaries'])}
 
 
+def release_test_binaries(run, bundle, target, posthash, stage):
+    """Release completed test outputs after retaining their independent bytes."""
+    require(posthash == {
+        'immutable_copies_verified': True, 'current_target_verified': True,
+        'executable_count': len(bundle['executables']),
+        'non_test_binary_count': len(bundle['non_test_binaries'])},
+        'completed execution must have an exact post-execution ELF receipt')
+    verify_preserved(bundle, False)
+    target = Path(target).resolve(strict=True)
+    protected = set(run.summary.get('external_artifact_hashes', {}))
+    protected.update(run.summary.get('formal_input_identities', {}))
+    for retained in run.summary['preserved_bundles']:
+        protected.update(row['original']['path'] for row in retained['non_test_binaries'])
+    for row in bundle['non_test_binaries']:
+        require(identity(row['original']['path']) == row['original'],
+                'non-test executable changed before test cache release')
+    record = {'target': str(target), 'eligible': [], 'released': [], 'kept': [],
+              'unlinked_logical_bytes': 0, 'unlinked_allocated_bytes': 0}
+    stage['test_cache_release'] = record
+    planned = []
+    fields = ('st_dev', 'st_ino', 'st_size', 'st_mode', 'st_mtime_ns', 'st_ctime_ns', 'st_nlink')
+    for row in bundle['executables']:
+        original = row['original']
+        path = Path(original['path'])
+        require(path.is_absolute() and path.resolve(strict=True) == path
+                and path.is_relative_to(target), 'test cache release is outside its owned target')
+        before = path.stat()
+        require(identity(path) == original, 'completed test executable changed before release')
+        observed = tuple(getattr(before, name) for name in fields)
+        require(tuple(getattr(path.stat(), name) for name in fields) == observed,
+                'completed test executable changed during release admission')
+        if str(path) in protected or before.st_nlink != 1:
+            record['kept'].append({'path': str(path), 'reason':
+                'bound runtime artifact' if str(path) in protected else 'shared inode'})
+            continue
+        entry = {'original': original, 'preserved': row['preserved'],
+                 'allocated_bytes': before.st_blocks * 512}
+        record['eligible'].append(entry)
+        planned.append((path, observed, entry))
+    # Admit every path before changing any current Cargo output. The target's
+    # existing qualification lease remains held throughout this stage.
+    for path, observed, entry in planned:
+        require(tuple(getattr(path.stat(), name) for name in fields) == observed,
+                'completed test executable changed before unlink')
+        path.unlink()
+        record['released'].append(entry)
+        record['unlinked_logical_bytes'] += entry['original']['bytes']
+        record['unlinked_allocated_bytes'] += entry['allocated_bytes']
+        syncdir(path.parent)
+    return record
+
+
 def exact_junit(path, expected):
     root = ET.parse(path).getroot()
     cases = list(root.iter('testcase'))

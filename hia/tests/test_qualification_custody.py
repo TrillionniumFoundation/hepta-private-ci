@@ -1,6 +1,7 @@
 """Focused custody controls. Synthetic ELF metadata is never executed."""
 import ast
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,7 +27,7 @@ class CustodyTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_independent_test_and_helper_copies_detect_both_kinds_of_drift(self):
+    def retained_fixture(self):
         paths = [self.target / name for name in ("tests", "helper")]
         for path in paths:
             path.write_bytes(b"\x7fELFmetadata-fixture-not-executed")
@@ -40,6 +41,10 @@ class CustodyTests(unittest.TestCase):
         inventory = self.out / "inventory.json"
         inventory.write_text(json.dumps(data))
         bundle = C.capture(self.run, inventory, "fixture", "default-fixture")
+        return bundle, paths
+
+    def test_independent_test_and_helper_copies_detect_both_kinds_of_drift(self):
+        bundle, paths = self.retained_fixture()
         self.assertEqual(bundle["non_test_binary_count"], 1)
         retained = Path(bundle["executables"][0]["preserved"]["path"])
         self.assertNotEqual(paths[0].stat().st_ino, retained.stat().st_ino)
@@ -51,6 +56,66 @@ class CustodyTests(unittest.TestCase):
         retained.write_bytes(b"changed retained copy")
         with self.assertRaises(ValueError):
             C.verify_preserved(bundle, False)
+
+    def test_release_requires_posthash_and_keeps_independent_bytes_and_helpers(self):
+        bundle, paths = self.retained_fixture()
+        with self.assertRaisesRegex(ValueError, "post-execution"):
+            C.release_test_binaries(self.run, bundle, self.target, None, {})
+        self.assertTrue(all(path.exists() for path in paths))
+        posthash = C.verify_preserved(bundle, True)
+        original = C.identity(paths[0])
+        stage = {}
+        released = C.release_test_binaries(self.run, bundle, self.target, posthash, stage)
+        self.assertIs(released, stage["test_cache_release"])
+        self.assertEqual(len(released["released"]), 1)
+        self.assertEqual(released["unlinked_logical_bytes"], original["bytes"])
+        self.assertFalse(paths[0].exists())
+        self.assertTrue(paths[1].exists())
+        C.verify_preserved(bundle, False)
+        paths[0].write_bytes(b"replacement current Cargo output")
+        C.verify_preserved(bundle, False)
+        with self.assertRaises(ValueError):
+            C.verify_preserved(bundle, True)
+
+    def test_release_rejects_current_preserved_and_helper_drift_before_unlink(self):
+        bundle, paths = self.retained_fixture()
+        posthash = C.verify_preserved(bundle, True)
+        retained = Path(bundle["executables"][0]["preserved"]["path"])
+        for changed in (*paths, retained):
+            with self.subTest(path=changed):
+                original = changed.read_bytes()
+                changed.write_bytes(b"changed before cache release")
+                with self.assertRaises(ValueError):
+                    C.release_test_binaries(self.run, bundle, self.target, posthash, {})
+                self.assertTrue(all(path.exists() for path in paths))
+                changed.write_bytes(original)
+
+    def test_release_preserves_bound_runtime_paths_and_shared_inodes(self):
+        bundle, paths = self.retained_fixture()
+        posthash = C.verify_preserved(bundle, True)
+        self.run.summary["external_artifact_hashes"] = {str(paths[0]): C.sha(paths[0])}
+        kept = C.release_test_binaries(self.run, bundle, self.target, posthash, {})
+        self.assertEqual(kept["released"], [])
+        self.assertEqual(kept["kept"][0]["reason"], "bound runtime artifact")
+        self.run.summary["external_artifact_hashes"].clear()
+        alias = self.target / "runtime-alias"
+        os.link(paths[0], alias)
+        kept = C.release_test_binaries(self.run, bundle, self.target, posthash, {})
+        self.assertEqual(kept["released"], [])
+        self.assertEqual(kept["kept"][0]["reason"], "shared inode")
+        self.assertTrue(all(path.exists() for path in (*paths, alias)))
+        C.verify_preserved(bundle, True)
+
+    def test_release_rejects_an_original_path_outside_the_owned_target(self):
+        bundle, paths = self.retained_fixture()
+        posthash = C.verify_preserved(bundle, True)
+        outside = self.root / "outside-test"
+        outside.write_bytes(paths[0].read_bytes())
+        outside.chmod(paths[0].stat().st_mode & 0o7777)
+        bundle["executables"][0]["original"] = C.identity(outside)
+        with self.assertRaisesRegex(ValueError, "owned target"):
+            C.release_test_binaries(self.run, bundle, self.target, posthash, {})
+        self.assertTrue(all(path.exists() for path in (*paths, outside)))
 
     def test_exact_junit_rejects_duplicates_failures_and_retry_evidence(self):
         path = self.out / "junit.xml"

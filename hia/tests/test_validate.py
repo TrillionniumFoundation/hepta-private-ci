@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -348,6 +349,136 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         self.assertEqual(self.run.finish(), 1)
         self.assertTrue((self.output / "reports/native-codex-failing.xml").is_file())
 
+
+    def completed_owner_cache_fixture(self, outcome, native=False, remapped=False):
+        mode = "native" if native else "default"
+        root = self.root / (outcome + "-" + mode + ("-core" if remapped else ""))
+        repo, output, bin_dir = root / "repo", root / "output", root / "bin"
+        (repo / "codex-rs").mkdir(parents=True)
+        output.mkdir()
+        bin_dir.mkdir()
+        run = validate.Run(output)
+        run.summary["complete_consumer_gate_enabled"] = True
+        target = Path(run.summary["cargo_targets"][mode])
+        target.mkdir(parents=True)
+        executable, helper = target / "tests", target / "helper"
+        for path in (executable, helper):
+            shutil.copy2("/bin/sh", path)
+        marker = root / "support-input"
+        marker.write_bytes(b"original support input")
+        package = "codex-cache-fixture"
+        inventory = root / "inventory.json"
+        inventory.write_text(json.dumps({"test-count": 1, "rust-suites": {"fixture": {
+            "binary-id": "fixture", "package-name": package, "status": "listed",
+            "binary-path": str(executable), "testcases": {"works": {
+                "kind": "test", "filter-match": {"status": "matches"}, "ignored": False}}}},
+            "rust-build-meta": {"target-directory": str(target), "non-test-binaries": {
+                "fixture": [{"name": "helper", "kind": "bin", "path": "helper"}]}}}))
+        config = root / "nextest.toml"
+        config.write_text("[store]\ndir = " + json.dumps(str(output / "nextest")) + "\n")
+        run.summary["external_configuration_hashes"][str(config)] = validate.sha(config)
+        tool = "#!" + sys.executable + "\n" + r'''
+import os, subprocess, sys, tomllib
+from pathlib import Path
+if Path(sys.argv[0]).name == "cargo":
+    assert sys.argv[1:3] == ["nextest", "list"]
+    print(Path(os.environ["CACHE_FIXTURE_INVENTORY"]).read_text())
+else:
+    assert sys.argv[1] == "test"
+    target = Path(os.environ["CARGO_TARGET_DIR"])
+    outcome = os.environ["CACHE_FIXTURE_OUTCOME"]
+    result = subprocess.run([str(target / "tests"), "-c",
+                             "exit 7" if outcome == "test-failed" else "exit 0"])
+    config = Path(sys.argv[sys.argv.index("--config-file") + 1])
+    report = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text('<testsuite tests="1"><testcase classname="fixture" name="works"/></testsuite>')
+    if outcome == "support-failed":
+        Path(os.environ["CACHE_FIXTURE_SUPPORT"]).write_bytes(b"changed support input")
+    print("Summary: 1 test run, 1 passed, 0 skipped", file=sys.stderr)
+    raise SystemExit(result.returncode)
+'''
+        for name in ("cargo", "just"):
+            path = bin_dir / name
+            path.write_text(tool)
+            path.chmod(0o755)
+        environment = {**os.environ, "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"],
+            "CACHE_FIXTURE_INVENTORY": str(inventory), "CACHE_FIXTURE_OUTCOME": outcome,
+            "CACHE_FIXTURE_SUPPORT": str(marker)}
+        bound = validate.custody.identity(marker)
+
+        def prepare_support(run, repo, native, config, env, dependencies):
+            return env, dependencies, bound
+
+        def recheck(repo, config, env, state, **unused):
+            validate.require(validate.custody.identity(marker) == state,
+                             "fixture support input changed")
+            return {"support_unchanged": True}
+
+        def prepare_runtime(run, repo, native, config, env, dependencies, retained, label):
+            return {"ready": True}, (*dependencies, retained), retained
+
+        support = SimpleNamespace(PACKAGE=package, prepare_support=prepare_support,
+            recheck=recheck, admit_runtime=lambda *args, **kwargs: {"admitted": True})
+        policy = SimpleNamespace(PACKAGE=package if not remapped else "unused-supervisor",
+                                 command_arguments=lambda: ["--run-ignored", "all"])
+        with patch.object(validate, "supervisor_fixture_policy", policy), \
+             patch.object(validate, "core_test_support" if remapped else "supervisor_test_support", support), \
+             patch.object(validate.core_workspace, "prepare_runtime", prepare_runtime), \
+             patch.object(validate.core_workspace, "execution_command", side_effect=lambda command, state: command), \
+             patch.object(validate.core_workspace, "recheck", return_value={"unchanged": True}):
+            # Fixture adapters supply commands and support inputs. The actual
+            # Run.stage dependency handling, custody, posthash and release run.
+            validate.owner_tests(run, repo, [{"package": package}], native,
+                                 config, environment, ())
+        return run, executable, helper
+
+    def test_cache_release_waits_for_successful_test_and_support_posthash(self):
+        for native in (False, True):
+            for outcome in ("passed", "test-failed", "support-failed"):
+                with self.subTest(native=native, outcome=outcome):
+                    run, executable, helper = self.completed_owner_cache_fixture(outcome, native)
+                    stages = {row["name"]: row for row in run.summary["stages"]}
+                    name = ("native" if native else "default") + "-codex-cache-fixture"
+                    release = stages[name + "-test-cache-release"]
+                    self.assertEqual(stages[name + "-compiled-custody"]["status"], "passed")
+                    self.assertIn("actual_ELFs_after_execution",
+                                  stages[name + "-compiled-custody"]["result"])
+                    self.assertEqual(stages[name]["status"],
+                                     "failed" if outcome == "test-failed" else "passed")
+                    self.assertEqual(stages[name + "-support-posthash"]["status"],
+                                     "failed" if outcome == "support-failed" else "passed")
+                    self.assertEqual(release["status"], "passed" if outcome == "passed" else "blocked")
+                    self.assertEqual(executable.exists(), outcome != "passed")
+                    self.assertTrue(helper.exists())
+                    validate.custody.verify_preserved(run.summary["preserved_bundles"][0], False)
+                    if outcome != "passed":
+                        self.assertNotIn("test_cache_release", release)
+                        blocked_by = name if outcome == "test-failed" else name + "-support-posthash"
+                        self.assertEqual(release["dependencies"], [blocked_by])
+
+    def test_remapped_core_and_dedicated_owners_do_not_release_test_cache(self):
+        run, executable, helper = self.completed_owner_cache_fixture("passed", remapped=True)
+        self.assertTrue(all(row["status"] == "passed" for row in run.summary["stages"]))
+        self.assertFalse(any(row["name"].endswith("-test-cache-release")
+                             for row in run.summary["stages"]))
+        self.assertTrue(executable.exists() and helper.exists())
+        repo = self.root / "dedicated-repo"
+        (repo / "codex-rs").mkdir(parents=True)
+        config = self.root / "dedicated.toml"
+        config.write_text("[store]\ndir = " + json.dumps(str(self.root / "dedicated-nextest")) + "\n")
+        self.run.summary["complete_consumer_gate_enabled"] = True
+        with patch.object(validate, "agentd_owner_tests") as agentd, \
+             patch.object(validate.exec_server_version_support, "run_owner") as exec_server, \
+             patch.object(validate.custody, "release_test_binaries",
+                          side_effect=AssertionError("dedicated owner reached ordinary cache release")):
+            validate.owner_tests(self.run, repo, [
+                {"package": validate.agentd_fixture_policy.PACKAGE},
+                {"package": validate.exec_server_version_support.PACKAGE}],
+                False, config, dict(os.environ), ())
+        agentd.assert_called_once()
+        exec_server.assert_called_once()
+        self.assertEqual(self.run.summary["stages"], [])
 
     def test_real_nextest_writes_to_configured_store_independent_of_cargo_cache(self):
         repo = self.root / "real-repo"
