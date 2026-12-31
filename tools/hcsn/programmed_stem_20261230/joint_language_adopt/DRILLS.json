@@ -1,0 +1,108 @@
+{
+ "failures": {
+  "corrupt_rejected": true,
+  "forced_delta": {
+   "accuracy": 0.0,
+   "brier": 8.274967041422762e-05,
+   "nll": 0.00013426211481380734
+  },
+  "fresh_owner_accepts_earlier_epoch": true,
+  "identical_relabel_not_distinguishable": true,
+  "merged_predecessors": 1,
+  "naive_predecessors": 2,
+  "rejected_harmful_change": true,
+  "repeated_data_in_two_declared_slots": true,
+  "source_truth_requires_host": true,
+  "stale_live_epoch_rejected": true
+ },
+ "native": {
+  "distinct_origins_summed": true,
+  "failed_outputs_cleared": true,
+  "rejections": {
+   "duplicate": true,
+   "empty": true,
+   "late_byte": true,
+   "origin": true,
+   "past_history": true,
+   "reverse": true,
+   "reverse_origin": true,
+   "size": true,
+   "start_mass": true,
+   "sum_mass": true,
+   "tag": true,
+   "too_deep": true,
+   "too_many": true,
+   "zero": true
+  }
+ },
+ "streams": [
+  {
+   "native": {
+    "accuracy": 1.0,
+    "brier": 0.01820431556471885,
+    "count": 8192,
+    "differences": 0,
+    "digest": "a9edf593430ee2c39a80d56c7b54d842a0291ff4c1e76ba4a325d75fdaac228a",
+    "max_abs": 7.40138202462437e-14,
+    "max_norm_error": 1.887201506178826e-11,
+    "nll": 0.05479396446876108,
+    "uncertain": 0
+   },
+   "rows": 9,
+   "same_bytes": true,
+   "same_direct": true,
+   "writes": 70144
+  },
+  {
+   "native": {
+    "accuracy": 1.0,
+    "brier": 0.01820431556471844,
+    "count": 8192,
+    "differences": 0,
+    "digest": "44fd53107078f979a87803beaf72747647c9c1de311094f30245a72a173b10d8",
+    "max_abs": 7.40138202462437e-14,
+    "max_norm_error": 1.887201506178826e-11,
+    "nll": 0.05479396446876108,
+    "uncertain": 0
+   },
+   "rows": 9,
+   "same_bytes": true,
+   "same_direct": true,
+   "writes": 70144
+  },
+  {
+   "native": {
+    "accuracy": 0.984375,
+    "brier": 0.03494963391745602,
+    "count": 8192,
+    "differences": 0,
+    "digest": "d0d28b93b7a1af02b018992730532630f73e77074ac873e0a0ddb809552c50f2",
+    "max_abs": 2.7619540430233978e-14,
+    "max_norm_error": 7.048583938740194e-12,
+    "nll": 0.145437324614935,
+    "uncertain": 128
+   },
+   "rows": 2192,
+   "same_bytes": true,
+   "same_direct": true,
+   "writes": 70144
+  },
+  {
+   "native": {
+    "accuracy": 0.968505859375,
+    "brier": 0.06674348633308652,
+    "count": 8192,
+    "differences": 0,
+    "digest": "786076e72f1c7d31237d8c45372e772be7198e60ea48192eb65b0854dd818f50",
+    "max_abs": 1.2742118558201065e-13,
+    "max_norm_error": 9.663381206337363e-12,
+    "nll": 0.3402066204929875,
+    "uncertain": 16
+   },
+   "rows": 61732,
+   "same_bytes": false,
+   "same_direct": true,
+   "writes": 70144
+  }
+ ]
+}
