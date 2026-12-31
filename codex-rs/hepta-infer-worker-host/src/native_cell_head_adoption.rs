@@ -42,13 +42,10 @@ impl NativeAdoptedCellHeadV1 {
     }
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug)]
 pub enum NativeCellHeadAdoptionErrorV1 {
-    #[error("original Native proposal/source: {0}")]
-    Source(#[from] E),
-    #[error("published head adoption: {0}")]
-    Adoption(#[from] CellHeadAdoptionErrorV1),
-    #[error("adoption acknowledged; later current-use validation rejected: {source}")]
+    Source(E),
+    Adoption(CellHeadAdoptionErrorV1),
     AfterAdoption {
         adopted: Box<NativeAdoptedCellHeadV1>,
         source: Box<NativeCellHeadAdoptionErrorV1>,
@@ -60,6 +57,33 @@ impl NativeCellHeadAdoptionErrorV1 {
     pub fn adopted_receipt(&self) -> Option<&CellHeadAdoptionReceiptV1> {
         match self { Self::AfterAdoption { adopted, .. } => Some(adopted.receipt()), _ => None }
     }
+}
+
+
+impl std::fmt::Display for NativeCellHeadAdoptionErrorV1 {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Source(source) => write!(f, "original Native proposal/source: {source}"),
+            Self::Adoption(source) => write!(f, "published head adoption: {source}"),
+            Self::AfterAdoption { source, .. } =>
+                write!(f, "adoption acknowledged; later current-use validation rejected: {source}"),
+        }
+    }
+}
+impl std::error::Error for NativeCellHeadAdoptionErrorV1 {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::Source(source) => Some(source),
+            Self::Adoption(source) => Some(source),
+            Self::AfterAdoption { source, .. } => Some(source.as_ref()),
+        }
+    }
+}
+impl From<E> for NativeCellHeadAdoptionErrorV1 {
+    fn from(source: E) -> Self { Self::Source(source) }
+}
+impl From<CellHeadAdoptionErrorV1> for NativeCellHeadAdoptionErrorV1 {
+    fn from(source: CellHeadAdoptionErrorV1) -> Self { Self::Adoption(source) }
 }
 
 impl NativeReplayCellProposalV1 {
