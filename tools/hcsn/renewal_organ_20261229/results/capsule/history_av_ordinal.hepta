@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_order_codec
+fn join(offset:i64,digit:i64,radix:i64,tail:i64) -> (i64) effects(trap) entry(start)
+block start(offset:i64,digit:i64,radix:i64,tail:i64)
+  prod:i64 = int.mul.checked(digit,radix)
+  base:i64 = int.add.checked(offset,prod)
+  total:i64 = int.add.checked(base,tail)
+  ret(total)
+end
+fn digit(code:i64,offset:i64,radix:i64) -> (i64) effects(trap) entry(start)
+block start(code:i64,offset:i64,radix:i64)
+  delta:i64 = int.sub.checked(code,offset)
+  quotient:i64 = int.div.checked(delta,radix)
+  ret(quotient)
+end
+fn tail(code:i64,offset:i64,index:i64,radix:i64) -> (i64) effects(trap) entry(start)
+block start(code:i64,offset:i64,index:i64,radix:i64)
+  delta:i64 = int.sub.checked(code,offset)
+  prod:i64 = int.mul.checked(index,radix)
+  rest:i64 = int.sub.checked(delta,prod)
+  ret(rest)
+end
+fn centered(removed:i64,size:i64,total:i64) -> (i64) effects(trap) entry(start)
+block start(removed:i64,size:i64,total:i64)
+  pair:i64 = int.add.checked(removed,removed)
+  joined:i64 = int.add.checked(pair,size)
+  value:i64 = int.sub.checked(joined,total)
+  ret(value)
+end
