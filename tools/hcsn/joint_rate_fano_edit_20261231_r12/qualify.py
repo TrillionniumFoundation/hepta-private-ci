@@ -138,7 +138,7 @@ def read_bound_input(path, expected, size):
     return raw
 
 
-def validate_edit(edit, raw_domain, output):
+def validate_edit(edit, raw_domain, output, checks):
     require(edit["accepted"] is True and edit["status"] == "completed"
             and edit["parameter_fields_valid_for_use"] is True, "Editor did not qualify")
     domain = json.loads(raw_domain)["domain"]
@@ -149,7 +149,6 @@ def validate_edit(edit, raw_domain, output):
     expected_r, h = F(21,50), F(1,5)
     expected_C = (old_C[1]+k_domain[1])/2
     expected_F = expected_C*(1-expected_r*h)**2
-    checks = {}
     checks["fixed_target_inside_original_small_domain"] = (
         r_domain[0] < expected_r < r_domain[1]
         and k_domain[0] < expected_C < k_domain[1] and expected_C > old_C[1]
@@ -325,7 +324,7 @@ def execute(args):
         result["budget"] = edit["budget"]
         persisted = json.loads((output/"edit"/"EDIT_RESULTS.json").read_text())
         require(persisted == wire(edit), "Saved editor terminal differs from returned record")
-        result["checks"].update(validate_edit(edit,raw_domain,output))
+        validate_edit(edit,raw_domain,output,result["checks"])
         result["status"] = "scientific_checks_completed"
         persist()
     except BaseException as error:

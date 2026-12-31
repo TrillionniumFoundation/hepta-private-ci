@@ -21,7 +21,7 @@ qualify.py 在资源握手和全输入/源码摘要确认后才导入 editor.py�
 13. 输入原件身份不变。
 14. 科学阶段及最终检查总时长 ≤180 s。
 
-若实际二分点数为 b，成功结果必须满足 1≤b≤18、solve=query=b+2、step=157(b+2)、recurrence_products=2904 step、residual_products=4950 step、coefficient_rounds=128 step、field_transform_terms=36267、observables=2。文件尝试/验证完成均为4，控制为10。失败时保留实际前缀与错误，不把最大预算写成实际成本。
+若实际二分点数为 b，成功结果必须满足 1≤b≤18、solve=query=b+2、step=157(b+2)、recurrence_products=2904 step、residual_products=4950 step、coefficient_rounds=128 step、field_transform_terms=36267、observables=2。文件尝试/验证完成均为4，控制为10。失败时保留实际前缀与错误，不把最大预算写成实际成本。资格检查直接写入已挂载外层检查表；异常时已完成/失败布尔仍保留，未运行门不冒充通过。
 
 每个核心步的完整系数/残差和操作数保存到 STEP_EVENTS.jsonl.gz；每个编辑点与写入操作在调用前记录。LAST_PROGRESS 保留最近已持久事件，硬杀时未写入内存不得被宣称为已归档。editor 的嵌套目录保留原 EDIT_RESULTS 和所有参数字节；外层 RESULTS 是本请求最终准入。
 
