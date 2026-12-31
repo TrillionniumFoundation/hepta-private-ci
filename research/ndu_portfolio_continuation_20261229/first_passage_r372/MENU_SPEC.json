@@ -1,0 +1,231 @@
+{
+  "schema": "hepta.ndu.first_passage_reset.menu.v1",
+  "status_at_freeze": "SOURCE_ONLY_NOT_EXECUTED",
+  "clock": {
+    "physical_tick": "1/16",
+    "lattice_spacing": "1/4",
+    "sigma": "1",
+    "continuous_brownian_qualification": false
+  },
+  "contracts": {
+    "terminal_priority": "horizon_before_coincident_reset",
+    "quota_zero": "active_until_next_guard_then_terminal",
+    "instant_reset_consumes_physical_ticks": 0,
+    "reset_fee": "separate utility stage; used-event ledger retained",
+    "maximum_ticks": 12,
+    "maximum_reset_budget": 4
+  },
+  "first_hit_cases": [
+    {
+      "id": "F01",
+      "x": 1,
+      "steps": 1
+    },
+    {
+      "id": "F02",
+      "x": 1,
+      "steps": 2
+    },
+    {
+      "id": "F03",
+      "x": 1,
+      "steps": 4
+    },
+    {
+      "id": "F04",
+      "x": 1,
+      "steps": 6
+    },
+    {
+      "id": "F05",
+      "x": 2,
+      "steps": 1
+    },
+    {
+      "id": "F06",
+      "x": 2,
+      "steps": 2
+    },
+    {
+      "id": "F07",
+      "x": 2,
+      "steps": 4
+    },
+    {
+      "id": "F08",
+      "x": 2,
+      "steps": 6
+    },
+    {
+      "id": "F09",
+      "x": 3,
+      "steps": 1
+    },
+    {
+      "id": "F10",
+      "x": 3,
+      "steps": 2
+    },
+    {
+      "id": "F11",
+      "x": 3,
+      "steps": 4
+    },
+    {
+      "id": "F12",
+      "x": 3,
+      "steps": 6
+    }
+  ],
+  "reset_cases": [
+    {
+      "id": "R01",
+      "x": 1,
+      "steps": 2,
+      "quota": 1,
+      "hold": 0,
+      "reset": 2,
+      "age": 0
+    },
+    {
+      "id": "R02",
+      "x": 1,
+      "steps": 4,
+      "quota": 1,
+      "hold": 0,
+      "reset": 2,
+      "age": 0
+    },
+    {
+      "id": "R03",
+      "x": 2,
+      "steps": 6,
+      "quota": 2,
+      "hold": 0,
+      "reset": 1,
+      "age": 0
+    },
+    {
+      "id": "R04",
+      "x": 1,
+      "steps": 6,
+      "quota": 3,
+      "hold": 0,
+      "reset": 1,
+      "age": 0
+    },
+    {
+      "id": "R05",
+      "x": 0,
+      "steps": 4,
+      "quota": 2,
+      "hold": 0,
+      "reset": 2,
+      "age": 5
+    },
+    {
+      "id": "R06",
+      "x": 2,
+      "steps": 6,
+      "quota": 0,
+      "hold": 0,
+      "reset": 2,
+      "age": 1
+    },
+    {
+      "id": "R07",
+      "x": 2,
+      "steps": 6,
+      "quota": 2,
+      "hold": 2,
+      "reset": 2,
+      "age": 0
+    },
+    {
+      "id": "R08",
+      "x": 2,
+      "steps": 5,
+      "quota": 2,
+      "hold": 2,
+      "reset": 2,
+      "age": 1
+    },
+    {
+      "id": "R09",
+      "x": 1,
+      "steps": 6,
+      "quota": 2,
+      "hold": 2,
+      "reset": 2,
+      "age": 2
+    },
+    {
+      "id": "R10",
+      "x": 3,
+      "steps": 6,
+      "quota": 2,
+      "hold": 1,
+      "reset": 3,
+      "age": 1
+    },
+    {
+      "id": "R11",
+      "x": 1,
+      "steps": 1,
+      "quota": 1,
+      "hold": 0,
+      "reset": 1,
+      "age": 0
+    },
+    {
+      "id": "R12",
+      "x": 1,
+      "steps": 2,
+      "quota": 2,
+      "hold": 1,
+      "reset": 1,
+      "age": 1
+    }
+  ],
+  "boundary_cases": [
+    "B01_horizon_priority",
+    "B02_instant_reset",
+    "B03_zero_quota_guard",
+    "B04_refractory_tick"
+  ],
+  "risk_join_cases": [
+    "J01_same_position_different_state",
+    "J02_instant_clock_and_fee"
+  ],
+  "negative_cases": [
+    "N01_zero_reset_distance",
+    "N02_negative_quota",
+    "N03_negative_age",
+    "N04_hold_wrong_position",
+    "N05_steps_beyond_budget",
+    "N06_horizon_above_cap"
+  ],
+  "planned": {
+    "cases": 36,
+    "predicate_checks": 124,
+    "first_hit_cases": 12,
+    "reset_cases": 12,
+    "boundary_cases": 4,
+    "risk_join_cases": 2,
+    "negative_cases": 6,
+    "risk_root_calls": 0,
+    "sqrt_calls": 0,
+    "exp_calls": 0,
+    "stochastic_samples": 0,
+    "native_calls": 0,
+    "training_calls": 0,
+    "full_law_comparisons": 24
+  },
+  "limits": {
+    "per_file_bytes": 4194304,
+    "total_output_bytes": 12582912,
+    "wall_seconds": 60,
+    "cpu_seconds": 45,
+    "memory_bytes": 805306368
+  }
+}
