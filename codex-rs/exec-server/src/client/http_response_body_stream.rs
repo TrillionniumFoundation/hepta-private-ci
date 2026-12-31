@@ -126,7 +126,7 @@ impl HttpResponseBodyStream {
             } => {
                 if *pending_eof {
                     *pending_eof = false;
-                    finish_remote_stream(inner, request_id, closed).await;
+                    let _ = finish_remote_stream(inner, request_id, closed).await;
                     return Ok(None);
                 }
 
@@ -135,8 +135,7 @@ impl HttpResponseBodyStream {
                     ..
                 }) = rx.recv().await
                 else {
-                    finish_remote_stream(inner, request_id, closed).await;
-                    if let Some(error) = inner.take_http_body_stream_failure(request_id).await {
+                    if let Some(error) = finish_remote_stream(inner, request_id, closed).await {
                         return Err(ExecServerError::Protocol(format!(
                             "http response stream `{request_id}` failed: {error}",
                         )));
@@ -144,7 +143,7 @@ impl HttpResponseBodyStream {
                     return Ok(None);
                 };
                 if delta.seq != *next_seq {
-                    finish_remote_stream(inner, request_id, closed).await;
+                    let _ = finish_remote_stream(inner, request_id, closed).await;
                     return Err(ExecServerError::Protocol(format!(
                         "http response stream `{request_id}` received seq {}, expected {}",
                         delta.seq, *next_seq
@@ -154,13 +153,13 @@ impl HttpResponseBodyStream {
                 let chunk = delta.delta.into_inner();
 
                 if let Some(error) = delta.error {
-                    finish_remote_stream(inner, request_id, closed).await;
+                    let _ = finish_remote_stream(inner, request_id, closed).await;
                     return Err(ExecServerError::Protocol(format!(
                         "http response stream `{request_id}` failed: {error}",
                     )));
                 }
                 if delta.done {
-                    finish_remote_stream(inner, request_id, closed).await;
+                    let _ = finish_remote_stream(inner, request_id, closed).await;
                     if chunk.is_empty() {
                         return Ok(None);
                     }
@@ -173,7 +172,7 @@ impl HttpResponseBodyStream {
 }
 
 impl Drop for HttpResponseBodyStream {
-    /// Schedules stream-route removal if the consumer drops before EOF.
+    /// Schedules route and failure retirement if the consumer drops before EOF.
     fn drop(&mut self) {
         if let HttpResponseBodyStreamInner::Remote {
             inner,
@@ -186,7 +185,7 @@ impl Drop for HttpResponseBodyStream {
                 return;
             }
             *closed = true;
-            spawn_remove_http_body_stream(Arc::clone(inner), request_id.clone());
+            spawn_retire_http_body_stream(Arc::clone(inner), request_id.clone());
         }
     }
 }
@@ -206,27 +205,33 @@ impl HttpBodyStreamRegistration {
 }
 
 impl Drop for HttpBodyStreamRegistration {
-    /// Removes the route if the stream request future is cancelled before headers return.
+    /// Retires the route and failure if the request future is cancelled before headers return.
     fn drop(&mut self) {
         if self.active {
-            spawn_remove_http_body_stream(Arc::clone(&self.inner), self.request_id.clone());
+            spawn_retire_http_body_stream(Arc::clone(&self.inner), self.request_id.clone());
         }
     }
 }
 
-async fn finish_remote_stream(inner: &Arc<Inner>, request_id: &str, closed: &mut bool) {
+async fn finish_remote_stream(
+    inner: &Arc<Inner>,
+    request_id: &str,
+    closed: &mut bool,
+) -> Option<String> {
     if *closed {
-        return;
+        return None;
     }
+    let error = inner.retire_http_body_stream(request_id).await;
+    // Cancellation while waiting for the lock must leave Drop responsible for cleanup.
     *closed = true;
-    inner.remove_http_body_stream(request_id).await;
+    error
 }
 
-/// Schedules HTTP body route removal from synchronous drop paths.
-fn spawn_remove_http_body_stream(inner: Arc<Inner>, request_id: String) {
+/// Schedules HTTP body route and failure retirement from synchronous drop paths.
+fn spawn_retire_http_body_stream(inner: Arc<Inner>, request_id: String) {
     if let Ok(handle) = Handle::try_current() {
         handle.spawn(async move {
-            inner.remove_http_body_stream(&request_id).await;
+            let _ = inner.retire_http_body_stream(&request_id).await;
         });
     }
 }
@@ -288,12 +293,12 @@ impl Inner {
                 })
             };
             if queued_bytes > 0 && byte_permit.is_none() {
-                self.record_http_body_stream_failure(
+                self.fail_http_body_stream(
                     &request_id,
+                    &tx,
                     format!("queued body deltas exceed {MAX_QUEUED_HTTP_BODY_BYTES} bytes"),
                 )
                 .await;
-                self.remove_http_body_stream(&request_id).await;
                 debug!(
                     "closing http response stream `{request_id}` after exhausting the queued byte budget"
                 );
@@ -310,12 +315,12 @@ impl Inner {
                     debug!("http response stream receiver dropped before body delta delivery");
                 }
                 Err(TrySendError::Full(_)) => {
-                    self.record_http_body_stream_failure(
+                    self.fail_http_body_stream(
                         &request_id,
+                        &tx,
                         "body delta channel filled before delivery".to_string(),
                     )
                     .await;
-                    self.remove_http_body_stream(&request_id).await;
                     debug!(
                         "closing http response stream `{request_id}` after body delta backpressure"
                     );
@@ -405,24 +410,47 @@ impl Inner {
         stream
     }
 
-    async fn record_http_body_stream_failure(&self, request_id: &str, message: String) {
+    async fn fail_http_body_stream(
+        &self,
+        request_id: &str,
+        expected_sender: &mpsc::Sender<QueuedHttpBodyDelta>,
+        message: String,
+    ) {
         let _streams_write_guard = self.http_body_streams_write_lock.lock().await;
-        let failures = self.http_body_stream_failures.load();
-        let mut next_failures = failures.as_ref().clone();
+        let streams = self.http_body_streams.load();
+        if !streams
+            .get(request_id)
+            .is_some_and(|sender| sender.same_channel(expected_sender))
+        {
+            // A notification that outlives abandonment must not recreate a failure.
+            return;
+        }
+        let mut next_failures = self.http_body_stream_failures.load().as_ref().clone();
         next_failures.insert(request_id.to_string(), message);
         self.http_body_stream_failures
             .store(Arc::new(next_failures));
+        let mut next_streams = streams.as_ref().clone();
+        next_streams.remove(request_id);
+        self.http_body_streams.store(Arc::new(next_streams));
     }
 
-    async fn take_http_body_stream_failure(&self, request_id: &str) -> Option<String> {
+    /// Retires a consumer's route and takes its side-channel failure under one lock.
+    pub(super) async fn retire_http_body_stream(&self, request_id: &str) -> Option<String> {
         let _streams_write_guard = self.http_body_streams_write_lock.lock().await;
+        let streams = self.http_body_streams.load();
+        if streams.contains_key(request_id) {
+            let mut next_streams = streams.as_ref().clone();
+            next_streams.remove(request_id);
+            self.http_body_streams.store(Arc::new(next_streams));
+        }
         let failures = self.http_body_stream_failures.load();
         let error = failures.get(request_id).cloned();
-        error.as_ref()?;
-        let mut next_failures = failures.as_ref().clone();
-        next_failures.remove(request_id);
-        self.http_body_stream_failures
-            .store(Arc::new(next_failures));
+        if error.is_some() {
+            let mut next_failures = failures.as_ref().clone();
+            next_failures.remove(request_id);
+            self.http_body_stream_failures
+                .store(Arc::new(next_failures));
+        }
         error
     }
 }

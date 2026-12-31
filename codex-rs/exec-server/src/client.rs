@@ -3220,5 +3220,7 @@ mod tests {
         server.await.expect("server task should finish");
     }
 
+    #[path = "http_body_stream_lifecycle_tests.rs"]
+    mod http_body_stream_lifecycle_tests;
     mod network_policy_tests;
 }
