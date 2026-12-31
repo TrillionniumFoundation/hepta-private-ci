@@ -8,10 +8,13 @@ import os
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import threading
 import traceback
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "hia"))
+from joint_action_table_inputs import historical_inputs
 MODULE = "joint_action_table_owner"
 PREFIX = b"hepta.bellman-operator.joint-entropic-action-table.v1"
 GUARD = b"\x7b" * 31
@@ -184,6 +187,8 @@ def body(text, marker):
 
 def bind_sources(report):
     bindings = report["retained_inputs"] = {}
+    report["historical_inputs"] = historical_inputs(ROOT)
+    require(len(report["historical_inputs"]) == 1, "one complete historical owner required")
     contract_path = ROOT / "hia/joint_action_table_owner.buffer_contract.json"
     contract = json.loads(contract_path.read_bytes())
     for row in contract["qualification_sources"]:
@@ -208,7 +213,7 @@ def bind_sources(report):
 def run(args):
     require(not args.report.exists(), "new report path required")
     report = {"schema": "hepta.joint-action-table-owner.raw-abi.v1", "passed": False,
-              "skips": 0, "retries": 0, "native_calls": 0, "product_qualified": False,
+              "skipped": 0, "retries": 0, "native_calls": 0, "product_qualified": False,
               "full_crate_executed": False, "original_rust_reference_executed": False}
     natives = []
     try:

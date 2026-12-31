@@ -55,6 +55,7 @@ import validation_matrix
 import target_provenance
 import qualification_custody as custody
 import original_sha2_custody
+import joint_action_table_inputs
 import qualification_transport as transport
 import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
@@ -852,6 +853,7 @@ def git_oracles(repo):
                          "bytes": authority["bytes"], "git_blob": authority["git_blob"],
                          "ancestor": True})
     rows.extend(application.historical_inputs(repo))
+    rows.extend(joint_action_table_inputs.historical_inputs(repo))
     return rows
 
 

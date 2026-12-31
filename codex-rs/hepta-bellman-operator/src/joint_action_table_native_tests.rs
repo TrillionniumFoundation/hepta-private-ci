@@ -189,7 +189,9 @@ fn cancellation_at_each_live_native_boundary_returns_no_partial_table() {
                 result,
                 Err(JointActionTableError::WorkControl(
                     WorkControlError::Cancelled
-                )) | Err(JointActionTableError::Entropic(_))
+                )) | Err(JointActionTableError::Entropic(
+                    JointEntropicError::WorkControl(WorkControlError::Cancelled)
+                ))
             ),
             "{result:?}"
         );
