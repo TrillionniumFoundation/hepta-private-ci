@@ -1,0 +1,15 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+# This fixture API must never be a dependency of a product target. Keeping it
+# separate also preserves one codex_state crate identity in every test graph.
+rust_library(
+    name = "support",
+    testonly = True,
+    srcs = ["lib.rs"],
+    crate_name = "codex_sqlite_test_support",
+    crate_root = "lib.rs",
+    edition = "2024",
+    visibility = ["//codex-rs:__subpackages__"],
+    deps = all_crate_deps(),
+)

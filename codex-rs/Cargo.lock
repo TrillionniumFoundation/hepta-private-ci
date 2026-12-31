@@ -3480,6 +3480,7 @@ dependencies = [
  "codex-otel",
  "codex-protocol",
  "codex-rollout",
+ "codex-sqlite-test-support",
  "codex-state",
  "codex-uds",
  "codex-utils-absolute-path",
@@ -5280,6 +5281,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-sqlite-test-support"
+version = "0.0.0"
+dependencies = [
+ "sqlx",
+]
+
+[[package]]
 name = "codex-state"
 version = "0.0.0"
 dependencies = [
@@ -5287,6 +5295,7 @@ dependencies = [
  "codex-git-utils",
  "codex-history",
  "codex-protocol",
+ "codex-sqlite-test-support",
  "codex-utils-absolute-path",
  "codex-utils-time",
  "libc",

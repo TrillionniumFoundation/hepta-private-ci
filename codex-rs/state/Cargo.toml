@@ -4,9 +4,6 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
-[features]
-test-support = []
-
 [dependencies]
 time = { workspace = true }
 codex-utils-time = { workspace = true }
@@ -45,6 +42,7 @@ features = [
 
 [dev-dependencies]
 codex-git-utils = { workspace = true }
+codex-sqlite-test-support = { workspace = true }
 pretty_assertions = { workspace = true }
 scopeguard = { workspace = true }
 

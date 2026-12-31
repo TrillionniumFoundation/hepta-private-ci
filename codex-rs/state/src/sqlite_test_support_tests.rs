@@ -25,7 +25,7 @@ async fn fixture_pool_preserves_read_only_observation() -> anyhow::Result<()> {
         .await?;
     owner.close().await;
 
-    let observer = SqliteConfig::open_test_fixture_pool(
+    let observer = codex_sqlite_test_support::open_test_fixture_pool(
         SqlitePoolOptions::new().max_connections(/*max*/ 1),
         SqliteConnectOptions::new()
             .filename(&path)
@@ -68,7 +68,7 @@ async fn fixture_connections_preserve_explicit_pragmas() -> anyhow::Result<()> {
         .create_if_missing(/*create*/ false)
         .foreign_keys(/*on*/ false)
         .pragma("recursive_triggers", "OFF");
-    let pool = SqliteConfig::open_test_fixture_pool(
+    let pool = codex_sqlite_test_support::open_test_fixture_pool(
         SqlitePoolOptions::new().max_connections(/*max*/ 1),
         options.clone(),
     )
@@ -81,7 +81,7 @@ async fn fixture_connections_preserve_explicit_pragmas() -> anyhow::Result<()> {
         .await?;
     assert_eq!((foreign_keys, recursive_triggers), (0, 0));
     pool.close().await;
-    let mut connection = SqliteConfig::open_test_fixture_connection(&options).await?;
+    let mut connection = codex_sqlite_test_support::open_test_fixture_connection(&options).await?;
     let foreign_keys: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
         .fetch_one(&mut connection)
         .await?;
@@ -105,7 +105,7 @@ async fn fixture_connections_do_not_create_a_missing_database() -> anyhow::Resul
         .filename(&path)
         .create_if_missing(/*create*/ false);
     assert!(
-        SqliteConfig::open_test_fixture_pool(
+        codex_sqlite_test_support::open_test_fixture_pool(
             SqlitePoolOptions::new().max_connections(/*max*/ 1),
             options.clone(),
         )
@@ -114,7 +114,7 @@ async fn fixture_connections_do_not_create_a_missing_database() -> anyhow::Resul
     );
     assert!(!path.exists());
     assert!(
-        SqliteConfig::open_test_fixture_connection(&options)
+        codex_sqlite_test_support::open_test_fixture_connection(&options)
             .await
             .is_err()
     );
