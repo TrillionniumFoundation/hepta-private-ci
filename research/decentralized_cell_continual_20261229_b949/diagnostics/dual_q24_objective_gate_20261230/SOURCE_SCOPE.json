@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.dual-q24-objective.source-scope.v1",
+  "status_at_publication": "SOURCE_ONLY_RUST_UNEXECUTED",
+  "branch": "fix/cell-head-dual-q24-objective-20261230-b949",
+  "base_source_commit": "e463ffa93e25a03931a617af736c31bf1a7fa04d",
+  "code_source_commit": "91736e53b9dd0ab76beb75dac4644eb1a590120d",
+  "code_source_tree": "c556888d69ef56dec9b25fc1143024ed2164a3df",
+  "code_commits": [
+    "9ddc914084e08cb07230099a959cb2f72333fdad",
+    "91736e53b9dd0ab76beb75dac4644eb1a590120d"
+  ],
+  "rust_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "blob": "85df826dfac65e84fd71766f775f3ccd5d331bf3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob": "279e44d1387e16d5f70d07f28719a25b5e580ac2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head.rs",
+      "blob": "c18d9770bd7e368e2adf39847bd818e1292efddb"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_runtime_objective.rs",
+      "blob": "2bcbc17aae1dc55734a2de04736644c658947efa"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "9dd30d8fb205bdb015e90c12d85fbdb09c86d78c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_port.rs",
+      "blob": "461147724ca5397820fb79ae58bc00462f871f3f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_runtime.rs",
+      "blob": "19a5c9009579ecc7499a81ca1a5f69023e8cb6b1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_head_observation_host.rs",
+      "blob": "320f65eb70e1d0a944b1dcaa5c81b084c31049d5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_runtime_objective_tests.rs",
+      "blob": "aff7246dba63f766983f85d4fed4df19172b3888"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_dual_q24_tests.rs",
+      "blob": "74288f7aace04b508e77bec4d03b52d2035b8fd1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_port_tests.rs",
+      "blob": "4e92d40c216cab6b5520ebf1db80e1182792701b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_head_tests.rs",
+      "blob": "61fa0f223a63b9ad9c8f241428a7b41296658cd7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_cell_artifact_fixture.rs",
+      "blob": "42265376a61e9501eeeda066f5d230cf5b08cf55"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_replay_cell_head.rs",
+      "blob": "62eb37355f4a78882cb5aa5292501a100fd203ac"
+    }
+  ],
+  "added_rust_tests": {
+    "neuron": 8,
+    "agentd_native_integration": 1,
+    "executed": 0
+  },
+  "planned_native_targets": [
+    {
+      "package": "codex-hepta-neuron",
+      "target": "lib",
+      "filters": [
+        "cell_head_runtime_objective::tests::",
+        "cell_head_update_port::tests::dual_q24::",
+        "trajectory_head::tests::"
+      ]
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "target": "native_replay_cell_head",
+      "filters": [
+        "actual_native_replay_dual_objective_reaches_same_current_and_writable_owners",
+        "actual_native_replay_reaches_current_head_and_writable_cell_update_owner"
+      ]
+    }
+  ],
+  "executed": {
+    "github_full_content_readbacks": 14,
+    "local_source_byte_comparisons": 14,
+    "local_source_all_exact": true,
+    "local_byte_check_exit_code": 0,
+    "no_index_diff_check": {
+      "exit_code": 1,
+      "stdout": "",
+      "meaning": "Changed directories; no whitespace diagnostic emitted. Not Rust syntax verification."
+    },
+    "rust_ast_parses": 0,
+    "rust_builds": 0,
+    "native_tests": 0,
+    "model_runs": 0,
+    "ci_dispatches": 0
+  },
+  "retained_rows": {
+    "existing_type": "TrajectoryHeadBatchV1",
+    "representation": "private Arc<[HeadTrainingRowV1]> created from the actual existing observations",
+    "max_rows": 4096,
+    "max_features": 64,
+    "max_actions": 16,
+    "new_public_replacement_api": false,
+    "digest_semantics_unchanged": true,
+    "raw_row_storage_increased_in_all_modes": true,
+    "dual_working_bound_charges_retained_rows": true,
+    "storage_measure_excludes": [
+      "allocator and Arc control overhead",
+      "statistics",
+      "provenance",
+      "construction peak",
+      "process RSS"
+    ]
+  },
+  "expected_control": {
+    "legal_one_hot_four_rows": {
+      "lambda_raw": "Q",
+      "source_raw_weight": "3",
+      "source_raw_bias": "Q",
+      "features_raw": [
+        "Q/4",
+        "-Q/4",
+        "Q/4",
+        "-Q/4"
+      ],
+      "targets_raw": [
+        "Q",
+        "Q",
+        "Q",
+        "Q"
+      ],
+      "candidate_raw_weight": "2",
+      "candidate_raw_bias": "Q",
+      "represented_change_q96": "-Q^2/4",
+      "source_runtime_data_loss_raw_squared": "2",
+      "candidate_runtime_data_loss_raw_squared": "2",
+      "runtime_change_q96": "Q^2",
+      "old_strict": "candidate",
+      "dual": "NoUpdate",
+      "state": "FROZEN_EXPECTATION_NOT_EXECUTED"
+    }
+  },
+  "compatibility": {
+    "legacy_constructor_preserved": true,
+    "strict_constructor_preserved": true,
+    "old_payload_codec_semantics_preserved": true,
+    "new_dependencies": [],
+    "added_public_cost_field": "runtime_objective: Option<CellHeadRuntimeObjectiveAttemptV1>",
+    "downstream_struct_literal_callers_must_add_field": true,
+    "field_initializers_updated_in_repo": [
+      "cell_head_update_port.rs",
+      "cell_head_observation_host.rs"
+    ]
+  },
+  "limitations": [
+    "Not a source permission or inference/adoption capability",
+    "No independent task-quality or held-out performance claim",
+    "Head arithmetic attempt counts are not Encoder forwards, BP steps, completed whole-head calls on failure, or useful-work reward",
+    "Existing post-work deadline measurement is not preemption",
+    "No campaign/withdrawal fallback or global integer optimum guarantee",
+    "Native mock-provider/ByteMean owner fixture is not actual production teacher or selected Encoder deployment qualification",
+    "No AST, build or Rust test was run at this publication"
+  ]
+}
