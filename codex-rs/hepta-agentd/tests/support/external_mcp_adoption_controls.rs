@@ -1,7 +1,9 @@
 //! Existing owner transitions, exercised with the sealed external proposal.
 //! These are in-process transitions and historical reads, not crash recovery.
 use codex_hepta_infer_worker_host::{ExternalMcpAdoptedCellHeadV1,
-    ExternalMcpCellPredictionErrorV1};
+    ExternalMcpCellAdoptionErrorV1, ExternalMcpCellPredictionErrorV1};
+use codex_hepta_memory::CognitiveStore;
+use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_neuron::CellStateOwnerV1;
 use codex_hepta_types::AuthorityPosture;
 use crate::{TestResult, external_live};
@@ -64,4 +66,45 @@ pub async fn adopt(case: &mut AdoptionFixture, live: &external_live::ExternalLiv
     assert!(!old.attempt().ok_or("old generation attempt missing")?.output_returned_before_final_source_admission());
     drop(owner);
     Ok(adopted)
+}
+
+pub async fn other_registered_store(live: &external_live::ExternalLive) -> TestResult<CognitiveStore> {
+    // DriverHost registered this second agent and opened its independent source
+    // store before starting Agentd. Opening it does not replace process HOME.
+    let fleet = HeptaFleetRoot::parse(live.host.root.path().canonicalize()?.join("fleet"))?;
+    let layout = fleet.layout().agent(live.consumer.agent_id());
+    let other = CognitiveStore::open(&layout).await?;
+    std::assert_eq!(other.owner_agent_id(), live.consumer.agent_id());
+    assert_ne!(other.owner_agent_id(), live.store.owner_agent_id());
+    Ok(other)
+}
+
+pub async fn reject_wrong_source_owner(case: &mut AdoptionFixture,
+    live: &external_live::ExternalLive, other: &CognitiveStore) -> TestResult<()>
+{
+    case.proposal.revalidate_source(&live.store).await?;
+    let state = case.state.owner.snapshot(&case.state.scope)?;
+    let bundle = case.fixture.bundles.current().cloned();
+    let bundle_head = case.fixture.bundles.head_digest();
+    std::assert_eq!(case.plan.acknowledged_receipt(&case.fixture.bundles,
+        &case.state.owner, &case.transition)?, None);
+    let mut owners = case.plan.bind_owners(&case.fixture.artifacts,
+        (&mut case.fixture.bundles, &mut case.state.owner),
+        (&mut case.predecessor, &mut case.published.head),
+        (&case.fixture.selector.verifier, &case.selection), &case.transition);
+    let rejected = case.proposal.adopt_published(other, &mut owners).await
+        .err().ok_or("a different actual Memory owner admitted the training source")?;
+    assert!(matches!(&rejected, ExternalMcpCellAdoptionErrorV1::Source(_)));
+    assert!(rejected.adopted_receipt().is_none());
+    drop(owners);
+    std::assert_eq!(case.state.owner.snapshot(&case.state.scope)?, state);
+    std::assert_eq!(case.fixture.bundles.current(), bundle.as_ref());
+    std::assert_eq!(case.fixture.bundles.head_digest(), bundle_head);
+    std::assert_eq!(case.plan.acknowledged_receipt(&case.fixture.bundles,
+        &case.state.owner, &case.transition)?, None);
+    let current = case.fixture.artifacts.current_artifact_view_v2(
+        &case.published.manifest.manifest.artifact_id, crate::q24_publication::milliseconds()?)?;
+    std::assert_eq!(current.manifest(), &case.published.manifest);
+    case.proposal.revalidate_source(&live.store).await?;
+    Ok(())
 }

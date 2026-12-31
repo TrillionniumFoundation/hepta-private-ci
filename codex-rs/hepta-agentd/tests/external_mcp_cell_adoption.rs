@@ -69,11 +69,25 @@ async fn actual_external_adoption_changes_second_original_request_and_preserves_
         let result: TestResult<()> = async {
             let mut case = AdoptionFixture::prepare(&mut live).await?;
             adoption_controls::reject_stale(&mut case, &live).await?;
+            let other = adoption_controls::other_registered_store(&live).await?;
+            adoption_controls::reject_wrong_source_owner(&mut case, &live, &other).await?;
             let adopted = adoption_controls::adopt(&mut case, &live).await?;
             let next = adoption_next::observe(&mut live, &mut case, &adopted, PARAMETER_SCOPE).await?;
             let mut current = adopted.receipt().current_use(
                 (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
                 &mut case.published.head, (&case.fixture.selector.verifier, &case.selection));
+            // Exercise the two real source-owner parameters separately. A live
+            // proposal, published artifact and ACK cannot replace either owner.
+            for (next_owner, training_owner) in [(&other, &live.store), (&live.store, &other)] {
+                let rejected = next.observed.predict_adopted(next_owner, training_owner,
+                    &adopted, &mut current).await.err()
+                    .ok_or("a substituted Memory owner allowed adopted-head use")?;
+                assert!(matches!(&rejected, ExternalMcpCellPredictionErrorV1::Source(_)));
+                assert!(rejected.attempt().is_none());
+                current.revalidate()?;
+            }
+            next.observed.revalidate_source(&live.store).await?;
+            adopted.revalidate_source(&live.store).await?;
             let output = next.observed.predict_adopted(&live.store, &live.store, &adopted, &mut current).await?;
             std::assert_eq!(output.output(), &next.expected);
             std::assert_eq!(output.request_id(), &next.request.request_id);
