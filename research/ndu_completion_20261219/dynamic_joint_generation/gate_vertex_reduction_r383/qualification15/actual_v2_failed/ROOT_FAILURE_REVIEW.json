@@ -1,0 +1,41 @@
+{
+  "schema": "root-gate15-v2-known-failure-review-v1",
+  "status": "KNOWN_TERMINAL_FAILURE_BEFORE_CASES",
+  "source_publication_commit": "61830cd5da2f11f38e2f0c1913b523046613c9d9",
+  "owner_id": "ndu-r385-gate-vertex-fixed15-282018-local-v2-once",
+  "checks": [
+    "one original child terminated exit1",
+    "zero cases/candidates/references",
+    "original decoder rejected noncanonical pair",
+    "source bytes and metadata unchanged",
+    "interpreter unchanged",
+    "no cleanup/source-integrity errors",
+    "all scientific/provider counters zero",
+    "stdout original two complete records",
+    "empty original stderr"
+  ],
+  "worker_predicates": 57,
+  "module_loads_completed": 4,
+  "unperformed": {
+    "cases": 15,
+    "candidate_calls": 15,
+    "reference_product_calls": 652
+  },
+  "diagnosis": [
+    {
+      "path": "SPEC.cases[14].expected.probabilities[2]",
+      "old": [
+        "111",
+        "481"
+      ],
+      "canonical": [
+        "3",
+        "13"
+      ]
+    }
+  ],
+  "retention_error_interpretation": "owner correctly rejected the unsuccessful worker summary; original streams complete",
+  "source_review_miss": "G9 hand value was numerically correct but root and peer did not verify that each q pair was reduced before execution.",
+  "repair_contract": "canonicalize only 111/481 to 3/13; preserve original14 unchanged and parser strictness; new version and one run identity; retain this failure",
+  "no_old_run_replay": true
+}
