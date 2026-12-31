@@ -2,6 +2,10 @@
 
 本目录固定作者 tree d95f0bd125b0fa7c0341d8a763244003a9c90745 的八件源码/说明。Root 已阅读全文及完整最终 peer；数学、形状和记录保留没有剩余静态阻断。peer 报告为 15215 bytes，SHA256 ae1531877fefa0b2dc9e7ebebd3234f19af5ad17ce94f9b5990f392397a9809b，审阅者执行次数为零。
 
+## 已取得的实际结果
+
+一次正常执行 exit 0：十八组、174/174 检查通过，十二完整返回和八拒绝记录均保留。八件源码前后身份一致。完整结果与成本见 [actual_result_v1/README_ZH.md](actual_result_v1/README_ZH.md)。实际模型、原 Phase flow、ODE、事件定位器和旧套件调用均为零。以下准备状态保留其历史语义。
+
 ## 实际接口
 
 旁边的 hcsn_actual_reset_interface_audit_v1 保存五类 HCSN 接口审计。该审计线全文读取 24 份文本，其中 14 份 Python，总 249452 bytes；并非全仓依赖闭包。固定 CI 76066dd654595b9daaf4cea419ba67f3859df248 和 papers d627651b9670ccaa291eab4f1e040e99c467f9c4。Root 后续核对 CI main 118762f1ce142d7b20e46d75e4a69f7a3bc25b55 的十五个选定 HCSN 源路径，blob 均不变。
@@ -18,11 +22,11 @@ check_literal_controls.py 拟执行十八组：十正、八拒绝，二十次 AP
 
 SOURCE_FREEZE 与 AUTHORING_STATUS 是准备时历史快照。实际结果另存完整退出状态、原始 stdout/stderr、源前后身份与成本；不改写历史状态。成功仍只验证给定事件 jet 的局部代数。
 
-## 当前执行状态
+## 准备时连接状态
 
 本地只读 pwd 在 exec-server 创建进程前失败，错误为 transport disconnected / recovery timed out；用户环境随后明确 offline。HeptaRuntime 只读 host_list 返回 tunnel_client_not_seen。两次均未启动科学计算，也不是自动审批拒绝。
 
-当前新核执行次数为零。可为这份新核准备正常、短时、固定源码的 GitHub Actions 检查；历史 UNKNOWN 均保留原状。
+准备时新核执行次数为零。可为这份新核准备正常、短时、固定源码的 GitHub Actions 检查；历史 UNKNOWN 均保留原状。
 
 ## 后续接口问题
 
