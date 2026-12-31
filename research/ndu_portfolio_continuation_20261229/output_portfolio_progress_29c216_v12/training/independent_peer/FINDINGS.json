@@ -1,0 +1,35 @@
+{
+  "conditional_scope": [
+    "positive nominal p; h>0; beta>=0; beta*osc(v)<1",
+    "finite DAG and fixed support; gamma=1; fixed external mu",
+    "finite fixed action menu for stated max-direction rule",
+    "zero-duration Reset uses unit edge, never h=0 risk derivative",
+    "random post costs included in net continuation",
+    "total primitive JVP must not be counted again along physical parents",
+    "zero-residual same-output or same-law premise for strict-Stop neighborhood",
+    "pure evaluator translation holds with generation law, costs, h and beta fixed"
+  ],
+  "final": {
+    "bytes": 10364,
+    "sha256": "d9fa973ac50644f11b9e1df75bc08fc900de756d964e8592f96d32e158613fed"
+  },
+  "must_fix_remaining": [],
+  "new_actual": null,
+  "numerical_execution": false,
+  "resolved": [
+    {
+      "closure": "two sufficient gates; same-parameter optimum limitation; POLICY_ONLY retained",
+      "counterexample": "Stop=-1; Continue=-2/5-1/10=-1/2; improves old own but equals optimum",
+      "id": "PEC-B01",
+      "old_scope": "policy improvement necessary gate incorrectly replaced by stronger parameter gate"
+    },
+    {
+      "closure": "actual-cost ex-post comparison; information/cost relaxation upper bound requires separate proof",
+      "counterexample": "two deterministic rewards 0; each branch costs 1/10; one-path optimum -1/10; full execution -1/5",
+      "id": "PEC-B02",
+      "old_scope": "full-branch execution with all actual costs called an upper bound"
+    }
+  ],
+  "schema": "ndu.post-encoder.paper-peer.findings.v1",
+  "status": "CONDITIONAL_PAPER_ADMISSION"
+}

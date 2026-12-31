@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "590s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-E",
+    "-s",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3/source_package/RUN_OWNER.py",
+    "--out",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/actual_v1",
+    "--source-sha",
+    "4826e816cc33eb8e6dcea225a4ff561e0eefe6b7e89655737db1aab52d8a724f",
+    "--source-zip",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3_delivery/SOURCE_ORIGINALS.zip",
+    "--review",
+    "/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/ROOT_PLAN.json",
+    "--review-sha",
+    "4b46d8f9ebacbb1afb99f9eb807c2d06c13166e681b6395f1528622f893dab8a"
+  ],
+  "cwd": "/",
+  "kill_after_seconds": 5,
+  "new_namespace": "/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/actual_v1",
+  "reason": "Official Colab sunfo busy and then qiqian conflicting inventory; earlier cloud failure retained. Explicit local runtime profile, no cloud qualification.",
+  "root_plan": {
+    "bytes": 1181,
+    "sha256": "4b46d8f9ebacbb1afb99f9eb807c2d06c13166e681b6395f1528622f893dab8a"
+  },
+  "schema": "hepta.ndu.joint-v3.local-external-normal.v1",
+  "wall_timeout_seconds": 590
+}

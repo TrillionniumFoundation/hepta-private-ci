@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.ndu.joint-v3.local-exec-originals.v1",
+  "request": {
+    "cmd": "python3 -E -s -S -B -u - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,signal,subprocess,time\nr=Path('/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3')\nraw=(r/'EXTERNAL_NORMAL.json').read_bytes();n=json.loads(raw);t=time.monotonic_ns();p=None;timed_out=False\nwith (r/'EXTERNAL_STDOUT.original').open('xb') as so,(r/'EXTERNAL_STDERR.original').open('xb') as se:\n p=subprocess.Popen(n['argv'],cwd=n['cwd'],stdin=subprocess.DEVNULL,stdout=so,stderr=se,start_new_session=True)\n try:rc=p.wait(timeout=600)\n except subprocess.TimeoutExpired:\n  timed_out=True;os.killpg(p.pid,signal.SIGKILL);rc=p.wait(timeout=5)\n so.flush();se.flush();os.fsync(so.fileno());os.fsync(se.fileno())\ndef pin(b):return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\nrecord={'schema':'hepta.ndu.joint-v3.local-external-process.v1','argv':n['argv'],'normal':pin(raw),'pid':p.pid,'returncode':rc,'outer_timeout':timed_out,'elapsed_ns':time.monotonic_ns()-t,'stdout':pin((r/'EXTERNAL_STDOUT.original').read_bytes()),'stderr':pin((r/'EXTERNAL_STDERR.original').read_bytes())}\nb=(json.dumps(record,sort_keys=True,indent=2)+'\\n').encode()\nwith (r/'EXTERNAL_PROCESS.json').open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\nprint(json.dumps(record,sort_keys=True),flush=True)\nraise SystemExit(0 if rc==0 and not timed_out else 1)\nPY",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "max_output_tokens": 2000,
+    "yield_time_ms": 1000
+  },
+  "start_original": {
+    "chunk_id": "296cbb",
+    "wall_time_seconds": 1.001324397,
+    "session_id": 86785,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "observations_original": [
+    {
+      "chunk_id": "cbda2c",
+      "wall_time_seconds": 5.000982793,
+      "session_id": 86785,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "df067e",
+      "wall_time_seconds": 5.000911873,
+      "session_id": 86785,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "terminal_original": {
+    "chunk_id": "3860d8",
+    "wall_time_seconds": 0.000028853,
+    "exit_code": 0,
+    "original_token_count": 336,
+    "output": "{\"argv\": [\"/usr/bin/timeout\", \"--signal=TERM\", \"--kill-after=5s\", \"590s\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"-E\", \"-s\", \"-S\", \"-B\", \"-u\", \"/workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3/source_package/RUN_OWNER.py\", \"--out\", \"/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/actual_v1\", \"--source-sha\", \"4826e816cc33eb8e6dcea225a4ff561e0eefe6b7e89655737db1aab52d8a724f\", \"--source-zip\", \"/workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/q4_joint_policy_parameter_owner_recovery_v3_delivery/SOURCE_ORIGINALS.zip\", \"--review\", \"/workspace/library-files/hepta_private_ci_29c216_restored/q4_joint_policy_parameter_local_v3/ROOT_PLAN.json\", \"--review-sha\", \"4b46d8f9ebacbb1afb99f9eb807c2d06c13166e681b6395f1528622f893dab8a\"], \"elapsed_ns\": 210016399721, \"normal\": {\"bytes\": 1532, \"sha256\": \"d0393c61d3427bbad0bdd36461032163e1fbabdaff7ceb4ccbe6b25f31539675\"}, \"outer_timeout\": false, \"pid\": 4, \"returncode\": 0, \"schema\": \"hepta.ndu.joint-v3.local-external-process.v1\", \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"stdout\": {\"bytes\": 627, \"sha256\": \"b1e49350d86086ea7ae2666df19650c445227fed9a840c9e25f2f45b4d8cb99d\"}}\n"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "cloud_note": "Direct complete HIA call stream bound exceeds CPU600 per-file 4MiB; short bounded native verification local, model experiments prioritize Colab.",
+  "output": "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1",
+  "owner": {
+    "address_hard_bytes": 1073741824,
+    "address_soft_bytes": 268435456,
+    "cpu_hard_seconds": 130,
+    "cpu_soft_seconds": 30,
+    "no_alarm_disarm_before_shutdown": true,
+    "timeout_action": "SIGKILL owned active process group then exit124",
+    "wall_seconds": 330
+  },
+  "provider": "root_local_process",
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "runner": {
+    "bytes": 15013,
+    "sha256": "e885abc170c6f4a0f982cf76012555af4e23e12faf9c23c292488fe51b483fb9"
+  },
+  "schema": "hepta.hia-next64.hybrid-root-plan.v1",
+  "source": "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1",
+  "source_manifest": {
+    "bytes": 4784,
+    "sha256": "8e6e7c60302e4e269a0dd636e03d34207214d0e32c7fa2b0ceff287d623d240d"
+  },
+  "stages": {
+    "compile": {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-frounding-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-no-pie",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/hybrid_cash_gplus.c",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/native/NATIVE_OBJECT.o",
+        "-lm",
+        "-o",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/compile/hybrid_cash_gplus"
+      ],
+      "limits": {
+        "address_bytes": 805306368,
+        "core_bytes": 0,
+        "cpu_hard_seconds": 50,
+        "cpu_soft_seconds": 45,
+        "file_bytes": 16777216,
+        "nice_increment": 15,
+        "nofile": 64,
+        "one_cpu": true,
+        "wall_seconds": 60
+      }
+    },
+    "native": {
+      "argv": [
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/compile/hybrid_cash_gplus",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/parent/INPUT.txt",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/native/HIA_CALLS.jsonl"
+      ],
+      "limits": {
+        "address_bytes": 268435456,
+        "core_bytes": 0,
+        "cpu_hard_seconds": 50,
+        "cpu_soft_seconds": 45,
+        "file_bytes": 16777216,
+        "nice_increment": 15,
+        "nofile": 64,
+        "one_cpu": true,
+        "wall_seconds": 60
+      }
+    },
+    "saved": {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-E",
+        "-s",
+        "-S",
+        "-B",
+        "-u",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/read_hybrid_saved.py",
+        "--input",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/parent/INPUT.txt",
+        "--cases",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/runtime_hia/hia_cash_hybrid_v1/parent/CASES.json",
+        "--math-trace",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/native/STDOUT.original",
+        "--call-trace",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/native/HIA_CALLS.jsonl",
+        "--out",
+        "/workspace/library-files/hepta_private_ci_29c216_recovery2/hia_cash_hybrid_actual_v1/saved/saved_reader"
+      ],
+      "limits": {
+        "address_bytes": 805306368,
+        "core_bytes": 0,
+        "cpu_hard_seconds": 125,
+        "cpu_soft_seconds": 120,
+        "file_bytes": 16777216,
+        "nice_increment": 15,
+        "nofile": 64,
+        "one_cpu": true,
+        "wall_seconds": 135
+      }
+    }
+  },
+  "task": "ndu-hia-next64-cash-hybrid-29c21622-v1",
+  "tools": {
+    "as": {
+      "bytes": 795184,
+      "path": "/usr/bin/x86_64-linux-gnu-as",
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+    },
+    "gcc": {
+      "bytes": 1162264,
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+    },
+    "ld": {
+      "bytes": 1861256,
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+    },
+    "python3": {
+      "bytes": 13363368,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  }
+}

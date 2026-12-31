@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.hia-next64.cash-hybrid.mapping.v1",
+  "scope": "Only outward adjacent-number selection uses HIA; arithmetic and sqrt remain host C/libm.",
+  "public_symbol": "next64",
+  "signature": "uint64_t next64(uint64_t bits, uint64_t direction)",
+  "target": {
+    "os": "Linux",
+    "elf_class": 64,
+    "endian": "little",
+    "machine": "EM_X86_64",
+    "abi": "SysV AMD64",
+    "argument_registers": [
+      "RDI",
+      "RSI"
+    ],
+    "result_register": "RAX"
+  },
+  "object": {
+    "path": "native/NATIVE_OBJECT.o",
+    "bytes": 1728,
+    "sha256": "fc1b9c5c7ed3e869e75bcf19eed79d802301de9cd226b9bc214e215f55609e7e"
+  },
+  "hia_source": {
+    "path": "native/next64.hepta",
+    "bytes": 1517,
+    "sha256": "6e98cbc88e8a867f76756d040e1ed67d7af082d88c9680e5d92dbcb8f5fa2af2",
+    "core_operations": 26
+  },
+  "parent_c": {
+    "path": "parent/cash_gplus_native.c",
+    "bytes": 9827,
+    "sha256": "26fd922f3b45704b6f47775bdc19848e044693814478b3c61199e54e05808627"
+  },
+  "direction": {
+    "down": 0,
+    "up": 1,
+    "invalid": "canonical qNaN 0x7ff8000000000000"
+  },
+  "site_rows": [
+    {
+      "op": "add",
+      "sites": [
+        47,
+        48
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "lo",
+        "hi"
+      ]
+    },
+    {
+      "op": "sub",
+      "sites": [
+        51,
+        52
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "lo",
+        "hi"
+      ]
+    },
+    {
+      "op": "mul",
+      "sites": [
+        58,
+        58
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "lo",
+        "hi"
+      ]
+    },
+    {
+      "op": "div",
+      "sites": [
+        65,
+        65
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "lo",
+        "hi"
+      ]
+    },
+    {
+      "op": "square",
+      "sites": [
+        69,
+        70
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "max(0,return_down), omitted iff operand crosses zero",
+        "hi"
+      ]
+    },
+    {
+      "op": "sqrt",
+      "sites": [
+        74,
+        75
+      ],
+      "directions": [
+        0,
+        1
+      ],
+      "join": [
+        "max(0,return_down)",
+        "hi"
+      ]
+    },
+    {
+      "op": "support_guard",
+      "sites": [
+        163,
+        164,
+        165
+      ],
+      "directions": [
+        1,
+        1,
+        0
+      ],
+      "join": [
+        "width_upper",
+        "product_upper",
+        "margin_lower"
+      ]
+    },
+    {
+      "op": "environment_probe",
+      "sites": [
+        173
+      ],
+      "directions": [
+        1
+      ],
+      "join": [
+        "bits(+0) -> bits(+minimum_subnormal)"
+      ]
+    }
+  ],
+  "site_join_key": [
+    "case",
+    "node",
+    "site",
+    "direction"
+  ],
+  "call_order": "Each case/node is nondecreasing; within-node argument evaluation order is not assumed. The three guard statements are sequential.",
+  "macro_inclusion": {
+    "parent_unchanged": true,
+    "wrapper": "hybrid_cash_gplus.c",
+    "macro": "nextafter(x,y) -> hia_widen(x,y,__LINE__)",
+    "original_main": "parent_cash_main"
+  },
+  "host_primitives": [
+    "binary64 add",
+    "binary64 subtract",
+    "binary64 multiply",
+    "binary64 divide",
+    "libm sqrt",
+    "fmin",
+    "fmax",
+    "fesetround",
+    "fegetround"
+  ],
+  "side_effect_equivalence": {
+    "result_bits": true,
+    "errno": false,
+    "floating_exception_flags": false
+  },
+  "full_Gplus_HIA": false,
+  "historical_boundary_only": {
+    "cases": 32,
+    "result": "provenance/NEXT64_BOUNDARY_RESULT.original.json"
+  },
+  "new_compile": null,
+  "new_native": null,
+  "new_saved": null,
+  "link_dependencies": [
+    {
+      "symbol": "abort",
+      "binding": "STB_GLOBAL",
+      "section": "SHN_UNDEF",
+      "provider": "host C runtime linked by gcc",
+      "scope": "Native failure dependency; no floating-point arithmetic or nextafter fallback is supplied by this symbol."
+    }
+  ]
+}

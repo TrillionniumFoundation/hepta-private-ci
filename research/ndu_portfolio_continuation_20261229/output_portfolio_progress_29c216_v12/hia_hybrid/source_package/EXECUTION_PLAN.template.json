@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.hia-next64.cash-hybrid.execution-plan.v1",
+  "task": "ndu-hia-next64-cash-hybrid-29c21622-v1",
+  "provider": "root_local_process",
+  "status": "SOURCE_ONLY_PLAN_REQUIRES_ROOT_BOUNDED_STAGE_ADAPTATION",
+  "source_manifest": null,
+  "root_review": null,
+  "inputs": {
+    "wire": {
+      "path": "parent/INPUT.txt",
+      "bytes": 10557,
+      "sha256": "176bc41df15bd41aa1c35ed806a04a847e5674eebf20af3c37f85c56d22b174b"
+    },
+    "cases": {
+      "path": "parent/CASES.json",
+      "bytes": 57998,
+      "sha256": "18575a1db74291f89d7f36775362a591ccb8aa5f62480ccec744a08479af6647"
+    }
+  },
+  "bindings": [
+    "SOURCE is the complete newly admitted immutable source package.",
+    "COMPILE, NATIVE and SAVED are new mutually disjoint task directories, also disjoint from SOURCE.",
+    "PYTHON is a root-observed Python 3 executable supporting the inherited reader.",
+    "Every actual argv and resource limit is bound before dispatch; this template is not an execution receipt.",
+    "The exact HIA object has one named undefined symbol, abort; the compiler/link record must bind the normal host C runtime. It is not a standalone freestanding object."
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "argv_template": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-frounding-math",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-no-pie",
+        "{SOURCE}/hybrid_cash_gplus.c",
+        "{SOURCE}/native/NATIVE_OBJECT.o",
+        "-lm",
+        "-o",
+        "{COMPILE}/hybrid_cash_gplus"
+      ],
+      "wall_seconds": 60,
+      "cpu_soft_seconds": 45,
+      "cpu_hard_seconds": 50,
+      "address_bytes": 805306368,
+      "full_extra_outputs": [
+        "hybrid_cash_gplus"
+      ],
+      "actual": null
+    },
+    {
+      "stage": "native",
+      "argv_template": [
+        "{COMPILE}/hybrid_cash_gplus",
+        "{SOURCE}/parent/INPUT.txt",
+        "{NATIVE}/HIA_CALLS.jsonl"
+      ],
+      "wall_seconds": 60,
+      "cpu_soft_seconds": 45,
+      "cpu_hard_seconds": 50,
+      "address_bytes": 268435456,
+      "full_extra_outputs": [
+        "HIA_CALLS.jsonl"
+      ],
+      "actual": null
+    },
+    {
+      "stage": "saved",
+      "argv_template": [
+        "{PYTHON}",
+        "-E",
+        "-s",
+        "-S",
+        "-B",
+        "-u",
+        "{SOURCE}/read_hybrid_saved.py",
+        "--input",
+        "{SOURCE}/parent/INPUT.txt",
+        "--cases",
+        "{SOURCE}/parent/CASES.json",
+        "--math-trace",
+        "{NATIVE}/STDOUT.original",
+        "--call-trace",
+        "{NATIVE}/HIA_CALLS.jsonl",
+        "--out",
+        "{SAVED}/saved_reader"
+      ],
+      "wall_seconds": 135,
+      "cpu_soft_seconds": 120,
+      "cpu_hard_seconds": 125,
+      "address_bytes": 805306368,
+      "full_extra_outputs": [
+        "saved_reader/RESULT.json",
+        "saved_reader/MUTATIONS.json",
+        "saved_reader/HIA_CALLS_REVIEW.json",
+        "saved_reader/HYBRID_RESULT.json"
+      ],
+      "actual": null
+    }
+  ],
+  "common_limits": {
+    "file_bytes": 16777216,
+    "nofile": 64,
+    "one_cpu": true,
+    "nice_increment": 15,
+    "stdin": "DEVNULL",
+    "owned_process_group": true,
+    "timeout_close": [
+      {
+        "signal": "SIGTERM",
+        "wait_seconds": 5
+      },
+      {
+        "signal": "SIGKILL",
+        "wait_seconds": 5
+      }
+    ],
+    "max_child_wait_seconds_all_stages": 285
+  },
+  "fixed_scope": {
+    "input_cases": 44,
+    "accepted_cases": 29,
+    "rejected_cases": 15,
+    "parent_saved_mutations": 8,
+    "maximum_nonzero_atoms_per_admitted_case": 16,
+    "source_upper_math_nodes": 19316,
+    "source_upper_neighbor_calls": 24509,
+    "hard_neighbor_calls": 40000
+  },
+  "file_bounds": {
+    "fixed_math_stdout_bytes": 5058560,
+    "math_reader_input_hard_bytes": 16777216,
+    "hia_call_trace_hard_bytes": 10485760,
+    "call_trace_nonrefundable_reservation_bytes": 10240768,
+    "parent_reader_each_json_read_bytes": 131072,
+    "hybrid_each_json_write_bytes": 16384
+  },
+  "source_gate": [
+    "Whole source namespace matches SOURCE_MANIFEST including all parent/raw object files.",
+    "No file/symlink substitution; all full pins and stable descriptor/path tokens are compared before and after each role.",
+    "The emitted object SHA and compiled binary identity are joined to compile argv and external complete exit status."
+  ],
+  "stage_join": [
+    "compile returncode=0, timed_out=false, full stdout/stderr and binary pin.",
+    "native reads exact compiled binary and fixed INPUT; full math STDOUT and separate HIA_CALLS pin/token enter PROCESS.",
+    "saved joins the same-source native PROCESS and stable complete two traces; no native/producer import is permitted.",
+    "All 4 reader outputs are retained; only HYBRID_RESULT plus actual exit0/full logs can qualify the new hybrid."
+  ],
+  "complete_originals": [
+    "actual normal and root review",
+    "compiler identity/argv",
+    "all stage source before/after",
+    "all stage full stdout/stderr",
+    "all stage PROCESS records",
+    "compiled binary",
+    "complete HIA_CALLS.jsonl",
+    "reader RESULT.json",
+    "reader MUTATIONS.json",
+    "reader HIA_CALLS_REVIEW.json",
+    "reader HYBRID_RESULT.json"
+  ],
+  "failure_boundary": [
+    "No new identity or retry is authorized by this plan.",
+    "All available original bytes are retained, including incomplete JSONL and a passed parent RESULT preceding a failed hybrid join.",
+    "Complete footer is not sufficient without actual external exit0 and source/origin joins.",
+    "Normal failure attempts file fsync; SIGKILL/host loss guarantees only the externally observed saved prefix, not arbitrary crash durability or directory fsync.",
+    "Controller resource/absolute close behavior requires root's small adaptation and independent review; the unmodified parent controller is provenance, not a drop-in dispatcher."
+  ],
+  "cloud_cpu600_qualified": false,
+  "cloud_reason": "The direct call trace may exceed 4 MiB from its first write; a separate bounded streaming/sharding carrier would be required.",
+  "numerical_actual": null,
+  "reader_stdout": {
+    "records": 2,
+    "order": [
+      "original parent saved-reader summary",
+      "hybrid saved-reader summary"
+    ],
+    "retain_entire_stream": true
+  }
+}

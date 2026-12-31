@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v6 cash_next64_v1
+fn next64(bits:u64,direction:u64) -> (u64) effects() entry(entry)
+block entry(bits:u64,direction:u64)
+  abs_mask:u64 = const() {"value":9223372036854775807}
+  inf_magnitude:u64 = const() {"value":9218868437227405312}
+  sign_mask:u64 = const() {"value":9223372036854775808}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  canonical_nan:u64 = const() {"value":9221120237041090560}
+  negative_min_subnormal:u64 = const() {"value":9223372036854775809}
+  magnitude:u64 = bit.and(bits,abs_mask)
+  is_nan:bool = compare.gt(magnitude,inf_magnitude)
+  is_zero:bool = compare.eq(magnitude,zero)
+  sign_word:u64 = bit.and(bits,sign_mask)
+  is_negative:bool = compare.ne(sign_word,zero)
+  valid_direction:bool = compare.le(direction,one)
+  upward:bool = compare.eq(direction,one)
+  increment_word:bool = compare.ne(upward,is_negative)
+  incremented:u64 = int.add.wrap(bits,one)
+  decremented:u64 = int.sub.wrap(bits,one)
+  stepped:u64 = select(increment_word,incremented,decremented)
+  zero_result:u64 = select(upward,one,negative_min_subnormal)
+  finite_step:u64 = select(is_zero,zero_result,stepped)
+  is_infinite:bool = compare.eq(magnitude,inf_magnitude)
+  outward_infinite:bool = bool.and(is_infinite,increment_word)
+  infinity_result:u64 = select(outward_infinite,bits,finite_step)
+  bad_direction:bool = bool.not(valid_direction)
+  invalid:bool = bool.or(is_nan,bad_direction)
+  answer:u64 = select(invalid,canonical_nan,infinity_result)
+  ret(answer)
+end
