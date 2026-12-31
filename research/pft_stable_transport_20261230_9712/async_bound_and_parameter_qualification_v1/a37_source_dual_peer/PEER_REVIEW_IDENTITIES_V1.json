@@ -1,0 +1,170 @@
+{
+  "commit": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+  "cost_scope": {
+    "checker_entry_excludes_import_and_post_run_serialization": true,
+    "complete_private_terminal_status_independently_verified": false,
+    "runner_usage_method": "RUSAGE_CHILDREN delta after waitid(WNOWAIT) and Popen.wait; no explicit wait4 in public runner",
+    "source_dot_multiplications_excludes_fraction_internal_temporary_bits_and_reductions": true
+  },
+  "execution_counts_this_peer": {
+    "git_writes": 0,
+    "hia_native": 0,
+    "model_forwards": 0,
+    "model_loads": 0,
+    "qualification_replays": 0,
+    "scientific_array_reads": 0,
+    "solver_calls": 0,
+    "target_source_imports": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "kind": "operator",
+      "original_actual_violation_proven": false,
+      "statement": "late terminal observation and timed_out are not excluded by the final success condition",
+      "status": "open_in_original"
+    },
+    {
+      "id": "R2",
+      "kind": "operator",
+      "original_actual_violation_proven": false,
+      "statement": "post-Popen identity and initial receipt lie outside cleanup try; unknown cost needs explicit null full totals",
+      "status": "open_in_original"
+    },
+    {
+      "id": "C1",
+      "kind": "contract_precision",
+      "reachable_assess_input_counterexample_proven": false,
+      "statement": "general normalized denominator bit_length <=4097 is wider than denominator <=2^4096",
+      "status": "open_in_original"
+    }
+  ],
+  "lambda_zero_new_kl_transfer": false,
+  "manual_loop_counts": {
+    "all_assess_including_refusals": 494,
+    "feasible": 232,
+    "independently_rerun": false,
+    "infeasible": 240,
+    "pairs": 472,
+    "registered_exact_assertions": 2132
+  },
+  "mathematical_verdict": "accepted_for_lambda_strictly_positive_physical_ridge_problem",
+  "observed_prose_only_cost": {
+    "private_original_process_receipt_read": false,
+    "supervisor_wall_seconds": 0.261323716004,
+    "whole_child_cpu_seconds": 0.219179
+  },
+  "original_sources_and_results_modified": false,
+  "private_actual_locator_in_public_files": {
+    "exact_process_receipt_sha256": null,
+    "library_filename_or_id": null,
+    "only_logical_relative_names_in_source": true,
+    "supervisor_original_sha256_is_source_not_receipt": true
+  },
+  "public_result_cost": {
+    "entry_cpu_seconds": 0.127917599,
+    "entry_wall_seconds": 0.12871767299657222,
+    "max_rss_bytes": 13631488
+  },
+  "read_files": [
+    {
+      "bytes": 1270,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/MANIFEST.json",
+      "git_blob_sha": "2f18cd62f1dd6d66da4c08d73c9231440e276fed",
+      "lines": 43,
+      "name": "MANIFEST.json",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/MANIFEST.json",
+      "sha256": "55541123acd2fe3471c9c30ecc79915e16c012036aa38c5418f6e48bee2512d7"
+    },
+    {
+      "bytes": 2907,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/OBSERVED_RESULTS_ZH.md",
+      "git_blob_sha": "a128440e3876f22249654d270e4607b493942787",
+      "lines": 27,
+      "name": "OBSERVED_RESULTS_ZH.md",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/OBSERVED_RESULTS_ZH.md",
+      "sha256": "3f17725017e1295738217100a9cfd30fea0a518479c255657eb7306463d94aa8"
+    },
+    {
+      "bytes": 1664,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/PROTOCOL.json",
+      "git_blob_sha": "32fdfa6415eb186f1a271d38627fe4e3b612219e",
+      "lines": 50,
+      "name": "PROTOCOL.json",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/PROTOCOL.json",
+      "sha256": "e91885303ba0e33f71ea274a7ff32dc442ea21377a0a8833324d7f42cdd5fedd"
+    },
+    {
+      "bytes": 156,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/PUBLIC_FILES.txt",
+      "git_blob_sha": "3ae4b1ebb8088768e7af689b663e6711da65dbde",
+      "lines": 9,
+      "name": "PUBLIC_FILES.txt",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/PUBLIC_FILES.txt",
+      "sha256": "40cba45a8e23832560ca6b7c64e143d6b8aa7c2be5c60ab36e8b1a104e9205fa"
+    },
+    {
+      "bytes": 3037,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/RESULT.json",
+      "git_blob_sha": "638d9402007717a46a2287d0133b2471516a2ce1",
+      "lines": 1,
+      "name": "RESULT.json",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/RESULT.json",
+      "sha256": "7221b1cbc561e4230b6f4b5f7960100e50c809367264deb56c29f25f3becab89"
+    },
+    {
+      "bytes": 5470,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/THEORY_ZH.md",
+      "git_blob_sha": "0ca8271360204ee3be19e538ad3d0d595f35ce4e",
+      "lines": 82,
+      "name": "THEORY_ZH.md",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/THEORY_ZH.md",
+      "sha256": "e317527e2e9f94d81a37e76000d8a25efa11dd00e56f49b11bef374e3be805b5"
+    },
+    {
+      "bytes": 10169,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/check_source_dual_gap.py",
+      "git_blob_sha": "9b2ce5649060804b6c743e50d27eb588067be1ed",
+      "lines": 202,
+      "name": "check_source_dual_gap.py",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/check_source_dual_gap.py",
+      "sha256": "83190425e1d9515aa65973f3ed0a37f1b1172375ec62f27f98308988c24fe6fa"
+    },
+    {
+      "bytes": 6516,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/run_source_once.py",
+      "git_blob_sha": "c04f51a4b7f6919e949a60d166623fd56c5fc014",
+      "lines": 132,
+      "name": "run_source_once.py",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/run_source_once.py",
+      "sha256": "0d852df427eee33400e33013faa1119bf8e71668ef60a0ddbdcbef98b6767669"
+    },
+    {
+      "bytes": 5267,
+      "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a37ba1f7efaf38a2def20e82a9307803f1d27209/research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/source_dual_gap.py",
+      "git_blob_sha": "af1a4fd27ec39513de3e07f32a4cfd2f50402032",
+      "lines": 123,
+      "name": "source_dual_gap.py",
+      "ref": "a37ba1f7efaf38a2def20e82a9307803f1d27209",
+      "repository_path": "research/pft_inverse_boundary_20261231_debb7f791085/real_checkpoint_edit_v2/source_dual_gap_v1/source_dual_gap.py",
+      "sha256": "fe6fa88b100beb73e01f8efa24f188802a2e0ee59da951b3c6d9cb96d2fdefda"
+    }
+  ],
+  "report": {
+    "bytes": 14057,
+    "sha256": "bf486cc3d15d59e2fcb28b80887ed38dd79dcaa68325fd395454a78a713574b4"
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "runtime_operator_verdict": "future_invocation_revision_required_R1_R2",
+  "schema": "pft.external-source-dual-a37.peer.v1",
+  "scope": "full static read of all nine files; exact mathematical derivation and manual count reconstruction; no rerun",
+  "source_after_matches_acquisition": true
+}

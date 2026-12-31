@@ -1,0 +1,81 @@
+{
+  "schema": "pft.pr766.normal-gate-followup.v5",
+  "head": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+  "observations": [
+    {
+      "name": "rust",
+      "jobs": [
+        {
+          "id": 164056818492,
+          "name": "Rust exact-head validation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-31T15:54:27Z",
+          "completed_at": "2026-12-31T17:23:30Z"
+        },
+        {
+          "id": 164056818981,
+          "name": "Rust prospective-merge validation",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-31T15:56:45Z",
+          "completed_at": "2026-12-31T17:24:27Z"
+        }
+      ]
+    },
+    {
+      "name": "consumer",
+      "jobs": [
+        {
+          "id": 164056818547,
+          "name": "Audited candidate original complete-pipeline route",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-31T15:53:57Z",
+          "completed_at": "2026-12-31T16:15:03Z"
+        },
+        {
+          "id": 164056818894,
+          "name": "Audited candidate original native route",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-31T15:54:53Z",
+          "completed_at": "2026-12-31T16:54:24Z"
+        },
+        {
+          "id": 164115295722,
+          "name": "Require both original audited routes",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-31T17:27:39Z",
+          "completed_at": "2026-12-31T17:27:42Z"
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "head": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "base": "22e35749ffb1a9b6aeb21297436c955c4b05958e",
+      "merged": false,
+      "state": "open",
+      "mergeable": null,
+      "mergeable_state": "unknown"
+    }
+  ],
+  "original_worker_job": {
+    "id": 164056816942,
+    "run_id": 52986074850,
+    "status": "completed",
+    "conclusion": "failure",
+    "failure_steps": [
+      {
+        "name": "Execute the original Worker custody route",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "merge_or_deployment_performed": false,
+  "old_hia_source_job_state": "UNKNOWN_UNCHANGED",
+  "source_job_replayed": false,
+  "observation_is_provider_reported_status": true
+}

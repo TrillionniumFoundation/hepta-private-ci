@@ -1,0 +1,67 @@
+{
+  "actual_files": {
+    "CONTROLS.json": {
+      "bytes": 26419,
+      "sha256": "64a600d0acee8aa4c137ffcd9da740e751da295b24becf79aed7e758420ea4c0"
+    },
+    "QUALIFICATION_OPERATOR_RECEIPT.json": {
+      "bytes": 4563,
+      "sha256": "ca81e00768cbb64e52f7607a567420be172226a947c8fe3733b44fa17cc67a36"
+    },
+    "child.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child.stdout": {
+      "bytes": 102,
+      "sha256": "ef398f2e093a02e1beab818628be747c36205418cc83023a3ea8b1eb64dacd91"
+    },
+    "synthetic_fixtures/NEGATIVE_SYNTHETIC_MANIFEST.json": {
+      "bytes": 1183,
+      "sha256": "3ceb0eab4e40572b48ffbaa811b0b2fae6fafe2725fc90db08ee19d2ce3422ce"
+    },
+    "synthetic_fixtures/NOT_A_CHECKPOINT.bin": {
+      "bytes": 21,
+      "sha256": "b8cc3d5c940fd650f125bac36b8286c21378f31db8a7ea63290728e99025cd80"
+    },
+    "synthetic_fixtures/SMALL_SYNTHETIC_BYTES.bin": {
+      "bytes": 25,
+      "sha256": "10b58a3a127b41c72daf321a3ebbfec7f81a25184adc60a8a7aeab962faf4722"
+    }
+  },
+  "api_calls": 64,
+  "child_exit_code": 0,
+  "child_terminal_received": true,
+  "expected_rejections": 57,
+  "groups": 9,
+  "legacy_v1_executions": 0,
+  "new_failure_cost_fix_validation": "Independent static review; this successful execution does not inject failed Popen",
+  "parent_cost_scope": "through cleanup and source/artifact reads, before final JSON serialization/write; parent cleanup CPU is not child CPU",
+  "parent_cpu_seconds": 0.23708828200000004,
+  "parent_wall_seconds": 0.9618448589972104,
+  "peak_rss_kib": 23100,
+  "returns": 7,
+  "schema": "pft.lnparam.actual-summary.v1r1",
+  "scope": {
+    "complete_real_acquisition_success_covered": false,
+    "envelope_core_calls": 0,
+    "fault_injection": "Only os.read/os.close, restored at context exit; no production pins changed",
+    "full_acquire_successes": 0,
+    "full_extract_successes": 0,
+    "model_calls": 0,
+    "network_requests": 0,
+    "old_npz_decodes": 0,
+    "old_suite_runs": 0,
+    "production_expected_identity_monkeypatches": 0,
+    "real_checkpoint_or_parameter_reads": 0,
+    "synthetic_only": true
+  },
+  "source_before_after_equal": true,
+  "source_freeze": {
+    "bytes": 2104,
+    "sha256": "b89ea20d2e92f88d25d7a038763f1dad8d9f88149b0f8652828629ac61433ff4"
+  },
+  "status": "passed",
+  "whole_child_cpu_seconds": 0.8814739999999999,
+  "whole_child_wall_seconds": 0.934439108998049
+}

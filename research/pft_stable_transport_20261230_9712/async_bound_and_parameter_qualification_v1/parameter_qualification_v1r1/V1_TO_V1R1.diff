@@ -1,0 +1,55 @@
+--- V1/qualify_parameter_adapter.py
++++ V1R1/qualify_parameter_adapter.py
+@@ -134,6 +134,16 @@
+             receipt['errors'].append(error_record('cost', error))
+             receipt.update(complete_child_cost_available=False,
+                            whole_child_tree_cpu_seconds=None, waited_process_peak_rss_kib=None)
++        # A failed Popen attempt without a handle does not prove zero execution.
++        if process is None:
++            attempted = bool(receipt.get('child_start_attempted'))
++            receipt.update(spawn_without_returned_handle_unknown=attempted,
++                           terminal_unknown=attempted,
++                           partial_child_work_may_be_unknown=attempted,
++                           cleanup_completed=not attempted,
++                           complete_child_cost_available=not attempted,
++                           whole_child_tree_cpu_seconds=None if attempted else 0.0,
++                           waited_process_peak_rss_kib=None)
+ 
+ 
+ def main():
+@@ -221,6 +231,9 @@
+         receipt['errors'].append(error_record('result_gate', error))
+         receipt['status'] = 'failed'
+     receipt['file_io'] = reader.snapshot()
++    receipt['child_started_scope'] = 'returned Popen handles; no handle after an attempt is unknown execution'
++    receipt['parent_cost_scope'] = ('through cleanup and source/artifact reads, before final JSON serialization/write; '
++                                    'parent cleanup CPU is not child CPU')
+     receipt['parent_cpu_seconds'] = time.process_time() - parent_cpu
+     receipt['parent_wall_seconds'] = time.monotonic() - parent_wall
+     raw = (json.dumps(receipt, sort_keys=True, separators=(',', ':'),
+--- V1/QUALIFICATION_PROTOCOL_V1_ZH.md
++++ V1R1/QUALIFICATION_PROTOCOL_V1_ZH.md
+@@ -1,10 +1,10 @@
+-# LayerNorm 参数取得边界：新增有限合成资格 V1
++# LayerNorm 参数取得边界：新增有限合成资格 V1R1
+ 
+ ## 状态与范围
+ 
+ 本包仅准备源码和 AST 元数据，尚未 import 或执行本包模块、资格、模型、数组审计、云任务或 HIA。根线程全文审阅后才允许一个 owned child 的一次新资格。不得将本协议或 prepared/frozen 状态记为通过。
+ 
+-三个生产模块逐字复制自 `layernorm_parameter_adapter_v1`，原目录不变：`checkpoint_layernorm.py`、`new_kl_parameter_patch.py`、`acquire_parameters.py`。固定 checkpoint、父 head、父三行、source freeze、capsule 和 target SHA 不作替换。cleanup 逐字复用 SHA `68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2`。有界 operator 从已审 R1 只改本任务的源码名单、schema、测试入口和结果门；保留读取返回字节立即计数、owned cleanup、终态与成本规则。
++三个生产模块逐字复制自 `layernorm_parameter_adapter_v1`，原目录不变：`checkpoint_layernorm.py`、`new_kl_parameter_patch.py`、`acquire_parameters.py`。固定 checkpoint、父 head、父三行、source freeze、capsule 和 target SHA 不作替换。cleanup 逐字复用 SHA `68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2`。有界 operator 从已审 R1 只改本任务的源码名单、schema、测试入口和结果门；保留读取返回字节立即计数与 owned cleanup；本 R1 只补正启动后未取得句柄的 unknown 成本及父/子成本范围。
+ 
+ 这次不读取原 checkpoint、旧 NPZ、旧 capsule 或真实新 KL 参数，也不调用 envelope core。合成文件只在本次 create-only 输出目录下创建；不重跑任何旧 suite。格式 helper 成功不等于真实来源取得成功。
+ 
+@@ -42,8 +42,8 @@
+ - 每个子进程文件的 OS 写上限 512 KiB；stdout/stderr 各 64 KiB 是验收上限并由父进程有界轮询监测，不能称瞬时写入硬限 64 KiB。controls 验收上限 256 KiB，receipt 128 KiB。
+ - 合成常规 fixture 单文件至多 16 KiB、声明总量至多 64 KiB；正常设计只有三个小常规文件和一个 symlink。未写出完整合成 checkpoint。输出失败留给 outer 的日志、终态和成本，不冒称完整 control 证据。
+ - 每份 source 64 KiB、8 份 source 总量 192 KiB、freeze 32 KiB；父进程所有返回读取累计 1 MiB，含超限探测字节。读取返回后立即计字节，再关闭，避免 close 异常遗漏已返回 I/O。
+-- 子进程每个 observed API 在调用前记 attempted，返回或已验证拒绝单独记；partial trace、失败组和后续有限组均保留。fixture 创建、源 import、I/O、哈希、JSON、CRC、输出及 cleanup 的成本计入完整 owned child。
+-- 有限 wait4 + 原 68fb cleanup 收终态；若终态未知，完整 CPU/RSS 为 null，另列已观察 reaped 成本。晚于 wall budget 观察到成功也拒绝；不能用 test-body 的小计替代 whole child 成本。
++- 子进程每个 observed API 在调用前记 attempted，返回或已验证拒绝单独记；partial trace、失败组和后续有限组均保留。fixture 创建、源 import、I/O、哈希、JSON、CRC 和子进程自身输出的成本计入完整 owned child。父进程 cleanup 的 CPU 记入 parent；等待和有界 cleanup 的墙钟包含在 child wall 中。
++- 有限 wait4 + 原 68fb cleanup 收终态；V1R1 在 wrapper 收尾处修正未返回句柄分支：Popen 已尝试但没有句柄时，终态和执行保持 unknown，完整 CPU/RSS 为 null；若根本未尝试启动，child CPU 为 0、RSS 为 null。另列已观察 reaped 成本。晚于 wall budget 观察到成功也拒绝；不能用 test-body 的小计替代 whole child 成本。parent CPU/wall 在最终 receipt 的 JSON 序列化及写入前取样，不是整个父进程退出成本。
+ - 每份执行 source 前后逐 bytes/SHA 核验。控制须 9 组均通过、64/7/57 实际计数相符、生产常量不变、真实取得成功覆盖为 false，并同时满足 child exit 0、完整成本和 source 不变，outer 才标 passed。
+ 
+ 根线程待审命令的参数为同目录 `SOURCE_FREEZE_V1.json` 的实际 SHA 和新的 `qualification_v1` 目录。准备期只允许 AST parse/hash/打包，不执行该命令。Library 保存完整准备包后交根线程；没有 Git 写入。

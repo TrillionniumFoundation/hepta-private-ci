@@ -1,0 +1,73 @@
+--- qualified_R1_operator_source
++++ new_parameter_adapter_operator
+@@ -10,8 +10,9 @@
+ import time
+ 
+ BASE = Path(__file__).resolve().parent
+-FILES = ('integer_envelope.py', 'test_integer_envelope.py',
+-         'qualify_integer_envelope.py', 'wire_process_cleanup_v2.py',
++FILES = ('checkpoint_layernorm.py', 'new_kl_parameter_patch.py', 'acquire_parameters.py',
++         'synthetic_adapter_cases.py', 'test_parameter_adapter.py',
++         'qualify_parameter_adapter.py', 'wire_process_cleanup_v2.py',
+          'QUALIFICATION_PROTOCOL_V1_ZH.md')
+ CLEANUP_SHA = '68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2'
+ READ_TOTAL_CAP = 1048576
+@@ -91,7 +92,7 @@
+         with (out / 'child.stdout').open('xb') as stdout, (out / 'child.stderr').open('xb') as stderr:
+             receipt['child_start_attempted'] = 1
+             process = subprocess.Popen(
+-                [sys.executable, '-I', '-B', str(BASE / 'test_integer_envelope.py'),
++                [sys.executable, '-I', '-B', str(BASE / 'test_parameter_adapter.py'),
+                  '--out', str(out / 'CONTROLS.json')], cwd=str(BASE),
+                 stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
+                 start_new_session=True, preexec_fn=limits,
+@@ -146,7 +147,7 @@
+     out.mkdir(parents=True, exist_ok=False)
+     reader = Reader()
+     parent_wall, parent_cpu = time.monotonic(), time.process_time()
+-    receipt = {'schema': 'pft.ln6.qualification-operator.v1', 'status': 'entered',
++    receipt = {'schema': 'pft.lnparam.qualification-operator.v1', 'status': 'entered',
+                'errors': [], 'child_start_attempted': 0, 'child_started': 0,
+                'qualification_attempts_authorized': 1, 'real_parameter_reads': 0,
+                'model_calls': 0, 'old_suite_runs': 0,
+@@ -159,7 +160,7 @@
+         freeze_raw = reader.read(Path(args.freeze).resolve(), 32768)
+         need(sha256(freeze_raw).hexdigest() == args.freeze_sha256, 'freeze SHA mismatch')
+         freeze = json.loads(freeze_raw)
+-        need(type(freeze) is dict and freeze.get('schema') == 'pft.ln6.source-freeze.v1', 'freeze schema')
++        need(type(freeze) is dict and freeze.get('schema') == 'pft.lnparam.source-freeze.v1', 'freeze schema')
+         expected = freeze['files']
+         need(type(expected) is dict and set(expected) == set(FILES), 'freeze roster')
+         need(all(type(x) is dict and set(x) == {'bytes', 'sha256'}
+@@ -169,7 +170,7 @@
+         before, sources = inventory(reader, expected)
+         receipt['source_before'] = before
+         need(before['wire_process_cleanup_v2.py']['sha256'] == CLEANUP_SHA, 'cleanup hard pin')
+-        cleanup_scope = {'__name__': 'ln6_verified_cleanup'}
++        cleanup_scope = {'__name__': 'lnparam_verified_cleanup'}
+         exec(compile(sources['wire_process_cleanup_v2.py'],
+                      str(BASE / 'wire_process_cleanup_v2.py'), 'exec'), cleanup_scope)
+         receipt['freeze_identity'] = identity(freeze_raw)
+@@ -197,11 +198,18 @@
+         except BaseException as error:
+             receipt['errors'].append(error_record('artifact:' + name, error))
+     try:
+-        need(type(controls) is dict and controls['schema'] == 'pft.ln6.synthetic-qualification.v1'
+-             and controls['status'] == 'passed' and len(controls['groups']) == 10
++        need(type(controls) is dict and controls['schema'] == 'pft.lnparam.synthetic-qualification.v1'
++             and controls['status'] == 'passed' and len(controls['groups']) == 9
+              and all(x['status'] == 'passed' for x in controls['groups'])
+-             and controls['api_calls'] == 31 and controls['returned'] == 7
+-             and controls['expected_rejections_observed'] == 24, 'controls result gate')
++             and controls['api_calls'] == 64 and controls['returned'] == 7
++             and controls['expected_rejections_observed'] == 57
++             and len(controls['observations']) == 64
++             and controls['fixed_production_constants_unchanged'] is True
++             and controls['synthetic_regular_file_bytes'] <= 65536
++             and controls['scope']['full_extract_successes'] == 0
++             and controls['scope']['full_acquire_successes'] == 0
++             and controls['scope']['complete_real_acquisition_success_covered'] is False,
++             'controls result gate')
+         receipt['controls_summary'] = {k: controls[k] for k in
+                                        ('status', 'api_calls', 'returned', 'expected_rejections_observed')}
+         need(receipt.get('child_terminal_received') and receipt.get('child_exit_code') == 0

@@ -1,0 +1,59 @@
+# 未来 source 调用的 owned-child 生命周期修订提案
+
+状态：SOURCE_ONLY_NOT_QUALIFIED。本目录只提供修订方案和待审源码，没有实际请求、CLI入口、待执行子程序或资格记录。0导入、0控制执行、0子进程、0模型、0数组；旧a37的472对及原资格不可重放。未来最小失败/迟到观察控制仍须根线程另行准入。
+
+## 1. 固定起点与范围
+
+问题来自a37ba1f7efaf38a2def20e82a9307803f1d27209的run_source_once.py（6516 B，SHA256 0d852df427eee33400e33013faa1119bf8e71668ef60a0ddbdcbef98b6767669）。R1是晚观察终态或timed_out没有进入成功拒绝门；R2是Popen后identity与初始回执在cleanup try之前。原源码、原RESULT、原OBSERVED及其Library记录都不修改。
+
+新bounded_source_lifecycle.py把这两个问题集中到一个API，不复制原472项子程序。它复用已审wire_process_cleanup_v2.py原字节（5292 B，SHA256 68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2），同时在group身份未准入时只处理已持有且未回收的直接子进程。旧资格两个入口名被显式拒绝；这不是防止恶意改名的安全边界，未来审批也必须核实新调用的真实内容。
+
+## 2. API与尚缺的未来适配
+
+supervise_future_call(preflight, postflight, output_dir, trace=None)要求trace为None或空exact dict。此提案没有给它传任何真实参数。
+
+preflight是根线程后续审阅并冻结的可信函数，调用一次；它必须核完整源码闭包和输入身份后返回exact两键command/source_identity。command固定五项：绝对解释器、-B、绝对新Python入口、--output、create-only目录下RESULT.json。source_identity须绑定新请求、所有依赖（包括本模块和冻结cleanup）及资格；不能只相信自报版本。
+
+postflight也是未来可信冻结函数，至多一次；它返回exact三键source_bookends_match/result_validated/evidence。前两项必须为真正bool。它必须有界读取完整前后源码身份、对应实际RESULT schema/status和输入输出绑定，失败不得将“文件存在”视为结果通过。它尚未实现，因此本提案不是当前可执行的独立准入包。
+
+两个callback属于可信Python闭包，不是对任意恶意函数的沙箱。新child须经静态审阅确定不产生后代、不运行另一个reaper；本模块也不声称独立证明这一性质。未来如需要后代进程，必须扩展专门身份与全树成本协议，不能沿用直接子进程CPU当全树数据。
+
+未来driver须在调用前验证本目录SOURCE_FREEZE，确认SIGCHLD为默认、没有其他线程或外部wait消费这个child。它必须将返回status和receipt_persisted一起映射到自己的终态：只有completed_passed且receipt_persisted=true才可exit0。没有driver、实际request及此项独立资格以前，不能派发。
+
+## 3. 生命周期与时限
+
+所有Popen之后的identity、初始回执、监视以及后读，位于同一try/finally覆盖之下。Popen返回即取得直接子进程归属；group信号还需要观察到(ppid,pgid,sid)=(parent,pid,pid)。读取身份或初始回执失败会先记原异常，再进入cleanup。
+
+正常监视只使用wait4(WNOHANG)，不调用Popen.poll/wait，也不让其他reaper取走终态。wait4返回后先保存terminal和usage，再取clock；所以后续clock异常不会擦除已经取得的OS回执。
+
+同一deadline从Popen前的monotonic时间加40秒得到。每次poll之前和之后均判截止；terminal只有在poll后观察时间严格小于deadline才可准入。等于或超过deadline即为late，不能由exit0修复。先超时、cleanup才观察到自然exit0仍失败。另有4096次monitor上限，触及视为失败，不增加预算。
+
+默认单affinity、nice15、CPU soft20/hard25秒、AS256MiB、FSIZE1MiB、NOFILE64、CORE0、PDEATHSIG=SIGKILL及新session保持。cleanup最多5秒和固定poll上限，不使用无界communicate。它不改变原runtime的权限/namespace/AppArmor/审计配置。
+
+group已经准入时复用冻结cleanup；尚未准入时先wait4直接子进程，必要时只向该owned PID发SIGKILL，不猜PGID。直接路径遇ECHILD立即保留unknown，不继续信号。这个归属论证依赖没有外部reaper；若该可信前提不成立，必须拒绝准入。
+
+Popen未返回句柄的异常保留spawn_attempted=1、spawn_completed=0及unknown，不声称0次执行。PDEATHSIG只作辅助；不能用它替代观察到的终态。Popen/preflight/postflight本身的全父进程时限还须由未来正常外层请求约束，本模块不把child40秒当成整个launcher总墙钟上限。
+
+## 4. 费用与失败记录
+
+已取得wait4终态时，完整owned direct child CPU/RSS直接取该usage。未确认终态时完整CPU/RSS为null；RUSAGE_CHILDREN差保留为observed_reaped_child_usage，不冒充未知进程的完整数值。未尝试spawn时childCPU=0，未产生waited process的RSS仍为null。
+
+child wall包含bounded cleanup；parent CPU/wall从API入口起，到最终receipt序列化之前取样，包含本模块前后callback工作，但不包含最终序列化、写入/fsync、未来driver尾部和进程退出。它不是全父进程退出成本。callback自身如需I/O或算术计数必须明确登记；本模块只另记实际日志读取字节与monitor/cleanup操作，不声称所有内核/文件系统物理I/O已计量。
+
+stdout/stderr各只读最多1MiB+1，返回字节立即登记，再处理close及上限。初始/终态receipt分别上限64KiB，preflight和postflight的JSON投影各≤32KiB。错误正文最多保留32项、每项512字符，errors_total/errors_omitted保留被截条数。冻结cleanup自己的原错误字段保持原样；若最终receipt超过限额或持久化失败，返回状态必须失败，不能默默裁掉成本或宣称落盘。
+
+磁盘完全不可写、进程级OOM或外部强杀时，任何纯Python包装器都不能保证文件回执必然存在；未来外层正常请求必须保留其独立终态/日志，并把缺失标为unknown。本API在仍能执行Python的失败路径尽量返回partial trace。
+
+文件中的receipt_persisted=null表示写入快照当时尚不能观察自己的成功close/fsync。成功返回对象才含receipt_persisted=true和该文件的SHA/bytes；两者不是逐字相等的JSON。未来采集须同时核外层exit/完整文件身份，不从单个磁盘快照的completed_passed推导整个包装器成功。
+
+## 5. 最小未来控制候选，当前不执行
+
+根线程可另行准入只覆盖新增缺口的控制，不重跑旧472项：
+- terminal首次被观察时已经过deadline，child退出0也必须失败；
+- timed_out后cleanup看到exit0，仍失败且真实CPU/终态保留；
+- Popen后identity或start-receipt失败，owned cleanup/reap仍发生；
+- 无终态/未返回句柄时完整CPU/RSS保持null，局部usage分列；
+- postflight、最终JSON/close失败不覆盖原异常，也不能产生成功的外层exit。
+
+这些只是待批范围，不是本轮控制记录，不把人工构造的trace当实际wait4。真正root准入前还必须冻结新的driver/callback/子程序/资源请求及预期检查结果。原source-dual数学核和λ范围不在本修订中变化。
+
