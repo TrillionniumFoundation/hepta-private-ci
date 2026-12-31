@@ -1,0 +1,20 @@
+--- V2/stratified_runner.py
++++ V3/stratified_runner.py
+@@ -131,6 +131,17 @@
+                 constructor_partial_unknown=not record["construction_completed"],
+                 initializer_partial_unknown=record["initialization_started"] and not record["initialization_completed"])
+     finally:
++        # Count completed decision records and recorded commits on every exit.
++        # A failed later arm must not erase the earlier arm's actual prefix.
++        for record in records:
++            actual_update = record.get("update")
++            trials = [] if actual_update is None else actual_update["trials"]
++            record["candidates_completed"] = len(trials)
++            record["accepted_updates"] = int(
++                actual_update is not None
++                and actual_update.get("accepted") is True
++                and actual_update.get("current_binding") is not None)
++        stopping["candidates_completed"] = sum(r["candidates_completed"] for r in records)
+         for state in states:
+             if state["meter"] is not None:
+                 try:
