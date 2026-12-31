@@ -5,6 +5,7 @@ use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
@@ -12,6 +13,7 @@ use std::sync::atomic::Ordering;
 use std::os::unix::fs::symlink;
 
 use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
 
 use super::FsProjectionPersistenceV1;
 use super::JOURNAL_FILE;
@@ -35,33 +37,35 @@ enum FaultStage {
 
 struct FaultPersistence {
     stage: FaultStage,
+    failures_enabled: Arc<AtomicBool>,
     real: FsProjectionPersistenceV1,
 }
 
 impl ProjectionPersistenceV1 for FaultPersistence {
     fn write_temp(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
-        if self.stage == FaultStage::Write {
+        if self.failures_enabled.load(Ordering::Relaxed) && self.stage == FaultStage::Write {
             return Err(io::Error::other("injected NDU temp-write failure"));
         }
         self.real.write_temp(path, bytes)
     }
 
     fn sync_temp(&self, path: &Path) -> io::Result<()> {
-        if self.stage == FaultStage::FileSync {
+        if self.failures_enabled.load(Ordering::Relaxed) && self.stage == FaultStage::FileSync {
             return Err(io::Error::other("injected NDU file-sync failure"));
         }
         self.real.sync_temp(path)
     }
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
-        if self.stage == FaultStage::Rename {
+        if self.failures_enabled.load(Ordering::Relaxed) && self.stage == FaultStage::Rename {
             return Err(io::Error::other("injected NDU rename failure"));
         }
         self.real.rename(from, to)
     }
 
     fn sync_parent(&self, root: &Path) -> io::Result<()> {
-        if self.stage == FaultStage::DirectorySync {
+        if self.failures_enabled.load(Ordering::Relaxed) && self.stage == FaultStage::DirectorySync
+        {
             return Err(io::Error::other(
                 "injected NDU parent-directory-sync failure",
             ));
@@ -268,11 +272,15 @@ fn persistence_failpoints_reconcile_at_real_durability_boundaries()
             drop(store);
         }
 
+        let failures_enabled = Arc::new(AtomicBool::default());
         let persistence = Arc::new(FaultPersistence {
             stage,
+            failures_enabled: Arc::clone(&failures_enabled),
             real: FsProjectionPersistenceV1,
         });
         let mut store = (NduProjectionStoreV1::open_with_persistence(&root.0, persistence))?;
+        // Recovery now has its own directory barrier; inject at mutation only.
+        failures_enabled.store(/*val*/ true, Ordering::Relaxed);
         let objective = digest("objective");
         let subject = digest("subject");
         let projection = digest("projection");

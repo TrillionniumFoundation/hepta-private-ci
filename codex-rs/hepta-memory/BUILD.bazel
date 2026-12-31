@@ -8,6 +8,7 @@ codex_rust_crate(
         "//hia:memory_recall_decision_original_fixture",
     ],
     crate_name = "codex_hepta_memory",
+    unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
     # SQLite fanout tests open many independent stores within the retrieval budget.
     unit_test_args = select({
         "@platforms//os:macos": ["--test-threads=1"],

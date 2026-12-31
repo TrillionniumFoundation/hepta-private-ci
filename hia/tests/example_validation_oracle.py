@@ -113,12 +113,29 @@ def default_projection(report, original):
         for change in reversed(changes):
             lines[change["current_start"]:change["current_end"]] = change["original_lines"]
         projections[path] = "".join(lines).encode()
+    workspace_paths = {"codex-rs/Cargo.toml", "codex-rs/Cargo.lock"}
+    workspace_metadata = {}
+    source_files = 0
     for path, frozen in original.items():
-        current = projections.get(path, (ROOT / path).read_bytes())
+        actual_bytes = (ROOT / path).read_bytes()
+        current = projections.get(path, actual_bytes)
         assert current == frozen, f"complete original default source changed: {path}"
-        track(report, ROOT / path)
+        tracked = track(report, ROOT / path)
+        if path in workspace_paths:
+            workspace_metadata[path] = dict(
+                current=tracked, frozen_bytes=len(frozen),
+                frozen_sha256=hashlib.sha256(frozen).hexdigest(),
+                current_equals_frozen=actual_bytes == frozen,
+                projected_equals_frozen=current == frozen)
+        else:
+            source_files += 1
+    assert set(workspace_metadata) == workspace_paths and source_files == 29 and len(original) == 31
     report["default_full_file_projection"] = {
         "all_original_files_equal": True, "files": len(original),
+        "all_original_source_files_equal": True,
+        "source_files": source_files, "workspace_metadata": workspace_metadata,
+        "workspace_dependency_comparison_pending": True,
+        "only_added_module_cfg_and_link_removed": owner_paths,
         "owner_module_cfg_and_link_removed": owner_paths,
         "workspace_manifest_and_lock_inverse": projection_record,
         "historical_dependency_graph_equivalence_claimed": False,
@@ -127,7 +144,11 @@ def default_projection(report, original):
     }
 
 
-def capture_dependencies(work, library, rustc, cargo, report, base):
+def capture_dependencies(work, library, rustc, cargo, report, base, *, original_root):
+    original_root = Path(original_root).resolve(strict=True)
+    custody = report["original_workspace"]
+    assert custody["admitted"] is True and custody["complete_source_tree_verified"] is True
+    assert original_root == Path(custody["source_root"]) and original_root != ROOT.resolve()
     wrapper = work / "capture-rustc.py"
     wrapper.write_text(
         "#!" + os.path.realpath(os.sys.executable) + "\n"
@@ -138,20 +159,28 @@ def capture_dependencies(work, library, rustc, cargo, report, base):
         " suffix='lib' if kind in ('lib','rlib') else 'bin'\n"
         " externs=dict(args[i+1].split('=',1) for i,v in enumerate(args) if v=='--extern')\n"
         " with Path(os.environ['HIA_EXAMPLE_COMPILER_CAPTURE']+'.'+suffix+'.json').open('x') as out:\n"
-        "  json.dump({'compiler':sys.argv[1],'argv':args,'externs':externs},out,indent=2)\n"
+        "  json.dump({'compiler':sys.argv[1],'argv':args,'externs':externs,'manifest_dir':os.environ['CARGO_MANIFEST_DIR']},out,indent=2)\n"
         "os.execv(sys.argv[1],sys.argv[1:])\n"
     )
     wrapper.chmod(0o755)
     track(report, wrapper)
-    target = work / "cargo-target"
-    assert not target.exists()
+    targets = {"original": work / "cargo-target-original", "current": work / "cargo-target-current"}
+    assert not any(target.exists() for target in targets.values())
     versions = {}
-    for mode in ("default", "native"):
+    for kind, mode, source_root in (("original", "default", original_root),
+                                    ("current-default", "default", ROOT),
+                                    ("current-native", "native", ROOT)):
+        target = targets["original" if kind == "original" else "current"]
         env = base.copy()
         for key in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS"):
             env.pop(key, None)
+        removed_profiles = []
+        if kind == "original":
+            removed_profiles = sorted(key for key in env if key.startswith("CARGO_PROFILE_"))
+            for key in removed_profiles:
+                env.pop(key)
         env.update(RUSTC=str(rustc), RUSTC_WORKSPACE_WRAPPER=str(wrapper),
-                   HIA_EXAMPLE_COMPILER_CAPTURE=str(work / ("compiler-" + mode)),
+                   HIA_EXAMPLE_COMPILER_CAPTURE=str(work / ("compiler-" + kind)),
                    CARGO_TARGET_DIR=str(target))
         argv = [cargo, "build", "--locked", "--offline", "-p", "codex-execpolicy",
                 "--bin", "codex-execpolicy", "--target-dir", target, "--message-format=json"]
@@ -160,33 +189,62 @@ def capture_dependencies(work, library, rustc, cargo, report, base):
             argv += ["--features", "hia-native"]
         else:
             env.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
-        output = command(argv, work, "cargo-" + mode, report, env, timeout=1800)
-        units = [row for line in output.read_text().splitlines()
-                 if (row := json.loads(line)).get("reason") == "compiler-artifact"]
-        lib_capture = work / ("compiler-" + mode + ".lib.json")
-        bin_capture = work / ("compiler-" + mode + ".bin.json")
+        output = command(argv, work, "cargo-" + kind, report, env, timeout=1800,
+                         cwd=source_root / "codex-rs")
+        messages = [json.loads(line) for line in output.read_text().splitlines()]
+        finished = [row for row in messages if row.get("reason") == "build-finished"]
+        assert len(finished) == 1 and finished[0]["success"] is True
+        units = [row for row in messages if row.get("reason") == "compiler-artifact"]
+        owner_manifest = (source_root / "codex-rs/execpolicy/Cargo.toml").resolve(strict=True)
+        owner_units = [row for row in units if Path(row["manifest_path"]).resolve() == owner_manifest]
+        assert {"codex_execpolicy", "codex-execpolicy"} <= {row["target"]["name"] for row in owner_units}
+        lib_capture = work / ("compiler-" + kind + ".lib.json")
+        bin_capture = work / ("compiler-" + kind + ".bin.json")
         capture = json_file(lib_capture)
         binary_capture = json_file(bin_capture)
-        assert Path(capture["compiler"]).resolve() == rustc.resolve()
-        assert ('feature="hia-native"' in capture["argv"]) == (mode == "native")
+        for captured in (capture, binary_capture):
+            assert Path(captured["compiler"]).resolve() == rustc.resolve()
+            assert Path(captured["manifest_dir"]).resolve() == owner_manifest.parent
+            assert ('feature="hia-native"' in captured["argv"]) == (mode == "native")
         linked = {}
         for name, metadata in capture["externs"].items():
             matches = [unit for unit in units if unit["target"]["name"] == name and metadata in unit["filenames"]]
             assert len(matches) == 1, (name, metadata)
             paths = [Path(p) for p in matches[0]["filenames"] if p.endswith(".rlib")]
             assert len(paths) == 1, (name, matches[0])
+            assert target.resolve() in Path(metadata).resolve().parents
+            assert target.resolve() in paths[0].resolve().parents
             if name in binary_capture["externs"]:
                 assert binary_capture["externs"][name] == str(paths[0]), name
             linked[name] = track(report, paths[0])
             track(report, Path(metadata))
         assert {"serde", "serde_json", "starlark", "multimap", "codex_utils_absolute_path"} <= set(linked)
-        versions[mode] = dict(dependencies=linked, lib_capture=track(report, lib_capture),
+        dependency_units = [unit for unit in units if Path(unit["manifest_path"]).resolve() != owner_manifest]
+        artifacts = work / ("cargo-" + kind + ".artifacts.json")
+        with artifacts.open("x") as destination:
+            json.dump(units, destination, indent=2)
+        for unit in dependency_units:
+            for filename in unit["filenames"]:
+                path = Path(filename)
+                assert target.resolve() in path.resolve().parents
+                track(report, path)
+        profiles = [dict(package_id=unit["package_id"], target=unit["target"]["name"],
+                         features=unit["features"], profile=unit["profile"])
+                    for unit in dependency_units]
+        profiles.sort(key=lambda row: json.dumps(row, sort_keys=True))
+        versions[kind] = dict(source_root=str(source_root),
+                              workspace_manifest=track(report, source_root / "codex-rs/Cargo.toml"),
+                              workspace_lock=track(report, source_root / "codex-rs/Cargo.lock"),
+                              dependencies=linked, lib_capture=track(report, lib_capture),
                               bin_capture=track(report, bin_capture),
-                              dependency_profiles=[dict(package_id=u["package_id"], target=u["target"]["name"],
-                                                         features=u["features"], profile=u["profile"])
-                                                   for u in units if u["target"]["name"] in linked])
-    assert versions["default"]["dependencies"] == versions["native"]["dependencies"], "dependency artifact drift between modes"
+                              complete_cargo_artifact_inventory=track(report, artifacts),
+                              dependency_profiles=profiles,
+                              removed_current_profile_override_keys=removed_profiles)
+    assert versions["current-default"]["dependencies"] == versions["current-native"]["dependencies"], "dependency artifact drift between current modes"
+    assert versions["current-default"]["dependency_profiles"] == versions["current-native"]["dependency_profiles"], "dependency profile drift between current modes"
     report["actual_cargo_dependencies"] = versions
+    report["default_full_file_projection"]["workspace_dependency_comparison_pending"] = False
+    report["default_full_file_projection"]["independent_original_and_current_dependencies_captured"] = True
     return versions
 
 
@@ -232,7 +290,7 @@ def compile_and_execute(work, library, rustc, versions, original, inputs, report
     outputs = {}
     for kind in ("original", "current-default", "current-native"):
         mode = "native" if kind == "current-native" else "default"
-        dependencies = versions[mode]["dependencies"]
+        dependencies = versions[kind]["dependencies"]
         for profile, options in RUST_PROFILES.items():
             name = kind + "-" + profile
             binary = work / name
@@ -267,7 +325,7 @@ def compile_and_execute(work, library, rustc, versions, original, inputs, report
             report.setdefault("complete_owner_profiles", {})[name] = dict(
                 binary=identity(binary), output=outputs[name], completion=records[0],
                 source_kind=kind, rust_options=options,
-                actual_dependency_profile="same captured real Cargo dev units in every whole-owner profile",
+                actual_dependency_profile=kind + " captured real Cargo dev units",
             )
     reference = Path(outputs["original-checked"]["path"])
     comparisons = {}

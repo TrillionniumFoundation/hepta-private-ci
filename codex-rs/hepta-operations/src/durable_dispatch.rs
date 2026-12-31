@@ -84,16 +84,28 @@ impl DurableOperationStore {
         let (admitted_at, observation) = match entry {
             Ok(entry) => entry?,
             Err(error) => {
-                release_not_dispatched_tx(
-                    &mut tx,
-                    &claim,
-                    Digest32::of_bytes(AUTHORITY_REJECTED_DIGEST_DOMAIN),
-                    Duration::ZERO,
-                    now_millis()?,
-                )
-                .await?;
-                tx.commit().await.map_err(sqlx_error)?;
-                return Err(DurableOperationError::Authority(error));
+                let primary = DurableOperationError::Authority(error);
+                // Keep the original entry rejection even when release or its
+                // commit fails. The same writer transaction still owns cleanup.
+                let cleanup = async {
+                    release_not_dispatched_tx(
+                        &mut tx,
+                        &claim,
+                        Digest32::of_bytes(AUTHORITY_REJECTED_DIGEST_DOMAIN),
+                        Duration::ZERO,
+                        now_millis()?,
+                    )
+                    .await?;
+                    tx.commit().await.map_err(sqlx_error)
+                }
+                .await;
+                return Err(match cleanup {
+                    Ok(()) => primary,
+                    Err(cleanup) => DurableOperationError::DispatchCleanup {
+                        primary: Box::new(primary),
+                        cleanup: Box::new(cleanup),
+                    },
+                });
             }
         };
         // The lease authorizes entry, not completion. Keep its admitted clock

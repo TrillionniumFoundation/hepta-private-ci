@@ -325,10 +325,10 @@ fn proposal_observer_rejection_prevents_actual_http_after_finalized_guard() -> R
             *attempts[0]
                 .terminals
                 .lock()
-                .expect("same attempt rejection terminal"),
+                .expect("observer rejection terminal"),
             vec![EncodedRequestTerminal::Rejected {
-                reason_code: "provider_http_not_dispatched".to_owned(),
-            },]
+                reason_code: "provider_http_not_dispatched".to_owned()
+            }]
         );
         assert!(
             server
@@ -407,16 +407,16 @@ fn auth_retry_gets_a_fresh_proposal_observer_and_never_replays_the_previous_one(
             assert!(text.contains(&format!("observer-source-{}", index + 1)));
             assert!(!text.contains(&format!("observer-source-{}", 2 - index)));
         }
-        // Immediate HTTP rejection closes this physical attempt with Rejected.
-        // It must neither become completed delivery nor reach the fresh observer.
+        // The immediate rejection closes the first attempt's observer. The
+        // successful retry delivers completion only to its fresh observer.
         assert_eq!(
             *attempts[0]
                 .terminals
                 .lock()
-                .expect("same attempt rejection terminal"),
+                .expect("rejected first attempt terminal"),
             vec![EncodedRequestTerminal::Rejected {
-                reason_code: "provider_http_unauthorized".to_owned(),
-            },]
+                reason_code: "provider_http_unauthorized".to_owned()
+            }]
         );
         assert_eq!(
             *attempts[1].terminals.lock().expect("fresh stream terminal"),

@@ -38,10 +38,13 @@ fi
 
 if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   # Expanding a manual label turns Bazel's platform skip into an analysis
-  # error. This process test only supports UnixProcessDriver (Linux/macOS).
+  # error. These qualification tests require Unix process or filesystem APIs
+  # and declare Linux/macOS compatibility in hepta-agentd/BUILD.bazel.
   manual_rust_test_targets="$(
     printf '%s\n' "${manual_rust_test_targets}" |
-      grep -Fxv -- "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" || true
+      grep -Fxv \
+        -e "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" \
+        -e "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin" || true
   )"
 fi
 

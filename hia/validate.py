@@ -42,6 +42,7 @@ import core_runtime_workspace as core_workspace
 import artifact_fixture_policy
 import exec_server_version_support
 from consumer_manifest import select_consumers
+from python_consumer_manifest import python_consumer
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
 import native_source_preparation as source_preparation
@@ -103,6 +104,7 @@ def manifest(repo):
     platform_names = [row["module"] for row in platform_rows]
     rows = [*rows, *platform_rows]
     owners, expected, sources, domain_abi = {}, {}, dict(platform_sources), []
+    cargo_rows, python_owners = [], []
     for row in rows:
         name = row["module"]
         require(re.fullmatch(r"[a-z0-9_]+", name), "invalid module name")
@@ -135,6 +137,13 @@ def manifest(repo):
                                if candidate["module"] == row["replacement"])
             require(replacement["role"] == "current_opt_in_production",
                     f"oracle replacement is not a production module: {name}")
+        if row.get("consumer_runtime") == "python3":
+            consumer, python_sources = python_consumer(repo, row)
+            python_owners.append(consumer)
+            sources.update(python_sources)
+            continue
+        require("consumer_runtime" not in row, f"unknown consumer runtime: {name}")
+        cargo_rows.append(row)
         for site in [*sites, *oracle_sites]:
             build = (repo / site).resolve(strict=True)
             require(build.is_relative_to(repo / "codex-rs") and build.name == "build.rs",
@@ -154,7 +163,8 @@ def manifest(repo):
             owners[package] = {"package": package, "path": str(path.parent.relative_to(repo)),
                                "modules": sorted(linked)}
     require(actual == expected and owners, "manifest and actual native link sites differ")
-    return {"lock": lock, "owners": select_consumers(repo, rows, owners),
+    return {"lock": lock, "owners": select_consumers(repo, cargo_rows, owners),
+            "python_owners": python_owners,
             "link_owners": [owners[p] for p in sorted(owners)],
             "domain_abi_modules": domain_abi,
             "source_hashes": sources, "module_count": len(modules),
@@ -909,6 +919,60 @@ def ndu_report(path, count, *, live, library_dir=None):
     return ndu_abi_report.admit_report(path, library_dir=library_dir, live=live)
 
 
+def grouped_original_native_calls(value, path):
+    """Admit the complete counters emitted by the seven original-object probes."""
+    common = {"concurrent", "full-capacity", "malformed", "short-output",
+              "source-extent", "workspace-extent"}
+    specifications = {
+        "codex.hia.control-prepare-plan-abi.v1":
+            ("raw_frame_cases", "raw_cases", "plan_cases", {"original-frame"}),
+        "codex.hia.control-ndu-binding-abi.v1":
+            ("raw_frame_cases", "raw_cases", "binding_cases", {"original-frame", "output-extent"}),
+        "codex.hia.control-collect-snapshot-abi.v1":
+            ("raw_frame_cases", "raw_cases", "snapshot_cases", {"original-frame", "output-extent"}),
+        "codex.hia.control-finalize-abi.v1":
+            ("whole_object_cases", "whole_object_cases", "whole_object_cases",
+             {"original-whole-object", "output-extent"}),
+        "codex.hia.control-grant-requests-abi.v1":
+            ("whole_object_cases", "whole_object_cases", "whole_object_cases",
+             {"original-whole-object", "output-extent", "maximum-shape-rejections"}),
+        "codex.hia.compact-loss-accounting-abi.v1":
+            ("whole_object_cases", "whole_object_cases", "whole_object_cases",
+             {"original-whole-object", "output-extent", "malformed-durable"}),
+        "codex.hia.control-state-apply-abi.v1":
+            ("whole_object_cases", "whole_object_cases", "whole_object_cases",
+             {"original-whole-object", "output-extent", "capacity-before-domain", "widest-id-grammar"}),
+    }
+    schema = value.get("schema")
+    if not isinstance(schema, str) or schema not in specifications:
+        return None
+    source_key, corpus_key, typed_key, extra = specifications[schema]
+    observed = value.get("native_calls")
+    require(type(observed) is dict and set(observed) == common | extra,
+            f"original native call groups differ: {path}")
+    require(all(type(number) is int and number > 0 for number in observed.values()),
+            f"original native call counts must be positive integers: {path}")
+    total, verified = value.get("native_call_total"), value.get("verified_native_calls")
+    require(type(total) is int and type(verified) is int
+            and total == verified == sum(observed.values()),
+            f"original total, verified calls and grouped counts differ: {path}")
+    source_cases, typed_cases, corpus = value.get(source_key), value.get("typed_cases"), value.get("corpus")
+    require(type(source_cases) is int and source_cases > 0
+            and type(typed_cases) is int and typed_cases > 0 and type(corpus) is dict
+            and type(corpus.get(corpus_key)) is int and corpus[corpus_key] == source_cases
+            and type(corpus.get(typed_key)) is int and corpus[typed_key] == typed_cases,
+            f"original complete case counts differ from the producer corpus: {path}")
+    original_group = "original-frame" if "original-frame" in extra else "original-whole-object"
+    require(observed[original_group] == 2 * source_cases,
+            f"original cases must cover both native exports: {path}")
+    require(all(value.get(flag) is True for flag in
+                ("passed", "raw_abi_passed", "machine_code_execution", "original_profiles_equal"))
+            and all(type(value.get(field)) is int and value[field] == 0
+                    for field in ("skipped", "retries")),
+            f"original native execution evidence did not pass: {path}")
+    return total
+
+
 def positive_report(path, count):
     value = json.loads(path.read_text())
     if (path.name in ("ndu-original-dependencies.json", "ndu-original-reference.json",
@@ -922,6 +986,10 @@ def positive_report(path, count):
             and value.get("status", "passed") == "passed", f"report did not pass: {path}")
     require(value.get("skipped", 0) == 0, f"report contains skipped checks: {path}")
     observed = value.get(count)
+    if count == "native_calls":
+        grouped = grouped_original_native_calls(value, path)
+        if grouped is not None:
+            observed = grouped
     if (count == "native_calls"
             and value.get("schema") == "codex.hia.prompt-portfolio-selection-abi.v1"):
         # This producer preserves per-domain evidence and a separate total.
@@ -1718,7 +1786,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
         run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
                            platform_components=data["platform_components"], owner_count=len(owners),
-                           link_owner_count=len(data["link_owners"]), toolchain=lock)
+                           link_owner_count=len(data["link_owners"]),
+                           python_owner_count=len(data["python_owners"]),
+                           python_owners=data["python_owners"], toolchain=lock)
         run.save()
         hepta = hepta_root or output / "hepta"
         if hepta_root is None:
@@ -1963,6 +2033,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_intuition_request_admission_abi.py",
                           "test_intuition_encoding_abi.py",
                           "test_intuition_profile_encoding_abi.py",
+                          "test_ndu_coefficient_profile_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_agent_run_remove_closed_abi.py",
                           "test_agent_run_context_abi.py",

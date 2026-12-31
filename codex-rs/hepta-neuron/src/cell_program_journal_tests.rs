@@ -1,7 +1,6 @@
 //! Existing journal/decision path with a numeric program and an event transport.
 //! The fixture transport is not Agentd admission or device-effect qualification.
 use super::Fixture;
-use super::journal_bytes;
 use crate::cell_test_support::checked;
 use crate::cell_test_support::d;
 use crate::cell_test_support::definition;
@@ -248,11 +247,11 @@ fn exact_program_owner_reopen_matches_continuous_and_deduplicates_operation() {
             .map(ProgramCellCheckpointV1::state_bits),
         Some(&[0, 1][..])
     );
-    let bytes = journal_bytes(&mut right);
+    let bytes = super::journal_bytes(&mut right);
     drop(right);
     let mut right = checked(open(&restarted, definition.clone()));
     assert_eq!(checked(right.snapshot(&scope("run1"))), snapshot);
-    assert_eq!(journal_bytes(&mut right), bytes);
+    assert_eq!(super::journal_bytes(&mut right), bytes);
     let replay = checked(enter_cell_step(
         &definition,
         &right,

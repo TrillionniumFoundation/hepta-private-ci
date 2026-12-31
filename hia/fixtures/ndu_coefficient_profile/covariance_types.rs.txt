@@ -1,0 +1,34 @@
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CovarianceConventionV1 {
+    Increment,
+    RatePerSecond,
+}
+
+/// Numerical admission is separate from artifact approval and runtime selection.
+/// All drivers use their original coordinates; whitening is not admitted by V1.
+#[derive(Clone, Debug, PartialEq)]
+pub struct NduCovarianceProfileV1 {
+    pub units_digest: Digest32,
+    pub driver_dimension: usize,
+    pub utility_dimension: usize,
+    pub convention: CovarianceConventionV1,
+    /// Floor always uses increment covariance units, including for rate storage.
+    pub minimum_increment_eigenvalue: f64,
+    pub maximum_condition: f64,
+    pub maximum_absolute_sample: f64,
+    pub maximum_absolute_z: f64,
+    pub maximum_relative_residual: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct AdmittedCovarianceProfileV1 {
+    pub(crate) specification: NduCovarianceProfileV1,
+    pub(crate) digest: Digest32,
+}
+
+impl AdmittedCovarianceProfileV1 {
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
+}
+

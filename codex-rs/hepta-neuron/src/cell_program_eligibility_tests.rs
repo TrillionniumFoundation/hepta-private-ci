@@ -26,7 +26,7 @@ fn original_program_journal_cannot_supply_sparse_eligibility() {
         operation_id: receipt.operation_id.clone(),
         semantic_request_digest: receipt.semantic_request_digest,
     };
-    let bytes = journal_bytes(&mut journal);
+    let bytes = super::super::journal_bytes(&mut journal);
     let witness = checked(journal.witness.snapshot_bytes());
     assert_eq!(
         journal.witnessed_sparse_eligibility_history(&[query]),
@@ -36,7 +36,7 @@ fn original_program_journal_cannot_supply_sparse_eligibility() {
         checked(journal.snapshot(&receipt.scope)),
         observed.partition_snapshot
     );
-    assert_eq!(journal_bytes(&mut journal), bytes);
+    assert_eq!(super::super::journal_bytes(&mut journal), bytes);
     assert_eq!(checked(journal.witness.snapshot_bytes()), witness);
     assert_eq!(
         (transport.calls, transport.reads, encoder.0.get()),

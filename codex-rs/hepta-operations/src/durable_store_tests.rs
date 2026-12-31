@@ -16,6 +16,9 @@ use codex_hepta_types::StableId;
 
 #[path = "durable_clock_tests.rs"]
 mod clock_tests;
+#[cfg(unix)]
+#[path = "durable_dispatch_error_tests.rs"]
+mod dispatch_error_tests;
 
 #[path = "terminal_transition_store_tests.rs"]
 mod terminal_transition_tests;

@@ -204,6 +204,7 @@ def codex_rust_crate(
         integration_test_dependency_replacements = {},
         integration_test_args = [],
         unit_test_args = [],
+        unit_test_compile_data_extra = [],
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
@@ -264,6 +265,7 @@ def codex_rust_crate(
             explicit label for this package can also replace its own library.
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
+        unit_test_compile_data_extra: Extra compile-time files for the unit test harness only.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
         integration_test_timeout: Optional default Bazel timeout for
             integration test targets generated from `tests/*.rs`.
@@ -402,6 +404,7 @@ def codex_rust_crate(
         rust_test(
             name = unit_test_binary,
             crate = unit_test_library,
+            compile_data = unit_test_compile_data_extra,
             crate_features = crate_features + unit_test_features,
             aliases = crate_aliases(
                 crate_data,

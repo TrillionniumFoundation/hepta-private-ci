@@ -1,0 +1,591 @@
+{
+  "schema": "codex.hia.external-system-manifest-encoding.buffer-contract.v1",
+  "status": "source-wired-component-semantics-passed-public-qualification-pending",
+  "module": "external_system_manifest_encoding",
+  "source_origin": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "authored_from": "424c8994a1b4258cc154bdb675c242366b93906c",
+    "current_parent": "da8cdade9b8909c856f143e8bbd063017b95d624",
+    "current_tree": "4dece17fffd9ed79ec61999b8b85f3ba65f0df87",
+    "historical_qualification_transferred": false
+  },
+  "scope": {
+    "owner": "assimilation.contracts.build_assimilation_proposal_native",
+    "cli": "hepta-assimilation-discovery --native-manifest-package ABSOLUTE_PACKAGE --proposal-config CONFIG",
+    "migration": "Exactly the manifest identity projection and complete ExternalSystemManifest canonical JSON byte encodings in the real proposal constructor.",
+    "native_responsibility": [
+      "Canonical field order of the exact eleven-field projection or twelve-field full manifest.",
+      "Canonical ensure_ascii JSON spelling of the original underlying Python string contents.",
+      "Private BEGIN/FEED/FINISH state transitions and exact output fragment lengths."
+    ],
+    "host_responsibility": [
+      "Original proposal validation and rejection order, original observedAt string/time rules, evidence and discovery I/O.",
+      "Original SHA256 implementation, graph construction and generic _encode for every nonmanifest caller.",
+      "Snapshot underlying str via str.__str__, transport requested codepoints and validate native boundary and complete returned JSON."
+    ],
+    "additional_total_string_limit": null,
+    "packet_codepoint_limit_is_not_semantic_limit": true,
+    "whole_manifest_validation_complete": false,
+    "sensor_calibration_implemented": false,
+    "random_stream_implemented": false
+  },
+  "semantic_reference": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "revision": "424c8994a1b4258cc154bdb675c242366b93906c",
+    "path": "tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+    "bytes": 11914,
+    "sha256": "db8c740910b62f52469d6fe903d3a04ac30bd97932f045a7288b9247cbb33975",
+    "git_blob": "b01249ea7f62dbbd8236eb113224b30f497887e4",
+    "frozen_fixture": "hia/fixtures/external_system_manifest_encoding/proposal_original.py",
+    "retention": "Entire original file, unchanged. Only its existing relative imports are resolved into the real current assimilation package namespace by the formal comparison harness.",
+    "generic_encoder": "json.dumps(..., sort_keys=True, separators=(',', ':')).encode('utf-8'); default ensure_ascii behavior retained."
+  },
+  "preserved_original_tests": {
+    "path": "tools/hepta-engineering-control/test_assimilation_contracts.py",
+    "bytes": 2205,
+    "sha256": "6ac80c6dea065f48b7e24fddbe498734b829b3c68cd9f4636d299a71b5edfacc",
+    "git_blob": "ebf4d85886cb2dffcd735bb1711cdb32c38d8d17",
+    "methods": 2,
+    "whole_file_unchanged": true,
+    "skips_permitted": 0
+  },
+  "abi": {
+    "entry": "f0",
+    "namespaced_entry": "codex_hia_external_system_manifest_encoding",
+    "profile": "borrowed-buffers-u32-v1",
+    "target": "x86_64-unknown-linux-gnu",
+    "word_encoding": "little-endian u64",
+    "codepoint_encoding": "little-endian u32; values 0..0x10ffff, including lone surrogate codepoints",
+    "header_bytes": 32,
+    "private_state_bytes": 256,
+    "reply_header_bytes": 64,
+    "reply_prefix_bytes": 320,
+    "production_workspace_bytes": 0,
+    "kernel_workspace_semantics": "Not read or written. Formal gate also checks nonzero workspace preservation.",
+    "transport_codepoints_per_feed": 4096,
+    "maximum_valid_feed_source_bytes": 16672,
+    "production_output_capacity": 65536,
+    "additional_total_string_limit": null
+  },
+  "canonical_fields": [
+    "authorizationWitness",
+    "filesystemScopeDigest",
+    "hostIdentityDigest",
+    "identityMapDigest",
+    "networkSurfaceDigest",
+    "observedAt",
+    "osReleaseDigest",
+    "packageInventoryDigest",
+    "secretReferenceDigest",
+    "serviceGraphDigest",
+    "systemClass",
+    "systemId"
+  ],
+  "projection": {
+    "variant": 1,
+    "omitted_field": "serviceGraphDigest",
+    "field_count": 11
+  },
+  "full_manifest": {
+    "variant": 0,
+    "field_count": 12
+  },
+  "operations": {
+    "BEGIN": {
+      "op": 0,
+      "header": [
+        "version=1",
+        "operation=0",
+        "variant: 0 full, 1 identity projection",
+        "field_count: 12 full or 11 projection"
+      ],
+      "records": "Original dict insertion order. Each record is key-byte length u64, underlying string codepoint length u64, then the exact ASCII key bytes without padding.",
+      "validation": "The complete exact field set occurs once, with no unknown or duplicate key, malformed record, or trailing bytes.",
+      "result": "Canonical permutation and full codepoint lengths are retained in a new private state. The sole emitted fragment is '{'."
+    },
+    "FEED": {
+      "op": 1,
+      "header": [
+        "version=1",
+        "operation=1",
+        "codepoint_count 0..4096",
+        "reserved=0"
+      ],
+      "source": "32-byte header + previous complete 256-byte state + exact count u32 codepoints; no trailing bytes.",
+      "validation": "State must be active. Count is at most the remaining length of the current requested field; zero count is accepted only for a zero-length current field. All count codepoints must be <=0x10ffff.",
+      "result": "Emit member prefix when field offset is zero, canonical JSON escapes for all submitted codepoints, and closing quote exactly when the field is complete. Advance field/offset and eventually phase1."
+    },
+    "FINISH": {
+      "op": 2,
+      "header": [
+        "version=1",
+        "operation=2",
+        "count=0",
+        "reserved=0"
+      ],
+      "source": "Exactly 288 bytes, carrying phase1 state.",
+      "validation": "All fields are consumed, ordinal equals field count and offset is zero. Repeated FINISH, early FINISH and further FEED are rejected.",
+      "result": "Emit '}' and return phase2."
+    }
+  },
+  "private_state": {
+    "word_layout": [
+      "0 version=1",
+      "1 phase:0 active,1 ready to finish,2 finished",
+      "2 variant",
+      "3 field count",
+      "4 canonical ordinal",
+      "5 current field codepoint offset",
+      "6..7 reserved zero",
+      "8..19 original input row indices in canonical order",
+      "20..31 full underlying string codepoint lengths in canonical order"
+    ],
+    "unused_projection_slot": "index u64::MAX and length zero",
+    "privacy": "Only one invocation creates, owns and passes its previous complete native state. Public APIs expose no supplied/reset/resume/splice state. State is not an authenticated token and structural checks alone do not prove its origin."
+  },
+  "reply": {
+    "header_words": [
+      "version=1",
+      "echoed operation",
+      "phase",
+      "next original input row, or u64::MAX when terminal",
+      "next codepoint offset",
+      "consumed codepoints for this FEED, otherwise0",
+      "fragment byte count",
+      "reserved=0"
+    ],
+    "state": "Complete 256 bytes at offsets64..319.",
+    "fragment": "Exact canonical ASCII JSON fragment at offset320.",
+    "success_return": "Exact total written length as a zero-extended u32.",
+    "invalid_return": 4294967295,
+    "short_return": 4294967294,
+    "tail": "All bytes after the reported result remain unchanged; source and workspace remain unchanged.",
+    "priority": "Validate the complete packet and all submitted codepoints before output-capacity testing; invalid and short results write no output."
+  },
+  "unicode": {
+    "ascii_printable": "U+0020..U+007e emitted directly except quote and backslash.",
+    "short_escapes": "quote, backslash, backspace, formfeed, newline, carriage return and tab use the original minimal JSON escapes.",
+    "other_bmp": "Lowercase six-byte \\uXXXX spelling, including U+007f and isolated surrogates.",
+    "non_bmp": "Two lowercase escaped UTF-16 surrogate units, exactly matching ensure_ascii=True.",
+    "slash": "Forward slash stays unescaped.",
+    "str_subclasses": "Base str snapshot avoids instance __len__, __iter__, __getitem__, encode or __str__ overrides during native transport. Original earlier consumer validation is unchanged.",
+    "generic_values": "bool/int/null/list and every other generic _encode call retain the complete original Python encoder; the new internal manifest byte route does not enlarge or narrow that generic domain."
+  },
+  "source_reuse": {
+    "source": "hia/ascii_json_fragment.hepta",
+    "functions": [
+      "write_scalar",
+      "write_escape"
+    ],
+    "mode": "Complete HIA function bodies retained verbatim, with no new host JSON encoder used to manufacture successful native output."
+  },
+  "boundary": {
+    "host_complete_validation": "Validate every canonical key/value, exact field count/order and minimal JSON spelling; decoded value comparison uses UTF-16LE with surrogatepass to retain ensure_ascii surrogate equivalence.",
+    "transport_validation": "Check version/op/consumed/reserved, exact written extent, canonical permutation/lengths, immutable state and each exact legal progression. Keep complete native fragments only after validation.",
+    "failure": "Native admission or boundary failure becomes ProposalError('native_manifest_boundary'); no partial proposal is returned and no Python manifest fallback runs.",
+    "cli_presence": "An explicitly provided native package option is tested with is not None. Both empty forms are rejected, including when proposal config is absent.",
+    "proof_limit": "Boundary validation is separate from original-owner differential evidence and does not authenticate arbitrary externally supplied states."
+  },
+  "current_sources": [
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 24455,
+      "sha256": "f1c2cf7fdb3e99e2aed48799c294438cd17445c8eb9a9e0709ecf47b77a4908e",
+      "git_blob": "e6a82b6518008054c5ef6e4ba653d24aa09cdaca"
+    },
+    {
+      "path": "hia/ascii_json_fragment.hepta",
+      "bytes": 15406,
+      "sha256": "97990d5e58da77639dfd248f62e0b77597e060b4bd5b188b3f30ffc7f0f8df5a",
+      "git_blob": "fd48b7ad074fb48496eece4a4c484e7329d2b479"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 42944,
+      "sha256": "f2252f361577063dcde7e64fcda3893b070c9564ea7638beabe1dfc15795b68e",
+      "git_blob": "f1c72bc5190168b059f0f3bd806bb4a115e9650b"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "eea04aefa9c4fef21e2617fd5e810c3caec8e0d9989b1821491cc96162898b45",
+      "git_blob": "db4ac91bcc8713740564cf47432277c709468448"
+    },
+    {
+      "path": "hia/external_system_manifest_encoding.hepta",
+      "bytes": 62860,
+      "sha256": "1f7f65771bc73bfe1ed5a5a9e604c6a7bf0b1472c384f15cb8b31cde30f093f9",
+      "git_blob": "2822ff5e41b7dcd1291de4ee9126eefc1013cb08"
+    },
+    {
+      "path": "hia/external_system_manifest_encoding.selection.json",
+      "bytes": 3194,
+      "sha256": "11fc8cc7b0a11244c7319c957f9b67f68b654938a95d9c7bc7b8eaa8c8c6c405",
+      "git_blob": "256724cb895b0bee55131b65b3d5e1abf5662fd4"
+    },
+    {
+      "path": "hia/fd_archive.py",
+      "bytes": 4560,
+      "sha256": "20d15dddec6056e8745377501b58e000136305aae3f01cf111ab3aa7767e0ef4",
+      "git_blob": "88b8459105d948e8e3a5020238faecb220654b38"
+    },
+    {
+      "path": "hia/fd_build.py",
+      "bytes": 11010,
+      "sha256": "95cfe947b9ec72518a5050833af7fe3af70d9606b804106e9688af8f7e124f13",
+      "git_blob": "3af29fffd244919920a37dd0cbd85dade5a8dfd2"
+    },
+    {
+      "path": "hia/fixtures/external_system_manifest_encoding/proposal_original.py",
+      "bytes": 11914,
+      "sha256": "db8c740910b62f52469d6fe903d3a04ac30bd97932f045a7288b9247cbb33975",
+      "git_blob": "b01249ea7f62dbbd8236eb113224b30f497887e4"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 299009,
+      "sha256": "d4b18ccabad75695e879b4addd84010178f12713ec66e49774c9f403f7c4d201",
+      "git_blob": "5a587d41ba9a88df73313a6014371caf1214c9a3"
+    },
+    {
+      "path": "hia/native_archive_backend.py",
+      "bytes": 14260,
+      "sha256": "4dcfdcc6eca4ab387195d785c6476d7c161f215ff270fffd9c481e1d2a40e609",
+      "git_blob": "d210e8c980e8cc758c63628c2e8f7aba93fff8fd"
+    },
+    {
+      "path": "hia/native_elf_naming_backend.py",
+      "bytes": 14908,
+      "sha256": "c3ce48d830d0d8e4adaea374d7d891015c3ca93701d8f85b4e5760e7e5738823",
+      "git_blob": "46ea6320d7590e2addd5c6eac56b7083db3e6b27"
+    },
+    {
+      "path": "hia/native_elf_remainders_backend.py",
+      "bytes": 27675,
+      "sha256": "1ad3c582f04e2e9a1e514f32e57ba4205929d78d0e55b5ce416a1fbaf8df7de8",
+      "git_blob": "b2b1876648a190d1b84451367b5fe9abaf7dab5b"
+    },
+    {
+      "path": "hia/native_elf_shared_backend.py",
+      "bytes": 17413,
+      "sha256": "edf41843ccb1e731575f174b365063cb60375be2cdb9e4711ba0300994dabd80",
+      "git_blob": "99348987086fe67be7699804dc90679362b20b08"
+    },
+    {
+      "path": "hia/native_elf_shared_fd.py",
+      "bytes": 6251,
+      "sha256": "79d3f8e1cc9d002f5c5d9d4757da2a538e96767a733905147ed27cf2371b2eee",
+      "git_blob": "f7d82944a9a8407b55f666e83fd54b176b986756"
+    },
+    {
+      "path": "hia/native_fd_link_receipt_backend.py",
+      "bytes": 17812,
+      "sha256": "3cc144ae2d1cae72e01ff474a56724c55e5b64d7d469c5922735fab5c3066060",
+      "git_blob": "cba83c3d94f4348ea82f7230b49ae06cebda0864"
+    },
+    {
+      "path": "hia/native_link_receipt_backend.py",
+      "bytes": 15348,
+      "sha256": "f2f2c366e91c9c0b5489d67df6ef7748c6b57d1a8966588a61d8adc43a584859",
+      "git_blob": "74c7661019eb19a2d3d23364b7103312f3abb81f"
+    },
+    {
+      "path": "hia/native_producer_budget.py",
+      "bytes": 2490,
+      "sha256": "2d6149e115ef43f70dfa86d1303fe06c91d8d4a00ec97e7948b42eca734045ca",
+      "git_blob": "69b9f2aff967bc0e94d775aea1bd65cb0ab435c2"
+    },
+    {
+      "path": "hia/native_source_batches.py",
+      "bytes": 25162,
+      "sha256": "2243679275fd75b8deac23979d6b3062aede8b14f1bfab53630fbefe99b6d9bd",
+      "git_blob": "3783b82b9e1c694f32df1ec96647288c187a01c7"
+    },
+    {
+      "path": "hia/native_source_layout_backend.py",
+      "bytes": 22419,
+      "sha256": "373ffdf3c2c6432c901d3fdd4038dff51d42a7054aa9756bfe320765cb3f82e4",
+      "git_blob": "caa9a801c22366fc8f3c41cbfc7c8ac1433bd2a3"
+    },
+    {
+      "path": "hia/native_source_layout_batches.py",
+      "bytes": 9778,
+      "sha256": "3cb221194d28fb5123c7201221f474f90068e3d8d6618751ca73f8d3926f813f",
+      "git_blob": "f055afd56801346de108e4590e960ab5ae8f5ba5"
+    },
+    {
+      "path": "hia/native_source_producer.py",
+      "bytes": 14593,
+      "sha256": "9079ac1a89cf7af4536af76e538527ac101a04dd72c48f12648ee6f530cd4d4d",
+      "git_blob": "2cffc55bbe6f29bf63202ae1e296bcc76fecb943"
+    },
+    {
+      "path": "hia/native_source_startup.py",
+      "bytes": 8002,
+      "sha256": "50824c3f866ca29fb2c26650c2988c60cccca726523b51fd0fc43d5f85f7d3f9",
+      "git_blob": "02080453f055f7b3466eced51c455b6c249301f4"
+    },
+    {
+      "path": "hia/native_source_transport_admission.py",
+      "bytes": 13394,
+      "sha256": "2477157ec118ddef90fe37d04f111d3bd6fa976cd3bd70efaf10a965c7b7918b",
+      "git_blob": "2f3a220f56a6ef8fce71daa4a762abd2f61e76ac"
+    },
+    {
+      "path": "hia/python_consumer_manifest.py",
+      "bytes": 5482,
+      "sha256": "d963e0d544fc9862cef962c0876bc8982b8849fd1f12560ace548b6bdf5f4c01",
+      "git_blob": "8121494de3f1b3cafd623ebf4c4053f0e6a7c0fa"
+    },
+    {
+      "path": "hia/tests/external_system_manifest_encoding_cases.py",
+      "bytes": 7105,
+      "sha256": "431cb9d149404f753e09286240fc947ccf3ae5713d99ad0ed19420338ac32193",
+      "git_blob": "b9d9166da9610e99e59e4ea86d52cdcad888033e"
+    },
+    {
+      "path": "hia/tests/native_archive_admission.py",
+      "bytes": 18028,
+      "sha256": "752116208052947db112ee272d60d9112999569a6a45b321e61c5970af6f143e",
+      "git_blob": "4d3b94302fcc6b8131a7e759e228af6b18b5bb35"
+    },
+    {
+      "path": "hia/tests/native_elf_naming_admission.py",
+      "bytes": 17664,
+      "sha256": "9b16f01aa9f3e7f5fc51c343c1c9e2f15f55b030385cde8b371debe372a32836",
+      "git_blob": "7d40952491fffd37a74e0881b96261f743ba76fe"
+    },
+    {
+      "path": "hia/tests/native_elf_remainders_admission.py",
+      "bytes": 34563,
+      "sha256": "b7587b6088c1e1fe7da858dbb9167559afe278521138a964f5e5b5ffb35a7cbc",
+      "git_blob": "fbf91a696ab8ae2acab4b3a0db49f746c059ce1b"
+    },
+    {
+      "path": "hia/tests/native_elf_shared_admission.py",
+      "bytes": 23882,
+      "sha256": "e321a34c16f7a73d035d319b49e11d92f425b55fd0dae071ee1a518ec5236c94",
+      "git_blob": "ccb11cbcbae3c36b8cec8bcdbb4f622b8203ac03"
+    },
+    {
+      "path": "hia/tests/native_elf_shared_fd_admission.py",
+      "bytes": 6222,
+      "sha256": "481008333ed3478ea28cbe8b6f4e886742154f432f1aadd1ac082cb33eb00d86",
+      "git_blob": "4597b8e26478029a0424a213bc32fe825c1b44a8"
+    },
+    {
+      "path": "hia/tests/native_fd_link_receipt_admission.py",
+      "bytes": 18681,
+      "sha256": "4c3d090e2c831fa6621b1c06bad44d7d8fcb1de3cc2d70f2a0794ab10573dccf",
+      "git_blob": "c33d5ca591537f6cbc2c3145e06a0a3e1382c209"
+    },
+    {
+      "path": "hia/tests/native_link_receipt_admission.py",
+      "bytes": 18200,
+      "sha256": "406874c7a48ec6a2f364af7a60d938ee2336f443346c2d565b7a20098253098a",
+      "git_blob": "bf41587f53aee7a42d428de1c3df01fad556e567"
+    },
+    {
+      "path": "hia/tests/native_producer_admission.py",
+      "bytes": 16033,
+      "sha256": "c66be0e5d8e6125aa7a17f0b0d6a3fa958eb1ea992bfd6f8e02a5970d688b97b",
+      "git_blob": "6af02b5842080679c5c4daf97e304f3eb949a096"
+    },
+    {
+      "path": "hia/tests/native_source_layout_admission.py",
+      "bytes": 13066,
+      "sha256": "2e81c2c19fd5958b56dacd3e81f7aa486aa4cbfbef3548a4d01e08fad637ff2b",
+      "git_blob": "6cea1305fb0cf5ae1ddd572ad832f43a87b682f4"
+    },
+    {
+      "path": "hia/tests/test_external_system_manifest_encoding_abi.py",
+      "bytes": 19758,
+      "sha256": "4e342bcc854afae7e024b75a354be9973ffa84c208f216daed4dcab0182e29a1",
+      "git_blob": "2fbbef3514326b1c835f1f6b178fb8bc5160943e"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30729,
+      "sha256": "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c",
+      "git_blob": "1baddaa0e6927fc039720c4bd2ee5c5af5f15060"
+    },
+    {
+      "path": "hia/tests/toolchain_identity.py",
+      "bytes": 942,
+      "sha256": "0638315e537274a191831759c789390b22cc07206b17e4f5101bdb918986e9ca",
+      "git_blob": "ce7b102690821968d06440ef04f157302827458f"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 5905,
+      "sha256": "ad2476a9a05a327581d2e8abf77dcca66fc3afb2e9d9e7c0a3ec61b146e1c96b",
+      "git_blob": "03ed3b749a434f09b0440ea1565e705318624cee"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 153944,
+      "sha256": "4ab30d95495faa4449d2ac7014040ec40d1ca67bee47ef432efd2a6edf2c16a4",
+      "git_blob": "e4dd0d7758dd4911d9f0ee80308b26ea33c4b395"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/__init__.py",
+      "bytes": 380,
+      "sha256": "21d4495aa184e30489d4df0bab0ac466c52a8e703e311de7bfacf506cf30ed86",
+      "git_blob": "542ab78d04f218dd71491dd4d4ec816d0cef690d"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/_manifest_encoding_checks.py",
+      "bytes": 4220,
+      "sha256": "8a37a643cf8e1feb003e464ac3249c5d67d16d023f2bd9881bc932f477207b59",
+      "git_blob": "7f24d9db6f63bfbf70f0defd4a87dda990d1e897"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/_manifest_native.py",
+      "bytes": 6885,
+      "sha256": "e95f718158f208ff48dd300a33569d1d4fa18f7253883bfc2ce3d950e48798de",
+      "git_blob": "6fd99589772ed4381bf8c375bd091cf5e2a69587"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/_manifest_wire.py",
+      "bytes": 5960,
+      "sha256": "820fa510c0481b6a8a2b42b9030c3adfe28847d62adab8c5bf4292c3a1df6902",
+      "git_blob": "0223bc5e30384ce11f23145c5c14803a9219eb7c"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "bytes": 13559,
+      "sha256": "13dd31e964fcbc151fea8b2de230c2196873c6d02277d1851330536ab6764b19",
+      "git_blob": "c4910ca18788333941befadb53b5c696b58ebeaa"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/__init__.py",
+      "bytes": 259,
+      "sha256": "ae9eab7624fa5cf66f50739ac8a7240e98dfcf456006e18541f1364647015bcf",
+      "git_blob": "9e29f198da4919108f81101879c95be90df4c11a"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "bytes": 11917,
+      "sha256": "f37eb579491dfe407f1a7778708d33dad9e5455ff4c0c1e507d4b65c82a773e1",
+      "git_blob": "114847a1d29c35eeee6baa351367b3c8e9d77a1f"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "bytes": 7723,
+      "sha256": "8e02a073f08b30088cf3bbeb734683f2fe40530b34689dc51f6de9cd5eab73d2",
+      "git_blob": "24c35b7edde1aa02cbce3d0258a55ca85998f747"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "bytes": 7709,
+      "sha256": "45d36f6ba532990f44e31b5df492d41fdc913e199580e92b7bfd2640a21d11d5",
+      "git_blob": "a9217ab422f2a8b034d02d8a6fb3db199600e62f"
+    },
+    {
+      "path": "tools/hepta-engineering-control/pyproject.toml",
+      "bytes": 570,
+      "sha256": "c5a8e0692a2bc7e81a1cf3be59ff6d7657ebe8829ce869a78b36ea7fb53a143f",
+      "git_blob": "e0cadea587f798716651864310c7fdcb6f22cf6a"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_assimilation_contracts.py",
+      "bytes": 2205,
+      "sha256": "6ac80c6dea065f48b7e24fddbe498734b829b3c68cd9f4636d299a71b5edfacc",
+      "git_blob": "ebf4d85886cb2dffcd735bb1711cdb32c38d8d17"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_assimilation_discovery.py",
+      "bytes": 11855,
+      "sha256": "182914fed8c5619b65f4ffa581408abba0bde423412b64cdef81ee7db4e6b052",
+      "git_blob": "3caab900e40901c13a03002c138dc92ec9826753"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_assimilation_manifest_native.py",
+      "bytes": 10763,
+      "sha256": "7808efe83968ce82a7aa7d757989cc9a2417799a51771cfef8bd1aff6bf77d7e",
+      "git_blob": "a5f1a195afb300f464f2b070bd2dbe4ef8d94091"
+    }
+  ],
+  "qualification": {
+    "raw_gate": "hia/tests/test_external_system_manifest_encoding_abi.py",
+    "required_command": [
+      "python3",
+      "hia/tests/test_external_system_manifest_encoding_abi.py",
+      "--library-dir",
+      "ABSOLUTE_CURRENT_NATIVE_PACKAGE",
+      "--build-profile",
+      "current-locked",
+      "--report",
+      "NEW_REPORT"
+    ],
+    "original_native_admission": "Unmodified native_inputs checks every normal module in the exact current toolchain lock, current source and artifact bindings, real build.json, B1/B2/B3 and its existing selected-backend admission chain. Before any capture can fill a new row or ctypes.CDLL runs, the gate requires already-admitted paths for this module's HIA source and both raw/namespaced shared libraries.",
+    "python_import_closure": {
+      "paths": 43,
+      "current_source_descriptors": 54,
+      "compiler_external_imports": [
+        "hepta.hia_agent_assembly",
+        "hepta.hia_program_native",
+        "tools.qualify_hia_selfhost",
+        "hepta.object_symbols",
+        "tools.build_hia_json_preflight"
+      ],
+      "compiler_binding": "Pinned clean DC7 compiler checkout and complete original native-build admission; the Python import closure is not a substitute."
+    },
+    "host_tests": {
+      "original_methods": 2,
+      "added_methods": 13,
+      "skips_permitted": 0,
+      "original_two_whole_file_unchanged": true
+    },
+    "per_symbol": {
+      "symbols": [
+        "f0",
+        "codex_hia_external_system_manifest_encoding"
+      ],
+      "full_manifest_cases": 86,
+      "complete_original_proposal_cases": 89,
+      "malformed_packet_cases": 37,
+      "malformed_capacities": [
+        0,
+        319,
+        640,
+        65536
+      ],
+      "dense_short_capacity_rule": "Every capacity from zero through required_bytes-1 for each of the complete sample manifest's14 packets.",
+      "success_capacity_rule": "Exact required_bytes, required_bytes+1 and required_bytes+37.",
+      "ignored_workspace_sizes": [
+        1,
+        8,
+        33
+      ],
+      "concurrent_streams": 64,
+      "workers": 8,
+      "guards": "33-byte prefix/49-byte suffix, every input/workspace byte and the full in-capacity output including unused tail."
+    },
+    "public_owner": {
+      "complete_original_proposal_cases": 89,
+      "actual_selected_library_required": true,
+      "spy_only": "Observe the real _Library.invoke; do not replace native results.",
+      "faults": "After an actual native FEED returns, corrupt the reply version separately during the projection and full-manifest chains. Both must reject without a partial proposal."
+    },
+    "status": {
+      "official_component_compile_passed": true,
+      "flat_and_linked_f0_component_semantics_passed": true,
+      "current_locked_package_admitted": false,
+      "namespaced_symbol_executed": false,
+      "public_owner_qualified": false,
+      "formal_raw_abi_gate_passed": false,
+      "whole_product_qualified": false
+    },
+    "original_budgets_changed": false,
+    "global_or_parse_gate_invoked": false,
+    "component_evidence_is_not_formal_gate": true,
+    "platform_scope": "The original complete build still emits the existing fd_transfer and fd_sync products. Their dedicated platform qualification remains separate; this manifest gate does not independently claim FD behavioral coverage."
+  }
+}

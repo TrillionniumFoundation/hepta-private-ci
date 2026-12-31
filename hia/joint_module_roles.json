@@ -6115,6 +6115,148 @@
       "source_sha256": "4d23dcb6c10c11242812d9fb797fc74109642d2c80ca2ed7f8a3e4b86738455a",
       "authored_from_revision": "477e98d5633eaacbfb2f8a0f2ed76bfdd69e78f0",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "control_cart",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/control_cart.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing synthetic Cart state validator, plant/controller transitions and typed sensor/actuator seam delegate under hia-native to control_cart. HIA owns exact Q24 admission, original first-error order, nearest-even Euler increments, clamp/mode decisions, identity/time checks and the three original complete digest preimages. Typed Rust retains actual Generation/StableId/Digest32/AuthorityPosture, original SHA2, private state and one commit after all fallible transition/terminal-encoding checks. The explicit local emergency path retains its original early stop latch. Public infallible digest wrappers panic on a native boundary error; fallible owner transitions return NativeBoundary without a Rust business fallback. This synthetic slice does not implement SensorCalibrationManifestV1, hardware calibration, external effects or whole-owner qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane"
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-control-plane",
+              "path": "codex-rs/hepta-control-plane"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_control_cart_abi.py",
+      "abi_contract": "hia/control_cart.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "da8cdade9b8909c856f143e8bbd063017b95d624",
+      "source_git_blob": "e706b71f32a88fd424deb20fdf1fb131a08ebe2c",
+      "source_sha256": "e60a428b943b88f6aa556731d74b7b2f2cb7e2a793323da6f0238e81c1520a31",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "external_system_manifest_encoding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/external_system_manifest_encoding.hepta",
+      "production_link_sites": [
+        "tools/hepta-engineering-control/assimilation/contracts/_manifest_native.py"
+      ],
+      "consumer_runtime": "python3",
+      "production_entry": "Explicit build_assimilation_proposal_native and discovery --native-manifest-package route encode the actual manifest identity projection and full ExternalSystemManifest through one private HIA BEGIN/FEED/FINISH chain each. HIA owns canonical key ordering and ensure_ascii JSON string escaping. Python retains original validation, discovery/evidence I/O, SHA256, graph construction and the original generic encoder for all other values. Pending or invalid native selection rejects without returning a partial proposal or using a Python manifest fallback.",
+      "consumer_packages": [
+        {
+          "package": "hepta-control-engineering",
+          "path": "tools/hepta-engineering-control",
+          "entry_point": "assimilation.contracts.build_assimilation_proposal_native"
+        }
+      ],
+      "raw_abi_gate": "test_external_system_manifest_encoding_abi.py",
+      "abi_contract": "hia/external_system_manifest_encoding.buffer_contract.json",
+      "source_revision": null,
+      "authored_from_revision": "424c8994a1b4258cc154bdb675c242366b93906c",
+      "source_origin": "New HIA canonical encoding slice for the exact current proposal consumer; complete original proposal.py retained as an independent semantic fixture. This slice does not implement complete ExternalSystemManifest validation or the other two pending manifests.",
+      "source_git_blob": "2822ff5e41b7dcd1291de4ee9126eefc1013cb08",
+      "source_sha256": "1f7f65771bc73bfe1ed5a5a9e604c6a7bf0b1472c384f15cb8b31cde30f093f9",
+      "historical_qualification_transferred": false
+    },
+    {
+      "module": "ndu_coefficient_profile",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_coefficient_profile.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing admit_ndu_coefficient_profile entry used by typed NDU and stochastic artifact admission. HIA owns all six required-digest checks, covariance/conversion/unit bindings, all four dimension comparisons, expiry admission in the original first-error order, and the complete domain-separated big-endian preimage. The typed reply is inversely bound before the existing standard SHA2 call constructs the admitted value. Public numeric covariance/conversion admission, Q24 projection, artifact provenance, RNG, runtime selection and authority retain their existing owners. This does not implement RandomStreamManifestV1 or qualify a whole NDU owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu",
+          "link_feature": "ndu-coefficient-profile"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ],
+          "link_feature": "ndu-coefficient-profile"
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ],
+          "link_feature": "ndu-coefficient-profile"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ],
+          "link_feature": "ndu-coefficient-profile"
+        }
+      ],
+      "raw_abi_gate": "test_ndu_coefficient_profile_abi.py",
+      "source_revision": null,
+      "source_git_blob": "d7bdf3f350a05a3bbebbe9f9a70cd614e619dfda",
+      "source_sha256": "b37e57d8c135fbe455bf4fd76eb10fac40c7bde6c892918c9f0850211b7d3c95",
+      "authored_from_revision": "da8cdade9b8909c856f143e8bbd063017b95d624",
+      "abi_contract": "hia/ndu_coefficient_profile.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

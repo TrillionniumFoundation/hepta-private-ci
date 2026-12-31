@@ -1,0 +1,132 @@
+// Byte-exact original helper/type slices are admitted before insertion.
+// The preimage recorder forwards every hash to the real locked standard sha2 crate.
+use std::cell::RefCell;
+use std::fmt;
+use std::io::{Read, Write};
+
+thread_local! {
+    static PREIMAGES: RefCell<Vec<Vec<u8>>> = const { RefCell::new(Vec::new()) };
+}
+struct Sha256;
+impl Sha256 {
+    fn digest(bytes: &[u8]) -> [u8; 32] {
+        use sha2::Digest;
+        PREIMAGES.with(|slot| slot.borrow_mut().push(bytes.to_vec()));
+        sha2::Sha256::digest(bytes).into()
+    }
+}
+
+@DIGEST_TYPE@
+impl Digest32 {
+@DIGEST_METHODS@
+}
+@DIGEST_FORMAT@
+@COEFFICIENT_TYPES@
+@COEFFICIENT_ERROR@
+@COVARIANCE_TYPES@
+@CONVERSION_TYPES@
+@ORIGINAL_ADMISSION@
+
+fn word(bytes: &[u8], offset: usize) -> u64 {
+    u64::from_le_bytes(bytes[offset..offset + 8].try_into()
+        .unwrap_or_else(|_| panic!("complete transport word")))
+}
+fn digest(bytes: &[u8], offset: usize) -> Digest32 {
+    Digest32::from_array(bytes[offset..offset + 32].try_into()
+        .unwrap_or_else(|_| panic!("complete digest field")))
+}
+fn dimension(bytes: &[u8], offset: usize) -> usize {
+    usize::try_from(word(bytes, offset)).unwrap_or_else(|_| panic!("original usize width"))
+}
+fn evaluate(source: &[u8]) -> Vec<u8> {
+    assert_eq!(std::mem::size_of::<usize>(), 8);
+    assert_eq!(source.len(), 392);
+    assert_eq!(word(source, 0), 1);
+    assert_eq!(word(source, 8), 0);
+    let specification = NduCoefficientProfileV1 {
+        artifact_manifest_digest: digest(source, 16),
+        normalization_digest: digest(source, 48),
+        runtime_tuple_digest: digest(source, 80),
+        covariance_profile_digest: digest(source, 112),
+        z_conversion_profile_digest: digest(source, 144),
+        units_digest: digest(source, 176),
+        driver_dimension: dimension(source, 336),
+        utility_dimension: dimension(source, 344),
+        expires_unix_ms: word(source, 352),
+    };
+    // These are exact original crate-private value types. The oracle exercises
+    // this helper's complete input domain, including values outside the separate
+    // public numeric-profile admissions; those admissions remain separately owned.
+    let covariance = AdmittedCovarianceProfileV1 {
+        specification: NduCovarianceProfileV1 {
+            units_digest: digest(source, 272),
+            driver_dimension: dimension(source, 360),
+            utility_dimension: dimension(source, 368),
+            convention: CovarianceConventionV1::Increment,
+            minimum_increment_eigenvalue: 1e-8,
+            maximum_condition: 1e6,
+            maximum_absolute_sample: 1e6,
+            maximum_absolute_z: 100.0,
+            maximum_relative_residual: 1e-10,
+        },
+        digest: digest(source, 208),
+    };
+    let conversion = AdmittedZConversionProfileV1 {
+        specification: NduZConversionProfileV1 {
+            units_digest: digest(source, 304),
+            driver_dimension: dimension(source, 376),
+            utility_dimension: dimension(source, 384),
+            source_coordinates: ZCoordinateConventionV1::OriginalIncrement,
+            whitening_lower: Vec::new(),
+            maximum_absolute_z: 100.0,
+        },
+        digest: digest(source, 240),
+    };
+    PREIMAGES.with(|slot| slot.borrow_mut().clear());
+    match admit_ndu_coefficient_profile(specification, &covariance, &conversion) {
+        Ok(admitted) => {
+            let mut output = 0_u64.to_le_bytes().to_vec();
+            output.extend_from_slice(admitted.digest().as_array());
+            PREIMAGES.with(|slot| {
+                let captured = slot.borrow();
+                assert_eq!(captured.len(), 1);
+                assert_eq!(captured[0].len(), 249);
+                output.extend_from_slice(&captured[0]);
+            });
+            output
+        }
+        Err(error) => {
+            PREIMAGES.with(|slot| assert!(slot.borrow().is_empty()));
+            let status: u64 = match error {
+                NduCoefficientProfileError::MissingDigest => 1,
+                NduCoefficientProfileError::ProfileMismatch => 2,
+                NduCoefficientProfileError::Dimension => 3,
+                NduCoefficientProfileError::Expiry => 4,
+                NduCoefficientProfileError::Authority => panic!("unexpected original admission error"),
+            };
+            status.to_le_bytes().to_vec()
+        }
+    }
+}
+fn main() {
+    let mut input = Vec::new();
+    std::io::stdin().read_to_end(&mut input)
+        .unwrap_or_else(|error| panic!("stdin: {error}"));
+    let mut cursor = 0_usize;
+    let mut output = std::io::stdout().lock();
+    while cursor < input.len() {
+        let length = usize::try_from(word(&input, cursor))
+            .unwrap_or_else(|_| panic!("record size"));
+        cursor = cursor.checked_add(8).unwrap_or_else(|| panic!("record position"));
+        assert_eq!(length, 392);
+        let end = cursor.checked_add(length).unwrap_or_else(|| panic!("record end"));
+        let source = input.get(cursor..end).unwrap_or_else(|| panic!("partial record"));
+        cursor = end;
+        let result = evaluate(source);
+        let count = u64::try_from(result.len()).unwrap_or_else(|_| panic!("answer size"));
+        output.write_all(&count.to_le_bytes()).unwrap_or_else(|error| panic!("stdout: {error}"));
+        output.write_all(&result).unwrap_or_else(|error| panic!("stdout: {error}"));
+    }
+    assert_eq!(cursor, input.len());
+}
+
