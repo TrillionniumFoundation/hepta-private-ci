@@ -1,0 +1,73 @@
+{
+  "schema": "root-canonical-caller8-audit-acceptance-v1",
+  "status": "ACCEPTED_DELEGATED_FULL_SOURCE_READ",
+  "snapshot": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "packet_blob": "e2f3ffa354d00de7d93942eb402039672dac5a71",
+  "packet_pin": {
+    "bytes": 839677,
+    "sha256": "2a1b70c3df2e3770b172dce7864226539f025a05afefd6ff640191a0f182254e"
+  },
+  "checks": [
+    "parent2254",
+    "eightunique",
+    "member:codex-rs/app-server/src/code_mode_host.rs",
+    "pin:codex-rs/app-server/src/code_mode_host.rs",
+    "member:codex-rs/code-mode-host/src/main.rs",
+    "pin:codex-rs/code-mode-host/src/main.rs",
+    "member:codex-rs/code-mode-host/src/delegate.rs",
+    "pin:codex-rs/code-mode-host/src/delegate.rs",
+    "member:codex-rs/code-mode-host/src/peer.rs",
+    "pin:codex-rs/code-mode-host/src/peer.rs",
+    "member:codex-rs/code-mode-host/src/transport.rs",
+    "pin:codex-rs/code-mode-host/src/transport.rs",
+    "member:codex-rs/code-mode-protocol/src/host/mod.rs",
+    "pin:codex-rs/code-mode-protocol/src/host/mod.rs",
+    "member:codex-rs/code-mode-protocol/src/host/message.rs",
+    "pin:codex-rs/code-mode-protocol/src/host/message.rs",
+    "member:codex-rs/code-mode-protocol/src/host/codec.rs",
+    "pin:codex-rs/code-mode-protocol/src/host/codec.rs",
+    "bytes",
+    "support:codex-rs/code-mode/src/grpc_session/mod.rs",
+    "support:codex-rs/code-mode/src/grpc_session/state.rs",
+    "support:codex-rs/code-mode/src/remote_session.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection/driver/session_registry.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection/driver/commands.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection/driver/request_tracker.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection/driver.rs",
+    "support:codex-rs/code-mode/src/remote_session/connection/driver/responses.rs",
+    "current:codex-rs/code-mode-host/src/lib.rs",
+    "current:codex-rs/code-mode-host/src/grpc/session.rs",
+    "current:codex-rs/code-mode-host/src/grpc/mod.rs",
+    "current:codex-rs/code-mode-host/src/grpc_transport.rs",
+    "remaining2246"
+  ],
+  "new_full_sources": 8,
+  "new_source_bytes": 53771,
+  "support_full_sources": 9,
+  "support_bytes": 123499,
+  "support_new_credit": 0,
+  "accepted_before": 1644,
+  "accepted_after": 1652,
+  "canonical_total": 3898,
+  "remaining_after": 2246,
+  "remaining_pin": {
+    "bytes": 380273,
+    "sha256": "4ff3d45224df78ac3c7350705a8ab423b4781d2457f05ee6957f09ddbfecb43a"
+  },
+  "root_scope": "Full report, eight notes, nine-source support analysis and four current-source joins read; delegated auditor read each full source.",
+  "closed_interpretations": [
+    "Normal shutdown/drop/leases exist; missing total-session cap is not an established caller leak.",
+    "Unclaimed Execute has real Terminate compensation; local cancellation check alone does not prove orphan.",
+    "Reader length admission precedes allocation; writer cap follows serialization."
+  ],
+  "pending_fix": "Preserve input error alongside writer supervisor failure.",
+  "current_main_scope": {
+    "commit": "18c4d411533fcf830e0476c0336cd1433847732a",
+    "full_files_equal": 4,
+    "whole_current_main_audit": false
+  },
+  "Rust_tests": 0,
+  "all_repository_blockers_closed": false,
+  "library_status": "Git retained; pending local recovery"
+}
