@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.research.native-mcp-cell-row-source-scope.v1",
+  "base_commit": "f8835a1b7e1d07cae491a54484ba62fa2eeba337",
+  "base_tree": "446ae1c11736ccbf2cd8b71050ec30f3e26b2120",
+  "branch": "feature/native-mcp-cell-row-20261230-b949",
+  "source_commit": "265aa8996815c114fe7421e628677b918fc81b36",
+  "source_tree": "b319b4e989dc2ed02be824a3d2522c6e9fe6c072",
+  "staged_commits": [
+    "5c045dc4a8e8cbc36a3010a359d2a2157db00192",
+    "91fc8656001dfdcf5ea8c02f5b22fae396438363",
+    "265aa8996815c114fe7421e628677b918fc81b36"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_native_mcp.rs",
+      "git_blob": "d73d0d13e222697aa1b24f59fc01ade5609f77c5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "7c5a85e00feb833ece1ac6b227e77bdd5c58a6a9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/trajectory_native_mcp_tests.rs",
+      "git_blob": "0a66ccdef58c19880fbadb30e79ef995e2db46d8"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_replay_profile.rs",
+      "git_blob": "446dd21f079aa95ff7d7848bb5a6a0ac7199a1de"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation_error.rs",
+      "git_blob": "d12db0db09ae53c30d376755029cd164dbf2eaa4"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_observation.rs",
+      "git_blob": "124010bde294ddb2e06d34a2f0d90b344cc59f18"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_head_proposal.rs",
+      "git_blob": "2c3c46ee410de5fb2d9473c643df6149de4026ec"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "git_blob": "4ed0411b119cda2b513dedee938f10a9f00e87de"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_mcp_live_fixture.rs",
+      "git_blob": "719f483ecf0f774a7e6a38e22fe3c813d5730f93"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_q24_live_fixture.rs",
+      "git_blob": "e48aeb9c46e42f8daa1e1258a5e08edb9d63b1db"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/strict_combination.rs",
+      "git_blob": "6dd93957c3933c18d40508661424a8da0a5d3818"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder/mcp_training_tests.rs",
+      "git_blob": "73e654188b116e532f39f4f0495fce0d106a68a8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_q24_encoder.rs",
+      "git_blob": "5077699d0cf4edf0d3285e023657689247453a16"
+    }
+  ],
+  "verification": {
+    "static_source_review": true,
+    "remote_full_content_and_blob_readback": true,
+    "new_rust_executed": false,
+    "new_ci_dispatched": false,
+    "active_root_ci_changed": false
+  },
+  "intended_qualification": [
+    {
+      "command": "just test -p codex-hepta-neuron",
+      "new_module": "trajectory_native_mcp::tests",
+      "new_top_level_tests": 4
+    },
+    {
+      "command": "just test -p codex-hepta-agentd --test native_q24_encoder",
+      "platform": "linux",
+      "old_top_level_tests": 13,
+      "new_top_level_tests": 2,
+      "planned_total_top_level_tests": 15
+    },
+    {
+      "command": "just test -p codex-hepta-agentd --test native_public_mcp_projection",
+      "new_top_level_tests": 0,
+      "scope": "retain existing physical cancellation and opaque Memory Replay controls"
+    }
+  ],
+  "expected_new_fixture_operations_not_execution_receipts": {
+    "top_level_tests": 2,
+    "independent_native_turns": 4,
+    "physical_mcp_calls": 4,
+    "model_responses_http_calls": 7,
+    "mcp_parse_attempts": 5,
+    "successful_encoder_owner_calls": 1,
+    "physical_affine_projection_invocations": 2,
+    "accepted_training_rows": 1
+  },
+  "authority": "DENY_ALL; original Memory purpose, actual current selections, independent FinalUse, writable Cell owner and explicit publication remain required",
+  "exclusions": [
+    "No CLI/default provider installation",
+    "No fabricated wire transport or source grants",
+    "No prompt prefix reconstruction or multi-step teacher trajectory",
+    "No pretrained weights or model quality claim",
+    "No new dependency or Cargo/Bazel lock change",
+    "No original four-seed experiment re-submission",
+    "No claim of complete PoUW accounting"
+  ]
+}
