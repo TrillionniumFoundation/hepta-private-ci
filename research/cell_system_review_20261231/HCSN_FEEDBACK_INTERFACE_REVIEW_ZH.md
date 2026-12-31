@@ -72,3 +72,41 @@ e^{-\kappa}\,\widetilde\nu(c_+)
 持续发放型HCSN候选应明确保存D、物理h、reset位置、场/端点身份、尾漂移区间、活动状态与不应年龄，以及实际时钟单位。更新时分别验证相位、频率目标、参数写入和全状态恢复；任务收益仍由独立结果验证。精确MEM和程序控制态继续使用适合其语义的kernel，不为统一外形强套这组扩散与再生条件。
 
 来源：[有限时间推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/22a62c087c762fca659cab72eca42a950763a31f/tools/hcsn/finite_time_feedback_20261230_r6/THEORY_ZH.md)、[固定有理预算](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/22a62c087c762fca659cab72eca42a950763a31f/tools/hcsn/finite_time_feedback_20261230_r6/RATIONAL_BUDGETS.json)、[饱和相位推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/22a62c087c762fca659cab72eca42a950763a31f/tools/hcsn/saturated_feedback_phase_20261230_r7/THEORY_ZH.md)。原FIELD字节及保存误差见[HX原始产物审核](HX_RAW_ARTIFACT_RECHECK_ZH.md)。
+
+## 6. R8 实际源与三常场结果的新增核查
+
+R8 `rate_core.py` 的固定 SHA256 为 `d5e8992422d0bdad726da7334942d332e6c18a6326fd8fd2a5fd2bc3b7e9bfcc`。对实际递推逐项静审，反向距离坐标中的 R 方程为 R'=(1+bR)/D，参数导数 Z 满足 Z'=(R+bZ)/D，外区端值分别为 −1/c、1/c²。degree32 解与 degree20 场相乘后的残差完整保留 n=0..52 的53项，输入系数及递推量化误差进入真实残差；部分格查询的坐标反向与积分方向一致。它包围数学模型对参数的导数，不代表对浮点程序控制流完成自动微分。
+
+固定金融路径的157叶和每叶宽≤1/4，配合常场64步，给出原最大预算计数1477步。prepare接受的一般调用者系数和自报标签不能证明场幅界；此处的证明资格限定原 constant_field 或冻结SHA的 financial_field。执行包装承担硬超时、资源限制、终态收据和失败保留。其后在固定 `f01bb236` 上实际读取的 `qualify.py` 绑定原场、源manifest、单worker资源握手与独立F32回查；这里只读源码，没有执行该求根面板。
+
+三常场射击另有已发布的真实结果，不能与R8稳态率求根混为一项。在固定 `06b5eeee` 的原结果中，g=−1、0、+1各比较四个位置，共12组有限域贴现首达值/状态导数；原5项检查通过。原科学阶段2.792831525秒，含写盘子进程2.973309814秒，包装至归档前3.217519115秒，三者嵌套。最大值界约1.1102230246251565e−16，导数界约2.273874356696942e−16，均低于原1e−13门。
+
+本审计另外读取四份完整已保存文件，用Fraction核对12个实际binary64读数到保存区间端点的误差、身份、计数和原门，12项只读检查通过；未重开该原ZIP，未独立重证解析参考导数的区间包含，新的金融/ODE/模型/provider调用为0。三常场结果尚未消费金融FIELD、reset商或半线尾项。来源：[三常场原结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/06b5eeee15dac02adf8d382b61eb1b6d7396b5a4/tools/hcsn/continuous_feedback_shooting_20261230_r5/CONSTANTS_RESULTS_ZH.md)、[R8实际资格源码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f01bb23699b245175e4946e4be137035b1bcd5f0/tools/hcsn/stationary_rate_edit_20261230_r8/qualify.py)。
+
+### 6.1 后续已完成的 R8 实际参数写入
+
+固定 `93e72da7fca659448a74cb963feb500c9e3229e5` 新公布了原R8执行：原科学源9927af0、包装源5830abc、同一157叶FIELD，8项资格通过，目标频率为1/2。实际F64字节为 `e448a9c29ea2dbbf`，精确c为 −1944656781398585/4503599627370496；完整理想率误差界约8.841113440806001e−13，低于原1e−10门。一次转换后的F32字节为 `f614ddbe`，精确c为 −7244411/16777216；按实际四字节另做原数值查询，理想率误差界约2.459590533744048e−9，低于原1e−7门。F64复用最后合格根，未另加一次solve；小数显示0.5并不替代精确区间验收。
+
+原执行完整保留前四个未通过目标门的根查询，第五个才通过；合计7次solve、10次query、1006传播步。科学阶段10.261038691秒，包含归档的包装器10.704898108秒，前置材料准备76.088271395秒，三者按原边界记账。正式Colab/Kaggle plan都在执行前因完整payload大小被拒绝；Kaggle另有401。随后唯一ROG执行使用原冻结包，cloud科学调用和分配均为0。工作子进程正常退出并已reap，原长期UNKNOWN请求没有重派。
+
+本审计读取原98,314字节RESULTS及配套manifest/资源/终态文件，另完成36项纯标准库检查：实际F64/F32参数的精确分数及保存hex对应的Git blob身份、10次query的频率倒数和返回舍入、全部括区更新符号、前四次拒绝、源前后身份、预算和资源终态全部一致。这里不重新积分或求根，不把保存区间的代数一致性当成独立微分方程误差证明。见[R8保存结果复核](R8_SAVED_RESULT_RECHECK.json)和[实际检查器](recheck_r8_saved_result.py)。原执行与本次只读复核分别记账。来源：[原结果及范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/93e72da7fca659448a74cb963feb500c9e3229e5/tools/hcsn/stationary_rate_edit_20261230_r8/RESULTS_ZH.md)。这项实测关闭了固定单细胞场中的局部稳态频率控制问题；多cell实际消费、HIA执行、未见任务保持和改进器自身收益仍须继续验证。
+
+## 7. R9 稳态耦合、局部反演与有噪异步修正
+
+固定源 `f01bb236` 把网络对象明确为确定性稳态率映射 T_i(r)=v_i(theta_i+Σ_j W_ij r_j)。只要实际驱动盒保持、各 v_i 有界Lipschitz常数Lambda_i，并存在正权使 A_ij=Lambda_i|W_ij| 的加权行和小于1，即有该盒内唯一稳态。目标率若属于每个局部映射的像，先求各自 u_i*=v_i^{-1}(r_i*)，再写 theta_i*=u_i*−Σ_j W_ij r_j*，能直接构造目标固定点。这里省去的是全网络BP；每个局部求根仍有成本和误差，且必须真的通过其数值验收。
+
+原R9保护子空间公式在固定编码H和固定W的条件下成立：令P=I−H_p H_p^dagger、K=P H_t，保护旧上下文并达成新目标的必要充分条件为 DeltaC=DeltaC K^dagger K；最小Frobenius编辑为 DeltaB=DeltaC K^dagger。它保护列空间中的完整映射，不能保护未知上下文或一个同时改变的encoder，也不能从少量输入/输出唯一确定任意大模型。
+
+独立有理算术核查给出原固定两cell的率盒 [245/4299,265/303]、Lambda=4322271250000/53060661801、统一 q=8644542500/53060661801<1。保护编辑示例平方范数为1/16000。实际F64/F32字段仍须分别读回并验证驱动盒、q与残差；本审计没有运行字段编译器，也没有把源码冻结计为字段资格。
+
+**带计算误差的异步定理需要修正初始包络。** 即使盒保持，直接从实际 E_init=0 使用 E_{k+1}=qE_k+epsilon，也可能在第一个坐标覆盖周期失效。反例为 R=[0,1]^2、T=(1/4+x2/2,1/4+x1/2)、q=1/2、无延迟、初态(1/2,1/2)，先后两次坐标更新各加1/10。T(R)加完整误差盒仍在R中，但周期末为(3/5,13/20)，误差3/20>1/10。
+
+修正为 S=epsilon/(1−q)，M0=(E_init−S)_+，完整历史包络 E_k=S+q^k M0。初始包络即 max(E_init,S)，且 qE_k+epsilon=E_{k+1}≤E_k。先等待最大陈旧窗口tau，再用B次逻辑更新覆盖所有坐标，才把全状态包络降至下一层；由归纳得长期误差上界S。显式投影方案须预先声明，并利用固定点位于盒内和投影非扩张性。并发上游b508b6d已补上E0至少为误差地板的条件；本提交保留该条件，并在第6节展开等价正部包络、归纳和精确反例。精确无噪结论及固定字段编译合同保持原范围。
+
+以上原常数、源码身份、反例和修正的10项有理检查均通过，脚本不导入被测编译器、不调用HCSN/金融/ODE求值。见[完整检查结果](R9_CONTRACTION_STATIC_RECHECK.json)和[复核脚本](recheck_r9_noise_envelope.py)。逻辑更新定理仍需要同一字段版本、完整初始历史、真实延迟上界和坐标覆盖；变版本迁移另外使用本目录的[形态误差包络](MORPHOLOGY_THEORY_ZH.md)。来源：[原R9推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f01bb23699b245175e4946e4be137035b1bcd5f0/tools/hcsn/coupled_stationary_field_20261230_r9/THEORY_ZH.md)、[原字段编译源](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f01bb23699b245175e4946e4be137035b1bcd5f0/tools/hcsn/coupled_stationary_field_20261230_r9/compile_fields.py)。
+
+## 8. 正重心状态投影的真实失败及其开发含义
+
+最新原结果另有唯一正重心面板：12例、36检查点全部完成，21点通过、15点失败，每例至少一处失败；最后T=1.2的12点全部未通过原split门。五个fine案例的保存参考误差下界已严格超过0.01，因而不能仅以“上界保守”解释。主要误差来自活动内格曲率和左端间隔，存储/浮点项远小于这些误差。原科学30.926897744秒，原只读9项复核通过，科学acceptance保持false。这些是读取原结果所得，本审计没有重跑面板或其完整保存数据检查器。来源：[全部原结果与36点范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f01bb23699b245175e4946e4be137035b1bcd5f0/tools/hcsn/state_barycentric_20261230_r4/RESULTS_ZH.md)。
+
+对Cell开发的含义具体有三项：持续HCSN状态不能由“正性、质量守恒、保均值”直接获得小网格误差资格；直接率编辑应先停留在已证明的固定场/静态耦合子域；精确MEM和动作协议继续使用各自适合的kernel。三常场精度、R8局部反演、R9静态固定点和真实任务收益是不同验收对象，后续应把同一实际字段、真实状态恢复、总成本及未来任务结果逐项连接。

@@ -81,51 +81,78 @@ def scalar_input(record, kind, fmt, target_gate):
     return drive, interval, error, item["sha256"]
 
 
-def compile_one(record, output, kind, fmt, gate, input_gate):
-    drive, interval, local_error, input_sha = scalar_input(record, kind, fmt, input_gate)
-    ideal_bias = tuple(drive-sum(row)*TARGET for row in W_INTENDED)
-    ideal = ideal_bias + tuple(v for row in W_INTENDED for v in row)
-    data = struct.pack("<6"+fmt, *(float(v) for v in ideal))
-    path = output/("TWO_CELL_FIELDS_"+kind+".bin")
-    path.write_bytes(data)
-    readback = path.read_bytes()
-    require(readback == data, "Written network bytes differ")
-    decoded = struct.unpack("<6"+fmt, readback)
-    require(all(math.isfinite(x) for x in decoded), "Non-finite stored field")
-    exact = tuple(F(x) for x in decoded)
-    bias, weights = exact[:2], (exact[2:4], exact[4:6])
-    rows = []
-    for i in range(2):
-        w = weights[i]
-        lower = bias[i]+sum(min(v*R_LO, v*R_HI) for v in w)
-        upper = bias[i]+sum(max(v*R_LO, v*R_HI) for v in w)
-        target_drive = bias[i]+sum(w)*TARGET
-        drive_error = abs(target_drive-drive)
-        rows.append(dict(index=i, bias=bias[i], weights=w,
-                         all_rate_box_drive_interval=(lower, upper),
-                         rate_box_preserved=U_LO <= lower <= upper <= U_HI,
-                         target_drive=target_drive,
-                         target_drive_in_box=U_LO <= target_drive <= U_HI,
-                         target_drive_error=drive_error,
-                         lipschitz_row_sum=LIPSCHITZ*sum(abs(v) for v in w),
-                         target_residual_upper=local_error+LIPSCHITZ*drive_error))
-    q = max(row["lipschitz_row_sum"] for row in rows)
-    require(q < 1, "Stored coupling is not contractive")
-    require(all(row["rate_box_preserved"] and row["target_drive_in_box"] for row in rows),
-            "Stored network does not preserve the declared drive box")
-    residual = max(row["target_residual_upper"] for row in rows)
-    joint_error = residual/(1-q)
-    return dict(format=kind, layout="theta0 theta1 W00 W01 W10 W11; little endian",
-                file=path.name, bytes=len(data), bytes_hex=data.hex(), sha256=sha(data),
-                exact_decoded_fields=exact, input_scalar_sha256=input_sha,
-                reference_drive=drive, reference_ideal_rate_interval=interval,
-                reference_local_target_error=local_error, rows=rows,
-                contraction_q=q, target_residual_upper=residual,
-                true_unique_fixed_point_component_error_upper=joint_error,
-                true_unique_fixed_point_rate_intervals=[
-                    (max(R_LO, TARGET-joint_error), min(R_HI, TARGET+joint_error))]*2,
-                gate=gate, accepted=joint_error <= gate,
-                new_rate_evaluations=0, new_network_forward_iterations=0)
+def compile_one(record, output, kind, fmt, gate, input_gate, result):
+    item = dict(format=kind, status="input_binding", accepted=False, rows=[],
+                gate=gate, new_rate_evaluations=0, new_network_forward_iterations=0)
+    result["formats"].append(item)
+    def persist():
+        write_json(output/"RESULTS.json", result)
+    persist()
+    try:
+        drive, interval, local_error, input_sha = scalar_input(record, kind, fmt, input_gate)
+        item.update(input_scalar_sha256=input_sha, reference_drive=drive,
+                    reference_ideal_rate_interval=interval, reference_local_target_error=local_error,
+                    layout="theta0 theta1 W00 W01 W10 W11; little endian", status="constructing")
+        persist()
+        ideal_bias = tuple(drive-sum(row)*TARGET for row in W_INTENDED)
+        ideal = ideal_bias + tuple(v for row in W_INTENDED for v in row)
+        data = struct.pack("<6"+fmt, *(float(v) for v in ideal))
+        path = output/("TWO_CELL_FIELDS_"+kind+".bin")
+        item.update(file=path.name, bytes=len(data), bytes_hex=data.hex(), sha256=sha(data),
+                    status="write_intent")
+        persist()
+        path.write_bytes(data)
+        item["status"] = "written"
+        persist()
+        readback = path.read_bytes()
+        item["readback_sha256"] = sha(readback)
+        item["readback_bytes"] = len(readback)
+        persist()
+        require(readback == data, "Written network bytes differ")
+        decoded = struct.unpack("<6"+fmt, readback)
+        require(all(math.isfinite(x) for x in decoded), "Non-finite stored field")
+        exact = tuple(F(x) for x in decoded)
+        bias, weights = exact[:2], (exact[2:4], exact[4:6])
+        item.update(exact_decoded_fields=exact, status="row_checks")
+        persist()
+        rows = item["rows"]
+        for i in range(2):
+            w = weights[i]
+            lower = bias[i]+sum(min(v*R_LO, v*R_HI) for v in w)
+            upper = bias[i]+sum(max(v*R_LO, v*R_HI) for v in w)
+            target_drive = bias[i]+sum(w)*TARGET
+            drive_error = abs(target_drive-drive)
+            rows.append(dict(index=i, bias=bias[i], weights=w,
+                             all_rate_box_drive_interval=(lower, upper),
+                             rate_box_preserved=U_LO <= lower <= upper <= U_HI,
+                             target_drive=target_drive,
+                             target_drive_in_box=U_LO <= target_drive <= U_HI,
+                             target_drive_error=drive_error,
+                             lipschitz_row_sum=LIPSCHITZ*sum(abs(v) for v in w),
+                             target_residual_upper=local_error+LIPSCHITZ*drive_error))
+            persist()
+        q = max(row["lipschitz_row_sum"] for row in rows)
+        item["contraction_q"] = q
+        persist()
+        require(q < 1, "Stored coupling is not contractive")
+        require(all(row["rate_box_preserved"] and row["target_drive_in_box"] for row in rows),
+                "Stored network does not preserve the declared drive box")
+        residual = max(row["target_residual_upper"] for row in rows)
+        joint_error = residual/(1-q)
+        item.update(target_residual_upper=residual,
+                    true_unique_fixed_point_component_error_upper=joint_error,
+                    true_unique_fixed_point_rate_intervals=[
+                        (max(R_LO, TARGET-joint_error), min(R_HI, TARGET+joint_error))]*2,
+                    accepted=joint_error <= gate,
+                    status="accepted" if joint_error <= gate else "fixed_gate_failed")
+        persist()
+        return item
+    except Exception as error:
+        item.update(status="failed", accepted=False,
+                    failure=dict(type=type(error).__name__, message=str(error),
+                                 traceback=traceback.format_exc()))
+        persist()
+        raise
 
 
 def check_contract():
@@ -192,7 +219,7 @@ def execute(args):
         result["field_sha256"] = FIELD_SHA
         result["contract"] = check_contract()
         for row in FORMATS:
-            result["formats"].append(compile_one(record, output, *row))
+            compile_one(record, output, *row, result)
             write_json(output/"RESULTS.json", result)
         result["source_sha256_after"] = sha(script_path.read_bytes())
         require(result["source_sha256_after"] == source_before, "Compiler source changed")
@@ -229,4 +256,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
