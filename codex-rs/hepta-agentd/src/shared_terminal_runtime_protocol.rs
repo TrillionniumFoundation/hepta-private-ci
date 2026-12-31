@@ -30,6 +30,8 @@ use tokio::sync::oneshot;
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
 use crate::AgentdPlasticityHostErrorV1;
+use crate::HcsnLatticeModelErrorV1;
+use crate::HcsnLatticeModelPredictionV1;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
@@ -40,6 +42,16 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    /// Exact DatasetIndependent parameters; publication must already exist.
+    LoadLattice {
+        manifest: Box<LearningArtifactManifestV2>,
+        snapshot: File,
+        payload: File,
+    },
+    PredictLattice {
+        model: SharedTerminalRuntimeModelV1,
+        belief_state: u8,
+    },
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -143,6 +155,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
+    LatticePrediction(HcsnLatticeModelPredictionV1),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -184,6 +197,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Cell(#[from] SharedTerminalCellError),
     #[error("terminal HCSN Pen model: {0}")]
     PenPhase(#[from] HcsnPenModelErrorV1),
+    #[error("terminal HCSN lattice model: {0}")]
+    Lattice(#[from] HcsnLatticeModelErrorV1),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -217,7 +232,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Ledger(_)
             | Self::Parameter(_)
             | Self::ArtifactOwner(_) => None,
-            Self::PenPhase(_) => None,
+            Self::PenPhase(_) | Self::Lattice(_) => None,
         }
     }
 }
@@ -263,7 +278,7 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
-        // process-local, with no JSON model or token deserialization surface.
+        // process-local and cannot be reconstructed from a JSON handle.
         if let SharedTerminalRuntimeRequestV1::Credit { batch, .. }
         | SharedTerminalRuntimeRequestV1::HistoricalCredit { batch, .. } = &request
             && !(1..=256).contains(&batch.allocations.len())
@@ -280,6 +295,16 @@ impl SharedTerminalRuntimeHandleV1 {
                 || manifest.predecessor_ids.len() > 64)
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
+        }
+        if let SharedTerminalRuntimeRequestV1::LoadLattice { manifest, .. } = &request
+            && (!manifest.source_dataset_digests.is_empty()
+                || !(1..=1024).contains(&manifest.lineage_digests.len())
+                || manifest.predecessor_ids.len() > 1
+                || !(1..=16_384).contains(&manifest.encoded_size_bytes))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "lattice manifest bounds",
+            ));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
