@@ -1,0 +1,104 @@
+{
+  "affine_aba": {
+    "features": [
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "labels": [
+      1,
+      -1,
+      1
+    ],
+    "multipliers": [
+      1,
+      2,
+      1
+    ],
+    "rhs": [
+      1,
+      1,
+      1
+    ]
+  },
+  "alias": {
+    "features": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "labels": [
+      1,
+      -1
+    ],
+    "multipliers": [
+      1,
+      1
+    ],
+    "rhs": [
+      1,
+      1
+    ]
+  },
+  "history_limits": {
+    "flows": 2,
+    "resets": 1,
+    "resource": 8
+  },
+  "offline_lift_labels": [
+    "A",
+    "B",
+    "A"
+  ],
+  "schema": "ndu.q8.actor-reference.inputs.v1",
+  "scope": "Q8 finite algebra and exact Q4 controller representation only",
+  "visible_lift_observations": [
+    {
+      "history": [
+        [
+          "flow",
+          "A",
+          1
+        ]
+      ],
+      "x": -1
+    },
+    {
+      "history": [
+        [
+          "flow",
+          "A",
+          3
+        ],
+        [
+          "reset"
+        ]
+      ],
+      "x": 0
+    },
+    {
+      "history": [
+        [
+          "flow",
+          "B",
+          2
+        ]
+      ],
+      "x": 1
+    }
+  ]
+}

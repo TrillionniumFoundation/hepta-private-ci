@@ -1,0 +1,10 @@
+{
+  "cmd": "set -o pipefail\ntimeout --signal=TERM --kill-after=5s 30s python3 -E -s -S -B -u /workspace/library-files/hepta_private_ci_29c216_restored/q8_actor_reference_v1/source/q8_actor_reference.py --input /workspace/library-files/hepta_private_ci_29c216_restored/q8_actor_reference_v1/source/FIXED_INPUTS.json --out /workspace/library-files/hepta_private_ci_29c216_restored/q8_actor_reference_v1/actual_v1 2> /workspace/library-files/hepta_private_ci_29c216_restored/q8_actor_reference_v1/logs/actual.stderr.original | tee /workspace/library-files/hepta_private_ci_29c216_restored/q8_actor_reference_v1/logs/actual.stdout.original",
+  "workdir": "/",
+  "shell": "/bin/bash",
+  "login": false,
+  "tty": false,
+  "yield_time_ms": 1000,
+  "max_output_tokens": 3000
+}
+

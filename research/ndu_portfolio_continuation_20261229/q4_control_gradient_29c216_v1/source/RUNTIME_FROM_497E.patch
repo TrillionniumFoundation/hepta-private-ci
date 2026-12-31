@@ -1,0 +1,469 @@
+--- 497e/bounded_runtime.py
++++ Q4/q4_bounded_runtime.py
+@@ -12,11 +12,11 @@
+ import stat
+ import sys
+ import time
+-from local_origin import KEY, capture_self, verify_capture
+-
+-FILE_CAP = 3 << 20
+-TOTAL_CAP = 80 << 20
+-MANIFEST_SCHEMA = "ndu.gplus.finite-control.local-source.v1"
++from q4_local_origin import KEY, capture_self, verify_capture, same
++
++FILE_CAP = 32 << 20
++TOTAL_CAP = 512 << 20
++MANIFEST_SCHEMA = "ndu.q4.local-source.v1"
+ 
+ 
+ def need(ok, text):
+@@ -79,8 +79,8 @@
+         signal.signal(signal.SIGXFSZ, self.work_alarm)
+         signal.setitimer(signal.ITIMER_REAL, 120.0)
+         resource.setrlimit(resource.RLIMIT_CPU, (90, 120))
+-        resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
++        resource.setrlimit(resource.RLIMIT_AS, (768 << 20, 768 << 20))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (40 << 20, 40 << 20))
+         resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+         affinity = os.sched_getaffinity(0)
+         need(bool(affinity), "One available CPU")
+@@ -115,22 +115,31 @@
+ 
+ 
+ class Runtime:
+-    def __init__(self, mode, out, manifest_sha, review_path, review_sha, producer=None):
+-        self.clock = Clock()
++    def __init__(self, mode, out, manifest_sha, review_path, review_sha, producer=None, clock=None):
++        need(type(clock) is Clock, "Dispatch retains the one original lifetime clock")
++        self.clock = clock
+         self.mode = mode
+         self.source = Path(__file__).resolve().parent
+         self.out = Path(out)
+         need(self.out.is_absolute() and str(self.out) == str(self.out.resolve()) and
+              self.source != self.out and self.source not in self.out.parents,
+              "Canonical new output namespace outside source")
++        self.producer = Path(producer) if producer is not None else None
++        if self.producer is not None:
++            need(self.producer.is_absolute() and str(self.producer) == str(self.producer.resolve()) and
++                 self.out != self.producer and self.producer not in self.out.parents and
++                 self.out not in self.producer.parents,
++                 "Saved originals and new reader output are disjoint namespaces")
+         os.mkdir(self.out, 0o700)
+         self.written, self.total = {}, 0
++        # A complete reservation is published before open/write. It is never
++        # refunded, including an O_EXCL, write, fsync or readback failure.
++        self.reserved = (0, frozenset())
+         self.source_sha = manifest_sha
+-        self.producer = Path(producer) if producer is not None else None
+         self.local_before = capture_self()
+         verify_capture(self.local_before)
+         self.emit("LOCAL_BEFORE.original.json", encoded(self.local_before))
+-        self.request = {"schema": "ndu.gplus.finite-control.local-request.v1", "mode": mode,
++        self.request = {"schema": "ndu.q4.local-request.v1", "mode": mode,
+                         "operation_key": KEY + "-" + mode,
+                         "output": str(self.out), "source": str(self.source),
+                         "source_manifest_sha256": manifest_sha,
+@@ -146,10 +155,10 @@
+         review = parsed(review_raw)
+         need(type(review) is dict and set(review) == {"schema", "mode", "approved",
+              "source_manifest_sha256", "input_sha256", "producer_observation"} and
+-             review["schema"] == "ndu.gplus.finite-control.local-root-review.v1" and
++             review["schema"] == "ndu.q4.local-root-review.v1" and
+              review["mode"] == mode and review["approved"] is True and
+              review["source_manifest_sha256"] == manifest_sha and
+-             review["input_sha256"] == "06d1a5a17a5a0f45dab6ee7ef5a773bc406435cfe7768c47c52c5d55846395e8",
++             review["input_sha256"] == "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901",
+              "Actual explicit root source/input review, never an author flag")
+         need((mode == "producer" and review["producer_observation"] is None) or
+              (mode == "reader" and type(review["producer_observation"]) is dict),
+@@ -163,11 +172,14 @@
+             self.emit("source_originals/" + name, raw)
+ 
+     def emit(self, name, raw):
+-        need(type(name) is str and name not in self.written and
++        need(type(name) is str and name not in self.reserved[1] and
+              all(x not in ("", ".", "..") for x in name.split("/")) and
+              len(name.split("/")) <= 2 and type(raw) is bytes and len(raw) <= FILE_CAP,
+              "Create-only complete named artifact")
+-        need(self.total + len(raw) <= TOTAL_CAP and len(self.written) < 128, "Complete output inventory cap")
++        reserved_bytes, reserved_names = self.reserved
++        need(reserved_bytes + len(raw) <= TOTAL_CAP and len(reserved_names) < 256,
++             "Nonrefundable complete output reservation cap")
++        self.reserved = (reserved_bytes + len(raw), reserved_names | {name})
+         path = self.out / name
+         fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         try:
+@@ -198,7 +210,7 @@
+         for name in sorted(manifest["files"]):
+             need(type(name) is str and "/" not in name and name not in ("", ".", ".."), "Flat source names")
+             raw, state = read_file(self.source / name)
+-            need(pin(raw) == manifest["files"][name], "Every original source byte")
++            need(same(pin(raw), manifest["files"][name]), "Every original source byte and exact pin types")
+             records[name] = {"pin": pin(raw), "token": state}
+             originals[name] = raw
+         return records, originals
+@@ -206,13 +218,13 @@
+     def finish(self, summary):
+         self.clock.begin_close()
+         after, _ = self.source_snapshot()
+-        need(after == self.before, "All source bytes and identity unchanged")
++        need(same(after, self.before), "All source bytes and identity unchanged")
+         self.emit("SOURCE_AFTER.json", encoded(after))
+         local_after = capture_self()
+         need(verify_capture(local_after) == self.local_before["identity"], "Same local process before/after")
+         self.emit("LOCAL_AFTER.original.json", encoded(local_after))
+         self.emit("RESULT.json", encoded(summary))
+-        process = {"schema": "ndu.gplus.finite-control.local-process.v1", "mode": self.mode,
++        process = {"schema": "ndu.q4.local-process.v1", "mode": self.mode,
+                    "status": "COMPLETE", "source_manifest_sha256": self.source_sha,
+                    "elapsed_ns": int((time.monotonic() - self.clock.started) * 1000000000),
+                    "preservation_errors": [], "new_parent_actual_inherited": False,
+@@ -220,10 +232,12 @@
+                    "local_before": self.written["LOCAL_BEFORE.original.json"],
+                    "local_after": self.written["LOCAL_AFTER.original.json"]}
+         self.emit("PROCESS.json", encoded(process))
+-        manifest = {"schema": "ndu.gplus.finite-control.local-outputs.v1",
++        need(self.reserved == (self.total, frozenset(self.written)),
++             "Successful close has no unreported partial artifact reservation")
++        manifest = {"schema": "ndu.q4.local-outputs.v1",
+                     "files": dict(self.written), "total_bytes": self.total}
+         manifest_pin = self.emit("OUTPUT_MANIFEST.json", encoded(manifest))
+-        receipt = {"schema": "ndu.gplus.finite-control.local-receipt.v1", "mode": self.mode,
++        receipt = {"schema": "ndu.q4.local-receipt.v1", "mode": self.mode,
+                    "passed": True, "source_manifest_sha256": self.source_sha,
+                    "output_manifest": manifest_pin, "process": self.written["PROCESS.json"],
+                    "result": self.written["RESULT.json"], "external_exit_and_full_logs_required": True}
+@@ -248,20 +262,22 @@
+ 
+ def dispatch(mode, args, body):
+     runtime = None
++    # Keep the instance even when Clock.__init__ or Runtime.__init__ fails.
++    # No exception path may replace its already established close deadline.
++    clock = Clock.__new__(Clock)
+     try:
++        Clock.__init__(clock)
+         runtime = Runtime(mode, args.out, args.source_sha, args.review, args.review_sha,
+-                          getattr(args, "producer", None))
++                          getattr(args, "producer", None), clock=clock)
+         result = body(runtime)
+         return runtime.finish(result)
+     except Exception as exc:
+         if runtime is not None:
+             return runtime.fail(exc)
+-        # __init__ may fail after creating durable prefix. Its Clock already
+-        # bounds work; install a hard exit immediately before reporting failure.
+-        def hard(_number, _frame):
++        # Constructor failures retain the original absolute/nonextendable
++        # deadline, including a close already armed by a work signal.
++        if not hasattr(clock, "started") or not hasattr(clock, "close_state"):
+             os._exit(124)
+-        for number in (signal.SIGALRM, signal.SIGXCPU, signal.SIGXFSZ):
+-            signal.signal(number, hard)
+-        signal.setitimer(signal.ITIMER_REAL, 1.0)
++        clock.begin_close()
+         print(type(exc).__name__ + ": " + str(exc), file=sys.stderr, flush=True)
+         return 1
+--- 497e/local_origin.py
++++ Q4/q4_local_origin.py
+@@ -9,7 +9,7 @@
+ import shlex
+ import sys
+ 
+-KEY = "ndu-finite-gplus-control-local-29c21622-v1"
++KEY = "ndu-four-coordinate-control-gradient-local-29c21622-v1"
+ 
+ 
+ def need(ok, message):
+@@ -77,7 +77,7 @@
+          re.fullmatch(r"pid:\[[0-9]+\]", namespace) is not None, "Actual self kernel identity")
+     identity = {"hostname": os.uname().nodename, "boot_id": boot, "pid": pid,
+                 "start_ticks": start, "pid_namespace": namespace}
+-    return {"schema": "ndu.gplus.root-local.capture.v1", "identity": identity,
++    return {"schema": "ndu.q4.root-local.capture.v1", "identity": identity,
+             "proc_stat_original": stat_raw, "boot_id_original": boot_raw,
+             "argv": list(sys.argv), "cwd": os.getcwd(), "interpreter": sys.executable,
+             "python_version": sys.version,
+@@ -94,7 +94,7 @@
+ def verify_capture(record):
+     need(type(record) is dict and set(record) == {"schema", "identity", "proc_stat_original",
+          "boot_id_original", "argv", "cwd", "interpreter", "python_version", "flags", "resources"} and
+-         record["schema"] == "ndu.gplus.root-local.capture.v1", "Full local capture schema")
++         record["schema"] == "ndu.q4.root-local.capture.v1", "Full local capture schema")
+     identity = record["identity"]
+     need(type(identity) is dict and set(identity) == {"hostname", "boot_id", "pid", "start_ticks", "pid_namespace"},
+          "Full identity fields")
+@@ -115,8 +115,8 @@
+          ("ignore_environment", "no_user_site", "no_site", "dont_write_bytecode")}), "Required isolated-environment flags")
+     r = record["resources"]
+     need(type(r) is dict and set(r) == {"cpu", "as", "fsize", "nofile", "affinity", "nice"} and
+-         same(r["cpu"], [90, 120]) and same(r["as"], [268435456, 268435456]) and
+-         same(r["fsize"], [4194304, 4194304]) and same(r["nofile"], [64, 64]) and
++         same(r["cpu"], [90, 120]) and same(r["as"], [805306368, 805306368]) and
++         same(r["fsize"], [41943040, 41943040]) and same(r["nofile"], [64, 64]) and
+          type(r["affinity"]) is list and len(r["affinity"]) == 1 and
+          type(r["affinity"][0]) is int and r["affinity"][0] >= 0 and
+          type(r["nice"]) is int and 15 <= r["nice"] <= 19, "Actual self-observed hard resource limits")
+@@ -147,7 +147,7 @@
+     need(observation["execution_id"] == "local:" + identity["boot_id"] + ":" +
+          str(identity["pid"]) + ":" + str(identity["start_ticks"]), "Exact local execution identity")
+     argv = before["argv"]
+-    need(same(argv, [str(Path(request["source"]) / "RUN_FINITE.py"), "--out", request["output"],
++    need(same(argv, [str(Path(request["source"]) / "RUN_Q4.py"), "--out", request["output"],
+          "--source-sha", request["source_manifest_sha256"], "--review", request["root_review"],
+          "--review-sha", request["root_review_sha256"]]), "Complete fixed producer argv")
+     for role in ("stdout", "stderr"):
+@@ -220,7 +220,7 @@
+                         "request": entry["request"]["pin"], "response": entry["response"]["pin"]})
+     need(finished and b"".join(output) == stdout_raw and stderr_raw == b"",
+          "All tool chunks equal full tee stdout; complete empty stderr")
+-    return {"schema": "ndu.gplus.root-local.external-join.v1", "records": records,
++    return {"schema": "ndu.q4.root-local.external-join.v1", "records": records,
+             "local_identity": identity, "terminal_exit_code": 0,
+             "stdout_bytes": len(stdout_raw), "stderr_bytes": len(stderr_raw),
+             "identity_scope": "Reviewed producer self-observation bound through external originals, not independent scheduler attestation"}
+--- 497e/READ_SAVED.py
++++ Q4/q4_saved_origin.py
+@@ -1,16 +1,11 @@
+-"""Fresh saved reader. No producer import, root construction or model execution."""
+-import argparse
+-import copy
++"""Complete retained local origin; streaming bytes, no producer or solver imports."""
+ import os
+ from pathlib import Path
+-
+ import asr_exact as E
+-from case_input import read_fixed, IDS, POLICIES, INPUT_SHA256
+-from verify_control import verify_case
+-from local_origin import KEY, verify_capture, verify_external
+-from bounded_runtime import dispatch, encoded, parsed, pin, read_file, need, token
+-
+-MUTATIONS_SHA256 = "9a28d14b9e4172272da62b22cda5373308707227d9e3690f39c8bbb078e87883"
++from q4_local_origin import KEY, verify_capture, verify_external
++from q4_bounded_runtime import encoded, parsed, pin, read_file, need, token
++from q4_read_suite import math_filenames
++INPUT_SHA256 = "5c141e42e468e8ddc73dde52c5b51bdeb3cdd79db1d8edcf52cfb3ad09df0901"
+ 
+ 
+ def complete_files(root):
+@@ -25,7 +20,7 @@
+             need(not (here / name).is_symlink(), "No symlink directory entry")
+         for name in files:
+             names.add(str((here / name).relative_to(root)))
+-        need(len(names) <= 128 and len(dirs) <= 4, "Bounded complete retained namespace")
++        need(len(names) <= 256 and len(dirs) <= 4, "Bounded complete retained namespace")
+     return names, dirs
+ 
+ 
+@@ -48,42 +43,44 @@
+         runtime.clock.work()
+         raw, state = read_file(root / name)
+         total += len(raw)
+-        need(total <= (80 << 20), "Retained producer total cap")
++        need(total <= (512 << 20), "Retained producer total cap")
+         snapshot[name] = {"pin": pin(raw), "token": state}
+-        if not name.startswith("source_originals/"):
++        if name in {"RECEIPT.json", "OUTPUT_MANIFEST.json", "PROCESS.json", "RESULT.json",
++                    "REQUEST.json", "ROOT_REVIEW.original.json", "SOURCE_BEFORE.json", "SOURCE_AFTER.json",
++                    "LOCAL_BEFORE.original.json", "LOCAL_AFTER.original.json"}:
+             content[name] = raw
+     need({"RECEIPT.json", "OUTPUT_MANIFEST.json", "PROCESS.json"} <= set(content), "Complete successful close")
+     for file, field in (("RECEIPT.json", "receipt"), ("OUTPUT_MANIFEST.json", "output_manifest"),
+                         ("PROCESS.json", "process")):
+-        need(snapshot[file]["pin"] == obs[field], "Observed final artifact exact bytes")
++        need(E.same(snapshot[file]["pin"], obs[field]), "Observed final artifact exact bytes and pin types")
+     receipt, manifest, process = (parsed(content[x]) for x in
+                                  ("RECEIPT.json", "OUTPUT_MANIFEST.json", "PROCESS.json"))
+-    expected_receipt = {"schema": "ndu.gplus.finite-control.local-receipt.v1", "mode": "producer",
++    expected_receipt = {"schema": "ndu.q4.local-receipt.v1", "mode": "producer",
+                         "passed": True, "source_manifest_sha256": runtime.source_sha,
+                         "output_manifest": snapshot["OUTPUT_MANIFEST.json"]["pin"],
+                         "process": snapshot["PROCESS.json"]["pin"], "result": snapshot["RESULT.json"]["pin"],
+                         "external_exit_and_full_logs_required": True}
+     need(E.same(receipt, expected_receipt) and
+          set(manifest) == {"schema", "files", "total_bytes"} and
+-         manifest["schema"] == "ndu.gplus.finite-control.local-outputs.v1", "Complete close ABI")
++         manifest["schema"] == "ndu.q4.local-outputs.v1", "Complete close ABI")
+     source_names = set(runtime.before)
+     metadata = {"REQUEST.json", "ROOT_REVIEW.original.json", "SOURCE_BEFORE.json", "SOURCE_AFTER.json",
+-                "INPUT.original.json", "MUTATIONS.original.json", "CASE_INDEX.json", "RESULT.json", "PROCESS.json",
++                "FIXED_INPUTS.original.json", "MUTATIONS.original.json", "MATH_INDEX.json", "NEGATIVE_INDEX.json", "RESULT.json", "PROCESS.json",
+                 "LOCAL_BEFORE.original.json", "LOCAL_AFTER.original.json"}
+-    math_names = {"CASE" + str(i).zfill(2) + ".json" for i in range(1, 9)} | {
++    math_names = set(math_filenames()) | {
+         "N" + str(i).zfill(2) + ".json" for i in range(1, 17)}
+     payload_names = metadata | math_names | {"source_originals/" + name for name in source_names}
+     need(initial_names == payload_names | {"OUTPUT_MANIFEST.json", "RECEIPT.json"} and
+          set(manifest["files"]) == payload_names, "Exact producer inventory, no omitted/extra failure prefix")
+     for name in payload_names:
+-        need(manifest["files"][name] == snapshot[name]["pin"], "Full member pin")
++        need(E.same(manifest["files"][name], snapshot[name]["pin"]), "Full typed member pin")
+     need(type(manifest["total_bytes"]) is int and
+          manifest["total_bytes"] == sum(snapshot[n]["pin"]["bytes"] for n in payload_names),
+          "Complete original byte sum")
+     need(set(process) == {"schema", "mode", "status", "source_manifest_sha256", "elapsed_ns",
+                           "preservation_errors", "new_parent_actual_inherited",
+                           "local_identity", "local_before", "local_after"} and
+-         process["schema"] == "ndu.gplus.finite-control.local-process.v1" and process["mode"] == "producer" and
++         process["schema"] == "ndu.q4.local-process.v1" and process["mode"] == "producer" and
+          process["status"] == "COMPLETE" and process["source_manifest_sha256"] == runtime.source_sha and
+          type(process["elapsed_ns"]) is int and 0 <= process["elapsed_ns"] <= 180000000000 and
+          process["preservation_errors"] == [] and process["new_parent_actual_inherited"] is False,
+@@ -96,10 +93,12 @@
+          E.same(process["local_after"], snapshot["LOCAL_AFTER.original.json"]["pin"]),
+          "Process bound to complete raw local before/after observations")
+     before, after = parsed(content["SOURCE_BEFORE.json"]), parsed(content["SOURCE_AFTER.json"])
+-    need(before == after and set(before) == source_names, "Complete stable producer source snapshots")
++    need(E.same(before, after) and type(before) is dict and set(before) == source_names,
++         "Complete strictly typed stable producer source snapshots")
+     for name, row in before.items():
+         need(type(row) is dict and set(row) == {"pin", "token"} and
+-             row["pin"] == snapshot["source_originals/" + name]["pin"] == runtime.before[name]["pin"] and
++             E.same(row["pin"], snapshot["source_originals/" + name]["pin"]) and
++             E.same(row["pin"], runtime.before[name]["pin"]) and
+              type(row["token"]) is list and len(row["token"]) == 6 and
+              all(type(x) is int and x >= 0 for x in row["token"]) and
+              row["token"][2] == row["pin"]["bytes"] and row["token"][5] == 1,
+@@ -108,7 +107,7 @@
+     need(set(request) == {"schema", "mode", "operation_key", "output", "source",
+                          "source_manifest_sha256", "root_review", "root_review_sha256", "producer",
+                          "local_identity", "local_before", "argv", "cwd", "interpreter"} and
+-         request["schema"] == "ndu.gplus.finite-control.local-request.v1" and request["mode"] == "producer" and
++         request["schema"] == "ndu.q4.local-request.v1" and request["mode"] == "producer" and
+          request["operation_key"] == obs["operation_key"] and request["producer"] is None and
+          request["source_manifest_sha256"] == runtime.source_sha and
+          request["root_review_sha256"] == snapshot["ROOT_REVIEW.original.json"]["pin"]["sha256"],
+@@ -118,7 +117,7 @@
+     approval = parsed(content["ROOT_REVIEW.original.json"])
+     need(set(approval) == {"schema", "mode", "approved", "source_manifest_sha256", "input_sha256",
+                            "producer_observation"} and approval["approved"] is True and
+-         approval["schema"] == "ndu.gplus.finite-control.local-root-review.v1" and approval["mode"] == "producer" and
++         approval["schema"] == "ndu.q4.local-root-review.v1" and approval["mode"] == "producer" and
+          approval["source_manifest_sha256"] == runtime.source_sha and approval["input_sha256"] == INPUT_SHA256 and
+          approval["producer_observation"] is None, "Original producer source/input approval")
+     logs = {}
+@@ -126,11 +125,12 @@
+         evidence = obs[role]
+         need(type(evidence) is dict and set(evidence) == {"path", "pin"}, "Complete observed process log locator")
+         raw, _ = read_file(evidence["path"], 1 << 20)
+-        need(pin(raw) == evidence["pin"], "Complete raw log bytes")
++        need(E.same(pin(raw), evidence["pin"]), "Complete raw log bytes and strict pin types")
+         runtime.emit("PRODUCER_" + role.upper() + ".original.txt", raw)
+         logs[role] = raw
+         if role == "stdout":
+-            need(parsed(raw) == receipt, "Compact actual stdout receipt equals pretty retained receipt semantically")
++            need(E.same(parsed(raw), receipt),
++                 "Compact actual stdout receipt equals retained receipt with exact JSON types")
+         else:
+             need(raw == b"", "Complete empty stderr")
+     external_join = verify_external(obs, request, local_before, local_after,
+@@ -138,109 +138,3 @@
+     runtime.emit("LOCAL_EXTERNAL_JOIN.json", encoded(external_join))
+     return root, snapshot, content, initial_dirs
+ 
+-
+-def rebuild_mutation(base, operation):
+-    # Reader path: rebuild a fresh JSON object and navigate every retained
+-    # component. No producer mutation helper is imported.
+-    answer = parsed(encoded(base))
+-    route = operation["path"]
+-    need(type(route) is list and len(route) > 0, "Complete finite mutation path")
+-    if "copy_from" in operation:
+-        need(set(operation) == {"path", "copy_from"}, "One registered copy mutation")
+-        replacement = base
+-        for step in operation["copy_from"]:
+-            replacement = replacement[step]
+-        replacement = parsed(encoded(replacement))
+-    else:
+-        need(set(operation) == {"path", "value"}, "One registered literal mutation")
+-        replacement = parsed(encoded(operation["value"]))
+-    cursor = answer
+-    for step in route[:-1]:
+-        cursor = cursor[step]
+-    old = cursor[route[-1]]
+-    need(not E.same(old, replacement), "Every negative is independently proved non-no-op")
+-    cursor[route[-1]] = replacement
+-    need(not E.same(answer, base), "Complete reconstructed negative differs")
+-    return answer
+-
+-
+-def body(runtime):
+-    source_raw, _ = read_file(runtime.source / "INPUT.json", 65536)
+-    original, cases, tolerance = read_fixed(source_raw)
+-    registry_raw, _ = read_file(runtime.source / "MUTATIONS.json", 65536)
+-    need(pin(registry_raw)["sha256"] == MUTATIONS_SHA256, "Fixed negative registry original")
+-    registry = parsed(registry_raw)
+-    root, snapshot, content, original_dirs = read_origin(runtime)
+-    need(content["INPUT.original.json"] == source_raw and
+-         content["MUTATIONS.original.json"] == registry_raw, "Source/producer complete original inputs")
+-    index = parsed(content["CASE_INDEX.json"])
+-    need(set(index) == {"schema", "cases", "negatives"} and
+-         index["schema"] == "ndu.gplus.finite-control.case-index.v1" and
+-         type(index["cases"]) is list and len(index["cases"]) == 8 and
+-         type(index["negatives"]) is list and len(index["negatives"]) == 16,
+-         "Complete positive and negative index")
+-    reports, bases = [], {}
+-    for number, (case, raw_case, kept) in enumerate(zip(cases, original["cases"], index["cases"]), 1):
+-        runtime.clock.work()
+-        filename = "CASE" + str(number).zfill(2) + ".json"
+-        result = E.parse(content[filename], 3 << 20)
+-        expected = {"case_id": case["id"], "file": filename, "pin": snapshot[filename]["pin"],
+-                    "policy_count": POLICIES[number - 1], "status": result["status"]}
+-        need(E.same(kept, expected), "Complete registered case index")
+-        reports.append(verify_case(result, case, raw_case, tolerance))
+-        bases[case["id"]] = (filename, result, case, raw_case)
+-    negative_reports = []
+-    need(registry["negative_count"] == 16 and len(registry["cases"]) == 16, "Sixteen complete negative registrations")
+-    for number, (spec, kept) in enumerate(zip(registry["cases"], index["negatives"]), 1):
+-        runtime.clock.work()
+-        need(spec["id"] == "N" + str(number).zfill(2), "Exact negative order")
+-        filename = spec["id"] + ".json"
+-        need(E.same(kept, {"id": spec["id"], "file": filename, "pin": snapshot[filename]["pin"]}),
+-             "Negative original complete pin")
+-        record = E.parse(content[filename], 3 << 20)
+-        E.fields(record, ("schema", "registration", "base_file", "base_pin", "mutated"), spec["id"])
+-        base_file, base, case, raw_case = bases[spec["case_id"]]
+-        need(record["schema"] == "ndu.gplus.finite-control.negative.v1" and
+-             E.same(record["registration"], spec) and record["base_file"] == base_file and
+-             E.same(record["base_pin"], snapshot[base_file]["pin"]), "Exact registered positive base")
+-        expected = rebuild_mutation(base, spec["operation"])
+-        need(E.same(record["mutated"], expected), "Complete base-to-mutation relation, no hidden additional edits")
+-        try:
+-            verify_case(record["mutated"], case, raw_case, tolerance)
+-        except E.Rejected as error:
+-            need(error.code == spec["expected_code"], "Negative fails its specific original predicate")
+-            negative_reports.append({"id": spec["id"], "rejected": True,
+-                                     "code": error.code, "path": error.path, "non_no_op": True})
+-        else:
+-            raise ValueError("Registered negative unexpectedly accepted")
+-    actual_summary = parsed(content["RESULT.json"])
+-    expected_summary = {"schema": "ndu.gplus.finite-control.producer-result.v1", "passed": True,
+-        "meaning": "Complete producer output; independent saved verification still required",
+-        "cases": index["cases"], "negative_count": 16, "negative_status": "CREATED_NOT_VERIFIED",
+-        "complete_policy_count": 81, "actual_admission": None, "gradients_or_564_graph_claimed": False}
+-    need(E.same(actual_summary, expected_summary), "Complete original producer summary")
+-    after_names, after_dirs = complete_files(root)
+-    need(after_names == set(snapshot) and after_dirs == original_dirs, "Complete original namespace unchanged")
+-    for name in sorted(after_names):
+-        runtime.clock.work()
+-        raw, state = read_file(root / name)
+-        need(snapshot[name] == {"pin": pin(raw), "token": state}, "All original bytes/identity stable through verification")
+-    runtime.emit("PRODUCER_READBACK.json", encoded({"files": snapshot, "directories": original_dirs,
+-                                                 "complete_second_read": True}))
+-    return {"schema": "ndu.gplus.finite-control.saved-result.v1", "passed": True,
+-            "cases": reports, "negatives": negative_reports,
+-            "complete_case_count": 8, "complete_policy_count": 81,
+-            "root_constructions": 0, "producer_imports": 0,
+-            "source_input_sha256": INPUT_SHA256, "actual_admission": None,
+-            "scope": "Saved finite table control only; no 564 graph, shared actor or gradient claim"}
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser()
+-    for name in ("out", "source-sha", "review", "review-sha", "producer"):
+-        parser.add_argument("--" + name, required=True)
+-    return dispatch("reader", parser.parse_args(), body)
+-
+-
+-if __name__ == "__main__":
+-    raise SystemExit(main())

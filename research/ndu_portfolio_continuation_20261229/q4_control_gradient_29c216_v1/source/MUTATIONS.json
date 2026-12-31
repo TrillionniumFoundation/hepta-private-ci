@@ -1,0 +1,375 @@
+{
+  "schema": "ndu.q4.complete-negative-registry.v1",
+  "count": 16,
+  "cases": [
+    {
+      "id": "N01",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "requests",
+        0,
+        "mu"
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": {
+          "q": [
+            "3",
+            "4"
+          ]
+        }
+      },
+      "purpose": "Fixed external task law changed"
+    },
+    {
+      "id": "N02",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root/A/e3",
+        "actions",
+        1,
+        "raw_after"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "P00.GRAPH.json",
+        "path": [
+          "nodes",
+          "x0/root/A/e3",
+          "actions",
+          1,
+          "z_after"
+        ]
+      },
+      "purpose": "Reset discards carried raw"
+    },
+    {
+      "id": "N03",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions",
+        1,
+        "dz_after"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "P00.GRAPH.json",
+        "path": [
+          "nodes",
+          "x0/root",
+          "actions",
+          1,
+          "draw_after"
+        ]
+      },
+      "purpose": "Reset origin shared-parameter derivative detached"
+    },
+    {
+      "id": "N04",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions",
+        1,
+        "n_after"
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": 1
+      },
+      "purpose": "Reset advances physical flow clock"
+    },
+    {
+      "id": "N05",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions",
+        2,
+        "atoms",
+        0,
+        "dp",
+        1
+      ],
+      "replacement": {
+        "kind": "negate_tag"
+      },
+      "purpose": "Conditional-law derivative sign changed"
+    },
+    {
+      "id": "N06",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions",
+        2,
+        "atoms",
+        0,
+        "physical_output"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "P00.GRAPH.json",
+        "path": [
+          "nodes",
+          "x0/root",
+          "actions",
+          2,
+          "atoms",
+          3,
+          "physical_output"
+        ]
+      },
+      "purpose": "Wrong atom physical continuation"
+    },
+    {
+      "id": "N07",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions",
+        2,
+        "alpha"
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": [
+          {
+            "q": [
+              "1",
+              "4"
+            ]
+          },
+          {
+            "q": [
+              "1",
+              "4"
+            ]
+          },
+          {
+            "q": [
+              "1",
+              "4"
+            ]
+          },
+          {
+            "q": [
+              "1",
+              "4"
+            ]
+          }
+        ]
+      },
+      "purpose": "Quarter exposure substituted"
+    },
+    {
+      "id": "N08",
+      "verifier": "graph",
+      "base_file": "P00.GRAPH.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "actions"
+      ],
+      "replacement": {
+        "kind": "drop_last"
+      },
+      "purpose": "Legal B action omitted"
+    },
+    {
+      "id": "N09",
+      "verifier": "own",
+      "base_file": "P00.OWN.json",
+      "path": [
+        "rows",
+        "x0/root",
+        "actions",
+        1,
+        "child_value"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "Q1.OPTIMAL.json",
+        "path": [
+          "rows",
+          "x0/root/reset",
+          "value"
+        ]
+      },
+      "purpose": "Optimal child borrowed into own Reset"
+    },
+    {
+      "id": "N10",
+      "verifier": "own",
+      "base_file": "P00.OWN.json",
+      "path": [
+        "rows",
+        "x0/root",
+        "actions",
+        2,
+        "post_fees",
+        3
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": {
+          "q": [
+            "1",
+            "2000"
+          ]
+        }
+      },
+      "purpose": "Fourth atom post cost flattened"
+    },
+    {
+      "id": "N11",
+      "verifier": "own",
+      "base_file": "P00.OWN.json",
+      "path": [
+        "rows",
+        "x0/root",
+        "actions",
+        1,
+        "discount"
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": {
+          "q": [
+            "4",
+            "5"
+          ]
+        }
+      },
+      "purpose": "Reset wrongly discounted"
+    },
+    {
+      "id": "N12",
+      "verifier": "moment",
+      "base_file": "Q4.MOMENT.json",
+      "path": [
+        "gradient",
+        0
+      ],
+      "replacement": {
+        "kind": "shift_box",
+        "amount": [
+          "1",
+          "1024"
+        ]
+      },
+      "purpose": "Additional parameter chain counted"
+    },
+    {
+      "id": "N13",
+      "verifier": "reverse",
+      "base_file": "Q4.REVERSE.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "seeds",
+        "q"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "Q4.REVERSE.json",
+        "path": [
+          "nodes",
+          "x0/root",
+          "seeds",
+          "psi"
+        ]
+      },
+      "purpose": "Law cotangent substituted for value cotangent"
+    },
+    {
+      "id": "N14",
+      "verifier": "reverse",
+      "base_file": "Q4.REVERSE.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "edges",
+        0,
+        "coefficient"
+      ],
+      "replacement": {
+        "kind": "copy",
+        "file": "Q4.REVERSE.json",
+        "path": [
+          "nodes",
+          "x0/root",
+          "seeds",
+          "q",
+          0
+        ]
+      },
+      "purpose": "Flow discount omitted in reverse"
+    },
+    {
+      "id": "N15",
+      "verifier": "reverse",
+      "base_file": "Q4.REVERSE.json",
+      "path": [
+        "nodes",
+        "x0/root/A/e3",
+        "edges",
+        0,
+        "coefficient"
+      ],
+      "replacement": {
+        "kind": "literal",
+        "value": [
+          {
+            "q": [
+              "4",
+              "5"
+            ]
+          },
+          {
+            "q": [
+              "4",
+              "5"
+            ]
+          }
+        ]
+      },
+      "purpose": "Reset cotangent wrongly discounted"
+    },
+    {
+      "id": "N16",
+      "verifier": "moment",
+      "base_file": "Q4.MOMENT.json",
+      "path": [
+        "nodes",
+        "x0/root",
+        "detail",
+        "S_root",
+        "lower_root",
+        "lower"
+      ],
+      "replacement": {
+        "kind": "shift_word",
+        "amount": [
+          "1",
+          "79228162514264337593543950336"
+        ]
+      },
+      "purpose": "Q96 root lower endpoint shifted"
+    }
+  ]
+}
