@@ -321,12 +321,14 @@ fn proposal_observer_rejection_prevents_actual_http_after_finalized_guard() -> R
         assert_eq!(attempts.len(), 1);
         assert!(attempts[0].guard.lock().expect("guard").is_some());
         assert_eq!(attempts[0].bodies.lock().expect("actual body").len(), 1);
-        assert!(
-            attempts[0]
+        assert_eq!(
+            *attempts[0]
                 .terminals
                 .lock()
-                .expect("no stream terminal")
-                .is_empty()
+                .expect("observer rejection terminal"),
+            vec![EncodedRequestTerminal::Rejected {
+                reason_code: "provider_http_not_dispatched".to_owned()
+            }]
         );
         assert!(
             server
@@ -405,14 +407,16 @@ fn auth_retry_gets_a_fresh_proposal_observer_and_never_replays_the_previous_one(
             assert!(text.contains(&format!("observer-source-{}", index + 1)));
             assert!(!text.contains(&format!("observer-source-{}", 2 - index)));
         }
-        // Immediate HTTP rejection has no stream callback in the original Core
-        // contract. Absence must not be fabricated into a completed delivery.
-        assert!(
-            attempts[0]
+        // The immediate rejection closes the first attempt's observer. The
+        // successful retry delivers completion only to its fresh observer.
+        assert_eq!(
+            *attempts[0]
                 .terminals
                 .lock()
-                .expect("no stream terminal")
-                .is_empty()
+                .expect("rejected first attempt terminal"),
+            vec![EncodedRequestTerminal::Rejected {
+                reason_code: "provider_http_unauthorized".to_owned()
+            }]
         );
         assert_eq!(
             *attempts[1].terminals.lock().expect("fresh stream terminal"),

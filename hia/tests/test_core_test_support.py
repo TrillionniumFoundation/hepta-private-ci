@@ -47,7 +47,7 @@ class CoreSupportTests(unittest.TestCase):
                          "path+file://" + str(self.repo / "codex-rs" / directory) + "#" + package + "@0.0.0",
                          "manifest_path": str(self.repo / "codex-rs" / directory / "Cargo.toml"),
                          "target": {"name": name, "kind": ["bin"], "crate_types": ["bin"], "src_path": str(source)},
-                         "features": ["hia-native"] if native and package == "codex-cli" else [],
+                         "features": ["hia-native"] if native and package in ("codex-cli", "codex-exec") else [],
                          "profile": {"test": False}, "fresh": False,
                          "executable": str(executable), "filenames": [str(executable)]})
         directory = self.repo / "codex-rs/core"
@@ -100,9 +100,9 @@ class CoreSupportTests(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             support.admit_artifacts(self.repo, self.target, False, self.path)
 
-    def test_core_and_cli_mode_test_profile_and_unknown_feature_are_rejected(self):
+    def test_core_cli_and_exec_mode_test_profile_and_unknown_feature_are_rejected(self):
         for native in (False, True):
-            for package in ("codex-core", "codex-cli"):
+            for package in ("codex-core", "codex-cli", "codex-exec"):
                 rows = self.messages(native)
                 row = next(row for row in rows if row.get("package_id", "").endswith("#" + package + "@0.0.0"))
                 row["features"] = [] if native else ["hia-native"]
@@ -223,6 +223,8 @@ class CoreSupportTests(unittest.TestCase):
                 if owner == package and package != "codex-rmcp-client":
                     manifest += '[[bin]]\nname=' + json.dumps(name) + '\npath=' + json.dumps(source) + '\n'
             if package == "codex-cli":
+                manifest += '[features]\nhia-native=["codex-core/hia-native","codex-exec/hia-native"]\n'
+            elif package == "codex-exec":
                 manifest += '[features]\nhia-native=["codex-core/hia-native"]\n'
             elif package == support.PACKAGE:
                 manifest += '[features]\nhia-native=["codex-api/hia-native"]\n'
@@ -234,6 +236,14 @@ class CoreSupportTests(unittest.TestCase):
         pins = {name: hashlib.sha256((self.repo / name).read_bytes()).hexdigest() for name in support.SOURCE_HASHES}
         with mock.patch.object(support, "SOURCE_HASHES", pins):
             self.assertTrue(support.source_record(self.repo, config)["sources"])
+            for directory, feature in (("cli", "codex-exec/hia-native"),
+                                       ("exec", "codex-core/hia-native")):
+                manifest = self.repo / "codex-rs" / directory / "Cargo.toml"
+                retained = manifest.read_text()
+                manifest.write_text(retained.replace(feature, "missing-native-route"))
+                with self.subTest(directory=directory), self.assertRaisesRegex(ValueError, "actual owner"):
+                    support.source_record(self.repo, config)
+                manifest.write_text(retained)
             config.write_text(config.read_text().replace('60s', '61s'))
             with self.assertRaisesRegex(ValueError, "original nextest"):
                 support.source_record(self.repo, config)

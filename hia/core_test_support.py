@@ -103,9 +103,13 @@ def source_record(repo, config):
                 "Core helper manifest target differs: " + name)
     core = tomllib.loads((repo / "codex-rs/core/Cargo.toml").read_text())
     cli = tomllib.loads((repo / "codex-rs/cli/Cargo.toml").read_text())
+    execution = tomllib.loads((repo / "codex-rs/exec/Cargo.toml").read_text())
     require(core.get("package", {}).get("name") == PACKAGE
             and isinstance(core.get("features", {}).get("hia-native"), list)
-            and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", []),
+            and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and "codex-exec/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and execution.get("package", {}).get("name") == "codex-exec"
+            and "codex-core/hia-native" in execution.get("features", {}).get("hia-native", []),
             "Core helper native feature must follow its actual owner")
     original = tomllib.loads((repo / "codex-rs/.config/nextest.toml").read_text())
     configured = tomllib.loads(config.read_text())
@@ -128,8 +132,8 @@ def support_command(native, target):
     for name in sorted(SUPPORT):
         command.extend(["--bin", name])
     if native:
-        # The actual CLI manifest forwards this feature to codex-core/hia-native.
-        # codex-exec has no separate native feature; its Core dependency is unified.
+        # The bound CLI manifest forwards to both Core and Exec; Cargo unifies
+        # each package's native feature across its library and binary artifacts.
         command.extend(["--features", "codex-cli/hia-native"])
     return command
 
@@ -177,7 +181,7 @@ def admit_artifacts(repo, target, native, path):
                 and not any(value.startswith("qualification") for value in features)
                 and profile.get("test") is False,
                 "Core helper used a test/qualification profile or malformed features")
-        expected = {"hia-native"} if native and package in (PACKAGE, "codex-cli") else set()
+        expected = {"hia-native"} if native and package in (PACKAGE, "codex-cli", "codex-exec") else set()
         require(set(features) == expected, "Core helper feature route differs: " + package)
         units[package].append({"package_id": package_id, "target": artifact, "features": features,
                                "profile": profile, "fresh": item.get("fresh")})
