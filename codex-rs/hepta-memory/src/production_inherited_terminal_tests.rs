@@ -9,7 +9,6 @@ use crate::ProductionQueuedReceipt;
 use crate::ProductionWriterError;
 use pretty_assertions::assert_eq;
 use sqlx::Connection;
-use sqlx::SqliteConnection;
 use sqlx::sqlite::SqliteConnectOptions;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -223,7 +222,7 @@ impl Handoff {
         let options = SqliteConnectOptions::new()
             .filename(self.store.path())
             .read_only(true);
-        let mut reader = SqliteConnection::connect_with(&options).await?;
+        let mut reader = codex_state::open_test_fixture_connection(&options).await?;
         let events: Vec<(i64, String)> = sqlx::query_as(
             "SELECT generation, event_kind FROM cognitive_local_events
              WHERE lease_id = ? AND occurrence_key = ? ORDER BY event_sequence",
@@ -461,7 +460,7 @@ mod coverage_extensions {
         let options = SqliteConnectOptions::new()
             .filename(store.path())
             .read_only(true);
-        let mut reader = SqliteConnection::connect_with(&options).await?;
+        let mut reader = codex_state::open_test_fixture_connection(&options).await?;
         let events = sqlx::query_as(
             "SELECT event_sequence, event_id, occurrence_key, owner_agent_id,
                     generation, fencing_token, event_kind, payload_json,
