@@ -40,6 +40,14 @@
       "component": "Canonical arbitrary-prior consolidation and frozen reference",
       "files": 10,
       "verified": 10
+    },
+    {
+      "commit": "3ac6cc230c09d734b7cbc19f44b2d6b18c6e415b",
+      "component": "Unified capability navigation",
+      "files": 4,
+      "verified": 4,
+      "relative_links": 27,
+      "missing_links": 0
     }
   ],
   "source_and_qualification_scopes_separate": true,
@@ -65,5 +73,30 @@
     "relative_links": 27,
     "unique_targets": 24,
     "missing": []
+  },
+  "replay_recovery": {
+    "sources": [
+      {
+        "name": "cross_validate_arbitrary_prior.py",
+        "sha": "6c753124cbba7ff5089f31404265fcf14aac9cbf",
+        "bytes": 10306,
+        "sha256": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45"
+      },
+      {
+        "name": "CROSS_VALIDATION_PROTOCOL.json",
+        "sha": "47188a6bbcb8d9e069bda441df802f542eaf17ad",
+        "bytes": 2501,
+        "sha256": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec"
+      },
+      {
+        "name": "RELOCATION_RECEIPT.json",
+        "sha": "6d70f6afe9afb6bcff91d47ec1eeb47cec3bc88f",
+        "bytes": 1124,
+        "sha256": "338b6bc87855e6d82d974dbf362c2d6e752580b552e65b0308842f83e81b4985",
+        "provenance": "Restored from complete observed tool output; no independent pre-offline file digest was available."
+      }
+    ],
+    "script_and_protocol_match_pre_offline_sha256": true,
+    "raw_results_uploaded": false
   }
 }

@@ -45,3 +45,9 @@ v1 的 Python 版本绑定和 v2 的旧 helper 多尾换行均已修复，历史
 原 v3 Colab 请求已 PLANNED，随后 Hepta 隧道断连；实际分配、执行、回取和释放均未确认。[状态](CLOUD_STATUS_ZH.md)保留原请求身份，不能因超时创建替代请求。此前三个 R18/连续 belief Colab 请求已完成并释放，不代表这个请求也已释放。
 
 本次统一规范入口并核对共同域；未知观察律、encoder 校准、真实费用、HIA 持久状态、原生 profile、跨任务保持和生产采用仍须独立验收。
+
+## 已恢复发布的复验入口
+
+[portable 脚本](concurrent_comparison/cross_validate_arbitrary_prior.py)与[协议](concurrent_comparison/CROSS_VALIDATION_PROTOCOL.json)已从完整缓存精确恢复，SHA-256 与离线前成功回读值一致。原件曾在无关工作目录、移址的规范源码和归档上实际执行，通过后 29 输入摘要不变。
+
+[移址回执](concurrent_comparison/RELOCATION_RECEIPT.json)来自完整已观察工具输出的恢复；没有离线前独立文件摘要可比对，该来源等级单独记录。完整 CROSS_VALIDATION_RESULT.json 与最初 COMPARISON_RESULT.json 暂未上传，未重新编造原件。复验命令见[入口说明](concurrent_comparison/README.md)。

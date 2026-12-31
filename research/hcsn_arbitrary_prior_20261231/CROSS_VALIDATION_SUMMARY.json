@@ -47,7 +47,7 @@
     "result_sha256": "c0d6ca564cb0b93643c668f1087b78c9af6983fe37f27f870c7d018e4a16df39"
   },
   "raw_cross_comparison_files_uploaded": false,
-  "publication_limitation": "The workspace went offline after successful execution and readback, before the raw comparison files could be uploaded. This summary preserves observed results and their recorded digests; it does not replace raw evidence.",
+  "publication_limitation": "The validated replay script and protocol have been restored exactly and published. The relocation receipt is restored from complete observed tool output. Full original comparison result JSON files remain unavailable for upload while the workspace is offline; this file is a derived summary.",
   "reference_archive": {
     "filename": "FROZEN_REFERENCE_V3.tar.gz",
     "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd",
@@ -55,5 +55,27 @@
     "verified_members": 71
   },
   "canonical_runtime_adoption": false,
-  "native_profile_qualified": false
+  "native_profile_qualified": false,
+  "replay_sources_uploaded": true,
+  "replay_sources": [
+    {
+      "name": "cross_validate_arbitrary_prior.py",
+      "sha": "6c753124cbba7ff5089f31404265fcf14aac9cbf",
+      "bytes": 10306,
+      "sha256": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45"
+    },
+    {
+      "name": "CROSS_VALIDATION_PROTOCOL.json",
+      "sha": "47188a6bbcb8d9e069bda441df802f542eaf17ad",
+      "bytes": 2501,
+      "sha256": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec"
+    },
+    {
+      "name": "RELOCATION_RECEIPT.json",
+      "sha": "6d70f6afe9afb6bcff91d47ec1eeb47cec3bc88f",
+      "bytes": 1124,
+      "sha256": "338b6bc87855e6d82d974dbf362c2d6e752580b552e65b0308842f83e81b4985",
+      "provenance": "Restored from complete observed tool output; no independent pre-offline file digest was available."
+    }
+  ]
 }
