@@ -1,0 +1,15 @@
+--- parent023/ordinary_controller_handoff.py
++++ candidate024/ordinary_controller_handoff.py
+@@ -180,9 +180,9 @@
+     """A new product selects its own immutable runtime envelope; old evidence retains its limit."""
+     target = identity.get('target') if type(identity) is dict else None
+     eligible = (runtime_handoff is True
+-        and type(state.get('version_code')) is int and state['version_code'] == 568766023
+-        and state.get('apk_sha256') == 'b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816'
+-        and state.get('version_name') == '0.568766023.0-hcsn-local-bg'
++        and type(state.get('version_code')) is int and state['version_code'] == 568766024
++        and state.get('apk_sha256') == '56b40c184cb397961fa8bc7400fd8ab257d6a973786dec3ab44b1a657d8cf14b'
++        and state.get('version_name') == '0.568766024.0-hcsn-local-bg'
+         and state.get('target_package') == 'ctrip.android.view'
+         and type(state.get('target_user')) is int and state['target_user'] == 10
+         and type(target) is dict and target.get('package') == 'ctrip.android.view')

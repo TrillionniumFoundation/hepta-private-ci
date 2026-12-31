@@ -1,0 +1,20 @@
+--- /home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/qualify_bound_overlay_with_readiness.py
++++ /home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/qualify_actual024_controller.py
+@@ -4,7 +4,7 @@
+ import ast,copy,hashlib,json,sys,types,shutil
+ D=Path(__file__).resolve().parent
+ ROOT=Path('/home/qq/hepta-razr-daf91a-20261231/release022')
+-LIVE=ROOT/'controller568766022-r1/controller/source'
++LIVE=ROOT/'controller568766024-r1/controller/source'
+ O=ROOT/'failure-cleanup-candidate-r1'
+ def ref(p):p=Path(p);b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+ def main():
+@@ -107,7 +107,7 @@
+  for key,value in [('text',exact_text+' '),('text',exact_text.replace('无障碍已启用','无障碍未启用')),('visible',False),('visible',1),('class','android.widget.Button'),('package','org.foreign'),('bounds','24 2068 696 1143'),('bounds','-1 0 720 200'),('bounds','0 0 721 100'),('bounds','0 0 100 1281'),('bounds','0 0 100 0'),('bounds',None)]:
+   node=copy.deepcopy(npu_node);node[key]=value
+   yes(m.start_readiness_visible(node,npu_state) is False,'NPU exact visible node rejects '+key+' '+repr(value))
+- result={'schema':'hepta.new-preparation-envelope.consumer-qualification.v1','pass':True,'checks':len(checks),'results':checks,'phone_operations':0,'original_phone_records_modified':False,'synthetic_new_product_and_future_layout_fields_only':True,'new_product_installed':False,'business_success':False,'source':[ref(out/x) for x in ('ordinary_task_driver.py','ordinary_controller_handoff.py')],'exact_original_failure_preserved':True,'qualification_script':ref(Path(__file__))}
++ result={'schema':'hepta.new-preparation-envelope.consumer-qualification.v1','pass':True,'checks':len(checks),'results':checks,'phone_operations':0,'original_phone_records_modified':False,'synthetic_timing_and_future_layout_fields_only':True,'source_bound_to_actual_signed_installed_product':True,'installation_performed_by_test':False,'business_success':False,'source':[ref(out/x) for x in ('ordinary_task_driver.py','ordinary_controller_handoff.py')],'exact_original_failure_preserved':True,'qualification_script':ref(Path(__file__))}
+  p=out/'QUALIFICATION.json'
+  with p.open('x',encoding='utf-8') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+  print(json.dumps({'pass':True,'checks':len(checks),'result':ref(p)}))

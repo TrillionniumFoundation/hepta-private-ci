@@ -1,0 +1,22 @@
+--- parent
++++ candidate
+@@ -404,13 +404,15 @@
+             java.util.Map<String,JSONObject> nodes=rows(source);
+             JSONObject group=container(nodes,editor,button);
+             need(group!=null&&usable(group),"JD_QUERY_NONROOT_FORM_CONTAINER");
+-            int buttons=0;
++            int buttons=0;boolean onlyQuery=true;
+             for(JSONObject row:nodes.values())if(descendant(row,group)&&usable(row)){
+                 if(searchButton(row))buttons++;
+                 if((yes(row,"editable")||yes(row,"clickable"))&&!s(row,"id").equals(s(editor,"id"))
+-                        &&!s(row,"id").equals(s(button,"id")))
+-                    need(descendant(row,editor)||descendant(row,button),"JD_QUERY_OTHER_FORM_CONTROL");
+-            }
++                        &&!s(row,"id").equals(s(button,"id"))
++                        &&!descendant(row,editor)&&!descendant(row,button))onlyQuery=false;
++            }
++            need(GeneralAppJdSearchForm.controlsAllowed(source,s(editor,"id"),s(button,"id"),literal,onlyQuery),
++                    "JD_QUERY_OTHER_FORM_CONTROL");
+             need(buttons==1,"JD_QUERY_SUBMIT_AMBIGUOUS");
+             return new JSONObject().put("schema","hepta.jd-accepted-search-submit.v1")
+                     .put("query_attempt_id",s(typed,"attempt_id")).put("attempt_id",s(receipt,"attempt_id"))

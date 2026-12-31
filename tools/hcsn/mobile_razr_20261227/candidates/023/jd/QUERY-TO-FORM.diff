@@ -1,0 +1,12 @@
+--- parent
++++ candidate
+@@ -961,7 +961,8 @@
+                     if((child.editable||child.clickable)&&child!=field&&child!=n
+                             &&!descendant(view,child,field)&&!descendant(view,child,n))onlyQuery=false;
+                 }
+-                if(buttons==1&&onlyQuery)out.add(choice(view,Kind.SEARCH,n.id));
++                if(buttons==1&&GeneralAppJdSearchForm.controlsAllowed(view.evidence,field.id,n.id,owner.query,onlyQuery))
++                    out.add(choice(view,Kind.SEARCH,n.id));
+             }
+             return out;
+         }

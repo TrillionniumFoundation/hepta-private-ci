@@ -1,0 +1,788 @@
+{
+  "schema": "hepta023.public-host-qualification.v1",
+  "status": "PASS_HOST_QUALIFICATION_REAL_PRODUCT_BUSINESS_UNVERIFIED",
+  "version_code": 568766023,
+  "build": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/BUILD-RESULT.json",
+    "bytes": 6291,
+    "sha256": "d1869aaeb787ad3c1ce57176e512e89e94fc30f5691d9eb7c17a04228562a8e3"
+  },
+  "compiled_jar": {
+    "bytes": 8214311,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/combined-next023-r1/build-r1/compiled-app.jar",
+    "sha256": "7445a45fcdaf5223e019511e293df3746e69f0948111edef4a35936254edb7d1"
+  },
+  "unsigned_apk": {
+    "bytes": 58798837,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/hepta-local-0.568766023.0-hcsn-local-bg-unsigned.apk",
+    "sha256": "5363317c6e4dbcf186e58b55639891320f3ea20a72328232a0166f5fca8b6030",
+    "signed": false
+  },
+  "actual_signed_apk_sha256": "b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816",
+  "class_count": 2772,
+  "class_delta_count": 11,
+  "actual_composed_jar_checks": {
+    "ctrip-new": 105,
+    "ctrip-legacy": 84,
+    "jd-form": 162,
+    "jd-readback": 55
+  },
+  "actual_composed_jar_check_total": 406,
+  "actual_signed_bound_consumer_checks": 53,
+  "pre_handoff_failure_cleanup_negative_cases": 122,
+  "checks53": [
+    {
+      "case": "exact original failure cleanup and runtime validation retained",
+      "pass": true
+    },
+    {
+      "case": "current product original retired interval accepted",
+      "pass": true
+    },
+    {
+      "case": "exact new product retired thirty second preparation accepted only as original failure evidence",
+      "pass": true
+    },
+    {
+      "case": "new product maximum plus one rejected",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "old current product never extends",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain version_code 568766024",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain version_code '568766023'",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain version_name 'unbound'",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain apk_sha256 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain target_user 0",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain target_user True",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "exact product domain target_package 'com.jingdong.app.mall'",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "verified target package mismatch retains old interval",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "paired deadline changed",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "started before owner",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "worker not drained",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission worker not retired"
+    },
+    {
+      "case": "handoff falsely observed",
+      "pass": true,
+      "refusal": "GeneralApp retired handoff observation absent"
+    },
+    {
+      "case": "failure changed to success",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner workers/original business result differ"
+    },
+    {
+      "case": "owner changed",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission owner differs"
+    },
+    {
+      "case": "legacy schema never extends for new product",
+      "pass": true,
+      "refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "case": "current handoff context retains original interval",
+      "pass": true
+    },
+    {
+      "case": "exact future handoff context thirty second interval",
+      "pass": true
+    },
+    {
+      "case": "current handoff does not acquire future interval",
+      "pass": true,
+      "refusal": "HANDOFF_ORIGINAL_PREPARATION_WINDOW"
+    },
+    {
+      "case": "future handoff rejects maximum plus one",
+      "pass": true,
+      "refusal": "HANDOFF_ORIGINAL_PREPARATION_WINDOW"
+    },
+    {
+      "case": "missing independent absence refuses: GeneralApp required evidence missing: files/general-app-v1/c25c1c5a036b4d83bff252fe976fc0fb/recovery-cba5edc1-9f41-403f-a4db-f4f05f1b0f99/absence-proof.json",
+      "pass": true
+    },
+    {
+      "case": "recorded display still present refuses: GeneralApp complete task/display/process/history absence is missing",
+      "pass": true
+    },
+    {
+      "case": "physical identity changed refuses: GeneralApp independent absence sample ordering/physical identity differs",
+      "pass": true
+    },
+    {
+      "case": "actual022 NPU status was hidden and retained as hidden",
+      "pass": true
+    },
+    {
+      "case": "hidden actual NPU status never becomes ready",
+      "pass": true
+    },
+    {
+      "case": "actual022 whole hidden readiness still refuses",
+      "pass": true,
+      "refusal": "ordinary local model/accessibility readiness is not visible"
+    },
+    {
+      "case": "HOST future layout fixture accepts exact visible NPU status",
+      "pass": true
+    },
+    {
+      "case": "old022 does not gain new readiness semantics",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects expected_compute 'gpu'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects expected_profile 'hepta-hcsn-razr-edit1-gles'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects target_package 'com.jingdong.app.mall'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects target_user 0",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects target_user True",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects selection_mode 'automatic'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects version_code 568766022",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects apk_sha256 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact context rejects version_name 'wrong'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects text '内置 HCSN 权重已核验 · 备忘录任务启动时核验 NPU · 无障碍已启用 '",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects text '内置 HCSN 权重已核验 · 备忘录任务启动时核验 NPU · 无障碍未启用'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects visible False",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects visible 1",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects class 'android.widget.Button'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects package 'org.foreign'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds '24 2068 696 1143'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds '-1 0 720 200'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds '0 0 721 100'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds '0 0 100 1281'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds '0 0 100 0'",
+      "pass": true
+    },
+    {
+      "case": "NPU exact visible node rejects bounds None",
+      "pass": true
+    }
+  ],
+  "negative_cases122": [
+    {
+      "case": "permission_runtime_handoff_observed_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_runtime_handoff_observed_None",
+      "rejected": true
+    },
+    {
+      "case": "permission_runtime_handoff_observed_0",
+      "rejected": true
+    },
+    {
+      "case": "permission_runtime_handoff_initial_{}",
+      "rejected": true
+    },
+    {
+      "case": "permission_runtime_handoff_latest_{}",
+      "rejected": true
+    },
+    {
+      "case": "permission_preparation_completed_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_worker_admitted_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_worker_{}",
+      "rejected": true
+    },
+    {
+      "case": "permission_worker_drained_False",
+      "rejected": true
+    },
+    {
+      "case": "permission_retired_False",
+      "rejected": true
+    },
+    {
+      "case": "permission_business_model_used_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_business_success_claimed_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_grants_action_authority_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_permission_grant_supported_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_serialized_evidence_is_authority_True",
+      "rejected": true
+    },
+    {
+      "case": "permission_error_''",
+      "rejected": true
+    },
+    {
+      "case": "permission_error_None",
+      "rejected": true
+    },
+    {
+      "case": "permission_error_'different failure'",
+      "rejected": true
+    },
+    {
+      "case": "permission_finished_elapsed_ms_803404887",
+      "rejected": true
+    },
+    {
+      "case": "start_runtime_handoff_observed",
+      "rejected": true
+    },
+    {
+      "case": "start_root_handoff_is_pending",
+      "rejected": true
+    },
+    {
+      "case": "start_automatic_retry",
+      "rejected": true
+    },
+    {
+      "case": "start_controller_locator_is_authority",
+      "rejected": true
+    },
+    {
+      "case": "start_business_model_used",
+      "rejected": true
+    },
+    {
+      "case": "start_permission_grant_supported",
+      "rejected": true
+    },
+    {
+      "case": "start_serialized_evidence_is_authority",
+      "rejected": true
+    },
+    {
+      "case": "start_start_attempt_id",
+      "rejected": true
+    },
+    {
+      "case": "start_start_attempt_request_sha256",
+      "rejected": true
+    },
+    {
+      "case": "start_owner_sha256",
+      "rejected": true
+    },
+    {
+      "case": "start_generation",
+      "rejected": true
+    },
+    {
+      "case": "start_controller_ui_locator",
+      "rejected": true
+    },
+    {
+      "case": "task_goal_verified_True",
+      "rejected": true
+    },
+    {
+      "case": "task_model_reported_complete_True",
+      "rejected": true
+    },
+    {
+      "case": "task_tool_workflow_complete_True",
+      "rejected": true
+    },
+    {
+      "case": "task_model_rounds_1",
+      "rejected": true
+    },
+    {
+      "case": "task_routing_model_requests_1",
+      "rejected": true
+    },
+    {
+      "case": "task_action_attempts_1",
+      "rejected": true
+    },
+    {
+      "case": "task_physical_input_count_1",
+      "rejected": true
+    },
+    {
+      "case": "task_model_rounds_False",
+      "rejected": true
+    },
+    {
+      "case": "task_steps_[{}]",
+      "rejected": true
+    },
+    {
+      "case": "task_grounding_rejections_[{}]",
+      "rejected": true
+    },
+    {
+      "case": "task_result_proof_{}",
+      "rejected": true
+    },
+    {
+      "case": "task_hcsn_flight_preparation_{}",
+      "rejected": true
+    },
+    {
+      "case": "task_hcsn_jd_query_workflow_{}",
+      "rejected": true
+    },
+    {
+      "case": "task_cleanup_known_True",
+      "rejected": true
+    },
+    {
+      "case": "task_error_'other failure'",
+      "rejected": true
+    },
+    {
+      "case": "task_external_model_used_True",
+      "rejected": true
+    },
+    {
+      "case": "task_cancellation_worker_drained_False",
+      "rejected": true
+    },
+    {
+      "case": "task_visual_capture_drained_False",
+      "rejected": true
+    },
+    {
+      "case": "resource_business_goal_verified",
+      "rejected": true
+    },
+    {
+      "case": "resource_action_attempts",
+      "rejected": true
+    },
+    {
+      "case": "resource_physical_input_count",
+      "rejected": true
+    },
+    {
+      "case": "resource_cleanup_known",
+      "rejected": true
+    },
+    {
+      "case": "resource_original_task_error",
+      "rejected": true
+    },
+    {
+      "case": "resource_error",
+      "rejected": true
+    },
+    {
+      "case": "resource_cancellation_worker_drained",
+      "rejected": true
+    },
+    {
+      "case": "origin_owner_cleanup_requested",
+      "rejected": true
+    },
+    {
+      "case": "origin_operation_retired",
+      "rejected": true
+    },
+    {
+      "case": "origin_action_claim_drained",
+      "rejected": true
+    },
+    {
+      "case": "origin_permission_worker_drained",
+      "rejected": true
+    },
+    {
+      "case": "origin_model_task_cleanup_known",
+      "rejected": true
+    },
+    {
+      "case": "origin_provides_cleanup_proof",
+      "rejected": true
+    },
+    {
+      "case": "origin_broker_exit_claimed",
+      "rejected": true
+    },
+    {
+      "case": "origin_business_deadline_extended",
+      "rejected": true
+    },
+    {
+      "case": "origin_historical_cleanup_rewritten",
+      "rejected": true
+    },
+    {
+      "case": "origin_grants_action_authority",
+      "rejected": true
+    },
+    {
+      "case": "origin_independent_current_absence_required",
+      "rejected": true
+    },
+    {
+      "case": "absence_current_absence_verified",
+      "rejected": true
+    },
+    {
+      "case": "absence_cleanup_known",
+      "rejected": true
+    },
+    {
+      "case": "absence_physical_device_identity_unchanged",
+      "rejected": true
+    },
+    {
+      "case": "absence_historical_cleanup_rewritten",
+      "rejected": true
+    },
+    {
+      "case": "absence_automatic_resume",
+      "rejected": true
+    },
+    {
+      "case": "absence_grants_action_authority",
+      "rejected": true
+    },
+    {
+      "case": "absence_current_boot_count",
+      "rejected": true
+    },
+    {
+      "case": "absence_request_id",
+      "rejected": true
+    },
+    {
+      "case": "absence_task_id",
+      "rejected": true
+    },
+    {
+      "case": "absence_generation",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_model_workers_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_model_task_id",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_processes_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_processes_old_creator_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_displays_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_displays_include_disabled",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_displays_exact_name_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_displays_recorded_id_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_live_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_live_recorded_display_empty",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_live_target_task_ids",
+      "rejected": true
+    },
+    {
+      "case": "absence_before_recents_target_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_model_workers_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_model_task_id",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_processes_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_processes_old_creator_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_displays_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_displays_include_disabled",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_displays_exact_name_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_displays_recorded_id_absent",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_live_complete",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_live_recorded_display_empty",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_live_target_task_ids",
+      "rejected": true
+    },
+    {
+      "case": "absence_after_recents_target_absent",
+      "rejected": true
+    },
+    {
+      "case": "physical_identity_changed",
+      "rejected": true
+    },
+    {
+      "case": "wrong_current_apk",
+      "rejected": true
+    },
+    {
+      "case": "wrong_current_package",
+      "rejected": true
+    },
+    {
+      "case": "wrong_current_version",
+      "rejected": true
+    },
+    {
+      "case": "receipt_current_absence_verified",
+      "rejected": true
+    },
+    {
+      "case": "receipt_journal_retired",
+      "rejected": true
+    },
+    {
+      "case": "receipt_exit_observed",
+      "rejected": true
+    },
+    {
+      "case": "receipt_exit_code",
+      "rejected": true
+    },
+    {
+      "case": "receipt_stdout_eof",
+      "rejected": true
+    },
+    {
+      "case": "receipt_stdout_overflow",
+      "rejected": true
+    },
+    {
+      "case": "receipt_stdout_read_failed",
+      "rejected": true
+    },
+    {
+      "case": "wrong_instruction",
+      "rejected": true
+    },
+    {
+      "case": "current_active_journal_retained",
+      "rejected": true
+    },
+    {
+      "case": "missing_absence-proof.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_retired-owner-origin.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_RESULT.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_original-journal.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_GENERAL-PERMISSION-START.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_GENERAL-PERMISSION-RESULT.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_RESULT.json",
+      "rejected": true
+    },
+    {
+      "case": "missing_RESOURCE-RESULT.json",
+      "rejected": true
+    }
+  ],
+  "original_failure_retained": true,
+  "strict_runtime_validation_retained": true,
+  "host_is_phone_success": false,
+  "phone_business_goal_verified": false,
+  "model316_included": false,
+  "source_restoration_claimed": false,
+  "raw_private_phone_observations_included": false,
+  "qualification_refs": [
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual023-controller-qualified-r1/QUALIFICATION.json",
+      "bytes": 8488,
+      "sha256": "7369e1d120f885012b500439764dc41620b630daa50e718458806efae8da6fdf"
+    },
+    {
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/ctrip-preparation-budget-candidate-r1/consumer-next-r1/actual023-controller-qualified-r1/122-QUALIFICATION.json",
+      "bytes": 26407,
+      "sha256": "cc3a00cf7a2f9c7d7899e2b6a88a8db2d983c0e8a4c360e86fd3ce10ff7571c0"
+    }
+  ],
+  "closure_refs": {
+    "json_abi_jar": {
+      "bytes": 5708698,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/JSON-ABI-JAR.json",
+      "sha256": "41ffe6b717049b6f14b1aabb3828303e8be7c7ff40aa25fc27c1122bd10a20a9"
+    },
+    "json_abi_apk": {
+      "bytes": 5729751,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/package023-candidate-r1/build-r1/JSON-ABI-APK.json",
+      "sha256": "bc53ed71ceb624a578a1bf4a35e253cc876d8674b265bf638edcf94799283944"
+    }
+  }
+}

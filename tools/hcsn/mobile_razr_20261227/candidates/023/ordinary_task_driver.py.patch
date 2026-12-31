@@ -1,0 +1,117 @@
+--- parent022/ordinary_task_driver.py
++++ candidate023/ordinary_task_driver.py
+@@ -163,7 +163,7 @@
+     return types.SimpleNamespace(PKG=PKG,put=put,encoded=encoded,reference=reference,read_reference=read_reference,
+         regular=regular,require_idle=require_idle,replay_inputs_pin=XIAOMI_REPLAY_INPUTS_PIN)
+ 
+-ACTIVATION_CONSUMER_SHA = '8bb209e43104856637f4f23068f2cfcc3150b23c2fbf2cc65f90e276e99fabea'
++ACTIVATION_CONSUMER_SHA = 'faf29cd5dd4e8469df96bdcb84e1868eabe50d44fe9ca8e3edaa8c5a9041e213'
+ _activation_module = None
+ 
+ 
+@@ -180,7 +180,7 @@
+     return _activation_module
+ 
+ 
+-START_REFUSAL_PIN = {'bytes': 103802, 'sha256': 'd1e0f06302d30533d19e507322a420c146f848b3f599fe55bfa22ecd5d4d29fe'}
++START_REFUSAL_PIN = {'bytes': 103802, 'sha256': '00511339ab880757b20b487037fd977cacde4f713c1fff751ae11cbc6daf3c89'}
+ _start_refusal_module = None
+ 
+ def start_refusal_api():
+@@ -192,7 +192,7 @@
+              'original Start attempt consumer source changed')
+         value = types.ModuleType('hepta_original_start_attempt_pinned')
+         exec(compile(raw, str(path), 'exec'), value.__dict__)
+-        need(value.PRODUCT_VERSION == 568766022 and value.PRODUCT_NAME == '0.568766022.0-hcsn-local-bg',
++        need(value.PRODUCT_VERSION == 568766023 and value.PRODUCT_NAME == '0.568766023.0-hcsn-local-bg',
+              'Start attempt consumer product differs')
+         _start_refusal_module = value
+     return _start_refusal_module
+@@ -1513,7 +1513,7 @@
+ 
+ 
+ 
+-CONTROLLER_HANDOFF_PIN = {'bytes': 21650, 'sha256': 'ac5cb28ead3bd88ec09253ba461bf8b2f1343486e4fb654970d59facc2e4b6d6'}
++CONTROLLER_HANDOFF_PIN = {'bytes': 22541, 'sha256': '24777ca8ccf47628ef8bc1c77c80beec1e0dab854a6a717a1b450fd8b1a6e8d3'}
+ _controller_handoff_module = None
+ 
+ def controller_handoff_api():
+@@ -2173,6 +2173,18 @@
+     if scope:
+         need(value.get('scope_sha256') == identity['scope_sha256'], 'GeneralApp terminal scope differs')
+ 
++
++def _exact_product_runtime_preparation_maximum(state, identity, runtime_handoff):
++    """A new product selects its own immutable runtime envelope; old evidence retains its limit."""
++    target = identity.get('target') if type(identity) is dict else None
++    eligible = (runtime_handoff is True
++        and type(state.get('version_code')) is int and state['version_code'] == 568766023
++        and state.get('apk_sha256') == 'b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816'
++        and state.get('version_name') == '0.568766023.0-hcsn-local-bg'
++        and state.get('target_package') == 'ctrip.android.view'
++        and type(state.get('target_user')) is int and state['target_user'] == 10
++        and type(target) is dict and target.get('package') == 'ctrip.android.view')
++    return 30000 if eligible else 21500
+ 
+ def _general_retired_owner_origin(data, state, identity, origin, origin_ref, terminal, terminal_ref, resource, resource_ref):
+     """Same original stopped owner; this record never proves resource absence."""
+@@ -2282,7 +2294,7 @@
+         began, deadline, finished = start.get('started_elapsed_ms'), start.get('deadline_elapsed_ms'), end.get('finished_elapsed_ms')
+         need(all(type(v) is int for v in (began, deadline, finished))
+              and original['created_elapsed_ms'] <= began < deadline <= original['expires_elapsed_ms']
+-             and deadline - began <= 21500
++             and deadline - began <= _exact_product_runtime_preparation_maximum(state, identity, handoff)
+              and type(end.get('started_elapsed_ms')) is int and end['started_elapsed_ms'] == began
+              and type(end.get('deadline_elapsed_ms')) is int and end['deadline_elapsed_ms'] == deadline
+              and began <= finished <= origin['observed_elapsed_ms'],
+@@ -3605,6 +3617,21 @@
+     ready = ('内置 HCSN 权重已核验 · 任务启动时核验 GPU · 无障碍已启用', '本地模型已导入 · 无障碍已启用',
+              '本地模型已导入 · 本地视觉工具模式 · 无障碍已启用')
+     text = node.get('text')
++    if text == '内置 HCSN 权重已核验 · 备忘录任务启动时核验 NPU · 无障碍已启用':
++        geometry = re.fullmatch(r'(-?\d+) (-?\d+) (-?\d+) (-?\d+)', str(node.get('bounds')))
++        valid_bounds = False
++        if geometry is not None:
++            left, top, right, bottom = map(int, geometry.groups())
++            valid_bounds = 0 <= left < right <= 720 and 0 <= top < bottom <= 1280
++        return (type(state.get('version_code')) is int and state['version_code'] == 568766023
++            and state.get('apk_sha256') == 'b10072d7f3c02d81dfeb2040a232615b8e87b5c64bfb99d695771661045ef816' and state.get('version_name') == '0.568766023.0-hcsn-local-bg'
++            and state.get('selection_mode') == 'general'
++            and state.get('expected_compute') == 'npu'
++            and state.get('expected_profile') == 'hepta-hcsn-razr-edit1-qnn237-htp-fp16-retire-drain-business'
++            and state.get('target_package') == 'com.philkes.notallyx'
++            and type(state.get('target_user')) is int and state['target_user'] == 10
++            and node.get('package') == PKG and node.get('class') == 'android.widget.TextView'
++            and node.get('visible') is True and valid_bounds)
+     if state.get('selection_mode') == 'general' and text == '可以开始通用后台任务':
+         return node.get('class') == 'android.widget.TextView' and node.get('visible') is True
+     if text in ready:
+@@ -4150,7 +4177,7 @@
+             MAINCLASS + ' ' + state['remote'] + ' >' + state['remote'] + '/helper.log 2>&1 </dev/null &')
+ 
+ 
+-_PRECREATE_BUSY_GUARD = {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/controller568766022-r1/controller/deps/admission/CURRENT_DOMAIN_GUARD.py', 'bytes': 29368, 'sha256': 'fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502'}
++_PRECREATE_BUSY_GUARD = {'path': '/home/qq/hepta-razr-daf91a-20261231/release022/controller568766023-r1/controller/deps/admission/CURRENT_DOMAIN_GUARD.py', 'bytes': 29368, 'sha256': 'fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502'}
+ 
+ def precreate_busy_domain_census(phone, state, out, before):
+     need(phone.state is state and phone.outer_display is None
+@@ -5648,8 +5675,8 @@
+             need(args.target_user == 10 and type(args.expected_profile) is str and args.expected_profile
+                  and args.expected_compute in ('gpu', 'npu'),
+                  'general create requires work-profile10 and exact expected local profile/compute')
+-        need(type(args.version_code) is int and args.version_code == 568766022, 'explicit expected version code 150 or later required')
+-        need(type(args.version_name) is str and re.fullmatch('0\\.568766022\\.0\\-hcsn\\-local\\-bg', args.version_name),
++        need(type(args.version_code) is int and args.version_code == 568766023, 'explicit expected version code 150 or later required')
++        need(type(args.version_name) is str and re.fullmatch('0\\.568766023\\.0\\-hcsn\\-local\\-bg', args.version_name),
+              'explicit expected version name required')
+         need(type(args.apk_sha256) is str and re.fullmatch('[0-9a-f]{64}', args.apk_sha256), 'explicit installed APK SHA required')
+         activation_api().require_product({'apk_sha256': args.apk_sha256, 'version_code': args.version_code,
+@@ -5697,7 +5724,7 @@
+             put(out / 'STATE-LOADED.json', raw)
+             state = json.loads(raw)
+             need(state.get('schema') == SCHEMA and type(state.get('version_code')) is int and state['version_code'] >= 150
+-                 and type(state.get('version_name')) is str and re.fullmatch('0\\.568766022\\.0\\-hcsn\\-local\\-bg', state['version_name'])
++                 and type(state.get('version_name')) is str and re.fullmatch('0\\.568766023\\.0\\-hcsn\\-local\\-bg', state['version_name'])
+                  and re.fullmatch('[0-9a-f]{64}', str(state.get('apk_sha256')))
+                  and type(state.get('instruction')) is str and sha(state['instruction'].encode()) == state.get('instruction_sha256'),
+                  'state is not this explicit ordinary instruction')
