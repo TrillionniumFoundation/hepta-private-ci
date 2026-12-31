@@ -1,0 +1,93 @@
+{
+ "fail_closed": [
+  "rejected candidate",
+  "manifest",
+  "fast tensor",
+  "slow tensor",
+  "score",
+  "old token",
+  "different replay",
+  "short query",
+  "old epoch after rollback",
+  "pin mutation"
+ ],
+ "log": {
+  "answers": 4,
+  "event_count": 388,
+  "post": {
+   "after32": "b563fec5141e7684637362405e23d509854c1461132c1cf55821df879cb2c25d",
+   "extra": 2,
+   "integrity": "ok",
+   "new32": "5193ba1fedc47adaebf807b23581f6d430f220aa8bdbb3b301966b84b21d6502",
+   "new96": "c2035cc034b2351204038a3561e03b2c4e9df2bcb00c43913dfbea27a4dc6b10",
+   "old32": "8f865ed4b9df4a960d8dd0d88fe58869f13c89ff5d952667269e196e7fbef31e"
+  },
+  "pre": {
+   "extra": 2,
+   "new32": "5193ba1fedc47adaebf807b23581f6d430f220aa8bdbb3b301966b84b21d6502"
+  },
+  "runtime": "28e8ce9881762a2447b9acf5528d92d661ddccc59d17d3a5fa89b8ad904fb781",
+  "transitions": [
+   [
+    0,
+    "50e89500d0c1b33963646dd19b5f794614865ff4"
+   ],
+   [
+    1,
+    "ef4e1013560015bc7fc09e8d150529f1571afa652b2c57aab3e216a356c2c9d9"
+   ],
+   [
+    2,
+    "50e89500d0c1b33963646dd19b5f794614865ff4"
+   ]
+  ],
+  "versions": {
+   "32": {
+    "edited": -1,
+    "input": "6b5dcbfed095fbaafae779ce51e58fe50ad6e49bc4b917fb729f36778e3bb5a0",
+    "parent": 1
+   },
+   "96": {
+    "edited": -1,
+    "input": "f7a2bd62258104ab06c12a6d76df3c02ce762ebcfca2f72cdb920a7e4aca3051",
+    "parent": 1
+   }
+  },
+  "winning_writers": 1
+ },
+ "ok": true,
+ "processes": [
+  [
+   "drop_switch",
+   87
+  ],
+  [
+   "race",
+   0
+  ],
+  [
+   "race",
+   0
+  ],
+  [
+   "drop_observe",
+   87
+  ],
+  [
+   "reply_lost",
+   88
+  ],
+  [
+   "drop_terminal",
+   87
+  ],
+  [
+   "pre",
+   0
+  ],
+  [
+   "post",
+   0
+  ]
+ ]
+}
