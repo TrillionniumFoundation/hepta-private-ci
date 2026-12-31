@@ -1,0 +1,9 @@
+# 已曝光32点的精确增量：待执行包
+
+此包是原44列固定D合同上的一次新Schur扩展准备，不是旧solver重跑或模型实验。三个既有依赖逐字保留，新增一个入口；全部精确输入来自已经采集的归档和capsule。现阶段没有新数据解码、求解、测试或资格结果。
+
+先读 EXECUTION_PROTOCOL_V1_ZH.md，再读 run_schur_extension.py 与 OPERATION_BOUND_V1_ZH.md。SOURCE_FREEZE_V1.json固定输入、来源、资源和预定账本；REVIEW_SNAPSHOT_TO_FINAL_V1.diff只加入平台门与实际解释器信息。初审tree 6c82529eb93ab67472aea41bd987f2626aaea776保留。
+
+成功结果必须是完整228等式与共同dual接线支持的精确最小范数候选，或直接物理零向量支持的严格不相容结论。只因solver返回不相容字符串、资源失败、文件不完整或原G摘要，都不能宣称问题已闭合。原Y不是此等式族的可行能量预算；新增点已经曝光，不再称holdout。是否可行、实际rank/能量和成本均待唯一真实运行。
+
+根线程独占运行、发布与Git commit/ref。本未引用tree只作审阅/持久化。不会读取checkpoint、解码NPZ、执行model/native或改任何旧UNKNOWN。

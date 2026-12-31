@@ -1,0 +1,15 @@
+--- review_snapshot_v1/run_schur_extension.py
++++ final_v1/run_schur_extension.py
+@@ -733,7 +733,11 @@
+         need(len(argv) == 4 and re.fullmatch(r"[0-9a-f]{64}",argv[3]) is not None,
+              "ARGV_ARCHIVE_NEW_OUTPUT_SELF_SHA")
+         need(sys.flags.isolated == 1 and sys.flags.no_site == 1 and
+-             sys.dont_write_bytecode is True and sys.version_info >= (3,11), "ISOLATED_STDLIB")
++             sys.dont_write_bytecode is True and sys.version_info >= (3,11) and
++             sys.platform == "linux", "ISOLATED_STDLIB")
++        TRACE["runtime"] = {"python":sys.version,"implementation":sys.implementation.name,
++          "platform":sys.platform,"byteorder":sys.byteorder,"isolated":sys.flags.isolated,
++          "no_site":sys.flags.no_site,"dont_write_bytecode":sys.dont_write_bytecode}
+         limits()
+         root = os.path.dirname(os.path.abspath(argv[0]))
+         self_name = os.path.basename(argv[0])
