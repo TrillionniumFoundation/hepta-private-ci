@@ -1,0 +1,185 @@
+{
+  "aggregate_work": {
+    "arithmetic_attempted": 2092,
+    "arithmetic_completed": 2090,
+    "arithmetic_executed": 2091,
+    "forward_attempted": 39,
+    "forward_completed": 39,
+    "fraction_checks": 6570,
+    "max_fraction_bits_observed": 266,
+    "round_attempted": 80,
+    "round_completed": 80
+  },
+  "attempted_cases": 12,
+  "child_terminal_confirmed": true,
+  "completed_solve_calls": 4,
+  "control_sha256": "50dc07632f8d4bd99190d478ff7a7d10f82717052b33a3205e9cbcec4ca9cb52",
+  "counts": {
+    "expected_rejections": 10,
+    "posterior_checks": 37,
+    "reference_coordinates": 39,
+    "reference_forward": 38,
+    "rounding_checks": 8,
+    "solve_attempted": 4,
+    "solve_completed": 4
+  },
+  "full_LLM_runs": 0,
+  "new_qualification_children": 1,
+  "operator_resources": {
+    "cpu_system_seconds": 0.028333999999999995,
+    "cpu_user_seconds": 0.13522699999999999,
+    "peak_rss_kib": 14464,
+    "wall_seconds": 0.5471804940007132
+  },
+  "operator_sha256": "46615ed8607ba2e92acdc12f1e154ae05d5a6c7382c3c19c4daafdfdde25b142",
+  "physical_network_measured": false,
+  "postprocessing": "read-only decimal formatting of retained exact ratios; no solve/forward rerun",
+  "prior_operator_v1_executions": 0,
+  "qualified_cases": 12,
+  "schema": "hepta.nonlinear-endpoint.numeric-summary.v1",
+  "solve_cases": [
+    {
+      "case": "base_root",
+      "distance_bound_inf_decimal": "8.50683813383803815484172916478113374445142031437904374793191E-19",
+      "distance_bound_inf_exact": {
+        "d": "23018650787961720961708036115281457559580937551872",
+        "n": "19581593631253377285465291019757"
+      },
+      "nested_case_cpu_seconds": 0.028387636000000008,
+      "nested_case_wall_seconds": 0.061000767999757954,
+      "protected_output_decimal": "-8.37391878799681880867232714658142852969436687196687118937047E-19",
+      "protected_output_exact": {
+        "d": "23384026197294446691258957323460528314494920687616",
+        "n": "-19581593631253377285465291019757"
+      },
+      "residual_inf_decimal": "8.37391878799681880867232714658142852969436687196687118937047E-19",
+      "residual_inf_exact": {
+        "d": "23384026197294446691258957323460528314494920687616",
+        "n": "19581593631253377285465291019757"
+      },
+      "status": "target_met",
+      "updates": 6,
+      "work": {
+        "arithmetic_attempted": 349,
+        "arithmetic_completed": 349,
+        "arithmetic_executed": 349,
+        "forward_attempted": 7,
+        "forward_completed": 7,
+        "fraction_checks": 1090,
+        "max_bits": 8192,
+        "max_bits_observed": 189,
+        "max_ops": 200000,
+        "round_attempted": 12,
+        "round_completed": 12
+      }
+    },
+    {
+      "case": "approximate_right_inverse",
+      "distance_bound_inf_decimal": "1.12650185983664603317993828700197288507679365017105700540283E-18",
+      "distance_bound_inf_exact": {
+        "d": "4657141648367125371301684762570928522546400850115297280000",
+        "n": "5246278728408270131320847594914056094511"
+      },
+      "nested_case_cpu_seconds": 0.025803449000000006,
+      "nested_case_wall_seconds": 0.07209291599974677,
+      "protected_output_decimal": "9.73170608006801352727144150829571631573033955552712256033701E-21",
+      "protected_output_exact": {
+        "d": "374144419156711147060143317175368453031918731001856",
+        "n": "3641063518730881224304743461715"
+      },
+      "residual_inf_decimal": "8.34150425020641459627625201288326113388162876213089818697942E-19",
+      "residual_inf_exact": {
+        "d": "6289367686024314382081009161717943695466553868141199360000",
+        "n": "5246278728408270131320847594914056094511"
+      },
+      "status": "target_met",
+      "updates": 28,
+      "work": {
+        "arithmetic_attempted": 1361,
+        "arithmetic_completed": 1361,
+        "arithmetic_executed": 1361,
+        "forward_attempted": 29,
+        "forward_completed": 29,
+        "fraction_checks": 4214,
+        "max_bits": 8192,
+        "max_bits_observed": 195,
+        "max_ops": 200000,
+        "round_attempted": 56,
+        "round_completed": 56
+      }
+    },
+    {
+      "case": "coarse_grid_stall",
+      "distance_bound_inf_decimal": "0.0000620039682539682539682539682539682539682539682539682539682540",
+      "distance_bound_inf_exact": {
+        "d": "16128",
+        "n": "1"
+      },
+      "nested_case_cpu_seconds": 0.0,
+      "nested_case_wall_seconds": 0.0012169199999334523,
+      "protected_output_decimal": "0.00006103515625",
+      "protected_output_exact": {
+        "d": "16384",
+        "n": "1"
+      },
+      "residual_inf_decimal": "0.00006103515625",
+      "residual_inf_exact": {
+        "d": "16384",
+        "n": "1"
+      },
+      "status": "quantization_stall",
+      "updates": 1,
+      "work": {
+        "arithmetic_attempted": 127,
+        "arithmetic_completed": 127,
+        "arithmetic_executed": 127,
+        "forward_attempted": 2,
+        "forward_completed": 2,
+        "fraction_checks": 406,
+        "max_bits": 8192,
+        "max_bits_observed": 266,
+        "max_ops": 200000,
+        "round_attempted": 4,
+        "round_completed": 4
+      }
+    },
+    {
+      "case": "step_budget",
+      "distance_bound_inf_decimal": "0.0635075342530428788608443575724955855830335306837388931380603",
+      "distance_bound_inf_exact": {
+        "d": "66189375",
+        "n": "4203524"
+      },
+      "nested_case_cpu_seconds": 0.0,
+      "nested_case_wall_seconds": 0.0006435160003093188,
+      "protected_output_decimal": "0",
+      "protected_output_exact": {
+        "d": "1",
+        "n": "0"
+      },
+      "residual_inf_decimal": "0.0625152290303390838786436644854253420582986317668054729327781",
+      "residual_inf_exact": {
+        "d": "16810000",
+        "n": "1050881"
+      },
+      "status": "step_budget",
+      "updates": 0,
+      "work": {
+        "arithmetic_attempted": 73,
+        "arithmetic_completed": 73,
+        "arithmetic_executed": 73,
+        "forward_attempted": 1,
+        "forward_completed": 1,
+        "fraction_checks": 238,
+        "max_bits": 8192,
+        "max_bits_observed": 102,
+        "max_ops": 200000,
+        "round_attempted": 0,
+        "round_completed": 0
+      }
+    }
+  ],
+  "source_identities_unchanged": true,
+  "target_met_solves": 2,
+  "termination_statuses_retained": true
+}
