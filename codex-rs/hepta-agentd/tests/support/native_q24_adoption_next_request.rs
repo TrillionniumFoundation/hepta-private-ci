@@ -2,7 +2,7 @@
 //! real two-matrix execution/FinalUse/WAL and an admitted advisory head readout.
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_memory::SharedExperienceUseV1;
-use codex_hepta_neuron::{SharedEncoderRequestV1, canonical_shared_encoder_input_digest_v1};
+use codex_hepta_neuron::{CellHeadError, CellHeadV1, SharedEncoderRequestV1, canonical_shared_encoder_input_digest_v1};
 use codex_hepta_types::AuthorityPosture;
 use crate::{TestResult, final_use, live};
 use crate::adoption_fixture::AdoptionFixture;
@@ -25,6 +25,8 @@ pub async fn consume(
 ) -> TestResult<NextRequest> {
     live.next_independent_turn().await?;
     let (replay, grant, profile) = live.grant(PARAMETER_SCOPE, live::seconds()? + 3600).await?;
+    let original_head = case.fixture.candidate.head().clone();
+    std::assert_eq!(original_head.head_digest(), case.transition.predecessor.runtime.head_digest);
     let candidate = case.proposal.prepared().ok_or("actual retained update")?.candidate().clone();
     let now = milliseconds()?;
     let files = case.fixture.publication.files_for_payload_at(&case.fixture.artifacts,
@@ -75,6 +77,15 @@ pub async fn consume(
     drop(driver);
     issuer.readback(plan.digest(), /*expected_sequence*/ 2)?;
     let expected = case.fixture.candidate.head().evaluate(observed.features())?;
+    // The old serving API must reject this genuine new-generation batch. For a
+    // numerical counterfactual only, use the retained real coefficients and
+    // the same actual scalar feature; no SharedFeatureBatch is reconstructed.
+    std::assert_eq!(original_head.evaluate(observed.features()), Err(CellHeadError::GenerationMismatch));
+    let scalar = observed.features().features_for_cell(&cell).ok_or("actual next scalar")?[0];
+    let old_logits = scalar_action_logits(&original_head, scalar)?;
+    let new_logits = scalar_action_logits(case.fixture.candidate.head(), scalar)?;
+    std::assert_eq!(expected.action_logits_q24.as_ref(), new_logits.as_slice());
+    std::assert_ne!(old_logits, new_logits, "new head changed identity but not next-input numeric logits");
     let mut current = adopted.receipt().current_use(
         (&case.fixture.artifacts, &case.fixture.bundles, &case.state.owner),
         &mut case.published.head, (&case.fixture.selector.verifier, &case.selection),
@@ -90,4 +101,15 @@ pub async fn consume(
     assert!(result.attempt().output_returned_before_final_source_admission());
     std::assert_eq!(result.authority(), AuthorityPosture::DENY_ALL);
     Ok(NextRequest { observed, grant, profile, request })
+}
+
+// Independent one-feature fixture oracle: a single exact rational affine sum
+// followed by Rust's signed division toward zero. It grants no old-head use.
+fn scalar_action_logits(head: &CellHeadV1, feature: i64) -> TestResult<Vec<i64>> {
+    std::assert_eq!(head.input_width(), 1);
+    (0..head.action_width()).map(|row| {
+        let numerator = i128::from(head.bias_q24()[row]) * i128::from(Q)
+            + i128::from(head.weights_q24()[row]) * i128::from(feature);
+        Ok(i64::try_from(numerator / i128::from(Q))?)
+    }).collect()
 }
