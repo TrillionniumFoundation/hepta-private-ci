@@ -2,6 +2,14 @@
 
 截至 2026-12-31 这一批，研究分支有可复算的手填模型、子代参数、HIA 数值通路、受控的软件任务和反例。**通用基础模型与持续 RSI 仍未通过。** 主仓默认配置保持原状。各报告的有效范围以固定提交、试验协议、数据来源和实际运行的程序为准。
 
+## 最新补验和直接赋权的边界
+
+- **审计覆盖。** [冻结历史清册](results/capsule/HISTORY_RECEIPTS_53_ZH.md)内 44,762 个去重对象已无缺失，含 42,322 件旧批混合记录、1,919 件身份核验、500 件结构核验与 21 件数值回放。该计数由固定分支快照定义，不能外推到后来新增的文件。独立子实验仍需逐项重跑。
+- **架构选择。** 对直接写入、连续会话、可撤回和统一接口这一组要求，当前采用输入条件化的双状态更新核、隔离的任务状态、显式可改读出与有界 HIA 执行器。保留父本末层并共享其输入，或从父本数值探针接[分支](results/large/split/SPLIT_ZH.md)。前者验证了三档[精确回退](results/large/DRIFT_ZH.md)，后者降低附加状态开销。两者均以相同输入流为前提。端到端任务没有证明这一选择整体胜过其他网络。
+- **三档大主干。** [按源重建](results/large/REPRODUCE_ZH.md)分别写入 100,824,092、503,687,196、996,692,508 个 F32 参数，无梯度或 GPU 训练。[全历史界](results/large/bounds/LANE_ZH.md)适用于限定的九位地址和 F64 核。冷启动控制器可复现 SCAN 规则，0.1B 连续路径也逐项复核。[有序树解析](results/large/pizza/PIZZA_RESULT_ZH.md)覆盖 1,357 句真实众包英文改写与自由表达，主臂和 HIA 各对 1,233 句。0.1B 改写 16 行后与主臂的逐条输出摘要一致。[合成重组](results/large/pizza/PIZZA_SYNTH_ZH.md)发现全局词义更新可在另一种常用句尾下造成整组退化。因果反转由删除和注入同一词行分别验证。
+- **持续更新。** [父本预算和双向准入](results/capsule/HISTORY_RLS_QUOTA_CHAIN_ZH.md)给出每一步合规、总漂移超限 71 倍的反例。对历史开发集 20,646 行有 48 行只能退回零步。对当前合成时钟，[第一版](results/clock/RESULT1_ZH.md)拒绝，[第二版](results/clock/RESULT2_ZH.md)在新样本上由 109,966 到 110,750 / 131,072，仍损失 898 条。[实际版本事务](results/clock/OWNER_ZH.md)在独立数据库中验证持久切换、故障和回退。另有[顺序检验](results/clock/seq/ANCHOR_ZH.md)、[有限记忆](results/clock/automaton/AUT_ZH.md)、[无标签轨道](results/clock/orbit/ORBIT_ZH.md)、[证据重放](results/clock/evidence/EVIDENCE_REPLAY_ZH.md)及[整数状态计算](results/clock/integral/CLOCK_INTEGRAL_ZH.md)的独立限制。
+- **操作前的负例。** [无命令识别](results/six/no_command/NO_COMMAND_ZH.md)、[双重过滤](results/six/no_command/SPEECH_FILTER_ZH.md)与[词序扰动](results/six/no_command/order/POSITIVE_ORDER_ZH.md)均不能消除所有误触发。[合成语音迁移](results/six/new/NEW_RESULT_ZH.md)也未越过普通对照。不得把有界语义、整句复制、模拟触摸或通过版本门的权重当作真实用户的操作授权。
+
 ## 整句识别、分化权重和状态回滚
 
 - **主比较未通过。** [协议、权重和选型](results/six/SELECT_ZH.md)保留两臂各 5 套独立读出及一套显式时长对照。[封存后双重计分](results/six/RESULT_ZH.md)的 21 位留出说话者上，HCSN 由 1565→1805 / 2040，改对 273、改坏 33。匹配普通臂由 1569→1802，末代只差 3 条，符号检验 p=0.5078125。收益不能归为 HCSN 独有。这一部分用开发标注求解析解。
