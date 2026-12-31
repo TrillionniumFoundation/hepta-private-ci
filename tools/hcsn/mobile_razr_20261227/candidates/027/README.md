@@ -24,12 +24,22 @@ Native HOST 的 production JNI、bridge、scope、C 测试与 ASan 版本编译�
 
 全部手机 UI 验收继续使用明确属于本任务的后台虚拟屏。当前连接中断前的准备会话仍须按原身份核对并释放，900 秒经过本身不是清理证据。没有执行新的 027 手机操作。
 
-源码完整性与恢复范围见 java/SOURCE-RECOVERY.json；检查摘要见 qualification/，未完成事项见 STATUS.json。当前手机 connector 仍不可用，开发工作区已恢复；本地 HOST 测试与源码实现继续。
+源码完整性与恢复范围见 java/SOURCE-RECOVERY.json；检查摘要见 qualification/，未完成事项见 STATUS.json。当前手机 connector 仍不可用，开发工作区在本轮实际 HOST 测试后再次离线；已完成源码及原结果已保存到 Git。
 
 ## HOST 生命周期测试入口
 
-`.github/workflows/hepta-razr-htp-host.yml` 为每个固定提交安排四个独立 HOST job：原 C 参数及编辑组件、原手机 stem 精确重现、真实 C/JNI 调用的资源与并发测试，以及真实 Java 包装层的 46 项失败路径测试。前两项使用分别固定的 Python 数值环境；第三项使用显式 synthetic backend 和真实 HOST 内核 UID；第四项使用单独的 Android HOST ports 和只返回失败的 JNI 夹具。所有测试输出保留原始 stdout、stderr 和 RESULT，HOST 结果不授予 Android 或业务资格。
+`.github/workflows/hepta-razr-htp-host.yml` 为每个固定提交安排五个独立 HOST job：原 C 参数及编辑组件、原手机 stem 精确重现、真实 C/JNI 调用的资源与并发测试，真实 Java 包装层的 46 项失败路径测试，以及新 scoped parameter writer 的29项编译与变更范围测试。前两项使用分别固定的 Python 数值环境；第三项使用显式 synthetic backend 和真实 HOST 内核 UID；第四项使用单独的 Android HOST ports 和只返回失败的 JNI 夹具。所有测试输出保留原始 stdout、stderr 和 RESULT，HOST 结果不授予 Android 或业务资格。
 
 Java 取消测试须在退役控制线程仍被阻塞时，实际观察 owner 停在 `close` 与 `Thread.join`，才允许控制线程返回。Native 测试覆盖并发 retire 借用、清理 pending、相同 owner 重试、晚结果丢弃和 registry 复用。Java46项已在本地真实执行通过；GitHub四项job目前仍为queued且没有已执行步骤。Native真实UID执行及完整原owner留存另外记录，不将本地结果写成GitHub CI已通过。
 
 完整任务路径还有独立未闭合项：原 GeneralApp 任务结束后会退出 owner 线程，需要接入原线程留存与 Stop/清理重试。这与包装层允许同 owner 再次 `close` 是不同的资格，尚不能称为 App 集成完成。
+
+## 实际 native HOST 与参数写入资格
+
+普通C和ASan/UBSan运行各完成1028项检查、253条结果记录，真实-Xcheck:jni执行165项断言、37条结果记录，所有测试backend最终计数为0。此轮采用显式HOST getuid/geteuid夹具，内核UID/EUID仍为1000；原真实UID路径拒绝与原LSan在ptrace环境下失败均保留。Android准入、实际内核UID资格与LSan继续未通过。工作线程、时钟、C registry和JNI调用本身均为真实HOST执行。
+
+新参数写入器已通过29项实际检查，使用原编辑器的单目标stdlib合成样例和真实GCC。每次先重现原158188字节绑定，再编译候选并比较全部字节。只允许slot10行21/22/23中排除列68/69的系数变化，207个许可位置已做F32位往返；slot0..9、36个F64、bias与receipt列保持保护。候选具有新的源码身份，旧bank不可复用；没有创建QNN图、Android RuntimeGeneration或采纳新权重。
+
+历史生成器缺项仍作为来源事实保留，新实现有自己的明确身份。真实任务数据、独立held-out收益、原子采用与回滚、跨应用能力和foundation/RSI闭环仍需后续完成。已清理该子任务37个重复C/编译产物，逻辑字节24834875，原源码和结果保留。
+
+Native最终manifest逐条区分Git中已保存原件与仅计算了对象名的本地日志。最终三份大stdout仍在离线工作区，待恢复后导出；没有从摘要重建原日志，也没有声称root对这些完整日志的追加独立核验已经完成。

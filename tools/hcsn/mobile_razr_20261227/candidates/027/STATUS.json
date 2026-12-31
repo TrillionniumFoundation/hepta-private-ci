@@ -39,7 +39,7 @@
   },
   "access_state": {
     "device_connector": "gateway 404 tunnel_client_not_seen; no fresh phone observation",
-    "development_executor": "restored; local HOST execution available",
+    "development_executor": "offline again after actual HOST test execution; completed sources and result records retained",
     "latest_background_setup_cleanup": "unknown until original identity reconciliation"
   },
   "source_recovery": {
@@ -47,7 +47,7 @@
     "native": "Six native bridge sources plus four exact R4 derived interfaces and JNI source. Actual HOST syntax and derivation replay passed; QNN/NDK linking and Android execution not performed."
   },
   "remaining": [
-    "Complete native HOST execution and original-owner survival tests; keep synthetic UID fixtures separate from real UID admission",
+    "Complete original-task owner survival and explicit Stop integration; retain distinct Android, actual UID and LSan qualification boundaries",
     "Finish actual App holder, library pins, profile/configuration and shared native admission",
     "Keep the original task owner alive for pending cleanup and wire actual Stop/reconciliation without releasing unknown resources",
     "Build and inspect with the original Android/NDK/QNN toolchain",
@@ -64,18 +64,34 @@
     "extra_zero_bias_count": 56,
     "core_and_memory_f64_count": 36,
     "new_real_task_training": false,
-    "android_runtime_adoption": false
+    "android_runtime_adoption": false,
+    "new_scoped_parameter_writer": {
+      "implemented": true,
+      "historical_generator_recovered": false,
+      "actual_host_qualification": true,
+      "case_count": 29,
+      "source_manifest": "host_identity/NEW-SCOPED-WRITER-CHECKPOINT.json",
+      "actual_original_and_candidate_GCC_export": true,
+      "full_binding_bytes": 158188,
+      "permitted_coefficients": 207,
+      "protected_f64_words": 36,
+      "synthetic_fixture_only": true,
+      "real_task_training": false,
+      "new_QNN_graphs_built": false,
+      "RuntimeGeneration_adoption": false
+    }
   },
   "host_ci": {
     "workflow": ".github/workflows/hepta-razr-htp-host.yml",
-    "scope": "GitHub HOST only; original constants/components, exact original stem, native C/JNI contracts and Java failure contracts",
+    "scope": "HOST original constants, exact stem, native C/JNI, Java failures and new scoped parameter writer",
     "jobs": [
       "original-constant-components",
       "original-stem-reproduction",
       "native-owner-contracts",
-      "java-failure-contracts"
+      "java-failure-contracts",
+      "scoped-parameter-writer"
     ],
-    "status": "FOUR_JOB_GITHUB_RUN_QUEUED_NO_EXECUTED_STEPS_OBSERVED",
+    "status": "FIVE_JOB_SOURCE_CONFIGURED_NOT_YET_OBSERVED_EXECUTED",
     "previous_two_job_run": {
       "run_id": 53052539814,
       "head_sha": "fa7fba78336e98fc22cf77858afac5dc781799cb",
@@ -101,7 +117,15 @@
     "actual_new_tests_executed": true,
     "full_app_owner_recovery_qualified": false,
     "java_actual_passed_cases": 46,
-    "native_actual_uid_path_status": "HOST compile and link passed; execution refused for kernel UID 1000 without sudo"
+    "native_actual_uid_path_status": "HOST compile and link passed; execution refused for kernel UID 1000 without sudo",
+    "native_synthetic_contracts_actually_passed": true,
+    "native_actual_passed_checks": 1028,
+    "native_ASan_UBSan_passed_checks": 1028,
+    "native_JNI_assertions": 165,
+    "native_uid_fixture_scope": "getuid/geteuid wrappers for explicit HOST artifacts; actual kernel UID/EUID stayed 1000",
+    "native_actual_uid_admission_qualified": false,
+    "native_LSan_qualified": false,
+    "native_result": "qualification/NATIVE-HOST-CONTRACTS.actual.summary.json"
   },
   "local_host_results": {
     "original_stem": {
@@ -128,6 +152,29 @@
       "result": "qualification/INDEPENDENT-VERIFICATION.json",
       "tests_reexecuted": false
     },
-    "new_phone_operations": 0
+    "new_phone_operations": 0,
+    "native_contracts": {
+      "passed": true,
+      "ordinary_checks": 1028,
+      "ASan_UBSan_checks": 1028,
+      "JNI_assertions": 165,
+      "actual_UID_admission": false,
+      "LSan_qualified": false,
+      "synthetic_backend_and_uid_fixture": true,
+      "result": "qualification/NATIVE-HOST-CONTRACTS.actual.summary.json"
+    },
+    "scoped_parameter_writer": {
+      "passed": true,
+      "cases": 29,
+      "result": "host_identity/qualification/NEW-SCOPED-WRITER-HOST-QUALIFICATION.json",
+      "real_task_training": false
+    },
+    "native_and_writer_root_full_log_reverification": "not executed after workspace went offline; original execution records retained"
+  },
+  "cleanup": {
+    "scoped_writer_duplicate_files_unlinked": 37,
+    "logical_bytes_unlinked": 24834875,
+    "original_sources_and_results_retained": true,
+    "final_phone_cleanup_completed": false
   }
 }
