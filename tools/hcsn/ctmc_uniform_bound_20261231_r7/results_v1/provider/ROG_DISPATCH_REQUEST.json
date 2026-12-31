@@ -1,0 +1,18 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "import hashlib,json,os,pathlib,platform,resource,time\nsource=pathlib.Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7_v2/cloud_payload.py\")\nraw=source.read_bytes()\nexpected=\"51b604911a2df7fd7db401741e251df7c1df21897c3560bd6d2bfb5e0942cb05\"\nif len(raw)!=106316 or hashlib.sha256(raw).hexdigest()!=expected:\n    raise RuntimeError(\"Frozen CTMC payload identity differs\")\ncg=[]\nfor line in pathlib.Path(\"/proc/self/cgroup\").read_text().splitlines():\n    record={\"line\":line}\n    parts=line.split(\":\",2)\n    if len(parts)==3 and parts[0]==\"0\":\n        base=pathlib.Path(\"/sys/fs/cgroup\")/parts[2].lstrip(\"/\")\n        for name in (\"memory.max\",\"cpu.max\",\"pids.max\"):\n            path=base/name\n            if path.exists():\n                record[name]=path.read_text().strip()\n    cg.append(record)\nrecord={\"payload\":str(source),\"payload_bytes\":len(raw),\"payload_sha256\":expected,\n    \"provider\":\"HeptaRuntime ROG CPU fallback\",\"cloud_scientific_submissions\":0,\n    \"fallback_reason\":\"Fresh Colab formal plan NO_READY_ACCOUNT/PROVIDER_RESPONSE_INVALID, authoritative failed before submit; Kaggle all three accounts 401; prior tomas owner UNKNOWN quarantined; R7 cloud scientific submissions zero\",\n    \"python\":platform.python_version(),\"pid\":os.getpid(),\"affinity_before_payload\":sorted(os.sched_getaffinity(0)),\n    \"rlimit_as_before_payload\":list(resource.getrlimit(resource.RLIMIT_AS)),\n    \"cgroup_actual\":cg,\"source_only_driver\":True}\nwith pathlib.Path(\"DISPATCH_PREFLIGHT.json\").open(\"x\",encoding=\"utf-8\") as handle:\n    json.dump(record,handle,indent=2);handle.write(\"\\n\");handle.flush();os.fsync(handle.fileno())\nexec(compile(raw,str(source),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(source)})\n"
+  ],
+  "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7_v2",
+  "env": {
+    "HCSN_EXECUTION_PROVIDER": "HeptaRuntime ROG CPU fallback"
+  },
+  "idempotency_key": "hcsn-ctmc-uniform-r7-20261231-v1-rog-once",
+  "timeout_seconds": 260,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 5368709120,
+  "nice": 10
+}
