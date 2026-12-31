@@ -51,10 +51,18 @@ use state_support::{NativeCellState, PARAMETER_SCOPE};
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_native_replay_reaches_current_head_and_writable_cell_update_owner() -> TestResult<()> {
-    tokio::task::LocalSet::new().run_until(run_fixture()).await
+    tokio::task::LocalSet::new().run_until(run_fixture(ObjectiveGate::Strict)).await
 }
 
-async fn run_fixture() -> TestResult<()> {
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn actual_native_replay_dual_objective_reaches_same_current_and_writable_owners() -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture(ObjectiveGate::Dual)).await
+}
+
+#[derive(Clone, Copy)]
+enum ObjectiveGate { Strict, Dual }
+
+async fn run_fixture(mode: ObjectiveGate) -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let mut driver_host = host::DriverHost::start(&server.uri()).await?;
     let root = driver_host.root.path().canonicalize()?;
@@ -82,7 +90,10 @@ async fn run_fixture() -> TestResult<()> {
     let mut state = NativeCellState::new(&artifacts, &consumer)?;
     let original_registry_len = artifacts.artifacts.registry().records().len();
     let original_state = state.owner.snapshot(&state.scope)?;
-    let mut update_host = artifacts.strict_host(state.config(&consumer))?;
+    let mut update_host = match mode {
+        ObjectiveGate::Strict => artifacts.strict_host(state.config(&consumer))?,
+        ObjectiveGate::Dual => artifacts.dual_host(state.config(&consumer))?,
+    };
     let contract = update_host.current_contract()?;
     let cell = state.scope.cell_id.clone();
 
@@ -121,6 +132,23 @@ async fn run_fixture() -> TestResult<()> {
     std::assert_eq!(strict_change.source_head_digest(), prepared.candidate().declaration().source_head_digest);
     std::assert_eq!(strict_change.candidate_head_digest(), prepared.candidate().head().head_digest());
     std::assert_eq!(strict_change.authority(), AuthorityPosture::DENY_ALL);
+    let cost = proposal.update_cost().ok_or("missing objective work")?;
+    match mode {
+        ObjectiveGate::Strict => assert!(cost.runtime_objective.is_none()),
+        ObjectiveGate::Dual => {
+            let runtime = cost.runtime_objective.as_ref().ok_or("dual check missing")?;
+            std::assert_eq!((runtime.checks(), runtime.rows_started(), runtime.rows_completed(), runtime.head_evaluations()), (1, 1, 1, 2));
+            let change = runtime.result().as_ref().map_err(Clone::clone)?;
+            assert!(change.is_strict_decrease());
+            assert!(change.candidate_data_loss_q48() < change.source_data_loss_q48());
+            std::assert_eq!(change.dataset_digest(), observed.trajectories().digest());
+            std::assert_eq!(change.source_head_digest(), strict_change.source_head_digest());
+            std::assert_eq!(change.candidate_head_digest(), prepared.candidate().head().head_digest());
+            std::assert_eq!(runtime.retained_rows_bytes(), observed.trajectories().retained_rows_bytes());
+            assert!(cost.elapsed_micros >= runtime.elapsed_micros());
+            std::assert_eq!(prepared.runtime_objective_change(), Some(change));
+        }
+    }
     std::assert_eq!(proposal.publication_source().dataset_digest, observed.trajectories().digest());
     std::assert_eq!(proposal.authority(), AuthorityPosture::DENY_ALL);
     std::assert_eq!(state.owner.snapshot(&state.scope)?, original_state);
@@ -132,6 +160,11 @@ async fn run_fixture() -> TestResult<()> {
     std::assert_eq!(retry.update_cost().ok_or("missing retry cost")?.objective_checks, 0);
     std::assert_eq!(retry.prepared().and_then(PreparedCellHeadUpdateV1::q24_objective_change), Some(strict_change));
     assert!(retry.update_cost().ok_or("missing retry cost")?.replayed_receipt);
+    if let ObjectiveGate::Dual = mode {
+        let reused = retry.update_cost().and_then(|cost| cost.runtime_objective.as_ref()).ok_or("dual replay missing")?;
+        std::assert_eq!((reused.checks(), reused.rows_started(), reused.rows_completed(), reused.head_evaluations(), reused.elapsed_micros()), (0, 0, 0, 0, 0));
+        std::assert_eq!(reused.result(), cost.runtime_objective.as_ref().ok_or("original dual check")?.result());
+    }
     let mut altered = request.clone();
     altered.dataset_bytes += 1;
     assert!(observed.propose(&store, &mut update_host, &state.definition, &state.owner, &altered).await.is_err());
