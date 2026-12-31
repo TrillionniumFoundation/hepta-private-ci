@@ -192,7 +192,8 @@
     "world_model_probabilities",
     "native_turn_capture_state",
     "external_system_manifest_encoding",
-    "ndu_coefficient_profile"
+    "ndu_coefficient_profile",
+    "knowledge_support_normalize"
   ],
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -208,6 +209,7 @@
   "memory_profiles": {
     "control_candidate_digest": "candidate-owned-slice-extents-v1",
     "model_metadata_lookup": "model-metadata-owned-slice-extents-v1",
-    "native_turn_capture_state": "worker-capture-state-owned-slice-extents-v1"
+    "native_turn_capture_state": "worker-capture-state-owned-slice-extents-v1",
+    "knowledge_support_normalize": "knowledge-support-normalize-owned-slice-extents-v1"
   }
 }

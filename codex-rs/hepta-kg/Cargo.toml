@@ -11,7 +11,11 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/knowledge-query-rules"]
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/knowledge-query-rules",
+    "codex-utils-hia-native/knowledge-support-normalize",
+]
 
 [lints]
 workspace = true

@@ -6257,6 +6257,44 @@
       "authored_from_revision": "da8cdade9b8909c856f143e8bbd063017b95d624",
       "abi_contract": "hia/ndu_coefficient_profile.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "knowledge_support_normalize",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "memory_profile": "knowledge-support-normalize-owned-slice-extents-v1",
+      "hia_source": "hia/knowledge_support_normalize.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing canonicalize_generation node and edge loops delegate complete support sorting, per-sorted-item validation, duplicate identity rejection and successful tombstone removal to HIA when hia-native is selected. Existing Memory candidate writes, predecessor reloads and reopen verification reach the same build_complete_generation path through canonical_generation_from_projection. All source, node-payload and edge-validity preconditions, graph membership checks, publication, complete historical validation, SQLite identity/locking/transactions, projection digests and recovery authority remain at their original boundaries. Default Rust is retained independently; invalid native replies return NativeBoundary without a success fallback. This source registration transfers no native, consumer or whole-product qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-kg",
+          "path": "codex-rs/hepta-kg",
+          "link_feature": "knowledge-support-normalize"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-support-normalize"
+        }
+      ],
+      "raw_abi_gate": "test_knowledge_support_normalize_abi.py",
+      "abi_contract": "hia/knowledge_support_normalize.buffer_contract.json",
+      "source_revision": "2884b0d3103564a56ebfecb6f69f7767e61b8932",
+      "source_git_blob": "3f635656b49cc43106252ea8dbca7aca5572277c",
+      "source_sha256": "cd4bb3c89052db980b8f3db5a8cd946adb960aa7cb21711993872cf7926e3f56",
+      "authored_from_revision": "dc305c11d526b847e2a960c12ce910fd17827a63",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

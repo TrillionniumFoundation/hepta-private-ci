@@ -923,3 +923,10 @@ mod native_turn_capture_state;
 pub use native_turn_capture_state::NativeTurnCaptureStateAbiError;
 #[cfg(feature = "native-turn-capture-state")]
 pub use native_turn_capture_state::native_turn_capture_state;
+
+#[cfg(feature = "knowledge-support-normalize")]
+mod knowledge_support_normalize;
+#[cfg(feature = "knowledge-support-normalize")]
+pub use knowledge_support_normalize::KnowledgeSupportNormalizeAbiError;
+#[cfg(feature = "knowledge-support-normalize")]
+pub use knowledge_support_normalize::knowledge_support_normalize;

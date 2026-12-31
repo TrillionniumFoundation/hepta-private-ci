@@ -26,6 +26,10 @@ mod query_rules;
 #[path = "generation_digest_memo.rs"]
 mod generation_digest_memo;
 
+#[cfg(feature = "hia-native")]
+#[path = "support_normalization_native.rs"]
+mod support_normalization_native;
+
 #[path = "indexed_query.rs"]
 mod indexed_query;
 pub use indexed_query::VerifiedKnowledgeGenerationV2;
@@ -842,8 +846,7 @@ fn canonicalize_generation(
     let mut canonical_nodes = BTreeMap::<StableId, KnowledgeNodeV2>::new();
     for mut node in nodes {
         ensure_digest("node_payload", node.payload_digest)?;
-        canonicalize_supports(&mut node.supports)?;
-        node.supports.retain(|support| !support.tombstoned);
+        canonicalize_live_supports(&mut node.supports)?;
         if node.supports.is_empty() {
             continue;
         }
@@ -859,8 +862,7 @@ fn canonicalize_generation(
     let mut canonical_edges = BTreeMap::<KnowledgeEdgeIdentityV2, KnowledgeEdgeV2>::new();
     for mut edge in edges {
         ensure_digest("edge_validity", edge.validity_digest)?;
-        canonicalize_supports(&mut edge.supports)?;
-        edge.supports.retain(|support| !support.tombstoned);
+        canonicalize_live_supports(&mut edge.supports)?;
         if edge.supports.is_empty() {
             continue;
         }
@@ -946,6 +948,7 @@ fn validate_generation_fields(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn canonicalize_supports(
     supports: &mut [KnowledgeSupportV2],
 ) -> Result<(), KnowledgeGenerationErrorV2> {
@@ -967,6 +970,37 @@ fn canonicalize_supports(
         previous = Some(support);
     }
     Ok(())
+}
+
+#[cfg(all(feature = "hia-native", test))]
+fn canonicalize_supports(
+    supports: &mut [KnowledgeSupportV2],
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    support_normalization_native::normalize(
+        supports,
+        support_normalization_native::Action::KeepAll,
+    )
+    .map(|_| ())
+}
+
+fn canonicalize_live_supports(
+    supports: &mut Vec<KnowledgeSupportV2>,
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    #[cfg(feature = "hia-native")]
+    {
+        let retained = support_normalization_native::normalize(
+            supports,
+            support_normalization_native::Action::RemoveTombstones,
+        )?;
+        supports.truncate(retained);
+        Ok(())
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        canonicalize_supports(supports)?;
+        supports.retain(|support| !support.tombstoned);
+        Ok(())
+    }
 }
 
 fn validate_live_supports(
