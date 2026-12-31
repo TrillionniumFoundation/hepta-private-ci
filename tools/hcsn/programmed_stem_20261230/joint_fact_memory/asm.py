@@ -1,0 +1,135 @@
+"""Generate bounded integer HIA v9. All offsets and event rules are explicit."""
+class Emit:
+    def __init__(self):
+        self.lines=["hia-asm.v2 hepta.hia.program.v9 event_cells\n"]
+        self.i=0
+    def line(self,s):self.lines.append(s)
+    def put(self,expr,t="u64"):
+        self.i+=1
+        name="v"+str(self.i)
+        self.line("  "+name+":"+t+" = "+expr)
+        return name
+    def n(self,x):return self.put("const "+str(x)) if isinstance(x,int) else x
+    def op(self,name,x,y,t="u64"):
+        return self.put(name+"("+self.n(x)+","+self.n(y)+")",t)
+    def call(self,name,*args):return self.put("call "+name+"("+",".join(self.n(v) for v in args)+")")
+    def idx(self,val):return self.put('int.cast('+self.n(val)+') {"mode":"checked"}',"usize")
+    def load(self,r,ix):return self.put("buffer.load.u64.le("+r+","+self.idx(ix)+")")
+    def write(self,d,ix,x):
+        j=self.idx(ix);v=self.n(x)
+        self.line("  _ = buffer.store.u64.le("+d+","+j+","+v+")")
+    def add(self,a,b):return self.op("int.add.checked",a,b)
+    def sub(self,a,b):return self.op("int.sub.checked",a,b)
+    def mul(self,a,b):return self.op("int.mul.checked",a,b)
+    def shr(self,a,b):return self.op("int.shr.checked",a,b)
+    def mask(self,a,b):return self.op("bit.and",a,b)
+    def lt(self,a,b):return self.op("compare.lt",a,b,"bool")
+    def eq(self,a,b):return self.op("compare.eq",a,b,"bool")
+    def AND(self,a,b):return self.op("bool.and",a,b,"bool")
+    def OR(self,a,b):return self.op("bool.or",a,b,"bool")
+    def sel(self,c,a,b):return self.put("select("+c+","+self.n(a)+","+self.n(b)+")")
+    def fn(self,name,args,t="u64"):
+        self.line("fn "+name+"("+args+") -> ("+t+") effects(read,write,trap) entry(init)")
+        self.line("block init(*)")
+    def ret(self,v):self.line("  ret("+self.n(v)+")")
+    def end(self):self.line("end\n")
+
+def program():
+    h=Emit()
+    line,n,load,write,call=h.line,h.n,h.load,h.write,h.call
+    add,mul,sub,shr,mask=h.add,h.mul,h.sub,h.shr,h.mask
+    lt,eq,AND,OR,sel=h.lt,h.eq,h.AND,h.OR,h.sel
+    def base(k):return mul(sub(k,1),56)
+    def sb(pos,j):return add(pos,8*j)
+    h.fn("current","d:mutbuf,k:u64")
+    pos=base("k")
+    z=n(0)
+    for j in range(3):
+        a=load("d",sb(pos,1+2*j))
+        z=add(z,sel(lt(8710597,a),1<<j,0))
+    h.ret(z);h.end()
+    h.fn("push","w:readbuf,d:mutbuf,k:u64,x:u64,enabled:u64")
+    skip=OR(eq("enabled",0),eq("x",call("current","d","k")))
+    line("  branch "+skip+" done() apply(w,d,k,x)")
+    line("block apply(w1:readbuf,d1:mutbuf,k1:u64,x1:u64)")
+    pos=base("k1")
+    count=load("d1",pos)
+    first=eq(count,0)
+    for j in range(3):
+        ix=mul(mask(shr("x1",j),1),8)
+        ai,bi=sb(pos,1+2*j),sb(pos,2+2*j)
+        a,b=sel(first,8388608,load("d1",ai)),sel(first,8388608,load("d1",bi))
+        e,m,rb,v,ra=[load("w1",add(ix,i*16)) for i in range(5)]
+        a2=add(shr(add(mul(v,a),8388608),24),ra)
+        b2=add(shr(add(add(mul(e,b),mul(m,a)),8388608),24),rb)
+        write("d1",ai,a2);write("d1",bi,b2)
+    write("d1",pos,sel(lt(count,8),add(count,1),8))
+    h.ret(0)
+    line("block done()");h.ret(0);h.end()
+    h.fn("before","w:readbuf,d:mutbuf,k:u64,goal:u64")
+    pos=base("k")
+    count=load("d",pos)
+    words=[]
+    for j in range(3):
+        a=sel(eq(count,0),8388608,load("d",sb(pos,1+2*j)))
+        bucket=shr(sub(a,6684672),9)
+        words.append(mask(load("w",add(bucket,80)),255))
+    found=eq(0,1);ans=n(0)
+    for i in range(8):
+        label=n(0)
+        for j in range(3):
+            label=add(label,mul(mask(shr(words[j],i),1),1<<j))
+        active=lt(i,count)
+        ans=sel(AND(AND(active,found),eq(ans,0)),label,ans)
+        found=OR(found,AND(active,eq(label,"goal")))
+    h.ret(ans);h.end()
+    h.fn("apply","w:readbuf,d:mutbuf,op:u64,u:u64,v:u64")
+    line("  branch "+eq("op",1)+" motion(w,d,u,v) other(w,d,op,u,v)")
+    line("block motion(wm:readbuf,dm:mutbuf,um:u64,vm:u64)")
+    call("push","wm","dm","um","vm",1)
+    for obj in range(5,8):
+        person=call("current","dm",obj+3)
+        call("push","wm","dm",obj,"vm",sel(eq(person,"um"),1,0))
+    h.ret(0)
+    line("block other(wo:readbuf,do1:mutbuf,op1:u64,u1:u64,v1:u64)")
+    line("  branch "+eq("op1",4)+" ask(wo,do1,u1,v1) hold(wo,do1,op1,u1,v1)")
+    line("block ask(wa:readbuf,da:mutbuf,ua:u64,va:u64)")
+    line("  branch "+eq("va",0)+" now(da,ua) earlier(wa,da,ua,va)")
+    line("block now(dn:mutbuf,un:u64)");h.ret(call("current","dn","un"))
+    line("block earlier(we:readbuf,de:mutbuf,ue:u64,ve:u64)");h.ret(call("before","we","de","ue","ve"))
+    line("block hold(wh:readbuf,dh:mutbuf,oph:u64,uh:u64,vh:u64)")
+    owner=call("current","dh",add("vh",3))
+    loc=call("current","dh","uh")
+    place=call("current","dh","vh")
+    take=eq("oph",2)
+    same=OR(OR(eq(place,0),eq(loc,0)),eq(loc,place))
+    ok=OR(AND(AND(take,eq(owner,0)),same),AND(eq("oph",3),eq(owner,"uh")))
+    line("  branch "+ok+" writehold(wh,dh,uh,vh,oph,"+loc+") conflict()")
+    line("block writehold(ww:readbuf,dw:mutbuf,uw:u64,vw:u64,pw:u64,lw:u64)")
+    call("push","ww","dw",add("vw",3),sel(eq("pw",2),"uw",0),1)
+    call("push","ww","dw","vw","lw",sel(lt(0,"lw"),1,0))
+    h.ret(0)
+    line("block conflict()");h.ret(255);h.end()
+    h.fn("story","w:readbuf,r:readbuf,d:mutbuf","u32")
+    def length(name):return h.put('int.cast('+h.put("buffer.len("+name+")","usize")+') {"mode":"checked"}')
+    a,b,c=[length(name) for name in ("w","r","d")]
+    size=AND(eq(a,8280),AND(eq(c,add(b,560)),AND(lt(0,b),AND(lt(b,32769),eq(mask(b,7),0)))))
+    line("  branch "+size+" event(w,r,d,"+b+","+n(0)+") bad(d)")
+    line("block event(w0:readbuf,r0:readbuf,d0:mutbuf,len0:u64,i0:u64)")
+    cmd=load("r0","i0")
+    op,u,v=mask(cmd,255),mask(shr(cmd,8),255),shr(cmd,16)
+    move=AND(eq(op,1),AND(lt(0,v),lt(v,7)))
+    hold=AND(OR(eq(op,2),eq(op,3)),AND(lt(4,v),lt(v,8)))
+    ask=AND(eq(op,4),AND(lt(u,8),lt(v,7)))
+    ok=AND(lt(0,u),OR(ask,AND(lt(u,5),OR(move,hold))))
+    line("  branch "+ok+" execute(w0,r0,d0,len0,i0,"+op+","+u+","+v+") bad(d0)")
+    line("block execute(w2:readbuf,r2:readbuf,d2:mutbuf,len2:u64,i2:u64,op2:u64,u2:u64,v2:u64)")
+    answer=call("apply","w2","d2","op2","u2","v2")
+    write("d2",add(560,"i2"),answer)
+    nexti=add("i2",8)
+    line("  branch "+AND(lt(nexti,"len2"),lt(answer,255))+" event(w2,r2,d2,len2,"+nexti+") done()")
+    line("block done()");h.ret(h.put("const 0","u32"))
+    line("block bad(db:mutbuf)")
+    line("  _ = buffer.fill(db,"+h.put("const 0","u8")+")")
+    h.ret(h.put("const 1","u32"));h.end()
+    return "\n".join(h.lines)
