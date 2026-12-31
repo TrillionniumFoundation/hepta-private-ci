@@ -1,0 +1,9 @@
+# 715eeac 固定后继资格：真实编排控制检查点
+
+CI-only source715eeac661dd2f7ecabdb610117ea41c7b3f591c/treef92908ee0e695864320bbeb0ba1f9d2f929b5543，唯一parent为生产1c8fd07d2ebb044cb909b44277afbf24723068c4。实际Git readback为五个新增文件，全部正文/blob一致。draft分支发布后精确head_sha的Actions读回为0runs，尚未创建activation分支。
+
+冻结source后实际执行14个Python orchestration controls，unittest14/14通过（0.083s），整个Python子进程0.2694305500001519s、exit0。原日志16124B，SHA2565ea538b7cc0ab003b3b756ff155c26f4defb09612a4ff6842a3d721753a02391。5份新源和3份实际导入依赖的前后字节/SHA全部相同。named_cases AST与独立65518原函数一致。JSON原件与完整日志保留。
+
+控制里的stage/argv打印来自mocked subprocess的计划验证，不是执行Rust/cargo/模型/MCP，均为0。31个Rustcase只是未来固定资格计划，不能因14个Python控制通过而记为31项通过。原403编译失败与旧3a真实7通过/原workflow失败分别保留，未覆盖、未重试、未重分类。
+
+通过根代理对固定源码/结果的最终审阅后，仅以生产父创建一次activation分支，再非强制CAS快进到同一个715eeac对象。只观察该真实run；全部命名Rust/CLI准入后才进入原四crate fix和fmt，没有后处理后复测或自动提交其patch。
