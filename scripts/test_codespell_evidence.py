@@ -414,9 +414,9 @@ class CurrentScanReviewTests(unittest.TestCase):
         files, expected, warnings = gate.load_current_review(
             self.data(), gate.CURRENT_REVIEW_DIGEST
         )
-        self.assertEqual(len({path for path, _, _ in expected}), 35)
-        self.assertEqual(sum(expected.values()), 146)
-        self.assertEqual(sum(warnings.values()), 3)
+        self.assertEqual(len({path for path, _, _ in expected}), 39)
+        self.assertEqual(sum(expected.values()), 154)
+        self.assertEqual(sum(warnings.values()), 8)
         for path in (".codespellrc", ".codespellignore", ".codespell-exclude-lines"):
             self.assertIn(path, files)
 

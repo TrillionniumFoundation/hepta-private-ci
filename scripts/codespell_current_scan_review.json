@@ -839,6 +839,74 @@
           "count": 1
         }
       ]
+    },
+    {
+      "path": "research/hcsn_free_boundary_audit_20261230/figures/barycentric_r4/HCSN_R4_State_Projection_Error.pdf",
+      "blob": "aa24cfabd906a64fbfb327f51fb161c8007b3614",
+      "review_basis": "preserved binary evidence",
+      "diagnostics": [
+        {
+          "line": 75,
+          "diagnostic_sha256": "ef2e0a2c4172f0ea6b23534fcfb51bfac331544cb9e709bc8873e1b06e575f6f",
+          "count": 1
+        },
+        {
+          "line": 154,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/f64_residual32_completed_actual_v2/actual_originals/PUBLIC_SOURCE.py",
+      "blob": "c0e4dc97ce1c7ae1398db3fc031bf3e5df6696c7",
+      "review_basis": "encoded source payload",
+      "diagnostics": [
+        {
+          "line": 16,
+          "diagnostic_sha256": "aa2769571b0f1f349d0b1146b89a671bb8ffed97dd22eacb6156bb185c617682",
+          "count": 1
+        },
+        {
+          "line": 16,
+          "diagnostic_sha256": "e15af7a197e3f98f211362f08086014790b47d6ac95e1c528d51254972e50543",
+          "count": 1
+        },
+        {
+          "line": 16,
+          "diagnostic_sha256": "f9016588c01e16974cac0a990ca0ac7c5af99f6d6824c1dbe751480a748de673",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/f64_residual32_failed_actual_v1/originals/PUBLIC_SOURCE.py",
+      "blob": "0c3393e948acc84160d59866d8097d7caec9df1c",
+      "review_basis": "encoded source payload",
+      "diagnostics": [
+        {
+          "line": 16,
+          "diagnostic_sha256": "166d5752fb002ae49fa86be803fba2fec024764fad0c23fba3d4c22827e8b7aa",
+          "count": 1
+        },
+        {
+          "line": 16,
+          "diagnostic_sha256": "593bd30e2bc0cf8feec22b6f0bd5f7a8b5cba2f25b041584c8c27f751eccbe29",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/financial_shooting_consumer_20261230_r5/THEOREM_ZH.md",
+      "blob": "a584ea988cd27039a7d15f3efe87fd2d9f5156a0",
+      "review_basis": "mathematical identifier or published author address",
+      "diagnostics": [
+        {
+          "line": 139,
+          "diagnostic_sha256": "69e08c81d167a759ff1cbe4ab8e7253784230ccfe07e6f5160e6ec1294b7e6bd",
+          "count": 1
+        }
+      ]
     }
   ],
   "existing_encoding_warnings": [
@@ -862,6 +930,41 @@
       "from_encoding": "utf-8",
       "to_encoding": "iso-8859-1",
       "count": 1
+    },
+    {
+      "path": "research/hcsn_free_boundary_audit_20261230/figures/barycentric_r4/HCSN_R4_State_Projection_Error.pdf",
+      "blob": "aa24cfabd906a64fbfb327f51fb161c8007b3614",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
+    },
+    {
+      "path": "tools/hcsn/physical_clock_edit_20261230_r10/run_v1/output/PHYSICAL_CLOCK_F32.bin",
+      "blob": "78a376df69c3bd8e7afe928688b8e56db8e5f6e7",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
+    },
+    {
+      "path": "tools/hcsn/physical_clock_edit_20261230_r10/run_v1/output/PHYSICAL_CLOCK_F64.bin",
+      "blob": "0d8b3b223a44b9d39dfe70f28ece94f051fcf5b3",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
+    },
+    {
+      "path": "tools/hcsn/stationary_rate_edit_20261230_r8/run_v1/TAIL_DRIFT_F32.bin",
+      "blob": "898ed4da74506f6df834221118ad1236862ffa66",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
+    },
+    {
+      "path": "tools/hcsn/stationary_rate_edit_20261230_r8/run_v1/TAIL_DRIFT_F64.bin",
+      "blob": "a0966ff6f04981704c26f9f7a79e695e171b297c",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
     }
   ],
   "review_amendments": [
@@ -882,6 +985,16 @@
       "added_files": 8,
       "added_findings": 20,
       "review_method": "Inspect all 20 diagnostics in eight materialized files. Decode four serialized payloads without execution and match their declared packet or member digests. Preserve matrix product notation, interval endpoint identifiers and their original serialized mathematical text. Bind every added diagnostic to its exact path, original Git blob, line and diagnostic digest; retain all original and frozen review records and scanner configuration unchanged."
+    },
+    {
+      "review_date": "2026-12-31",
+      "review_timezone": "America/New_York",
+      "source_commit": "3850dde4791fd05f591ef05488efb3ca26f501d3",
+      "previous_review_sha256": "943822d0a293471747e756b372ad19bf0ff4166690396d3eb2b3a9b278cf88c8",
+      "added_files": 4,
+      "added_findings": 8,
+      "added_encoding_warnings": 5,
+      "review_method": "Inspect all eight diagnostics in the fixed merge snapshot. Verify two serialized packets and all 174 members by bounded decoding of AST literals without executing them. Preserve one interval endpoint identifier and two byte sequences inside PDF streams. Fetch four numeric binary files from their actual Git objects and verify their exact blob identities. Bind every new diagnostic and encoding fallback to its original path, blob, line and count; retain every prior review and scanner configuration unchanged."
     }
   ]
 }

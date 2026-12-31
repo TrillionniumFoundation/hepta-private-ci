@@ -31,7 +31,7 @@ REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
 REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
-    "943822d0a293471747e756b372ad19bf0ff4166690396d3eb2b3a9b278cf88c8"
+    "ade5b09d495a962f3d209afce9a11ff5928ea43e30f375be19a2eed744ac35aa"
 )
 SKIP = (
     "./.git,"
@@ -216,8 +216,8 @@ def load_current_review(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate current diagnostic")
             expected[key] = count
-    if len(paths) != 35 or sum(expected.values()) != 146:
-        raise ValueError("current review scope must remain 35 files and 146 findings")
+    if len(paths) != 39 or sum(expected.values()) != 154:
+        raise ValueError("current review scope must remain 39 files and 154 findings")
     warnings = Counter()
     for entry in review["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -235,7 +235,7 @@ def load_current_review(data, expected_digest):
             raise ValueError("invalid current scanner warning")
         files[path] = blob
         warnings[path] = 1
-    if len(warnings) != 3:
+    if len(warnings) != 8:
         raise ValueError("current encoding fallback scope changed")
     return files, expected, warnings
 
@@ -516,8 +516,8 @@ def main():
             "original source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
-            "The current full-repository scan matches exactly 146 diagnostics "
-            "and 3 encoding warnings, with all configuration and exact-line "
+            "The current full-repository scan matches exactly 154 diagnostics "
+            "and 8 encoding warnings, with all configuration and exact-line "
             "exclusions bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )
