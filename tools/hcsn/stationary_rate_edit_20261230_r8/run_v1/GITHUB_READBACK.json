@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.hcsn.stationary-rate-edit.git-readback.v1",
+  "scientific_runs_added": 0,
+  "solver_calls_added": 0,
+  "text_readback": {
+    "raw_commit": "197852604896e6f8cda258b6ba81b0c17035573b",
+    "raw_text_files": 9,
+    "raw_text_all_exact": true,
+    "completion_commit": "93e72da7fca659448a74cb963feb500c9e3229e5",
+    "completion_text_files": 7,
+    "completion_text_all_exact": true
+  },
+  "observed_connector_limitations": [
+    {
+      "operation": "github.fetch_file binary ZIP encoding=base64",
+      "result": "Transport closed",
+      "scientific_calls": 0
+    },
+    {
+      "operation": "github.fetch_file field binary encoding=base64",
+      "F64_returned": "77+9SO+/vcKe77+9278=\\n",
+      "F64_expected": "5Eipwp6i278=",
+      "F32_returned": "77+9FN2+\\n",
+      "F32_expected": "9hTdvg==",
+      "returned_git_blob_sha_matches_uploaded": true,
+      "returned_content_rejected": true,
+      "scientific_calls": 0
+    },
+    {
+      "operation": "github.fetch git/blobs and binary contents URLs",
+      "result": "HTTP 400 UTF-8-only rejection",
+      "scientific_calls": 0
+    }
+  ],
+  "archive_raw_http_attempts": [
+    {
+      "attempt": 1,
+      "supervisor_seconds": 60,
+      "terminal": {
+        "job_id": "1a2cc141e90-13a23-465b",
+        "state": "timed_out",
+        "exit_code": 124,
+        "timed_out": true,
+        "cancelled": false,
+        "automatic_retry": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "scientific_calls": 0,
+      "outcome": "Readback did not finish; no scientific execution was involved."
+    },
+    {
+      "attempt": 2,
+      "supervisor_seconds": 215,
+      "read_total_limit_seconds": 180,
+      "terminal": {
+        "job_id": "1a2cc1656a9-13a23-469c",
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "cancelled": false,
+        "automatic_retry": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true
+      },
+      "result": {
+        "kind": "fixed_GitHub_raw_archive_readback_only",
+        "commit": "197852604896e6f8cda258b6ba81b0c17035573b",
+        "expected_bytes": 6534664,
+        "expected_sha256": "f57ae51bcf4e887640937ca42a256f5db497deefcbf37b8d1c2bb4cc9d8085c3",
+        "scientific_calls": 0,
+        "bytes": 6534664,
+        "sha256": "f57ae51bcf4e887640937ca42a256f5db497deefcbf37b8d1c2bb4cc9d8085c3",
+        "exact": true,
+        "elapsed_seconds": 84.45413459700649
+      },
+      "scientific_calls": 0
+    }
+  ],
+  "field_raw_http_readback": {
+    "terminal": {
+      "job_id": "1a2cc18037a-13a23-46cd",
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true
+    },
+    "result": {
+      "kind": "fixed_GitHub_raw_binary_field_readback_only",
+      "commit": "93e72da7fca659448a74cb963feb500c9e3229e5",
+      "rows": [
+        {
+          "field": "F64",
+          "bytes": 8,
+          "hex": "e448a9c29ea2dbbf",
+          "base64": "5Eipwp6i278=",
+          "sha256": "07fba25bc0fc9ba5ef3da09f5d6f4da2b466fb6b2bae6a42f20f278f372ad453",
+          "exact": true
+        },
+        {
+          "field": "F32",
+          "bytes": 4,
+          "hex": "f614ddbe",
+          "base64": "9hTdvg==",
+          "sha256": "1cc45bffbe9147bd3ac34af441c5e92fe408df23de499f5a6a99e60731f707e0",
+          "exact": true
+        }
+      ],
+      "exact": true,
+      "scientific_calls": 0,
+      "elapsed_seconds": 4.55732043000171
+    }
+  },
+  "method": "Standard-library urllib.request to immutable raw.githubusercontent.com commit URLs; SHA256 checked against original ROG bytes. No credentials, new scientific source, model invocation, or artifact mutation.",
+  "scope": "The binary readback failures are transport failures, distinct from the successful original scientific job. The successful second archive read downloaded all original bytes, not a regenerated archive."
+}

@@ -60,3 +60,7 @@ F64 精确值为 `−1944656781398585/4503599627370496`，其字节直接等于�
 首先固定执行包提交及 manifest；按 [RESOURCE_CONTRACT_ZH.md](RESOURCE_CONTRACT_ZH.md) 和 [PROTOCOL_ZH.md](PROTOCOL_ZH.md) 获取原 FIELD 并逐件验 SHA。入口和完整单文件包装生成方式见 `build_payload.py` 与 `run_isolated.py`。本轮实际原包和输出已经保存，若只做同行复核，优先只读 RESULTS、两种字段字节、原始系数日志和收据，不增加 solve。
 
 前序 UNKNOWN 编辑请求仍使用其原 request 身份，实际 LP 数继续为 null；R8 未重派、取消、接管或释放它。此次证据仅关闭“固定理想金融场下，真实存储尾漂移达到指定稳态频率”的有限数值准入问题。
+
+## 发布后原字节回读
+
+原始九份文本和本次七份说明/收据文本均完整回读一致。GitHub 连接器对二进制 `fetch_file(base64)` 实际返回了经过 UTF-8 replacement 的内容，故该返回值被拒绝，未用于字段消费；`fetch /git/blobs` 也明确拒绝非 UTF-8。已改用授权 H 通道上的标准库读取**固定提交 raw URL**，完整 ZIP 下载的 6,534,664 bytes 及 SHA256 与原件相同，独立 F64/F32 下载的字节、长度及 SHA256 也逐一相同。第一次纯归档下载到 60 秒外限时未完成，保留超时；第二次只读下载在 84.454 秒完成。字段只读下载另耗 4.557 秒。全部发布回读增加 0 次科学调用，详见 [GITHUB_READBACK.json](run_v1/GITHUB_READBACK.json)。
