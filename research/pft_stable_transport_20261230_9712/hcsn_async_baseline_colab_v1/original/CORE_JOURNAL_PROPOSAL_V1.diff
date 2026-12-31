@@ -1,0 +1,75 @@
+--- a/exact_async_core.py
++++ b/exact_async_core.py
+@@ -4,7 +4,7 @@
+ library. The actual binding establishes the fixed graph's contraction bound.
+ """
+ from fractions import Fraction as F
+-import hashlib,json,time
++import hashlib,json,time,sys
+ 
+ N=7;RHO=F(1,100000);Q=F(3,10);EPS=F(1,10**14)
+ BITS=48;B=7;TAU=6;L=B+TAU;MAX_EVENTS=130;MAX_OBSERVATIONS=141
+@@ -84,6 +84,14 @@
+                     arithmetic=work.counts,history=history,events=events,
+                     observations=observations,diagnostics=diagnostics,
+                     physical_workers=1,logical_owners=N,physical_network_measured=False)
++    def emit_journal(payload):
++        primary_active=sys.exc_info()[0] is not None
++        try:journal(payload)
++        except BaseException as exc:
++            progress.setdefault('journal_errors',[]).append(dict(
++                kind=payload.get('kind'),error_type=type(exc).__name__,error=str(exc),
++                primary_exception_already_active=primary_active))
++            if not primary_active:raise
+     def deadline():need(time.perf_counter()-started<180,'internal wall budget')
+     try:
+         need(type(matrix)in(list,tuple)and len(matrix)==N,'matrix rows')
+@@ -109,9 +117,10 @@
+             need(counts['observation_attempts']<=MAX_OBSERVATIONS,'observation budget')
+             need(type(x)is tuple and len(x)==N and all(type(v)is F and abs(v)<=RHO for v in x),'observer input box')
+             rec=dict(index=len(observations),purpose=purpose,input=x,input_digest=digest(x),status='started')
+-            observations.append(rec);journal(dict(kind='observation_started',index=rec['index'],purpose=purpose))
++            observations.append(rec)
+             t=time.perf_counter();c=time.process_time()
+             try:
++                emit_journal(dict(kind='observation_started',index=rec['index'],purpose=purpose))
+                 counts['oracle_attempted']+=1
+                 values=oracle(x,purpose);counts['oracle_returned']+=1
+                 need(type(values)in(list,tuple)and len(values)==N,'seven observations required')
+@@ -136,11 +145,11 @@
+                 counts['observations_completed']+=1
+                 rec.update(status='completed',intervals=decoded,reply_utf8=packet.decode(),reply_bytes=len(packet))
+                 return tuple(decoded)
+-            except Exception as exc:
++            except BaseException as exc:
+                 rec.update(status='failed',error_type=type(exc).__name__,error=str(exc));raise
+             finally:
+                 rec.update(cpu_seconds=time.process_time()-c,wall_seconds=time.perf_counter()-t)
+-                journal(dict(kind='observation_finished',index=rec['index'],status=rec['status']))
++                emit_journal(dict(kind='observation_finished',index=rec['index'],status=rec['status']))
+ 
+         initial_values=observe(history[0],'center_admission')
+         center_residual=[residual_row(row,target,initial_values,work)for row in matrix]
+@@ -173,11 +182,11 @@
+                 counts['commit_bytes']+=len(commit)
+                 history.append(state);counts['events_committed']+=1
+                 event.update(status='committed',after_digest=digest(state),commit_utf8=commit.decode(),commit_bytes=len(commit))
+-            except Exception as exc:
++            except BaseException as exc:
+                 event.update(status='failed',error_type=type(exc).__name__,error=str(exc));raise
+             finally:
+                 event.update(cpu_seconds=time.process_time()-c,wall_seconds=time.perf_counter()-t)
+-                journal(dict(kind='event_finished',event=k,status=event['status'],committed=counts['events_committed']))
++                emit_journal(dict(kind='event_finished',event=k,status=event['status'],committed=counts['events_committed']))
+             if (k+1)%L==0:
+                 envelope=work.op('add',work.op('mul',Q,envelope),EPS)
+                 values=observe(history[-1],'epoch_diagnostic_'+str((k+1)//L))
+@@ -196,7 +205,7 @@
+         progress['final_state']=history[-1]
+         progress['logical_encoded_bytes']=progress['initial_distribution']['total_bytes']+sum(counts[key]for key in ('query_bytes','reply_bytes','commit_bytes'))
+         return progress
+-    except Exception as exc:
++    except BaseException as exc:
+         progress.update(status='failed',root_tolerance_met=False,error_type=type(exc).__name__,error=str(exc),final_state=history[-1]);raise
+     finally:
+         progress['body_cost']=dict(cpu_seconds=time.process_time()-cpu,wall_seconds=time.perf_counter()-started,

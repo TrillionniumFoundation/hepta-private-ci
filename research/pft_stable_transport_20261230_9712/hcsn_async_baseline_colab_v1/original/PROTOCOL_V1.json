@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.hcsn.async.protocol.v1",
+  "target": "clean_d2",
+  "mode": "one_serial_process_seven_logical_owners",
+  "dimension": 7,
+  "B": 7,
+  "tau": 6,
+  "epoch_events": 13,
+  "max_events": 130,
+  "max_graph_observations": 141,
+  "extra_startup_observations": 0,
+  "rho": [
+    "1",
+    "100000"
+  ],
+  "q": [
+    "3",
+    "10"
+  ],
+  "epsilon": [
+    "1",
+    "100000000000000"
+  ],
+  "root_tolerance": [
+    "1",
+    "10000000000"
+  ],
+  "initial_envelope": [
+    "1",
+    "140000"
+  ],
+  "grid_bits": 48,
+  "mpmath_version": "1.3.0",
+  "interval_decimal_precision": 80,
+  "internal_wall_seconds": 180,
+  "whole_point_cache": false,
+  "automatic_retries": 0,
+  "Hessian_calls": 0,
+  "old_solver_calls": 0,
+  "TRUTHS_reads": 0,
+  "actual_profile": {
+    "wall_seconds": 240,
+    "cpu_soft_seconds": 210,
+    "cpu_hard_seconds": 211,
+    "address_space_bytes": 536870912,
+    "file_bytes": 8388608
+  },
+  "qualification_profile": {
+    "wall_seconds": 60,
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 31,
+    "address_space_bytes": 536870912,
+    "file_bytes": 8388608
+  },
+  "bundle_archive_cap": 2097152,
+  "bundle_unpacked_cap": 8388608,
+  "bundle_member_cap": 64,
+  "collected_artifact_cap": 25165824,
+  "colab_executable_source_hard_cap": 262144,
+  "physical_network_measured": false,
+  "provider_policy": "root chooses one normal HeptaRuntime Colab task after source and qualification review"
+}
+

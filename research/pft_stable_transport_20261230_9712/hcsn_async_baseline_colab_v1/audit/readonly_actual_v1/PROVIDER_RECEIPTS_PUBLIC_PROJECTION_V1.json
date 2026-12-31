@@ -1,0 +1,135 @@
+{
+  "ancillary_staging_failure_recorded": true,
+  "ancillary_unknown_processes_not_closed_by_this_audit": true,
+  "cloud_execution_stopped": true,
+  "controller_effect_elapsed_seconds_not_compute_or_billing": {
+    "allocate": 14.343028,
+    "bind": 13.840621,
+    "release": 11.584221,
+    "run": 60.607535,
+    "submit_local": 1.602017
+  },
+  "events": [
+    {
+      "at": "2026-12-31T08:40:25.511117+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T08:42:41.039437+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T08:42:47.659972+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T08:43:02.003000+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T08:43:02.011842+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T08:43:15.852463+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T08:43:15.856026+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T08:43:17.458043+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T08:43:17.462220+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-31T08:43:17.465008+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T08:44:18.072543+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T08:44:26.111535+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T08:45:51.494802+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T08:46:03.991875+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-31T08:46:03.995771+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T08:46:15.579992+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T08:46:15.583868+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "kernel_submit_attempts": 1,
+  "original_receipt_identities": {
+    "REMOTE_RECEIPTS.private.json": {
+      "bytes": 112984,
+      "sha256": "7f916445986c05c6b6ff111d0d1b10971bbcb86ee40bb04c8b594d235a2d3648"
+    },
+    "TRANSFER.private.json": {
+      "bytes": 798646,
+      "sha256": "74a750c7300a18326ee7abb86d670f7ccc10e310052722f87eebdfb72f518cd9"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "provider": "colab",
+  "provider_billing_cost": null,
+  "provider_total_cpu_seconds": null,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "request_digest": "eb2162cd01cb543e66f12d5a53e318e3279e8ba704d2f8e2114fc0fcb9a56070",
+  "request_id": "pft971240-hcsn-async-baseline-colab-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "runtime_submit_attempts": 1,
+  "schema": "pft.hcsn.baseline.provider-public-projection.v1",
+  "scientific_submit_attempts": 1,
+  "source": {
+    "bytes": 240106,
+    "sha256": "2953a9bd43223fca827e773cc2980adaf522c80c457ea686ed54091263c012a7"
+  },
+  "state": "COLLECTED"
+}

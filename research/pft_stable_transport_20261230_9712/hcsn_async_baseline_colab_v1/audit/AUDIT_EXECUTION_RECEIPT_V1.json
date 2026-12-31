@@ -1,0 +1,22 @@
+{
+  "schema": "pft.hcsn.baseline.readonly-audit-tool-receipt.v1",
+  "dispatches": 1,
+  "original_dispatch": {
+    "chunk_id": "a5241c",
+    "wall_time_seconds": 1.001513914,
+    "session_id": 15840,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "original_terminal": {
+    "chunk_id": "2b4eb5",
+    "wall_time_seconds": 0.000025749,
+    "exit_code": 0,
+    "original_token_count": 79,
+    "output": "{\"audit_cost\": {\"peak_rss_kib\": 22148, \"scope\": \"this independent stdlib readonly audit only; excluded from original experiment costs\", \"self_cpu_seconds\": 0.8324240239999999, \"wall_seconds\": 1.1036489379985142}, \"checks_attempted\": 618, \"checks_passed\": 618, \"errors\": [], \"failed_checks\": [], \"status\": \"passed\"}\n"
+  },
+  "source_freeze_sha256": "4d76823420afc9c6e8038b4625b542a4fd0cc6cded277a41ef7c0266995ba59d",
+  "input_manifest_sha256": "887a3730af7d4d657f2c9674452b63b0c54566a2cad5e5e23f90835622413eb7",
+  "scientific_reruns": 0,
+  "remark": "Tool wait chunks are not separate audit executions. Script reports its own prefix CPU/wall/RSS; tool wall chunks are not a complete owned-child CPU receipt."
+}

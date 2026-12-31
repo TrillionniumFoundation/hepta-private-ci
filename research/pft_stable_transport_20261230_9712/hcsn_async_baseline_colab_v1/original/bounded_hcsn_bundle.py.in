@@ -1,0 +1,230 @@
+"""One source-bound HCSN child in a normal runtime task; no retry or provider calls."""
+from pathlib import Path, PurePosixPath
+import base64
+import hashlib
+import io
+import json
+import os
+import resource
+import stat
+import sys
+import time
+import zipfile
+
+ARCHIVE_B64 = "__ARCHIVE_B64__"
+ARCHIVE_SHA256 = "__ARCHIVE_SHA256__"
+FREEZE_SHA256 = "__FREEZE_SHA256__"
+AUTHORIZATION_SHA256 = "__AUTHORIZATION_SHA256__"
+REQUEST_ID = "__REQUEST_ID__"
+ROOT_NAME = "pft971240_hcsn_async_cells_v1"
+ARCHIVE_CAP = 2097152
+UNPACK_CAP = 8388608
+MEMBER_CAP = 64
+FILE_CAP = 8388608
+ARTIFACT_CAP = 25165824
+PROFILE = {"wall_seconds": 240, "cpu_soft_seconds": 210, "cpu_hard_seconds": 211,
+           "address_space_bytes": 536870912, "file_bytes": 8388608}
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+def parse(raw):
+    return json.loads(raw, object_pairs_hook=unique,
+                      parse_constant=lambda text: (_ for _ in ()).throw(ValueError(text)))
+
+def bounded_read(path, cap, receipt, stage):
+    item = receipt.setdefault("file_io", {}).setdefault(stage,
+        {"attempted": 0, "completed": 0, "bytes_read": 0})
+    item["attempted"] += 1
+    if not 0 <= cap <= FILE_CAP or path.is_symlink() or not path.is_file():
+        raise ValueError("bounded regular file required")
+    with path.open("rb") as stream:
+        raw = stream.read(cap + 1)
+    item["bytes_read"] += len(raw)
+    if len(raw) > cap:
+        raise ValueError("file cap plus probe rejected")
+    item["completed"] += 1
+    return raw
+
+def admit(receipt):
+    receipt["archive_decode_attempted"] = True
+    if len(ARCHIVE_B64) > 4*((ARCHIVE_CAP+2)//3):
+        raise ValueError("encoded archive budget")
+    raw = base64.b64decode(ARCHIVE_B64, validate=True)
+    if len(raw) > ARCHIVE_CAP or identity(raw)["sha256"] != ARCHIVE_SHA256:
+        raise ValueError("archive identity")
+    receipt["archive"] = identity(raw)
+    members, total = {}, 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = archive.infolist()
+        if not 1 <= len(infos) <= MEMBER_CAP:
+            raise ValueError("archive member count")
+        for info in infos:
+            name, mode = info.filename, info.external_attr >> 16
+            path = PurePosixPath(name)
+            if (not name or len(name) > 256 or str(path) != name or path.is_absolute() or
+                any(x in ("", ".", "..") for x in path.parts) or "\\" in name or
+                name in members or info.is_dir() or info.flag_bits & 1 or
+                stat.S_ISLNK(mode) or info.file_size > FILE_CAP or
+                name.lower().endswith(".npz") or "truth" in path.name.lower()):
+                raise ValueError("unsafe or forbidden source member")
+            total += info.file_size
+            if total > UNPACK_CAP:
+                raise ValueError("archive unpacked budget")
+            with archive.open(info) as stream:
+                body = stream.read(FILE_CAP+1)
+            if len(body) != info.file_size or len(body) > FILE_CAP:
+                raise ValueError("archive member length")
+            members[name] = body
+    freeze = members["SOURCE_FREEZE_V1.json"]
+    authorization = members["admission/ACTUAL_AUTHORIZATION_V1.json"]
+    if (identity(freeze)["sha256"] != FREEZE_SHA256 or
+        identity(authorization)["sha256"] != AUTHORIZATION_SHA256):
+        raise ValueError("freeze or authorization identity")
+    manifest, auth = parse(freeze), parse(authorization)
+    if (manifest.get("schema") != "hepta.hcsn.async.source-freeze.v1" or
+        auth.get("schema") != "hepta.hcsn.async.authorization.v1" or
+        auth.get("request_id") != REQUEST_ID or auth.get("source_freeze_sha256") != FREEZE_SHA256):
+        raise ValueError("runtime request binding")
+    records = manifest["files"] | auth["qualification"] | auth["root_review"] | {
+        "SOURCE_FREEZE_V1.json": identity(freeze),
+        "admission/ACTUAL_AUTHORIZATION_V1.json": identity(authorization)}
+    if set(records) != set(members) or not 1 <= len(members) <= MEMBER_CAP:
+        raise ValueError("exact archive roster")
+    for name, wanted in records.items():
+        if identity(members[name]) != wanted:
+            raise ValueError("archive member identity: " + name)
+    receipt.update(archive_members=len(members), archive_unpacked_bytes=total)
+    return members, records
+
+def snapshot(source, records, receipt, stage):
+    found, errors = {}, {}
+    for name, wanted in sorted(records.items()):
+        try:
+            raw = bounded_read(source/name, min(FILE_CAP, wanted["bytes"]), receipt, stage)
+            if identity(raw) != wanted:
+                raise ValueError("source identity changed")
+            found[name] = identity(raw)
+        except BaseException as error:
+            errors[name] = {"error_type": type(error).__name__, "error": str(error)}
+    return found, errors
+
+def main():
+    start, cpu = time.monotonic(), time.process_time()
+    root = Path.cwd()/ROOT_NAME
+    receipt = {"schema": "hepta.hcsn.async.bundle.v1", "status": "started",
+        "goal_success": False, "request_id": REQUEST_ID, "source_freeze_sha256": FREEZE_SHA256,
+        "authorization_sha256": AUTHORIZATION_SHA256, "source_unchanged": False,
+        "physical_workers": 1, "logical_owners": 7, "physical_network_measured": False,
+        "provider_execution_requires_external_HeptaRuntime_receipt": True,
+        "automatic_retries": 0, "process": {}, "artifacts": {}, "errors": []}
+    created, records, source = False, None, None
+    public = None
+    try:
+        root.mkdir(exist_ok=False); created = True
+        members, records = admit(receipt)
+        source = root/"source"; source.mkdir()
+        for name, raw in members.items():
+            destination = source/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open("xb") as stream:
+                if stream.write(raw) != len(raw):
+                    raise ValueError("short extraction write")
+            os.chmod(destination, 0o400)
+        before, errors = snapshot(source, records, receipt, "source_before")
+        receipt.update(source_before=before, source_before_errors=errors)
+        if errors or len(before) != len(records):
+            raise ValueError("source before incomplete")
+        # Fresh namespace uses archive-verified bytes, never a prior module cache.
+        scope = {"__name__": "hcsn_frozen_bounded_process", "__file__": str(source/"bounded_process.py")}
+        exec(compile(members["bounded_process.py"], scope["__file__"], "exec"), scope)
+        scope["run_once"]([sys.executable, "-I", "-B", str(source/"run_hcsn_async.py"),
+            "--freeze", str(source/"SOURCE_FREEZE_V1.json"), "--freeze-sha256", FREEZE_SHA256,
+            "--authorization", str(source/"admission/ACTUAL_AUTHORIZATION_V1.json"),
+            "--authorization-sha256", AUTHORIZATION_SHA256, "--out", str(root/"result")],
+            root, root, PROFILE, receipt["process"])
+    except BaseException as error:
+        receipt["errors"].append({"stage": "bundle", "error_type": type(error).__name__, "error": str(error)})
+    finally:
+        if records is not None and source is not None:
+            after, errors = snapshot(source, records, receipt, "source_after")
+            receipt.update(source_after=after, source_after_errors=errors)
+            for name, error in errors.items():
+                receipt["errors"].append({"stage": "source_after", "name": name, **error})
+            receipt["source_unchanged"] = bool(not errors and
+                receipt.get("source_before") == after and len(after) == len(records))
+        if created:
+            remaining = ARTIFACT_CAP
+            for name in ("CHILD_STDOUT.txt", "CHILD_STDERR.txt", "result/HCSN_PUBLIC_RESULTS.json",
+                         "result/CORE_TRAJECTORY.json", "result/OBSERVER_TRACE.json",
+                         "result/HCSN_JOURNAL.jsonl", "result/HCSN_COST.json"):
+                spent_before = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+                try:
+                    if remaining <= 0:
+                        raise ValueError("artifact read budget exhausted; no file opened")
+                    raw = bounded_read(root/name, min(FILE_CAP, remaining-1), receipt, "artifacts")
+                    receipt["artifacts"][name] = identity(raw)
+                    if name == "result/HCSN_PUBLIC_RESULTS.json":
+                        public = parse(raw)
+                except BaseException as error:
+                    receipt["errors"].append({"stage": "artifact", "name": name,
+                        "error_type": type(error).__name__, "error": str(error)})
+                finally:
+                    remaining -= receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0) - spent_before
+            receipt["artifact_bytes_read"] = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+        if public is not None:
+            try:
+                if type(public) is not dict:
+                    raise ValueError("public result must be an object")
+                receipt["child_claim"] = {key: public.get(key) for key in (
+                    "status", "goal_success", "request_id", "source_freeze_sha256", "source_unchanged",
+                    "core_status", "core_counts", "observed_counts", "real_graph_point_calls_attempted",
+                    "real_graph_point_calls_returned", "final_bounds", "logical_encoded_bytes")}
+                declared = public.get("artifacts", {})
+                if set(declared) != {"CORE_TRAJECTORY.json", "OBSERVER_TRACE.json", "HCSN_COST.json"}:
+                    raise ValueError("three complete actual side artifacts")
+                if any(receipt["artifacts"].get("result/"+name) != wanted for name, wanted in declared.items()):
+                    raise ValueError("child declared artifact identity")
+                if receipt["artifacts"].get("result/HCSN_JOURNAL.jsonl", {}).get("bytes") != public.get("journal", {}).get("bytes_written"):
+                    raise ValueError("actual journal byte count")
+                receipt["goal_success"] = bool(receipt["process"].get("known_successful_exit") and
+                    receipt["source_unchanged"] and not receipt["errors"] and
+                    public.get("status") == "target_reached" and public.get("goal_success") is True and
+                    public.get("source_unchanged") is True and public.get("request_id") == REQUEST_ID and
+                    public.get("source_freeze_sha256") == FREEZE_SHA256 and
+                    public.get("core_attempted") == public.get("core_returned") == 1)
+            except BaseException as error:
+                receipt["errors"].append({"stage": "child_claim", "error_type": type(error).__name__, "error": str(error)})
+        receipt["status"] = "passed" if receipt["goal_success"] else "failed"
+        receipt["operator_cost_before_receipt_write"] = {
+            "wall_seconds": time.monotonic()-start, "self_cpu_seconds": time.process_time()-cpu,
+            "self_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "scope": "separate parent; complete owned-child wait4 cost includes final serialization"}
+        try:
+            if not created:
+                raise ValueError("no fresh output root; receipt only on stdout")
+            (root/"result").mkdir(exist_ok=True)
+            body = json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False).encode()+b"\n"
+            if len(body) > FILE_CAP or len(body)+receipt.get("artifact_bytes_read", 0) > ARTIFACT_CAP:
+                raise ValueError("artifact collection and receipt total cap")
+            with (root/"result/BUNDLE_EXECUTION.json").open("xb") as stream:
+                if stream.write(body) != len(body):
+                    raise ValueError("short receipt write")
+                stream.flush(); os.fsync(stream.fileno())
+        except BaseException as error:
+            receipt.update(status="failed", goal_success=False,
+                receipt_write_error={"error_type": type(error).__name__, "error": str(error)})
+        print(json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
+    return 0 if receipt["goal_success"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
