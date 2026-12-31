@@ -48,6 +48,7 @@ use self::transport::ConnectionWriter;
 pub use self::grpc::GrpcCodeModeHost;
 pub use self::transport::DEFAULT_LISTEN_URL;
 
+mod connection_completion;
 mod delegate;
 mod grpc;
 mod grpc_transport;
@@ -242,17 +243,7 @@ async fn run_connection(
         peer.fail("timed out shutting down code-mode host state".to_string());
     }
     drop(state);
-    tokio::time::timeout(SHUTDOWN_TIMEOUT, writer_supervisor)
-        .await
-        .context("timed out supervising code-mode writer task")?
-        .context("code-mode writer supervisor task failed")?;
-    let failure = peer.failure();
-    drop(peer);
-    input_result?;
-    if let Some(failure) = failure {
-        anyhow::bail!(failure);
-    }
-    Ok(())
+    connection_completion::finish_connection(input_result, peer, writer_supervisor).await
 }
 
 async fn drive_writer(
