@@ -63,6 +63,8 @@ mod runtime;
 mod runtime_tasks;
 mod shared_terminal_cell;
 mod shared_terminal_clock;
+mod shared_terminal_process_ledger;
+pub use shared_terminal_process_ledger::load_shared_terminal_learning_owner_v1;
 mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
