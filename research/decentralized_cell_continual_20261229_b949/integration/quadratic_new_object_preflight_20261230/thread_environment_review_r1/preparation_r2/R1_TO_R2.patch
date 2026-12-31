@@ -1,0 +1,72 @@
+--- r1/prepare_isolated_environment.py
++++ r2/prepare_isolated_environment.py
+@@ -154,19 +154,45 @@
+                 raise ValueError("wheel basename differs")
+             partial = root / "wheels" / (item["filename"] + ".part")
+             size, hashed = 0, hashlib.sha256()
+-            with opener.open(item["url"], timeout=min(20, remaining())) as response, partial.open("xb") as handle:
+-                OfficialRedirects.check(response.url)
+-                if response.status != 200:
+-                    raise ValueError("complete wheel response required")
+-                while block := response.read(65536):
+-                    remaining()
+-                    size += len(block)
+-                    if size > item["bytes"]:
+-                        raise ValueError("wheel size exceeded")
+-                    handle.write(block)
+-                    hashed.update(block)
+-                handle.flush()
+-                os.fsync(handle.fileno())
++            cached = lock.get("reuse_verified_wheels", {}).get(item["filename"])
++            if cached is not None:
++                origin = Path(cached["path"])
++                if (origin.resolve() != origin or origin.is_symlink()
++                        or cached["bytes"] != item["bytes"] or cached["sha256"] != item["sha256"]):
++                    raise ValueError("exact readonly cached wheel binding differs")
++                fd = os.open(origin, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
++                with os.fdopen(fd, "rb") as source, partial.open("xb") as handle:
++                    first = os.fstat(source.fileno())
++                    if not stat.S_ISREG(first.st_mode) or first.st_size != item["bytes"]:
++                        raise ValueError("regular complete cached wheel required")
++                    while block := source.read(65536):
++                        remaining()
++                        size += len(block)
++                        if size > item["bytes"]:
++                            raise ValueError("cached wheel size exceeded")
++                        handle.write(block)
++                        hashed.update(block)
++                    last = os.fstat(source.fileno())
++                    named = origin.stat(follow_symlinks=False)
++                    identity = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++                    if identity(first) != identity(last) or identity(first) != identity(named):
++                        raise ValueError("cached wheel changed during readonly copy")
++                    handle.flush()
++                    os.fsync(handle.fileno())
++            else:
++                with opener.open(item["url"], timeout=min(20, remaining())) as response, partial.open("xb") as handle:
++                    OfficialRedirects.check(response.url)
++                    if response.status != 200:
++                        raise ValueError("complete wheel response required")
++                    while block := response.read(65536):
++                        remaining()
++                        size += len(block)
++                        if size > item["bytes"]:
++                            raise ValueError("wheel size exceeded")
++                        handle.write(block)
++                        hashed.update(block)
++                    handle.flush()
++                    os.fsync(handle.fileno())
+             if size != item["bytes"] or hashed.hexdigest() != item["sha256"]:
+                 raise ValueError("wheel full digest or size differs")
+             wheel = partial.with_suffix("")
+@@ -183,7 +209,9 @@
+                 members += len(infos)
+                 if expanded > bounds["max_wheel_uncompressed_bytes"] or members > bounds["max_zip_members"]:
+                     raise ValueError("wheel expansion budget exceeded")
+-            result["wheels"].append(dict(file=item["filename"], bytes=size, sha256=hashed.hexdigest()))
++            result["wheels"].append(dict(file=item["filename"], bytes=size, sha256=hashed.hexdigest(),
++                                        acquisition="verified_existing_copy" if cached else "official_https",
++                                        readonly_origin=cached["path"] if cached else None))
+         save_new(root / "receipts/WHEELS_VERIFIED.json",
+                  dict(wheels=result["wheels"], uncompressed_bytes=expanded, zip_members=members))
+         child_env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
