@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.hia.program.v8",
+  "module": "ndu_tail_budget_gate_r372",
+  "functions": [{
+    "name": "sufficient_tail",
+    "params": [{"name":"n","type":"u64"},{"name":"d","type":"u64"},{"name":"en","type":"u64"},{"name":"ed","type":"u64"},{"name":"bn","type":"u64"},{"name":"bd","type":"u64"}],
+    "returns": ["u64"],
+    "effects": [],
+    "entry": "entry",
+    "blocks": [
+      {
+        "id": "entry",
+        "params": [{"name":"n","type":"u64"},{"name":"d","type":"u64"},{"name":"en","type":"u64"},{"name":"ed","type":"u64"},{"name":"bn","type":"u64"},{"name":"bd","type":"u64"}],
+        "ops": [
+          {"op":"const","args":[],"out":[{"name":"zero","type":"u64"}],"attrs":{"value":0}},
+          {"op":"const","args":[],"out":[{"name":"limit","type":"u64"}],"attrs":{"value":65535}},
+          {"op":"bit.or","args":["n","d"],"out":[{"name":"bits1","type":"u64"}],"attrs":{}},
+          {"op":"bit.or","args":["bits1","en"],"out":[{"name":"bits2","type":"u64"}],"attrs":{}},
+          {"op":"bit.or","args":["bits2","ed"],"out":[{"name":"bits3","type":"u64"}],"attrs":{}},
+          {"op":"bit.or","args":["bits3","bn"],"out":[{"name":"bits4","type":"u64"}],"attrs":{}},
+          {"op":"bit.or","args":["bits4","bd"],"out":[{"name":"bits5","type":"u64"}],"attrs":{}},
+          {"op":"compare.le","args":["bits5","limit"],"out":[{"name":"bounded","type":"bool"}],"attrs":{}},
+          {"op":"compare.gt","args":["d","zero"],"out":[{"name":"d_positive","type":"bool"}],"attrs":{}},
+          {"op":"compare.gt","args":["ed","zero"],"out":[{"name":"ed_positive","type":"bool"}],"attrs":{}},
+          {"op":"compare.gt","args":["bd","zero"],"out":[{"name":"bd_positive","type":"bool"}],"attrs":{}},
+          {"op":"compare.le","args":["n","d"],"out":[{"name":"mass_valid","type":"bool"}],"attrs":{}},
+          {"op":"bool.and","args":["bounded","d_positive"],"out":[{"name":"ok0","type":"bool"}],"attrs":{}},
+          {"op":"bool.and","args":["ok0","ed_positive"],"out":[{"name":"ok1","type":"bool"}],"attrs":{}},
+          {"op":"bool.and","args":["ok1","bd_positive"],"out":[{"name":"ok2","type":"bool"}],"attrs":{}},
+          {"op":"bool.and","args":["ok2","mass_valid"],"out":[{"name":"ok3","type":"bool"}],"attrs":{}}
+        ],
+        "term": {"op":"branch","cond":"ok3","then":{"target":"compute","args":["n","d","en","ed","bn","bd"]},"else":{"target":"invalid","args":[]}}
+      },
+      {
+        "id": "compute",
+        "params": [{"name":"in_n","type":"u64"},{"name":"in_d","type":"u64"},{"name":"in_en","type":"u64"},{"name":"in_ed","type":"u64"},{"name":"in_bn","type":"u64"},{"name":"in_bd","type":"u64"}],
+        "ops": [
+          {"op":"const","args":[],"out":[{"name":"no","type":"u64"}],"attrs":{"value":0}},
+          {"op":"const","args":[],"out":[{"name":"yes","type":"u64"}],"attrs":{"value":1}},
+          {"op":"int.mul.wrap","args":["in_n","in_ed"],"out":[{"name":"ne","type":"u64"}],"attrs":{}},
+          {"op":"int.mul.wrap","args":["ne","in_bd"],"out":[{"name":"left_base","type":"u64"}],"attrs":{}},
+          {"op":"int.mul.wrap","args":["ne","in_bn"],"out":[{"name":"left_risk","type":"u64"}],"attrs":{}},
+          {"op":"int.add.wrap","args":["left_base","left_risk"],"out":[{"name":"left","type":"u64"}],"attrs":{}},
+          {"op":"int.mul.wrap","args":["in_d","in_en"],"out":[{"name":"de","type":"u64"}],"attrs":{}},
+          {"op":"int.mul.wrap","args":["de","in_bd"],"out":[{"name":"right","type":"u64"}],"attrs":{}},
+          {"op":"compare.le","args":["left","right"],"out":[{"name":"enough","type":"bool"}],"attrs":{}},
+          {"op":"select","args":["enough","yes","no"],"out":[{"name":"answer","type":"u64"}],"attrs":{}}
+        ],
+        "term": {"op":"ret","values":["answer"]}
+      },
+      {
+        "id": "invalid",
+        "params": [],
+        "ops": [
+          {"op":"const","args":[],"out":[{"name":"invalid_code","type":"u64"}],"attrs":{"value":2}}
+        ],
+        "term": {"op":"ret","values":["invalid_code"]}
+      }
+    ]
+  }]
+}
