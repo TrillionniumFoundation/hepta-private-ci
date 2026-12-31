@@ -1,0 +1,21 @@
+{
+  "execution_limits": {
+    "cleanup_grace_ms": 1000,
+    "cpu_limit_ns": 10000000000,
+    "max_log_bytes": 1048576,
+    "max_processes": 32,
+    "wall_limit_ns": 10000000000
+  },
+  "future_and_retention_targets_passed_to_trainer": false,
+  "independent_user_claim": false,
+  "schema": "controlled-qrfit-v1-evaluation-plan",
+  "scope": "local-operator-controlled-feature-evaluation",
+  "selection_rule": {
+    "candidate_max_cpu_over_parent_ns": 5000000000,
+    "candidate_max_wall_over_parent_ns": 5000000000,
+    "maximum_retention_regressions": 0,
+    "minimum_future_correct_gain": 1
+  },
+  "source": "unchanged selection rule and execution limits from original V2 native controls",
+  "statistical_preregistration_authenticated": false
+}

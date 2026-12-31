@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.cohort-observer-installer-readonly-map.v1",
+  "observed_utc": "2026-12-31T20:28:19.895728+00:00",
+  "source": "6ad1febc0f6c619de5faa1c130caeec5300cc27f",
+  "rg_argv": [
+    "rg",
+    "-n",
+    "--glob",
+    "*.rs",
+    "EncodedRequestBodyObserver|observe_encoded_body|encoded_request_body_observer",
+    "codex-rs"
+  ],
+  "rg_returncode": 0,
+  "rg_stdout": "codex-rs/core/src/client.rs:347:    encoded_request_body_observer: Option<Arc<dyn codex_api::EncodedRequestBodyObserver>>,\ncodex-rs/core/src/client.rs:694:            encoded_request_body_observer: None,\ncodex-rs/core/src/client.rs:1591:    pub fn set_encoded_request_body_observer(\ncodex-rs/core/src/client.rs:1593:        observer: Arc<dyn codex_api::EncodedRequestBodyObserver>,\ncodex-rs/core/src/client.rs:1595:        self.encoded_request_body_observer = Some(observer);\ncodex-rs/core/src/client.rs:1598:    pub fn clear_encoded_request_body_observer(&mut self) {\ncodex-rs/core/src/client.rs:1599:        self.encoded_request_body_observer = None;\ncodex-rs/core/src/client.rs:1644:            encoded_body_observer: self.encoded_request_body_observer.clone(),\ncodex-rs/core/src/client.rs:2116:            if self.encoded_request_body_observer.is_some() && admitted_provider_attempt.is_none() {\ncodex-rs/core/src/client.rs:2185:                        self.encoded_request_body_observer.clone(),\ncodex-rs/core/src/client.rs:2749:        if self.encoded_request_body_observer.is_some() {\ncodex-rs/core/src/client.rs:2945:                    && self.encoded_request_body_observer.is_none()\ncodex-rs/core/src/client.rs:3080:    encoded_request_observer: Option<Arc<dyn codex_api::EncodedRequestBodyObserver>>,\ncodex-rs/core/src/client.rs:3119:    encoded_request_observer: Option<Arc<dyn codex_api::EncodedRequestBodyObserver>>,\ncodex-rs/core/src/client.rs:3415:    observer: Option<&Arc<dyn codex_api::EncodedRequestBodyObserver>>,\ncodex-rs/core/src/client.rs:3432:    encoded_request_observer: Option<&Arc<dyn codex_api::EncodedRequestBodyObserver>>,\ncodex-rs/codex-api/src/lib.rs:54:pub use crate::encoded_body_observer::EncodedRequestBodyObserver;\ncodex-rs/codex-api/src/encoded_body_observer.rs:18:pub trait EncodedRequestBodyObserver: Send + Sync + std::fmt::Debug {\ncodex-rs/codex-api/src/encoded_body_observer.rs:19:    fn observe_encoded_body<'a>(&'a self, body: &'a [u8]) -> BoxFuture<'a, Result<(), String>>;\ncodex-rs/codex-api/src/endpoint/responses.rs:5:use crate::encoded_body_observer::EncodedRequestBodyObserver;\ncodex-rs/codex-api/src/endpoint/responses.rs:42:    pub encoded_body_observer: Option<Arc<dyn EncodedRequestBodyObserver>>,\ncodex-rs/codex-api/src/endpoint/responses.rs:129:                .observe_encoded_body(body.as_bytes())\n",
+  "rg_stderr": "",
+  "files": [
+    {
+      "path": "codex-rs/codex-api/src/encoded_body_observer.rs",
+      "bytes": 1020,
+      "sha256": "8f8444452c8afc440e281f6340c61a274045a06adb5268ddb688f72acf070e90",
+      "computed_git_blob": "6e42a47d32baa2c9e0df86cce7f6178d6a50cca5",
+      "head_git_blob": "6e42a47d32baa2c9e0df86cce7f6178d6a50cca5",
+      "matches_head": true,
+      "git_stderr": "error: unable to normalize alternate object path: /home/qian-qi/work/hepta-owner-mcp-b2e4-ed6d/repo/.git/objects\n"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses.rs",
+      "bytes": 7931,
+      "sha256": "d096b953e704d3d485bedadee44474bb640d11f36b04dece06c83278eae76be4",
+      "computed_git_blob": "187a64676968e80ed7ff40a9b6d8b8b4ba31f232",
+      "head_git_blob": "187a64676968e80ed7ff40a9b6d8b8b4ba31f232",
+      "matches_head": true,
+      "git_stderr": "error: unable to normalize alternate object path: /home/qian-qi/work/hepta-owner-mcp-b2e4-ed6d/repo/.git/objects\n"
+    },
+    {
+      "path": "codex-rs/codex-api/src/lib.rs",
+      "bytes": 5086,
+      "sha256": "ef8a2f08c63c81bdbaabe9290d809ccf17dee7b93c2edde906f930245693db58",
+      "computed_git_blob": "29881aab8a4b83a058cdb8a98a71b51efdfb774d",
+      "head_git_blob": "29881aab8a4b83a058cdb8a98a71b51efdfb774d",
+      "matches_head": true,
+      "git_stderr": "error: unable to normalize alternate object path: /home/qian-qi/work/hepta-owner-mcp-b2e4-ed6d/repo/.git/objects\n"
+    },
+    {
+      "path": "codex-rs/core/src/client.rs",
+      "bytes": 162431,
+      "sha256": "f7545ae17cd8493938f05588ecd61d53ba557d736ec5d8d2683ac35db0072210",
+      "computed_git_blob": "9589153ebe0e289f109b78e8b7dac82f0adbfafe",
+      "head_git_blob": "9589153ebe0e289f109b78e8b7dac82f0adbfafe",
+      "matches_head": true,
+      "git_stderr": "error: unable to normalize alternate object path: /home/qian-qi/work/hepta-owner-mcp-b2e4-ed6d/repo/.git/objects\n"
+    }
+  ],
+  "native_tests_started": false,
+  "teacher_data_accessed": false
+}

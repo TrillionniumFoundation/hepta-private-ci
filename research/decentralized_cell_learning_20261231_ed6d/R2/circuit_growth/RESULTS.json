@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.circuit-growth.exact-results.v1",
+  "accepted": true,
+  "groups_passed": 8,
+  "groups_total": 8,
+  "groups": [
+    {
+      "name": "resolvent and weights",
+      "checks": {
+        "independent_exact_inverse": true,
+        "two_sided_inverse": true,
+        "positive_weight_equation": true,
+        "common_q": true
+      },
+      "passed": true,
+      "evidence": {
+        "R": [
+          [
+            "48/35",
+            "8/35"
+          ],
+          [
+            "8/35",
+            "48/35"
+          ]
+        ],
+        "w": [
+          "8/5",
+          "8/5"
+        ],
+        "q": "3/8"
+      }
+    },
+    {
+      "name": "rank-one inverse",
+      "checks": {
+        "rank_one_equals_independent_elimination": true,
+        "strict_positive_denominator": true,
+        "weighted_stability_despite_unweighted_failure": true
+      },
+      "passed": true,
+      "evidence": {
+        "denominator": "3/35",
+        "R_new": [
+          [
+            "16",
+            "88"
+          ],
+          [
+            "8/3",
+            "16"
+          ]
+        ],
+        "w_new": [
+          "104",
+          "56/3"
+        ]
+      }
+    },
+    {
+      "name": "critical feedback",
+      "checks": {
+        "exact_eigenvalue_one_witness": true,
+        "beyond_threshold_nondecaying_positive_witness": true,
+        "critical_scalar": true
+      },
+      "passed": true,
+      "evidence": {
+        "critical_gamma": "35/8",
+        "witness": [
+          "6",
+          "1"
+        ]
+      }
+    },
+    {
+      "name": "new-cell block inverse",
+      "checks": {
+        "feedback_exact": true,
+        "positive_margin": true,
+        "block_formula_equals_elimination": true,
+        "inverse_nonnegative": true
+      },
+      "passed": true,
+      "evidence": {
+        "feedback": "1/280",
+        "sigma": "209/280",
+        "inverse": [
+          [
+            "288/209",
+            "56/209",
+            "48/209"
+          ],
+          [
+            "48/209",
+            "288/209",
+            "8/209"
+          ],
+          [
+            "8/209",
+            "48/209",
+            "280/209"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "new-cell critical vector",
+      "checks": {
+        "exact_fixed_positive_vector": true,
+        "strictly_positive": true
+      },
+      "passed": true,
+      "evidence": {
+        "a_critical": "279/280",
+        "witness": [
+          "6/35",
+          "1/35",
+          "1"
+        ]
+      }
+    },
+    {
+      "name": "local common-weight interval",
+      "checks": {
+        "interval_exact": true,
+        "chosen_weight_admitted": true,
+        "full_three_rows_satisfy_same_q": true
+      },
+      "passed": true,
+      "evidence": {
+        "interval": [
+          "1/4",
+          "3"
+        ],
+        "chosen_weights": [
+          "1",
+          "1",
+          "1"
+        ],
+        "q": "3/4"
+      }
+    },
+    {
+      "name": "two-tissue feedback",
+      "checks": {
+        "factorization_recovers_full_resolvent": true,
+        "transfer_exact": true,
+        "internally_stable_tissues_can_close_critical_loop": true
+      },
+      "passed": true,
+      "evidence": {
+        "transfer": [
+          [
+            "0",
+            "1/6"
+          ],
+          [
+            "1/6",
+            "0"
+          ]
+        ],
+        "critical_transfer": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sharp disturbance amplification",
+      "checks": {
+        "old_linear_error_fixed_equation": true,
+        "new_linear_error_fixed_equation": true,
+        "new_stable_edge_increases_both_errors": true
+      },
+      "passed": true,
+      "evidence": {
+        "disturbance": [
+          "1/100",
+          "0"
+        ],
+        "old_error": [
+          "12/875",
+          "2/875"
+        ],
+        "new_error": [
+          "4/25",
+          "2/75"
+        ]
+      }
+    }
+  ],
+  "new_model_runs": 0,
+  "new_training": 0,
+  "native_calls": 0,
+  "scope": "finite exact algebra controls; conditional proofs are separate"
+}

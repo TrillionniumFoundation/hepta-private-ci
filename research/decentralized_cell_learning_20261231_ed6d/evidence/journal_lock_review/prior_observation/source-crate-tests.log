@@ -1,0 +1,68 @@
+
+running 46 tests
+test frame_read_v2::tests::buffered_incomplete_frame_after_peer_close_is_refused ... ok
+test cell_adoption_floor_v1::tests::empty_namespace_is_bound_and_cannot_be_implicitly_reenrolled ... ok
+test frame_read_v2::tests::eof_before_deadline_keeps_original_length_or_body_error ... ok
+test frame_read_v2::tests::interrupted_read_retries_only_with_remaining_time ... ok
+test frame_read_v2::tests::header_and_body_share_deadline_and_final_read_at_deadline_is_rejected ... ok
+test frame_read_v2::tests::complete_frame_uses_remaining_budget_for_each_partial_read ... ok
+test cell_adoption_floor_v1::tests::live_same_inode_header_rewrite_refuses_cached_value ... ok
+test frame_read_v2::tests::buffered_complete_frame_after_peer_close_is_read_within_budget ... ok
+test frame_read_v2::tests::invalid_length_is_checked_only_after_a_timely_header ... ok
+test frame_read_v2::tests::partial_body_reads_cannot_restart_the_frame_budget ... ok
+test frame_read_v2::tests::timeout_setter_failure_keeps_io_mapping_and_never_reads ... ok
+test frame_read_v2::tests::underlying_io_failure_keeps_its_error_even_when_time_has_elapsed ... ok
+test frame_read_v2::tests::zero_budget_is_refused_without_reading_and_max_budget_does_not_overflow ... ok
+test socket_owner_v1::probe_policy_tests::connected_listener_is_not_stale ... ok
+test socket_owner_v1::probe_policy_tests::every_other_error_stays_refused ... ok
+test socket_owner_v1::probe_policy_tests::explicit_refusal_is_only_recovery_case ... ok
+test socket_owner_v1::probe_policy_tests::linux_eagain_and_einprogress_are_not_dead_listener ... ok
+test cell_adoption_floor_v1::tests::floor_pin_and_node_pin_are_disjoint_exact_formats_and_exports_are_create_only ... ok
+test cell_adoption_floor_v1::tests::missing_existing_storage_never_recreates_from_a_pin ... ok
+test socket_owner_v1::tests::fresh_lease_never_authorizes_removing_an_unleased_socket ... ok
+test socket_owner_v1::tests::saturated_copied_lease_child_probe ... ok
+test socket_owner_v1::tests::endpoint_lease_prevents_live_socket_replacement_and_permits_owner_restart ... ok
+test cell_adoption_floor_v1::tests::exact_cas_requires_explicit_initial_and_monotonic_complete_snapshot ... ok
+test socket_owner_v1::tests::live_owner_rejects_replaced_lease_path ... ok
+test socket_owner_v1::unsupported_probe_tests::other_unix_policy_never_probes_or_authorizes_replacement ... ok
+test socket_owner_v1::tests::malformed_lease_is_refused_without_recreating_a_socket ... ok
+test cell_adoption_floor_v1::tests::configured_scope_policy_refuses_cross_namespace_client ... ok
+test socket_owner_v1::tests::rejected_socket_parent_preserves_existing_listener ... ok
+test tests::activation_and_key_boundaries_remain_closed ... ok
+test cell_adoption_floor_v1::tests::dropped_cas_ack_is_resolved_by_real_fresh_load_without_second_append ... ok
+test socket_owner_v1::tests::live_owner_rejects_replaced_socket_path ... ok
+test socket_owner_v1::tests::live_owner_rejects_same_inode_lease_record_rewrite ... ok
+test cell_adoption_floor_v1::tests::exact_full_pin_reopens_but_unknown_newer_or_older_tail_refuses ... ok
+test tests::bound_lock_replacement_fails_closed_before_load ... ok
+test tests::short_compare_requests_are_rejected_before_scope_decode ... ok
+test tests::bound_parent_directory_replacement_fails_closed_before_load ... ok
+test tests::oversized_checkpoint_head_read_is_bounded_and_refused ... ok
+test tests::pinned_recovery_rejects_head_deleted_after_precheck ... ok
+test tests::bound_anchor_replacement_fails_closed_before_load ... ok
+test tests::bound_log_replacement_fails_closed_before_load ... ok
+test tests::journal_truncation_and_byte_edit_fail_closed ... FAILED
+test tests::replayed_record_fails_closed ... ok
+test tests::authority_exact_cas_rejects_replay_and_reopens ... ok
+test cell_adoption_floor_v1::tests::concrete_unix_client_roundtrip_and_v2_protocol_separation ... ok
+test tests::unix_client_round_trip_uses_separate_thread_authority ... ok
+test socket_owner_v1::tests::saturated_copied_lease_refuses_without_unlink_and_allows_dead_recovery ... ok
+
+failures:
+
+---- tests::journal_truncation_and_byte_edit_fail_closed stdout ----
+
+thread 'tests::journal_truncation_and_byte_edit_fail_closed' (328621) panicked at crates/trnm-checkpoint-store/src/lib.rs:1915:9:
+assertion failed: matches!(ExternalCheckpointAuthorityV2::open(&log),
+    Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_)))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::journal_truncation_and_byte_edit_fail_closed
+
+test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling trnm-checkpoint-store v0.1.0 (/home/qian-qi/work/chain-checkpoint-c27-ed6d/trillionnium/crates/trnm-checkpoint-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.29s
+     Running unittests src/lib.rs (/home/qian-qi/work/chain-checkpoint-c27-ed6d-target/debug/deps/trnm_checkpoint_store-32aa66c61dabd6c3)
+error: test failed, to rerun pass `-p trnm-checkpoint-store --lib`

@@ -1,0 +1,386 @@
+{
+  "schema": "hepta.ordinary-mcp.native-receipt.v1",
+  "plan_sha256": "a37352e30558c5d0d34d9b1c38e4ec414a6f841f381191c469d7d022d7db316d",
+  "source_parent": "6ad1febc0f6c619de5faa1c130caeec5300cc27f",
+  "published_candidate": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
+  "native_attempts": 1,
+  "test_execution_observed": true,
+  "commands": [
+    {
+      "label": "adapter_lib_tests",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-codex-adapter",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "returncode": 0,
+      "subprocess_wall_seconds": 862.1893065310433,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "68cfa68741d14da00b532d41f11c203976c4b3aca5942bbdae98570e8eb548d3",
+      "minimum_free_disk_bytes": 761452244992,
+      "resource_after": {
+        "utc": "2026-12-31T20:40:19.592222+00:00",
+        "memavailable_bytes": 10090319872,
+        "free_disk_bytes": 761452748800
+      },
+      "owned_bytes_after": 8407613440,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+        "memory.max": "4294967296",
+        "memory.current": "3030102016",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 2600\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "cpu.max": "100000 100000"
+      },
+      "cumulative_child_maxrss_kib": 3877920,
+      "test_summaries": [
+        "    Starting 53 tests across 1 binary",
+        "     Summary [   6.795s] 53 tests run: 53 passed, 0 skipped"
+      ],
+      "observed_test_counts": [
+        [
+          "53",
+          "53"
+        ]
+      ],
+      "required_names_passed": [
+        "freeze_rejects_request_source_and_input_drift",
+        "source_terminal_statuses_remain_observations_without_authority",
+        "matching_source_contradictions_reject_but_unrelated_turns_ignore",
+        "changed_replay_unpaired_completion_and_incomplete_end_are_irreversible",
+        "cancellation_revocation_expiry_and_stream_gap_block_late_export",
+        "complete_encoding_and_metadata_overhead_are_in_the_budget",
+        "dropping_unpolled_public_dispatch_consumes_the_request_without_sending",
+        "revocation_before_first_poll_blocks_the_original_send",
+        "cancelling_dispatched_public_future_never_resends_the_frozen_request",
+        "delayed_first_poll_does_not_extend_either_dispatch_deadline"
+      ],
+      "qualified": true
+    },
+    {
+      "label": "targeted_integrations",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "native_app_server::tests::mcp_integration_tests::"
+      ],
+      "returncode": 0,
+      "subprocess_wall_seconds": 403.1501283410471,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "de81fd4aae4e6e3b7e7b7b0ba0dc761c89701f2b1153c5a65ea0415b92611902",
+      "minimum_free_disk_bytes": 757525413888,
+      "resource_after": {
+        "utc": "2026-12-31T20:47:03.362211+00:00",
+        "memavailable_bytes": 9469472768,
+        "free_disk_bytes": 757579485184
+      },
+      "owned_bytes_after": 12108701696,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+        "memory.max": "4294967296",
+        "memory.current": "3045330944",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 12693\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "cpu.max": "100000 100000"
+      },
+      "cumulative_child_maxrss_kib": 3877920,
+      "test_summaries": [
+        "    Starting 2 tests across 1 binary (188 tests skipped)",
+        "     Summary [   1.436s] 2 tests run: 2 passed, 188 skipped"
+      ],
+      "observed_test_counts": [
+        [
+          "2",
+          "2"
+        ]
+      ],
+      "required_names_passed": [
+        "native_model_only_worker_rejects_mcp_and_preserves_empty_settled_capture",
+        "ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication"
+      ],
+      "qualified": true
+    },
+    {
+      "label": "host_lib_tests",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "returncode": 0,
+      "subprocess_wall_seconds": 369.0556247510249,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "70a89b4f51c0a396cf88283c3df398afd448cff2bceb936557d9ea9e760615be",
+      "minimum_free_disk_bytes": 755885522944,
+      "resource_after": {
+        "utc": "2026-12-31T20:53:13.130127+00:00",
+        "memavailable_bytes": 9670520832,
+        "free_disk_bytes": 755877482496
+      },
+      "owned_bytes_after": 12108808192,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+        "memory.max": "4294967296",
+        "memory.current": "1565540352",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 12693\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "cpu.max": "100000 100000"
+      },
+      "cumulative_child_maxrss_kib": 3877920,
+      "test_summaries": [
+        "    Starting 190 tests across 1 binary",
+        "     Summary [ 366.572s] 190 tests run: 190 passed, 0 skipped"
+      ],
+      "observed_test_counts": [
+        [
+          "190",
+          "190"
+        ]
+      ],
+      "required_names_passed": [
+        "native_model_only_worker_rejects_mcp_and_preserves_empty_settled_capture",
+        "ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication",
+        "shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest"
+      ],
+      "qualified": true
+    },
+    {
+      "label": "scoped_fix",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-codex-adapter",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "returncode": 0,
+      "subprocess_wall_seconds": 649.1431302929996,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cb3965b14e726361e7ea97fcbf65f2b398b6fb972f8c883e5c2ad7a1bbeb9fbf",
+      "minimum_free_disk_bytes": 751099047936,
+      "resource_after": {
+        "utc": "2026-12-31T21:04:02.920988+00:00",
+        "memavailable_bytes": 8031113216,
+        "free_disk_bytes": 758108819456
+      },
+      "owned_bytes_after": 13950902272,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+        "memory.max": "4294967296",
+        "memory.current": "962170880",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 12693\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 2",
+        "cpu.max": "100000 100000"
+      },
+      "cumulative_child_maxrss_kib": 3877920
+    },
+    {
+      "label": "workspace_fmt",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "subprocess_wall_seconds": 1.002039816987235,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "minimum_free_disk_bytes": 758108393472,
+      "resource_after": {
+        "utc": "2026-12-31T21:04:04.606607+00:00",
+        "memavailable_bytes": 8296857600,
+        "free_disk_bytes": 758100144128
+      },
+      "owned_bytes_after": 13950906368,
+      "cgroup_after": {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+        "memory.max": "4294967296",
+        "memory.current": "952741888",
+        "memory.peak": "4294967296",
+        "memory.events": "low 0\nhigh 0\nmax 12693\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 2",
+        "cpu.max": "100000 100000"
+      },
+      "cumulative_child_maxrss_kib": 3877920
+    }
+  ],
+  "admission": [
+    {
+      "elapsed_seconds": 8.04029987193644e-05,
+      "utc": "2026-12-31T20:25:57.197286+00:00",
+      "memavailable_bytes": 9252581376,
+      "free_disk_bytes": 769710821376,
+      "eligible": true
+    }
+  ],
+  "completed": true,
+  "tests_after_fix_or_fmt": false,
+  "scope": "New public ordinary trace 10 controls, two actual model-only-negative/ordinary-client-positive HTTP integrations and full affected adapter/host lib targets. Fixed original server interoperability inputs; no new full CLI build, no second receiver, owner grant, model training/adoption, real users or utility.",
+  "source_before": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "bytes": 419825
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "bytes": 23519
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "sha256": "ead4ff93e02be6fd7cd59d4bfd73fe15ecd80d3a1e3671bc220c6eb719c7658c",
+      "bytes": 28883
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/observed_mcp_pairing.rs",
+      "sha256": "76b5846f7198d0c9518557828464f675495c5a22a6737459e22d2ab08315b558",
+      "bytes": 14304
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs",
+      "sha256": "ae2915da11857b8781d06c4d4d2bfb99ae62852a89ad39aa99456517301a0475",
+      "bytes": 18134
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs",
+      "sha256": "d2fe44231e0fd2eff6ca558e152cbdd5f592bf0b9edf5df97a64df02a9796336",
+      "bytes": 21125
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture.rs",
+      "sha256": "875289eba9ad6b73430ebc371c0cba46c5e553497d5d121000f6a3894731e9c0",
+      "bytes": 4449
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs",
+      "sha256": "964320ed844219b88dc0b67a9d117deadcccea29d06bf63dface3a3c33a39938",
+      "bytes": 17879
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture_tests.rs",
+      "sha256": "b279fb6e55d5d7c9c861992fc4550ff3753fa3cb289b168e9976ed80965dcbc8",
+      "bytes": 17445
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "bytes": 78
+    }
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "initial_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+    "memory.max": "4294967296",
+    "memory.current": "619302912",
+    "memory.peak": "727871488",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpu.max": "100000 100000"
+  },
+  "environment_overrides": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "GIT_NO_LAZY_FETCH": "1",
+    "PATH": "/home/alex/work/hepta-live-parameter-ed6d/bin:/home/alex/.cargo/bin:/home/alex/.npm-global/bin:/home/alex/.cargo/bin:/home/alex/.local/bin:/home/alex/.local/bin:/home/alex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d/target",
+    "TMPDIR": "/home/alex/om2-ed6d",
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d/runtime/codex",
+    "CARGO_BIN_EXE_test_streamable_http_server": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d/runtime/test_streamable_http_server"
+  },
+  "sandbox_environment_unchanged": true,
+  "runner_sha256": "34b64013fa9799ad5fd217aa3e9e4c0797f1963dc27413b2f112b2c3651b9079",
+  "initial_owned_bytes": 1725390848,
+  "current_stage": {
+    "label": "workspace_fmt",
+    "argv": [
+      "/home/alex/.cargo/bin/just",
+      "fmt"
+    ],
+    "before": {
+      "utc": "2026-12-31T21:04:03.510118+00:00",
+      "memavailable_bytes": 7912075264,
+      "free_disk_bytes": 758109548544
+    }
+  },
+  "final_diff_check": 0,
+  "source_at_exit": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "bytes": 419825
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "bytes": 23519
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "sha256": "ead4ff93e02be6fd7cd59d4bfd73fe15ecd80d3a1e3671bc220c6eb719c7658c",
+      "bytes": 28883
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/observed_mcp_pairing.rs",
+      "sha256": "0428b6aa4632271a53fd518b0b4d489b183c4f2a8119df2e6b8c47b1e520c51b",
+      "bytes": 15366
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs",
+      "sha256": "e1eb5175c237b1082a1dc933968cad0c4d3ec4da8696e9e9e7c347037d348207",
+      "bytes": 20095
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs",
+      "sha256": "aacd7af428f369ee282179cb42e1f612ab4b79eb34469d6d4a024be98422e7bc",
+      "bytes": 24829
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture.rs",
+      "sha256": "0f5ef4110e70798cdf6f76938402ced02996cccab093df351eaa7e0601dac1c8",
+      "bytes": 4522
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs",
+      "sha256": "153e5aa515b9ec079b28a21d20d753283fa9359588b6457c1fbc98c043c141c6",
+      "bytes": 17945
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_mcp_capture_tests.rs",
+      "sha256": "a4a8fc0abeaca13fb3d8599181d864f02b4453a83c8848edb2565eed1ce9fd27",
+      "bytes": 17520
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "bytes": 78
+    }
+  ],
+  "final_git_status": " M codex-rs/hepta-codex-adapter/src/lib.rs\n M codex-rs/hepta-infer-worker-host/src/native_mcp_capture.rs\n M codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs\n M codex-rs/hepta-infer-worker-host/src/native_mcp_capture_tests.rs\n?? codex-rs/hepta-codex-adapter/src/observed_mcp_pairing.rs\n?? codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs\n?? codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs\n",
+  "unexpected_changed_paths": [],
+  "final_patch_sha256": "1e2a6962c03b214edd8ce5ccb167603f30985ff6b91a06c2be5cf52c48361af6",
+  "post_test_fix_fmt_patch_sha256": "e439fcb001a6da9d244b14ae9e6ded4d4138ddf2dc8a217c336a186fa8ef0a10",
+  "status": "completed",
+  "finished_utc": "2026-12-31T21:04:04.910501+00:00"
+}

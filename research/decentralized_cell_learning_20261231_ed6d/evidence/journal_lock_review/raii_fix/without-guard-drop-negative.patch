@@ -1,0 +1,19 @@
+--- raii/src/lib.rs
++++ without-guard-drop/src/lib.rs
+@@ -218,16 +218,6 @@
+         Self {
+             file,
+             owner_pid: process::id(),
+-        }
+-    }
+-}
+-
+-impl Drop for NamespaceLockGuardV2 {
+-    fn drop(&mut self) {
+-        // A descriptor alias must not extend this guard's logical ownership.
+-        // An inherited child must not unlock its still-live parent's lock.
+-        if self.owner_pid == process::id() {
+-            let _ = FileExt::unlock(&self.file);
+         }
+     }
+ }

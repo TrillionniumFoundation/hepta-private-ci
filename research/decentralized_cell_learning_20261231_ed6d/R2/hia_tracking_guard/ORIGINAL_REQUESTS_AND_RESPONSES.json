@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.circuit.hia.original-observations.v1",
+  "artifact_request": {
+    "artifact_profile": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "request_key": "r2-tracking-guard-artifact-baseline_core_json-ed6d-v1",
+    "source": {
+      "kind": "utf8",
+      "text": "{\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":2},\"op\":\"const\",\"out\":[{\"name\":\"two\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":4},\"op\":\"const\",\"out\":[{\"name\":\"four\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":6},\"op\":\"const\",\"out\":[{\"name\":\"six\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":12},\"op\":\"const\",\"out\":[{\"name\":\"twelve\",\"type\":\"u64\"}]},{\"args\":[\"epsilon\",\"two\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"noise\",\"type\":\"u64\"}]},{\"args\":[\"delta\",\"twelve\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"coverage_drift\",\"type\":\"u64\"}]},{\"args\":[\"delta\",\"four\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"message_drift\",\"type\":\"u64\"}]},{\"args\":[\"delta\",\"six\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"version_drift\",\"type\":\"u64\"}]},{\"args\":[\"coverage_drift\",\"message_drift\"],\"attrs\":{},\"op\":\"int.add.checked\",\"out\":[{\"name\":\"partial_drift\",\"type\":\"u64\"}]},{\"args\":[\"partial_drift\",\"version_drift\"],\"attrs\":{},\"op\":\"int.add.checked\",\"out\":[{\"name\":\"drift\",\"type\":\"u64\"}]},{\"args\":[\"noise\",\"drift\"],\"attrs\":{},\"op\":\"int.add.checked\",\"out\":[{\"name\":\"bound\",\"type\":\"u64\"}]},{\"args\":[\"bound\",\"radius\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"allowed\",\"type\":\"bool\"}]},{\"args\":[\"allowed\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"decision\",\"type\":\"u64\"}]}],\"params\":[{\"name\":\"radius\",\"type\":\"u64\"},{\"name\":\"epsilon\",\"type\":\"u64\"},{\"name\":\"delta\",\"type\":\"u64\"}],\"term\":{\"op\":\"ret\",\"values\":[\"decision\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"tracking_guard\",\"params\":[{\"name\":\"radius\",\"type\":\"u64\"},{\"name\":\"epsilon\",\"type\":\"u64\"},{\"name\":\"delta\",\"type\":\"u64\"}],\"returns\":[\"u64\"]}],\"module\":\"cell_tracking_guard\",\"schema\":\"hepta.hia.program.v8\"}"
+    }
+  },
+  "artifact_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cccce008-13a23-4fcc\",\"report_artifact\":null,\"request_sha256\":\"6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28\"},\"request_id\":\"hia_6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cccce008-13a23-4fcc",
+        "report_artifact": null,
+        "request_sha256": "6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28"
+      },
+      "request_id": "hia_6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "original_artifact_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 405, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2cccce008-13a23-4fcc'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "original_examples_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 405, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2ccc2e977-13a23-4f7b'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  }
+}

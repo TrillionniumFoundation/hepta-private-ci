@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.saved-vs-direct-field-consistency.v1",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "both_original_executions_accepted",
+      "passed": true
+    },
+    {
+      "name": "neither_claims_runtime_adoption",
+      "passed": true
+    },
+    {
+      "name": "same_exact_target_rate",
+      "passed": true
+    },
+    {
+      "name": "same_exact_target_normalized",
+      "passed": true
+    },
+    {
+      "name": "same_exact_target_fano",
+      "passed": true
+    },
+    {
+      "name": "same_physical_refractory",
+      "passed": true
+    },
+    {
+      "name": "F64_same_actual_drift",
+      "passed": true
+    },
+    {
+      "name": "F64_same_actual_drift_bytes",
+      "passed": true
+    },
+    {
+      "name": "F64_positive_m_v_s",
+      "passed": true
+    },
+    {
+      "name": "F64_exact_c_encoding",
+      "passed": true
+    },
+    {
+      "name": "F64_exact_s_encoding",
+      "passed": true
+    },
+    {
+      "name": "F64_declared_bytes_match_committed_git_object",
+      "passed": true
+    },
+    {
+      "name": "F64_saved_mean_contains_direct_interval",
+      "passed": true
+    },
+    {
+      "name": "F64_saved_C_contains_direct_interval",
+      "passed": true
+    },
+    {
+      "name": "F64_saved_rate_contains_recalculation",
+      "passed": true
+    },
+    {
+      "name": "F64_saved_fano_contains_recalculation",
+      "passed": true
+    },
+    {
+      "name": "F64_original_rate_gate",
+      "passed": true
+    },
+    {
+      "name": "F64_original_fano_gate",
+      "passed": true
+    },
+    {
+      "name": "F32_same_actual_drift",
+      "passed": true
+    },
+    {
+      "name": "F32_same_actual_drift_bytes",
+      "passed": true
+    },
+    {
+      "name": "F32_positive_m_v_s",
+      "passed": true
+    },
+    {
+      "name": "F32_exact_c_encoding",
+      "passed": true
+    },
+    {
+      "name": "F32_exact_s_encoding",
+      "passed": true
+    },
+    {
+      "name": "F32_declared_bytes_match_committed_git_object",
+      "passed": true
+    },
+    {
+      "name": "F32_saved_mean_contains_direct_interval",
+      "passed": true
+    },
+    {
+      "name": "F32_saved_C_contains_direct_interval",
+      "passed": true
+    },
+    {
+      "name": "F32_saved_rate_contains_recalculation",
+      "passed": true
+    },
+    {
+      "name": "F32_saved_fano_contains_recalculation",
+      "passed": true
+    },
+    {
+      "name": "F32_original_rate_gate",
+      "passed": true
+    },
+    {
+      "name": "F32_original_fano_gate",
+      "passed": true
+    }
+  ],
+  "checks_passed": 30,
+  "checks_total": 30,
+  "rows": [
+    {
+      "format": "F64",
+      "actual_c": "-1944653033727023/4503599627370496",
+      "saved_clock": "5456732395507739/4503599627370496",
+      "direct_clock": "1364183098875133/1125899906842624",
+      "clock_difference": "7207/4503599627370496",
+      "same_clock": false,
+      "field_hex": "bc9025459ba2dbbf1b901184de62f33f",
+      "git_blob": "bc0c2c7b44140ab0b7fe4cad22e95a773e3cd174",
+      "sha256": "852d902b8605b7815e102d39e2f988ba906aea358bce8d2369a49d069d69083b",
+      "rate_error_display": 1.2639602955461586e-12,
+      "fano_error_display": 1.9893835042615084e-11,
+      "tolerance": "1/1000000000"
+    },
+    {
+      "format": "F32",
+      "actual_c": "-7244397/16777216",
+      "saved_clock": "2540989/2097152",
+      "direct_clock": "2540989/2097152",
+      "clock_difference": "0",
+      "same_clock": true,
+      "field_hex": "da14ddbef4169b3f",
+      "git_blob": "c05f167d919753143775fa278645e5fcc292ddf3",
+      "sha256": "fe67cce0e4d6433e7f2a183c46861b55c4e38fd933081d39a75cfcbec70b34c0",
+      "rate_error_display": 7.476104563803157e-10,
+      "fano_error_display": 1.619262866392822e-08,
+      "tolerance": "1/10000000"
+    }
+  ],
+  "new_ODE_solves": 0,
+  "new_fits": 0,
+  "new_observations": 0,
+  "parameter_writes": 0,
+  "scope": "Post-hoc read-only exact consistency, not new held-out confirmation",
+  "binary_scope": "JSON hex reconstructed and matched to the exact committed Git object; transcoded connector bytes rejected."
+}

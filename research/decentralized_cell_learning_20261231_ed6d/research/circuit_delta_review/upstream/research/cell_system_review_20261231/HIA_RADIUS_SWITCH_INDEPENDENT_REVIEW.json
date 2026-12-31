@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.cell.radius-switch-independent-review.v1",
+  "status": "passed",
+  "builder_sha256": "84e061915354478d4acabc7770823d08fed25442da13faa3d7cfdd74fbf149bd",
+  "reviewer_sha256": "7fb738c90e17536c1a234b345d699817321fcc07f9278141fa166d3fdd2e08ec",
+  "core_sha256": "2e9299892a6fec746e19ffda9b77e991461ead9eab163d00eab438df77745090",
+  "workload_sha256": "b916d78a2bf437dbd0a15b56beb8bdedb0ede4deec3e2151b928cab7b2b7193b",
+  "baseline_builder_sha256_unchanged": "5689e2edfa6a1d59b718d5e802c421e8dbc7b560128e945e68d2a9f978881b7f",
+  "baseline_core_sha256": "08c24d794a876fff98d6d24d33a4ee9a5e2f60318bf3d88142a34c3f33de0ee8",
+  "operation_count": 26,
+  "operators": [
+    "compare.ne",
+    "const",
+    "int.add.wrap",
+    "int.mul.wrap",
+    "int.sub.checked",
+    "select"
+  ],
+  "operators_subset_of_existing_affine_core": true,
+  "frozen_workload_cases": 512,
+  "independent_unique_cases": 21087,
+  "case_counts": {
+    "returned": 4576,
+    "trapped": 16511
+  },
+  "independent_case_stream_sha256": "4d0109896046ccc1075de3628889bcf7f8c4efb7a77389965f33e8e6b3709a20",
+  "mismatch_count": 0,
+  "composition": {
+    "cases": 1024,
+    "branches": {
+      "d_zero": 671,
+      "zero_output": 530,
+      "d_positive": 353,
+      "positive_output": 494
+    },
+    "maximum_observed_rounding_gap": "34237803991/2147483648",
+    "physical_examples": [
+      {
+        "unit": "1/8",
+        "old_phase_exit": "5/2",
+        "incoming": "21/4",
+        "new_radius": "10",
+        "new_excess": "0",
+        "following_phase_exit": "10"
+      },
+      {
+        "unit": "1/8",
+        "old_phase_exit": "5/2",
+        "incoming": "21/4",
+        "new_radius": "1",
+        "new_excess": "17/4",
+        "following_phase_exit": "25/8"
+      }
+    ],
+    "radius_rounding_counterexample": {
+      "incoming": "1",
+      "original_real_radius": "1/2",
+      "upward_integer_radius": 1,
+      "returned_excess": 0,
+      "actual_excess_above_original_radius": "1/2",
+      "upward_radius_safe_only_when_reference_is_redefined": true,
+      "floor_radius_excess_bound": 1
+    }
+  },
+  "mutations": [
+    {
+      "mutation": "remove_quotient_guard",
+      "arguments": [
+        65536,
+        1,
+        281474976710657,
+        0,
+        0,
+        1
+      ],
+      "correct": {
+        "status": "trapped"
+      },
+      "mutated": {
+        "status": "returned",
+        "values": [
+          281474976710657
+        ]
+      },
+      "detected": true
+    },
+    {
+      "mutation": "remove_side_guard",
+      "arguments": [
+        65536,
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "correct": {
+        "status": "trapped"
+      },
+      "mutated": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      },
+      "detected": true
+    },
+    {
+      "mutation": "remove_orientation_check",
+      "arguments": [
+        65536,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "correct": {
+        "status": "trapped"
+      },
+      "mutated": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "detected": true
+    },
+    {
+      "mutation": "round_down",
+      "arguments": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "correct": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      },
+      "mutated": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "detected": true
+    }
+  ],
+  "bounds": {
+    "maximum_gain_history_product": 1152921504605798400,
+    "maximum_guarded_quotient_product": 1152921504606781440,
+    "maximum_valid_quotient": 17592186044400,
+    "maximum_incoming_and_answer": 18691697672175
+  },
+  "native_admitted": false,
+  "native_executed": false,
+  "agentd_qualified": false,
+  "universal_equivalence_proved": false,
+  "scope": "independent Fraction oracle, local u64 interpreter and finite composition/mutation cases only; no native/VM execution, adoption, RSI or performance claim"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "independent-sequential-usefulness-math-review-v1",
+  "reviewer_task": "/root/chain_audit",
+  "review_mode": "read-only; no source import or experiment rerun",
+  "document": "SEQUENTIAL_USEFULNESS_POWER_ZH.md",
+  "document_sha256": "22871e3ff7f9ae89b7f344968f10ee33130c6b67538a7b4f0f9d256cb1957b0d",
+  "control_source": "growth_controls.py",
+  "control_source_sha256": "d908ee3fd4ca7b972a7f6d3ec1b3a086bde2db8918b1ab71df36c6573ddf9d19",
+  "verdict": "Main requested derivations are mathematically sound under their stated assumptions; two wording clarifications are recommended.",
+  "findings": [
+    {
+      "topic": "Adaptive asymptotic growth",
+      "result": "Correct. Bounded IID scores imply sample mean convergence; clipping is continuous at delta/2 including delta=1; dyadic floor error vanishes. The uniform derivative bound 2 and Cesaro averaging justify replacing predictable bets by delta/2. The log lower bound yields delta^2/4. This is explicitly uncapped, not a 4096-sample guarantee."
+    },
+    {
+      "topic": "Finite-sample power upper bound",
+      "result": "Correct. The full-N IID sign likelihood ratio has second moment (1+delta^2)^N; optional stopping by N and hypothesis-invariant independent randomization remain events in the full experiment. TV is bounded by half the square root of chi-square. The rational geometric bound and outward square comparison yield alpha+3201/1000000=0.028201."
+    },
+    {
+      "topic": "Sufficient bound versus impossibility",
+      "result": "Correct distinction. The negative sufficient log-capital lower bound at 4096 does not prove low power; the separate TV argument bounds any valid test for the fixed tiny-mean sign experiment. The 16384 sufficient example exceeds the source cap and is not represented as executed."
+    },
+    {
+      "topic": "Realization of the sign-score model",
+      "result": "Clarify gamma=0 and rho=0 (hence M=1), with losses (parent,child)=(1,0) or (0,1) and all other observed metadata fixed or hypothesis-invariant. For gamma>0, the displayed normalization cannot attain +1 with L<=M. The existential construction remains valid with gamma=0."
+    },
+    {
+      "topic": "Historical crossing example",
+      "result": "The fixed-account example itself is valid. If it is intended to directly illustrate the existing eight-account mixture, write (3/2)^20/8>40 rather than rely only on (3/2)^20>40. This stronger fact is also true for the chosen 20 observations; the current written/programmed check is only the fixed-account threshold."
+    }
+  ],
+  "new_solver_runs": 0,
+  "new_control_runs": 0,
+  "new_ledger_runs": 0,
+  "production_or_utility_qualification": false
+}
