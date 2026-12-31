@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "bytes": 15539820,
+    "entries": 52,
+    "saved_to_library": true,
+    "sha256": "da4fafb553247758af6dce564fe9626c26946df78cacd77b0583768dbe8a7da3"
+  },
+  "cpu_seconds": 1.378679805,
+  "feature_passes": 1,
+  "features_bitwise_match": true,
+  "fresh_receipts_after_storage_loss": true,
+  "full_forwards": 5,
+  "historical_test_exposed": true,
+  "inputs_unchanged": true,
+  "late_refusal": {
+    "destination_owner_unchanged": true,
+    "failed_candidate_published": false,
+    "native_calls": 9,
+    "start_word": 65536,
+    "status": 4
+  },
+  "materialized_artifacts": [
+    {
+      "all_13_tensors_match": true,
+      "bytes": 1230079,
+      "complete_artifact_byte_identical": true,
+      "materialized_words": 69230,
+      "method": "direct",
+      "native_calls": 10,
+      "other_11_tensors_unchanged": true,
+      "sha256": "6fd4c07838e9bb0e6936dd5138f73418698aae4580a6ea87ba809fc585d5b54c"
+    },
+    {
+      "all_13_tensors_match": true,
+      "bytes": 1232331,
+      "complete_artifact_byte_identical": true,
+      "materialized_words": 69230,
+      "method": "CE",
+      "native_calls": 10,
+      "other_11_tensors_unchanged": true,
+      "sha256": "a5b693c52c0e0e6cde64b71f36018567915961b5a3f2e29df31242099735e564"
+    },
+    {
+      "all_13_tensors_match": true,
+      "bytes": 1232221,
+      "complete_artifact_byte_identical": true,
+      "materialized_words": 69230,
+      "method": "NDU",
+      "native_calls": 10,
+      "other_11_tensors_unchanged": true,
+      "sha256": "8c02ef8cd0c2b348289bbc3c368fad994ed6a0cfe825a28a85029895968d5669"
+    }
+  ],
+  "models": {
+    "CE": {
+      "accuracy": 0.9585477415666095,
+      "all_logits_bitwise_match": true,
+      "correct": 3353,
+      "maximum_absolute_logit_difference": 0.0,
+      "mean_Brier": 0.06527939577574829,
+      "mean_CE": 0.16874449419871754,
+      "samples": 3498,
+      "terminal_NDU": -0.31613299684176766
+    },
+    "NDU": {
+      "accuracy": 0.9588336192109777,
+      "all_logits_bitwise_match": true,
+      "correct": 3354,
+      "maximum_absolute_logit_difference": 0.0,
+      "mean_Brier": 0.06540891731836854,
+      "mean_CE": 0.1675601802419596,
+      "samples": 3498,
+      "terminal_NDU": -0.3137328361994395
+    },
+    "direct": {
+      "accuracy": 0.8539165237278444,
+      "all_logits_bitwise_match": true,
+      "correct": 2987,
+      "maximum_absolute_logit_difference": 0.0,
+      "mean_Brier": 0.25110694547670687,
+      "mean_CE": 0.5732663654171065,
+      "samples": 3498,
+      "terminal_NDU": -0.699509603778894
+    },
+    "unchanged": {
+      "accuracy": 0.8316180674671241,
+      "all_logits_bitwise_match": true,
+      "correct": 2909,
+      "maximum_absolute_logit_difference": 0.0,
+      "mean_Brier": 0.24439522022733137,
+      "mean_CE": 0.5632020933422993,
+      "samples": 3498,
+      "terminal_NDU": -0.7393248596564559
+    }
+  },
+  "native_calls": 39,
+  "new_fit_or_selection": false,
+  "original_lost_receipts_claimed_recovered": false,
+  "production_changes": 0,
+  "protocol_sha256": "e351a4c61103aca70f680399300ed70e57e6d02a225e22358e219b28714cfc1b",
+  "rollback": {
+    "all_13_tensors_restored": true,
+    "complete_logits_bitwise_restored": true,
+    "offline_selector_original": true,
+    "original_artifact_bytes_restored": true
+  },
+  "runtime_binding": {
+    "all_runtime_dependencies_closed": false,
+    "manifest_sha256": "e036c6a863ba6a389b33412e18e8a9868619d7403686c34ec46091fbb7fc0586",
+    "modules": [
+      {
+        "module": "hepta.hia_agent_runner",
+        "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1"
+      },
+      {
+        "module": "hepta.hia_program_selfhost",
+        "sha256": "35969f13533711e821832cec40f0d4d41c3555b05e07b783cbd9956bd30a064d"
+      },
+      {
+        "module": "hepta.native_mapping_identity",
+        "sha256": "e85114ea20081dc97ccca299e80a954c3c2165de63d22b776948a1c4001ff010"
+      },
+      {
+        "module": "hepta.hia_agent_buffers",
+        "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3"
+      }
+    ],
+    "post_import_origins_and_files_verified": true,
+    "pre_import_files_verified": true
+  },
+  "schema": "hepta.wsp.actual-pen-recovery-result.v3",
+  "status": "PASSED_FRESH_REAL_FULL_REPLAY_AND_ROLLBACK",
+  "wall_seconds": 1.9365810239999632
+}
