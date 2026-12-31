@@ -93,3 +93,7 @@ inf L=L(w,μ)−rᵀA⁻¹r/4≥L(w,μ)−‖r‖²/(4κ)。
 下一版算法将从严格可行方向开始，并保留有限的障碍参数、Newton 步数及回溯预算。每次接受的实际浮点点需要通过精确保存矩检查，最终 F32 候选仍要经过原两次投影、两次截断和整数 SSE 评估。保存矩上界与实际 F32 风险分别报告。
 
 标准对数障碍方法背景见 Boyd 与 Vandenberghe，*Convex Optimization*，第 11.2–11.3 节：[作者公开原书](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)。本目录的残差界和曲率下界推导如上，并由公开解析控制与保留的实际原件分别核验。
+
+## 严格入口与有限读出推导
+
+[R10_Strict_Entry_And_Finite_Readout_Bounds_20261231.md](R10_Strict_Entry_And_Finite_Readout_Bounds_20261231.md) 给出共同严格下降入口、最小二乘入口不完备的精确反例、正方向的凸包判据、坐标转换误差界及锚点与双基线的关系。运行 `python3 verify_strict_entry_examples_v1.py` 可用标准库分数运算复核反例；完整输出见 `R10_Strict_Entry_Exact_Examples_20261231.json`。这些是独立的数学推导与合成核验，本轮冻结的 R10 训练协议和候选选择规则保持原样。
