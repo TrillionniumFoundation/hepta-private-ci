@@ -68,4 +68,5 @@ Admission floor 5.5 通过，原设计 floor 6 的失败保留。
 
 - GLOBAL_EXECUTION_SUMMARY_PROJECTION_V1.json：明确标记的结果投影，保留原结果 SHA、严格端点、计数与成本；不是原始回执。
 - ORIGINAL_JOINT_NATIVE_COMPLETE_PUBLIC_PROJECTION_V1.json：原生科学 JSON、operator 成本、成功终态的公开投影；原文字节身份完整，资源私有路径已移除。
-- 全域冻结源码、实际候选私有包、strict 公开包和私有 witness 包均已保存到用户 Library。执行器离线后，精确原字节的 Git 归档需恢复读取再发布，不能凭摘要重造冻结包。
+- 全域冻结源码、实际候选私有包、strict 公开包和私有 witness 包均已保存到用户 Library。执行器恢复后已从 Library 恢复原始包并逐项核对 SHA，构造和 strict 均未重跑。完整冻结源码、原聚合结果、独立 strict 包及图表现归档于 PFT_Rank2_Global_Public_Release_20261231_v1.zip。
+

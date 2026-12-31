@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.fixed-context-envelope-merge.theory.v1",
+  "status": "SOURCE_THEORY_ROOT_REVIEWED_SINGLE_WORDING_CLARIFIED_PENDING_FINAL_ACCEPTANCE",
+  "artifact": {
+    "filename": "FIXED_CONTEXT_AFFINE_ENVELOPE_MERGE_V2_ZH.md",
+    "git_blob": "ce238c68d391f2ad6607306bbf65eb754e6bda87",
+    "utf8_bytes": 13592,
+    "lines": 150,
+    "sha256": null,
+    "sha256_note": "No SHA256 value supplied; immutable Git blob identity is recorded."
+  },
+  "exact_claims": [
+    "Pointwise maximum of finite affine envelopes on one fixed context and domain is their least upper bound and is associative, commutative, and idempotent.",
+    "Exact canonical per-node envelopes are sufficient summaries for append-only max/union merges.",
+    "The current envelope alone cannot support arbitrary deletions: {2} and {2,1} have the same envelope but differ after removing 2.",
+    "Whole immutable-batch withdrawal can use retained per-batch envelopes and unique tags; arbitrary per-line deletion requires finer retained provenance.",
+    "Add/tombstone state may merge by union, but its visible envelope after deletions is not maintained by pointwise maximum alone.",
+    "Fixed caps can make successful completion depend on merge grouping even though the unlimited mathematical result is order independent."
+  ],
+  "counterexamples": [
+    "same parent with a1=1 versus a1=2, u=1/2, incompatible affine coordinate interpretations",
+    "expanding [1/2,1] to [1/4,1] revives the previously dominated line 1/2-u",
+    "removing line 2 from {2} versus {2,1}",
+    "two distinct provenance tags owning the same constant line 2",
+    "one-segment cap with u, 1-u, and dominating constant 2",
+    "adding duplicate valid parameter updates 1+1 violates an upper protection bound 1.5"
+  ],
+  "execution": {
+    "local_tools_used_for_this_theory": false,
+    "real_npz_reads": 0,
+    "new_candidates": 0,
+    "model_forwards": 0,
+    "decoder_runs": 0,
+    "multinode_runs": 0,
+    "network_benchmarks": 0,
+    "byte_benchmarks": 0,
+    "examples_executed": false
+  },
+  "retained_blockers": [
+    "actual constraints must be verified against the same parent, basis, scalar semantics, domain, and positive response normalization",
+    "deletion provenance and history-stability protocol are not implemented",
+    "node serialization, bandwidth, latency, and end-to-end cost are unmeasured",
+    "the resulting stored F32 candidate still requires independent strict constraint and protection checks",
+    "no claim of full-network global optimality or decentralized training convergence"
+  ],
+  "git_mutation_scope": "immutable blob creation only; root retains all tree/commit/ref operations",
+  "revision": {
+    "supersedes_theory_blob": "f23dc3f3f694c98f5dea3d092f78a427da6306e8",
+    "supersedes_identity_blob": "107eac77a3fee79b6f11be884bf85bd836b12610",
+    "change": "Qualify original-line retention to nondegenerate domains and explicitly state equality-at-the-single-point safety for synthesized constant summaries.",
+    "other_text_changed": false
+  }
+}
