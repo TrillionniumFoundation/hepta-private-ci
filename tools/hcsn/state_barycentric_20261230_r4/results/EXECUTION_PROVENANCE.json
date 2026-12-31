@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hcsn.barycentric.execution-provenance.v1",
+  "scientific_source_commit": "c55e33d0433666cfbec1573bfe14aba8e971b7a1",
+  "wrapper_commit": "6f1756628e8ef3e5b053e4259532638eea162c36",
+  "payload_sha256": "2f1cd4f268eb1589390a04a34ad98dd224c7418e557939947065c28bcfbe733e",
+  "payload_bytes": 175205,
+  "request_id": "hcsn-state-barycentric-c55e33-20261230-v1",
+  "provider": "HeptaRuntime ROG CPU fallback",
+  "cloud_scientific_execute_calls": 0,
+  "cloud_runtime_allocated_by_this_task": false,
+  "cloud_plan_status": "NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY",
+  "tomas": "Excluded because another task's original request was unknown; no allocation or cancellation by this task.",
+  "rog_scientific_runs": 1,
+  "rog_job_id": "1a2cbe48e53-13a23-405f",
+  "scientific_execution_id": "e6475acb-cef9-4c54-8ea8-dd6218b12ff5",
+  "actual_rog_launch_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/work/hcsn-audit-3c210f35677b/barycentric_c55e33_v1/cloud_payload.py"
+    ],
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/barycentric_c55e33_v1",
+    "env": {
+      "HCSN_EXECUTION_PROVIDER": "HeptaRuntime ROG CPU fallback"
+    },
+    "idempotency_key": "hcsn-state-barycentric-c55e33-20261230-v1-rog-science",
+    "timeout_seconds": 360,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1610612736,
+    "nice": 10
+  },
+  "parent_limit_scope": "Submitted outer process limits only; actual child affinity, RLIMIT_AS and watchdog have separate receipts.",
+  "termination": {
+    "rog_native_terminal": true,
+    "terminal_publication_confirmed": true,
+    "logs_complete_and_durable": true,
+    "child_wait_reaped": true,
+    "cloud_release": "Not applicable: no cloud runtime allocated"
+  },
+  "scientific_acceptance": false,
+  "overall_receipt_acceptance": false,
+  "saved_data_review_passed": true,
+  "saved_data_review_execution_id": "0ae06726-bd6b-4e6e-8cfe-05e91f33a524",
+  "no_scientific_retry": true,
+  "unchanged_predeclared_gates": true,
+  "separate_costs": {
+    "builder_seconds": 0.07558573600181262,
+    "remote_payload_write_seconds": 0.0034597920021042228,
+    "colab_inventory_seconds": 18.851,
+    "kaggle_inventory_seconds": 3.238,
+    "saved_data_review_seconds": 2.05191450600978,
+    "scope": "Individually observed intervals. No aggregate of all host/model/tool/transport/archive/recovery latency is claimed."
+  },
+  "preparation_readonly_jobs": {
+    "locator": "1a2cbdf1a27-13a23-3fcb",
+    "cli_help": "1a2cbe1f918-13a23-4007",
+    "evaluate_help": "1a2cbe22f05-13a23-4010",
+    "colab_inventory": "1a2cbe28999-13a23-4020",
+    "kaggle_inventory": "1a2cbe29545-13a23-4022",
+    "plan_help": "1a2cbe35b76-13a23-403f",
+    "payload_write": "1a2cbe3853a-13a23-4047",
+    "cloud_plan": "1a2cbe3ecce-13a23-4052"
+  },
+  "postrun_readonly_jobs": {
+    "verbose_summary": "1a2cbe5e239-13a23-407e",
+    "compact_summary": "1a2cbe676b4-13a23-4096",
+    "publication_locator": "1a2cbe8f7d4-13a23-40e8",
+    "review_source_save": "1a2cbeaa24b-13a23-412b",
+    "saved_data_review": "1a2cbeb009c-13a23-413c",
+    "git_preflight": "1a2cbed6552-13a23-419c"
+  },
+  "preparation_error": {
+    "operation": "CLI help with nonabsolute executable",
+    "status": "Rejected before process creation",
+    "scientific_evaluations": 0
+  },
+  "integer_transport": "Native H receipts retained as original UTF-8 JSON text; u64 metadata are not reconstructed via JavaScript Number.",
+  "data_scope": "Original outer ZIP contains all arrays, exact chains and complete requests inside the original inner ZIP; these are not regenerated.",
+  "all_original_goals_closed": false
+}
