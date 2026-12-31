@@ -1,0 +1,317 @@
+{
+  "versions": [
+    "3.45.1",
+    "3.46.1"
+  ],
+  "check": {
+    "model": {
+      "states": 13,
+      "edges": 33,
+      "max_gap": 1
+    },
+    "matched": {
+      "steps": 4,
+      "writes": 3,
+      "votes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        null
+      ],
+      "generation": 2
+    }
+  },
+  "single": {
+    "model": {
+      "states": 13,
+      "edges": 33,
+      "max_gap": 1
+    },
+    "matched": {
+      "steps": 4,
+      "writes": 3,
+      "votes": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        null
+      ],
+      "generation": 2
+    }
+  },
+  "removed": [
+    true,
+    true
+  ],
+  "requests": [
+    {
+      "old": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "ask",
+        1,
+        "ec0f3732ac48f421deaa646a3b72af51",
+        "",
+        [
+          "event",
+          [
+            0,
+            10,
+            2,
+            0,
+            1,
+            2,
+            0,
+            1,
+            10,
+            1
+          ]
+        ],
+        [
+          1,
+          0,
+          0,
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "past": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "done",
+        1,
+        "ec0f3732ac48f421deaa646a3b72af51",
+        "",
+        "07480b6de11a65d580c4637166ccc436",
+        "advance",
+        [
+          1,
+          1,
+          10,
+          "23",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "step": 1,
+      "witness_before_exit": 75,
+      "witness_after_exit": 75,
+      "local_before_exit": 75,
+      "holds": [
+        "skip",
+        "prior_attempt",
+        "expired_reply",
+        "already_consumed"
+      ]
+    },
+    {
+      "old": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "ask",
+        2,
+        "d9efab959df347e2e33dab52e6a792c5",
+        "07480b6de11a65d580c4637166ccc436",
+        [
+          "event",
+          [
+            1,
+            10,
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            10,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          10,
+          "23",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "past": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "done",
+        2,
+        "d9efab959df347e2e33dab52e6a792c5",
+        "07480b6de11a65d580c4637166ccc436",
+        "a35d651055f8f007ce588d92d64c0d59",
+        "advance",
+        [
+          1,
+          2,
+          10,
+          "23",
+          "23",
+          "0",
+          "0"
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "step": 2,
+      "witness_before_exit": 75,
+      "witness_after_exit": 75,
+      "local_before_exit": 75,
+      "holds": [
+        "skip",
+        "prior_attempt",
+        "expired_reply",
+        "already_consumed"
+      ]
+    },
+    {
+      "old": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "ask",
+        3,
+        "63c7e35ecc04f53ce20daae173aa4ade",
+        "a35d651055f8f007ce588d92d64c0d59",
+        [
+          "read",
+          13
+        ],
+        [
+          1,
+          2,
+          10,
+          "23",
+          "23",
+          "0",
+          "0"
+        ]
+      ],
+      "past": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "done",
+        3,
+        "63c7e35ecc04f53ce20daae173aa4ade",
+        "a35d651055f8f007ce588d92d64c0d59",
+        "500831da641a50dfbdf86c29649fea5c",
+        "read",
+        [
+          1,
+          2,
+          10,
+          "23",
+          "23",
+          "0",
+          "0"
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "step": 3,
+      "witness_before_exit": 75,
+      "witness_after_exit": 75,
+      "local_before_exit": 75,
+      "holds": [
+        "skip",
+        "prior_attempt",
+        "expired_reply",
+        "already_consumed"
+      ]
+    },
+    {
+      "old": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "ask",
+        4,
+        "9c2905b5dab4a7d79f84d1a05907feb6",
+        "500831da641a50dfbdf86c29649fea5c",
+        [
+          "revoke",
+          [
+            1,
+            2,
+            10,
+            "23",
+            "23",
+            "0",
+            "0"
+          ]
+        ],
+        [
+          1,
+          2,
+          10,
+          "23",
+          "23",
+          "0",
+          "0"
+        ]
+      ],
+      "past": [
+        "kpair1",
+        "5a989af034a7cc5ecbd140abb9040781",
+        "done",
+        4,
+        "9c2905b5dab4a7d79f84d1a05907feb6",
+        "500831da641a50dfbdf86c29649fea5c",
+        "6d7527d79168a02f1227d007ee07b2cb",
+        "revoked",
+        [
+          2,
+          2,
+          10,
+          "23",
+          "23",
+          "0",
+          "0"
+        ],
+        null
+      ],
+      "step": 4,
+      "witness_before_exit": 75,
+      "witness_after_exit": 75,
+      "local_before_exit": 75,
+      "holds": [
+        "skip",
+        "prior_attempt",
+        "expired_reply",
+        "already_consumed"
+      ]
+    }
+  ]
+}
