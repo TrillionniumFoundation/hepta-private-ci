@@ -2,9 +2,11 @@
 
 **当前建议**　把输入驱动的双状态 HCSN 用作可编辑事件核。短动作使用从 0.1B 实体模型提取的读出。明确需要长期保持的信号采用带冲突和撤销检查的独立记忆。对精确访问记录保留集合对照，只在相同资源下有独立收益时才采用额外 θ 模态。至今未证明开放任务上的通用基座、全模态生成或持续递归自我改进。
 
-本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [36dfe373](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/36dfe373f20fa2e26eaf835b95d5a27e210aa703)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
+本目录是独立研究分支。基线为 [fad954b](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fad954b410ee4e7e320c9e6880d1243e584e5a3a)，主线增量已审至 [190ee351](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/190ee3510770dfcc8a4cbb990c3b9193215584cc)。原模型、失败日志和负对照均保留。以下研究模型没有生产授权。
 
 ## 当前验收进度
+
+[第十七小时核验](CHECKPOINT_17H_ZH.md)覆盖[实体反馈](feedback_zh.md)、[跨题库退化](feedback_sv_zh.md)、[第三来源](ap_results_zh.md)、[多机交付](joinrun_live_zh.md)、[反馈写回](joinrun_bank_zh.md)、[逐题切换](pair_physical_zh.md)与[双模态交付失败](audcard_scores_zh.md)。另见[主线增量审计](route_delta_ZH.md)、[48 列预算证书](route_joint_ZH.md)和[五档交付对照](audcard_gate_rated_zh.md)。后面三项晚于本次清单边界。
 
 [第十六小时核验](CHECKPOINT_16H_ZH.md)涵盖[逐字节逆转与不可达证明](pf_minimum_cpu_zh.md)、[分化](pf_divide_cpu_zh.md)、[反馈长度外推](pf_feedback_cpu_zh.md)、[两图权重回放](sail_physical_zh.md)、[语音预算内失败](pacap_score_zh.md)、[工作簿](japp_cpu_zh.md)与[Android 受限接收](jphone_live_zh.md)。窗口后另有[双语算术留出](gsm_results_zh.md)。
 
