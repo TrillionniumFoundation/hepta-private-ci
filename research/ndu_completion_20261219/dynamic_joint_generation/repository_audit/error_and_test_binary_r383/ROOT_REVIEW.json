@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.r383.canonical-root-audit-review.v1",
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "source_packet": {
+    "blob": "cd5f02f3a1bcf7b224495200e96a3515128725aa",
+    "bytes": 127137,
+    "sha256": "fa9e381f84f6d03c4f91e39375937d4912cbe88d859b94841a45dfad77df6489"
+  },
+  "source_members_full_pin_checked": 23,
+  "root_identity_predicates": 75,
+  "root_semantic_review": "Root read five complete source files and all five semantic notes; accepted bounded error/retry, authorized-read metadata, Bedrock error mapping and test-binary resolution claims. No new deterministic P0/P1 was established in these files.",
+  "new_unique_paths": [
+    "codex-rs/protocol/src/error.rs",
+    "codex-rs/exec-server/src/authorized_read_error.rs",
+    "codex-rs/model-provider/src/amazon_bedrock/error.rs",
+    "codex-rs/utils/cargo-bin/src/lib.rs",
+    "codex-rs/test-binary-support/lib.rs"
+  ],
+  "previous_accepted": 1628,
+  "new_accepted": 1633,
+  "canonical_denominator": 3898,
+  "remaining": 2265,
+  "remaining_pin": {
+    "bytes": 383361,
+    "sha256": "356c72d6f90988316e9cd1710b3cda71e5562261f035e4de2566c33632580789"
+  },
+  "carry_forward": "Only exact path/blob identity is credited. cargo-bin's original 448fe receipt equals the 85f inventory OID and full bytes. No current-main source or test pass is inherited.",
+  "rust_builds": 0,
+  "rust_tests": 0,
+  "science_calls": 0,
+  "noncredited_support": "Source change candidates, compilation owner evidence, notes and external unreviewed test modules are excluded from count."
+}
