@@ -156,11 +156,21 @@ class Owner:
             return dict(cell=row[0], epoch=row[1], model=model.identity, cursor=row[3]), state
 
     def step(self, session, sequence, inputs, *, elapsed=1.):
+        """Compute a leased numerical event outside the database write lock.
+
+        Publish only if its complete session frontier still matches. Concurrent
+        identical events share the first durable result, including after later
+        events advance that episode. Native backends must remain numerical;
+        this optimistic path does not make external side effects retryable.
+        """
         if np.iscomplexobj(inputs):
             raise ValueError("real numeric32 input required before event hashing")
-        x = np.asarray(inputs, dtype="<f8")
+        x = immutable(inputs)
         if type(sequence) is not int or sequence < 0 or not np.isfinite(elapsed):
             raise ValueError("valid event sequence and elapsed required")
+        elapsed = float(elapsed)
+        if not np.isfinite(elapsed):
+            raise ValueError("finite elapsed snapshot required")
         request = hashlib.sha256(x.tobytes()+str((x.shape, float(elapsed))).encode()).hexdigest()
         with self.transaction():
             row, model, state = self._session(session)
@@ -172,11 +182,21 @@ class Owner:
                 return json.loads(previous[1])
             if sequence != state.cursor:
                 raise ValueError("out-of-order event")
-            values, updated, _ = model.step(x, state, elapsed=elapsed, native=self.native)
-            result = dict(session=session, sequence=sequence, epoch=row[1],
-                          model=model.identity, core=model.core_id, values=values.tolist())
-            encoded = json.dumps(result, sort_keys=True, allow_nan=False)
-            raw = encode_state(updated)
+        values, updated, _ = model.step(x, state, elapsed=elapsed, native=self.native)
+        result = dict(session=session, sequence=sequence, epoch=row[1],
+                      model=model.identity, core=model.core_id, values=values.tolist())
+        encoded = json.dumps(result, sort_keys=True, allow_nan=False)
+        raw = encode_state(updated)
+        with self.transaction():
+            current, _, _ = self._session(session)
+            previous = self.db.execute("SELECT input_sha,result FROM events WHERE session=? AND seq=?",
+                                       (session, sequence)).fetchone()
+            if previous:
+                if previous[0] != request:
+                    raise ValueError("same event index with different input")
+                return json.loads(previous[1])
+            if current != row:
+                raise ValueError("episode frontier changed during computation")
             self.db.execute("INSERT INTO events VALUES(?,?,?,?,?,?)",
                             (session, sequence, request, encoded, x.tobytes(), float(elapsed)))
             self.db.execute("UPDATE sessions SET cursor=?,state=?,state_sha=? WHERE id=?",
