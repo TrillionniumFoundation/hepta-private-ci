@@ -1,0 +1,20 @@
+--- reviewed_17be6e.py
++++ frozen_6520fa.py
+@@ -27,7 +27,7 @@
+  result={'schema':'pft.real-prior-source-batch-result.v1','status':'STARTED',
+   'make_attempts':0,'make_returned':0,'verify_attempts':0,'verify_returned':0,
+   'observed_verified_records':0,'flushed_verified_records':0,'complete_pairs':0,'events_fsynced':0,
+-  'model_loads':0,'model_forwards':0,'SVD_calls':0,'solves':0,'physical_workers':0,
++  'model_loads':0,'model_forwards':0,'SVD_calls':0,'solves':0,'physical_distributed_workers':0,
+   'regularizer_applications':0,'source_bookends_match':False,'input_bookends_match':False,
+   'external_scientific_completion_admitted':False}
+  ledger=None;ledger_hash=hashlib.sha256();ledger_bytes=0;budget=None;code=1
+@@ -53,6 +53,8 @@
+                    (resource.RLIMIT_FSIZE,(4<<20,4<<20)),(resource.RLIMIT_NOFILE,(64,64)),(resource.RLIMIT_CORE,(0,0))):
+    need(resource.getrlimit(key)==want,'Actual rlimit')
+   need(len(os.sched_getaffinity(0))==1 and os.getpriority(os.PRIO_PROCESS,0)==15,'One core/nice15')
++  need(len(protocol['sources'])==22 and 'run_real_prior_batch.py' in protocol['sources']
++       and 'run_one_prior_batch.py' in protocol['sources'],'Full frozen source roster')
+   need(sum(len(pin(n,v,2<<20)) for n,v in protocol['sources'].items())<=2<<20,'Total sources')
+   sys.path[:0]=[str(ROOT),str(ROOT/'mathlib')]
+   import numpy as np
