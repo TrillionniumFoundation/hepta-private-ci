@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/candidate/tools/hcsn/chain_history_budget_20261229_a053/history_readout_loader_v1/consume_saved_history.py",
+    "--task-archive",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/inputs/TASK_EDIT_RESULTS.zip",
+    "--field-archive",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/inputs/V32_FIELDS.npz",
+    "--selection",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/inputs/V34_SELECTION.json",
+    "--reference-rows",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/inputs/V36_ROWS.published.json.gz",
+    "--output",
+    "/tmp/a053-owner-restored/readonly-history-consumer-v1/actual-v1/consume/consumption.json"
+  ],
+  "cwd": "/tmp/a053-owner-restored/readonly-history-consumer-v1",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "child_wall_timeout_seconds": 60,
+  "cpu_soft_hard_seconds": [
+    40,
+    45
+  ],
+  "child_address_space_bytes": 1073741824,
+  "file_size_bytes": 16777216,
+  "descriptor_limit": 256,
+  "core_dump_bytes": 0,
+  "one_cpu_affinity": true,
+  "blas_threads": 1,
+  "nice": 15,
+  "cleanup_grace_per_attempt_seconds": 6,
+  "strict_end_to_end_wall_bound_claimed": false,
+  "aggregate_cgroup_memory_claimed": false,
+  "automatic_retry": false
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "a053.readonly-consumer.pre-numerical-controls.v1",
+  "qualification_pass": true,
+  "software_controls": 8,
+  "accepted_reference_controls": 2,
+  "entry_rejections": 6,
+  "loader_load_calls": 0,
+  "numerical_readout_calls": 0,
+  "controls": [
+    {
+      "name": "reference_plain_accepted",
+      "accepted": true,
+      "source_pin": {
+        "bytes": 2417078,
+        "sha256": "9e4c908d02ff4025b078e23309c83935140e870419cf1771de09e52298e4f0b1"
+      },
+      "rows": 1536,
+      "loader_load_calls": 0,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "reference_gzip_accepted",
+      "accepted": true,
+      "source_pin": {
+        "bytes": 377260,
+        "sha256": "983a5fa91e179ef9244f9c80f70d697d27d84216f4558c4b4ee20d7c57a66561"
+      },
+      "rows": 1536,
+      "loader_load_calls": 0,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "task_archive_wrong_identity",
+      "accepted": false,
+      "expected_error": "unsupported original input identity",
+      "observed_error": "unsupported original input identity",
+      "counters": {
+        "read_original": 1,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": {
+        "bytes": 1369222,
+        "sha256": "b6a8d49ccf4b71ef2124eb09a5bd3b715d0b1774262785514126677d97e108e3"
+      },
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "field_archive_wrong_identity",
+      "accepted": false,
+      "expected_error": "unsupported original input identity",
+      "observed_error": "unsupported original input identity",
+      "counters": {
+        "read_original": 2,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": {
+        "bytes": 1942,
+        "sha256": "0923136b009cb283c5fb26efd12ddab3b2861c0fe472703c5b0a2c50fabe4d78"
+      },
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "selection_wrong_identity",
+      "accepted": false,
+      "expected_error": "unsupported original input identity",
+      "observed_error": "unsupported original input identity",
+      "counters": {
+        "read_original": 3,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": {
+        "bytes": 1270,
+        "sha256": "ae99ee06d92d363531d7e224fe7addc001c6bfbc8fb38fede000b51de5de7189"
+      },
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "reference_plain_wrong_identity",
+      "accepted": false,
+      "expected_error": "unsupported original input identity",
+      "observed_error": "unsupported original input identity",
+      "counters": {
+        "read_original": 4,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": {
+        "bytes": 2417078,
+        "sha256": "2576e32cd1be5a8ba6f943b48b43971c1c333fd5639c2b1129f43b0fe645d657"
+      },
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "reference_gzip_wrong_identity",
+      "accepted": false,
+      "expected_error": "unsupported original input identity",
+      "observed_error": "unsupported original input identity",
+      "counters": {
+        "read_original": 4,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": {
+        "bytes": 377260,
+        "sha256": "d043ebbbd2525aba309fcfb2e9f9aeab94f8aed577cf1c49251834c15c861219"
+      },
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    },
+    {
+      "name": "existing_output_not_overwritten",
+      "accepted": false,
+      "expected_error": "output must be new; no implicit retry or overwrite",
+      "observed_error": "output must be new; no implicit retry or overwrite",
+      "counters": {
+        "read_original": 0,
+        "decode_reference": 0,
+        "stored_features": 0,
+        "load_fixed_module": 0
+      },
+      "fixture_pin": null,
+      "output_untouched": true,
+      "numerical_readout_calls": 0
+    }
+  ],
+  "originals_unchanged": true,
+  "predicate_count": 95,
+  "predicate_count_is_not_experiment_count": true,
+  "source_binding_is_execution_attestation": false,
+  "new_trajectories": 0,
+  "new_seeds": 0,
+  "Owner_calls": 0,
+  "automatic_adoption": false,
+  "automatic_retry": false
+}
