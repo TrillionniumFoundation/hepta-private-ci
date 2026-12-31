@@ -1,0 +1,198 @@
+# Extra controller for semantic evidence, bound arithmetic and integer long division.
+fn clockstep(a:u64,b:u64,c:u64) -> (u64) effects(trap) entry(init)
+block init(*)
+  q:u64 = const 16777216
+  shift:u64 = const 24
+  left:u64 = int.sub.checked(q,c)
+  old:u64 = int.mul.checked(a,left)
+  next:u64 = int.mul.checked(b,c)
+  sum:u64 = int.add.checked(old,next)
+  value:u64 = int.shr.checked(sum,shift)
+  ret(value)
+end
+
+# The five planes are signed. Exactly one must be high. Each of the
+# remaining four must also be at least 0.90 from the zero boundary.
+fn operation(src:readbuf,row:usize,col:usize) -> (usize) effects(read,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  jump bit(src,row,col,zero,zero,zero)
+block bit(s:readbuf,r:usize,q:usize,k:usize,count:usize,last:usize)
+  value:u64 = call score(s,k,r,q)
+  min:u64 = const MINIMUM
+  max:u64 = const MAXIMUM
+  low:bool = compare.le(value,min)
+  high:bool = compare.ge(value,max)
+  live:bool = bool.or(low,high)
+  one:usize = const 1
+  z:usize = const 0
+  inc:usize = select(high,one,z)
+  number:usize = int.add.checked(count,inc)
+  selected:usize = select(high,k,last)
+  next:usize = int.add.checked(k,one)
+  branch live advance(s,r,q,next,number,selected) error()
+block advance(a:readbuf,ar:usize,ac:usize,ak:usize,an:usize,as:usize)
+  five:usize = const 5
+  more:bool = compare.lt(ak,five)
+  branch more bit(a,ar,ac,ak,an,as) final(an,as)
+block final(n:usize,kind:usize)
+  unit:usize = const 1
+  ok:bool = compare.eq(n,unit)
+  bad:usize = const 5
+  result:usize = select(ok,kind,bad)
+  ret(result)
+block error()
+  fail:usize = const 5
+  ret(fail)
+end
+
+# Lexicographic comparison on aligned 32-byte, zero-extended decimal vectors.
+fn greater(first:readbuf,second:readbuf,ia:usize,ib:usize) -> (bool) effects(read,trap) entry(init)
+block init(*)
+  n:usize = const 32
+  jump cmp(first,second,ia,ib,n)
+block cmp(a:readbuf,b:readbuf,l:usize,r:usize,i:usize)
+  one:usize = const 1
+  zero:usize = const 0
+  k:usize = int.sub.checked(i,one)
+  left:usize = int.add.checked(l,k)
+  right:usize = int.add.checked(r,k)
+  x:u8 = buffer.load(a,left)
+  y:u8 = buffer.load(b,right)
+  higher:bool = compare.ge(x,y)
+  same:bool = compare.eq(x,y)
+  nonzero:bool = compare.gt(k,zero)
+  more:bool = bool.and(same,nonzero)
+  branch more cmp(a,b,l,r,k) final(higher)
+block final(out:bool)
+  ret(out)
+end
+
+# Find nonzero decimal width. The all-zero accumulator has width zero here.
+fn span(src:readbuf,offset:usize) -> (usize) effects(read,trap) entry(init)
+block init(*)
+  n:usize = const 32
+  jump scan(src,offset,n)
+block scan(s:readbuf,base:usize,i:usize)
+  one:usize = const 1
+  nil:usize = const 0
+  k:usize = int.sub.checked(i,one)
+  at:usize = int.add.checked(base,k)
+  digit:u8 = buffer.load(s,at)
+  z:u8 = const 0
+  empty:bool = compare.eq(digit,z)
+  seek:bool = compare.gt(k,nil)
+  more:bool = bool.and(empty,seek)
+  width:usize = select(empty,nil,i)
+  branch more scan(s,base,k) final(width)
+block final(out:usize)
+  ret(out)
+end
+
+# A single trial subtraction. The scratch remainder starts at dst[68].
+fn subtract(src:readbuf,dst:mutbuf,den:usize,n:usize) -> (bool) effects(read,write,trap) entry(init)
+block init(*)
+  zero:usize = const 0
+  jump loop(src,dst,den,n,zero,zero)
+block loop(s:readbuf,d:mutbuf,off:usize,len:usize,j:usize,c:usize)
+  rem:usize = const 68
+  i:usize = int.add.checked(rem,j)
+  k:usize = int.add.checked(off,j)
+  a:u8 = buffer.load(d,i)
+  b:u8 = buffer.load(s,k)
+  x:usize = int.cast(a) {"mode":"checked"}
+  y:usize = int.cast(b) {"mode":"checked"}
+  one:usize = const 1
+  val:usize = call readcell(s,one,x,y,c)
+  shift:usize = const 4
+  mask:usize = const 15
+  high:usize = int.shr.checked(val,shift)
+  low:usize = bit.and(val,mask)
+  safe:bool = compare.le(high,one)
+  byte:u8 = int.cast(low) {"mode":"checked"}
+  _ = buffer.store(d,i,byte)
+  next:usize = int.add.checked(j,one)
+  branch safe progress(s,d,off,len,next,high) error()
+block progress(ps:readbuf,pd:mutbuf,po:usize,pn:usize,pi:usize,pc:usize)
+  more:bool = compare.lt(pi,pn)
+  branch more loop(ps,pd,po,pn,pi,pc) done(pc)
+block done(carry:usize)
+  nil:usize = const 0
+  paid:bool = compare.eq(carry,nil)
+  ret(paid)
+block error()
+  fail:bool = const false
+  ret(fail)
+end
+
+# Decimal long division. Only address and loop bounds use integer arithmetic.
+# Every trial remainder and increment of quotient goes through readcell.
+fn divide(src:readbuf,dst:mutbuf,num:usize,den:usize,width:usize) -> (u32) effects(read,write,trap) entry(init)
+block init(*)
+  z:usize = const 0
+  widthd:usize = call span(src,den)
+  nonzero:bool = compare.ne(widthd,z)
+  divzero:u8 = const 2
+  branch nonzero bring(src,dst,num,den,width) decline(dst,divzero)
+block bring(s:readbuf,d:mutbuf,x:usize,y:usize,i:usize)
+  one:usize = const 1
+  zero:usize = const 0
+  limit:usize = const 9
+  rem:usize = const 68
+  to:usize = const 69
+  count:usize = const 31
+  at:usize = int.sub.checked(i,one)
+  pi:usize = int.add.checked(x,at)
+  value:u8 = buffer.load(s,pi)
+  _ = buffer.move_within(d,to,rem,count)
+  _ = buffer.store(d,rem,value)
+  jump trial(s,d,x,y,at,zero,limit)
+block trial(ts:readbuf,td:mutbuf,tx:usize,ty:usize,ti:usize,tq:usize,fuel:usize)
+  base:usize = const 68
+  can:bool = call greater(td,ts,base,ty)
+  branch can budget(ts,td,tx,ty,ti,tq,fuel) emit(ts,td,tx,ty,ti,tq)
+block budget(bs:readbuf,bd:mutbuf,bx:usize,by:usize,bi:usize,bq:usize,left:usize)
+  nil:usize = const 0
+  enough:bool = compare.gt(left,nil)
+  branch enough consume(bs,bd,bx,by,bi,bq,left) error()
+block consume(cs:readbuf,cd:mutbuf,cx:usize,cy:usize,ci:usize,cq:usize,cf:usize)
+  start:usize = const 68
+  n:usize = call span(cd,start)
+  safe:bool = call subtract(cs,cd,cy,n)
+  step:usize = const 1
+  reset:usize = const 0
+  ten:usize = const 10
+  updated:usize = call readcell(cs,reset,cq,step,reset)
+  bounded:bool = compare.lt(updated,ten)
+  live:bool = bool.and(safe,bounded)
+  next:usize = int.sub.checked(cf,step)
+  branch live trial(cs,cd,cx,cy,ci,updated,next) error()
+block emit(es:readbuf,ed:mutbuf,ex:usize,ey:usize,ei:usize,eq:usize)
+  output:u8 = int.cast(eq) {"mode":"checked"}
+  _ = buffer.store(ed,ei,output)
+  last:usize = const 0
+  more:bool = compare.gt(ei,last)
+  branch more bring(es,ed,ex,ey,ei) check(ed)
+block check(pd:mutbuf)
+  offset:usize = const 68
+  widthr:usize = call span(pd,offset)
+  empty:usize = const 0
+  exact:bool = compare.eq(widthr,empty)
+  nonintegral:u8 = const 1
+  branch exact final(pd,empty) decline(pd,nonintegral)
+block final(fd:mutbuf,sign:usize)
+  done:u32 = call finish(fd,sign)
+  ret(done)
+block decline(dd:mutbuf,status:u8)
+  p:usize = const 67
+  blank:u8 = const 0
+  first:usize = const 0
+  len:usize = const 66
+  _ = buffer.fill_range(dd,first,len,blank)
+  _ = buffer.store(dd,p,status)
+  ok:u32 = const 0
+  ret(ok)
+block error()
+  fault:u32 = const 2
+  ret(fault)
+end

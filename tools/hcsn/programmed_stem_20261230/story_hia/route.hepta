@@ -1,0 +1,53 @@
+block decide(ds:readbuf,dd:mutbuf,dk:usize,dx:usize,dy:usize,dc:usize)
+  z:u8 = const 0
+  _ = buffer.fill(dd,z)
+  selected:usize = call operation(ds,dk,dc)
+  five:usize = const 5
+  accepted:bool = compare.lt(selected,five)
+  branch accepted record(ds,dd,selected,dx,dy) uncertain()
+block record(rs:readbuf,rd:mutbuf,rk:usize,rx:usize,ry:usize)
+  place:usize = const 66
+  command:u8 = int.cast(rk) {"mode":"checked"}
+  _ = buffer.store(rd,place,command)
+  nil:usize = const 0
+  abstain:bool = compare.eq(rk,nil)
+  branch abstain stop() route(rs,rd,rk,rx,ry)
+block route(ts:readbuf,td:mutbuf,tk:usize,tx:usize,ty:usize)
+  three:usize = const 3
+  prod:bool = compare.eq(tk,three)
+  branch prod times(ts,td,tx,ty) linear(ts,td,tk,tx,ty)
+block times(ms:readbuf,md:mutbuf,mx:usize,my:usize)
+  ans:u32 = call multiply(ms,md,mx,my)
+  ret(ans)
+block linear(ls:readbuf,ld:mutbuf,lk:usize,lx:usize,ly:usize)
+  width:bool = compare.ge(lx,ly)
+  length:usize = select(width,lx,ly)
+  lleft:usize = const 12
+  lright:usize = const 44
+  firstop:usize = const 1
+  plain:bool = compare.eq(lk,firstop)
+  desc:bool = call greater(ls,ls,lleft,lright)
+  order:bool = bool.or(plain,desc)
+  big:usize = select(order,lleft,lright)
+  small:usize = select(order,lright,lleft)
+  four:usize = const 4
+  dividing:bool = compare.eq(lk,four)
+  branch dividing quotient(ls,ld,big,small,length) columns(ls,ld,lk,big,small,length)
+block quotient(qs:readbuf,qd:mutbuf,qx:usize,qy:usize,qn:usize)
+  returned:u32 = call divide(qs,qd,qx,qy,qn)
+  ret(returned)
+block columns(asrc:readbuf,ad:mutbuf,ak:usize,ax:usize,ay:usize,an:usize)
+  unit:usize = const 1
+  kindcode:usize = int.sub.checked(ak,unit)
+  result:u32 = call addsub(asrc,ad,kindcode,an,ax,ay)
+  ret(result)
+block stop()
+  goodstop:u32 = const 0
+  ret(goodstop)
+block uncertain()
+  fault:u32 = const 2
+  ret(fault)
+block bad()
+  rejected:u32 = const 1
+  ret(rejected)
+end
