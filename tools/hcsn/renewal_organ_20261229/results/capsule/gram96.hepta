@@ -1,0 +1,87 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_whitened_write
+fn gram96(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(size)
+block size(data:readbuf,out:mutbuf)
+  n:usize = buffer.len(data)
+  m:usize = buffer.len(out)
+  required:usize = const() {"value":270336}
+  desired:usize = const() {"value":196608}
+  source_ok:bool = compare.eq(n,required)
+  target_ok:bool = compare.eq(m,desired)
+  fits:bool = bool.and(source_ok,target_ok)
+  zero:usize = const() {"value":0}
+  branch fits validate(data,out,zero) reject()
+block validate(x:readbuf,y:mutbuf,pos:usize)
+  word:u64 = buffer.load.u64.le(x,pos)
+  boundary:usize = const() {"value":73728}
+  cap_matrix:u64 = const() {"value":1073741824}
+  cap_parent:u64 = const() {"value":134217728}
+  is_matrix:bool = compare.lt(pos,boundary)
+  cap:u64 = select(is_matrix,cap_matrix,cap_parent)
+  accepted:bool = compare.ge(cap,word)
+  branch accepted advance(x,y,pos) reject()
+block advance(xa:readbuf,ya:mutbuf,at:usize)
+  stride:usize = const() {"value":8}
+  end_at:usize = const() {"value":270336}
+  after:usize = int.add.checked(at,stride)
+  complete:bool = compare.eq(after,end_at)
+  origin:usize = const() {"value":0}
+  branch complete cell(xa,ya,origin,origin,origin) validate(xa,ya,after)
+block cell(i:readbuf,o:mutbuf,r:usize,c:usize,t:usize)
+  bank:usize = const() {"value":73728}
+  start:usize = int.add.checked(bank,c)
+  count:usize = const() {"value":768}
+  limit:usize = int.add.checked(r,count)
+  anchor:u64 = const() {"value":3458764513820540928}
+  branchwork:bool = compare.lt(r,limit)
+  branch branchwork dot(i,o,r,c,t,r,start,limit,anchor) reject()
+block dot(a:readbuf,b:mutbuf,row:usize,col:usize,dest:usize,index:usize,offset:usize,last:usize,sum:u64)
+  f:u64 = buffer.load.u64.le(a,index)
+  g:u64 = buffer.load.u64.le(a,offset)
+  biasf:u64 = const() {"value":536870912}
+  biasg:u64 = const() {"value":67108864}
+  signf:bool = compare.ge(f,biasf)
+  signg:bool = compare.ge(g,biasg)
+  lf:u64 = select(signf,biasf,f)
+  hf:u64 = select(signf,f,biasf)
+  lg:u64 = select(signg,biasg,g)
+  hg:u64 = select(signg,g,biasg)
+  af:u64 = int.sub.checked(hf,lf)
+  ag:u64 = int.sub.checked(hg,lg)
+  magnitude:u64 = int.mul.checked(af,ag)
+  one:u64 = const() {"value":1}
+  clear:u64 = const() {"value":0}
+  sf:u64 = select(signf,one,clear)
+  sg:u64 = select(signg,one,clear)
+  positive:bool = compare.eq(sf,sg)
+  addend:u64 = select(positive,magnitude,clear)
+  subtrahend:u64 = select(positive,clear,magnitude)
+  plus:u64 = int.add.checked(sum,addend)
+  revised:u64 = int.sub.checked(plus,subtrahend)
+  horizontal:usize = const() {"value":8}
+  vertical:usize = const() {"value":2048}
+  next:usize = int.add.checked(index,horizontal)
+  below:usize = int.add.checked(offset,vertical)
+  done:bool = compare.eq(next,last)
+  branch done emit(a,b,row,col,dest,revised) dot(a,b,row,col,dest,next,below,last,revised)
+block emit(inb:readbuf,outb:mutbuf,base:usize,channel:usize,ptr:usize,res:u64)
+  _ = buffer.store.u64.le(outb,ptr,res)
+  length:usize = const() {"value":196608}
+  step:usize = const() {"value":8}
+  width:usize = const() {"value":2048}
+  leading:usize = const() {"value":768}
+  z:usize = const() {"value":0}
+  nextout:usize = int.add.checked(ptr,step)
+  nextpos:usize = int.add.checked(channel,step)
+  advanced:usize = int.add.checked(base,leading)
+  newrow:bool = compare.eq(nextpos,width)
+  nextbase:usize = select(newrow,advanced,base)
+  nextchannel:usize = select(newrow,z,nextpos)
+  finished:bool = compare.eq(nextout,length)
+  branch finished pass() cell(inb,outb,nextbase,nextchannel,nextout)
+block pass()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block reject()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+end
