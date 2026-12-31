@@ -1,0 +1,95 @@
+{
+  "schema": "ndu-websocket-buffer-normal-plan-v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "repository": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "15669799eca2d9583b9b442196fcc28c16cf7b58",
+  "prospective_root": "/data/ndu-api-ws-sse-15669799-282018-v1",
+  "create_only": true,
+  "repo_suffix": "repo",
+  "cwd_suffix": "repo/codex-rs",
+  "target_suffix": "target",
+  "start_after": "capacity chain complete or Root explicit independent scheduling",
+  "source_guards": {
+    "existing_before": "before/codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+    "new_absent": [
+      "codex-rs/codex-api/src/endpoint/responses_websocket_buffer.rs",
+      "codex-rs/codex-api/src/endpoint/responses_websocket_buffer_tests.rs"
+    ],
+    "preserve_sse_after_files": true,
+    "lock_bytes": 419881,
+    "lock_sha256": "70491b899f28f76e53dc901c1263e1a028d5e2decebae9268ce5ff0650d67a23"
+  },
+  "commands": [
+    {
+      "id": "test_api",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-api"
+      ],
+      "h_timeout_seconds": 7200
+    },
+    {
+      "id": "test_websocket_client",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-websocket-client"
+      ],
+      "h_timeout_seconds": 7200,
+      "requires": "test_api accepted"
+    },
+    {
+      "id": "fix_api",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-api"
+      ],
+      "h_timeout_seconds": 3600,
+      "requires": "both tests accepted"
+    },
+    {
+      "id": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "h_timeout_seconds": 900,
+      "requires": "fix accepted"
+    }
+  ],
+  "resources_proposed": {
+    "host": "desktop",
+    "cpu_percent": 200,
+    "memory_max_bytes": 12884901888,
+    "cargo_build_jobs": "2"
+  },
+  "preflight": "实际核工具路径、Rust1.96、完整156源与前像、独立target身份/空间。绝对just路径来自既有desktop观察，须当场核同。此计划不是已绑定H请求。",
+  "runner": {
+    "source": "scripts/run-nextest.py",
+    "profile": "local",
+    "no_fail_fast": true,
+    "default_retries": 1,
+    "slow_timeout": "30s period / terminate-after 2",
+    "new_tests_override": false
+  },
+  "acceptance": [
+    "真实H0/full/durable/dualEOF",
+    "完整stdout/stderr/JUnit/负结果",
+    "两个TEST源码before=after",
+    "FIX/FMT完整diff/最终源范围",
+    "不能仅看磁盘passed字段"
+  ],
+  "restrictions": [
+    "不改锁/features/runner",
+    "不减菜单或改重试/timeout追绿",
+    "不改sandbox环境",
+    "不用capacity target",
+    "不在FIX/FMT后复测",
+    "本轮0H/0Actions dispatch/0ordinary refs"
+  ]
+}
