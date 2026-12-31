@@ -1,0 +1,648 @@
+{
+ "candidates": 1,
+ "default": [
+  {
+   "lpc_early_late_hz": [
+    357,
+    1285,
+    336,
+    1131
+   ],
+   "signal": {
+    "clipped": 0,
+    "dc_abs": 6.5851211547851565e-06,
+    "high_energy_6k_fraction": 9.055412334128549e-09,
+    "peak": 0.8087158203125,
+    "peak_slope": 0.142120361328125,
+    "rms_dbfs": -11.804
+   },
+   "wav_sha256": "04e54022c74c174df1bffb692d7c70aec991aac43578de83e123bda3d2f24c5e",
+   "word": "blue"
+  },
+  {
+   "lpc_early_late_hz": [
+    307,
+    2309,
+    300,
+    2327
+   ],
+   "signal": {
+    "clipped": 0,
+    "dc_abs": 5.750656127929688e-06,
+    "high_energy_6k_fraction": 2.4704247111466826e-08,
+    "peak": 0.8087158203125,
+    "peak_slope": 0.46160888671875,
+    "rms_dbfs": -12.95
+   },
+   "wav_sha256": "0b2cd55aeb5d40d7c3ba72e4f120604283e9ad35a8d91d971d07d9150c87c1c2",
+   "word": "green"
+  },
+  {
+   "lpc_early_late_hz": [
+    569,
+    1756,
+    588,
+    1778
+   ],
+   "signal": {
+    "clipped": 0,
+    "dc_abs": 3.4809112548828124e-07,
+    "high_energy_6k_fraction": 6.937642836558928e-05,
+    "peak": 0.8087158203125,
+    "peak_slope": 0.4969482421875,
+    "rms_dbfs": -14.023
+   },
+   "wav_sha256": "f61a165dfa8075e1aa6263719cb611cd510ff644aabbfd1e47e3b5c6a6794fd9",
+   "word": "red"
+  },
+  {
+   "lpc_early_late_hz": [
+    709,
+    1222,
+    395,
+    2078
+   ],
+   "signal": {
+    "clipped": 0,
+    "dc_abs": 3.0469894409179686e-06,
+    "high_energy_6k_fraction": 0.0010885355347166699,
+    "peak": 0.8087158203125,
+    "peak_slope": 0.39263916015625,
+    "rms_dbfs": -15.166
+   },
+   "wav_sha256": "40096aa3d65a87b96868b8c80b7dc288220b6bf513a6b5d8d4007f7c15bd795f",
+   "word": "white"
+  }
+ ],
+ "development_recordings": 0,
+ "files": {
+  "grid_voice.py": "4f6a33edea0956fa17f19da18e0b67683dbc52969a325e67871589a939371ee6",
+  "grid_voice_check.py": "742666417e6c6c2f07bd18c415393b8acc8a5efb5600f88b1b88ce7f2e7b303a",
+  "grid_voice_lpc.py": "de7e4c3db525a3968ee34eaebbb5f7f5dfcb46fc82c80e800e35eab5f851ab20"
+ },
+ "invalid_rejected": 14,
+ "native": {
+  "assembly_steps": 1272,
+  "build": {
+   "assembly": "f2416a13149f9db2c482b11ef8094d6c8fdc9938be20255bb4297b12cea1c3f5",
+   "checked_core": "43451218763fe076d5b5f19b37c80377fbaed1505c91066d36e90c5d1b807928",
+   "compiler": "9b6605202e8cc906128ad3f68b8ed43ca815486de5002d9afdde536565070991",
+   "elf": "15d1b97bc7adc7130ccf23069544a500a2bcd6894083ac5fcc0183c78d5ebcda",
+   "object": "4f56628e81245060583371ea22d89b1a02dd2aa9657207fecabb5fc69367fd2b",
+   "original": "4f815fbb1a42f8bed6eb1bc82367b23e43ef0ad0",
+   "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+   "target": "x86_64-unknown-linux-gnu",
+   "two_emissions_match_frozen_elf": true
+  },
+  "checked_all_lanes": 25440,
+  "checked_live_lanes": 16536,
+  "native_steps": 2544,
+  "steps_per_pass": 1272,
+  "trace_sha256": "cdbb184daa14b1c4626ba5dc259f8010ec3b966dc09602f70e61915a4ebef5f6",
+  "wave_concat_sha256": "54ade0ed5a86a8cb1df67816daab5fc4cdb350350f157d6b591b77e3c15cd3b7",
+  "waveform_byte_identity": true,
+  "words": 16
+ },
+ "numpy": "2.3.5",
+ "optimizer": false,
+ "probe": {
+  "awgn_15dB": {
+   "abstain": 2,
+   "confusion": [
+    [
+     20,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     17,
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     0,
+     20,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     0
+    ]
+   ],
+   "correct": 77,
+   "trials": 80
+  },
+  "awgn_30dB": {
+   "abstain": 0,
+   "confusion": [
+    [
+     20,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     20,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     20,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     0
+    ]
+   ],
+   "correct": 80,
+   "trials": 80
+  },
+  "awgn_5dB": {
+   "abstain": 16,
+   "confusion": [
+    [
+     20,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     2,
+     0,
+     0,
+     6
+    ],
+    [
+     0,
+     0,
+     20,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     10,
+     10
+    ]
+   ],
+   "correct": 52,
+   "trials": 80
+  },
+  "constant_blue": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "correct": 4,
+   "trials": 16
+  },
+  "direct": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  },
+  "flat": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  },
+  "forced_next": {
+   "abstain": 0,
+   "confusion": [
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "correct": 0,
+   "trials": 16
+  },
+  "mu_law_8bit": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  },
+  "neutral": {
+   "abstain": 0,
+   "confusion": [
+    [
+     1,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     3,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     3,
+     0,
+     0
+    ]
+   ],
+   "correct": 4,
+   "trials": 16
+  },
+  "no_air": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  },
+  "no_voice": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  },
+  "reversed": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ]
+   ],
+   "correct": 12,
+   "trials": 16
+  },
+  "silent": {
+   "abstain": 16,
+   "confusion": [
+    [
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     4
+    ]
+   ],
+   "correct": 0,
+   "trials": 16
+  },
+  "vowel_only": {
+   "abstain": 0,
+   "confusion": [
+    [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     4,
+     0
+    ]
+   ],
+   "correct": 16,
+   "trials": 16
+  }
+ },
+ "profile": "four_isolated_words_v1",
+ "sample_counts": [
+  6400,
+  5840,
+  6960,
+  6240
+ ],
+ "signal_range": {
+  "clipped": [
+   0,
+   0
+  ],
+  "dc_abs": [
+   1.7100367052801724e-07,
+   1.8023138176904966e-05
+  ],
+  "high_energy_6k_fraction": [
+   6.244329014141678e-09,
+   0.0015559058614122072
+  ],
+  "peak": [
+   0.8087158203125,
+   0.8087158203125
+  ],
+  "peak_slope": [
+   0.124420166015625,
+   0.599853515625
+  ],
+  "rms_dbfs": [
+   -15.957,
+   -10.969
+  ]
+ },
+ "style_words": 16,
+ "timing": {
+  "host_control_and_sound": {
+   "max_ms": 16.802070000267122,
+   "median_ms": 8.145944999796484,
+   "samples": 16,
+   "total_ms": 146.4981919989441
+  },
+  "native_control_and_host_sound": {
+   "max_ms": 19.57752199996321,
+   "median_ms": 13.23951099993792,
+   "samples": 16,
+   "total_ms": 225.4119390017877
+  }
+ }
+}
