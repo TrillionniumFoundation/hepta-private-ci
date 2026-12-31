@@ -1,0 +1,724 @@
+name: HIA branch content recovery 015a4f
+on:
+  push:
+    branches:
+      - work/hia-maps-runner-015a4f
+    paths:
+      - .github/workflows/hia-branch-content-recovery-015a4f.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hia-branch-content-recovery-015a4f
+  cancel-in-progress: false
+jobs:
+  recover-fixed-artifact:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Verify original ZIP and recover all pair structures
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          hia_recovery_root="${RUNNER_TEMP}/hia-branch-content-recovery-015a4f"
+          hia_recovery_output="${hia_recovery_root}/evidence"
+          hia_recovery_program="${hia_recovery_root}/recover.py"
+          mkdir -p "${hia_recovery_root}"
+          cat > "${hia_recovery_program}" <<'PY_FIXED_ARTIFACT_RECOVERY_015A4F'
+          #!/usr/bin/env python3
+          """Read one fixed Actions artifact; preserve all pair rows without running its code."""
+          
+          from __future__ import annotations
+          
+          import argparse
+          import base64
+          from datetime import datetime, timezone
+          import gzip
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import shutil
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import zipfile
+          
+          
+          REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+          TRIGGER_REF = "refs/heads/work/hia-maps-runner-015a4f"
+          WORKFLOW_PATH = ".github/workflows/hia-branch-content-recovery-015a4f.yml"
+          SOURCE_RUN = 52892228896
+          SOURCE_HEAD = "70f63fdb704a862f7019bfd6a02b3cfd8d864686"
+          ARTIFACT_ID = 18300820145
+          ARTIFACT_NAME = "hia-branch-content-audit-015a4f-52892228896-1"
+          ARCHIVE_BYTES = 1058626375
+          ARCHIVE_SHA256 = "ef3a2edb0a2b19c388a1bcb1c1242cbca73788e8719683b5fc4603b2ac953b58"
+          BASELINE = "684520506c799cd7ceb5d364c7ac625abdaf68c1"
+          BASELINE_TREE = "b6e88e8180ab72aeacde1dd56922b7e1785fe01f"
+          NATIVE_REFERENCE = "be16cb229fb64ff264adbddd4eab5a8ce27b88ca"
+          NATIVE_TREE = "20646a7382933ae2b82ea12757373992e7b947d8"
+          EXPECTED_PAIRS = 700
+          EXPECTED_TIPS = 340
+          EXPECTED_REFS = 343
+          TOTAL_SECONDS = 24 * 60
+          MAX_MEMBER_BYTES = 128 * 1024 * 1024
+          MAX_SMALL_MEMBER_BYTES = 16 * 1024 * 1024
+          MAX_EXTRACTED_MEMBER_BYTES = 12 * 1024 * 1024 * 1024
+          MAX_DIRECTORY_RANGE_BYTES = 16 * 1024 * 1024
+          MAX_UNIQUE_PATHS = 500000
+          MAX_UNIQUE_STATES = 2000000
+          MAX_UNIQUE_EDGES = 4000000
+          MAX_PAIR_ROWS = 50000000
+          OID = re.compile(r"[0-9a-f]{40}\Z")
+          SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+          PAIR_NAME = re.compile(r"content/comparisons/([0-9a-f]{40})--([0-9a-f]{40})\.json\Z")
+          ROW_KEYS = ["path", "path_base64", "old_mode", "old_oid", "new_mode", "new_oid", "status"]
+          SMALL_MEMBERS = (
+              "execution.json", "content-plan.json", "content/result.json", "content/tip-summary.json",
+              "content/shared-residual-contribution-signatures.json", "content/shared-top-level-subtrees.json",
+              "content/selected-ref-guards.json",
+          )
+          
+          
+          class RecoveryError(RuntimeError):
+              pass
+          
+          
+          class RangeUnsupported(RecoveryError):
+              pass
+          
+          
+          def require(condition, message):
+              if not condition:
+                  raise RecoveryError(message)
+          
+          
+          def utc_now():
+              return datetime.now(timezone.utc).isoformat()
+          
+          
+          def pretty_bytes(value):
+              return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+          
+          
+          def safe_member(name):
+              require(type(name) is str and name and "\\" not in name and "\0" not in name,
+                      "invalid archive member name")
+              pure = PurePosixPath(name)
+              require(not pure.is_absolute() and all(part not in ("", ".", "..") for part in name.split("/")),
+                      "unsafe archive member path")
+              return name
+          
+          
+          def checked_signed_url(value):
+              parts = urllib.parse.urlsplit(value)
+              require(parts.scheme == "https" and parts.hostname and parts.username is None
+                      and parts.password is None and not parts.fragment and parts.port in (None, 443),
+                      "artifact redirect must be an uncredentialed HTTPS URL")
+              require(parts.hostname.endswith(".blob.core.windows.net")
+                      or parts.hostname.endswith(".actions.githubusercontent.com"),
+                      "artifact redirect is outside the expected official storage origins")
+              return value
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          
+          def bounded_response(response, limit):
+              data = response.read(limit + 1)
+              require(len(data) <= limit, "HTTP response exceeds its explicit byte limit")
+              return data
+          
+          
+          def archive_inventory(archive):
+              records = []
+              seen = set()
+              for info in archive.infolist():
+                  name = info.filename.rstrip("/") if info.is_dir() else info.filename
+                  safe_member(name)
+                  require(name not in seen, "duplicate archive member name")
+                  seen.add(name)
+                  require(not info.flag_bits & 1, "encrypted archive members are not accepted")
+                  require(info.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED),
+                          "unexpected archive compression method")
+                  require(info.file_size >= 0 and info.compress_size >= 0 and info.header_offset >= 0,
+                          "negative archive metadata field")
+                  records.append({"name": info.filename, "directory": info.is_dir(), "bytes": info.file_size,
+                                  "compressed_bytes": info.compress_size, "compression": info.compress_type,
+                                  "crc32": f"{info.CRC:08x}", "header_offset": info.header_offset,
+                                  "flag_bits": info.flag_bits, "external_attr": info.external_attr})
+              return records
+          
+          
+          def verify_metadata(value):
+              require(value.get("id") == ARTIFACT_ID and value.get("name") == ARTIFACT_NAME,
+                      "artifact identity differs from the fixed reviewed source")
+              require(value.get("size_in_bytes") == ARCHIVE_BYTES and value.get("expired") is False,
+                      "artifact size differs or artifact has expired")
+              require(value.get("digest") == "sha256:" + ARCHIVE_SHA256, "artifact digest metadata differs")
+              run = value.get("workflow_run", {})
+              require(run.get("id") == SOURCE_RUN and run.get("head_sha") == SOURCE_HEAD,
+                      "artifact source run or commit differs")
+              expected_url = f"https://api.github.com/repos/{REPOSITORY}/actions/artifacts/{ARTIFACT_ID}/zip"
+              require(value.get("archive_download_url") == expected_url, "artifact download endpoint differs")
+              return expected_url
+          
+          
+          class RangeReader(io.RawIOBase):
+              """Bounded, strong-ETag-pinned directory reads; never consumes a 200 fallback body."""
+          
+              def __init__(self, recoverer, url):
+                  self.owner = recoverer
+                  self.url = url
+                  self.position = 0
+                  self.cache = {}
+                  self.block_size = 1024 * 1024
+                  self.received_bytes = 0
+          
+              def readable(self):
+                  return True
+          
+              def seekable(self):
+                  return True
+          
+              def tell(self):
+                  return self.position
+          
+              def seek(self, offset, whence=0):
+                  target = offset if whence == 0 else self.position + offset if whence == 1 else ARCHIVE_BYTES + offset
+                  require(whence in (0, 1, 2) and 0 <= target <= ARCHIVE_BYTES, "invalid archive seek")
+                  self.position = target
+                  return target
+          
+              def read(self, size=-1):
+                  if size is None or size < 0:
+                      size = ARCHIVE_BYTES - self.position
+                  size = min(size, ARCHIVE_BYTES - self.position)
+                  require(size <= MAX_DIRECTORY_RANGE_BYTES, "directory request exceeds its range budget")
+                  blocks = []
+                  left = size
+                  while left:
+                      index = self.position // self.block_size
+                      start = index * self.block_size
+                      if index not in self.cache:
+                          end = min(start + self.block_size, ARCHIVE_BYTES) - 1
+                          require(self.received_bytes + end - start + 1 <= MAX_DIRECTORY_RANGE_BYTES,
+                                  "ZIP directory range byte budget exceeded")
+                          raw = self.owner.range_read(self.url, start, end)
+                          self.cache[index] = raw
+                          self.received_bytes += len(raw)
+                      block = self.cache[index]
+                      offset = self.position - start
+                      take = min(left, len(block) - offset)
+                      require(take > 0, "range reader made no progress")
+                      blocks.append(block[offset:offset + take])
+                      self.position += take
+                      left -= take
+                  return b"".join(blocks)
+          
+          
+          class Tables:
+              """Lossless interning of path bytes, modes, object IDs and pair edge order."""
+          
+              def __init__(self):
+                  self.paths, self.states, self.edges = [], [], []
+                  self.path_ids, self.state_ids, self.edge_ids = {}, {}, {}
+          
+              def intern(self, value, rows, identities, limit):
+                  found = identities.get(value)
+                  if found is not None:
+                      return found
+                  require(len(rows) < limit, "normalized table capacity exceeded; no truncation allowed")
+                  identity = len(rows)
+                  identities[value] = identity
+                  rows.append(value)
+                  return identity
+          
+              def path(self, display, encoded):
+                  require(type(display) is str and type(encoded) is str, "path fields must be strings")
+                  try:
+                      raw = base64.b64decode(encoded, validate=True)
+                  except Exception:
+                      raise RecoveryError("invalid base64 path") from None
+                  require(raw and not raw.startswith(b"/") and b"\0" not in raw
+                          and all(part not in (b"", b".", b"..") for part in raw.split(b"/")),
+                          "invalid original Git path bytes")
+                  require(raw.decode("utf-8", "backslashreplace") == display,
+                          "path display does not represent the original bytes")
+                  return self.intern((display, encoded), self.paths, self.path_ids, MAX_UNIQUE_PATHS)
+          
+              def state(self, mode, oid):
+                  require(type(mode) is str and re.fullmatch(r"[0-7]{6}", mode) is not None
+                          and type(oid) is str and OID.fullmatch(oid) is not None, "invalid Git state")
+                  require((mode == "000000") == (oid == "0" * 40), "absent path state mismatch")
+                  return self.intern((mode, oid), self.states, self.state_ids, MAX_UNIQUE_STATES)
+          
+              def edge(self, row):
+                  require(list(row) == ROW_KEYS, "comparison row fields or order changed")
+                  path = self.path(row["path"], row["path_base64"])
+                  old = self.state(row["old_mode"], row["old_oid"])
+                  new = self.state(row["new_mode"], row["new_oid"])
+                  status = row["status"]
+                  require(status in ("A", "D", "M", "T"), "unexpected comparison status")
+                  require((status != "A" or (row["old_mode"] == "000000" and row["new_mode"] != "000000"))
+                          and (status != "D" or (row["new_mode"] == "000000" and row["old_mode"] != "000000"))
+                          and (status not in ("M", "T") or (row["old_mode"] != "000000" and row["new_mode"] != "000000")),
+                          "comparison status disagrees with path presence")
+                  return self.intern((path, old, new, status), self.edges, self.edge_ids, MAX_UNIQUE_EDGES)
+          
+              def recover_row(self, identity):
+                  path, old, new, status = self.edges[identity]
+                  display, encoded = self.paths[path]
+                  old_mode, old_oid = self.states[old]
+                  new_mode, new_oid = self.states[new]
+                  return dict(zip(ROW_KEYS, (display, encoded, old_mode, old_oid, new_mode, new_oid, status)))
+          
+          
+          class Recoverer:
+              def __init__(self, output, archive_path, token):
+                  self.output, self.archive_path, self.token = output, archive_path, token
+                  for name in ("summary", "tables", "pairs"):
+                      (output / name).mkdir(parents=True, exist_ok=False)
+                  (output / "summary/original/content").mkdir(parents=True)
+                  self.deadline = time.monotonic() + TOTAL_SECONDS
+                  self.opener = urllib.request.build_opener(NoRedirect())
+                  self.etag = None
+                  self.requests, self.reads = [], []
+                  self.member_bytes = 0
+                  self.execution = {
+                      "schema": "hia.fixed-artifact-recovery.v1", "started_at": utc_now(), "status": "RUNNING",
+                      "repository": REPOSITORY, "source_run": SOURCE_RUN, "artifact_id": ARTIFACT_ID,
+                      "expected_archive_bytes": ARCHIVE_BYTES, "expected_archive_sha256": ARCHIVE_SHA256,
+                      "full_archive_sha256_verified": False, "complete_pair_structure_recovered": False,
+                      "repository_code_executed": False, "archive_code_executed": False,
+                      "remote_ref_writes": 0, "merges": 0, "deletes": 0,
+                      "semantic_content_review_complete": False, "whole_hia_complete": False,
+                      "context": {key: os.environ.get(key) for key in (
+                          "GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_RUN_ID",
+                          "GITHUB_RUN_ATTEMPT", "GITHUB_EVENT_NAME", "GITHUB_WORKFLOW_REF")},
+                      "execution_budget_seconds": TOTAL_SECONDS, "disk_before": shutil.disk_usage(output)._asdict(),
+                      "archive_storage": "isolated official-runner temporary file only; never uploaded as a recovery payload",
+                  }
+                  program = Path(__file__).read_bytes()
+                  (output / "summary/recovery-program.py").write_bytes(program)
+                  self.execution["program_sha256"] = hashlib.sha256(program).hexdigest()
+          
+              def remaining(self):
+                  left = self.deadline - time.monotonic()
+                  require(left > 0, "recovery execution budget exhausted")
+                  return left
+          
+              def write_json(self, name, value):
+                  target = self.output / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(pretty_bytes(value))
+          
+              def api(self, suffix, *, redirect=False):
+                  require(suffix.startswith("/") and "?" not in suffix and "#" not in suffix,
+                          "invalid fixed API path")
+                  url = "https://api.github.com/repos/" + REPOSITORY + suffix
+                  request = urllib.request.Request(url, headers={
+                      "Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "hia-read-only-artifact-recovery-015a4f"})
+                  record = {"kind": "official-api", "path": suffix, "method": "GET"}
+                  self.requests.append(record)
+                  try:
+                      response = self.opener.open(request, timeout=min(60, self.remaining()))
+                  except urllib.error.HTTPError as error:
+                      record["status"] = error.code
+                      if redirect and error.code in (302, 303, 307):
+                          location = error.headers.get("Location", "")
+                          error.close()
+                          checked_signed_url(location)
+                          record["redirect_host"] = urllib.parse.urlsplit(location).hostname
+                          record["signed_location_recorded"] = False
+                          return location
+                      error.close()
+                      raise RecoveryError("fixed official API request failed") from None
+                  with response:
+                      record["status"] = response.status
+                      require(not redirect and response.status == 200, "unexpected official API response")
+                      data = bounded_response(response, 2 * 1024 * 1024)
+                  record.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                  try:
+                      return json.loads(data)
+                  except Exception:
+                      raise RecoveryError("official API returned invalid JSON") from None
+          
+              def storage_open(self, url, headers):
+                  checked_signed_url(url)
+                  require("Authorization" not in headers, "credentials must never reach artifact storage")
+                  request = urllib.request.Request(url, headers={"Accept-Encoding": "identity", **headers})
+                  try:
+                      return self.opener.open(request, timeout=min(60, self.remaining()))
+                  except urllib.error.HTTPError as error:
+                      self.requests.append({"kind": "artifact-storage-error", "status": error.code,
+                                            "url_recorded": False, "authorization_sent": False})
+                      error.close()
+                      raise RecoveryError("artifact storage request failed") from None
+                  except Exception:
+                      raise RecoveryError("artifact storage transport failed") from None
+          
+              def pin_etag(self, response):
+                  etag = response.headers.get("ETag", "")
+                  require(etag and not etag.startswith("W/") and len(etag) <= 512,
+                          "artifact storage did not provide a strong bounded ETag")
+                  require(self.etag is None or self.etag == etag, "artifact ETag changed during read")
+                  self.etag = etag
+                  require(response.headers.get("Content-Encoding", "identity") in ("", "identity"),
+                          "artifact transfer encoding changed the archive bytes")
+          
+              def range_read(self, url, start, end):
+                  require(0 <= start <= end < ARCHIVE_BYTES, "invalid archive byte range")
+                  headers = {"Range": f"bytes={start}-{end}"}
+                  if self.etag is not None:
+                      headers["If-Match"] = self.etag
+                  with self.storage_open(url, headers) as response:
+                      record = {"kind": "directory-range", "start": start, "end": end, "status": response.status,
+                                "authorization_sent": False, "url_recorded": False}
+                      self.requests.append(record)
+                      if response.status == 200:
+                          record["body_consumed_bytes"] = 0
+                          raise RangeUnsupported("artifact storage ignored Range; body was closed unread")
+                      require(response.status == 206 and response.headers.get("Content-Range")
+                              == f"bytes {start}-{end}/{ARCHIVE_BYTES}", "artifact Content-Range differs")
+                      self.pin_etag(response)
+                      data = bounded_response(response, end - start + 1)
+                      require(len(data) == end - start + 1, "short artifact range response")
+                      record.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                      return data
+          
+              def download_archive(self, url):
+                  require(shutil.disk_usage(self.archive_path.parent).free > ARCHIVE_BYTES + 256 * 1024 * 1024,
+                          "official runner lacks bounded temporary archive space")
+                  headers = {"If-Match": self.etag} if self.etag else {}
+                  digest, size = hashlib.sha256(), 0
+                  with self.storage_open(url, headers) as response:
+                      require(response.status == 200, "full archive request did not return HTTP 200")
+                      self.pin_etag(response)
+                      length = response.headers.get("Content-Length")
+                      require(length is not None and length.isdecimal() and int(length) == ARCHIVE_BYTES,
+                              "full archive Content-Length differs")
+                      with self.archive_path.open("xb") as target:
+                          while block := response.read(1024 * 1024):
+                              self.remaining()
+                              size += len(block)
+                              require(size <= ARCHIVE_BYTES, "archive download exceeded its fixed size")
+                              digest.update(block)
+                              target.write(block)
+                  require(size == ARCHIVE_BYTES and digest.hexdigest() == ARCHIVE_SHA256,
+                          "complete original ZIP byte count or SHA256 differs")
+                  self.execution.update(full_archive_sha256_verified=True, actual_archive_bytes=size,
+                                        actual_archive_sha256=digest.hexdigest())
+                  self.requests.append({"kind": "complete-archive-stream", "bytes": size,
+                                        "sha256": digest.hexdigest(), "status": 200,
+                                        "authorization_sent": False, "url_recorded": False})
+          
+              def read_member(self, archive, name, *, limit=MAX_MEMBER_BYTES, manifest=None, retain=False):
+                  safe_member(name)
+                  info = archive.getinfo(name)
+                  require(not info.is_dir() and info.file_size <= limit, "selected member exceeds explicit read limit")
+                  require(self.member_bytes + info.file_size <= MAX_EXTRACTED_MEMBER_BYTES,
+                          "selected members exceed the complete recovery byte budget")
+                  self.remaining()
+                  with archive.open(info, "r") as stream:
+                      data = stream.read(limit + 1)
+                      require(len(data) <= limit and not stream.read(1), "selected member exceeds bounded read")
+                  require(len(data) == info.file_size, "selected member size differs from central directory")
+                  self.member_bytes += len(data)
+                  sha = hashlib.sha256(data).hexdigest()
+                  if manifest is not None:
+                      declared = manifest.get(name)
+                      require(declared is not None and declared["bytes"] == len(data) and declared["sha256"] == sha,
+                              "selected member differs from the original manifest")
+                  self.reads.append({"path": name, "bytes": len(data), "sha256": sha,
+                                     "zip_crc_verified": True, "original_manifest_verified": manifest is not None,
+                                     "retained_original_bytes": retain})
+                  if retain:
+                      target = self.output / "summary/original" / name
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(data)
+                  try:
+                      parsed = json.loads(data)
+                  except Exception:
+                      raise RecoveryError("selected JSON member is malformed") from None
+                  return data, parsed
+          
+              def read_manifest(self, archive, inventory):
+                  _, manifest = self.read_member(archive, "manifest.json", limit=MAX_SMALL_MEMBER_BYTES, retain=True)
+                  require(manifest.get("schema") == "hia.branch-inventory-artifact-manifest.v1"
+                          and manifest.get("self_excluded") is True, "original manifest schema changed")
+                  mapping = {}
+                  for row in manifest["files"]:
+                      name = safe_member(row["path"])
+                      require(name not in mapping and type(row["bytes"]) is int and row["bytes"] >= 0
+                              and type(row["sha256"]) is str and SHA256.fullmatch(row["sha256"]),
+                              "invalid or duplicate original manifest row")
+                      mapping[name] = row
+                  actual = {row["name"]: row for row in inventory if not row["directory"] and row["name"] != "manifest.json"}
+                  require(set(mapping) == set(actual), "original manifest does not cover every ZIP payload exactly")
+                  require(all(mapping[name]["bytes"] == row["bytes"] for name, row in actual.items()),
+                          "manifest size differs from central directory")
+                  return mapping
+          
+              def compressed_rows(self, path, rows):
+                  with (self.output / path).open("xb") as raw:
+                      with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=6) as stream:
+                          for row in rows:
+                              stream.write((json.dumps(row, ensure_ascii=True, separators=(",", ":")) + "\n").encode())
+          
+              def recover_structures(self, archive, inventory, manifest):
+                  values = {}
+                  for name in SMALL_MEMBERS:
+                      _, values[name] = self.read_member(archive, name, limit=MAX_SMALL_MEMBER_BYTES,
+                                                        manifest=manifest, retain=True)
+                  result, plan, tips = values["content/result.json"], values["content-plan.json"], values["content/tip-summary.json"]
+                  require(values["execution.json"].get("status") == "PASS_PINNED_TREE_PATH_INVENTORY",
+                          "original execution did not complete the pinned tree inventory")
+                  require(result.get("complete_tree_comparisons") == EXPECTED_PAIRS
+                          and result.get("selected_tip_count") == EXPECTED_TIPS
+                          and result.get("selected_ref_count") == EXPECTED_REFS,
+                          "fixed content inventory counts differ")
+                  require(result.get("baseline") == BASELINE and result.get("baseline_tree") == BASELINE_TREE
+                          and result.get("native_reference") == NATIVE_REFERENCE
+                          and result.get("native_reference_tree") == NATIVE_TREE,
+                          "content inventory fixed source trees differ")
+                  require(result.get("tree_path_inventory_complete") is True
+                          and result.get("semantic_content_review_complete") is False
+                          and result.get("whole_hia_complete") is False
+                          and all(result.get(name) == 0 for name in ("fetched_blobs", "remote_ref_writes", "merges", "deletes")),
+                          "original inventory completion or nonqualification guard differs")
+                  require(len(tips) == EXPECTED_TIPS and len({row["tip"] for row in tips}) == EXPECTED_TIPS,
+                          "tip index is incomplete or duplicated")
+                  require(set(plan["tip_trees"]) == {row["tip"] for row in tips}, "tip index differs from original plan")
+                  require(all(plan["tip_trees"][row["tip"]] == row["tree"] for row in tips), "tip tree differs from plan")
+                  required_commits = {BASELINE, NATIVE_REFERENCE} | {row["tip"] for row in tips}
+                  required_commits.update(base for row in tips for base in row["merge_bases"])
+                  _, graph = self.read_member(archive, "commit-graph.json", manifest=manifest)
+                  require(graph.get("shallow") is False, "original graph was shallow")
+                  nodes = {row["commit"]: row for row in graph["nodes"] if row["commit"] in required_commits}
+                  require(set(nodes) == required_commits, "required merge-base/tip tree metadata is missing")
+                  require(nodes[BASELINE]["tree"] == BASELINE_TREE and nodes[NATIVE_REFERENCE]["tree"] == NATIVE_TREE
+                          and all(nodes[row["tip"]]["tree"] == row["tree"] for row in tips),
+                          "required graph tree differs from pinned summary")
+                  self.write_json("summary/required-commit-tree-map.json", {
+                      "schema": "hia.required-commit-subset.v1", "source_member": "commit-graph.json",
+                      "full_graph_nodes": len(graph["nodes"]), "subset_only_not_complete_dag": True,
+                      "nodes": [nodes[key] for key in sorted(nodes)]})
+                  del graph
+                  tables = Tables()
+                  baseline_raw, baseline = self.read_member(archive, "content/h6-full-file-inventory.json", manifest=manifest)
+                  baseline_records = []
+                  for row in baseline:
+                      require(list(row) == ["path", "path_base64", "mode", "type", "oid"], "baseline inventory fields changed")
+                      require(row["type"] in ("blob", "commit"), "unexpected complete baseline file type")
+                      baseline_records.append((tables.path(row["path"], row["path_base64"]),
+                                               tables.state(row["mode"], row["oid"]), row["type"]))
+                  restored_baseline = [dict(path=tables.paths[path][0], path_base64=tables.paths[path][1],
+                                           mode=tables.states[state][0], type=kind, oid=tables.states[state][1])
+                                       for path, state, kind in baseline_records]
+                  require(pretty_bytes(restored_baseline) == baseline_raw, "baseline normalized round trip changed original bytes")
+                  self.compressed_rows("tables/baseline-files.jsonl.gz", baseline_records)
+                  del baseline, baseline_raw, restored_baseline
+                  comparison_names = sorted(row["name"] for row in inventory if PAIR_NAME.fullmatch(row["name"]))
+                  require(len(comparison_names) == EXPECTED_PAIRS, "complete comparison member count differs")
+                  all_pairs, total_rows, pair_keys, pair_receipts = [], 0, set(), []
+                  for name in comparison_names:
+                      raw, value = self.read_member(archive, name, manifest=manifest)
+                      matched = PAIR_NAME.fullmatch(name)
+                      require(value["old_tree"] == matched[1] and value["new_tree"] == matched[2],
+                              "comparison filename tree identities differ")
+                      require(list(value)[-1] == "rows" and value["path_count"] == len(value["rows"]),
+                              "comparison row count/order differs")
+                      require(value["scope"] == "complete repository; no path filter; no rename heuristic",
+                              "comparison scope differs")
+                      identities = [tables.edge(row) for row in value["rows"]]
+                      paths = [tables.edges[index][0] for index in identities]
+                      require(len(paths) == len(set(paths)), "duplicate path in complete comparison")
+                      total_rows += len(identities)
+                      require(total_rows <= MAX_PAIR_ROWS, "complete pair row budget exceeded; no truncation allowed")
+                      metadata = {key: item for key, item in value.items() if key != "rows"}
+                      restored = dict(metadata, rows=[tables.recover_row(index) for index in identities])
+                      require(pretty_bytes(restored) == raw, "normalized comparison round trip changed original bytes")
+                      all_pairs.append({"source_member": name, "metadata": metadata, "edge_ids": identities})
+                      pair_keys.add((value["old_tree"], value["new_tree"]))
+                      pair_receipts.append({"member": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                                            "path_count": len(identities), "exact_original_json_byte_round_trip": True})
+                  required_pairs = {(BASELINE_TREE, tree) for tree in set(plan["tip_trees"].values()) | {BASELINE_TREE, NATIVE_TREE}}
+                  required_pairs.update((nodes[base]["tree"], row["tree"]) for row in tips for base in row["merge_bases"])
+                  require(pair_keys == required_pairs, "recovered pairs do not exactly cover all required tree and merge-base comparisons")
+                  self.compressed_rows("pairs/comparisons.jsonl.gz", all_pairs)
+                  self.compressed_rows("tables/paths.jsonl.gz", tables.paths)
+                  self.compressed_rows("tables/states.jsonl.gz", tables.states)
+                  self.compressed_rows("tables/edges.jsonl.gz", tables.edges)
+                  self.write_json("summary/pair-round-trip-receipts.json", pair_receipts)
+                  counts = {
+                      "tips": len(tips), "pairs": len(pair_keys), "pair_path_rows": total_rows,
+                      "unique_paths": len(tables.paths), "unique_states": len(tables.states),
+                      "unique_edges": len(tables.edges), "baseline_files": len(baseline_records),
+                      "tips_all_delta_postimages_in_h6": sum(row["all_delta_postimages_already_identical_in_h6"] for row in tips),
+                      "tips_all_residual_postimages_in_be16": sum(row["all_residual_postimages_already_identical_in_be16"] for row in tips),
+                      "tips_with_residual_beyond_h6_and_be16": sum(row["residual_postimages_requiring_review_beyond_h6_and_be16"] > 0 for row in tips),
+                      "frontier_tips_with_residual_beyond_h6_and_be16": sum(row["is_review_frontier_tip"] and row["residual_postimages_requiring_review_beyond_h6_and_be16"] > 0 for row in tips),
+                  }
+                  self.write_json("summary/normalization-schema.json", {
+                      "schema": "hia.lossless-complete-pair-tables.v1", "zero_based_table_ids": True,
+                      "paths.jsonl.gz": ["original display path", "exact original path bytes as base64"],
+                      "states.jsonl.gz": ["six-digit Git mode", "full Git object id"],
+                      "edges.jsonl.gz": ["path_id", "old_state_id", "new_state_id", "original A/D/M/T status"],
+                      "baseline-files.jsonl.gz": ["path_id", "state_id", "original Git type"],
+                      "comparisons.jsonl.gz": "One record per complete original pair: original metadata plus ordered edge_ids.",
+                      "reconstruction": "Restore rows with path,path_base64,old_mode,old_oid,new_mode,new_oid,status in this order; append rows to original metadata; json.dumps(ensure_ascii=False, indent=2) + newline reproduces every original comparison byte.",
+                      "source_blobs_extracted": 0, "original_member_code_executed": False,
+                      "counts": counts, "all_pair_members_exact_byte_round_trip": True,
+                      "baseline_inventory_exact_original_byte_round_trip": True,
+                      "semantic_content_review_complete": False, "merge_authorized": False, "delete_authorized": False,
+                      "whole_hia_complete": False})
+                  self.write_json("summary/initial-triage.json", {
+                      "schema": "hia.pinned-postimage-triage.v1", "counts": counts,
+                      "snapshot_global_holds": result["snapshot_global_holds"],
+                      "selected_ref_mismatch_count": result["selected_ref_mismatch_count"],
+                      "stable_selected_ref_snapshot": result["stable_selected_ref_snapshot"],
+                      "semantic_content_review_complete": False, "merge_authorized": False,
+                      "delete_authorized": False, "whole_hia_complete": False,
+                      "remaining_frontier_tips_smallest_residual_first": sorted(
+                          (row for row in tips if row["is_review_frontier_tip"]
+                           and row["residual_postimages_requiring_review_beyond_h6_and_be16"] > 0),
+                          key=lambda row: (row["residual_postimages_requiring_review_beyond_h6_and_be16"], row["tip"]))})
+                  self.execution.update(complete_pair_structure_recovered=True, complete_original_pair_byte_round_trips=True,
+                                        baseline_inventory_exact_original_byte_round_trip=True,
+                                        selected_member_uncompressed_bytes=self.member_bytes, counts=counts,
+                                        original_snapshot_global_holds=result["snapshot_global_holds"],
+                                        original_selected_ref_mismatch_count=result["selected_ref_mismatch_count"])
+          
+              def run(self):
+                  require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY and os.environ.get("GITHUB_REF") == TRIGGER_REF
+                          and os.environ.get("GITHUB_EVENT_NAME") == "push", "unexpected recovery workflow context")
+                  require(self.token and OID.fullmatch(os.environ.get("GITHUB_SHA", "")), "missing workflow token or commit")
+                  metadata = self.api(f"/actions/artifacts/{ARTIFACT_ID}")
+                  verify_metadata(metadata)
+                  self.write_json("summary/source-artifact-before.json", metadata)
+                  run = self.api(f"/actions/runs/{SOURCE_RUN}")
+                  require(run.get("id") == SOURCE_RUN and run.get("head_sha") == SOURCE_HEAD
+                          and run.get("status") == "completed" and run.get("conclusion") == "success"
+                          and run.get("repository", {}).get("full_name") == REPOSITORY,
+                          "original run identity or success differs")
+                  self.write_json("summary/source-run.json", run)
+                  # First inspect only the central directory with bounded authenticated-origin ranges.
+                  url = self.api(f"/actions/artifacts/{ARTIFACT_ID}/zip", redirect=True)
+                  range_inventory = None
+                  try:
+                      with RangeReader(self, url) as stream, zipfile.ZipFile(stream) as archive:
+                          range_inventory = archive_inventory(archive)
+                      self.execution["directory_range_supported"] = True
+                      self.write_json("summary/range-central-directory.json", range_inventory)
+                  except RangeUnsupported:
+                      self.execution["directory_range_supported"] = False
+                      self.execution["range_fallback_reason"] = "HTTP 200 instead of 206; that response body was not consumed"
+                  # Full SHA256 requires every ZIP byte. Spool once on the official runner, never this workspace.
+                  # All 700 pairs then read this verified file, avoiding repeated network reads or full extraction.
+                  url = self.api(f"/actions/artifacts/{ARTIFACT_ID}/zip", redirect=True)
+                  self.download_archive(url)
+                  with zipfile.ZipFile(self.archive_path) as archive:
+                      inventory = archive_inventory(archive)
+                      if range_inventory is not None:
+                          require(inventory == range_inventory, "central directory changed between Range and complete archive")
+                      self.write_json("summary/archive-central-directory.json", inventory)
+                      manifest = self.read_manifest(archive, inventory)
+                      self.recover_structures(archive, inventory, manifest)
+                  after = self.api(f"/actions/artifacts/{ARTIFACT_ID}")
+                  verify_metadata(after)
+                  self.write_json("summary/source-artifact-after.json", after)
+                  stable_keys = ("id", "name", "size_in_bytes", "digest", "created_at", "expires_at", "workflow_run")
+                  require(all(metadata.get(key) == after.get(key) for key in stable_keys), "artifact identity changed across recovery")
+                  self.execution["status"] = "PASS_FULL_ARCHIVE_HASH_AND_LOSSLESS_PAIR_RECOVERY"
+          
+              def finish(self):
+                  self.execution.update(finished_at=utc_now(), disk_after=shutil.disk_usage(self.output)._asdict())
+                  self.write_json("summary/execution.json", self.execution)
+                  self.write_json("summary/http-requests.json", self.requests)
+                  self.write_json("summary/original-member-selection.json", self.reads)
+                  files = []
+                  for path in sorted(self.output.rglob("*")):
+                      if path.is_file() and path != self.output / "summary/recovery-payload-manifest.json":
+                          raw = path.read_bytes()
+                          files.append({"path": str(path.relative_to(self.output)), "bytes": len(raw),
+                                        "sha256": hashlib.sha256(raw).hexdigest()})
+                  self.write_json("summary/recovery-payload-manifest.json", {
+                      "schema": "hia.artifact-recovery-payloads.v1", "source_artifact_id": ARTIFACT_ID,
+                      "source_archive_sha256": ARCHIVE_SHA256,
+                      "source_archive_full_hash_verified": self.execution["full_archive_sha256_verified"],
+                      "self_excluded": True, "files": files})
+                  keys = ("status", "full_archive_sha256_verified", "directory_range_supported",
+                          "complete_pair_structure_recovered", "counts", "original_snapshot_global_holds",
+                          "original_selected_ref_mismatch_count", "remote_ref_writes", "merges", "deletes",
+                          "semantic_content_review_complete", "whole_hia_complete")
+                  print(json.dumps({key: self.execution.get(key) for key in keys}, sort_keys=True))
+          
+          
+          def main():
+              parser = argparse.ArgumentParser()
+              parser.add_argument("--output", type=Path, required=True)
+              parser.add_argument("--archive", type=Path, required=True)
+              args = parser.parse_args()
+              recoverer = Recoverer(args.output, args.archive, os.environ.get("GITHUB_TOKEN", ""))
+              result = 1
+              try:
+                  recoverer.run()
+                  result = 0
+              except RecoveryError as error:
+                  recoverer.execution.update(status="FAIL_INCOMPLETE_ARTIFACT_RECOVERY", error=str(error))
+              except Exception as error:
+                  # Library/transport exception messages can contain signed URLs: archive only their type.
+                  recoverer.execution.update(status="FAIL_INCOMPLETE_ARTIFACT_RECOVERY", error_type=type(error).__name__)
+              finally:
+                  recoverer.finish()
+              return result
+          
+          
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY_FIXED_ARTIFACT_RECOVERY_015A4F
+          python3 "${hia_recovery_program}" --output "${hia_recovery_output}" --archive "${hia_recovery_root}/original-artifact.zip"
+      - name: Preserve recovery identity, all member metadata, tip index and receipts
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-branch-content-recovery-summary-015a4f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-branch-content-recovery-015a4f/evidence/summary
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+      - name: Preserve complete lossless path, state, edge and baseline dictionaries
+        if: success()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-branch-content-recovery-tables-015a4f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-branch-content-recovery-015a4f/evidence/tables
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Preserve all 700 complete ordered pair vectors
+        if: success()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hia-branch-content-recovery-pairs-015a4f-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-branch-content-recovery-015a4f/evidence/pairs
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
