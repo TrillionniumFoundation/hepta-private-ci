@@ -1,0 +1,57 @@
+{
+  "status": "STATIC_ONLY_NOT_EXECUTED",
+  "lp_calls": 0,
+  "model_calls": 0,
+  "all_four_python_sources_parse": true,
+  "wrapper_and_runtime_byte_identical": true,
+  "exact_and_solver_sources_only_change_fixed_dimensions": true,
+  "input_contract_change": "Skip only dynamic rows whose original exact prediction disagrees with original train label; role/count 234 replaces 256.",
+  "source_pins": {
+    "exact_check.py": {
+      "bytes": 5145,
+      "sha256": "90140c47e878c6b0f4c6223ae8e8825c1637d4332200ddad68499520444d5c20",
+      "git_blob": "9e04b8581629ef7b18ee52db75fbf332b836243a"
+    },
+    "input_contract.py": {
+      "bytes": 5959,
+      "sha256": "6cc4d2981e8bb1301ad27bd41b83a094f99b3532fc76802c30bc04916a6979fb",
+      "git_blob": "c206ae34135ab86925994188c5e40d8abb0db47b"
+    },
+    "run_diagnostic.py": {
+      "bytes": 10964,
+      "sha256": "baa58c85e24bfe8d910e3ac4171647f184af812267f7f41b4a4939f443843930",
+      "git_blob": "8e118ebecdac6400ada63a7aac736a0e9ccd8a50"
+    },
+    "run_once.py": {
+      "bytes": 6590,
+      "sha256": "9dd923387e39310046162387704b16d8785c96377d89c9fe5596779aea240478",
+      "git_blob": "b18d18819f8a0357c72fd63a6c423091db41128e"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3332,
+      "sha256": "33e2aefd83f8f9eb9cc3f073861ebbff489b25685a8f90e2f1d783e3e0577552",
+      "git_blob": "e6894a9d8e6ea0f188af34dfb41f55331c08b107"
+    },
+    "EXECUTION_INTENT.json": {
+      "bytes": 2063,
+      "sha256": "e2a3c526af6c37e577cd277aae35eb7f0de12059719d8e261badd33d7255b6bb",
+      "git_blob": "a0d8b236fc4cb455fb737c2e1eb00142ba8554ef"
+    },
+    "RUNTIME_PIN.json": {
+      "bytes": 1911,
+      "sha256": "8fc51ef14e5e7fb0c47a09bb524cd0014f42a58929c35aef5fbbfc8365b619fc",
+      "git_blob": "7ddaebec907c0ebd48b7c984e2f77fb0e2cae44d"
+    }
+  },
+  "patch": {
+    "bytes": 4911,
+    "sha256": "7004cc7988131aa69edbfbbcd8b007ace636c145a569b1bf94541ec479ddb26f",
+    "git_blob": "0cebc17c9508e65194f2448d01832ae71ad50900"
+  },
+  "source_manifest": {
+    "bytes": 1449,
+    "sha256": "a4b79e86cbafe1c2f582f61dfbda3d2261f48548b10f00de782b6378246c2f32",
+    "git_blob": "e54d58be86ebb30cc01b4745b840b38561f1a95c"
+  },
+  "prior_preparation_failure": "Preparation checker used broad literal 402 replacement affecting a SHA string; scientific source always used word-boundary replacement and remained unchanged. Static assertion fixed; no LP/model executed."
+}
