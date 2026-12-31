@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.r383.FW-interval.source-map.v1",
+  "status": "SOURCE_ONLY",
+  "prior_stage_control_theory": {
+    "blob": "7e0470c861bdb5a8f23eb93e352435713ceab48c",
+    "bytes": 16504,
+    "sha256": "afc01a0efbf9294d7f11f853c58cd1f5f17349c69739a7fecacd94157d0207af"
+  },
+  "prior_independent_review": {
+    "blob": "3e0c0479c037ebf4c6d863241bdc8f69d7312728",
+    "bytes": 5169,
+    "sha256": "682f36e7c83148e26d5cdb7663115c09b9cd3df7d4b0bd7835514d97aa8b0bd3"
+  },
+  "parallel_saved_DAG_source": {
+    "blob": "b1243128cf4280259fb374695ff13e1cca93bed9",
+    "bytes": 181942,
+    "sha256": "9fb008df48c9ac4da79f996c2ac600760d10746814f7bec2d8b5f8862d30ef7a",
+    "changed": false,
+    "input_status": "WAIT_INPUT"
+  },
+  "interfaces": {
+    "prepare_moments": "fixed complete event matrix including random cost, not marginal-only data",
+    "enclose_stage": "original beta/delta profile; rational square check of external psi interval; no sqrt call",
+    "fw_metrics": "coefficient-sign interval FW gap, no midpoint substitution",
+    "propose_or_stop": "exact simplex proposal only; extra constraints not checked",
+    "actual_difference_gain": "actual endpoint difference under whole-domain L",
+    "fixed_gamma_value_gap": "conditional theoretical rate, not an executed optimizer",
+    "recursive_regret": "full-state finite-horizon bounds, exact/optimal continuation contract"
+  },
+  "peer_scope": "conditional_owner_r376 performed narrow paper check of smoothness, Gamma signs, fixed-eta rate and H-domain condition; not full source acceptance",
+  "evidence": {
+    "AST": 0,
+    "imports": 0,
+    "Fraction_spec_execution": 0,
+    "model": 0,
+    "risk": 0,
+    "H": 0,
+    "provider": 0,
+    "ordinary_refs": 0
+  }
+}
