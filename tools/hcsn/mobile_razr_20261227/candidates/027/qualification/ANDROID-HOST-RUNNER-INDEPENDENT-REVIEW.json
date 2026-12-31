@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.027.android-host-runner.independent-source-review.v2",
+  "reviewer": "hexagon_backend_v2",
+  "scope": "Read-only source review of pinned Git blobs. No local compiler, CI execution, SDK, device, ADB or ref operation.",
+  "actual_execution": "NOT_EXECUTED",
+  "reviewed": {
+    "initial_runner": "95bba39c02d67b98c9b572b3bc0a23c1b58828df",
+    "initial_manifest": "7dd89346d1c9488abb5dd8f71fce67f3d6d6d8e6",
+    "current_runner": "9c02a23eed2d0258a80c161d8855c11e8ee58aa2",
+    "current_manifest": "d73857cae4a46a34c848249d4ab48af123d779d8",
+    "current_suite": "3add1347ddc7b43aba16bac84a6f701113f24f2c",
+    "production_wrapper_r2": "2ec74396eb533ebf20fe74f09c6a3e9b2f35488d",
+    "production_decoder": "5b85f31ff4a7b4e2c0e3f9b6e2d82d5729c2fac1",
+    "failure_only_jni": "4b515a9cc6f0b6dbde908554e6f100433350e633",
+    "ports": {
+      "Process": "2c396ebe8b0731ea114acb8a690f9075f6170a4d",
+      "SystemClock": "b221e07d123fd892d5a5a954d5b3fba08b4d7a2a",
+      "Looper": "3fcd287b63b2613ce28639310a9098a484930d17"
+    }
+  },
+  "findings": [
+    {
+      "id": "HOST-JOIN-01",
+      "severity": "test_false_pass_risk",
+      "original": "Owner notification occurs before close invocation; immediately releasing retirement allows a missing join to pass under favorable scheduling.",
+      "resolution": "Current suite keeps retirement latch blocked until actual owner is WAITING/TIMED_WAITING and stack contains both LeasedStemHtpDense.close and java.lang.Thread.join, while close entry count remains zero.",
+      "status": "SOURCE_FIX_REVIEWED; execution pending"
+    },
+    {
+      "id": "HOST-JNI-02",
+      "severity": "validation_gap",
+      "original": "Initial runner omitted -Xcheck:jni.",
+      "resolution": "Current Java invocation includes -Xcheck:jni.",
+      "status": "SOURCE_FIX_REVIEWED; runtime diagnostics not yet observed"
+    },
+    {
+      "id": "HOST-TIMEOUT-03",
+      "severity": "failure_evidence_gap",
+      "original": "Output hashes were placed after timeout raise and omitted for timed-out commands.",
+      "resolution": "Current command function computes output hashes and finish time in finally; subprocess has a new session and timeout sends SIGKILL to its group.",
+      "status": "SOURCE_FIX_REVIEWED; no forced-timeout execution observed"
+    }
+  ],
+  "source_checks": {
+    "real_production_compile_command_has_Xlint_all_Werror": true,
+    "javac_h_generated_native_header_used": true,
+    "actual_JDK_jni_headers_required": true,
+    "production_source_and_test_ports_are_separate_pinned_inputs": true,
+    "AOSP_JSON_is_nine_original_pinned_sources": true,
+    "AOSP_compile_does_not_claim_Werror": true,
+    "failure_fixture_allocation_always_throws_or_returns_zero": true,
+    "failure_fixture_has_no_open_begin_event_or_dense_success_exports": true,
+    "retire_and_close_fixture_always_pending_not_success": true,
+    "synthetic_retained_handles_explicit": true,
+    "real_Java_thread_identity_preserved": true,
+    "fake_Android_UID_and_TID_explicit": true,
+    "relative_System_nanoTime_clock_port_explicit": true,
+    "owner_control_join_outside_cleanupLock_confirmed_in_actual_wrapper": true,
+    "same_owner_pending_close_retry_confirmed_in_actual_wrapper": true,
+    "case_inventory_exact_46_expected": true,
+    "parent_process_group_timeout_cleanup_present": true
+  },
+  "limitations": [
+    "Source flags and planned cases are not execution results. CI remains required.",
+    "Process.myUid is fixture 10000; myTid is Java Thread id, not Linux gettid or Android TID.",
+    "SystemClock is relative System.nanoTime and does not test BOOTTIME or suspend.",
+    "The injected handle is not a real native allocation; tests establish Java refusal/retention/control-thread behavior only.",
+    "The fixture never produces real QNN readiness, tensors, successful dense execution or successful resource cleanup.",
+    "Production wrapper + decoder + interfaces are compiled by this runner; full Android SDK/App lifecycle integration is not.",
+    "Original task-owner survival after task completion and actual retained cleanup scheduling remain OPEN.",
+    "True native retire-borrow/drain concurrency requires the separate production-registry HOST tests and later actual Android lifecycle tests."
+  ],
+  "phone_operations": 0,
+  "app_integration_qualified": false,
+  "actual_qnn_execution": false,
+  "blocking_source_findings_remaining": 0
+}
