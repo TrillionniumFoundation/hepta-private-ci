@@ -216,3 +216,7 @@ impl SequenceReaderHostV2 {
 mod cell_bridge;
 pub use cell_bridge::CellSequenceBridgeErrorV1;
 pub use cell_bridge::CellSequenceDispatchV1;
+
+#[path = "cell_sequence_typed_bridge_v1.rs"]
+mod typed_cell_bridge;
+pub use typed_cell_bridge::CellSequenceTypedDispatchV1;

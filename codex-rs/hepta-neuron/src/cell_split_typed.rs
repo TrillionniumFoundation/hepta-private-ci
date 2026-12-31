@@ -64,6 +64,7 @@ pub(crate) struct DecodedGenesis {
     pub(crate) source_anchor: JournalAnchor,
     pub(crate) source_checkpoint: Digest32,
     pub(crate) checkpoints: Vec<TemporalTraceCheckpointV2>,
+    pub(crate) target_projections: Vec<Vec<usize>>,
 }
 
 impl CellTemporalSplitGenesisV1 {
@@ -209,6 +210,7 @@ impl CellTemporalSplitGenesisV1 {
         let mut cells = BTreeSet::new();
         let mut seen = vec![false; source.definition.native.width];
         let mut checkpoints = Vec::with_capacity(self.targets.len());
+        let mut target_projections = Vec::with_capacity(self.targets.len());
         let binding = self.identity();
         for child in &self.targets {
             let def = &child.definition;
@@ -259,6 +261,7 @@ impl CellTemporalSplitGenesisV1 {
                 indices.push(index);
             }
             checkpoints.push(parent.split_exact(child, &indices, binding)?);
+            target_projections.push(indices);
         }
         read.finish()?;
         if seen.iter().any(|used| !used) {
@@ -272,6 +275,7 @@ impl CellTemporalSplitGenesisV1 {
             source_anchor,
             source_checkpoint: parent.digest(),
             checkpoints,
+            target_projections,
         })
     }
 }

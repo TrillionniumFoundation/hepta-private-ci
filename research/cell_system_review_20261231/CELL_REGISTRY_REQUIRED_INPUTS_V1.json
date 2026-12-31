@@ -1,0 +1,222 @@
+{
+  "schema": "hepta.cell.registry.required-inputs.v1",
+  "kind": "contract_requirement_matrix_not_runtime_configuration",
+  "source_cutoff": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+  "default_registry_installed": false,
+  "creates_live_owner": false,
+  "role_contract": {
+    "families": 7,
+    "roles": 11,
+    "bindings": 17,
+    "kernels_are_not_families": true,
+    "bindings_by_family": {
+      "Perception": [
+        "Representation",
+        "Communication"
+      ],
+      "Memory": [
+        "MemoryRead",
+        "Communication"
+      ],
+      "Prediction": [
+        "Predictor",
+        "Communication"
+      ],
+      "Control": [
+        "Value",
+        "Decision",
+        "Planner",
+        "Router",
+        "Communication"
+      ],
+      "Action": [
+        "ActionProposal",
+        "Communication"
+      ],
+      "Verification": [
+        "Evaluator",
+        "Communication"
+      ],
+      "Learning": [
+        "Plasticity",
+        "Communication"
+      ]
+    }
+  },
+  "required_inputs": [
+    {
+      "id": "authenticated_objective",
+      "value": null,
+      "producer": "ObjectiveRuntimeHost original signed source/profile/context and published RunStart journal",
+      "owner": "AgentdState + original ObjectiveRuntimeHost",
+      "validators": [
+        "AgentdState::require_current_run_start",
+        "AgentdCanonicalObjectiveMaterialV1::require_record",
+        "AgentdCanonicalObjectiveMaterialV1::require_inputs"
+      ],
+      "lifecycle": "Borrow the originals across build_published; do not reconstruct source/profile/context from digests.",
+      "status": "Stage10 source implementation frozen; independent PR gate pending. No installed default Cell provider."
+    },
+    {
+      "id": "complete_typed_population",
+      "value": null,
+      "producer": "Protected host deployment/configuration owner with authenticated exact artifacts",
+      "owner": "The existing host which will own CellPopulationRunV1<W,K>",
+      "required_fields": [
+        "ordered complete partition table",
+        "scope agent_id/cell_id/run_id/principal_digest",
+        "native kernel type and exact configuration",
+        "full NeuronRuntimeConfigV1 and calibration artifacts",
+        "bundle/state-schema/role descriptor/metric-profile digests",
+        "current admitted source frontier",
+        "writer epoch",
+        "maximum records"
+      ],
+      "validators": [
+        "CellPopulationRunV1::open_with_kernel",
+        "CellDefinitionV1::semantic_digest",
+        "CellDefinitionV1::bind_role"
+      ],
+      "lifecycle": "One original writer per file. Production normal-Objective owner registry is not presently configured.",
+      "status": "Missing ordinary production registry selection and lifecycle composition; test role descriptors are not authorization."
+    },
+    {
+      "id": "original_journal_and_witness",
+      "value": null,
+      "producer": "Original host owner/bootstrap with protected paths and independent anchor",
+      "owner": "Original Cell owner; never a second live writer",
+      "required_fields": [
+        "original complete journal",
+        "original witness file/scope/generation",
+        "independently retained expected acknowledged head",
+        "original frozen source and target definitions for split",
+        "original genesis identity",
+        "original monotonic clock epoch"
+      ],
+      "validators": [
+        "CellOwnerJournalV1::open/recover",
+        "CellPopulationRunV1::reopen_with_split_genesis",
+        "CellPopulationRunV1::check_split_projection"
+      ],
+      "lifecycle": "Close original objects before cold reopen; preserve independent witness and original table. Existing Sparse-history process loader is not a second-write shortcut.",
+      "status": "Existing owner APIs plus Stage11 projection observation; deployment inputs remain required."
+    },
+    {
+      "id": "reader_model_and_source",
+      "value": null,
+      "producer": "Existing authenticated artifact/source owner and protected host executable selection",
+      "owner": "LoadedSequenceHeadV1 + immutable admitted FeatureSequenceV3 + SequenceReaderRuntimeV1",
+      "required_fields": [
+        "original artifact file and selected content digest",
+        "selected actual Linux executable digest",
+        "complete source identity/content/mask/coordinates/expiry",
+        "principal/purpose/scope/generation/authority epoch",
+        "encoder/tokenizer/preprocessor/normalizer/quantization identities",
+        "attention work cap",
+        "global readout width and axis",
+        "ordered local projection indices"
+      ],
+      "validators": [
+        "LoadedSequenceHeadV1::load",
+        "SequenceReaderRuntimeV1::bootstrap",
+        "SequenceReaderProviderV1::bind",
+        "CellSequenceProjectedProfileV1::bind",
+        "CellSequenceProjectedProfileV1::bind_split_owner"
+      ],
+      "lifecycle": "Retain exact immutable originals. A new build has its own executable/runtime identity; no latest-tag or source-fingerprint fallback.",
+      "status": "Stage11 typed profile source authored; no production model/calibration chosen by this audit."
+    },
+    {
+      "id": "original_inference_assignment",
+      "value": null,
+      "producer": "Existing inference.control scheduler/admission owner",
+      "owner": "Original DurableInferenceControl",
+      "required_fields": [
+        "already Assigned request",
+        "request_id/reservation_id/worker_id",
+        "actual worker generation and scope",
+        "request payload and semantic plan digest",
+        "absolute Unix deadline and quota reservation"
+      ],
+      "validators": [
+        "recover_neuron_feature_v2",
+        "SequenceReaderHostV2::run_existing_material",
+        "NeuronMicrobatchWorkerV1 original preflight"
+      ],
+      "lifecycle": "No implicit reserve/assign/retry. Original attempts and completion facts decide reconciliation.",
+      "status": "Existing real path retained; Stage11 adds typed consumers only."
+    },
+    {
+      "id": "final_use_and_metrics",
+      "value": null,
+      "producer": "Protected original Unix FinalUse issuer/verifier bootstrap",
+      "owner": "Original UnixFinalUseAuthorizer + original worker + original metrics WAL",
+      "required_fields": [
+        "issuer endpoint and independently selected identity/key epoch",
+        "current revocation state",
+        "original stable metrics file/scope/generation",
+        "independently opened stable attempt file",
+        "host resource sample with its original semantics"
+      ],
+      "validators": [
+        "UnixFinalUseAuthorizer::into_sequence_reader_host",
+        "SequenceReaderHostV2 original acquisition fence",
+        "NeuronMicrobatchWorkerV1 signed grant consumption and revocation fence"
+      ],
+      "lifecycle": "Cell/source/runtime/projection plan binding enters the real grant. No alternate authority, worker or writer is manufactured.",
+      "status": "Fixture uses actual Unix transport with explicit test issuer; production bootstrap still must supply the originals."
+    },
+    {
+      "id": "canonical_and_post_cell_policy",
+      "value": null,
+      "producer": "Original canonical admission/host and post-Cell Generator signing owner",
+      "owner": "Original semaphore permit, RunStart, prefix ports/oracle, Cell run, and learning writer",
+      "required_fields": [
+        "same absolute admission deadline",
+        "original parent cancellation",
+        "actual prefix NDU predecessor",
+        "original CellStepInput",
+        "complete action/candidate mapping",
+        "post-Cell signed V4 intent",
+        "original active learning frontier"
+      ],
+      "validators": [
+        "Stage5 actual prefix bridge",
+        "Stage7 host runner",
+        "Stage8 original request and V4 signing/append",
+        "Stage9 State RunStart and coordinator admission"
+      ],
+      "lifecycle": "Pure worker never holds Cell owner. Recheck currentness at actual consuming boundary; preserve acknowledged receipts on all failures.",
+      "status": "Earlier stages remain separate frozen candidates/gates; Stage11 does not install their default ObjectiveStart caller."
+    },
+    {
+      "id": "physical_effect_clock",
+      "value": null,
+      "producer": "Actual effect executor boundary plus original observer/relationship owner",
+      "owner": "Existing effect owner; not Cell tick/control/Generator clock",
+      "required_fields": [
+        "clock domain/epoch",
+        "actual action boundary timestamp",
+        "original action/command identity",
+        "terminal relation to original signed Decision and Cell source"
+      ],
+      "validators": [
+        "A future explicitly versioned effect/observer relation using original owners"
+      ],
+      "lifecycle": "Do not infer physical action time from a checkpoint, inference deadline or signature timestamp.",
+      "status": "Absent from the inspected current effect receipt contract; not implemented or fabricated by Stage11."
+    }
+  ],
+  "lifecycle_obligations": [
+    "Keep each original live owner in the host registry; never reopen the same active Cell journal to obtain a second owner.",
+    "queue=None after an acquisition/cancellation gap remains UnmeasuredQueueCost and blocks reset while pending; no synthetic zero or implicit cancellation.",
+    "queue=Some plus original durable model result permits readback/late-abstain through the original owner without new model dispatch.",
+    "Historical completed receipt and original genesis remain observable after other partition progress; current writes still need original epoch/frontier/fence admission.",
+    "Full target table and complete projection are required for cold split recovery. Ordinary CJ03 open does not reinterpret a split genesis.",
+    "Projection correctness is coordinate-state correctness only; role metrics, NDU behavior, reward gain and physical effects need separate evidence."
+  ],
+  "gate_status": "authored_not_compiled",
+  "science_calls": 0,
+  "model_calls_during_authoring": 0,
+  "cargo_calls": 0
+}

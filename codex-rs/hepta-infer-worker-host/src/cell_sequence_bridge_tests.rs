@@ -29,6 +29,9 @@ use codex_hepta_neuron::SparseConfig;
 #[path = "cell_sequence_bridge_behavior_tests.rs"]
 mod behavior;
 
+#[path = "cell_sequence_typed_test_support.rs"]
+mod typed;
+
 fn table(reader: &CellSequenceReaderV1<'_>) -> Vec<CellJournalPartitionV1> {
     ["cell", "other-cell"]
         .into_iter()

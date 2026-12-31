@@ -13,6 +13,9 @@ pub(super) struct JournalGenesis<K: CellKernelV1> {
     pub(super) payload: Vec<u8>,
     pub(super) checkpoints: Vec<K::Checkpoint>,
     pub(super) receipt: CellTemporalSplitReceiptV1,
+    pub(super) projection_source_model: Digest32,
+    pub(super) projection_source_width: usize,
+    pub(super) target_projections: Vec<Vec<usize>>,
 }
 
 pub(super) fn header<K: CellKernelV1>(
@@ -55,6 +58,9 @@ impl JournalGenesis<TemporalTraceConfigV2> {
             payload: genesis.payload.clone(),
             checkpoints: decoded.checkpoints,
             receipt,
+            projection_source_model: genesis.source.definition.native.model_digest,
+            projection_source_width: genesis.source.definition.native.width,
+            target_projections: decoded.target_projections,
         })
     }
 }
@@ -129,6 +135,32 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
             max_records,
             Some(bootstrap),
         )
+    }
+
+    /// Compare a complete target and ordered projection against the original
+    /// validated first frame, under this owner's current independent witness.
+    /// This is a lineage observation, not current-use or effect authorization.
+    pub(crate) fn check_split_projection(
+        &self,
+        target: &CellJournalPartitionV1<TemporalTraceConfigV2>,
+        source_model: Digest32,
+        source_width: usize,
+        indices: &[usize],
+    ) -> Result<Digest32, CellExecutionError> {
+        if indices.is_empty() || indices.len() > 256 || !(1..=256).contains(&source_width) {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let receipt = self.split_genesis_receipt()?;
+        let index = self.partition_index(&target.scope)?;
+        let genesis = self.genesis.as_ref().ok_or(CellExecutionError::OperationConflict)?;
+        if &self.specs[index] != target
+            || genesis.projection_source_model != source_model
+            || genesis.projection_source_width != source_width
+            || genesis.target_projections.get(index).map(Vec::as_slice) != Some(indices)
+        {
+            return Err(CellExecutionError::IncompatibleBundle);
+        }
+        Ok(receipt.genesis_digest)
     }
 
     /// Observe the original migration after checking the current independent

@@ -43,6 +43,7 @@ pub use feature_control_v2::recover_neuron_feature_v2;
 mod sequence_host_v2;
 pub use sequence_host_v2::CellSequenceBridgeErrorV1;
 pub use sequence_host_v2::CellSequenceDispatchV1;
+pub use sequence_host_v2::CellSequenceTypedDispatchV1;
 pub use sequence_host_v2::NeuronFeatureAcquisitionFenceErrorV2;
 pub(crate) use sequence_host_v2::SequenceHostMaterialV1;
 pub use sequence_host_v2::SequenceReaderHostErrorV2;

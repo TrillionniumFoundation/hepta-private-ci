@@ -34,6 +34,9 @@ pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
 mod sequence_reader_provider_v1;
 pub use sequence_reader_provider_v1::CellSequenceReaderV1;
 pub use sequence_reader_provider_v1::CellSequenceReadoutV1;
+pub use sequence_reader_provider_v1::CellSequenceProjectedProfileV1;
+pub use sequence_reader_provider_v1::CellSequenceTypedEncoderV1;
+pub use sequence_reader_provider_v1::CellSequenceTypedReaderV1;
 pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
 pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
 pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;
@@ -42,6 +45,7 @@ pub use sequence_reader_provider_v1::SequenceReaderProviderV1;
 
 pub use neuron_microbatch::CellSequenceBridgeErrorV1;
 pub use neuron_microbatch::CellSequenceDispatchV1;
+pub use neuron_microbatch::CellSequenceTypedDispatchV1;
 pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;

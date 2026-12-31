@@ -112,6 +112,21 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, TemporalTraceConfigV2> {
         })
     }
 
+    /// Read-only validation of the exact original source model/shape and the
+    /// local coordinate order. Uses the existing owner after fresh or cold
+    /// genesis open; no caller observation can create a matching journal.
+    /// A subsequent current write still needs the ordinary epoch/frontier gate.
+    pub fn check_split_projection(
+        &self,
+        target: &CellJournalPartitionV1<TemporalTraceConfigV2>,
+        source_model: Digest32,
+        source_width: usize,
+        indices: &[usize],
+    ) -> Result<Digest32, CellExecutionError> {
+        self.partition_index(&target.scope)?;
+        self.journal.check_split_projection(target, source_model, source_width, indices)
+    }
+
     pub fn split_genesis_receipt(&self) -> Result<CellTemporalSplitReceiptV1, CellExecutionError> {
         self.journal.split_genesis_receipt()
     }
