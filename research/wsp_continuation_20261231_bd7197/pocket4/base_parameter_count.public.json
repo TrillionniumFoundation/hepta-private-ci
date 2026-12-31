@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.wsp.actual-base-streaming-custody.v1",
+  "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "manifest_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+  "bytes_hashed": 643835514,
+  "chunk_bytes": 1048576,
+  "started_utc": "2026-12-31T09:34:40.612280+00:00",
+  "ended_utc": "2026-12-31T09:34:42.392872+00:00",
+  "stable_identity": true,
+  "manifest_match": true,
+  "serialized_tensor_count": 170,
+  "serialized_scalar_values": 321908998,
+  "values_by_dtype": {
+    "F16": 321908995,
+    "F32": 3
+  },
+  "values_by_prefix": {
+    "act_head": 198402,
+    "encoder": 306939648,
+    "head": 14175744,
+    "scorer": 592897,
+    "temperature": 3,
+    "type_emb": 2304
+  },
+  "parameter_vs_buffer_classification": {
+    "parameter_scalars": 321908995,
+    "temperature_buffer_scalars": 3,
+    "serialized_scalar_values": 321908998,
+    "common_py_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+    "source_registration": [
+      {
+        "line": 594,
+        "text": "            self.scorer = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(), nn.Linear(d, 1))"
+      },
+      {
+        "line": 595,
+        "text": "            self.act_head = nn.Sequential(nn.Linear(d + 4, 256), nn.GELU(), nn.Linear(256, n_act))"
+      },
+      {
+        "line": 596,
+        "text": "            self.register_buffer(\"temperature\", torch.ones(3))"
+      },
+      {
+        "line": 597,
+        "text": "        if no_init:"
+      },
+      {
+        "line": 598,
+        "text": "            # Only the modules created above are on the meta device; the encoder is already real"
+      },
+      {
+        "line": 601,
+        "text": "                if module is not None:"
+      },
+      {
+        "line": 602,
+        "text": "                    module.to_empty(device=\"cpu\")"
+      },
+      {
+        "line": 603,
+        "text": "            self.temperature = torch.empty_like(self.temperature, device=\"cpu\")"
+      },
+      {
+        "line": 604,
+        "text": "        self.head_checkpointing = False"
+      }
+    ],
+    "explanation": "321908995 counts the F16 model weights; 321908998 includes the three F32 entries of the registered temperature buffer."
+  },
+  "model_imports": 0,
+  "model_loads": 0,
+  "forwards": 0,
+  "copied_model_bytes": 0
+}

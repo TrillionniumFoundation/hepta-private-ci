@@ -1,0 +1,494 @@
+{
+  "audit": {
+    "base_checkpoint": {
+      "bytes_hashed": 643835514,
+      "chunk_bytes": 1048576,
+      "copied_model_bytes": 0,
+      "ended_utc": "2026-12-31T09:34:42.392872+00:00",
+      "forwards": 0,
+      "manifest_match": true,
+      "manifest_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+      "model_imports": 0,
+      "model_loads": 0,
+      "parameter_vs_buffer_classification": {
+        "common_py_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+        "explanation": "321908995 counts the F16 model weights; 321908998 includes the three F32 entries of the registered temperature buffer.",
+        "parameter_scalars": 321908995,
+        "serialized_scalar_values": 321908998,
+        "source_registration": [
+          {
+            "line": 594,
+            "text": "            self.scorer = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(), nn.Linear(d, 1))"
+          },
+          {
+            "line": 595,
+            "text": "            self.act_head = nn.Sequential(nn.Linear(d + 4, 256), nn.GELU(), nn.Linear(256, n_act))"
+          },
+          {
+            "line": 596,
+            "text": "            self.register_buffer(\"temperature\", torch.ones(3))"
+          },
+          {
+            "line": 597,
+            "text": "        if no_init:"
+          },
+          {
+            "line": 598,
+            "text": "            # Only the modules created above are on the meta device; the encoder is already real"
+          },
+          {
+            "line": 601,
+            "text": "                if module is not None:"
+          },
+          {
+            "line": 602,
+            "text": "                    module.to_empty(device=\"cpu\")"
+          },
+          {
+            "line": 603,
+            "text": "            self.temperature = torch.empty_like(self.temperature, device=\"cpu\")"
+          },
+          {
+            "line": 604,
+            "text": "        self.head_checkpointing = False"
+          }
+        ],
+        "temperature_buffer_scalars": 3
+      },
+      "schema": "hepta.wsp.actual-base-streaming-custody.v1",
+      "serialized_scalar_values": 321908998,
+      "serialized_tensor_count": 170,
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "stable_identity": true,
+      "started_utc": "2026-12-31T09:34:40.612280+00:00",
+      "values_by_dtype": {
+        "F16": 321908995,
+        "F32": 3
+      },
+      "values_by_prefix": {
+        "act_head": 198402,
+        "encoder": 306939648,
+        "head": 14175744,
+        "scorer": 592897,
+        "temperature": 3,
+        "type_emb": 2304
+      }
+    },
+    "checkpoints": [
+      {
+        "bytes": 9572,
+        "mtime_utc": "2026-10-07T02:11:42.126176+00:00",
+        "parameters": 2313,
+        "role": "parent",
+        "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+        "tensors": [
+          {
+            "dtype": "F32",
+            "name": "model.scorer.1.A",
+            "shape": [
+              2,
+              768
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.1.B",
+            "shape": [
+              4,
+              2
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.3.A",
+            "shape": [
+              1,
+              768
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.3.B",
+            "shape": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "bytes": 9988,
+        "mtime_utc": "2026-11-04T22:17:07.072894+00:00",
+        "parameters": 2379,
+        "role": "child",
+        "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+        "tensors": [
+          {
+            "dtype": "F32",
+            "name": "model.act_head.2.A",
+            "shape": [
+              1,
+              64
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.act_head.2.B",
+            "shape": [
+              2,
+              1
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.1.A",
+            "shape": [
+              2,
+              768
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.1.B",
+            "shape": [
+              4,
+              2
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.3.A",
+            "shape": [
+              1,
+              768
+            ]
+          },
+          {
+            "dtype": "F32",
+            "name": "model.scorer.3.B",
+            "shape": [
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "fresh_watch_capture": {
+      "active_own_sockets_after_stop": 0,
+      "allowed_comparison_artifacts": [
+        "parent",
+        "child"
+      ],
+      "broker_orders_allowed": false,
+      "client_id": 62531,
+      "counts": {
+        "END": 1,
+        "FAILURE": 54,
+        "HEADER": 1,
+        "QUOTE": 1098
+      },
+      "current_complete_claim": true,
+      "cycle_id": "obs-wsp-bd719729-20261231",
+      "diagnostic_parse_failures": 0,
+      "elapsed_seconds": 1200.5566241560155,
+      "failure_reasons": {
+        "AUTHORITATIVE_QUOTE_STALE": 54
+      },
+      "forced_kills": 0,
+      "global_service_changes": 0,
+      "gradient_steps": 0,
+      "job_id": "1a2cb624fd6-13a23-2ec7",
+      "labels_for_fit_selection_or_edit_planning": false,
+      "model_forward_calls": 0,
+      "native_revoke_accepted": true,
+      "native_watch_generation": 1,
+      "own_children_returncodes": {
+        "common-collector": 0,
+        "execution": 0,
+        "gateway": 0
+      },
+      "owned_pids_gone": true,
+      "phase": "COMPLETE_REVOKED_REAPED",
+      "planned_seconds": 1200,
+      "production_default_source": false,
+      "production_recovery_performed": false,
+      "quote_ttl_ms": 5000,
+      "sample_role": "SEALED_FUTURE_EVALUATION_ONLY",
+      "source_bytes": 556026,
+      "source_sha256": "991b5468617b85707b767efc815f435cf7cf336aef14e5d7f91ba962d810bc1c",
+      "unique_quote_timestamps": 621,
+      "valid_capture_ratio": 0.953125
+    },
+    "future_freeze": {
+      "broker_orders": 0,
+      "construction_exclusion_counts": {},
+      "dataset_digest": "8af3141c98ebd204c90d6875f5e56558127d835505163890987f5bf45512676a",
+      "eligible_horizon_rows": 194,
+      "frozen_at_ms": 1798709844612,
+      "frozen_file_pins": [
+        {
+          "bytes": 1116555,
+          "name": "dataset.json",
+          "sha256": "b51b0c4f3818327fc729785c604c83b653753df1a28bac1dad047c317dc88ca5"
+        },
+        {
+          "bytes": 148048,
+          "name": "rows.json",
+          "sha256": "e6ef1ea32acf00fc10f680bce260010cd34bea7af963de647150e01e07721bbe"
+        },
+        {
+          "bytes": 1838,
+          "name": "receipt.json",
+          "sha256": "e21b578d8d013a33db9594d3a25859acdf54461afdc2bdd6600352e700f7b9d7"
+        }
+      ],
+      "gradient_steps": 0,
+      "independent_observations_claimed": false,
+      "label_reason_counts": {
+        "OBSERVED": 85,
+        "OUTCOME_MISSING": 22,
+        "OUTCOME_NOT_MATURE": 87
+      },
+      "mature_rows": 85,
+      "mature_rows_by_horizon": {
+        "300": 65,
+        "900": 20
+      },
+      "model_outputs": 0,
+      "observed_label_coverage": 0.4381443298969072,
+      "phase": "COMPLETE_EVALUATION_ONLY",
+      "pnl_or_trading_efficacy_claimed": false,
+      "primary_300s_observed_label_coverage": 0.6701030927835051,
+      "row_exclusion_counts": {
+        "MISSING_OR_GAPPED_OUTCOME": 22,
+        "OUTCOME_OVERLAPS_RESERVED_FUTURE": 87
+      },
+      "rows_digest": "fb8ae3d85f3fcdc644f4d6207632f8715a44ce52bc8889058ef1f298edf61f94",
+      "sample_role": "SEALED_FUTURE_EVALUATION_ONLY",
+      "sampled_anchors": 102,
+      "samples": 97,
+      "secondary_900s_observed_label_coverage": 0.20618556701030927,
+      "source_unique_quotes": 621
+    },
+    "host": "pocket4",
+    "limits": [
+      "The full base checkpoint bytes are verified; the paired forward worker was never dispatched because the unchanged original resource guard rejected admission.",
+      "321908995 F16 model-weight scalars plus three F32 registered temperature-buffer values explain 321908998 serialized values.",
+      "No new parent/child prediction, accuracy, NLL, profit, or NDU improvement is available. A failed admission is not a numerical model-quality result.",
+      "54 stale-quote failures remain in the source record; successful collection is not a claim of zero source failures.",
+      "The 85 matured horizon rows overlap in time; no independent-sample or confidence-interval claim is made.",
+      "The two checkpoint identities were frozen before capture; the explicit metrics method was declared during capture, before target or model-output inspection.",
+      "Scorer and ACT/ESCALATE tensors do not establish FP/Reset, Call/Put, Belief, Continuation Q, or NDU semantic weight-address mappings.",
+      "The isolated WATCH cycle does not repair production restart/catchup or missing authoritative E5 terminal evidence."
+    ],
+    "observed_utc": "2026-12-31T08:57:35.446573+00:00",
+    "paired_evaluation": {
+      "all_owned_evaluation_processes_gone": true,
+      "automatic_retry": false,
+      "completed_rows": 0,
+      "declared_metrics": [
+        "PRICE accuracy, FP32 probability NLL/Brier",
+        "FP64 logsumexp CE diagnostic",
+        "ACT/ESCALATE correctness of frozen parent answer",
+        "same-row paired differences"
+      ],
+      "dispatch_entered": false,
+      "dispatch_intent_exists": false,
+      "eligible_rows": 85,
+      "formal_attempt_exit_code": 1,
+      "formal_attempt_job_id": "1a2cb776deb-13a23-312e",
+      "formal_available_bytes": 4302426112,
+      "full_memory_psi": {
+        "avg10": 0.44,
+        "avg60": 0.14
+      },
+      "guard_source_unchanged": true,
+      "minimum_available_bytes": 8589934592,
+      "model_forward_calls": 0,
+      "model_forward_coverage": 0.0,
+      "model_forward_failures": null,
+      "model_forwards": 0,
+      "model_quality_gain": null,
+      "parent_ACT_is_frozen_before_child_load": true,
+      "phase": "BLOCKED_BEFORE_DISPATCH_BY_ORIGINAL_RESOURCE_GUARD",
+      "planned_model_forwards": 170,
+      "probe_available_bytes": 4107014144,
+      "protocol_sha256": "bdb6f520dc0beb96223f61a4cb861123043c7e739d2a160fa82230b2097e3082",
+      "quality_result_available": false,
+      "reasons": [
+        "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+        "HOST_FULL_MEMORY_PSI_PRESSURE"
+      ],
+      "worker_directory_exists": false,
+      "worker_handle": false,
+      "worker_task_exists": false
+    },
+    "production_feed": {
+      "causal_chain": "catchup gate prevents execution readiness; gateway cannot publish tools socket; quote collector cannot connect",
+      "current_execution_restart_count": 11930,
+      "e5_current_log_branch_independently_proven": false,
+      "e5_prior_audit_context": "accepted lifecycle missing authoritative terminal evidence",
+      "execution_diagnostic": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+      "execution_service_exit_status": 6,
+      "fresh_quotes_in_two_completed_recent_segments": 0,
+      "gateway_diagnostic": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT",
+      "native_tools_socket_absent": true,
+      "original_owner_terminal_evidence_fabricated": false,
+      "production_recovery_performed": false,
+      "socket_connect_failures_per_completed_segment": [
+        362,
+        362
+      ]
+    },
+    "safety_boundaries": {
+      "broker_orders": 0,
+      "checkpoint_hashes_unchanged_at_end": true,
+      "global_service_mutations": 0,
+      "gradient_steps": 0,
+      "live_trainer_config_changes": 0,
+      "original_E5_guard_changes": 0,
+      "original_manual_hold_overridden": false,
+      "period_identity_unchanged_at_end": true,
+      "production_weight_changes": 0,
+      "unrelated_processes_stopped": false
+    },
+    "schema": "hepta.wsp.pocket4-current-audit.bd719729.v1",
+    "trading_cost_availability": {
+      "authoritative_fill_and_execution_prices": "NOT_COLLECTED",
+      "bid_ask_quote_spread": "AVAILABLE",
+      "commissions_and_rebates": "NOT_PROVIDED",
+      "fees_or_slippage_assumed_zero": false,
+      "latency_slippage_market_impact": "NOT_IDENTIFIED",
+      "net_PnL_or_NDU_global_gain": null,
+      "position_size_and_capacity": "NOT_DEFINED"
+    },
+    "training": {
+      "active_training_worker": false,
+      "canonical_agentd_owner_connected": false,
+      "current_blockers": [
+        "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+        "HOST_FULL_MEMORY_PSI_PRESSURE",
+        "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+      ],
+      "job_counts": {
+        "ADMITTED": 0,
+        "COMPLETED": 114,
+        "FAILED": 2,
+        "RUNNING": 0
+      },
+      "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+      "latest_candidate_registration_is_performance_result": false,
+      "resident_trainer_guard_is_not_gradient_worker": true,
+      "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+    },
+    "updated_utc": "2026-12-31T09:41:00.369990+00:00",
+    "watch_requalification": {
+      "canonical_execution_binary_reproduced": true,
+      "execution_binary_sha256": "b54a755f8e46ef1f5b7c0e5fed1cf944653970a3ece2521f35c30932b3703f71",
+      "new_receipt_sha256": "6cd2800d22e808767838adb9e7b72959b4e258b6d5d3a56589f5b153b9c693e4",
+      "old_failure_preserved": true,
+      "orders": 0,
+      "owner_fixture_sha256": "6c5002e359902dbf3c38ac41bb0a2962f43c253ff4808a01bdf2a43d29260b7d",
+      "prior_prepare_failed": "FileNotFoundError: archived six-scenario owner fixture receipt absent",
+      "real_broker_connections": 0,
+      "scenarios_passed": 6,
+      "sdk_files_verified": 83,
+      "source_files_verified": 1644
+    }
+  },
+  "immutable_receipt_pins": {
+    "collector_receipt": "275556f1145ac659d6b5777136d1ff4caab056719e990b2e8d6e1835da97edd9",
+    "formal_admission": "386b478e004886f9b37c19dde151604728a3f79a7523997ea34a2e561050af89",
+    "formal_failure": "6bb56ba9fd3a9916bd36b0bdc7686886e45efaac05e1f1e6ee8cb22bcc1de23e",
+    "future_freeze_receipt": "e21b578d8d013a33db9594d3a25859acdf54461afdc2bdd6600352e700f7b9d7",
+    "owner_fixture": "6c5002e359902dbf3c38ac41bb0a2962f43c253ff4808a01bdf2a43d29260b7d",
+    "owner_requalification": "6cd2800d22e808767838adb9e7b72959b4e258b6d5d3a56589f5b153b9c693e4",
+    "paired_method": "2fedcf69ec81741f740009fc08f8abb1981e17407bf69dfb491bb1801e0141ae",
+    "paired_protocol": "bdb6f520dc0beb96223f61a4cb861123043c7e739d2a160fa82230b2097e3082",
+    "watch_cycle_receipt": "3c190bebc47e4aea8164b9e7b35d3a70ad191cbbe3a7bd8a4d84d41db0c0411c"
+  },
+  "original_quotes_logs_credentials_and_weights_excluded": true,
+  "outcome": "FRESH_COHORT_FROZEN_PAIRED_FORWARD_BLOCKED_BY_UNCHANGED_GUARD",
+  "qualification_build_commands": [
+    {
+      "log_bytes": 1120,
+      "log_sha256": "f018f4c498935a333f52babfd33444424ef27f216c7585f2f2e370cc78f41605",
+      "phase": "configure",
+      "returncode": 0,
+      "seconds": 0.9166872969944961
+    },
+    {
+      "log_bytes": 12146,
+      "log_sha256": "1408bb409c789d0942377840172d38f9821232417e7777867feda8c9d5fa4421",
+      "phase": "build",
+      "returncode": 0,
+      "seconds": 41.37045389704872
+    },
+    {
+      "log_bytes": 925,
+      "log_sha256": "3271175d2af6437d131c4a2491a903a90b9375c17bb215e3830d087c0c015371",
+      "phase": "original_sdk_probe_fixture",
+      "returncode": 0,
+      "seconds": 4.627803864015732
+    },
+    {
+      "log_bytes": 2269,
+      "log_sha256": "670fe029bc7892254cf91150ec9cd4883d6ca83b649304a89847536f0fdb98cf",
+      "phase": "owner_sdk_fixture",
+      "returncode": 0,
+      "seconds": 3.220040124026127
+    }
+  ],
+  "qualification_scenarios": [
+    {
+      "actual_returncode": 70,
+      "budget_ms": 250,
+      "elapsed_seconds": 0.252412430010736,
+      "expected_returncode": 70,
+      "parent_kill": false,
+      "scenario": "stalled"
+    },
+    {
+      "actual_returncode": 70,
+      "budget_ms": 250,
+      "elapsed_seconds": 0.2520432170131244,
+      "expected_returncode": 70,
+      "parent_kill": false,
+      "scenario": "stalled_full_stderr"
+    },
+    {
+      "actual_returncode": 70,
+      "budget_ms": 250,
+      "elapsed_seconds": 0.25204713497078046,
+      "expected_returncode": 70,
+      "parent_kill": false,
+      "scenario": "late_version"
+    },
+    {
+      "actual_returncode": 0,
+      "budget_ms": 500,
+      "elapsed_seconds": 0.8067844670149498,
+      "expected_returncode": 0,
+      "parent_kill": false,
+      "scenario": "ready"
+    },
+    {
+      "actual_returncode": 0,
+      "budget_ms": 1000,
+      "elapsed_seconds": 1.158996123005636,
+      "expected_returncode": 0,
+      "parent_kill": false,
+      "scenario": "fragmented_ready"
+    },
+    {
+      "actual_returncode": 1,
+      "budget_ms": 500,
+      "elapsed_seconds": 0.0020132139907218516,
+      "expected_returncode": 1,
+      "parent_kill": false,
+      "scenario": "connection_refused"
+    }
+  ],
+  "schema": "hepta.wsp.pocket-native-watch-study.bd719729.v1"
+}
