@@ -1,0 +1,92 @@
+--- provenance/dc_directions.py
++++ jp_directions.py
+@@ -10,6 +10,7 @@
+ import q4_boxes as B
+ from dc_control import validate_graph, PRICE
+ import dc_contract as K
++import jp_contract as J
+ 
+ F = Fraction
+ Z = F(0)
+@@ -25,11 +26,12 @@
+ 
+ def _fixed_scope(graph, own):
+     order = validate_graph(graph)
+-    B.need(own["kind"] == "OWN_POLICY" and own["choices"] == graph["fixed_own_policy"]["choices"]
++    B.need(own["kind"] == "OWN_POLICY" and type(own["choices"]) is dict and set(own["choices"]) == set(graph["nodes"])
++           and all(own["choices"][k] in graph["nodes"][k]["legal_labels"] for k in graph["nodes"])
+            and own["node_order"] == order and own["beta"] in (F(0), F(1, 2))
+            and own["operator_id"] == K.OPERATOR and own["gamma"] == F(1)
+            and own["time_unit_price"] == K.TIME_PRICE,
+-           "Only the registered fixed history policy, never max/hint differentiation")
++           "One complete reevaluated feasible policy, frozen for derivatives; never differentiate max/hint")
+     return order
+ 
+ 
+@@ -107,7 +109,7 @@
+     root = tuple(B.total(B.scale(r["mu"], B.sub(derivatives[r["root"]][j],
+                                                B.point(r["dsetup_fee"][j])))
+                          for r in graph["requests"]) for j in range(3))
+-    return {"schema": "ndu.q4.duration-compute-moment.v1", "operator_id": K.OPERATOR,
++    return {"schema": "ndu.q4.joint-frozen-policy-moment.v1", "operator_id": K.OPERATOR, "policy_identity": J.policy_identity(own["choices"]),
+             "gamma": F(1), "time_unit_price": K.TIME_PRICE, "beta": beta, "node_order": order,
+             "nodes": records, "gradient": root, "directions": graph["directions"],
+             "fixed_h_beta_mu": True, "max_differentiated": False,
+@@ -196,7 +198,7 @@
+                             "omega": w, "edges": tuple(edges), "seeds": seed,
+                             "parameter_contributions": {k: tuple(v) for k, v in local.items()}}
+     gradient = tuple(B.total(components[name][j] for name in components) for j in range(3))
+-    return {"schema": "ndu.q4.duration-compute-reverse.v1", "operator_id": K.OPERATOR,
++    return {"schema": "ndu.q4.joint-frozen-policy-reverse.v1", "operator_id": K.OPERATOR, "policy_identity": J.policy_identity(own["choices"]),
+             "gamma": F(1), "time_unit_price": K.TIME_PRICE, "beta": beta, "reverse_order": tuple(reversed(order)),
+             "nodes": records, "omega": omega, "components": {k: tuple(v) for k, v in components.items()},
+             "gradient": gradient, "fixed_external_mu": tuple(r["mu"] for r in graph["requests"]),
+--- provenance/dcr_directions.py
++++ jpr_directions.py
+@@ -2,6 +2,7 @@
+ from fractions import Fraction
+ import q4_read_exact as R
+ import dc_contract as K
++import jp_contract as J
+ 
+ F = Fraction
+ Z, O = F(0), F(1)
+@@ -25,13 +26,15 @@
+ 
+ 
+ def verify_moment(graph, own, saved):
+-    R.fields(saved, ("schema", "operator_id", "gamma", "time_unit_price", "beta", "node_order", "nodes", "gradient", "directions",
++    R.fields(saved, ("schema", "operator_id", "policy_identity", "gamma", "time_unit_price", "beta", "node_order", "nodes", "gradient", "directions",
+              "fixed_h_beta_mu", "max_differentiated", "primitive_derivative_scope"), "moment")
+     R.equal(own["kind"], "OWN_POLICY", "moment.own")
+     R.equal(own["operator_id"], K.OPERATOR, "moment.new_operator")
+     R.equal(own["gamma"], F(1), "moment.no_discount")
+-    R.equal(own["choices"], graph["fixed_own_policy"]["choices"], "moment.fixed_policy")
+-    for k, v in {"schema": "ndu.q4.duration-compute-moment.v1", "operator_id": K.OPERATOR,
++    R.need(type(own["choices"]) is dict and set(own["choices"]) == set(graph["nodes"]) and
++           all(own["choices"][k] in graph["nodes"][k]["legal_labels"] for k in graph["nodes"]),
++           "FULL_FROZEN_FEASIBLE_POLICY", "moment.policy")
++    for k, v in {"schema": "ndu.q4.joint-frozen-policy-moment.v1", "operator_id": K.OPERATOR, "policy_identity": J.policy_identity(own["choices"]),
+                  "gamma": F(1), "time_unit_price": K.TIME_PRICE, "beta": own["beta"],
+                  "node_order": own["node_order"], "directions": graph["directions"],
+                  "fixed_h_beta_mu": True, "max_differentiated": False,
+@@ -129,14 +132,16 @@
+ 
+ 
+ def verify_reverse(graph, own, saved):
+-    R.fields(saved, ("schema", "operator_id", "gamma", "time_unit_price", "beta", "reverse_order", "nodes", "omega", "components",
++    R.fields(saved, ("schema", "operator_id", "policy_identity", "gamma", "time_unit_price", "beta", "reverse_order", "nodes", "omega", "components",
+              "gradient", "fixed_external_mu", "physical_parent_pullback_performed", "scope"), "reverse")
+     R.equal(own["kind"], "OWN_POLICY", "reverse.own")
+     R.equal(own["operator_id"], K.OPERATOR, "reverse.new_operator")
+     R.equal(own["gamma"], F(1), "reverse.no_discount")
+-    R.equal(own["choices"], graph["fixed_own_policy"]["choices"], "reverse.fixed_policy")
++    R.need(type(own["choices"]) is dict and set(own["choices"]) == set(graph["nodes"]) and
++           all(own["choices"][k] in graph["nodes"][k]["legal_labels"] for k in graph["nodes"]),
++           "FULL_FROZEN_FEASIBLE_POLICY", "reverse.policy")
+     order = tuple(reversed(own["node_order"]))
+-    for k, v in {"schema": "ndu.q4.duration-compute-reverse.v1", "operator_id": K.OPERATOR,
++    for k, v in {"schema": "ndu.q4.joint-frozen-policy-reverse.v1", "operator_id": K.OPERATOR, "policy_identity": J.policy_identity(own["choices"]),
+                  "gamma": F(1), "time_unit_price": K.TIME_PRICE, "beta": own["beta"], "reverse_order": order,
+                  "fixed_external_mu": tuple(r["mu"] for r in graph["requests"]),
+                  "physical_parent_pullback_performed": False,
