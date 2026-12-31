@@ -1,0 +1,82 @@
+hia-asm.v1 hepta.hia.program.v9 causal_witness
+fn reach(g:u64,x:u64) -> (u64) effects(trap) entry(start)
+block start(g:u64,x:u64)
+  z:u64 = const() {"value":0}
+  a:u64 = const() {"value":1}
+  b:u64 = const() {"value":2}
+  c:u64 = const() {"value":4}
+  three:u64 = const() {"value":3}
+  six:u64 = const() {"value":6}
+  mask:u64 = const() {"value":7}
+  u:u64 = bit.and(x,a)
+  v:u64 = bit.and(x,b)
+  w:u64 = bit.and(x,c)
+  i:bool = compare.ne(u,z)
+  j:bool = compare.ne(v,z)
+  k:bool = compare.ne(w,z)
+  h:u64 = int.shr.checked(g,three)
+  t:u64 = int.shr.checked(g,six)
+  r:u64 = select(i,g,z)
+  s:u64 = select(j,h,z)
+  d:u64 = select(k,t,z)
+  rs:u64 = bit.or(r,s)
+  dx:u64 = bit.or(d,x)
+  both:u64 = bit.or(rs,dx)
+  out:u64 = bit.and(both,mask)
+  ret(out)
+end
+fn toggle(g:u64,edit:u64) -> (u64) effects() entry(start)
+block start(g:u64,edit:u64)
+  out:u64 = bit.xor(g,edit)
+  ret(out)
+end
+fn resume(old:u64,root:u64,tree:u64,edit:u64) -> (u64) effects() entry(start)
+block start(old:u64,root:u64,tree:u64,edit:u64)
+  zero:u64 = const() {"value":0}
+  used:u64 = bit.and(tree,edit)
+  dirty:bool = compare.ne(used,zero)
+  out:u64 = select(dirty,root,old)
+  ret(out)
+end
+fn update(stamp:u64,y:u64,add:u64) -> (u64) effects(trap) entry(start)
+block start(stamp:u64,y:u64,add:u64)
+  base:u64 = const() {"value":1024}
+  z:u64 = const() {"value":0}
+  change:u64 = int.add.checked(base,y)
+  remove:bool = compare.eq(add,z)
+  plus:u64 = select(remove,z,change)
+  minus:u64 = select(remove,change,z)
+  middle:u64 = int.add.checked(stamp,plus)
+  out:u64 = int.sub.checked(middle,minus)
+  ret(out)
+end
+fn publish(stamp:u64) -> (u64) effects(trap) entry(start)
+block start(stamp:u64)
+  base:u64 = const() {"value":1024}
+  a:u64 = const() {"value":1}
+  b:u64 = const() {"value":2}
+  t:u64 = const() {"value":10}
+  count:u64 = int.div.checked(stamp,base)
+  total:u64 = int.rem.checked(stamp,base)
+  den1:u64 = int.add.checked(count,a)
+  den:u64 = int.mul.checked(den1,t)
+  d:u64 = int.mul.checked(den,b)
+  s:u64 = int.mul.checked(total,b)
+  n:u64 = int.add.checked(s,den)
+  out:u64 = int.div.checked(n,d)
+  ret(out)
+end
+fn feasible(a:u64,b:u64,c:u64) -> (u64) effects(trap) entry(start)
+block start(a:u64,b:u64,c:u64)
+  z:u64 = const() {"value":0}
+  o:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  ab:u64 = int.add.checked(a,b)
+  total:u64 = int.add.checked(ab,c)
+  protect:bool = compare.eq(total,three)
+  hit:bool = compare.ge(a,two)
+  ok:bool = bool.and(protect,hit)
+  out:u64 = select(ok,o,z)
+  ret(out)
+end

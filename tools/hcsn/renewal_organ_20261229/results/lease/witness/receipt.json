@@ -1,0 +1,243 @@
+{
+  "abstract_concurrency": {
+    "alias": {
+      "evaluations": 38,
+      "orders": 20,
+      "would_accept_two_if_only_checked_at_read": 18
+    },
+    "distinct": {
+      "evaluations": 38,
+      "orders": 20,
+      "would_accept_two_if_only_checked_at_read": 18
+    },
+    "identical": {
+      "evaluations": 38,
+      "orders": 20,
+      "would_accept_two_if_only_checked_at_read": 18
+    }
+  },
+  "graphs": {
+    "cert_audit": {
+      "accepted": 1920,
+      "possible": 6291456,
+      "wrong_accepted": 0
+    },
+    "initial_witness": {
+      "parent_slots": 3840,
+      "parents_written": 1920,
+      "step": 2304
+    },
+    "policies": {
+      "full": {
+        "resets": 13824,
+        "step": 20736,
+        "vm_ticks": 539136,
+        "wrong_delete": 0,
+        "wrong_insert": 0
+      },
+      "repair": {
+        "alternative_slots": 5376,
+        "growth": 1536,
+        "parent_slots": 5376,
+        "parents_repaired": 384,
+        "parents_written": 2688,
+        "resets": 1536,
+        "skip": 10752,
+        "step": 4608,
+        "tree_rows": 4416,
+        "vm_ticks": 235008,
+        "wrong_delete": 0,
+        "wrong_insert": 0
+      },
+      "reuse": {
+        "resets": 0,
+        "step": 7680,
+        "vm_ticks": 225792,
+        "wrong_delete": 1536,
+        "wrong_insert": 0
+      },
+      "tree": {
+        "growth": 1536,
+        "parent_slots": 6912,
+        "parents_written": 3456,
+        "resets": 1920,
+        "skip": 10368,
+        "step": 5376,
+        "vm_ticks": 253440,
+        "wrong_delete": 0,
+        "wrong_insert": 0
+      }
+    },
+    "totals": {
+      "base": 1536,
+      "chain2": 124416,
+      "changes": 3072,
+      "edits": 13824,
+      "failed_reverse_without_reset": 1536,
+      "grew": 1536,
+      "same_step_different_closure": 768,
+      "shrunk": 1536
+    }
+  },
+  "quantization": {
+    "exact_delta_100": [
+      49,
+      49,
+      -98
+    ],
+    "exact_integer_errors": 0,
+    "exact_pair": "13/30",
+    "order_12_1": [
+      0,
+      1,
+      1
+    ],
+    "order_1_12": [
+      0,
+      0,
+      0
+    ],
+    "packed_pair": 0,
+    "representable_27": [
+      [
+        5006,
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      [
+        34406,
+        [
+          1,
+          -1,
+          0
+        ]
+      ]
+    ],
+    "round_delta": [
+      0,
+      0,
+      -1
+    ],
+    "rounded_protected_sum": -1,
+    "stats": {
+      "reverse_changed": 3000,
+      "rounded_step_wrong": 1971,
+      "single_remove_restore": 27783,
+      "traces": 9261
+    },
+    "unit": "tenths"
+  },
+  "transactions": {
+    "bytes": {
+      "journal_payload": 61,
+      "journal_without_witness": 57,
+      "request": 27,
+      "state": 17,
+      "without_witness": 15
+    },
+    "process_exits": [
+      {
+        "evaluations": 2,
+        "generation": 1,
+        "op": "edit",
+        "point": 1,
+        "retry": "committed",
+        "returncode": 71,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 2,
+        "generation": 1,
+        "op": "edit",
+        "point": 2,
+        "retry": "committed",
+        "returncode": 72,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 2,
+        "generation": 1,
+        "op": "edit",
+        "point": 3,
+        "retry": "committed",
+        "returncode": 73,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 1,
+        "generation": 1,
+        "op": "edit",
+        "point": 4,
+        "retry": "duplicate",
+        "returncode": 74,
+        "visible_after_exit": 1
+      },
+      {
+        "evaluations": 2,
+        "generation": 2,
+        "op": "undo",
+        "point": 1,
+        "retry": "committed",
+        "returncode": 71,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 2,
+        "generation": 2,
+        "op": "undo",
+        "point": 2,
+        "retry": "committed",
+        "returncode": 72,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 2,
+        "generation": 2,
+        "op": "undo",
+        "point": 3,
+        "retry": "committed",
+        "returncode": 73,
+        "visible_after_exit": 0
+      },
+      {
+        "evaluations": 1,
+        "generation": 2,
+        "op": "undo",
+        "point": 4,
+        "retry": "duplicate",
+        "returncode": 74,
+        "visible_after_exit": 1
+      }
+    ],
+    "totals": {
+      "after_capacity_rows": 18,
+      "naive_retry_hidden_by_same_q": 1,
+      "naive_retry_restored_removed_edge": 1,
+      "naive_retry_stamp": 2072,
+      "race_duplicate": 4,
+      "race_reused_id": 4,
+      "race_stale": 4,
+      "replay_after_undo_no_stale_output": 2,
+      "single_denials": 11
+    }
+  },
+  "v9": {
+    "backend": "hepta.hia_program_runtime._Machine CPU reference interpreter",
+    "full_api_checks": 11,
+    "modules": 32,
+    "pre_storage_bounded_machines": 6,
+    "pre_storage_vm_calls": {
+      "feasible": 29,
+      "publish": 37161,
+      "reach": 118042,
+      "resume": 152180,
+      "toggle": 179827,
+      "update": 83465
+    },
+    "pre_storage_vm_ticks": 5640821,
+    "sha256": "4d80b18d656acb47430c30f25288db9cfee7f99fa82f5fa26d7655236911ff84"
+  }
+}
