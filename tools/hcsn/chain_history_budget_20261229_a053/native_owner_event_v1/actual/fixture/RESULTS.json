@@ -1,0 +1,292 @@
+{
+  "schema": "a053.owner-native-event.fixture.v1",
+  "success": true,
+  "source_commit": "ce74c9f0c8a7d09748f91271f39b8fe4f5457853",
+  "original_payload": {
+    "bytes": 156746,
+    "sha256": "a6033e935f82dbb06b7c54c66f9ec9e7103404314e0f5670a09ebcc216f5614e"
+  },
+  "original_metadata": {
+    "backend": "hia-f64",
+    "config": "{\"bias\": true, \"dt_max\": 1.0, \"dt_min\": 0.05, \"heads\": {\"ACT\": {\"dim\": 4, \"kind\": \"mse\"}, \"CTRL\": {\"dim\": 4, \"kind\": \"mse\"}, \"LEARN\": {\"dim\": 4, \"kind\": \"mse\"}, \"MEM\": {\"dim\": 4, \"kind\": \"mse\"}, \"PERC\": {\"dim\": 4, \"kind\": \"mse\"}, \"PRED\": {\"dim\": 4, \"kind\": \"mse\"}, \"VERIFY\": {\"dim\": 4, \"kind\": \"mse\"}}, \"initial_boundary\": 0.5, \"initial_ready\": 0.5, \"input_dim\": 32, \"layers\": 2, \"residual_scale\": null, \"rms_eps\": 1e-06, \"scan_mode\": \"sequential\", \"vocab_size\": 8192, \"width\": 64}",
+    "contract": "typed-receipt-memory-v1;other-six-families-numeric-v1",
+    "core_id": "fff8ca5f36cfe0e2f7e2f2953850a0ab906f2a4161d6176ada0315cc883aeee9",
+    "encoder": "explicit-numeric32-box-v1",
+    "exact_receipt": true,
+    "identity": "e83a67a5ec847e38e0595704aff7414819d22361c7f9149effc23916045c0173",
+    "parent": "bc287feaef7568d3286cd70e3673ee671d562be4a4dd666f98b1672a5023d559",
+    "runtime": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0",
+    "schema": "hepta.hcsn.dynamic-lease-model.v1"
+  },
+  "original_load_refusal": "model schema/runtime changed",
+  "derived_metadata": {
+    "backend": "numpy",
+    "config": "{\"bias\": true, \"dt_max\": 1.0, \"dt_min\": 0.05, \"heads\": {\"ACT\": {\"dim\": 4, \"kind\": \"mse\"}, \"CTRL\": {\"dim\": 4, \"kind\": \"mse\"}, \"LEARN\": {\"dim\": 4, \"kind\": \"mse\"}, \"MEM\": {\"dim\": 4, \"kind\": \"mse\"}, \"PERC\": {\"dim\": 4, \"kind\": \"mse\"}, \"PRED\": {\"dim\": 4, \"kind\": \"mse\"}, \"VERIFY\": {\"dim\": 4, \"kind\": \"mse\"}}, \"initial_boundary\": 0.5, \"initial_ready\": 0.5, \"input_dim\": 32, \"layers\": 2, \"residual_scale\": null, \"rms_eps\": 1e-06, \"scan_mode\": \"sequential\", \"vocab_size\": 8192, \"width\": 64}",
+    "contract": "typed-receipt-memory-v1;other-six-families-numeric-v1",
+    "core_id": "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+    "encoder": "explicit-numeric32-box-v1",
+    "exact_receipt": true,
+    "identity": "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+    "parent": "bc287feaef7568d3286cd70e3673ee671d562be4a4dd666f98b1672a5023d559",
+    "runtime": "a807389eda3ff4dbb142556dc4803024affc466e92242596dac998093e3e76fb",
+    "schema": "hepta.hcsn.dynamic-lease-model.v1"
+  },
+  "changed_metadata_keys": [
+    "backend",
+    "core_id",
+    "identity",
+    "runtime"
+  ],
+  "array_checks": [
+    {
+      "name": "blocks.0.drive.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "5b98c94a0075c3ff4460e5fee590e3792e5820ee72b1627391531adedf312ffe",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.drive.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "0cebd70f824d0b87f3e8a34119e5f7fe60a1aec7cf8f1894793e171cb9a66b45",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.gate.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "cf00c0d6a17269c05b76136487c8ecb29dfe4ec19cb6ba4712bcfe4f2184db27",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.gate.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "00a56c8eb30df75f1dff7c78b8f51b6ac661b943a4b328e1bbe3b4629c78b5d8",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.out.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.out.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "f974a74c1a447646992e0e92589291b38576553c5a791032c0245e35d472dfc7",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.time.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "260ef72e13d3f9f319b1887135d98fce7727664c86c13944d832b89987ff6c93",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.0.time.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "dc6c4b8e7b1925412fde94d20f3624a872ffb97dc05f5af7b894ed7e6746a897",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.drive.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "2204a3d58e3101fc8a48352f5ee9c7ca8a6db8b17cb8e12c9d6b686128af547f",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.drive.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "cd7af49fbf062461cd582634469b9eb1fe342144896605103e3d20a8569d8796",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.gate.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "158f3916d613dae6f83792c8ef30368fcb589f9b319908e9bdee11069bf0bb5d",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.gate.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "ed7bc9fb3223300973befe517e75d06a7e62066cceece52f48fb36ed0aaf5b17",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.out.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.out.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "f974a74c1a447646992e0e92589291b38576553c5a791032c0245e35d472dfc7",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.time.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "a6e32295f87ba0b3c7175b2eff36b78a91904d0b42dc2cddf5dfba0fbe361734",
+      "unchanged": true
+    },
+    {
+      "name": "blocks.1.time.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        64
+      ],
+      "bytes": 16384,
+      "sha256": "abdf0199c2d8210b5f79f5038c89160de27ee313d481903ebea550b300921c67",
+      "unchanged": true
+    },
+    {
+      "name": "input_projection.bias",
+      "dtype": "<f4",
+      "shape": [
+        64
+      ],
+      "bytes": 256,
+      "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "unchanged": true
+    },
+    {
+      "name": "input_projection.weight",
+      "dtype": "<f4",
+      "shape": [
+        64,
+        32
+      ],
+      "bytes": 8192,
+      "sha256": "7cef76f807d4c96df4425d1214941a52ec477610a50ee14965a3fddec90a3c69",
+      "unchanged": true
+    },
+    {
+      "name": "memory_weights",
+      "dtype": "<f8",
+      "shape": [
+        15
+      ],
+      "bytes": 120,
+      "sha256": "ff3c634766734a8c059ff9245ce58528a74c9c80ef0d543894461cfae5265cc3",
+      "unchanged": true
+    },
+    {
+      "name": "rates",
+      "dtype": "<f8",
+      "shape": [
+        15
+      ],
+      "bytes": 120,
+      "sha256": "1ec84ba1de0b1cff9e5c3129859cc580483e84babacfa47b04d5377f4e01b6d7",
+      "unchanged": true
+    },
+    {
+      "name": "readout",
+      "dtype": "<f4",
+      "shape": [
+        28,
+        71
+      ],
+      "bytes": 7952,
+      "sha256": "7e80039b802bd806edb46e9807a8d747b9ccb16794eee9e57e21c4a6f93c62dc",
+      "unchanged": true
+    }
+  ],
+  "arrays_unchanged": true,
+  "fixture_payload": {
+    "bytes": 156744,
+    "sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+  },
+  "database": {
+    "bytes": 200704,
+    "sha256": "d1ca15ad6ef064d417f559e7e95805b53656f27be613389d0cd7c6c8aa638f37"
+  },
+  "table_counts": {
+    "models": 1,
+    "cells": 1,
+    "lineage": 1,
+    "sessions": 1,
+    "events": 0
+  },
+  "original_payload_modified": false,
+  "original_payload_currently_loadable": false,
+  "current_runtime_software_fixture_only": true,
+  "explicit_backend_change": "hia-f64-to-numpy",
+  "original_HIA_execution_qualified": false,
+  "explicit_rebinding_constructors": 1,
+  "fresh_weight_generation": 0,
+  "Stem_step_calls": 0,
+  "history_readout_calls": 0,
+  "training_calls": 0,
+  "solver_calls": 0,
+  "inference_trajectories": 0,
+  "model_adoption_calls": 0,
+  "existing_Owner_databases_touched": 0
+}

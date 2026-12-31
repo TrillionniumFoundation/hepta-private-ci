@@ -1,0 +1,70 @@
+{
+  "name": "ingress_controls",
+  "passed": true,
+  "details": {
+    "controls": [
+      {
+        "name": "shape28",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "numeric32 shape required"
+      },
+      {
+        "name": "shape2x28",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "numeric32 shape required"
+      },
+      {
+        "name": "nonfinite",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "finite numeric32 in [-1,1] required"
+      },
+      {
+        "name": "complex",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "real numeric32 required"
+      },
+      {
+        "name": "out_of_box",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "finite numeric32 in [-1,1] required"
+      },
+      {
+        "name": "elapsed_nan",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "finite elapsed in [0,1e6] required"
+      },
+      {
+        "name": "elapsed_negative",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "finite elapsed in [0,1e6] required"
+      },
+      {
+        "name": "elapsed_too_large",
+        "rejected": true,
+        "exception_type": "ValueError",
+        "exception": "finite elapsed in [0,1e6] required"
+      }
+    ],
+    "profile_before": {
+      "original_Owner_step": 6,
+      "native_step_event": 19,
+      "Stem_step_entries": 10,
+      "Stem_step_completed": 9,
+      "Stem_step_raised": 1
+    },
+    "profile_after": {
+      "original_Owner_step": 6,
+      "native_step_event": 19,
+      "Stem_step_entries": 10,
+      "Stem_step_completed": 9,
+      "Stem_step_raised": 1
+    }
+  }
+}

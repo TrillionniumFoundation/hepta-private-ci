@@ -1,0 +1,26 @@
+--- publication-base-7cf/model.py
++++ qualified-main-ce74/model.py
+@@ -255,13 +255,21 @@
+         candidate, metrics = preserved_readout_proposal(
+             old, features, targets, protected, max_update_norm=max_norm)
+         w = self.readout.copy()
+-        w[first:first+4] = candidate.T.astype(np.float32)
++        with np.errstate(over="ignore", invalid="ignore"):
++            w[first:first+4] = candidate.T.astype(np.float32)
+         actual = w[first:first+4].T.astype(np.float64)
++        if not np.isfinite(actual).all():
++            raise ValueError("nonfinite stored F32 candidate")
++        stored_norm = float(np.linalg.norm(actual-old))
++        if not np.isfinite(stored_norm) or stored_norm > max_norm:
++            raise ValueError("stored F32 candidate exceeds the declared update norm budget")
+         edit_error = float(np.max(abs(features @ actual-targets), initial=0))
+         preserve_error = float(np.max(abs(protected @ (actual-old)), initial=0))
+         if edit_error > 2e-5 or preserve_error > 2e-6:
+             raise ValueError("stored F32 edit/retention residual exceeds profile")
+-        metrics = dict(metrics, stored_edit_error=edit_error, stored_protect_error=preserve_error)
++        metrics = dict(metrics, stored_edit_error=edit_error, stored_protect_error=preserve_error,
++                       stored_update_norm=stored_norm,
++                       stored_constraints_evaluated_on="materialized F32 candidate")
+         return self.replace_readout(w), metrics
+ 
+     def dumps(self):

@@ -1,0 +1,492 @@
+{
+  "name": "record_session_refusal",
+  "passed": true,
+  "details": {
+    "exception_type": "ValueError",
+    "exception": "original result event/lease identity mismatch",
+    "before": {
+      "models": {
+        "count": 1,
+        "rows": [
+          [
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+            {
+              "blob_bytes": 156744,
+              "blob_sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+            },
+            "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05",
+            0
+          ]
+        ],
+        "sha256": "a15233fac01af02dbcaec2c82790745f224c4be446469726c322dd183c7f50f9"
+      },
+      "cells": {
+        "count": 1,
+        "rows": [
+          [
+            "fixture-cell",
+            "native-event-software-fixture",
+            1,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf"
+          ]
+        ],
+        "sha256": "d845429508bf8d46126541c7040e0db726ebe0a7513ad2bf03486c6915181010"
+      },
+      "lineage": {
+        "count": 2,
+        "rows": [
+          [
+            "fixture-cell",
+            0,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "direct"
+          ],
+          [
+            "fixture-cell",
+            1,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "rollback"
+          ]
+        ],
+        "sha256": "0d4e4cff58cd3e8b30442d9afec0e7dcef003dee47d7e65d489adc0ef003bf44"
+      },
+      "sessions": {
+        "count": 1,
+        "rows": [
+          [
+            "fixture-lease",
+            "fixture-cell",
+            0,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            4,
+            {
+              "blob_bytes": 3683,
+              "blob_sha256": "c4d6fadfcac56f33193ce58262dc49f6cf62521103eed4a05528377835e59f32"
+            },
+            "c4d6fadfcac56f33193ce58262dc49f6cf62521103eed4a05528377835e59f32",
+            0,
+            null,
+            0
+          ]
+        ],
+        "sha256": "b4950dacde8c8edb37e158588022c895d64097656f6436d539f424c06bb81f8e"
+      },
+      "events": {
+        "count": 4,
+        "rows": [
+          [
+            "fixture-lease",
+            0,
+            "ff9fd433a2c5b4bd48358e765a71adb43578801fc02e980476aea56b20ad12f7",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 0, \"session\": \"fixture-lease\", \"values\": [0.7502323552057646, 0.3750043941620197, -0.24990929788975783, 0.00014024233216126947, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 0.00012966252125875231, 3.508507353169833e-06, 0.00010957242118422514, 0.00010583259438443071, 0.00011168763330620182, 1.971935800725293e-06, 9.84610575811111e-05, 9.421232472588137e-05, 9.556567837678762e-05, 4.915309178317039e-07, 8.914560086759234e-05, 8.417934781872194e-05, -1.0, 1.0, 0.0, -1.0, 7.152515379342007e-05, 7.469068595022423e-07, 7.967141094859277e-05, 9.868479723469659e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "e82b8bf2b8314cc497bbfb4e543e2bd6101ec6ae00c407cf4989c7be44a4c562"
+            },
+            0.5
+          ],
+          [
+            "fixture-lease",
+            1,
+            "0cd94202005792c7d00b0ffa4771e453be8fced9224554ed268fe2aeced4fe29",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 1, \"session\": \"fixture-lease\", \"values\": [0.00011709016256247328, -4.518856696367798e-05, 6.363615204736184e-05, 0.06261212845359863, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 9.594393878191009e-05, 4.9336679293909835e-06, 7.166598071831455e-05, 7.277892199581224e-05, 7.49878293090445e-05, 1.9397282293848444e-06, 6.178210019539129e-05, 6.210825885221268e-05, 5.8655714442821215e-05, 9.331911732090442e-07, 5.274805547108175e-05, 5.150841626609547e-05, -1.0, 1.0, 0.0, -1.0, 3.407494400291342e-05, 9.206847004009783e-06, 4.031252545045336e-05, 7.504717648843517e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "3501c7e81d0984653450ebd05bb5694279b361dc58335bfd3158b827a7da21bd"
+            },
+            0.0
+          ],
+          [
+            "fixture-lease",
+            2,
+            "7e56023218ba4f207c0bc9fc9a8b53d20c422f0d16371e1f9bec4135199761a4",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 2, \"session\": \"fixture-lease\", \"values\": [-0.7500365968876914, -5.428148861277404e-05, 0.00010007255559737332, 6.428758430031267e-05, -0.11416888510909484, -0.05918196820570065, -0.07073780391170259, -0.066049281609318, 7.302509511945832e-05, 1.3222591063878197e-06, 4.999633987362584e-05, 4.26652526967497e-05, 5.3316981014538134e-05, 1.597698356025181e-06, 3.793668226457006e-05, 3.0404394872715623e-05, 3.3518008535959876e-05, 4.978358299938864e-07, 2.677034447773341e-05, 1.8061858106807605e-05, 1.0, -1.0, 0.0, -1.0, -9.73858233441205e-06, 4.724304233975907e-06, 1.5764351401430232e-05, 4.555969364523904e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "6f2df152584dfbf99fc17dbbca0735cda0b2c74a13f68fc133ef758f643a4466"
+            },
+            0.25
+          ],
+          [
+            "fixture-lease",
+            3,
+            "dbefdd88000bd4b229405d705b531d752ecf4b777e2cb86255affc8d2f0a9af9",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 3, \"session\": \"other-session\", \"values\": [-4.386806682247684e-05, -6.546798504998669e-05, 5.132499553490958e-05, 4.9380228522057104e-05, -0.23368263282783353, -0.14231796113653739, -0.1169228047725368, -0.1066873731658845, 5.1632794779048994e-05, 2.954179552018953e-06, 2.891892993873295e-05, 2.2188627422841663e-05, 3.323396821814605e-05, 3.0033147282721726e-06, 1.715938446060377e-05, 9.876136895263839e-06, 1.3339800180920155e-05, 2.9880771792135113e-06, 5.071172380939442e-06, -2.044315220217102e-06, 1.0, -1.0, 0.0, -1.0, -1.646254240514925e-05, 3.2048403964051674e-06, -6.601725978115392e-06, 2.2581033966366493e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+            },
+            1.0
+          ]
+        ],
+        "sha256": "ac15a14b2a394a0e54e8b78d0497f5457f7e1b4e18388bf4e83ae2c005b8a8cf"
+      },
+      "native_events_v1": {
+        "count": 4,
+        "rows": [
+          [
+            "fixture-lease",
+            0,
+            {
+              "blob_bytes": 19840,
+              "blob_sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+            },
+            "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+          ],
+          [
+            "fixture-lease",
+            1,
+            {
+              "blob_bytes": 19843,
+              "blob_sha256": "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70"
+            },
+            "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70"
+          ],
+          [
+            "fixture-lease",
+            2,
+            {
+              "blob_bytes": 19848,
+              "blob_sha256": "8ea2a614bd0c3b39aa2dde9ce412a1e564ccf36a903ae665576ba6c78b7fb37d"
+            },
+            "8ea2a614bd0c3b39aa2dde9ce412a1e564ccf36a903ae665576ba6c78b7fb37d"
+          ],
+          [
+            "fixture-lease",
+            3,
+            {
+              "blob_bytes": 19860,
+              "blob_sha256": "13aaa6bd2208f95d7b83871724342aa102ed110ac7097837ebaa2c3dbd385548"
+            },
+            "13aaa6bd2208f95d7b83871724342aa102ed110ac7097837ebaa2c3dbd385548"
+          ]
+        ],
+        "sha256": "8bb5a9a01163efaaef143782a955c74efe6825db134d17efdab87356ee207799"
+      },
+      "sqlite_master": [
+        [
+          "index",
+          "sqlite_autoindex_cells_1",
+          "cells",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_events_1",
+          "events",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_lineage_1",
+          "lineage",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_models_1",
+          "models",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_native_events_v1_1",
+          "native_events_v1",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_sessions_1",
+          "sessions",
+          null
+        ],
+        [
+          "table",
+          "cells",
+          "cells",
+          "CREATE TABLE cells(\n          id TEXT PRIMARY KEY, role TEXT NOT NULL, epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id))"
+        ],
+        [
+          "table",
+          "events",
+          "events",
+          "CREATE TABLE events(\n          session TEXT NOT NULL REFERENCES sessions(id), seq INTEGER NOT NULL,\n          input_sha TEXT NOT NULL, result TEXT NOT NULL, input BLOB NOT NULL, elapsed REAL NOT NULL,\n          PRIMARY KEY(session,seq))"
+        ],
+        [
+          "table",
+          "lineage",
+          "lineage",
+          "CREATE TABLE lineage(\n          cell TEXT NOT NULL REFERENCES cells(id), epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id), reason TEXT NOT NULL,\n          PRIMARY KEY(cell,epoch))"
+        ],
+        [
+          "table",
+          "models",
+          "models",
+          "CREATE TABLE models(\n          id TEXT PRIMARY KEY, core TEXT NOT NULL, payload BLOB NOT NULL,\n          payload_sha TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)"
+        ],
+        [
+          "table",
+          "native_events_v1",
+          "native_events_v1",
+          "CREATE TABLE native_events_v1(\n                      session TEXT NOT NULL, seq INTEGER NOT NULL,\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL,\n                      PRIMARY KEY(session,seq),\n                      FOREIGN KEY(session,seq) REFERENCES events(session,seq))"
+        ],
+        [
+          "table",
+          "sessions",
+          "sessions",
+          "CREATE TABLE sessions(\n          id TEXT PRIMARY KEY, cell TEXT NOT NULL REFERENCES cells(id),\n          epoch INTEGER NOT NULL, model TEXT NOT NULL REFERENCES models(id),\n          cursor INTEGER NOT NULL, state BLOB NOT NULL, state_sha TEXT NOT NULL,\n          closed INTEGER NOT NULL DEFAULT 0,\n          parent_session TEXT REFERENCES sessions(id), start_cursor INTEGER NOT NULL DEFAULT 0)"
+        ]
+      ]
+    },
+    "after": {
+      "models": {
+        "count": 1,
+        "rows": [
+          [
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965",
+            {
+              "blob_bytes": 156744,
+              "blob_sha256": "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05"
+            },
+            "04574b932add5c475461c54cb873df410a9cf73c3c6962adcb1e61ad13601d05",
+            0
+          ]
+        ],
+        "sha256": "a15233fac01af02dbcaec2c82790745f224c4be446469726c322dd183c7f50f9"
+      },
+      "cells": {
+        "count": 1,
+        "rows": [
+          [
+            "fixture-cell",
+            "native-event-software-fixture",
+            1,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf"
+          ]
+        ],
+        "sha256": "d845429508bf8d46126541c7040e0db726ebe0a7513ad2bf03486c6915181010"
+      },
+      "lineage": {
+        "count": 2,
+        "rows": [
+          [
+            "fixture-cell",
+            0,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "direct"
+          ],
+          [
+            "fixture-cell",
+            1,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            "rollback"
+          ]
+        ],
+        "sha256": "0d4e4cff58cd3e8b30442d9afec0e7dcef003dee47d7e65d489adc0ef003bf44"
+      },
+      "sessions": {
+        "count": 1,
+        "rows": [
+          [
+            "fixture-lease",
+            "fixture-cell",
+            0,
+            "18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf",
+            4,
+            {
+              "blob_bytes": 3683,
+              "blob_sha256": "c4d6fadfcac56f33193ce58262dc49f6cf62521103eed4a05528377835e59f32"
+            },
+            "c4d6fadfcac56f33193ce58262dc49f6cf62521103eed4a05528377835e59f32",
+            0,
+            null,
+            0
+          ]
+        ],
+        "sha256": "b4950dacde8c8edb37e158588022c895d64097656f6436d539f424c06bb81f8e"
+      },
+      "events": {
+        "count": 4,
+        "rows": [
+          [
+            "fixture-lease",
+            0,
+            "ff9fd433a2c5b4bd48358e765a71adb43578801fc02e980476aea56b20ad12f7",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 0, \"session\": \"fixture-lease\", \"values\": [0.7502323552057646, 0.3750043941620197, -0.24990929788975783, 0.00014024233216126947, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 0.00012966252125875231, 3.508507353169833e-06, 0.00010957242118422514, 0.00010583259438443071, 0.00011168763330620182, 1.971935800725293e-06, 9.84610575811111e-05, 9.421232472588137e-05, 9.556567837678762e-05, 4.915309178317039e-07, 8.914560086759234e-05, 8.417934781872194e-05, -1.0, 1.0, 0.0, -1.0, 7.152515379342007e-05, 7.469068595022423e-07, 7.967141094859277e-05, 9.868479723469659e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "e82b8bf2b8314cc497bbfb4e543e2bd6101ec6ae00c407cf4989c7be44a4c562"
+            },
+            0.5
+          ],
+          [
+            "fixture-lease",
+            1,
+            "0cd94202005792c7d00b0ffa4771e453be8fced9224554ed268fe2aeced4fe29",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 1, \"session\": \"fixture-lease\", \"values\": [0.00011709016256247328, -4.518856696367798e-05, 6.363615204736184e-05, 0.06261212845359863, 0.06733033569347024, -0.13437134737110934, -0.02570276096969748, -0.034665092004609765, 9.594393878191009e-05, 4.9336679293909835e-06, 7.166598071831455e-05, 7.277892199581224e-05, 7.49878293090445e-05, 1.9397282293848444e-06, 6.178210019539129e-05, 6.210825885221268e-05, 5.8655714442821215e-05, 9.331911732090442e-07, 5.274805547108175e-05, 5.150841626609547e-05, -1.0, 1.0, 0.0, -1.0, 3.407494400291342e-05, 9.206847004009783e-06, 4.031252545045336e-05, 7.504717648843517e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "3501c7e81d0984653450ebd05bb5694279b361dc58335bfd3158b827a7da21bd"
+            },
+            0.0
+          ],
+          [
+            "fixture-lease",
+            2,
+            "7e56023218ba4f207c0bc9fc9a8b53d20c422f0d16371e1f9bec4135199761a4",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 2, \"session\": \"fixture-lease\", \"values\": [-0.7500365968876914, -5.428148861277404e-05, 0.00010007255559737332, 6.428758430031267e-05, -0.11416888510909484, -0.05918196820570065, -0.07073780391170259, -0.066049281609318, 7.302509511945832e-05, 1.3222591063878197e-06, 4.999633987362584e-05, 4.26652526967497e-05, 5.3316981014538134e-05, 1.597698356025181e-06, 3.793668226457006e-05, 3.0404394872715623e-05, 3.3518008535959876e-05, 4.978358299938864e-07, 2.677034447773341e-05, 1.8061858106807605e-05, 1.0, -1.0, 0.0, -1.0, -9.73858233441205e-06, 4.724304233975907e-06, 1.5764351401430232e-05, 4.555969364523904e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "6f2df152584dfbf99fc17dbbca0735cda0b2c74a13f68fc133ef758f643a4466"
+            },
+            0.25
+          ],
+          [
+            "fixture-lease",
+            3,
+            "dbefdd88000bd4b229405d705b531d752ecf4b777e2cb86255affc8d2f0a9af9",
+            "{\"core\": \"9e0e1d2e5b81959dc8004e51d3a07809200048858199fbdfdb9f45d23e756965\", \"epoch\": 0, \"model\": \"18c8b3ddd023388f02e6f7ab41d611070a6fa5a3d450d5a5fe68c2b972abc3bf\", \"sequence\": 3, \"session\": \"other-session\", \"values\": [-4.386806682247684e-05, -6.546798504998669e-05, 5.132499553490958e-05, 4.9380228522057104e-05, -0.23368263282783353, -0.14231796113653739, -0.1169228047725368, -0.1066873731658845, 5.1632794779048994e-05, 2.954179552018953e-06, 2.891892993873295e-05, 2.2188627422841663e-05, 3.323396821814605e-05, 3.0033147282721726e-06, 1.715938446060377e-05, 9.876136895263839e-06, 1.3339800180920155e-05, 2.9880771792135113e-06, 5.071172380939442e-06, -2.044315220217102e-06, 1.0, -1.0, 0.0, -1.0, -1.646254240514925e-05, 3.2048403964051674e-06, -6.601725978115392e-06, 2.2581033966366493e-05]}",
+            {
+              "blob_bytes": 256,
+              "blob_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1"
+            },
+            1.0
+          ]
+        ],
+        "sha256": "ac15a14b2a394a0e54e8b78d0497f5457f7e1b4e18388bf4e83ae2c005b8a8cf"
+      },
+      "native_events_v1": {
+        "count": 4,
+        "rows": [
+          [
+            "fixture-lease",
+            0,
+            {
+              "blob_bytes": 19840,
+              "blob_sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+            },
+            "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0"
+          ],
+          [
+            "fixture-lease",
+            1,
+            {
+              "blob_bytes": 19843,
+              "blob_sha256": "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70"
+            },
+            "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70"
+          ],
+          [
+            "fixture-lease",
+            2,
+            {
+              "blob_bytes": 19848,
+              "blob_sha256": "8ea2a614bd0c3b39aa2dde9ce412a1e564ccf36a903ae665576ba6c78b7fb37d"
+            },
+            "8ea2a614bd0c3b39aa2dde9ce412a1e564ccf36a903ae665576ba6c78b7fb37d"
+          ],
+          [
+            "fixture-lease",
+            3,
+            {
+              "blob_bytes": 19860,
+              "blob_sha256": "13aaa6bd2208f95d7b83871724342aa102ed110ac7097837ebaa2c3dbd385548"
+            },
+            "13aaa6bd2208f95d7b83871724342aa102ed110ac7097837ebaa2c3dbd385548"
+          ]
+        ],
+        "sha256": "8bb5a9a01163efaaef143782a955c74efe6825db134d17efdab87356ee207799"
+      },
+      "sqlite_master": [
+        [
+          "index",
+          "sqlite_autoindex_cells_1",
+          "cells",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_events_1",
+          "events",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_lineage_1",
+          "lineage",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_models_1",
+          "models",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_native_events_v1_1",
+          "native_events_v1",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex_sessions_1",
+          "sessions",
+          null
+        ],
+        [
+          "table",
+          "cells",
+          "cells",
+          "CREATE TABLE cells(\n          id TEXT PRIMARY KEY, role TEXT NOT NULL, epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id))"
+        ],
+        [
+          "table",
+          "events",
+          "events",
+          "CREATE TABLE events(\n          session TEXT NOT NULL REFERENCES sessions(id), seq INTEGER NOT NULL,\n          input_sha TEXT NOT NULL, result TEXT NOT NULL, input BLOB NOT NULL, elapsed REAL NOT NULL,\n          PRIMARY KEY(session,seq))"
+        ],
+        [
+          "table",
+          "lineage",
+          "lineage",
+          "CREATE TABLE lineage(\n          cell TEXT NOT NULL REFERENCES cells(id), epoch INTEGER NOT NULL,\n          model TEXT NOT NULL REFERENCES models(id), reason TEXT NOT NULL,\n          PRIMARY KEY(cell,epoch))"
+        ],
+        [
+          "table",
+          "models",
+          "models",
+          "CREATE TABLE models(\n          id TEXT PRIMARY KEY, core TEXT NOT NULL, payload BLOB NOT NULL,\n          payload_sha TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)"
+        ],
+        [
+          "table",
+          "native_events_v1",
+          "native_events_v1",
+          "CREATE TABLE native_events_v1(\n                      session TEXT NOT NULL, seq INTEGER NOT NULL,\n                      payload BLOB NOT NULL, payload_sha TEXT NOT NULL,\n                      PRIMARY KEY(session,seq),\n                      FOREIGN KEY(session,seq) REFERENCES events(session,seq))"
+        ],
+        [
+          "table",
+          "sessions",
+          "sessions",
+          "CREATE TABLE sessions(\n          id TEXT PRIMARY KEY, cell TEXT NOT NULL REFERENCES cells(id),\n          epoch INTEGER NOT NULL, model TEXT NOT NULL REFERENCES models(id),\n          cursor INTEGER NOT NULL, state BLOB NOT NULL, state_sha TEXT NOT NULL,\n          closed INTEGER NOT NULL DEFAULT 0,\n          parent_session TEXT REFERENCES sessions(id), start_cursor INTEGER NOT NULL DEFAULT 0)"
+        ]
+      ]
+    },
+    "profile_before": {
+      "original_Owner_step": 6,
+      "native_step_event": 18,
+      "Stem_step_entries": 10,
+      "Stem_step_completed": 9,
+      "Stem_step_raised": 1
+    },
+    "profile_after": {
+      "original_Owner_step": 6,
+      "native_step_event": 19,
+      "Stem_step_entries": 10,
+      "Stem_step_completed": 9,
+      "Stem_step_raised": 1
+    }
+  }
+}

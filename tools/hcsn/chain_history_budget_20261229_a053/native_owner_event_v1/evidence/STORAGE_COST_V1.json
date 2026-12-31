@@ -1,0 +1,105 @@
+{
+  "schema": "a053.owner-native-event.readonly-storage-cost.v1",
+  "additional_forward_calls": 0,
+  "additional_cases": 0,
+  "payloads": [
+    {
+      "sequence": 0,
+      "native_payload_json_bytes": 19840,
+      "native_payload_sha256": "9257a1e4aab33621d3d37f58a439a5ce89016cbc9a887f7929c7d2ecc4f129e0",
+      "before_state_npz_bytes": 3682,
+      "after_state_npz_bytes": 3681,
+      "both_states_raw_bytes": 7363,
+      "both_states_hex_characters": 14726,
+      "native_features_f64_bytes": 568,
+      "numeric32_f64_bytes": 256,
+      "original_output_f64_bytes": 224
+    },
+    {
+      "sequence": 1,
+      "native_payload_json_bytes": 19843,
+      "native_payload_sha256": "65a064cbe31bc68fa7676c1481abb16105c822c6d3ac861aef7de42df1d59a70",
+      "before_state_npz_bytes": 3681,
+      "after_state_npz_bytes": 3681,
+      "both_states_raw_bytes": 7362,
+      "both_states_hex_characters": 14724,
+      "native_features_f64_bytes": 568,
+      "numeric32_f64_bytes": 256,
+      "original_output_f64_bytes": 224
+    },
+    {
+      "sequence": 2,
+      "native_payload_json_bytes": 19848,
+      "native_payload_sha256": "8ea2a614bd0c3b39aa2dde9ce412a1e564ccf36a903ae665576ba6c78b7fb37d",
+      "before_state_npz_bytes": 3681,
+      "after_state_npz_bytes": 3683,
+      "both_states_raw_bytes": 7364,
+      "both_states_hex_characters": 14728,
+      "native_features_f64_bytes": 568,
+      "numeric32_f64_bytes": 256,
+      "original_output_f64_bytes": 224
+    },
+    {
+      "sequence": 3,
+      "native_payload_json_bytes": 19860,
+      "native_payload_sha256": "250a3c71673f86919311476efd605c666fe960b7841c7c4d4852ed130f0e80fd",
+      "before_state_npz_bytes": 3683,
+      "after_state_npz_bytes": 3683,
+      "both_states_raw_bytes": 7366,
+      "both_states_hex_characters": 14732,
+      "native_features_f64_bytes": 568,
+      "numeric32_f64_bytes": 256,
+      "original_output_f64_bytes": 224
+    }
+  ],
+  "databases": [
+    {
+      "label": "base",
+      "path": "/tmp/a053-owner-restored/owner-online-producer-v1/actual-v1/fixture/BASE_OWNER.sqlite",
+      "file_bytes": 200704,
+      "allocated_st_blocks_bytes": 200704,
+      "sha256": "d1ca15ad6ef064d417f559e7e95805b53656f27be613389d0cd7c6c8aa638f37",
+      "page_size": 4096,
+      "page_count": 49,
+      "freelist_count": 0
+    },
+    {
+      "label": "original_reference",
+      "path": "/tmp/a053-owner-restored/owner-online-producer-v1/actual-v1/qualify/REFERENCE_CHAIN.sqlite",
+      "file_bytes": 208896,
+      "allocated_st_blocks_bytes": 208896,
+      "sha256": "920e8bfcad8e25c09e044cf91b2086b503696f8f8923f6328d9a1c90f98f8446",
+      "page_size": 4096,
+      "page_count": 51,
+      "freelist_count": 0
+    },
+    {
+      "label": "native_extension",
+      "path": "/tmp/a053-owner-restored/owner-online-producer-v1/actual-v1/qualify/NATIVE_CHAIN.sqlite",
+      "file_bytes": 299008,
+      "allocated_st_blocks_bytes": 299008,
+      "sha256": "3fd9e1db8e0ce3df00f3596272be7475b0e03a79fa41f0afa65b88f65b1e4855",
+      "page_size": 4096,
+      "page_count": 73,
+      "freelist_count": 0
+    }
+  ],
+  "native_minus_reference_file_bytes": 90112,
+  "reference_minus_base_file_bytes": 8192,
+  "native_minus_base_file_bytes": 98304,
+  "total_native_payload_json_bytes": 79391,
+  "total_both_states_raw_bytes": 29455,
+  "total_both_states_hex_characters": 58910,
+  "dedupe_profile_delta": {
+    "original_Owner_step": 1,
+    "native_step_event": 1,
+    "Stem_step_entries": 0,
+    "Stem_step_completed": 0,
+    "Stem_step_raised": 0
+  },
+  "dedupe_database_unchanged": true,
+  "dedupe_receipt_same_sha256": true,
+  "cost_scope": "Four authored software events after normal close/checkpoint on temporary filesystem. File growth is storage cost, not durability, sustained throughput or network cost. Cold payload loading and source/state validation remain work even when duplicate events have zero Stem forward calls.",
+  "production_high_throughput_qualified": false,
+  "durable_filesystem_qualified": false
+}
