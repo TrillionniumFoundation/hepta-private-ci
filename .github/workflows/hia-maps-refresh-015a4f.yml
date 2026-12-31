@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "59e681534f3446e086b3a9e95092afbbf442fb60"
-      SOURCE_TREE: "6e7660ded1fe9461256feebe26dcb2a11d742306"
+      SOURCE_SHA: "684520506c799cd7ceb5d364c7ac625abdaf68c1"
+      SOURCE_TREE: "b6e88e8180ab72aeacde1dd56922b7e1785fe01f"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: 59e681534f3446e086b3a9e95092afbbf442fb60
+          ref: 684520506c799cd7ceb5d364c7ac625abdaf68c1
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -121,11 +121,11 @@ jobs:
           import time
           import traceback
           
-          SOURCE = "59e681534f3446e086b3a9e95092afbbf442fb60"
-          TREE = "6e7660ded1fe9461256feebe26dcb2a11d742306"
+          SOURCE = "684520506c799cd7ceb5d364c7ac625abdaf68c1"
+          TREE = "b6e88e8180ab72aeacde1dd56922b7e1785fe01f"
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
-          RESULT_REF = "refs/heads/work/hia-maps-result-union-015a4f"
+          RESULT_REF = "refs/heads/work/hia-maps-result-h6-015a4f"
           ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
           REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
           RECEIPT = REPORTS / "receipt.json"
@@ -1753,6 +1753,8 @@ jobs:
                   ("qualification-transport-tests", sys.executable, "hia/tests", "test_qualification_transport.py", 5, False),
                   ("validate-tests", sys.executable, "hia/tests", "test_validate.py", 53, False),
                   ("validation-matrix-tests", sys.executable, "hia/tests", "test_validation_matrix.py", 55, False),
+                  ("architecture-merge-tests", sys.executable, "scripts/tests", "test_hepta_ci_merge.py", 26, False),
+                  ("architecture-candidate-tests", sys.executable, "scripts/tests", "test_hepta_ci_candidate.py", 17, False),
               ]:
                   passed.append(tests(*spec[:5], isolated=spec[5]))
               scan, _ = run(
