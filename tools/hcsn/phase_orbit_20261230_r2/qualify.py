@@ -25,6 +25,7 @@ SOURCE_PATHS = [
     "tools/hcsn/phase_orbit_20261230_r2/model.py",
     "tools/hcsn/phase_orbit_20261230_r2/qualify.py",
     "tools/hcsn/phase_orbit_20261230_r2/PROTOCOL_ZH.md",
+    "tools/hcsn/phase_orbit_20261230_r2/REFINEMENT_ADDENDUM_ZH.md",
     "tools/hcsn/phase_network_20261230/model.py",
     "tools/hcsn/phase_network_20261230/feature_chart.py",
     "tools/hcsn/phase_network_20261230/PERIODIC_TRAINING.json",
@@ -35,6 +36,10 @@ SOURCE_PATHS = [
 ]
 STEPS = (2e-4, 5e-5)
 RELATIVE_LIMIT = 5e-4
+REFINEMENT_VALUE_LIMIT = 2e-8
+REFINEMENT_LOSS_LIMIT = 2e-10
+REFINEMENT_DERIVATIVE_RELATIVE_LIMIT = 2e-6
+REFINEMENT_DERIVATIVE_ABSOLUTE_LIMIT = 2e-7
 
 
 def encode(value):
@@ -81,6 +86,7 @@ def qualify(profile, output):
         "source_commit": os.environ.get("HCSN_SOURCE_COMMIT"),
         "profile": profile, "columns": columns,
         "protocol_commit": "688991f83df2a966d7126a603f3ef5c7534a26b7",
+        "refinement_addendum_commit": "03650f2f08a6ffd24f9155e97a57e4062bd85a03",
         "status": "running",
         "scope": "Local numerical branch qualification, not an interval proof of existence or uniqueness.",
         "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
@@ -185,6 +191,11 @@ def qualify(profile, output):
             result["tolerance_refinement"] = {
                 "factor": .1, "shooting_residual_threshold_unchanged": MODEL.RESIDUAL_TOLERANCE,
                 "orbit": brief_orbit(refined),
+                "refined_samples": refined_sample,
+                "refined_initial_jacobian": refined["initial_jacobian"],
+                "refined_period_gradient": refined["period_gradient"],
+                "phase_states_max_abs_change": float(np.max(abs(refined_sample["states"] - sample["states"]))),
+                "loss_abs_change": abs(refined_sample["loss"] - sample["loss"]),
                 "period_abs_change": abs(refined["period"] - base["period"]),
                 "initial_max_abs_change": float(np.max(abs(refined["initial"] - base["initial"]))),
                 "initial_derivatives": comparison(base["initial_jacobian"] * scales,
@@ -197,6 +208,33 @@ def qualify(profile, output):
                                                 refined_sample["gradient"] * MODEL.SCALES),
             }
             checks["tenfold_ode_tolerance_run_completed"] = True
+            refinement = result["tolerance_refinement"]
+            refinement["predeclared_limits"] = {
+                "period_initial_phase_state_abs": REFINEMENT_VALUE_LIMIT,
+                "loss_abs": REFINEMENT_LOSS_LIMIT,
+                "scaled_derivative_relative_l2": REFINEMENT_DERIVATIVE_RELATIVE_LIMIT,
+                "scaled_derivative_max_abs": REFINEMENT_DERIVATIVE_ABSOLUTE_LIMIT,
+            }
+            checks["refined_period_value_stable"] = refinement["period_abs_change"] <= REFINEMENT_VALUE_LIMIT
+            checks["refined_initial_value_stable"] = refinement["initial_max_abs_change"] <= REFINEMENT_VALUE_LIMIT
+            checks["refined_phase_values_stable"] = refinement["phase_states_max_abs_change"] <= REFINEMENT_VALUE_LIMIT
+            checks["refined_loss_value_stable"] = refinement["loss_abs_change"] <= REFINEMENT_LOSS_LIMIT
+            for name in ("initial_derivatives", "period_derivatives", "phase_derivatives", "loss_derivatives"):
+                value = refinement[name]
+                checks["refined_" + name + "_stable"] = (
+                    value["relative_l2_error"] <= REFINEMENT_DERIVATIVE_RELATIVE_LIMIT
+                    and value["max_abs_error"] <= REFINEMENT_DERIVATIVE_ABSOLUTE_LIMIT)
+            checks["refined_root_admitted"] = (
+                refined["residual_max_abs"] <= MODEL.RESIDUAL_TOLERANCE
+                and refined["phase_crossing"] > .02
+                and solver.inside_branch(refined["unknown"])
+                and refined["singular_values"][-1] > 1e-5)
+            checks["refined_samples_and_domain_admitted"] = (
+                refined_sample["phase_sample_closure_max_abs"] <= MODEL.RESIDUAL_TOLERANCE
+                and refined["minimum_sampled_log_distance"] > 0
+                and refined_sample["minimum_sampled_log_distance"] > 0
+                and np.min(refined["guaranteed_lower_bounds"]) > 0
+                and np.min(refined_sample["guaranteed_lower_bounds"]) > 0)
 
         checks["all_28_perturbed_roots_completed"] = len(result["perturbations"]) == 28 and all(
             row["status"] == "completed" for row in result["perturbations"])
