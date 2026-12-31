@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.ordinary-mcp.public-trace-native-plan.v1",
+  "qualification_id": "p4-native-001",
+  "host": "pocket4",
+  "task_root": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d",
+  "repository": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d/repo-6ad1",
+  "target": "/home/alex/work/hepta-ordinary-mcp-v2-ed6d/target",
+  "tmpdir": "/home/alex/om2-ed6d",
+  "source_parent": "6ad1febc0f6c619de5faa1c130caeec5300cc27f",
+  "published_candidate": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
+  "published_tree": "ac8d21eeaf004ac860e739bfbd1215fa35b5a54e",
+  "rust_toolchain": "1.96.0",
+  "hard_memory_max_bytes": 4294967296,
+  "cpu_quota_percent": 100,
+  "cargo_jobs": 1,
+  "test_threads": 1,
+  "minimum_memavailable_bytes": 6442450944,
+  "minimum_disk_free_bytes": 42949672960,
+  "disk_floor_bytes": 6442450944,
+  "maximum_owned_growth_bytes": 32749125632,
+  "entry_wait_maximum_seconds": 600,
+  "entry_poll_seconds": 15,
+  "overall_timeout_seconds": 3600,
+  "automatic_rust_retry": false,
+  "maximum_native_attempts": 1,
+  "path_prefix": "/home/alex/work/hepta-live-parameter-ed6d/bin:/home/alex/.cargo/bin",
+  "nextest_path": "/home/alex/work/hepta-live-parameter-ed6d/bin/cargo-nextest",
+  "nextest_sha256": "c1b4fecaec9228283b03a6cfe5f5bb181fef93656519e965c363ebdcb61cc56b",
+  "binary_sha256": {
+    "codex": "a4b7da18d8d4cfd60788d54ccc44c9770d0b987f5b39f3bc8a645ce38cbfa993",
+    "test_streamable_http_server": "f566c11cad71f0781426764976121eadb30d56195d8eb2bab376ae507e544541"
+  },
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "GIT_NO_LAZY_FETCH": "1"
+  },
+  "commands": [
+    {
+      "label": "adapter_lib_tests",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-codex-adapter",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "expected_test_count": 53,
+      "required_test_names": [
+        "freeze_rejects_request_source_and_input_drift",
+        "source_terminal_statuses_remain_observations_without_authority",
+        "matching_source_contradictions_reject_but_unrelated_turns_ignore",
+        "changed_replay_unpaired_completion_and_incomplete_end_are_irreversible",
+        "cancellation_revocation_expiry_and_stream_gap_block_late_export",
+        "complete_encoding_and_metadata_overhead_are_in_the_budget",
+        "dropping_unpolled_public_dispatch_consumes_the_request_without_sending",
+        "revocation_before_first_poll_blocks_the_original_send",
+        "cancelling_dispatched_public_future_never_resends_the_frozen_request",
+        "delayed_first_poll_does_not_extend_either_dispatch_deadline"
+      ]
+    },
+    {
+      "label": "targeted_integrations",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "native_app_server::tests::mcp_integration_tests::"
+      ],
+      "expected_test_count": 2,
+      "required_test_names": [
+        "native_model_only_worker_rejects_mcp_and_preserves_empty_settled_capture",
+        "ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication"
+      ]
+    },
+    {
+      "label": "host_lib_tests",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "expected_test_count": 190,
+      "required_test_names": [
+        "native_model_only_worker_rejects_mcp_and_preserves_empty_settled_capture",
+        "ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication",
+        "shared_pairing_preserves_frozen_native_v1_sidecar_bytes_and_digest"
+      ]
+    },
+    {
+      "label": "scoped_fix",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-codex-adapter",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ]
+    },
+    {
+      "label": "workspace_fmt",
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fmt"
+      ]
+    }
+  ],
+  "scope": "New public ordinary trace 10 controls, two actual model-only-negative/ordinary-client-positive HTTP integrations and full affected adapter/host lib targets. Fixed original server interoperability inputs; no new full CLI build, no second receiver, owner grant, model training/adoption, real users or utility.",
+  "tests_after_fix_or_fmt": false,
+  "earlier_v3_results_transferred": false,
+  "resource_policy": "One admission window, at most 600 seconds with 15-second read-only samples. Once admitted, one native attempt; 1-second disk-floor monitor, per-phase owned-growth check; stop only current verified own systemd unit. No threshold lowering, no PID killing, no other-task cleanup.",
+  "candidate_manifest_sha256": "7c16f35619f63a5a9d2a076bc9152c856fc6186afe9df34e754e820861470574",
+  "source_preparation_receipt_sha256": "e8a51de2635471e3a808c04c84adb88c4aa4b16424579ef39e8fcc18e060ee33",
+  "dependency_cache_scope": "Only existing Cargo registry/git source caches may be reused; this task target starts independently. No qualification inherited from earlier owner or masked runs.",
+  "runtime_input_scope": "Original b2 plus phase-2 V2 host overlay compiler artifacts, exact original hashes; original first receipt was empty after disk incident. New test processes only qualify interoperability with the fixed original server, not a newly built complete 72ee CLI.",
+  "source_completion_receipt_sha256": "48d350afaf7bfc7183932e252f202d43a421e251dcd34e3f3dc01551ca2cf3a7",
+  "runtime_validation_receipt_sha256": "802243f25f58b92893cb36ef4e632503e1469df88b153d207cb972e30de95283"
+}

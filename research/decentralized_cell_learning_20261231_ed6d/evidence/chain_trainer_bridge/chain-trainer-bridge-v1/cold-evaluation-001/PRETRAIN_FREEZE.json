@@ -1,0 +1,54 @@
+{
+  "schema": "controlled-qrfit-v1-pretrain-freeze",
+  "files": {
+    "FREEZE.json": {
+      "bytes": 1483,
+      "sha256": "fa34176946fb82df039cd8f1840db2c1c99b9ba670be5963c24dbcc769e963d0"
+    },
+    "parent.json": {
+      "bytes": 395,
+      "sha256": "03ac7c08f639536c40f1355b143aba88617efb78fcb1b11bf27c417c18712946"
+    },
+    "partition-set.json": {
+      "bytes": 616,
+      "sha256": "36e5af413a6979de1da2c65282bee4d346cffb9503ba5bc0018d28b4da1c75bf"
+    },
+    "partitions/calibration.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "partitions/future.jsonl": {
+      "bytes": 2484,
+      "sha256": "5c88c8cff1b32d3e22c2746e1b6f8e7a0a094d1dd7509f280f0e3dce15c1d3a5"
+    },
+    "partitions/next_use.jsonl": {
+      "bytes": 1659,
+      "sha256": "af3052ff308569364ae30f24e84bff527d2f47d4577b999e12889489ddf13b86"
+    },
+    "partitions/retention.jsonl": {
+      "bytes": 1680,
+      "sha256": "36da2ea57563a88d32dcce0e387c8eb612908ee9a22b6a55bf5f88f71d223d8a"
+    },
+    "partitions/training.jsonl": {
+      "bytes": 3344,
+      "sha256": "db0ac6899dceb2881831465615999568a8e7577f82a5be9bbdead456bbcd9d2f"
+    },
+    "semantic-pins.json": {
+      "bytes": 272,
+      "sha256": "99d78f7b383b48067ee282ff3fea1be50008ecafd105c6f22ba29b0c9fc90a1f"
+    },
+    "trainer-contract.json": {
+      "bytes": 416,
+      "sha256": "86686c6492a32ba94e80aadfe4db166b691959dc52819617c3062c59c9f9bec7"
+    }
+  },
+  "training_process_has_not_run_at_this_freeze": true,
+  "trainer_allowed_inputs": [
+    "partitions/training.jsonl",
+    "parent.json",
+    "trainer-contract.json"
+  ],
+  "rcond": 1e-12,
+  "ridge_used": false,
+  "source_generator_sha256": "3821105b5c3c1c759ce597a738c4b95d56028c6a35ae9a868044e3714565c9a5"
+}

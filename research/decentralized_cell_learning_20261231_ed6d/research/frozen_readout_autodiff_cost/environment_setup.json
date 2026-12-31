@@ -1,0 +1,35 @@
+[
+  {
+    "args": [
+      "/usr/bin/python3",
+      "-m",
+      "venv",
+      "--system-site-packages",
+      "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "args": [
+      "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-deps",
+      "--no-index",
+      "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/dependencies/autograd-1.8.0-py3-none-any.whl"
+    ],
+    "exit_code": 0,
+    "output": "Processing ./work/hepta-frozen-readout-autodiff-ed6d/dependencies/autograd-1.8.0-py3-none-any.whl\nInstalling collected packages: autograd\nSuccessfully installed autograd-1.8.0\n"
+  },
+  {
+    "args": [
+      "/home/qian-qi/work/hepta-frozen-readout-autodiff-ed6d/.venv/bin/python",
+      "-c",
+      "import numpy as np,autograd.numpy as anp; from autograd import grad; import importlib.metadata,json; print(json.dumps({\"numpy\":np.__version__,\"autograd\":importlib.metadata.version(\"autograd\"),\"gradient_probe\":grad(lambda x:anp.sum(x*x))(np.array([1.,2.])).tolist()}))"
+    ],
+    "exit_code": 0,
+    "output": "{\"numpy\": \"2.3.5\", \"autograd\": \"1.8.0\", \"gradient_probe\": [2.0, 4.0]}\n"
+  }
+]

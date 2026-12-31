@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import pathlib,subprocess,json,time,os,hashlib\nroot=pathlib.Path(\"/home/qian-qi/work/hepta-decentral-native-ed6d\");repo=root/\"current-base\";ev=root/\"evidence-current-base\";ev.mkdir(exist_ok=True)\ncommit=\"cd0a961152013bdd93da42261c04750ce4fcb0ea\"\nreceipt={\"source_commit\":commit,\"source_state\":\"working-tree-overlay\",\"setup\":[],\"steps\":[]}\ndef setup(argv,timeout=180):\n t=time.time();p=subprocess.run(argv,capture_output=True,text=True,timeout=timeout)\n item={\"argv\":argv,\"exit_code\":p.returncode,\"seconds\":time.time()-t,\"stdout\":p.stdout,\"stderr\":p.stderr};receipt[\"setup\"].append(item);print(json.dumps(item),flush=True)\n (ev/\"validation.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\")\n if p.returncode:raise SystemExit(p.returncode)\nsetup([\"git\",\"-C\",str(root/\"repo\"),\"fetch\",\"--depth=1\",\"--filter=blob:none\",\"--no-tags\",\"origin\",commit])\ninstructions=subprocess.check_output([\"git\",\"-C\",str(root/\"repo\"),\"diff\",\"--stat\",\"f7b7fde8da1ef3c96ef904e51eeef686faf538b6\",commit,\"--\",\"AGENTS.md\",\"codex-rs/AGENTS.md\",\"codex-rs/hepta-neuron/AGENTS.md\"],text=True)\nassert instructions==\"\",\"applicable AGENTS changed; reread before applying\"\nsetup([\"git\",\"-C\",str(root/\"repo\"),\"worktree\",\"add\",\"--no-checkout\",\"--detach\",str(repo),commit])\nsetup([\"git\",\"-C\",str(repo),\"sparse-checkout\",\"init\",\"--cone\"])\nsetup([\"git\",\"-C\",str(repo),\"sparse-checkout\",\"set\",\"codex-rs\",\".cargo\",\"scripts\"])\nsetup([\"git\",\"-C\",str(repo),\"checkout\",\"--detach\",commit])\nreceipt[\"source_tree\"]=subprocess.check_output([\"git\",\"-C\",str(repo),\"rev-parse\",\"HEAD^{tree}\"],text=True).strip()\nassert subprocess.check_output([\"git\",\"-C\",str(repo),\"status\",\"--porcelain\"],text=True)==\"\"\npatch=root/\"evidence/target_energy_formatted.patch\";receipt[\"patch_sha256\"]=hashlib.sha256(patch.read_bytes()).hexdigest()\nsetup([\"git\",\"-C\",str(repo),\"apply\",\"--check\",str(patch)])\nsetup([\"git\",\"-C\",str(repo),\"apply\",str(patch)])\npaths=[\"codex-rs/hepta-neuron/src/head_learning_contract.rs\",\"codex-rs/hepta-neuron/src/head_learning_contract_tests.rs\"]\nreceipt[\"source_sha256_before\"]={p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths}\nenv=os.environ.copy();env[\"PATH\"]=\"/home/qian-qi/.cargo/bin:\"+env.get(\"PATH\",\"\");env[\"CARGO_TARGET_DIR\"]=str(root/\"target-current-base\");env[\"CARGO_BUILD_JOBS\"]=\"4\";env[\"CARGO_PROFILE_DEV_DEBUG\"]=\"0\";env[\"CARGO_PROFILE_TEST_DEBUG\"]=\"0\";env[\"CARGO_INCREMENTAL\"]=\"0\"\nreceipt[\"environment\"]={k:env[k] for k in [\"CARGO_TARGET_DIR\",\"CARGO_BUILD_JOBS\",\"CARGO_PROFILE_DEV_DEBUG\",\"CARGO_PROFILE_TEST_DEBUG\",\"CARGO_INCREMENTAL\"]}\nreceipt[\"rustc\"]=subprocess.check_output([\"/home/qian-qi/.cargo/bin/rustc\",\"-Vv\"],cwd=repo/\"codex-rs\",env=env,text=True)\noverall=0\nfor name,argv in [(\"neuron_crate_regression\",[\"/home/qian-qi/.cargo/bin/just\",\"test\",\"-p\",\"codex-hepta-neuron\"]),(\"format\",[\"/home/qian-qi/.cargo/bin/just\",\"fmt\"])]:\n t=time.time()\n with (ev/(name+\".stdout.log\")).open(\"wb\") as out,(ev/(name+\".stderr.log\")).open(\"wb\") as err:p=subprocess.run(argv,cwd=repo/\"codex-rs\",env=env,stdout=out,stderr=err,timeout=2700)\n item={\"name\":name,\"argv\":argv,\"exit_code\":p.returncode,\"seconds\":time.time()-t};receipt[\"steps\"].append(item)\n (ev/\"validation.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\");print(json.dumps(item),flush=True);print((ev/(name+\".stderr.log\")).read_text()[-7000:],flush=True)\n if p.returncode:overall=p.returncode;break\nreceipt[\"source_sha256_after\"]={p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths}\nreceipt[\"git_status\"]=subprocess.check_output([\"git\",\"-C\",str(repo),\"status\",\"--porcelain\"],text=True)\nreceipt[\"exit_code\"]=overall\n(ev/\"validation.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\")\n(ev/\"formatted.patch\").write_bytes(subprocess.check_output([\"git\",\"-C\",str(repo),\"diff\",\"--\",*paths]))\nprint(json.dumps({\"complete\":True,\"source_commit\":commit,\"source_tree\":receipt[\"source_tree\"],\"source_sha256_before\":receipt[\"source_sha256_before\"],\"source_sha256_after\":receipt[\"source_sha256_after\"],\"steps\":receipt[\"steps\"],\"exit_code\":overall}),flush=True)\nraise SystemExit(overall)\n"
+    ],
+    "created_unix_ms": 1798709483181,
+    "cwd": "/home/qian-qi",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cb7096ad-13a23-3069",
+    "idempotency_key": "hepta-ed6d-cd0-current-base-validation-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cb7096ad-13a23-3069",
+    "request_digest": "f71655345054999ee0b7503fa97d7e74cdf4ac41ea7af90b2417e8c5b81bfcf9",
+    "request_fingerprint": 17804511860030216000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cb7096ad-13a23-3069"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cb7096ad-13a23-3069"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

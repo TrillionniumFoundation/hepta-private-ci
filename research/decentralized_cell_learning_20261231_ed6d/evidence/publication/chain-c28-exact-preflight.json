@@ -1,0 +1,76 @@
+{
+  "path": "/Users/qianqi/hepta-decentral-ed6d-publish/C28_GIT_DATA_PUBLICATION.json.gz",
+  "bytes": 731983,
+  "sha256": "4c7494b1a58a89ec9e2a471e9e8801c77548b9dc55429adeaf1a71878cc46a93",
+  "commits": [
+    {
+      "name": "source",
+      "sha": "da387fceece424812818a3b11823d46e37bf9356",
+      "raw_commit": "tree 0b32b0b61e832332c2f2a10f848ce7e837a2b426\nparent 789696240ca79e80c703f76a939fa8a83385c29a\nauthor HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000\ncommitter HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000\n\nFix checkpoint bounds and process-owned lock lifetime\n\nReject impossible external checkpoint lengths before filesystem access.\nOwn acquired namespace locks with a private PID-aware RAII guard through\nconstructor failures and normal authority destruction. Retain live-owner\nexclusion and add deterministic alias and isolated fork controls.\nExtend the exact C27 source boundary through a finite C28 continuation.\nThis source checkpoint requires its exact two-file metadata child before publication.\n",
+      "files": [
+        {
+          "path": "scripts/ci/check_pq_current_source_successor_v28.py",
+          "mode": "100644",
+          "sha256": "4555a6e7e8aa6042063f106aa1a1a2449f69a2fedf87cd35b2be3a0fd49bad5b"
+        },
+        {
+          "path": "scripts/ci/project_boundary.py",
+          "mode": "100644",
+          "sha256": "ae6ccda540e921d176ba97d0d55af98b14ce70fdee814c9de1cc2d521203794f"
+        },
+        {
+          "path": "scripts/ci/test_pq_current_source_successor_v28.py",
+          "mode": "100644",
+          "sha256": "b65592dccbb85188055f540827ddaaf2f626706f86184a5d5c4663f6520c0702"
+        },
+        {
+          "path": "scripts/ci/test_project_boundary.py",
+          "mode": "100644",
+          "sha256": "c34d219491aa04a26c000f155edb2751e8e54ea500e92bb0202b491faf72d9c7"
+        },
+        {
+          "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+          "mode": "100644",
+          "sha256": "d36a46ef9277535326cd26145d09450552bdf4ce6c106430d5de3a8f5fe1ed24"
+        },
+        {
+          "path": "trillionnium/crates/trnm-checkpoint-store/src/lib.rs",
+          "mode": "100644",
+          "sha256": "5d0d062a789d2638f348830d0216bc2258a1c043933cf39ea718251bfb9e07ae"
+        },
+        {
+          "path": "trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs",
+          "mode": "100644",
+          "sha256": "66b404158c8ea4c543ab249dd0f92b1939969660c85fec62d9d17d3efcb51789"
+        },
+        {
+          "path": "trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs",
+          "mode": "100644",
+          "sha256": "c8c53a1cca9d405561af87b71204f7504fedc3cd57280774ec02bf4833c6ee93"
+        },
+        {
+          "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+          "mode": "100644",
+          "sha256": "4066f753cc77069c35a191fc55bc035f45e1852c21c9f32eda1949c2a97a1ebd"
+        }
+      ]
+    },
+    {
+      "name": "metadata",
+      "sha": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+      "raw_commit": "tree 02ba0f861234e4b64b73bee64d87ea7c51887204\nparent da387fceece424812818a3b11823d46e37bf9356\nauthor HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000\ncommitter HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000\n\nBind C28 checkpoint lifetime fixes to exact source evidence\n\nPreserve all 52 historical manifest and review envelopes byte for byte.\nBind nine changed source paths and 835 cumulative reviewed entries to\nthe exact C27 child containing checkpoint bounds and PID-aware RAII locks.\nRecord the exact committed-source 90-test run and isolated fork result,\nwhile retaining original failures and intermediate candidate identities.\nKeep every production and migration qualification flag false.\n",
+      "files": [
+        {
+          "path": "config/pon/pq-current-source-successor-v28.json",
+          "mode": "100644",
+          "sha256": "bcf978e939b97a2776c295664fc3583bf342f1b3621414ba13521d0e2e1babef"
+        },
+        {
+          "path": "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V28.json",
+          "mode": "100644",
+          "sha256": "a2499345d34f38f2e573ceeb21806b85c131c569359d8ff5d3d3cff9937adc4a"
+        }
+      ]
+    }
+  ]
+}

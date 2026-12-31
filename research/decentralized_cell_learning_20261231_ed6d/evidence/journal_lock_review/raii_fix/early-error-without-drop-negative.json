@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-checkpoint-store",
+    "--lib",
+    "tests::namespace_lock_guard_releases_alias_after_constructor_validation_error",
+    "--",
+    "--exact"
+  ],
+  "start_utc": "2026-12-31T10:44:59.891567+00:00",
+  "elapsed_wall_seconds": 0.822359147015959,
+  "exit_code": 101,
+  "log_bytes": 1672,
+  "log_sha256": "83d36696788c969928fc701d5977d65ffe839d57957e62f5ed18b7445fd1b400",
+  "source_sha256": "f3790b8009ade845447edf08ea54ee9f100c1f36bdf3ff0f17876ec5cc3ce242",
+  "guarded_source_restored_sha256": "5d0d062a789d2638f348830d0216bc2258a1c043933cf39ea718251bfb9e07ae",
+  "expected_observation": "Removing the private RAII guard destructor restores bare File cleanup and must fail the early-Err retained-alias control; this is a labelled mutant, not an unchanged historical source."
+}

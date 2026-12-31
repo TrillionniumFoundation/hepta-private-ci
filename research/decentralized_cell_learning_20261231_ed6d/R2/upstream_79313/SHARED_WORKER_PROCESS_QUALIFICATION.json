@@ -1,0 +1,169 @@
+{
+  "schema": "hcsn.shared-worker-process.qualification.v1",
+  "source_base": "b957a9d3b1c445f2a07a8c2e556d1312f4a61524",
+  "workspace_checkout_base": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+  "workspace_members": 190,
+  "scope": "Two package tests in the original workspace; not the complete workspace test suite",
+  "rust_toolchain": "1.96.0",
+  "source_files": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 419908,
+      "sha256": "3967109243b8cffcb463901efb6af68b3c5aaf5281f082a7fe38df309f41b932"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 17498,
+      "sha256": "f131d6bed92ccf6c6b065c622ba78c5b1420c648da6af9a9ed85d4e6561a059a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "bytes": 22909,
+      "sha256": "f578fd3de73f09912ecd2ce4c90f25692ae5fa72c36a0a910d272f865b514411"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "bytes": 1876,
+      "sha256": "a65de58acb994614787a30640c01e71c0db60d913270821e6e5998dd901c91e3"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "bytes": 5422,
+      "sha256": "a7004902a9caee93fbd278eb1d3974e6918d10a0b2185a36392c69b6b159ade9"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "bytes": 6391,
+      "sha256": "910fc97c6ef8480b2977e4339d796e9d2607a89cd8f4fcf3762daec209ff2deb"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning.rs",
+      "bytes": 12225,
+      "sha256": "62092b62390d89bec22fac33315eb7bdc14845d41775626f32dd0c5a90a939ed"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning_tests.rs",
+      "bytes": 1152,
+      "sha256": "103989c5825f914e33edfb225ced9dbe3988dd0abe1fcadd2a9e720d747c1524"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+      "bytes": 7637,
+      "sha256": "99af2f62d9803cd5a3acfcc24b2c2c4e503c42e92abc0c9843625c5c5f6773ee"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "bytes": 21184,
+      "sha256": "2506b8c12223336e0d57436062e5338602edb1028decdb9369ccde5f26db5cbc"
+    }
+  ],
+  "runs": [
+    {
+      "label": "TEST03",
+      "passed": 480,
+      "failed": 64,
+      "skipped": 6,
+      "flaky": 1,
+      "nextest_run_id": "11450062-33ac-42b9-9ba0-c57c13bb9170",
+      "result": "Failed; original quota/SQLite and fixture failures retained"
+    },
+    {
+      "label": "TEST04",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--locked",
+        "--test-threads=1"
+      ],
+      "passed": 540,
+      "failed": 4,
+      "skipped": 6,
+      "nextest_run_id": "9f869ac9-bcf7-467d-8d46-dc2686d75e92",
+      "result": "Four residual fixture/environment failures retained"
+    },
+    {
+      "label": "TEST05",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--locked",
+        "--test-threads=1",
+        "-E",
+        "test(=actual_driver_captures_censored_evidence_and_recovers_cancelled_reply) | test(=actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends) | test(=cold_history_preserves_outcome_ack_without_claiming_relation_admission) | test(=native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone)"
+      ],
+      "passed": 4,
+      "failed": 0,
+      "skipped": 546,
+      "nextest_run_id": "31fe2cac-68e5-4067-b0ca-2e4a99ce8fff",
+      "result": "Only four residual cases rerun with the same source after the real codex CLI was built and supported socket temp configuration supplied"
+    }
+  ],
+  "coverage": "540 passing tests in TEST04 plus four targeted passing tests in TEST05. Six skipped in the full two-package run; no single 544-pass run is claimed.",
+  "real_cli_fixture": {
+    "command": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex"
+    ],
+    "sha256": "4d444e6d7f058a9a28719dc5818e6098c069858e1249b2847c894637b17e3a58",
+    "bytes": 563593728
+  },
+  "fix": {
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-p",
+      "codex-hepta-agentd",
+      "--offline",
+      "--locked",
+      "--bin",
+      "hepta-infer-worker",
+      "--bin",
+      "codex-hepta-agentd"
+    ],
+    "returncode": 0,
+    "candidate_unchanged": true,
+    "prior_qualified_sources_unchanged": true,
+    "unrelated_clippy_diff_preserved_and_exact_original_restored": true
+  },
+  "bazel": {
+    "command": [
+      "just",
+      "bazel-lock-update"
+    ],
+    "returncode": 0,
+    "seconds": 529.8179067210294,
+    "bazel_version": "9.0.0",
+    "binary_sha256": "c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403",
+    "module_lock_sha256_before_and_after": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+    "cargo_inputs_unchanged": true,
+    "source_unchanged": true,
+    "stderr_sha256": "678a453bd676ec2811313ddacbcb5b1819efd799525953217483299acbd51130",
+    "prior_failures_preserved": true
+  },
+  "boundaries": [
+    "New ordinary CLI composition is compiled, with meaningful config/identity/file-pin tests and existing real driver/daemon integration; no complete successful invocation of this new CLI composition is claimed.",
+    "The retained original Generator Decision must already be witness-acknowledged. The bootstrap supplies neither signatures nor new outcome evidence.",
+    "A controller must freshly admit the task and attach the matching execution context. Restoring durable owners does not restore task admission.",
+    "Existing POSIX Observer transport obtains independent evidence; physical completion and durable capture are distinct results.",
+    "No Model/Parameters selection, new scientific HCSN weight adoption, topology change, device task success or recursive improvement follows from this code qualification.",
+    "One prior static-source recovery job retains its UNKNOWN identity and was not replayed; a separately validated complete workspace was used for the successful Bazel gate."
+  ]
+}

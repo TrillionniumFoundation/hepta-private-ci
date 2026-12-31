@@ -1,0 +1,153 @@
+{
+  "source_commit": "cd0a961152013bdd93da42261c04750ce4fcb0ea",
+  "source_state": "working-tree-overlay",
+  "setup": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/repo",
+        "fetch",
+        "--depth=1",
+        "--filter=blob:none",
+        "--no-tags",
+        "origin",
+        "cd0a961152013bdd93da42261c04750ce4fcb0ea"
+      ],
+      "exit_code": 0,
+      "seconds": 5.271111488342285,
+      "stdout": "",
+      "stderr": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch                cd0a961152013bdd93da42261c04750ce4fcb0ea -> FETCH_HEAD\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/repo",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "cd0a961152013bdd93da42261c04750ce4fcb0ea"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0026824474334716797,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD cd0a96115)\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0012836456298828125,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "sparse-checkout",
+        "set",
+        "codex-rs",
+        ".cargo",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0008592605590820312,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "checkout",
+        "--detach",
+        "cd0a961152013bdd93da42261c04750ce4fcb0ea"
+      ],
+      "exit_code": 0,
+      "seconds": 4.936242580413818,
+      "stdout": "",
+      "stderr": "HEAD is now at cd0a96115 Prove controlled continuous-feedback discounted first-passage and reset resolvent; declare full-domain numerical gates\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "apply",
+        "--check",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/target_energy_formatted.patch"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0019431114196777344,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/current-base",
+        "apply",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/target_energy_formatted.patch"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0018224716186523438,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "steps": [
+    {
+      "name": "neuron_crate_regression",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "seconds": 19.712438583374023
+    },
+    {
+      "name": "format",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2646341323852539
+    }
+  ],
+  "source_tree": "8aab6b0fbbc8fe670af6f22d4266793308465bcc",
+  "patch_sha256": "fc5240c12671796548bbdf7aa440f2012bd1b0f62ebb90fb196e366dc1429e8d",
+  "source_sha256_before": {
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "9f152e3706f87ec617bac334ae511f66ea2a6c791221429f3daeb116935597de",
+    "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs": "38ad1d4971abb8b09970ae63a1a15857e2bd57c8ef58d7d60e7ecbd5b373ae4c"
+  },
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/work/hepta-decentral-native-ed6d/target-current-base",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "source_sha256_after": {
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "9f152e3706f87ec617bac334ae511f66ea2a6c791221429f3daeb116935597de",
+    "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs": "38ad1d4971abb8b09970ae63a1a15857e2bd57c8ef58d7d60e7ecbd5b373ae4c"
+  },
+  "git_status": " M codex-rs/hepta-neuron/src/head_learning_contract.rs\n M codex-rs/hepta-neuron/src/head_learning_contract_tests.rs\n",
+  "exit_code": 0
+}

@@ -1,0 +1,32 @@
+{
+  "author": {
+    "date": "2026-12-31T10:50:26Z",
+    "email": "102159240+ProfHepta@users.noreply.github.com",
+    "epoch": 1798714226,
+    "name": "HeptaRuntime"
+  },
+  "committer": {
+    "date": "2026-12-31T10:50:26Z",
+    "email": "102159240+ProfHepta@users.noreply.github.com",
+    "epoch": 1798714226,
+    "name": "HeptaRuntime"
+  },
+  "message": "Fix checkpoint bounds and process-owned lock lifetime\n\nReject impossible external checkpoint lengths before filesystem access.\nOwn acquired namespace locks with a private PID-aware RAII guard through\nconstructor failures and normal authority destruction. Retain live-owner\nexclusion and add deterministic alias and isolated fork controls.\nExtend the exact C27 source boundary through a finite C28 continuation.\nThis source checkpoint requires its exact two-file metadata child before publication.\n",
+  "parents": [
+    "789696240ca79e80c703f76a939fa8a83385c29a"
+  ],
+  "paths": [
+    "scripts/ci/check_pq_current_source_successor_v28.py",
+    "scripts/ci/project_boundary.py",
+    "scripts/ci/test_pq_current_source_successor_v28.py",
+    "scripts/ci/test_project_boundary.py",
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+    "trillionnium/crates/trnm-checkpoint-store/src/lib.rs",
+    "trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs",
+    "trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ],
+  "raw_commit_sha256": "179043869fcfc38b608dcfa2f6858f8535ec7b6073eecd30097221d425d0bc7e",
+  "sha": "da387fceece424812818a3b11823d46e37bf9356",
+  "tree": "0b32b0b61e832332c2f2a10f848ce7e837a2b426"
+}

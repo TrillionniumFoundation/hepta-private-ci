@@ -1,0 +1,22 @@
+   Compiling trnm-checkpoint-store v0.1.0 (/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium/crates/trnm-checkpoint-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running unittests src/lib.rs (/home/qian-qi/work/chain-journal-diagnostic-ed6d-target/debug/deps/trnm_checkpoint_store-32aa66c61dabd6c3)
+
+running 1 test
+test tests::authority_drop_releases_namespace_with_retained_descriptor_alias ... FAILED
+
+failures:
+
+---- tests::authority_drop_releases_namespace_with_retained_descriptor_alias stdout ----
+
+thread 'tests::authority_drop_releases_namespace_with_retained_descriptor_alias' (433346) panicked at crates/trnm-checkpoint-store/src/lib.rs:1928:14:
+a retained descriptor must not outlive logical namespace ownership: Io { stage: "lock authority namespace", source: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::authority_drop_releases_namespace_with_retained_descriptor_alias
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 46 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p trnm-checkpoint-store --lib`

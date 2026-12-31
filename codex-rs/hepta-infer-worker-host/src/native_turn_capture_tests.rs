@@ -54,6 +54,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
             payload,
             binding,
             event,
+            mcp: None,
         },
         output,
     )
@@ -149,3 +150,6 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
         .unwrap();
     assert!(available.get("message-a").unwrap().is_some());
 }
+
+#[path = "native_mcp_capture_tests.rs"]
+mod mcp_tests;

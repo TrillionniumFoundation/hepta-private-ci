@@ -1,0 +1,92 @@
+[
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "cwd": "/home/qian-qi/work/chain-decentral-native-ed6d/repository",
+    "returncode": 0,
+    "output": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-native-partition-v2-20261230-b949\", \"remote_policy_mutated\": false}\n"
+  },
+  {
+    "argv": [
+      "git",
+      "fetch",
+      "--depth=1",
+      "origin",
+      "8ec1f0edb1258f0a66386e58aba0ddc1a3df585c"
+    ],
+    "cwd": "/home/qian-qi/work/chain-decentral-native-ed6d/repository",
+    "returncode": 0,
+    "output": "From https://github.com/TrillionniumFoundation/Trillionnium-Chain\n * branch            8ec1f0edb1258f0a66386e58aba0ddc1a3df585c -> FETCH_HEAD\n"
+  },
+  {
+    "argv": [
+      "git",
+      "worktree",
+      "add",
+      "--no-checkout",
+      "-b",
+      "fix/chain-checkpoint-overflow-ed6d",
+      "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+      "8ec1f0edb1258f0a66386e58aba0ddc1a3df585c"
+    ],
+    "cwd": "/home/qian-qi/work/chain-decentral-native-ed6d/repository",
+    "returncode": 0,
+    "output": "Preparing worktree (new branch 'fix/chain-checkpoint-overflow-ed6d')\n"
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "scripts",
+      "config",
+      "trillionnium",
+      "docs/development"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "checkout"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "output": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "output": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-checkpoint-overflow-ed6d\", \"remote_policy_mutated\": false}\n"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "output": "8ec1f0edb1258f0a66386e58aba0ddc1a3df585c\n"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "output": ""
+  }
+]

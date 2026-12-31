@@ -24,6 +24,9 @@ use super::CodexTurnBinding;
 use super::NativeRunOutput;
 use super::NativeWorkerConfig;
 use super::Result;
+use super::mcp_capture::NativeMcpCaptureScopeV1;
+use super::mcp_capture::NativeObservedMcpTurnV1;
+use super::mcp_capture::PendingMcpCapture;
 
 const MAX_RECORD_BYTES: usize = 2 * 1024 * 1024;
 
@@ -45,6 +48,7 @@ pub struct NativeObservedTurnV1 {
     terminal_payload: Arc<[u8]>,
     output_payload: Arc<[u8]>,
     digest: Digest32,
+    mcp: Option<NativeObservedMcpTurnV1>,
 }
 
 impl NativeObservedTurnV1 {
@@ -74,11 +78,19 @@ impl NativeObservedTurnV1 {
     pub fn digest(&self) -> Digest32 {
         self.digest
     }
+    /// Separately versioned optional visible MCP observations. The original V1
+    /// turn digest covers its original payloads; this sidecar has its own digest.
+    pub fn mcp_observation(&self) -> Option<&NativeObservedMcpTurnV1> {
+        self.mcp.as_ref()
+    }
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
     }
     fn bytes(&self) -> usize {
-        self.request_payload.len() + self.terminal_payload.len() + self.output_payload.len()
+        self.request_payload.len()
+            + self.terminal_payload.len()
+            + self.output_payload.len()
+            + self.mcp.as_ref().map_or(0, |value| value.payload().len())
     }
 }
 
@@ -90,6 +102,7 @@ pub struct NativeTurnObservationOwnerV1 {
     generation: u64,
     model: String,
     capacity: NativeTurnCaptureCapacityV1,
+    mcp_scope: Option<NativeMcpCaptureScopeV1>,
     state: Mutex<CapturedTurns>,
 }
 
@@ -98,14 +111,17 @@ struct CapturedTurns {
     rows: BTreeMap<String, NativeObservedTurnV1>,
     bytes: usize,
     capacity_refusals: u64,
+    mcp_capture_refusals: u64,
 }
 
 /// Retains the already-existing payload and observed event until durable settle.
-/// No new capture payload is cloned/serialized before that commit.
+/// MCP selected fields, only when explicitly scoped, remain bounded and pending
+/// until that same commit. They cannot create a separate publication path.
 pub(super) struct PendingNativeTurn {
     pub(super) payload: Vec<u8>,
     pub(super) binding: CodexTurnBinding,
     pub(super) event: RemoteAppServerObservedEvent,
+    pub(super) mcp: Option<PendingMcpCapture>,
 }
 
 impl NativeTurnObservationOwnerV1 {
@@ -128,8 +144,26 @@ impl NativeTurnObservationOwnerV1 {
             generation,
             model,
             capacity,
+            mcp_scope: None,
             state: Mutex::new(CapturedTurns::default()),
         })
+    }
+
+    /// Enable bounded local MCP capture on this same owner. Default is disabled;
+    /// the scope conveys no training consent or sharing/execution authority.
+    pub fn with_mcp_scope(mut self, scope: NativeMcpCaptureScopeV1) -> Result<Self> {
+        scope.validate()?;
+        self.mcp_scope = Some(scope);
+        Ok(self)
+    }
+
+    pub(super) fn begin_mcp_capture(
+        &self,
+        intent: &CodexOperationIntent,
+        payload: &[u8],
+    ) -> Option<PendingMcpCapture> {
+        self.mcp_scope
+            .map(|scope| PendingMcpCapture::freeze_request(scope, intent, payload))
     }
 
     pub(super) fn require_config(&self, config: &NativeWorkerConfig) -> Result<()> {
@@ -157,6 +191,14 @@ impl NativeTurnObservationOwnerV1 {
             .rows
             .get(request_id)
             .cloned())
+    }
+    /// Sidecars refused at successful turn publication (not all failed runs).
+    pub fn mcp_capture_refusals(&self) -> Result<u64> {
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?
+            .mcp_capture_refusals)
     }
     pub fn take(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
         let mut state = self
@@ -255,11 +297,25 @@ impl NativeTurnObservationOwnerV1 {
             Digest32::of_bytes(terminal).as_array(),
             Digest32::of_bytes(observed_output).as_array(),
         ]);
+        let mcp = match pending.mcp {
+            Some(capture) => match capture.finish(
+                digest,
+                remaining.min(MAX_RECORD_BYTES) - pending.payload.len() - encoded.bytes.len(),
+            ) {
+                Ok(value) => Some(value),
+                Err(_) => {
+                    state.mcp_capture_refusals = state.mcp_capture_refusals.saturating_add(1);
+                    None
+                }
+            },
+            None => None,
+        };
         if let Some(previous) = state.rows.get(request_id) {
             if previous.digest != digest
                 || previous.request_payload() != pending.payload
                 || previous.terminal_payload() != terminal
                 || previous.output_payload() != observed_output
+                || previous.mcp != mcp
             {
                 return Err("native capture changed request replay".into());
             }
@@ -273,6 +329,7 @@ impl NativeTurnObservationOwnerV1 {
             terminal_payload: Arc::from(terminal),
             output_payload: Arc::from(observed_output),
             digest,
+            mcp,
         };
         state.bytes += value.bytes();
         state.rows.insert(request_id.to_string(), value);
@@ -280,10 +337,10 @@ impl NativeTurnObservationOwnerV1 {
     }
 }
 
-struct BoundedPayload {
-    bytes: Vec<u8>,
-    maximum: usize,
-    exceeded: bool,
+pub(super) struct BoundedPayload {
+    pub(super) bytes: Vec<u8>,
+    pub(super) maximum: usize,
+    pub(super) exceeded: bool,
 }
 impl Write for BoundedPayload {
     fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {

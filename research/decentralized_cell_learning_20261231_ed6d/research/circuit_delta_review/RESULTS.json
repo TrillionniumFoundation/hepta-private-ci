@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.cell.circuit-independent-interpretation-controls.v1",
+  "upstream_audit_commit": "488f4f49a2ad08048acdfdf19df843ce93eea4c5",
+  "success": true,
+  "named_controls": 6,
+  "upstream_qualification_panels_rerun": 0,
+  "new_training_or_user_data": 0,
+  "native_hia_or_vm_executions": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "numpy": "2.3.5",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "exact_arithmetic": "fractions.Fraction",
+  "float_arithmetic_scope": "one float64 mirror of the explicitly known two-cycle",
+  "checks": [
+    {
+      "id": "whole_history_refresh_boundary",
+      "B": 1,
+      "D": 2,
+      "q": "0",
+      "records": [
+        {
+          "state_time": 0,
+          "current": "1",
+          "history_max": "1",
+          "bound": "1"
+        },
+        {
+          "state_time": 1,
+          "current": "0",
+          "history_max": "1",
+          "bound": "1"
+        },
+        {
+          "state_time": 2,
+          "current": "0",
+          "history_max": "1",
+          "bound": "1"
+        },
+        {
+          "state_time": 3,
+          "current": "0",
+          "history_max": "0",
+          "bound": "0"
+        },
+        {
+          "state_time": 4,
+          "current": "0",
+          "history_max": "0",
+          "bound": "0"
+        },
+        {
+          "state_time": 5,
+          "current": "0",
+          "history_max": "0",
+          "bound": "0"
+        },
+        {
+          "state_time": 6,
+          "current": "0",
+          "history_max": "0",
+          "bound": "0"
+        }
+      ],
+      "scope": "finite exact illustration of the existing upstream theorem"
+    },
+    {
+      "id": "common_gain_without_common_fixed_point",
+      "q": "1/2",
+      "mode_fixed_points": [
+        "0",
+        "2"
+      ],
+      "exact_orbit": [
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3"
+      ],
+      "float64_max_deviation_from_exact": 0.0,
+      "conclusion": "bounded period two; a common contraction constant alone does not imply convergence to one point"
+    },
+    {
+      "id": "reset_branch_slopes_do_not_bound_the_jump",
+      "branch_slope": "1/2",
+      "threshold": 1,
+      "formula": "F(x)=x/2+1 when x<1, otherwise x/2",
+      "exact_orbit": [
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3",
+        "4/3",
+        "2/3"
+      ],
+      "ratios": [
+        {
+          "delta": "1/8",
+          "cross_boundary_ratio": "7/2"
+        },
+        {
+          "delta": "1/64",
+          "cross_boundary_ratio": "63/2"
+        },
+        {
+          "delta": "1/512",
+          "cross_boundary_ratio": "511/2"
+        },
+        {
+          "delta": "1/4096",
+          "cross_boundary_ratio": "4095/2"
+        }
+      ],
+      "conclusion": "no global finite Lipschitz constant across the reset threshold"
+    },
+    {
+      "id": "two_track_read_time_mismatch",
+      "both_initial_histories": {
+        "-1": "0",
+        "0": "1"
+      },
+      "q": "1/2",
+      "B": 1,
+      "D": 1,
+      "left_source_time": 0,
+      "right_source_time": -1,
+      "historical_same_time_error": "0",
+      "new_error": "1/2",
+      "false_R_zero_upper": "0",
+      "one_step_required_extra_forcing": "1/2",
+      "matched_read_control_error": "0",
+      "conclusion": "each individual fixed-point iteration remains admissible; the two-track error recurrence needs aligned read times or a time-mismatch forcing bound"
+    },
+    {
+      "id": "upward_coefficient_rounding_consumes_contraction_margin",
+      "Q": 65536,
+      "a": "1",
+      "c": "131071/131072",
+      "A": 65536,
+      "C": 65536,
+      "unquantized_product": "131071/131072",
+      "quantized_product": "1",
+      "upper_bound_orbit_from_one": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scope": "exact arithmetic interpretation; no HIA or VM execution"
+    },
+    {
+      "id": "uniform_bias_edit_has_error_radius_not_ideal_point_convergence",
+      "q": "1/2",
+      "normalized_epsilon": "1/8",
+      "radius": "1/4",
+      "exact_rows": [
+        {
+          "t": 0,
+          "error_from_ideal_zero": "0",
+          "radius": "1/4",
+          "closed_form": "0"
+        },
+        {
+          "t": 1,
+          "error_from_ideal_zero": "1/8",
+          "radius": "1/4",
+          "closed_form": "1/8"
+        },
+        {
+          "t": 2,
+          "error_from_ideal_zero": "3/16",
+          "radius": "1/4",
+          "closed_form": "3/16"
+        },
+        {
+          "t": 3,
+          "error_from_ideal_zero": "7/32",
+          "radius": "1/4",
+          "closed_form": "7/32"
+        },
+        {
+          "t": 4,
+          "error_from_ideal_zero": "15/64",
+          "radius": "1/4",
+          "closed_form": "15/64"
+        },
+        {
+          "t": 5,
+          "error_from_ideal_zero": "31/128",
+          "radius": "1/4",
+          "closed_form": "31/128"
+        },
+        {
+          "t": 6,
+          "error_from_ideal_zero": "63/256",
+          "radius": "1/4",
+          "closed_form": "63/256"
+        },
+        {
+          "t": 7,
+          "error_from_ideal_zero": "127/512",
+          "radius": "1/4",
+          "closed_form": "127/512"
+        },
+        {
+          "t": 8,
+          "error_from_ideal_zero": "255/1024",
+          "radius": "1/4",
+          "closed_form": "255/1024"
+        },
+        {
+          "t": 9,
+          "error_from_ideal_zero": "511/2048",
+          "radius": "1/4",
+          "closed_form": "511/2048"
+        },
+        {
+          "t": 10,
+          "error_from_ideal_zero": "1023/4096",
+          "radius": "1/4",
+          "closed_form": "1023/4096"
+        },
+        {
+          "t": 11,
+          "error_from_ideal_zero": "2047/8192",
+          "radius": "1/4",
+          "closed_form": "2047/8192"
+        },
+        {
+          "t": 12,
+          "error_from_ideal_zero": "4095/16384",
+          "radius": "1/4",
+          "closed_form": "4095/16384"
+        },
+        {
+          "t": 13,
+          "error_from_ideal_zero": "8191/32768",
+          "radius": "1/4",
+          "closed_form": "8191/32768"
+        },
+        {
+          "t": 14,
+          "error_from_ideal_zero": "16383/65536",
+          "radius": "1/4",
+          "closed_form": "16383/65536"
+        },
+        {
+          "t": 15,
+          "error_from_ideal_zero": "32767/131072",
+          "radius": "1/4",
+          "closed_form": "32767/131072"
+        },
+        {
+          "t": 16,
+          "error_from_ideal_zero": "65535/262144",
+          "radius": "1/4",
+          "closed_form": "65535/262144"
+        }
+      ],
+      "conclusion": "the edited affine map converges to 1/4, not the ideal map's fixed point 0"
+    }
+  ],
+  "boundary": "finite demonstrations and algebraic counterexamples, not empirical neural gain certificates or full-system RSI"
+}

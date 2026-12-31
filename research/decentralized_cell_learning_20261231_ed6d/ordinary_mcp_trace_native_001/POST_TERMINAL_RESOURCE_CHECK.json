@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-12-31T21:08:28.336909+00:00",
+  "systemd_show": {
+    "returncode": 0,
+    "stdout": "ActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\n",
+    "stderr": ""
+  },
+  "cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdc7d2aa-13a23-5991.service",
+    "exists_at_collection": false
+  },
+  "matched_owned_test_runtime_executables": [],
+  "unreadable_or_raced_process_count": 15,
+  "no_processes_signalled": true,
+  "scope": "original systemd unit plus exact task-local test/runtime executables; not a whole-host census"
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.async.moving-target.exact-controls.v1",
+  "experiment_class": "synthetic exact rational controls and descriptive frozen-output arithmetic",
+  "source_sha256": "517fbeb43efaf5f86121edd0fb56a1c8659f5e568f59deeecabb1461f6e092d2",
+  "source_commit_audited": "8f002e40209b849d55f56a33a35f3e006a63bf70",
+  "matrix_control": {
+    "kind": "synthetic_affine_three_coordinate_control",
+    "events": 300,
+    "validated_tracking_points": 298,
+    "logical_B": 3,
+    "logical_D": 2,
+    "observed_max_delay": 2,
+    "common_weighted_gains": [
+      {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      {
+        "fraction": "1/2",
+        "float": 0.5
+      }
+    ],
+    "epsilon": {
+      "fraction": "1/1000",
+      "float": 0.001
+    },
+    "fixed_point_drift": {
+      "fraction": "1/100",
+      "float": 0.01
+    },
+    "operator_change": {
+      "fraction": "1/200",
+      "float": 0.005
+    },
+    "tracking_budget": {
+      "fraction": "1/10",
+      "float": 0.1
+    },
+    "operator_change_limit": {
+      "fraction": "49/8000",
+      "float": 0.006125
+    },
+    "initial_history_bound": {
+      "fraction": "3/2",
+      "float": 1.5
+    },
+    "steady_bound": {
+      "fraction": "41/500",
+      "float": 0.082
+    },
+    "last_100_max_error": {
+      "fraction": "13336974207467077639314779018084271125042971467617805060824343/200867255532373784442745261542645325315275374222849104412672000",
+      "float": 0.06639695540280609
+    },
+    "trace_sha256": "397ce04bccdd6c143c0a649a279a5df2680046bed661e5d0809d0d9539989b3f",
+    "all_recurrence_and_envelope_checks_passed": true
+  },
+  "scalar_controls": [
+    {
+      "kind": "synthetic_scalar_exact_equality",
+      "B": 1,
+      "D": 0,
+      "parameter_version_delay": 0,
+      "start_event": 0,
+      "events": 200,
+      "steady_bound": {
+        "fraction": "11/500",
+        "float": 0.022
+      },
+      "bound_attained_at_every_event": true,
+      "static_target_bound_is_invalid": true
+    },
+    {
+      "kind": "synthetic_scalar_exact_equality",
+      "B": 1,
+      "D": 2,
+      "parameter_version_delay": 0,
+      "start_event": 0,
+      "events": 200,
+      "steady_bound": {
+        "fraction": "21/500",
+        "float": 0.042
+      },
+      "bound_attained_at_every_event": true,
+      "static_target_bound_is_invalid": true
+    },
+    {
+      "kind": "synthetic_scalar_exact_equality",
+      "B": 1,
+      "D": 5,
+      "parameter_version_delay": 0,
+      "start_event": 0,
+      "events": 200,
+      "steady_bound": {
+        "fraction": "9/125",
+        "float": 0.072
+      },
+      "bound_attained_at_every_event": true,
+      "static_target_bound_is_invalid": true
+    }
+  ],
+  "stale_parameter_control": {
+    "kind": "synthetic_scalar_exact_equality",
+    "B": 1,
+    "D": 2,
+    "parameter_version_delay": 3,
+    "start_event": 3,
+    "events": 200,
+    "steady_bound": {
+      "fraction": "9/125",
+      "float": 0.072
+    },
+    "bound_attained_at_every_event": true,
+    "static_target_bound_is_invalid": true
+  },
+  "omitted_drift_control": {
+    "kind": "synthetic_q_zero_moving_target_counterexample",
+    "event": 1,
+    "actual_error": {
+      "fraction": "1/100",
+      "float": 0.01
+    },
+    "wrong_static_bound": 0
+  },
+  "readout_paired_summary": {
+    "kind": "post_hoc_descriptive_exact_mcnemar",
+    "source": "frozen prior/protected-QP official test outputs, unchanged candidates",
+    "total_examples": 3498,
+    "fixed_errors": 25,
+    "new_errors": 21,
+    "net_correct": 4,
+    "accuracy_change": {
+      "fraction": "2/1749",
+      "float": 0.0011435105774728416
+    },
+    "two_sided_conditional_p": {
+      "fraction": "11588642805541/17592186044416",
+      "float": 0.6587380770236564
+    },
+    "hypothesis": "exchangeable paired binary correctness; discordant directions Bernoulli(1/2)",
+    "sampling_assumption_verified": false,
+    "new_evaluation_examples": 0,
+    "candidate_fit_or_selection": false,
+    "production_reward_or_adoption_authorized": false,
+    "interpretation": "Descriptive model-based summary; not evidence of improvement at 5%, not a user/operator experiment."
+  },
+  "native_hcsn_or_hia_execution": false,
+  "multi_machine_runtime_execution": false,
+  "real_user_or_teacher_trajectory": false,
+  "all_exact_controls_passed": true,
+  "elapsed_seconds_inside_script": 0.16874534900125582
+}

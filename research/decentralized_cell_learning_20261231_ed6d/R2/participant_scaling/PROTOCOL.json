@@ -1,0 +1,40 @@
+{
+  "schema": "participant-scaling-exact-controls-v1",
+  "scope": "Synthetic rational controls for fixed shared linear Gaussian learning; no production runtime or real-user data.",
+  "arithmetic": "Python standard-library fractions.Fraction for every mathematical input and calculation; no floating-point matrix operations.",
+  "prior": "Proper Gaussian, symmetric positive-definite precision; the common prior is added exactly once.",
+  "observation_contract": "Fixed design and observed-action masks; conditionally independent Gaussian noises unless a control explicitly supplies the joint noise covariance.",
+  "model_calls": 0,
+  "real_users": 0,
+  "real_operator_evidence": 0,
+  "production_activation": false,
+  "planned_controls": [
+    "central_equals_disjoint_shards",
+    "common_prior_counted_once",
+    "missing_action_is_not_zero_target",
+    "rank_one_variance_formula_and_loewner_order",
+    "duplicate_event_dedup_and_false_precision",
+    "conflicting_duplicate_rejected",
+    "independent_same_direction_reduces_variance_without_new_span",
+    "new_direction_can_have_zero_query_gain",
+    "zero_feature_adds_no_parameter_information",
+    "shared_noise_alias_rejected_by_independent_contract",
+    "correlated_pair_requires_joint_covariance",
+    "equicorrelated_observations_saturate_information",
+    "basis_mismatch_rejected_and_aligned_merge_recovers",
+    "normalization_and_units_mismatch_rejected",
+    "communication_and_evaluation_cost_can_exceed_gain",
+    "realized_frequentist_squared_error_can_increase",
+    "realized_classification_utility_can_decrease",
+    "explicitly_observed_zero_remains_a_valid_observation"
+  ],
+  "execution": "One invocation of the complete finite control script; preserve source, protocol, exact outputs, stdout/stderr, hashes and command receipt. No randomized sweep or tuning.",
+  "non_claims": [
+    "No unconditional per-realization frequentist MSE monotonicity",
+    "No classification-utility or cost-net-benefit monotonicity",
+    "No automatic benefit from adding users or Cells without new independent observations",
+    "No proof of representation learning, circuit emergence, or a new foundation model",
+    "No applicability claim for missing-not-at-random targets or unmodelled correlated noise",
+    "No cryptographic, attack, hardness, or security-cost analysis"
+  ]
+}

@@ -1,0 +1,20 @@
+test_clipped_bound_and_zero_error_endpoints (__main__.TrajectoryControls) ... ok
+test_complete_session_key_prevents_cross_session_join (__main__.TrajectoryControls) ... ok
+test_conflicting_teacher_average_requires_contextual_routing (__main__.TrajectoryControls) ... ok
+test_delivery_without_consumption_remains_unknown (__main__.TrajectoryControls) ... ok
+test_equal_action_marginals_do_not_replace_common_causal_kernel (__main__.TrajectoryControls) ... ok
+test_exact_finite_mdp_teacher_occupancy_bound (__main__.TrajectoryControls) ... ok
+test_joint_cohort_tv_cannot_be_replaced_by_call_marginals (__main__.TrajectoryControls) ... ok
+test_lossy_feature_alias_cannot_fit_both_required_actions (__main__.TrajectoryControls) ... ok
+test_marginal_propensity_does_not_remove_hidden_selection (__main__.TrajectoryControls) ... ok
+test_more_identical_observed_users_do_not_identify_other_action (__main__.TrajectoryControls) ... ok
+test_parallel_decision_cohort_keeps_generation_input_fixed (__main__.TrajectoryControls) ... ok
+test_positive_known_randomization_recovers_one_step_mean (__main__.TrajectoryControls) ... ok
+test_small_step_error_can_accumulate_quadratically (__main__.TrajectoryControls) ... ok
+test_unobserved_action_two_world_minimax_regret (__main__.TrajectoryControls) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.289s
+
+OK
+{"cpu_seconds": 0.136622, "errors": 0, "failures": 0, "finite_control_results": {"bad_chain": {"expected_total_loss": 37.237201786049724, "horizon": 100, "linear_bound_disproved": "1", "small_error_ratio": 0.9999670008084843, "step_error": "1/100", "valid_quadratic_bound": "101/2"}, "finite_mdp_cases": 1296, "hidden_context_counterexample": {"common_recorded_history_causal_kernel": false, "full_context_tv": "1/2", "recorded_action_tv": "0", "reward_gap": "1/2"}, "joint_cohort_counterexample": {"both_call_marginal_tv": "0", "joint_tv": "1", "reward_gap": "1", "teacher_prefix_conditional_tv_sum": "1"}, "uncovered_action_minimax_regret": "1/4"}, "maximum_rss": 14614528, "maximum_rss_unit": "bytes", "model_forwards": 0, "native_compilations": 0, "owner_authorizations": 0, "parameter_writes": 0, "passed": true, "real_agent_events": 0, "schema": "hepta.trajectory-causality-controls.v3", "skipped": 0, "tests_run": 14, "wall_seconds": 0.28932733299999996}

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.agentd.live-owner.fixed-increment-review.v1",
+  "audited_commit": "11be353d9d636efbe2f99703c68902706542cc8f",
+  "comparison_commit": "e06730e5416b708598fc3e6968afcb005a75b6a5",
+  "review_completed": true,
+  "retrieved_git_blobs_verified": 27,
+  "latest_files_read": 20,
+  "baseline_files_read": 7,
+  "qualified_source_matches": 10,
+  "qualified_source_count": 10,
+  "qualification_provenance": {
+    "shared_credit": {
+      "base_commit": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+      "test_report": {
+        "passed": 38,
+        "skipped": 249,
+        "binaries": 1,
+        "nextest_run_id": "336e2951-5e38-4949-b695-b43fc8f448e2",
+        "exit_code": 0
+      },
+      "candidate_source_count": 6,
+      "source_hashes_match_audited_commit": true,
+      "preserved_compile_failure": "Initial actual-package compile rejected a test-only pretty_assertions import; removed that import without Cargo changes before the passing run."
+    },
+    "snapshot_core": {
+      "base_commit": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+      "credit_overlay": "cb1e2feb2485e917822c8f76b384d2d315d8c618",
+      "test_report": {
+        "package": "codex-hepta-agentd",
+        "binary": "lib",
+        "tests_passed": 42,
+        "tests_skipped": 246,
+        "full_workspace_suite": false
+      },
+      "candidate_source_count": 4,
+      "source_hashes_match_audited_commit": true
+    }
+  },
+  "qualification_note": "Upstream recorded runs, not rerun here. Overlapping scopes must not be summed. Private original job logs were not fetched in this review.",
+  "code_observations": {
+    "credit_and_historical_credit_typed_branches_present": true,
+    "shared_sink_identity_uses_Arc_ptr_eq": true,
+    "shared_sink_contains_one_Mutex_LedgerWriter": true,
+    "credit_admission_and_native_time_inside_writer_guard": true,
+    "historical_credit_does_not_renew_or_create_authority": true,
+    "allocation_count_before_queue": [
+      1,
+      256
+    ],
+    "snapshot_core_extracted": true,
+    "snapshot_core_accepts_guard_token": false,
+    "snapshot_core_refreshes_supplied_snapshot": false,
+    "parameter_State_facade_exists": true,
+    "parameter_owner_ledger_type": "DurableLedger",
+    "process_bootstrap_ledger_source": "DurableLedger::recover from descriptor, not injected live intuition sink",
+    "new_live_parameter_producer_installed_by_this_increment": false,
+    "cell_source_change_is_comment_only": true,
+    "cell_history_descriptor_preexists_in_e067": true,
+    "existing_terminal_train_publish_load_predict_retained": true,
+    "existing_PenPhase_load_predict_retained": true
+  },
+  "still_unqualified_by_these_sources": [
+    "ordinary-task production Observer/CreditAllocator source and trigger",
+    "parameter proposal under same live LedgerWriter guard through snapshot/witness/proposal/anchor",
+    "valid new Model/Parameters identity with effective Cell weights/state/cost/action provenance",
+    "changed-model adoption and independent task benefit",
+    "Temporal eligibility derivative and broad multimodal/foundation-model capabilities"
+  ],
+  "extraction_comparison": {
+    "source_commit": "11be353d9d636efbe2f99703c68902706542cc8f",
+    "baseline_commit": "e06730e5416b708598fc3e6968afcb005a75b6a5",
+    "resolve_extraction_same_body_except_snapshot_read": true,
+    "propose_extraction_same_body_after_callee_and_ledger_arg_rename": true,
+    "method": "Read-only balanced-brace extraction and whitespace normalization of the two specified functions, with explicitly recorded snapshot/callee/argument substitutions; not a compiler proof.",
+    "tests_executed": 0
+  },
+  "new_actions": {
+    "production_source_edits": 0,
+    "test_or_training_runs": 0,
+    "remote_pushes": 0
+  },
+  "scope_note": "Fixed 10-file increment plus six needed current caller/owner files and four current research records; no claim to replay all-workspace CI."
+}

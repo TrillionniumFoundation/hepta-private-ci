@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.trajectory-causality-protocol.v3",
+  "source": "run_controls.py",
+  "expected_test_methods": 14,
+  "finite_mdp_cases": 1296,
+  "data": "synthetic exact fractions only",
+  "claims": [
+    "history-conditioned imitation bound",
+    "uncovered-action nonidentifiability",
+    "delivery does not imply model consumption",
+    "batch actions retain common generation input"
+  ],
+  "resource_limits": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "file_bytes": 2097152,
+    "wall_seconds": 45
+  },
+  "mac_rlimit_as": "Not used: previously observed API refusal; finite input dimensions fixed before execution",
+  "model_forwards": 0,
+  "training": 0,
+  "real_events": 0,
+  "owner_authority": 0,
+  "source_review_before_execution": true,
+  "references": [
+    "https://proceedings.mlr.press/v9/ross10a.html",
+    "https://proceedings.mlr.press/v15/ross11a.html"
+  ],
+  "necessary_assumption": "Common policy-independent conditional kernel for (next full recorded history,cost), with joint cohort action distributions and costs in [0,1].",
+  "revision": "Before first control execution: accept independent review, explicitly include next-history construction and joint batch action law; add joint-correlation counterexample. V1 and V2 never executed."
+}

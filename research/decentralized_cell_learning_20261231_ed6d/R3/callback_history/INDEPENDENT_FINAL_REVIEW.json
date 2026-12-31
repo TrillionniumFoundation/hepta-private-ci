@@ -1,0 +1,66 @@
+{
+  "source_review": "/workspace/scratch/a705026a31dd/wsp_hepta_trace_review.json",
+  "final_assessment": {
+    "status": "no_blocking_defect_in_reviewed_final_delta",
+    "h1_order_claim": "Resolved: callback-order schema/profile/fields and unknown transport/model/cohort bindings; reordering negative control retained.",
+    "h2_test_identity_race": "Resolved: original byte-equivalence capture now freezes the identical deadline-bearing intent instead of mutating it after pairing digest creation.",
+    "source_hash_chain": "Independently recomputed all six TESTED_SOURCE and FINAL_SOURCE body hashes. Tested hashes equal native-002 before/after and tooling-003 before; final hashes equal tooling-003 after and FINAL_MANIFEST.",
+    "native_evidence": "Independently read retained native-002 receipt and test.stderr.log: exact command records --lib --locked --offline --test-threads 1 --retries 0; 64 run, 64 passed, 0 skipped; source before equals after. Reviewer did not rerun native tests.",
+    "tooling_evidence": "Independently read tooling-003 receipt and fix log: scoped just fix exit 0, no Fixed line; just fmt exit 0, diff-check exit 0. Manually inspected complete TOOLING_ONLY.patch. Changes are export/import sorting and splitting, line wrapping, trailing commas, and equivalent expression-arm braces/return semicolon formatting. No request, event, schema value, policy, budget, or test assertion change found.",
+    "post_format_test_scope": "Final formatted bytes were not rerun; this is explicitly declared by both manifests and follows the repository workflow reported by the implementation agent. Do not state that exact final byte hashes were the tested hashes.",
+    "gate_scope": "TrainCausalPolicy rejection is an explicit accessor boundary, not a global training firewall. Raw sidecar and existing V1 projection APIs remain accessible. Unknown transport/model input/cohort bindings preclude a claim of consumption causality.",
+    "final_manifest_sha256": "99c933d9ef9c0faa5bf838cd0d4d303b9dbe9d63fc83eb8aa11a7ece765fd351",
+    "tooling_only_patch_sha256": "5bf732c4531124b7ffa5be233746aa3bf1369d8e5610da474a9a077fb2a45735",
+    "files": [
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+        "tested_sha256": "754bc0673e93640d2b2e0fe49922b99b94dcff51460e213390b0ed05b5a6798f",
+        "final_sha256": "afa25acfe738b88a2623af3d3a7605f536a9d206e8a4053a1ae8e6b8874c0390",
+        "added": 5,
+        "deleted": 0,
+        "lines": 784
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace.rs",
+        "tested_sha256": "74e35db8556d8d86fb872a90c326491a93de709dba05b7cf84af249f1b2f3e31",
+        "final_sha256": "74e35db8556d8d86fb872a90c326491a93de709dba05b7cf84af249f1b2f3e31",
+        "added": 14,
+        "deleted": 0,
+        "lines": 525
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_trace_tests.rs",
+        "tested_sha256": "41fb919c7a26e0c89f31d411aa24d0d503c1811f5f2d6c74e6bda217e67f7168",
+        "final_sha256": "41fb919c7a26e0c89f31d411aa24d0d503c1811f5f2d6c74e6bda217e67f7168",
+        "added": 22,
+        "deleted": 19,
+        "lines": 738
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_history.rs",
+        "tested_sha256": "e2fc5073d2ae7857f4bee36fa3eb6e80721b7496bdaa0935f5a9c12ff3fd08f5",
+        "final_sha256": "0ec33571f5560b57fbe5c545143179c785c1760f9ee4a46b7308c0fe118787d9",
+        "added": 280,
+        "deleted": 0,
+        "lines": 280
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_history_tests.rs",
+        "tested_sha256": "7ff7b9d3a0bb721832542661b391c0caa13c7ffd3bdf89f2ce55ed2bf863219a",
+        "final_sha256": "f4bcc8c340e22db60e47b95d6045e64887f40db79253392ddacdf8ae47c1a3e0",
+        "added": 404,
+        "deleted": 0,
+        "lines": 404
+      },
+      {
+        "path": "codex-rs/hepta-codex-adapter/src/ordinary_mcp_history_transport_tests.rs",
+        "tested_sha256": "194fd17725702e5ea6303510cb4e034d67b66409a0beb655c7426165e13cbe47",
+        "final_sha256": "3dc729d7e350cc43abad0d9230e97b5c0413364b2b566bff2f2c569270e1bfa7",
+        "added": 147,
+        "deleted": 0,
+        "lines": 147
+      }
+    ],
+    "production_training_or_adoption_qualified": false
+  }
+}

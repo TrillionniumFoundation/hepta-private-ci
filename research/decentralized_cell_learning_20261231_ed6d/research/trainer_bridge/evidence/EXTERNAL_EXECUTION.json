@@ -1,0 +1,124 @@
+{
+  "profile": "hepta.research.cellhead-bridge.external-execution.v1",
+  "input_and_source_sha256_before": {
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/partitions/training.jsonl": "db0ac6899dceb2881831465615999568a8e7577f82a5be9bbdead456bbcd9d2f",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/parent.json": "03ac7c08f639536c40f1355b143aba88617efb78fcb1b11bf27c417c18712946",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/trainer-contract.json": "86686c6492a32ba94e80aadfe4db166b691959dc52819617c3062c59c9f9bec7",
+    "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py": "e4583e9b94dba9a7491f701e84269ac6bd62ace32c54f737d82a3527c856423a",
+    "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/mergeable_readout.py": "f5c411891252fefcfd92bcfc1de9ace67123e0fb2e8ce8ad68ade0730091c7d9",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts/dev_native_head_evaluation.py": "ec485a427d19ad837f7dc111f3549f7127947e32c03344f0042667276c61b082",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts/dev_owned_evaluation.py": "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81"
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "steps": [
+    {
+      "name": "run-001",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py",
+        "--training",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/partitions/training.jsonl",
+        "--parent",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/parent.json",
+        "--spec",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/trainer-contract.json",
+        "--solver",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/mergeable_readout.py",
+        "--chain-scripts",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts",
+        "--output",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/run-001"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1",
+      "exit_code": 0,
+      "wall_ns": 142385187,
+      "owned_user_seconds": 0.074686,
+      "owned_system_seconds": 0.020905999999999998,
+      "owned_peak_rss_kib": 39260,
+      "stdout_sha256": "ada2e9d2228090e382e68bef6a78e4670c0bd4aa923b7193999fb788f229b68a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "run-002",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py",
+        "--training",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/partitions/training.jsonl",
+        "--parent",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/parent.json",
+        "--spec",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/trainer-contract.json",
+        "--solver",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/mergeable_readout.py",
+        "--chain-scripts",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts",
+        "--output",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/run-002"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1",
+      "exit_code": 0,
+      "wall_ns": 84103157,
+      "owned_user_seconds": 0.07035,
+      "owned_system_seconds": 0.013052,
+      "owned_peak_rss_kib": 38684,
+      "stdout_sha256": "74b00bbb62d5dbb1ca5d12f14b32516fca074d0eeb0eca73ae6285c11c55a4c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "overflow-control",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py",
+        "--training",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/overflow-training.jsonl",
+        "--parent",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/parent.json",
+        "--spec",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/trainer-contract.json",
+        "--solver",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/mergeable_readout.py",
+        "--chain-scripts",
+        "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts",
+        "--output",
+        "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/overflow-output"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1",
+      "exit_code": 1,
+      "wall_ns": 175014756,
+      "owned_user_seconds": 0.134629,
+      "owned_system_seconds": 0.014497999999999999,
+      "owned_peak_rss_kib": 47496,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2eb8f03e53161e677ec1ace79b342f0431a3d8e1045d0bf3327b28c664cf9884"
+    }
+  ],
+  "replay": {
+    "candidate_bytes_identical": true,
+    "candidate_sha256": "88d614e71455946a9a57286d303b15d2a15c6773f125f348ec4b0fc0ef6111af",
+    "mapped_numerics_identical": true,
+    "processes": 2
+  },
+  "overflow_control": {
+    "rejected": true,
+    "failure_gate": "fitted Q24 coefficients exceed CellHead range",
+    "candidate_published": false,
+    "input_sha256": "2cf8d720d55b54792dbdf40856582833994eb5ed9b440997840d309b2047fb52"
+  },
+  "input_and_source_sha256_after": {
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/partitions/training.jsonl": "db0ac6899dceb2881831465615999568a8e7577f82a5be9bbdead456bbcd9d2f",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/parent.json": "03ac7c08f639536c40f1355b143aba88617efb78fcb1b11bf27c417c18712946",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen/trainer-contract.json": "86686c6492a32ba94e80aadfe4db166b691959dc52819617c3062c59c9f9bec7",
+    "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/fit_cell_head.py": "e4583e9b94dba9a7491f701e84269ac6bd62ace32c54f737d82a3527c856423a",
+    "/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1/mergeable_readout.py": "f5c411891252fefcfd92bcfc1de9ace67123e0fb2e8ce8ad68ade0730091c7d9",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts/dev_native_head_evaluation.py": "ec485a427d19ad837f7dc111f3549f7127947e32c03344f0042667276c61b082",
+    "/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts/dev_owned_evaluation.py": "280e4d127f2168ca085e540ebc95f608fc35768d09df463f921303393c775d81"
+  },
+  "source_and_input_unchanged": true
+}

@@ -1,0 +1,41 @@
+{
+  "source": "b0e4002dcdc7274b67ccb2c98a410d47d1390f75",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "fix/chain-journal-diagnostic-ed6d",
+        "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+        "b0e4002dcdc7274b67ccb2c98a410d47d1390f75"
+      ],
+      "cwd": "/home/qian-qi/work/chain-checkpoint-c27-ed6d",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "scripts",
+        "config",
+        "trillionnium",
+        "docs"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "returncode": 127
+    }
+  ],
+  "utc": "2026-12-31T10:17:54.354389+00:00"
+}

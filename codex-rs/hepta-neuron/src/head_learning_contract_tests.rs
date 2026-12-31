@@ -59,6 +59,74 @@ fn swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized(
     assert_eq!(merged, centralized);
     assert_eq!(merged.sample_count(), 2);
     assert_eq!(merged.rhs_q48()[0], -i128::from(Q24).pow(2));
+    assert_eq!(
+        merged.target_energy_q48(),
+        &[13 * i128::from(Q24).pow(2), 17 * i128::from(Q24).pow(2)]
+    );
+}
+
+#[test]
+fn target_energy_distinguishes_unfittable_targets_with_identical_gram_and_rhs() {
+    let schema = contract(&["add", "remove"]);
+    let noisy = must(HeadStatisticsV1::from_rows(
+        schema.clone(),
+        &[row(1, [0, 0], [1, 3]), row(2, [0, 0], [-1, -3])],
+    ));
+    let zero = must(HeadStatisticsV1::from_rows(
+        schema,
+        &[row(3, [0, 0], [0, 0]), row(4, [0, 0], [0, 0])],
+    ));
+    assert_eq!(noisy.gram_q48(), zero.gram_q48());
+    assert_eq!(noisy.rhs_q48(), zero.rhs_q48());
+    assert_eq!(zero.target_energy_q48(), &[0, 0]);
+    assert_eq!(
+        noisy.target_energy_q48(),
+        &[2 * i128::from(Q24).pow(2), 18 * i128::from(Q24).pow(2)]
+    );
+}
+
+#[test]
+fn complete_moments_reconstruct_direct_affine_residuals_including_bias() {
+    let rows = [row(1, [1, 2], [3, -1]), row(2, [-2, 1], [2, 4])];
+    let stats = must(HeadStatisticsV1::from_rows(
+        contract(&["add", "remove"]),
+        &rows,
+    ));
+    let width = 3;
+    for (action, coefficients) in [[1_i128, -1, 2], [-2, 0, 1]].iter().enumerate() {
+        let mut objective = stats.target_energy_q48()[action];
+        for (i, left) in coefficients.iter().enumerate() {
+            objective -= 2 * left * stats.rhs_q48()[action * width + i];
+            for (j, right) in coefficients.iter().enumerate() {
+                objective += left * right * stats.gram_q48()[i * width + j];
+            }
+        }
+        let direct: i128 = rows
+            .iter()
+            .map(|row| {
+                let prediction: i128 = row
+                    .features_q24
+                    .iter()
+                    .copied()
+                    .chain([Q24])
+                    .zip(coefficients)
+                    .map(|(feature, coefficient)| i128::from(feature) * coefficient)
+                    .sum();
+                (prediction - i128::from(row.targets_q24[action])).pow(2)
+            })
+            .sum();
+        assert_eq!(objective, direct);
+    }
+}
+
+#[test]
+fn target_energy_uses_wide_arithmetic_at_both_signed_input_limits() {
+    let stats = must(HeadStatisticsV1::from_rows(
+        contract(&["add", "remove"]),
+        &[row(1, [0, 0], [8, -8]), row(2, [0, 0], [-8, 8])],
+    ));
+    let energy = 2 * i128::from(MAX_CELL_HEAD_Q24_V1).pow(2);
+    assert_eq!(stats.target_energy_q48(), &[energy, energy]);
 }
 
 #[test]

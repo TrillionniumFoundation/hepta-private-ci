@@ -1,0 +1,125 @@
+[
+  {
+    "name": "postfix-preflight",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "duration_seconds": 0.045,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-preflight.log"
+  },
+  {
+    "name": "cargo-version",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "--version"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 0.044,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/cargo-version.log"
+  },
+  {
+    "name": "rustc-version",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/rustc",
+      "--version"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 0.024,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/rustc-version.log"
+  },
+  {
+    "name": "postfix-cold-recovery",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-checkpoint-store",
+      "--test",
+      "cold_recovery"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 0.709,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-cold-recovery.log"
+  },
+  {
+    "name": "postfix-crate-tests",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-checkpoint-store"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 1.589,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-crate-tests.log"
+  },
+  {
+    "name": "postfix-fmt",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "fmt",
+      "--check",
+      "-p",
+      "trnm-checkpoint-store"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 0.097,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-fmt.log"
+  },
+  {
+    "name": "postfix-clippy",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "clippy",
+      "--locked",
+      "-p",
+      "trnm-checkpoint-store",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 2.356,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-clippy.log"
+  },
+  {
+    "name": "postfix-cargo-metadata",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "metadata",
+      "--locked",
+      "--format-version",
+      "1",
+      "--no-deps"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d/trillionnium",
+    "returncode": 0,
+    "duration_seconds": 0.023,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-cargo-metadata.log"
+  },
+  {
+    "name": "postfix-diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/qian-qi/work/chain-checkpoint-fix-ed6d",
+    "returncode": 0,
+    "duration_seconds": 0.34,
+    "log": "/home/qian-qi/work/chain-checkpoint-fix-ed6d-evidence/postfix-diff-check.log"
+  }
+]
