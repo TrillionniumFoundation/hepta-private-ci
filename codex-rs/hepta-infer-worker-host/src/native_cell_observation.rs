@@ -7,14 +7,13 @@ use std::time::Instant;
 
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_memory::CognitiveStore;
-use codex_hepta_memory::FederationConsumerAccess;
-use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_neuron::HeadLearningContractV1;
+use codex_hepta_neuron::{NativeMcpProjectionAttemptV1, NativeMcpSingleCallLabelV1,
+    TrajectoryHeadErrorV1, native_mcp_single_call_schema_v1};
 use codex_hepta_neuron::SharedEncoderDriver;
 use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
 use codex_hepta_neuron::SharedFeatureBatchV1;
-use codex_hepta_neuron::TrajectoryActionMapV1;
 use codex_hepta_neuron::TrajectoryHeadBatchV1;
 use codex_hepta_neuron::TrajectoryHeadObservationV1;
 use codex_hepta_neuron::TrajectoryHeadSampleV1;
@@ -62,51 +61,9 @@ pub fn native_cell_observation_schema_v1() -> Digest32 {
     Digest32::of_bytes(b"hepta.native-cell.original-observed-and-durable-record.v1\0")
 }
 
-/// Explicit host configuration. Neither a field nor a nonzero digest confers
-/// source use, training, provider correctness or model selection authority.
-pub struct NativeCellReplayProfileV1 {
-    consumer: FederationConsumerAccess,
-    purpose: SharedExperiencePurposeV1,
-    capture_namespace: Digest32,
-    teacher_version: Digest32,
-    action_map: TrajectoryActionMapV1,
-}
-
-impl NativeCellReplayProfileV1 {
-    pub fn new(
-        consumer: FederationConsumerAccess,
-        parameter_scope: String,
-        capture_namespace: Digest32,
-        teacher_version: Digest32,
-        action_map: TrajectoryActionMapV1,
-    ) -> Result<Self, E> {
-        if parameter_scope.trim().is_empty()
-            || parameter_scope.len() > 128
-            || parameter_scope.as_bytes().contains(&0)
-            || capture_namespace.is_zero()
-            || teacher_version.is_zero()
-            || action_map.source_schema_digest != native_cell_observation_schema_v1()
-            || action_map.label_to_action.is_empty()
-            || action_map.label_to_action.len() > 64
-            || action_map.label_to_action.keys().any(|label| label.is_empty() || label.len() > 256)
-        {
-            return Err(E::Binding("explicit Native Cell profile"));
-        }
-        let purpose = SharedExperiencePurposeV1::Replay {
-            parameter_scope,
-            artifact_consumer: consumer.agent_id().clone(),
-        };
-        Ok(Self { consumer, purpose, capture_namespace, teacher_version, action_map })
-    }
-
-    pub fn consumer(&self) -> &FederationConsumerAccess {
-        &self.consumer
-    }
-
-    pub fn purpose(&self) -> &SharedExperiencePurposeV1 {
-        &self.purpose
-    }
-}
+#[path = "native_cell_replay_profile.rs"]
+mod profile;
+pub use profile::{NativeCellReplayLabelModeV1, NativeCellReplayProfileV1};
 
 pub struct NativeCellObservationTargetV1<'a> {
     pub contract: &'a HeadLearningContractV1,
@@ -122,6 +79,7 @@ pub struct NativeReplayCellObservationV1 {
     batch: TrajectoryHeadBatchV1,
     source_bytes: u64,
     encoder_attempt: NativeCellEncoderAttemptV1,
+    projection_attempt: Option<NativeMcpProjectionAttemptV1>,
 }
 
 impl NativeReplayTurnV1 {
@@ -158,9 +116,57 @@ impl NativeReplayTurnV1 {
             input_digest: canonical_shared_encoder_input_digest_v1(&input),
             input_features_q24: input,
         };
+        let dispatch = record.dispatch.as_ref().ok_or(E::Binding("actual dispatch"))?;
+        let output = record.observation.as_ref().ok_or(E::Binding("actual terminal"))?;
+        let source = TrajectorySourceV1 {
+            namespace_digest: Digest32::of_parts(&[
+                b"hepta.native-cell.capture-owner.v1\0",
+                profile.capture_namespace.as_array(),
+                observed.owner().as_str().as_bytes(),
+                &observed.generation().to_be_bytes(),
+            ]),
+            schema_digest: match profile.label_mode {
+                    NativeCellReplayLabelModeV1::FinalText => native_cell_observation_schema_v1(),
+                    NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall => native_mcp_single_call_schema_v1(),
+                },
+            host_version_digest: Digest32::of_bytes(dispatch.app_server_version.as_deref()
+                .ok_or(E::Binding("actual App Server version"))?.as_bytes()),
+            teacher_id: binding::stable_id(&record.request.principal_id)?,
+            teacher_provider: binding::stable_id(&output.model_provider)?,
+            teacher_model: binding::stable_id(&output.model)?,
+            // This is the host's declared version, never a weight attestation.
+            teacher_version_digest: profile.teacher_version,
+            episode_id: binding::stable_id(&output.thread_id)?,
+            occurrence_id: request.request_id.clone(),
+        };
+        // Only the original opaque replay projection may supply this label.
+        // Parse and finite-map validation finish before any Encoder owner call.
+        let mcp_label = match profile.label_mode {
+            NativeCellReplayLabelModeV1::FinalText => None,
+            NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall => {
+                let projection = observed.mcp_projection()
+                    .ok_or(E::Binding("original Native MCP projection is absent"))?;
+                let parsed = NativeMcpSingleCallLabelV1::parse(&source, record, projection.payload())
+                    .map_err(E::Projection)?;
+                let check = if projection.call_count() != 1 || projection.failed_call_count() != 0
+                    || projection.event_count() as u64 != parsed.attempt().events_decoded() {
+                    Err(E::Binding("original opaque MCP projection counters"))
+                } else if profile.action_map.label_to_action.values()
+                    .any(|action| !contract.action_ids.contains(action)) {
+                    Err(E::Trajectory(TrajectoryHeadErrorV1::InvalidMapping))
+                } else if !profile.action_map.label_to_action.contains_key(parsed.label()) {
+                    Err(E::Trajectory(TrajectoryHeadErrorV1::UnknownAction))
+                } else { Ok(()) };
+                check.map_err(|error| error.with_projection_attempt(Some(parsed.attempt())))?;
+                Some(parsed)
+            }
+        };
+        let projection_attempt = mcp_label.as_ref().map(|value| value.attempt().clone());
         // The owner read above may have waited for I/O. It cannot extend a
         // grant's time window while binding or decoding the original record.
-        self.source_use().revalidate_time_window(binding::unix_seconds()?)?;
+        self.source_use().revalidate_time_window(binding::unix_seconds()
+            .map_err(|error| error.with_projection_attempt(projection_attempt.as_ref()))?)
+            .map_err(|error| E::Source(error).with_projection_attempt(projection_attempt.as_ref()))?;
         let began = Instant::now();
         let encoded = encoder.encode_for_cells(&request, std::slice::from_ref(target.cell_id));
         let cost = NativeCellEncoderAttemptV1 {
@@ -170,7 +176,7 @@ impl NativeReplayTurnV1 {
         };
         let features = encoded.map_err(|source| E::AfterEncoder {
             cost: cost.clone(), source: Box::new(E::Encoder(source)),
-        })?;
+        }.with_projection_attempt(projection_attempt.as_ref()))?;
         let finish = async {
             store.revalidate_shared_experience(self.source_use()).await?;
             if features.request_id() != &request.request_id
@@ -180,28 +186,9 @@ impl NativeReplayTurnV1 {
             {
                 return Err(E::Binding("actual current invocation feature batch"));
             }
-            let dispatch = record.dispatch.as_ref().ok_or(E::Binding("actual dispatch"))?;
-            let output = record.observation.as_ref().ok_or(E::Binding("actual terminal"))?;
-            let source = TrajectorySourceV1 {
-                namespace_digest: Digest32::of_parts(&[
-                    b"hepta.native-cell.capture-owner.v1\0",
-                    profile.capture_namespace.as_array(),
-                    observed.owner().as_str().as_bytes(),
-                    &observed.generation().to_be_bytes(),
-                ]),
-                schema_digest: native_cell_observation_schema_v1(),
-                host_version_digest: Digest32::of_bytes(dispatch.app_server_version.as_deref()
-                    .ok_or(E::Binding("actual App Server version"))?.as_bytes()),
-                teacher_id: binding::stable_id(&record.request.principal_id)?,
-                teacher_provider: binding::stable_id(&output.model_provider)?,
-                teacher_model: binding::stable_id(&output.model)?,
-                // This is the host's declared version, never a weight attestation.
-                teacher_version_digest: profile.teacher_version,
-                episode_id: binding::stable_id(&output.thread_id)?,
-                occurrence_id: request.request_id.clone(),
-            };
             let projection = TrajectoryProjectionV1 {
-                source_record_digest: record_digest,
+                source_record_digest: mcp_label.as_ref()
+                    .map_or(record_digest, NativeMcpSingleCallLabelV1::source_record_digest),
                 input_digest: request.input_digest,
                 feature_digest: features.feature_digest(),
                 profile_digest: Digest32::of_parts(&[
@@ -212,17 +199,21 @@ impl NativeReplayTurnV1 {
                     observed.binding().payload_digest.as_array(),
                 ]),
             };
-            let sample = TrajectoryHeadSampleV1::from_native(&TrajectoryHeadObservationV1 {
+            let observation = TrajectoryHeadObservationV1 {
                 source: &source, action_map: &profile.action_map, projection: &projection,
                 contract, features: &features, cell_id: target.cell_id,
-            }, record)?;
+            };
+            let sample = match &mcp_label {
+                Some(parsed) => TrajectoryHeadSampleV1::from_native_mcp_projection(&observation, parsed)?,
+                None => TrajectoryHeadSampleV1::from_native(&observation, record)?,
+            };
             let batch = TrajectoryHeadBatchV1::from_samples(contract, &[sample])?;
             self.source_use().revalidate_time_window(binding::unix_seconds()?)?;
             Ok::<_, E>(batch)
         }.await;
         let batch = finish.map_err(|source| E::AfterEncoder {
             cost: cost.clone(), source: Box::new(source),
-        })?;
+        }.with_projection_attempt(projection_attempt.as_ref()))?;
         Ok(NativeReplayCellObservationV1 {
             replay: self.clone(),
             features,
@@ -231,6 +222,7 @@ impl NativeReplayTurnV1 {
             // claim to count backend weights, feature buffers or all work.
             source_bytes: self.source_use().memory().content.len() as u64,
             encoder_attempt: cost,
+            projection_attempt,
         })
     }
 }
@@ -250,6 +242,12 @@ impl NativeReplayCellObservationV1 {
 
     pub fn encoder_attempt(&self) -> &NativeCellEncoderAttemptV1 {
         &self.encoder_attempt
+    }
+
+    /// Historical parsing work for this observation; proposal retries do not
+    /// parse again and must not credit this retained attempt as new work.
+    pub fn projection_attempt(&self) -> Option<&NativeMcpProjectionAttemptV1> {
+        self.projection_attempt.as_ref()
     }
 
     pub fn source_use(&self) -> &codex_hepta_memory::SharedExperienceUseV1 {
