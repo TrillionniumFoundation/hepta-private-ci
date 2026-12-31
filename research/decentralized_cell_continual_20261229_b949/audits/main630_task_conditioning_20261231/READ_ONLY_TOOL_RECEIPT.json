@@ -1,0 +1,124 @@
+{
+  "scope": "Pure artifact read only; zero new science",
+  "execution": {
+    "chunk_id": "ec21a3",
+    "wall_time_seconds": 0.38674665,
+    "exit_code": 0,
+    "original_token_count": 503,
+    "output": "{\"files_verified\": 16, \"archive_members\": {\"REACHABILITY_V1.zip\": 9, \"CONDITIONING_LOCAL_V1.zip\": 7}, \"object_comparison\": {\"shared_original_train_rows\": 384, \"shared_feature_width\": 24, \"shared_prior_exact\": true, \"shared_features_exact\": true, \"shared_named_rms_exact\": true, \"shared_four_target_seeds\": [12010000, 12010004, 12010007, 12010010], \"shared_signs_for_common_rows\": true, \"upstream_constraints\": 354, \"robust_original_constraints\": 332, \"removed_count\": 22, \"removed_indices\": [134, 135, 174, 175, 192, 193, 204, 205, 218, 219, 232, 233, 240, 241, 248, 249, 276, 277, 298, 299, 360, 361], \"removed_row_ids\": [24220006, 24220007, 24220046, 24220047, 24220064, 24220065, 24220076, 24220077, 24220090, 24220091, 24220104, 24220105, 24220112, 24220113, 24220120, 24220121, 24420020, 24420021, 24420042, 24420043, 24420104, 24420105], \"all_removed_are_dynamic_old_wrong\": true, \"upstream_mu\": \"max(0.05*abs(original actual float64 score),float64(1e-4)); targets float64(1e-4)\", \"upstream_solver_margin_factor\": 1.1, \"robust_original_mu\": \"exact rational 1/10000 on all 332 rows\", \"upstream_no_norm_cap_in_solver\": true, \"upstream_stored_budget\": 4.0}, \"metrics\": {\"hcsn\": {\"margin_floor_rows\": 8, \"larger_margin_rows\": 346, \"maximum_required_margin\": 0.03363135604120257, \"required_dual_lower\": 1465.4870778424772, \"buffered_lp_cost\": 1612.0757675010038, \"solver_seconds\": 0.012737181998090819, \"simplex_iterations\": 128}, \"ewma\": {\"margin_floor_rows\": 8, \"larger_margin_rows\": 346, \"maximum_required_margin\": 0.03424140222143658, \"required_dual_lower\": 230.10001808089083, \"buffered_lp_cost\": 253.06984514112332, \"solver_seconds\": 0.004780646006111056, \"simplex_iterations\": 131}}, \"receipt\": {\"bytes\": 73249, \"sha256\": \"158a78d6ef997a2f6b9b1b81c6221a6e6b6cbaa251e027bff5afc4ce4119acc2\", \"git_blob\": \"23c3f64be97cbcadca756f49114bad8773e860db\"}, \"newly_executed\": {\"lp\": 0, \"svd\": 0, \"qr\": 0, \"model_feature_forward\": 0, \"head_score_rows\": 0, \"calibration_rows_decoded\": 0, \"heldout_rows_decoded\": 0}}\n"
+  },
+  "github_full_readback": [
+    {
+      "path": "BELIEF_STATE_PROPOSAL_ZH.md",
+      "sha": "1e7e678a157e8e40f58b40ba3e0b5c848726d514",
+      "bytes": 10541,
+      "sha256": "e8770e8c009c2dfc4faf5115d0c000f022e991da806924fd2f1bf701d3c60e43",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "CONDITIONING_PLAN_ZH.md",
+      "sha": "3ac96cf721675b607044e4a60973cc868649ee2d",
+      "bytes": 4273,
+      "sha256": "59408c9701b25fa96d2b207ced104b373ee58fd979b8bd3b5fbd0de3cb8aa411",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "CONDITIONING_RESULTS_ZH.md",
+      "sha": "e71b1606b305bb3474def22d5204fe99c3fb4198",
+      "bytes": 11319,
+      "sha256": "d94ad21b7b97071b3f8c37c2dd17e75244e39b9fc06b98aa71efc9098da0c66e",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "CROSSCHECK_ADDENDUM_ZH.md",
+      "sha": "7d1174eb24012d4e5965ee48e2543037993af815",
+      "bytes": 1557,
+      "sha256": "7df543f6688065a0e31465c15e51125b5b066d3d6220370c49bc236dca931274",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "REACHABILITY_PROTOCOL_ZH.md",
+      "sha": "3223b31709275f74c4367f65d65800cc9d8400f1",
+      "bytes": 7349,
+      "sha256": "5ba456ac2bd05bbac2f11ea975c3a42d83d56714382ae9462c4d616cc53c1ed5",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "REACHABILITY_RESULTS_ZH.md",
+      "sha": "0dac3d3813548456e40823af4b1aeebf9f519987",
+      "bytes": 8954,
+      "sha256": "ed2aaecf520ad32d5f19256ce9991c9a99999143f36d672efec3d1699dce4da5",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "conditioning.py",
+      "sha": "55fb3e162886e8401f3e26e3aa8fccbe692bb104",
+      "bytes": 14883,
+      "sha256": "66251dd896d529c2b6cc4d449ebede9d6b45e07f04990816ddbdc7c8236db2f1",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "reachability.py",
+      "sha": "c86d8889cde239036249ada9cbebf793d56d8d6e",
+      "bytes": 12160,
+      "sha256": "65577c435df183f2c4cc1339ccf059066a62dae419c9333a33c65e1a412f968f",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/CONDITIONING_COLLECTION_STATUS.json",
+      "sha": "0cc93ec23dffb9ae64f8d8b208447347016359b2",
+      "bytes": 1153,
+      "sha256": "f65029e836bb9e88fa9e97730637b943b5476363f2297f7433139ec883161a4a",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/CONDITIONING_LOCAL_IDENTITY.json",
+      "sha": "f42b895ad6e4cea06ffd55da8a7c437f81a7785e",
+      "bytes": 1183,
+      "sha256": "d76c720384b48dcb8e89462d816ea059f5d4a01db0215e8aa9f4076e6850bd99",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/CONDITIONING_LOCAL_V1.json",
+      "sha": "466a7eb46dad7a5b9da6397f696f5c73991407d8",
+      "bytes": 47371,
+      "sha256": "8e349c2b4c36dc66d83a50def8402f936208bf80f7ad58bfc5c4e9971f32cd65",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/CONDITIONING_LOCAL_V1.zip",
+      "sha": "5fbe7aa09499c67730d04563748816f4f29147f3",
+      "bytes": 50156,
+      "sha256": "9edc2d7f385c19ccbd9b140c54054cf86b73ef54272af6f973d238f34e229aac",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/REACHABILITY_CHECK_V1.json",
+      "sha": "baec94d149874dc94bc9b25d822a8bc965d01f9f",
+      "bytes": 3168,
+      "sha256": "7e384dac2e755256e80382401a84271d9e2c70faa8fb1ceef674aa7bf11b7472",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/REACHABILITY_V1.json",
+      "sha": "07570ef1c416fb039e851eb78769368501d616f5",
+      "bytes": 52828,
+      "sha256": "65b5a2b39b47715dffcd5c21ce7462b79b450877a8deb2e92ef59321c06053c7",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "results/REACHABILITY_V1.zip",
+      "sha": "aa50700deece1ece7e7fea94822da1a7ee3e36e6",
+      "bytes": 34988,
+      "sha256": "e7a002482412bcfe0174d25d32dae52f4523d4a99126ca61a990e9f13a1d8680",
+      "remote_blob_matches": true
+    },
+    {
+      "path": "verify_reachability.py",
+      "sha": "1027a31106d6905421c3cfce75ab4fc0ccd78c51",
+      "bytes": 10081,
+      "sha256": "f9a1cd92436a7a6f1dac7eae0351916b4fb06ad2e646090f6f5fdf1fc85b204e",
+      "remote_blob_matches": true
+    }
+  ]
+}

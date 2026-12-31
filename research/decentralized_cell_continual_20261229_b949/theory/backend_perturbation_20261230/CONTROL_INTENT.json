@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.backend-perturbation.controls.intent.v1",
+  "task_id": "backend-perturbation-matrix-controls-20261230-r1",
+  "scope": "One deterministic local rational/control batch; unchanged retained comparison is read once as data",
+  "declared_test_functions": 11,
+  "fixed_2x2_closed_form_system_evaluations": 12,
+  "new_model_forwards": 0,
+  "new_scientific_fits": 0,
+  "old_scientific_requests_reused": false,
+  "command_template": [
+    "<pinned Python>",
+    "-E",
+    "-s",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_backend_perturbation"
+  ],
+  "limits": {
+    "wall_seconds": 30,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 262144,
+    "combined_log_bytes_postcheck": 131072
+  },
+  "input_report_sha256": "43497af057b9e4c7830069c8cfd93d9e585c0e2c33417961689550d5af562fc9",
+  "source_freeze_before_execution": true,
+  "format_after_controls_only": true,
+  "no_tests_after_format": true,
+  "conditional_output_not_authority": true,
+  "exact_original_cache_gate_unchanged": true,
+  "state": "NOT_RUN"
+}

@@ -1,0 +1,154 @@
+{
+  "source_commit": "b581300f171bf45207348101dbb9b40b80830a53",
+  "freeze_sha256": "6669cb5d1258855b963423969a1151960e1f9a9a618f1fd1c66e121c1a45e869",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-E",
+    "-s",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_backend_perturbation"
+  ],
+  "started_at_utc": "2026-12-31T07:33:47.050604+00:00",
+  "ended_at_utc": "2026-12-31T07:33:47.359082+00:00",
+  "elapsed_seconds": 0.3085194989998854,
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "float_radix": 2,
+    "float_mant_dig": 53
+  },
+  "source_before": {
+    "backend_perturbation.py": "3541e6fe7c91d8fd9771fc9b2cdc15e52f9cfd7a1148f6d1c2f8da6e112fd748",
+    "observed_hidden_bound.py": "a01a7b172f0ace315d763501e9c7ce4b3c395a0a0899f4114c676873b6bd3d54",
+    "test_backend_perturbation.py": "8c53fef19ff83ebd8742f6c1f379fd3f3a8d112c736b73b4feb754a22a013426",
+    "run_controls_once.py": "295462806d969646ce64d34df950dcc7e9a278356882fe82f2a779be4e53f79a",
+    "PROOF_AND_SCOPE_ZH.md": "36697a92e88b5d2d9b1aed1eb0c8765a275ee4114a922521208cd7ec3a87e199",
+    "CONTROL_INTENT.json": "ac04331fa3bb61ffc18de14c8aa5d21ba4bdae8ec289187ccdb789440c75d518",
+    "SOURCE_BASIS.json": "7db28fa7ae8bc0259eadbacd366d8199f00064ceeaeffbe7c2876d483a86057d",
+    "inputs/COMPARISON.original.json": "43497af057b9e4c7830069c8cfd93d9e585c0e2c33417961689550d5af562fc9"
+  },
+  "source_after": {
+    "backend_perturbation.py": "3541e6fe7c91d8fd9771fc9b2cdc15e52f9cfd7a1148f6d1c2f8da6e112fd748",
+    "observed_hidden_bound.py": "a01a7b172f0ace315d763501e9c7ce4b3c395a0a0899f4114c676873b6bd3d54",
+    "test_backend_perturbation.py": "8c53fef19ff83ebd8742f6c1f379fd3f3a8d112c736b73b4feb754a22a013426",
+    "run_controls_once.py": "295462806d969646ce64d34df950dcc7e9a278356882fe82f2a779be4e53f79a",
+    "PROOF_AND_SCOPE_ZH.md": "36697a92e88b5d2d9b1aed1eb0c8765a275ee4114a922521208cd7ec3a87e199",
+    "CONTROL_INTENT.json": "ac04331fa3bb61ffc18de14c8aa5d21ba4bdae8ec289187ccdb789440c75d518",
+    "SOURCE_BASIS.json": "7db28fa7ae8bc0259eadbacd366d8199f00064ceeaeffbe7c2876d483a86057d",
+    "inputs/COMPARISON.original.json": "43497af057b9e4c7830069c8cfd93d9e585c0e2c33417961689550d5af562fc9"
+  },
+  "freeze_after_sha256": "6669cb5d1258855b963423969a1151960e1f9a9a618f1fd1c66e121c1a45e869",
+  "runtime_after_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "returncode": 0,
+  "timed_out": false,
+  "test_functions": [
+    "test_01_exact_input_and_outward_square_root",
+    "test_02_shared_two_normalizers_32_to_560",
+    "test_03_explicit_elementwise_roundoff_and_gradual_underflow",
+    "test_04_separately_reestimated_normalizers_need_extra_terms",
+    "test_05_exact_ridge_residual_identity_and_original_objective",
+    "test_06_stored_systems_need_residual_and_spectral_evidence",
+    "test_07_prediction_simplex_brier_nll_and_action_utility",
+    "test_08_projection_gap_is_not_a_probability_mass_check",
+    "test_09_rounded_probability_residuals_and_missing_positive_floor",
+    "test_10_conditioning_and_argmax_counterexamples",
+    "test_11_retained_report_only_and_old_identity_gate"
+  ],
+  "exact_passed_functions": [
+    "test_01_exact_input_and_outward_square_root",
+    "test_02_shared_two_normalizers_32_to_560",
+    "test_03_explicit_elementwise_roundoff_and_gradual_underflow",
+    "test_04_separately_reestimated_normalizers_need_extra_terms",
+    "test_05_exact_ridge_residual_identity_and_original_objective",
+    "test_06_stored_systems_need_residual_and_spectral_evidence",
+    "test_07_prediction_simplex_brier_nll_and_action_utility",
+    "test_08_projection_gap_is_not_a_probability_mass_check",
+    "test_09_rounded_probability_residuals_and_missing_positive_floor",
+    "test_10_conditioning_and_argmax_counterexamples",
+    "test_11_retained_report_only_and_old_identity_gate"
+  ],
+  "stdout_sha256": "048fc7398305ceb4e2dd6ba20ae49477e95a2b6f132949b7728f2c978feee27f",
+  "stderr_sha256": "f4c85410af00ae7526dc7dea189a4710301a964472057f1ea852e131e9f6b537",
+  "output_bytes": 4281,
+  "output_limit_checked_after_execution": true,
+  "parse_error": null,
+  "control_output": {
+    "fixed_2x2_closed_form_evaluations": 12,
+    "new_model_forwards": 0,
+    "observed_hidden_bound": {
+      "a_cache_sha256": "5d97e29d1a974e0e9ac5284cd5b91c46070e25a6832f03e49dc897e52347faa3",
+      "b_cache_sha256": "b5f9b45c47f18d03e6183326a56fbda1d11ae464837e19aa18ae4ed48bfbc92d",
+      "b_matches_historical_cache": false,
+      "batches": 100,
+      "binary64_unit_roundoff": {
+        "approximate_display_only": "1.1102230246251565e-16",
+        "denominator": "9007199254740992",
+        "numerator": "1"
+      },
+      "changed_words": 642030,
+      "comparison_sha256": "43497af057b9e4c7830069c8cfd93d9e585c0e2c33417961689550d5af562fc9",
+      "comparison_source_commit": "748eedbc5a47ae640fc84c212842c2188a591cb0",
+      "downstream_ridge_or_utility_numeric_bound_available": false,
+      "elements": 1638400,
+      "entrywise_absolute_upper": {
+        "approximate_display_only": "4.7683715820312511e-07",
+        "denominator": "9007199254740991",
+        "numerator": "4294967296"
+      },
+      "extra_model_forwards": 0,
+      "frobenius_squared_upper": {
+        "approximate_display_only": "1.049295690336294e-07",
+        "denominator": "81129638414606663681390495662081",
+        "numerator": "8512897994698861641203712"
+      },
+      "frobenius_upper": {
+        "approximate_display_only": "0.00032392833934935273",
+        "denominator": "18446744073709551616",
+        "numerator": "5975423174199249"
+      },
+      "historical_root_cause_proved": false,
+      "missing_for_downstream_numeric_guarantee": [
+        "actual common normalizers and outward scale bounds",
+        "actual normalized design/query norm bounds",
+        "actual quadratic weights and fixed bias identity",
+        "true normal residuals or stored-system discrepancy certificates",
+        "spectral certificate for the chosen matrix interpretation",
+        "actual score and probability implementation residual certificates"
+      ],
+      "norm_relation": "spectral norm <= Frobenius upper; only this retained panel",
+      "original_exact_hash_gate_replaced": false,
+      "population_or_all_hardware_equivalence_claimed": false,
+      "raw_arrays_read_by_this_reader": false,
+      "rounding_premise": "producer binary64 RN subtraction of finite F32; correct report float round-trip",
+      "row_l2_rms_upper": {
+        "approximate_display_only": "1.4315745335777025e-06",
+        "denominator": "4611686018427387904",
+        "numerator": "6601972260837"
+      },
+      "row_l2_uniform_upper": {
+        "approximate_display_only": "2.6973983046972398e-06",
+        "denominator": "2305843009213693952",
+        "numerator": "6219777023951"
+      },
+      "same_as_r3_a_cache": true,
+      "schema": "hepta.backend-perturbation.observed-hidden-bound.v1",
+      "scientific_fit_calls": 0,
+      "shape": [
+        51200,
+        32
+      ]
+    },
+    "scientific_fits": 0
+  },
+  "new_model_forwards": 0,
+  "new_scientific_fits": 0,
+  "format_status": "NOT_RUN",
+  "tests_after_format": false,
+  "accepted": true
+}
