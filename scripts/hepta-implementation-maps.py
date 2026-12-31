@@ -21,6 +21,7 @@ from pathlib import Path
 
 from hepta_module_source_roots import _path as checked_source_path
 from hepta_module_source_roots import resolve_source_roots
+from hepta_module_status_facts import validate_module_status_facts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -547,7 +548,7 @@ def map_for(module: dict, source_base: dict, lanes: dict):
         "technicalGuide": module["technicalDocument"],
         "declaredRoots": roots,
         "resolvedRoots": resolve_source_roots(ROOT, module),
-        "sourceRootPresent": all((ROOT / x).exists() for x in roots),
+        "sourceRootPresent": any((ROOT / x).exists() for x in roots),
         "productionImplementation": False,
         "productCallerState": "not_composed",
         "productionWriterState": "not_established",
@@ -564,7 +565,7 @@ def map_for(module: dict, source_base: dict, lanes: dict):
         "claimBoundary": {
             # Navigation cannot prove a closed public API or executable tests.
             "nativeSourceMappingComplete": False,
-            "sourceRootPresent": all((ROOT / x).exists() for x in roots),
+            "sourceRootPresent": any((ROOT / x).exists() for x in roots),
             "productionImplementation": False,
             "productExecutionProved": False,
             "independentAcceptance": False,
@@ -651,7 +652,9 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
     v3 keeps every legacy field for compatibility while adding one stable
     operation vocabulary and top-level status/claim fields.
     """
-    if validate_claim_types(row):
+    execution_claimed = validate_claim_types(row)
+    validate_module_status_facts(module, row)
+    if execution_claimed:
         # Rebinding navigation cannot transfer old executable evidence to new code.
         verify_source_identity(
             row, resolve_source_roots(ROOT, module), current_source_base()
@@ -715,7 +718,7 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
             "technicalGuide": row.get("technicalGuide", module["technicalDocument"]),
             "declaredRoots": declared,
             "resolvedRoots": resolve_source_roots(ROOT, module),
-            "sourceRootPresent": all((ROOT / x).exists() for x in declared),
+            "sourceRootPresent": any((ROOT / x).exists() for x in declared),
             "productionImplementation": bool(
                 row.get("productionImplementation", False)
             ),
@@ -1366,6 +1369,7 @@ def verify(
         try:
             row = load(f"docs/modules/{mid}/IMPLEMENTATION_MAP.json")
             validate_claim_types(row)
+            validate_module_status_facts(module, row)
             validate_closed_world_bindings(row)
             if (
                 row.get("schema") != "hepta.module-implementation-map.v3"

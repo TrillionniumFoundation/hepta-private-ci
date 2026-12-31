@@ -154,6 +154,13 @@ Source states are deliberately truthful: a module may be `existing_bound`, `exis
 
 The module registries expose two separate boolean facts for every module: `source_root_present` records only that a declared source root exists in the exact candidate tree, while `production_implementation` is true only after a named product caller and executable product tests are evidenced. A present source root therefore cannot be read as a production implementation. The two facts are projected identically through `MODULES.json`, `SOURCE_BINDINGS.json` and `MODULE_DOCS.json` and are validated against `docs/readiness/STATUS_MODEL.json`.
 
+Implementation maps separately retain the execution claim `productionImplementation`.
+Registry source coverage may be true while this map claim remains false pending
+current product execution evidence. `sourceRootPresent` repeats the registry's
+source-location fact. The map verifier checks these relationships and rejects
+conflicting copies in `claimBoundary` or `completion`; generating or rebinding
+navigation never promotes source coverage into execution qualification.
+
 ## 5B. Adaptive algorithm closed world
 
 The implementation-level adaptive document set is globally governed, not an independent prose island. `docs/learning/ALGORITHM_SPECS.json` binds the six specifications, exact Git blob identities, paper claim anchors, canonical contracts and protocol schemas, data-authority domains, quantitative experiments, artifact lifecycle, work package `DOC-3D-ADAPTIVE-ALGORITHM-DOC-CLOSED-WORLD`, and both read-only CI workflows.

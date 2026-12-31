@@ -20,6 +20,8 @@ class SourceRootTests(unittest.TestCase):
         self.module = {
             "id": "runtime.fixture",
             "rootBindings": [{"path": "alias"}, {"path": "adapter"}],
+            "source_root_present": True,
+            "production_implementation": False,
         }
         for name in ("alias", "implementation", "adapter", "legacy"):
             (self.root / name).mkdir()

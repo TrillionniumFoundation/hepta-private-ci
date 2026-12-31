@@ -76,5 +76,32 @@
       "doesNotImply": ["independent_acceptance", "future_window_efficacy", "production_release"]
     },
     "invariant": "production_implementation may be true only when source_root_present is true"
+  },
+  "implementationMapFacts": {
+    "sourceRootPresent": {
+      "type": "boolean",
+      "meaning": "The implementation map repeats the registry source-location fact.",
+      "registryField": "source_root_present",
+      "relationship": "equal"
+    },
+    "productionImplementation": {
+      "type": "boolean",
+      "meaning": "The implementation map declares product execution qualification for its bound candidate; source coverage alone cannot establish this execution claim.",
+      "registryField": "production_implementation",
+      "relationship": "requires_registry_true_but_is_not_implied_by_it",
+      "requiredEvidence": [
+        "exact_candidate_source",
+        "product_execution_evidence"
+      ],
+      "doesNotImply": [
+        "independent_acceptance",
+        "runtime_activation",
+        "production_release"
+      ]
+    },
+    "invariants": [
+      "Repeated sourceRootPresent and productionImplementation fields in claimBoundary or completion must agree with the map's top-level fields.",
+      "A true registry production_implementation and false map productionImplementation are compatible: the source path is covered while current execution qualification remains open."
+    ]
   }
 }
