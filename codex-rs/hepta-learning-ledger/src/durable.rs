@@ -177,7 +177,7 @@ impl DurableLedger {
         })
     }
 
-    #[cfg(test)]
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
     pub(crate) fn bytes_for_test(&self) -> std::io::Result<Vec<u8>> {
         self.file.bytes_for_test()
     }

@@ -1299,3 +1299,7 @@ impl From<DatasetReceiptError> for ProductionLedgerError {
 #[cfg(test)]
 #[path = "production_tests.rs"]
 mod tests;
+
+#[cfg(feature = "qualification-legacy-write")]
+#[path = "production_qualification.rs"]
+mod qualification;

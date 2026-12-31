@@ -103,12 +103,21 @@ fn windows_namespace_admission_rejects_other_directories_and_device_paths() -> a
             Err(SqliteRecoveryError::Indeterminate)
         ));
     }
+    // PathBuf::join normalizes `..` when its base has a verbatim prefix.
+    // Preserve the raw traversal spelling so this remains a refusal test.
+    let mut traversal = fixture.home.as_os_str().to_os_string();
+    traversal.push(r"\..");
+    let traversal = std::path::PathBuf::from(traversal);
+    assert!(matches!(
+        traversal.components().next_back(),
+        Some(std::path::Component::ParentDir)
+    ));
     for path in [
         std::path::PathBuf::from("relative"),
         std::path::PathBuf::from(r"C:relative"),
         std::path::PathBuf::from(r"\\.\C:\"),
         std::path::PathBuf::from(r"\\?\GLOBALROOT\Device\HarddiskVolume1"),
-        fixture.home.join(".."),
+        traversal,
     ] {
         assert_eq!(
             windows_recovery::canonical_parent(&path),

@@ -598,7 +598,7 @@ fn production_writer_recovers_against_independent_witness() {
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
+    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
     let frontier = must(writer.witness_frontier());
     drop(writer);
 
@@ -697,7 +697,8 @@ fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness() {
     ));
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
 
-    let reconciled = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
+    let reconciled =
+        must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
     assert_eq!(reconciled.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(reconciled.chain_digest, committed.chain_digest);
     let frontier = must(writer.witness_frontier());
@@ -718,7 +719,7 @@ fn corrupt_or_missing_witness_history_never_falls_back_to_reinitialization() {
             LearningEvidenceRoleV1::Generator,
             &payload,
         );
-        must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
+        must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
     }
     let mut bytes = must(fs::read(corrupt.root.join("witness")));
     assert!(bytes.len() > 72);
@@ -848,7 +849,7 @@ fn process_death_between_ledger_and_witness_reconciles_without_redispatch() {
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
+    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
     assert_eq!(receipt.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
 }
@@ -1003,3 +1004,73 @@ mod growth;
 
 #[path = "historical_append_tests.rs"]
 mod historical_append_tests;
+
+#[cfg(feature = "qualification-legacy-write")]
+#[test]
+fn qualification_owner_bytes_preserve_locks_and_the_next_original_append() {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let before = must(writer.durable_bytes_for_qualification());
+    assert_eq!(before, must(writer.durable_bytes_for_test()));
+    for name in ["ledger", "witness"] {
+        assert!(matches!(
+            fixture.file(name).try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+    }
+    let request = decision();
+    let evidence = sign(
+        writer.verifier(),
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        &must(decision_signing_payload_v2(&request)),
+    );
+    must(writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50));
+    let after = must(writer.durable_bytes_for_qualification());
+    assert_ne!(after.0, before.0);
+    assert_ne!(after.1, before.1);
+    assert_eq!(after, must(writer.durable_bytes_for_qualification()));
+    for name in ["ledger", "witness"] {
+        assert!(matches!(
+            fixture.file(name).try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+    }
+    drop(writer);
+    assert_eq!(after.0, must(fs::read(fixture.root.join("ledger"))));
+    assert_eq!(after.1, must(fs::read(fixture.root.join("witness"))));
+    for name in ["ledger", "witness"] {
+        must(fixture.file(name).try_lock());
+    }
+}
+
+#[cfg(feature = "qualification-legacy-write")]
+#[test]
+fn qualification_short_witness_remains_a_real_original_append_failure() {
+    let fixture = Fixture::new();
+    let mut writer = fixture.writer();
+    let before = must(writer.durable_bytes_for_qualification());
+    must(writer.truncate_witness_for_qualification(/*length*/ 0));
+    let damaged = must(writer.durable_bytes_for_qualification());
+    assert_eq!(damaged.0, before.0);
+    assert!(damaged.1.is_empty());
+    let request = decision();
+    let evidence = sign(
+        writer.verifier(),
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        &must(decision_signing_payload_v2(&request)),
+    );
+    assert!(matches!(
+        writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50),
+        Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { .. })
+    ));
+    let after_failure = must(writer.durable_bytes_for_qualification());
+    assert_ne!(after_failure.0, before.0);
+    assert!(after_failure.1.is_empty());
+    assert!(writer.witness_frontier().is_err());
+    assert!(matches!(
+        fixture.file("witness").try_lock(),
+        Err(std::fs::TryLockError::WouldBlock)
+    ));
+}

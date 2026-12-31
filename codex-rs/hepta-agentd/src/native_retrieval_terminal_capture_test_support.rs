@@ -7,6 +7,7 @@ use std::sync::Arc;
 use codex_hepta_cognitive_types::native_retrieval_selector_binding_digest_v1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::RetrievalAssignmentFact;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_types::Digest32;
@@ -189,12 +190,7 @@ impl RetrievalCapture {
     /// A real failing append poisons the original witness. Merely changing an
     /// external file is not claimed to invalidate the owner's cached frontier.
     pub fn fail_retrieval_witness_with_real_append(&self) {
-        std::fs::OpenOptions::new()
-            .write(true)
-            .open(self.retrieval_root.path().join("learning.witness"))
-            .expect("open actual witness fault target")
-            .set_len(0)
-            .expect("inject short witness");
+        self.sink.truncate_witness_for_test(/*length*/ 0);
         let fact = assignment_fact(
             &self.capture.fixture.identity.agent_id,
             self.capture.fixture.identity.spawn_generation,
@@ -214,14 +210,19 @@ impl RetrievalCapture {
     }
 
     pub fn bytes(&self) -> Vec<Vec<u8>> {
-        [
-            self.retrieval_root.path().join("learning.ledger"),
-            self.retrieval_root.path().join("learning.witness"),
-            self.capture.fixture.root.path().join("learning/ledger"),
-            self.capture.fixture.root.path().join("learning/witness"),
+        let (retrieval_ledger, retrieval_witness) = self.sink.durable_bytes_for_test();
+        let (learning_ledger, learning_witness) = self
+            .capture
+            .fixture
+            .learning
+            .with_writer(LedgerWriter::durable_bytes_for_qualification)
+            .expect("original learning writer")
+            .expect("actual locked learning owner bytes");
+        vec![
+            retrieval_ledger,
+            retrieval_witness,
+            learning_ledger,
+            learning_witness,
         ]
-        .iter()
-        .map(|path| std::fs::read(path).expect("actual durable owner bytes"))
-        .collect()
     }
 }

@@ -23,7 +23,7 @@ impl LockedFile {
         }
     }
 
-    #[cfg(test)]
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
     pub(crate) fn bytes_for_test(&self) -> std::io::Result<Vec<u8>> {
         use std::io::Read;
         use std::io::Seek;

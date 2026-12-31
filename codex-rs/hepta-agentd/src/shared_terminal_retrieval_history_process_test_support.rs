@@ -174,6 +174,8 @@ pub(super) struct Running {
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub state: Arc<AgentdState>,
+    pub learning: Arc<IntuitionPolicyLearningSink>,
+    pub retrieval: Arc<CognitiveRetrievalLearningSink>,
     config: AgentdConfig,
     cancellation: CancellationToken,
     task: JoinHandle<Result<(), AgentdError>>,
@@ -289,7 +291,7 @@ impl Running {
             agent.clone(),
             generation,
             replay,
-            learning,
+            Arc::clone(&learning),
             artifacts,
             1,
         )
@@ -313,7 +315,7 @@ impl Running {
             .expect("one host");
         state
             .cognitive_retrieval_learning
-            .set(retrieval)
+            .set(Arc::clone(&retrieval))
             .map_err(|_| ())
             .expect("one retrieval writer");
         state
@@ -337,6 +339,8 @@ impl Running {
             source,
             handle,
             state,
+            learning,
+            retrieval,
             config,
             cancellation,
             task,
@@ -349,7 +353,14 @@ impl Running {
             .await
             .expect("join fresh actor")
             .expect("actor stopped");
-        drop((self.handle, self.state, self.config, self.cancellation));
+        drop((
+            self.handle,
+            self.state,
+            self.learning,
+            self.retrieval,
+            self.config,
+            self.cancellation,
+        ));
         Arc::try_unwrap(self.source)
             .unwrap_or_else(|_| panic!("all source handles dropped"))
             .close()

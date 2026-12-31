@@ -302,7 +302,7 @@ async fn owner_generation_missing_started_and_changed_published_context_refuse_p
 #[tokio::test]
 async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
     let mut fixture = RetrievalCapture::new(true).await;
-    let (other_root, other) = sink_with_binding(64, digest("different-physical-retrieval-ledger"));
+    let (_other_root, other) = sink_with_binding(64, digest("different-physical-retrieval-ledger"));
     let other_selector = assignment(
         &other,
         &fixture.capture.fixture.identity.agent_id,
@@ -320,8 +320,7 @@ async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
         other_selector.ledger_binding_digest,
         fixture.input.selector.ledger_binding_digest
     );
-    let foreign_bytes =
-        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign ledger");
+    let foreign_bytes = other.durable_bytes_for_test().0;
     let task = fixture.capture.fixture.start();
     let before = fixture.bytes();
     let mut input = fixture.input.clone();
@@ -340,10 +339,7 @@ async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
             .is_err()
     );
     assert_eq!(fixture.bytes(), before);
-    assert_eq!(
-        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign bytes"),
-        foreign_bytes
-    );
+    assert_eq!(other.durable_bytes_for_test().0, foreign_bytes);
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }

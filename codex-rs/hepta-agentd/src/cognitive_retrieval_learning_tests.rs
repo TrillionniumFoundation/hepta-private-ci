@@ -276,6 +276,22 @@ impl LedgerFileProbes {
 }
 
 impl CognitiveRetrievalLearningSink {
+    pub(crate) fn durable_bytes_for_test(&self) -> (Vec<u8>, Vec<u8>) {
+        self.writer
+            .lock()
+            .expect("original retrieval writer")
+            .durable_bytes_for_qualification()
+            .expect("actual locked retrieval owner bytes")
+    }
+
+    pub(crate) fn truncate_witness_for_test(&self, length: u64) {
+        self.writer
+            .lock()
+            .expect("original retrieval writer")
+            .truncate_witness_for_qualification(length)
+            .expect("inject actual short witness through its owner");
+    }
+
     pub(crate) fn append_attempt_count(&self) -> usize {
         self.append_attempts.load(Ordering::SeqCst)
     }

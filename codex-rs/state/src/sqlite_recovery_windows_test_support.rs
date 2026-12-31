@@ -31,6 +31,7 @@ use windows_sys::Win32::System::Ioctl::FSCTL_SET_REPARSE_POINT;
 use windows_sys::Win32::System::SystemServices::IO_REPARSE_TAG_MOUNT_POINT;
 
 pub(super) struct Fixture {
+    root: PathBuf,
     pub(super) home: PathBuf,
     pub(super) database: PathBuf,
     pub(super) config: SqliteConfig,
@@ -38,20 +39,23 @@ pub(super) struct Fixture {
 
 impl Fixture {
     pub(super) fn new() -> anyhow::Result<Self> {
-        let requested = unique_temp_dir();
-        let parent = requested
-            .parent()
-            .ok_or_else(|| anyhow::anyhow!("missing test parent"))?
-            .canonicalize()?;
-        let name = requested
-            .file_name()
-            .ok_or_else(|| anyhow::anyhow!("missing test name"))?;
-        let home = parent.join(name);
+        // Other tests create entries in the process-wide temporary directory.
+        // Give this fixture its own parent before the production creator takes
+        // an immutable snapshot; keep every metadata and owner/DACL check.
+        let root = unique_temp_dir();
+        std::fs::create_dir(&root)?;
+        let cleanup = scopeguard::guard(root, |path| {
+            let _ = std::fs::remove_dir_all(path);
+        });
+        let parent = cleanup.canonicalize()?;
+        SqliteConfig::prepare_private_recovery_directory(&parent)?;
+        let home = parent.join("home");
         SqliteConfig::prepare_private_recovery_directory(&home)?;
         let home = home.canonicalize()?;
         let database = home.join("recovery.sqlite3");
         let config = SqliteConfig::new_for_testing(home.as_path().abs());
         Ok(Self {
+            root: scopeguard::ScopeGuard::into_inner(cleanup),
             home,
             database,
             config,
@@ -66,7 +70,7 @@ impl Fixture {
 
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.home);
+        let _ = std::fs::remove_dir_all(&self.root);
     }
 }
 

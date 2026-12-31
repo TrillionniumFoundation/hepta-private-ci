@@ -7,6 +7,7 @@ use std::path::Path;
 use std::time::Duration;
 
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_memory::SharedExperiencePurposeV1;
@@ -29,13 +30,71 @@ use super::require_original_ack;
 const STAGE_ENV: &str = "HEPTA_RETRIEVAL_HISTORY_PROCESS_STAGE";
 const HOST_ENV: &str = "HEPTA_RETRIEVAL_HISTORY_TEST_HOST";
 
-fn owner_bytes(pins: &HostPins) -> BTreeMap<std::path::PathBuf, Vec<u8>> {
-    let mut result = durable_bytes(&pins.root.join("learning"));
-    result.extend(
-        durable_bytes(&pins.retrieval_root)
-            .into_iter()
-            .map(|(path, bytes)| (Path::new("retrieval").join(path), bytes)),
-    );
+enum OwnerBytesSource<'a> {
+    Closed,
+    Running(&'a Running),
+}
+
+fn owner_bytes(
+    pins: &HostPins,
+    source: OwnerBytesSource<'_>,
+) -> BTreeMap<std::path::PathBuf, Vec<u8>> {
+    fn require_original_names(root: &Path, names: &[&str]) {
+        let actual = std::fs::read_dir(root)
+            .expect("original owner directory")
+            .map(|entry| {
+                let entry = entry.expect("original owner entry");
+                let kind = entry.file_type().expect("original owner type");
+                assert!(
+                    kind.is_file() && !kind.is_symlink(),
+                    "original regular owner file"
+                );
+                entry.file_name()
+            })
+            .collect::<std::collections::BTreeSet<_>>();
+        let expected = names
+            .iter()
+            .copied()
+            .map(std::ffi::OsString::from)
+            .collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(actual, expected, "all original owner files remain present");
+    }
+    let mut result = match source {
+        OwnerBytesSource::Running(runtime) => {
+            require_original_names(&pins.root.join("learning"), &["ledger", "witness"]);
+            require_original_names(
+                &pins.retrieval_root,
+                &["learning.ledger", "learning.witness"],
+            );
+            let (ledger, witness) = runtime
+                .learning
+                .with_writer(LedgerWriter::durable_bytes_for_qualification)
+                .expect("original learning writer")
+                .expect("original learning bytes");
+            let (retrieval_ledger, retrieval_witness) = runtime.retrieval.durable_bytes_for_test();
+            BTreeMap::from([
+                (Path::new("ledger").to_owned(), ledger),
+                (Path::new("witness").to_owned(), witness),
+                (
+                    Path::new("retrieval/learning.ledger").to_owned(),
+                    retrieval_ledger,
+                ),
+                (
+                    Path::new("retrieval/learning.witness").to_owned(),
+                    retrieval_witness,
+                ),
+            ])
+        }
+        OwnerBytesSource::Closed => {
+            let mut values = durable_bytes(&pins.root.join("learning"));
+            values.extend(
+                durable_bytes(&pins.retrieval_root)
+                    .into_iter()
+                    .map(|(path, bytes)| (Path::new("retrieval").join(path), bytes)),
+            );
+            values
+        }
+    };
     result.extend(
         durable_bytes(&pins.root.join("artifacts"))
             .into_iter()
@@ -46,7 +105,7 @@ fn owner_bytes(pins: &HostPins) -> BTreeMap<std::path::PathBuf, Vec<u8>> {
 
 async fn restore(host: &Path, stage: &str) {
     let pins = read_pins(&host.join("host-pins.json"));
-    let before = owner_bytes(&pins);
+    let before = owner_bytes(&pins, OwnerBytesSource::Closed);
     let floor = if stage == "missing-floor" {
         Floor::Missing
     } else {
@@ -102,7 +161,10 @@ async fn restore(host: &Path, stage: &str) {
                 (expected, AuthorityPosture::DENY_ALL)
             );
         }
-        assert_eq!(owner_bytes(&pins), before);
+        assert_eq!(
+            owner_bytes(&pins, OwnerBytesSource::Running(&runtime)),
+            before
+        );
         let identity = runtime.state.identity();
         let consumer = FederationConsumerAccess::new(
             identity.agent_id.clone(),
@@ -126,7 +188,7 @@ async fn restore(host: &Path, stage: &str) {
     }
     runtime.close().await;
     assert_eq!(
-        owner_bytes(&pins),
+        owner_bytes(&pins, OwnerBytesSource::Closed),
         before,
         "no Ledger, ACK, history or artifact repair during restoration"
     );

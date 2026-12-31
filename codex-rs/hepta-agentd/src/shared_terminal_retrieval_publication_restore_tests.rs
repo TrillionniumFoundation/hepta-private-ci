@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -83,9 +84,31 @@ fn durable_bytes(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
                 walk(base, &path, output);
             } else {
                 assert!(kind.is_file());
+                let mut file = File::open(&path).expect("original durable file");
+                let before = file.metadata().expect("original durable metadata");
+                assert!(before.is_file());
+                let length = usize::try_from(before.len()).expect("addressable original length");
+                let mut bytes = vec![0; length];
+                // Read the complete physical length, without a speculative read
+                // past EOF on an empty, still exclusively locked writer fence.
+                // The fence remains in the map and its real length is checked.
+                file.read_exact(&mut bytes).expect("original durable bytes");
+                let after = file
+                    .metadata()
+                    .expect("original durable metadata after read");
+                assert_eq!(
+                    after.len(),
+                    before.len(),
+                    "durable length changed during read"
+                );
+                assert_eq!(
+                    after.modified().expect("original modified time after read"),
+                    before.modified().expect("original modified time"),
+                    "durable bytes changed during read"
+                );
                 output.insert(
                     path.strip_prefix(base).expect("owned path").to_owned(),
-                    std::fs::read(path).expect("original durable bytes"),
+                    bytes,
                 );
             }
         }
@@ -93,6 +116,37 @@ fn durable_bytes(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
     let mut bytes = BTreeMap::new();
     walk(root, root, &mut bytes);
     bytes
+}
+
+#[test]
+fn empty_writer_fence_remains_in_the_byte_snapshot_and_excludes_another_writer() {
+    let root = tempfile::tempdir().expect("independent owner root");
+    let fence_path = root.path().join("owner.lock");
+    let fence = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .open(&fence_path)
+        .expect("original empty fence");
+    fence.try_lock().expect("original exclusive writer");
+    let snapshots = durable_bytes(root.path());
+    assert_eq!(
+        snapshots,
+        BTreeMap::from([(PathBuf::from("owner.lock"), Vec::new())])
+    );
+    let contender = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&fence_path)
+        .expect("independent contender");
+    assert!(matches!(
+        contender.try_lock(),
+        Err(std::fs::TryLockError::WouldBlock)
+    ));
+    drop(fence);
+    contender
+        .try_lock()
+        .expect("lock released only after original owner exit");
 }
 
 async fn prepare() -> PublishedCase {
