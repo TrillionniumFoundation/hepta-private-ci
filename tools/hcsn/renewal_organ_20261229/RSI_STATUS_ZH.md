@@ -2,6 +2,18 @@
 
 截至 2026-12-31 这一批，研究分支有可复算的手填模型、子代参数、HIA 数值通路、受控的软件任务和反例。**通用基础模型与持续 RSI 仍未通过。** 主仓默认配置保持原状。各报告的有效范围以固定提交、试验协议、数据来源和实际运行的程序为准。
 
+## 截至 12 月 31 日 07:50 UTC 的新增结论
+
+最近一次[默认分支增量核验](results/clock/main_39.json)至 7a242b9，后续变化另列。以下结论优先于后面的旧记录。
+
+| 路线 | 可复核进展 | 仍不能推出 |
+|---|---|---|
+| 双状态时钟 | [两假设条件门](results/clock/direct24/belief/GATE_RESULT_ZH.md) 在六机制共 18 项局部检验全过，使用额外状态及两个头。[SafeTensors](results/clock/direct24/belief/STORAGE_ZH.md) 可逆，[原生 HIA](results/clock/direct24/belief/GATE_REPLAY_ZH.md) 在 6,291,456 条轨迹上判定对齐 | 静态两组增加，动态四组均有损失。对 EWMA 的相对优越性未获证实 |
+| 多代修改 | [三次提交与回退](results/clock/direct24/order/R7_ZH.md) 在同一二值权重表上先后修改 3、27、8 位，重新打开库和截断日志复核通过 | 第一和第三步允许退化。普通 Markov 相对 R6 有严格负增益，不能认定持续 RSI |
+| 直接解逆 | [两距离逆解](results/clock/reset/RESET_ZH.md) 与 [主仓核对](results/clock/reset/CROSS_ZH.md)。[双语联合投影](results/large/massive/MASS_EDIT_ZH.md) 的 12 组 F32 头和原算法一致，另处理了 696 项活跃约束 | 双语开发的四档边际均有旧命中损失。同一边际下三档主干的量化输出都等于简化表 |
+| 表格 | [实测 Calc](results/large/sheet/relational/RQ_CALC_ZH.md) 复现 11,530 条预测查询，严格联合仅 8,719 正确。[前缀消元上界](results/large/sheet/relational/RQ_BOUND_ZH.md) 在保护全部旧命中时限制再增不超过 29 题 | 该界依赖旧的内容表示与动作接口。[新语义行](results/large/sheet/relational/role/R2Q_PLAN_ZH.md) 已另立复测协议 |
+| 音画 | [条件 03](results/capsule/HISTORY_AV_CLOCK_RESULT_ZH.md) 主分 61.25%，四个检验均失败。[非线性阶数](results/capsule/HISTORY_AV_CLOCK_POLY_ZH.md) 与 [整数 HIA](results/capsule/HISTORY_AV_CLOCK_INT_ZH.md) 给出输出等价及约 11.94 倍内核中位耗时比 | 仅优化同一冻结头，尚无新的音画理解或开放生成能力 |
+
 ## 12 月 31 日补充核查与当前选择
 
 截至本节冻结时，默认分支 [最新两批核验](results/clock/MAIN_38_ZH.md) 已至 63013c4。文末的旧批次数用于保留研究演进。对外使用时优先看下面的独立验证及失败项。
