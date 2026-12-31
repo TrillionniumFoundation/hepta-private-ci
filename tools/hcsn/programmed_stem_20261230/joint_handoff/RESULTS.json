@@ -1,0 +1,310 @@
+{
+  "afterCommit": {
+    "acceptedBeforeRetry": 1,
+    "exitCode": 82,
+    "fileChangedBeforeOpen": true,
+    "foundByContent": true,
+    "journalBeforeOpen": false,
+    "ledger": {
+      "accepted": 1,
+      "events": 1,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 2
+    },
+    "recovered": "stored",
+    "retry": {
+      "answer": "Mira Lake",
+      "calls": 0,
+      "status": "duplicate",
+      "view": "stored"
+    }
+  },
+  "authority": "DENY_ALL",
+  "beforeCommit": {
+    "acceptedBeforeRetry": 0,
+    "exitCode": 81,
+    "fileChangedBeforeOpen": true,
+    "foundByContent": true,
+    "journalBeforeOpen": true,
+    "ledger": {
+      "accepted": 1,
+      "events": 1,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 2
+    },
+    "recovered": "pending",
+    "retry": {
+      "answer": "Mira Lake",
+      "calls": 1128,
+      "status": "hypothesis",
+      "view": "stored"
+    }
+  },
+  "completed": false,
+  "controller": "fa88dcdb934e14462fc646a6de57d605d1e4e14d5d917a360159271fe65fbd00",
+  "coverage": {
+    "changedSerial": "serial",
+    "changedTicketAndSerial": "superseded",
+    "correction": {
+      "blocked": [
+        "source",
+        "meaning",
+        "media",
+        "scope"
+      ],
+      "closed": 3,
+      "new": "Amber Crown",
+      "old": "Mira Lake",
+      "unchangedReissued": "Silver Mark"
+    },
+    "earlierCandidates": 5,
+    "explicitRenewalSameBytes": "hypothesis",
+    "hostConflicts": [
+      "source not registered",
+      "source already registered",
+      "duplicate or stale event",
+      "duplicate or stale event",
+      "duplicate or stale event",
+      "event not open",
+      "stale source",
+      "stale source",
+      "source not registered",
+      "source not current",
+      "duplicate or stale event",
+      "stale source"
+    ],
+    "ledger": {
+      "accepted": 6,
+      "events": 6,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active",
+            "revoked"
+          ]
+        },
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active",
+            "invalid"
+          ]
+        },
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active",
+            "invalid"
+          ]
+        },
+        {
+          "generation": 2,
+          "history": [
+            "pending",
+            "active",
+            "invalid"
+          ]
+        },
+        {
+          "generation": 3,
+          "history": [
+            "pending",
+            "active"
+          ]
+        },
+        {
+          "generation": 2,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 16
+    },
+    "newCandidates": 3,
+    "oldGateRelabel": "hypothesis",
+    "oldGateRestart": "hypothesis",
+    "otherValidTicket": "task",
+    "queries": [
+      {
+        "case": "en",
+        "earlier": "hypothesis",
+        "now": "hypothesis",
+        "sameAnswer": true
+      },
+      {
+        "case": "absolute",
+        "earlier": "hypothesis",
+        "now": "hypothesis",
+        "sameAnswer": true
+      },
+      {
+        "case": "question",
+        "earlier": "hypothesis",
+        "now": "hypothesis",
+        "sameAnswer": true
+      },
+      {
+        "case": "zh",
+        "earlier": "hypothesis",
+        "now": "merged",
+        "sameAnswer": true
+      },
+      {
+        "case": "permutation",
+        "earlier": "hypothesis",
+        "now": "merged",
+        "sameAnswer": true
+      }
+    ],
+    "replay": "duplicate",
+    "restart": {
+      "answer": "Mira Lake",
+      "calls": 0,
+      "status": "duplicate",
+      "view": "stored"
+    },
+    "visibleCorrect": 5
+  },
+  "driver": {
+    "composition": {
+      "hia_lerp_calls": 5616,
+      "ordered_channels": 13,
+      "parameters": 3819,
+      "position_errors": 0,
+      "threshold_margin": 0.02,
+      "unique_numeric_inputs": 6,
+      "weight_sha256": "114e56a476de0ecde32654e5ff04e16063395859eee7340ca0161d975ce35897"
+    },
+    "nativeCalls": 25944,
+    "proposals": 13,
+    "sessions": 23,
+    "tableCalls": 1242
+  },
+  "execution": "unobserved",
+  "external_actions": 0,
+  "image": "cba842bfdda5118b9791e83689dc19081d17585a083d084f108d116762173ce8",
+  "lease": "e83a67a5ec847e38e0595704aff7414819d22361c7f9149effc23916045c0173",
+  "limits": {
+    "forkedLedgers": [
+      "hypothesis",
+      "hypothesis"
+    ],
+    "missingFile": "blocked",
+    "wrongSharedSource": "Amber Crown"
+  },
+  "packed": "d067e47ad5cde182fa4b9e27f7294dc8563fa3396a1db8bdd8c3b08952f3e077",
+  "proposal": "083b7986a79e20e4805c21cdbd46f9099e3ea3c36606d084f775b7a91a506cfc",
+  "race": {
+    "bothVerified": true,
+    "ledger": {
+      "accepted": 1,
+      "events": 1,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 2
+    },
+    "outcomes": [
+      {
+        "answer": "Mira Lake",
+        "calls": 1128,
+        "status": "duplicate",
+        "view": "stored"
+      },
+      {
+        "answer": "Mira Lake",
+        "calls": 1128,
+        "status": "hypothesis",
+        "view": "stored"
+      }
+    ]
+  },
+  "revokeDuringCheck": {
+    "initial": {
+      "answer": null,
+      "calls": 1128,
+      "status": "revoked",
+      "view": "revoked"
+    },
+    "ledger": {
+      "accepted": 1,
+      "events": 2,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "revoked"
+          ]
+        },
+        {
+          "generation": 2,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 4
+    },
+    "reissued": "Mira Lake"
+  },
+  "sourceDuringCheck": {
+    "initial": {
+      "answer": null,
+      "calls": 1128,
+      "status": "invalid",
+      "view": "invalid"
+    },
+    "ledger": {
+      "accepted": 1,
+      "events": 2,
+      "traces": [
+        {
+          "generation": 1,
+          "history": [
+            "pending",
+            "invalid"
+          ]
+        },
+        {
+          "generation": 2,
+          "history": [
+            "pending",
+            "active"
+          ]
+        }
+      ],
+      "transitions": 4
+    },
+    "reissued": "Amber Crown"
+  }
+}
