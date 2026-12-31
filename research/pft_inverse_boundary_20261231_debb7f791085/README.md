@@ -7,6 +7,12 @@
 
 [两个真实父模型的原始物理目标界](real_checkpoint_edit_v2/real_source_zero_bound_v1/OBSERVED_RESULTS_ZH.md)已经实际完成并精确复核：保留原 λ=1、零先验及112个硬保护等式，两个问题的最大相对二次目标改善均严格小于1.5×10^-7。结果直接使用原始H/K/r/w物理源，无需B或M缓存；两次QR只提议乘子，最终界由精确有理内积给出。新增完整模型forward为0，OS child CPU为7.923747秒。这界定了固定目标的剩余空间；模型质量、物理先验实现、HIA成本和多运营商净收益仍分别验收。
 
+## 全权重推广与去中心化合并的参数条件
+
+[Attention参数等价推导](theory/attention_parameter_equivalence_v1/THEORY_ZH.md)给出含RoPE时仍存在的连续参数等价族、全参数端点迭代不能严格收缩的切向量，以及两个函数相同模型逐张量平均却改变函数的明确反例。它把共同父权重、参数坐标和编辑度量的要求落实到标准attention；此项为自含理论推导，新增模型执行为0。
+
+原物理目标界另有[独立源码与保存标量复核](real_checkpoint_edit_v2/real_source_zero_bound_v1/independent_peer/INDEPENDENT_ZERO_BOUND_REVIEW_ZH.md)：13个固定原件及两个父模型的有理关系一致，没有重复QR或原始源内积。
+
 ## R7综合进度快照
 
 当前综合状态见[R7研究进度](real_checkpoint_edit_v2/RESEARCH_PROGRESS_R7_ZH.md)。本次新增结果包括：完整HIA Gram的48项合成资格与4项实际调用、两父原物理基B精确恢复、源级物理最优性界的2132项精确断言、锐logit振幅KL界与安全反解，以及正常Colab部署和SDK固定session修复。相关源码与有限资格已分批推送。
