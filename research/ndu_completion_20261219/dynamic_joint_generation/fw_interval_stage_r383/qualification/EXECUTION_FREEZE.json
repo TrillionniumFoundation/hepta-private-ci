@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.r383.FW.fixed20.execution-freeze.v1",
+  "status": "FROZEN_NOT_EXECUTED",
+  "root": "/home/qian-qi/ndu-r383-fw-fixed20-282018-v1",
+  "files": [
+    {
+      "name": "QUALIFY_FW.py",
+      "bytes": 14545,
+      "sha256": "670b0e78eafb72484c30bef8064bf632147fcb80b1c559ef053a63c29bdcf85b",
+      "git_blob": "91f5327581e3b165937f6f42be525d3e20e77fa0"
+    },
+    {
+      "name": "fw_interval_stage.py",
+      "bytes": 12875,
+      "sha256": "f3e0caeadec14433c0d3921c0a24eac4e9e9a4d782630f01c4e89b6ffc89e1b1",
+      "git_blob": "426a47eaecd02879462cdeec532c78826aa0c94f"
+    }
+  ],
+  "cases": 20,
+  "expected_normal": 10,
+  "expected_refused": 10,
+  "source_proof_packet": "e9a12ffd20d633adc4559e1d2c63ea2295315ab2",
+  "H_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/ndu-r383-fw-fixed20-282018-v1/QUALIFY_FW.py",
+      "670b0e78eafb72484c30bef8064bf632147fcb80b1c559ef053a63c29bdcf85b",
+      "14545"
+    ],
+    "cwd": "/home/qian-qi/ndu-r383-fw-fixed20-282018-v1",
+    "idempotency_key": "ndu-r383-fw-fixed20-282018-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 402653184,
+    "nice": 15,
+    "timeout_seconds": 45
+  },
+  "process_limits": {
+    "cpu_seconds": [
+      15,
+      20
+    ],
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 1048576,
+    "fd_limit": 64,
+    "one_CPU_affinity": true
+  },
+  "calls": {
+    "sqrt": 0,
+    "H": 0,
+    "model": 0,
+    "provider": 0,
+    "parameter_write": 0
+  },
+  "scope": "Pure Fraction interface and fixed analytic contract qualification; no real joint input, no model performance, no stochastic simulation. All original outputs and exact failures retained; no scientific retry."
+}

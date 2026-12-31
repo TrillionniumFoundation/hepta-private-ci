@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.r383.FW.fixed20.H-public-projection.v1",
+  "projection": "Derived from full retained private raw MCP originals; launch nonce omitted. Raw JSON integer fingerprint is retained as a decimal string, never as a rounded JavaScript Number.",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/ndu-r383-fw-fixed20-282018-v1/QUALIFY_FW.py",
+      "670b0e78eafb72484c30bef8064bf632147fcb80b1c559ef053a63c29bdcf85b",
+      "14545"
+    ],
+    "cwd": "/home/qian-qi/ndu-r383-fw-fixed20-282018-v1",
+    "idempotency_key": "ndu-r383-fw-fixed20-282018-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 402653184,
+    "nice": 15,
+    "timeout_seconds": 45
+  },
+  "job_id": "1a2cdce370a-13a23-59f5",
+  "request_digest": "bc282ac42ef03f81ad7e902c48ccc244985221ea6bc3892f5cde44d203bda0e5",
+  "request_fingerprint_decimal_from_original": "13558133700288331649",
+  "reused": false,
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cdce370a-13a23-59f5"
+  },
+  "terminal": {
+    "at_unix_ms": 1798749174286,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2cdce370a-13a23-59f5",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 13926,
+        "stored": 13926
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stream_pins": {
+    "stdout": {
+      "bytes": 13926,
+      "sha256": "53d25e36d5b268a72e6661689a35a0636d3337f7c3436a9acacaa5dffd2302b3"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "full_byte_hex_text_join": true,
+  "dual_EOF": true,
+  "root_projection_error": {
+    "scope": "root JS retained-pointer assignment after successful H start",
+    "message": "used top-level job_id instead of nested job.id; undefined store refused",
+    "H_start_repeated": false,
+    "science_repeated": false,
+    "original_job": "1a2cdce370a-13a23-59f5"
+  },
+  "private_raw_H": {
+    "bytes": 53284,
+    "sha256": "82e3cac0dfd2e51a7c708055df2a321d91666d9df77f208c281af94717e76c96",
+    "Library_upload_status": "PENDING_LOCAL_EXECUTOR_OFFLINE",
+    "ordinary_Git_contains_nonce": false
+  }
+}
