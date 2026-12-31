@@ -1,3 +1,5 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
@@ -15,6 +17,23 @@ codex_rust_crate(
         # Windows runs database-heavy Rust tests serially within each shard.
         "state-unit-tests": 4,
     },
+)
+
+# Fixtures share the production State types used by Core and Evidence. A second
+# build of the full State crate would give those public types different identities.
+rust_library(
+    name = "state-test-support",
+    testonly = True,
+    srcs = [
+        "src/sqlite_test_connections.rs",
+        "src/sqlite_test_support_facade.rs",
+    ],
+    aliases = {":state": "codex_state_owner"},
+    crate_name = "codex_state",
+    crate_root = "src/sqlite_test_support_facade.rs",
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = [":state"] + all_crate_deps(),
 )
 
 # Caller evidence inspected by the Hepta contracts tests.

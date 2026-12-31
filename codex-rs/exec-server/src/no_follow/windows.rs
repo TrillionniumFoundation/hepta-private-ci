@@ -252,12 +252,31 @@ fn create_directory_sync(path: &Path, recursive: bool) -> io::Result<()> {
         return Ok(());
     }
 
-    let mut current = PathBuf::new();
-    for component in path.components() {
-        current.push(component.as_os_str());
-        if matches!(component, Component::Normal(_)) {
-            open_or_create_directory(&current)?;
+    if !path
+        .components()
+        .any(|component| matches!(component, Component::Normal(_)))
+    {
+        return Ok(());
+    }
+
+    // A sandbox may traverse ancestors outside its workspace without being
+    // allowed to open them for metadata. Start at the requested directory and
+    // visit parents only when creation reports a missing path. Every open still
+    // rejects reparses across the complete path with OBJ_DONT_REPARSE.
+    let mut missing = Vec::new();
+    let mut current = path;
+    loop {
+        match open_or_create_directory(current) {
+            Ok(()) => break,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                missing.push(current);
+                current = current.parent().ok_or(error)?;
+            }
+            Err(error) => return Err(error),
         }
+    }
+    for directory in missing.into_iter().rev() {
+        open_or_create_directory(directory)?;
     }
     Ok(())
 }

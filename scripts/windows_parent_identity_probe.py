@@ -16,8 +16,8 @@ import uuid
 
 SOURCE_HASHES = {
     "codex-rs/state/src/sqlite_windows_handles.rs": "1b76f334860d442ba0c8ba9875c1d59dc3ea6269a4ecf3b4aff9cc46d7c365a4",
-    "codex-rs/state/src/sqlite_windows_security.rs": "7ffd7a449021b1beac59227a8ca9ffe67b7c09c4674db62e7fafc1439be4acf2",
-    "codex-rs/state/src/sqlite_recovery_windows.rs": "f45c7ee90dcde1e781c0eb477308de856b10b85215e9eacfec0258593fe35c48",
+    "codex-rs/state/src/sqlite_windows_security.rs": "1141fd9d10d62e49a0a4d87989db9dd2ebd2bea3d0ab557104f4d6906bbcf8f7",
+    "codex-rs/state/src/sqlite_recovery_windows.rs": "39b5e31e262ca2f6c108b81e3c65ffa08ab5dc95713e3cf7a80566c93f1ecf5c",
     "codex-rs/state/src/sqlite_bootstrap_windows.rs": "574022d9479e80654f2389f4e41612bb0bacf5c053438220699be1d2cebd8062",
 }
 TEMP_PROBE = """use std::os::windows::ffi::OsStrExt;

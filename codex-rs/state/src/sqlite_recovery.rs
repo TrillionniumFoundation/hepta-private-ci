@@ -476,7 +476,13 @@ fn sqlite_sidecar_path(database_path: &Path, suffix: &str) -> PathBuf {
 }
 
 #[cfg(any(unix, windows))]
-fn indeterminate(_: std::io::Error) -> SqliteRecoveryError {
+#[track_caller]
+fn indeterminate(_error: std::io::Error) -> SqliteRecoveryError {
+    #[cfg(all(test, windows))]
+    eprintln!(
+        "Windows SQLite recovery I/O failed at {}: {_error}",
+        std::panic::Location::caller()
+    );
     SqliteRecoveryError::Indeterminate
 }
 

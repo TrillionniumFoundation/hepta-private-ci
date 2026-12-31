@@ -69,14 +69,18 @@ impl HandleMetadata {
                     std::mem::size_of::<FILE_STANDARD_INFO>() as u32,
                 ) != 0
         };
-        if !success
-            || standard.DeletePending
+        if !success {
+            return Err(super::indeterminate(io::Error::last_os_error()));
+        }
+        if standard.DeletePending
             || standard.EndOfFile < 0
             || identity.FileId.Identifier == [0; 16]
             || basic.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
             || standard.Directory != (kind == ObjectKind::PrivateDirectory)
             || (kind == ObjectKind::PrivateFile && standard.NumberOfLinks != 1)
         {
+            #[cfg(test)]
+            eprintln!("Windows SQLite handle metadata did not admit the requested object kind");
             return Err(SqliteRecoveryError::Indeterminate);
         }
         Ok(Self {
@@ -106,6 +110,8 @@ impl FileSnapshot {
         let security = security::snapshot(file)?;
         let after = HandleMetadata::read(file, kind)?;
         if before != after {
+            #[cfg(test)]
+            eprintln!("Windows SQLite handle metadata changed during owner/DACL inspection");
             return Err(SqliteRecoveryError::Indeterminate);
         }
         Ok(Self {
@@ -131,11 +137,15 @@ impl FileSnapshot {
 
 pub(super) fn canonical_parent(path: &Path) -> Result<(), SqliteRecoveryError> {
     if path.canonicalize().map_err(super::indeterminate)? != path {
+        #[cfg(test)]
+        eprintln!("Windows SQLite parent path was not already canonical");
         return Err(SqliteRecoveryError::Indeterminate);
     }
     for ancestor in path.ancestors() {
         let metadata = std::fs::symlink_metadata(ancestor).map_err(super::indeterminate)?;
         if !metadata.is_dir() || metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            #[cfg(test)]
+            eprintln!("Windows SQLite parent ancestor was not a directory without reparses");
             return Err(SqliteRecoveryError::Indeterminate);
         }
     }
@@ -206,6 +216,8 @@ impl RetainedObject {
         if FileSnapshot::validated(&self.descriptor, self.kind)? != self.snapshot
             || FileSnapshot::validated(&named, self.kind)? != self.snapshot
         {
+            #[cfg(test)]
+            eprintln!("Windows SQLite retained handle or named identity changed");
             return Err(SqliteRecoveryError::Indeterminate);
         }
         Ok(())

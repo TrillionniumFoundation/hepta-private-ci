@@ -123,7 +123,7 @@ impl Fixture {
     }
 
     async fn connection(&self) -> Result<SqliteConnection, sqlx::Error> {
-        codex_state::SqliteConfig::open_test_fixture_connection(
+        codex_state::open_test_fixture_connection(
             &SqliteConnectOptions::new()
                 .filename(self.store.path())
                 .create_if_missing(false),

@@ -574,7 +574,7 @@ async fn live_authority_storage_failure_keeps_original_owner_isolation() {
         AgentdPayload::CognitiveContext(_)
     ));
     // Fault injection into this private fixture, not a second production writer.
-    let pool = codex_state::SqliteConfig::open_test_fixture_pool(
+    let pool = codex_state::open_test_fixture_pool(
         SqlitePoolOptions::new().max_connections(/*max*/ 1),
         SqliteConnectOptions::new()
             .filename(store.path())

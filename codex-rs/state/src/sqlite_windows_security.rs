@@ -65,7 +65,13 @@ use windows_sys::Win32::System::Threading::OpenThreadToken;
 const MAX_SID_BYTES: usize = 68;
 const MAX_TOKEN_BYTES: u32 = 64 * 1024;
 
+#[track_caller]
 fn failure<T>() -> Result<T, SqliteRecoveryError> {
+    #[cfg(test)]
+    eprintln!(
+        "Windows SQLite owner/DACL admission failed at {}",
+        std::panic::Location::caller()
+    );
     Err(SqliteRecoveryError::Indeterminate)
 }
 

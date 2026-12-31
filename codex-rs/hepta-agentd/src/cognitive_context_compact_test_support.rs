@@ -771,7 +771,7 @@ impl Fixture {
             context: Mutex::new(context_from_publication(&first, true)),
             threads: Mutex::new(Vec::new()),
         });
-        let observer = codex_state::SqliteConfig::open_test_fixture_pool(
+        let observer = codex_state::open_test_fixture_pool(
             SqlitePoolOptions::new().max_connections(1),
             database_url
                 .parse::<SqliteConnectOptions>()
