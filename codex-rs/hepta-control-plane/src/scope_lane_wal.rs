@@ -330,7 +330,7 @@ impl ScopeLaneFileWalV1 {
         let physical_len = file.0.metadata().map_err(ScopeLaneWalError::from)?.len();
         if physical_len == 0 {
             file.0.write_all(MAGIC).map_err(ScopeLaneWalError::from)?;
-            file.0.sync_all().map_err(ScopeLaneWalError::from)?;
+            crate::durable_io::sync_all(&file.0).map_err(ScopeLaneWalError::from)?;
             // Persist the filename itself, not merely its inode contents.
             #[cfg(unix)]
             {
@@ -340,7 +340,7 @@ impl ScopeLaneFileWalV1 {
                     .filter(|parent| !parent.as_os_str().is_empty())
                     .unwrap_or_else(|| Path::new("."));
                 File::open(parent)
-                    .and_then(|directory| directory.sync_all())
+                    .and_then(|directory| crate::durable_io::sync_all(&directory))
                     .map_err(ScopeLaneWalError::from)?;
             }
         } else {
@@ -604,13 +604,13 @@ fn append_frame(file: &mut File, body: &[u8]) -> Result<(), ScopeLaneWalError> {
     file.write_all(&body_len.to_be_bytes())
         .and_then(|_| file.write_all(body))
         .and_then(|_| file.write_all(Digest32::of_bytes(body).as_array()))
-        .and_then(|_| file.sync_all())
+        .and_then(|_| crate::durable_io::sync_all(file))
         .map_err(ScopeLaneWalError::from)
 }
 
 fn truncate_tail(file: &mut File, offset: u64) -> Result<(), ScopeLaneWalError> {
     file.set_len(offset)
-        .and_then(|_| file.sync_all())
+        .and_then(|_| crate::durable_io::sync_all(file))
         .map_err(ScopeLaneWalError::from)
 }
 

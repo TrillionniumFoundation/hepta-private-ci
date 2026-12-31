@@ -15,6 +15,7 @@ mod authenticated_context;
 mod cart;
 mod control_runtime_owner;
 mod control_runtime_publication;
+mod durable_io;
 mod execution_attempt;
 #[path = "embodiment/io.rs"]
 mod io;

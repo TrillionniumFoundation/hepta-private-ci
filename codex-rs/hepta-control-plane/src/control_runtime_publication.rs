@@ -665,8 +665,7 @@ fn atomic_replace(
         .map_err(|error| io_error(operation, error.kind()))?;
     file.write_all(bytes)
         .map_err(|error| io_error(operation, error.kind()))?;
-    file.sync_all()
-        .map_err(|error| io_error(operation, error.kind()))?;
+    crate::durable_io::sync_all(&file).map_err(|error| io_error(operation, error.kind()))?;
     drop(file);
     fs::rename(temporary, path).map_err(|error| io_error(operation, error.kind()))?;
     sync_parent(parent)
@@ -675,7 +674,7 @@ fn atomic_replace(
 #[cfg(unix)]
 fn sync_parent(parent: &Path) -> Result<(), ControlRuntimePublicationErrorV1> {
     File::open(parent)
-        .and_then(|directory| directory.sync_all())
+        .and_then(|directory| crate::durable_io::sync_all(&directory))
         .map_err(|error| io_error("sync publication directory", error.kind()))
 }
 
