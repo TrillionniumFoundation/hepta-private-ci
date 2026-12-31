@@ -169,19 +169,22 @@ def derive_newton(original,baseline,counters):
     proposal=c0+(target-cbar)/dbar
     counters["analytic_root_proposals"]+=1
     record["ideal_newton_proposal"]=proposal
-    raw64=struct.pack("<d",float(proposal))
-    value64=struct.unpack("<d",raw64)[0]
+    value64=None
     records=[]
     record["encoded_candidates"]=records
-    for name,code,value in (("F64","d",value64),("F32","f",value64)):
+    for name,code in (("F64","d"),("F32","f")):
         counters["encoded_candidate_attempts"]+=1
         item=dict(format=name,status="started",actual_moments_queried=False,
                   clock_written=False,adopted=False)
         records.append(item)
         try:
+            value=float(proposal) if name=="F64" else value64
             raw=struct.pack("<"+code,value)
             item["bytes_hex"]=raw.hex()
-            actual=F.from_float(struct.unpack("<"+code,raw)[0])
+            decoded=struct.unpack("<"+code,raw)[0]
+            if name=="F64":
+                value64=decoded
+            actual=F.from_float(decoded)
             step=actual-c0
             item.update(actual_c=actual,step=step,
                 segment_inside_old_domain=c0-rho<actual<c0+rho,
