@@ -2,6 +2,10 @@
 
 本目录保存可运行的研究模型、原始结果摘要、对照和失败记录。使用 CPU 直接写入权重。感知和语言任务分别标明额外数据。**尚未得到通用基础模型，未开放设备动作或生产自修改。** 研究分支没有改变主干默认运行路径。
 
+## 首日审计、模型权重和最新对照
+
+[首日审计与选型](REVIEW_24H_ZH.md)汇总[全分支对象检查](all_heads/ALL_BLOBS_ZH.md)、[三档权重与全地址读回](joint_scale/FULL_ZH.md)、[原生角色](joint_role/README_ZH.md)、[两代分裂](joint_multilineage/README_ZH.md)、[真实本地消费](joint_language_owner/README_ZH.md)、[合并页到设备](joint_union/README_ZH.md)、[大整数首达入口](joint_entry/README_ZH.md)、[保旧失败](joint_context_fusion/README_ZH.md)与[跨题自编辑](joint_reset/README_ZH.md)。每项分别列出新数据、旧题、对照、已知退步和仍未完成的目标。
+
 ## 第五阶段的结论与复验
 
 [阶段报告](PHASE5_ZH.md)区分[首次跨来源 113 对](fact_time/README_ZH.md)和[按问题词表手填后 2,618 对](fact_names/README_ZH.md)。两者分母均为 5,604 问。包含[原生浮点头写入](policy_head_v9/README_ZH.md)、[角色和版本](neuron_world/README_ZH.md)、[历史保护](fact_retention/README_ZH.md)、[跨应用读回](action_relay/README_ZH.md)和[安卓共同错误](action_mobile_state/README_ZH.md)。旧任务保护不能推出未来无损。
