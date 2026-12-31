@@ -1,0 +1,112 @@
+{
+  "acceptance": "strict gain lower > 0 after full gates; no requirement of any positive candidate",
+  "beta": "1/8",
+  "body_indices": [
+    0,
+    76
+  ],
+  "candidate_settings": 8,
+  "candidates": [
+    {
+      "direction": 0,
+      "index": 0,
+      "sign": 1,
+      "step": "1/64"
+    },
+    {
+      "direction": 0,
+      "index": 1,
+      "sign": -1,
+      "step": "1/64"
+    },
+    {
+      "direction": 0,
+      "index": 2,
+      "sign": 1,
+      "step": "1/256"
+    },
+    {
+      "direction": 0,
+      "index": 3,
+      "sign": -1,
+      "step": "1/256"
+    },
+    {
+      "direction": 1,
+      "index": 4,
+      "sign": 1,
+      "step": "1/64"
+    },
+    {
+      "direction": 1,
+      "index": 5,
+      "sign": -1,
+      "step": "1/64"
+    },
+    {
+      "direction": 1,
+      "index": 6,
+      "sign": 1,
+      "step": "1/256"
+    },
+    {
+      "direction": 1,
+      "index": 7,
+      "sign": -1,
+      "step": "1/256"
+    }
+  ],
+  "cost": "0",
+  "delta": "1",
+  "directions": {
+    "0": "d_i=+1 if i even else -1",
+    "1": "d_i=+1 if floor(i/2) even else -1"
+  },
+  "fixed_head_bytes": [
+    806,
+    1526
+  ],
+  "full_if_valid_counts": {
+    "adoptions": 0,
+    "analytic_gradient_laws": 0,
+    "backward_calls": 0,
+    "body_RNE_additions": 608,
+    "integer_root_brackets": 54,
+    "joint_law_evaluations": 54,
+    "native_forward_calls": 54,
+    "native_processes": 9,
+    "native_ticks": 3168
+  },
+  "header_bytes": [
+    0,
+    198
+  ],
+  "model_settings": 9,
+  "normal_wrapper_status": "pending separately frozen v4",
+  "outer_profile": "identity_h",
+  "payoff": [
+    "0",
+    "-1/2",
+    "-1/2",
+    "-1"
+  ],
+  "schema": "hepta.native_body.endpoint_poll.menu.v1",
+  "selection": "maximum positive lower bound; lowest index tie; recommendation only",
+  "status": "SOURCE_ONLY_UNRUN",
+  "ticks_per_setting": [
+    80,
+    80,
+    80,
+    80,
+    16,
+    16
+  ],
+  "weights": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+  ]
+}
