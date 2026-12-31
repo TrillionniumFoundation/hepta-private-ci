@@ -44,6 +44,13 @@ for raw in (b"\x01", b"\x80"):
         pass
     else:
         raise SystemExit("generated Python binding admitted authority grant bits")
+for profile_id in ["","unknown","toString","constructor","__proto__","hasOwnProperty"]:
+    try:
+        binding.numeric_profile(profile_id)
+    except ValueError:
+        pass
+    else:
+        raise SystemExit(f"generated Python binding admitted unknown numeric profile: {profile_id!r}")
 profile = binding.numeric_profile("signed-q32-nearest-ties-even-v1")
 assert int(profile["scale"]) == 1 << 32
 assert profile["rounding"] == "nearest-ties-even"

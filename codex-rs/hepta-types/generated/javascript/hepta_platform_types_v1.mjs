@@ -9,9 +9,8 @@ export const NUMERIC_PROFILES = Object.freeze(Object.fromEntries(SPEC.numericPro
 export const CANONICAL_DIGEST_V1 = Object.freeze(SPEC.canonicalDigestV1);
 
 export function numericProfile(profileId) {
-  const row = NUMERIC_PROFILES[profileId];
-  if (!row) throw new Error("unknown numeric profile");
-  return row;
+  if (typeof profileId !== "string" || !Object.prototype.hasOwnProperty.call(NUMERIC_PROFILES, profileId)) throw new Error("unknown numeric profile");
+  return NUMERIC_PROFILES[profileId];
 }
 export function admitAuthorityWireV1(raw) {
   if (!(raw instanceof Uint8Array) || raw.length !== AUTHORITY_WIRE_V1.encodedBytes) throw new Error("authority wire V1 must be exactly one byte");

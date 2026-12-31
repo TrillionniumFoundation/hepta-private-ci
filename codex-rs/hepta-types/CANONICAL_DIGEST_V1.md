@@ -44,7 +44,7 @@ map insertion order or process-global registry participates in the encoding.
 
 ## Conformance
 
-`CANONICAL_V1_CONFORMANCE.json` freezes five accepted byte/digest vectors and seven rejection cases. `canonical_validate_v1` provides the Rust raw-byte accept/reject oracle. Independent Python and Node oracles reproduce accepted vectors and reject duplicate field/key, zero schema, oversize/depth, invalid-bool and invalid-tag cases. CI executes these oracles on the exact source HEAD and deterministic synthetic merge candidate. NFC and NFD fixtures intentionally remain different bytes and different digests.
+`CANONICAL_V1_CONFORMANCE.json` freezes five accepted byte/digest vectors and twelve rejection cases. `canonical_validate_v1` provides the Rust raw-byte accept/reject oracle. Independent Python and Node oracles reproduce accepted vectors and reject duplicate field/key, zero schema, oversize/depth, invalid-bool, invalid-tag and non-ASCII magic cases. CI executes these oracles on the exact source HEAD and deterministic synthetic merge candidate. NFC and NFD fixtures intentionally remain different bytes and different digests.
 
 Changing any tag, framing rule, ordering rule, domain, limit or normalization
 rule requires a new encoding version. V1 bytes are never reinterpreted in place.

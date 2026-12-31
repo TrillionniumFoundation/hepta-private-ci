@@ -153,7 +153,7 @@ function validateRaw(raw) {
   if (raw.length > MAX_BYTES) throw new Error("size");
   const r = new Reader(raw);
   if (
-    r.take(4).toString("ascii") !== "HPTC" ||
+    !r.take(4).equals(Buffer.from("HPTC", "ascii")) ||
     r.n(2) !== DOC.encodingVersion
   ) {
     throw new Error("header");
