@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.publication-git-identity-correction.v1",
+  "affected_commit": "a08faefbace0937896bca56bc395f0d16e166e17",
+  "affected_file": "R2/operator_rank_one_edit/ACTUAL_PUBLICATION_MANIFEST.json",
+  "cause": "The orchestration Git-blob helper expects bytes; a string was passed without UTF-8 encoding.",
+  "correction": "Encode each exact content string to UTF-8 bytes before ordinary Git blob identity calculation.",
+  "scientific_results_changed": false,
+  "source_bytes_changed": false,
+  "sha256_changed": false,
+  "remote_exact_content_checks_changed": false,
+  "scientific_reruns": 0,
+  "changes": [
+    {
+      "path": "AUTHORING_RECEIPT.json",
+      "old_git_blob": "a5e580377c800b87f75f6ff7bd926fedca9adb20",
+      "correct_git_blob": "5b960f4ba4337dd21aedbb001ca9ebebef601c4f"
+    },
+    {
+      "path": "CONTROL_PLAN.json",
+      "old_git_blob": "262f19eb06e7e316a17a3b3891ea4e2d6d9c9b53",
+      "correct_git_blob": "01cff072b935fc6fc9861c6712eb051f9d4d25e4"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "old_git_blob": "7256aa5a7e15f7b34187b896555ae34624a1190a",
+      "correct_git_blob": "a083bc7be4662864a1f23e589699f98876373a7a"
+    },
+    {
+      "path": "REVISION_CHANGELOG.json",
+      "old_git_blob": "3d0c80c0fc9dad4aa6faca527f59ad88c4a9d8b0",
+      "correct_git_blob": "bde830fadf738dc66104309d15a153decd05b830"
+    },
+    {
+      "path": "ROOT_STATIC_REVIEW.json",
+      "old_git_blob": "ca3c2b4c114c2ad6adb2a5fa9eaf8236f56d31ad",
+      "correct_git_blob": "51683e54212a8b62d2ff6fcfa9ef01bde2251f19"
+    },
+    {
+      "path": "THEORY_ZH.md",
+      "old_git_blob": "40faa7cb153cd3a261f92cc8ff40bcdb9a56077b",
+      "correct_git_blob": "1cca99f28bdfbdfd8c062d00c793e186604584bc"
+    },
+    {
+      "path": "execution_001/OUTER_RESULT.json",
+      "old_git_blob": "83286c73a52d3a1a861aa7c81fc40afa6025c64b",
+      "correct_git_blob": "5542673a09f0edd535e10a1acc7c16372589ff8f"
+    },
+    {
+      "path": "execution_001/OUTER_STARTED.json",
+      "old_git_blob": "b3016538d6edb6c1792c0d6523a0e7753dc6b418",
+      "correct_git_blob": "8c1da0fb5a8608527c6d5c4e3342ae25dc6f6f9e"
+    },
+    {
+      "path": "execution_001/ROOT_STATIC_REVIEW.json",
+      "old_git_blob": "ca3c2b4c114c2ad6adb2a5fa9eaf8236f56d31ad",
+      "correct_git_blob": "51683e54212a8b62d2ff6fcfa9ef01bde2251f19"
+    },
+    {
+      "path": "execution_001/scientific/RESULTS.json",
+      "old_git_blob": "d2962fcae5060cb1b6f4d3636f27ebfbff7d2360",
+      "correct_git_blob": "52f964bacde0e4e6d22255dc0984084cc6540474"
+    },
+    {
+      "path": "execution_001/scientific/STARTED.json",
+      "old_git_blob": "0353fb8906bc5e43f7d522b8112fe778f66c4946",
+      "correct_git_blob": "c921a51e05611ff9c1f13044145c6f553ccb6dec"
+    },
+    {
+      "path": "execution_001/scientific/group_01.json",
+      "old_git_blob": "2568cc1c23cc1fd229fa5a05921e677900229957",
+      "correct_git_blob": "02f9e4de249b24c898256a741b487afcbe41c93f"
+    },
+    {
+      "path": "execution_001/scientific/group_02.json",
+      "old_git_blob": "019af889e363f3c9c48055dec0e97a348573c5c7",
+      "correct_git_blob": "f48d2b7596c9db101f5f9ac30c90aff1444d936b"
+    },
+    {
+      "path": "execution_001/scientific/group_03.json",
+      "old_git_blob": "fbd9ba4977c2a487fa13186fbfa4f55746f0693f",
+      "correct_git_blob": "e3838d3100d586170d4b8e1546fda3281d14b7be"
+    },
+    {
+      "path": "execution_001/scientific/group_04.json",
+      "old_git_blob": "68f1c782cf80a5488432e98bf02c604159976f87",
+      "correct_git_blob": "6c25a1527708acb36f8b55300c908a34ebb40323"
+    },
+    {
+      "path": "execution_001/scientific/group_05.json",
+      "old_git_blob": "4c3880d2be2741cb27e79e4a484ef411f03e9ddd",
+      "correct_git_blob": "1bd0aa9358076e9fc34a98636552c0dbc1e6054e"
+    },
+    {
+      "path": "execution_001/scientific/group_06.json",
+      "old_git_blob": "5b03cc374bc16128f1ac3690527e1e2ff9394a56",
+      "correct_git_blob": "7d17a6f3e80f5c72b9b5ef8439930fc87bcf9963"
+    },
+    {
+      "path": "execution_001/scientific/group_07.json",
+      "old_git_blob": "e96aebbf675ae9eda646f166be403e8c773cd0b4",
+      "correct_git_blob": "61ee8caa551e9e18bcb9b22877ca71a60c99cca6"
+    },
+    {
+      "path": "execution_001/scientific/group_08.json",
+      "old_git_blob": "5b916cd78439b96f35701bdb0019af880b48b986",
+      "correct_git_blob": "8bde1cde98bacbb807b3a0a5fb227a26e0d870ba"
+    },
+    {
+      "path": "execution_001/scientific/group_09.json",
+      "old_git_blob": "12cd65202742f64536be60880432a3c139f65d73",
+      "correct_git_blob": "a01a9d2d0802491ba800f401a24e47ba17f0e791"
+    },
+    {
+      "path": "execution_001/stdout.log",
+      "old_git_blob": "5869ea17d1eebed4a95f5811bc90fbeab4b50ec8",
+      "correct_git_blob": "61bd2af5679098c0d6e6b582cf17f159b5ad0eea"
+    },
+    {
+      "path": "fraction_controls.py",
+      "old_git_blob": "30b1910bf3df7d4fb7dbeeb968b731ebae39d806",
+      "correct_git_blob": "8984cc583fb00c43b0adedaedf0291016103e570"
+    },
+    {
+      "path": "peer_review_001/PEER_REVIEW_ZH.md",
+      "old_git_blob": "3252b83fa80437562ea4b329d656993efa8e3c00",
+      "correct_git_blob": "873a1265e19f97820d60aee4734b8961a7087807"
+    },
+    {
+      "path": "peer_review_001/REVIEW.json",
+      "old_git_blob": "b4ed68d4b1d128486b190e3c89aa158125efdb4b",
+      "correct_git_blob": "47a80b352dfdee7bc5e0ba7cc5fb9e44f35e2903"
+    },
+    {
+      "path": "prior_v1/PROTOCOL.json",
+      "old_git_blob": "6f27b7e85011e892e94ff0e119f5782724bd9f83",
+      "correct_git_blob": "d7e5474222b5287f1512e379a941b29a348b7737"
+    },
+    {
+      "path": "prior_v1/THEORY_ZH.md",
+      "old_git_blob": "395212b6ff068a0a27caf8a130402e7051490227",
+      "correct_git_blob": "e4fb042f4edd9aa6a770de26b51a5ec22c9b214f"
+    },
+    {
+      "path": "run_once.py",
+      "old_git_blob": "9e747b9be8e6af4972157bb4cb8f2e2c1f953c9b",
+      "correct_git_blob": "467592e12febc4961a771b6971e6bff5d53b1bc0"
+    }
+  ]
+}
