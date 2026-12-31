@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.hcsn.finite-window-inverse.execution.v1",
+  "design_commit": "d4b37c415cbb82e837226116847134194cd4575d",
+  "first_source_created_object": "932eba89164bd3025abaa490294bddd09cb940fb",
+  "first_source_main_commit": "63f729d40ffddce254a81f6f4a69f60dbd8dc0fa",
+  "source_commit": "bafa02fe2e03a9f06bd3a73589919dfa7891094e",
+  "lease_note": "The update for the first created object returned an error. A fresh branch read observed concurrent main a8ff1d4e0d0ed78c5f5dbdfa38710ce7dd373ae7. Identical source blobs were applied on that fresh parent with expected_sha and force=false. No force push was used.",
+  "execution_id": "hcsn-finite-window-inverse-20261230-v2",
+  "session_id": 90136,
+  "started_at_utc": "2026-12-31T05:09:16.290664+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "/workspace/scratch/3c210f35677b/hepta-private-ci/tools/hcsn/feature_window_inverse_20261230_r2/verify.py",
+    "--source-commit",
+    "bafa02fe2e03a9f06bd3a73589919dfa7891094e",
+    "--output",
+    "/workspace/scratch/3c210f35677b/hepta-private-ci/tools/hcsn/feature_window_inverse_20261230_r2/RESULTS.json"
+  ],
+  "provider": "local audit CPU",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "exit_code": 0,
+  "stdout": "{\"radius\": \"1e-4\", \"accepted\": false, \"q_upper_enclosure\": null, \"failure\": {\"type\": \"ValueError\", \"message\": \"Derivative expression denominator crosses zero\"}}\n{\"radius\": \"1e-5\", \"accepted\": false, \"q_upper_enclosure\": \"[33461.31890728836517903218508586348138656329506584704465849726264855871723108933481408, 33461.31890728836517903218508586348138656329506584704465849726264855871723108933502135]\", \"failure\": null}\n{\"radius\": \"1e-6\", \"accepted\": false, \"q_upper_enclosure\": \"[2550.09270675865464343678735294233614731412765104469554874912761388200181754233480602, 2550.092706758654643436787352942336147314127651044695548749127613882001817542334823292]\", \"failure\": null}\n{\"radius\": \"1e-7\", \"accepted\": false, \"q_upper_enclosure\": \"[252.4808070802613381754347916533235868115026802069721898477357164040998243310487493163, 252.4808070802613381754347916533235868115026802069721898477357164040998243310487493163]\", \"failure\": null}\n{\"radius\": \"1e-8\", \"accepted\": false, \"q_upper_enclosure\": \"[25.24306413903130512150077043734039218348130455640095610596686400404272584020180963479, 25.24306413903130512150077043734039218348130455640095610596686400404272584020180963479]\", \"failure\": null}\n{\"radius\": \"1e-9\", \"accepted\": false, \"q_upper_enclosure\": \"[2.524257801911611416605561034872438928444256507548396828733149949736408970644513437166, 2.524257801911611416605561034872438928444256507548396828733149949736408970644513437166]\", \"failure\": null}\n{\"radius\": \"1e-10\", \"accepted\": true, \"q_upper_enclosure\": \"[0.2524252956225071762338052388802500252946947677783911780531757262296822765242876365072, 0.2524252956225071762338052388802500252946947677783911780531757262296822765242876365072]\", \"failure\": null}\n{\"radius\": \"1e-11\", \"accepted\": true, \"q_upper_enclosure\": \"[0.0252425247181152441097876591416477203673975662586874959486318284582893400442386709184, 0.0252425247181152441097876591416477203673975662586874959486318284582893400442386709184]\", \"failure\": null}\n{\"radius\": \"1e-12\", \"accepted\": true, \"q_upper_enclosure\": \"[0.00252425242337172072331849362449814854707417046961030480539340741293635242893010384815, 0.00252425242337172072331849362449814854707417046961030480539340741293635242893010384815]\", \"failure\": null}\n{\"execution_id\": \"hcsn-finite-window-inverse-20261230-v2\", \"accepted\": true, \"selected_radius_z\": \"1e-10\", \"checks\": {\"all_nine_declared_radii_recorded\": true, \"nonempty_box_with_strict_uniform_bound\": true, \"center_independent_derivatives\": true, \"frozen_r11_fixed_asset_comparison\": true, \"necessary_negative_controls\": true, \"source_bytes_unchanged\": true}, \"runtime_seconds\": 29.800356354000087}\n",
+  "stderr": "",
+  "result_file": "tools/hcsn/feature_window_inverse_20261230_r2/RESULTS.json",
+  "result_sha256": "777c535d5eadc52e346bd071b21513a9dfc1e52c3067d7dd65a6c9a268dc7c70",
+  "source_sha256": {
+    "tools/hcsn/feature_identifiability_20261230_r2/model.py": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "tools/hcsn/feature_window_inverse_20261230_r2/design.py": "d0ed30fccd4f3d24041473a9c5ced9d211c3761cd61756cb98c7716ef47dc2ab",
+    "tools/hcsn/feature_window_inverse_20261230_r2/DESIGN.json": "1c80b68c78dfb54f61999145d2a0f0b5628d274101d30935ad8e0c5f316e8ff7",
+    "tools/hcsn/feature_window_inverse_20261230_r2/PROTOCOL_ZH.md": "be569bd8ca27d4b34f1c86555dfdd6d0434ac4949cfd522f6b3ee3f4eceeb61b",
+    "tools/hcsn/feature_window_inverse_20261230_r2/interval_ad.py": "2af4792223a24714dd19fa3ec0b625cffd7b0f82e4d40d7e9f7c8b39dbaf5009",
+    "tools/hcsn/feature_window_inverse_20261230_r2/verify.py": "58336e7f4ab7c3dbd823ddf56e6f43668a64ca6f64f26a25f2e28c85bf65f18d",
+    "tools/hcsn/feature_window_inverse_20261230_r2/THEOREM_ZH.md": "ff9efbe9317ab4813e566c4ec59b307403f959a29d4e1958d286c3029f502389"
+  },
+  "source_bytes_unchanged": true,
+  "failed_first_verification": "FAILED_RUN_V1.json preserves execution hcsn-finite-window-inverse-20261230-v1, session 12161. It did not save a final result.",
+  "scope": "This is one bounded CPU verification, not a benchmark or a training experiment."
+}
