@@ -11,7 +11,7 @@
 在本目录运行。PRIVATE 须事先创建并限制为本人可见，投影与预测保存在授权研究机。先用 Python 3 生成本机专用输入。
 
 ```sh
-python3 -I -B pack.py ../../../train1/input.jsonl ../../../base2/initial.jsonl ../../../edit1_bounded/g6.jsonl PRIVATE
+python3 -I -B pack.py ../../train1/input.jsonl ../../base2/initial.jsonl ../../edit1_bounded/g6.jsonl PRIVATE
 python3 -I -B check_packet.py PRIVATE
 ```
 
@@ -29,6 +29,8 @@ python3 -I -B table_probe.py PRIVATE/app.apk PRIVATE/signed.json PRIVATE/handoff
 
 安装、签名、包信息、原位图、程序内数据库均不公开。收据只报聚合。
 
-## 本次执行状态
+## 应用实测
 
-专用设备预检时四项环境属性匹配。后续传输请求被系统拒绝，未收到第二个 APK 的构建、安装或运行回执。只认可 local_packet.json 中的桌面位图重算。早一轮 OpenPI 的 Android 成功收据不能替代本题的手机验收。
+在通过预检的专用 Droidloom 上完成四次真实 instrumentation。训练两臂为 initial 和 g6，不含后续 typed。4,257 段 12,276 问的位图进入新建的仅测试用途私有 SQLite 应用。第一阶段接收初稿，第二阶段只改动 390 段中的 501 问，第三阶段回退这 501 问并递增版本，第四次只读重开。剩余 11,775 个选区保持版本 0；4 次空选变有选，1 次有选变空。四次都按顺序重新读取数据库并匹配桌面预期的状态摘要。
+
+更换和撤销分别先执行到第 250 项后不提交事务，重开验证原有状态完整。随后分别核对错误旧值拒绝、相同操作重放不再次写入。它不模拟断电。安装到卸载核验完成耗时 4.299 秒，不含桌面构建、私有传输和上游推理。没有读取手机上的任何其他应用内容，测试末尾核验包摘要、卸载并确认包不再可见。只验证 Android 对已算出选区的接收和版本变换，不声称手机上执行了 SQA 模型或屏幕视觉操作。
