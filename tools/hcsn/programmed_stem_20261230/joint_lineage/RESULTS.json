@@ -1,0 +1,186 @@
+{
+ "active_bytes": 648,
+ "controls": {
+  "events": 240,
+  "late_refused": 20,
+  "operations": 20,
+  "wrong_direct": 0,
+  "wrong_hia": 0
+ },
+ "disk": false,
+ "failures": {
+  "damaged_heads_refused": 3,
+  "invalid_transitions": 7,
+  "lost_only_new_vote_loses_unacknowledged_intent": true,
+  "missing_refused": true,
+  "staged_mismatch_refused": true,
+  "steady_bytes": 32,
+  "transient_head_files_bytes": 64
+ },
+ "forks": {
+  "converged_cross_pair_rejected": true,
+  "converged_inputs_same_legacy": true,
+  "converged_wrong_ticket_rejected": true,
+  "correct": 2,
+  "dual_rollback_wrong": 1,
+  "equal_frame_equal_time": true,
+  "later_fork_legacy_floor_accepted": true,
+  "later_fork_new_rejected": true,
+  "later_fork_wrong": 1,
+  "primary_older_rejected": true,
+  "witness_older_rejected": true
+ },
+ "gate": "35ee7c6d4aa8ffb11f91ef57e35877f552b702905ae04a58ba36ab6359b8edc5",
+ "interruptions": {
+  "operations": 36,
+  "order": [
+   "computed",
+   "stage_open",
+   "staged",
+   "tip_open",
+   "tip_sync",
+   "tip_swapped",
+   "voted",
+   "publish_open",
+   "published"
+  ],
+  "outcomes": {
+   "event": [
+    "clean",
+    "clean",
+    "discard",
+    "discard",
+    "discard",
+    "complete",
+    "complete",
+    "complete",
+    "clean"
+   ],
+   "handoff": [
+    "clean",
+    "clean",
+    "discard",
+    "discard",
+    "discard",
+    "complete",
+    "complete",
+    "complete",
+    "clean"
+   ],
+   "undo": [
+    "clean",
+    "clean",
+    "discard",
+    "discard",
+    "discard",
+    "complete",
+    "complete",
+    "complete",
+    "clean"
+   ],
+   "upgrade": [
+    "clean",
+    "clean",
+    "discard",
+    "discard",
+    "discard",
+    "complete",
+    "complete",
+    "complete",
+    "clean"
+   ]
+  },
+  "second_interruption": [
+   [
+    "staged",
+    "publish_open",
+    "discard"
+   ],
+   [
+    "staged",
+    "published",
+    "clean"
+   ],
+   [
+    "voted",
+    "publish_open",
+    "complete"
+   ],
+   [
+    "voted",
+    "published",
+    "clean"
+   ]
+  ]
+ },
+ "pending_bytes": [
+  16,
+  32784
+ ],
+ "races": {
+  "independent_cas": [
+   "rejected",
+   "rejected",
+   "rejected",
+   "won"
+  ],
+  "repairs": [
+   "clean",
+   "clean",
+   "clean",
+   "complete"
+  ],
+  "unstaged_independent_advance_unrecoverable": true,
+  "writers": [
+   [
+    "rejected",
+    "rejected",
+    "rejected",
+    "won"
+   ],
+   [
+    "rejected",
+    "rejected",
+    "rejected",
+    "won"
+   ],
+   [
+    "rejected",
+    "rejected",
+    "rejected",
+    "won"
+   ]
+  ]
+ },
+ "restart": {
+  "rank": [
+   1,
+   4,
+   0
+  ],
+  "read": 2,
+  "recovered": "complete"
+ },
+ "tiny": {
+  "all_distinct": true,
+  "legal_edges": 254,
+  "max_depth": 7,
+  "overflow_refused": true,
+  "positions": 255,
+  "saved_bytes": 1,
+  "unrepresentable_refused": true,
+  "wrong_prefix_refused": true
+ },
+ "token_bytes": 80,
+ "variants": {
+  "all_depths_positions": 511,
+  "depth": 8,
+  "fixed_bits": 8,
+  "new_heads": 256,
+  "ordered_different_pairs": 65280,
+  "ordered_seven_bit_aliases": 256,
+  "paths": 256,
+  "variable_bits": 9,
+  "with_common_query_legacy_rows": 1
+ }
+}
