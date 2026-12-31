@@ -1,0 +1,93 @@
+{
+  "name": "HIA Supervisor original-workload phase diagnostic 015a4f",
+  "on": {
+    "push": {
+      "branches": [
+        "work/hia-maps-runner-015a4f"
+      ],
+      "paths": [
+        ".github/workflows/hia-supervisor-hol-diagnostic-015a4f.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "hia-supervisor-hol-diagnostic-015a4f",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "diagnostic": {
+      "if": "github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'push' && github.ref == 'refs/heads/work/hia-maps-runner-015a4f'",
+      "runs-on": "macos-15-intel",
+      "timeout-minutes": 240,
+      "environment": {
+        "name": "bazel",
+        "deployment": false
+      },
+      "env": {
+        "SOURCE_SHA": "ef478a2e5a4a7e0156156ab6d5eed3e76ef96247",
+        "SOURCE_TREE": "1d26d01a806176f2ee2888677ef98739a7c21793"
+      },
+      "steps": [
+        {
+          "name": "Check out exact qualified product source",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "repository": "TrillionniumFoundation/hepta-private-ci",
+            "ref": "ef478a2e5a4a7e0156156ab6d5eed3e76ef96247",
+            "persist-credentials": false,
+            "fetch-depth": 1
+          }
+        },
+        {
+          "name": "Admit the exact additive diagnostic patch",
+          "shell": "bash",
+          "run": "set -euo pipefail\ntest \"$(git rev-parse HEAD)\" = \"$SOURCE_SHA\"\ntest \"$(git rev-parse 'HEAD^{tree}')\" = \"$SOURCE_TREE\"\ntest -z \"$(git status --porcelain --untracked-files=no)\"\nhia_diag_root=\"$RUNNER_TEMP/hia-supervisor-hol-diagnostic-015a4f\"\nmkdir -m 700 \"$hia_diag_root\"\ncat > \"$hia_diag_root/diagnostic-stages.patch\" <<'HIA_SUPERVISOR_PHASE_PATCH'\n--- a/codex-rs/hepta-supervisor/tests/supervisor_hol_qualification.rs\n+++ b/codex-rs/hepta-supervisor/tests/supervisor_hol_qualification.rs\n@@ -1,6 +1,7 @@\n #![cfg(unix)]\n \n use std::collections::BTreeMap;\n+use std::io::Write as _;\n use std::path::PathBuf;\n use std::sync::Arc;\n use std::sync::Mutex;\n@@ -34,6 +35,14 @@\n \n const INSTANCE_COUNT: usize = 256;\n \n+fn qualification_progress(phase: &str, event: &str, started: Instant) {\n+    let _ = writeln!(\n+        std::io::stderr().lock(),\n+        \"supervisor_hol_phase={phase} event={event} elapsed_ms={}\",\n+        started.elapsed().as_millis()\n+    );\n+}\n+\n #[derive(Clone, Default)]\n struct QualificationControl {\n     world: Arc<Mutex<QualificationWorld>>,\n@@ -223,11 +232,16 @@\n \n #[tokio::test(flavor = \"multi_thread\", worker_threads = 4)]\n async fn qualifies_256_instances_fault_waves_and_global_lock_hol() -> Result<(), SupervisorError> {\n+    let qualification_started = Instant::now();\n+    qualification_progress(\"initialize-fleet\", \"begin\", qualification_started);\n     let temp = tempfile::tempdir()?;\n     let root = HeptaFleetRoot::parse(temp.path().join(\"fleet\"))\n         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;\n     let registry = FleetRegistry::initialize(root.clone())?;\n+    qualification_progress(\"initialize-fleet\", \"end\", qualification_started);\n+    qualification_progress(\"register-agents\", \"begin\", qualification_started);\n     let agents = register_agents(&registry, &root, temp.path())?;\n+    qualification_progress(\"register-agents\", \"end\", qualification_started);\n \n     let control = QualificationControl::default();\n     let config = SupervisorConfig {\n@@ -242,14 +256,17 @@\n         restart_window: Duration::from_secs(300),\n         restart_backoff_base: Duration::from_millis(1),\n     };\n+    qualification_progress(\"recover\", \"begin\", qualification_started);\n     let start = Instant::now();\n     let (mut supervisor, recovered) =\n         Supervisor::recover(registry, control.driver(), config, start)?;\n     assert_eq!(recovered, TickReport::default());\n+    qualification_progress(\"recover\", \"end\", qualification_started);\n \n     let program: PathBuf = std::env::temp_dir()\n         .join(\"hepta-supervisor-tests\")\n         .join(\"qualification-agentd\");\n+    qualification_progress(\"start-agents\", \"begin\", qualification_started);\n     for agent_id in &agents {\n         supervisor.start(\n             agent_id,\n@@ -257,7 +274,10 @@\n             start,\n         )?;\n     }\n+    qualification_progress(\"start-agents\", \"end\", qualification_started);\n+    qualification_progress(\"initial-tick\", \"begin\", qualification_started);\n     assert_eq!(supervisor.tick(start), TickReport::default());\n+    qualification_progress(\"initial-tick\", \"end\", qualification_started);\n \n     let supervisor = Arc::new(MeasuredMutex::with_thresholds(\n         \"runtime.supervisor.qualification\",\n@@ -266,13 +286,18 @@\n         Duration::from_millis(5),\n     ));\n \n+    qualification_progress(\"healthy\", \"begin\", qualification_started);\n     let healthy = run_tick_with_readers(&supervisor, &agents, start).await;\n-\n+    qualification_progress(\"healthy\", \"end\", qualification_started);\n+\n+    qualification_progress(\"slow-driver\", \"begin\", qualification_started);\n     control.set_poll_delay(Duration::from_micros(100));\n     let slow_driver =\n         run_tick_with_readers(&supervisor, &agents, start + Duration::from_secs(1)).await;\n     control.set_poll_delay(Duration::ZERO);\n-\n+    qualification_progress(\"slow-driver\", \"end\", qualification_started);\n+\n+    qualification_progress(\"slow-filesystem\", \"begin\", qualification_started);\n     let slow_fs_started = Instant::now();\n     let slow_fs_lock = supervisor.clone();\n     let slow_fs_dir = temp.path().join(\"slow-fs\");\n@@ -288,10 +313,13 @@\n     let slow_fs_waiters = spawn_readers(&supervisor, &agents[..64]).await;\n     slow_fs.await.expect(\"slow fs holder\");\n     let slow_fs_elapsed = slow_fs_started.elapsed();\n-\n+    qualification_progress(\"slow-filesystem\", \"end\", qualification_started);\n+\n+    qualification_progress(\"concurrent-drain\", \"begin\", qualification_started);\n     let concurrent_drain =\n         run_concurrent_drain_status_mutation(&supervisor, &agents, start + Duration::from_secs(2))\n             .await?;\n+    qualification_progress(\"concurrent-drain\", \"end\", qualification_started);\n \n     let mut fault_wave_metrics = Vec::new();\n     for (label, count) in [\n@@ -299,6 +327,7 @@\n         (\"50_percent\", INSTANCE_COUNT / 2),\n         (\"100_percent\", INSTANCE_COUNT),\n     ] {\n+        qualification_progress(label, \"begin\", qualification_started);\n         control.crash_prefix(&agents, count);\n         let sample = run_tick_with_readers(\n             &supervisor,\n@@ -307,6 +336,7 @@\n         )\n         .await;\n         fault_wave_metrics.push((label, sample));\n+        qualification_progress(label, \"end\", qualification_started);\n     }\n \n     let telemetry = supervisor.telemetry();\n@@ -337,6 +367,7 @@\n     assert!(telemetry.max_wait_ns >= 1_000_000);\n     assert!(telemetry.slow_holds > 0);\n     assert!(telemetry.slow_waits > 0);\n+    qualification_progress(\"complete\", \"end\", qualification_started);\n     Ok(())\n }\n \nHIA_SUPERVISOR_PHASE_PATCH\npython3 - <<'PY'\nimport hashlib, json, os, subprocess\nfrom pathlib import Path\nroot = Path(os.environ[\"RUNNER_TEMP\"]) / \"hia-supervisor-hol-diagnostic-015a4f\"\nsource = Path(\"codex-rs/hepta-supervisor/tests/supervisor_hol_qualification.rs\")\nbefore = source.read_bytes()\nif hashlib.sha256(before).hexdigest() != \"a2183e27cb96e848169cd3fcbc27aa6e888509c64d17a9e25f785a184ebda8aa\":\n    raise RuntimeError(\"original Supervisor qualification source mismatch\")\n(root / \"original-supervisor-hol.rs\").write_bytes(before)\nsubprocess.run([\"git\", \"apply\", \"--check\", str(root / \"diagnostic-stages.patch\")], check=True)\nsubprocess.run([\"git\", \"apply\", str(root / \"diagnostic-stages.patch\")], check=True)\nafter = source.read_bytes()\nif hashlib.sha256(after).hexdigest() != \"9d83b880d9c2ed181d589a9012aac828d80a6d68000eedbf47149f2309c82185\":\n    raise RuntimeError(\"reviewed diagnostic source mismatch\")\nremaining = iter(after.splitlines())\nfor line in before.splitlines():\n    if not any(candidate == line for candidate in remaining):\n        raise RuntimeError(\"original source line removed or reordered\")\nchanged = subprocess.check_output([\"git\", \"diff\", \"--name-only\"], text=True).splitlines()\nif changed != [source.as_posix()]:\n    raise RuntimeError(\"unexpected source modification\")\n(root / \"diagnostic-supervisor-hol.rs\").write_bytes(after)\nreceipt = {\n    \"schema\": \"hia.supervisor-hol.diagnostic-source.v1\",\n    \"source_commit\": os.environ[\"SOURCE_SHA\"], \"source_tree\": os.environ[\"SOURCE_TREE\"],\n    \"driver_commit\": os.environ[\"GITHUB_SHA\"], \"run_id\": os.environ[\"GITHUB_RUN_ID\"],\n    \"source_path\": source.as_posix(), \"original_sha256\": hashlib.sha256(before).hexdigest(),\n    \"diagnostic_sha256\": hashlib.sha256(after).hexdigest(),\n    \"patch_sha256\": hashlib.sha256((root / \"diagnostic-stages.patch\").read_bytes()).hexdigest(),\n    \"changed_paths\": changed, \"original_source_lines_retained_in_order\": True,\n    \"instance_count\": 256, \"original_test_timeout_millis\": 900000,\n    \"test_target\": \"//codex-rs/hepta-supervisor:hepta-supervisor-supervisor_hol_qualification-test\",\n    \"purpose\": \"locate the phase reached under the original workload and original test budget\",\n    \"diagnostic_only\": True, \"qualification_passed\": False,\n    \"whole_native_delivery_qualified\": False,\n}\n(root / \"source-receipt.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps(receipt, sort_keys=True))\nPY\n"
+        },
+        {
+          "name": "Prepare original Bazel CI",
+          "id": "prepare_bazel",
+          "uses": "./.github/actions/prepare-bazel-ci",
+          "with": {
+            "target": "x86_64-apple-darwin",
+            "cache-scope": "bazel-test"
+          }
+        },
+        {
+          "name": "Execute original Supervisor workload with phase markers",
+          "id": "bazel_execution",
+          "timeout-minutes": 225,
+          "env": {
+            "BUILDBUDDY_API_KEY": "${{ secrets.BUILDBUDDY_API_KEY }}"
+          },
+          "shell": "bash",
+          "run": "set -euo pipefail\nmac_test_tmpdir=\"$(mktemp -d /private/tmp/bz.XXXXXX)\"\n./.github/scripts/run-bazel-ci.sh \\\n  --print-failed-action-summary \\\n  --print-failed-test-logs \\\n  -- \\\n  test \\\n  --test_tag_filters=-argument-comment-lint \\\n  --test_verbose_timeout_warnings \\\n  \"--build_metadata=COMMIT_SHA=${SOURCE_SHA}\" \\\n  --build_metadata=HIA_DIAGNOSTIC=supervisor-hol-phase-only \\\n  \"--test_env=CODEX_BAZEL_MAC_TEST_TMPDIR=${mac_test_tmpdir}\" \\\n  \"--sandbox_writable_path=${mac_test_tmpdir}\" \\\n  --local_test_jobs=2 \\\n  -- \\\n  //codex-rs/hepta-supervisor:hepta-supervisor-supervisor_hol_qualification-test\n"
+        },
+        {
+          "name": "Capture original test logs and diagnostic source identities",
+          "if": "always() && !cancelled()",
+          "continue-on-error": true,
+          "shell": "bash",
+          "env": {
+            "BAZEL_STEP_OUTCOME": "${{ steps.bazel_execution.outcome }}",
+            "JOB_STATUS": "${{ job.status }}"
+          },
+          "run": "set -euo pipefail\nhia_diag_root=\"$RUNNER_TEMP/hia-supervisor-hol-diagnostic-015a4f\"\nmkdir -p \"$hia_diag_root\"\nset +e\npython3 .github/scripts/capture_module_lock_evidence.py \\\n  --build-outcome '${{ steps.bazel_execution.outcome }}' \\\n  --prior-status '${{ job.status }}' > \"$hia_diag_root/capture-module.stdout.log\" 2> \"$hia_diag_root/capture-module.stderr.log\"\nhia_module_capture_status=$?\npython3 .github/scripts/capture_bazel_test_evidence.py \\\n  --build-outcome '${{ steps.bazel_execution.outcome }}' \\\n  --prior-status '${{ job.status }}' > \"$hia_diag_root/capture-test.stdout.log\" 2> \"$hia_diag_root/capture-test.stderr.log\"\nhia_test_capture_status=$?\nset -e\nexport HIA_MODULE_CAPTURE_STATUS=\"$hia_module_capture_status\"\nexport HIA_TEST_CAPTURE_STATUS=\"$hia_test_capture_status\"\npython3 - <<'PY'\nimport hashlib, json, os, subprocess\nfrom pathlib import Path\nroot = Path(os.environ[\"RUNNER_TEMP\"]) / \"hia-supervisor-hol-diagnostic-015a4f\"\nroot.mkdir(mode=0o700, exist_ok=True)\ndiff = subprocess.check_output([\"git\", \"diff\", \"--binary\"])\n(root / \"final-working-tree.patch\").write_bytes(diff)\nreceipt = {\n    \"schema\": \"hia.supervisor-hol.diagnostic-outcome.v1\",\n    \"source_commit\": os.environ[\"SOURCE_SHA\"], \"source_tree\": os.environ[\"SOURCE_TREE\"],\n    \"run_id\": os.environ[\"GITHUB_RUN_ID\"], \"run_attempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n    \"bazel_step_outcome\": os.environ[\"BAZEL_STEP_OUTCOME\"],\n    \"job_status_before_capture\": os.environ[\"JOB_STATUS\"],\n    \"module_capture_exit_code\": int(os.environ[\"HIA_MODULE_CAPTURE_STATUS\"]),\n    \"test_capture_exit_code\": int(os.environ[\"HIA_TEST_CAPTURE_STATUS\"]),\n    \"diagnostic_only\": True, \"qualification_passed\": False,\n    \"whole_native_delivery_qualified\": False,\n    \"final_working_tree_patch_sha256\": hashlib.sha256(diff).hexdigest(),\n}\n(root / \"execution.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\nprint(json.dumps(receipt, sort_keys=True))\nPY\nif [[ \"$hia_module_capture_status\" != \"0\" || \"$hia_test_capture_status\" != \"0\" ]]; then\n  exit 1\nfi\n"
+        },
+        {
+          "name": "Upload complete diagnostic evidence",
+          "if": "always() && !cancelled()",
+          "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f",
+          "with": {
+            "name": "hia-supervisor-hol-diagnostic-015a4f-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/hia-supervisor-hol-diagnostic-015a4f\n${{ runner.temp }}/bazel-execution-logs",
+            "if-no-files-found": "error",
+            "retention-days": 14
+          }
+        }
+      ]
+    }
+  }
+}
