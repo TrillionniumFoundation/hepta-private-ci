@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.wsp.fixed8-prospective-watch-attempt.v1",
+  "status": "BLOCKED_ORIGINAL_OWNER_SDK_FIXTURE_MISSING",
+  "protocol_sha256": "403e45ac29dae400741db659f55c2c3e88b2b7b6252c81c9e93de9548a02983f",
+  "protocol_declared_utc": "2026-12-31T05:42:32.383382+00:00",
+  "attempted_utc": "2026-12-31T05:44:02.443414+00:00",
+  "latest_readonly_recheck_utc": "2026-12-31T05:50:13.081199+00:00",
+  "model_identity": {
+    "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "current_reference_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "candidates": {
+      "CE_Adam": "44f9a8ddfbe8db07352a4e6b1d1232eb74455cd432619c44f6bcd0734cfe945d",
+      "CE_PGD": "6b5bfb71e3b1f892d99200ca3c6a8cc4dca63ca49333663d483a17e3edbf8b49",
+      "NDU_Adam": "9e29f7930e52c044b4ca95980d64e2ac0a31c9c82eafa94b79dbd1363732cf7b",
+      "NDU_PGD": "fcadf86716cfb154c886dc9a2833bdc78c30f328cb26373fad5f2db25e7b0e0f",
+      "direct": "0bf02799c0d881cff3bd0695a3ba7588ad439206a7b45a1ee70c9a7cf00c94ba",
+      "norm_matched_random": "31cb42d1e5ca95d2050d9d5be672e585b240ec75e570f216329d5b2df8484135",
+      "permuted_labels": "c38db2516e8ed5c60b2d8109f7256cb3a658993667a087bd409fe8ca874b6427",
+      "retained_direct": "50ab4a7996fbc979c28211b2b852ed74117db53b0478b0a570d12e420eaf45e7"
+    }
+  },
+  "planned_scope": {
+    "capture_seconds_limit": 2400,
+    "outer_job_seconds_limit": 2700,
+    "runner_maximum_quote_reads": 1200,
+    "common_collector_seconds_limit": 2400,
+    "quote_reader_counts": "Separate; not jointly capped at 1200.",
+    "new_fit": false,
+    "new_selection": false,
+    "new_encoder_calls": 0,
+    "allow_trade": false,
+    "orders_or_cancellations": false,
+    "reuse_nonempty_directory": false,
+    "global_control_mutation": false
+  },
+  "observed": {
+    "paper_endpoint_listening": true,
+    "old_credential_metadata_matched_known_receipt": true,
+    "new_scope_admission_completed": false,
+    "new_configuration_created": false,
+    "new_native_prefix_created": false,
+    "new_runtime_created": false,
+    "new_runner_created": false,
+    "broker_connections_created_by_this_attempt": 0,
+    "watch_leases_acquired": 0,
+    "quotes_collected": 0,
+    "prospective_targets": 0,
+    "prospective_model_evaluation": false,
+    "orders_or_cancellations_issued_by_this_attempt": 0,
+    "global_execution_or_ledger_changed_by_this_attempt": false,
+    "gpu_or_encoder_started": false
+  },
+  "failure": {
+    "phase": "Pinned native owner fixture read before scope configuration or profile credential generation",
+    "exception": "FileNotFoundError",
+    "missing_basename": "sdk_owner_fixture/RESULT.json",
+    "expected_sha256": "6e29b76284ea99e29473fb844d2b9fa4c943e557d04e89ad290ecc6b540daecc",
+    "task_scoped_owner_json_checked": 47,
+    "matching_expected_sha256_found": false,
+    "original_guard_or_expected_sha_changed": false,
+    "fixture_driver_and_source_present": true,
+    "fixture_result_present": false
+  },
+  "evidence_correction": "First post-failure runtime-path check used the wrong parent directory. Subsequent check used the exact frozen prepare RUNTIME and confirmed it also absent. Both original and correction retained.",
+  "interpretation": [
+    "A listening PAPER endpoint does not establish authenticated scope admission or fresh quote availability.",
+    "Credentials were compared by metadata and known hashes without printing their bytes.",
+    "Zero independent future data was produced; existing 226 rows remain already-exposed historical data.",
+    "The 32/226 results cover pinned recovered parent/current artifacts, not every latest training checkpoint.",
+    "No E5, owner, resource, trade or ledger guard was bypassed.",
+    "Source readiness remains open; legitimate owner evidence recovery or revalidation must precede the original complete admission sequence."
+  ]
+}
