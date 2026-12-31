@@ -1,0 +1,225 @@
+{
+ "binary": "9f132dd209c4e6fba83e1c89e34a263e4a445f32c622ad4424630bb9b22db06c",
+ "checked": {
+  "all_8_steps": 52488,
+  "all_equal": true,
+  "fringe_steps": 303174,
+  "fringe_words": 14790,
+  "neutral": 21,
+  "state_checks": 5230674,
+  "synthetic": {
+   "-0.6": "2760599f5e30b08e9d2559ae12713d335b12ed0adec023868362f1b1db633ea0",
+   "0.4": "7a8f7483f152a1d3ae3543e3c548f9fb95c8d53bf0ee3e488f2e0427a0d66197",
+   "1.6": "9e576f538a79824eba245a81acdf84cdd045dc8d9fc3afdf185079a8e1227424",
+   "2.8": "0200f7c852040214f51a926e5e6eea5559ccc6e84a6852d6ce75af5d7a4b1d72"
+  },
+  "synthetic_steps": 516096,
+  "total_steps": 871779,
+  "total_words": 45928
+ },
+ "driver": {
+  "args": [
+   "/usr/bin/cc",
+   "-std=c11",
+   "-O3",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-fno-fast-math",
+   "-ffp-contract=off",
+   "-msse4.1",
+   "-fPIC",
+   "-shared",
+   "history_av_clock_integer.c",
+   "-lm",
+   "-o",
+   "driver.so"
+  ],
+  "artifact": "09932ef14a512af1940cc5ad28f23a29e90a130fb08f219c7b4f54bfb52904ff",
+  "driver": "24a72e619644a94ec84d070c631c65f4a9bd4047a83a3717b61f72b40994cbb5"
+ },
+ "integer": "2534183c16d70b1815287d457e21271d44b38e7cdece642997133f94030a0816",
+ "probes": {
+  "boundary": {
+   "count": 165,
+   "even": 13,
+   "low_carries": 38,
+   "odd": 14
+  },
+  "fast": {
+   "count": 38,
+   "even": 3,
+   "low_carries": 0,
+   "odd": 5
+  },
+  "readout": 99045,
+  "rejected_external_symbols": 8,
+  "slow": {
+   "count": 44,
+   "even": 5,
+   "low_carries": 0,
+   "odd": 5
+  }
+ },
+ "source": "ba39517d9fcd882d8f06484dcb7b90fee353d5522f8f839abb748ca60c70a6e3",
+ "timing": {
+  "alternate_order": true,
+  "iterations": 12,
+  "ns_per_step": {
+   "cpu": {
+    "binary": [
+     1368.3738374255952,
+     1388.3380378844245,
+     1436.4532800099207
+    ],
+    "integer": [
+     114.33799138144842,
+     116.25181361607143,
+     124.62032645089286
+    ],
+    "ratio_binary_to_integer": 11.94250648398049
+   },
+   "wall": {
+    "binary": [
+     1368.442111545139,
+     1388.4197784908233,
+     1436.6050424727182
+    ],
+    "integer": [
+     114.34347873263889,
+     116.27118598090277,
+     124.63758680555556
+    ],
+    "ratio_binary_to_integer": 11.941219716455524
+   }
+  },
+  "raw_cpu_wall_ns": [
+   {
+    "binary": [
+     176553066,
+     176561875
+    ],
+    "integer": [
+     14752345,
+     14753053
+    ]
+   },
+   {
+    "binary": [
+     176719157,
+     176722626
+    ],
+    "integer": [
+     14980163,
+     14982964
+    ]
+   },
+   {
+    "binary": [
+     177289586,
+     177316939
+    ],
+    "integer": [
+     14917806,
+     14918964
+    ]
+   },
+   {
+    "binary": [
+     179389785,
+     179393950
+    ],
+    "integer": [
+     14909580,
+     14912031
+    ]
+   },
+   {
+    "binary": [
+     178868069,
+     178884997
+    ],
+    "integer": [
+     15018385,
+     15020583
+    ]
+   },
+   {
+    "binary": [
+     177924488,
+     177942732
+    ],
+    "integer": [
+     14950376,
+     14951375
+    ]
+   },
+   {
+    "binary": [
+     177729192,
+     177729723
+    ],
+    "integer": [
+     14938876,
+     14939663
+    ]
+   },
+   {
+    "binary": [
+     181611012,
+     181611925
+    ],
+    "integer": [
+     15222607,
+     15223203
+    ]
+   },
+   {
+    "binary": [
+     180465213,
+     180466930
+    ],
+    "integer": [
+     15182502,
+     15183059
+    ]
+   },
+   {
+    "binary": [
+     180687359,
+     180702020
+    ],
+    "integer": [
+     15146084,
+     15147161
+    ]
+   },
+   {
+    "binary": [
+     179405766,
+     179406043
+    ],
+    "integer": [
+     15143678,
+     15151760
+    ]
+   },
+   {
+    "binary": [
+     185336948,
+     185356529
+    ],
+    "integer": [
+     16079013,
+     16081240
+    ]
+   }
+  ],
+  "shape": [
+   6144,
+   21
+  ],
+  "timed": "one C call per batch per model without state dump, includes Q12 and output",
+  "warmup": 2
+ }
+}
