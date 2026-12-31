@@ -10,6 +10,14 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 pub(super) enum Invocation {
     Help,
     Run(Box<NativeCliOptions>),
+    Lattice(LatticeCliOptions),
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct LatticeCliOptions {
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
+    pub state: u8,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -43,6 +51,13 @@ pub(super) struct IntelligenceCliOptions {
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
+    let arguments = arguments.into_iter().collect::<Vec<_>>();
+    if arguments
+        .windows(2)
+        .any(|p| p[0] == "--profile" && p[1] == "hcsn-lattice-query")
+    {
+        return parse_lattice(arguments);
+    }
     let mut shared_learning_path = None;
     let mut shared_learning_digest = None;
     let mut socket = None;
@@ -151,6 +166,37 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         timeout_ms,
         shared_learning,
     })))
+}
+
+fn parse_lattice(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut path, mut digest, mut state) = (None, None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate lattice query argument".into());
+        }
+        let value = args.next().ok_or("missing lattice query argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-lattice-query" => {}
+            "--query-config" => path = Some(PathBuf::from(value)),
+            "--query-config-digest" => digest = Some(value.parse::<codex_hepta_types::Digest32>()?),
+            "--state" => state = Some(value.parse::<u8>()?),
+            _ => return Err("unknown or mixed lattice query profile argument".into()),
+        }
+    }
+    let options = LatticeCliOptions {
+        config: path.ok_or("--query-config required")?,
+        digest: digest.ok_or("--query-config-digest required")?,
+        state: state.ok_or("--state required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() || options.state >= 9 {
+        return Err(
+            "lattice query requires an absolute pinned config and a declared state 0 through 8"
+                .into(),
+        );
+    }
+    Ok(Invocation::Lattice(options))
 }
 
 #[cfg(test)]

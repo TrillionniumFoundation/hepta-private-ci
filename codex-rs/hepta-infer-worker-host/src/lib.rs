@@ -14,6 +14,7 @@ pub mod composition;
 pub mod model_worker;
 
 pub mod final_use_authorizer;
+pub mod lattice_query;
 pub mod native_app_server;
 pub mod neuron_microbatch;
 pub mod runtime_codex_attempt;

@@ -2,6 +2,9 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
+    binary_compile_data_extra = {
+        "hepta-infer-worker": ["//codex-rs/hepta-neuron:fixtures/hcsn-lattice-stopping-v1.json"],
+    },
     compile_data = [
         "src/cell_sequence_input_v1.rs",
         "src/cell_sequence_reader_v1.rs",
