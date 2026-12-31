@@ -19,8 +19,8 @@ jobs:
     permissions:
       contents: write
     env:
-      SOURCE_SHA: "989556cb0de5d5014a70f1cdd5de567db84695cc"
-      SOURCE_TREE: "a59a781da610658e008926340bc54b061ae0d6e8"
+      SOURCE_SHA: "9252added692150320f5e94a804b38f496687df3"
+      SOURCE_TREE: "7884f2ed9620627b907a19c937875bcd286f3f5a"
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.96.0"
       CARGO_TERM_COLOR: never
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: TrillionniumFoundation/hepta-private-ci
-          ref: 989556cb0de5d5014a70f1cdd5de567db84695cc
+          ref: 9252added692150320f5e94a804b38f496687df3
           path: source
           fetch-depth: 1
           fetch-tags: false
@@ -121,11 +121,11 @@ jobs:
           import time
           import traceback
           
-          SOURCE = '989556cb0de5d5014a70f1cdd5de567db84695cc'
-          TREE = 'a59a781da610658e008926340bc54b061ae0d6e8'
+          SOURCE = '9252added692150320f5e94a804b38f496687df3'
+          TREE = '7884f2ed9620627b907a19c937875bcd286f3f5a'
           REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
           DRIVER_REF = "refs/heads/work/hia-maps-runner-015a4f"
-          RESULT_REF = 'refs/heads/work/hia-maps-result-h8-015a4f'
+          RESULT_REF = 'refs/heads/work/hia-maps-result-h9-015a4f'
           ROOT = Path(os.environ["GITHUB_WORKSPACE"]) / "source"
           REPORTS = Path(os.environ["RUNNER_TEMP"]) / "hia-maps-refresh-015a4f"
           RECEIPT = REPORTS / "receipt.json"
@@ -744,8 +744,8 @@ jobs:
           
           # Fixed read-only scope from the independently checked 66-contract catalog.
           # The separate 54-contract write allowlist is unchanged.
-          ALL_CURRENT_CATALOG_SOURCE = '989556cb0de5d5014a70f1cdd5de567db84695cc'
-          ALL_CURRENT_CATALOG_TREE = 'a59a781da610658e008926340bc54b061ae0d6e8'
+          ALL_CURRENT_CATALOG_SOURCE = '9252added692150320f5e94a804b38f496687df3'
+          ALL_CURRENT_CATALOG_TREE = '7884f2ed9620627b907a19c937875bcd286f3f5a'
           ALL_CURRENT_CATALOG = (('hia/agent_run_context.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -765,7 +765,7 @@ jobs:
             13,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '8ace32506062f22445e0907b557a0189ac1039d07b907b782f5898d217a34b93',
-            '927171ff76b7b493bac3e313b7ba286c0ab17d6628aac76d0397d4f8b4ba9ff9'),
+            '12470aeb608092042a5b8c8cf7217559508d6e4125fdd73b7c00d437fd4aa15c'),
            ('hia/automation_interval_math.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -815,7 +815,7 @@ jobs:
             264,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '155bd4ef5b82b4df9429834df5130c84020dec24505d57c067be48b76edd93d3',
-            'f66a84b3c90f1524dc07cfc5495c8a579514180cc4d22800fded32b69b44fd55'),
+            'bf40b11cd69033aba9cd54f92663767066c236ea2ca7a350d50809434efb680d'),
            ('hia/control_collect_snapshot.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -825,7 +825,7 @@ jobs:
             135,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '5bdf578fea09eb56206b7f554a290ce693da7066c0c5793a40348d55585031b8',
-            '0db0e9ec0be57535e9dbf3a7521b296a696d896b0319370a6a7b81f1b7a6336d'),
+            'c9c39ac4a5c370675da1eedf37d623a9d7c8631037720834ece26897775af4f3'),
            ('hia/control_finalize.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -835,7 +835,7 @@ jobs:
             180,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             'a552f5419c7a89e619232d04a4918bcc6d6c7758bf1c1557c573c1d89def5abf',
-            '5f2ffd0d3d867154779ebb807a366e3e1485543c5aa462c1880c3913d4d5700a'),
+            '4b71697bc6176c7cde85bb9e2d562a76bb862d8a9a4219801561fe2277cc85e2'),
            ('hia/control_grant_request_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -845,7 +845,7 @@ jobs:
             258,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '77b65cbdec213878743ff696809d66cc1b1be943cb36dfcb71b1f79e733b6e74',
-            'e230d5261a04ed1bf7590d42529cf76a11e1e6cb405dd92422e4cc50c4618c47'),
+            '543932aa58494d2dac2c586efcf82c936ec2ea4b19fcfb6578c489a2b7bf0c49'),
            ('hia/control_grant_requests.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -855,7 +855,7 @@ jobs:
             184,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             'b2b9d5703f0b66cf8af51966403f8e03a21177bbbef50529651698ae6367c77d',
-            '50f9f17533eaab7bc1b8e5e6c5386eca8eb0989454c20d06f827e88e5e53d16b'),
+            '8819a0817837f0149a2266ff64a17987333bbc911f180710b7f02aec8fa892fa'),
            ('hia/control_journal_anchor.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -865,7 +865,7 @@ jobs:
             315,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             'f3542039df2435eb82909540c0a32d2d7685c77c438bfae32f2d00d594c4cced',
-            '3564c6ed49b6e98a863ab7b2f7f305b492c77a48d05ed3f5e0c7f76232218221'),
+            '07c0742646b12d05b3e934e7c6b100a5babe676bfc0d9b3cf5cedb325ce05e48'),
            ('hia/control_ndu_binding.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -875,7 +875,7 @@ jobs:
             153,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '4b073ead89e23ba9d7d424838672c3a0dfd8fa12f13debfee03b6ef606a77f9c',
-            'c38d0b8cf374ac240d53b4f1e24ca0186950b6249e1c80cabe93424598e1b064'),
+            '63bf01408a1eec02fc0a6761f0c262e058a121df6e39622351542d34aa705576'),
            ('hia/control_ndu_evaluation_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -885,7 +885,7 @@ jobs:
             261,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '00738688e57887b974184dbd71328b076a1b8fdb197c96e6716b98711ec5139f',
-            '28cdd3fd7ae2df3974af4faf68ca91060742067a0562d3032585445693523fe0'),
+            'a46185e08ab0cbc6dba36749494b7488777a07972dabdc52c6e66cfd82ffa2e9'),
            ('hia/control_owner_set_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -895,7 +895,7 @@ jobs:
             253,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '3a14a96e1e9c9c2ea0f0842299f57d78182873f32c6f1a626c77d4b7c5836f30',
-            '1988a9c9e07ff20fb38f5b88b16320817a518319c819aa49b9db5837fbcf0fc4'),
+            '3df6987310406538b1fd6bec73dd42d4b645fd47d39f21fd2dcee5ccc7d526df'),
            ('hia/control_plan_receipt_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -905,7 +905,7 @@ jobs:
             265,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '76265c0e37ca5adf533755dedb226fb238f98dccbeb0b2658e0cb41a063f49fc',
-            '4fbf9ca02baa620a694d2812ab9ffe486a49c87f1939dd3ea3877dd8d5248e29'),
+            '9652b7b5e1945a992b2a4a218a952657d193440a8e8424b9ddee9ef1f51ff4cb'),
            ('hia/control_planner_journal.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -915,7 +915,7 @@ jobs:
             282,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '9127501c6b05fbd3884f5d950e5d1df0f557b6ceb79b3d6c288dbf205f2ce698',
-            'b6688fe415b8afaba975e37565f89e0b2266432edecd423bdd3c823d7cdf5c5b'),
+            '199e3f8f49dc7219ae9d5556d5a26f84348795fd2ed562eb55eb4246cab2c5a9'),
            ('hia/control_prepare_plan.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -925,7 +925,7 @@ jobs:
             144,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '4c0d1f0f9ae76db0706b04a71fdbb1661b0b7cd82b3341fc517c04f51f5e084f',
-            '9dc9975a177492816dc850c4b87c8a6a88ed436b24dd35ffd781757f63245c41'),
+            '915532d117ab9d25e5ee8f067603e4b8b942a25c44a65ce1a72ff89fe6bfc5a0'),
            ('hia/control_prepared_plan_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -935,7 +935,7 @@ jobs:
             261,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             'fb05e5519de439e8db55a2e4cd80a0e60f7a2544c0e82b05dc013f90703f9e12',
-            'ba4085cb641b2af864e430c5c299667201e54eb75bc44e4e4d0f7f089965c490'),
+            'b0ce560753d6ae27b6949aaf0d15541b9af19adbcb544f4a8ed5563bc13b56dc'),
            ('hia/control_snapshot_digest.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -945,7 +945,7 @@ jobs:
             262,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '3d634eeb78a25fa2d63b6ea2b88b2983fb46202ebe58831797cfb2d16d672bda',
-            'd89082bb12826040e086a240af1d18513fcaed5cfd8147dd1388b222e6a4d95a'),
+            'f8cd1e63815b6bbaae14fbf770ca217ce525ea17de773d93b999ad61a3796b71'),
            ('hia/control_state_apply.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -955,7 +955,7 @@ jobs:
             92,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '7a6a28cef6dab6fdecd6d3f1b44a9d6df68f2135c44c0932cb0c3f9e87b75489',
-            'fce8710d2ecbe6e654dcf5bb607b2e416f484c11daaff5ab8ec58b6befa51d79'),
+            'd0d2edfa3f94eaadb39b72f4284a81a4092894fb70ad349d27365f934e50682f'),
            ('hia/example_validation.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -965,7 +965,7 @@ jobs:
             58,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '4a94cc5bc8a5960a3571c925487b329eb84655f3b3cf7ed72b6c1316ed843ce6',
-            '68123ac88d74c4ce11bf66345bd24054436550c8bc1c18c9029612943dcdb744'),
+            '6389eb48e0d0a0aac906bbb00b6138d65a271660a91adcf68b79d84a3628e054'),
            ('hia/fleet_lease.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -975,7 +975,7 @@ jobs:
             29,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '1cace22799f54c4070972d03fa3283fc1cbb068d7a668c1910b969a90cf1dcb9',
-            '407055f9fa0209672590cd63dc734828e39b7a75947b22fc3d8fc4a68a04baf1'),
+            'd6500e62ad1764e10f698ea0c36bcbd86591e01109e08b2154930da83fe6aeec'),
            ('hia/intuition_assignment.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -1095,7 +1095,7 @@ jobs:
             152,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '25d32728b8c8718f07ba8694808829185a16391fc905f1a25889b4063e968d7f',
-            'd1091e96989d185299c3c84e4847b9179fbaf9e1eeaab296f3277605b52129cf'),
+            'ec201c597ef2f559b70c43bcf818b693e46b26800c2e8ae92df1199d5db79ee9'),
            ('hia/model_metadata_lookup.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1105,7 +1105,7 @@ jobs:
             302,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '3fc2533b81208c82243113730748ebcd7f29a2ae70278738a774825272673222',
-            'dac5098a9ad6aae14dd963796bb3dcfb82d749576a5a736cb7efd67c4e4ad99e'),
+            '100aa4ef0774d9d955f7635f5343bedabc40ae4a79584e50dbf151abac7bb756'),
            ('hia/native_observation_admission.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -1165,7 +1165,7 @@ jobs:
             38,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             'aa87e51006accfe0cb705e4124b7662b0896c33d50ffb083830decca59f33507',
-            'ff02c2242d7a58489e975c3fbd0e8e024ed1f9f2956903edcd7d3ccf2b093e57'),
+            '97e97d7d2684c5ab36151b0d00339b36fd8fd0b84c8f9137b967ae0850c799ba'),
            ('hia/objective_timestamp.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1275,7 +1275,7 @@ jobs:
             78,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '5d2a516163f5be46528a6964dd5187b2a94d298b56306801d5c267670abfe402',
-            '73fbeab034cb098acf1c58e283f94f9e7629b51364b41bc80c5b2e4a32f1457c'),
+            '8a4adc27e1b95438b32184529c6b3ba4c46e77032ad82a153b415bac89e95c19'),
            ('hia/prompt_portfolio_selection.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -1295,7 +1295,7 @@ jobs:
             3,
             (('bytes', 'git_blob', 'path', 'sha256'), ('bytes', 'path', 'sha256')),
             '4b3e9d1a960d57bc5a7a0962942fff623da5147c35bc788a34772b0af7a13a92',
-            '0241124b72b744b10e9ae38e07b209d88f404d09e8426035fb4ceaf8778bbaf7'),
+            '0ec50fa459d93faaf5e1c5fc46d7a9941ba344c9656aa14cc4ba326b44dacb99'),
            ('hia/prompt_request_admission.buffer_contract.json',
             'qualification_inputs',
             'ordered_identity_rows',
@@ -1355,7 +1355,7 @@ jobs:
             76,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '82f2612736fe1f4aad602473e352f1ffcba6a0df18fd021a92daeac66743fdfa',
-            '0457a8e76b91ba4db4440161c96b2b12f6c33ddf6badcff0e5f0be170abd0df5'),
+            '0a3e4205b55b6c949234c23c097284743857c2bb7519b70356d3adaf0d418dd3'),
            ('hia/timestamp_calendar.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1365,7 +1365,7 @@ jobs:
             79,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '366bcc8c8ed302a08bb9a9b55889962aeccd07d09570ba9d1cd83a98a95db8d1',
-            '24cb9031e24b5aaac3ebec71fd697c8888051b84ec570f1799e744b61a6ae00e'),
+            '0f40d26d28655207d1add0b6ef6b7450f976bf27d1336ee91fbef803bb4aa952'),
            ('hia/timestamp_deadline.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1375,7 +1375,7 @@ jobs:
             79,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '95e8913d91ffdf8b46387d73a598a5fc82e8359e1fe19873a76b55cc2080f989',
-            'a6096e93a50ac21dca49a1976508c9297d626980b33944a786cb6cd236a32726'),
+            'fdea2173f46c68a1d928fc6e6367ee4f6992a77cbd2e1812b248f8f6e65dfe46'),
            ('hia/timestamp_epoch.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1385,7 +1385,7 @@ jobs:
             76,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '361f27a5011d43de97fb8d115a7f9946e97a2388d7d7c76833e68a5cd8d4a82e',
-            'bfd176a89495a015597282c55933a294417e63398c888e2aca4001aa85db219a'),
+            '0f9cda18aeebee045fc2ef69131823fd8426ffe3c1e2ff81a30fee876b107651'),
            ('hia/timestamp_format.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1395,7 +1395,7 @@ jobs:
             79,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '781652312340ed67e07fefa85656ea776e6e72e21661c99d3eec21db36bcd9cf',
-            '4058a109f8f5c86aa90028d60ffb23471f42c8259a15474af53abfbc96b68044'),
+            '1f0b73d7899c1584597e43cbed84670fe9441d7d3c72f5bc8b8bfef1b492b2df'),
            ('hia/timestamp_validation.buffer_contract.json',
             'qualification_sources',
             'ordered_identity_rows',
@@ -1405,7 +1405,7 @@ jobs:
             72,
             (('bytes', 'git_blob', 'path', 'sha256'),),
             '25955ef6480371c809475a7ae265ea709e4b6d8b4c3579fba3ea4ec7c2e9d1eb',
-            '66be98407d59831257b8af5156cb78cc8d2944f460838b5f3fb2950a01b61008'))
+            '25d3e9ac8fc6a7e6d47c74400bc0770d536f8a34ca15ff41826e8ac24f988af7'))
           
           
           def audit_all_current_bindings(phase):
