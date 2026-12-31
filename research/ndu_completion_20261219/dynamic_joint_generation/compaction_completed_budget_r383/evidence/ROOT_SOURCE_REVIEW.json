@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.r383.compaction-budget-root-source-review.v1",
+  "source_packet": {
+    "blob": "a451f11216255d031aa6f2cf25ed3e3eaa06a127",
+    "bytes": 1835435,
+    "sha256": "6d68ec64c8085e071c27995fa7647339f4d32a81505fa6c4dbee7792eb77810a"
+  },
+  "current_applicability": {
+    "blob": "a465457dbd1c5cbb84f13a78cee8c39a2cb5006b",
+    "commit": "0d2d7faafe2b44680cda85da2151c3aafcadd4f2",
+    "existing_exact": 4,
+    "new_absent": 2
+  },
+  "all_source_member_pins": 37,
+  "all_applicability_member_pins": 9,
+  "independent_exact_forward_patch_files": 6,
+  "changed_lines": 410,
+  "root_read_scope": [
+    "complete patch and ten actual-entry test definitions",
+    "complete changed attempt and collector/caller functions",
+    "shared budget implementation and real CompactTask entry",
+    "real fixture construction and relevant event/response helper blocks",
+    "whole AGENTS rules and normal gate contract"
+  ],
+  "behavior": "Charge observed Completed synchronously before cancellable event delivery; preserve original invalid-shape Fatal; retain secondary budget failure as synchronous tracing diagnostic; remove old success-only duplicate accounting",
+  "qualifications": [
+    "No Rust compiler or normal gates have yet run on this new source",
+    "Diagnostic logging is not guaranteed durable secondary-error storage",
+    "Rollout budget does not describe all provider billing or monetary charges",
+    "No Completed means no fabricated usage",
+    "Independent current-source core/full/fix/fmt gates required; fixed448 experiment unchanged"
+  ],
+  "new_existing_repo_test_instances": 10,
+  "new_canonical_coverage_credit": 0
+}
