@@ -25,6 +25,7 @@ mod cognitive_revision_native;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
+mod durability;
 mod framing;
 mod h7_feedback;
 mod h7_runtime;

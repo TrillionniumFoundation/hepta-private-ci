@@ -262,10 +262,10 @@ impl CognitiveStore {
             #[cfg(not(windows))]
             {
                 std::fs::File::open(&candidate)
-                    .and_then(|file| file.sync_all())
+                    .and_then(|file| crate::durability::sync_all(&file))
                     .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
                 std::fs::File::open(&canonical_root)
-                    .and_then(|directory| directory.sync_all())
+                    .and_then(|directory| crate::durability::sync_all(&directory))
                     .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             }
             #[cfg(windows)]

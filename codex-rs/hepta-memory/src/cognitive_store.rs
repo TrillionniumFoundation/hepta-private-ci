@@ -1694,11 +1694,11 @@ pub(crate) fn publish_active_database(
     let result = (|| {
         file.write_all(file_name.as_bytes()).map_err(unavailable)?;
         file.write_all(b"\n").map_err(unavailable)?;
-        file.sync_all().map_err(unavailable)?;
+        crate::durability::sync_all(&file).map_err(unavailable)?;
         fs::rename(&temporary, &pointer).map_err(unavailable)?;
         #[cfg(not(windows))]
         File::open(root)
-            .and_then(|directory| directory.sync_all())
+            .and_then(|directory| crate::durability::sync_all(&directory))
             .map_err(unavailable)?;
         #[cfg(windows)]
         SqliteConfig::sync_private_recovery_directory(root).map_err(unavailable)?;
