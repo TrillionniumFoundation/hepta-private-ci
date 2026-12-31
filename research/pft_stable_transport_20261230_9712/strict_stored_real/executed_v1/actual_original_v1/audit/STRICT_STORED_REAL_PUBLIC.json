@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.joint-scale.strict-stored-real.v1",
+  "status": "evaluated",
+  "audit_freeze_sha256": "30a670bb20c18b7476432bb4863089af65ccafbd9ffa8e2ddeb75d05e2d978f1",
+  "original_artifact_sha256": {
+    "input": "e50855d23abb9c3e69af82bada9d10b4a902abe808794efdd8e2ad1f82a73592",
+    "input_manifest": "d5100e2448079a733856c23e1a584c63e2b8979d19a3f0f1d186a8ce6aaf1fa4",
+    "protocol": "0609046a97db2bb0aff7c5ab42ff213382f828871a74ff0614d53d3cd6c1b239",
+    "source_manifest": "ee21f45ea84ede19bf63448487365e7158e3fdf54a838f6bbae4f562c1cd483d",
+    "seal": "1b0b2b811e6233bab1b5ab0abba6c6554f945c7be254edb66c1805087d3164f3",
+    "candidate": "45c1ea6c5aaa838b2c709e85dbbaab25ccd04129b92a3d514248bf82ea48e80c",
+    "analytic": "e698ea5a5e3697c9ce0dadb83aef0fe3c3d763f79706df6661b82b50fc728b19",
+    "result": "ed0b71c82ee5249d91d657635b47e115231dc4f4898a98314e453224a3b369ee",
+    "candidate_manifest": "6616a9e00a3eae306dd9ffbf357574f88650264e69018e0ed488caac68f75733"
+  },
+  "all_six_probability_admissions": true,
+  "all_six_strict_argmax": true,
+  "native_Torch_forwards": 0,
+  "new_candidates": 0,
+  "optimizations": 0,
+  "private_data_previously_exposed": true,
+  "actual_npz_files_loaded": 3,
+  "scope": "Exact-real scorer at captured F32 H1 with sealed stored fields; encoder, LayerNorm recomputation and native replay excluded.",
+  "physical_field_scope": "Assembled ten-field construction snapshot, not a claim about native-applied buffers.",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "physical_norms": {
+    "body_update": {
+      "lower_decimal": "41.204039722425313872",
+      "upper_decimal": "41.204039722425313873",
+      "outward_verified": true
+    },
+    "head_update": {
+      "lower_decimal": "27.019673505965218650",
+      "upper_decimal": "27.019673505965218651",
+      "outward_verified": true
+    },
+    "joint_update": {
+      "lower_decimal": "49.273072218161533135",
+      "upper_decimal": "49.273072218161533136",
+      "outward_verified": true
+    },
+    "old_physical_body": {
+      "lower_decimal": "19.578540172977251772",
+      "upper_decimal": "19.578540172977251773",
+      "outward_verified": true
+    },
+    "old_physical_head": {
+      "lower_decimal": "0.416493967408040793",
+      "upper_decimal": "0.416493967408040794",
+      "outward_verified": true
+    },
+    "relative_body": {
+      "lower_decimal": "2.104551174826408682",
+      "upper_decimal": "2.104551174826408683",
+      "outward_verified": true
+    },
+    "relative_head": {
+      "lower_decimal": "64.874105318058393940",
+      "upper_decimal": "64.874105318058393941",
+      "outward_verified": true
+    },
+    "relative_joint_block": {
+      "lower_decimal": "64.908232732574036763",
+      "upper_decimal": "64.908232732574036764",
+      "outward_verified": true
+    }
+  },
+  "changed_field_words": {
+    "base_ln_weight": 0,
+    "base_ln_bias": 0,
+    "base_w1": 586752,
+    "base_b1": 0,
+    "a1": 0,
+    "b1": 0,
+    "base_w3": 764,
+    "base_b3": 0,
+    "a3": 0,
+    "b3": 0
+  },
+  "unchanged_other_eight_fields": true,
+  "original_design_target_floor_6_passed": false,
+  "original_design_target_minimum": {
+    "lower_decimal": "5.999999999999996447",
+    "upper_decimal": "5.999999999999996448",
+    "outward_verified": true
+  },
+  "counts": {
+    "selected_F64_products": 24643584,
+    "selected_F64_additions": 24643584,
+    "selected_activation_tail_bounds": 32088,
+    "unselected_exact_base_products": 129024,
+    "exact_A1_projection_products": 64512,
+    "exact_B1_combination_products": 336,
+    "gelu_interval_calls": 168,
+    "selected_exact_head_products": 32088,
+    "unselected_head_interval_products": 168,
+    "negative_exponential_endpoint_calls": 84,
+    "completed_interval_graph_groups": 6
+  },
+  "stored_selected_preactivation_minimum": {
+    "lower_decimal": "5.999999809027876056",
+    "upper_decimal": "5.999999809313525885",
+    "outward_verified": true
+  },
+  "sequential_linear_error_upper": {
+    "lower_decimal": "0.000000000142824914",
+    "upper_decimal": "0.000000000142824915",
+    "outward_verified": true
+  },
+  "groups": [
+    {
+      "group": 0,
+      "probability": {
+        "lower_decimal": "0.900979110591162014",
+        "upper_decimal": "0.901020564064152498",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    },
+    {
+      "group": 1,
+      "probability": {
+        "lower_decimal": "0.900979160608371918",
+        "upper_decimal": "0.901020614062723812",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    },
+    {
+      "group": 2,
+      "probability": {
+        "lower_decimal": "0.900979273284799832",
+        "upper_decimal": "0.901020726697163574",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    },
+    {
+      "group": 3,
+      "probability": {
+        "lower_decimal": "0.900979255854066658",
+        "upper_decimal": "0.901020709272925852",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    },
+    {
+      "group": 4,
+      "probability": {
+        "lower_decimal": "0.900979059194126536",
+        "upper_decimal": "0.901020512686269790",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    },
+    {
+      "group": 5,
+      "probability": {
+        "lower_decimal": "0.900978944919923939",
+        "upper_decimal": "0.901020398454650722",
+        "outward_verified": true
+      },
+      "at_least_nine_tenths": true,
+      "strictly_below_nine_tenths": false,
+      "strict_target_argmax": true
+    }
+  ],
+  "bound_bytes_unchanged": true,
+  "internal_audit_cost": {
+    "wall_seconds": 9.880696255999965,
+    "cpu_seconds": 9.431723376,
+    "peak_rss_kib": 95456,
+    "scope": "After imports through final byte checks; outer process costs recorded separately."
+  },
+  "private_witness_sha256": "61ec742933b9a841d8808bd4ef43eec950f3a07d8b6c59aecd91e5aad396cba5"
+}
