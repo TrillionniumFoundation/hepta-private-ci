@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.affine-ledger.readonly-root-review.v1",
+  "status": "accepted_for_one_bounded_actual",
+  "source_freeze_sha256": "b393d473b2feaecf4c2fc836971a4aa3b911514010cd843cc538d4411663a6dc",
+  "source_freeze_bytes": 5697,
+  "all_16_freeze_files_match": true,
+  "reviewed_full_sources": [
+    "readonly_binding.py",
+    "readonly_experiment.py",
+    "run_readonly_ledger.py",
+    "run_readonly_operator.py",
+    "build_metadata_profile_v1.py",
+    "test_readonly_binding_v1.py",
+    "synthetic_binding_fixture.py"
+  ],
+  "reviewed_protocols": [
+    "READONLY_ADAPTER_PROTOCOL_V1_ZH.md",
+    "READONLY_BINDING_RESULTS_V1_ZH.md"
+  ],
+  "core_and_API_reviewed_previously": true,
+  "actual_calls_authorized": 1,
+  "expected_logical_shards": 4,
+  "expected_batch_preparations": 6,
+  "expected_CLI_calls": 3,
+  "expected_CLI_operations": 12,
+  "expected_exact_comparisons": 11,
+  "expected_decoded_archives": 1,
+  "expected_decoded_members": [
+    "C",
+    "D"
+  ],
+  "expected_NPZ_files_raw_hashed": 3,
+  "candidate_constructions": 0,
+  "model_forwards": 0,
+  "optimizer_calls": 0,
+  "network_experiments": 0,
+  "qualifier_not_rerun": true,
+  "scope": "One fixed geometry envelope reconciliation, no model training or historical weight recovery",
+  "outcome": null
+}

@@ -1,0 +1,515 @@
+{
+  "cases": [
+    {
+      "captured_stdout": "{\"status\": \"failed\", \"exit_code\": null}\n",
+      "fake_kill_calls": [],
+      "fake_poll_calls": 0,
+      "fake_wait_timeouts": [],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12174,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_handle_available": false,
+        "child_terminal_confirmed": false,
+        "cleanup_attempted": false,
+        "cleanup_completed": false,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 0,
+        "cleanup_poll_completed": 0,
+        "cleanup_process_group_missing": false,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 0,
+        "cleanup_wait_completed": 0,
+        "error": "synthetic Popen failure",
+        "error_type": "OSError",
+        "model_forwards": 0,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-start_failure",
+        "request_sha256": "5f340ba2aac968b8e890e5f9848b3933562a935964e0b2bab52ed1b2bb3098f6",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "failed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 0,
+        "subprocess_started": 0,
+        "terminal_unknown": false,
+        "whole_child_cost": {
+          "complete_child_cost_available": true,
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.0,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": 0,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.0021262669997668127
+        }
+      },
+      "scenario": "start_failure",
+      "status": "passed"
+    },
+    {
+      "captured_stdout": "{\"status\": \"failed\", \"exit_code\": null}\n",
+      "fake_kill_calls": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "fake_poll_calls": 1,
+      "fake_wait_timeouts": [
+        5
+      ],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12185,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_handle_available": true,
+        "child_terminal_confirmed": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_exit_code": -9,
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 1,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 1,
+        "cleanup_wait_completed": 1,
+        "error": "synthetic communication failure",
+        "error_type": "OSError",
+        "hard_termination_confirmed": true,
+        "model_forwards": 0,
+        "partial_child_work_may_be_unknown": true,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-live_communication_error",
+        "request_sha256": "cc8c7f836b64cacc43dfe57330d481e173602580ee525a453bf8c3d6a32c93a3",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "failed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 0,
+        "subprocess_started": 1,
+        "terminal_unknown": false,
+        "whole_child_cost": {
+          "complete_child_cost_available": true,
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.0,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": 0,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.00032079199991130736
+        }
+      },
+      "scenario": "live_communication_error",
+      "status": "passed"
+    },
+    {
+      "captured_stdout": "{\"status\": \"failed\", \"exit_code\": null}\n",
+      "fake_kill_calls": [],
+      "fake_poll_calls": 1,
+      "fake_wait_timeouts": [
+        5
+      ],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12175,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_handle_available": true,
+        "child_terminal_confirmed": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_exit_code": 0,
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 1,
+        "cleanup_wait_completed": 1,
+        "error": "synthetic communication failure",
+        "error_type": "OSError",
+        "hard_termination_confirmed": false,
+        "model_forwards": 0,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-already_exited",
+        "request_sha256": "11d59ca56d83f1563b599575e9ec97dac841148fc439e3574e52f36a3295db6e",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "failed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 0,
+        "subprocess_started": 1,
+        "terminal_unknown": false,
+        "whole_child_cost": {
+          "complete_child_cost_available": true,
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.0,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": 0,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.00031205900086206384
+        }
+      },
+      "scenario": "already_exited",
+      "status": "passed"
+    },
+    {
+      "captured_stdout": "{\"status\": \"failed\", \"exit_code\": null}\n",
+      "fake_kill_calls": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "fake_poll_calls": 1,
+      "fake_wait_timeouts": [
+        5
+      ],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12178,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_handle_available": true,
+        "child_terminal_confirmed": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_exit_code": 0,
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": true,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 1,
+        "cleanup_wait_completed": 1,
+        "error": "aggregate child wall limit exceeded",
+        "error_type": "TimeoutError",
+        "hard_termination_confirmed": false,
+        "model_forwards": 0,
+        "partial_child_work_may_be_unknown": true,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-timeout_kill_race",
+        "request_sha256": "896f427131ced08827d19a0002252d368982044e6626f9a8905bb6c839b6d8ab",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "failed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 0,
+        "subprocess_started": 1,
+        "terminal_unknown": false,
+        "wall_timeout_observed": true,
+        "whole_child_cost": {
+          "complete_child_cost_available": true,
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.0,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": 0,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.001948455001183902
+        }
+      },
+      "scenario": "timeout_kill_race",
+      "status": "passed"
+    },
+    {
+      "captured_stdout": "{\"status\": \"failed\", \"exit_code\": null}\n",
+      "fake_kill_calls": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "fake_poll_calls": 1,
+      "fake_wait_timeouts": [
+        5
+      ],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12176,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_handle_available": true,
+        "child_terminal_confirmed": false,
+        "cleanup_attempted": true,
+        "cleanup_completed": false,
+        "cleanup_errors": [
+          {
+            "error_type": "PermissionError",
+            "stage": "kill"
+          },
+          {
+            "error_type": "TimeoutExpired",
+            "stage": "wait"
+          }
+        ],
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 1,
+        "cleanup_wait_completed": 0,
+        "error": "synthetic communication failure",
+        "error_type": "OSError",
+        "model_forwards": 0,
+        "partial_child_work_may_be_unknown": true,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-cleanup_unknown",
+        "request_sha256": "55e62650d09310d5d3a69827022dec407b1d270a9f97520050ccd8e1524d41b0",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "failed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 0,
+        "subprocess_started": 1,
+        "terminal_unknown": true,
+        "whole_child_cost": {
+          "complete_child_cost_available": false,
+          "cpu_system_seconds": null,
+          "cpu_user_seconds": null,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": null,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.0004955590011377353
+        }
+      },
+      "scenario": "cleanup_unknown",
+      "status": "passed"
+    },
+    {
+      "captured_stdout": "{\"status\": \"completed\", \"exit_code\": 0}\n",
+      "fake_kill_calls": [],
+      "fake_poll_calls": 1,
+      "fake_wait_timeouts": [
+        5
+      ],
+      "mock_only": true,
+      "operator_receipt": {
+        "artifacts": {
+          "AGGREGATE_RESULTS.public.json": {
+            "bytes": 108,
+            "sha256": "57b4faa327a67f1e89fc82c80c8382ed4eaab31bce55a79b7fbe0d12dbed569c"
+          },
+          "CHILD_STDERR.private.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CHILD_STDOUT.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "automatic_science_retry": false,
+        "bootstrap_bytes_read": 12177,
+        "bootstrap_file_reads_attempted": 2,
+        "bootstrap_file_reads_completed": 2,
+        "candidate_constructions": 0,
+        "child_counts": {
+          "actual_core_calls": 0,
+          "mock_only": true
+        },
+        "child_handle_available": true,
+        "child_status": "bounded_all_feasible_kappa_storage_family",
+        "child_terminal_confirmed": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_exit_code": 0,
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_timeout_seconds": 5,
+        "cleanup_wait_attempted": 1,
+        "cleanup_wait_completed": 1,
+        "exit_code": 0,
+        "hard_termination_confirmed": false,
+        "model_forwards": 0,
+        "profile": {
+          "address_space_bytes": 536870912,
+          "cpu_seconds": 30,
+          "cpus": 1,
+          "file_bytes": 67108864,
+          "threads": 1,
+          "wall_seconds": 40
+        },
+        "real_NPZ_reads": 0,
+        "request_id": "synthetic-cleanup-normal_completed",
+        "request_sha256": "a0a31e4ba180b7574b12ece35db592dea069db36852d83ef7810b3a0dbf2cb7f",
+        "runner_source_sha256": "f36202cbbd9c80807732cc7a85d0e178a84ffeef3cba02a1298e36ca8f66b7e8",
+        "schema": "hepta.all-kappa-storage.aggregate-operator.v2",
+        "status": "completed",
+        "subprocess_attempted": 1,
+        "subprocess_completed": 1,
+        "subprocess_started": 1,
+        "terminal_unknown": false,
+        "whole_child_cost": {
+          "complete_child_cost_available": true,
+          "cpu_system_seconds": 0.0,
+          "cpu_user_seconds": 0.0,
+          "observed_reaped_child_usage": {
+            "cpu_system_seconds": 0.0,
+            "cpu_user_seconds": 0.0,
+            "peak_rss_kib": 0
+          },
+          "peak_rss_kib": 0,
+          "scope": "operator wall through bounded cleanup; unreconciled child CPU/RSS remain null; inner time is nested",
+          "wall_seconds": 0.0009759450003912207
+        }
+      },
+      "scenario": "normal_completed",
+      "status": "passed"
+    }
+  ],
+  "inner_wall_seconds": 0.017232291000254918,
+  "old_22_mathematical_controls_rerun": false,
+  "old_23_binding_controls_rerun": false,
+  "schema": "hepta.all-kappa-storage.operator-v2-cleanup-controls.v1",
+  "scope": "full operator main with mocked Popen/process/killpg; no actual child or core calls",
+  "status": "passed",
+  "work": {
+    "NPZ_reads": 0,
+    "actual_child_processes_started": 0,
+    "actual_core_calls": 0,
+    "candidate_constructions": 0,
+    "cases_attempted": 6,
+    "cases_completed": 6,
+    "cases_failed": 0,
+    "cases_passed": 6,
+    "mock_Popen_calls": 6,
+    "mock_main_calls": 6,
+    "model_forwards": 0
+  }
+}

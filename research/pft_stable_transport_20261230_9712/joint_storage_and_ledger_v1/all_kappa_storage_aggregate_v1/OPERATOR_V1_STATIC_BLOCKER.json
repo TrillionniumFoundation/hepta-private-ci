@@ -1,0 +1,21 @@
+{
+  "V1_23_controls_passed_but_did_not_cover_this_path": true,
+  "V1_actual_executions": 0,
+  "V1_source": {
+    "bytes": 7060,
+    "sha256": "492a1b170952a70ec8c57e63768eef3d6b2091b24d441d115fdc7caedddac8c1"
+  },
+  "V2_source": {
+    "bytes": 9913,
+    "sha256": "64ca23e486dfe3ab7c3f23d34f7324a830064b22beb50149d6af1ea61bdc601c"
+  },
+  "V2_supplemental_controls": {
+    "bytes": 18231,
+    "sha256": "046bddb7257804d917e5945f9ad454277ca961e44961dc0340c448b6720fbe88"
+  },
+  "correction": "unified finally cleanup with bounded wait, race-safe reap, explicit terminal_unknown and null incomplete child CPU/RSS",
+  "final_root_review_pending": true,
+  "finding": "V1 generic BaseException path did not stop/reap a still-running child; timeout kill race could also skip reap.",
+  "reported_by": "root_source_review",
+  "schema": "hepta.all-kappa-storage.operator-static-blocker.v1"
+}
