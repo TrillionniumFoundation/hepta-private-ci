@@ -1,0 +1,134 @@
+--- 525e873/.github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml
++++ 632d43a/.github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml
+@@ -3,7 +3,7 @@
+ on:
+   push:
+     branches:
+-      - research/cell-bundle-journal-qualification-20261230-b949
++      - research/cell-bundle-journal-qualification-r2-20261230-b949
+     paths:
+       - .github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml
+       - research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json
+@@ -19,7 +19,7 @@
+   exact-source:
+     if: >-
+       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+-      github.ref == 'refs/heads/research/cell-bundle-journal-qualification-20261230-b949'
++      github.ref == 'refs/heads/research/cell-bundle-journal-qualification-r2-20261230-b949'
+     runs-on: ubuntu-24.04
+     timeout-minutes: 120
+     defaults:
+@@ -111,9 +111,9 @@
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          python3 scripts/hepta_ci_history.py --commit "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+-          test "$(git rev-parse d18ca70d53e19ff87f9942ba70e70a3058dc5885^{commit})" = "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+-          git rev-parse d18ca70d53e19ff87f9942ba70e70a3058dc5885 d18ca70d53e19ff87f9942ba70e70a3058dc5885^{tree} > "$QUALIFICATION_OUT/PRODUCTION_BASE.txt"
++          python3 scripts/hepta_ci_history.py --commit "04c4b740a34e294cb0353386d0b2427889efffdc"
++          test "$(git rev-parse 04c4b740a34e294cb0353386d0b2427889efffdc^{commit})" = "04c4b740a34e294cb0353386d0b2427889efffdc"
++          git rev-parse 04c4b740a34e294cb0353386d0b2427889efffdc 04c4b740a34e294cb0353386d0b2427889efffdc^{tree} > "$QUALIFICATION_OUT/PRODUCTION_BASE.txt"
+           python3 scripts/hepta_ci_history.py --commit "$HEPTA_FORMAT_BASE"
+           test "$(git rev-parse "$HEPTA_FORMAT_BASE^{commit}")" = "$HEPTA_FORMAT_BASE"
+           git rev-parse "$HEPTA_FORMAT_BASE" "$HEPTA_FORMAT_BASE^{tree}" > "$QUALIFICATION_OUT/FORMAT_BASE.txt"
+--- 525e873/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py
++++ 632d43a/scripts/hepta_cell_bundle_journal_ubuntu_qualification.py
+@@ -21,9 +21,9 @@
+ import hepta_ci_exec as execution
+ 
+ REPOSITORY = full.REPOSITORY
+-BRANCH = "refs/heads/research/cell-bundle-journal-qualification-20261230-b949"
+-PRODUCTION_BASE = "d18ca70d53e19ff87f9942ba70e70a3058dc5885"
+-PRODUCTION_TREE = "58f3d19166a0fe4008387778bbf375add24540bf"
++BRANCH = "refs/heads/research/cell-bundle-journal-qualification-r2-20261230-b949"
++PRODUCTION_BASE = "04c4b740a34e294cb0353386d0b2427889efffdc"
++PRODUCTION_TREE = "60dd0fdfe99d8a3223d09b41683c5c86cba22dcf"
+ FORMAT_BASE = "1c8fd07d2ebb044cb909b44277afbf24723068c4"
+ SCHEMA = "hepta.cell-bundle-journal-qualification.v1"
+ SCOPE = "bundle-owner-file-witness-canonical-replay-13"
+@@ -61,7 +61,7 @@
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs": "6945cb499d499d4a3d3de8ef35fea59b215c6996",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs": "d7e28c1b53c76bfcd801f91268f55fb11ae0af27",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs": "0beec915e6a932d057d323d9ce5bfbdab9b56896",
+-    "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": "45732b8923bc713fd5754d468d66ca2b9b4251e4",
++    "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": "a7290e2f050aba970ebd5628a0c70f6b27440170",
+     "codex-rs/hepta-learning-artifacts/src/lib.rs": "a09cccd3be826029f8a5767ebe66c0a3ec266c88"
+ }
+ TEST_BINARY = "codex-hepta-learning-artifacts"
+--- 525e873/research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json
++++ 632d43a/research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_REQUEST.json
+@@ -3,12 +3,12 @@
+   "status": "FROZEN_REQUEST_NOT_DISPATCHED",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "production_source": {
+-    "sha": "d18ca70d53e19ff87f9942ba70e70a3058dc5885",
+-    "tree": "58f3d19166a0fe4008387778bbf375add24540bf"
++    "sha": "04c4b740a34e294cb0353386d0b2427889efffdc",
++    "tree": "60dd0fdfe99d8a3223d09b41683c5c86cba22dcf"
+   },
+   "formatter_base": "1c8fd07d2ebb044cb909b44277afbf24723068c4",
+   "qualification_source_rule": {
+-    "direct_parent": "d18ca70d53e19ff87f9942ba70e70a3058dc5885",
++    "direct_parent": "04c4b740a34e294cb0353386d0b2427889efffdc",
+     "additions_only": [
+       ".github/workflows/hepta-cell-bundle-journal-ubuntu-qualification.yml",
+       "scripts/hepta_cell_bundle_journal_ubuntu_qualification.py",
+@@ -17,8 +17,8 @@
+       "research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_SCOPE_ZH.md"
+     ]
+   },
+-  "draft_branch": "research/cell-bundle-journal-qualification-draft-20261230-b949",
+-  "activation_branch": "research/cell-bundle-journal-qualification-20261230-b949",
++  "draft_branch": "research/cell-bundle-journal-qualification-r2-draft-20261230-b949",
++  "activation_branch": "research/cell-bundle-journal-qualification-r2-20261230-b949",
+   "activation_created": false,
+   "platform": {
+     "runner": "ubuntu-24.04",
+@@ -58,7 +58,7 @@
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_witness.rs": "6945cb499d499d4a3d3de8ef35fea59b215c6996",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_test_support.rs": "d7e28c1b53c76bfcd801f91268f55fb11ae0af27",
+     "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_codec_tests.rs": "0beec915e6a932d057d323d9ce5bfbdab9b56896",
+-    "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": "45732b8923bc713fd5754d468d66ca2b9b4251e4",
++    "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_journal_tests.rs": "a7290e2f050aba970ebd5628a0c70f6b27440170",
+     "codex-rs/hepta-learning-artifacts/src/lib.rs": "a09cccd3be826029f8a5767ebe66c0a3ec266c88"
+   },
+   "orchestration": {
+@@ -152,5 +152,17 @@
+     "incomplete_witness_requires_host_reconciliation": true,
+     "recover_does_not_repair_all_failures": true,
+     "original_current_witness_required": true
++  },
++  "predecessor_qualification": {
++    "source": "525e873a94920ab010920fb9d6cf92e0e11fcc18",
++    "run_id": 52912415100,
++    "run_attempt": 1,
++    "conclusion": "failure",
++    "tests_passed": 12,
++    "tests_failed": 1,
++    "internal_default_profile_attempts_for_failed_case": 2,
++    "evidence_commit": "9a0611623f138964cc16c541b3ea45874cfef7f6",
++    "result_not_transferred": true,
++    "source_fix": "Single illegal fixture operation ID replaced; production and all native assertions unchanged."
+   }
+ }
+--- 525e873/research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_SCOPE_ZH.md
++++ 632d43a/research/decentralized_cell_continual_20261229_b949/integration/cell_bundle_journal_20261230/JOURNAL_QUALIFICATION_SCOPE_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ ## 固定范围与状态
+ 
+-生产对象为 `d18ca70d53e19ff87f9942ba70e70a3058dc5885` / tree `58f3d19166a0fe4008387778bbf375add24540bf`，根代理已独立复核 7 个新增模块及完整原 owner/storage。资格源必须是它的直接 child，**仅新增本请求列出的 5 个 CI/说明路径**。原默认 workflow、完整七阶段 runner、nextest 配置、两个 lock、原 owner/bundle/storage 字节以及本批 8 个 Rust 路径全部按固定 blob 核验。
++生产对象为 `04c4b740a34e294cb0353386d0b2427889efffdc` / tree `60dd0fdfe99d8a3223d09b41683c5c86cba22dcf`，根代理已独立复核 7 个新增模块及完整原 owner/storage。资格源必须是它的直接 child，**仅新增本请求列出的 5 个 CI/说明路径**。原默认 workflow、完整七阶段 runner、nextest 配置、两个 lock、原 owner/bundle/storage 字节以及本批 8 个 Rust 路径全部按固定 blob 核验。
+ 
+ 本次只准备独立对象。freeze 时 **0 Rust、0 新 CI、0 模型前向、0 MCP 调用**。新增 12 个 Python 控制只验证编排门和合成日志处理；它们的实际执行结果另封存，不能计入 13 个 Rust 测试。715eeac 的实际 parser 4 项通过与 Agentd 编译失败完整原件保持独立，不使用它的通过项来代替本批执行。
+ 
+@@ -43,3 +43,9 @@
+ ## 仍未覆盖
+ 
+ 本批不是整个 artifacts crate 的完整资格，不是默认七阶段资格；不构成双 owner 原子采用、Cell state 冷恢复、原 opaque Native/Memory observation 冷重建、真实在线训练或 foundation 优势。原 bundle-only API 持久化正文不会授予 Memory/source/推理权限；本批控制不得构造公开 JSON 以绕过这些 owner。生产部署的目录及 witness 生命周期仍需原宿主集成，资格对象成功也不关闭这些缺口。
++
++## r2 后继与首次失败保持
++
++本次实际生产父为最小 fixture 修复 `04c4b740a34e294cb0353386d0b2427889efffdc`。它相对 d18 只有一个测试 operation ID 字符串与两份说明变化；原 owner/journal/witness/codec 不变。新资格再次要求原13项全部实际准入，没有删除失败项或继承旧12项结果。
++
++原525e/run52912415100的13项12通过1失败、原profile两次失败、未开始fix/fmt、0B patch，已完整封存在9a0611623f138964cc16c541b3ea45874cfef7f6。r2独立branch、父/tree、测试blob同步固定；旧525e与原workflow结果保持不动。
