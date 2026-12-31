@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.blocker-ledger.r2.v1",
   "task_date": "2026-12-30",
   "user_timezone": "America/New_York",
-  "observed_at_utc": "2026-12-31T12:53:00Z",
+  "observed_at_utc": "2026-12-31T14:28:12Z",
   "scope_document": "R2_RESEARCH_ZH.md",
   "all_original_goals_closed": false,
   "continuous_twenty_hour_claim": false,
@@ -269,7 +269,9 @@
       "actual_core_calls": null,
       "resources_released": false,
       "cancel_intent_persisted": true,
-      "cancel_delivery_confirmed": false
+      "cancel_delivery_confirmed": false,
+      "latest_observation_commit": "c61590b52aeb09022d932232c6def457936a615f",
+      "latest_observation_utc": "2026-12-31T12:43:33Z"
     },
     {
       "id": "finite_time_continuous_feedback_volterra",
@@ -329,15 +331,97 @@
       "evidence_commit": "bd508d59c00633754f6769b31a386e9f9af834db",
       "peer_review_commit": "de22aabf9b74c4b0bf1804d334792e8854d922ed",
       "execution_id": "6f37ed61-5609-4d68-8c80-bdfc545e01a2",
-      "scope": "Original drift bytes retained; fixed physical h; actual constant-clock fields16/8B target rate0.4 errors<=7.230349711e-13/5.826095693e-9. No new ODE/optimization or runtime adoption. General simultaneous drift/clock identification remains open.",
+      "scope": "Original drift bytes retained; fixed physical h; actual constant-clock fields16/8B target rate0.4 errors<=7.230349711e-13/5.826095693e-9. No new ODE/optimization or runtime adoption. A separate R11 now proves local joint rate/Fano identifiability and a finite domain; this R10 record itself remains clock-only.",
       "actual_execution_count": 1,
       "full_binary_readback": true
     },
     {
       "id": "continuous_time_state_generator",
-      "status": "scientific_source_statically_reviewed_runner_and_actual_pending",
-      "evidence_commit": "91a95f434195d249c56f75e8a0da54df0572452d",
-      "scope": "Positive shared six-hit uniformization for the unchanged36 development points. Original39 reference subtree directly compared identical. No new scientific execution; global spatial CDF bound(23) remains open."
+      "status": "actual_fixed_36_points_qualified_uniform_spatial_time_claim_obstructed",
+      "evidence_commit": "ba65f02cbb486286772e24f98bc7031063977e1c",
+      "scope": "One actual15/15-gate run,36/36 unchanged development points,6models/24tables/12cases and unchanged39saved references. Max coarser/finer total upper .008160592865385207/.001434371303147763. Full spatial/time uniform assertion is false at the boundary corner; fixed-positive-anchor all-time bound is separate and still under implementation.",
+      "scientific_source_commit": "91a95f434195d249c56f75e8a0da54df0572452d",
+      "execution_id": "d3165cf3-0b59-40fd-882f-14966d85ec46",
+      "science_seconds": 14.530555445,
+      "reference_recomputations": 0,
+      "full_archive_readback": true,
+      "plot_commit": "491a2fefec5b112a333527770b7e9c5195548401",
+      "r6_theory_commit": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+      "root_theory_review_commit": "f51ea3a1647c65c5e98db6de00784f14e757a8ac"
+    },
+    {
+      "id": "rate_variability_joint_point",
+      "status": "actual_twelve_gates_qualified_positive_J",
+      "evidence_commit": "eec777cfa6d679a6033ea17908434021160e4180",
+      "archive_commit": "2f5e9bfb4125e63c248d6b618b731c9e47c8b473",
+      "execution_id": "8a0b0201-0ab9-41a2-a4cb-fc9592e2377a",
+      "source_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+      "solves": 4,
+      "accepted_steps": 349,
+      "queries": 13,
+      "physical_observations": 4,
+      "science_seconds": 7.418750707001891,
+      "worker_reaped": true,
+      "ideal_J_positive": true,
+      "parameter_fields_written": 0,
+      "scope": "Frozen financial field and original c/s bytes. Long-run renewal Fano, not finite-window count variance or a full network task."
+    },
+    {
+      "id": "finite_joint_inverse_domain",
+      "status": "actual_saved_fraction_domain_qualified",
+      "evidence_commit": "f51ea3a1647c65c5e98db6de00784f14e757a8ac",
+      "execution_id": "8638fa24-1314-44c0-b5e0-09f7e5cc66da",
+      "source_commit": "44c55ec2c8cdaba6543fbe7aef09e7ff03fac4ae",
+      "gates_passed": 7,
+      "radius_approx": 0.000003329770035458782,
+      "clock_interval": [
+        "1",
+        "3/2"
+      ],
+      "new_ode_solves": 0,
+      "new_financial_calls": 0,
+      "new_roots": 0,
+      "parameter_fields_written": 0,
+      "wrapper_seconds": 0.014947653020499274,
+      "scope": "Every target in the exact curved open domain has unique c/s in stated rectangle. Displayed outward decimals are not admission endpoints. Joint target actual encoded fields remain a separate future qualification."
+    },
+    {
+      "id": "ctmc_boundary_corner_obstruction",
+      "status": "proved_original_uniform_claim_false",
+      "evidence_commit": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+      "root_review_commit": "f51ea3a1647c65c5e98db6de00784f14e757a8ac",
+      "error_strict_lower": "3887/160000",
+      "scope": "mu=0,x=delta,t=3delta^2/(100D), original CTMC. Does not invalidate36fixed points; does block every-x/every-small-t inference. New all-time Laplace sufficient-bound and hybrid candidates are not yet executed."
+    },
+    {
+      "id": "hia_financial_feedback_value_table",
+      "status": "actual_construction_passed_native_source_registration_unknown",
+      "evidence_commit": "eafdfed6f07f02d83f8e16de7966114b960bf360",
+      "source_commit": "4284d3f6d5516a73e86e5d87f23f03bdf9c87520",
+      "request_id": "hcsn-hia-feedback-r11-20261230-v1-construct",
+      "construction_calls": 1,
+      "independent_checks": 1,
+      "table_bytes": 26456,
+      "table_sha256": "0484458246041cad1c2c7fbbe680ff47264cc5cf394b2ff1d61111673ee95bfd",
+      "worker_seconds": 1.5546857040026225,
+      "wrapper_seconds": 1.8740510369825643,
+      "new_financial_calls": 0,
+      "new_ode_calls": 0,
+      "new_lp_calls": 0,
+      "native_calls": 0,
+      "source_registration_request": "hia_bb45482e36d9dfd8231086620652bed463307bcc4c6a1c43323064719034fb2b",
+      "source_registration_job": "1a2cc6db20e-13a23-4c9b",
+      "source_registration_completed": null,
+      "unique_registration_keys": 1,
+      "scope": "Value approximation under declared integer semantics. No context/candidate/emit/native requests after original registration UNKNOWN. No derivative/full compiler refinement/whole-network claim."
+    },
+    {
+      "id": "hia_value_tangent_and_actual_update_contract",
+      "status": "proved_scoped_independently_statically_reviewed",
+      "evidence_commit": "9cd1152601d6ef25f2545f6c3fe6b534ab1690e5",
+      "independent_review_commit": "eafdfed6f07f02d83f8e16de7966114b960bf360",
+      "new_science_calls": 0,
+      "scope": "Continuous value, continuous tangent and actual quantized program separated; Ito-Tanaka junctions, rank-one instantaneous covariance, actual-byte descent and endpoint gates. Full-network constants and native tangent field remain open."
     }
   ],
   "cross_branch": {
@@ -347,9 +431,12 @@
     "reexecuted": false
   },
   "theta": {
-    "commit": "37ee177fd7c82eb88a614c54564b9ec77f15bbfe",
-    "detailed_audit": "user private saved report",
-    "new_experiments": 0
+    "commit": "01a73b26cdf66c313f3e44dbd32377f618b67e93",
+    "detailed_audit": "Private Library HCSN_Theta_Interface_Audit_01a73b26_20261231_ZH.md",
+    "reviewed_full_sources": 4,
+    "index_files_partially_read": 2,
+    "new_experiments": 0,
+    "private_manuscript_body_published_here": false
   },
   "concurrent_program_cell": {
     "commit": "45441a2417dfdabac4acd086cc708d1e2d2f9c19",
@@ -405,5 +492,41 @@
     "all_exact": true,
     "seconds": 7.8583815559977666,
     "new_scientific_executions": 0
+  },
+  "hcsn_subtree_latest": {
+    "commit": "305348a50f1679a5c3e1c618a7143ae3824d9773",
+    "blobs": 2492,
+    "bytes": 192778438,
+    "top_level_directories": 146,
+    "root_files": 3,
+    "top_level_entries": 149,
+    "recursive_tree_truncated": false,
+    "all_source_lines_reviewed": false,
+    "evidence_commit": "1f59c0e976bf9e36061798a980b1ee39adcabe4a"
+  },
+  "concurrent_pft_latest": {
+    "commit": "9dca78b58e13f1caa854edbb44e876f1a9030ef8",
+    "branch": "research/pft-joint-transport-20261229-9712",
+    "read_only": true,
+    "full_sources_read": 7,
+    "parent_model_parameters": 321908995,
+    "original_model_loads": 2,
+    "original_forwards": 98,
+    "independent_holdout": 0,
+    "private_tensor_checks_by_original_thread": 491,
+    "new_root_forwards": 0,
+    "scope": "Protected-head conditional KL and observed features; not arbitrary full-weight identification or independent generalization."
+  },
+  "concurrent_stem_latest": {
+    "commit": "a65dd6cc691861bca1e7d541d765164e013ce85e",
+    "read_only": true,
+    "episodes": 2560,
+    "mirror_pairs": 1280,
+    "original_actor_count": 14,
+    "fixed_original_gates_pass": false,
+    "simultaneous_retention_pass": false,
+    "adopted": false,
+    "new_root_science": 0,
+    "scope": "Belief-organ atomic history and NLL regret checked at source/result scope; regret is not decision-retention guarantee. Two old gates still fail. Prefix validation is O(m*T^2) total."
   }
 }
