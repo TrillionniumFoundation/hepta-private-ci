@@ -1,0 +1,123 @@
+{
+  "analog": {
+    "analogue_delta_max_error": 1.0180745135812685e-13,
+    "kernel_max_error": 0.0,
+    "minimum": 0.1965328858804677,
+    "outputs": 1024,
+    "pulses": 64,
+    "side_channel_versus_original_max_error": 0.0001399401582045101,
+    "size": "0.1B",
+    "uncompensated_max_error": 1.3014093301771958
+  },
+  "compiler": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+  "kernel": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+  "lane": "f6d5f4e7d4896cca2b7bd728a49193b55799c98639322b26f7e880b92cac630b",
+  "packing": {
+    "bytes": 1024,
+    "entries": 512,
+    "equal_branch_outputs": 16384,
+    "fractional_input_failure": true
+  },
+  "rollback": {
+    "dense": {
+      "paired_checkpoint_equal": true,
+      "parameter_only_max_error": 0.0
+    },
+    "fold": {
+      "paired_checkpoint_equal": true,
+      "parameter_only_max_error": 1.059516268757774
+    },
+    "tiny": {
+      "paired_checkpoint_equal": true,
+      "parameter_only_max_error": 2.8012021937049756
+    }
+  },
+  "sensors": [
+    {
+      "D": 1024,
+      "L": 24,
+      "analog_extra_MAC": 32800,
+      "component_bound": 0.045354646367739705,
+      "extra_dense_tail_MAC": 4194304,
+      "extra_reused_tail_upper_MAC": 2101248,
+      "fallback_error": 0.030418062574080196,
+      "hidden_extra": 9216,
+      "off_domain_rejections": 512,
+      "parameter_reuse_readout_rows": 9,
+      "physical_prefix_radius": 0.12825378774853877,
+      "rejected_bound_sqrt1p5": true,
+      "sensor_error": 0.045344575689497124,
+      "size": "0.1B",
+      "synthetic_faces": 1024
+    },
+    {
+      "D": 2048,
+      "L": 30,
+      "analog_extra_MAC": 49184,
+      "component_bound": 0.05070674368946779,
+      "extra_dense_tail_MAC": 16777216,
+      "extra_reused_tail_upper_MAC": 4202496,
+      "fallback_error": 0.03400835859637352,
+      "hidden_extra": 18432,
+      "off_domain_rejections": 512,
+      "parameter_reuse_readout_rows": 9,
+      "physical_prefix_radius": 0.20278663534661615,
+      "rejected_bound_sqrt1p5": true,
+      "sensor_error": 0.05069666525791172,
+      "size": "0.5B",
+      "synthetic_faces": 1024
+    },
+    {
+      "D": 2560,
+      "L": 38,
+      "analog_extra_MAC": 57376,
+      "component_bound": 0.05706718548937949,
+      "extra_dense_tail_MAC": 26214400,
+      "extra_reused_tail_upper_MAC": 5253120,
+      "fallback_error": 0.03827507316953971,
+      "hidden_extra": 23040,
+      "off_domain_rejections": 512,
+      "parameter_reuse_readout_rows": 9,
+      "physical_prefix_radius": 0.255167111244815,
+      "rejected_bound_sqrt1p5": true,
+      "sensor_error": 0.057057107599190804,
+      "size": "1B",
+      "synthetic_faces": 1024
+    }
+  ],
+  "smoke": {
+    "D": 64,
+    "L": 2,
+    "all_child_decisions": 24576,
+    "different_state_bytes": 0,
+    "hidden_fallback": 512,
+    "inputs": 512,
+    "mem_as_raw_rejections": 512,
+    "mem_as_raw_wrong": 0,
+    "size": "smoke",
+    "unchanged_logits": 14336
+  },
+  "stream": {
+    "alternating_tail": 3152,
+    "decisions": 249600,
+    "dense_fold_changed_error": 1.021394788248858,
+    "dense_fold_fixed_error": 1.4210854715202004e-14,
+    "minimum": {
+      "dense": 0.1914798216284479,
+      "fold": 0.1956188204751078,
+      "tiny": 0.20264527989922687
+    },
+    "standard_first": 2048,
+    "steps": 5200
+  },
+  "warm": {
+    "cases": 128,
+    "worst_tiny": [
+      -2.4740985189665237,
+      -1.375708122506052,
+      -0.6129676025002864,
+      -0.1982535741018241,
+      0.009786410087925468
+    ]
+  }
+}
