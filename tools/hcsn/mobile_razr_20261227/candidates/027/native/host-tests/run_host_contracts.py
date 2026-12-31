@@ -45,16 +45,23 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ["native-root","native-java","r4-source","parameters","output"]:p.add_argument("--"+name,type=Path,required=True)
  p.add_argument("--allow-sudo-test-child",action="store_true")
+ p.add_argument("--asan-without-lsan-for-host-ptrace",action="store_true",help="Explicit ASan/UBSan only for ptraced HOST; leak detection remains NOT_QUALIFIED")
+ p.add_argument("--synthetic-uid-for-host-tests",action="store_true",help="TEST ONLY link getuid/geteuid=10000; kernel credentials unchanged and no App admission qualification")
+ p.add_argument("--javac-via-module",action="store_true",help="Explicit real jdk.compiler module entry; never a fake compiler launcher")
+ p.add_argument("--host-jni-include",type=Path,help="Official pinned OpenJDK HOST headers; required only with explicit module mode")
  a=p.parse_args();base=a.native_root.resolve();src=base/"source";tests=base/"host-tests";r4=a.r4_source.resolve();params=a.parameters.resolve()
  out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
  report={"schema":"hepta.htp316.host-ci.v1","passed":False,"scope":"HOST synthetic contracts, not QNN/Android/device evidence","commands":[],"phone_operations":0,"qnn_backend_linked":False,"android_admission":False}
- work=Path(tempfile.mkdtemp(prefix="hepta-htp316-host-",dir="/tmp"));os.chmod(work,0o755)
- def run(label,argv,timeout=90):
+ work=Path(tempfile.mkdtemp(prefix="daf91a-razr-native-",dir="/tmp"));os.chmod(work,0o755)
+ def run(label,argv,timeout=90,env_delta=None):
   command=[str(x) for x in argv]
   row={"label":label,"argv":command,"rc":None,"started_monotonic_ns":time.monotonic_ns(),"timeout_seconds":timeout}
   report["commands"].append(row)
   stdout_path=out/(label+".stdout");stderr_path=out/(label+".stderr")
   process=None
+  command_env=None
+  if env_delta is not None:
+   command_env=dict(os.environ);command_env.update(env_delta);row["explicit_environment_changes"]=dict(env_delta)
   def terminate_owned_group():
    if process is None:return
    pgid=process.pid
@@ -77,7 +84,7 @@ def main():
    except PermissionError:row["owned_process_group_absent_observed"]=False
   try:
    with stdout_path.open("xb") as stdout,stderr_path.open("xb") as stderr:
-    process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,cwd=out,start_new_session=True)
+    process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,cwd=out,start_new_session=True,env=command_env)
     row["pid"]=process.pid;row["pgid"]=os.getpgid(process.pid)
     need(row["pgid"]==process.pid,"owned new process group required")
     try:
@@ -110,13 +117,28 @@ def main():
   report["inputs"] += [model,param,identity(jni),identity(a.native_java.resolve()),identity(Path(__file__).resolve())]
   report["inputs"] += [identity(tests/name) for name in ["fixture.h","synthetic_backend.c","contract_tests.c","owner_launcher.c","jni_fixture_access.c","HostJniContractTest.java"]]
   cc=shutil.which("gcc");need(cc,"gcc")
-  home=Path(os.environ["JAVA_HOME"]).resolve();java=home/"bin/java";javac=home/"bin/javac"
-  need((home/"include/jni.h").is_file() and (home/"include/linux/jni_md.h").is_file(),"real JDK JNI headers")
-  report["jni_headers"]=[identity(home/"include/jni.h"),identity(home/"include/linux/jni_md.h")]
-  run("gcc-version",[cc,"--version"]);run("java-version",[java,"-version"])
+  java_path=shutil.which("java");need(java_path,"actual java")
+  home=Path(os.environ.get("JAVA_HOME",str(Path(java_path).resolve().parent.parent))).resolve()
+  java=home/"bin/java"
+  if a.javac_via_module:
+   need(a.host_jni_include is not None,"explicit official HOST JNI header directory required")
+   jni_include=a.host_jni_include.resolve()
+   official={"jni.h":(76018,"99e64ebbe749e6df284f852f11b3c73f6ea97baf15120428f40f887fe0616e61"),"linux/jni_md.h":(2208,"88cb5c33e306900dd35a78d5a439087123b8e91b0986bb5acb42cc9bd2fcc42e")}
+   for name,pin in official.items():
+    header=identity(jni_include/name);need((header["bytes"],header["sha256"])==pin,"official OpenJDK HOST JNI header "+name)
+   javac=[java,"-m","jdk.compiler/com.sun.tools.javac.Main"]
+   javap=[java,"-m","jdk.jdeps/com.sun.tools.javap.Main"]
+  else:
+   need(a.host_jni_include is None,"header override requires explicit module mode")
+   jni_include=home/"include";javac=[home/"bin/javac"];javap=[home/"bin/javap"]
+   need(javac[0].is_file() and javap[0].is_file(),"actual full JDK tools required")
+  need((jni_include/"jni.h").is_file() and (jni_include/"linux/jni_md.h").is_file(),"real JDK JNI headers")
+  report["toolchain"]={"mode":"real-modules-with-official-pinned-HOST-headers" if a.javac_via_module else "installed-full-JDK","home":str(home),"java":identity(java.resolve()),"javac_entry":[str(x) for x in javac],"javap_entry":[str(x) for x in javap],"android_ndk":False}
+  report["jni_headers"]=[identity(jni_include/"jni.h"),identity(jni_include/"linux/jni_md.h")]
+  run("gcc-version",[cc,"--version"]);run("java-version",[java,"-version"]);run("javac-version",javac+["-version"])
   classes=work/"classes";headers=work/"jni";classes.mkdir();headers.mkdir()
-  run("javac",[javac,"-encoding","UTF-8","-Xlint:all","-Werror","-h",headers,"-d",classes,a.native_java.resolve(),tests/"HostJniContractTest.java"])
-  run("javap",[home/"bin/javap","-classpath",classes,"-s","org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative"])
+  run("javac",javac+["-encoding","UTF-8","-Xlint:all","-Werror","-h",headers,"-d",classes,a.native_java.resolve(),tests/"HostJniContractTest.java"])
+  run("javap",javap+["-classpath",classes,"-s","org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative"])
   report["generated_jni_headers"]=[identity(x) for x in sorted(headers.glob("*.h"))]
   original=(src/"htpa_backend_qnn.c").read_text()
   start="static int bits_equal(";end="int htpa_backend_allocate("
@@ -125,11 +147,15 @@ def main():
   extracted=work/"actual_weight_verifier.c"
   extracted.write_text('#include "htpa_backend.h"\n#include "lsq_model.h"\n#include <math.h>\n#include <string.h>\n'+body)
   report["weight_verifier_slice_sha256"]=sha(body.encode())
-  include=["-I",str(src),"-I",str(r4),"-I",str(tests),"-I",str(headers),"-I",str(home/"include"),"-I",str(home/"include/linux")]
+  include=["-I",str(src),"-I",str(r4),"-I",str(tests),"-I",str(headers),"-I",str(jni_include),"-I",str(jni_include/"linux")]
   strict=["-std=c11","-Wall","-Wextra","-Werror","-Wconversion","-Wshadow","-pedantic","-O2","-fPIC","-fno-fast-math","-ffp-contract=off"]
   run("production-jni-syntax",[cc]+strict+include+["-fsyntax-only",jni,src/"htpa_bridge.c",src/"htpa_scope.c"])
   common=[src/"htpa_bridge.c",src/"htpa_scope.c",tests/"synthetic_backend.c",extracted,params]
   flags=strict+["-Wno-misleading-indentation","-fvisibility=hidden"]+include
+  if a.synthetic_uid_for_host_tests:
+   need(not a.allow_sudo_test_child,"select synthetic UID or privileged child, never both")
+   uid_fixture=tests/"host_uid_fixture.c";report["inputs"].append(identity(uid_fixture))
+   common.append(uid_fixture);flags.append("-Wl,--wrap=getuid,--wrap=geteuid")
   run("compile-contract",[cc]+flags+[tests/"contract_tests.c"]+common+["-pthread","-lm","-o",work/"contract_tests"])
   run("compile-contract-asan",[cc]+flags+["-O1","-g","-fsanitize=address,undefined","-fno-omit-frame-pointer",tests/"contract_tests.c"]+common+["-pthread","-lm","-o",work/"contract_tests_asan"])
   library=work/"libhtpa_host_contract_fixture.so"
@@ -141,19 +167,26 @@ def main():
   run("fixture-elf",["readelf","-h","-d",library])
   report["host_fixture_library"]=identity(library);report["jni_exports"]=sorted(exports)
   prefix=[]
-  if 0<os.getuid()<10000:
+  if 0<os.getuid()<10000 and not a.synthetic_uid_for_host_tests:
    need(a.allow_sudo_test_child,"explicit sudo test-child opt-in required; production UID check unchanged")
    sudo=shutil.which("sudo");need(sudo,"sudo required for actual test UID");prefix=[sudo,"-n","--"]
-  report["uid_scope"]="Reviewed launcher drops to actual kernel HOST UID/GID 10000 before exec; no production getuid replacement; not Android App admission"
+  report["actual_host_uid"]=os.getuid();report["actual_host_euid"]=os.geteuid()
+  report["synthetic_uid_fixture"]=a.synthetic_uid_for_host_tests
+  report["actual_kernel_uid_admission_qualified"]=False
+  report["uid_scope"]=("Explicit TEST ONLY getuid/geteuid link fixture returns 10000; actual kernel credentials unchanged; no production source edit or Android App admission" if a.synthetic_uid_for_host_tests else "Reviewed launcher uses actual kernel HOST UID/GID >=10000 before exec; no production getuid replacement; not Android App admission")
   # Only this owned temporary tree is made readable/executable for the test UID.
   for owned in work.rglob("*"):
    os.chmod(owned,0o755 if owned.is_dir() or owned.suffix in ("",".so") else 0o644)
-  launcher=prefix+[str(work/"owner_launcher")]
+  launcher=[] if a.synthetic_uid_for_host_tests else prefix+[str(work/"owner_launcher")]
   run("native-contract",launcher+[str(work/"contract_tests")],45)
-  run("native-contract-asan",launcher+[str(work/"contract_tests_asan")],45)
-  run("jni-contract",launcher+[str(java),"-Xcheck:jni","-cp",str(classes),"org.trillionnium.hepta.hcsn.renewal.HostJniContractTest",str(library)],45)
   report["native_contract"]=verify_log(out/"native-contract.stdout","HOST_SYNTHETIC_CONTRACT_NOT_HARDWARE")
-  report["asan_contract"]=verify_log(out/"native-contract-asan.stdout","HOST_SYNTHETIC_CONTRACT_NOT_HARDWARE")
+  asan_label="native-contract-asan-no-lsan" if a.asan_without_lsan_for_host_ptrace else "native-contract-asan"
+  asan_env={"ASAN_OPTIONS":"detect_leaks=0"} if a.asan_without_lsan_for_host_ptrace else None
+  report["sanitizer_scope"]={"address_sanitizer":True,"undefined_behavior_sanitizer":True,"leak_detection_requested":not a.asan_without_lsan_for_host_ptrace,"leak_detection_qualified":False,"explicit_host_ptrace_variant":a.asan_without_lsan_for_host_ptrace}
+  run(asan_label,launcher+[str(work/"contract_tests_asan")],45,env_delta=asan_env)
+  report["asan_contract"]=verify_log(out/(asan_label+".stdout"),"HOST_SYNTHETIC_CONTRACT_NOT_HARDWARE")
+  report["sanitizer_scope"]["leak_detection_qualified"]=not a.asan_without_lsan_for_host_ptrace
+  run("jni-contract",launcher+[str(java),"-Xcheck:jni","-cp",str(classes),"org.trillionnium.hepta.hcsn.renewal.HostJniContractTest",str(library)],45)
   report["jni_contract"]=verify_log(out/"jni-contract.stdout","HOST_SYNTHETIC_JNI_NOT_HARDWARE")
   jni_err=(out/"jni-contract.stderr").read_text()
   need("WARNING in native method" not in jni_err and "FATAL ERROR in native method" not in jni_err,"checked JNI clean")

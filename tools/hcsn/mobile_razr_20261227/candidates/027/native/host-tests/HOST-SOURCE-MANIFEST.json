@@ -1,84 +1,367 @@
 {
-  "schema": "hepta.htp316.native-host-source-manifest.v2",
-  "canonical_directory": "tools/hcsn/mobile_razr_20261227/candidates/027/native/host-tests",
-  "actual_execution": "NOT_EXECUTED",
-  "cloud_git_readback_complete": true,
-  "files": [
+  "actual_host_euid": 1000,
+  "actual_host_uid": 1000,
+  "actual_qnn_execution": false,
+  "android_ndk_build_executed": false,
+  "asan_ubsan_summary": {
+    "checks": 1028,
+    "fixture": "HOST_SYNTHETIC_CONTRACT_NOT_HARDWARE",
+    "host_uid": 10000,
+    "live_backends": 0,
+    "passed": true,
+    "receipts": 253,
+    "summary": true
+  },
+  "business_qualified": false,
+  "canonical_prefix": "tools/hcsn/mobile_razr_20261227/candidates/027/native",
+  "default_real_uid_and_lsan_route_preserved": true,
+  "evidence": [
     {
-      "name": "fixture.h",
-      "git_blob": "f678ea2c9f1b099c2fc758275f6fff08639d561a",
-      "bytes": 514
+      "bytes": 28978,
+      "git_blob": "32c4537d98be91d3b7c4042d4c81a11c8d1b0006",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/RESULT.json",
+      "sha256": "6456ac0709a8e63f2dd10a8d4b2493d5d7f9bcc05ec286c683ca7edf0dec2839"
     },
     {
-      "name": "synthetic_backend.c",
-      "git_blob": "cccd7e03f7e3254226ee79b2c7b2f2d0968d5273",
-      "bytes": 5112
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-contract-asan.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "name": "contract_tests.c",
-      "git_blob": "a2af9c5cbb44bf8725801a2a0a6f731210dc1dd6",
-      "bytes": 11045
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-contract-asan.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "name": "owner_launcher.c",
-      "git_blob": "5a89f833715cda440cb9667502dbb4b467edd10d",
-      "bytes": 670
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-contract.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "name": "jni_fixture_access.c",
-      "git_blob": "933799268ce4b4b2d0d838d8dd9fa38ced6de142",
-      "bytes": 1336
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-contract.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "name": "HostJniContractTest.java",
-      "git_blob": "36b5858b3560b97ff368fd843614c334c3f25679",
-      "bytes": 5200
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-owner-launcher.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "name": "run_host_contracts.py",
-      "git_blob": "29ad4c003e86de9242009865857b174eac84aa14",
-      "bytes": 12995
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/compile-owner-launcher.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/fixture-elf.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2527,
+      "git_blob": "6987ee576a1e9417cd5225aea00a69ae1c9a8705",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/fixture-elf.stdout",
+      "sha256": "aebabe79b8d6b173c8c4847c697dc758c328c556a9d290d283ffc1027fc07087"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/fixture-jni-exports.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 995,
+      "git_blob": "54cef58a7582b13a389032ef96e076704c6876bb",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/fixture-jni-exports.stdout",
+      "sha256": "ecb31dfea1189b22cb92a49ce1a08d763c5c5934a45b4846e303c3e2e8c798ff"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/gcc-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 232,
+      "git_blob": "7bf40360cf8e908c54e6711eb3906764008d7487",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/gcc-version.stdout",
+      "sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81"
+    },
+    {
+      "bytes": 187,
+      "git_blob": "87e6a42a2c411d95e332b9b58ee71a74c2647abc",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/java-version.stderr",
+      "sha256": "7cea7abc426b4798f1681847a714bf52182e4f83645f97903beb017efb22b4b6"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/java-version.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javac-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16,
+      "git_blob": "ec3b136efd53f2826f87f9e283097e99d8b06943",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javac-version.stdout",
+      "sha256": "d35d6e22bfef079db45f8e4fd84d56657644043b3f81b329155ad5f2af5873ac"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javac.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javap.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1061,
+      "git_blob": "996cc2d5f391fe79e1669759c814c8de828f0b46",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/javap.stdout",
+      "sha256": "138f341428523f01f673bb77c7e7c15c68351062dd24afadf303c84fa2aad2cf"
+    },
+    {
+      "bytes": 83,
+      "git_blob": "0aa205affeb235f378db491a23ad51a1d7a5b27c",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/jni-contract.stderr",
+      "sha256": "d96ee69cb8817bd96f5bb25751492bbdbadad55c23048e655e599aaaba448f45"
+    },
+    {
+      "bytes": 92965,
+      "git_blob": "421726d2f4fae105c1c399b56385b7d185792d4b",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/jni-contract.stdout",
+      "sha256": "bed645331d464e46b614fcb14b4b9d7d4a746d9bfaaadbb3ba882cc06d5a5456"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/link-host-jni-fixture.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/link-host-jni-fixture.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 83,
+      "git_blob": "0aa205affeb235f378db491a23ad51a1d7a5b27c",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/native-contract-asan-no-lsan.stderr",
+      "sha256": "d96ee69cb8817bd96f5bb25751492bbdbadad55c23048e655e599aaaba448f45"
+    },
+    {
+      "bytes": 581400,
+      "git_blob": "cf8fd8625071b8809a60bf28cdc3391f6389a8c7",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/native-contract-asan-no-lsan.stdout",
+      "sha256": "6ef9f96ceb1b331d91fb94f33f0a9d929e4aecbda8ec859bae1f0eb7d9e776c5"
+    },
+    {
+      "bytes": 83,
+      "git_blob": "0aa205affeb235f378db491a23ad51a1d7a5b27c",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/native-contract.stderr",
+      "sha256": "d96ee69cb8817bd96f5bb25751492bbdbadad55c23048e655e599aaaba448f45"
+    },
+    {
+      "bytes": 581400,
+      "git_blob": "dbeb04521257912fe42c345db9944e2ce4fd1b85",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/native-contract.stdout",
+      "sha256": "7511aae6e39c9c9cd81d116fcc61cbe1e8239e1407b89b76a62a17dcedb3a2cc"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/production-jni-syntax.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/production-jni-syntax.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "superseded_runner_blob": "ec1a0e4fcc9911075d88560c30276522b783595e",
-  "changes": [
-    "Runner uses actual process session/group per command and immutable per-command timeout.",
-    "Runner retains stdout/stderr files and SHA256/counts in finally, including timeout and command failure.",
-    "Only explicitly authorized sudo test children use sudo kill of their own start_new_session group; termination command and outcome are recorded.",
-    "Production source pins, fixture sources, JNI candidate, compiler flags, parameter identity and test inventory unchanged."
+  "jni_summary": {
+    "assertions": 165,
+    "fixture": "HOST_SYNTHETIC_JNI_NOT_HARDWARE",
+    "host_uid": 10000,
+    "live_backends": 0,
+    "passed": true,
+    "receipts": 37,
+    "summary": true
+  },
+  "leak_sanitizer_qualified": false,
+  "native_summary": {
+    "checks": 1028,
+    "fixture": "HOST_SYNTHETIC_CONTRACT_NOT_HARDWARE",
+    "host_uid": 10000,
+    "live_backends": 0,
+    "passed": true,
+    "receipts": 253,
+    "summary": true
+  },
+  "original_failed_runs": [
+    {
+      "bytes": 22929,
+      "error": "RuntimeError: sudo required for actual test UID",
+      "git_blob": "4448898cf8e8cd253727b57b816f2c53839e39cd",
+      "passed": false,
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r3-a1/RESULT.json",
+      "sha256": "8a7d9ef0fe6de76bc587477f0442e1668142e740f7951cbfaee3899a4664b7c1"
+    },
+    {
+      "bytes": 24559,
+      "error": "RuntimeError: command failed: native-contract",
+      "git_blob": "22a843186f8e428e9b1ff836264fbaf3a23c6d65",
+      "passed": false,
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r4-a2/RESULT.json",
+      "sha256": "1024a43aea0ea75746649bd326011b2cca808824a246aa8b199dbe291579a720"
+    },
+    {
+      "bytes": 25228,
+      "error": "RuntimeError: command failed: native-contract-asan",
+      "git_blob": "c076dcae87e6bfe023bf1182931f919005f9c8a5",
+      "passed": false,
+      "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r4-a3/RESULT.json",
+      "sha256": "adbadabca99b016c9d39e99f2a01ab0f87cc05b7f628e920ab469462b6cafdb7"
+    }
   ],
-  "production_pins_unchanged": true,
-  "fixture_sources_unchanged": true,
-  "jni": {
-    "path": "native/drafts/htpa_jni.draft.c",
-    "git_blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da"
+  "original_six_test_fixtures_unchanged": true,
+  "phone_operations": 0,
+  "production_sources_unchanged": true,
+  "result": {
+    "bytes": 28978,
+    "git_blob": "32c4537d98be91d3b7c4042d4c81a11c8d1b0006",
+    "path": "/workspace/scratch/daf91a501abb/release027/native-host-execution-r5-a4/RESULT.json",
+    "sha256": "6456ac0709a8e63f2dd10a8d4b2493d5d7f9bcc05ec286c683ca7edf0dec2839"
   },
-  "inputs": {
-    "native_source_directory": "native/source",
-    "original_r4_model_header_sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7",
-    "original_parameter_bytes": 910429,
-    "original_parameter_sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c",
-    "original_parameter_git_blob": "03a4b760e8a6217b28df645623b67ddf0f6c6ffc",
-    "jdk_headers": "Actual full JDK JAVA_HOME include/jni.h and include/linux/jni_md.h at execution, generated declaration headers from javac -h."
+  "sanitizer_scope": {
+    "address_sanitizer": true,
+    "explicit_host_ptrace_variant": true,
+    "leak_detection_qualified": false,
+    "leak_detection_requested": false,
+    "undefined_behavior_sanitizer": true
   },
-  "uid_scope": "No getuid override in production. Reviewed launcher drops to actual kernel HOST UID/GID 10000 when run via explicit --allow-sudo-test-child. This does not establish Android App UID admission.",
-  "scope": {
-    "host_synthetic_backend": true,
-    "real_jni_export_invocation_planned": true,
-    "real_frozen_parameters_bit_validation_planned": true,
-    "actual_qnn_backend_linked": false,
-    "actual_ndk_arm_build": false,
-    "actual_android_execution": false,
-    "phone_operations": 0,
-    "app_integration_qualified": false,
-    "model_or_business_deadline_qualified": false
-  },
-  "remaining": [
-    "CI execution and raw output collection",
-    "Actual pinned SDK/NDK QNN backend compile/link",
-    "Actual App UID ownership, global legacy NPU slot exclusion and cold start",
-    "Original Java task owner survival and pending cleanup retry",
-    "1500ms shared round deadline in real App",
-    "Real background virtual display app workflows"
-  ]
+  "schema": "hepta.htp316.native-host-final-source-and-qualification.v1",
+  "scope": "ACTUALLY_EXECUTED_HOST_SYNTHETIC_BACKEND_WITH_EXPLICIT_UID_FIXTURE",
+  "source_files": [
+    {
+      "bytes": 21333,
+      "git_blob": "e4b666a39124384b10184c5b4b1405ff58399a4d",
+      "relative": "source/htpa_bridge.c",
+      "sha256": "ed3db9d870190103b41ceec246607a588e5c3599b169671215f1ed28d77c15da"
+    },
+    {
+      "bytes": 1313,
+      "git_blob": "e17a08afdf281a90ded1ac839aa441ecac2d9cd6",
+      "relative": "source/htpa_bridge.h",
+      "sha256": "a2761cb70883c78439f28179d9b1d5857087bc60ec4d9adf6a7fa278e597e7c3"
+    },
+    {
+      "bytes": 2053,
+      "git_blob": "91c3b887dde4111a7b96befcf881742287318410",
+      "relative": "source/htpa_scope.c",
+      "sha256": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd"
+    },
+    {
+      "bytes": 549,
+      "git_blob": "395a2aa871cb50d7ee8757d92948343b3df0edff",
+      "relative": "source/htpa_scope.h",
+      "sha256": "6247bcb6351b45682c6b85eaf9a5cf2f9961046f0c5df02dd33362327afb53f8"
+    },
+    {
+      "bytes": 2277,
+      "git_blob": "b831b0ce1326db4981ea6608a8f90913bce78621",
+      "relative": "source/htpa_backend.h",
+      "sha256": "5d81310a85b910b01a3d2d41654e0947e7e28c01fa6ceb43e1ee9bc9992466d4"
+    },
+    {
+      "bytes": 11415,
+      "git_blob": "80626b6f1b3845783dbb3871f9faeae2c843424b",
+      "relative": "source/htpa_backend_qnn.c",
+      "sha256": "db0da5215f6be9325565da728ce474132b94d6185b6eac0ba715360fbe0f16db"
+    },
+    {
+      "bytes": 6891,
+      "git_blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da",
+      "relative": "drafts/htpa_jni.draft.c",
+      "sha256": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2"
+    },
+    {
+      "bytes": 16401,
+      "git_blob": "ad463f0fad96574759eb116e9857d18e6a98677c",
+      "relative": "host-tests/run_host_contracts.py",
+      "sha256": "165b5ad37902e4df65fabbeff6b33104f56404aae7b6740249b559a1a7aaa7e1"
+    },
+    {
+      "bytes": 514,
+      "git_blob": "f678ea2c9f1b099c2fc758275f6fff08639d561a",
+      "relative": "host-tests/fixture.h",
+      "sha256": "054b15d0122d16588bf587a8913b6ededdd01686a9512cc7af59d0810cab4d63"
+    },
+    {
+      "bytes": 5112,
+      "git_blob": "cccd7e03f7e3254226ee79b2c7b2f2d0968d5273",
+      "relative": "host-tests/synthetic_backend.c",
+      "sha256": "a5b787eb59e214b3e342aaabfd3ff258a74fcc45213fa757cc9483fd84fc0b1e"
+    },
+    {
+      "bytes": 11045,
+      "git_blob": "a2af9c5cbb44bf8725801a2a0a6f731210dc1dd6",
+      "relative": "host-tests/contract_tests.c",
+      "sha256": "2ca4c6aa5af2fd97838c8e7d201e5768fa6395e87df99a59591036530898888c"
+    },
+    {
+      "bytes": 670,
+      "git_blob": "5a89f833715cda440cb9667502dbb4b467edd10d",
+      "relative": "host-tests/owner_launcher.c",
+      "sha256": "c450ff7d723e77e57613c28fc48f4ffa707b2018bc645000c5678499739f4818"
+    },
+    {
+      "bytes": 1336,
+      "git_blob": "933799268ce4b4b2d0d838d8dd9fa38ced6de142",
+      "relative": "host-tests/jni_fixture_access.c",
+      "sha256": "9ba1ff3005488c07f639acdea4b1d1a7a48617de98ca6dd8380b20d0ce369763"
+    },
+    {
+      "bytes": 5200,
+      "git_blob": "36b5858b3560b97ff368fd843614c334c3f25679",
+      "relative": "host-tests/HostJniContractTest.java",
+      "sha256": "e8c7ed8d0ac9973681b056a2907acd0764244daa85af20cdfb16da6a8a7928c3"
+    },
+    {
+      "bytes": 739,
+      "git_blob": "17ffac3defd069b1f153bcce24f866490deb86b0",
+      "relative": "host-tests/host_uid_fixture.c",
+      "sha256": "38bb3efb984b5fdd201b9648166666fdadf2967afb1c307d5a2464c4213a1221"
+    }
+  ],
+  "synthetic_returned_uid": 10000,
+  "synthetic_uid_functions": [
+    "getuid",
+    "geteuid"
+  ],
+  "uid_admission_qualified": false
 }
