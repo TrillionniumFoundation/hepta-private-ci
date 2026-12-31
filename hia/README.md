@@ -598,6 +598,30 @@ states, exact offsets and bytes, nonblocking pipes, terminal states, and a
 statically linked process under actual kernel EINTR injection. A component build
 alone does not qualify its consumer or the forty product domains.
 
+## Durable synchronization consumers
+
+The separate `fd_sync` platform component owns the `fsync` syscall result and
+EINTR retry on the admitted Linux x86-64 GNU native target. Consumer crates
+select `codex_utils_hia_native::fd_sync::sync_all` through `hia-native`; the
+existing default feature path continues to use `File::sync_all`.
+
+| Consumer | Synchronization boundary |
+| --- | --- |
+| Supervisor | Restart and handoff journals, leases, signed-intent and release publication, and authority bundles |
+| Inference control | Encoded records and authorized parent-directory creation |
+| Learning Ledger | Initialization, append, seal, recovery, witness and run-start journals, and recovery nonce reservation |
+| Learning Artifacts | Payload publication, definition and state snapshots, publication history, and orphan cleanup |
+| Prompt Registry | Metadata publication, payload extents, and recovery of unselected tails |
+| NDU | Projection journal temporary files and post-rename parent-directory acknowledgement |
+
+The Rust owners retain descriptor lifetime, locks, serialization, publication
+ordering, rename, poison state and recovery. A native synchronization failure
+returns to the same existing failure boundary. Each owner preserves its existing
+precommit error behavior and post-rename indeterminate or poisoned states until
+recovery. The original owner tests and
+failure fixtures remain active in both feature modes. The consumer registry
+records these specific routes independently from whole-domain migration status.
+
 ## Cognitive revision domain
 
 The `cognitive_revision` module owns complete draft validation and the pure
