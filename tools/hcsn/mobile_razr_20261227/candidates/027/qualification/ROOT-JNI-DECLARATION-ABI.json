@@ -1,0 +1,69 @@
+{
+  "schema": "hepta027.jni-declaration-abi-review.v1",
+  "record_kind": "derived_summary_of_actual_host_commands",
+  "status": "HOST_DECLARATIONS_COMPILED",
+  "compiler": "javac 21.0.13.1 invoked through jdk.compiler module",
+  "java_target_scope": "current HOST Java 21; not Android or Java 8 qualification",
+  "previous_attempt": {
+    "release": 8,
+    "exit_code": 2,
+    "diagnostic": "error: release version 8 not supported",
+    "stderr_bytes": 119,
+    "stderr_sha256": "8170fa29d743b759ed08aa256ec3def67c7f2916b32e6eecd7441d8113a0f090"
+  },
+  "compile": {
+    "warning_policy": [
+      "-Xlint:all",
+      "-Werror"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  "javap": {
+    "exit_code": 0,
+    "stdout_bytes": 1533,
+    "stdout_sha256": "7ce081fc1675c12a33050a9ab7e1f7530efa11fa15864e18e2193f3bd469d6cc",
+    "stderr_bytes": 0
+  },
+  "sources": [
+    {
+      "file": "LeasedStemHtpNative.java",
+      "bytes": 1619,
+      "sha256": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4"
+    },
+    {
+      "file": "LeasedStemDenseKernel.java",
+      "bytes": 469,
+      "sha256": "6f79bf2d676fe0a3d1c13c4552ccbeb65d9d4664998726248d3f26b557270241"
+    },
+    {
+      "file": "LeasedStemScopedDenseKernel.java",
+      "bytes": 486,
+      "sha256": "715bfa0432de5e66f5022d74b8a8f534c26b0aa16f84d2f322983a879c56ca8f"
+    }
+  ],
+  "descriptors": {
+    "nativeAllocate": "(Ljava/lang/String;Ljava/lang/String;[FLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;J)J",
+    "nativeOpen": "(JJJ)Ljava/lang/String;",
+    "nativeBeginEvent": "(JJJ)Ljava/lang/String;",
+    "nativeDense": "(JI[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative$NativeDense;",
+    "nativeRetire": "(J)Ljava/lang/String;",
+    "nativeClose": "(J)Ljava/lang/String;",
+    "nativeDenseConstructor": "([DLjava/lang/String;)V"
+  },
+  "generated_jni_header": {
+    "file": "org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative.h",
+    "bytes": 2303,
+    "sha256": "1a20875112035411ba6664257884dbf8a8166754dcd89efcb27949e9a899df61",
+    "raw_file_included": false
+  },
+  "compiled_class_count": 5,
+  "android_framework_substitutes_used": false,
+  "wrapper_compiled": false,
+  "app_compiled": false,
+  "jni_library_loaded": false,
+  "model_inference_performed": false,
+  "phone_operations": 0,
+  "runtime_qualified": false
+}
