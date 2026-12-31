@@ -7,6 +7,30 @@
   "artifact_semantics": "small executable research stem; no general foundation or autonomous RSI claim",
   "files": [
     {
+      "path": "CORE_EDIT_BOUNDS.json",
+      "bytes": 145638,
+      "sha256": "84489f0d1730c4f81f66baee449b58f28a9d6a324128024ad352e1630226c269",
+      "git_blob": "37bad734aea73f6fb97c37e55e61602170c3e9b0"
+    },
+    {
+      "path": "CORE_EDIT_BOUNDS_REVIEW_ZH.md",
+      "bytes": 10885,
+      "sha256": "66b952cccbfea4eeededa95d8c093c3ed8e7eabf9d214b09fad46bfc906fce90",
+      "git_blob": "586a948c4337baf26f07559185ed5e09b168a5c1"
+    },
+    {
+      "path": "CORE_EDIT_BOUNDS_ZH.md",
+      "bytes": 15695,
+      "sha256": "1333578e1100efacb4397fb27796863933abda5f04b5c0b1ceeff8374b30224d",
+      "git_blob": "dcdf919e1a7487d4bb5070d6eb2d67a779cd025f"
+    },
+    {
+      "path": "CORE_EDIT_EXECUTION.json",
+      "bytes": 16232,
+      "sha256": "9a55db1d42848fdb479c1bfca9d1fdf5e59c8b00cc5a12a773e4640198c07306",
+      "git_blob": "fc966c3874f2c2803693c525fef0f8ec241e6765"
+    },
+    {
       "path": "CRASH_COMPARISON.json",
       "bytes": 388,
       "sha256": "fa825acdd76027beb99f5763e73c84c1871e2ec75f45d76f7f13365929e8a9af",
@@ -32,9 +56,9 @@
     },
     {
       "path": "MATHEMATICS_ZH.md",
-      "bytes": 9247,
-      "sha256": "c2af9966b17e776f7cc38a3e996c72b5a19b88de007502aed8acba4ee9ee87fe",
-      "git_blob": "375fd3aca9c3b8284d2b00679f4ce397696728c2"
+      "bytes": 10372,
+      "sha256": "776f0ca83129bdb7b9f1bb8aa68cc57880742b4fd0cc2788247427808efd82e5",
+      "git_blob": "3fad3dc7049bd237258683b2a810c2b6fe819d0c"
     },
     {
       "path": "NATIVE_F64_WITNESS.json",
@@ -86,9 +110,9 @@
     },
     {
       "path": "README_ZH.md",
-      "bytes": 9310,
-      "sha256": "c167dc3dfd38e20bdfa67301bb59998a6ca0d408a3dd9eb8e684cf435407f700",
-      "git_blob": "c22b63aa3f3cf0e5ee7e8528d6c81013bb91133d"
+      "bytes": 10645,
+      "sha256": "da5cc113ec299728b6147d1a55ebed5d74cc8d5076dde7bdf8b54686841295d7",
+      "git_blob": "25966c1de791d1a167163a64128f81a8523e449e"
     },
     {
       "path": "SOURCE_DEPENDENCIES.json",
@@ -119,6 +143,12 @@
       "bytes": 55409,
       "sha256": "cf669216c992d9bc81b1f2a37abb066e37eaebc5a92e870ab1aea269913003cd",
       "git_blob": "1625aafcd25f075c8fbaf940c60b925d70a7a563"
+    },
+    {
+      "path": "core_edit_bounds.py",
+      "bytes": 15874,
+      "sha256": "caf2ccd5c5582d5af56124e9167dac494f315d64e4e15668951b2671d9719c87",
+      "git_blob": "1a28c111ef70efbafb35b129f6d25b4e79967076"
     },
     {
       "path": "hepta_hcsn_leased_stem_v1.npz",
@@ -206,5 +236,7 @@
     }
   ],
   "initial_publication_base": "eb90f2a6e95bb06f623a4fd03a5b483a6b3e848c",
-  "network_stability_scope": "fixed finite ideal-real renewal graph with common inputs; explicit weighted norm; theta and finite-precision conditions recorded separately"
+  "network_stability_scope": "fixed finite ideal-real renewal graph with common inputs; explicit weighted norm; theta and finite-precision conditions recorded separately",
+  "core_edit_scope": "Same configuration and theta spectrum, core matrices and biases only; ideal real explicit drift bound, ordinary F64 evaluation and finite actual forward checks distinguished.",
+  "core_edit_execution": "desktop isolated CPU; Python 3.12.3, NumPy 1.26.4, SciPy 1.17.0; 25 paired states, 50 actual full forwards"
 }

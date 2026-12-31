@@ -102,6 +102,27 @@ python3 -m tools.hcsn.leased_stem_20261230.native_f64_witness \
 
 该见证实际执行两条通道轨迹各 100 步、400 次原生导出函数调用；它不代替完整模型的原生化。
 
+显式核心编辑预算的独立小面板：
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -m tools.hcsn.leased_stem_20261230.core_edit_bounds \
+  --output /tmp/hepta-hcsn-core-edit-bounds.json \
+  --proof-source tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS_ZH.md \
+  --execution-context 'local independent rerun'
+```
+
+`CORE_EDIT_BOUNDS_ZH.md` 将单步状态差异 D 展开为实际存储矩阵与偏置差，
+使用两版共同的乘权范数和收缩常数。`CORE_EDIT_BOUNDS.json` 的新增运行实际在
+desktop 隔离目录执行 25 对、50 次完整 NumPy 前向，5 项检查通过；执行回执见
+`CORE_EDIT_EXECUTION.json`。该次 Python 3.12.3、NumPy 1.26.4、SciPy 1.17.0 的
+运行身份与此前 NumPy 2.3.5 的权重身份不同，不能混用旧状态或旧身份。
+
+计算结果保留松界：拟议 1e-8 微改的第二层未截断界约 1.28331，单位盒截断后为 1；
+换回普通坐标的长期表达式约 7963.58，已比盒直径更松。公式有效性不等于实用精度。
+最后层仅改 out.bias 的负对照，全部连续状态差为 0，实际读出最大差约 0.01451315；
+因此状态漂移与旧行为保持必须分别验收。这里的普通 F64 公式评估和有限前向样本
+不构成全域向外舍入界，也不覆盖改变 theta 谱或外部环境反馈的任意编辑。
+
 ## 数学与后续接入
 
 MATHEMATICS_ZH.md 给出单元不变域、同驱动收缩、正记忆与有限保护条件。NETWORK_STABILITY_ZH.md 进一步利用层块下三角依赖，给出交叉增益的显式上界和有限 renewal 整网的实数加权收缩证明，并分析统一受限编辑族、核心改变的条件性状态漂移预算及浮点误差条件。

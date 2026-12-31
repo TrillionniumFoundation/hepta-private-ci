@@ -1,0 +1,529 @@
+{
+  "schema": "hepta.hcsn.core-edit-remote-execution-receipt.v1",
+  "purpose": "Supplemental tool receipts for the actual new isolated CPU run; not independent numerical certification.",
+  "host": "desktop",
+  "isolated_root": "/home/qian-qi/.cache/hepta-hcsn-core-bounds-20261230-r1",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "858c0c7a764929e712ab6c77d38cdf1699bf79e8",
+  "source_transport": "GitHub connector fixed-ref content; true Git blob and SHA256 checked before and after exclusive isolated file writes.",
+  "expected_source_records": [
+    {
+      "path": "tools/hcsn/leased_stem_20261230/model.py",
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+      "git_blob": "8f8a92a1b9516e702660f2f103d491989348666c",
+      "bytes": 15362
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/owner.py",
+      "sha256": "12e4e8d9ec0290c92b10179a89e8d7d2d5911aa23ce01d8e035443464b3005bd",
+      "git_blob": "23521494a0b0d7f91e14c260c6d25ab62e790140",
+      "bytes": 15179
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/task.py",
+      "sha256": "5f561eb201e86283d7de9deec13854a44d455acad9fc77b6d41bec0187069483",
+      "git_blob": "5310a30dd717e8bf0d8a5418ae0309f63cf7021f",
+      "bytes": 5131
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+      "git_blob": "04e99b214cf4a65c087bf557ee2b105b817781b7",
+      "bytes": 8916
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+      "git_blob": "9612a941587573ef72be2b1f5452f83bf9cd3e91",
+      "bytes": 14721
+    },
+    {
+      "path": "tools/hcsn/leased_stem_20261230/network_stability_bounds.py",
+      "sha256": "44a92cb9165c2bca985fb97b82756269e834783ba7be4bd7f0ed2f4fe1534f8c",
+      "git_blob": "d0fda7524ef6a9c4f5a6dbfa4c97e443a39b9be5",
+      "bytes": 3750
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+      "git_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+      "bytes": 11578
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+      "git_blob": "78ed062dd3ebb4cedc8b94f082f1ad0dbca5e04f",
+      "bytes": 4831
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "bytes": 4854
+    },
+    {
+      "path": "tools/hcsn/foundation_20261227/artifacts.py",
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "git_blob": "e654088f3b7709cf71b32df1aafd714835a860b4",
+      "bytes": 18253
+    },
+    {
+      "path": "tools/hcsn/theta_memory_20261229/memory.py",
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517",
+      "bytes": 13747
+    },
+    {
+      "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "bytes": 13012
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.17.0",
+    "machine": "x86_64",
+    "dependency_install": "scipy==1.17.0 --no-deps --only-binary=:all: --isolated --target <isolated_root>/pydeps; no global install",
+    "numpy_requirement": "numpy<2.7,>=1.26.4",
+    "environment_variables": {
+      "PYTHONPATH": "<isolated_root>/pydeps:<isolated_root>",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "installation_status": {
+    "at_unix_ms": 1798681844235,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c9ca6f18-13a23-246",
+    "launch_nonce": "40f5bfeeb0dd4b5b9b8281411d81022b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2130,
+        "stored": 2130
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "fixed_source_upload_status": [
+    {
+      "at_unix_ms": 1798682127261,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c9cf2865-13a23-29f",
+      "launch_nonce": "6d7cac7c7ede5a7924d2fb0c716cfe9f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1105,
+          "stored": 1105
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    {
+      "at_unix_ms": 1798682129968,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c9cf3332-13a23-2a0",
+      "launch_nonce": "75bde02524d014e7465a0b1029c2a104",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1141,
+          "stored": 1141
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    {
+      "at_unix_ms": 1798682133294,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c9cf3fd7-13a23-2a1",
+      "launch_nonce": "cbabfd64dbb74f787fc28bbdf59036bd",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1126,
+          "stored": 1126
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  ],
+  "generated_source_upload_status": {
+    "at_unix_ms": 1798682202098,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c9d04c93-13a23-2b8",
+    "launch_nonce": "0a7552cd04b5f94923792750a11550ea",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 496,
+        "stored": 496
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "execution": {
+    "idempotency_key": "hcsn-core-bounds-20261230-r1-run-01",
+    "status": {
+      "at_unix_ms": 1798682245748,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2c9d0f3d5-13a23-2c4",
+      "launch_nonce": "fbe5548496d0643f3313f9af66a503c5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 466,
+          "stored": 466
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\n  \"output\": \"/home/qian-qi/.cache/hepta-hcsn-core-bounds-20261230-r1/tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS.json\",\n  \"checks\": {\n    \"all_recorded_samples_match_formula\": true,\n    \"unchanged_core_has_zero_D\": true,\n    \"output_edit_has_zero_state_D\": true,\n    \"output_edit_actual_state_difference_zero\": true,\n    \"output_edit_actual_readout_difference_nonzero\": true\n  },\n  \"actual_model_forward_calls\": 50,\n  \"elapsed_seconds\": 0.10912686999654397\n}\n",
+    "stderr": ""
+  },
+  "export_status": {
+    "at_unix_ms": 1798682303536,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2c9d1d8cd-13a23-2d3",
+    "launch_nonce": "d17327285da53a636602dff82867acbc",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4683,
+        "stored": 4683
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "generated_script": {
+    "relative_path": "tools/hcsn/leased_stem_20261230/core_edit_bounds.py",
+    "sha256": "caf2ccd5c5582d5af56124e9167dac494f315d64e4e15668951b2671d9719c87",
+    "lines": 275
+  },
+  "result": {
+    "relative_path": "tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS.json",
+    "bytes": 145638,
+    "sha256": "84489f0d1730c4f81f66baee449b58f28a9d6a324128024ad352e1630226c269",
+    "remote_path": "/home/qian-qi/.cache/hepta-hcsn-core-bounds-20261230-r1/tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS.json",
+    "local_path": "/workspace/scratch/127ab2eff1ed/hepta-private-ci/tools/hcsn/leased_stem_20261230/CORE_EDIT_BOUNDS.json",
+    "sync": "Exact canonical bytes decoded from gzip/base64 and SHA256 checked before exclusive local file creation"
+  },
+  "runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+  "baseline_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+  "numeric_summary": [
+    {
+      "name": "unchanged_control",
+      "D": 0,
+      "raw_D": 0,
+      "layer_bounds": [
+        0,
+        0
+      ],
+      "raw_layer_bounds": [
+        0,
+        0
+      ],
+      "max_observed_weighted": 0,
+      "max_observed_layers": [
+        0,
+        0
+      ],
+      "K": 1270.0188898410913,
+      "weights": [
+        1,
+        0.000009720362495851021
+      ],
+      "unweighted_asymptotic": 0,
+      "old_runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+      "old_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+      "new_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23"
+    },
+    {
+      "name": "micro_1e_minus_8",
+      "D": 0.0009556163591550818,
+      "raw_D": 0.0009556163591550818,
+      "layer_bounds": [
+        0.0009556163591550818,
+        1
+      ],
+      "raw_layer_bounds": [
+        0.0009556163591550818,
+        1.283309995091303
+      ],
+      "max_observed_weighted": 5.987189649614422e-8,
+      "max_observed_layers": [
+        5.987189649614422e-8,
+        6.989767903364807e-8
+      ],
+      "K": 1270.0188973327038,
+      "weights": [
+        1,
+        0.000009720362438512355
+      ],
+      "unweighted_asymptotic": 7963.582353495294,
+      "old_runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+      "old_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+      "new_model": "62f72035e38ef86aefd4cc77d5cfe4facbe517d487794bc8a45829b225f082da"
+    },
+    {
+      "name": "micro_1e_minus_6",
+      "D": 0.07669371347940591,
+      "raw_D": 0.07669371347940591,
+      "layer_bounds": [
+        0.07669371347940591,
+        1
+      ],
+      "raw_layer_bounds": [
+        0.07669371347940591,
+        103.01886850164415
+      ],
+      "max_observed_weighted": 0.0000059869047511762474,
+      "max_observed_layers": [
+        0.0000059869047511762474,
+        0.000006990083766589272
+      ],
+      "K": 1270.0195590918022,
+      "weights": [
+        1,
+        0.000009720357373599584
+      ],
+      "unweighted_asymptotic": 639123.6563499016,
+      "old_runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+      "old_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+      "new_model": "5707803970815e9c9221c7a727bcab78c06973fc99c2b4a06db03a9b40dccceb"
+    },
+    {
+      "name": "authored_seed_core_only",
+      "D": 1,
+      "raw_D": 58.785799391486215,
+      "layer_bounds": [
+        1,
+        1
+      ],
+      "raw_layer_bounds": [
+        58.785799391486215,
+        76597.38740347134
+      ],
+      "max_observed_weighted": 0.30501454405165784,
+      "max_observed_layers": [
+        0.30501454405165784,
+        0.21281364816420845
+      ],
+      "K": 1397.587490480293,
+      "weights": [
+        1,
+        0.000008833109962648001
+      ],
+      "unweighted_asymptotic": 9170514.91103376,
+      "old_runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+      "old_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+      "new_model": "0c7fed279d6f7cb772d99dca7ca45a2288c62c3538bfc4f68febb00a07c0021f"
+    },
+    {
+      "name": "last_layer_out_bias_only",
+      "D": 0,
+      "raw_D": 0,
+      "layer_bounds": [
+        0,
+        0
+      ],
+      "raw_layer_bounds": [
+        0,
+        0
+      ],
+      "max_observed_weighted": 0,
+      "max_observed_layers": [
+        0,
+        0
+      ],
+      "K": 1270.0188898410913,
+      "weights": [
+        1,
+        0.000009720362495851021
+      ],
+      "unweighted_asymptotic": 0,
+      "old_runtime": "bbb2c364cfd59bd5c2943387a8b9c80496a61577617849f0220a7d57d3903506",
+      "old_model": "94682b1ca318d7478693736781bbe53e66cece471ca3b3a57002ab3568871c23",
+      "new_model": "a670c9da64464c93052ef4640cf6ee90b58b6fd713b11739eb816c68f0794d43"
+    }
+  ],
+  "output_negative_control": {
+    "continuous_state_difference": 0,
+    "final_hidden_difference": 0.08838834764831845,
+    "interpretation": "Output difference is outside the continuous-state D bound.",
+    "readout_difference": 0.014513150063803939
+  },
+  "limitations": [
+    "No old panels were rerun.",
+    "Numerical formulas use ordinary F64, not outward-rounded interval arithmetic.",
+    "Finite forward samples check implementation and do not prove global D.",
+    "Runtime and model identity differ from the earlier NumPy 2.3.5 execution environment.",
+    "No GPU or gradient training, no production device operation, and no Owner migration was performed."
+  ]
+}
+
