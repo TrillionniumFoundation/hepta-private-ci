@@ -1,0 +1,72 @@
+{
+  "schema": "r378-root-h4-hmi-failed-prepare-join-v1",
+  "checks": 39,
+  "full_packet_members": 36,
+  "jobs": [
+    {
+      "phase": "install",
+      "job_id": "1a2cc1b623d-13a23-4737",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true
+    },
+    {
+      "phase": "prepare",
+      "job_id": "1a2cc1c02c5-13a23-4755",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true
+    }
+  ],
+  "first_error": {
+    "message": "query failed: git_fetch",
+    "type": "RuntimeError"
+  },
+  "cleanup_errors": [
+    {
+      "message": "[Errno 2] No such file or directory: '/data/ndu-hmi-h4-ff78-282018-v1/repo/AGENTS.md'",
+      "type": "FileNotFoundError"
+    },
+    {
+      "message": "[Errno 2] No such file or directory: PosixPath('/data/ndu-hmi-h4-ff78-282018-v1/repo/codex-rs')",
+      "type": "FileNotFoundError"
+    },
+    {
+      "message": "[Errno 2] No such file or directory: PosixPath('/data/ndu-hmi-h4-ff78-282018-v1/repo/codex-rs')",
+      "type": "FileNotFoundError"
+    }
+  ],
+  "started_commands": [
+    {
+      "label": "git_init",
+      "exit_code": 0,
+      "direct_child_terminal": true
+    },
+    {
+      "label": "git_remote",
+      "exit_code": 0,
+      "direct_child_terminal": true
+    },
+    {
+      "label": "git_fetch",
+      "exit_code": 128,
+      "direct_child_terminal": true
+    }
+  ],
+  "source_commit": "ff78f483313ddb5feefa0789144c0a9f5c8d58f5",
+  "source_tree": "a895a0dbeb35229c0577491135e9f69a5c944800",
+  "normal_qualification_completed": false,
+  "build_test_fix_fmt": 0,
+  "archive_member_independent_check": {
+    "full_gzip_crc_eof": true,
+    "members": 15,
+    "expanded_stream_bytes": 81920,
+    "uncompressed_member_bytes": 46061,
+    "new_executions": 0
+  },
+  "packet_blob": "3b76524b9951f915174d6e792c42bea396cebf9b",
+  "packet_pin": {
+    "bytes": 222280,
+    "sha256": "0cd558bdd3bc8a05b09e86624473a802d16c64096a780eb3b7e19245b0ea5270"
+  }
+}
