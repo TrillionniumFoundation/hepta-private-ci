@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.joint-mass-sensitivity.source-candidate.v2",
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_REVIEW",
+  "author": "/root/general_ndu_solver",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V2.json",
+    "bytes": 6329,
+    "lines": 188,
+    "sha256": "20c5f549e5c37a47eb6ce416d0be246681c626b6460d928312dab06509c08018",
+    "git_blob_sha1": "cba8d5731c2e335a436e4d5048d8592a55f56c49"
+  },
+  "source_locations": {
+    "path": "SOURCE_LOCATIONS_V2.json",
+    "bytes": 4711,
+    "lines": 141,
+    "sha256": "a59d53b898822bb4b91469effab55903327592758815c1a9bebe164d60017b4f",
+    "git_blob_sha1": "427c090a45fbe86b037162d8d0aa5cbd49fc7db2"
+  },
+  "mathematical_basis": {
+    "name": "BELIEF_MASS_ADJOINT_V2_ZH.md",
+    "bytes": 14106,
+    "lines": 259,
+    "sha256": "4f03a232342ab1ef2b997151b4673f8dceb82dd4f93fffb3317487477be703e6",
+    "git_blob_sha1": "624fa616044dac18d7280c60a4d2cf120c29118f",
+    "expected_match": true
+  },
+  "mathematical_delta_peer": {
+    "name": "DELTA_REVIEW_V2.json",
+    "bytes": 9541,
+    "lines": 278,
+    "sha256": "e0ca461db17b70697ed61d393bedfff92cb709eb99fe97a0b410a588d736f8f4",
+    "git_blob_sha1": "fc667e6206d3e3e113677d7b62c21f7da29439b5"
+  },
+  "new_runtime_modules": [
+    "science_repo/joint_mass_sensitivity_v1/work.py",
+    "science_repo/joint_mass_sensitivity_v1/contract.py",
+    "science_repo/joint_mass_sensitivity_v1/core.py",
+    "science_repo/joint_mass_sensitivity_v1/__init__.py"
+  ],
+  "independent_reference_and_fixtures": [
+    "qualification_reference/polynomial_reference.py",
+    "qualification_reference/fixtures.py"
+  ],
+  "documents": [
+    "METHOD_AND_BOUNDS_V1_ZH.md",
+    "QUALIFICATION_PLAN_V1_ZH.md",
+    "API_AND_SCOPE_V1_ZH.md",
+    "BASIS_REFERENCE_V1.json"
+  ],
+  "api": "directional_moments(JointDirection, *, deadline_ns: int, operation_limit: int = 4096) -> SensitivityResult",
+  "implemented": [
+    "strict Fraction and tuple admission with bounded dimensions and bits before gcd",
+    "right-hand affine local feasibility of b and joint K",
+    "fixed box-valued quadratic critic and analytic C+C^T gradient",
+    "positive-mass first/second moment adjoints",
+    "true first-order support birth and distinct zero-first-order branch",
+    "complete moments, variance and one-sided directions",
+    "bounded attempted work, monotonic deadline and errors without partial result",
+    "independent polynomial/quotient reference source, no candidate imports"
+  ],
+  "planned_qualification": {
+    "records": 26,
+    "positive": 8,
+    "rejections": 18,
+    "candidate_calls": 26,
+    "reference_calls": 8,
+    "maximum_shape_candidate_attempts": 2321,
+    "maximum_shape_reference_arithmetic": 2569,
+    "mid_second_branch_budget_case": {
+      "limit": 1500,
+      "expected_attempts": 1501,
+      "expected_completed_branches": 1
+    },
+    "preexpired_case_scope": "preexpired only; no claim of late timeout or retention coverage",
+    "all_expected_counts_are_unexecuted_paper_predictions": true
+  },
+  "activity": {
+    "ast_runs": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "numerical_evaluations": 0,
+    "ndu_roots": 0,
+    "autograd": 0,
+    "finite_differences": 0,
+    "models": 0,
+    "media": 0,
+    "science": 0,
+    "new_providers": 0
+  },
+  "scope": {
+    "critic_coefficient_directions": "unsupported; C fixed",
+    "actual_physical_kernel_binding": null,
+    "natural_calibration": null,
+    "actual_host_or_failure_cost": null,
+    "hcsn_or_full_neural_training": false,
+    "execution_authority": "DENY_ALL",
+    "actual_qualification_entry": "not yet authored",
+    "run_freeze": null
+  },
+  "integrity": {
+    "payload_files": 12,
+    "payload_bytes": 59105,
+    "all_payloads_exact_git_readback": true,
+    "git_tree_commit_ref_changes": 0,
+    "largest_payload_logical_group_lines": 355
+  },
+  "next_gate": "ROOT independent implementation review of source and proof; only afterward author a concrete qualification entry and transport for Runtime. No execution authorization is included.",
+  "author_revision": {
+    "previous_candidate": {
+      "path": "SOURCE_CANDIDATE_V1.json",
+      "bytes": 4148,
+      "lines": 110,
+      "sha256": "becadc3aa420eff81b6b5414ce4fd3fa35e6bd1a694eeadc9c63af35b35e1a55",
+      "git_blob_sha1": "bec6177599744b68f4f2f14e4feb1e5f5427ba3b"
+    },
+    "patch": {
+      "path": "REVISION_V2.patch",
+      "group": "author_revision",
+      "bytes": 1447,
+      "lines": 25,
+      "sha256": "fd9bb4bed178bd879945ffb77dd45185ad62cf0a27f8cec8256811bcb368a672",
+      "git_blob_sha1": "f297d75c26a0e1d3a9aa48259cfdd826d95c99fc"
+    },
+    "note": {
+      "path": "AUTHOR_BIT_GATE_REVISION_V2.md",
+      "group": "author_revision",
+      "bytes": 1398,
+      "lines": 14,
+      "sha256": "7f2cbcc7bb7289e9e23bee4c7c81dcb0c48f1f680bbcda5e5eff94d93403bf77",
+      "git_blob_sha1": "aa9cee8bbb51c1afd8a0369d153b5af8246344d4"
+    },
+    "runtime_changed_files": 2,
+    "changed_lines": 3,
+    "all_old_blobs_preserved": true,
+    "formulas_counts_cases_unchanged": true
+  }
+}
