@@ -16,6 +16,7 @@
 //! runtime remain bounded; the local consumer event queue is unbounded so
 //! unread notifications cannot prevent request responses from being delivered.
 
+mod observed_turn_start;
 mod path;
 mod remote;
 
@@ -62,6 +63,9 @@ use tokio::time::timeout;
 use toml::Value as TomlValue;
 use tracing::warn;
 
+pub use crate::observed_turn_start::MAX_OBSERVED_TURN_START_PARAMS_BYTES_V1;
+pub use crate::observed_turn_start::RemoteAppServerObservedTurnStartV1;
+pub use crate::observed_turn_start::RemoteObservedTurnStartErrorV1;
 pub use crate::path::AppServerPath;
 pub use crate::remote::RemoteAppServerClient;
 pub use crate::remote::RemoteAppServerConnectArgs;
