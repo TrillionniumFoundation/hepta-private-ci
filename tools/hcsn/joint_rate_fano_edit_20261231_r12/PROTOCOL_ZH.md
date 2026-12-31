@@ -57,7 +57,7 @@
 
 ## 资源合同与执行准入
 
-拟沿 R11 的独立进程合同：科学内限 180 s、worker 外限 240 s，单逻辑 CPU；父 RLIMIT_AS=256 MiB，worker=768 MiB，总地址空间上限 1 GiB。科学前必须实际设置并读回 CPU affinity、RLIMIT、父身份和 PR_GET_PDEATHSIG；未知创建不得记成已回收。未来运输和 wrapper 须另行冻结并经根节点审阅。外层调度 MemoryMax 单独报告，不当实际峰内存。
+最终沿 R11 的独立进程合同：科学内限 180 s、worker 外限 240 s，单逻辑 CPU；父预算 B 在 256–4096 MiB 范围按现有 VmSize 向上取整，worker=768 MiB，实际总上限为 B+768 MiB，仅 B=256 MiB 时为 1 GiB。详见 RESOURCE_CONTRACT_ZH.md。科学前必须实际设置并读回 CPU affinity、RLIMIT、父身份和 PR_GET_PDEATHSIG；未知创建不得记成已回收。未来运输和 wrapper 须另行冻结并经根节点审阅。外层调度 MemoryMax 单独报告，不当实际峰内存。
 
 优先 HeptaRuntime Colab/Kaggle，先与根节点共享唯一资源身份；两云明确 pre-submit 不可用且科学提交为 0 时，才按根节点准入回退一次 ROG。UNKNOWN 只恢复原身份。不得因等待、运输或归档错误重跑科学。
 
