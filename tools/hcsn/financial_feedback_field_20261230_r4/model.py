@@ -342,12 +342,36 @@ class FieldCompiler:
         return self.last_result
 
 
-class CompiledField:
-    """Continuous piecewise polynomial, with a proved uniform binary64 gate.
 
-    The accepted proof bounds concern the fixed BASE only.  Other real inputs
-    are first converted to binary64; this is not an arbitrary-precision API.
+def _canonical_patch(source):
+    """Own one immutable-value snapshot before validating or evaluating it."""
+    def node(item):
+        return {"x": Fraction(item["x"]), "value": real64(item["value"]),
+                "inclusion": tuple(Fraction(value) for value in item["inclusion"])}
+    return {
+        "left": Fraction(source["left"]), "right": Fraction(source["right"]),
+        "left_node": node(source["left_node"]), "right_node": node(source["right_node"]),
+        "left_jet": tuple(tuple(Fraction(value) for value in limits) for limits in source["left_jet"]),
+        "next_derivative": tuple(Fraction(value) for value in source["next_derivative"]),
+        "taylor_coefficients": tuple(real64(value) for value in source["taylor_coefficients"]),
+        "q_coefficients": tuple(real64(value) for value in source["q_coefficients"]),
+    }
+
+
+class CompiledField:
+    """Owned immutable binary64 runtime; no caller containers or Real objects.
+
+    The accepted proof bounds concern the fixed BASE only. Other real state
+    inputs are first converted to binary64; this is not an arbitrary-precision API.
     """
+    __slots__ = ("_runtime", "_ends", "_budget")
+
+    def __setattr__(self, name, value):
+        raise AttributeError("CompiledField runtime is immutable")
+
+    def __delattr__(self, name):
+        raise AttributeError("CompiledField runtime is immutable")
+
     def __init__(self, data, budget=None):
         require_binary64()
         if (data.get("schema") != "hcsn.ideal_hx_uniform_field.v1"
@@ -359,18 +383,18 @@ class CompiledField:
             raise ValueError("Unaccepted field representation")
         if tuple(map(Fraction, data.get("base_ratios", []))) != tuple(map(rational, BASE)):
             raise ValueError("Compiled field does not target the exact frozen BASE")
-        self.patches = data.get("patches", [])
-        if not 1 <= len(self.patches) <= MAX_LEAVES:
+        patches = data.get("patches", [])
+        if not 1 <= len(patches) <= MAX_LEAVES:
             raise ValueError("Invalid number of patches")
-        expected = LEFT
-        previous_value = None
-        self.errors, self.ends = [], []
-        for row in self.patches:
-            left, right = Fraction(row["left"]), Fraction(row["right"])
+        expected, previous_value = LEFT, None
+        runtime = []
+        for supplied in patches:
+            # Convert exactly once; all subsequent verification uses this snapshot.
+            row = _canonical_patch(supplied)
+            left, right = row["left"], row["right"]
             width = right - left
             if left != expected or not left < right <= RIGHT:
                 raise ValueError("Patches contain a gap, overlap, or invalid endpoint")
-            # Dyadic bisection cells imply width<=left unless left is zero.
             if (width < Fraction(16, 2**MAX_DEPTH)
                     or (left / width).denominator != 1
                     or rational(float(left)) != left or rational(float(right)) != right
@@ -379,10 +403,9 @@ class CompiledField:
                     or width.denominator & (width.denominator - 1)
                     or (left and width > left)):
                 raise ValueError("Patch does not meet the dyadic coordinate contract")
-            if Fraction(row["left_node"]["x"]) != left or Fraction(row["right_node"]["x"]) != right:
+            if row["left_node"]["x"] != left or row["right_node"]["x"] != right:
                 raise ValueError("Node identity does not match patch endpoints")
-            left_value = real64(row["left_node"]["value"])
-            right_value = real64(row["right_node"]["value"])
+            left_value, right_value = row["left_node"]["value"], row["right_node"]["value"]
             if previous_value is not None and left_value.hex() != previous_value.hex():
                 raise ValueError("Polynomial patches are not exactly continuous")
             error = patch_bound(row)
@@ -390,12 +413,15 @@ class CompiledField:
                     or error["node_error"] > Fraction(1, 10**14)
                     or error["total"] > TOLERANCE):
                 raise ValueError("Uniform field error gate not met")
-            self.errors.append(error["total"])
-            self.ends.append(float(right))
+            runtime.append((float(left), float(right), left_value, right_value,
+                            row["q_coefficients"], error["total"]))
             expected, previous_value = right, right_value
         if expected != RIGHT:
             raise ValueError("Full [0,16] coverage is missing")
-        self.budget = budget
+        owned = tuple(runtime)
+        object.__setattr__(self, "_runtime", owned)
+        object.__setattr__(self, "_ends", tuple(row[1] for row in owned))
+        object.__setattr__(self, "_budget", budget)
 
     def evaluate(self, value, *, saturated=False):
         if type(saturated) is not bool:
@@ -403,25 +429,22 @@ class CompiledField:
         x = real64(value)
         if x < 0 or (x > 16 and not saturated):
             raise ValueError("State outside the declared field domain")
-        if self.budget is not None:
-            self.budget.tick("float_evaluations")
-        index = len(self.patches) - 1 if x >= 16 else bisect.bisect_right(self.ends, x)
-        row = self.patches[index]
+        if self._budget is not None:
+            self._budget.tick("float_evaluations")
+        index = len(self._runtime) - 1 if x >= 16 else bisect.bisect_right(self._ends, x)
+        left, right, left_value, right_value, coefficients, error = self._runtime[index]
         if x > 16:
-            answer = row["right_node"]["value"]
-            region = "fixed_constant_saturation"
+            answer, region = right_value, "fixed_constant_saturation"
         else:
-            left, right = float(Fraction(row["left"])), float(Fraction(row["right"]))
             t = (x - left) / (right - left)
             q = 0.
-            for coefficient in reversed(row["q_coefficients"]):
+            for coefficient in reversed(coefficients):
                 q = q * t + coefficient
             one_minus_t = 1. - t
-            answer = (one_minus_t * row["left_node"]["value"]
-                      + t * row["right_node"]["value"]) + t * one_minus_t * q
+            answer = (one_minus_t * left_value + t * right_value) + t * one_minus_t * q
             region = "compiled_interval"
-        if not math.isfinite(answer):
-            raise ArithmeticError("Nonfinite compiled field value")
+        if type(answer) is not float or not math.isfinite(answer):
+            raise ArithmeticError("Compiled field must return a finite native binary64 value")
         return {"value": answer, "cell": index, "region": region,
-                "uniform_absolute_error_bound": str(self.errors[index]),
-                "uniform_absolute_error_upper": math.nextafter(float(self.errors[index]), math.inf)}
+                "uniform_absolute_error_bound": str(error),
+                "uniform_absolute_error_upper": math.nextafter(float(error), math.inf)}

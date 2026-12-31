@@ -209,6 +209,62 @@ def run(output, execution_id, source_commit):
         check(result, "stored_representation_negative_controls",
               all(row["rejected"] for row in result["artifact_negative_controls"]))
 
+        # Representation-only checks: no financial/CDF/jet oracle is invoked.
+        oracle_before = {key: value for key, value in budget.counts.items()
+                         if key != "float_evaluations"}
+        supplied = copy.deepcopy(data)
+        isolated = CompiledField(supplied, budget)
+        probe = (float(Fraction(supplied["patches"][0]["left"]))
+                 + float(Fraction(supplied["patches"][0]["right"]))) / 2
+        stable = isolated.evaluate(probe)
+        supplied["patches"][0]["q_coefficients"][0] += 1.
+        after_q = isolated.evaluate(probe)
+        supplied["patches"][0]["left_node"]["value"] += 1.
+        after_node = isolated.evaluate(probe)
+        supplied["patches"].clear()
+        after_clear = isolated.evaluate(probe)
+
+        class ArithmeticTrapFloat(float):
+            def _trap(self, other):
+                raise AssertionError("Caller numeric object reached runtime arithmetic")
+            __add__ = __radd__ = __sub__ = __rsub__ = _trap
+            __mul__ = __rmul__ = __truediv__ = __rtruediv__ = _trap
+
+        typed_data = copy.deepcopy(data)
+        for row in typed_data["patches"]:
+            row["q_coefficients"] = [ArithmeticTrapFloat(value) for value in row["q_coefficients"]]
+            row["taylor_coefficients"] = [ArithmeticTrapFloat(value) for value in row["taylor_coefficients"]]
+            for side in ("left_node", "right_node"):
+                row[side]["value"] = ArithmeticTrapFloat(row[side]["value"])
+        typed = CompiledField(typed_data, budget)
+        typed_result = typed.evaluate(probe)
+        runtime_types = (type(typed._runtime) is tuple and type(typed._ends) is tuple
+                         and all(type(row) is tuple and all(type(v) is float for v in row[:4])
+                                 and type(row[4]) is tuple and all(type(v) is float for v in row[4])
+                                 and type(row[5]) is Fraction for row in typed._runtime))
+        try:
+            typed._runtime = ()
+        except AttributeError:
+            assignment_rejected = True
+        else:
+            assignment_rejected = False
+        oracle_after = {key: value for key, value in budget.counts.items()
+                        if key != "float_evaluations"}
+        result["representation_ownership"] = {
+            "probe": probe, "before": stable, "after_q_mutation": after_q,
+            "after_node_mutation": after_node, "after_input_clear": after_clear,
+            "arithmetic_trap_numeric_result": typed_result,
+            "native_immutable_runtime": runtime_types,
+            "runtime_assignment_rejected": assignment_rejected,
+            "financial_and_interval_counts_unchanged": oracle_before == oracle_after,
+            "pure_binary64_queries": 5,
+        }
+        check(result, "representation_alias_and_numeric_type_isolation",
+              runtime_types and assignment_rejected and oracle_before == oracle_after
+              and all(value["value"].hex() == stable["value"].hex()
+                      and value["uniform_absolute_error_bound"] == stable["uniform_absolute_error_bound"]
+                      for value in (after_q, after_node, after_clear, typed_result)))
+
         shallow = Gaussian(budget, depth=1).cdf(iv_fraction(Fraction(-4)))
         width = bounds(shallow)[1] - bounds(shallow)[0]
         result["insufficient_tail_precision"] = {"depth": 1, "argument": "-4",
