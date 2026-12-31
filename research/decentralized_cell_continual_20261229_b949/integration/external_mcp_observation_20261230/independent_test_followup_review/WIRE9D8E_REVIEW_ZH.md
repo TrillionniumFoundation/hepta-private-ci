@@ -1,0 +1,13 @@
+# 9d8e digest wire 最小修复独立审查
+
+固定源9d8e62511fc930a7f88da7ac15273ad2d3ae48f8，父3c3f6e5d33ebc24fe9e3347aceacf2fe3a135707，treec411bc6cd01756ea78c834aee3327e5c1cb072c3。完整读三份改动Rust源、两份说明与原Digest32实现，实际重算三源码+核心类型4份Git blob/SHA256，全部一致。只读精确commit差量；没有运行Rust/CLI/模型/MCP、格式化或派发CI。
+
+未发现该最小修复的确定新增缺陷。writer Document仅把两个边界字段换成String，用现有Digest32 Display写出；parser将这两个String通过原FromStr恢复，格式失败明确InvalidWire。核心Display逐byte写02x；FromStr严格64字节，decode_hex只接受0–9/a–f。双方对同一32byte值的表示互逆，不需要给核心类型加Serde或引入依赖。
+
+原输入64KiB界仍在JSON解码之前；错误长度、非规范字符和错误JSON类型不会被coerce或放过。解析1次即失败，lifecycle检查0，输入字节成本保留。最坏字符串分配仍受原总payload界限制；这不代表原Memory I/O或总流程成本已量化。
+
+原observation非零检查和namespace与外供source精确相等检查保留。需要准确区分：FromStr允许全零这种合法格式；observation零由语义检查拒绝，namespace零在固定非零source下因不相等而拒绝。本差量未声称任意自行构造source能取得权限。
+
+四个顶层parser controls数量不变；两个字段×9非法形式及两个零值控制是用例内部断言，不能当20个新增通过测试。合成JSON仍只检验解析器，不能构造opaque观察、Memory Replay或学习授权。真实Agentd writer/Memory内容相等检查、owner/purpose/FinalUse/WAL/Cell等控制未变化。
+
+旧源码的两个Document直接derive无Serde的Digest32导致实际403编译阻断；本修复补齐真实writer与reader两端，没有通过修改全局类型或跳过consumer掩盖错误。静态一致不等于编译成功；403原失败、0Rustcase、CLI/Python独立结果及未做fix/fmt保持。后续只由统一新源真实31项资格决定是否闭合，不重写任何原执行结果。
