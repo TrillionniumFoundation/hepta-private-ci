@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.quadratic-readout.protocol.v1",
+  "status": "proposed_finite_diagnostic_not_executed",
+  "seeds": [
+    2941,
+    2942,
+    2943,
+    2944
+  ],
+  "encoder_updates": false,
+  "new_test_evaluation": false,
+  "new_hyperparameter_selection": false,
+  "design": "one fixed full quadratic lift of the original 32-dimensional frozen HCSN hidden per seed",
+  "training_target_exposures": 51200,
+  "validation_targets": 26149,
+  "training_chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "validation_chapters": [
+    9,
+    10
+  ],
+  "batch": 8,
+  "length": 64,
+  "state_reset": "each original window/chunk",
+  "encoder_forward_calls_per_seed": {
+    "train": 100,
+    "validation": 53
+  },
+  "all_seeds_preflight_before_any_new_quadratic_fit": true,
+  "identity_gates": {
+    "file_sha256_exact": true,
+    "state_sha256_exact": true,
+    "hidden_cache_sha256_exact": true,
+    "original_moment_arrays_dtype_shape_and_bytes_exact": true,
+    "original_validation_loss_digest_exact": true,
+    "no_posthoc_tolerance_relaxation": true
+  },
+  "features": {
+    "original_nonbias_features": 32,
+    "quadratic_pairs": 528,
+    "pairs_order": "for i in range(32), for j in range(i,32)",
+    "pair_scale_multiplier": 1,
+    "construction": "z=(h-train_mean_h)/train_scale_h; q_ij=z_i*z_j; phi=concat(z,(q-train_mean_q)/train_scale_q)",
+    "train_only_scaling": true,
+    "scale_floor": 1e-06,
+    "constant_features": "exact observed min==max -> covariance rows/columns and cross zero as in original",
+    "final_nonbias_features": 560,
+    "augmented_dimension_old": 33,
+    "augmented_dimension_new": 561,
+    "feature_pruning_or_projection": false
+  },
+  "fit": {
+    "loss": "mean over training exposures of sum-of-class raw squared error + lambda*||W||_F^2",
+    "lambda": 1e-06,
+    "lambda_candidates": 1,
+    "new_quadratic_solves_per_seed": 1,
+    "affine_control": "Load original hash-pinned ridge_readout_<seed>.npz; no refit or new selection",
+    "bias": "unpenalized train label mean",
+    "precision": "float64 for normalization, moments, solve and scores",
+    "solver": "numpy.linalg.solve(G+lambda*I,B), once; no inverse, jitter, pseudoinverse fallback or retries with changed lambda",
+    "positive_definite_check": "one eigvalsh on the symmetrized regularized 560x560 matrix; strictly positive minimum eigenvalue required",
+    "relative_normal_residual_max": 1e-08,
+    "direct_vs_moment_training_loss_absolute_tolerance": 1e-08,
+    "nested_penalized_objective_tolerance": 1e-08
+  },
+  "probability": {
+    "map": "original Euclidean simplex_projection then mixed_probabilities",
+    "uniform_mix": 1e-06,
+    "classes": 256,
+    "temperature_search": false
+  },
+  "metrics": {
+    "primary": "per-seed quadratic minus original affine validation mean sum-of-class Brier",
+    "separate_reports": [
+      "training raw squared loss",
+      "validation raw squared loss",
+      "training and validation post-projection Brier",
+      "training and validation NLL and accuracy",
+      "penalized training objective",
+      "condition estimate and relative solve residual",
+      "delta from previously retained numerical affine training residual"
+    ],
+    "numeric_difference_reporting_band": 1e-08,
+    "uncertainty": "all four per-seed values, mean/median/range; no confirmatory p-value or independent-corpus claim",
+    "no_selection": true
+  },
+  "resources": {
+    "device": "cpu",
+    "concurrent_seeds": 1,
+    "torch_threads": 2,
+    "torch_interop_threads": 1,
+    "blas_threads": 2,
+    "torch_deterministic_algorithms": true,
+    "max_block_rows": 512,
+    "max_accounted_live_numeric_array_bytes": 134217728,
+    "max_process_rss_bytes": 1073741824,
+    "max_working_files_bytes": 134217728,
+    "max_final_artifact_bytes": 33554432,
+    "soft_deadline_seconds": 840,
+    "hard_deadline_seconds": 900,
+    "no_dense_N_by_561_or_N_by_256": true,
+    "resource_failure_changes_design": false
+  },
+  "cost_estimates_not_measurements": {
+    "full_gram_multiply_adds_per_seed": 16056320000,
+    "full_gram_two_flops_per_multiply_add_four_seeds": 128450560000,
+    "block_512_by_560_float64_bytes": 2293760,
+    "centered_gram_and_cross_float64_bytes": 3655680,
+    "hidden_cache_train_and_validation_bytes_per_seed": 10519464,
+    "quadratic_head_parameters_including_bias": 143616,
+    "affine_head_parameters_including_bias": 8448,
+    "native_head_learning_feature_limit": 64,
+    "native_head_learning_action_limit": 16
+  },
+  "claim_boundaries": [
+    "A training raw-loss gain over the original ridge alone need not prove a gain over every affine head. Compare with the already retained numerical affine least-squares residual and preserve that it is a numerical estimate, not a formal exact bound.",
+    "Improvement on the same hidden can expose predictive relationships unused by the affine readout on these data, not create lost encoder information.",
+    "Validation improvement is additional exploratory within-book generalization evidence; no new blind test is performed.",
+    "Failure cannot establish that information has been lost, that all nonlinear readouts fail, or that BP is necessary.",
+    "560 features and 256 byte outputs exceed the current native learning contract; this is a Python diagnostic, not native deployment or foundation-model evidence."
+  ],
+  "teacher_training": false,
+  "encoder_training": false,
+  "new_readout_fitting_planned": true,
+  "new_readout_fitting_executed": false
+}
