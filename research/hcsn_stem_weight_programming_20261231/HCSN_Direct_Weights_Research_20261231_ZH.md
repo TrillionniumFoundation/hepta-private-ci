@@ -210,3 +210,7 @@ numeric belief 的“分裂”是将假设分为不重叠组、分别计算消�
 - 首达实际参数、manifest 与 6 组 / 18 拒绝结果：[recovery_run02](../../tools/hcsn/semantic_weight_compiler_20261231/artifacts/recovery_run02/results.json)。复现入口见该模块 README；恢复运行不是新样本。
 - 本报告没有宣称全模态基座、实际设备执行、生产模型部署或完整 RSI 已完成。当前可交付的是上述三个模块、公开失败结果，以及可以逐项检验的下一阶段目标。
 
+
+## 13. 并发主线的新增进展
+
+在固定提交 56294c9774ef14fb0fb5a409c592410b082750a3 处，金融连续反馈场已经有一次12/12通过的Colab CPU资格，统一误差界约1.96469e-13；有限时间Volterra与renewal误差链也已有新推导和11项纯有理预算检查。三常场shooting、状态投影和未知R5请求仍须分别核对各自执行状态。详见 [HCSN_Main_Increment_Audit_20261231_ZH.md](HCSN_Main_Increment_Audit_20261231_ZH.md)。这些增量属于已存在主线材料的只读审查，不计作本轮重新发起的模型实验，也没有改变上文两个候选的失败门。
