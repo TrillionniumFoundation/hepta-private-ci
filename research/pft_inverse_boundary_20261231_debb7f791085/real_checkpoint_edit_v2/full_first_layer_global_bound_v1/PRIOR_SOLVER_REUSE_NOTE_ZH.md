@@ -1,0 +1,5 @@
+# 已执行V2的后续复用限定
+
+root审阅指出：V2的protected_equality_delta记录protection_would_reject，却未在p_values.min < -p_allowance时显式raise。联合Gram负门和PP局部门不同。实际两个父×三个空间的PP最小特征值全部为正，故不影响已发表的这六项数值结果；未来复用solver时应恢复独立PP fail-closed门。
+
+此说明不修改已执行V2源码、source hash或历史测试，也不重跑Jacobian。本目录global bound仅使用原始有理数与isqrt，不调用该solver。

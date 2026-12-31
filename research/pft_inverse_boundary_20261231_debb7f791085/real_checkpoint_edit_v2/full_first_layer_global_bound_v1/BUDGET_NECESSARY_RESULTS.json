@@ -1,0 +1,105 @@
+{
+  "cost": {
+    "cpu_seconds": 0.013385206999999996,
+    "rss_bytes": 11010048,
+    "wall_seconds": 0.02798363300098572
+  },
+  "ideal_or_fp32_model_extension": false,
+  "input_exact_proof_sha256": "a0d31d7ec22ca9825252b8c7dd274cef78fef6f4503c42fcd8b4f6b372e582c1",
+  "limits": {
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 5,
+    "threads": 1,
+    "wall_seconds": 15
+  },
+  "model_forwards": 0,
+  "model_loads": 0,
+  "parents": {
+    "configured_parent": {
+      "coefficient_of_first_layer_norm": {
+        "approximation": 24.97544014278769,
+        "denominator": "4722366482869645213696",
+        "numerator": "117943181425217652047247"
+      },
+      "exceeds_original_global_cap": true,
+      "exceeds_original_per_layer_only_cap": true,
+      "first_layer_required_norm_necessary_lower": {
+        "approximation": 0.1348112611297334,
+        "denominator": "30193454444855718924095232",
+        "numerator": "4070417671574153867557691"
+      },
+      "fixed_readout_cap_upper": {
+        "approximation": 0.002082187877931574,
+        "denominator": "1099511627776",
+        "numerator": "2289389783"
+      },
+      "necessary_lower_minus_original_cap": {
+        "approximation": 0.08581010049900993,
+        "denominator": "4052496856060035881798666494672896",
+        "numerator": "347745162490433482968732509409475"
+      },
+      "necessary_lower_to_original_cap_ratio": {
+        "approximation": 2.7511850616290805,
+        "denominator": "198577049399299632657273685536573",
+        "numerator": "546322211889733115626006194946048"
+      },
+      "original_acceptance_budget_changed": false,
+      "original_first_layer_cap_upper": {
+        "approximation": 0.04900116063072346,
+        "denominator": "34359738368",
+        "numerator": "1683667059"
+      },
+      "readout_only_upper": {
+        "approximation": 0.07460943773720848,
+        "denominator": "1208925819614629174706176",
+        "numerator": "90197275667441398056133"
+      },
+      "sufficiency_proved": false
+    },
+    "latest_retained": {
+      "coefficient_of_first_layer_norm": {
+        "approximation": 24.978822143475625,
+        "denominator": "120892581961462917470617600",
+        "numerator": "3019754303280931887104158227"
+      },
+      "exceeds_original_global_cap": true,
+      "exceeds_original_per_layer_only_cap": true,
+      "first_layer_required_norm_necessary_lower": {
+        "approximation": 0.1342844980484941,
+        "denominator": "3019754303280931887104158227",
+        "numerator": "405506190845859950277667600"
+      },
+      "fixed_readout_cap_upper": {
+        "approximation": 0.0020824698394790175,
+        "denominator": "1099511627776",
+        "numerator": "2289699803"
+      },
+      "necessary_lower_minus_original_cap": {
+        "approximation": 0.08528336042343912,
+        "denominator": "3320254969483998196612076475027032113152",
+        "numerator": "283162501260218665215017510877177788989"
+      },
+      "necessary_lower_to_original_cap_ratio": {
+        "approximation": 2.7404363359072814,
+        "denominator": "162696270709958119025307215179477468611",
+        "numerator": "445858771970176784240324726056655257600"
+      },
+      "original_acceptance_budget_changed": false,
+      "original_first_layer_cap_upper": {
+        "approximation": 0.04900113762505498,
+        "denominator": "1099511627776",
+        "numerator": "53877320593"
+      },
+      "readout_only_upper": {
+        "approximation": 0.07462016789319664,
+        "denominator": "302231454903657293676544",
+        "numerator": "22552561907515998748071"
+      },
+      "sufficiency_proved": false
+    }
+  },
+  "production_adopted": false,
+  "schema": "pft.fixed-readout-necessary-first-layer-budget.v1",
+  "scope": "same captured-feature-anchored continuous model and frozen target; necessary relaxation only",
+  "source_sha256": "38728be5b630aea673142fe7da9e52cc5d888248be94d4dfb9e4e16ea9f7f1eb"
+}
