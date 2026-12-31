@@ -1,0 +1,32 @@
+{
+  "schema": "ndu.dynamic.simplex.upper.menu.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "method": "degree-8 symbolic moments with two independent exact Bernstein constructions",
+  "states": [
+    {"progress":[0,0,0,0],"budget":2,"remaining":2,"first_full_simplex":[],"second_unfinished_face":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]},
+    {"progress":[0,0,0,1],"budget":2,"remaining":2,"first_full_simplex":[[0,3],[1,3],[2,3]],"second_unfinished_face":[[0,1],[0,2],[1,2]]},
+    {"progress":[0,0,1,0],"budget":2,"remaining":2,"first_full_simplex":[[0,2],[1,2],[3,2]],"second_unfinished_face":[[0,1],[0,3],[1,3]]},
+    {"progress":[0,0,1,1],"budget":2,"remaining":2,"first_full_simplex":[[0,2],[0,3],[1,2],[1,3]],"second_unfinished_face":[[0,1]]},
+    {"progress":[0,1,0,0],"budget":2,"remaining":2,"first_full_simplex":[[0,1],[2,1],[3,1]],"second_unfinished_face":[[0,2],[0,3],[2,3]]},
+    {"progress":[0,1,0,1],"budget":2,"remaining":2,"first_full_simplex":[[0,1],[0,3],[2,1],[2,3]],"second_unfinished_face":[[0,2]]},
+    {"progress":[0,1,1,0],"budget":2,"remaining":2,"first_full_simplex":[[0,1],[0,2],[3,1],[3,2]],"second_unfinished_face":[[0,3]]},
+    {"progress":[0,1,1,1],"budget":2,"remaining":2,"first_full_simplex":[[0,1],[0,2],[0,3]],"second_unfinished_face":[]},
+    {"progress":[1,0,0,0],"budget":2,"remaining":2,"first_full_simplex":[[1,0],[2,0],[3,0]],"second_unfinished_face":[[1,2],[1,3],[2,3]]},
+    {"progress":[1,0,0,1],"budget":2,"remaining":2,"first_full_simplex":[[1,0],[1,3],[2,0],[2,3]],"second_unfinished_face":[[1,2]]},
+    {"progress":[1,0,1,0],"budget":2,"remaining":2,"first_full_simplex":[[1,0],[1,2],[3,0],[3,2]],"second_unfinished_face":[[1,3]]},
+    {"progress":[1,0,1,1],"budget":2,"remaining":2,"first_full_simplex":[[1,0],[1,2],[1,3]],"second_unfinished_face":[]},
+    {"progress":[1,1,0,0],"budget":2,"remaining":2,"first_full_simplex":[[2,0],[2,1],[3,0],[3,1]],"second_unfinished_face":[[2,3]]},
+    {"progress":[1,1,0,1],"budget":2,"remaining":2,"first_full_simplex":[[2,0],[2,1],[2,3]],"second_unfinished_face":[]},
+    {"progress":[1,1,1,0],"budget":2,"remaining":2,"first_full_simplex":[[3,0],[3,1],[3,2]],"second_unfinished_face":[]}
+  ],
+  "families": ["8 D^r mean - D^r variance","64 D^r mean - 7 D^r variance"],
+  "interval_rule": "all 16 original one-step grid intervals; never midpoint substitution",
+  "degrees": {"moments":8,"first":7,"second":6},
+  "counts_per_implementation": {"states":15,"first_directions":48,"second_directions":24,"first_coefficients":11520,"second_coefficients":1764,"mean_coefficients":2475,"all_coefficients":15759},
+  "limits": {"rational_bits":4096,"polynomial_terms":50000,"candidate_fraction_operations":12000000,"checker_fraction_operations":24000000,"compute_soft_seconds":450,"required_outer_wall_seconds":480,"process_address_space_bytes":1073741824,"file_bytes":4194304,"total_output_bytes":25165824,"reserved_final_bytes":262144,"max_output_files":24},
+  "pass_contract": "complete identities and all 15759 enclosures independently equal; vertex proof is separate and requires every associated lower bound nonnegative",
+  "unresolved_contract": "negative coefficient lower means sufficient proof unresolved, not an interior counterexample; all rows retained",
+  "no_adaptive_menu": true,
+  "no_new_science": {"risk":0,"isqrt":0,"h_inverse":0,"model":0,"native":0,"training":0,"provider":0},
+  "original_archive": {"bytes":3195335,"sha256":"31dd75122aa7452fab40ad2434846f158f960f71d6c17e2bbb1d8efd7a70f3b0"}
+}
