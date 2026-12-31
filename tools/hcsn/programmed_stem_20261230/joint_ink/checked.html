@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8ef">
+<title>纸上计划 · 手写复核</title>
+<style>
+:root{color-scheme:light;--ink:#143d39;--teal:#096351;--warm:#d9542e;--sub:#516961;--line:#d1ddd2}
+*{box-sizing:border-box}
+body{margin:0;background:#eeefe6;color:var(--ink);font-family:system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:465px;min-height:100svh;padding:max(17px,env(safe-area-inset-top)) 18px max(17px,env(safe-area-inset-bottom));background:#faf8ef;display:grid;gap:14px;align-content:start}
+header,.row,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:17px;font-weight:760;letter-spacing:.065em}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:31px;height:31px}
+.pill{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;color:var(--teal);border:1px solid #c5d8c9;border-radius:50px;padding:5px 10px}
+.pill:before{content:"";height:7px;width:7px;background:#2f8c60;border-radius:100%}
+h1{font-size:clamp(21px,6.35vw,27px);font-weight:780;margin:0 0 3px;line-height:1.35;letter-spacing:-.04em}
+p{margin:0;font-size:13px;line-height:1.5;color:var(--sub)}
+button{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:none;min-height:46px;cursor:pointer;font-size:15px;font-weight:680;touch-action:manipulation}
+button:focus-visible{outline:3px solid #db532d;outline-offset:2px}
+button:disabled{cursor:default;color:#78867b}
+button:not(:disabled):active{transform:scale(.98)}
+.rules{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:15px;background:#eaf0e7}
+.rules button{flex:1;border:0;font-size:14px;min-height:44px;color:var(--sub)}
+.rules button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #34594917}
+.pad{display:grid;place-items:center;position:relative;overflow:hidden;height:clamp(171px,30svh,286px);border:1px solid #c4d9cb;border-radius:18px;background-color:#fffefa;background-image:radial-gradient(#cddacf 1.1px, transparent 1.2px);background-size:15px 15px;background-position:center}
+#ink{display:block;height:100%;width:auto;aspect-ratio:15/16;outline:2px dashed #87afa07a;outline-offset:-2px;touch-action:none;user-select:none;position:absolute;inset:0;margin:auto;-webkit-user-select:none}
+#hint{pointer-events:none;font-weight:600;color:#556e64;font-size:15px;background:#fffefaeb;padding:8px}
+#hint:empty{display:none}
+.top{align-items:flex-start}
+#clear{flex:0 0 28%;color:var(--teal)}
+#clear:disabled{color:#778a81}
+#action{flex:1;background:var(--teal);color:white;border-color:transparent}
+#action:disabled{background:#dce5dc;color:#4c665a}
+#action[data-mode=undo]{background:#f9e5da;color:#973f24}
+#card{background:#133f38;color:#edf6ec;border-radius:18px;padding:15px 17px;min-height:128px}
+#badge{padding:3px 7px;border-radius:6px;background:#ffffff18;font-size:11px;color:#d0e9da}
+#sum{font-size:30px;line-height:1.12;font-weight:750;letter-spacing:-.02em}
+#unit{font-size:13px;font-weight:550;color:#d0e9da;padding-left:5px}
+#note{font-size:12px;color:#badacb;max-width:145px;line-height:1.5}
+#chart{display:flex;gap:9px;align-items:end;min-height:58px;margin-top:5px}
+.day{flex:1;text-align:center;font-size:12px}
+.day i{display:block;border-radius:4px;background:#95ceaa;margin:3px auto 3px;max-width:44px;height:var(--h)}
+.day:last-child i{background:#ffb482}
+.day small{color:#c1e2d2;font-size:10px}
+#notice{font-size:12px;text-align:center;line-height:1.45}
+@media(max-height:680px){
+ main{padding:11px 14px;gap:9px}
+ .logo{width:25px;height:25px}
+ .pad{height:clamp(140px,27svh,180px)}
+ #card{padding:10px 14px;min-height:99px}
+ #sum{font-size:26px}
+ #chart{min-height:48px}
+}
+@media(min-width:490px){main{margin:18px auto;min-height:0;border-radius:24px;padding:24px;box-shadow:0 12px 40px #193f3812}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 10L28 3 33 26 8 33Z" fill="#e17242"/><path d="M6 5H24L32 13V31H6Z" fill="#146752"/><path d="M24 5V13H32" fill="#d0ebc1"/><path d="M12 17H25M12 22H21" stroke="#fff9d7" stroke-width="2" stroke-linecap="round"/></svg>纸上计划</div><span class="pill" id="badgeTop">离线 · 复核版</span></header>
+<section><h1>五天要备多少张纸？</h1><p>在虚线框里写下第一天的用量，只写一位数字。</p></section>
+<div class="rules" role="group" aria-label="每日用量变化">
+<button type="button" id="plus" aria-pressed="true">每天多 2 张</button><button type="button" id="times" aria-pressed="false">每天翻倍</button>
+</div>
+<section class="pad"><canvas id="ink" width="240" height="256" aria-label="手写一个 0 到 9 的数字"></canvas><span id="hint">准备字模…</span></section>
+<div class="row"><button id="clear" disabled>重写</button><button id="action" disabled>识别并试算</button></div>
+<section id="card" aria-live="polite" aria-label="五天用量">
+<div class="row"><div><span id="sum">—</span><span id="unit">张</span></div><span id="badge">还没试算</span></div>
+<div id="chart"></div>
+</section>
+<p id="notice" role="status">笔迹只在本页处理，刷新即清空。</p>
+</main>
+<details style="margin:8px auto 28px;max-width:425px;padding:0 18px;color:#36554e;font-size:12px">
+<summary>识别说明与数据来源</summary>
+<p>候选可能读错，核对后再记。只处理一位手写数字，笔迹不离开页面。</p>
+<p>闭式系数由 E. Alpaydin 和 F. Alimoglu (1996) 的 Pen-Based Recognition of Handwritten Digits
+ 训练部分及其截短变体计算。UCI，doi.org/10.24432/C5MG6K。数据及衍生系数按 CC BY 4.0 使用，
+ creativecommons.org/licenses/by/4.0/。</p></details>
+<script>
+'use strict'
+const fields={"pen":{"pin":"f201e392678d865cbb4a3fadd215cbf8930bb3206f778c98c7375736a92193a2","data":"SkMwMUhQMBAPCAcCEAMIBvQB+gB8ASYCFgBYAH4AEP8AAPAA+AImAvgC+AL4AvgC+AL4AvgC+AIYAcwBgAJ9AEABqALWARICtACQAXgA+AJ8AfQBAgM0AwgCAg0ePFFcYVhFJxIHAgseDSg8UV1gWEUnEgYDFSgFBAQpMjsEAz1GTwMEFB0GBSgxZBNZAgAJAwoCCx48UVxdVAljDAMLHjxRXFMaCBNZYgwBHkZbXVQRCWNkGkwDDQEeUFs2VWBhWEUnEgcQAgsePFFSSS1LYGFYRScSCAoAUCJBVldOOx0IBAYyBmBkSU8GPAZgZEZPBhQGYGRJTwYKBmBkUkUDDFoUDixKVWBhWEUdCA1aFA4hP1RfYVhFHRIHC1AUBBhAVVZOMRMIAxBQMyEPBgcSJ0VYYWBVQS0QEFE8HgsCBxInRVhhYFVAIgUPRioOBQcSJ0VYYWBVQCIPBAYAWidkGVUDAFonBwIAWh1kD1UFAShaLB0CEy0NDBUoRlFSSS0QBxInRVhhVi0VLQMCFSg8UVxTLA8GBxInRVhhYFUtBA5VNhgNAgsePFFcVUQxExFdVTcZDgMCCx48UVxfWEUnEg1fQSMOAwILHjxRXF87DF5AIg0MFShGUVxeEwrXA0jh+vYo/Ejh+kjh+kjh+qRw/Ujh+qRwHaRw/fYoHJqZ+fYo/Ejh+vYo/Ejh+lyPAkjh+gAAAFyPAgAAAEjh+lK4/qRw/W8SA/Yo/Ejh+qRw/VyPAoXrEQAAAEjh+qRw/aRw/Y/C9QAAAOF6FKRw/VyPAkjh+uF69EoMAlyPAkoMArgeBVyPAlpk+0oMAuxR+JHt/AAAAAAAAPYo/Fpk+wAAALByCCUGAQAAAAAAALbz/QAAAAAAAG8SAwrXAwAAAP7U+Lbz/QAAAAAAAK5HAQAAAG8SAwAAAAAAAJzEAAAAAAAAAAAAAAAAAAAAAAAAAPYo/AAAAAAAAMP1CAAAAAAAAAAAAAAAANv5/g=="},"sequence":{"pin":"81438ef00a36a91f1c56d6566580e25e741b8b3e1302afc4b02a896f2f096cdf","data":"gQAAAGAgCEAQFAYDEIQDwQDDkCgogCAWhgcUReNQAcN4IDhwHJEECRBkomhBklQWN1CUC0MIy5JpOIFhNo4tNE3nkQbH+UDw8DyhCCIgaCTJRBSVJquQpBPFF9OUqkiDolaWc1RV69IPy3phKHJdsQxLMGymKUqW1TZf0bQbRy/blutYhuN2ntl0Xe8THc/7geDzfcEQhEBwKIpRGBZHUxLFI8lO45gsaYokl6ZflWXzVC7TfKIYdp7RFM1QdKrqWppWV4dT1StLduuabXmPZbeuBbZt95VD1/3C0Pi+4RgmYXgsS2Ycl2f7lOUzzaXznK6JlabXtsvWdfvWXNt+4wh83/Ecj3F8rqtzntd3r9b1O0/d+57vmZzn976x933/F3rf/wPB//9nFmShqMB4qMChMgpA4MAxCpCABBU/ASjQAh7S8BOABdygFEpxTgAwgBBww3tgDOcEgAbgBDzCsjgotCYAcAC2ALYgfZA+dhe0JgDwAEgDHAeqCruLxslIJgAAAgAPAEaA4wAiAukDlsVIJgBABABEAKgCmBKwYMCCgb/E3ksAABIAZAIAMwD9AnghECIBxYe7Kuy9BABgAgCrAEgeAMkD2FrAnwZqYvicRBstAQBAAQC+AEBHAO0SAMkDaJcA7RIS7IEBKbTREgAAKgCANACQKQBhF6DvCeBPAxzjIK4xVPgIc1gJAAAsAIBzAIDAAJjkALzNgLqRAEZT0AgnGC4P++4Ec1gJAABcAAD6AQDrBoBLEUDcIGBKMVDaO1DaO5jgMQTqIo6hlAAAAAwAAIoAAPQDAMEUAARTAOIGAfyjgnecBbj5CZT2DkgLE46hlAAAABkAAFgCAPAjAFCLAaD4DIB5VgBv1YFzQAhfLB8wwWPgDhBhzXoSAACABgAARQEAoCgAYKYDAD1AAFaDAyAmKDBqfYFR6wv3DFFAkddB1jUJ1qwnAQAA2AAAwFcAANoWAOBIBACtnQAoERLAm7EBK+AhSB88Qo8uII7ijUEblBBeCJkEAAAABwAA6AUAADMDAOw/AQD6XwCQ/hYASoQEJLS9AAVZGpj4IAPh6lHsy0AHnNSO4IWQSQAAAOgAAACWAQDAyAEAHHMBgPHnAMD4cwCYoS9AjF8Q6IjGBDqiMUE1/UH8eV+MtcIFgj73SQIAAAAPAABgNgAA4H4AABrWAABVFgHg7SEBwIL4APqdsgCnJ23gak45IF8MGlKQTwr1sZFjKl8VgT73SQIAAAAfAACA6AAAwGMEACBdDwBweykAyOBZABx/oACqvvAAS54zgVJhUsHO/0KhgSoNMcGyxOjpcn6MhKdHAgAAAEAAAADgAwAAwCYAAPAYAQBAJQYAoKcbAMC3ZgA4/kABQPtXA+DBsAfAg2EPkKbqGkAAaSmgEjM4wHxwQ4yEp0cA"}}
+// Compact signed optical field, interpreted directly in the browser.
+const Q=2**24, clip=x=>Math.max(0,Math.min(1,x))
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+const round=x=>Math.abs(x%1)===.5 ? 2*Math.round(x/2):Math.round(x)
+function need(v){if(!v)throw new Error('invalid field')}
+function shape(u){
+  need(u.length===745&&String.fromCharCode(...u.slice(0,4))==='JC01')
+  const [h,w,scale,rows,cols,n,hi,lo,steps,pixels,minH,minW]=u.slice(4,16)
+  const view=new DataView(u.buffer,u.byteOffset,u.byteLength)
+  const t=seq(37,i=>view.getInt16(16+2*i,true)/1000)
+  const [half,pad,edge,cut,gap]=t
+  const lines=[]
+  let cursor=90
+  for(let digit=0;digit<10;digit++){
+    const count=u[cursor++]
+    for(let k=0;k<count;k++){
+      const groups=[[]],m=u[cursor++]
+      for(let i=0;i<m;i++){
+        const v=u[cursor++]
+        if(v===100)groups.push([])
+        else groups.at(-1).push([Math.floor(v/10),v%10])
+      }
+      lines.push({digit,groups})
+    }
+  }
+  need(cursor===475&&lines.length===33)
+  const bias=seq(90,i=>{
+    const j=cursor+i*3
+    return (u[j]|u[j+1]<<8|u[j+2]<<16)<<8>>8
+  })
+  return {h,w,scale,rows,cols,n,hi,lo,steps,pixels,minH,minW,half,pad,edge,cut,gap,
+    spread:t.slice(5,7),slant:t.slice(7,10),aspect:t.slice(10,20),tests:t.slice(20),lines,bias}
+}
+function crop(a,c){
+  let y0=a.length,x0=a[0].length,y1=-1,x1=-1,count=0
+  for(let y=0;y<a.length;y++)for(let x=0;x<a[0].length;x++)if(a[y][x]>c.edge){
+    count++;y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x)
+  }
+  return count<4?null:a.slice(y0,y1+1).map(r=>r.slice(x0,x1+1))
+}
+function plane(image,c){
+  need(image.length===c.rows*c.cols&&image.every(k=>Number.isInteger(k)&&k>=0&&k<=6))
+  const low=Math.min(...image),span=Math.max(...image)-low
+  if(span<2)return null
+  const rim=[]
+  let a=seq(c.rows,y=>seq(c.cols,x=>{
+    const v=(image[y*c.cols+x]-low)/span
+    if(!x||!y||x===c.cols-1||y===c.rows-1)rim.push(v)
+    return v
+  }))
+  rim.sort((u,v)=>u-v)
+  if((rim[rim.length/2-1]+rim[rim.length/2])/2>c.half)a=a.map(r=>r.map(v=>1-v))
+  return crop(a,c)
+}
+function resize(a,h,w){
+  function resample(r,m){
+    const step=r.length/m,s=Math.max(1,step)
+    return seq(m,i=>{
+      const p=(i+.5)*step
+      let sum=0,total=0
+      for(let j=Math.max(0,Math.floor(p-s));j<Math.min(r.length,Math.ceil(p+s));j++){
+        const k=Math.max(0,1-Math.abs((j+.5-p)/s))
+        sum+=k*Math.fround(r[j]);total+=k
+      }
+      return Math.fround(sum/total)
+    })
+  }
+  const b=a.map(r=>resample(r,w))
+  const cols=seq(w,j=>resample(b.map(r=>r[j]),h))
+  return seq(h,i=>cols.map(col=>col[i]))
+}
+function raster(c,line,width,tilt){
+  const {digit,groups}=line
+  const segments=[]
+  for(const g of groups){
+    const v=g.map(([x,y])=>[x*c.aspect[digit]/9+tilt*(y/9-c.half),y/9])
+    for(let i=1;i<v.length;i++){
+      const [x,y]=v[i-1],dx=v[i][0]-x,dy=v[i][1]-y
+      segments.push([x,y,dx,dy,dx*dx+dy*dy])
+    }
+  }
+  const a=seq(c.h,i=>seq(c.w,j=>{
+    const x=(j+c.half)/c.scale-c.pad,y=(i+c.half)/c.scale-c.pad
+    let d=Infinity
+    for(let k=0;k<segments.length;k++){
+      const q=segments[k],u=x-q[0],v=y-q[1]
+      const t=clip((u*q[2]+v*q[3])/q[4])
+      d=Math.min(d,(u-t*q[2])**2+(v-t*q[3])**2)
+    }
+    return clip(c.half+(width-Math.sqrt(d))*c.scale)
+  }))
+  return resize(crop(a,c),c.rows,c.cols)
+}
+function paired(m,c){
+  const w=Math.max(c.lo,Math.min(c.hi,round(c.hi*m[0].length/m.length)))
+  const z=resize(m,c.n,w),off=(c.n-w)>>1
+  const a=seq(8,i=>seq(8,j=>round((z[i][j-off]||0)*c.steps)/c.steps))
+  return a.map((r,i)=>r.concat(a.map(t=>t[i]))).flat()
+}
+function unit(x){
+  let norm=0
+  for(const t of x)norm+=t*t
+  norm=Math.max(Math.sqrt(norm),1e-9)
+  return Int32Array.from(x,t=>round(Math.fround(t/norm)*Q))
+}
+function modes(){
+  const a=Math.PI/6,h=2*Math.PI*a/Math.log1p(8/(Math.cos(a)*.01))
+  const n=Math.ceil(Math.log(16*h/(.01*Math.PI*-Math.expm1(-h)))/h)-1
+  const k=new Float64Array(8)
+  let total=0
+  for(let i=-n;i<=n;i++){
+    const e=Math.exp(-Math.abs(i*h)),w=2*h/Math.PI*e/(1+e*e)
+    const gain=-Math.expm1(-2*Math.exp(2*i*h))
+    total+=w
+    for(let j=0,v=w*gain;j<8;j++,v*=1-gain)k[j]+=v
+  }
+  return k.map(v=>v/total)
+}
+const lag=modes(),decay=Math.exp(-1.5)
+function recurrent(x){
+  const a=new Float64Array(384)
+  for(let j=0;j<16;j++){
+    for(const sign of [1,-1]){
+      let b=.375,ready=1
+      for(let i=0;i<8;i++){
+        const y=.825-.6*sign*x[16*i+j],r=Math.exp(-y),d=-Math.expm1(-y)
+        const call=d*d*(469/2474*(2+r)+2944/11133*(3+2*r+r*r))+640/3711*(y*r**4-d)
+        const put=(1+3*y)*Math.exp(-3*y),hit=(.625+.5*y)*r*r,rate=.5+hit,eq=.5/rate
+        const steady=(3*clip(call)+9*put+4*eq*hit)/16,z=2*Math.abs(rate-.75)
+        const g=.375*hit*Math.exp(-2*Math.min(.75,rate))*(z?-Math.expm1(-z)/z:1)
+        b+=(1-decay)*(steady-b)+g*(ready-eq)
+        ready+=-Math.expm1(-2*rate)*(eq-ready)
+        const p=48*i+j
+        a[p]+=4*sign*(b-.375);a[p+16]+=2*sign*(.75-ready)
+      }
+    }
+    for(let i=7;i>=0;i--){
+      const p=48*i+j
+      for(let t=0;t<=i;t++)a[p+32]+=.75*lag[t]*a[p-48*t]
+      if(i)a[p]-=decay*a[p-48]
+    }
+  }
+  return unit(a)
+}
+function holes(m,limit,c){
+  const h=m.length,w=m[0].length,v=m.flat().map(x=>x>limit)
+  const out=[]
+  for(let k=0;k<v.length;k++)if(!v[k]){
+    const todo=[k]
+    v[k]=true
+    let sum=0,n=0,interior=true
+    while(todo.length){
+      const t=todo.pop(),x=t%w,y=Math.floor(t/w)
+      if(!x||!y||x===w-1||y===h-1)interior=false
+      sum+=y+.5;n++
+      for(const j of [x?t-1:-1,x<w-1?t+1:-1,t-w,t+w]){
+        if(j>=0&&j<v.length&&!v[j]){v[j]=true;todo.push(j)}
+      }
+    }
+    if(interior&&n>=c.pixels)out.push([n/(h*w),sum/n/h])
+  }
+  return out
+}
+function attributes(m,c){
+  const h=m.length,w=m[0].length
+  const [lo,mid,hi,large,top,base,up,down,start,end,asym,lower,edge,side,stop,bar,tail]=c.tests
+  const a=Array(9).fill(0)
+  for(const cut of [lo,mid,hi]){
+    const g=holes(m,cut,c)
+    if(g.length>1)a[0]++
+    else if(!g.length)a[4]++
+    else{
+      const [[area,loc]]=g
+      if(area>=large&&top<loc&&loc<base)a[1]++
+      else if(loc<up)a[2]++
+      else if(loc>down)a[3]++
+    }
+  }
+  if(h>=c.minH&&w>=c.minW){
+    const avg=r=>r.reduce((s,t)=>s+t,0)/r.length
+    const delta=b=>avg(b.map(r=>avg(r.slice(0,w>>1))-avg(r.slice((w+1)>>1))))
+    const tilt=delta(m.slice(round(h*start),round(h*end))),low=m.slice(round(h*lower))
+    a[5]=3*(tilt>asym);a[6]=3*(tilt<-asym);a[7]=3*(-delta(low)>edge)
+    a[8]=3*(Math.max(...m.slice(round(h*side),round(h*stop)).map(avg))>bar&&avg(low.map(avg))<tail)
+  }
+  return a
+}
+function openReader(bytes){
+  const c=shape(bytes),bank=[]
+  for(const line of c.lines)for(const width of c.spread)for(const tilt of c.slant){
+    const x=paired(raster(c,line,width,tilt),c)
+    bank.push({id:line.digit,full:recurrent(x),raw:unit(x)})
+  }
+  function read(input,arm='full'){
+    const m=plane(input,c)
+    if(!m)return {digit:-1,score:0,margin:0}
+    const x=paired(m,c),v=arm==='plain'?unit(x):recurrent(x)
+    const attr=attributes(m,c),scores=Array(10).fill(-Infinity)
+    for(const item of bank){
+      const w=arm==='plain'?item.raw:item.full
+      let sum=0
+      for(let i=0;i<v.length;i++)sum+=v[i]*w[i]
+      const k=arm==='rotate'?(item.id+1)%10:item.id
+      scores[k]=Math.max(scores[k],sum/(Q*Q))
+    }
+    for(let j=0;j<10;j++)if(arm!=='alone'){
+      for(let i=0;i<9;i++)scores[j]+=attr[i]*c.bias[i*10+j]/(3*Q)
+    }
+    const rank=seq(10,i=>i).sort((i,j)=>scores[j]-scores[i])
+    const score=scores[rank[0]],margin=score-scores[rank[1]]
+    return {digit:score>=c.cut&&margin>=c.gap?rank[0]:-1,score,margin}
+  }
+  return {read,bank,c}
+}
+function forecast(bytes,x,gp){
+  need(Number.isInteger(x)&&x>=0&&x<10&&bytes.length===1062)
+  function get(pos,width){
+    let value=0
+    for(let j=0;j<width;j++)value+=((bytes[(pos+j)>>3]>>((pos+j)%8))&1)<<j
+    return value
+  }
+  const days=seq(5,i=>gp?x*2**get(37*i+25,6):x*get(37*i,1)+2*get(37*i+1,6))
+  const base=37*4
+  const total=gp?x*(2**(get(base+31,6)+1)-1):x*get(base+7,7)+2*get(base+14,11)
+  need(days.reduce((s,k)=>s+k,0)===total)
+  return {days,total}
+}
+
+// All coordinates here are x right, y down. Nothing crosses a pen-up.
+function shorten(strokes,ratio) {
+  if(ratio===1)return strokes
+  function len(p,q){return Math.hypot(...p.map((v,j)=>v-q[j]))}
+  const out=[]
+  let left=ratio*strokes.reduce((s,g)=>s+g.slice(1).reduce((t,p,j)=>t+len(p,g[j]),0),0)
+  for(const g of strokes){
+    const h=[g[0]]
+    out.push(h)
+    for(let j=1;j<g.length;j++){
+      const p=g[j-1],q=g[j],d=len(p,q)
+      if(d>=left){
+        if(d>0)h.push(p.map((v,k)=>v+(q[k]-v)*left/d))
+        return out
+      }
+      left-=d
+      h.push(q)
+    }
+  }
+  return out
+}
+function segments(strokes) {
+  const points=strokes.flat(),xx=points.map(p=>p[0]),yy=points.map(p=>p[1])
+  const x0=Math.min(...xx),y0=Math.min(...yy),w=Math.max(...xx)-x0,h=Math.max(...yy)-y0
+  const z=Math.max(w,h,1e-6)
+  const edges=[]
+  for(const g of strokes){
+    for(let i=1;i<g.length;i++){
+      const [a,b]=g[i-1],dx=(g[i][0]-a)/z,dy=(g[i][1]-b)/z
+      const dd=dx*dx+dy*dy
+      if(dd>0)edges.push([(a-x0-w/2)/z+.5,(b-y0-h/2)/z+.5,dx,dy,dd])
+    }
+  }
+  return edges
+}
+function imprint(edges){
+  // Pixel uncertainty equals the width of one antialiasing ramp.
+  const out=new Uint8Array(240)
+  for(let y=0;y<16;y++)for(let x=0;x<15;x++){
+    let dd=Infinity
+    for(let j=0;j<edges.length;j++){
+      const e=edges[j],dx=x-7+12*(.5-e[0]),dy=y-7.5+12*(.5-e[1])
+      const t=clip((dx*e[2]+dy*e[3])/(12*e[4]))*12
+      dd=Math.min(dd,(dx-t*e[2])**2+(dy-t*e[3])**2)
+    }
+    out[15*y+x]=Math.round(6*clip(1.32-Math.sqrt(dd)))
+  }
+  return out
+}
+function direction(edges) {
+  // Length-weighted tangent histogram on a 5 x 5 lattice with 8 circular bins.
+  const a=new Float64Array(200)
+  for(const [x,y,u,v,dd] of edges){
+    const len=Math.sqrt(dd),steps=Math.ceil(40*len)
+    const angle=(Math.atan2(v,u)*4/Math.PI+8)%8
+    for(let j=0;j<steps;j++){
+      const t=(j+.5)/steps,b=4*clip(x+t*u),c=4*clip(y+t*v)
+      for(let ix=Math.floor(b);ix<=Math.min(4,Math.floor(b)+1);ix++)
+        for(let iy=Math.floor(c);iy<=Math.min(4,Math.floor(c)+1);iy++)
+          for(let k=Math.floor(angle);k<=Math.floor(angle)+1;k++)
+            a[(5*iy+ix)*8+(k%8)]+=len/steps*(1-Math.abs(ix-b))*(1-Math.abs(iy-c))*(1-Math.abs(k-angle))
+    }
+  }
+  const norm=Math.max(1e-9,Math.hypot(...a))
+  return Array.from(a,v=>v/norm)
+}
+function scoreMap(reader,image,plain=false){
+  const m=plane(image,reader.c)
+  if(!m)return {kernels:Array(198).fill(0),scores:Array(10).fill(0),attr:Array(9).fill(0)}
+  const x=paired(m,reader.c),v=plain?unit(x):recurrent(x)
+  const attr=attributes(m,reader.c).map(v=>v/3),scores=Array(10).fill(-Infinity)
+  const kernels=reader.bank.map(item=>{
+    const w=plain?item.raw:item.full
+    let dot=0
+    for(let j=0;j<w.length;j++)dot+=w[j]*v[j]
+    const d=dot/(Q*Q)
+    scores[item.id]=Math.max(scores[item.id],d)
+    return Math.exp(8*(d-1))
+  })
+  for(let k=0;k<10;k++)for(let i=0;i<9;i++)scores[k]+=attr[i]*reader.c.bias[i*10+k]/Q
+  return {kernels,scores,attr}
+}
+function feature(reader,strokes,both=false){
+  const edges=segments(strokes),image=imprint(edges)
+  const f=scoreMap(reader,image)
+  const traits=[1,...f.attr],flow=direction(edges)
+  if(!both)return [1,...f.attr,...f.kernels,...flow]
+  const p=scoreMap(reader,image,true)
+  return [...f.scores,...p.scores,...traits,...f.kernels,...p.kernels,...flow,...image]
+}
+function order(scores,low,gap){
+  const indices=seq(scores.length,i=>i).sort((i,j)=>scores[j]-scores[i])
+  const digit=indices[0],value=scores[digit],margin=value-scores[indices[1]]
+  return {digit:digit<10&&value>=low&&margin>=gap?digit:-1,value,margin}
+}
+function edited(reader,weights,strokes){
+  const f=Float32Array.from(feature(reader,strokes))
+  need(f.length*11===weights.length)
+  const scores=Array(11).fill(0)
+  for(let i=0;i<f.length;i++)for(let k=0;k<11;k++)scores[k]+=f[i]*weights[11*i+k]/4096
+  return {scores,...order(scores,.45,.25)}
+}
+
+const extra={"pin":"81f046a6cda6107d0f567f228e68b4b27076ecd68c5f8158472e24402dde62b1","data":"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"}
+let strokes=[],weights
+const el=id=>document.getElementById(id)
+const pad=el('ink'),ctx=pad.getContext('2d',{willReadFrequently:true})
+const action=el('action'),erase=el('clear'),plus=el('plus'),times=el('times')
+const hint=el('hint'),note=el('notice'),sum=el('sum'),badge=el('badge')
+let reader,series,mode='load',gp=false,pointer=null,point=null,bounds=null
+function chart(values){
+  const base=el('chart')
+  base.replaceChildren()
+  for(let j=0;j<5;j++){
+    const item=document.createElement('div'),ink=document.createElement('i'),tick=document.createElement('small')
+    item.className='day'
+    item.append(values?String(values[j]):'·')
+    const height=values?4+22*values[j]/Math.max(1,...values):3
+    ink.style.setProperty('--h',height+'px')
+    tick.textContent='第'+(j+1)+'天'
+    item.append(ink,tick)
+    base.append(item)
+  }
+}
+function state(next,message){
+  mode=next
+  action.dataset.mode=mode
+  plus.disabled=times.disabled=mode==='undo'||mode==='load'
+  plus.setAttribute('aria-pressed',String(!gp));times.setAttribute('aria-pressed',String(gp))
+  erase.disabled=!bounds||mode==='undo'
+  action.textContent=mode==='undo'?'撤回本次':mode==='review'?'核对无误，记在本页':'识别并试算'
+  action.disabled=!['ink','review','undo'].includes(mode)||pointer!==null
+  if(mode!=='review'&&mode!=='undo'){
+    sum.textContent='—'
+    chart(null)
+    badge.textContent=mode==='retry'?'请重写':'还没试算'
+  }
+  note.textContent=message
+}
+function wipe(){
+  strokes=[]
+  pointer=point=bounds=null
+  ctx.clearRect(0,0,pad.width,pad.height)
+}
+function reset(message){
+  wipe()
+  hint.textContent='手写 0 – 9'
+  state('empty',message||'笔迹只在本页处理，刷新即清空。')
+}
+function coordinates(ev){
+  const r=pad.getBoundingClientRect()
+  return [(ev.clientX-r.left)*pad.width/r.width,(ev.clientY-r.top)*pad.height/r.height]
+}
+function extend(x,y){
+  if(!bounds)bounds=[x,y,x,y]
+  else bounds=[Math.min(bounds[0],x),Math.min(bounds[1],y),Math.max(bounds[2],x),Math.max(bounds[3],y)]
+}
+function draw(ev){
+  if(pointer!==ev.pointerId)return
+  const [x,y]=coordinates(ev)
+  if(x<0||y<0||x>pad.width||y>pad.height){
+    reset('笔迹超出书写框，请重新写。')
+    return
+  }
+  strokes.at(-1).push([x,y])
+  if(!point)point=[x,y]
+  ctx.strokeStyle='#13483d'
+  ctx.lineCap='round';ctx.lineWidth=26
+  ctx.beginPath();ctx.moveTo(...point);ctx.lineTo(x,y);ctx.stroke()
+  point=[x,y];extend(x,y)
+}
+pad.addEventListener('pointerdown',ev=>{
+  if(mode==='load'||mode==='undo')return
+  ev.preventDefault()
+  if(pointer!==null){reset('一次只用一支笔，请重新写。');return}
+  if(mode!=='ink')wipe()
+  strokes.push([]);pointer=ev.pointerId;pad.setPointerCapture(pointer)
+  hint.textContent=''
+  draw(ev)
+  if(pointer!==null)state('ink','可以分笔书写，写完点“识别并试算”。')
+})
+pad.addEventListener('pointermove',draw)
+pad.addEventListener('pointerup',ev=>{
+  if(pointer!==ev.pointerId)return
+  draw(ev)
+  if(pointer!==null){
+    point=pointer=null
+    state('ink','请先核对读数，识别可能出错。')
+  }
+})
+for(const kind of ['pointercancel','lostpointercapture']){
+  pad.addEventListener(kind,ev=>{if(pointer===ev.pointerId)reset('书写中断，已清空笔迹。')})
+}
+function sample(){
+  const rgba=ctx.getImageData(0,0,240,256).data
+  return seq(240,i=>{
+    const x=(i%15)*16,y=Math.floor(i/15)*16
+    let s=0
+    for(let v=y;v<y+16;v++)for(let u=x;u<x+16;u++)s+=rgba[(v*240+u)*4+3]
+    return Math.round(6*s/(255*256))
+  })
+}
+function change(value){
+  if(mode==='undo'||mode==='load'||gp===value)return
+  gp=value
+  state(bounds?'ink':'empty','规则已更换，请按当前规则试算。')
+}
+plus.onclick=()=>change(false)
+times.onclick=()=>change(true)
+erase.onclick=()=>reset('已清空，请重新写。')
+action.onclick=()=>{
+  if(mode==='undo'){reset('已撤回，读数、用量和笔迹都已清空。');return}
+  if(mode==='review'){
+    wipe();hint.textContent='已记在本页'
+    badge.textContent=badge.textContent.replace('候选','已记下')
+    state('undo','未写入文件，也未下单。刷新会清空。')
+    return
+  }
+  if(mode!=='ink'||!bounds||pointer!==null)return
+  const [x0,y0,x1,y1]=bounds
+  if(y1-y0<56||x1-x0>1.45*(y1-y0)){
+    state('retry','笔迹过短或过宽，请重写一位数字。');return
+  }
+  const hit=edited(reader,weights,strokes)
+  if(hit.digit<0){state('retry','可能没写完，请重写一位完整数字。');return}
+  const f=forecast(series,hit.digit,gp)
+  sum.textContent=String(f.total);chart(f.days)
+  badge.textContent='候选 · 首日 '+hit.digit+' 张'
+  state('review','请核对首日数字，读错了可点“重写”。')
+}
+async function unpack(item){
+  const bytes=Uint8Array.from(atob(item.data),t=>t.charCodeAt(0))
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  need([...digest].map(v=>v.toString(16).padStart(2,'0')).join('')===item.pin)
+  return bytes
+}
+async function begin(){
+  chart(null)
+  try{
+    const [pen,forecasting]=await Promise.all([unpack(fields.pen),unpack(fields.sequence)])
+    const aux=await unpack(extra)
+    const view=new DataView(aux.buffer)
+    need(aux.length===8976)
+    weights=Int16Array.from({length:4488},(_,i)=>view.getInt16(2*i,true))
+    reader=openReader(pen)
+    series=forecasting
+    reset()
+  }catch{
+    hint.textContent='无法核对权重'
+    note.textContent='请使用支持本地摘要校验的浏览器，并确认文件完整。'
+  }
+}
+window.addEventListener('pagehide',()=>{if(reader)reset()})
+begin()
+
+// Match a physical press and release. A compatibility click must not perform the next step.
+function bindPress(button){
+  const task=button.onclick
+  button.onclick=null
+  let start=null
+  const matches=e=>start&&e.pointerId===start.id&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<13
+  button.addEventListener('pointerdown',e=>{
+    start=e.isPrimary&&!button.disabled&&e.button===0?
+      {id:e.pointerId,x:e.clientX,y:e.clientY,stage:mode}:null
+  })
+  button.addEventListener('pointermove',e=>{if(!matches(e))start=null})
+  button.addEventListener('pointercancel',()=>{start=null})
+  button.addEventListener('pointerleave',()=>{start=null})
+  button.addEventListener('pointerup',e=>{
+    const b=button.getBoundingClientRect()
+    const good=matches(e)&&start.stage===mode&&!button.disabled&&
+      e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom
+    start=null
+    if(good)task()
+  })
+  button.addEventListener('click',e=>{
+    if(!button.disabled&&e.detail===0&&!e.pointerType)task()
+  })
+}
+for(const button of [plus,times,erase,action])bindPress(button)
+document.documentElement.dataset.gate='press'
+
+</script>
+</body>
+</html>
