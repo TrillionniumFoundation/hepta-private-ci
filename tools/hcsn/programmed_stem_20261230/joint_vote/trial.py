@@ -1,5 +1,6 @@
 """Sixth fresh sample, with an explicit charge for two additional observations."""
 from pathlib import Path
+import numpy as np
 import sys,os,json,tempfile,random,math,struct
 from fractions import Fraction
 from hashlib import sha256
