@@ -1,0 +1,469 @@
+{
+  "Python_files_formatted": false,
+  "Rust_tests": 0,
+  "actual_changed_paths": [
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/diagnose_v31.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/run_bounded_v31.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/probe_v30.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_bounded_v30.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_verifier_bounded_v30.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/verify_v30.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/probe_v32.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_bounded_v32.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_verifier_bounded_v32.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/verify_v32.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/evaluate_v34.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_bounded_v34.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_verifier_bounded_v34.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/editing.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/qualify.py",
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/verify_v34.py"
+  ],
+  "baseline": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    }
+  },
+  "candidate_after": {
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/diagnose_v31.py": {
+      "bytes": 7872,
+      "sha256": "b0b0c27d822b12ca227e03e82658469dfb4b05ed6b0083f6060fe2f3eb22a5b2"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/run_bounded_v31.py": {
+      "bytes": 3915,
+      "sha256": "1e12239cf0ff3705025377c3688fff15ee44f834b3439dbe0bf67f119231c01f"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/probe_v30.py": {
+      "bytes": 15473,
+      "sha256": "6d37c666d93ea470858d2f7e2a04249a88597dac7e4ecff21be9c4dd4cab584d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_bounded_v30.py": {
+      "bytes": 4561,
+      "sha256": "a5bfc2d41d0b7504f4dd524b05c096151988b75f5f7405ed1065c50f03d448cd"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_verifier_bounded_v30.py": {
+      "bytes": 3912,
+      "sha256": "f96c7cf3079400557704c5f60c60d2749b2b0b1a6df15b4ffa0d428478dde1ca"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/verify_v30.py": {
+      "bytes": 23591,
+      "sha256": "225ab21c641caadd8e854431e68d0245a409e3be9d7d32ab074d0216eb6bb353"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/probe_v32.py": {
+      "bytes": 16066,
+      "sha256": "4a1b5451fd0135c973536fa260ac9d0f074f227bdfc73af1a0ae17d03808adaf"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_bounded_v32.py": {
+      "bytes": 4561,
+      "sha256": "08ff3bf0175907ed5b42881da78c4f2cb64f54aa686f72e2bf6345fbc90ecd0d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_verifier_bounded_v32.py": {
+      "bytes": 3912,
+      "sha256": "50a7b0731738572117ca324a9aa5c95349d7833769938eee9254316e50ea9c41"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/verify_v32.py": {
+      "bytes": 26232,
+      "sha256": "130d41ee6d79bcc40451f5ca0157559ababeeebe8ab386869b346796fb80dff5"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/evaluate_v34.py": {
+      "bytes": 22238,
+      "sha256": "7ea68b0961c0f77fb63bce7f8615cf1d99ed21374929dd1d2d6e961592ea0a92"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_bounded_v34.py": {
+      "bytes": 4589,
+      "sha256": "24c70320c72a31c5f2898adbada9fdb2303cc68a0202c7e5a1f1771839b60ec0"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_verifier_bounded_v34.py": {
+      "bytes": 3912,
+      "sha256": "3549e02282f40708cc5011b3ffc3ad67a96ac6bc83c1679805f4d953144c221d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/editing.py": {
+      "bytes": 8903,
+      "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/qualify.py": {
+      "bytes": 17081,
+      "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/verify_v34.py": {
+      "bytes": 23314,
+      "sha256": "cd19574b80acf92435cdba0e0ea0fce7cfd7142d7d1ce737f0bccf6f6f41022d"
+    }
+  },
+  "candidate_before": {
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/diagnose_v31.py": {
+      "bytes": 7872,
+      "sha256": "b0b0c27d822b12ca227e03e82658469dfb4b05ed6b0083f6060fe2f3eb22a5b2"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_constraint_diagnostic_v31/run_bounded_v31.py": {
+      "bytes": 3915,
+      "sha256": "1e12239cf0ff3705025377c3688fff15ee44f834b3439dbe0bf67f119231c01f"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/probe_v30.py": {
+      "bytes": 15473,
+      "sha256": "6d37c666d93ea470858d2f7e2a04249a88597dac7e4ecff21be9c4dd4cab584d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_bounded_v30.py": {
+      "bytes": 4561,
+      "sha256": "a5bfc2d41d0b7504f4dd524b05c096151988b75f5f7405ed1065c50f03d448cd"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/run_verifier_bounded_v30.py": {
+      "bytes": 3912,
+      "sha256": "f96c7cf3079400557704c5f60c60d2749b2b0b1a6df15b4ffa0d428478dde1ca"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/belief_margin_probe_v30/verify_v30.py": {
+      "bytes": 23591,
+      "sha256": "225ab21c641caadd8e854431e68d0245a409e3be9d7d32ab074d0216eb6bb353"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/probe_v32.py": {
+      "bytes": 16066,
+      "sha256": "4a1b5451fd0135c973536fa260ac9d0f074f227bdfc73af1a0ae17d03808adaf"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_bounded_v32.py": {
+      "bytes": 4561,
+      "sha256": "08ff3bf0175907ed5b42881da78c4f2cb64f54aa686f72e2bf6345fbc90ecd0d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/run_verifier_bounded_v32.py": {
+      "bytes": 3912,
+      "sha256": "50a7b0731738572117ca324a9aa5c95349d7833769938eee9254316e50ea9c41"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_feature_probe_v32/verify_v32.py": {
+      "bytes": 26232,
+      "sha256": "130d41ee6d79bcc40451f5ca0157559ababeeebe8ab386869b346796fb80dff5"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/evaluate_v34.py": {
+      "bytes": 22238,
+      "sha256": "7ea68b0961c0f77fb63bce7f8615cf1d99ed21374929dd1d2d6e961592ea0a92"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_bounded_v34.py": {
+      "bytes": 4589,
+      "sha256": "24c70320c72a31c5f2898adbada9fdb2303cc68a0202c7e5a1f1771839b60ec0"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/run_verifier_bounded_v34.py": {
+      "bytes": 3912,
+      "sha256": "3549e02282f40708cc5011b3ffc3ad67a96ac6bc83c1679805f4d953144c221d"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/editing.py": {
+      "bytes": 8903,
+      "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/source/qualify.py": {
+      "bytes": 17081,
+      "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe"
+    },
+    "tools/hcsn/chain_history_budget_20261229_a053/history_retention_v34/verify_v34.py": {
+      "bytes": 23314,
+      "sha256": "cd19574b80acf92435cdba0e0ea0fce7cfd7142d7d1ce737f0bccf6f6f41022d"
+    }
+  },
+  "commands": [
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [],
+        "remaining": []
+      },
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--initial-branch=a053-format-projection",
+        "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection"
+      ],
+      "cleanup": {
+        "cleanup_complete": true,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 1.8505030311644077e-05,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": true,
+        "owned_session_and_group": 3820984,
+        "reaped": [],
+        "remaining_child_witness": [],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35",
+      "exit_code": 0,
+      "label": "git-init",
+      "normal_complete_after_wait": true,
+      "pid": 3820984,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 123,
+        "sha256": "09c1431812361addaca551386637f3393605a6afb3e4b5ff75554488ce0ad5c8"
+      }
+    },
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [],
+        "remaining": []
+      },
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--",
+        "AGENTS.md",
+        "justfile",
+        "scripts/format.py",
+        "scripts/just-shell.py"
+      ],
+      "cleanup": {
+        "cleanup_complete": true,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 1.9697006791830063e-05,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": true,
+        "owned_session_and_group": 3820985,
+        "reaped": [],
+        "remaining_child_witness": [],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection",
+      "exit_code": 0,
+      "label": "git-add-baseline",
+      "normal_complete_after_wait": true,
+      "pid": 3820985,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [
+          {
+            "normal_zero": true,
+            "pid": 3820990,
+            "si_code": 1,
+            "si_status": 0,
+            "wait_status": 0
+          }
+        ],
+        "remaining": []
+      },
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=ChatGPT audit fixture",
+        "-c",
+        "user.email=chatgpt-audit-fixture@users.noreply.github.com",
+        "commit",
+        "-m",
+        "Synthetic exact-file projection for history research formatter invocation only"
+      ],
+      "cleanup": {
+        "cleanup_complete": false,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 3.329303581267595e-05,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": false,
+        "owned_session_and_group": 3820986,
+        "reaped": [],
+        "remaining_child_witness": [
+          {
+            "pid": 3820990,
+            "state": "unreaped terminated child",
+            "status": 0
+          }
+        ],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection",
+      "exit_code": 0,
+      "label": "git-baseline-commit",
+      "normal_complete_after_wait": true,
+      "pid": 3820986,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 302,
+        "sha256": "cddb397b6d4766f36bea81fdd75f620b4d520ec0b78075846e075cc490dfa599"
+      }
+    },
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [],
+        "remaining": []
+      },
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cleanup": {
+        "cleanup_complete": true,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 1.2533972039818764e-05,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": true,
+        "owned_session_and_group": 3820992,
+        "reaped": [],
+        "remaining_child_witness": [],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection",
+      "exit_code": 0,
+      "label": "git-diff-before",
+      "normal_complete_after_wait": true,
+      "pid": 3820992,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [],
+        "remaining": []
+      },
+      "argv": [
+        "/usr/bin/git",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cleanup": {
+        "cleanup_complete": true,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 7.504015229642391e-06,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": true,
+        "owned_session_and_group": 3820995,
+        "reaped": [],
+        "remaining_child_witness": [],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection",
+      "exit_code": 0,
+      "label": "git-untracked-before",
+      "normal_complete_after_wait": true,
+      "pid": 3820995,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1430,
+        "sha256": "927afaa78df6597007a54863fbd5a59f2e7d5653a5bbd625a24682b5bc432e9b"
+      }
+    },
+    {
+      "adopted_reaping": {
+        "all_normal_zero": true,
+        "normal_complete": true,
+        "reaped": [],
+        "remaining": []
+      },
+      "argv": [
+        "/home/alex/.cargo/bin/just",
+        "fmt"
+      ],
+      "cleanup": {
+        "cleanup_complete": true,
+        "direct_child_reaped": true,
+        "elapsed_seconds": 3.967498196288943e-05,
+        "errors": [],
+        "group_empty": true,
+        "leader_returncode_before_cleanup": 0,
+        "normal_stage_may_succeed": true,
+        "owned_session_and_group": 3820996,
+        "reaped": [],
+        "remaining_child_witness": [],
+        "returncode": 0,
+        "signals": [],
+        "unexpected_residual_after_leader_exit": false,
+        "within_original_work_deadline": true
+      },
+      "cwd": "/home/alex/HeptaRuntimeTasks/chain-history-research-just-fmt-a053-v35/projection/codex-rs",
+      "exit_code": 0,
+      "label": "just-fmt",
+      "normal_complete_after_wait": true,
+      "pid": 3820996,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 73,
+        "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+      }
+    }
+  ],
+  "complete_checkout": false,
+  "current_formatter_groups_for_changed_files": 0,
+  "elapsed_seconds": 0.18939595203846693,
+  "full_repository_format_check": false,
+  "just": {
+    "bytes": 6218584,
+    "sha256": "a02830e94d72f8f2540d9bdafceb85b7c15b3eac23102dd082593e9e9f4929e4"
+  },
+  "model_calls": 0,
+  "schema": "a053.chain-history-research-format-projection.v35",
+  "success": true,
+  "synthetic_projection_commit_not_upstream_commit": true,
+  "upstream_base": "33d684a0e5d36a184f0c4a491ccce8f6c780e7ff",
+  "upstream_network_writes": 0
+}

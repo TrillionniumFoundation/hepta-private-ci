@@ -1,0 +1,30 @@
+{
+  "schema": "a053.v34.retained-calibration-selection",
+  "selection_scope": "next research stage only; no production adoption",
+  "field_archive_sha256": "715d0f2205d4563596202eb7e10667c95bdd277aba9616e67c0e40e00ea138e0",
+  "calibration_only": true,
+  "heldout_used_for_selection": false,
+  "candidates_per_representation": 1,
+  "representations": {
+    "hcsn": {
+      "selected": "candidate",
+      "candidate_eligible_for_next_stage": true,
+      "rejection_reasons": [],
+      "selected_field_array": "hcsn_augmented",
+      "selected_field_sha256": "e6e645cb60a8d5e6ba899f285800bd3d55cff0a5d60624157c95de4df7ee04b7",
+      "original_prior_2x24_sha256": "2fe03c78067baa0cad17a2e04c70f11048d76820e5a74a1547f1e80d89e3cc42",
+      "status": "fixed_candidate_eligible_for_next_stage"
+    },
+    "ewma": {
+      "selected": "prior",
+      "candidate_eligible_for_next_stage": false,
+      "rejection_reasons": [
+        "task_gate:forced_iid"
+      ],
+      "selected_field_array": "ewma_prior",
+      "selected_field_sha256": "2a7dc915f5ceef139be6e5fdfde9fb0e54fcf8f25274f48d024251da60b5f2f9",
+      "original_prior_2x24_sha256": "e0534984d9b49450af09f2ad12686cd43b2683b0cf7336886c02e9eebb24f096",
+      "status": "fixed_candidate_rejected_prior_retained"
+    }
+  }
+}

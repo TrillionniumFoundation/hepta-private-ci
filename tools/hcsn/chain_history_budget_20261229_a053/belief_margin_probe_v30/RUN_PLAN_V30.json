@@ -1,0 +1,73 @@
+{
+  "schema": "a053.v30.frozen-run-plan",
+  "scope": "two frozen TRAIN-only LP calls; zero model calls and no cloud allocation",
+  "max_lp_calls": 2,
+  "budget": 4,
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "inputs": [
+    {
+      "path": "FROZEN_PROTOCOL_V30_ZH.md",
+      "pin": {
+        "bytes": 6213,
+        "sha256": "4c2877f1a133a4d86c870a5a42367e8a30b7cde842acdf9c9ab919a56e4ec24f"
+      }
+    },
+    {
+      "path": "probe_v30.py",
+      "pin": {
+        "bytes": 15473,
+        "sha256": "6d37c666d93ea470858d2f7e2a04249a88597dac7e4ecff21be9c4dd4cab584d"
+      }
+    },
+    {
+      "path": "run_bounded_v30.py",
+      "pin": {
+        "bytes": 4561,
+        "sha256": "a5bfc2d41d0b7504f4dd524b05c096151988b75f5f7405ed1065c50f03d448cd"
+      }
+    },
+    {
+      "path": "verify_v30.py",
+      "pin": {
+        "bytes": 23591,
+        "sha256": "225ab21c641caadd8e854431e68d0245a409e3be9d7d32ab074d0216eb6bb353"
+      }
+    },
+    {
+      "path": "run_verifier_bounded_v30.py",
+      "pin": {
+        "bytes": 3912,
+        "sha256": "f96c7cf3079400557704c5f60c60d2749b2b0b1a6df15b4ffa0d428478dde1ca"
+      }
+    },
+    {
+      "path": "inputs/TASK_EDIT_RESULTS.zip",
+      "pin": {
+        "bytes": 1369222,
+        "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+      }
+    },
+    {
+      "path": "inputs/REACHABILITY_RESULT.original.json",
+      "pin": {
+        "bytes": 95551,
+        "sha256": "9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4"
+      }
+    }
+  ],
+  "source_snapshot": "262c60a466afea693a9f62fbd78ac3e319be8752",
+  "actual_experiment_started": false,
+  "ordinary_adoption": false,
+  "unseen_retention": false
+}

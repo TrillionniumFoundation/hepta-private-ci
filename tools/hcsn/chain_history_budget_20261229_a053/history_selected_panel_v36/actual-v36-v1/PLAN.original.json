@@ -1,0 +1,152 @@
+{
+  "schema": "a053.v36.frozen-run-plan",
+  "scope": "one CAL-selected HCSN field on retained subsequent panel; zero solver or trajectories",
+  "candidate_evaluations": 1,
+  "budget": 4,
+  "dimensions": 28,
+  "extra_columns": [
+    "unknown_bayes",
+    "clock_gate",
+    "majority",
+    "last"
+  ],
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "inputs": [
+    {
+      "path": "FROZEN_PROTOCOL_V36_ZH.md",
+      "pin": {
+        "bytes": 3819,
+        "sha256": "735bbea823533578ae943a3c84803eb9f73a5431a8b439a3be6cb9dd37eb4daf"
+      }
+    },
+    {
+      "path": "evaluate_v36.py",
+      "pin": {
+        "bytes": 23126,
+        "sha256": "c2f792b509a283a7e76714824cb4937e73b4ba30d4df9a3a4c91cf7ad4458619"
+      }
+    },
+    {
+      "path": "verify_v36.py",
+      "pin": {
+        "bytes": 25364,
+        "sha256": "8ee769f7e1f94557c479117a1a4c410209195d4f808cd6aeb4e1005b46ebd0a7"
+      }
+    },
+    {
+      "path": "run_bounded_v36.py",
+      "pin": {
+        "bytes": 4622,
+        "sha256": "e5d6acaad5dabe0aa237906a595b4cc433fc08e432bdf83bab818c9349578a74"
+      }
+    },
+    {
+      "path": "run_verifier_bounded_v36.py",
+      "pin": {
+        "bytes": 3912,
+        "sha256": "1e75cc4c9b618baecc4632af938e8fbebee720adf39d17241de6a8734ea5d449"
+      }
+    },
+    {
+      "path": "source/tasks.py",
+      "pin": {
+        "bytes": 5156,
+        "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4"
+      }
+    },
+    {
+      "path": "source/qualify.py",
+      "pin": {
+        "bytes": 17081,
+        "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe"
+      }
+    },
+    {
+      "path": "source/editing.py",
+      "pin": {
+        "bytes": 8903,
+        "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926"
+      }
+    },
+    {
+      "path": "inputs/TASK_EDIT_RESULTS.zip",
+      "pin": {
+        "bytes": 1369222,
+        "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+      }
+    },
+    {
+      "path": "inputs/V32_FIELDS.npz",
+      "pin": {
+        "bytes": 1942,
+        "sha256": "715d0f2205d4563596202eb7e10667c95bdd277aba9616e67c0e40e00ea138e0"
+      }
+    },
+    {
+      "path": "inputs/V32_RESULTS.json",
+      "pin": {
+        "bytes": 254532,
+        "sha256": "9e0e92e1ccffaac171b0a397759cdc1b0c04e58a81f0090bbc9d34e8346a69b6"
+      }
+    },
+    {
+      "path": "inputs/V32_INDEPENDENT_VERIFICATION.json",
+      "pin": {
+        "bytes": 7089,
+        "sha256": "bcb8612890269757dc4c87bc17c27f084173b48c0aea345bedc0fff2309cd17c"
+      }
+    },
+    {
+      "path": "inputs/V34_SELECTION.json",
+      "pin": {
+        "bytes": 1270,
+        "sha256": "4c7b68549d470686cdc6c4c0a9210dd1bace41ddf3206f11a06a8870b3539126"
+      }
+    },
+    {
+      "path": "inputs/V34_RESULTS.json",
+      "pin": {
+        "bytes": 149183,
+        "sha256": "74eb302293c8890da8a6c1953a01b98e0a1499bf762bc657b9c84718e64810b1"
+      }
+    },
+    {
+      "path": "inputs/V34_INDEPENDENT_VERIFICATION.json",
+      "pin": {
+        "bytes": 7654,
+        "sha256": "b5e13950ca7c695c713b0ee2451ebc693073f8dcbf6aeeb3a2f905cb44b7a101"
+      }
+    },
+    {
+      "path": "inputs/V34_TERMINAL.json",
+      "pin": {
+        "bytes": 5994,
+        "sha256": "7abb321b83bcf5d41a26b4a3cee06e6d14833995cba7a4593b49a196aeabcb59"
+      }
+    },
+    {
+      "path": "inputs/V34_VERIFICATION_TERMINAL.json",
+      "pin": {
+        "bytes": 3116,
+        "sha256": "eb78e3233dd6f11f6938f6c883883919f15fabbe3d080a5913416ce3756cad16"
+      }
+    }
+  ],
+  "original_R2_snapshot": "cd00163976b05174ff207b935dad3917942df479",
+  "selection_source": "V34 actual CAL selection",
+  "actual_experiment_started": false,
+  "ordinary_adoption": false,
+  "new_unseen_panel_claimed": false,
+  "selection_changes_permitted": false
+}

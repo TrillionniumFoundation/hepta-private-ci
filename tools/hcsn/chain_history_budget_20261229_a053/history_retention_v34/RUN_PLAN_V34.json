@@ -1,0 +1,110 @@
+{
+  "schema": "a053.v34.frozen-run-plan",
+  "scope": "two fixed V32 fields on retained CAL only; zero solver or model calls",
+  "candidate_evaluations": 2,
+  "budget": 4,
+  "dimensions": 28,
+  "extra_columns": [
+    "unknown_bayes",
+    "clock_gate",
+    "majority",
+    "last"
+  ],
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "inputs": [
+    {
+      "path": "FROZEN_PROTOCOL_V34_ZH.md",
+      "pin": {
+        "bytes": 3896,
+        "sha256": "de8cb6fc6c4f15008a11b2904898ee9e3993e083f29047d4a3b80cf7bb6174c9"
+      }
+    },
+    {
+      "path": "evaluate_v34.py",
+      "pin": {
+        "bytes": 22238,
+        "sha256": "7ea68b0961c0f77fb63bce7f8615cf1d99ed21374929dd1d2d6e961592ea0a92"
+      }
+    },
+    {
+      "path": "verify_v34.py",
+      "pin": {
+        "bytes": 23314,
+        "sha256": "cd19574b80acf92435cdba0e0ea0fce7cfd7142d7d1ce737f0bccf6f6f41022d"
+      }
+    },
+    {
+      "path": "run_bounded_v34.py",
+      "pin": {
+        "bytes": 4589,
+        "sha256": "24c70320c72a31c5f2898adbada9fdb2303cc68a0202c7e5a1f1771839b60ec0"
+      }
+    },
+    {
+      "path": "run_verifier_bounded_v34.py",
+      "pin": {
+        "bytes": 3912,
+        "sha256": "3549e02282f40708cc5011b3ffc3ad67a96ac6bc83c1679805f4d953144c221d"
+      }
+    },
+    {
+      "path": "source/qualify.py",
+      "pin": {
+        "bytes": 17081,
+        "sha256": "20a2098e40a961018b0988c6af57fd1c502fce6221d59f067eb68d53279ea9fe"
+      }
+    },
+    {
+      "path": "source/editing.py",
+      "pin": {
+        "bytes": 8903,
+        "sha256": "df0949a08f535265ce72b59cfee097e5e41615a4f25f05f821804300df2c7926"
+      }
+    },
+    {
+      "path": "inputs/TASK_EDIT_RESULTS.zip",
+      "pin": {
+        "bytes": 1369222,
+        "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+      }
+    },
+    {
+      "path": "inputs/V32_FIELDS.npz",
+      "pin": {
+        "bytes": 1942,
+        "sha256": "715d0f2205d4563596202eb7e10667c95bdd277aba9616e67c0e40e00ea138e0"
+      }
+    },
+    {
+      "path": "inputs/V32_RESULTS.json",
+      "pin": {
+        "bytes": 254532,
+        "sha256": "9e0e92e1ccffaac171b0a397759cdc1b0c04e58a81f0090bbc9d34e8346a69b6"
+      }
+    },
+    {
+      "path": "inputs/V32_INDEPENDENT_VERIFICATION.json",
+      "pin": {
+        "bytes": 7089,
+        "sha256": "bcb8612890269757dc4c87bc17c27f084173b48c0aea345bedc0fff2309cd17c"
+      }
+    }
+  ],
+  "original_R2_snapshot": "cd00163976b05174ff207b935dad3917942df479",
+  "source_snapshot": "33d684a0e5d36a184f0c4a491ccce8f6c780e7ff",
+  "actual_experiment_started": false,
+  "ordinary_adoption": false,
+  "new_unseen_panel_claimed": false,
+  "heldout_decoded": false
+}

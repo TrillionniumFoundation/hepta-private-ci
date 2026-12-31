@@ -1,0 +1,79 @@
+{
+  "schema": "a053.frozen.dual-diagnostic.v31",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "inputs": [
+    {
+      "path": "diagnose_v31.py",
+      "pin": {
+        "bytes": 7872,
+        "sha256": "b0b0c27d822b12ca227e03e82658469dfb4b05ed6b0083f6060fe2f3eb22a5b2"
+      }
+    },
+    {
+      "path": "run_bounded_v31.py",
+      "pin": {
+        "bytes": 3915,
+        "sha256": "1e12239cf0ff3705025377c3688fff15ee44f834b3439dbe0bf67f119231c01f"
+      }
+    },
+    {
+      "path": "FROZEN_DIAGNOSTIC_V31_ZH.md",
+      "pin": {
+        "bytes": 2227,
+        "sha256": "87e3fb4d1ad6031fa2e60347016970a7cc95e5eee9abd2f1d505c225ec05ec91"
+      }
+    },
+    {
+      "path": "CAUSAL_SOURCE_READS.original.json",
+      "pin": {
+        "bytes": 29169,
+        "sha256": "455c79d66a2be9d418e2a61ae59294560fe324e6cf33682f7105f37c7f794b8f"
+      }
+    },
+    {
+      "path": "../belief_margin_probe_v30/actual-v30-v1/INDEPENDENT_VERIFICATION_V30.json",
+      "pin": {
+        "bytes": 6662,
+        "sha256": "df25bc8b61116edd4d2cd0642bad7ccf2134d740cff78b47ccd9ff08ce254d98"
+      }
+    },
+    {
+      "path": "../belief_margin_probe_v30/actual-v30-v1/science/RESULTS.json",
+      "pin": {
+        "bytes": 254208,
+        "sha256": "d304a23c05eedab2a2432f80c90780eb5993e2f5d6b8babd1275ab121e30c462"
+      }
+    },
+    {
+      "path": "../belief_margin_probe_v30/inputs/TASK_EDIT_RESULTS.zip",
+      "pin": {
+        "bytes": 1369222,
+        "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+      }
+    }
+  ],
+  "fixed_columns": [
+    "clock_gate",
+    "majority",
+    "last"
+  ],
+  "new_LP_calls": 0,
+  "new_model_calls": 0,
+  "new_bayes_replays": 0,
+  "read_split": "train",
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_soft_seconds": 10,
+    "CPU_hard_seconds": 15,
+    "file_bytes": 2097152,
+    "wall_seconds": 20,
+    "cpu_affinity_count": 1,
+    "blas_threads": 1
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "a053.v32.frozen-run-plan",
+  "scope": "two frozen TRAIN-only LP calls; zero model calls and no cloud allocation",
+  "max_lp_calls": 2,
+  "budget": 4,
+  "dimensions": 28,
+  "extra_columns": [
+    "unknown_bayes",
+    "clock_gate",
+    "majority",
+    "last"
+  ],
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "versions": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "inputs": [
+    {
+      "path": "FROZEN_PROTOCOL_V32_ZH.md",
+      "pin": {
+        "bytes": 4622,
+        "sha256": "ff53269f3e5aa01073a7ef8a4057e99950bc8e224fdc81322c1ee3f9187a4659"
+      }
+    },
+    {
+      "path": "probe_v32.py",
+      "pin": {
+        "bytes": 16066,
+        "sha256": "4a1b5451fd0135c973536fa260ac9d0f074f227bdfc73af1a0ae17d03808adaf"
+      }
+    },
+    {
+      "path": "run_bounded_v32.py",
+      "pin": {
+        "bytes": 4561,
+        "sha256": "08ff3bf0175907ed5b42881da78c4f2cb64f54aa686f72e2bf6345fbc90ecd0d"
+      }
+    },
+    {
+      "path": "verify_v32.py",
+      "pin": {
+        "bytes": 26232,
+        "sha256": "130d41ee6d79bcc40451f5ca0157559ababeeebe8ab386869b346796fb80dff5"
+      }
+    },
+    {
+      "path": "run_verifier_bounded_v32.py",
+      "pin": {
+        "bytes": 3912,
+        "sha256": "50a7b0731738572117ca324a9aa5c95349d7833769938eee9254316e50ea9c41"
+      }
+    },
+    {
+      "path": "inputs/TASK_EDIT_RESULTS.zip",
+      "pin": {
+        "bytes": 1369222,
+        "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+      }
+    },
+    {
+      "path": "inputs/REACHABILITY_RESULT.original.json",
+      "pin": {
+        "bytes": 95551,
+        "sha256": "9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4"
+      }
+    }
+  ],
+  "source_snapshot": "262c60a466afea693a9f62fbd78ac3e319be8752",
+  "actual_experiment_started": false,
+  "ordinary_adoption": false,
+  "unseen_retention": false
+}

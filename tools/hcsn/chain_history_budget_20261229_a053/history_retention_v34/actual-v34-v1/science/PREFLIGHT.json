@@ -1,0 +1,57 @@
+{
+  "schema": "a053.v34.calibration-preflight",
+  "input_pins": {
+    "inputs/TASK_EDIT_RESULTS.zip": {
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    "inputs/V32_FIELDS.npz": {
+      "bytes": 1942,
+      "sha256": "715d0f2205d4563596202eb7e10667c95bdd277aba9616e67c0e40e00ea138e0"
+    },
+    "inputs/V32_RESULTS.json": {
+      "bytes": 254532,
+      "sha256": "9e0e92e1ccffaac171b0a397759cdc1b0c04e58a81f0090bbc9d34e8346a69b6"
+    },
+    "inputs/V32_INDEPENDENT_VERIFICATION.json": {
+      "bytes": 7089,
+      "sha256": "bcb8612890269757dc4c87bc17c27f084173b48c0aea345bedc0fff2309cd17c"
+    }
+  },
+  "decoded_members": [
+    "results/CALIBRATION_EPISODES.jsonl.gz",
+    "results/FIELDS.npz"
+  ],
+  "calibration_member_pin": {
+    "bytes": 183522,
+    "sha256": "ace9203f064abdf20521bfd06da642047a157dbaf1ef445aedfa33cd994c5dfb"
+  },
+  "original_fields_member_pin": {
+    "bytes": 5691,
+    "sha256": "4c0ebc1168033f79994a5dafa733b144a79ce05af2444027c3cdfbc3073f0c06"
+  },
+  "rows": 384,
+  "independent_pairs": 192,
+  "candidate_fields": {
+    "hcsn": {
+      "sha256": "e6e645cb60a8d5e6ba899f285800bd3d55cff0a5d60624157c95de4df7ee04b7",
+      "shape": [
+        2,
+        28
+      ],
+      "exact_TRAIN_weighted_l1_cost": "8707913116224627289891253/9671406556917033397649408"
+    },
+    "ewma": {
+      "sha256": "f7699996babdb0b1cadb0fcb598599d9ac27933dc418c68241e78b9dc6ea81b4",
+      "shape": [
+        2,
+        28
+      ],
+      "exact_TRAIN_weighted_l1_cost": "2047715166589270893414687/2417851639229258349412352"
+    }
+  },
+  "candidate_readouts_started": 0,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "heldout_decoded": false
+}
