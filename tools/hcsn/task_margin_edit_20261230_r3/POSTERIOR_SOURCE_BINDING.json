@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.hcsn.full-posterior-source-binding.v1",
+  "frozen_bank_source": {
+    "commit": "31c70c29434b8b7a9a356b827a359b0cbcb4e429",
+    "path": "tools/hcsn/clock_organ_20261230/model.py",
+    "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6",
+    "git_blob": "d2abaebc56688a8695b4cabc3d2fe5634fb73208"
+  },
+  "copied_ast_source_segments_exactly_equal": true,
+  "source_segment_sha256": {
+    "UnknownBayesBank": "1c7dddfa55006ac943667c95338aba21f81c269e01e57429b6183c897e84e8f7",
+    "normalize": "8f786dcae77e306275e5c8894ee3da3eee1ac6855cc565f5f8ec077c52b87e03",
+    "weights": "0fdb73828a9262df92a56b0d7a38528f95d4353ced82caca62142c878c73a5d4"
+  },
+  "state_module_sha256": "4feb1bb1a18623eabe989b9cb04daf22273cb5b529c13a62fd67e583314a8ccf",
+  "guard_sha256": "4ffbc05df2e4cce7a350ba621ca1617214dfad37a6978bac0944b8f11187f54f",
+  "constructor_input": "384 fixed TRAIN observations strings only; no label, seed, family, true parameters or latent path",
+  "model_grid": {
+    "p": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "h": [
+      0,
+      0.02,
+      0.1,
+      0.3
+    ],
+    "order": "p outer, h inner; plus then minus"
+  },
+  "prior": "Uniform joint mass 1/24; log_odds zero, normalized model log_weights -log(12).",
+  "terminal": "Snapshot after 64th observed symbol; no extra terminal hazard transition.",
+  "arithmetic": "Primary frozen F64 log bank; independent ideal reference uses exact binary rational p/h and exact complements.",
+  "static_check": {
+    "syntax_only": true,
+    "lp_calls": 0,
+    "core_calls": 0,
+    "filter_replays": 0,
+    "main_and_checker_not_executed": true
+  },
+  "runtime_dependencies": [
+    "Python standard library",
+    "NumPy 2.3.5",
+    "SciPy 1.16.3 (main LP only)"
+  ]
+}
