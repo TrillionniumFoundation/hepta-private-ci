@@ -196,6 +196,10 @@ impl SparseCheckpoint {
         self.body
     }
 
+    pub(crate) fn objective_digest(&self) -> Digest32 {
+        self.objective
+    }
+
     /// Canonical digest of the recurrent temporal-state vector only.
     ///
     /// This is intentionally distinct from the full checkpoint digest so the
