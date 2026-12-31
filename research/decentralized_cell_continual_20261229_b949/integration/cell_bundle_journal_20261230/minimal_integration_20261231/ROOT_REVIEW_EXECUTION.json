@@ -1,0 +1,7 @@
+{
+  "chunk_id": "005ffd",
+  "wall_time_seconds": 0.513567949,
+  "exit_code": 0,
+  "original_token_count": 324,
+  "output": "--- current-root-lib\n+++ journal-candidate-lib\n@@ -9,6 +9,12 @@\n mod admission_v3;\n mod cell_bundle;\n mod cell_parameter_bundle;\n+mod cell_parameter_bundle_journal;\n+mod cell_parameter_bundle_journal_codec;\n+#[cfg(test)]\n+mod cell_parameter_bundle_journal_test_support;\n+mod cell_parameter_bundle_journal_types;\n+mod cell_parameter_bundle_journal_witness;\n mod cell_parameter_bundle_owner;\n mod closure_v2;\n mod dataset_revocation;\n@@ -74,6 +80,12 @@\n pub use cell_parameter_bundle::CellParameterBundlePublishRequestV1;\n pub use cell_parameter_bundle::CellParameterBundleReceiptV1;\n pub use cell_parameter_bundle::CellParameterBundleV1;\n+pub use cell_parameter_bundle_journal::CellParameterBundleJournalV1;\n+pub use cell_parameter_bundle_journal_types::CellBundleJournalAnchorV1;\n+pub use cell_parameter_bundle_journal_types::CellBundleJournalErrorV1;\n+pub use cell_parameter_bundle_journal_types::CellBundleJournalIdentityV1;\n+pub use cell_parameter_bundle_journal_types::CellBundleJournalWitnessV1;\n+pub use cell_parameter_bundle_journal_witness::FileCellBundleJournalWitnessV1;\n pub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;\n pub use closure_v2::ArtifactClosureError;\n pub use closure_v2::ArtifactLifecycleEventV1;\n\n{\"production_files\": 8, \"matched\": true, \"new_tests\": 0}\n"
+}
