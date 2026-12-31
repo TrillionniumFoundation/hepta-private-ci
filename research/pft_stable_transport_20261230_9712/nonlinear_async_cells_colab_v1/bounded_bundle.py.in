@@ -1,0 +1,257 @@
+"""One owned child for the frozen synthetic asynchronous-cell experiment."""
+from pathlib import Path
+import base64, hashlib, io, json, os, resource, stat, subprocess, sys, time, traceback, zipfile
+
+ARCHIVE_B64 = "__ARCHIVE_B64__"
+ARCHIVE_SHA256 = "__ARCHIVE_SHA256__"
+FREEZE_SHA256 = "__FREEZE_SHA256__"
+ROOT_NAME = "pft971240_async_cells_v1"
+ARCHIVE_CAP = 262144
+UNPACK_CAP = 2097152
+ARTIFACT_CAP = 4194304
+FILE_CAP = 262144
+WALL_SECONDS = 60
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def parse(raw):
+    return json.loads(raw, object_pairs_hook=unique_pairs,
+                      parse_constant=lambda text: (_ for _ in ()).throw(ValueError(text)))
+
+
+def identity(raw):
+    return dict(bytes=len(raw), sha256=sha(raw))
+
+
+def bounded_read(path, cap, receipt, stage):
+    row = receipt.setdefault("file_io", {}).setdefault(stage,
+        dict(attempted=0, completed=0, bytes_read=0))
+    row["attempted"] += 1
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("expected regular file: " + path.name)
+    with path.open("rb") as stream:
+        raw = stream.read(cap + 1)
+    row["bytes_read"] += len(raw)
+    if len(raw) > cap:
+        raise ValueError("file byte cap: " + path.name)
+    row["completed"] += 1
+    return raw
+
+
+def admit_archive(receipt):
+    receipt["archive_decode_attempted"] = True
+    if len(ARCHIVE_B64) > 4 * ((ARCHIVE_CAP + 2) // 3):
+        raise ValueError("encoded archive cap")
+    raw = base64.b64decode(ARCHIVE_B64, validate=True)
+    receipt["archive_bytes"] = len(raw)
+    if len(raw) > ARCHIVE_CAP or sha(raw) != ARCHIVE_SHA256:
+        raise ValueError("archive identity")
+    receipt["archive_identity_checked"] = True
+    members = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        infos = archive.infolist()
+        if not 1 <= len(infos) <= 32:
+            raise ValueError("archive member cap")
+        total = 0
+        for info in infos:
+            name = info.filename
+            if (not name or name in (".", "..") or "/" in name or "\\" in name or
+                    name in members or info.is_dir() or info.flag_bits & 1 or
+                    stat.S_ISLNK(info.external_attr >> 16) or info.file_size > FILE_CAP):
+                raise ValueError("archive member rejected")
+            total += info.file_size
+            if total > UNPACK_CAP:
+                raise ValueError("unpacked archive cap")
+            with archive.open(info) as stream:
+                body = stream.read(FILE_CAP + 1)
+            if len(body) != info.file_size or len(body) > FILE_CAP:
+                raise ValueError("archive member length")
+            members[name] = body
+    freeze = members["SOURCE_FREEZE.json"]
+    if sha(freeze) != FREEZE_SHA256:
+        raise ValueError("freeze identity")
+    manifest = parse(freeze)
+    if (manifest["schema"] != "hepta.async-cells.source-freeze.v1" or
+            set(members) != set(manifest["files"]) | {"SOURCE_FREEZE.json"}):
+        raise ValueError("frozen member roster")
+    for name, wanted in manifest["files"].items():
+        if identity(members[name]) != wanted:
+            raise ValueError("frozen member mismatch: " + name)
+    receipt["archive_members"] = len(members)
+    receipt["archive_unpacked_bytes"] = total
+    receipt["source_freeze_sha256"] = FREEZE_SHA256
+    receipt["source_archive_sha256"] = ARCHIVE_SHA256
+    return members, manifest
+
+
+def snapshot(source, manifest, receipt, stage):
+    found = {}
+    for name, wanted in sorted(manifest["files"].items()):
+        raw = bounded_read(source / name, FILE_CAP, receipt, stage)
+        got = identity(raw)
+        if got != wanted:
+            raise ValueError("source changed: " + name)
+        found[name] = got
+    freeze = bounded_read(source / "SOURCE_FREEZE.json", FILE_CAP, receipt, stage)
+    if sha(freeze) != FREEZE_SHA256:
+        raise ValueError("freeze changed")
+    found["SOURCE_FREEZE.json"] = identity(freeze)
+    return found
+
+
+def child_limits():
+    available = os.sched_getaffinity(0)
+    os.sched_setaffinity(0, {min(available)})
+    resource.setrlimit(resource.RLIMIT_CPU, (30, 31))
+    resource.setrlimit(resource.RLIMIT_AS, (536870912, 536870912))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (ARTIFACT_CAP, ARTIFACT_CAP))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+
+def run_bundle():
+    start, cpu_start = time.monotonic(), time.process_time()
+    receipt = dict(schema="hepta.async-cells.bounded-bundle.v1", status="started",
+        source_reviewed_before_execution=True, science_completed=False,
+        process_start_attempted=0, process_started=0, child_terminal_received=False,
+        terminal_unknown=False, scientific_retry_performed=False,
+        physical_experiment_workers=1, logical_cells=2, physical_network_measured=False,
+        profile=dict(cpus=1, cpu_soft_seconds=30, cpu_hard_seconds=31,
+                     address_space_bytes=536870912, wall_seconds=WALL_SECONDS,
+                     cleanup_seconds=5, file_bytes=ARTIFACT_CAP),
+        interpreter=sys.version, executable=sys.executable, errors=[])
+    root = Path.cwd() / ROOT_NAME
+    root_created = False
+    process = None
+    cleanup_child = finalize_cost = observe_terminal = None
+    before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    child_begin = None
+    try:
+        root.mkdir(exist_ok=False)
+        root_created = True
+        members, manifest = admit_archive(receipt)
+        source = root / "source"
+        source.mkdir()
+        for name, raw in members.items():
+            with (source / name).open("xb") as stream:
+                stream.write(raw)
+            os.chmod(source / name, 0o400)
+        receipt["source_before"] = snapshot(source, manifest, receipt, "source_before")
+        helper_scope = {"__name__": "hepta_async_frozen_cleanup_v1",
+                        "__file__": str(source / "wire_process_cleanup_v2.py")}
+        exec(compile(members["wire_process_cleanup_v2.py"],
+                     helper_scope["__file__"], "exec"), helper_scope)
+        cleanup_child = helper_scope["cleanup_child"]
+        finalize_cost = helper_scope["finalize_cost"]
+        observe_terminal = helper_scope["observe_terminal"]
+        protocol = parse(members["PROTOCOL_V1.json"])
+        receipt["scientific_request_id"] = protocol["request_id"]
+        receipt["protocol_declared_provider"] = protocol["provider"]
+        receipt["provider_execution_requires_external_runtime_receipt"] = True
+        environment = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8",
+                       "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+                       "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
+        with (root / "CHILD_STDOUT.txt").open("xb") as out, (root / "CHILD_STDERR.txt").open("xb") as err:
+            receipt["process_start_attempted"] += 1
+            child_begin = time.monotonic()
+            try:
+                process = subprocess.Popen([sys.executable, "-I", "-B", str(source / "experiment.py"),
+                    str(root / "result")], stdin=subprocess.DEVNULL, stdout=out, stderr=err,
+                    env=environment, cwd=root, start_new_session=True, preexec_fn=child_limits)
+                receipt["process_started"] += 1
+                receipt["owned_child_pid"] = process.pid
+                deadline = child_begin + WALL_SECONDS
+                while time.monotonic() < deadline:
+                    waited = os.wait4(process.pid, os.WNOHANG)
+                    if observe_terminal(process, receipt, waited, "normal_wait"):
+                        break
+                    time.sleep(min(0.02, max(0.0, deadline-time.monotonic())))
+                if not receipt["child_terminal_received"]:
+                    receipt["wall_budget_exhausted"] = True
+            finally:
+                cleanup_child(process, receipt)
+                finalize_cost(process, receipt, before_usage,
+                    resource.getrusage(resource.RUSAGE_CHILDREN), time.monotonic()-child_begin)
+        receipt["source_after"] = snapshot(source, manifest, receipt, "source_after")
+        receipt["source_unchanged"] = receipt["source_before"] == receipt["source_after"]
+        artifacts = {}
+        remaining = ARTIFACT_CAP
+        result_body = None
+        for name in ("CHILD_STDOUT.txt", "CHILD_STDERR.txt", "result/ASYNC_RESULTS.json",
+                     "result/ASYNC_CASE_TRACE.jsonl", "result/ASYNC_COST.json"):
+            spent_before = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+            try:
+                if remaining <= 0:
+                    raise ValueError("artifact read budget exhausted; file not opened")
+                raw = bounded_read(root / name, remaining - 1, receipt, "artifacts")
+                artifacts[name] = identity(raw)
+                if name == "result/ASYNC_RESULTS.json":
+                    result_body = parse(raw)
+            except BaseException as error:
+                artifacts[name] = dict(error_type=type(error).__name__, error=str(error))
+                receipt["errors"].append(dict(stage="artifact", name=name,
+                    error_type=type(error).__name__, error=str(error)))
+            finally:
+                spent_after = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+                remaining -= spent_after - spent_before
+        receipt["artifacts"] = artifacts
+        receipt["artifact_bytes_read"] = receipt.get("file_io", {}).get("artifacts", {}).get("bytes_read", 0)
+        receipt["artifact_read_budget_includes_failed_reads_and_probe_bytes"] = True
+        if result_body is not None:
+            receipt["child_claim"] = dict(status=result_body.get("status"),
+                passed=result_body.get("passed"), attempted=result_body.get("attempted"),
+                counts=result_body.get("counts"), source_unchanged=result_body.get("source_unchanged"))
+            receipt["science_completed"] = bool(
+                receipt.get("child_exit_code") == 0 and receipt.get("child_terminal_received") and
+                not receipt.get("wall_budget_exhausted", False) and
+                receipt.get("source_unchanged") and not receipt["errors"] and
+                result_body.get("status") == "passed" and result_body.get("passed") == 8 and
+                result_body.get("attempted") == 8 and result_body.get("source_unchanged") and
+                result_body.get("freeze_sha256") == FREEZE_SHA256 and
+                result_body.get("counts", {}).get("async_completed") == 3 and
+                result_body.get("counts", {}).get("expected_rejections") == 16)
+        receipt["status"] = "completed" if receipt["science_completed"] else "failed"
+    except BaseException as error:
+        receipt["status"] = "failed"
+        receipt["errors"].append(dict(stage="bundle", error_type=type(error).__name__,
+            error=str(error), traceback=traceback.format_exc()))
+        if process is not None and cleanup_child is not None and not receipt.get("cleanup_attempted"):
+            cleanup_child(process, receipt)
+            finalize_cost(process, receipt, before_usage,
+                resource.getrusage(resource.RUSAGE_CHILDREN), time.monotonic()-child_begin)
+    finally:
+        receipt["operator_wall_seconds_before_receipt_write"] = time.monotonic()-start
+        receipt["operator_self_cpu_seconds_before_receipt_write"] = time.process_time()-cpu_start
+        receipt["cost_scope"] = "owned child has no descendants by reviewed source; child wait4 costs include imports, source checks, all controls and serialization; parent cost is separate"
+        try:
+            if not root_created:
+                raise ValueError("no fresh owned output directory; receipt only on stdout")
+            (root / "result").mkdir(exist_ok=True)
+            body = json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False) + "\n"
+            if len(body.encode("utf-8")) + receipt.get("artifact_bytes_read", 0) > ARTIFACT_CAP:
+                raise ValueError("total collected artifact cap including bundle receipt")
+            with (root / "result/BUNDLE_EXECUTION.json").open("x") as stream:
+                stream.write(body)
+                stream.flush()
+                os.fsync(stream.fileno())
+        except BaseException as error:
+            receipt["status"] = "failed"
+            receipt["science_completed"] = False
+            receipt["receipt_write_error"] = dict(type=type(error).__name__, error=str(error))
+        print(json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
+    return 0 if receipt["science_completed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(run_bundle())

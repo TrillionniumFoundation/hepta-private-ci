@@ -1,0 +1,246 @@
+{
+  "archive_bytes": 41226,
+  "archive_decode_attempted": true,
+  "archive_identity_checked": true,
+  "archive_members": 14,
+  "archive_unpacked_bytes": 96753,
+  "artifact_bytes_read": 238601,
+  "artifact_read_budget_includes_failed_reads_and_probe_bytes": true,
+  "artifacts": {
+    "CHILD_STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "CHILD_STDOUT.txt": {
+      "bytes": 77,
+      "sha256": "b3172c0b09f2d72bcadc144db6ca0bcea7d6c3c955b5c3abcd1225b6afbfd777"
+    },
+    "result/ASYNC_CASE_TRACE.jsonl": {
+      "bytes": 2034,
+      "sha256": "5569e2e3ec91f302997275edefe70ac86972f3a1733cdeaf586240ff0a0a944d"
+    },
+    "result/ASYNC_COST.json": {
+      "bytes": 620,
+      "sha256": "ee4bae91c2aee442895a8d75aa814ff84b3c7c8a23fe1ce08073a6b4a4b404d7"
+    },
+    "result/ASYNC_RESULTS.json": {
+      "bytes": 235870,
+      "sha256": "3bd0517ef3ec942eb46d37336852e60beb211749cb193beddd5501b10b6b1386"
+    }
+  },
+  "child_claim": {
+    "attempted": 8,
+    "counts": {
+      "async_attempted": 3,
+      "async_completed": 3,
+      "async_preflight_calls_attempted": 5,
+      "async_preflight_calls_rejected": 5,
+      "expected_rejections": 16,
+      "history_checks": 75,
+      "independent_F_evaluations": 7,
+      "source_bytes": 193506,
+      "source_reads": 28
+    },
+    "passed": 8,
+    "source_unchanged": true,
+    "status": "passed"
+  },
+  "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+  "child_exit_code": 0,
+  "child_handle_available": true,
+  "child_terminal_received": true,
+  "cleanup_attempted": true,
+  "cleanup_completed": true,
+  "cleanup_errors": [],
+  "cleanup_kill_attempted": 0,
+  "cleanup_kill_sent": 0,
+  "cleanup_poll_attempted": 0,
+  "cleanup_poll_cap": 1000,
+  "cleanup_poll_completed": 0,
+  "cleanup_process_group_missing": false,
+  "cleanup_reap_completed": 0,
+  "cleanup_timeout_seconds": 5.0,
+  "cleanup_wait4_attempted": 0,
+  "cleanup_wait4_returned": 0,
+  "complete_child_cost_available": true,
+  "cost_scope": "owned child has no descendants by reviewed source; child wait4 costs include imports, source checks, all controls and serialization; parent cost is separate",
+  "errors": [],
+  "executable": "/usr/bin/python3",
+  "file_io": {
+    "artifacts": {
+      "attempted": 5,
+      "bytes_read": 238601,
+      "completed": 5
+    },
+    "source_after": {
+      "attempted": 14,
+      "bytes_read": 96753,
+      "completed": 14
+    },
+    "source_before": {
+      "attempted": 14,
+      "bytes_read": 96753,
+      "completed": 14
+    }
+  },
+  "interpreter": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "logical_cells": 2,
+  "observed_reaped_child_usage": {
+    "cpu_system_seconds": 0.016071,
+    "cpu_user_seconds": 0.12152199999999999,
+    "cumulative_reaped_child_peak_rss_kib": 20480
+  },
+  "observed_wait4_usage": {
+    "cpu_system_seconds": 0.016071,
+    "cpu_user_seconds": 0.12152199999999999,
+    "peak_rss_kib": 20480
+  },
+  "operator_self_cpu_seconds_before_receipt_write": 0.015222218999999995,
+  "operator_wall_seconds_before_receipt_write": 0.19773141699999996,
+  "owned_child_pid": 3599,
+  "physical_experiment_workers": 1,
+  "physical_network_measured": false,
+  "process_start_attempted": 1,
+  "process_started": 1,
+  "profile": {
+    "address_space_bytes": 536870912,
+    "cleanup_seconds": 5,
+    "cpu_hard_seconds": 31,
+    "cpu_soft_seconds": 30,
+    "cpus": 1,
+    "file_bytes": 4194304,
+    "wall_seconds": 60
+  },
+  "protocol_declared_provider": "colab",
+  "provider_execution_requires_external_runtime_receipt": true,
+  "schema": "hepta.async-cells.bounded-bundle.v1",
+  "science_completed": true,
+  "scientific_request_id": "pft971240-nonlinear-async-cells-colab-v1",
+  "scientific_retry_performed": false,
+  "source_after": {
+    "BUNDLE_AND_STORAGE_PEER_V1_ZH.md": {
+      "bytes": 4094,
+      "sha256": "500125c51a42509984e2990014f2c7170f7b31f5964c47ec95d41002ad3b0a72"
+    },
+    "NONLINEAR_ASYNC_IMPLEMENTATION_PEER_V1_ZH.md": {
+      "bytes": 6834,
+      "sha256": "78a9744321200177da791ebe5b01ef5c87ac168bad19b2efabab17c7879fd4ef"
+    },
+    "NONLINEAR_ASYNC_MATH_PEER_V1_ZH.md": {
+      "bytes": 7085,
+      "sha256": "1ec5a3aa9f2bf4eaf264c523f7d6e623ab62c46275e797df3563401446ed7315"
+    },
+    "PARTIAL_PROGRESS_V1.diff": {
+      "bytes": 8812,
+      "sha256": "997f5376b11e32e44e4e8e85ff99da823dec0491d5fead8c673789337978e6c6"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 2625,
+      "sha256": "554862404e21fd52d8edac4aca592c355e9144a32f05bd4ac1dda195f18b1550"
+    },
+    "ROOT_REVIEW_V1.json": {
+      "bytes": 2895,
+      "sha256": "3b70776b25a3248f6edcbb20644581bda9c5fd6fc1b7ccb6ed78c8ca6b9f3615"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 2099,
+      "sha256": "2b624062200ea4d6702f063573d14c1e16b96ccc85e5bc23fabba2ea1f10fd83"
+    },
+    "THEORY_V1_ZH.md": {
+      "bytes": 6550,
+      "sha256": "fcc19f99ca1986cbd40d5392faefeff82fa60316e3ecf3988d51f67a6da38aca"
+    },
+    "TRANSACTION_AND_STORAGE_THEORY_V1_ZH.md": {
+      "bytes": 4102,
+      "sha256": "210f50fc1058574822f5625679a76986fcb8f7adf4a768f513d3cb9416d768b9"
+    },
+    "async_cells.py": {
+      "bytes": 13358,
+      "sha256": "202afd7d84c0281740ae8611a4d0e7d43e072664c5fbc2153324120fbf3a8603"
+    },
+    "bounded_bundle.py.in": {
+      "bytes": 12870,
+      "sha256": "7c951d6574c4d884b527594cd6df41fa59d95f770d102b4d0a9dc7e641fa1251"
+    },
+    "experiment.py": {
+      "bytes": 11990,
+      "sha256": "537c6773addd22a86a47aa5417dc64524d4d2c715d34b71e7f8a40fb5370b378"
+    },
+    "quadratic_chart.py": {
+      "bytes": 8147,
+      "sha256": "46a6128a77051888f0ba1b96f644d61439552168bc8640c0f3944480bd9b389c"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_archive_sha256": "54637c71ee4d21062c1fbecae0c30ee42cef7e5aa128e2630f4f31091b7d3fdc",
+  "source_before": {
+    "BUNDLE_AND_STORAGE_PEER_V1_ZH.md": {
+      "bytes": 4094,
+      "sha256": "500125c51a42509984e2990014f2c7170f7b31f5964c47ec95d41002ad3b0a72"
+    },
+    "NONLINEAR_ASYNC_IMPLEMENTATION_PEER_V1_ZH.md": {
+      "bytes": 6834,
+      "sha256": "78a9744321200177da791ebe5b01ef5c87ac168bad19b2efabab17c7879fd4ef"
+    },
+    "NONLINEAR_ASYNC_MATH_PEER_V1_ZH.md": {
+      "bytes": 7085,
+      "sha256": "1ec5a3aa9f2bf4eaf264c523f7d6e623ab62c46275e797df3563401446ed7315"
+    },
+    "PARTIAL_PROGRESS_V1.diff": {
+      "bytes": 8812,
+      "sha256": "997f5376b11e32e44e4e8e85ff99da823dec0491d5fead8c673789337978e6c6"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 2625,
+      "sha256": "554862404e21fd52d8edac4aca592c355e9144a32f05bd4ac1dda195f18b1550"
+    },
+    "ROOT_REVIEW_V1.json": {
+      "bytes": 2895,
+      "sha256": "3b70776b25a3248f6edcbb20644581bda9c5fd6fc1b7ccb6ed78c8ca6b9f3615"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 2099,
+      "sha256": "2b624062200ea4d6702f063573d14c1e16b96ccc85e5bc23fabba2ea1f10fd83"
+    },
+    "THEORY_V1_ZH.md": {
+      "bytes": 6550,
+      "sha256": "fcc19f99ca1986cbd40d5392faefeff82fa60316e3ecf3988d51f67a6da38aca"
+    },
+    "TRANSACTION_AND_STORAGE_THEORY_V1_ZH.md": {
+      "bytes": 4102,
+      "sha256": "210f50fc1058574822f5625679a76986fcb8f7adf4a768f513d3cb9416d768b9"
+    },
+    "async_cells.py": {
+      "bytes": 13358,
+      "sha256": "202afd7d84c0281740ae8611a4d0e7d43e072664c5fbc2153324120fbf3a8603"
+    },
+    "bounded_bundle.py.in": {
+      "bytes": 12870,
+      "sha256": "7c951d6574c4d884b527594cd6df41fa59d95f770d102b4d0a9dc7e641fa1251"
+    },
+    "experiment.py": {
+      "bytes": 11990,
+      "sha256": "537c6773addd22a86a47aa5417dc64524d4d2c715d34b71e7f8a40fb5370b378"
+    },
+    "quadratic_chart.py": {
+      "bytes": 8147,
+      "sha256": "46a6128a77051888f0ba1b96f644d61439552168bc8640c0f3944480bd9b389c"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_freeze_sha256": "2b624062200ea4d6702f063573d14c1e16b96ccc85e5bc23fabba2ea1f10fd83",
+  "source_reviewed_before_execution": true,
+  "source_unchanged": true,
+  "status": "completed",
+  "terminal_observed_stage": "normal_wait",
+  "terminal_unknown": false,
+  "waited_process_peak_rss_kib": 20480,
+  "whole_child_tree_cpu_seconds": 0.137593,
+  "whole_child_tree_wall_seconds": 0.18398612500004674
+}

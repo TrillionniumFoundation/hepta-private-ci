@@ -1,0 +1,84 @@
+{
+  "NPZ_reads": 0,
+  "archive_max_bytes": 262144,
+  "artifact_total_cap_scope": "collected child outputs plus bounded bundle receipt; disk RLIMIT_FSIZE is per file",
+  "artifact_total_max_bytes": 4194304,
+  "artifacts": [
+    "pft971240_async_cells_v1/result/ASYNC_RESULTS.json",
+    "pft971240_async_cells_v1/result/ASYNC_CASE_TRACE.jsonl",
+    "pft971240_async_cells_v1/result/ASYNC_COST.json",
+    "pft971240_async_cells_v1/result/BUNDLE_EXECUTION.json",
+    "pft971240_async_cells_v1/CHILD_STDOUT.txt",
+    "pft971240_async_cells_v1/CHILD_STDERR.txt"
+  ],
+  "bundle_archive_caps": {
+    "compressed_bytes": 262144,
+    "member_bytes": 262144,
+    "members": 32,
+    "uncompressed_bytes": 2097152
+  },
+  "cloud_lifecycle": "normal existing router plan/execute/collect; prior unknown job untouched",
+  "cloud_timeout_seconds": 120,
+  "counts_scope": "async_attempted/completed count three full numerical runs; five rejected API preflights counted separately",
+  "device": "cpu",
+  "expected_total_rejections": 16,
+  "logical_cells": 2,
+  "max_packet_bytes": 8192,
+  "maximum_events_per_run": 256,
+  "no_automatic_retry": true,
+  "old_solver_calls": 0,
+  "old_suites_rerun": 0,
+  "owned_child_profile": {
+    "address_space_bytes": 536870912,
+    "cleanup_seconds": 5,
+    "cpu_hard_seconds": 31,
+    "cpu_soft_seconds": 30,
+    "cpus": 1,
+    "file_bytes": 4194304,
+    "wall_seconds": 60
+  },
+  "physical_experiment_workers": 1,
+  "physical_materialization_and_storage_math": "TRANSACTION_AND_STORAGE_THEORY_V1_ZH.md; no physical-array or F32 experiment in this protocol",
+  "physical_network_measured": false,
+  "preflight_rejection_calls": 5,
+  "provider": "colab",
+  "rational_bit_cap": 8192,
+  "rational_ops_cap_per_run": 200000,
+  "real_model_forwards": 0,
+  "reference_root_not_passed_to_iteration": true,
+  "request_id": "pft971240-nonlinear-async-cells-colab-v1",
+  "schema": "hepta.async-cells.protocol.v1",
+  "scientific_runs": [
+    {
+      "B": 2,
+      "bits": 80,
+      "expected_event_budget": 20,
+      "expected_target_met": true,
+      "label": "delay0_grid80",
+      "tau": 0
+    },
+    {
+      "B": 2,
+      "bits": 80,
+      "expected_event_budget": 50,
+      "expected_target_met": true,
+      "label": "delay3_grid80",
+      "tau": 3
+    },
+    {
+      "B": 2,
+      "bits": 8,
+      "expected_target_met": false,
+      "forced_event_budget": 2,
+      "label": "delay0_grid8_short",
+      "tau": 0
+    }
+  ],
+  "source_review_required": true,
+  "state": "prepared_not_executed",
+  "synthetic_control_groups": 8,
+  "tolerance": {
+    "denominator": "1000000000000000000",
+    "numerator": "1"
+  }
+}

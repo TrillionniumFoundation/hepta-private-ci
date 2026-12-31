@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.async-cells.cloud-provenance.public.v1",
+  "provider": "colab",
+  "request_id": "pft971240-nonlinear-async-cells-colab-v1",
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "events": [
+    {
+      "at": "2026-12-31T07:18:32.566566+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T07:20:54.126794+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T07:20:58.082761+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T07:21:13.400080+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T07:21:13.405842+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T07:21:31.519669+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-31T07:21:31.525878+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T07:21:32.656917+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-31T07:21:32.663064+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-31T07:21:32.666606+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T07:22:19.218230+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-31T07:22:27.225647+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T07:25:42.215197+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T07:26:33.145945+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T07:26:41.930225+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-31T07:26:41.936321+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T07:27:03.678740+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-31T07:27:03.684971+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "source_sha256": "f3dfacb0ebb680d97e8f6a1406b020177555310844375cc52fc6422d61eaba7f",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "cloud_execution_stopped": true,
+  "submit_attempts": 1,
+  "resource_runtime_submit_attempts": 1,
+  "resource_kernel_submit_attempts": 1,
+  "resource_release_submit_attempts": 1,
+  "resource_release_phase": "released",
+  "artifacts": {
+    "pft971240_async_cells_v1/CHILD_STDERR.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "pft971240_async_cells_v1/CHILD_STDOUT.txt": {
+      "sha256": "b3172c0b09f2d72bcadc144db6ca0bcea7d6c3c955b5c3abcd1225b6afbfd777",
+      "size": 77
+    },
+    "pft971240_async_cells_v1/result/ASYNC_CASE_TRACE.jsonl": {
+      "sha256": "5569e2e3ec91f302997275edefe70ac86972f3a1733cdeaf586240ff0a0a944d",
+      "size": 2034
+    },
+    "pft971240_async_cells_v1/result/ASYNC_COST.json": {
+      "sha256": "ee4bae91c2aee442895a8d75aa814ff84b3c7c8a23fe1ce08073a6b4a4b404d7",
+      "size": 620
+    },
+    "pft971240_async_cells_v1/result/ASYNC_RESULTS.json": {
+      "sha256": "3bd0517ef3ec942eb46d37336852e60beb211749cb193beddd5501b10b6b1386",
+      "size": 235870
+    },
+    "pft971240_async_cells_v1/result/BUNDLE_EXECUTION.json": {
+      "sha256": "db6ddfa3efb2aa64d62379015791f6ded0ded3547eb8bbd7c31b52505db86c40",
+      "size": 8519
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "cbcc05e19c4418b29f255796b80f3a7c6afdef65b60a81f72808db40f484a42a",
+      "size": 7421
+    }
+  },
+  "missing_expected_artifacts": [],
+  "scope": "Account aliases, endpoints, kernel identifiers and private host paths are retained only in the private lifecycle archive."
+}

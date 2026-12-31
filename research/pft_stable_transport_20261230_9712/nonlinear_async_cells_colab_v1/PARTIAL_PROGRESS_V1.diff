@@ -1,0 +1,167 @@
+--- before/async_cells.py
++++ after/async_cells.py
+@@ -137,7 +137,39 @@
+ 
+ 
+ def run_async(*, tau, bits=80, tolerance=F(1, 10**18),
+-              forced_events=None, source_identities=None):
++              forced_events=None, source_identities=None, progress=None):
++    if progress is None:
++        progress = {}
++    if type(progress) is not dict or progress:
++        raise Rejected("progress must be an empty plain dict")
++    progress.update(schema="hepta.nonlinear-async-progress.v1", status="started",
++                    stage="preflight", work_created=False,
++                    work_snapshot_complete=False, scientific_completed=False)
++    try:
++        result = _run_async_impl(tau=tau, bits=bits, tolerance=tolerance,
++            forced_events=forced_events, source_identities=source_identities,
++            progress=progress)
++    except BaseException as error:
++        progress.update(status="failed", error_type=type(error).__name__,
++                        error=str(error), failed_stage=progress.get("stage"))
++        raise
++    finally:
++        work = progress.pop("_work", None)
++        if work is not None:
++            try:
++                progress["work"] = work.snapshot()
++                progress["work_snapshot_complete"] = True
++            except BaseException as error:
++                progress.update(status="failed", snapshot_error_type=type(error).__name__,
++                                snapshot_error=str(error))
++                raise
++    progress["status"] = "completed"
++    progress["scientific_completed"] = True
++    return result
++
++
++def _run_async_impl(*, tau, bits=80, tolerance=F(1, 10**18),
++                    forced_events=None, source_identities=None, progress):
+     if type(tau) is not int or not 0 <= tau <= 16:
+         raise Rejected("delay bound")
+     if type(bits) is not int or not 1 <= bits <= 256:
+@@ -151,12 +183,14 @@
+             for k, v in source_identities.items()):
+         raise Rejected("source identity shape")
+     work = Work(max_ops=200000, max_bits=8192)
++    progress.update(_work=work, work_created=True, stage="contract")
+     counts = dict(query_reads_attempted=0, query_reads_completed=0, query_bytes_read=0,
+                   row_evaluations_attempted=0, row_evaluations_completed=0,
+                   update_rows_attempted=0, update_rows_completed=0,
+                   final_audit_rows_attempted=0, final_audit_rows_completed=0,
+                   logical_query_bytes=0, logical_reply_bytes=0,
+                   messages_serialized=0, events_completed=0)
++    progress["counts"] = counts
+     tolerance = work.number(tolerance)
+     if tolerance <= 0:
+         raise Rejected("positive tolerance")
+@@ -164,11 +198,15 @@
+     A, Q, d, contract = derive_contract(A, Q, d, F(1, 4),
+                                       F(1, 1 << (bits+1)), work)
+     B = 2
++    progress["stage"] = "planning"
+     planned_events, envelopes = plan_events(contract, tolerance, B, tau, work)
++    progress["planned_events"] = planned_events
+     events = planned_events if forced_events is None else forced_events
++    progress["requested_events"] = events
+     if type(events) is not int or not 2 <= events <= MAX_EVENTS:
+         raise Rejected("no qualified finite event budget")
+     schedule = validate_schedule([k % 2 for k in range(events)], B)
++    progress["stage"] = "context"
+     payload = dict(schema=SCHEMA, parent="explicit-zero-polynomial-parent",
+         F="(theta1+theta3^2/4,theta2+theta1*theta3/8)",
+         R=((F(1), F(0)), (F(0), F(1)), (F(1, 8), F(1, 8))),
+@@ -179,8 +217,12 @@
+     counts["context_serialized_once_bytes"] = len(context_bytes)
+     counts["logical_initial_context_bytes_two_recipients"] = 2*len(context_bytes)
+     history = [(F(0), F(0))]
++    progress["history"] = history
+     trace = []
++    progress["trace"] = trace
++    progress["stage"] = "updates"
+     for k, owner in enumerate(schedule):
++        progress.update(last_event_attempted=k, last_owner_attempted=owner)
+         counts["update_rows_attempted"] += 1
+         stamps = [k if j == owner else max(0, k-tau) for j in range(2)]
+         query = dict(schema="hepta.nonlinear-async-query.v1", context=context,
+@@ -215,12 +257,14 @@
+             query_sha256=hashlib.sha256(raw).hexdigest(),
+             query_bytes=len(raw), reply_sha256=hashlib.sha256(reply_raw).hexdigest(),
+             reply_bytes=len(reply_raw)))
++    progress["stage"] = "final_audit"
+     final = history[-1]
+     values = []
+     for i in range(2):
+         counts["final_audit_rows_attempted"] += 1
+         values.append(row_value(A, Q, i, final, work, counts))
+         counts["final_audit_rows_completed"] += 1
++    progress["stage"] = "postprocess"
+     residual = tuple(work.sub(values[i], d[i]) for i in range(2))
+     residual_inf = norm(residual)
+     posterior = work.div(residual_inf, work.sub(1, contract.q))
+--- before/experiment.py
++++ after/experiment.py
+@@ -10,7 +10,7 @@
+ COUNT=dict(async_attempted=0,async_completed=0,expected_rejections=0,
+            async_preflight_calls_attempted=0,async_preflight_calls_rejected=0,
+            history_checks=0,independent_F_evaluations=0,source_reads=0,source_bytes=0)
+-RUNS,CALLS,AUDITS={},{},[]
++RUNS,CALLS,AUDITS,PREFLIGHTS={},{},[],[]
+ 
+ def need(ok,message):
+     if not ok: raise AssertionError(message)
+@@ -42,13 +42,15 @@
+ 
+ def call(label,sources,**kwargs):
+     COUNT["async_attempted"]+=1;t,c=time.monotonic(),time.process_time()
+-    row=CALLS[label]=dict(completed=False)
++    row=CALLS[label]=dict(completed=False,progress={})
+     try:
+-        result=run_async(source_identities=sources,**kwargs)
++        result=run_async(source_identities=sources,progress=row["progress"],**kwargs)
+         RUNS[label]=result;row["completed"]=True;COUNT["async_completed"]+=1
+         return result
+     except BaseException as error:
+-        row.update(error_type=type(error).__name__,error=str(error),failed_internal_work_complete=False)
++        row.update(error_type=type(error).__name__,error=str(error),
++                   partial_progress_available=bool(row["progress"]),
++                   observed_work_snapshot_available=row["progress"].get("work_snapshot_complete",False))
+         raise
+     finally:
+         row.update(wall_seconds=time.monotonic()-t,cpu_seconds=time.process_time()-c)
+@@ -147,13 +149,19 @@
+     return dict(invalid=4,starvation_gate=True)
+ 
+ def configuration_boundaries(sources):
++    def preflight(kwargs,identities):
++        progress={};PREFLIGHTS.append(progress)
++        COUNT["async_preflight_calls_attempted"]+=1
++        reject(lambda:run_async(source_identities=identities,progress=progress,**kwargs))
++        COUNT["async_preflight_calls_rejected"]+=1
++        need(progress.get("status")=="failed" and progress.get("stage")=="preflight" and
++             progress.get("work_created") is False and progress.get("scientific_completed") is False and
++             progress.get("work_snapshot_complete") is False and
++             "_work" not in progress and "work" not in progress and "error_type" in progress,
++             "preflight progress retained without arithmetic or completion")
+     for kwargs in (dict(tau=-1),dict(tau=0,bits=0),dict(tau=0,forced_events=True),dict(tau=0,forced_events=257)):
+-        COUNT["async_preflight_calls_attempted"]+=1
+-        reject(lambda kwargs=kwargs:run_async(source_identities=sources,**kwargs))
+-        COUNT["async_preflight_calls_rejected"]+=1
+-    COUNT["async_preflight_calls_attempted"]+=1
+-    reject(lambda:run_async(tau=0,source_identities={}))
+-    COUNT["async_preflight_calls_rejected"]+=1
++        preflight(kwargs,sources)
++    preflight(dict(tau=0),{})
+     return dict(preflight_rejections=5,update_events=0)
+ 
+ CASES=(zero_delay,bounded_delay,coarse_grid,merge_interaction,reference_and_box,
+@@ -183,7 +191,7 @@
+         after=None;errors.append(dict(type=type(error).__name__,error=str(error)))
+     result=dict(schema="hepta.async-cells.experiment.v1",status="passed" if all(r["passed"] for r in rows) and not errors else "failed",
+         attempted=len(rows),passed=sum(r["passed"] for r in rows),cases=rows,errors=errors,async_runs=RUNS,async_call_lifecycle=CALLS,
+-        counts=COUNT,independent_check_work=[dict(label=r["label"],work=r["object"].snapshot()) for r in AUDITS],
++        counts=COUNT,async_preflight_lifecycle=PREFLIGHTS,independent_check_work=[dict(label=r["label"],work=r["object"].snapshot()) for r in AUDITS],
+         source_before=before,source_after=after,source_unchanged=after==before,freeze_sha256=hashlib.sha256(freeze).hexdigest(),
+         all_inputs_explicit_synthetic=True,model_checkpoint_reads=0,old_solver_calls=0,old_qualification_suites_rerun=0,
+         physical_network_measured=False,physical_worker_processes=1,logical_cells=2)
