@@ -1,0 +1,101 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_hxb_row_writer
+fn write65(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(data:readbuf,out:mutbuf)
+  off0:usize = const() {"value":0}
+  off1:usize = const() {"value":8}
+  off2:usize = const() {"value":16}
+  body:usize = const() {"value":24}
+  lower:u64 = buffer.load.u64.le(data,off0)
+  scale:u64 = buffer.load.u64.le(data,off1)
+  target:u64 = buffer.load.u64.le(data,off2)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  final:u64 = const() {"value":64}
+  plus:u64 = const() {"value":126}
+  limit:u64 = const() {"value":127}
+  byte:u64 = const() {"value":255}
+  top:u64 = const() {"value":65025}
+  pos:bool = compare.ge(lower,one)
+  small:bool = compare.ge(top,lower)
+  bound1:bool = bool.and(pos,small)
+  bound2:bool = compare.ge(byte,scale)
+  bound3:bool = compare.ge(final,target)
+  both:bool = bool.and(bound1,bound2)
+  valid:bool = bool.and(both,bound3)
+  req:u64 = select(valid,lower,one)
+  present:bool = compare.ge(scale,one)
+  tmp:u64 = int.add.checked(req,plus)
+  proposal:u64 = int.div.checked(tmp,limit)
+  fits:bool = compare.ge(byte,proposal)
+  bounded:u64 = select(fits,proposal,byte)
+  chosen:u64 = select(present,scale,bounded)
+  denom:u64 = select(valid,chosen,one)
+  adj:u64 = int.sub.checked(denom,one)
+  upward:u64 = int.add.checked(req,adj)
+  code:u64 = int.div.checked(upward,denom)
+  room:bool = compare.ge(byte,code)
+  ok:bool = bool.and(valid,room)
+  over:bool = compare.ge(code,limit)
+  new:u64 = select(over,limit,code)
+  shift:u64 = int.sub.checked(code,new)
+  branch ok scan(data,out,body,zero,target,scale,denom,new,shift) reject(out)
+block scan(src:readbuf,dst:mutbuf,posn:usize,j:u64,key:u64,first:u64,factor:u64,symbol:u64,move:u64)
+  item:u64 = buffer.load.u64.le(src,posn)
+  topbyte:u64 = const() {"value":255}
+  mid:u64 = const() {"value":128}
+  minone:u64 = const() {"value":1}
+  maxkey:u64 = const() {"value":64}
+  jump8:usize = const() {"value":8}
+  present2:bool = compare.ge(first,minone)
+  blank:bool = compare.eq(item,mid)
+  oldok:bool = bool.or(present2,blank)
+  legal:bool = compare.ge(topbyte,item)
+  enough:bool = compare.ge(item,move)
+  active:bool = compare.eq(j,key)
+  room2:bool = bool.or(active,enough)
+  entries:bool = bool.and(oldok,legal)
+  pass:bool = bool.and(entries,room2)
+  endrow:bool = compare.eq(j,maxkey)
+  next:usize = int.add.checked(posn,jump8)
+  nextid:u64 = int.add.checked(j,minone)
+  branch pass advance(src,dst,endrow,next,nextid,key,first,factor,symbol,move) reject(dst)
+block advance(a:readbuf,b:mutbuf,complete:bool,off:usize,index:u64,idx:u64,oldscale:u64,unit:u64,coefficient:u64,delta:u64)
+  branch complete header(a,b,idx,unit,coefficient,delta) scan(a,b,off,index,idx,oldscale,unit,coefficient,delta)
+block header(rd:readbuf,wr:mutbuf,position:u64,value:u64,successor:u64,amount:u64)
+  s0:usize = const() {"value":0}
+  s1:usize = const() {"value":8}
+  s2:usize = const() {"value":16}
+  s3:usize = const() {"value":24}
+  clear:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(wr,s0,value)
+  _ = buffer.store.u64.le(wr,s1,amount)
+  _ = buffer.store.u64.le(wr,s2,clear)
+  jump emit(rd,wr,s3,clear,position,successor,amount)
+block emit(from:readbuf,into:mutbuf,at:usize,number:u64,desired:u64,weight:u64,reduce:u64)
+  old:u64 = buffer.load.u64.le(from,at)
+  span:u64 = const() {"value":256}
+  center:u64 = const() {"value":128}
+  incr:u64 = const() {"value":1}
+  last:u64 = const() {"value":64}
+  stride:usize = const() {"value":8}
+  write:bool = compare.eq(number,desired)
+  safe:u64 = select(write,reduce,old)
+  saved:u64 = int.sub.checked(safe,reduce)
+  lifted:u64 = int.add.checked(saved,center)
+  octet:u64 = int.rem.checked(lifted,span)
+  actual:u64 = select(write,weight,octet)
+  _ = buffer.store.u64.le(into,at,actual)
+  nextoff:usize = int.add.checked(at,stride)
+  nextnum:u64 = int.add.checked(number,incr)
+  done:bool = compare.eq(number,last)
+  branch done accept() emit(from,into,nextoff,nextnum,desired,weight,reduce)
+block reject(bad:mutbuf)
+  status:usize = const() {"value":16}
+  failed:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(bad,status,failed)
+  retcode:u32 = const() {"value":0}
+  ret(retcode)
+block accept()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

@@ -1,0 +1,104 @@
+hia-asm.v1 hepta.hia.program.v9 hcsn_hxb_sparse_reader
+fn read65(data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(data:readbuf,out:mutbuf)
+  addr:usize = const() {"value":0}
+  num:u64 = const() {"value":0}
+  initial:bool = compare.eq(num,num)
+  jump project(data,out,addr,addr,num,num,num,initial)
+block project(src:readbuf,dst:mutbuf,pos:usize,target:usize,index:u64,best:u64,arg:u64,valid:bool)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  end:u64 = const() {"value":64}
+  word:u64 = const() {"value":65535}
+  span:u64 = const() {"value":256}
+  center:u64 = const() {"value":128}
+  ceiling:u64 = const() {"value":9007199254740992}
+  pad:u64 = const() {"value":32640}
+  unit:u64 = const() {"value":24622422}
+  raw:u64 = buffer.load.u64.le(src,pos)
+  legal:bool = compare.ge(ceiling,raw)
+  biasok:bool = bool.and(valid,legal)
+  bias:u64 = select(legal,raw,zero)
+  offset1:usize = const() {"value":8}
+  at1:usize = int.add.checked(pos,offset1)
+  field1:u64 = buffer.load.u64.le(src,at1)
+  legal1:bool = compare.ge(word,field1)
+  ok1:bool = bool.and(biasok,legal1)
+  input1:u64 = select(legal1,field1,zero)
+  multiplier1:u64 = int.div.checked(input1,span)
+  up1:u64 = int.add.checked(input1,center)
+  shifted1:u64 = int.rem.checked(up1,span)
+  weight1:u64 = int.mul.checked(multiplier1,shifted1)
+  lift1:u64 = int.add.checked(weight1,pad)
+  shift1:u64 = int.mul.checked(multiplier1,center)
+  positive1:u64 = int.sub.checked(lift1,shift1)
+  delta1:u64 = int.mul.checked(positive1,unit)
+  total1:u64 = int.add.checked(bias,delta1)
+  offset2:usize = const() {"value":16}
+  at2:usize = int.add.checked(pos,offset2)
+  field2:u64 = buffer.load.u64.le(src,at2)
+  legal2:bool = compare.ge(word,field2)
+  ok2:bool = bool.and(ok1,legal2)
+  input2:u64 = select(legal2,field2,zero)
+  multiplier2:u64 = int.div.checked(input2,span)
+  up2:u64 = int.add.checked(input2,center)
+  shifted2:u64 = int.rem.checked(up2,span)
+  weight2:u64 = int.mul.checked(multiplier2,shifted2)
+  lift2:u64 = int.add.checked(weight2,pad)
+  shift2:u64 = int.mul.checked(multiplier2,center)
+  positive2:u64 = int.sub.checked(lift2,shift2)
+  delta2:u64 = int.mul.checked(positive2,unit)
+  total2:u64 = int.add.checked(total1,delta2)
+  offset3:usize = const() {"value":24}
+  at3:usize = int.add.checked(pos,offset3)
+  field3:u64 = buffer.load.u64.le(src,at3)
+  legal3:bool = compare.ge(word,field3)
+  ok3:bool = bool.and(ok2,legal3)
+  input3:u64 = select(legal3,field3,zero)
+  multiplier3:u64 = int.div.checked(input3,span)
+  up3:u64 = int.add.checked(input3,center)
+  shifted3:u64 = int.rem.checked(up3,span)
+  weight3:u64 = int.mul.checked(multiplier3,shifted3)
+  lift3:u64 = int.add.checked(weight3,pad)
+  shift3:u64 = int.mul.checked(multiplier3,center)
+  positive3:u64 = int.sub.checked(lift3,shift3)
+  delta3:u64 = int.mul.checked(positive3,unit)
+  total3:u64 = int.add.checked(total2,delta3)
+  offset4:usize = const() {"value":32}
+  at4:usize = int.add.checked(pos,offset4)
+  field4:u64 = buffer.load.u64.le(src,at4)
+  legal4:bool = compare.ge(word,field4)
+  ok4:bool = bool.and(ok3,legal4)
+  input4:u64 = select(legal4,field4,zero)
+  multiplier4:u64 = int.div.checked(input4,span)
+  up4:u64 = int.add.checked(input4,center)
+  shifted4:u64 = int.rem.checked(up4,span)
+  weight4:u64 = int.mul.checked(multiplier4,shifted4)
+  lift4:u64 = int.add.checked(weight4,pad)
+  shift4:u64 = int.mul.checked(multiplier4,center)
+  positive4:u64 = int.sub.checked(lift4,shift4)
+  delta4:u64 = int.mul.checked(positive4,unit)
+  total4:u64 = int.add.checked(total3,delta4)
+  better:bool = compare.lt(best,total4)
+  high:u64 = select(better,total4,best)
+  pick:u64 = select(better,index,arg)
+  _ = buffer.store.u64.le(dst,target,total4)
+  step:usize = const() {"value":40}
+  stride:usize = const() {"value":8}
+  cursor:usize = int.add.checked(pos,step)
+  next:usize = int.add.checked(target,stride)
+  counter:u64 = int.add.checked(index,one)
+  stop:bool = compare.eq(index,end)
+  branch stop finish(dst,pick,ok4) project(src,dst,cursor,next,counter,high,pick,ok4)
+block finish(result:mutbuf,winner:u64,ok:bool)
+  argpos:usize = const() {"value":520}
+  flagpos:usize = const() {"value":528}
+  yes:u64 = const() {"value":0}
+  no:u64 = const() {"value":1}
+  status:u64 = select(ok,yes,no)
+  reported:u64 = select(ok,winner,yes)
+  _ = buffer.store.u64.le(result,argpos,reported)
+  _ = buffer.store.u64.le(result,flagpos,status)
+  code:u32 = const() {"value":0}
+  ret(code)
+end
