@@ -2,6 +2,39 @@
 
 use super::*;
 
+enum RunPreparationIdentityV1 {
+    Composition {
+        generation: u64,
+        fence_digest: String,
+    },
+    Durable(crate::RunSnapshot),
+}
+
+impl RunPreparationIdentityV1 {
+    fn require_deadline_at(&self, now_ms: u64) -> Result<(), AgentdIntelligenceProductError> {
+        if let Self::Durable(projected) = self
+            && now_ms >= projected.deadline_ms
+        {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        Ok(())
+    }
+
+    fn timeout_at(
+        &self,
+        requested: Duration,
+        now_ms: u64,
+    ) -> Result<Duration, AgentdIntelligenceProductError> {
+        self.require_deadline_at(now_ms)?;
+        Ok(match self {
+            Self::Composition { .. } => requested,
+            Self::Durable(projected) => {
+                requested.min(Duration::from_millis(projected.deadline_ms - now_ms))
+            }
+        })
+    }
+}
+
 impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
         authority_file: PathBuf,
@@ -83,33 +116,51 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
-            .await
+        self.prepare_with_run_identity(
+            request,
+            inputs,
+            RunPreparationIdentityV1::Composition {
+                generation,
+                fence_digest: fence,
+            },
+        )
+        .await
     }
 
     /// The signed ObjectiveStart path supplies the previously revalidated durable
-    /// RunStart. Its Running epoch may differ from the daemon's process spawn.
+    /// RunStart. Keep its complete identity and original absolute deadline;
+    /// preparation does not issue a new run or extend the admitted lifetime.
     pub(crate) async fn prepare_for_run_start(
         &self,
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        self.prepare_with_run_fence(
+        let projected = crate::run_start_projection::project_run_start(record)
+            .map_err(AgentdIntelligenceProductError::Run)?;
+        if request.run_id != record.snapshot.run_id
+            || request.snapshot.objective_digest() != record.snapshot.objective_digest
+            || request.snapshot.authority_epoch() != record.snapshot.authority_epoch
+            || request.snapshot.body_generation().get() != record.snapshot.generation
+            || request.legal_candidates.state_digest != record.snapshot.objective_digest
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::InvalidRunStart("canonical invocation"),
+            ));
+        }
+        self.prepare_with_run_identity(
             request,
             inputs,
-            record.snapshot.generation,
-            record.snapshot.fence_digest.to_string(),
+            RunPreparationIdentityV1::Durable(projected),
         )
         .await
     }
 
-    async fn prepare_with_run_fence(
+    async fn prepare_with_run_identity(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
         mut inputs: AgentdIntelligenceOwnerInputsV1,
-        generation: u64,
-        fence_digest: String,
+        run_identity: RunPreparationIdentityV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -130,10 +181,17 @@ impl AgentdIntelligenceProductRunnerV1 {
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
         let started_ms = wall_clock_ms()?;
-        let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
-        let deadline_ms = started_ms
-            .checked_add(timeout_ms.max(1))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
+        let deadline_ms = match &run_identity {
+            RunPreparationIdentityV1::Composition { .. } => started_ms
+                .checked_add((timeout_micros.saturating_add(999) / 1_000).max(1))
+                .ok_or(AgentdIntelligenceProductError::Clock)?,
+            RunPreparationIdentityV1::Durable(projected) => {
+                run_identity.require_deadline_at(started_ms)?;
+                projected.deadline_ms
+            }
+        };
+        let initial_timeout =
+            run_identity.timeout_at(Duration::from_micros(timeout_micros), started_ms)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
         let evaluation_session = match inputs.signed_evaluation.take() {
@@ -160,12 +218,20 @@ impl AgentdIntelligenceProductRunnerV1 {
                 })
             }
         };
+        // The existing relative owner budget remains monotonic. A durable run
+        // also caps it by the remaining original Unix deadline after setup.
+        let owner_timeout = match &run_identity {
+            RunPreparationIdentityV1::Composition { .. } => initial_timeout,
+            RunPreparationIdentityV1::Durable(_) => {
+                run_identity.timeout_at(initial_timeout, wall_clock_ms()?)?
+            }
+        };
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
+        let outcome = timeout(owner_timeout, &mut worker)
             .await
             .map_err(|_| {
                 worker.abort();
@@ -182,24 +248,34 @@ impl AgentdIntelligenceProductRunnerV1 {
                 );
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
+                if matches!(&run_identity, RunPreparationIdentityV1::Durable(_)) {
+                    run_identity.require_deadline_at(wall_clock_ms()?)?;
+                }
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
                 let dispatch_proposal_digest = Digest32::of_bytes(&bytes);
-                let mut body = b"hepta.agentd.intelligence-body.v1\0".to_vec();
-                body.extend_from_slice(snapshot.digest().as_array());
-                body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
-                let body_digest = Digest32::of_bytes(&body);
-                let run_snapshot = crate::AgentRunSnapshot {
-                    run_id: envelope.run_id.to_string(),
-                    request_digest: envelope.trace_digest.to_string(),
-                    objective_digest: envelope.objective_digest.to_string(),
-                    body_digest: body_digest.to_string(),
-                    artifact_set_digest: snapshot.digest().to_string(),
-                    authority_epoch: snapshot.authority_epoch(),
-                    generation,
-                    fence_digest,
-                    deadline_ms,
+                let run_snapshot = match run_identity {
+                    RunPreparationIdentityV1::Durable(projected) => projected,
+                    RunPreparationIdentityV1::Composition {
+                        generation,
+                        fence_digest,
+                    } => {
+                        let mut body = b"hepta.agentd.intelligence-body.v1\0".to_vec();
+                        body.extend_from_slice(snapshot.digest().as_array());
+                        body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
+                        crate::RunSnapshot {
+                            run_id: envelope.run_id.to_string(),
+                            request_digest: envelope.trace_digest.to_string(),
+                            objective_digest: envelope.objective_digest.to_string(),
+                            body_digest: Digest32::of_bytes(&body).to_string(),
+                            artifact_set_digest: snapshot.digest().to_string(),
+                            authority_epoch: snapshot.authority_epoch(),
+                            generation,
+                            fence_digest,
+                            deadline_ms,
+                        }
+                    }
                 };
                 let context_attachment = crate::AgentContextAttachment {
                     run_id: run_snapshot.run_id.clone(),
@@ -409,3 +485,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_err(AgentdIntelligenceLedgerError::Ledger)
     }
 }
+
+#[cfg(test)]
+#[path = "intelligence_run_deadline_tests.rs"]
+mod deadline_tests;

@@ -51,6 +51,7 @@ mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
 mod research_joint_portfolio;
+mod run_start_projection;
 pub use research_joint_portfolio::ResearchJointPortfolioV1;
 pub use research_joint_portfolio::ResearchPortfolioAckV1;
 pub use research_joint_portfolio::ResearchPortfolioActionsV1;

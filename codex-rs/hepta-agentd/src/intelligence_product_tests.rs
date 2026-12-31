@@ -1002,6 +1002,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_product_run_start_tests.rs"]
+mod durable_run_start;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1062,6 +1065,15 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     record.snapshot.generation = running;
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
+    record.admission.observed_at_unix_micros = wall_clock_ms()
+        .expect("clock")
+        .checked_mul(1_000)
+        .expect("Unix microseconds");
+    record.admission.deadline_unix_micros = record
+        .admission
+        .observed_at_unix_micros
+        .checked_add(fixture.request.budget.total_micros)
+        .expect("original admitted deadline");
 
     let authority = root.join("authority.json");
     write_authority_file(
@@ -1094,8 +1106,59 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("expected ready fixture");
     };
-    assert_eq!(prepared.run_snapshot().generation, running);
-    assert_eq!(prepared.context_attachment().generation, running);
-    assert_eq!(prepared.run_snapshot().fence_digest, fence);
-    assert_eq!(prepared.context_attachment().fence_digest, fence);
+    let expected = crate::AgentRunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: running,
+        fence_digest: fence,
+        deadline_ms: record.admission.deadline_unix_micros.div_ceil(1_000),
+    };
+    assert_eq!(prepared.run_snapshot(), expected);
+    let attachment = prepared.context_attachment();
+    assert_eq!(
+        attachment,
+        crate::AgentContextAttachment {
+            run_id: expected.run_id,
+            request_digest: expected.request_digest,
+            objective_digest: expected.objective_digest,
+            body_digest: expected.body_digest,
+            artifact_set_digest: expected.artifact_set_digest,
+            authority_epoch: expected.authority_epoch,
+            generation: expected.generation,
+            fence_digest: expected.fence_digest,
+            deadline_ms: expected.deadline_ms,
+            context_digest: prepared.envelope.context_receipt_digest.to_string(),
+            compilation_receipt_digest: prepared.envelope.envelope_digest.to_string(),
+        }
+    );
+    // The actual coordinator must accept this context against the original
+    // durable projection, not a new identity derived by the preparation.
+    let mut coordinator = product_test_coordinator();
+    let admitted = coordinator
+        .start_revalidated_run_start(wall_clock_ms().expect("clock"), &record)
+        .expect("original durable admission");
+    let attached = coordinator
+        .attach_context(
+            wall_clock_ms().expect("clock"),
+            admitted.revision,
+            crate::ContextAttachment {
+                run_id: attachment.run_id,
+                request_digest: attachment.request_digest,
+                objective_digest: attachment.objective_digest,
+                body_digest: attachment.body_digest,
+                artifact_set_digest: attachment.artifact_set_digest,
+                authority_epoch: attachment.authority_epoch,
+                generation: attachment.generation,
+                fence_digest: attachment.fence_digest,
+                deadline_ms: attachment.deadline_ms,
+                context_digest: attachment.context_digest,
+                compilation_receipt_digest: attachment.compilation_receipt_digest,
+            },
+        )
+        .expect("canonical context keeps the original complete run identity");
+    assert_eq!(attached.phase, crate::RunPhase::ContextAttached);
 }

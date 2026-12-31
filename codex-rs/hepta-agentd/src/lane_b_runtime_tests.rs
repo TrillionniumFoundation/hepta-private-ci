@@ -2,6 +2,7 @@ use super::*;
 
 use codex_hepta_learning_ledger::RunStartAdmissionBindingV1;
 use codex_hepta_learning_ledger::RunStartAuthenticationV1;
+use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartSnapshotV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;

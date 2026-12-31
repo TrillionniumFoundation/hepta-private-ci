@@ -564,14 +564,24 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     pub dispatch_proposal_digest: Digest32,
     snapshot: CanonicalIntelligenceSnapshotV1,
     candidate_ids: Vec<StableId>,
-    run_snapshot: crate::AgentRunSnapshot,
+    run_snapshot: crate::RunSnapshot,
     context_attachment: crate::AgentContextAttachment,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
-        self.run_snapshot.clone()
+        crate::AgentRunSnapshot {
+            run_id: self.run_snapshot.run_id.clone(),
+            request_digest: self.run_snapshot.request_digest.clone(),
+            objective_digest: self.run_snapshot.objective_digest.clone(),
+            body_digest: self.run_snapshot.body_digest.clone(),
+            artifact_set_digest: self.run_snapshot.artifact_set_digest.clone(),
+            authority_epoch: self.run_snapshot.authority_epoch,
+            generation: self.run_snapshot.generation,
+            fence_digest: self.run_snapshot.fence_digest.clone(),
+            deadline_ms: self.run_snapshot.deadline_ms,
+        }
     }
 
     #[must_use]

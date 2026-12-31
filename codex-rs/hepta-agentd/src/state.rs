@@ -29,6 +29,8 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_run_admission_clock.rs"]
+mod run_admission_clock;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -717,7 +719,8 @@ impl AgentdState {
                 let now_ms = first_now.max(second_now);
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let (mut runs, now_ms) =
+                    run_admission_clock::lock_after_authentication(&self.runs, now_ms)?;
                 let admitted = runs
                     .start_run(
                         now_ms,
@@ -801,10 +804,9 @@ impl AgentdState {
         // first validation must not survive into runtime admission.
         let final_now_ms = self.require_current_run_start(record)?;
         let now_ms = now_ms.max(final_now_ms);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .start_revalidated_run_start(now_ms, record)
+        let (mut runs, now_ms) =
+            run_admission_clock::lock_after_authentication(&self.runs, now_ms)?;
+        runs.start_revalidated_run_start(now_ms, record)
             .map_err(run_error)
     }
 
