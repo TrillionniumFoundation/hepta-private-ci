@@ -25,7 +25,7 @@ const HOME: &str = "/tmp/hepta-agent-home";
 const CONNECTION: u64 = 17;
 const PEER_DEADLINE: Duration = Duration::from_secs(15);
 
-fn params() -> TurnStartParams {
+pub(super) fn params() -> TurnStartParams {
     TurnStartParams {
         thread_id: "thread:test".into(),
         client_user_message_id: Some("request:test".into()),
@@ -49,7 +49,7 @@ fn thread_response() -> ThreadStartResponse {
     })).unwrap()
 }
 
-fn thread_observation() -> RemoteAppServerObservedResponse<ThreadStartResponse> {
+pub(super) fn thread_observation() -> RemoteAppServerObservedResponse<ThreadStartResponse> {
     RemoteAppServerObservedResponse::from_test_response(
         thread_response(),
         "thread/start".into(),
@@ -60,7 +60,7 @@ fn thread_observation() -> RemoteAppServerObservedResponse<ThreadStartResponse> 
     )
 }
 
-fn scope() -> OrdinaryMcpTraceScopeV1 {
+pub(super) fn scope() -> OrdinaryMcpTraceScopeV1 {
     OrdinaryMcpTraceScopeV1 {
         maximum_request_bytes: 64 * 1024,
         maximum_calls: 4,
@@ -69,7 +69,7 @@ fn scope() -> OrdinaryMcpTraceScopeV1 {
     }
 }
 
-fn intent(params: &TurnStartParams, connection: u64) -> CodexOperationIntent {
+pub(super) fn intent(params: &TurnStartParams, connection: u64) -> CodexOperationIntent {
     let mut intent = crate::tests::product_intent();
     intent.payload_digest = Digest32::of_bytes(&serde_json::to_vec(params).unwrap());
     intent.lease_payload_digest = intent.payload_digest;
@@ -80,7 +80,7 @@ fn intent(params: &TurnStartParams, connection: u64) -> CodexOperationIntent {
     intent
 }
 
-fn frozen() -> OrdinaryMcpTraceCaptureV1 {
+pub(super) fn frozen() -> OrdinaryMcpTraceCaptureV1 {
     let params = params();
     OrdinaryMcpTraceCaptureV1::freeze(
         scope(),
@@ -103,7 +103,7 @@ fn observing() -> OrdinaryMcpTraceCaptureV1 {
     capture
 }
 
-fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
+pub(super) fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
     RemoteAppServerObservedEvent::from_test_event(
         AppServerEvent::ServerNotification(Box::new(notification)),
         CONNECTION,
@@ -133,7 +133,7 @@ fn item(status: McpToolCallStatus) -> ThreadItem {
     }
 }
 
-fn start() -> ServerNotification {
+pub(super) fn start() -> ServerNotification {
     ServerNotification::ItemStarted(ItemStartedNotification {
         item: item(McpToolCallStatus::InProgress),
         thread_id: "thread:test".into(),
@@ -142,7 +142,7 @@ fn start() -> ServerNotification {
     })
 }
 
-fn complete() -> ServerNotification {
+pub(super) fn complete() -> ServerNotification {
     ServerNotification::ItemCompleted(ItemCompletedNotification {
         item: item(McpToolCallStatus::Completed),
         thread_id: "thread:test".into(),
@@ -151,7 +151,7 @@ fn complete() -> ServerNotification {
     })
 }
 
-fn terminal(status: TurnStatus) -> ServerNotification {
+pub(super) fn terminal(status: TurnStatus) -> ServerNotification {
     ServerNotification::TurnCompleted(TurnCompletedNotification {
         thread_id: "thread:test".into(),
         turn: Turn {
@@ -459,16 +459,16 @@ async fn reply(socket: &mut Socket, request: &Value, result: Value) {
 
 // A real initialized RemoteAppServerClient, with no model/provider/tool process.
 // The fixture holds any turn/start reply so the public future can be cancelled.
-struct TransportFixture {
-    client: RemoteAppServerClient,
-    thread: RemoteAppServerObservedResponse<ThreadStartResponse>,
-    seen: oneshot::Receiver<Value>,
-    release: oneshot::Sender<()>,
-    replied: oneshot::Receiver<()>,
-    peer: tokio::task::JoinHandle<usize>,
+pub(super) struct TransportFixture {
+    pub(super) client: RemoteAppServerClient,
+    pub(super) thread: RemoteAppServerObservedResponse<ThreadStartResponse>,
+    pub(super) seen: oneshot::Receiver<Value>,
+    pub(super) release: oneshot::Sender<()>,
+    pub(super) replied: oneshot::Receiver<()>,
+    pub(super) peer: tokio::task::JoinHandle<usize>,
 }
 
-async fn transport() -> TransportFixture {
+pub(super) async fn transport() -> TransportFixture {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("ws://{}", listener.local_addr().unwrap());
     let (seen_tx, seen_rx) = oneshot::channel();
@@ -733,3 +733,4 @@ async fn delayed_first_poll_does_not_extend_either_dispatch_deadline() {
         );
     }
 }
+

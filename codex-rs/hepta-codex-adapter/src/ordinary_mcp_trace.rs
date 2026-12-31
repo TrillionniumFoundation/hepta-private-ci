@@ -45,6 +45,14 @@ use crate::validate_product_transport_binding;
 
 const HEADER_RESERVE: usize = 4096;
 
+#[path = "ordinary_mcp_history.rs"]
+mod history;
+pub use history::McpPrefixErrorV1;
+pub use history::McpPrefixPurposeV1;
+pub use history::ObservedMcpPrefixV1;
+pub use history::OrdinaryMcpHistoryCaptureV1;
+pub use history::OrdinaryObservedMcpHistoryV1;
+
 /// Explicit local limits, not a consent or admission certificate. There is no
 /// default-enabled scope. The original request and selected capture have separate
 /// encoded-byte budgets. Capture reserves include pairing/dedup metadata and the
@@ -97,6 +105,12 @@ pub struct OrdinaryMcpTraceCaptureV1 {
 }
 
 impl OrdinaryMcpTraceCaptureV1 {
+    /// Retain observer-callback prefixes without replacing the existing stream.
+    /// This opt-in transition must precede the original single-use dispatch.
+    pub fn with_callback_history(self) -> CaptureResult<OrdinaryMcpHistoryCaptureV1> {
+        OrdinaryMcpHistoryCaptureV1::new(self)
+    }
+
     pub fn freeze(
         scope: OrdinaryMcpTraceScopeV1,
         intent: CodexOperationIntent,
