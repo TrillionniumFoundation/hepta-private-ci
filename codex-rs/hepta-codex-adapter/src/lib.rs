@@ -9,6 +9,7 @@
 // Compatibility exports of the sole server-side extension implementation.
 use codex_hepta_prompt_extension as runtime_prompt;
 mod execution_contract;
+mod observable_mcp;
 mod wire;
 
 /// Owner-bound, bounded HMI attachment to an existing App Server thread.
@@ -52,6 +53,11 @@ pub use execution_contract::RuntimeExecutionError;
 pub use execution_contract::RuntimeReceiptV1;
 pub use execution_contract::RuntimeToolIntentV1;
 pub use execution_contract::ToolOutcomeV1;
+pub use observable_mcp::McpPreActionContextRefV1;
+pub use observable_mcp::ObservedMcpCompletionV1;
+pub use observable_mcp::VisibleMcpActionV1;
+pub use observable_mcp::VisibleMcpOutcomeV1;
+pub use observable_mcp::project_observed_mcp_completion_v1;
 pub use runtime_prompt::PromptRuntimeAttachmentV1;
 pub use runtime_prompt::PromptRuntimeDeveloperFragmentV1;
 pub use runtime_prompt::PromptRuntimeDispatchFuture;
