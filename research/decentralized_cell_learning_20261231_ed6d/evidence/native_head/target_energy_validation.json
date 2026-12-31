@@ -1,0 +1,90 @@
+{
+  "source_commit": "f7b7fde8da1ef3c96ef904e51eeef686faf538b6",
+  "source_tree": "fcd1efa290537967efd7bc519e3478d2c79d6c86",
+  "source_state": "working-tree-overlay",
+  "patch_sha256": "5e795826b2572cede175d5f0bce73dbfb29c91c8fbcbd29a9277d86704a13425",
+  "source_sha256_before": {
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "9f152e3706f87ec617bac334ae511f66ea2a6c791221429f3daeb116935597de",
+    "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs": "38ad1d4971abb8b09970ae63a1a15857e2bd57c8ef58d7d60e7ecbd5b373ae4c"
+  },
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/work/hepta-decentral-native-ed6d/target-patch",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "steps": [
+    {
+      "name": "head_contract_tests",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "-E",
+        "test(head_learning_contract::tests)"
+      ],
+      "exit_code": 0,
+      "seconds": 11.713478088378906,
+      "stdout": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/head_contract_tests.stdout.log",
+      "stderr": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/head_contract_tests.stderr.log"
+    },
+    {
+      "name": "neuron_crate_regression",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "seconds": 8.12793779373169,
+      "stdout": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/neuron_crate_regression.stdout.log",
+      "stderr": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/neuron_crate_regression.stderr.log"
+    },
+    {
+      "name": "head_contract_merge_build",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_contract_merge"
+      ],
+      "exit_code": 0,
+      "seconds": 0.46489596366882324,
+      "stdout": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/head_contract_merge_build.stdout.log",
+      "stderr": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/head_contract_merge_build.stderr.log"
+    },
+    {
+      "name": "format",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2645127773284912,
+      "stdout": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/format.stdout.log",
+      "stderr": "/home/qian-qi/work/hepta-decentral-native-ed6d/evidence/format.stderr.log"
+    }
+  ],
+  "rustc": {
+    "exit_code": 0,
+    "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+    "stderr": ""
+  },
+  "cargo": {
+    "exit_code": 0,
+    "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\nrelease: 1.96.0\ncommit-hash: 30a34c6821b57de0aaec83a901aca39f88f6778c\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.19.0-DEV (sys:0.4.87+curl-8.19.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]\n",
+    "stderr": ""
+  },
+  "source_sha256_after": {
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "9f152e3706f87ec617bac334ae511f66ea2a6c791221429f3daeb116935597de",
+    "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs": "38ad1d4971abb8b09970ae63a1a15857e2bd57c8ef58d7d60e7ecbd5b373ae4c"
+  },
+  "git_status": " M codex-rs/hepta-neuron/src/head_learning_contract.rs\n M codex-rs/hepta-neuron/src/head_learning_contract_tests.rs\n",
+  "exit_code": 0
+}
