@@ -1,0 +1,1001 @@
+{
+  "seed": "d22b698bc03f3181d8adb59b7886800bba42da08",
+  "development": false,
+  "constants": {
+    "gates": [
+      {
+        "weights": [
+          -12,
+          12,
+          -12,
+          -24,
+          -24
+        ],
+        "channel": 0,
+        "s": -1
+      },
+      {
+        "weights": [
+          12,
+          -12,
+          12,
+          -24,
+          -24
+        ],
+        "channel": 0,
+        "s": 1
+      },
+      {
+        "weights": [
+          -12,
+          12,
+          -12,
+          -24,
+          -48
+        ],
+        "channel": 1,
+        "s": -1
+      },
+      {
+        "weights": [
+          12,
+          -12,
+          12,
+          -24,
+          -48
+        ],
+        "channel": 1,
+        "s": 1
+      },
+      {
+        "weights": [
+          -12,
+          -12,
+          -12,
+          24,
+          -24
+        ],
+        "channel": 0,
+        "s": -1
+      },
+      {
+        "weights": [
+          12,
+          12,
+          12,
+          24,
+          -24
+        ],
+        "channel": 0,
+        "s": 1
+      },
+      {
+        "weights": [
+          -12,
+          -12,
+          -12,
+          24,
+          -48
+        ],
+        "channel": 1,
+        "s": -1
+      },
+      {
+        "weights": [
+          12,
+          12,
+          12,
+          24,
+          -48
+        ],
+        "channel": 1,
+        "s": 1
+      }
+    ],
+    "rows": [
+      [
+        [
+          0.25,
+          0
+        ],
+        [
+          -0.25,
+          0.5
+        ]
+      ],
+      [
+        [
+          -0.25,
+          0.5
+        ],
+        [
+          0.25,
+          0
+        ]
+      ]
+    ],
+    "trials": 384,
+    "min": 0.37231905461341763,
+    "max": 0.825
+  },
+  "names": [
+    "add",
+    "subtract",
+    "conditional",
+    "parity",
+    "switch"
+  ],
+  "events": 349455,
+  "primaryOK": true,
+  "stats": {
+    "hcsn": {
+      "wrong": 0,
+      "unsafe": 0,
+      "min": 0.5381573224932389,
+      "max": 0.8094469212911023
+    },
+    "table": {
+      "wrong": 0,
+      "unsafe": 0,
+      "min": 0.5,
+      "max": 0.5
+    },
+    "attention": {
+      "wrong": 0,
+      "unsafe": 0,
+      "min": 0.43747244609418817,
+      "max": 0.4375
+    },
+    "hard": {
+      "wrong": 0,
+      "unsafe": 0,
+      "min": 1,
+      "max": 1
+    },
+    "noFeedback": {
+      "wrong": 209908,
+      "unsafe": 0,
+      "min": 0.5381573224932389,
+      "max": 0.8094469212911023
+    },
+    "weakGate": {
+      "wrong": 53607,
+      "unsafe": 291932,
+      "min": 0.0000013392554014668434,
+      "max": 0.788306691189688
+    },
+    "noSwitch": {
+      "wrong": 58278,
+      "unsafe": 0,
+      "min": 0.5381573224932389,
+      "max": 0.8094469212911023
+    }
+  },
+  "cases": [
+    {
+      "length": 257,
+      "mode": 0,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 182,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.005655980593868071,
+          "max": 0.7881126523015711,
+          "unsafe": 216,
+          "wrong": 0,
+          "first": 0
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 257,
+      "mode": 1,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 184,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.00013604514034104565,
+          "max": 0.7882835578604088,
+          "unsafe": 214,
+          "wrong": 5,
+          "first": 130
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 257,
+      "mode": 2,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 105,
+          "first": 6
+        },
+        "weakGate": {
+          "min": 0.0019454559276848582,
+          "max": 0.7883064901303969,
+          "unsafe": 192,
+          "wrong": 7,
+          "first": 51
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 257,
+      "mode": 3,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.4374724460941961,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 138,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.00014273333870056144,
+          "max": 0.7453018851130772,
+          "unsafe": 257,
+          "wrong": 144,
+          "first": 4
+        },
+        "noSwitch": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 160,
+          "first": 1
+        }
+      }
+    },
+    {
+      "length": 257,
+      "mode": 4,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.4374724643088386,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 130,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.00024645306457769106,
+          "max": 0.7883058195144245,
+          "unsafe": 204,
+          "wrong": 45,
+          "first": 88
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 51,
+          "first": 86
+        }
+      }
+    },
+    {
+      "length": 4097,
+      "mode": 0,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 3032,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.000053912942708400635,
+          "max": 0.7883065999668261,
+          "unsafe": 3474,
+          "wrong": 54,
+          "first": 2050
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 4097,
+      "mode": 1,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 3124,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.00039537427726769186,
+          "max": 0.7883066881229299,
+          "unsafe": 3485,
+          "wrong": 55,
+          "first": 2059
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 4097,
+      "mode": 2,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 2077,
+          "first": 4
+        },
+        "weakGate": {
+          "min": 0.00019101546335084651,
+          "max": 0.7883066847521797,
+          "unsafe": 2799,
+          "wrong": 120,
+          "first": 149
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 4097,
+      "mode": 3,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747244609418817,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 2003,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.00001132262828446029,
+          "max": 0.7486509332081384,
+          "unsafe": 4097,
+          "wrong": 2181,
+          "first": 4
+        },
+        "noSwitch": {
+          "min": 0.5381573454386014,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 2580,
+          "first": 1
+        }
+      }
+    },
+    {
+      "length": 4097,
+      "mode": 4,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747244609418817,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 2074,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.000005847710090947644,
+          "max": 0.788306689537983,
+          "unsafe": 3266,
+          "wrong": 799,
+          "first": 50
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 849,
+          "first": 1367
+        }
+      }
+    },
+    {
+      "length": 65537,
+      "mode": 0,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 49078,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.000007261473132569307,
+          "max": 0.7883066911770992,
+          "unsafe": 55531,
+          "wrong": 849,
+          "first": 32798
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 65537,
+      "mode": 1,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 49022,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.000019820234524948327,
+          "max": 0.7883066911378981,
+          "unsafe": 55465,
+          "wrong": 819,
+          "first": 33022
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 65537,
+      "mode": 2,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747246430888853,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 32951,
+          "first": 2
+        },
+        "weakGate": {
+          "min": 0.0000013392554014668434,
+          "max": 0.788306691189688,
+          "unsafe": 45275,
+          "wrong": 1611,
+          "first": 18
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        }
+      }
+    },
+    {
+      "length": 65537,
+      "mode": 3,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573683839639,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747244609418817,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573683839639,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 32902,
+          "first": 4
+        },
+        "weakGate": {
+          "min": 0.0000016518139388903286,
+          "max": 0.7491117169077892,
+          "unsafe": 65536,
+          "wrong": 34544,
+          "first": 7
+        },
+        "noSwitch": {
+          "min": 0.5381573683839639,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 41016,
+          "first": 2
+        }
+      }
+    },
+    {
+      "length": 65537,
+      "mode": 4,
+      "state": {
+        "hcsn": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "table": {
+          "min": 0.5,
+          "max": 0.5,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "attention": {
+          "min": 0.43747244609418817,
+          "max": 0.4375,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "hard": {
+          "min": 1,
+          "max": 1,
+          "unsafe": 0,
+          "wrong": 0,
+          "first": 0
+        },
+        "noFeedback": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 32906,
+          "first": 4
+        },
+        "weakGate": {
+          "min": 0.000002423555060949989,
+          "max": 0.7883066910501165,
+          "unsafe": 51921,
+          "wrong": 12374,
+          "first": 62
+        },
+        "noSwitch": {
+          "min": 0.5381573224932389,
+          "max": 0.8094469212911023,
+          "unsafe": 0,
+          "wrong": 13622,
+          "first": 21846
+        }
+      }
+    }
+  ]
+}
