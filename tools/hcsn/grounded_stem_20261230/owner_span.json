@@ -1,0 +1,156 @@
+{
+  "protocol": "221562eb2de129fc513cae91e96b9c840f1ee4aa",
+  "profiles": {
+    "fast": {
+      "runtime": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0",
+      "core": "63d66a84c3724647b62e382c83ce8bc7ed467259c2f16c5d328505e33bf151f1",
+      "model": "b2e5bdf69d22b41e42096befbd30e651df3a7a994190ab19d62104f39ba90c25",
+      "input_support": [
+        0
+      ],
+      "readout_support": [
+        2,
+        3
+      ],
+      "readout_rank": 1,
+      "active_rows": {
+        "PERC": 0,
+        "MEM": 0,
+        "PRED": 2,
+        "CTRL": 2,
+        "VERIFY": 0,
+        "ACT": 2,
+        "LEARN": 0
+      }
+    },
+    "slow": {
+      "runtime": "2ac2d077c6faab3a94c1a9724e9db7ed2f0501d6200e196984524bbb378b5ed0",
+      "core": "27ea00cc4cde9967e4d70606f488df66cc25a24dbfe1b415b754bd99640d1003",
+      "model": "6129d400e269cbb75e6289c7be4d20db1777003d4fe2cf886b71164d842d49f6",
+      "input_support": [
+        0
+      ],
+      "readout_support": [
+        2,
+        3
+      ],
+      "readout_rank": 1,
+      "active_rows": {
+        "PERC": 0,
+        "MEM": 0,
+        "PRED": 2,
+        "CTRL": 2,
+        "VERIFY": 0,
+        "ACT": 2,
+        "LEARN": 0
+      }
+    }
+  },
+  "synthetic": {
+    "observations_at_most": 4,
+    "alphabet": 4,
+    "states": 1023,
+    "ordered_pairs": 1046529,
+    "counts": {
+      "confirmed": 1023,
+      "ahead": 8194,
+      "stale": 348502,
+      "fork": 688810
+    },
+    "aliases": 13020,
+    "alsoLast": 10680,
+    "phaseCollision": 9362,
+    "postCommit": 1022,
+    "wrong": 1022,
+    "scope_mismatch": 1
+  },
+  "vectors": {
+    "req0": "33249101b47d6ee8a7fd84a6565d391b568daab0d1cc3a28822e3e6e1fff7f2d",
+    "req1": "a5a1bd76e65248f15c69481779eb68e19bbfc63c34557359771897c64cfa257e",
+    "digest": "52d34f48c2c7db58da83107abb10b0bdb135ed4d92045778a039f44c03945f4a"
+  },
+  "archive": {
+    "results": "30b15bf8799f198027663477703f2a422c3f2a03",
+    "indexed_files": 53,
+    "reported_checks": 152,
+    "valid_ledgers": 5,
+    "corrupt_caught": 1,
+    "events": 82,
+    "direct_reference_matches": 81,
+    "race_variant_only": 1,
+    "identity": "9fab65027524d518d3d9d743388fff6e39a7cd97ff938f9beaf00ffd03d3c488",
+    "roots": {
+      "continuous": "5a1d7967b4dcd353597e594b98b5cc453b484f6fe7f0de76af7e02611f560c4c",
+      "segmented": "5a1d7967b4dcd353597e594b98b5cc453b484f6fe7f0de76af7e02611f560c4c",
+      "crash": "5a1d7967b4dcd353597e594b98b5cc453b484f6fe7f0de76af7e02611f560c4c",
+      "alias": "cb1ba33bc9bc5e44f4e547ade69e35ca406920e03c42acd19e8970b73b3eb9f1",
+      "races": "152a32f89550bcebcb23c88ba27d1a10334a0712751402c0260566b1a41761a2"
+    },
+    "prefix": {
+      "prefix_pairs": 676,
+      "counts": {
+        "confirmed": 26,
+        "ahead": 325,
+        "stale": 325
+      },
+      "outstanding": 25,
+      "real_race_fork": true,
+      "synthetic_nuisance_substitutions": 372,
+      "distinct_alternate_roots": 372
+    },
+    "windows": {
+      "driver": 32,
+      "sub": 84,
+      "total": 116,
+      "discarded": 2,
+      "worker_processes": 19,
+      "windows": [
+        [
+          "forecast_committed_before_crash",
+          6,
+          0
+        ],
+        [
+          "fault_before_commit",
+          7,
+          2
+        ],
+        [
+          "observe_committed_before_receipt_loss",
+          9,
+          2
+        ]
+      ],
+      "worker_snapshots": 16,
+      "full_output_receipts": 81,
+      "normal_output_receipts": 80,
+      "retry_work": [
+        2,
+        0,
+        0
+      ]
+    },
+    "numeric": {
+      "cases": [
+        25,
+        4
+      ],
+      "abs_tolerance": 1e-12,
+      "comparisons": {
+        "probabilities": 168,
+        "pending": 672,
+        "core": 696,
+        "core_readout": 58,
+        "ewma": 58,
+        "gate": 406,
+        "bayes": 1073,
+        "cumulative": 348,
+        "loss": 168,
+        "terminal_scores": 12,
+        "terminal_weights": 12
+      },
+      "total": 3671,
+      "under_tolerance": true
+    }
+  }
+}
