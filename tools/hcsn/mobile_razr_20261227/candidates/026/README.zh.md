@@ -1,21 +1,35 @@
-# Razr 026：已构建的启动与携程初始化修复
+# Razr 026：实际签装与316入口修复
 
-026完整JAR的791项实际主机回归和unsigned APK构建已通过。旧025 Notes helper的A2释放也已实测通过。最后实测安装仍是025，026未签名、未安装，手机业务验收未完成。
+026 已完成同签名升级并读回新 APK 身份，原 316 GPU 配置、两用户保存的偏好和无障碍设置保持。44源控制器已经绑定真实签名、安装和构建原件，独立后台虚拟屏中的 MainActivity 正常显示316权重就绪。新316笔记业务尚未执行 Start，未取得保存、重开或完整清理成功。
 
-## 应用修复与包内容
+## 已完成的实际资格
 
-GeneralAppStartAssetAdmission分派旧资产与316路径；LeasedStemStartAssets验证stem、phone-head、配置来源和原RuntimeGeneration。原StartAttempt与handoff保留，当前仅接纳手动选择的工作资料NotallyX。198项实际生产类HOST检查通过，测试Android框架端口没有打入APK。
+完整生产JAR的791项HOST回归和正式APK构建通过。合成JAR共2806类，5个现有类修改、2个新增、2799个父类保留原字节。APK共48项内容，45项保持原字节，仅manifest、build identity与classes.dex变化；未增加权限、组件或模型/JNI载荷。ABI零豁免、JSON ABI与synthetic闭包通过。
 
-携程修复限原认证初始化prepare请求，保持cookie、Binder、任务、资料身份和绝对期限。不一致样本被完整丢弃，仅一次完整重读；没有重放输入或扩大清理权限。91项行为、32项原EarlyCookie回归及16项方法依赖检查通过。
+签名仅一次，安装仅一次。新APK为58,933,363字节，SHA256 82811c45ad2f9732e2619a6bfe07234b55e53fa9d8bed85ddd1ee31f3e68f6ee。安装原件完整读回核对；220条原升级命令有记录。两用户installed/hidden/suspended/stopped/enabled在before/preinstall/after三份原dump一致。安装没有Activity启动、界面输入或清数据，APK无INTERNET权限。
 
-组合JAR共2806类，其中5个现有类改变、2个新增、2799个父类字节保留。791项回归在最终组合JAR上实际执行；原025基线复现的1项检查单列。正式APK有48项内容，仅manifest、build identity和classes.dex改变，45项原字节保留，没有新增载荷、权限或组件。ABI零豁免、JSON ABI和synthetic class/DEX检查通过。原有模型、JNI及依赖DEX保持025原字节。
+44源控制器的实际HOST预览检查38个内联源链接、185个原定义；固定装配输出53个文件，真实已签装026绑定完成。55项结构与40项原API检查保留原本地HOST fixture来源，没有改写成手机或AI MAX重跑。新拒绝消费者保留原Start、运行时、terminal和释放权限。当前316范围为原UI手动选择工作资料NotallyX、有限引号标题/正文、GPU稠密层与Java StrictMath F64状态。
 
-## 原025会话释放
+## Hexagon R4独立真机数值结果
 
-release-only025源码只对应原025的一个requireLegacy拒绝。r2通过135项HOST检查后，根节点实际执行A2：原terminal与两次新鲜的完整屏幕、任务、进程缺席核验通过，没有新Start、stop、手机输入或历史重建。原业务失败和cleanup_known=false保留。ACTUAL-A2.summary.json为去除私有身份的摘要，原字节hash单列。
+R4使用冻结CUSTOM_SCALAR_FP32及BASIC profile，在升级026之前实际执行。1,344个事件、14,784条dense硬件执行回执和正3004事件均完成；595,392个参考标量零违规。独立读取69,096,868字节原轨迹并重算全部误差，逐文件核验459条原命令的918份stdout/stderr。原native耗时60.378627165秒，在原180秒界限内退出，双次原PID缺席、自有18文件/4目录清理及App/无障碍不变均核实。
 
-## 证据和未完成项
+这是shell UID下的独立数值实验。硬件precision-observed和hardware-FP32-claim字段保持false；未接入026 APK，也未取得316 NPU App业务资格。原profile日志保存遍历完成标志、事件数量与正3004时值，没有每个节点/父边，不能重放不存在的树结构。原R2失败和所有容差保留。
 
-qualification/ACTUAL-COMBINED791.summary.json及package/ACTUAL-BUILD.summary.json来自根节点完整读取的原结果，记录原件大小与SHA256。SOURCE-PROVENANCE.json区分冻结原源码、从原源文件对生成的补丁和仅参数化归档路径的公开副本。公开源码不能代替私有设备绑定或真机成功记录。
+原App观测窗口1500ms仍需真实验证。单事件11次dense的中位墙时约41.7525ms；64候选的简单外推超过窗口，但实际App候选数、Java/JNI与观察开销尚未测量。027候选需实现明确的双时钟绝对期限、原模型owner生命周期及native retire/drain，保留Java F64状态；不会以扩大期限或删减候选替代性能资格。
 
-后续须完成原密钥签名、保留配置升级、实际026控制器绑定，以及自有虚拟屏中的单次Start、实际推理、独立业务回读和资源释放。Hexagon316 R4仍待真机数值与真实profile事件验证。本目录没有将旧NPU024成功计入316，也没有宣称通用foundation model、自主RSI、购物/航班或全APP验收完成。
+## 应用修复与当前未完成项
+
+GeneralAppStartAssetAdmission分离旧资产与316路径，LeasedStemStartAssets验证stem、phone-head、配置来源和原RuntimeGeneration，保留原StartAttempt与handoff。携程修复只在原认证初始化prepare中丢弃完整不一致样本并完整重读一次，保留cookie/Binder/资料身份和原期限。旧025 helper A2释放的独立实际证据仍保留；它不改变旧Start业务失败。
+
+本次026 UI准备中已创建独立后台屏、打开原应用选择器并完成一次目录滚动，主屏/外屏输入为零。尚未核验手动Notally选择、预算改变或业务Start。随后runtime gateway明确返回tunnel_client_not_connected；原会话最终状态与释放请求未读回，不能将租约经过当作清理成功。恢复后需按原任务/幂等记录核对，避免重复安装或不确定输入重放。
+
+## 证据
+
+- package/ACTUAL-SIGN-INSTALL.summary.json：实际签装和原件SHA。
+- qualification/ACTUAL-CONTROLLER.summary.json：44源绑定及UI验收边界。
+- device_r4/ACTUAL-DEVICE-RESULT.summary.json：独立R4真机及完整离线复核摘要。
+- qualification/ACTUAL-COMBINED791.summary.json与package/ACTUAL-BUILD.summary.json：原构建阶段记录。
+- release-only025/ACTUAL-A2.summary.json：历史025自有helper释放。
+
+这些公开摘要删除私有定位符与界面/设备身份，原字节SHA分别保留。完整原始记录与操作副本仍在授权主机。通用foundation model、自主RSI、购物/航班、全App验证及最终清理均未完成。

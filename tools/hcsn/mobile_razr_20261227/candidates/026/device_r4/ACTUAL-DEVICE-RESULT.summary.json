@@ -1,0 +1,233 @@
+{
+  "app_deadline_qualification": {
+    "actual_app_candidate_count_measured": false,
+    "maximum_configured_candidates": 64,
+    "naive64_event_median_ms": 2672.16,
+    "native_event_median_ms": 41.7525,
+    "original_observation_window_ms": 1500,
+    "passed": null,
+    "scope": "Arithmetic extrapolation of recorded standalone per-event duration; not actual App timing. Keep original deadline and candidate set.",
+    "status": "NOT_EXECUTED"
+  },
+  "app_hia_admission": false,
+  "app_inputs": 0,
+  "autonomous_rsi_qualified": false,
+  "backend_id": 6,
+  "business_state_committed": false,
+  "cleanup": {
+    "actual_owned_root_absence": true,
+    "application_and_accessibility_unchanged": true,
+    "bank_close_code": 0,
+    "bank_destroy_code": 0,
+    "control_close_code": 0,
+    "owned_directories_removed": 4,
+    "owned_files_removed": 18,
+    "owned_input_bytes": 103641481,
+    "runtime_cleanup_rc": 0
+  },
+  "cover_screen_inputs": 0,
+  "cpu_dense_fallback": false,
+  "custom_operation": "CUSTOM_SCALAR_FP32",
+  "derived_public_summary_not_original_receipt": true,
+  "elapsed_native_seconds": 60.378627165,
+  "executed_as_ordinary_apk_uid": false,
+  "execution_context": "standalone_native_numeric_only",
+  "external_model_requests": 0,
+  "full_foundation_model_qualified": false,
+  "hardware_fp32_math_claimed": false,
+  "hardware_precision_observed": false,
+  "independent_verification": {
+    "bytes": 8089,
+    "sha256": "a1930ba44512ad754f096fb8c1395ae612c7847294cccf7da16e3617d63bb882"
+  },
+  "independent_verifier": {
+    "bytes": 23306,
+    "sha256": "b08dcd9c49396709985c08eb164e1d00391018cf5fe9f6b58fee1156ca5d9558"
+  },
+  "main_screen_inputs": 0,
+  "native_result": {
+    "bytes": 2131,
+    "sha256": "1d22176c863092ff1b7d977496bf6d0377e011e8411cfa83f07b79f6f20df2ee"
+  },
+  "npu316_integrated_in026": false,
+  "numeric": {
+    "atol": 3e-05,
+    "groups": [
+      "state316",
+      "features71",
+      "original_output28",
+      "phone_output28"
+    ],
+    "max_abs_errors": [
+      7.524128564639909e-08,
+      4.680712675231291e-07,
+      4.044109704892662e-07,
+      5.601188952653047e-07
+    ],
+    "max_error_fraction_of_tolerance": [
+      0.0016277207652662898,
+      0.006643089166130418,
+      0.010415239987793848,
+      0.009203104254213511
+    ],
+    "rtol": 3e-05,
+    "scalars": [
+      424704,
+      95424,
+      37632,
+      37632
+    ],
+    "total_scalars": 595392,
+    "violations": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "observed_with_installed_app_version": 568766025,
+  "open_result": {
+    "bytes": 809,
+    "sha256": "0e84f21e347f2994709bd87cd34a4cf065c2ff0679693a048747fb5581bf94ea"
+  },
+  "original_command_records_verified": 459,
+  "original_deadline_budget_seconds": 180.0,
+  "original_process_exit_observed_before_deadline": true,
+  "original_stream_files_hashed": 918,
+  "performance_scope": "Frozen standalone numeric fixture. Per-dense 3004 and per-event wall times are not end-to-end App latency, power, or peak TOPS.",
+  "precision_fallback": false,
+  "profile": {
+    "affine_receipts": 1,
+    "complete_event_count_histogram": {
+      "6": 14785
+    },
+    "dense_receipts": 14784,
+    "dense_slots": [
+      {
+        "calls": 1344,
+        "input": 32,
+        "output": 64,
+        "slot": 0
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 1
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 2
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 3
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 4
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 5
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 6
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 7
+      },
+      {
+        "calls": 1344,
+        "input": 64,
+        "output": 64,
+        "slot": 8
+      },
+      {
+        "calls": 1344,
+        "input": 71,
+        "output": 28,
+        "slot": 9
+      },
+      {
+        "calls": 1344,
+        "input": 71,
+        "output": 28,
+        "slot": 10
+      }
+    ],
+    "event_duration_ns": {
+      "count": 1344,
+      "max": 55759687,
+      "min": 34966146,
+      "p50": 41752500,
+      "p95": 45523854,
+      "sum": 55508127061
+    },
+    "nested_profile_times_summed": false,
+    "positive_3004_affine_us": [
+      3654
+    ],
+    "positive_3004_dense_us": {
+      "count": 14784,
+      "max": 3992,
+      "min": 2152,
+      "p50": 2621,
+      "p95": 2670,
+      "sum": 37325239
+    },
+    "source_traversal_bounds": {
+      "max_depth": 8,
+      "max_events": 512,
+      "max_positive_3004": 128
+    },
+    "trace_limit": "Records complete traversal flag, total event count and positive 3004 durations; does not persist each profile event node or parent edge. Audit independently checks all persisted receipts, not absent tree edges.",
+    "tree_edges_retained_in_trace": false,
+    "wrapper_duration_ns": {
+      "count": 14784,
+      "max": 15559896,
+      "min": 2569166,
+      "p50": 3414271,
+      "p95": 3838281,
+      "sum": 50615931750
+    }
+  },
+  "provider": "HTP_QTI_AISW",
+  "qnn_profile": "BASIC (1)",
+  "requested_profile": 3232,
+  "root_probe_passed": true,
+  "root_result": {
+    "bytes": 917170,
+    "sha256": "042cb43d98f7b5f6d368cfa715627753aa8dddc54f0f63dc0ed5a3e08131e9d8"
+  },
+  "schema": "hepta.hexagon316.r4-actual-device-public-summary.v1",
+  "trajectory": {
+    "affine_gap_exact_elements": 32,
+    "bytes": 69096868,
+    "causal_parent_continuity": true,
+    "exact_controls_count": 1344,
+    "kind_counts": {
+      "affine_precision_probe": 1,
+      "dense": 14784,
+      "event_input": 1344,
+      "event_result": 1344
+    },
+    "rows": 17473,
+    "sha256": "af00f2d50f420a385f925506a343d2f4b7b2bce7c22b2e06bf647d3160899816"
+  },
+  "two_original_pid_absence_observations": true
+}
