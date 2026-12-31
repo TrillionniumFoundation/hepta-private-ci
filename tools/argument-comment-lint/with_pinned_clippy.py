@@ -153,6 +153,7 @@ def main(argv: list[str]) -> int:
         prepare_mirror(CLIPPY_URL, revision, channel, mirror, dict(os.environ))
         print(f"Dylint Clippy input: {revision} ({channel})", flush=True)
         child = git_environment(dict(os.environ), mirror)
+        child.setdefault("CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS", "fallback")
         child["DYLINT_DRIVER_PATH"] = str(
             prepare_locked_driver(directory, channel, Path(temporary), child)
         )

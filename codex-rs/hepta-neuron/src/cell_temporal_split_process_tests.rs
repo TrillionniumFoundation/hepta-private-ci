@@ -85,7 +85,6 @@ fn snapshot_evidence(snapshot: CellOwnerSnapshotV1<TemporalTraceConfigV2>) -> Sn
 fn observe_owner(
     owner: &mut TraceJournal,
     targets: &[TraceSpec],
-    root: &Path,
     query: &CellHistoricalCheckpointQueryV1,
 ) -> OwnerEvidence {
     let history = checked(owner.witnessed_history(std::slice::from_ref(query)));
@@ -101,8 +100,8 @@ fn observe_owner(
             .into_iter()
             .map(|checkpoint| format!("{checkpoint:?}"))
             .collect(),
-        journal_digest: *Digest32::of_bytes(&checked(fs::read(root.join("children")))).as_array(),
-        witness_digest: *Digest32::of_bytes(&checked(fs::read(root.join("witness")))).as_array(),
+        journal_digest: *Digest32::of_bytes(&journal_bytes(owner)).as_array(),
+        witness_digest: *Digest32::of_bytes(&checked(owner.witness.snapshot_bytes())).as_array(),
     }
 }
 
@@ -133,8 +132,11 @@ fn producer(root: &Path) {
             .collect(),
         complete_history: None,
         historical_checkpoints: Vec::new(),
-        journal_digest: *Digest32::of_bytes(&checked(fs::read(root.join("children")))).as_array(),
-        witness_digest: *Digest32::of_bytes(&checked(fs::read(root.join("witness")))).as_array(),
+        journal_digest: *Digest32::of_bytes(&journal_bytes(run.journal_for_test())).as_array(),
+        witness_digest: *Digest32::of_bytes(&checked(
+            run.journal_for_test().witness.snapshot_bytes(),
+        ))
+        .as_array(),
     };
     let encoder = RawEncoder::default();
     let mut model = Echo::default();
@@ -164,7 +166,7 @@ fn producer(root: &Path) {
         identity,
         /*max_records*/ 64,
     ));
-    let after = observe_owner(&mut owner, &targets, root, &query);
+    let after = observe_owner(&mut owner, &targets, &query);
     assert_eq!(before.migration, after.migration);
     let result = ProcessEvidence {
         phase: "producer".to_owned(),
@@ -217,7 +219,7 @@ fn consumer(root: &Path) {
         operation_id: input.operation_id,
         semantic_request_digest: digest,
     };
-    let before = observe_owner(&mut owner, &targets, root, &query);
+    let before = observe_owner(&mut owner, &targets, &query);
     // Expected observations are read only after reopening from retained storage.
     let previous: ProcessEvidence = checked(serde_json::from_slice(&checked(fs::read(
         root.join("producer.json"),
@@ -252,7 +254,7 @@ fn consumer(root: &Path) {
         identity,
         /*max_records*/ 64,
     ));
-    let after = observe_owner(&mut owner, &targets, root, &query);
+    let after = observe_owner(&mut owner, &targets, &query);
     assert_eq!(
         checked(owner.witnessed_checkpoint(
             &targets[0].scope,

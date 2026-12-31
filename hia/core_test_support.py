@@ -36,7 +36,7 @@ SOURCE_HASHES = {
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     # Reviewed merged Memory scheduling; see nextest_source_review.json.
     "codex-rs/.config/nextest.toml":
-        "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689",
+        "924722da503cda6845541f8829cf6455f253aab8734f7401433c5bab1a80f03d",
     "codex-rs/core/tests/common/lib.rs":
         "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/core/tests/common/test_codex.rs":
@@ -103,9 +103,12 @@ def source_record(repo, config):
                 "Core helper manifest target differs: " + name)
     core = tomllib.loads((repo / "codex-rs/core/Cargo.toml").read_text())
     cli = tomllib.loads((repo / "codex-rs/cli/Cargo.toml").read_text())
+    exec_manifest = tomllib.loads((repo / "codex-rs/exec/Cargo.toml").read_text())
     require(core.get("package", {}).get("name") == PACKAGE
             and isinstance(core.get("features", {}).get("hia-native"), list)
-            and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", []),
+            and "codex-core/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and "codex-exec/hia-native" in cli.get("features", {}).get("hia-native", [])
+            and "codex-core/hia-native" in exec_manifest.get("features", {}).get("hia-native", []),
             "Core helper native feature must follow its actual owner")
     original = tomllib.loads((repo / "codex-rs/.config/nextest.toml").read_text())
     configured = tomllib.loads(config.read_text())
@@ -128,8 +131,8 @@ def support_command(native, target):
     for name in sorted(SUPPORT):
         command.extend(["--bin", name])
     if native:
-        # The actual CLI manifest forwards this feature to codex-core/hia-native.
-        # codex-exec has no separate native feature; its Core dependency is unified.
+        # The CLI forwards this feature to both Core and Exec; Exec also forwards
+        # its native feature to the same Core dependency.
         command.extend(["--features", "codex-cli/hia-native"])
     return command
 
@@ -177,7 +180,7 @@ def admit_artifacts(repo, target, native, path):
                 and not any(value.startswith("qualification") for value in features)
                 and profile.get("test") is False,
                 "Core helper used a test/qualification profile or malformed features")
-        expected = {"hia-native"} if native and package in (PACKAGE, "codex-cli") else set()
+        expected = {"hia-native"} if native and package in (PACKAGE, "codex-cli", "codex-exec") else set()
         require(set(features) == expected, "Core helper feature route differs: " + package)
         units[package].append({"package_id": package_id, "target": artifact, "features": features,
                                "profile": profile, "fresh": item.get("fresh")})

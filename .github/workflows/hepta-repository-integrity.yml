@@ -101,6 +101,12 @@ jobs:
         shell: bash
         run: python3 -m unittest discover -v -s scripts -p 'test_hepta_implementation_source_identity.py'
 
+      # The HIA tree has no research/source-snapshots/INDEX.json.
+      # These helper regressions use disposable Git repositories.
+      - name: Exercise research snapshot helper regressions
+        shell: bash
+        run: python3 -m unittest discover -v -s scripts -p 'test_hepta_research_snapshots.py'
+
       - name: Verify repository integrity policy
         shell: bash
         run: |

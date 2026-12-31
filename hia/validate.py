@@ -54,6 +54,7 @@ from validation_paths import create_validation_temporary_directory
 import validation_matrix
 import target_provenance
 import qualification_custody as custody
+import original_sha2_custody
 import qualification_transport as transport
 import consumer_qualification as qualification
 import sqlite_durable_session_v6_ci as sqlite_v6
@@ -953,6 +954,44 @@ def positive_report(path, count):
         require(value.get("raw_abi_passed") is True and value.get("machine_code_execution") is True
                   and value.get("retries") == 0, "LocalShadow execution evidence did not pass")
         observed = total
+    control_schemas = {
+        "codex.hia.control-prepare-plan-abi.v1": ("raw_frame_cases", "original-frame", False),
+        "codex.hia.control-ndu-binding-abi.v1": ("raw_frame_cases", "original-frame", True),
+        "codex.hia.control-collect-snapshot-abi.v1": ("raw_frame_cases", "original-frame", True),
+        "codex.hia.control-finalize-abi.v1": ("whole_object_cases", "original-whole-object", True),
+        "codex.hia.control-grant-requests-abi.v1": ("whole_object_cases", "original-whole-object", True),
+    }
+    if (count == "native_calls" and type(value.get("schema")) is str
+            and value["schema"] in control_schemas):
+        # These existing producers retain every domain count and a separately
+        # verified total. Preserve the report and admit only their exact schema.
+        cases_field, original_group, output_extent = control_schemas[value["schema"]]
+        groups = {"concurrent", "full-capacity", "malformed", "short-output",
+                  "source-extent", "workspace-extent", original_group}
+        if output_extent:
+            groups.add("output-extent")
+        if value["schema"] == "codex.hia.control-grant-requests-abi.v1":
+            groups.add("maximum-shape-rejections")
+        require(type(observed) is dict and set(observed) == groups,
+                f"control native call groups differ: {path}")
+        require(all(type(number) is int and number > 0 for number in observed.values()),
+                f"control native call counts must be positive integers: {path}")
+        total, verified = value.get("native_call_total"), value.get("verified_native_calls")
+        require(type(total) is int and type(verified) is int
+                and total == verified == sum(observed.values()),
+                f"control total, verified calls and complete grouped counts differ: {path}")
+        cases, typed = value.get(cases_field), value.get("typed_cases")
+        require(type(cases) is int and cases > 0 and type(typed) is int and typed > 0
+                and observed[original_group] == 2 * cases,
+                f"control original cases do not cover both native exports: {path}")
+        if cases_field == "whole_object_cases":
+            require(typed == cases, f"control whole-object and typed case counts differ: {path}")
+        require(all(value.get(name) is True for name in (
+                    "raw_abi_passed", "machine_code_execution", "original_profiles_equal"))
+                and all(type(value.get(name)) is int and value[name] == 0
+                        for name in ("retries", "skipped")),
+                f"control execution evidence did not pass without skips or retries: {path}")
+        observed = total
     if count == "checks" and isinstance(observed, list):
         # Current build admission records both accepted inputs and successful
         # rejection cases. accepted=False is an expected outcome, not a failure.
@@ -1542,7 +1581,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
              feature_mode=None, complete_consumers=False, *,
              ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode=None,
              native_elf_naming=None, native_source_preparation=None, native_elf_shared=None,
-             native_source_layout=None):
+             native_source_layout=None, original_sha2_custody_archive=None):
     if feature_mode is not None:
         require(feature_mode in ("both", "default", "native"), "invalid consumer mode")
         require(consumer_mode is None, "select only one consumer mode option")
@@ -1638,6 +1677,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if rust["status"] == "passed":
             base["RUSTC"] = rust["result"]["path"]
             base["HIA_ORACLE_RUSTC"] = rust["result"]["path"]
+        sha2_stage, sha2_environment = original_sha2_custody.prepare(
+            run, repo, base, data["domain_abi_modules"], dependencies=(source,),
+            archive=original_sha2_custody_archive)
         native = output / "native"
         build_command = [sys.executable, repo / "hia/build.py", "--hepta-root", hepta, "--output", native]
         if native_source_producer is not None:
@@ -1802,6 +1844,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_tick_input_abi.py",
                           "test_neuron_f32_q24_abi.py",
                           "test_neuron_f32le_q24_abi.py",
+                          "test_neuron_multimodal_affine_abi.py",
                           "test_binary64_affine_abi.py",
                           "test_inference_admission_abi.py",
                           "test_inference_journal_budget_abi.py",
@@ -1860,7 +1903,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_learning_ledger_append_abi.py",
                           "test_learning_ledger_retrieval_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
-            if script == "test_neuron_temporal_trace_abi.py":
+            if script in ("test_neuron_temporal_trace_abi.py", "test_neuron_multimodal_affine_abi.py"):
                 require("RUSTC" in base, "temporal original requires the actual pinned Rust compiler")
                 command.extend(["--cargo", Path(base["RUSTC"]).resolve().with_name("cargo")])
             if script in ("test_model_cache_freshness_abi.py", "test_timestamp_deadline_abi.py",
@@ -1883,6 +1926,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 command.extend(shared_ndu_arguments)
                 deps += (shared_ndu,)
             gate_environment = native_env
+            if name.removesuffix("-abi") in original_sha2_custody.REQUIRED_MODULES:
+                require(sha2_stage is not None, "missing original SHA2 custody input stage")
+                deps += (sha2_stage,)
+                gate_environment = {**gate_environment, **sha2_environment}
             if name == "bridge-feature-routes" and v6_stage is not None:
                 deps += (v6_stage,)
                 gate_environment = {**gate_environment, **v6_environment}
@@ -2133,6 +2180,8 @@ def main():
                         help="prepared historical operations oracle checkout; no current lock substitution")
     parser.add_argument("--ndu-original-workspace", type=Path,
                         help="prepared historical NDU oracle checkout; no current lock substitution")
+    parser.add_argument("--original-sha2-custody-archive", type=Path,
+                        help="exact retained original SHA2 dependencies; no fallback or test-result transfer")
     args = parser.parse_args()
     if args.feature_mode is not None:
         args.consumer_mode = "all" if args.feature_mode == "both" else args.feature_mode
@@ -2186,7 +2235,9 @@ def main():
                     original_workspace=original, ndu_original_workspace=ndu_original,
                     native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
                     native_elf_naming=naming, native_source_preparation=preparation, native_elf_shared=shared,
-                    complete_consumers=True, native_source_layout=layout)
+                    complete_consumers=True, native_source_layout=layout,
+                    original_sha2_custody_archive=(args.original_sha2_custody_archive.resolve()
+                                                   if args.original_sha2_custody_archive else None))
 
 
 if __name__ == "__main__":

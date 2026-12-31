@@ -1,4 +1,5 @@
 """Compile whole real crates with one thin child of the original parser."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -82,13 +83,46 @@ def default_projection(report, original):
         "codex-rs/execpolicy/src/rule.rs": rule.encode(),
         "codex-rs/execpolicy/build.rs": build.encode(),
     }
+    owner_paths = sorted(projections)
+    projection_path = FIXTURE / "default_projection.json"
+    projection_record = track(report, projection_path)
+    workspace = json_file(projection_path)
+    assert set(workspace) == {"schema", "reference_manifest_sha256", "files"}
+    assert workspace["schema"] == "codex.hia.example-validation-workspace-projection.v1"
+    assert workspace["reference_manifest_sha256"] == ORIGINAL_MANIFEST_SHA256
+    assert set(workspace["files"]) == {"codex-rs/Cargo.lock", "codex-rs/Cargo.toml"}
+    for path, row in workspace["files"].items():
+        assert set(row) == {"original_sha256", "current_sha256", "changes"}
+        actual = track(report, ROOT / path)
+        assert row["current_sha256"] == actual["sha256"], path
+        assert row["original_sha256"] == hashlib.sha256(original[path]).hexdigest(), path
+        lines = (ROOT / path).read_text().splitlines(keepends=True)
+        changes = row["changes"]
+        assert isinstance(changes, list) and changes, path
+        previous_end = 0
+        for change in changes:
+            assert set(change) == {"current_start", "current_end", "current_lines", "original_lines"}
+            start, end = change["current_start"], change["current_end"]
+            assert type(start) is int and type(end) is int, path
+            assert previous_end <= start <= end <= len(lines), path
+            for key in ("current_lines", "original_lines"):
+                assert isinstance(change[key], list) and all(type(line) is str for line in change[key]), path
+            assert lines[start:end] == change["current_lines"], path
+            assert change["current_lines"] != change["original_lines"], path
+            previous_end = end
+        for change in reversed(changes):
+            lines[change["current_start"]:change["current_end"]] = change["original_lines"]
+        projections[path] = "".join(lines).encode()
     for path, frozen in original.items():
         current = projections.get(path, (ROOT / path).read_bytes())
         assert current == frozen, f"complete original default source changed: {path}"
         track(report, ROOT / path)
     report["default_full_file_projection"] = {
         "all_original_files_equal": True, "files": len(original),
-        "only_added_module_cfg_and_link_removed": sorted(projections),
+        "owner_module_cfg_and_link_removed": owner_paths,
+        "workspace_manifest_and_lock_inverse": projection_record,
+        "historical_dependency_graph_equivalence_claimed": False,
+        "current_cargo_dependency_capture_required": True,
         "old_tests_unchanged": True,
     }
 

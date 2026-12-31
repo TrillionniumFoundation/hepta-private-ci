@@ -164,6 +164,167 @@ class ValidationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate.positive_report(report, "native_calls")
 
+    def control_grouped_reports(self):
+        # Exact consumed-field projections of original M8da AI395 reports.
+        # Complete immutable reports retain these SHA256 identities; replaying
+        # their fields is an admission regression, not a new native execution.
+        # prepare-plan: 1f93353adb206f8ee5a0c54a4ce4b4334b3a39f63540e5049b4dbb6d03b4d98e
+        # ndu-binding: 08f2dea2fec47e9f5555906870579e02e83fe50d8df9e4df77e92f52460e5bf1
+        # collect-snapshot: 0647823652cc7df2db40ecafd13440af6249f798e854e604636912c1eafed3d6
+        # finalize: 73635ef7a7be25850d5e266da9644d86dec8cf7664eee490adb06315aa3b975f
+        # grant-requests: 9dc5162dadadbde98949880627c6d7c589333a5f8f065bd234848de8fe53eed0
+        rows = (('prepare-plan',
+          'raw_frame_cases',
+          153,
+          71,
+          {'concurrent': 16,
+           'full-capacity': 24,
+           'malformed': 544,
+           'original-frame': 306,
+           'short-output': 40,
+           'source-extent': 56,
+           'workspace-extent': 40}),
+         ('ndu-binding',
+          'raw_frame_cases',
+          159,
+          134,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 208,
+           'original-frame': 318,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}),
+         ('collect-snapshot',
+          'raw_frame_cases',
+          1000,
+          467,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 224,
+           'original-frame': 2000,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}),
+         ('finalize',
+          'whole_object_cases',
+          854,
+          854,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 256,
+           'original-whole-object': 1708,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 10}),
+         ('grant-requests',
+          'whole_object_cases',
+          680,
+          680,
+          {'concurrent': 16,
+           'full-capacity': 6,
+           'malformed': 412,
+           'maximum-shape-rejections': 188,
+           'original-whole-object': 1360,
+           'output-extent': 2,
+           'short-output': 10,
+           'source-extent': 16,
+           'workspace-extent': 12}))
+        for name, cases_field, cases, typed, counts in rows:
+            total = sum(counts.values())
+            yield {"schema": f"codex.hia.control-{name}-abi.v1", "passed": True,
+                   "native_calls": counts, "native_call_total": total,
+                   "verified_native_calls": total, "typed_cases": typed, cases_field: cases,
+                   "raw_abi_passed": True, "machine_code_execution": True,
+                   "original_profiles_equal": True, "skipped": 0, "retries": 0}
+
+    def test_control_grouped_native_calls_preserve_complete_report_and_total(self):
+        report = self.root / "control-grouped.json"
+        for value in self.control_grouped_reports():
+            with self.subTest(schema=value["schema"]):
+                raw = json.dumps(value).encode()
+                report.write_bytes(raw)
+                self.assertEqual(validate.positive_report(report, "native_calls"),
+                    {"report": str(report), "sha256": validate.sha(report),
+                     "native_calls": value["native_call_total"]})
+                self.assertEqual(report.read_bytes(), raw)
+
+    def test_control_grouped_native_calls_reject_invalid_counts_and_totals(self):
+        report = self.root / "control-grouped-invalid.json"
+        for value in self.control_grouped_reports():
+            counts = value["native_calls"]
+            total = value["native_call_total"]
+            invalid = []
+            for key in ("native_calls", "native_call_total", "verified_native_calls"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+            for group in counts:
+                smaller = {key: number for key, number in counts.items() if key != group}
+                invalid.append((f"missing group {group}", {**value, "native_calls": smaller,
+                    "native_call_total": sum(smaller.values()),
+                    "verified_native_calls": sum(smaller.values())}))
+            invalid.append(("unexpected group", {**value, "native_calls": {**counts, "unknown": 2},
+                "native_call_total": total + 2, "verified_native_calls": total + 2}))
+            for number in (None, True, False, -1, 0, 2.0, "2", [], {}):
+                broken = {**value, "native_calls": {**counts, "concurrent": number}}
+                if isinstance(number, (int, float)):
+                    broken.update(native_call_total=total - counts["concurrent"] + number,
+                                  verified_native_calls=total - counts["concurrent"] + number)
+                invalid.append((f"group value {number!r}", broken))
+            for key in ("native_call_total", "verified_native_calls"):
+                for number in (None, True, False, -1, 0, total - 1, total + 1,
+                               float(total), str(total), [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            for shape in (None, True, False, total, [], [total], str(total), {}):
+                invalid.append((f"group shape {shape!r}", {**value, "native_calls": shape}))
+            for name, payload in invalid:
+                with self.subTest(schema=value["schema"], mutation=name):
+                    raw = json.dumps(payload).encode()
+                    report.write_bytes(raw)
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+                    self.assertEqual(report.read_bytes(), raw)
+
+    def test_control_grouped_native_calls_require_complete_execution_and_cases(self):
+        report = self.root / "control-grouped-evidence.json"
+        for value in self.control_grouped_reports():
+            cases = "whole_object_cases" if "whole_object_cases" in value else "raw_frame_cases"
+            invalid = []
+            for key in (cases, "typed_cases"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 0, 3.0, "3", [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            invalid.append(("wrong both-export count", {**value, cases: 4}))
+            if cases == "whole_object_cases":
+                invalid.append(("typed count differs", {**value, "typed_cases": 4}))
+            for key in ("raw_abi_passed", "machine_code_execution", "original_profiles_equal"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for flag in (None, False, 0, 1, "true"):
+                    invalid.append((f"{key} {flag!r}", {**value, key: flag}))
+            for key in ("retries", "skipped"):
+                invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
+                for number in (None, True, False, -1, 1, 0.0, "0", [], {}):
+                    invalid.append((f"{key} {number!r}", {**value, key: number}))
+            for name, payload in invalid:
+                with self.subTest(schema=value["schema"], mutation=name):
+                    report.write_text(json.dumps(payload))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
+    def test_control_grouped_native_calls_require_exact_successful_schema(self):
+        report = self.root / "control-grouped-schema.json"
+        for value in self.control_grouped_reports():
+            for changes in ({"schema": None}, {"schema": []}, {"schema": {}},
+                            {"schema": value["schema"].replace(".v1", ".v2")},
+                            {"schema": "unreviewed-schema"}, {"passed": False},
+                            {"status": "failed"}):
+                with self.subTest(schema=value["schema"], changes=changes):
+                    report.write_text(json.dumps({**value, **changes}))
+                    with self.assertRaises(ValueError):
+                        validate.positive_report(report, "native_calls")
+
     def test_junit_rejects_zero_skip_failures_and_missing_case_records(self):
         log = self.root / "stderr"
         log.write_text("Summary: 1 test run, 1 passed, 0 skipped\n")
@@ -1176,6 +1337,120 @@ from test_ndu_abi_report import NduExecutionRecordTests
 
 # Lifecycle unit controls inject fake process and signal APIs.
 from test_validation_stage_ownership import StageOwnershipTests
+
+
+
+class OriginalSha2CustodyRoutingTests(unittest.TestCase):
+    """Orchestration controls; these subprocess fixtures do not execute an oracle."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hia-sha2-input-test-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+
+    def test_all_required_gates_receive_selected_input_and_obey_admission(self):
+        custody = validate.original_sha2_custody
+        modules = sorted(custody.REQUIRED_MODULES)
+        repo = self.root / "repo"
+        scripts = repo / "hia/tests"
+        scripts.mkdir(parents=True)
+        for module in modules + ["supervisor_restart"]:
+            (scripts / f"test_{module}_abi.py").write_text(
+                "import json, os, sys\nfrom pathlib import Path\n"
+                "report = Path(sys.argv[sys.argv.index('--report') + 1])\n"
+                f"value = os.environ.get({custody.ENVIRONMENT!r})\n"
+                "report.with_suffix('.selection.json').write_text(json.dumps(value))\n"
+                "report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n"
+            )
+        archive = self.root / "selected-original-archive.tar.gz"
+        prepared = self.root / "admitted-input-directory"
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": modules + ["supervisor_restart"],
+                "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        def stage(run, name, command=None, **options):
+            if name == "supervisor_restart-abi" or name.removesuffix("-abi") in custody.REQUIRED_MODULES:
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": sys.executable},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                seen = []
+                output = self.root / ("admitted" if admitted else "rejected")
+                output.mkdir()
+
+                def prepare(run, actual_repo, environment, actual_modules, dependencies=(), *, archive=None):
+                    seen.append((actual_repo, actual_modules, archive))
+
+                    def admission(_):
+                        if not admitted:
+                            raise ValueError("orchestration fixture rejected the selected input")
+                        return {"input_admitted": True}
+
+                    result = real_stage(run, "original-sha2-dependency-inputs",
+                                        depends=dependencies, check=admission)
+                    return result, {custody.ENVIRONMENT: str(prepared)}
+
+                with patch.object(validate.Run, "stage", stage), \
+                     patch.object(custody, "prepare", prepare), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    status = validate.validate(
+                        repo, output, self.root / "compiler", None,
+                        original_sha2_custody_archive=archive,
+                    )
+                self.assertEqual(seen, [(repo, modules + ["supervisor_restart"], archive)])
+                self.assertEqual(status, 0 if admitted else 1)
+                summary = json.loads((output / "summary.json").read_text())
+                for module in modules:
+                    item = next(row for row in summary["stages"] if row["name"] == module + "-abi")
+                    capture = output / "reports" / (module + "-abi.selection.json")
+                    if admitted:
+                        self.assertEqual(item["status"], "passed")
+                        self.assertEqual(json.loads(capture.read_text()), str(prepared))
+                    else:
+                        self.assertEqual((item["status"], item["dependencies"]),
+                                         ("blocked", ["original-sha2-dependency-inputs"]))
+                        self.assertFalse(capture.exists())
+                independent = output / "reports/supervisor_restart-abi.selection.json"
+                self.assertEqual(json.loads(independent.read_text()), os.environ.get(custody.ENVIRONMENT))
+
+    def test_missing_or_empty_original_input_is_failed_and_recorded_without_fallback(self):
+        custody = validate.original_sha2_custody
+        for label, environment in (("missing", {}), ("empty", {custody.ENVIRONMENT: ""})):
+            with self.subTest(label=label):
+                output = self.root / label
+                output.mkdir()
+                run = validate.Run(output)
+                with patch.object(custody, "extract") as extract:
+                    stage, _ = custody.prepare(run, self.root, environment, ["control_owner_set_digest"])
+                self.assertEqual(stage["status"], "failed")
+                extract.assert_not_called()
+                report = json.loads((output / "reports/original-sha2-custody.json").read_text())
+                self.assertFalse(report["passed"])
+                self.assertFalse(report["original_execution_transferred"])
+                self.assertFalse((output / "original-sha2-custody").exists())
+
+    def test_conflicting_original_directory_and_archive_are_rejected_before_reading(self):
+        custody = validate.original_sha2_custody
+        output = self.root / "conflict"
+        output.mkdir()
+        run = validate.Run(output)
+        with patch.object(custody, "inventory") as inventory, patch.object(custody, "extract") as extract:
+            stage, _ = custody.prepare(
+                run, self.root, {custody.ENVIRONMENT: str(self.root / "explicit-directory")},
+                ["control_journal_anchor"], archive=self.root / "explicit-archive.tar.gz",
+            )
+        self.assertEqual(stage["status"], "failed")
+        inventory.assert_not_called()
+        extract.assert_not_called()
+        self.assertFalse((output / "original-sha2-custody").exists())
 
 
 if __name__ == "__main__":

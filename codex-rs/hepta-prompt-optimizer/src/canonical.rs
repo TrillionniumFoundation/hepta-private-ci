@@ -602,7 +602,7 @@ pub fn select_portfolio_v1(
             ],
             maximum_edges: MAX_CANONICAL_INTERACTION_EDGES,
         },
-        None,
+        /*maximum_support_work*/ None,
     )
     .map_err(|error| match error {
         KnowledgeQueryAdmissionErrorV2::Query(error) => {

@@ -30,7 +30,7 @@ SOURCE_HASHES = {
     "codex-rs/hepta-supervisor/src/main.rs":
         "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7",
     "codex-rs/.config/nextest.toml":
-        "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689",
+        "924722da503cda6845541f8829cf6455f253aab8734f7401433c5bab1a80f03d",
 }
 IDS = (
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",

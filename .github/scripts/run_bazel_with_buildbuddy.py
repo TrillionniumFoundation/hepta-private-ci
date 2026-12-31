@@ -32,6 +32,7 @@ NATIVE_CI_CONFIGS = {
     "v8-release-compat",
     "v8-target-x64",
     "v8-target-arm64",
+    "v8-native-mksnapshot",
     "rusty-v8-upstream-libcxx",
 }
 # These CI configurations require remote build execution. The wrapper supplies
