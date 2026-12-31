@@ -1,0 +1,469 @@
+{
+ "block": 1,
+ "clock": {
+  "batches": 41,
+  "binary": "9f132dd209c4e6fba83e1c89e34a263e4a445f32c622ad4424630bb9b22db06c",
+  "integer": "2534183c16d70b1815287d457e21271d44b38e7cdece642997133f94030a0816",
+  "matched_quantized": true,
+  "native": "ba39517d9fcd882d8f06484dcb7b90fee353d5522f8f839abb748ca60c70a6e3",
+  "steps_each": 929883
+ },
+ "driver": {
+  "args": [
+   "/usr/bin/cc",
+   "-std=c11",
+   "-O3",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-fno-fast-math",
+   "-ffp-contract=off",
+   "-msse4.1",
+   "-fPIC",
+   "-shared",
+   "history_av_clock_integer.c",
+   "-lm",
+   "-o",
+   "driver.so"
+  ],
+  "artifact": "09932ef14a512af1940cc5ad28f23a29e90a130fb08f219c7b4f54bfb52904ff",
+  "driver": "24a72e619644a94ec84d070c631c65f4a9bd4047a83a3717b61f72b40994cbb5"
+ },
+ "hia": {
+  "calls": 12038,
+  "compiler": "632c7a928a762b2de842fed56f4d658ad07ff675",
+  "program_sha256": "55d4858a6e01796af4c1218f80c1feef3e2f8201c44a2e060e51c2c1538d5646",
+  "public": 8,
+  "steps": 108356,
+  "weights_sha256": "fde8d44d9ff51b19f28997f2b34dc03d8893495d44b858dc350f7a90172865f1"
+ },
+ "member_request_bytes": 5328209,
+ "model": "85f5c892f926425e2aa64de8accecb77c69d02037f679b54a881834c171c08af",
+ "segments": 20,
+ "source": {
+  "ordered_member_digest": "44183634b64bfbfc0a39a91907a41a374e9910e3a6e73772a305e49a8db7cd74",
+  "physical_archive_digests_verified": false,
+  "received_bytes": 11191196,
+  "requested_bytes": 11191196,
+  "requests": 82,
+  "tail_and_member_checks": true,
+  "transfer_errors": 0
+ },
+ "source_sha256": "a7848b98db21f5311a79dff33e47f5ac07479559830eb8b45b5225431d502ad0",
+ "summary": {
+  "pairs": 10,
+  "people": 5,
+  "rates": {
+   "broad": {
+    "accuracy": 0.8,
+    "margin": 0.019507315362243358
+   },
+   "ewma": {
+    "accuracy": 0.8,
+    "margin": 0.023080834052894177
+   },
+   "lag0": {
+    "accuracy": 0.7,
+    "margin": 0.008662350418407837
+   },
+   "level": {
+    "accuracy": 0.8,
+    "margin": 0.020245007537782803
+   },
+   "linear": {
+    "accuracy": 0.8,
+    "margin": 0.023315738892323204
+   },
+   "main": {
+    "accuracy": 0.8,
+    "margin": 0.023338901354836194
+   },
+   "phase": {
+    "accuracy": 0.3,
+    "margin": -0.02580767889195874
+   },
+   "previous": {
+    "accuracy": 0.4,
+    "margin": 0.009178404489389018
+   },
+   "recent": {
+    "accuracy": 0.7,
+    "margin": 0.11959487361461059
+   },
+   "reset": {
+    "accuracy": 0.9,
+    "margin": 0.021263250021602502
+   },
+   "reverse": {
+    "accuracy": 0.7,
+    "margin": 0.019609051190215873
+   }
+  },
+  "tests": {
+   "broad": {
+    "matrix": [
+     [
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      6
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 2,
+      "flat": 2,
+      "mean": 0.0,
+      "up": 1
+     },
+     "margin": {
+      "down": 3,
+      "flat": 0,
+      "mean": 0.0038315859925928362,
+      "up": 2
+     }
+    }
+   },
+   "chance": {
+    "matrix": [
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      8,
+      0
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 2,
+      "mean": 0.3,
+      "up": 3
+     },
+     "margin": {
+      "down": 0,
+      "flat": 0,
+      "mean": 0.023338901354836194,
+      "up": 5
+     }
+    }
+   },
+   "ewma": {
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 5,
+      "mean": 0.0,
+      "up": 0
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.0002580673019420181,
+      "up": 3
+     }
+    }
+   },
+   "lag0": {
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      6
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 4,
+      "mean": 0.1,
+      "up": 1
+     },
+     "margin": {
+      "down": 0,
+      "flat": 0,
+      "mean": 0.014676550936428357,
+      "up": 5
+     }
+    }
+   },
+   "level": {
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      7
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 1,
+      "flat": 3,
+      "mean": 0.0,
+      "up": 1
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.0030938938170533906,
+      "up": 3
+     }
+    }
+   },
+   "linear": {
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 5,
+      "mean": 0.0,
+      "up": 0
+     },
+     "margin": {
+      "down": 0,
+      "flat": 0,
+      "mean": 2.3162462512990736e-05,
+      "up": 5
+     }
+    }
+   },
+   "phase": {
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      2
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 1,
+      "flat": 1,
+      "mean": 0.5,
+      "up": 3
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.049146580246794934,
+      "up": 3
+     }
+    }
+   },
+   "previous": {
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      4
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 1,
+      "mean": 0.4,
+      "up": 4
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.014160496865447177,
+      "up": 3
+     }
+    }
+   },
+   "recent": {
+    "matrix": [
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      7
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 4,
+      "mean": 0.1,
+      "up": 1
+     },
+     "margin": {
+      "down": 3,
+      "flat": 0,
+      "mean": -0.09625597225977439,
+      "up": 2
+     }
+    }
+   },
+   "reset": {
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 1,
+      "flat": 4,
+      "mean": -0.1,
+      "up": 0
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.002075651333233693,
+      "up": 3
+     }
+    }
+   },
+   "reverse": {
+    "matrix": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      6
+     ]
+    ],
+    "people": {
+     "accuracy": {
+      "down": 0,
+      "flat": 4,
+      "mean": 0.1,
+      "up": 1
+     },
+     "margin": {
+      "down": 2,
+      "flat": 0,
+      "mean": 0.003729850164620323,
+      "up": 3
+     }
+    }
+   }
+  }
+ },
+ "weights": "cd110ee4d8674e50224c9d9b9cd151d2d3891ac46dbe4590940413d7154481b7"
+}
