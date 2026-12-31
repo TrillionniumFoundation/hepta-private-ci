@@ -1,0 +1,246 @@
+--- old/rog_contract.py
++++ new/rog_contract.py
+@@ -2,7 +2,7 @@
+ OBJECT = "b949-quadratic-independent-rog-20261230-r2"
+ ORIGINAL_SOURCE_OBJECT = "b949-quadratic-frozen-four-seed-20261230-v1"
+ TASK_ROOT = "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-independent-rog-20261230-r2"
+-STAGING = TASK_ROOT + "/staging"
++STAGING = TASK_ROOT + "/staging-guard-v2"
+ OUTPUT = TASK_ROOT + "/output"
+ AUDIT = TASK_ROOT + "/guard"
+ ENV_ROOT = "/home/qian-qi/hepta-decentralized-b949-20261229/quadratic-isolated-cpu-env-20261230-r2"
+--- old/rog_process_guard.py
++++ new/rog_process_guard.py
+@@ -20,6 +20,7 @@
+         self.deadline_ns = started_ns + int(seconds * 1_000_000_000)
+         self.boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+         self.root_identity = None
++        self.owned_child = None
+         self.expired = False
+         self.signal_number = None
+         self.signal_kill_error = None
+@@ -27,23 +28,48 @@
+         self.old_handlers = {}
+ 
+     def kill_owned_group(self):
+-        if self.root_identity is None:
++        child = self.owned_child
++        if child is None or child.returncode is not None:
+             return
+-        current = proc_identity(self.root_identity["pid"], self.boot_id)
+-        # WNOWAIT keeps the original leader's PID reserved until group cleanup.
+-        if not same_process(self.root_identity, current):
+-            return
+-        try:
+-            os.killpg(self.root_identity["pgrp"], signal.SIGKILL)
++        # Successful Popen(start_new_session=True) owns this unreaped session
++        # leader. WNOWAIT retains its PID even when /proc observation fails.
++        # Reaping and clearing ownership below block our signal handlers.
++        try:
++            os.killpg(child.pid, signal.SIGKILL)
+         except ProcessLookupError:
+             pass
++
++    def wait_owned_child(self, child):
++        blocked = signal.pthread_sigmask(
++            signal.SIG_BLOCK, {signal.SIGALRM, signal.SIGTERM, signal.SIGINT})
++        try:
++            child.wait(timeout=1)
++        finally:
++            if child.returncode is not None:
++                self.owned_child = None
++                self.root_identity = None
++            signal.pthread_sigmask(signal.SIG_SETMASK, blocked)
++
++    def reap_child(self):
++        blocked = signal.pthread_sigmask(
++            signal.SIG_BLOCK, {signal.SIGALRM, signal.SIGTERM, signal.SIGINT})
++        try:
++            pid, status = os.waitpid(-1, os.WNOHANG)
++            child = self.owned_child
++            if child is not None and pid == child.pid:
++                child.returncode = os.waitstatus_to_exitcode(status)
++                self.owned_child = None
++                self.root_identity = None
++            return pid, status
++        finally:
++            signal.pthread_sigmask(signal.SIG_SETMASK, blocked)
+ 
+     def on_signal(self, number, _frame):
+         self.expired = True
+         self.signal_number = number
+         try:
+             self.kill_owned_group()
+-        except OSError as error:
++        except BaseException as error:
+             self.signal_kill_error = repr(error)
+ 
+     def arm(self):
+@@ -83,6 +109,7 @@
+             with Path(stdout).open("xb") as out, Path(stderr).open("xb") as err:
+                 child = subprocess.Popen(argv, cwd=cwd, env=env, stdout=out, stderr=err,
+                                          start_new_session=True, close_fds=True)
++                self.owned_child = child
+                 self.root_identity = proc_identity(child.pid, self.boot_id)
+                 require(self.root_identity is not None and self.root_identity["pgrp"] == child.pid
+                         and self.root_identity["session"] == child.pid, "new session identity differs")
+@@ -112,26 +139,40 @@
+                 try:
+                     record["kill_requested_ns"] = time.monotonic_ns()
+                     self.kill_owned_group()
+-                    child.wait(timeout=1)
++                except BaseException as error:
++                    record["cleanup_errors"].append(repr(error))
++                try:
++                    self.wait_owned_child(child)
+                     record["exit_code"] = child.returncode
+                 except BaseException as error:
+                     record["cleanup_errors"].append(repr(error))
+-                if child.returncode is not None:
+-                    self.root_identity = None
+                 cleanup_until = time.monotonic() + 2
+                 while time.monotonic() < cleanup_until:
+                     try:
+-                        while os.waitpid(-1, os.WNOHANG)[0] > 0:
++                        while self.reap_child()[0] > 0:
+                             pass
+                     except ChildProcessError:
+                         pass
+-                    remaining = [row for row in seen.values()
+-                                 if same_process(row, proc_identity(row["pid"], self.boot_id))]
++                    except BaseException as error:
++                        record["cleanup_errors"].append(repr(error))
++                        break
++                    try:
++                        remaining = [row for row in seen.values()
++                                     if same_process(row, proc_identity(row["pid"], self.boot_id))]
++                    except BaseException as error:
++                        record["cleanup_errors"].append(repr(error))
++                        break
+                     if not remaining:
+                         break
+                     time.sleep(0.02)
+-                record["survivors_after_cleanup"] = [row for row in seen.values()
+-                    if same_process(row, proc_identity(row["pid"], self.boot_id))]
++                if child.returncode is not None:
++                    record["exit_code"] = child.returncode
++                try:
++                    record["survivors_after_cleanup"] = [row for row in seen.values()
++                        if same_process(row, proc_identity(row["pid"], self.boot_id))]
++                except BaseException as error:
++                    record["cleanup_errors"].append(repr(error))
++                    record["survivors_after_cleanup"] = None
+                 try:
+                     record["group_members_after_cleanup"] = group_members(child.pid, self.boot_id)
+                 except BaseException as error:
+@@ -140,17 +181,20 @@
+             else:
+                 record["survivors_after_cleanup"] = []
+                 record["group_members_after_cleanup"] = []
+-            after = resource.getrusage(resource.RUSAGE_CHILDREN)
+             record.update(seen_processes=sorted(seen.values(), key=lambda row: row["pid"]),
+                           expired=self.expired or time.monotonic_ns() >= self.deadline_ns,
+                           signal_number=self.signal_number, signal_kill_error=self.signal_kill_error,
+-                          finished_monotonic_ns=time.monotonic_ns(),
+-                          reaped_cpu_user_seconds=after.ru_utime-before.ru_utime,
+-                          reaped_cpu_system_seconds=after.ru_stime-before.ru_stime,
+-                          reaped_peak_rss_bytes=after.ru_maxrss*1024)
++                          finished_monotonic_ns=time.monotonic_ns())
++            try:
++                after = resource.getrusage(resource.RUSAGE_CHILDREN)
++                record.update(reaped_cpu_user_seconds=after.ru_utime-before.ru_utime,
++                              reaped_cpu_system_seconds=after.ru_stime-before.ru_stime,
++                              reaped_peak_rss_bytes=after.ru_maxrss*1024)
++            except BaseException as error:
++                record["cleanup_errors"].append(repr(error))
+             record["accepted_exit"] = (record.get("exit_code") == 0 and not record["expired"]
+                 and "error" not in record and not record["cleanup_errors"]
+                 and not record.get("live_descendants_at_leader_exit")
+-                and not record["survivors_after_cleanup"]
++                and record["survivors_after_cleanup"] == []
+                 and record["group_members_after_cleanup"] == [] and record["signal_kill_error"] is None)
+         return record
+--- old/rog_runtime_guard.py
++++ new/rog_runtime_guard.py
+@@ -54,7 +54,7 @@
+     require([row["case"] for row in run["guard_controls"]] == ["normal", "deadline"],
+             "both actual session controls required")
+     for row in run["guard_controls"]:
+-        wanted = Path(fixed.TASK_ROOT) / ("control-" + row["case"] + "-r1") / "ROG_GUARD_FINAL.json"
++        wanted = Path(fixed.TASK_ROOT) / ("control-" + row["case"] + "-r2") / "ROG_GUARD_FINAL.json"
+         require(row["path"] == str(wanted), "control receipt path differs")
+         control_raw, _ = read_regular(wanted, 4 << 20, expected=row)
+         control_report = unique_json(control_raw)
+@@ -272,8 +272,8 @@
+               "outer_started_monotonic_ns": ENTRY_MONOTONIC_NS, "wall_budget_seconds": seconds,
+               "status": "FAILED_OR_UNKNOWN", "accepted": False,
+               "general_escape_resistant_sandbox_claimed": False}
+-    guard.arm()
+     try:
++        guard.arm()
+         if args.command == "science":
+             science(args.run, args.run_sha256, guard, report)
+         else:
+@@ -282,25 +282,44 @@
+         report.update(status="FAILED_OR_UNKNOWN", accepted=False,
+                       error_type=type(error).__name__, error=str(error))
+     finally:
+-        guard.kill_owned_group()
+-        report["session"] = guard.session_record
+-        report["observed_monotonic_ns"] = time.monotonic_ns()
+-        report["elapsed_seconds"] = (report["observed_monotonic_ns"] - ENTRY_MONOTONIC_NS) / 1e9
+-        if args.command == "science":
+-            if guard.expired or report["observed_monotonic_ns"] >= guard.deadline_ns:
+-                report.update(status="FAILED_OR_UNKNOWN", accepted=False, outer_deadline_reached=True)
+-            report["artifact_receive_matrix"] = partial_artifact_matrix()
+-        audit = report.get("audit_root")
+-        if audit is not None:
+-            write_json_new(Path(audit) / "ROG_GUARD_FINAL.json", report)
+-        # The science session has already been killed/reaped. Receipt collection
+-        # is not additional scientific work and never restarts the source.
+-        if args.command == "science" and (guard.expired or time.monotonic_ns() >= guard.deadline_ns):
++        try:
++            try:
++                guard.kill_owned_group()
++            except BaseException as error:
++                report.update(status="FAILED_OR_UNKNOWN", accepted=False,
++                              final_cleanup_error=repr(error))
++            report["session"] = guard.session_record
++            report["observed_monotonic_ns"] = time.monotonic_ns()
++            report["elapsed_seconds"] = (report["observed_monotonic_ns"] - ENTRY_MONOTONIC_NS) / 1e9
++            if args.command == "science":
++                if guard.expired or report["observed_monotonic_ns"] >= guard.deadline_ns:
++                    report.update(status="FAILED_OR_UNKNOWN", accepted=False, outer_deadline_reached=True)
++                report["artifact_receive_matrix"] = partial_artifact_matrix()
++            audit = report.get("audit_root")
++            if audit is not None:
++                write_json_new(Path(audit) / "ROG_GUARD_FINAL.json", report)
++            # The timer stays armed through receipt collection. Acceptance also
++            # requires H exit 0 and absence of the late-failure marker.
++            if args.command == "science" and (guard.expired or time.monotonic_ns() >= guard.deadline_ns):
++                report.update(status="FAILED_OR_UNKNOWN", accepted=False,
++                              outer_deadline_reached_after_final_write=True)
++                if audit is not None:
++                    write_json_new(Path(audit) / "ROG_GUARD_LATE_FAILURE.json", report)
++        except BaseException as error:
+             report.update(status="FAILED_OR_UNKNOWN", accepted=False,
+-                          outer_deadline_reached_after_final_write=True)
+-            if audit is not None:
+-                write_json_new(Path(audit) / "ROG_GUARD_LATE_FAILURE.json", report)
+-        guard.disarm_after_cleanup()
++                          finalization_error=repr(error))
++            try:
++                audit = report.get("audit_root")
++                if audit is not None:
++                    write_json_new(Path(audit) / "ROG_GUARD_LATE_FAILURE.json", report)
++            except BaseException as receipt_error:
++                report["failure_receipt_error"] = repr(receipt_error)
++        finally:
++            try:
++                guard.disarm_after_cleanup()
++            except BaseException as error:
++                report.update(status="FAILED_OR_UNKNOWN", accepted=False,
++                              disarm_error=repr(error))
+     print(json.dumps(report, sort_keys=True, allow_nan=False), flush=True)
+     return 0 if report["accepted"] else 2
+ 
