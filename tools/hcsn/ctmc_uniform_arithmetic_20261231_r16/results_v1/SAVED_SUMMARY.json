@@ -1,0 +1,328 @@
+{
+  "schema": "hepta.hcsn.r16.saved-result-summary.v1",
+  "source": "No new qualification or model evaluation; decimal upper endpoints are upward-rounded presentations of the saved exact rational values.",
+  "request_id": "hcsn-ctmc-uniform-arithmetic-r16-20261231-v1",
+  "science_execution_id": "47900efb-d130-4634-a9c5-fe37eaa469b5",
+  "wrapper_execution_id": "99ea315e-3012-461b-b76a-9c04bce2d0dd",
+  "bootstrap_execution_id": "53315ce9-24bf-4eb9-b4b6-2bdf9cb8e91a",
+  "h_job": "1a2cdf45d4a-13a23-5bd6",
+  "provider": "hepta-runtime-rog-cpu",
+  "scientific_acceptance": true,
+  "wrapper_acceptance": true,
+  "science_checks": {
+    "both_uniform_numeric_and_tail_bounds": true,
+    "bounded_output_prefix": true,
+    "eight_domain_controls": true,
+    "exact_completed_counts": true,
+    "fixed_sources_and_input": true,
+    "input_postflight": true,
+    "python_arithmetic_environment": true,
+    "scientific_thirty_seconds": true,
+    "six_active_time_sets": true,
+    "six_channels_768_original_cells_composed": true,
+    "source_postflight": true,
+    "twelve_coefficient_tables": true
+  },
+  "wrapper_checks": {
+    "actual_loaded_source_paths": true,
+    "actual_resources": true,
+    "all_twelve_science_gates": true,
+    "complete_archive_readback": true,
+    "complete_fixed_table_and_cell_panel": true,
+    "complete_runpy_within_thirty_seconds": true,
+    "entry_exit_matches": true,
+    "full_inputs_and_sources_before_entry": true,
+    "receipt_matches_result": true,
+    "result_and_request_identity": true,
+    "whole_program_deadline": true,
+    "wrapper_postflight": true,
+    "zero_new_model_calls": true
+  },
+  "counts": {
+    "active_time_set_check": 6,
+    "coefficient_checks": 4236,
+    "exp_series_term": 490,
+    "exp_square": 90,
+    "poisson_update": 3530,
+    "power_of_two": 4,
+    "r10_cell": 768,
+    "r10_channel": 6,
+    "r10_row": 3,
+    "remainder_term": 98,
+    "rounding_envelope": 8,
+    "time_negative_control": 8,
+    "uniform_bound": 2,
+    "weight_table": 12
+  },
+  "all_count_limits_exact": true,
+  "uniform_bounds": {
+    "coarse": {
+      "delta": "1/8",
+      "K": 192,
+      "nu": "1024/25",
+      "Z": "6144/125",
+      "cdf_error_upper": "0.000000000000855477466644",
+      "fresh_count_error_upper": "0.000000000005136861602751",
+      "mixed_count_error_upper": "0.000000000005140192271825",
+      "recorded_geometric_tail_upper": "0.00000000000000000000000000013523827735590526035558",
+      "numeric_gate": true,
+      "tail_gate": true
+    },
+    "fine": {
+      "delta": "1/16",
+      "K": 512,
+      "nu": "4096/25",
+      "Z": "24576/125",
+      "cdf_error_upper": "0.000000000003199643217045",
+      "fresh_count_error_upper": "0.000000000019201856105157",
+      "mixed_count_error_upper": "0.000000000019205186774231",
+      "recorded_geometric_tail_upper": "0.00000000000000000000000000000000748790316277469864",
+      "numeric_gate": true,
+      "tail_gate": true
+    }
+  },
+  "channels": [
+    {
+      "mu": "-1/5",
+      "channel": "fresh",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.019679166159471516424637",
+      "added_arithmetic_upper": "0.000000000005136861602751",
+      "combined_maximum_upper": "0.019679166164608378027387",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241135,
+        "name": "R10_COMPOSITION_0_fresh.json",
+        "sha256": "0bb906aa6216fe6805dded305af53d0a3f765e6b9ea91622ab3cbdd6064c52c0"
+      }
+    },
+    {
+      "mu": "-1/5",
+      "channel": "mixed",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.018305728047168535392660",
+      "added_arithmetic_upper": "0.000000000005140192271825",
+      "combined_maximum_upper": "0.018305728052308727664484",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241192,
+        "name": "R10_COMPOSITION_0_mixed.json",
+        "sha256": "0a2af0cb835d79491720352a668f61803ed2236620792765878a120f2838dd81"
+      }
+    },
+    {
+      "mu": "0",
+      "channel": "fresh",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.017382880146407745372789",
+      "added_arithmetic_upper": "0.000000000005136861602751",
+      "combined_maximum_upper": "0.017382880151544606975539",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241142,
+        "name": "R10_COMPOSITION_1_fresh.json",
+        "sha256": "cf1b45d2518b54ed9eee572949e3621a854261d2719dc4a8ab9bfca29df91f20"
+      }
+    },
+    {
+      "mu": "0",
+      "channel": "mixed",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.016315284029149720240503",
+      "added_arithmetic_upper": "0.000000000005140192271825",
+      "combined_maximum_upper": "0.016315284034289912512327",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241120,
+        "name": "R10_COMPOSITION_1_mixed.json",
+        "sha256": "02280a10a38a37f4065fc0e037dafe3b7b70a28bbb6a517eb1a6a1422007c912"
+      }
+    },
+    {
+      "mu": "1/5",
+      "channel": "fresh",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.015177404769035529436459",
+      "added_arithmetic_upper": "0.000000000005136861602751",
+      "combined_maximum_upper": "0.015177404774172391039209",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241138,
+        "name": "R10_COMPOSITION_2_fresh.json",
+        "sha256": "4f4f89f2b945f4ad21905ffc81f368f144f45f990332c8735ca43296c09c6d82"
+      }
+    },
+    {
+      "mu": "1/5",
+      "channel": "mixed",
+      "delta": "1/8",
+      "passing_cells": 128,
+      "original_maximum_upper": "0.014471315570655693554655",
+      "added_arithmetic_upper": "0.000000000005140192271825",
+      "combined_maximum_upper": "0.014471315575795885826479",
+      "accepted": true,
+      "artifact": {
+        "bytes": 241121,
+        "name": "R10_COMPOSITION_2_mixed.json",
+        "sha256": "901a55ebf636aa4cb4a4649fbbc4ec90f2c70ae95c3ce7ebc2fa2f08d6805d7b"
+      }
+    }
+  ],
+  "timing": {
+    "science_before_final_result": 0.3481437769951299,
+    "science_through_result_write": 0.3506108360015787,
+    "complete_runpy": 0.3652196260227356,
+    "wrapper_before_final_write": 0.6214730209903792,
+    "wrapper_terminal_stdout": 0.6266057799803093,
+    "bootstrap_preparation": 0.10259292999398895
+  },
+  "process": {
+    "same_PID": true,
+    "pid": 2388057,
+    "resources": {
+      "AS": [
+        201326592,
+        201326592
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        50
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "affinity": [
+        0
+      ],
+      "alarm": [
+        59.84567,
+        0
+      ],
+      "alarm_handler_default": true,
+      "blocked_signals": [],
+      "cgroup": {
+        "aggregate_required": true,
+        "cpu_max": "100000 100000",
+        "memory_max": "268435456",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdf45d4a-13a23-5bd6.service"
+      },
+      "python_isolated": 1,
+      "python_no_bytecode": true,
+      "term_handler_default": true
+    },
+    "peak_rss_bytes": 46800896,
+    "source_imports": {
+      "tools.hcsn.ctmc_uniform_arithmetic_20261231_r16.poisson_any": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+      "tools.hcsn.ctmc_uniform_arithmetic_20261231_r16.uniform_bounds": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+      "tools.hcsn.state_generator_20261230_r5.arithmetic": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/state_generator_20261230_r5/arithmetic.py"
+    }
+  },
+  "limits": {
+    "science_seconds": 30,
+    "whole_program_seconds": 60,
+    "H_seconds": 70
+  },
+  "science_scope": "Uniform arithmetic constants, rational-time Poisson interface, and composition with saved ideal R10 bounds; no new matrix/power execution",
+  "runtime_adopted": false,
+  "new_model_calls": {
+    "finance": 0,
+    "ODE": 0,
+    "ctmc_generator": 0,
+    "ctmc_powers": 0,
+    "paths": 0,
+    "BP": 0,
+    "gradient_descent": 0
+  },
+  "warning": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py:574: SyntaxWarning: 'return' in a 'finally' block\n  return 3\n",
+  "result_pin": {
+    "bytes": 83371,
+    "name": "RESULTS.json",
+    "sha256": "12d0ecfc946c0592cbd70f452f2f2c5df5dabdf80edfb88d083c63187f3ba1e1"
+  },
+  "archive_parts": [
+    {
+      "bytes": 2628820,
+      "name": "R16_ARTIFACT_00.zip",
+      "sha256": "f61f534e15fe3bb559a93c5f6635e4734cd5af7ac4bfda6af4787839c5aeecff",
+      "status": "verified"
+    },
+    {
+      "bytes": 2153640,
+      "name": "R16_ARTIFACT_01.zip",
+      "sha256": "41b7f8b60b4833f4552772399eceae87302a77e383352757d200cb071fc3292f",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_02.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_03.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_04.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_05.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_06.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_07.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_08.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_09.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_10.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    },
+    {
+      "bytes": 22,
+      "name": "R16_ARTIFACT_11.zip",
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "status": "verified"
+    }
+  ],
+  "archive_members": 40,
+  "archive_complete_git_persistence": "All 12 original ZIP parts and all 40 original members are included in the same results tree. Exact readback is recorded separately after publication."
+}
