@@ -1,0 +1,31 @@
+--- a/predictable_paired_gain.py
++++ b/predictable_paired_gain.py
+@@ -62,6 +62,8 @@
+ def transport_to_target(bounds, *, baseline_tv, candidate_tv, drift_failure_probability=F(0)):
+     """Transport once using externally justified TV bounds for both marginals.
+ 
++    Both target laws must share the original [-M,0] support, output units
++    and clipping definition. TV alone cannot bound an unbounded target tail.
+     TV is sup_A |P(A)-Q(A)|. It is not estimated by this function. If its joint
+     validity event fails with probability eta, total failure is delta + eta.
+     Simultaneous transport requires this same event to cover every queried
+--- a/PREDICTABLE_MIXTURE_PROOF_ZH.md
++++ b/PREDICTABLE_MIXTURE_PROOF_ZH.md
+@@ -92,7 +92,7 @@
+ 
+ ## 4. 从窗口转移到目标部署分布
+ 
+-设目标两边缘分布 \(Q^0,Q^1\) 与当前 \(\bar P\) 两边缘满足
++目标两边缘分布 \(Q^0,Q^1\) 也须支持于同一 \([-M,0]\)，使用与窗口相同的结果量纲及裁剪定义。在此共同有界域内，设它们与当前 \(\bar P\) 两边缘满足
+ 
+ \[
+ \operatorname{TV}(Q^0,\bar P^0)\leq\varepsilon_0,\qquad
+@@ -108,7 +108,7 @@
+ |e_Q-e|\leq M^2(\varepsilon_0+\varepsilon_1).
+ \]
+ 
+-扩展后再次与真实物理范围相交，再计算同一均值多边形和方差差；不会把不同均值下的旧方差差机械平移。上述两个边缘 TV 同时成立即可，不要求知道目标两边之间的耦合。
++扩展后再次与真实物理范围相交，再计算同一均值多边形和方差差；不会把不同均值下的旧方差差机械平移。上述两个边缘 TV 同时成立即可，不要求知道目标两边之间的耦合。 对未裁剪目标不能省略共同幅度界：若 M=1、窗口为零点质量、目标为 3/4 的零点质量加 1/4 的 -8 点质量，TV=1/4 而均值变化为 -2；仅凭 TV 无法得到本节的有界矩转移。
+ 
+ 若所有被查询的目标 TV 界共享一个失败概率不超过 \(\eta\) 的**全局共同事件**，则与采样事件作并集，全部目标的联合失败概率至多 \(\delta+\eta\)。不需要事件独立。若只能为每次查询给出单独 \(\eta_{j,n}\)，必须另行可数分配其总和；不能在每次调用重用同一个未记账的 \(\eta\) 然后声称全局覆盖。函数数值接收外部界和失败预算，不验证这些概率前提。
+ 

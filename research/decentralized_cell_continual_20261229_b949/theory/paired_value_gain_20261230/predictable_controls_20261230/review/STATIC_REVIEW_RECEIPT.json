@@ -1,0 +1,250 @@
+{
+  "scope": "read-only bytes and AST; no import or control execution",
+  "sources": [
+    {
+      "path": "DEPENDENCY_PINS.json",
+      "bytes": 1079,
+      "sha256": "41a66dd2da0013c3f067f175a9887aa74a00de95d50aa4f7a4cae1e1bb018f75",
+      "git_blob_sha1": "47de598118c1a58e2afb6f2f2555c8a49ba7c487"
+    },
+    {
+      "path": "PREDICTABLE_MIXTURE_PROOF_ZH.md",
+      "bytes": 9791,
+      "sha256": "b442bfaf0c548c391b10822ac88577c5c2a229c692fc406240b892f72d40cf1a",
+      "git_blob_sha1": "b22147b84108dc77aedf1bdd6cb493d7a6bd7e7f"
+    },
+    {
+      "path": "paired_gain_calibration.py",
+      "bytes": 7149,
+      "sha256": "f7c9df239cc491d50d22bdef746f49067b6378b4e5cbf24c686de910352b7ac2",
+      "git_blob_sha1": "c874759c9fd07370c5ccdcc0e74e8b9ac5b62adf",
+      "definitions": [
+        {
+          "name": "_integer",
+          "start": 18,
+          "end": 21
+        },
+        {
+          "name": "rational_radius",
+          "start": 24,
+          "end": 44
+        },
+        {
+          "name": "_clip",
+          "start": 47,
+          "end": 61
+        },
+        {
+          "name": "mean_square_difference",
+          "start": 64,
+          "end": 90
+        },
+        {
+          "name": "variance_difference",
+          "start": 93,
+          "end": 96
+        },
+        {
+          "name": "PairedMomentBounds",
+          "start": 100,
+          "end": 111
+        },
+        {
+          "name": "paired_moment_bounds",
+          "start": 114,
+          "end": 147
+        },
+        {
+          "name": "calibrated_backup_gain",
+          "start": 150,
+          "end": 160
+        },
+        {
+          "name": "value",
+          "start": 77,
+          "end": 79
+        }
+      ]
+    },
+    {
+      "path": "paired_moment_gain.py",
+      "bytes": 1503,
+      "sha256": "ab0c12c7e6ce81036222bb44129570c8a1336cc5dba567db9137b42b6839796f",
+      "git_blob_sha1": "230635e4f179c5a7d6e62cf1f310bc6d641d220f",
+      "definitions": [
+        {
+          "name": "paired_phi_gain",
+          "start": 6,
+          "end": 28
+        }
+      ]
+    },
+    {
+      "path": "paired_value_gain.py",
+      "bytes": 5215,
+      "sha256": "4d96eef2cbb12d57f82c180190f69a37d9b66267a2cb2d379bbd5e57d4c0c9db",
+      "git_blob_sha1": "3a970db406384fca4cd4e6aadfed2e60788a02b0",
+      "definitions": [
+        {
+          "name": "rational",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "name": "Interval",
+          "start": 19,
+          "end": 33
+        },
+        {
+          "name": "ClipProfile",
+          "start": 37,
+          "end": 62
+        },
+        {
+          "name": "_overlap_extrema",
+          "start": 65,
+          "end": 73
+        },
+        {
+          "name": "_endpoint_bound",
+          "start": 76,
+          "end": 87
+        },
+        {
+          "name": "paired_backup_gain",
+          "start": 90,
+          "end": 98
+        },
+        {
+          "name": "ndu_input_difference",
+          "start": 101,
+          "end": 120
+        },
+        {
+          "name": "net_gain",
+          "start": 123,
+          "end": 129
+        },
+        {
+          "name": "__post_init__",
+          "start": 23,
+          "end": 27
+        },
+        {
+          "name": "intersect",
+          "start": 29,
+          "end": 30
+        },
+        {
+          "name": "subtract",
+          "start": 32,
+          "end": 33
+        },
+        {
+          "name": "__post_init__",
+          "start": 43,
+          "end": 52
+        },
+        {
+          "name": "ndu",
+          "start": 55,
+          "end": 62
+        }
+      ]
+    },
+    {
+      "path": "predictable_paired_gain.py",
+      "bytes": 4897,
+      "sha256": "da04fb8cf822e75ee7bcc4933314674965510128dd1f8b812377c1aae865508c",
+      "git_blob_sha1": "20ec06d22e19ec79f8f651a7f5cd34ea4b72ab81",
+      "definitions": [
+        {
+          "name": "_probability",
+          "start": 19,
+          "end": 24
+        },
+        {
+          "name": "PredictableMomentBounds",
+          "start": 28,
+          "end": 44
+        },
+        {
+          "name": "conditional_prefix_bounds",
+          "start": 47,
+          "end": 59
+        },
+        {
+          "name": "transport_to_target",
+          "start": 62,
+          "end": 93
+        },
+        {
+          "name": "predictable_backup_gain",
+          "start": 96,
+          "end": 105
+        },
+        {
+          "name": "failure_probability",
+          "start": 43,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "path": "test_predictable_paired_gain.py",
+      "bytes": 7855,
+      "sha256": "4ced9f744966b785904e28b1cd682b48c0832008bf1bb344d392730d337b05ec",
+      "git_blob_sha1": "971aabe43eed968e16b3fce77054ed503ab3be69",
+      "definitions": [
+        {
+          "name": "contains",
+          "start": 14,
+          "end": 15
+        },
+        {
+          "name": "distribution_moments",
+          "start": 18,
+          "end": 22
+        },
+        {
+          "name": "PredictableControls",
+          "start": 25,
+          "end": 143
+        },
+        {
+          "name": "test_adaptive_markov_all_prefixes_have_exact_joint_failure_mass",
+          "start": 26,
+          "end": 67
+        },
+        {
+          "name": "test_shared_latent_is_covered_only_for_the_conditional_mixture",
+          "start": 69,
+          "end": 79
+        },
+        {
+          "name": "test_mixture_variance_includes_predictable_time_heterogeneity",
+          "start": 81,
+          "end": 90
+        },
+        {
+          "name": "test_exact_three_point_target_transports_cover_225_marginal_pairs",
+          "start": 92,
+          "end": 115
+        },
+        {
+          "name": "test_positive_prefix_gain_does_not_survive_unbounded_future_drift",
+          "start": 117,
+          "end": 128
+        },
+        {
+          "name": "test_zero_transport_preserves_numeric_envelope_and_invalid_premises_refuse",
+          "start": 130,
+          "end": 143
+        }
+      ]
+    }
+  ],
+  "existing_control_logs_verified": true,
+  "new_control_runs": 0,
+  "new_model_calls": 0
+}

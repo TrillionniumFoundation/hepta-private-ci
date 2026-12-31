@@ -62,6 +62,8 @@ def conditional_prefix_bounds(old, new, *, scale, magnitude_units, proposal, del
 def transport_to_target(bounds, *, baseline_tv, candidate_tv, drift_failure_probability=F(0)):
     """Transport once using externally justified TV bounds for both marginals.
 
+    Both target laws must share the original [-M,0] support, output units
+    and clipping definition. TV alone cannot bound an unbounded target tail.
     TV is sup_A |P(A)-Q(A)|. It is not estimated by this function. If its joint
     validity event fails with probability eta, total failure is delta + eta.
     Simultaneous transport requires this same event to cover every queried
