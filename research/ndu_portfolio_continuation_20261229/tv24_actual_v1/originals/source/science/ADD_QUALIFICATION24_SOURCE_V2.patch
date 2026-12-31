@@ -1,0 +1,1346 @@
+diff --git a/qualification_tv24_v1/PROTOCOL_V1_ZH.md b/qualification_tv24_v1/PROTOCOL_V1_ZH.md
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/PROTOCOL_V1_ZH.md
+@@ -0,0 +1,63 @@
++# TV 联合律：固定 24 调用与完整 CDF 参考资格 V1
++
++状态：SOURCE_ONLY，当前 0 AST、0 import、0 fixture 构造、0 candidate/reference/model/native/provider 执行。生产核仍为 97f1e433d607ab66fda066e86c6a6fedc57e8e29；原完整 15 件及 ROOT 独审只作依据，不重跑旧科学。新入口只适用于明确绑定的 Linux 单进程；实际准入、执行与 Git refs 由 Runtime 负责。
++
++## 1. 固定科学范围
++
++入口 qualify_tv24.py --out ABSOLUTE_FRESH_DIRECTORY --expected-source-generation EXACT_SHA256。Runtime 必须把解释器、host、完整十件 source-generation、实际父监督和新输出路径写入一次具体 RUN；此处不猜 host、不创建作业、不执行命令。
++
++候选严格 P01..P10、R01..R14，原方案 12d58f30b5028ac3c18ebdfca80eeecadfdf71f3 的 10 正向 / 14 拒绝不增减。完整精确参数保存在 FIXTURE_SPECIFICATIONS.json 及每案 INTENT 中；P08 为 104 位 D / 105 位 CDF 加法，P09 为两个 4096 位有理值，P10 为 256 个完整标签。R09 在首次 checkpoint 抛出唯一原对象，R10 在 P05 的第 9 次 / 最后 checkpoint 抛出；R14 的非空 work 不被覆盖，仍计一次实际公共调用。
++
++只在真实 API 调用紧前增加 public_calls；输入构造、意图写入、源检查失败不虚报已调用。每次真实回调先增加实际计数，再检查共同 deadline 与固定帽。candidate 全局 callback 帽 7,344 = 24×306；P10 要求实际 2,048 次 merge 赋值及 306 次 callback，pair-decision 只是其明确定义的单位，不等于全部 Python 比较。每案保留完整 work、返回或原异常、全 traceback、异常所附 work 是否同一对象、实际 CPU / monotonic 纳秒。work 的完整内容保存在 containing outcome.work；异常记录用 attached_partial_fields 关联该原件，避免重复展开同一大对象。
++
++候选结束后必须读回全部 48 件 INTENT/OUTCOME 及 CANDIDATE_SEAL，全部 24 检查与真实计数通过，才 import 两个独立参考。不存在候选中途调用 oracle、免费补算或按结果换 case。
++
++## 2. 两种独立参考
++
++P01..P09 使用 vertex_cdf_reference，L≤4。以最后一个概率消去总和；非负约束 L 条，全部非空真子集 B 的 q(B)≤p0(B)+r 共 2^L−2 条。补集已经包含，因此这些约束等价于 TV≤r。参考不 import 生产核，不调用其 clipped-CDF、merge 或任何 helper。
++
++对所有 d=L−1 个活动约束组合做独立 Fraction Gauss–Jordan。每列都推进 rank；遇到缺 pivot 仍检查后续列，因此保存的 rank 是完整系数 rank，不能把“首个缺 pivot 之前的个数”当 rank。每个组合都保留 active_indices、完整 rank、完整解或奇异矩阵、所有违反约束的 (原约束编号, 实际左端值)。对应右端与系数在同案完整 constraints 表，未用摘要代替。
++
++维数为 0 的唯一顶点也经过一次同样的活动组处理。固定组数：
++- L1：1。
++- 四个 L2：4×4。
++- 一个 L3：36。
++- 三个 L4：3×816。
++合计恰为 2,501。每 64 组发一批，共 45 批；最后不足 64 的批不补齐假记录。
++
++每个 CDF 前缀是线性泛函。有界非空多面体的顶点可由 d 个独立活动法向确定，所以该完整活动组枚举覆盖所有顶点；在线性泛函的所有顶点极值与候选全部 CDF 逐项相等时，核实的是完整 TV 球的前缀极值。F 的非线性极值结论仍依赖已经独立审查的 FOSD 单调性证明；不能用“在顶点上算了 F”替代该证明。这里根本不计算 F、sqrt 或 h 逆。
++
++P10 单独使用 transport_reference：stdlib 按 (精确值, 原位置) 排序，再从高端逐个把质量搬到最低位置，或从低端逐个搬到最高位置。两方向都遍历完整 255 个供体，共 510 条实际搬运记录，包括预算已用完后的零搬运。保存每条搬运前后的供体 / 接收者质量、剩余半径和实际量；剩余半径不是已花费用退款。完整两律及每个 CDF 必须与候选一致。
++
++vertex 参考保留 caller-owned work、当前矩阵、当前活动组、未写完 batch、已找到的所有不同顶点；transport 保留当前 law / move 及全部 510 步。原异常附同一个 work 后原样重抛。driver 保存全 partial，不为补齐中途失败而重算。参考公共调用恰 10 次；固定成功回调数为 10,534 = 10,020 个 vertex callbacks + 514 个 transport callbacks。任何计数不符原样失败，不调帽迎合。
++
++## 3. 顶点和输出容量的源码边界
++
++顶点工作集上界不是 816。r=0 时 TV 球是单点；r>0 时，将 p0 与任意正均匀律作足够小混合，可得到严格满足所有子集半径门与非负门的点，故相对 simplex 内满维。L4 的三维多面体至多 18 个面；由 V−E+F=2 和 2E≥3V，V≤2F−4≤32。L3 多边形最多 9 个顶点，L2 区间最多 2，L1 为 1。代码在追加独立顶点前执行这些上界，仍完整枚举全部活动组；所有可行重复解也保存在 batch。
++
++批记录使用完整精确 Fraction；全部值只因编码需要转十进制字符串，未转浮点。每组序列化后必须≤1,600 B；每批必须≤64×1,600+1,024 B。L4 三案 N*r.den≤50，系数为 -1/0/1，三阶 determinant 的 Leibniz 上界为 6。Gauss–Jordan / Cramer 中间有理数可由这些 minors 控制；最后补齐概率的分子≤2,100、分母≤300，违反约束左端分子≤1,800。固定记录形状因此落在 1,600 B 内。P08 只有一维，最多四条违反项，104/105 位整数仍落在同一记录帽；P09 的 4096 位 value 只参与顺序，不进入约束系数。
++
++Writer 使用以下真实分类门；未知名字拒绝，任何 attempted 路径不得重写。总 normal 7 MiB，额外 1 MiB 失败预留，总 8 MiB / 128 件，不使用表格替代代码门：
++- 24 个 candidate INTENT 各≤16 KiB，24 个 OUTCOME 各≤64 KiB。
++- 10 个 reference INTENT 各≤16 KiB；9 个 small OUTCOME 各≤16 KiB，P10 OUTCOME≤384 KiB。
++- 2,501 个 batch records 各≤1,600 B，45 个 batch 的额外 envelope 各≤1,024 B。
++- SOURCE_BEFORE / SOURCE_AFTER 各≤128 KiB；有限失败路径的额外 SOURCE_AFTER_FAILURE≤128 KiB。
++- FIXTURE_SPECIFICATIONS≤64 KiB。
++- ENVIRONMENT 8 KiB；CANDIDATE_SEAL、REFERENCE_SUMMARY、QUALIFICATION 各16 KiB；ORIGINALS 64 KiB；COMPLETE 4 KiB。
++- FAILED 单件≤1 MiB，仍计入 8 MiB 和 128 件。
++
++上界合计：完整成功原件≤7,172,928 B / 122 件；再保守计额外失败 source 与 FAILED，为≤8,352,576 B / 124 件，分别小于 8,388,608 B 与128件。该宽松成功字节界低于 normal 7,340,032 B。全部容量门按真实序列化字节、真实已 reserved 字节和 attempted 文件数执行，失败尝试不退费。详细固定加和与源 snapshot 编码上界在同包 SOURCE_AND_CAPACITY_BOUNDS_V1.json；这些是静态证明，不是实测。
++
++## 4. 一次运行的保留与终结
++
++从入口第一行 monotonic 时刻起，共享 30 秒科学 deadline，60 秒外层监督；1 CPU，RLIMIT_AS≤512 MiB，RLIMIT_CPU≤60 秒。Runtime 必须将 stdout/stderr 各限 1 MiB，并在同一次实际调用中将完整结果、stdout/stderr、source 前后原文和真实退出状态收束归档；不能用未来另一次会话的缓存存在性代替交付。外层亲自记录实际 PID、exit、解释器和资源收据。新资格不使用模型、自然标签、训练池、SSH、私有控制目录或旧进程。
++
++每次保存：先保留 pending 完整对象，按类型/容量门序列化，reserve 费用，然后独占 xb 创建，明确 write / flush / fsync / close，最后完整 hash/字节 readback。所有首错与 secondary 保留；成功 prefix 文件不代表整次运行成功。科学 deadline 真正耗尽后不再执行任何候选/参考；只做一次受界 source 终结观察和失败保存。主错误不被 cleanup 错误替换；如果存储本身无法保留，FAILED 或 stderr 必须明确失败，不能宣称完整原件交付。
++
++source_generation 覆盖十件明确排序的 active 原文（原生产两件、七资格 Python、本文）；每件≤65,536 B，全部≤1 MiB。读入时拒绝 symlink / hardlink，核前后 stat 与全 hash；运行前后全文相同才可 PASS。这只能检测相应变化，不能宣称对恶意同 UID 写者取得原子快照或覆盖所有 mmap 竞态。
++
++成功必须同时具备：全部固定检查通过；真实 public calls=24+10；全部原件同次完整读回；源前后不变；QUALIFICATION、ORIGINALS、COMPLETE 完整；实际进程 exit=0；不存在 FAILED。最后一次 deadline / stdout flush 失败会改为失败，不能只凭已出现 COMPLETE 接受。ORIGINALS 自身与其后的 COMPLETE 由外层完整 inventory 纳入。无自动重试、换 key、调参数或删失败原件。
++
++## 5. 可说明与仍未闭合的范围
++
++通过只说明该固定合成族中的精确联合律、CDF、边界拒绝和原件留存。它不证明自然条件律校准、future drift、共享未知行参数的全局极值、真实 h 逆数值包络、旧 32 位 Chance/Fraction consumer 接入或自然净收益。生产结果中的 DENY_ALL 及未验证标志不被该资格改写；105 位中间量也不因 Python 整数可处理而自动准入旧接口。
+diff --git a/qualification_tv24_v1/qualify_tv24.py b/qualification_tv24_v1/qualify_tv24.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/qualify_tv24.py
+@@ -0,0 +1,278 @@
++"""One TV-law qualification process; no reference imports before candidate retention."""
++import time
++STARTED_NS = time.monotonic_ns()
++import os
++import sys
++sys.dont_write_bytecode = True
++import argparse
++import hashlib
++import importlib
++import json
++from pathlib import Path
++import resource
++import stat
++import traceback
++
++SOURCE_SCHEMA = "hepta.tv24-qualification-source.v1"
++SOURCE_FILES = (
++    "qualification_tv24_v1/PROTOCOL_V1_ZH.md",
++    "qualification_tv24_v1/qualify_tv24.py",
++    "qualification_tv24_v1/tv24_candidates.py",
++    "qualification_tv24_v1/tv24_fixtures.py",
++    "qualification_tv24_v1/tv24_records.py",
++    "qualification_tv24_v1/tv24_references.py",
++    "qualification_tv24_v1/tv24_transport_reference.py",
++    "qualification_tv24_v1/tv24_vertex_reference.py",
++    "science_repo/tv_robust_joint_law_v1/__init__.py",
++    "science_repo/tv_robust_joint_law_v1/exact_law.py",
++)
++
++
++class CohortFailure(RuntimeError):
++    pass
++
++
++def _limits():
++    if not sys.platform.startswith("linux"):
++        raise RuntimeError("this finite qualification entry requires the bound Linux runtime")
++    applied = {}
++    for name, kind, maximum in (("cpu_seconds", resource.RLIMIT_CPU, 60),
++                               ("address_space_bytes", resource.RLIMIT_AS, 512 * 1024 * 1024)):
++        soft, hard = resource.getrlimit(kind)
++        limit = min([maximum] + [value for value in (soft, hard)
++                                 if value != resource.RLIM_INFINITY])
++        if limit <= 0:
++            raise RuntimeError("positive existing resource allowance")
++        resource.setrlimit(kind, (limit, limit))
++        applied[name] = list(resource.getrlimit(kind))
++    return applied
++
++
++def _key(value):
++    return (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
++            value.st_size, value.st_mtime_ns, value.st_ctime_ns)
++
++
++def _source_snapshot(root, clock, *, deadline=True):
++    records, total = [], 0
++    for relative in SOURCE_FILES:
++        if deadline:
++            clock.check()
++        path = root / relative
++        cursor = Path(path.anchor)
++        for part in path.parts[1:]:
++            cursor = cursor / part
++            if cursor.is_symlink():
++                raise ValueError("source symlink rejected")
++        before = path.lstat()
++        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
++                or not 0 <= before.st_size <= 65536):
++            raise ValueError("bounded regular single-link source required")
++        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
++        primary = None
++        try:
++            opened = os.fstat(descriptor)
++            raw = bytearray()
++            while len(raw) <= 65536:
++                block = os.read(descriptor, min(16384, 65537 - len(raw)))
++                if not block:
++                    break
++                raw.extend(block)
++            after_fd = os.fstat(descriptor)
++        except BaseException as error:
++            primary = (error, error.__traceback__)
++        finally:
++            try:
++                os.close(descriptor)
++            except BaseException as error:
++                if primary is None:
++                    primary = (error, error.__traceback__)
++                else:
++                    primary[0].ndu_retention_secondary = error
++        if primary is not None:
++            raise primary[0].with_traceback(primary[1])
++        after_path = path.lstat()
++        if (len(raw) != before.st_size or len(raw) > 65536
++                or len({_key(item) for item in (before, opened, after_fd, after_path)}) != 1):
++            raise RuntimeError("source changed during bounded observation")
++        total += len(raw)
++        if total > 1 << 20:
++            raise ValueError("complete source byte cap")
++        records.append(dict(path=relative, bytes=len(raw),
++            sha256=hashlib.sha256(raw).hexdigest(), text=raw.decode("utf-8")))
++    pins = [{key: record[key] for key in ("path", "bytes", "sha256")} for record in records]
++    encoded = json.dumps(dict(schema=SOURCE_SCHEMA, files=pins), sort_keys=True,
++                         ensure_ascii=True, separators=(",", ":")).encode("utf-8")
++    return dict(schema=SOURCE_SCHEMA, generation=hashlib.sha256(encoded).hexdigest(),
++        files=records, bytes=total, atomic_snapshot_against_hostile_same_uid_writer=False)
++
++
++def _module_source(module, expected):
++    if Path(module.__file__).resolve() != expected.resolve():
++        raise RuntimeError("loaded module differs from exact frozen source")
++
++
++def _ledger_from_originals(inventory, references, writer):
++    candidate = dict(public_calls=0, checkpoint_attempts=0, sort_pair_decisions=0,
++                     sort_assignments=0, cdf_coordinates=0, verification_coordinates=0)
++    reference = dict(public_calls=0, checkpoint_attempts=0, groups_completed=0,
++                     pivot_attempts=0, eliminated_rows=0, constraint_evaluations=0,
++                     completed_moves=0, batches_emitted=0)
++    for row in inventory["cases"]:
++        original = writer.read(row["outcome"])
++        candidate["public_calls"] += int(original["call_started"])
++        candidate["checkpoint_attempts"] += original["meter"]["checkpoint_attempts"]
++        for key in ("sort_pair_decisions", "sort_assignments", "cdf_coordinates",
++                    "verification_coordinates"):
++            candidate[key] += original["work"].get(key, 0)
++    for row in references["records"]:
++        original = writer.read(row["outcome"])
++        reference["public_calls"] += int(original["call_started"])
++        reference["checkpoint_attempts"] += original["meter"]["checkpoint_attempts"]
++        for key in ("groups_completed", "pivot_attempts", "eliminated_rows",
++                    "constraint_evaluations", "completed_moves", "batches_emitted"):
++            reference[key] += original["partial_work"].get(key, 0)
++    if (candidate["public_calls"] != inventory["ledger"]["public_calls"]
++            or candidate["checkpoint_attempts"] != inventory["ledger"]["checkpoint_attempts"]
++            or reference["public_calls"] != references["ledger"]["public_calls"]
++            or reference["checkpoint_attempts"] != references["ledger"]["checkpoint_attempts"]):
++        raise AssertionError("global counters agree with complete actual call originals")
++    return dict(candidate=candidate, reference=reference)
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--out", required=True)
++    parser.add_argument("--expected-source-generation", required=True)
++    args = parser.parse_args()
++    if (len(args.expected_source_generation) != 64
++            or any(char not in "0123456789abcdef" for char in args.expected_source_generation)):
++        parser.error("one exact lowercase source-generation SHA256 required")
++    out = Path(args.out)
++    if not out.is_absolute():
++        parser.error("Runtime must bind an absolute fresh output directory")
++    root = Path(__file__).absolute().parents[1]
++    writer, clock = None, None
++    context = dict(status="BOOTSTRAP", process_id=os.getpid(), started_ns=STARTED_NS,
++        scientific_deadline_ns=STARTED_NS + 30_000_000_000,
++        expected_source_generation=args.expected_source_generation)
++    try:
++        limits = _limits()
++        from tv24_records import Clock, Writer
++        _module_source(sys.modules["tv24_records"],
++                       root / "qualification_tv24_v1" / "tv24_records.py")
++        clock = Clock(STARTED_NS)
++        writer = Writer(out, clock)
++        before = _source_snapshot(root, clock)
++        before_pin = writer.save("SOURCE_BEFORE.json", before)
++        context["source_before"] = before_pin
++        if before["generation"] != args.expected_source_generation:
++            raise CohortFailure("frozen complete source generation mismatch")
++        environment_pin = writer.save("ENVIRONMENT.json", dict(
++            python=sys.version, executable=sys.executable, platform=sys.platform,
++            process_id=os.getpid(), resource_limits=limits, requested_cpus=1,
++            pure_stdlib=True, started_ns=STARTED_NS, scientific_deadline_ns=clock.deadline_ns,
++            monotonic_clock=time.get_clock_info("monotonic").implementation,
++            required_outer_seconds=60, interpreter_is_bound_by_outer_Runtime=True))
++        from tv24_fixtures import specifications
++        _module_source(sys.modules["tv24_fixtures"],
++                       root / "qualification_tv24_v1" / "tv24_fixtures.py")
++        specs = specifications()
++        fixtures_pin = writer.save("FIXTURE_SPECIFICATIONS.json", dict(
++            cases=specs, fixed_public_calls=24, fixed_reference_calls=10,
++            prepared_before_candidate_import=True))
++        context["fixtures"] = fixtures_pin
++        names = ("tv24_references", "tv24_vertex_reference", "tv24_transport_reference")
++        if any(name in sys.modules for name in names):
++            raise RuntimeError("reference loaded before candidate originals")
++        if any(name == "tv_robust_joint_law_v1"
++               or name.startswith("tv_robust_joint_law_v1.") for name in sys.modules):
++            raise RuntimeError("candidate was loaded before cohort admission")
++        sys.path.insert(0, str(root / "science_repo"))
++        import tv_robust_joint_law_v1 as core
++        _module_source(core, root / "science_repo" / "tv_robust_joint_law_v1" / "__init__.py")
++        _module_source(sys.modules["tv_robust_joint_law_v1.exact_law"],
++                       root / "science_repo" / "tv_robust_joint_law_v1" / "exact_law.py")
++        from tv24_candidates import run_candidates
++        _module_source(sys.modules["tv24_candidates"],
++                       root / "qualification_tv24_v1" / "tv24_candidates.py")
++        context["status"] = "CANDIDATES"
++        inventory, seal = run_candidates(specs, core, writer, clock, context)
++        if not inventory["passed"]:
++            raise CohortFailure("fixed candidate cases or counts failed; no reference execution")
++        if writer.read(seal) != inventory:
++            raise AssertionError("candidate seal exact readback")
++        context["candidate_seal"] = seal
++        context["status"] = "REFERENCES"
++        for name in names:
++            module = importlib.import_module(name)
++            _module_source(module, root / "qualification_tv24_v1" / (name + ".py"))
++        references = sys.modules["tv24_references"].run_references(
++            inventory, sys.modules["tv24_vertex_reference"],
++            sys.modules["tv24_transport_reference"], writer, clock, context)
++        reference_pin = writer.save("REFERENCE_SUMMARY.json", references)
++        context["reference_summary"] = reference_pin
++        if not references["passed"]:
++            raise CohortFailure("fixed complete-reference checks or counts failed")
++        totals = _ledger_from_originals(inventory, references, writer)
++        context["status"] = "SOURCE_AFTER"
++        after = _source_snapshot(root, clock)
++        after_pin = writer.save("SOURCE_AFTER.json", after)
++        context["source_after"] = after_pin
++        if after != before:
++            raise CohortFailure("exact source snapshot changed across the actual cohort")
++        usage = resource.getrusage(resource.RUSAGE_SELF)
++        summary_pin = writer.save("QUALIFICATION.json", dict(
++            schema="hepta.tv24-result.v1", status="PASS_EXACT_FINITE_CDF_QUALIFICATION",
++            candidate_ledger=inventory["ledger"], reference_ledger=references["ledger"],
++            actual_work_from_full_originals=totals, candidate_originals_seal=seal,
++            reference_summary=reference_pin, fixtures=fixtures_pin, environment=environment_pin,
++            source_before=before_pin, source_after=after_pin,
++            source_generation=before["generation"], process_id=os.getpid(),
++            actual_elapsed_ns=time.monotonic_ns() - STARTED_NS,
++            actual_process_cpu_ns=time.process_time_ns(),
++            user_cpu_seconds_hex=usage.ru_utime.hex(), system_cpu_seconds_hex=usage.ru_stime.hex(),
++            maximum_rss_platform_units=usage.ru_maxrss,
++            natural_calibration=None, future_drift=None, global_coupled_row_extrema=None,
++            actual_legacy_32bit_consumer_admission=False, inverse_h_numeric_enclosure=None,
++            net_natural_utility_improvement=None, external_native_calls=0,
++            model_forward_calls=0, training_updates=0,
++            claim_scope="fixed synthetic exact-law, CDF, error and retention qualification",
++            actual_pass_requires_exit_zero_complete_and_no_FAILED=True))
++        index = writer.save("ORIGINALS.json", dict(files=list(writer.saved),
++            write_attempts=list(writer.attempts), reserved_bytes=writer.reserved_bytes,
++            source_generation=before["generation"], includes_full_exact_originals=True,
++            self_and_terminal_are_in_outer_Runtime_inventory=True))
++        terminal = writer.save("COMPLETE.json", dict(schema="hepta.tv24-complete.v1",
++            qualification=summary_pin, originals=index, source_generation=before["generation"],
++            phase_complete=True, success_requires_actual_exit_zero=True,
++            prefix_alone_is_not_final=True))
++        context.update(status="COMPLETE_RECORD_WRITTEN", terminal=terminal)
++        clock.check()
++        print(json.dumps(dict(status="PASS_EXACT_FINITE_CDF_QUALIFICATION",
++            qualification=summary_pin, originals=index, complete=terminal),
++            sort_keys=True, separators=(",", ":")), flush=True)
++        clock.check()
++        return 0
++    except BaseException as error:
++        context["status"] = "FAILED"
++        if writer is not None:
++            pending = writer.pending
++            if writer.first_error is None and not any(
++                    item["path"] in ("SOURCE_AFTER.json", "SOURCE_AFTER_FAILURE.json")
++                    for item in writer.attempts):
++                try:
++                    observation = _source_snapshot(root, clock, deadline=False)
++                    context["source_after_failure"] = writer.save(
++                        "SOURCE_AFTER_FAILURE.json", observation, deadline=False)
++                except BaseException as secondary:
++                    writer.note_secondary("failure_source_observation", secondary)
++                finally:
++                    writer.pending = pending
++            writer.fail(error, context)
++        traceback.print_exception(type(error), error, error.__traceback__, file=sys.stderr)
++        return 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/qualification_tv24_v1/tv24_candidates.py b/qualification_tv24_v1/tv24_candidates.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_candidates.py
+@@ -0,0 +1,197 @@
++"""Invoke exactly the fixed cohort once; retain originals before independent references."""
++from fractions import Fraction
++import time
++from tv24_fixtures import InjectedCheckpointStop
++from tv24_records import DriverBudget, RunDeadline, exception_record
++
++__all__ = ["run_candidates"]
++
++
++def _positive(spec, result, work, meter):
++    checks = {"result_mapping": type(result) is dict}
++    if not checks["result_mapping"]:
++        return checks
++    size, total = len(spec["counts"]), sum(spec["counts"])
++    denominator = total * spec["radius"].denominator
++    order = result["sorted_positions"]
++    center, worst, best = (result[key] for key in
++        ("center_numerators", "worst_numerators", "best_numerators"))
++    checks["input_binding"] = all(result[key] == spec[key] for key in
++                                  ("counts", "values", "radius", "box", "beta"))
++    checks["denominator"] = (result["sample_count"] == total
++        and result["denominator"] == denominator
++        and result["radius_mass_numerator"] == total * spec["radius"].numerator)
++    checks["stable_complete_order"] = (type(order) is tuple and len(order) == size
++        and set(order) == set(range(size))
++        and all((spec["values"][left], left) <= (spec["values"][right], right)
++                for left, right in zip(order, order[1:])))
++    checks["complete_laws"] = all(type(row) is tuple and len(row) == size
++        and all(type(value) is int and 0 <= value <= denominator for value in row)
++        and sum(row) == denominator for row in (center, worst, best))
++    checks["center"] = center == tuple(count * spec["radius"].denominator
++                                       for count in spec["counts"])
++    checks["all_cdf_coordinates"] = all(
++        result[key] == tuple(sum(row[index] for index in order[:prefix])
++                             for prefix in range(1, size + 1))
++        for row, key in ((center, "center_cdf_numerators"),
++                         (worst, "worst_cdf_numerators"), (best, "best_cdf_numerators")))
++    worst_l1 = sum(abs(x - p) for x, p in zip(worst, center))
++    best_l1 = sum(abs(x - p) for x, p in zip(best, center))
++    checks["exact_tv"] = (worst_l1 % 2 == best_l1 % 2 == 0
++        and result["worst_tv_numerator"] == worst_l1 // 2
++        and result["best_tv_numerator"] == best_l1 // 2
++        and result["tv_denominator"] == denominator
++        and Fraction(max(worst_l1, best_l1), 2 * denominator) <= spec["radius"])
++    checks["completed_work"] = (work["completed"] is True
++        and work["cdf_coordinates"] == work["verification_coordinates"] == size
++        and work["checkpoints_attempted"] == meter["checkpoint_attempts"]
++        and work["sort_assignments"] <= 2048 and work["sort_pair_decisions"] <= 1793)
++    checks["scope"] = (result["scalar_F_value"] is None and result["inverse_h_value"] is None
++        and result["global_dag_extrema"] is None and result["uniqueness_claimed"] is False
++        and result["cross_node_rectangularity_verified"] is False
++        and result["actual_observation_identity_verified"] is False
++        and result["complete_joint_axis_verified"] is False
++        and result["legacy_32bit_consumer_admitted"] is False
++        and result["statistical_confidence"] is None
++        and result["actual_host_cost"] is None and result["execution_permission"] == "DENY_ALL")
++    name = spec["case_id"]
++    if name == "P01":
++        checks["singleton"] = center == worst == best == (denominator,)
++    if name == "P02":
++        checks["zero_radius"] = center == worst == best
++    if name == "P03":
++        checks["full_radius_axis"] = worst == (0, denominator) and best == (denominator, 0)
++    if name == "P05":
++        checks["middle_ties"] = order == (1, 0, 2, 3)
++    if name == "P06":
++        checks["all_ties"] = order == (0, 1, 2, 3)
++    if name == "P08":
++        mass = result["radius_mass_numerator"]
++        checks["wide_intermediate"] = (denominator.bit_length() == mass.bit_length() == 104
++            and (denominator + mass).bit_length() == 105
++            and denominator + mass == (1 << 105) - 3 * (1 << 40))
++    if name == "P09":
++        checks["large_exact_order"] = (order == (1, 0)
++            and all(max(abs(value.numerator).bit_length(),
++                        value.denominator.bit_length()) == 4096 for value in spec["values"]))
++    if name == "P10":
++        checks["maximum_axis_work"] = (order == tuple(reversed(range(256)))
++            and work["sort_assignments"] == 2048 and meter["checkpoint_attempts"] == 306)
++    return checks
++
++
++def _rejected(spec, error, work, meter, sentinel):
++    name = spec["case_id"]
++    checks = {"expected_exception_type": type(error).__name__ == spec["expected"]}
++    if name == "R14":
++        checks["work_untouched"] = work == {"occupied": 1}
++        checks["no_uncreated_partial"] = not hasattr(error, "ndu_tv_law_work")
++        checks["no_checkpoint"] = meter["checkpoint_attempts"] == 0
++        return checks
++    checks["same_caller_work"] = getattr(error, "ndu_tv_law_work", None) is work
++    checks["not_completed"] = work.get("completed") is False
++    checks["actual_checkpoint_count"] = (
++        work.get("checkpoints_attempted") == meter["checkpoint_attempts"])
++    if name in ("R09", "R10"):
++        checks["original_injected_exception"] = error is sentinel
++        checks["exact_stop_count"] = meter["checkpoint_attempts"] == spec["stop_at"]
++    if name == "R09":
++        checks["early_partial"] = work["stage"] == "admission" and work["counts_admitted"] == 0
++    elif name == "R10":
++        checks["late_partial"] = (work["stage"] == "return"
++            and work["cdf_coordinates"] == work["verification_coordinates"] == 4
++            and work["worst_tv_numerator"] is not None)
++    elif name == "R02":
++        checks["charged_prefix"] = (work["total_count"] == (1 << 40) + 1
++            and work["counts_admitted"] == 2 and work["values_admitted"] == 1)
++    elif name == "R01":
++        checks["zero_history"] = (work["total_count"] == 0
++            and work["counts_admitted"] == 2 and work["sort_completed"] is False)
++    elif name in ("R11", "R12"):
++        checks["early_axis_rejection"] = work["counts_admitted"] == 0
++    elif name in ("R06", "R13"):
++        checks["value_rejection"] = work["counts_admitted"] == 1 and work["values_admitted"] == 0
++    return checks
++
++
++def run_candidates(specs, core, writer, clock, context):
++    ledger = dict(public_calls=0, returned=0, raised=0, passed=0,
++                  checkpoint_attempts=0, frozen_public_cap=24, frozen_checkpoint_cap=7344)
++    context["candidate_ledger"] = ledger
++    cases = []
++    for spec in specs:
++        clock.check()
++        name = spec["case_id"]
++        work = dict(spec["initial_work"])
++        meter = dict(checkpoint_attempts=0)
++        sentinel = (InjectedCheckpointStop("fixed " + name + " checkpoint stop")
++                    if spec["stop_at"] is not None else None)
++        active = dict(case_id=name, specification=spec, work=work, meter=meter,
++                      result=None, error=None, checks=None, call_started=False)
++        context["active_candidate"] = active
++        intent = writer.save(name + "_INTENT.json", dict(
++            schema="hepta.tv24.candidate-intent.v1", specification=spec,
++            public_calls_before=ledger["public_calls"], initial_work=dict(work),
++            shared_deadline_ns=clock.deadline_ns))
++
++        def checkpoint():
++            meter["checkpoint_attempts"] += 1
++            ledger["checkpoint_attempts"] += 1
++            clock.check()
++            if meter["checkpoint_attempts"] > 306 or ledger["checkpoint_attempts"] > 7344:
++                raise DriverBudget("fixed candidate checkpoint cap")
++            if meter["checkpoint_attempts"] == spec["stop_at"]:
++                raise sentinel
++
++        error, result, started, cpu_started = None, None, time.monotonic_ns(), time.process_time_ns()
++        clock.check()
++        if ledger["public_calls"] >= 24:
++            raise DriverBudget("fixed candidate public-call cap")
++        active["call_started"] = True
++        try:
++            ledger["public_calls"] += 1
++            result = core.extremal_joint_laws(spec["counts"], spec["values"],
++                radius=spec["radius"], box=spec["box"], beta=spec["beta"],
++                work=work, checkpoint=checkpoint)
++            ledger["returned"] += 1
++        except BaseException as caught:
++            error = caught
++            ledger["raised"] += 1
++        active.update(result=result, error=None if error is None else exception_record(error),
++                      elapsed_ns=time.monotonic_ns() - started,
++                      cpu_elapsed_ns=time.process_time_ns() - cpu_started)
++        if isinstance(error, (RunDeadline, DriverBudget, MemoryError, KeyboardInterrupt, SystemExit)):
++            raise error
++        try:
++            if spec["expected"] == "RETURN":
++                checks = ({"expected_return": False} if error is not None
++                          else _positive(spec, result, work, meter))
++            else:
++                checks = ({"expected_rejection": False} if error is None
++                          else _rejected(spec, error, work, meter, sentinel))
++        except BaseException as check_error:
++            if isinstance(check_error, (RunDeadline, MemoryError, KeyboardInterrupt, SystemExit)):
++                raise
++            active["check_error"] = exception_record(check_error)
++            checks = {"checks_completed": False}
++        active["checks"] = checks
++        passed = bool(checks) and all(value is True for value in checks.values())
++        active["passed"] = passed
++        outcome = writer.save(name + "_OUTCOME.json", dict(
++            schema="hepta.tv24.candidate-outcome.v1", **active))
++        ledger["passed"] += int(passed)
++        cases.append(dict(case_id=name, intent=intent, outcome=outcome, passed=passed))
++        context["active_candidate"] = None
++    ledger_checks = dict(public_calls=ledger["public_calls"] == 24,
++        returns=ledger["returned"] == 10, rejections=ledger["raised"] == 14,
++        all_cases=ledger["passed"] == 24, checkpoint_cap=ledger["checkpoint_attempts"] <= 7344)
++    for row in cases:
++        writer.read(row["intent"])
++        writer.read(row["outcome"])
++    inventory = dict(schema="hepta.tv24.candidate-seal.v1", cases=cases,
++        ledger=ledger, checks=ledger_checks, passed=all(ledger_checks.values()),
++        all_48_candidate_originals_read_back_before_reference_import=True,
++        references_imported=False)
++    seal = writer.save("CANDIDATE_SEAL.json", inventory)
++    writer.read(seal)
++    return inventory, seal
+diff --git a/qualification_tv24_v1/tv24_fixtures.py b/qualification_tv24_v1/tv24_fixtures.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_fixtures.py
+@@ -0,0 +1,66 @@
++"""The frozen 10-positive/14-rejection TV-law cohort; construction is explicit."""
++from fractions import Fraction
++
++__all__ = ["specifications", "InjectedCheckpointStop"]
++
++
++class InjectedCheckpointStop(RuntimeError):
++    pass
++
++
++def specifications():
++    """Construct exactly the previously frozen cases, without calling a solver."""
++    def positive(name, counts, values, radius, beta=Fraction(1)):
++        return dict(case_id=name, counts=tuple(counts), values=tuple(values),
++            radius=radius, box=Fraction(1), beta=beta, initial_work={},
++            expected="RETURN", stop_at=None)
++    cases = [
++        positive("P01", (7,), (Fraction(-1, 2),), Fraction(1, 3)),
++        positive("P02", (3, 1), (Fraction(-1), Fraction(0)), Fraction(0), Fraction(0)),
++        positive("P03", (1, 3), (Fraction(0), Fraction(-1)), Fraction(1)),
++        positive("P04", (2, 0, 3),
++                 (Fraction(-1), Fraction(-1, 2), Fraction(0)), Fraction(1, 3)),
++        positive("P05", (1, 2, 0, 1),
++                 (Fraction(-1, 2), Fraction(-1), Fraction(-1, 2), Fraction(0)),
++                 Fraction(1, 4)),
++        positive("P06", (1, 0, 2, 1), (Fraction(-1, 3),) * 4, Fraction(1, 2)),
++        positive("P07", (0, 5, 0, 0),
++                 (Fraction(0), Fraction(-1, 2), Fraction(-1), Fraction(0)),
++                 Fraction(1, 10)),
++    ]
++    n, b, t = 1 << 40, (1 << 64) - 1, (1 << 4096) - 1
++    cases.extend([
++        positive("P08", (n - 1, 1), (Fraction(-1), Fraction(0)), Fraction(b - 1, b)),
++        positive("P09", (1, 1),
++                 (Fraction(-(t - 2), t - 1), Fraction(-(t - 1), t)), Fraction(1, 2)),
++        positive("P10", (1,) * 256,
++                 tuple(Fraction(-index, 255) for index in range(256)), Fraction(1, 7)),
++    ])
++    base = dict(cases[1], beta=Fraction(1), expected="ValueError")
++    changes = [
++        ("R01", dict(counts=(0, 0))),
++        ("R02", dict(counts=(1 << 40, 1))),
++        ("R03", dict(box=Fraction(0))),
++        ("R04", dict(beta=Fraction(-1))),
++        ("R05", dict(beta=Fraction(3))),
++        ("R06", dict(values=(Fraction(-2), Fraction(0)))),
++        ("R07", dict(radius=Fraction(3, 2))),
++        ("R08", dict(radius=Fraction(1, 1 << 64))),
++        ("R09", dict(stop_at=1, expected="InjectedCheckpointStop")),
++        ("R10", dict(cases[4], stop_at=9, expected="InjectedCheckpointStop")),
++        ("R11", dict(counts=(True, 1))),
++        ("R12", dict(counts=(1,) * 257, values=(Fraction(0),) * 257)),
++        ("R13", dict(values=(Fraction(-1, 1 << 4096), Fraction(0)))),
++        ("R14", dict(initial_work={"occupied": 1}, expected="TypeError")),
++    ]
++    for name, change in changes:
++        record = dict(base)
++        record.update(change)
++        record.update(case_id=name)
++        record["initial_work"] = dict(record["initial_work"])
++        cases.append(record)
++    if (len(cases) != 24 or len({item["case_id"] for item in cases}) != 24
++            or [item["case_id"] for item in cases[:10]] !=
++               ["P%02d" % index for index in range(1, 11)]):
++        raise AssertionError("fixed cohort specification identity")
++    return tuple(cases)
+diff --git a/qualification_tv24_v1/tv24_records.py b/qualification_tv24_v1/tv24_records.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_records.py
+@@ -0,0 +1,313 @@
++"""Bounded exact originals; one shared deadline and create-only retention."""
++from fractions import Fraction
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import stat
++import sys
++import time
++import traceback
++
++FILE_CAP = 512 * 1024
++TOTAL_CAP = 8 * 1024 * 1024
++FILES_CAP = 128
++FAILURE_RESERVE = 1024 * 1024
++__all__ = ["Clock", "Writer", "RunDeadline", "DriverBudget", "encode", "exception_record"]
++
++
++class RunDeadline(TimeoutError):
++    pass
++
++
++class DriverBudget(RuntimeError):
++    pass
++
++
++class Clock:
++    def __init__(self, started_ns):
++        self.started_ns = started_ns
++        self.deadline_ns = started_ns + 30_000_000_000
++        self.expired = False
++
++    def check(self):
++        if self.expired or time.monotonic_ns() >= self.deadline_ns:
++            self.expired = True
++            raise RunDeadline("fixed shared 30-second scientific deadline")
++
++
++def encode(value, depth=0):
++    if depth > 32:
++        raise ValueError("exact artifact depth cap")
++    if value is None or type(value) is bool:
++        return value
++    if type(value) is int:
++        if abs(value).bit_length() > 8192:
++            raise ValueError("exact artifact integer cap")
++        return (value if abs(value) < (1 << 53)
++                else {"$integer": str(value)})
++    if type(value) is Fraction:
++        if max(abs(value.numerator).bit_length(),
++               value.denominator.bit_length()) > 8192:
++            raise ValueError("exact artifact fraction cap")
++        return {"$fraction": [str(value.numerator), str(value.denominator)]}
++    if type(value) is str:
++        if len(value) > FAILURE_RESERVE:
++            raise ValueError("artifact string cap")
++        return value
++    if type(value) in (tuple, list):
++        if len(value) > 4096:
++            raise ValueError("artifact sequence cap")
++        items = [encode(item, depth + 1) for item in value]
++        return {"$tuple": items} if type(value) is tuple else items
++    if type(value) is dict:
++        if (len(value) > 2048 or any(type(key) is not str or len(key) > 128
++                                   or key.startswith("$") for key in value)):
++            raise ValueError("artifact mapping cap or reserved exact tag")
++        return {key: encode(item, depth + 1) for key, item in value.items()}
++    raise TypeError("unrecognized original type: " + type(value).__name__)
++
++
++def decode(value, depth=0):
++    if depth > 32:
++        raise ValueError("saved exact artifact depth cap")
++    if type(value) is list:
++        if len(value) > 4096:
++            raise ValueError("saved exact artifact sequence cap")
++        return [decode(item, depth + 1) for item in value]
++    if type(value) is dict:
++        if set(value) == {"$integer"}:
++            text = value["$integer"]
++            if type(text) is not str or len(text) > 2468:
++                raise ValueError("bounded integer original required")
++            result = int(text)
++            if abs(result).bit_length() > 8192:
++                raise ValueError("saved integer bit cap")
++            return result
++        if set(value) == {"$fraction"}:
++            pair = value["$fraction"]
++            if (type(pair) is not list or len(pair) != 2
++                    or any(type(item) is not str or len(item) > 2468 for item in pair)):
++                raise ValueError("bounded rational original required")
++            numerator, denominator = map(int, pair)
++            if (denominator <= 0 or max(abs(numerator).bit_length(),
++                                       denominator.bit_length()) > 8192):
++                raise ValueError("saved rational bit cap")
++            return Fraction(numerator, denominator)
++        if set(value) == {"$tuple"}:
++            items = decode(value["$tuple"], depth + 1)
++            if type(items) is not list:
++                raise ValueError("saved tuple items")
++            return tuple(items)
++        if (len(value) > 2048 or any(type(key) is not str or key.startswith("$")
++                                   for key in value)):
++            raise ValueError("saved mapping cap")
++        return {key: decode(item, depth + 1) for key, item in value.items()}
++    if value is None or type(value) in (bool, int, str):
++        return value
++    raise TypeError("saved exact artifact type")
++
++
++def exception_record(error):
++    def one(item):
++        return dict(type=type(item).__name__, module=type(item).__module__,
++            message=str(item), traceback="".join(traceback.format_exception(
++                type(item), item, item.__traceback__)))
++    record = one(error)
++    secondary = getattr(error, "ndu_retention_secondary", None)
++    record["retention_secondary"] = None if secondary is None else one(secondary)
++    record["attached_partial_fields"] = [name for name in
++        ("ndu_tv_law_work", "ndu_tv_reference_work") if hasattr(error, name)]
++    record["full_partial_location"] = "containing outcome.work or partial_work; failed.extra.active_*"
++    return record
++
++
++def _key(value):
++    return (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
++            value.st_size, value.st_mtime_ns, value.st_ctime_ns)
++
++
++def _artifact_cap(name):
++    fixed = {"SOURCE_BEFORE.json": 128 * 1024, "SOURCE_AFTER.json": 128 * 1024,
++        "SOURCE_AFTER_FAILURE.json": 128 * 1024, "ENVIRONMENT.json": 8 * 1024,
++        "FIXTURE_SPECIFICATIONS.json": 64 * 1024, "CANDIDATE_SEAL.json": 16 * 1024,
++        "REFERENCE_SUMMARY.json": 16 * 1024, "QUALIFICATION.json": 16 * 1024,
++        "ORIGINALS.json": 64 * 1024, "COMPLETE.json": 4 * 1024,
++        "FAILED.json": FAILURE_RESERVE}
++    if name in fixed:
++        return fixed[name]
++    public = {"P%02d" % index for index in range(1, 11)}
++    public.update("R%02d" % index for index in range(1, 15))
++    for suffix, bound in (("_INTENT.json", 16 * 1024), ("_OUTCOME.json", 64 * 1024)):
++        if name.endswith(suffix) and name[:-len(suffix)] in public:
++            return bound
++    for index in range(1, 11):
++        prefix = "P%02d" % index
++        if name == prefix + "_REFERENCE_INTENT.json":
++            return 16 * 1024
++        if name == prefix + "_REFERENCE_OUTCOME.json":
++            return (384 if index == 10 else 16) * 1024
++        if index < 10 and name in {prefix + "_VERTICES_%02d.json" % batch
++                                  for batch in range(13)}:
++            return 64 * 1600 + 1024
++    raise ValueError("artifact outside the frozen exact filename families")
++
++
++class Writer:
++    def __init__(self, out, clock):
++        self.out, self.clock = Path(out), clock
++        self.out.mkdir(parents=False, exist_ok=False)
++        self.saved, self.attempts, self.secondary = [], [], []
++        self.attempt_names = set()
++        self.reserved_bytes = 0
++        self.unrecorded_secondary = 0
++        self.pending, self.first_error = None, None
++
++    def note_secondary(self, stage, error):
++        try:
++            if len(self.secondary) < 16:
++                self.secondary.append((stage, error))
++            else:
++                self.unrecorded_secondary += 1
++        except BaseException:
++            self.unrecorded_secondary += 1
++
++    def save(self, name, value, *, deadline=True):
++        self.pending = dict(path=name, value=value)
++        try:
++            if deadline:
++                self.clock.check()
++            if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", name)
++                    or name in self.attempt_names):
++                raise ValueError("new artifact name required; no attempted path retry")
++            emergency = name == "FAILED.json"
++            count_cap = FILES_CAP if emergency else FILES_CAP - 1
++            if len(self.attempts) >= count_cap:
++                raise RuntimeError("artifact count including failure reserve")
++            self.attempt_names.add(name)
++            attempt = dict(path=name, phase="SERIALIZING", bytes=None, sha256=None,
++                complete=False, closed=False, prefix_bytes=None, prefix_is_final=False)
++            self.attempts.append(attempt)
++            data = (json.dumps(encode(value), sort_keys=True, ensure_ascii=True,
++                allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8")
++            file_cap = min(_artifact_cap(name), FAILURE_RESERVE if emergency else FILE_CAP)
++            byte_cap = TOTAL_CAP if emergency else TOTAL_CAP - FAILURE_RESERVE
++            if len(data) > file_cap or self.reserved_bytes + len(data) > byte_cap:
++                raise RuntimeError("artifact byte capacity including failure reserve")
++            pin = dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
++            attempt.update(pin, phase="RESERVED")
++            self.reserved_bytes += len(data)
++            file, primary = None, None
++            try:
++                file = (self.out / name).open("xb")
++                attempt["phase"] = "OPENED"
++                if file.write(data) != len(data):
++                    raise OSError("short artifact write")
++                attempt["phase"] = "WRITTEN"
++                file.flush()
++                attempt["phase"] = "FLUSHED"
++                os.fsync(file.fileno())
++                attempt["phase"] = "SYNCED"
++            except BaseException as error:
++                primary = (error, error.__traceback__)
++            finally:
++                if file is not None:
++                    try:
++                        file.close()
++                        attempt["closed"] = True
++                    except BaseException as error:
++                        if primary is None:
++                            primary = (error, error.__traceback__)
++                        else:
++                            self.note_secondary("artifact_close", error)
++            if primary is not None:
++                try:
++                    attempt["prefix_bytes"] = (self.out / name).stat().st_size
++                except BaseException as error:
++                    self.note_secondary("partial_prefix_stat", error)
++                raise primary[0].with_traceback(primary[1])
++            self.read(pin, deadline=False)
++            attempt.update(phase="CLOSED_AND_READ_BACK", complete=True,
++                           prefix_bytes=len(data), prefix_is_final=True)
++            self.saved.append(pin)
++            if deadline:
++                self.clock.check()
++            self.pending = None
++            return pin
++        except BaseException as error:
++            if self.first_error is None and not isinstance(error, RunDeadline):
++                self.first_error = error
++            raise
++
++    def read(self, pin, *, deadline=True):
++        if deadline:
++            self.clock.check()
++        if (type(pin["bytes"]) is not int or not 0 <= pin["bytes"] <= FAILURE_RESERVE
++                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", pin["path"])):
++            raise ValueError("bounded saved original pin")
++        path = self.out / pin["path"]
++        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
++        primary = None
++        try:
++            before = os.fstat(descriptor)
++            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
++                raise ValueError("saved original regular private inode required")
++            raw = bytearray()
++            while len(raw) <= pin["bytes"]:
++                block = os.read(descriptor, min(65536, pin["bytes"] + 1 - len(raw)))
++                if not block:
++                    break
++                raw.extend(block)
++            after = os.fstat(descriptor)
++        except BaseException as error:
++            primary = (error, error.__traceback__)
++        finally:
++            try:
++                os.close(descriptor)
++            except BaseException as error:
++                if primary is None:
++                    primary = (error, error.__traceback__)
++                else:
++                    self.note_secondary("original_read_close", error)
++        if primary is not None:
++            raise primary[0].with_traceback(primary[1])
++        current = path.lstat()
++        if (len({_key(item) for item in (before, after, current)}) != 1
++                or len(raw) != pin["bytes"]
++                or hashlib.sha256(raw).hexdigest() != pin["sha256"]):
++            raise AssertionError("saved original identity changed")
++        result = decode(json.loads(raw))
++        if deadline:
++            self.clock.check()
++        return result
++
++    def fail(self, error, extra):
++        pending = self.pending
++        report = dict(phase_complete=False, primary=exception_record(error),
++            first_artifact_error=(None if self.first_error is None
++                                  else exception_record(self.first_error)),
++            pending_original=pending, saved=list(self.saved),
++            write_attempts=list(self.attempts), reserved_bytes=self.reserved_bytes,
++            extra=extra, secondary=[dict(stage=stage, error=exception_record(item))
++                                   for stage, item in self.secondary],
++            secondary_unrecorded=self.unrecorded_secondary,
++            prefix_observations_do_not_establish_complete_execution=True)
++        try:
++            self.save("FAILED.json", report, deadline=False)
++        except BaseException as failure:
++            try:
++                fallback = dict(status="FAILED_EVIDENCE_WRITE", report=report,
++                    evidence_write_error=exception_record(failure),
++                    full_report_in_this_stream=True)
++                data = json.dumps(encode(fallback), sort_keys=True, ensure_ascii=True,
++                                  allow_nan=False, separators=(",", ":"))
++                if len(data.encode("utf-8")) > FAILURE_RESERVE - 65536:
++                    data = json.dumps(dict(status="INCOMPLETE_EVIDENCE",
++                        full_report_in_this_stream=False, primary_type=type(error).__name__,
++                        evidence_error_type=type(failure).__name__,
++                        saved_files=len(self.saved), reserved_bytes=self.reserved_bytes),
++                        sort_keys=True, separators=(",", ":"))
++                print(data, file=sys.stderr, flush=True)
++            except BaseException as secondary:
++                self.note_secondary("emergency_stderr", secondary)
+diff --git a/qualification_tv24_v1/tv24_references.py b/qualification_tv24_v1/tv24_references.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_references.py
+@@ -0,0 +1,139 @@
++"""Reference orchestration; called only after all candidate originals are sealed."""
++from fractions import Fraction
++import json
++import time
++from tv24_records import DriverBudget, RunDeadline, encode, exception_record
++
++__all__ = ["run_references"]
++
++
++def _checks(spec, candidate, result, work, batch_records):
++    denominator = candidate["denominator"]
++    worst = tuple(Fraction(value, denominator) for value in candidate["worst_numerators"])
++    best = tuple(Fraction(value, denominator) for value in candidate["best_numerators"])
++    center = tuple(Fraction(value, sum(spec["counts"])) for value in spec["counts"])
++    worst_cdf = tuple(Fraction(value, denominator) for value in candidate["worst_cdf_numerators"])
++    best_cdf = tuple(Fraction(value, denominator) for value in candidate["best_cdf_numerators"])
++    checks = dict(completed=work["completed"] is True,
++        stable_order=result["order"] == candidate["sorted_positions"],
++        candidate_feasible=all(sum(law, Fraction(0)) == 1 and min(law) >= 0
++            and sum((abs(x - p) for x, p in zip(law, center)), Fraction(0)) / 2
++                <= spec["radius"] for law in (worst, best)),
++        no_nonlinear_vertex_claim=result["nonlinear_F_evaluated"] is False)
++    if spec["case_id"] == "P10":
++        checks.update(independent_laws=(result["worst"] == worst and result["best"] == best),
++            every_prefix=(result["worst_cdf"] == worst_cdf and result["best_cdf"] == best_cdf),
++            complete_moves=(work["completed_moves"] == len(work["moves"]) == 510),
++            exact_reference_checkpoint_count=work["checkpoints_attempted"] == 514)
++    else:
++        groups = {1: 1, 2: 4, 3: 36, 4: 816}[len(spec["counts"])]
++        checks.update(every_linear_prefix=(result["maximum_cdf"] == worst_cdf
++                                          and result["minimum_cdf"] == best_cdf),
++            all_active_sets=(work["groups_attempted"] == work["groups_completed"]
++                             == result["active_sets"] == batch_records == groups),
++            all_vertices=(result["vertex_count"] == len(work["vertices"]) > 0),
++            no_pending_groups=not work["pending_records"],
++            linear_extrema_only=result["linear_prefix_extrema_only"] is True)
++    return checks
++
++
++def run_references(inventory, vertex, transport, writer, clock, context):
++    ledger = dict(public_calls=0, returned=0, passed=0, checkpoint_attempts=0,
++                  active_sets_completed=0, transport_moves_completed=0,
++                  emitted_batch_attempts=0, emitted_batches_saved=0)
++    context["reference_ledger"] = ledger
++    records = []
++    for case in inventory["cases"][:10]:
++        clock.check()
++        candidate_original = writer.read(case["outcome"])
++        spec = writer.read(case["intent"])["specification"]
++        if (not candidate_original["passed"] or candidate_original["case_id"] != spec["case_id"]
++                or candidate_original["specification"] != spec):
++            raise AssertionError("reference binds exact saved candidate and input")
++        name, candidate = spec["case_id"], candidate_original["result"]
++        work, meter, batches = {}, dict(checkpoint_attempts=0), []
++        active = dict(case_id=name, specification=spec, candidate=case["outcome"],
++            partial_work=work, meter=meter, batches=batches, result=None,
++            error=None, checks=None, call_started=False)
++        context["active_reference"] = active
++
++        def checkpoint():
++            meter["checkpoint_attempts"] += 1
++            ledger["checkpoint_attempts"] += 1
++            clock.check()
++            if ledger["checkpoint_attempts"] > 10534:
++                raise DriverBudget("fixed complete-reference checkpoint cap")
++
++        def emit(items):
++            if not 1 <= len(items) <= 64 or len(batches) >= 13:
++                raise DriverBudget("fixed active-set record batch cap")
++            for item in items:
++                size = len(json.dumps(encode(item), sort_keys=True, ensure_ascii=True,
++                    allow_nan=False, separators=(",", ":")).encode("utf-8"))
++                if size > 1600:
++                    raise DriverBudget("proved per-active-set original byte cap")
++            ledger["emitted_batch_attempts"] += 1
++            pin = writer.save(name + "_VERTICES_%02d.json" % len(batches), dict(
++                schema="hepta.tv24.active-set-batch.v1", case_id=name,
++                ordinal=len(batches), records=items))
++            batches.append(pin)
++            ledger["emitted_batches_saved"] += 1
++
++        kwargs = dict(work=work, checkpoint=checkpoint)
++        if name == "P10":
++            function = transport.transport_reference
++        else:
++            function = vertex.vertex_cdf_reference
++            kwargs["emit"] = emit
++        intent = writer.save(name + "_REFERENCE_INTENT.json", dict(
++            schema="hepta.tv24.reference-intent.v1", specification=spec,
++            candidate=case["outcome"], public_calls_before=ledger["public_calls"],
++            shared_deadline_ns=clock.deadline_ns,
++            algorithm="greedy-mass-transfer" if name == "P10" else "complete-active-set-polytope"))
++        clock.check()
++        if ledger["public_calls"] >= 10:
++            raise DriverBudget("fixed reference public-call cap")
++        error, result, started, cpu_started = None, None, time.monotonic_ns(), time.process_time_ns()
++        active["call_started"] = True
++        try:
++            ledger["public_calls"] += 1
++            result = function(spec["counts"], spec["values"], spec["radius"], **kwargs)
++            ledger["returned"] += 1
++        except BaseException as caught:
++            error = caught
++        active.update(result=result, error=None if error is None else exception_record(error),
++            exception_work_is_original=(None if error is None else
++                getattr(error, "ndu_tv_reference_work", None) is work),
++            elapsed_ns=time.monotonic_ns() - started,
++            cpu_elapsed_ns=time.process_time_ns() - cpu_started)
++        if error is not None:
++            if (writer.first_error is None
++                    and not isinstance(error, (RunDeadline, MemoryError, KeyboardInterrupt, SystemExit))):
++                writer.save(name + "_REFERENCE_OUTCOME.json", dict(
++                    schema="hepta.tv24.reference-outcome.v1", **active))
++            raise error
++        batch_records = 0
++        for index, pin in enumerate(batches):
++            saved = writer.read(pin)
++            if saved["case_id"] != name or saved["ordinal"] != index:
++                raise AssertionError("active-set original ordering")
++            batch_records += len(saved["records"])
++        checks = _checks(spec, candidate, result, work, batch_records)
++        checks["actual_checkpoints"] = work["checkpoints_attempted"] == meter["checkpoint_attempts"]
++        passed = bool(checks) and all(value is True for value in checks.values())
++        active.update(checks=checks, passed=passed)
++        outcome = writer.save(name + "_REFERENCE_OUTCOME.json", dict(
++            schema="hepta.tv24.reference-outcome.v1", **active))
++        ledger["passed"] += int(passed)
++        ledger["active_sets_completed"] += work.get("groups_completed", 0)
++        ledger["transport_moves_completed"] += work.get("completed_moves", 0)
++        records.append(dict(case_id=name, intent=intent, outcome=outcome, batches=list(batches),
++                            passed=passed))
++        context["active_reference"] = None
++    checks = dict(public_calls=ledger["public_calls"] == 10, all_returned=ledger["returned"] == 10,
++        all_passed=ledger["passed"] == 10, all_active_sets=ledger["active_sets_completed"] == 2501,
++        all_moves=ledger["transport_moves_completed"] == 510,
++        all_batches=ledger["emitted_batch_attempts"] == ledger["emitted_batches_saved"] == 45,
++        exact_checkpoint_total=ledger["checkpoint_attempts"] == 10534)
++    return dict(schema="hepta.tv24.reference-summary.v1", records=records,
++                ledger=ledger, checks=checks, passed=all(checks.values()))
+diff --git a/qualification_tv24_v1/tv24_transport_reference.py b/qualification_tv24_v1/tv24_transport_reference.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_transport_reference.py
+@@ -0,0 +1,83 @@
++"""Independent large-support greedy mass transport; no production CDF formula."""
++from fractions import Fraction
++
++__all__ = ["transport_reference"]
++
++
++def transport_reference(counts, values, radius, *, work, checkpoint):
++    if type(work) is not dict or work:
++        raise TypeError("fresh caller-owned reference work")
++    work.update(schema="hepta.tv24.transport-reference.work.v1", entered=1,
++        stage="entry", checkpoints_attempted=0, order=None, center=None,
++        worst=None, best=None, remaining=None, direction=None, current_move=None,
++        moves=[], completed_moves=0, completed=False)
++
++    def check(stage):
++        work["stage"] = stage
++        work["checkpoints_attempted"] += 1
++        checkpoint()
++
++    try:
++        if not callable(checkpoint):
++            raise TypeError("reference checkpoint required")
++        check("admission")
++        if (type(counts) is not tuple or not 1 <= len(counts) <= 256
++                or type(values) is not tuple or len(values) != len(counts)
++                or any(type(count) is not int or not 0 <= count <= (1 << 40)
++                       for count in counts)
++                or not 0 < sum(counts) <= (1 << 40)
++                or type(radius) is not Fraction or not 0 <= radius <= 1
++                or max(radius.numerator.bit_length(), radius.denominator.bit_length()) > 64
++                or any(type(value) is not Fraction
++                       or max(abs(value.numerator).bit_length(),
++                              value.denominator.bit_length()) > 4096 for value in values)):
++            raise ValueError("bounded exact transport input")
++        order = tuple(sorted(range(len(counts)), key=lambda index: (values[index], index)))
++        center = tuple(Fraction(count, sum(counts)) for count in counts)
++        work.update(order=order, center=center)
++        for direction in ("worst", "best"):
++            work["direction"] = direction
++            check("direction")
++            law, remaining = list(center), radius
++            work[direction], work["remaining"] = law, remaining
++            receiver = order[0] if direction == "worst" else order[-1]
++            donors = tuple(reversed(order[1:])) if direction == "worst" else order[:-1]
++            for donor in donors:
++                move = dict(direction=direction, donor=donor, receiver=receiver,
++                    source_before=law[donor], target_before=law[receiver],
++                    remaining_before=remaining, amount=None, remaining_after=None,
++                    source_after=None, target_after=None, complete=False)
++                work["current_move"] = move
++                check("move")
++                amount = min(remaining, law[donor])
++                move["amount"] = amount
++                law[donor] -= amount
++                move["source_after"] = law[donor]
++                law[receiver] += amount
++                move["target_after"] = law[receiver]
++                remaining -= amount
++                work["remaining"] = remaining
++                move["remaining_after"], move["complete"] = remaining, True
++                work["moves"].append(move)
++                work["completed_moves"] += 1
++            if (sum(law, Fraction(0)) != 1 or min(law) < 0
++                    or sum((abs(x - p) for x, p in zip(law, center)),
++                           Fraction(0)) / 2 > radius):
++                raise AssertionError("independent transport feasibility")
++        worst, best = tuple(work["worst"]), tuple(work["best"])
++        result = dict(schema="hepta.tv24.transport-reference.v1", order=order,
++            worst=worst, best=best,
++            worst_cdf=tuple(sum((worst[index] for index in order[:prefix]), Fraction(0))
++                            for prefix in range(1, len(order) + 1)),
++            best_cdf=tuple(sum((best[index] for index in order[:prefix]), Fraction(0))
++                           for prefix in range(1, len(order) + 1)),
++            full_moves_in_caller_work=True, nonlinear_F_evaluated=False)
++        check("return")
++        work["completed"] = True
++        return result
++    except BaseException as error:
++        try:
++            error.ndu_tv_reference_work = work
++        except BaseException:
++            pass
++        raise
+diff --git a/qualification_tv24_v1/tv24_vertex_reference.py b/qualification_tv24_v1/tv24_vertex_reference.py
+new file mode 100644
+--- /dev/null
++++ b/qualification_tv24_v1/tv24_vertex_reference.py
+@@ -0,0 +1,167 @@
++"""Independent complete small-support TV-polytope vertex/CDF reference.
++
++No production import and no clipped-CDF formula. Linear CDF extrema are taken
++over a complete active-constraint enumeration, never nonlinear F at vertices.
++"""
++from fractions import Fraction
++from itertools import combinations
++
++__all__ = ["vertex_cdf_reference"]
++
++
++def _solve(active, constraints, dimension, work, check):
++    matrix = [[Fraction(value) for value in constraints[index]["coefficients"]]
++              + [constraints[index]["bound"]] for index in active]
++    current = work["partial_group"]
++    current.update(matrix=matrix, rank=0, pivot_column=None, singular_at=None)
++    for column in range(dimension):
++        current["pivot_column"] = column
++        work["pivot_attempts"] += 1
++        check("pivot")
++        rank = current["rank"]
++        pivot = next((row for row in range(rank, dimension)
++                      if matrix[row][column] != 0), None)
++        if pivot is None:
++            if current["singular_at"] is None:
++                current["singular_at"] = column
++            continue
++        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
++        divisor = matrix[rank][column]
++        matrix[rank] = [value / divisor for value in matrix[rank]]
++        for row in range(dimension):
++            if row != rank:
++                factor = matrix[row][column]
++                matrix[row] = [matrix[row][item] - factor * matrix[rank][item]
++                               for item in range(dimension + 1)]
++                work["eliminated_rows"] += 1
++        current["rank"] += 1
++    if current["rank"] != dimension:
++        return None
++    return tuple(matrix[index][-1] for index in range(dimension))
++
++
++def vertex_cdf_reference(counts, values, radius, *, work, checkpoint, emit):
++    """Enumerate <=816 active sets, retaining every exact candidate or singular matrix."""
++    if type(work) is not dict or work:
++        raise TypeError("fresh caller-owned reference work")
++    work.update(schema="hepta.tv24.vertex-reference.work.v1", entered=1,
++        stage="entry", checkpoints_attempted=0, constraints=[], order=None,
++        groups_attempted=0, groups_completed=0, pivot_attempts=0, eliminated_rows=0,
++        constraint_evaluations=0, feasible_groups=0, vertices=[], partial_group=None,
++        pending_records=[], batches_emitted=0, cdf_prefixes_completed=0,
++        minimum_cdf=[], maximum_cdf=[], completed=False)
++
++    def check(stage):
++        work["stage"] = stage
++        work["checkpoints_attempted"] += 1
++        checkpoint()
++
++    def flush():
++        if work["pending_records"]:
++            check("emit")
++            emit(tuple(work["pending_records"]))
++            work["batches_emitted"] += 1
++            work["pending_records"].clear()
++
++    try:
++        if not callable(checkpoint) or not callable(emit):
++            raise TypeError("reference checkpoint and original-retention callbacks")
++        check("admission")
++        if (type(counts) is not tuple or not 1 <= len(counts) <= 4
++                or type(values) is not tuple or len(values) != len(counts)
++                or any(type(count) is not int or not 0 <= count <= (1 << 40)
++                       for count in counts)
++                or not 0 < sum(counts) <= (1 << 40)
++                or type(radius) is not Fraction or not 0 <= radius <= 1
++                or max(radius.numerator.bit_length(), radius.denominator.bit_length()) > 64
++                or any(type(value) is not Fraction
++                       or max(abs(value.numerator).bit_length(),
++                              value.denominator.bit_length()) > 4096 for value in values)):
++            raise ValueError("bounded exact small-support reference input")
++        size, dimension = len(counts), len(counts) - 1
++        center = tuple(Fraction(count, sum(counts)) for count in counts)
++        constraints = work["constraints"]
++        for index in range(size):
++            if index < dimension:
++                coefficients = tuple(-int(item == index) for item in range(dimension))
++                bound = Fraction(0)
++            else:
++                coefficients, bound = (1,) * dimension, Fraction(1)
++            constraints.append(dict(kind="nonnegative", index=index,
++                coefficients=coefficients, bound=bound))
++        for mask in range(1, (1 << size) - 1):
++            last = int(bool(mask & (1 << dimension)))
++            coefficients = tuple(int(bool(mask & (1 << index))) - last
++                                 for index in range(dimension))
++            bound = sum((center[index] for index in range(size)
++                         if mask & (1 << index)), Fraction(0)) + radius - last
++            constraints.append(dict(kind="subset", mask=mask,
++                coefficients=coefficients, bound=bound))
++        order = tuple(sorted(range(size), key=lambda index: (values[index], index)))
++        work["order"] = order
++        seen = set()
++        for active in combinations(range(len(constraints)), dimension):
++            if work["groups_attempted"] >= 816:
++                raise RuntimeError("fixed small-support active-set cap")
++            current = dict(active_indices=active, solution=None, violations=())
++            work["partial_group"] = current
++            work["groups_attempted"] += 1
++            check("active_group")
++            solution = _solve(active, constraints, dimension, work, check)
++            if solution is None:
++                record = dict(active_indices=active, rank=current["rank"],
++                    singular_at=current["singular_at"],
++                    partial_matrix=tuple(tuple(row) for row in current["matrix"]),
++                    solution=None, feasible=None, violations=())
++            else:
++                law = solution + (1 - sum(solution, Fraction(0)),)
++                current["solution"] = law
++                violations = []
++                current["violations"] = violations
++                for index, constraint in enumerate(constraints):
++                    left = sum((coefficient * value for coefficient, value in
++                                zip(constraint["coefficients"], solution)), Fraction(0))
++                    work["constraint_evaluations"] += 1
++                    if left > constraint["bound"]:
++                        violations.append((index, left))
++                feasible = not violations
++                record = dict(active_indices=active, rank=dimension, singular_at=None,
++                    partial_matrix=None, solution=law, feasible=feasible,
++                    violations=tuple(violations))
++                if feasible:
++                    work["feasible_groups"] += 1
++                    if law not in seen:
++                        if len(work["vertices"]) >= {1: 1, 2: 2, 3: 9, 4: 32}[size]:
++                            raise RuntimeError("complete-polytope vertex storage bound")
++                        seen.add(law)
++                        work["vertices"].append(law)
++            work["pending_records"].append(record)
++            work["groups_completed"] += 1
++            if len(work["pending_records"]) == 64:
++                flush()
++        flush()
++        if not work["vertices"]:
++            raise AssertionError("nonempty bounded TV polytope has an enumerated vertex")
++        for prefix in range(1, size + 1):
++            check("cdf_linear_extrema")
++            values_at_vertices = [sum((law[index] for index in order[:prefix]), Fraction(0))
++                                  for law in work["vertices"]]
++            work["minimum_cdf"].append(min(values_at_vertices))
++            work["maximum_cdf"].append(max(values_at_vertices))
++            work["cdf_prefixes_completed"] += 1
++        result = dict(schema="hepta.tv24.vertex-cdf-reference.v1",
++            order=order, minimum_cdf=tuple(work["minimum_cdf"]),
++            maximum_cdf=tuple(work["maximum_cdf"]),
++            vertex_count=len(work["vertices"]), constraints=len(constraints),
++            active_sets=work["groups_completed"], every_active_set_recorded=True,
++            full_vertices_are_in_caller_work=True, nonlinear_F_evaluated=False,
++            linear_prefix_extrema_only=True)
++        check("return")
++        work["completed"] = True
++        return result
++    except BaseException as error:
++        try:
++            error.ndu_tv_reference_work = work
++        except BaseException:
++            pass
++        raise

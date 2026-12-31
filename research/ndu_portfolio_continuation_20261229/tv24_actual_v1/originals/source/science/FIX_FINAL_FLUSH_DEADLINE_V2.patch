@@ -1,0 +1,10 @@
+diff --git a/qualification_tv24_v1/qualify_tv24.py b/qualification_tv24_v1/qualify_tv24.py
+--- a/qualification_tv24_v1/qualify_tv24.py
++++ b/qualification_tv24_v1/qualify_tv24.py
+@@ -252,5 +252,6 @@
+         print(json.dumps(dict(status="PASS_EXACT_FINITE_CDF_QUALIFICATION",
+             qualification=summary_pin, originals=index, complete=terminal),
+             sort_keys=True, separators=(",", ":")), flush=True)
++        clock.check()
+         return 0
+     except BaseException as error:
