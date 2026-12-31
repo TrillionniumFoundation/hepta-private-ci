@@ -1,0 +1,1981 @@
+{
+  "actual_NPZ_reads": 0,
+  "actual_codec_instance_runs": 0,
+  "actual_private_JSON_reads": 0,
+  "candidate_constructions": 0,
+  "cases": [
+    {
+      "name": "synthetic_metadata_and_document_contracts",
+      "passed": true,
+      "self_cpu_seconds": 0.003938466000000002,
+      "wall_seconds": 0.003535350002493942
+    },
+    {
+      "name": "wrong_source_hash_before_private_reads",
+      "passed": true,
+      "self_cpu_seconds": 0.008002599999999999,
+      "wall_seconds": 0.007358462000411237
+    },
+    {
+      "name": "seal_operator_context_and_geometry_mismatch",
+      "passed": true,
+      "self_cpu_seconds": 0.016084094999999993,
+      "wall_seconds": 0.016564581001148326
+    },
+    {
+      "name": "sealed_replay_withdrawal_state_mismatch",
+      "passed": true,
+      "self_cpu_seconds": 0.016011087000000007,
+      "wall_seconds": 0.016474330001074122
+    },
+    {
+      "name": "NPZ_path_rejected_before_open",
+      "passed": true,
+      "self_cpu_seconds": 0.0039763630000000105,
+      "wall_seconds": 0.00341194799693767
+    },
+    {
+      "name": "aliases_count_once_and_conflicts_reject",
+      "passed": true,
+      "self_cpu_seconds": 0.0040245240000000015,
+      "wall_seconds": 0.0030656990020361263
+    },
+    {
+      "name": "symlink_input_rejected",
+      "passed": true,
+      "self_cpu_seconds": 0.0,
+      "wall_seconds": 0.0007371040010184515
+    },
+    {
+      "name": "synthetic_full_provenance_no_numerical_work",
+      "passed": true,
+      "self_cpu_seconds": 0.023998222999999985,
+      "wall_seconds": 0.02124132099925191
+    },
+    {
+      "name": "late_API_failure_keeps_partial_counts_and_cost",
+      "passed": true,
+      "self_cpu_seconds": 0.007905795999999993,
+      "wall_seconds": 0.0118107600028452
+    },
+    {
+      "name": "two_final_missing_sources_both_recorded",
+      "passed": true,
+      "self_cpu_seconds": 0.007995920000000017,
+      "wall_seconds": 0.005458627001644345
+    },
+    {
+      "name": "exclusive_files_and_run_directory_preserved",
+      "passed": true,
+      "self_cpu_seconds": 0.0,
+      "wall_seconds": 0.0012244499994267244
+    },
+    {
+      "name": "mock_fixed_five_conversions_twelve_transitions",
+      "passed": true,
+      "self_cpu_seconds": 0.0,
+      "wall_seconds": 0.0012062339992553461
+    },
+    {
+      "name": "actual_entry_rejects_synthetic_and_changed_scope",
+      "passed": true,
+      "self_cpu_seconds": 0.004001630000000006,
+      "wall_seconds": 0.003834330000245245
+    },
+    {
+      "name": "genuine_runner_CLI_wrong_freeze_fail_closed",
+      "passed": true,
+      "self_cpu_seconds": 0.0057439109999999904,
+      "wall_seconds": 0.10044201199707459
+    },
+    {
+      "name": "genuine_runner_CLI_synthetic_profile_rejected",
+      "passed": true,
+      "self_cpu_seconds": 0.0029749479999999773,
+      "wall_seconds": 0.1741381289975834
+    },
+    {
+      "name": "genuine_operator_CLI_no_child_on_wrong_freeze",
+      "passed": true,
+      "self_cpu_seconds": 0.0013444420000000012,
+      "wall_seconds": 0.08932662299775984
+    }
+  ],
+  "cost": {
+    "scope": "sixteen synthetic binding/orchestration cases including three rejected CLIs; no actual message reads",
+    "self_CPU_seconds": 0.10600200499999998,
+    "self_peak_rss_kib": 23592,
+    "self_wall_seconds": 0.46033767699918826
+  },
+  "genuine_CLI_calls": [
+    {
+      "attempted": true,
+      "child_CPU_seconds": 0.098258,
+      "completed": true,
+      "cumulative_child_peak_rss_kib": 23592,
+      "exit_code": 1,
+      "label": "wrong_freeze",
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"public\": \"0ddcca73ee1e6d9227825e9482b8f3c5aeb65470672c42f8c282001f06affcc0\"}\n",
+      "wall_seconds": 0.09996648200103664
+    },
+    {
+      "attempted": true,
+      "child_CPU_seconds": 0.17079899999999998,
+      "completed": true,
+      "cumulative_child_peak_rss_kib": 23592,
+      "exit_code": 1,
+      "label": "synthetic_profile",
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"public\": \"392a7e315ef158e6218285fc11bc1470666dc8df08aa339e7ff25bace0251151\"}\n",
+      "wall_seconds": 0.17175504399710917
+    },
+    {
+      "attempted": true,
+      "child_CPU_seconds": 0.08810099999999998,
+      "completed": true,
+      "cumulative_child_peak_rss_kib": 23592,
+      "exit_code": 1,
+      "label": "wrong_operator",
+      "stderr": "",
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 1100, \"sha256\": \"13a7c32e3c733c67f62ce038addc20cfe45d6b89eb4b31ed6cf7ebb2c23fbb70\"}}\n",
+      "wall_seconds": 0.08898444099759217
+    }
+  ],
+  "model_forwards": 0,
+  "named_cases": 16,
+  "named_passed": 16,
+  "old_codec_test_runs": 0,
+  "old_ledger_test_runs": 0,
+  "optimizer_calls": 0,
+  "physical_network_experiments": 0,
+  "schema": "hepta.compact-wire.binding-qualification.v1",
+  "status": "passed",
+  "synthetic_runs": [
+    {
+      "NPZ_reads": 0,
+      "api_calls": [],
+      "api_counts": {},
+      "artifacts": [],
+      "binding_aliases": {},
+      "binding_errors_after": {
+        "context": {
+          "error": "bound file identity mismatch",
+          "type": "BindingError"
+        }
+      },
+      "binding_errors_before": {
+        "context": {
+          "error": "bound file identity mismatch",
+          "type": "BindingError"
+        }
+      },
+      "binding_key_count": 7,
+      "bindings_after": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "prior_freeze": {
+          "bytes": 582,
+          "sha256": "010aaef70e58c09f983af4041c649670d657913eed33eee96785ad33b931ef00"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "2b88bfcec07d7eeaa85f5aa46eec5f54415baa29a09210ac8ff9c33ec7c5831d"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "6b042836a48acb4668e48ec62d7d12aaf932c827514c04cd3bf78606fe114c81"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "29a78a9cacf58891b655741f89df7acb301d16090484c94bfbf86388354ec82b"
+        }
+      },
+      "bindings_before": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "prior_freeze": {
+          "bytes": 582,
+          "sha256": "010aaef70e58c09f983af4041c649670d657913eed33eee96785ad33b931ef00"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "2b88bfcec07d7eeaa85f5aa46eec5f54415baa29a09210ac8ff9c33ec7c5831d"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "6b042836a48acb4668e48ec62d7d12aaf932c827514c04cd3bf78606fe114c81"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "29a78a9cacf58891b655741f89df7acb301d16090484c94bfbf86388354ec82b"
+        }
+      },
+      "bindings_not_read": [
+        "forward_input",
+        "withdrawal_input",
+        "forward_output",
+        "withdrawal_output"
+      ],
+      "bootstrap_reads": [],
+      "bound_bytes_unchanged": false,
+      "candidate_constructions": 0,
+      "comparisons": [],
+      "distinct_binding_pathnames": 7,
+      "error": "public/source identity failure before private reads",
+      "error_type": "BindingError",
+      "experiment_attempts": 0,
+      "experiment_completions": 0,
+      "file_reads_attempted": 14,
+      "file_reads_completed": 14,
+      "instrumented_binding_read_bytes": 12074,
+      "metadata_parse_attempts": 0,
+      "metadata_parse_completions": 0,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 0,
+      "private_JSON_parse_completions": 0,
+      "private_binding_reads_started": false,
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [],
+      "status": "failed",
+      "transition_events": {}
+    },
+    {
+      "NPZ_reads": 0,
+      "api_calls": [],
+      "api_counts": {},
+      "artifacts": [],
+      "binding_aliases": {},
+      "binding_errors_after": {},
+      "binding_errors_before": {},
+      "binding_key_count": 7,
+      "bindings_after": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "prior_freeze": {
+          "bytes": 590,
+          "sha256": "845f291969a5aca7981050e76891186339d78d8aaeb28feee2f8bcbb0ab079ce"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "2908e8bef523c4c9c507f0e1d1f9593604f56770f50303ea575766eb5ec93e13"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "ff89c1b2e89f07327697172717fb0d9b32e38d58799d8ebfc579472876713857"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "376e7ea043db1231ae478e2337cc27d86aa692ec2799dde399389767f777c98a"
+        }
+      },
+      "bindings_before": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "prior_freeze": {
+          "bytes": 590,
+          "sha256": "845f291969a5aca7981050e76891186339d78d8aaeb28feee2f8bcbb0ab079ce"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "2908e8bef523c4c9c507f0e1d1f9593604f56770f50303ea575766eb5ec93e13"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "ff89c1b2e89f07327697172717fb0d9b32e38d58799d8ebfc579472876713857"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "376e7ea043db1231ae478e2337cc27d86aa692ec2799dde399389767f777c98a"
+        }
+      },
+      "bindings_not_read": [
+        "forward_input",
+        "withdrawal_input",
+        "forward_output",
+        "withdrawal_output"
+      ],
+      "bootstrap_reads": [],
+      "bound_bytes_unchanged": false,
+      "candidate_constructions": 0,
+      "comparisons": [],
+      "distinct_binding_pathnames": 7,
+      "error": "prior seal status/schema",
+      "error_type": "BindingError",
+      "experiment_attempts": 0,
+      "experiment_completions": 0,
+      "file_reads_attempted": 14,
+      "file_reads_completed": 14,
+      "instrumented_binding_read_bytes": 12090,
+      "metadata_parse_attempts": 7,
+      "metadata_parse_completions": 7,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_public",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0006402319995686412
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_seal",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.000543238998943707
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_operator",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00015425599849550053
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.4170000213198364e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:context",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00012170899935881607
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_input_profile",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00016340000001946464
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:codec_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0001801449980121106
+        },
+        {
+          "attempted": true,
+          "completed": false,
+          "error": "prior seal status/schema",
+          "error_type": "BindingError",
+          "label": "metadata_contract",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00017668900181888603
+        }
+      ],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 0,
+      "private_JSON_parse_completions": 0,
+      "private_binding_reads_started": false,
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [],
+      "status": "failed",
+      "transition_events": {}
+    },
+    {
+      "NPZ_reads": 0,
+      "api_calls": [],
+      "api_counts": {},
+      "artifacts": [],
+      "binding_aliases": {},
+      "binding_errors_after": {},
+      "binding_errors_before": {},
+      "binding_key_count": 11,
+      "bindings_after": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 574,
+          "sha256": "f23eff23c9dea1690e1e25fcef8244704873e8ed1f9c0329c4df2f6ed10830db"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "5b811d722dc7fc622dcc71adbc68ba2d123ab6e52cc469595178332733e5fdd6"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "2d0b18e1b71e55b5bb68c79fa9d529524d4ba1a44dff92b01b0bb44cf5d5d4ca"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "2c4a3c44efadda499ec58a2754f4ec7e62ea09fab528e2d0e8817ea19eb7e3f6"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_before": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 574,
+          "sha256": "f23eff23c9dea1690e1e25fcef8244704873e8ed1f9c0329c4df2f6ed10830db"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "5b811d722dc7fc622dcc71adbc68ba2d123ab6e52cc469595178332733e5fdd6"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "2d0b18e1b71e55b5bb68c79fa9d529524d4ba1a44dff92b01b0bb44cf5d5d4ca"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "2c4a3c44efadda499ec58a2754f4ec7e62ea09fab528e2d0e8817ea19eb7e3f6"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_not_read": [],
+      "bootstrap_reads": [],
+      "bound_bytes_unchanged": true,
+      "candidate_constructions": 0,
+      "comparisons": [],
+      "distinct_binding_pathnames": 11,
+      "experiment_attempts": 1,
+      "experiment_completions": 1,
+      "file_reads_attempted": 22,
+      "file_reads_completed": 22,
+      "instrumented_binding_read_bytes": 56518,
+      "metadata_parse_attempts": 7,
+      "metadata_parse_completions": 7,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_public",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0006291050012805499
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_seal",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 3.0195002182153985e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_operator",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.1937998351641e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.984000118682161e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:context",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.000255426002695458
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_input_profile",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00011575000098673627
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:codec_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00010531499719945714
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "metadata_contract",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00039750499854562804
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00035629400008474477
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0003292739966127556
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00024489099814672954
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00028823400134569965
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "sealed_document_contract",
+          "self_cpu_seconds": 0.0016207309999999864,
+          "wall_seconds": 0.0009669920000305865
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "fixed_wire_experiment",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0007521260013163555
+        }
+      ],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 4,
+      "private_JSON_parse_completions": 4,
+      "private_binding_reads_started": true,
+      "qualification_scope": "synthetic provenance with mocked experiment",
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [],
+      "status": "passed",
+      "transition_events": {}
+    },
+    {
+      "NPZ_reads": 0,
+      "api_calls": [
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "mock_API",
+          "label": "success",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "work": {
+              "steps": 1
+            }
+          },
+          "wall_seconds": 6.33630006632302e-05
+        },
+        {
+          "attempted": true,
+          "completed": false,
+          "error": "synthetic late API failure",
+          "error_type": "RuntimeError",
+          "family": "mock_API",
+          "label": "failure",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "status": "running",
+            "work": {
+              "steps": 2
+            }
+          },
+          "wall_seconds": 8.293001883430406e-06
+        }
+      ],
+      "api_counts": {
+        "mock_API": {
+          "attempted": 2,
+          "completed": 1
+        }
+      },
+      "artifacts": [],
+      "binding_aliases": {},
+      "binding_errors_after": {},
+      "binding_errors_before": {},
+      "binding_key_count": 11,
+      "bindings_after": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 580,
+          "sha256": "83b88f8b65be696750ade0463bdd94ed1633de00ff3da6a8006a071009830f61"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "026c38b8b446ccfa2ffc619df62192cf5b84fcaadc11ef7c74d6c5782bf379de"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "ee4b8523f62705d6b3cde68c566a76e61aad64b9ac6aff5c3a09e1d4cd772e6b"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "7dbcf9da5eeef582ac045078c23efdf228be3bdc7fa6a3fb8025cb33b6afab03"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_before": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 580,
+          "sha256": "83b88f8b65be696750ade0463bdd94ed1633de00ff3da6a8006a071009830f61"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "026c38b8b446ccfa2ffc619df62192cf5b84fcaadc11ef7c74d6c5782bf379de"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "ee4b8523f62705d6b3cde68c566a76e61aad64b9ac6aff5c3a09e1d4cd772e6b"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "7dbcf9da5eeef582ac045078c23efdf228be3bdc7fa6a3fb8025cb33b6afab03"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_not_read": [],
+      "bootstrap_reads": [],
+      "bound_bytes_unchanged": true,
+      "candidate_constructions": 0,
+      "comparisons": [],
+      "distinct_binding_pathnames": 11,
+      "error": "synthetic late API failure",
+      "error_type": "RuntimeError",
+      "experiment_attempts": 1,
+      "experiment_completions": 0,
+      "file_reads_attempted": 22,
+      "file_reads_completed": 22,
+      "instrumented_binding_read_bytes": 56530,
+      "metadata_parse_attempts": 7,
+      "metadata_parse_completions": 7,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_public",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00029335200088098645
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_seal",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 2.0911000319756567e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_operator",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.1185999028384686e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 4.4876000174554065e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:context",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 2.3003998649073765e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_input_profile",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.276299973251298e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:codec_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.1336000170558691e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "metadata_contract",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00027420300102676265
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00022927700047148392
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.604699905845337e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 3.667399869300425e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 3.419100175960921e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "sealed_document_contract",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00028979600028833374
+        },
+        {
+          "attempted": true,
+          "completed": false,
+          "error": "synthetic late API failure",
+          "error_type": "RuntimeError",
+          "label": "fixed_wire_experiment",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0003175169986207038
+        }
+      ],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 4,
+      "private_JSON_parse_completions": 4,
+      "private_binding_reads_started": true,
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [],
+      "status": "failed",
+      "transition_events": {}
+    },
+    {
+      "NPZ_reads": 0,
+      "api_calls": [],
+      "api_counts": {},
+      "artifacts": [],
+      "binding_aliases": {},
+      "binding_errors_after": {
+        "source:a": {
+          "error": "[Errno 2] No such file or directory: '/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/qualification_v1/synthetic/final_source_a.txt'",
+          "type": "FileNotFoundError"
+        },
+        "source:b": {
+          "error": "[Errno 2] No such file or directory: '/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/qualification_v1/synthetic/final_source_b.txt'",
+          "type": "FileNotFoundError"
+        }
+      },
+      "binding_errors_before": {},
+      "binding_key_count": 13,
+      "bindings_after": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 592,
+          "sha256": "70be44506429208719271b1dd88e6aaa37212e200562ac826a3be4bb37745732"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "bc75678b7d03b2aed2433a54653410664489df13285f29ab2e047e9254e5f8f1"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "762c8d821e29d9a4c507da3a7919d7bd677aa5281804d484a9848c04ac54cca3"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "34541d487a5a4b40e0b673653b38d4e9ed92875df2f6ad8560a2e7f8fa49a256"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_before": {
+        "codec_freeze": {
+          "bytes": 105,
+          "sha256": "3c663be1db7244717c5284d54a77ffdb6648bce5b17c808bad0b18fb4c30f935"
+        },
+        "context": {
+          "bytes": 1313,
+          "sha256": "0f30193b067e301b17df6f1f3650fcd9a2121ed70558fafcb43d078ce5e456bb"
+        },
+        "forward_input": {
+          "bytes": 9569,
+          "sha256": "748dbac8816c2af3741f58bf49695f4bca2cac63852715a001a3830a01cd849b"
+        },
+        "forward_output": {
+          "bytes": 3035,
+          "sha256": "cd87e57d782b738d54aef7d8371d3f2ab73a90fd69ef5cd353372ae1d152caf7"
+        },
+        "prior_freeze": {
+          "bytes": 592,
+          "sha256": "70be44506429208719271b1dd88e6aaa37212e200562ac826a3be4bb37745732"
+        },
+        "prior_input_profile": {
+          "bytes": 213,
+          "sha256": "55e02a90fa675aecb7945985b7865958f15ff2e54ffadc39f00b82891461408c"
+        },
+        "prior_operator": {
+          "bytes": 332,
+          "sha256": "bc75678b7d03b2aed2433a54653410664489df13285f29ab2e047e9254e5f8f1"
+        },
+        "prior_public": {
+          "bytes": 2687,
+          "sha256": "762c8d821e29d9a4c507da3a7919d7bd677aa5281804d484a9848c04ac54cca3"
+        },
+        "prior_seal": {
+          "bytes": 805,
+          "sha256": "34541d487a5a4b40e0b673653b38d4e9ed92875df2f6ad8560a2e7f8fa49a256"
+        },
+        "source:a": {
+          "bytes": 1,
+          "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+        },
+        "source:b": {
+          "bytes": 1,
+          "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+        },
+        "withdrawal_input": {
+          "bytes": 6796,
+          "sha256": "9df09789c5490f6859720fff7fa0b68f89f50dc3c3b67585556e02ad8e652ae4"
+        },
+        "withdrawal_output": {
+          "bytes": 2830,
+          "sha256": "339c1ba8f7a4f5fc3a67075358c770c5786265907691c25536522d0d95500e8c"
+        }
+      },
+      "bindings_not_read": [],
+      "bootstrap_reads": [],
+      "bound_bytes_unchanged": false,
+      "candidate_constructions": 0,
+      "comparisons": [],
+      "distinct_binding_pathnames": 13,
+      "experiment_attempts": 1,
+      "experiment_completions": 1,
+      "file_reads_attempted": 26,
+      "file_reads_completed": 24,
+      "instrumented_binding_read_bytes": 56556,
+      "metadata_parse_attempts": 7,
+      "metadata_parse_completions": 7,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_public",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.374300159630366e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_seal",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.9187998987035826e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_operator",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.4932000340195373e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.4902001566952094e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:context",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 2.3123997380025685e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:prior_input_profile",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.3360000593820587e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:codec_freeze",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.372000593226403e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "metadata_contract",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0001077190026990138
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00012562499978230335
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_input",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.0002461320000293199
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:forward_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 3.522200131556019e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "parse:withdrawal_output",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 3.1024999771034345e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "sealed_document_contract",
+          "self_cpu_seconds": 0.0040045650000000155,
+          "wall_seconds": 0.0003227949964639265
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "fixed_wire_experiment",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 0.00015947499923640862
+        }
+      ],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 4,
+      "private_JSON_parse_completions": 4,
+      "private_binding_reads_started": true,
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [],
+      "status": "failed",
+      "transition_events": {}
+    },
+    {
+      "NPZ_reads": 0,
+      "all_exact_comparisons_passed": true,
+      "api_calls": [
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "context_parse",
+          "label": "shared_context",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 5.318001058185473e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "legacy_message_restore",
+          "label": "0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.5029985408764333e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "legacy_message_restore",
+          "label": "1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.4929973985999823e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "legacy_message_restore",
+          "label": "2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.4120014384388924e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "legacy_message_restore",
+          "label": "3",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.0219991963822395e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "legacy_message_restore",
+          "label": "4",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.0309995559509844e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_encode",
+          "label": "0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 8.922997949412093e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_encode",
+          "label": "1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.0585001291474327e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_encode",
+          "label": "2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 6.029000360285863e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_encode",
+          "label": "3",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 9.714000043459237e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_encode",
+          "label": "4",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 6.880000000819564e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_decode_rebuild",
+          "label": "0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 3.6444002034841105e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_decode_rebuild",
+          "label": "1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.2087999493815005e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_decode_rebuild",
+          "label": "2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 8.071998308878392e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_decode_rebuild",
+          "label": "3",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 8.293001883430406e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "binary_decode_rebuild",
+          "label": "4",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 8.161998266587034e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "initial_state_restore",
+          "label": "empty",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.073000359814614e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "forward:0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 7.301001460291445e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "forward:1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 3.3150026865769178e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "forward:2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.4030014174059033e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "forward:3",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 1.862998033175245e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "forward:4",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 3.1239978852681816e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "reverse:0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.4040018615778536e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "reverse:1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.253000275231898e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "reverse:2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.3740030883345753e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "reverse:3",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.182998287025839e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "withdrawal:0",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.963999577332288e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "withdrawal:1",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.6840025384444743e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "family": "ledger_apply",
+          "label": "withdrawal:2",
+          "self_cpu_seconds": 0.0,
+          "trace": {
+            "api": "synthetic_mock",
+            "completed": true,
+            "status": "completed"
+          },
+          "wall_seconds": 2.9339971661102027e-06
+        }
+      ],
+      "api_counts": {
+        "binary_decode_rebuild": {
+          "attempted": 5,
+          "completed": 5
+        },
+        "binary_encode": {
+          "attempted": 5,
+          "completed": 5
+        },
+        "context_parse": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "initial_state_restore": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "ledger_apply": {
+          "attempted": 12,
+          "completed": 12
+        },
+        "legacy_message_restore": {
+          "attempted": 5,
+          "completed": 5
+        }
+      },
+      "artifacts": [
+        {
+          "attempted": true,
+          "bytes": 16,
+          "completed": true,
+          "mode": "0o600",
+          "name": "CONTEXT_BOOTSTRAP.private.json",
+          "sha256": "ffbc2dfc402782325da71132100e74ff511d1585dd80e4ea196ed4bcace3fef2"
+        },
+        {
+          "attempted": true,
+          "bytes": 24,
+          "completed": true,
+          "mode": "0o600",
+          "name": "MESSAGE_0.private.hac",
+          "sha256": "f22d95a904c19871d2c1e81f3317c14a3f769f68583a0a444f5d8ff5830d98a0"
+        },
+        {
+          "attempted": true,
+          "bytes": 24,
+          "completed": true,
+          "mode": "0o600",
+          "name": "MESSAGE_1.private.hac",
+          "sha256": "18fe33126d6f96a0401a16e396c1bea65c6cf4a779e251959700c3f266229948"
+        },
+        {
+          "attempted": true,
+          "bytes": 24,
+          "completed": true,
+          "mode": "0o600",
+          "name": "MESSAGE_2.private.hac",
+          "sha256": "82799112ebc5818cc8f7b2912ea409b9a0bd20cf169985bc91852aa93acdd4f9"
+        },
+        {
+          "attempted": true,
+          "bytes": 24,
+          "completed": true,
+          "mode": "0o600",
+          "name": "MESSAGE_3.private.hac",
+          "sha256": "80b30fbab3baf593d0205b10afffb6d5e75cdd041f67c179986e05e0f6e285e0"
+        },
+        {
+          "attempted": true,
+          "bytes": 27,
+          "completed": true,
+          "mode": "0o600",
+          "name": "MESSAGE_4.private.hac",
+          "sha256": "9f4810c676773b24a63ed30840dd02c6ed6c480de94018b397e4d56ab7361a6b"
+        },
+        {
+          "attempted": true,
+          "bytes": 39,
+          "completed": true,
+          "mode": "0o600",
+          "name": "FORWARD_STATE.private.json",
+          "sha256": "663371e6b9a22e1ffc85484bb71bcf2b8d06053200b1af8b164913bf4ba00177"
+        },
+        {
+          "attempted": true,
+          "bytes": 40,
+          "completed": true,
+          "mode": "0o600",
+          "name": "WITHDRAWAL_STATE.private.json",
+          "sha256": "e17546673d7d908404c2c1c3370ba3e8d84cc273af6eeb54bef8c918c391fdb0"
+        }
+      ],
+      "bootstrap_reads": [],
+      "candidate_constructions": 0,
+      "comparisons": [
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "message_0_exact_wire_and_object",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.9547998817870393e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "message_1_exact_wire_and_object",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.0215000656899065e-05
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "message_2_exact_wire_and_object",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.282000635517761e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "message_3_exact_wire_and_object",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 7.72099883761257e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "message_4_exact_wire_and_object",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.903996786102653e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "forward:3_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.2919990695081651e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "forward:4_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.510032785125077e-07
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "reverse:3_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.310001481324434e-07
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "withdrawal:0_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 7.310009095817804e-07
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "withdrawal:1_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.410009518731385e-07
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "withdrawal:2_old_sealed_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 5.609981599263847e-07
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "forward_reverse_immutable_state",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 1.3119970390107483e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "equal": true,
+          "label": "immutable_initial_state_preserved",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 5.7390025176573545e-06
+        }
+      ],
+      "experiment_attempts": 0,
+      "experiment_completions": 0,
+      "file_reads_attempted": 0,
+      "file_reads_completed": 0,
+      "final_states": {
+        "forward": {
+          "bytes": 39,
+          "sha256": "663371e6b9a22e1ffc85484bb71bcf2b8d06053200b1af8b164913bf4ba00177"
+        },
+        "withdrawal": {
+          "bytes": 40,
+          "sha256": "e17546673d7d908404c2c1c3370ba3e8d84cc273af6eeb54bef8c918c391fdb0"
+        }
+      },
+      "fixed_plan": {
+        "binary_decodes_with_rebuild": 5,
+        "binary_encodes": 5,
+        "forward_indices": [
+          0,
+          1,
+          2,
+          3,
+          2
+        ],
+        "immutable_ledger_transitions": 12,
+        "reverse_indices": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "unique_additions": 4,
+        "unique_removals": 1,
+        "withdrawal_indices": [
+          4,
+          1,
+          4
+        ]
+      },
+      "instrumented_binding_read_bytes": 0,
+      "metadata_parse_attempts": 0,
+      "metadata_parse_completions": 0,
+      "model_forwards": 0,
+      "new_envelope_batch_preparations": 0,
+      "optimizer_calls": 0,
+      "phases": [],
+      "physical_io_bytes": null,
+      "physical_network_experiments": 0,
+      "private_JSON_parse_attempts": 0,
+      "private_JSON_parse_completions": 0,
+      "qualification_scope": "mocked conversion and ledger APIs; not a codec data/compression result",
+      "read_accounting_scope": "instrumented explicit byte reads only; Python imports and OS cache traffic excluded",
+      "schema": "hepta.compact-wire.readonly-result.v1",
+      "serialization_cost": [
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "initial_state_hash",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.773000445216894e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "forward:3",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 8.392002200707793e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "forward:4",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.7399996623862535e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "reverse:3",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.810001650592312e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "withdrawal:0",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.709997251164168e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "withdrawal:1",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 6.971000402700156e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "withdrawal:2",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 5.827998393215239e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "forward_final_wire",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 5.648002115776762e-06
+        },
+        {
+          "attempted": true,
+          "completed": true,
+          "label": "withdrawal_final_wire",
+          "self_cpu_seconds": 0.0,
+          "wall_seconds": 7.039998308755457e-06
+        }
+      ],
+      "status": "running",
+      "transition_events": {
+        "forward": [
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 0,
+            "offset": 0
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 1,
+            "offset": 1
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 2,
+            "offset": 2
+          },
+          {
+            "after_state_sha256": "663371e6b9a22e1ffc85484bb71bcf2b8d06053200b1af8b164913bf4ba00177",
+            "attempted": true,
+            "completed": true,
+            "message_index": 3,
+            "offset": 3
+          },
+          {
+            "after_state_sha256": "663371e6b9a22e1ffc85484bb71bcf2b8d06053200b1af8b164913bf4ba00177",
+            "attempted": true,
+            "completed": true,
+            "message_index": 2,
+            "offset": 4
+          }
+        ],
+        "reverse": [
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 3,
+            "offset": 0
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 2,
+            "offset": 1
+          },
+          {
+            "attempted": true,
+            "completed": true,
+            "message_index": 1,
+            "offset": 2
+          },
+          {
+            "after_state_sha256": "663371e6b9a22e1ffc85484bb71bcf2b8d06053200b1af8b164913bf4ba00177",
+            "attempted": true,
+            "completed": true,
+            "message_index": 0,
+            "offset": 3
+          }
+        ],
+        "withdrawal": [
+          {
+            "after_state_sha256": "e17546673d7d908404c2c1c3370ba3e8d84cc273af6eeb54bef8c918c391fdb0",
+            "attempted": true,
+            "completed": true,
+            "message_index": 4,
+            "offset": 0
+          },
+          {
+            "after_state_sha256": "e17546673d7d908404c2c1c3370ba3e8d84cc273af6eeb54bef8c918c391fdb0",
+            "attempted": true,
+            "completed": true,
+            "message_index": 1,
+            "offset": 1
+          },
+          {
+            "after_state_sha256": "e17546673d7d908404c2c1c3370ba3e8d84cc273af6eeb54bef8c918c391fdb0",
+            "attempted": true,
+            "completed": true,
+            "message_index": 4,
+            "offset": 2
+          }
+        ]
+      },
+      "wire_sizes": {
+        "comparison_scope": "logical payloads only; no transport framing, no physical network",
+        "context_bootstrap_sha256": "ffbc2dfc402782325da71132100e74ff511d1585dd80e4ea196ed4bcace3fef2",
+        "five_packet_bytes": 123,
+        "five_packets_plus_one_context_bytes": 139,
+        "four_add_packet_bytes": 96,
+        "four_add_plus_one_context_bytes": 112,
+        "original_four_canonical_JSON_message_bytes": 1000,
+        "original_two_C_D_array_storage_bytes": 64,
+        "packet_bytes_by_index": [
+          24,
+          24,
+          24,
+          24,
+          27
+        ],
+        "removal_packet_bytes": 27,
+        "shared_context_bootstrap_bytes": 16
+      }
+    }
+  ]
+}

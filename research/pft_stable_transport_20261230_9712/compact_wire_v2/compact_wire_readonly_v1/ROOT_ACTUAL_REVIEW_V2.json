@@ -1,0 +1,91 @@
+{
+  "claim_scope": "Exact logical wire/state equivalence and measured local conversion cost; no physical network or end-to-end training speed claim.",
+  "freeze_sha256": "178d12270a2ad48537a6e101bb77572e69a454eb212db70825bee7ff49d9ffec",
+  "frozen_entry_identity_checks": {
+    "checked": 63,
+    "matched": 63
+  },
+  "planned_actual": {
+    "CPU_affinity": 1,
+    "NPZ_reads": 0,
+    "address_space_bytes": 536870912,
+    "automatic_retry": false,
+    "binary_decodes": 5,
+    "binary_encodes": 5,
+    "candidate_constructions": 0,
+    "exact_comparisons": 13,
+    "ledger_applies": 12,
+    "model_forwards": 0,
+    "optimizer_calls": 0,
+    "output_directory": "/dev/shm/pft971240-global-20261231/compact_wire_actual_v1",
+    "physical_network_experiments": 0,
+    "private_JSON_documents_parsed": 4,
+    "wall_seconds": 180
+  },
+  "qualification_inherited": {
+    "new_cleanup_cases": 6,
+    "new_cleanup_passed": 6,
+    "old_binding_cases_rerun": 0,
+    "old_codec_cases_rerun": 0,
+    "old_ledger_cases_rerun": 0,
+    "original_binding_cases": 16,
+    "original_binding_passed": 16
+  },
+  "review_execution": {
+    "NPZ_reads": 0,
+    "actual_private_JSON_parses": 0,
+    "codec_calls": 0,
+    "ledger_applies": 0,
+    "tests": 0
+  },
+  "review_findings": [
+    "V1 exception/timeout cleanup lacked bounded terminal reap; the historical V1 remains unchanged and is not the actual entry.",
+    "V2 finally attempts owned-child terminal observation, one kill only if needed and bounded wait4 even after ProcessLookupError.",
+    "Cleanup terminal and normal completion are distinct; a cleanup-observed exit 0 after monitoring failure cannot pass the actual result gate.",
+    "Unknown complete CPU/RSS remain null, with observed usage separately labeled. Actual child calls no external descendants.",
+    "The fixed five encodes/decodes and twelve applications use immutable cached decoded messages; thirteen exact comparisons connect to sealed prior state identities.",
+    "Metadata and qualified sources are checked before the four private document parses, and all bound bytes are rechecked afterward. NPZ paths are excluded.",
+    "Codec bytes preserve exact canonical rational envelopes and original tombstones; context bootstrap and decode/apply cost are separately reported."
+  ],
+  "reviewer": "root",
+  "schema": "hepta.compact-wire.root-actual-review.v2",
+  "source_review": {
+    "build_wire_profile_v1.py": {
+      "bytes": 4763,
+      "sha256": "c87b565ca0a60c015712bc2437963917e4aa23a11e3978e4698d21c4815f1708"
+    },
+    "qualify_operator_cleanup_v2.py": {
+      "bytes": 5194,
+      "sha256": "7466d3965318a95f4ce75dd04f72f8ed2701a73a2d7538283a0d5c3f55cda1d8"
+    },
+    "run_wire_instance.py": {
+      "bytes": 11253,
+      "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+    },
+    "run_wire_operator_v2.py": {
+      "bytes": 10029,
+      "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+    },
+    "test_operator_cleanup_v2.py": {
+      "bytes": 11178,
+      "sha256": "1afddb910c9fcdbc344205eb4a41da5db316d8ea232d7a9fc218efccebf51a02"
+    },
+    "test_wire_bindings_v1.py": {
+      "bytes": 18200,
+      "sha256": "0da69c426134eb7255693027ec7313f4257d6147c563ff87627d48f365b98868"
+    },
+    "wire_bindings.py": {
+      "bytes": 11465,
+      "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+    },
+    "wire_operations.py": {
+      "bytes": 8656,
+      "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "status": "accepted_for_one_readonly_actual"
+}

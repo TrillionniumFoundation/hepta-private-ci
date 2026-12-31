@@ -1,0 +1,897 @@
+{
+  "actual_NPZ_reads": 0,
+  "actual_codec_calls": 0,
+  "actual_private_JSON_reads": 0,
+  "actual_runner_processes_started": 0,
+  "candidate_constructions": 0,
+  "cases": [
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/start_failure/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/start_failure/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [],
+      "mock_wait4_calls": [],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_error": "synthetic Popen failure",
+        "child_error_type": "OSError",
+        "child_handle_available": false,
+        "child_started": false,
+        "child_terminal_received": false,
+        "child_wait_completed_normally": false,
+        "cleanup_attempted": false,
+        "cleanup_completed": false,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 0,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 0,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 0,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 0,
+        "cleanup_wait4_returned": 0,
+        "complete_child_cost_available": true,
+        "distinct_binding_pathnames": 5,
+        "error": "child did not terminate normally and successfully",
+        "error_type": "BindingError",
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 180
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 2324,
+        "operator_self_cpu_seconds": 0.0008033199999999963,
+        "optimizer_calls": 0,
+        "physical_network_experiments": 0,
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "failed",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 40,
+        "whole_child_tree_cpu_seconds": 0.375,
+        "whole_child_tree_wall_seconds": 0.00015608000103384256,
+        "whole_operator_wall_seconds": 0.0014804570018895902
+      },
+      "scenario": "start_failure",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.004803828999999982,
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 3900, \"sha256\": \"f002e8b6d0bb1fa401d1e888bb33c5a2ce7ed1ce52eb78032f1c921a9f35d94b\"}}\n",
+      "wall_seconds": 0.0033938109991140664
+    },
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/normal_terminal/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/normal_terminal/output/audit/WIRE_PUBLIC_RESULTS.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/normal_terminal/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [],
+      "mock_wait4_calls": [
+        [
+          43210,
+          1
+        ]
+      ],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_exit_code": 0,
+        "child_handle_available": true,
+        "child_pid": 43210,
+        "child_started": true,
+        "child_terminal_received": true,
+        "child_wait_completed_normally": true,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 0,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 0,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 0,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 0,
+        "cleanup_wait4_returned": 0,
+        "complete_child_cost_available": true,
+        "distinct_binding_pathnames": 5,
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 180
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 0.05,
+          "cpu_user_seconds": 0.2,
+          "peak_rss_kib": 1234
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 3109,
+        "operator_self_cpu_seconds": 0.003133172999999989,
+        "optimizer_calls": 0,
+        "physical_network_experiments": 0,
+        "public": {
+          "bytes": 785,
+          "sha256": "a42c8177e5da6f3f2c92a6fb99de27df2cfff4582c7abf623582f52ff122fe0a"
+        },
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "passed",
+        "terminal_observed_stage": "normal_wait_loop",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 1234,
+        "whole_child_tree_cpu_seconds": 0.25,
+        "whole_child_tree_wall_seconds": 0.00041026400140253827,
+        "whole_operator_wall_seconds": 0.001627613997698063
+      },
+      "scenario": "normal_terminal",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.003133172999999989,
+      "stdout": "{\"status\": \"passed\", \"receipt\": {\"bytes\": 4052, \"sha256\": \"ae27075bb3cbba0e60cdb8a632f4a2a72890e3ee822d3b424ae60e139562ae96\"}}\n",
+      "wall_seconds": 0.00303265000184183
+    },
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/monitor_error_live/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/monitor_error_live/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "mock_wait4_calls": [
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ]
+      ],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_error": "synthetic monitor error",
+        "child_error_type": "OSError",
+        "child_exit_code": -9,
+        "child_handle_available": true,
+        "child_pid": 43210,
+        "child_started": true,
+        "child_terminal_received": true,
+        "child_wait_completed_normally": false,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 1,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 1,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 1,
+        "cleanup_wait4_returned": 1,
+        "complete_child_cost_available": true,
+        "distinct_binding_pathnames": 5,
+        "error": "child did not terminate normally and successfully",
+        "error_type": "BindingError",
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "hard_termination_confirmed": true,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 180
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 0.05,
+          "cpu_user_seconds": 0.2,
+          "peak_rss_kib": 1234
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 2324,
+        "operator_self_cpu_seconds": 0.0,
+        "optimizer_calls": 0,
+        "partial_child_work_may_be_unknown": true,
+        "physical_network_experiments": 0,
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "failed",
+        "terminal_observed_stage": "cleanup_bounded_reap",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 1234,
+        "whole_child_tree_cpu_seconds": 0.25,
+        "whole_child_tree_wall_seconds": 0.0002510900012566708,
+        "whole_operator_wall_seconds": 0.0012714900003629737
+      },
+      "scenario": "monitor_error_live",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.0,
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 4179, \"sha256\": \"ef5768038c13bad0d8a1a1f24c4cad91e7cc8ee11e88c28e9ccb215b6adbe4eb\"}}\n",
+      "wall_seconds": 0.0025818969988904428
+    },
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/monitor_error_already_exited/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/monitor_error_already_exited/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [],
+      "mock_wait4_calls": [
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ]
+      ],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_error": "synthetic monitor error",
+        "child_error_type": "OSError",
+        "child_exit_code": 0,
+        "child_handle_available": true,
+        "child_pid": 43210,
+        "child_started": true,
+        "child_terminal_received": true,
+        "child_wait_completed_normally": false,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 0,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 1,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 0,
+        "cleanup_wait4_returned": 0,
+        "complete_child_cost_available": true,
+        "distinct_binding_pathnames": 5,
+        "error": "child did not terminate normally and successfully",
+        "error_type": "BindingError",
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "hard_termination_confirmed": false,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 180
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 0.05,
+          "cpu_user_seconds": 0.2,
+          "peak_rss_kib": 1234
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 2324,
+        "operator_self_cpu_seconds": 0.0,
+        "optimizer_calls": 0,
+        "physical_network_experiments": 0,
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "failed",
+        "terminal_observed_stage": "cleanup_initial_poll",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 1234,
+        "whole_child_tree_cpu_seconds": 0.25,
+        "whole_child_tree_wall_seconds": 0.00018422100038151257,
+        "whole_operator_wall_seconds": 0.0012848000005760696
+      },
+      "scenario": "monitor_error_already_exited",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.004002500999999992,
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 4135, \"sha256\": \"912473b1cc7a0ffc0af2933ed88f9f7a024e79ada8745306ad86a2761be11d5c\"}}\n",
+      "wall_seconds": 0.0025216280009772163
+    },
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/wall_timeout_kill_race/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/wall_timeout_kill_race/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "mock_wait4_calls": [
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ]
+      ],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_error": "owned child exceeded wall limit",
+        "child_error_type": "TimeoutError",
+        "child_exit_code": 0,
+        "child_handle_available": true,
+        "child_pid": 43210,
+        "child_started": true,
+        "child_terminal_received": true,
+        "child_wait_completed_normally": false,
+        "cleanup_attempted": true,
+        "cleanup_completed": true,
+        "cleanup_errors": [],
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": true,
+        "cleanup_reap_completed": 1,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 1,
+        "cleanup_wait4_returned": 1,
+        "complete_child_cost_available": true,
+        "distinct_binding_pathnames": 5,
+        "error": "child did not terminate normally and successfully",
+        "error_type": "BindingError",
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "hard_termination_confirmed": false,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 0
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "observed_wait4_usage": {
+          "cpu_system_seconds": 0.05,
+          "cpu_user_seconds": 0.2,
+          "peak_rss_kib": 1234
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 2324,
+        "operator_self_cpu_seconds": 0.003997244000000011,
+        "optimizer_calls": 0,
+        "partial_child_work_may_be_unknown": true,
+        "physical_network_experiments": 0,
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "failed",
+        "terminal_observed_stage": "cleanup_bounded_reap",
+        "terminal_unknown": false,
+        "waited_process_peak_rss_kib": 1234,
+        "wall_timeout": true,
+        "whole_child_tree_cpu_seconds": 0.25,
+        "whole_child_tree_wall_seconds": 0.00027524499819264747,
+        "whole_operator_wall_seconds": 0.001260232998902211
+      },
+      "scenario": "wall_timeout_kill_race",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.003997244000000011,
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 4230, \"sha256\": \"b229762b57ad023b45b433a1c07c4ba6d302b4da71f92b6f50ace5f816a03260\"}}\n",
+      "wall_seconds": 0.0026126420016225893
+    },
+    {
+      "explicit_read_paths": [
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/cleanup_unknown/SYNTHETIC_FREEZE.json",
+        "/dev/shm/pft971240-global-20261231/compact_wire_readonly_v1/cleanup_qualification_v2/synthetic/cleanup_unknown/SYNTHETIC_FREEZE.json"
+      ],
+      "mock_kills": [
+        [
+          43210,
+          9
+        ]
+      ],
+      "mock_wait4_calls": [
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ],
+        [
+          43210,
+          1
+        ]
+      ],
+      "passed": true,
+      "receipt": {
+        "NPZ_reads": 0,
+        "binding_aliases": {},
+        "binding_key_count": 5,
+        "candidate_constructions": 0,
+        "child_attempted": true,
+        "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+        "child_error": "owned child exceeded wall limit",
+        "child_error_type": "TimeoutError",
+        "child_handle_available": true,
+        "child_pid": 43210,
+        "child_started": true,
+        "child_terminal_received": false,
+        "child_wait_completed_normally": false,
+        "cleanup_attempted": true,
+        "cleanup_completed": false,
+        "cleanup_errors": [
+          {
+            "error": "synthetic kill refused",
+            "error_type": "PermissionError",
+            "stage": "kill"
+          }
+        ],
+        "cleanup_kill_attempted": 1,
+        "cleanup_kill_sent": 0,
+        "cleanup_poll_attempted": 1,
+        "cleanup_poll_cap": 1000,
+        "cleanup_poll_completed": 1,
+        "cleanup_process_group_missing": false,
+        "cleanup_reap_completed": 0,
+        "cleanup_timeout_seconds": 5.0,
+        "cleanup_wait4_attempted": 2,
+        "cleanup_wait4_returned": 2,
+        "complete_child_cost_available": false,
+        "distinct_binding_pathnames": 5,
+        "error": "child did not terminate normally and successfully",
+        "error_type": "BindingError",
+        "file_reads_attempted": 10,
+        "file_reads_completed": 10,
+        "freeze_expected": "05ac0bc5b6e7193200572ca9e0a984fe0d1b57a66bf0f05356ec67e54b9cd83e",
+        "freeze_unchanged": true,
+        "hard_termination_confirmed": false,
+        "instrumented_binding_read_bytes": 93390,
+        "limits": {
+          "CPU_hard_seconds": 181,
+          "CPU_soft_seconds": 180,
+          "address_space_bytes": 536870912,
+          "nice_increment": 15,
+          "numerical_threads": 1,
+          "per_file_bytes": 8388608,
+          "single_CPU_affinity": true,
+          "wall_seconds": 0
+        },
+        "model_forwards": 0,
+        "observed_reaped_child_usage": {
+          "cpu_system_seconds": 0.125,
+          "cpu_user_seconds": 0.25,
+          "cumulative_reaped_child_peak_rss_kib": 40
+        },
+        "operator_cost_scope": "including pre/post source checks and child wait; excluding final receipt serialization",
+        "operator_metadata_bytes_read": 2324,
+        "operator_self_cpu_seconds": 0.0,
+        "optimizer_calls": 0,
+        "partial_child_work_may_be_unknown": true,
+        "physical_network_experiments": 0,
+        "schema": "hepta.compact-wire.readonly-operator.v2",
+        "source_after": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_before": {
+          "run_wire_instance.py": {
+            "bytes": 11253,
+            "sha256": "2411caa9c77ea95333274537349660c86906e8a5d9b0b2bad27d3a5d053e95ab"
+          },
+          "run_wire_operator_v2.py": {
+            "bytes": 10029,
+            "sha256": "5905cbef0ae884234161605f7fc829ed26b0e4fbe33066d4a99524eacd2302c8"
+          },
+          "wire_bindings.py": {
+            "bytes": 11465,
+            "sha256": "b726a20a1c9315b6dda9e49f161a525e1da71b6e6068b1b0b63af2c467c25eca"
+          },
+          "wire_operations.py": {
+            "bytes": 8656,
+            "sha256": "5bf11658a1f11e29ad745651e5bd2fc20aceea36d9b6251e054e5bd67ceb98c4"
+          },
+          "wire_process_cleanup_v2.py": {
+            "bytes": 5292,
+            "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+          }
+        },
+        "source_errors_after": {},
+        "source_errors_before": {},
+        "sources_unchanged": true,
+        "status": "failed",
+        "terminal_unknown": true,
+        "waited_process_peak_rss_kib": null,
+        "wall_timeout": true,
+        "whole_child_tree_cpu_seconds": null,
+        "whole_child_tree_wall_seconds": 0.00018356999862589873,
+        "whole_operator_wall_seconds": 0.0012001139984931797
+      },
+      "scenario": "cleanup_unknown",
+      "scope": "full operator main with mock owned child",
+      "self_cpu_seconds": 0.0,
+      "stdout": "{\"status\": \"failed\", \"receipt\": {\"bytes\": 4138, \"sha256\": \"d50137e7d92fb7fde34e86eaff2ed05af73e06af7010755352614636a8ba8b65\"}}\n",
+      "wall_seconds": 0.0023780170013196766
+    }
+  ],
+  "cost": {
+    "self_cpu_seconds": 0.015936746999999973,
+    "self_peak_rss_kib": 22720,
+    "wall_seconds": 0.016581785999733256
+  },
+  "mock_Popen_calls": 6,
+  "mock_main_calls": 6,
+  "model_forwards": 0,
+  "named_cases": 6,
+  "named_passed": 6,
+  "old_16_binding_cases_rerun": 0,
+  "old_codec_cases_rerun": 0,
+  "old_ledger_cases_rerun": 0,
+  "optimizer_calls": 0,
+  "physical_network_experiments": 0,
+  "schema": "hepta.compact-wire.operator-cleanup-controls.v2",
+  "status": "passed"
+}
