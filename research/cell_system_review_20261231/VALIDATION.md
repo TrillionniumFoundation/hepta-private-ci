@@ -378,3 +378,13 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 同期主干在b661906f242dd0f88483f1b4da2d0c66c08b370f发布[TV24原件与接受](../ndu_portfolio_continuation_20261229/tv24_actual_v1/README_ZH.md)及[two-moment/TV104普通测试原件](../ndu_portfolio_continuation_20261229/ordinary_two_moment_tv104_actual_v1/README_ZH.md)。ROOT本次全文读两份README、两份实际接受及TV24冻结协议，不声称再次核完其全部归档。
 
 原接受记录：TV24唯一一次24候选调用（10返回、14拒绝）和10独立参考调用，精确CDF资格通过；两套ordinary tests分别8/8通过。原静态API位置计数没有新增动态计量，保持原范围。TV24的global_coupled_row_extrema、natural_calibration、net_natural_utility_improvement仍为null；这些新增有限数学结果没有关闭普通Cell真实NDU消费或系统RSI。原NDU V5 gap报告仍是固定8774b736的历史范围，不把后来TV24成功写成其22+8资格已执行。
+
+## 32. 有限观察的原预算/时钟接线与集成候选
+
+固定d951的[预算/时钟报告](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)核对33个来源并区分全文、关键路径和仅入口定位；0科学、0模型、0native、0provider、0Rust编译/测试。现有AuthBusAuthorityHost已实现额度守恒、精确重试、派发围栏、未知占额、认证结算和重启恢复；Bao真实消费者证明该链可组合。当前未闭合的是已注册观察来源/decoder、原terminal到有效符号、以及同一原owner内的持久化消费，不是重造预算账户。
+
+成功观察h、尝试A、认证费用C、未决P/预留R、绝对D和时钟epoch分别绑定。收费失败也能Completed；Settled计数不能作为成功S。ProgramCell无匹配仍返回Ok并产生checkpoint，activation状态段可非零，不能据此声称前置拒绝。报告中的新成功槽位不变量和十项退出测试均属待接线合同，不算执行。
+
+三个未合并源码候选按各自固定head保留：PR8916 c8ea58d13037de322383c1380ee290b516aa3ade（4测试），PR8918 2ae29c0216dc18a16a35a51713df8589b880a835（2portable+6Linux测试），PR8919 23e8fb29c3aa42a39e4355f886eb11e40f3fb220（6portable测试）。2026-12-31 23:33 UTC各原blocking-ci仍queued：53048257875、53051483555、53054664040。无重派/取消、无Rust或格式门通过声明。新Stage12 R1完成production、测试、4原文件补丁和原语义的独立静审及10件完整读回；未用静审替代编译。
+
+总审计第11节另记录并发18a7c41的NDU V6：旧四模态JointOwner实际事务与新只读family、有号DAG源码分别保留资格。读取并发报告不产生新的模型或native执行。原private运行回执已在Library同一文件第3版保留，75个旧成员逐字不变，加原有限额度执行回执和公开发布/CI观察；未把私有原件推到Git。

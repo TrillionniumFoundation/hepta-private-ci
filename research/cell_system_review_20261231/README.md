@@ -141,3 +141,9 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 [停止场接口核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)区分64位重新求解loader、32位stored-Bellman核验loader，以及独立finite-utility派生。源/runtime、wire、预算和状态合同不能互换；构造、加载、forward、observe成本分别计量。中央导航已澄清归档v1–v3的历史范围，不删除冻结源码或沿用他者资格。
 
 有限额度在固定d6c847e的20件发布材料已全部回读：19文本逐字一致，1,049,963字节原ZIP按base64路径逐字节一致，[ZIP回读记录](../hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)保留原SHA256，科学执行仍为首次一次。
+
+## 有限观察的真实预算接口与三项集成候选
+
+[总审计第11节](CELL_SYSTEM_REVIEW_ZH.md)接续有限额度6328检查、536状态及全部20件发布读回，归并三个源码候选：[Objective真实输入PR8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)、[typed/split Reader PR8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)、[current-cut聚合PR8919](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8919)。2026-12-31 23:33 UTC原CI仍queued，三者不在Rust已编译资格内。Stage12的[独审](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/23e8fb29c3aa42a39e4355f886eb11e40f3fb220/research/cell_system_review_20261231/STAGE12_R1_INDEPENDENT_REVIEW_ZH.md)保留6个portable测试的未执行状态。
+
+[有限观察预算/时钟审查](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)及[33源索引](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_SOURCE_INDEX.json)确认已有AuthBus预算owner，定位有效观察接受关系的缺口。费用结算、成功观察数、尝试、pending及绝对deadline分别保留；Program no-match不是派发前拒绝。新分析不创建第二个owner，也不新增科学或native执行。[验证第32节](VALIDATION.md)说明当前状态。
