@@ -4,6 +4,9 @@ from fractions import Fraction
 import hashlib
 import json
 
+# Bounds from the declared canonical gene/state fields: <= 1,050,648 / 1,257,605 bytes.
+MAX_SERIALIZED_BYTES = 1 << 21
+
 def canonical(value):
     return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
 
@@ -156,7 +159,9 @@ class Memory:
 def restore(gene,data,*,expected_state,expected_cursor):
     if expected_cursor is not None:
         integer(expected_cursor,0,2**63-1)
-    if type(gene) is not Gene or type(data) is not bytes or sha(data)!=digest_label(expected_state):
+    if (type(gene) is not Gene or type(data) is not bytes
+            or not 0 < len(data) <= MAX_SERIALIZED_BYTES
+            or sha(data)!=digest_label(expected_state)):
         raise ValueError("external state identity mismatch")
     obj=json.loads(data)
     if type(obj) is not dict or set(obj)!={"schema","gene","rows"}:
@@ -174,7 +179,8 @@ def restore(gene,data,*,expected_state,expected_cursor):
     return state
 
 def restore_gene(data,*,expected_identity):
-    if type(data) is not bytes or sha(data)!=digest_label(expected_identity):
+    if (type(data) is not bytes or not 0 < len(data) <= MAX_SERIALIZED_BYTES
+            or sha(data)!=digest_label(expected_identity)):
         raise ValueError("external gene identity mismatch")
     obj=json.loads(data)
     if type(obj) is not dict or obj.get("schema")!="hepta.authored-clock-memory-gene.v1":

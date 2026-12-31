@@ -74,6 +74,14 @@ def parse_output(data):
             or row["reason"] not in L.REASONS or row["action"]>2 or row["rank"]>=L.ROWS[row["depth"]]
             or row["total"]!=sum(row["masses"]) or row["scale"]<1):
             raise ValueError("invalid frame structure")
+        reason=row["reason"]
+        if ((reason==1 and (row["total"]!=0 or row["action"]!=0))
+            or (reason==2 and row["depth"]!=0)
+            or (reason>=3 and row["depth"]==0)
+            or (reason==3 and (not prune or row["action"]==2))
+            or (reason in (5,7) and row["action"]==2)
+            or (reason in (4,6) and row["action"]!=2)):
+            raise ValueError("reason conflicts with returned frame or query fields")
         if row["action"]<2:
             if row["rank"]!=row["action"] or row["children"]!=[0xffffffff]*2:raise ValueError("terminal rank differs")
             row["children"]=None
