@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.theta-q48.f64-domain-counterexample.v1",
+  "source_and_image_sha256": {
+    "reproduce_f64_boundary.py": "b4502fbd63c31b08076fca97f83628d9676887183c9f894b0c15470f7d1569c8",
+    "inference_adapter.py": "c8c05c011675e790ba0826a9e9c7e8f19179f34f5d92794754b6933619ad12a6",
+    "theta_mode.so": "a2d1a32490b4286f2cad05c277a6df31de977c4e1de32a6194dda2472ee406a1"
+  },
+  "reproduced": true,
+  "rate": 0.000183060776177691,
+  "dt": 1.4555467942045652e-11,
+  "decay_word": 281474976710655,
+  "gain_word": 4097,
+  "drive_words": [
+    281337571303426,
+    281474976710656
+  ],
+  "initial_word": 1152921504606846976,
+  "exact_native_words": [
+    1152921504606846975,
+    1152921504606846976
+  ],
+  "exact_native_calls": 2,
+  "f64_adapter_monolithic_final": 4096.0,
+  "f64_adapter_calls": 3,
+  "f64_exported_prefix_state": 4096.0,
+  "f64_requantized_prefix_word": 1152921504606846976,
+  "export_word_delta": 1,
+  "recovered_next_word_if_called": 1152921504606846977,
+  "continuation_rejected_before_native_call": true,
+  "rejection": "native memory next quantized state exceeds its bound",
+  "scope": "Counterexample: small F64 state error can change bounded-profile acceptance; old source unchanged.",
+  "sources_unchanged": true
+}
