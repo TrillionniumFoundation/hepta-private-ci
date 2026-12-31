@@ -70,6 +70,7 @@ impl Error for NativeAbiError {}
     feature = "tabular-statistics",
     feature = "cognitive-learned-order",
     feature = "tabular-grid-lookup",
+    feature = "joint-action-table-owner",
     feature = "memory-candidate-admission",
     feature = "memory-engram-resource-budget",
     feature = "memory-engram-expansion",
@@ -863,3 +864,8 @@ pub use timestamp_format::timestamp_format;
 mod timestamp_calendar;
 #[cfg(feature = "timestamp-calendar")]
 pub use timestamp_calendar::timestamp_calendar;
+
+#[cfg(feature = "joint-action-table-owner")]
+mod joint_action_table_owner;
+#[cfg(feature = "joint-action-table-owner")]
+pub use joint_action_table_owner::joint_action_table_owner;

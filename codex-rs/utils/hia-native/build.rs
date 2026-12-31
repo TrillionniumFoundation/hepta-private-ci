@@ -104,6 +104,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_SQLITE_RECONCILE_TRANSACTION").is_some() {
         link_native("sqlite_reconcile_transaction");
     }
+    if std::env::var_os("CARGO_FEATURE_JOINT_ACTION_TABLE_OWNER").is_some() {
+        link_native("joint_action_table_owner");
+    }
     if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
         link_native("tabular_grid_lookup");
     }
