@@ -1,0 +1,69 @@
+{
+  "reviewer": "/root/wsp_research",
+  "files_modified": false,
+  "sha256": {
+    "CIRCUIT_SYSTEM_DESIGN_ZH.md": "ce07d173f14007f11d71f52c87908a155e72e82aad82ff689188e0d0df0f6f08",
+    "wsp_research_notes.md": "92da69e62f51a8b645a1ab4a193f71308c3515363222bbb6e0adffc8a38f5b87"
+  },
+  "status": "C1_C2_C3_fixed_and_rechecked",
+  "corrections": [
+    {
+      "id": "C1",
+      "location": "design section 3",
+      "issue": "Bounded calls per edge does not imply kr messages.",
+      "fix": "Use k*r*c for at most c calls per edge; kr requires c=1."
+    },
+    {
+      "id": "C2",
+      "location": "design section 2",
+      "issue": "Nonnegative sample weights are missing from unique-optimum conditions.",
+      "fix": "Add omega>=0 and common feature/target coordinates, W0 and Lambda; equivalently require Lambda+sum(S) positive definite."
+    },
+    {
+      "id": "C3",
+      "location": "notes 12/30 Systematic Study row",
+      "issue": "Not every measured task is worse than BP.",
+      "fix": "Restrict underperformance to primary CIFAR10/WikiText103 metrics versus fully trained BP; add the five passage retrieval wins versus BP checkpoints matched on WikiText103 validation perplexity.",
+      "source": "https://arxiv.org/html/2612.48142v1",
+      "section": "4.3"
+    }
+  ],
+  "math_checks": {
+    "affine_circuit": "Correct for exact affine computation, fixed graph/unroll, fixed or affine initial state, before discrete decoder. Quantization, argmax/abstention, input-dependent stopping and nonlinear environment feedback are excluded.",
+    "protected_edit": "Feasibility and minimum-Frobenius formula correct for orthonormal Q.",
+    "Q24": "Correct for same input x, nearest-grid weight rounding, no overflow/saturation. Toward-zero output error <one output grid, margin>2e sufficient. Input/state quantization needs its own error term.",
+    "Gram_MiB": 128.0,
+    "symmetric_Gram_MiB": 64.015625,
+    "weights_18x4096_MiB": 0.5625
+  },
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.46094",
+      "date": "2026-12-29",
+      "status": "preprint",
+      "row": "supported; preserves distinction between compile-time writing and BP learning"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.45923",
+      "date": "2026-12-29",
+      "status": "preprint",
+      "row": "supported; perplexity gains did not transfer"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.48142",
+      "date": "2026-12-30",
+      "status": "preprint",
+      "row": "supported with C3 matched-perplexity retrieval qualification"
+    }
+  ],
+  "runtime_facts": "HIA profile and source dimension limits are separately sourced audit claims, not rerun by this reviewer.",
+  "resolved_corrections": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "final_sha256": {
+    "CIRCUIT_SYSTEM_DESIGN_ZH.md": "c91b4042f29f57a46322fd9c108363c30e6a17379164efab51f0a956a874c1b9",
+    "wsp_research_notes.md": "dd74571abab58890f70d3f6c274dfc4406c52415da4ac043caf36a933884dc4d"
+  }
+}
