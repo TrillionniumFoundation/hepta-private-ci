@@ -1,0 +1,1172 @@
+{
+  "accepted_writer_output": {
+    "binding_sha256": "c0f7c9e4ce7e2b56abf7a2fb2aa85b8d6af3efca7a18d9635f2d11588ea9e3be",
+    "host_parameter_source_id": "08316b23d6044ba127450ff148b7fb7cd7fe2b601df85ffbc45f2f171544893c",
+    "old_native_bank_eligible": false,
+    "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted",
+    "result_sha256": "0d9362d7f8e3987cbdf6437b756113d85bbb07fbb99209708bf2830aa642925f"
+  },
+  "actual_original_c_compiled": true,
+  "actual_original_editor_executed": true,
+  "all_207_fixture": {
+    "binding_sha256": "eb99e704795861a4d721f221da847e87b0cf397aab29768b6f543e90ed6dfe63",
+    "changed_f32_count": 207,
+    "full_binary_equality": true,
+    "negative_zero_subnormals_max_finite_exercised": true,
+    "old_native_bank_eligible": false,
+    "scope": "SYNTHETIC_BIT_MUTATIONS_NOT_EDITOR_TRAINING"
+  },
+  "baseline_binding": {
+    "bytes": 158188,
+    "sha256": "3bbeed6a58717cc5271f8438085099dfe376e619a7f4104e9e4dcab947aad4f5"
+  },
+  "business_adoption_allowed": false,
+  "case_count": 29,
+  "cases": [
+    {
+      "name": "actual_original_C_reproduces_pinned_binding_and_head",
+      "passed": true,
+      "scope": "real GCC and exact published constants; no phone readback"
+    },
+    {
+      "name": "actual_original_editor_generates_separate_synthetic_candidate",
+      "passed": true,
+      "scope": "real original editor; synthetic target and validation labels"
+    },
+    {
+      "name": "full_writer_CLI_compiles_original_and_candidate_and_checks_complete_ABI",
+      "passed": true,
+      "scope": "actual GCC and original editor; synthetic labels, no Android/Java qualification"
+    },
+    {
+      "name": "all_207_allowed_coefficients_roundtrip_through_real_GCC",
+      "passed": true,
+      "scope": "synthetic exact-bit edge cases; actual C export, no training claim"
+    },
+    {
+      "name": "protected_untrained_head_row_refused",
+      "passed": true,
+      "scope": "synthetic adversarial candidate/report; real writer gate"
+    },
+    {
+      "name": "protected_column_68_signed_zero_refused",
+      "passed": true,
+      "scope": "signed-zero bit difference must not pass numeric equality"
+    },
+    {
+      "name": "protected_column_69_signed_zero_refused",
+      "passed": true,
+      "scope": "signed-zero bit difference must not pass numeric equality"
+    },
+    {
+      "name": "nonfinite_candidate_refused",
+      "passed": true,
+      "scope": "synthetic infinity in allowed coordinate still refused"
+    },
+    {
+      "name": "fixed_slot_0_weight_binary_change_refused",
+      "passed": true,
+      "scope": "exact original full-binary delta validator with otherwise valid head change"
+    },
+    {
+      "name": "fixed_slot_0_bias_binary_change_refused",
+      "passed": true,
+      "scope": "exact original full-binary delta validator with otherwise valid head change"
+    },
+    {
+      "name": "fixed_slot_9_weight_binary_change_refused",
+      "passed": true,
+      "scope": "exact original full-binary delta validator with otherwise valid head change"
+    },
+    {
+      "name": "slot_9_native_bias_negative_zero_refused",
+      "passed": true,
+      "scope": "positive-zero F32 bit identity"
+    },
+    {
+      "name": "slot_10_native_bias_negative_zero_refused",
+      "passed": true,
+      "scope": "positive-zero F32 bit identity"
+    },
+    {
+      "name": "all_36_config_and_memory_F64_words_protected",
+      "passed": true,
+      "scope": "36 separate binary mutations with the valid edited head retained"
+    },
+    {
+      "name": "actual_GCC_core_config_mutation_refused",
+      "passed": true,
+      "scope": "real compiled counterexample; no source-only comparison"
+    },
+    {
+      "name": "actual_GCC_slot0_mutation_refused",
+      "passed": true,
+      "scope": "real compiled fixed-weight counterexample"
+    },
+    {
+      "name": "actual_GCC_negative_zero_bias_exits_nonzero_and_partial_export_refused",
+      "passed": true,
+      "scope": "real C exporter exit 2; partial bytes never qualify"
+    },
+    {
+      "name": "unchanged_head_is_not_a_new_candidate",
+      "passed": true,
+      "scope": "synthetic adversarial accepted-report claim; actual unchanged bytes refused"
+    },
+    {
+      "name": "actual_stored_F32_L2_budget_enforced_by_writer",
+      "passed": true,
+      "scope": "same real editor candidate against a smaller caller budget; no new training"
+    },
+    {
+      "name": "old_bank_eligibility_claim_refused",
+      "passed": true,
+      "scope": "no adoption through caller metadata"
+    },
+    {
+      "name": "caller_utility_in_edit_request_refused",
+      "passed": true,
+      "scope": "no WSP utility conversion from parameter or NPU evidence"
+    },
+    {
+      "name": "editor_report_business_authority_refused",
+      "passed": true,
+      "scope": "caller report cannot authorize phone use"
+    },
+    {
+      "name": "stale_candidate_binding_digest_refused",
+      "passed": true,
+      "scope": "SHA-frozen typed input identity"
+    },
+    {
+      "name": "duplicate_plan_JSON_key_refused",
+      "passed": true,
+      "scope": "duplicate keys do not overwrite identity or authority gates"
+    },
+    {
+      "name": "symlink_candidate_input_refused",
+      "passed": true,
+      "scope": "owned adversarial fixture only; original input unchanged"
+    },
+    {
+      "name": "preexisting_output_preserved_without_replay",
+      "passed": true,
+      "scope": "real CLI refusal before output ownership"
+    },
+    {
+      "name": "modified_original_C_pin_refused",
+      "passed": true,
+      "scope": "new writer requires exact original source identity"
+    },
+    {
+      "name": "modified_original_header_pin_refused",
+      "passed": true,
+      "scope": "state ABI is not silently replaced"
+    },
+    {
+      "name": "all_original_source_and_editor_inputs_unchanged",
+      "passed": true,
+      "scope": "real post-run SHA verification"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original/export.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original",
+      "ended_monotonic_ns": 8003201123436,
+      "name": "original-gcc",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8002983994793,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/000-original-gcc/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/000-original-gcc/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/original",
+      "ended_monotonic_ns": 8003206211537,
+      "name": "original-export",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003201814552,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/001-original-export/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/001-original-export/stdout",
+        "sha256": "3bbeed6a58717cc5271f8438085099dfe376e619a7f4104e9e4dcab947aad4f5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/editor/tools/propose_edit.py",
+        "--request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/editor-input/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--original",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/editor-input/original-head.f32le",
+        "--candidate",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/editor-input/candidate.f32le",
+        "--report",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/editor-input/editor-report.json"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8003393808601,
+      "name": "original-editor-synthetic-target",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003223246492,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/002-original-editor-synthetic-target/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 113,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/002-original-editor-synthetic-target/stdout",
+        "sha256": "884e557c4b2278eb27865d100e9041c0b0670fdea5f48a0a328304ac89357395"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8004618732323,
+      "name": "writer-accepted",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003435726111,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/003-writer-accepted/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 119,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/003-writer-accepted/stdout",
+        "sha256": "770a0b7232c4dfb9d3539776645f28ccab6b03e07b1fdc8fd87f8541499bcf8e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted/export.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted",
+      "ended_monotonic_ns": 8005013271924,
+      "name": "all-207-permitted-gcc",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8004741033276,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/004-all-207-permitted-gcc/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/004-all-207-permitted-gcc/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/all-207-permitted",
+      "ended_monotonic_ns": 8005026659698,
+      "name": "all-207-permitted-export",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8005013919587,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/005-all-207-permitted-export/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/005-all-207-permitted-export/stdout",
+        "sha256": "eb99e704795861a4d721f221da847e87b0cf397aab29768b6f543e90ed6dfe63"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/untrained-row",
+        "--plan-sha256",
+        "97d65a6f14268764431386d677a8f581081892d4a2833bb072102950f8a172d3",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/untrained-row/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-untrained-row",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8005958991788,
+      "name": "writer-untrained-row",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8005078841188,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/006-writer-untrained-row/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/006-writer-untrained-row/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/column-68",
+        "--plan-sha256",
+        "68a0cfec96f0b542e6c8ca4c27e98c75fb8b179a39d5e6ec3904772e1de8f60f",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/column-68/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-column-68",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8006641204815,
+      "name": "writer-column-68",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8005971395624,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/007-writer-column-68/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/007-writer-column-68/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/column-69",
+        "--plan-sha256",
+        "2b879235b7f572521e948d615b45746c74a952ce91ec7bba3be3dca06bee36ff",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/column-69/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-column-69",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8007284680529,
+      "name": "writer-column-69",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8006661063382,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/008-writer-column-69/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/008-writer-column-69/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/nonfinite",
+        "--plan-sha256",
+        "e3bfd9692ec0360e0018d10bea0b5e23ff441b95ef36a5ba4a4a25f05858c53a",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/nonfinite/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-nonfinite",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8007512914129,
+      "name": "writer-nonfinite",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8007297680522,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/009-writer-nonfinite/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/009-writer-nonfinite/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config/export.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config",
+      "ended_monotonic_ns": 8008460983316,
+      "name": "invalid-core-config-gcc",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8008136728952,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/010-invalid-core-config-gcc/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/010-invalid-core-config-gcc/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-core-config",
+      "ended_monotonic_ns": 8008469983489,
+      "name": "invalid-core-config-export",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8008463324578,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/011-invalid-core-config-export/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/011-invalid-core-config-export/stdout",
+        "sha256": "cd1ea257eca839af955c824af1ca2f39cc4c3b2b4161c40c6e546101bbee93ea"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0/export.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0",
+      "ended_monotonic_ns": 8008769272508,
+      "name": "invalid-slot0-gcc",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8008500987001,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/012-invalid-slot0-gcc/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/012-invalid-slot0-gcc/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-slot0",
+      "ended_monotonic_ns": 8008775534144,
+      "name": "invalid-slot0-export",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8008769963714,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/013-invalid-slot0-export/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/013-invalid-slot0-export/stdout",
+        "sha256": "7ce7058d5cbf247371ee8146d014b6a4bf41a1a1f93879c38a5a5b173ddda6bf"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias/export.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias",
+      "ended_monotonic_ns": 8009065287198,
+      "name": "invalid-negative-zero-bias-gcc",
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8008799334817,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/014-invalid-negative-zero-bias-gcc/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/014-invalid-negative-zero-bias-gcc/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/exports/invalid-negative-zero-bias",
+      "ended_monotonic_ns": 8009077536688,
+      "name": "invalid-negative-zero-bias-export",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8009067099853,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/015-invalid-negative-zero-bias-export/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158076,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/015-invalid-negative-zero-bias-export/stdout",
+        "sha256": "cf4f12b0d18d808ad47156c35844ad55a5670c96b5df98a6a9037e7e561f93ce"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/unchanged",
+        "--plan-sha256",
+        "97d255c81103cd4517c92b8516576c6efec1759369246c0195e0af8cd7f593e0",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/unchanged/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-unchanged",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8009782488484,
+      "name": "writer-unchanged",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8009104964032,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/016-writer-unchanged/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/016-writer-unchanged/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/over-budget",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/over-budget/request.json",
+        "--request-sha256",
+        "fb408a8f82b4b7854191aa21590880cc0e1d76c7edfb8197a9355b1dddb14beb",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-over-budget",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8010734985325,
+      "name": "writer-over-budget",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8009802875157,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/017-writer-over-budget/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/017-writer-over-budget/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/old-bank",
+        "--plan-sha256",
+        "87e2f44977829e5f51f2f1d5ea5a7381c355e555c3edd6fd17a3b8d2b79e9a9a",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/old-bank/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-old-bank",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8010979335412,
+      "name": "writer-old-bank",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8010756564921,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/018-writer-old-bank/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/018-writer-old-bank/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/utility",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/utility/request.json",
+        "--request-sha256",
+        "faaba253e942c2a55ae1b3f3f98e84ae8e8a4476b65b171bd18af69c22292b51",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-utility",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8011267790400,
+      "name": "writer-utility",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8011000712827,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/019-writer-utility/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/019-writer-utility/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/report-authority",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/report-authority/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-report-authority",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8011504704912,
+      "name": "writer-report-authority",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8011286973639,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/020-writer-report-authority/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/020-writer-report-authority/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/stale-binding",
+        "--plan-sha256",
+        "e4a8d9960c30d7ef30bd0116c81de9d184a9a65d8a9021ba4293ea4959b03532",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/stale-binding/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-stale-binding",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8011848602477,
+      "name": "writer-stale-binding",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8011522372342,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/021-writer-stale-binding/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/021-writer-stale-binding/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/duplicate-plan",
+        "--plan-sha256",
+        "2a693e58c1889beac1ec60e55bfab4b071989099c3c6af10a4e0ffa5b6aa515d",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/duplicate-plan/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-duplicate-plan",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8012200590988,
+      "name": "writer-duplicate-plan",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8011903841330,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/022-writer-duplicate-plan/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/022-writer-duplicate-plan/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/symlink",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/symlink/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-symlink",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8012475772430,
+      "name": "writer-symlink",
+      "replayed": false,
+      "returncode": 2,
+      "started_monotonic_ns": 8012229022208,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/023-writer-symlink/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/023-writer-symlink/stdout",
+        "sha256": "ec13fdcacc01b4ae2a519dabcc7f2bd35fb8b1eec36ae170ddc34c269018c593"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+        "--repo-root",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror",
+        "--candidate-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor",
+        "--plan-sha256",
+        "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+        "--edit-request",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/request.json",
+        "--request-sha256",
+        "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+        "--output-dir",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/preexisting-output",
+        "--candidate-provenance",
+        "synthetic-host-fixture",
+        "--cc",
+        "/usr/bin/x86_64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1",
+      "ended_monotonic_ns": 8012696584994,
+      "name": "writer-preexisting-output",
+      "replayed": false,
+      "returncode": 3,
+      "started_monotonic_ns": 8012490479999,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/024-writer-preexisting-output/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 231,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/commands/024-writer-preexisting-output/stdout",
+        "sha256": "67ea763acf48a1368466bb202785122cbcc04fd0b56a9c6a6ba1e09f97737bfc"
+      },
+      "timed_out": false,
+      "timeout_seconds": 360
+    }
+  ],
+  "compiler": {
+    "bytes": 1162264,
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+    "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+  },
+  "editor_fixture": {
+    "candidate_sha256": "f21797512f4f6dc664d63f94f690749dda4385e1e9a6a0d0d5497457d4a54316",
+    "ground_truth_or_heldout_independence_proven": false,
+    "request_sha256": "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3",
+    "scope": "SYNTHETIC_ONE_TARGET_API_FIXTURE",
+    "stored_update_norm": 1.0895346701145172
+  },
+  "editor_runtime_scope": "FROZEN_ONE_TARGET_STDLIB_BRANCH_ONLY",
+  "exit_code": 0,
+  "failed": [],
+  "global_pass": false,
+  "java_executed": false,
+  "multi_target_numpy_branch_executed": false,
+  "original_head": {
+    "bytes": 7952,
+    "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+  },
+  "passed": true,
+  "phone_calls": 0,
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "qnn_calls": 0,
+  "qnn_graphs_built": false,
+  "real_task_training": false,
+  "runner_source": {
+    "bytes": 31601,
+    "sha256": "a9aa1a181a684ff43ec63725ffac3a76c94a70b686642ba18dbeeac7ac346a6a"
+  },
+  "runtime_generation_created": false,
+  "schema": "hepta.new-scoped-native-parameter-writer-host-qualification.v1",
+  "scope": "HOST_PARAMETER_SOURCE_AND_SYNTHETIC_FIXTURES",
+  "signed_apk_accessed": false,
+  "source_checkout_modified": false,
+  "sources": [
+    {
+      "bytes": 27530,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/write_scoped_native_parameters.py",
+      "sha256": "511743a970412856b2e892eaf5e7cb406f48b73d4194414dce41eac5763f6d8f"
+    },
+    {
+      "bytes": 27537,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/prepare_readout_native_candidate.py",
+      "sha256": "dba4ccbbaa92ef96078fd57830510d3c69bd682ed6346e8338a7285182ccb042"
+    },
+    {
+      "bytes": 910429,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c",
+      "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    },
+    {
+      "bytes": 2637,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter/lsq_model.h",
+      "sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7"
+    },
+    {
+      "bytes": 2716,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/source/export_original_native_bindings.c",
+      "sha256": "3de0a0f1a63eb417dbccd3c886b9666dbde802338bd893c891f81b1e9fe64f7f"
+    },
+    {
+      "bytes": 6638,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/phone_readout_editor/source/checked_edit.py",
+      "sha256": "a4ca599fe6787edd116256ad67a7a6b5918706d290c669d8070682ffcd794824"
+    },
+    {
+      "bytes": 12248,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/phone_readout_editor/source/masked_readout.py",
+      "sha256": "39919c5be52324cc6e77d387b05cebf3f2bed6bf9b7ea7646b2972c3e6e87f0c"
+    },
+    {
+      "bytes": 6289,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/phone_readout_editor/tools/propose_edit.py",
+      "sha256": "3127afa524a048a64706f48428b810c8354a64c88550284f8ee821f7f53ed555"
+    },
+    {
+      "bytes": 13,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/phone_readout_editor/requirements.txt",
+      "sha256": "223e707367991159ca079d2ba375cc2bb7b0eae8e8be7ed837b76b0985ec5182"
+    }
+  ],
+  "synthetic_targets_and_mutations": true,
+  "wsp_utility": null
+}

@@ -1,0 +1,399 @@
+{
+  "artifacts": {
+    "CANDIDATE-SOURCE-IDENTITY.json": {
+      "bytes": 1581,
+      "sha256": "5b33faaec3db7372cbc37c6373277db4e628d32c085bf1f2952056c108331ded"
+    },
+    "SOURCE-OVERLAY.json": {
+      "bytes": 439,
+      "sha256": "26619d8435e91239caddf3019668d0949f4aea0d515a8e9936a0d46d00100250"
+    },
+    "candidate-source/lsq_model.h": {
+      "bytes": 2637,
+      "sha256": "c5bd55bc3ebcc70c0d5211bffab4df5a7388493d1b9fed0e4cf34d2117d09110"
+    },
+    "candidate-source/lsq_parameters.c": {
+      "bytes": 910821,
+      "sha256": "365f5113000f05b427eb804e2c464e84a66a4d70f0d97266c9c812855236e4a0"
+    },
+    "candidate.bindings.bin": {
+      "bytes": 158188,
+      "sha256": "c0f7c9e4ce7e2b56abf7a2fb2aa85b8d6af3efca7a18d9635f2d11588ea9e3be"
+    },
+    "phone-readout.candidate.f32le": {
+      "bytes": 7952,
+      "sha256": "f21797512f4f6dc664d63f94f690749dda4385e1e9a6a0d0d5497457d4a54316"
+    }
+  },
+  "atomic_adoption_implemented": false,
+  "business_adoption_allowed": false,
+  "candidate_provenance_label": "synthetic-host-fixture",
+  "candidate_source_emitted": true,
+  "cell_proposal_created": false,
+  "cold_start_continuation_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work",
+      "ended_monotonic_ns": 8003594698920,
+      "name": "gcc-version",
+      "pid": 15,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003586499705,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/gcc-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 252,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/gcc-version.stdout",
+        "sha256": "2ae7618a3dfad6644f70dbf191f205882a96d3aac6350978839c4c19389f95a5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-dM",
+        "-E",
+        "-x",
+        "c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline/lsq_model.h"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline",
+      "ended_monotonic_ns": 8003637903752,
+      "name": "baseline-header-macros",
+      "pid": 16,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003608941000,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-header-macros.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 27585,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-header-macros.stdout",
+        "sha256": "276c445900c29b7cec987513e729e86a7c60dfc1c44b44faabef8e57d6f5a939"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline/export_bindings.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline",
+      "ended_monotonic_ns": 8003858041308,
+      "name": "baseline-gcc",
+      "pid": 18,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003638616109,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-gcc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-gcc.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline",
+      "ended_monotonic_ns": 8003865172513,
+      "name": "baseline-export",
+      "pid": 25,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8003858566761,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-export.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/baseline-export.stdout",
+        "sha256": "3bbeed6a58717cc5271f8438085099dfe376e619a7f4104e9e4dcab947aad4f5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-dM",
+        "-E",
+        "-x",
+        "c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate/lsq_model.h"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate",
+      "ended_monotonic_ns": 8004077003507,
+      "name": "candidate-header-macros",
+      "pid": 26,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8004004066632,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-header-macros.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 27585,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-header-macros.stdout",
+        "sha256": "4f6359880ebdbd02a302f4bb730b69953ffbbb91b5730af94152e094616765a6"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O0",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate/export_bindings.c",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate/lsq_parameters.c",
+        "-o",
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate/constant-export",
+        "-lm"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate",
+      "ended_monotonic_ns": 8004455069679,
+      "name": "candidate-gcc",
+      "pid": 28,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8004077590550,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-gcc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-gcc.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate/constant-export"
+      ],
+      "cwd": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate",
+      "ended_monotonic_ns": 8004465511241,
+      "name": "candidate-export",
+      "pid": 35,
+      "replayed": false,
+      "returncode": 0,
+      "started_monotonic_ns": 8004456301290,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-export.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 158188,
+        "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/writer-accepted/work/candidate-export.stdout",
+        "sha256": "c0f7c9e4ce7e2b56abf7a2fb2aa85b8d6af3efca7a18d9635f2d11588ea9e3be"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    }
+  ],
+  "compiled_candidate_equals_typed_binding": true,
+  "compiler": {
+    "bytes": 1162264,
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+    "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "version_sha256": "2ae7618a3dfad6644f70dbf191f205882a96d3aac6350978839c4c19389f95a5"
+  },
+  "dense_calls": 0,
+  "deployment_rollback_verified": false,
+  "editor_report_is_caller_provided": true,
+  "exit_code": 0,
+  "first_20_differences": [
+    [
+      10,
+      "weight",
+      1561,
+      3182910964,
+      1065353216
+    ]
+  ],
+  "full_binary_delta": {
+    "config_and_memory_f64_count": 36,
+    "core_header_bits_equal": true,
+    "different_f32_count": 1,
+    "exact_bytes_equal": false,
+    "extra_zero_bias_count": 56,
+    "model_f32_count": 39368
+  },
+  "global_pass": false,
+  "host_parameter_source_id": "08316b23d6044ba127450ff148b7fb7cd7fe2b601df85ffbc45f2f171544893c",
+  "host_passed": true,
+  "implementation_kind": "NEW_SCOPED_WRITER_NOT_RECOVERED_HISTORICAL_GENERATOR",
+  "inputs": [
+    {
+      "bytes": 27530,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/source/write_scoped_native_parameters.py",
+      "sha256": "511743a970412856b2e892eaf5e7cb406f48b73d4194414dce41eac5763f6d8f"
+    },
+    {
+      "bytes": 27537,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/tools/prepare_readout_native_candidate.py",
+      "sha256": "dba4ccbbaa92ef96078fd57830510d3c69bd682ed6346e8338a7285182ccb042"
+    },
+    {
+      "bytes": 910429,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c",
+      "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    },
+    {
+      "bytes": 2637,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter/lsq_model.h",
+      "sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7"
+    },
+    {
+      "bytes": 2716,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/pinned-source-mirror/tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/source/export_original_native_bindings.c",
+      "sha256": "3de0a0f1a63eb417dbccd3c886b9666dbde802338bd893c891f81b1e9fe64f7f"
+    },
+    {
+      "bytes": 2277,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/REBINDING-REQUIRED.json",
+      "sha256": "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2"
+    },
+    {
+      "bytes": 3478,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/request.json",
+      "sha256": "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3"
+    },
+    {
+      "bytes": 7952,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/phone-readout.candidate.f32le",
+      "sha256": "f21797512f4f6dc664d63f94f690749dda4385e1e9a6a0d0d5497457d4a54316"
+    },
+    {
+      "bytes": 158188,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/native-graph-rebuild-input.bindings.bin",
+      "sha256": "c0f7c9e4ce7e2b56abf7a2fb2aa85b8d6af3efca7a18d9635f2d11588ea9e3be"
+    },
+    {
+      "bytes": 5584,
+      "path": "/workspace/scratch/daf91a501abb/release027/scoped-native-parameter-writer-r1/qualification-r1/fixtures/accepted-original-editor/ORIGINAL-EDITOR-REPORT.json",
+      "sha256": "d32b99e453911e6e3646e2c78d3f8e17354e3ef152c01aaf4a9f0e949ec970f1"
+    },
+    {
+      "bytes": 1162264,
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version_sha256": "2ae7618a3dfad6644f70dbf191f205882a96d3aac6350978839c4c19389f95a5"
+    }
+  ],
+  "java_parser_executed": false,
+  "old_native_bank_eligible": false,
+  "original_binding": {
+    "bytes": 158188,
+    "sha256": "3bbeed6a58717cc5271f8438085099dfe376e619a7f4104e9e4dcab947aad4f5"
+  },
+  "original_editor_executed": false,
+  "original_head": {
+    "bytes": 7952,
+    "sha256": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+  },
+  "original_historical_generator_gap_retained": true,
+  "original_historical_generator_recovered": false,
+  "original_inputs_unchanged": true,
+  "phone_calls": 0,
+  "qnn_calls": 0,
+  "qnn_graphs_built": false,
+  "requested_max_stored_update_norm": 2.0,
+  "required_next_gates": [
+    "candidate native bank/graphs must be rebuilt under new weights and model identity",
+    "actual Java/Android parameters and RuntimeGeneration must bind the new model",
+    "independent held-out precision, deadlines and cleanup qualification",
+    "owner-controlled atomic adoption, failure rollback and cold-start continuation",
+    "independent task outcomes and valid WSP/Cell observation authority"
+  ],
+  "runtime_generation_adopted": false,
+  "runtime_generation_created": false,
+  "schema": "hepta.new-scoped-native-parameter-writer.v1",
+  "signed_apk_accessed": false,
+  "source_files_modified": false,
+  "source_overlay": {
+    "changed_literal_count": 1,
+    "changes": [
+      {
+        "column": 70,
+        "flat_index": 1561,
+        "new_literal": "0x1.0000000000000p+0f",
+        "new_u32": 1065353216,
+        "old_literal": "-0x1.6ebbe80000000p-4f",
+        "old_u32": 3182910964,
+        "original_end": 902336,
+        "original_start": 902314,
+        "row": 21
+      }
+    ],
+    "header_exact_inverse": true,
+    "source_body_exact_inverse": true,
+    "source_prefix_bytes": 393
+  },
+  "status": "HOST_PARAMETER_SOURCE_VERIFIED_NOT_DEPLOYABLE",
+  "stored_f32_update_norm": 1.0895346701145172,
+  "training_or_heldout_ground_truth_proven": false,
+  "typed_input": {
+    "binding_sha256": "c0f7c9e4ce7e2b56abf7a2fb2aa85b8d6af3efca7a18d9635f2d11588ea9e3be",
+    "editor_report_sha256": "d32b99e453911e6e3646e2c78d3f8e17354e3ef152c01aaf4a9f0e949ec970f1",
+    "independent_training_or_heldout_attestation": false,
+    "phone_head_sha256": "f21797512f4f6dc664d63f94f690749dda4385e1e9a6a0d0d5497457d4a54316",
+    "plan_sha256": "1d5960db0aab3f91c746e29de32b48dda15fccf8d2ecb2c3f7b513ede44511b2",
+    "request_sha256": "4a46e8e5a73d341ef09a05679f93d4cc81f6f878c155a87c60909d0d52af63f3"
+  },
+  "writer_source": {
+    "bytes": 27530,
+    "sha256": "511743a970412856b2e892eaf5e7cb406f48b73d4194414dce41eac5763f6d8f"
+  },
+  "wsp_observation_created": false,
+  "wsp_utility": null
+}
