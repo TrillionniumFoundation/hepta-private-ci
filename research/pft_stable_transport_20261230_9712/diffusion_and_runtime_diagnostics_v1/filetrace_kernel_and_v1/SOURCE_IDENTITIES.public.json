@@ -1,0 +1,67 @@
+{
+  "kernel_exact_request": {
+    "bytes": 762,
+    "sha256": "3b58cce865b7c8a460e175f8b10780ef5abdbfcad4272bf3fc3701def482ec9c"
+  },
+  "normal_exact_request": {
+    "bytes": 3121,
+    "sha256": "3792ecbbeade8d7ef5c4a3faace835c2b5da6d87da8f6aa5a474bc61b51e7881"
+  },
+  "normal_outer_request": {
+    "bytes": 3924,
+    "sha256": "48fbd4d52be0135f3e7b2a12e7b66d022d50ba418a0afb9a663ba1676768eb51"
+  },
+  "normal_source_freeze": {
+    "bytes": 5476,
+    "sha256": "8bb8d27923066fd0f9cb857343741377589b6d61328bbc86fd2cc34a0b338ac8"
+  },
+  "private_fixed_operator": {
+    "bytes": 18433,
+    "excluded_from_public_source_copy_reason": "contains machine-specific absolute routes; source hash remains bound",
+    "name": "normal_trace_operator.py",
+    "not_redacted_or_modified_in_private_archive": true,
+    "sha256": "ffa2a9710b92c9b9e4ecc13d69befa4893f1ba2961fd68e335276c7ba7ac2ea3"
+  },
+  "public_original_sources": [
+    {
+      "byte_identical_to_frozen_source": true,
+      "bytes": 13982,
+      "path": "source/kernel_lifecycle_probe.py",
+      "sha256": "3f90a66ba2c738751ac7445747b98fed1b1aee9bcaeb1ed30c9ba552ed66c020"
+    },
+    {
+      "byte_identical_to_frozen_source": true,
+      "bytes": 7137,
+      "path": "source/owned_children.py",
+      "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+    },
+    {
+      "byte_identical_to_frozen_source": true,
+      "bytes": 9977,
+      "path": "source/trace_filter.py",
+      "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+    },
+    {
+      "byte_identical_to_frozen_source": true,
+      "bytes": 7892,
+      "path": "source/test_trace_boundaries.py",
+      "sha256": "5f01349c581707de0d9ea52053f260c8a432d4eaab2bbc4a08bc8754ac93e884"
+    },
+    {
+      "byte_identical_to_frozen_source": true,
+      "bytes": 3084,
+      "path": "source/KERNEL_LIFECYCLE_PROPOSAL_V1_ZH.md",
+      "sha256": "5f292f6d2a4321fe77f2f9533ffe88c3152b49feb28fd11e4e71200ad697cf15"
+    }
+  ],
+  "qualification_actual_receipt": {
+    "bytes": 12746,
+    "sha256": "85b0f29420b17143f2a481a5252757a066981109312b1b23b3610339cc2c5f2e"
+  },
+  "qualification_freeze": {
+    "bytes": 6152,
+    "sha256": "86d08c0eca3c3f6bea5e98a9b612396b9506be7db28fddf61020f04e297d0a76"
+  },
+  "schema": "pft.colab.filetrace.actual-source-identities.public.v1",
+  "separation": "previous 8-group mock qualification, this one real toy kernel run, and this prelaunch-failed normal operator are distinct execution scopes; no reruns during retention"
+}

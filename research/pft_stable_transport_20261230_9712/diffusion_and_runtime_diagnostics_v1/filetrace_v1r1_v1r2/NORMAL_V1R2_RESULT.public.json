@@ -1,0 +1,1087 @@
+{
+  "schema": "pft.colab.filetrace.normal-actual.public-projection.v1",
+  "revision": "V1R2",
+  "projection": {
+    "kind": "semantic projection of complete retained actual JSON and Runtime observations",
+    "original_operator_result_fields_removed": [
+      "normal_request_id"
+    ],
+    "raw_machine_routes_job_ids_and_account_details": "private evidence only",
+    "raw_trace_and_unretained_normal_plan_stdout": "not reproduced or reconstructed"
+  },
+  "original_evidence_identities": {
+    "NORMAL_DIAGNOSTIC_RESULT_V1R2.json": {
+      "bytes": 22783,
+      "sha256": "79c7d4b300b212775507bc150fead99c39ee876a98fe66c4001e5866ebdf15f2"
+    },
+    "ROOT_ADMISSION_V1R2.private.json": {
+      "bytes": 4583,
+      "sha256": "6ce6294443d3f138bc166de6730bfd98aa6eabaf2fd62f4ba7974ac11fb07768"
+    },
+    "ROOT_FULL_TOOL_OBSERVATIONS_V1R2.private.json": {
+      "bytes": 59534,
+      "sha256": "1c901e940bf67ada213ead4005700927cc10ddd13524448f97dc9398bf1227af"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.stdout": {
+      "bytes": 15142,
+      "sha256": "b8f07e25ae5323351d920c4716ac742139d9f6896c88f3608228a2d2f9b4d8f0"
+    }
+  },
+  "frozen_binding_identities": {
+    "frozen_operator": {
+      "bytes": 18676,
+      "sha256": "43e14cccc8f8a16e905f9b8bd59676c0266bd051df44d4e7664a79b4ad68fa15"
+    },
+    "frozen_filter": {
+      "bytes": 9977,
+      "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+    },
+    "frozen_cleanup": {
+      "bytes": 7137,
+      "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+    },
+    "source_freeze": {
+      "bytes": 4351,
+      "sha256": "50835339b923bdbd08b48cde174b19b44e3391a1f4abbf0b2c30fa0d3197f7b4"
+    },
+    "protocol": {
+      "bytes": 3018,
+      "sha256": "daa2c21fe0451ed8ee49dd153436c2c0d6762c99de240a0dd2eab0d8ea18edb1"
+    },
+    "diagnostic_stdin": {
+      "bytes": 3632,
+      "sha256": "b6c32a2083779fa3912a595e01523a05acd54db4a2f6abbaf2d89a324c56fff8"
+    },
+    "outer_request_file": {
+      "bytes": 4473,
+      "sha256": "fe3abab81f051c572c29876e439e59c7b0757e9dc79f0cd4798756f25e7abc33"
+    }
+  },
+  "runtime_outer": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "timed_out": false,
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 15142,
+        "stored": 15142
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "runtime_launch": {
+    "audit_recorded": true,
+    "launch_state": "launched",
+    "reused": false,
+    "local_record_pending": false,
+    "backend": "systemd",
+    "launch_ok": true
+  },
+  "frozen_outer_resource_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 200
+  },
+  "original_operator_result_projection": {
+    "cleanup": {
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cost_scope": "raw own-child wait4; not independent provider/service cost",
+      "errors": [],
+      "local_terminal_confirmed": true,
+      "subreaper_enabled": true,
+      "terminal_unknown": false,
+      "wait4_records": [
+        {
+          "exit_code": 2,
+          "max_rss_kib": 83544,
+          "role": "tracer",
+          "system_cpu_seconds": 1.184479,
+          "user_cpu_seconds": 10.475093
+        }
+      ],
+      "work": {
+        "children_reaped": 1,
+        "descendant_records": 0,
+        "proc_reads": 3,
+        "signals_attempted": 0,
+        "signals_sent": 0,
+        "wait4_attempted": 14723,
+        "wait4_completed": 14721
+      }
+    },
+    "elapsed_body_seconds": 23.63872906001052,
+    "errors": [],
+    "execute_calls": 0,
+    "external_provider_service_cost": null,
+    "full_tree_cgroup_cost": null,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "affinity_count": 1,
+      "core_dump_bytes": 0,
+      "cpu_hard_seconds": 75,
+      "cpu_scope": "per process; outer CPUQuota/MemoryMax must be frozen separately",
+      "cpu_soft_seconds": 60,
+      "nice": 15
+    },
+    "normal_argv_sha256": "2015e1a36aaf96aff626808cea45e9745b08e3c1da59a7354cdb078dffec11f3",
+    "normal_plan_effects": "normal_return_observed_not_execution_or_release",
+    "normal_projection": {
+      "error_code": "NO_READY_ACCOUNT",
+      "json_parsed": true,
+      "other_error_code": false,
+      "readiness_failures": [],
+      "top_ok": false,
+      "traversal_complete": true
+    },
+    "operator_cost": {
+      "max_rss_kib": 50256,
+      "scope": "operator body; interpreter startup and external services excluded",
+      "system_cpu_seconds": 0.070159,
+      "user_cpu_seconds": 0.488679
+    },
+    "request_sha256": "b6c32a2083779fa3912a595e01523a05acd54db4a2f6abbaf2d89a324c56fff8",
+    "run_marker_created": true,
+    "schema": "pft.colab.backend-filetrace.result.v1",
+    "signal_numbers": [],
+    "source_after": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "colab_entry": {
+        "bytes": 1021,
+        "sha256": "3592646b333e0063a73547d09560ff41b235bc0663762b16461f44afc38d9e74"
+      },
+      "connection_router": {
+        "bytes": 3452,
+        "sha256": "b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"
+      },
+      "connection_router_r2": {
+        "bytes": 3565,
+        "sha256": "75e2cc98905811e23f57eba258225ca90126a3449c85160fd4d85b47017c55aa"
+      },
+      "control_manifest": {
+        "bytes": 3450,
+        "sha256": "d37db3cb302a3906293e6783bde9961e9b4d8c9ce99b74844ef0eac7250e7735"
+      },
+      "entry": {
+        "bytes": 470,
+        "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"
+      },
+      "filter": {
+        "bytes": 9977,
+        "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+      },
+      "interpreter": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "operator": {
+        "bytes": 18676,
+        "sha256": "43e14cccc8f8a16e905f9b8bd59676c0266bd051df44d4e7664a79b4ad68fa15"
+      },
+      "retained_routing": {
+        "bytes": 33181,
+        "sha256": "16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"
+      },
+      "runtime_manifest": {
+        "bytes": 2488,
+        "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"
+      },
+      "science_source": {
+        "bytes": 156157,
+        "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097"
+      },
+      "scoped_cpu600_router": {
+        "bytes": 8755,
+        "sha256": "5f70b04f3a5f496878cff28299e7c777e5c10323fad2341075526ebfc3f648fe"
+      },
+      "scoped_router": {
+        "bytes": 37996,
+        "sha256": "daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "source_before": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "colab_entry": {
+        "bytes": 1021,
+        "sha256": "3592646b333e0063a73547d09560ff41b235bc0663762b16461f44afc38d9e74"
+      },
+      "connection_router": {
+        "bytes": 3452,
+        "sha256": "b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"
+      },
+      "connection_router_r2": {
+        "bytes": 3565,
+        "sha256": "75e2cc98905811e23f57eba258225ca90126a3449c85160fd4d85b47017c55aa"
+      },
+      "control_manifest": {
+        "bytes": 3450,
+        "sha256": "d37db3cb302a3906293e6783bde9961e9b4d8c9ce99b74844ef0eac7250e7735"
+      },
+      "entry": {
+        "bytes": 470,
+        "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"
+      },
+      "filter": {
+        "bytes": 9977,
+        "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+      },
+      "interpreter": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "operator": {
+        "bytes": 18676,
+        "sha256": "43e14cccc8f8a16e905f9b8bd59676c0266bd051df44d4e7664a79b4ad68fa15"
+      },
+      "retained_routing": {
+        "bytes": 33181,
+        "sha256": "16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"
+      },
+      "runtime_manifest": {
+        "bytes": 2488,
+        "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"
+      },
+      "science_source": {
+        "bytes": 156157,
+        "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097"
+      },
+      "scoped_cpu600_router": {
+        "bytes": 8755,
+        "sha256": "5f70b04f3a5f496878cff28299e7c777e5c10323fad2341075526ebfc3f648fe"
+      },
+      "scoped_router": {
+        "bytes": 37996,
+        "sha256": "daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "source_prepost_equal": true,
+    "status": "completed",
+    "stdlib_observation_sha256": "6a6eb4bf47dd8e1a10ac43a80625920279b8cf6e949c1168f16c18173e5d949d",
+    "stream_bytes": {
+      "stderr": 0,
+      "stdout": 2418,
+      "trace": 7530233
+    },
+    "stream_sha256": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "388e233fc7d5163e98a916c84193b09ede5fe0dc9a92266af9e34e0cb2ebb2a0",
+      "trace": "2311e1ac4d8e309595a98a226c9bc3b814cb8d30bc708897b3fb1b227dd8ca29"
+    },
+    "streams_complete": true,
+    "trace": {
+      "actual_exception_type": null,
+      "actual_missing_module": null,
+      "candidates": [
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "annotated_doc",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "annotated_types",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "certifi",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "charset_normalizer",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 24,
+          "module": "colab_cli",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.backends",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.backends.openssl",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.bindings",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 24,
+          "module": "cryptography.hazmat.bindings._rust",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.bindings.openssl",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.decrepit",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.decrepit.ciphers",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.primitives",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.primitives.asymmetric",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.primitives.ciphers",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.hazmat.primitives.serialization",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "cryptography.x509",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 24,
+          "module": "google",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "google.auth",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "google.auth.crypt",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "google.auth.transport",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "google.oauth2",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "google_auth_oauthlib",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "html2text",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "idna",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 24,
+          "module": "jaraco",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "jaraco.classes",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "jaraco.context",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "jaraco.functools",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "jeepney",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "jeepney.io",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "keyring",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "keyring.backends",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "keyring.backends.macOS",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "keyring.compat",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "keyring.util",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.common",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.helpers",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.presets",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.rules_block",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.rules_core",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "markdown_it.rules_inline",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "mdurl",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "more_itertools",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth1",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth1.rfc5849",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth1.rfc5849.endpoints",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc6749",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc6749.clients",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc6749.endpoints",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc6749.grant_types",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc8628",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc8628.clients",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc8628.endpoints",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.oauth2.rfc8628.grant_types",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.openid",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.openid.connect",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.openid.connect.core",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.openid.connect.core.endpoints",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "oauthlib.openid.connect.core.grant_types",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pydantic",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pydantic._internal",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pydantic.plugin",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pydantic_core",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 24,
+          "module": "pydantic_core._pydantic_core",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pygments",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pygments.filters",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pygments.lexers",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "pygments.styles",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "requests",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "requests_oauthlib",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "rich",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "rich._unicode_data",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "secretstorage",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "shellingham",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "typer",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "typer._click",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "typing_inspection",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "urllib3",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "urllib3.contrib",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "urllib3.http2",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "urllib3.util",
+          "scope": "sdk_site"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "asyncio",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "collections",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "compression",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "compression._common",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "compression.zstd",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "concurrent",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "concurrent.futures",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "ctypes",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "email",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "encodings",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "html",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "http",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "importlib",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "importlib.metadata",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "importlib.resources",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "json",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "logging",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "pathlib",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "re",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 39,
+          "module": "sqlite3",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "string",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "sysconfig",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "urllib",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "wsgiref",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "zipfile",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 21,
+          "module": "zipfile._path",
+          "scope": "stdlib"
+        },
+        {
+          "errno": "ENOENT",
+          "events": 18,
+          "module": "zoneinfo",
+          "scope": "stdlib"
+        }
+      ],
+      "kind": "failed_file_lookup_candidates_not_exception_names",
+      "lookup_coverage_complete": false,
+      "trace_bytes_observed_sha256": "2311e1ac4d8e309595a98a226c9bc3b814cb8d30bc708897b3fb1b227dd8ca29",
+      "work": {
+        "bytes_observed": 7530233,
+        "candidate_attempts": 2322,
+        "candidate_events": 2322,
+        "complete_lines": 19941,
+        "failed_call_lines": 19793,
+        "final_partial_line_bytes": 0,
+        "nonmodule_or_outside_scope": 17459,
+        "parse_skipped": 160,
+        "unique_candidates": 114
+      }
+    },
+    "tracer_exit_code": 2,
+    "work": {
+      "pin_bytes_read": 20276734,
+      "pin_reads_attempted": 32,
+      "pin_reads_completed": 32,
+      "stream_reads": 14610,
+      "tracer_spawn_attempted": 1,
+      "tracer_spawn_completed": 1
+    }
+  },
+  "cost_accounting": {
+    "operator_body_cost_and_elapsed": "preserved in original_operator_result_projection; exclude interpreter startup and final serialization/write",
+    "raw_wait4": "preserved separately when present; not summed into unique whole-tree CPU",
+    "whole_tree_cpu_seconds": null,
+    "whole_job_wall_seconds": null,
+    "external_provider_service_cost": null
+  },
+  "local_evidence_verification": {
+    "checks_passed": 154,
+    "checks_failed": 0,
+    "scope": "byte identities and cross-field record consistency only, not executable-source qualification",
+    "stdout_text_and_hex_equal_retained_bytes": true,
+    "stdout_json_equals_retained_result": true,
+    "prepared_freeze_members_verified": 23,
+    "source_files_unchanged_during_retention": true
+  },
+  "new_actions_in_this_retention": {
+    "H_calls": 0,
+    "SDK_calls": 0,
+    "authentication": 0,
+    "normal_plan": 0,
+    "science_execute": 0,
+    "collect": 0,
+    "model": 0,
+    "forward": 0,
+    "tests": 0,
+    "Git_mutation": 0
+  },
+  "previous_known_failures_retained": true,
+  "previous_unknown_jobs_untouched": true,
+  "interpretation": {
+    "normal_CLI_started": true,
+    "normal_plan_calls": 1,
+    "science_execute_calls": 0,
+    "collect_calls": 0,
+    "model_calls": 0,
+    "normal_CLI_exit_code_reported_through_tracer": 2,
+    "normal_plan_top_level_projection_error": "NO_READY_ACCOUNT",
+    "readiness_failures_projection_is_empty": true,
+    "empty_projection_proves_no_readiness_failure": false,
+    "actual_exception_type": null,
+    "actual_missing_module": null,
+    "normal_plan_stdout_retained": false,
+    "normal_plan_stdout_bytes": 2418,
+    "normal_plan_stdout_sha256": "388e233fc7d5163e98a916c84193b09ede5fe0dc9a92266af9e34e0cb2ebb2a0",
+    "raw_trace_retained": false,
+    "lookup_candidates_are_actual_exceptions": false,
+    "lookup_coverage_complete": false,
+    "system_shared_library_lookup_coverage_complete": false,
+    "backend_dependency_failure_located": false,
+    "completed_means": "diagnostic workflow completed; normal plan returned failure; no science execution or release inferred",
+    "SDK_auth_provider_subcall_counts": null
+  }
+}

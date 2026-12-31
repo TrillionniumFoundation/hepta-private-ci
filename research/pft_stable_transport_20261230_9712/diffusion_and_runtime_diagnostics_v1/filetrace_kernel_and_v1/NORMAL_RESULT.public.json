@@ -1,0 +1,231 @@
+{
+  "conclusions": {
+    "failed_operator_identity_gate_observed": true,
+    "new_entry_content_or_digest_identified": false,
+    "normal_backend_recovered": false,
+    "normal_plan_failure_observed_here": false,
+    "previous_dependency_missing_root_cause_identified": false,
+    "source_prepost_equal_false_is_not_proof_all_sources_changed": true
+  },
+  "cost_limits": {
+    "external_provider_service_cost": null,
+    "full_tree_cgroup_cost": null,
+    "outer_process_whole_cpu_seconds": null,
+    "outer_process_whole_wall_seconds": null
+  },
+  "failed_pin": {
+    "actual_observed_bytes": null,
+    "actual_observed_sha256": null,
+    "expected": {
+      "bytes": 1030,
+      "sha256": "e5ceac02589468b6d14b88891a55abcb2181aaed13e67487292df21c3d904c96"
+    },
+    "localization_basis": "fixed insertion order and successful before/after rosters; first failure at pin_read; no failed-read digest emitted",
+    "read_gate": "read size and SHA match required; successful pins only enter source roster",
+    "role": "colab_entry"
+  },
+  "invocation_scope": {
+    "auth_calls": 0,
+    "count_basis": "frozen sole tracer launch path not reached",
+    "diagnostic_operator_launches": 1,
+    "model_calls": 0,
+    "normal_cli_invocations": 0,
+    "normal_plan_invocations": 0,
+    "science_execute_calls": 0,
+    "sdk_provider_calls": 0,
+    "tracer_spawn_attempted": 0,
+    "tracer_spawn_completed": 0
+  },
+  "original_outer_stdout": {
+    "bytes": 3091,
+    "sha256": "0957207de9e1b8e4a2b79ec51b958d8d79e84ffd65e831ce81e48d2fd7069d25"
+  },
+  "original_tool_observations": {
+    "bytes": 19716,
+    "sha256": "24028ee0954855c37507a488deadbc5ef9cabae2db8fc7ed45f7133e281959de"
+  },
+  "outer_logs": {
+    "stderr": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 3091,
+      "complete": true,
+      "sha256": "0957207de9e1b8e4a2b79ec51b958d8d79e84ffd65e831ce81e48d2fd7069d25"
+    }
+  },
+  "outer_terminal": {
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3091,
+        "stored": 3091
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "projection_of_original_result": {
+    "bytes": 3780,
+    "sha256": "8d0be74a707af75dd14d1de1a2d1056814cf3eb3844f3ffd6bead84135bb2554"
+  },
+  "public_projection_omits": [
+    "remote_host",
+    "job_id",
+    "request_key",
+    "argv_paths",
+    "normal_request_id"
+  ],
+  "raw_result_projection": {
+    "cleanup": {
+      "cleanup_completed": true,
+      "terminal_unknown": false
+    },
+    "elapsed_body_seconds": 0.0225022170052398,
+    "errors": [
+      "pin_sha",
+      "post_identity_pin_sha"
+    ],
+    "execute_calls": 0,
+    "external_provider_service_cost": null,
+    "full_tree_cgroup_cost": null,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "affinity_count": 1,
+      "core_dump_bytes": 0,
+      "cpu_hard_seconds": 75,
+      "cpu_scope": "per process; outer CPUQuota/MemoryMax must be frozen separately",
+      "cpu_soft_seconds": 60,
+      "nice": 15
+    },
+    "normal_plan_effects": "not_observed",
+    "normal_projection": null,
+    "operator_cost": {
+      "max_rss_kib": 35624,
+      "scope": "operator body; interpreter startup and external services excluded",
+      "system_cpu_seconds": 0.008948,
+      "user_cpu_seconds": 0.005181999999999992
+    },
+    "request_sha256": "3792ecbbeade8d7ef5c4a3faace835c2b5da6d87da8f6aa5a474bc61b51e7881",
+    "run_marker_created": false,
+    "schema": "pft.colab.backend-filetrace.result.v1",
+    "signal_numbers": [],
+    "source_after": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "connection_router": {
+        "bytes": 3452,
+        "sha256": "b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"
+      },
+      "control_manifest": {
+        "bytes": 3450,
+        "sha256": "d37db3cb302a3906293e6783bde9961e9b4d8c9ce99b74844ef0eac7250e7735"
+      },
+      "entry": {
+        "bytes": 470,
+        "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"
+      },
+      "filter": {
+        "bytes": 9977,
+        "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+      },
+      "interpreter": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "operator": {
+        "bytes": 18433,
+        "sha256": "ffa2a9710b92c9b9e4ecc13d69befa4893f1ba2961fd68e335276c7ba7ac2ea3"
+      },
+      "retained_routing": {
+        "bytes": 33181,
+        "sha256": "16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"
+      },
+      "runtime_manifest": {
+        "bytes": 2488,
+        "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"
+      },
+      "science_source": {
+        "bytes": 156157,
+        "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097"
+      },
+      "scoped_router": {
+        "bytes": 37996,
+        "sha256": "daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "source_before": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      }
+    },
+    "source_prepost_equal": false,
+    "status": "failed",
+    "stream_bytes": {
+      "stderr": 0,
+      "stdout": 0,
+      "trace": 0
+    },
+    "stream_sha256": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "streams_complete": false,
+    "trace": null,
+    "work": {
+      "pin_bytes_read": 10138598,
+      "pin_reads_attempted": 17,
+      "pin_reads_completed": 15,
+      "stream_reads": 0,
+      "tracer_spawn_attempted": 0,
+      "tracer_spawn_completed": 0
+    }
+  },
+  "schema": "pft.colab.filetrace.normal-actual-public-projection.v1",
+  "source_freeze": {
+    "bytes": 5476,
+    "sha256": "8bb8d27923066fd0f9cb857343741377589b6d61328bbc86fd2cc34a0b338ac8"
+  },
+  "status": "failed_source_pin_before_tracer_launch"
+}

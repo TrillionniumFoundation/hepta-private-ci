@@ -1,0 +1,281 @@
+{
+  "schema": "pft.colab.filetrace.normal-actual.public-projection.v1",
+  "revision": "V1R1",
+  "projection": {
+    "kind": "semantic projection of complete retained actual JSON and Runtime observations",
+    "original_operator_result_fields_removed": [
+      "normal_request_id"
+    ],
+    "raw_machine_routes_job_ids_and_account_details": "private evidence only",
+    "raw_trace_and_unretained_normal_plan_stdout": "not reproduced or reconstructed"
+  },
+  "original_evidence_identities": {
+    "NORMAL_DIAGNOSTIC_RESULT_V1R1.json": {
+      "bytes": 3942,
+      "sha256": "bb9ea4cb18f64aafa4930d68d823a4b28a8ca024548a0f9eae17834d4d8e9b3d"
+    },
+    "ROOT_ADMISSION_V1R1.private.json": {
+      "bytes": 5624,
+      "sha256": "41ec1d50f7f89dd767854868d00d4163522c275f929cd2f714147becb1c76f75"
+    },
+    "ROOT_FULL_TOOL_OBSERVATIONS_V1R1.private.json": {
+      "bytes": 13480,
+      "sha256": "626fd469ca69fe958e857161a12f93ec5fd345d92eef504c6af1473f646bf06e"
+    },
+    "normal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.stdout": {
+      "bytes": 3226,
+      "sha256": "6bc763b1d16293f2acfa1dd885a842b664a2062cce097200561536fd056cdb8c"
+    }
+  },
+  "frozen_binding_identities": {
+    "frozen_operator": {
+      "bytes": 18562,
+      "sha256": "d35d24bf55cc27e04221e38e0f32b2d78dc6908fc877a5530486a2aba7d4be3d"
+    },
+    "frozen_filter": {
+      "bytes": 9977,
+      "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+    },
+    "frozen_cleanup": {
+      "bytes": 7137,
+      "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+    },
+    "source_freeze": {
+      "bytes": 6597,
+      "sha256": "030fce2f296b6e97256a6e06221e6379ae0d72f3766228c739d440b6e3935ab9"
+    },
+    "protocol": {
+      "bytes": 5019,
+      "sha256": "af12611123b154e51dfcbd6f89709feca6e493ca60a8ce6d6d35b65c973cb72e"
+    },
+    "diagnostic_stdin": {
+      "bytes": 3385,
+      "sha256": "c613597edd1d8db23bccececf2b04c60e3be9393d648a5698fe53a813ff99c2e"
+    },
+    "outer_request_file": {
+      "bytes": 4209,
+      "sha256": "92ae5c20cddd8b74f280e2a55acae07b84d288adb899228c0851a860c978e245"
+    }
+  },
+  "runtime_outer": {
+    "state": "failed",
+    "exit_code": 2,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "timed_out": false,
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3226,
+        "stored": 3226
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "runtime_launch": {
+    "audit_recorded": true,
+    "launch_state": "launched",
+    "reused": false,
+    "local_record_pending": false,
+    "backend": "systemd",
+    "launch_ok": true
+  },
+  "frozen_outer_resource_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 200
+  },
+  "original_operator_result_projection": {
+    "cleanup": {
+      "cleanup_completed": true,
+      "terminal_unknown": false
+    },
+    "elapsed_body_seconds": 0.012983068998437375,
+    "errors": [
+      "pin_size_or_type",
+      "post_identity_pin_size_or_type"
+    ],
+    "execute_calls": 0,
+    "external_provider_service_cost": null,
+    "full_tree_cgroup_cost": null,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "affinity_count": 1,
+      "core_dump_bytes": 0,
+      "cpu_hard_seconds": 75,
+      "cpu_scope": "per process; outer CPUQuota/MemoryMax must be frozen separately",
+      "cpu_soft_seconds": 60,
+      "nice": 15
+    },
+    "normal_plan_effects": "not_observed",
+    "normal_projection": null,
+    "operator_cost": {
+      "max_rss_kib": 35648,
+      "scope": "operator body; interpreter startup and external services excluded",
+      "system_cpu_seconds": 0.00708,
+      "user_cpu_seconds": 0.004941000000000008
+    },
+    "request_sha256": "c613597edd1d8db23bccececf2b04c60e3be9393d648a5698fe53a813ff99c2e",
+    "run_marker_created": false,
+    "schema": "pft.colab.backend-filetrace.result.v1",
+    "signal_numbers": [],
+    "source_after": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "connection_router": {
+        "bytes": 3452,
+        "sha256": "b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"
+      },
+      "connection_router_r2": {
+        "bytes": 3565,
+        "sha256": "75e2cc98905811e23f57eba258225ca90126a3449c85160fd4d85b47017c55aa"
+      },
+      "control_manifest": {
+        "bytes": 3450,
+        "sha256": "d37db3cb302a3906293e6783bde9961e9b4d8c9ce99b74844ef0eac7250e7735"
+      },
+      "entry": {
+        "bytes": 470,
+        "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"
+      },
+      "filter": {
+        "bytes": 9977,
+        "sha256": "e61dc79cae46802e8fd8b41028b14a54ccb405af097eca5f6894077224afe321"
+      },
+      "interpreter": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "operator": {
+        "bytes": 18562,
+        "sha256": "d35d24bf55cc27e04221e38e0f32b2d78dc6908fc877a5530486a2aba7d4be3d"
+      },
+      "retained_routing": {
+        "bytes": 33181,
+        "sha256": "16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"
+      },
+      "runtime_manifest": {
+        "bytes": 2488,
+        "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"
+      },
+      "science_source": {
+        "bytes": 156157,
+        "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097"
+      },
+      "scoped_router": {
+        "bytes": 37996,
+        "sha256": "daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "source_before": {
+      "bootstrap": {
+        "bytes": 4618,
+        "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+      },
+      "cleanup": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      }
+    },
+    "source_prepost_equal": false,
+    "status": "failed",
+    "stream_bytes": {
+      "stderr": 0,
+      "stdout": 0,
+      "trace": 0
+    },
+    "stream_sha256": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "streams_complete": false,
+    "trace": null,
+    "work": {
+      "pin_bytes_read": 10140232,
+      "pin_reads_attempted": 18,
+      "pin_reads_completed": 16,
+      "stream_reads": 0,
+      "tracer_spawn_attempted": 0,
+      "tracer_spawn_completed": 0
+    }
+  },
+  "cost_accounting": {
+    "operator_body_cost_and_elapsed": "preserved in original_operator_result_projection; exclude interpreter startup and final serialization/write",
+    "raw_wait4": "preserved separately when present; not summed into unique whole-tree CPU",
+    "whole_tree_cpu_seconds": null,
+    "whole_job_wall_seconds": null,
+    "external_provider_service_cost": null
+  },
+  "local_evidence_verification": {
+    "checks_passed": 165,
+    "checks_failed": 0,
+    "scope": "byte identities and cross-field record consistency only, not executable-source qualification",
+    "stdout_text_and_hex_equal_retained_bytes": true,
+    "stdout_json_equals_retained_result": true,
+    "prepared_freeze_members_verified": 33,
+    "source_files_unchanged_during_retention": true
+  },
+  "new_actions_in_this_retention": {
+    "H_calls": 0,
+    "SDK_calls": 0,
+    "authentication": 0,
+    "normal_plan": 0,
+    "science_execute": 0,
+    "collect": 0,
+    "model": 0,
+    "forward": 0,
+    "tests": 0,
+    "Git_mutation": 0
+  },
+  "previous_known_failures_retained": true,
+  "previous_unknown_jobs_untouched": true,
+  "interpretation": {
+    "normal_CLI_started": false,
+    "normal_plan_calls": 0,
+    "science_execute_calls": 0,
+    "collect_calls": 0,
+    "model_calls": 0,
+    "failure_stage": "before tracer spawn, at pinned-source regular-file/size check",
+    "failed_source_role_inferred_from_fixed_order": "colab_entry",
+    "failed_file_actual_size": null,
+    "failed_file_actual_type": null,
+    "failed_file_actual_content_sha256": null,
+    "source_prepost_false_means": "partial source records differ; it does not mean every source changed",
+    "backend_dependency_failure_located": false
+  }
+}

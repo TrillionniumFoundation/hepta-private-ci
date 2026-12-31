@@ -1,0 +1,245 @@
+{
+  "cost_limits": {
+    "external_provider_service_cost": null,
+    "outer_process_whole_cpu_seconds": null,
+    "outer_process_whole_wall_seconds": null,
+    "raw_wait4_records_not_summed": true,
+    "two_wait4_lists_are_same_three_records": true,
+    "whole_tree_cpu_seconds": null,
+    "whole_tree_peak_rss_kib": null
+  },
+  "coverage": {
+    "auth_calls": 0,
+    "kernel_probe_extra_pdeathsig_condition": true,
+    "model_calls": 0,
+    "normal_plan_calls": 0,
+    "normal_plan_or_provider_lifecycle_proven": false,
+    "one_fixed_strace_toy_tree": true,
+    "one_toy_fork_and_child_setsid": true,
+    "science_execute_calls": 0,
+    "sdk_provider_imports": 0
+  },
+  "original_tool_observations": {
+    "bytes": 11635,
+    "sha256": "ff6f39b90dec47f917fbedb84c7ebfef54ccb88ec5b89bb2a21c7544efe3f11f"
+  },
+  "outer_logs": {
+    "stderr": {
+      "bytes": 145,
+      "complete": true,
+      "sha256": "4eb85f3acc459d8e3f85cab4a9d83663646612262a620785fdabd5cf0dbe9915"
+    },
+    "stdout": {
+      "bytes": 127,
+      "complete": true,
+      "sha256": "29f5ef179daca5c86729cd480c0e2814220d02507cfffb82fb29fe74b55bb725"
+    }
+  },
+  "outer_stderr_warning": {
+    "original_bytes": 145,
+    "public_text_basename_only": "kernel_lifecycle_probe.py:285: SyntaxWarning: 'return' in a 'finally' block\n  return 1\n",
+    "redaction": "only absolute containing directory removed; original bytes retained privately",
+    "warning_hidden_or_discarded": false
+  },
+  "outer_terminal": {
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "log_bytes": {
+      "stderr": {
+        "seen": 145,
+        "stored": 145
+      },
+      "stdout": {
+        "seen": 127,
+        "stored": 127
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "process_request_file": {
+    "bytes": 762,
+    "sha256": "3b58cce865b7c8a460e175f8b10780ef5abdbfcad4272bf3fc3701def482ec9c"
+  },
+  "projection_of_original_receipt": {
+    "bytes": 3349,
+    "sha256": "51227e54795ea7aa7581d3554e181d6b56042fab2fe8786b6d55b20f51f5acb7"
+  },
+  "public_projection_omits": [
+    "remote_host",
+    "job_id",
+    "request_key",
+    "argv_paths",
+    "raw_pid_identity_metadata",
+    "absolute_warning_path"
+  ],
+  "raw_result_projection": {
+    "auth_calls": 0,
+    "cost_scope": "raw own-child wait4 retained separately, not summed; parent cost through cleanup/source reads, before serialization; normal outer cost separate",
+    "errors": [],
+    "exitkill_passively_observed": true,
+    "fallback_cleanup_required": false,
+    "model_calls": 0,
+    "normal_plan_calls": 0,
+    "owned_cleanup": {
+      "cleanup_attempted": true,
+      "cleanup_completed": true,
+      "cost_scope": "raw own-child wait4; not independent provider/service cost",
+      "errors": [],
+      "local_terminal_confirmed": true,
+      "subreaper_enabled": true,
+      "terminal_unknown": false,
+      "wait4_records": [
+        {
+          "exit_code": -9,
+          "max_rss_kib": 30772,
+          "role": "tracer",
+          "system_cpu_seconds": 0.00599,
+          "user_cpu_seconds": 0.001304
+        },
+        {
+          "exit_code": -9,
+          "max_rss_kib": 15732,
+          "role": "adopted_descendant",
+          "system_cpu_seconds": 0.007205,
+          "user_cpu_seconds": 0.045293
+        },
+        {
+          "exit_code": -9,
+          "max_rss_kib": 12004,
+          "role": "adopted_descendant",
+          "system_cpu_seconds": 0.000609,
+          "user_cpu_seconds": 0.0
+        }
+      ],
+      "work": {
+        "children_reaped": 3,
+        "descendant_records": 2,
+        "proc_reads": 6,
+        "signals_attempted": 1,
+        "signals_sent": 1,
+        "wait4_attempted": 8,
+        "wait4_completed": 6
+      }
+    },
+    "parent_cpu_seconds": 0.029051347999999977,
+    "parent_peak_rss_kib": 45624,
+    "parent_wall_seconds": 0.12707987299654633,
+    "passive_wait4_records": [
+      {
+        "exit_code": -9,
+        "max_rss_kib": 30772,
+        "role": "tracer",
+        "system_cpu_seconds": 0.00599,
+        "user_cpu_seconds": 0.001304
+      },
+      {
+        "exit_code": -9,
+        "max_rss_kib": 15732,
+        "role": "adopted_descendant",
+        "system_cpu_seconds": 0.007205,
+        "user_cpu_seconds": 0.045293
+      },
+      {
+        "exit_code": -9,
+        "max_rss_kib": 12004,
+        "role": "adopted_descendant",
+        "system_cpu_seconds": 0.000609,
+        "user_cpu_seconds": 0.0
+      }
+    ],
+    "popen_attempted": 1,
+    "popen_handle_returned": 1,
+    "real_strace_attempts": 1,
+    "schema": "pft.colab.filetrace.kernel-lifecycle-proposal.v1",
+    "sdk_provider_imports": 0,
+    "source_after": {
+      "owned": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "probe": {
+        "bytes": 13982,
+        "sha256": "3f90a66ba2c738751ac7445747b98fed1b1aee9bcaeb1ed30c9ba552ed66c020"
+      },
+      "python": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "source_before": {
+      "owned": {
+        "bytes": 7137,
+        "sha256": "4cc13f1fb9c0681320f62eb35418b05a0f68a323e5f410389b99ea2aad0d91e7"
+      },
+      "probe": {
+        "bytes": 13982,
+        "sha256": "3f90a66ba2c738751ac7445747b98fed1b1aee9bcaeb1ed30c9ba552ed66c020"
+      },
+      "python": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "strace": {
+        "bytes": 2370264,
+        "sha256": "f47342683309e807bca57d6d89b82f94a9b39aa614e9c28c2b67cefbc35eee58"
+      }
+    },
+    "spawn_without_returned_handle_unknown": false,
+    "status": "passed",
+    "stdio": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 114,
+        "sha256": "26048cbcdb35eacf39116c23786be7fdd8a204504f80906b694d4cc6622c76c5"
+      }
+    },
+    "stdio_eof_complete": true,
+    "stop_signals": [],
+    "terminal_unknown": false,
+    "toy_fork_expected": 1,
+    "toy_identity_checks": {
+      "child_parent_matches_toy_parent": true,
+      "child_session_distinct_from_toy_parent": true,
+      "child_sid_equals_pgid_equals_child_pid": true,
+      "raw_pid_pgid_sid_starttime_retained_privately": true
+    },
+    "toy_source": {
+      "bytes": 642,
+      "sha256": "95f93087430cb71eab35e4d908710f76858f341dba9f06352be0349b9382972e"
+    },
+    "tracer_only_kill_sent": true,
+    "whole_tree_cpu_seconds": null
+  },
+  "root_admission_file": {
+    "bytes": 957,
+    "sha256": "863f4ae4564f216ae35b02132a47b92194f9c835a0a2a7d3f20b9df67d68a364"
+  },
+  "schema": "pft.colab.filetrace.kernel-actual-public-projection.v1",
+  "status": "passed_toy_kernel_lifecycle_only"
+}
