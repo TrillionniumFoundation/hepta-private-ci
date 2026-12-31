@@ -1,6 +1,7 @@
-//! Actual complete Native request -> unique observed MCP class -> original
-//! selected matrices/FinalUse/WAL/dual objective/writable owner. Numeric tensors,
-//! teacher SSE and authority keys are fixtures, not quality or deployment claims.
+//! Original model-only Native requests cannot turn model-proposed MCP calls
+//! into authorized training rows. Keep actual Source/Memory/Replay and selected
+//! encoder owners; every empty public projection must reject before new work.
+//! Successful ordinary MCP learning has a separate external_mcp_cell target.
 use std::collections::BTreeMap;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_neuron::{NativeMcpProjectionFailureV1, TrajectoryActionMapV1,
@@ -19,45 +20,34 @@ pub fn profile(live: &live::Live, scope: &str, server: &str) -> TestResult<Nativ
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn actual_single_mcp_call_trains_one_row_through_selected_q24_and_dual_owner() -> TestResult<()> {
-    tokio::task::LocalSet::new().run_until(async {
-        let (live, _mcp, service) = live::Live::start_mcp(live::McpScenario::Single).await?;
-        let result: TestResult<()> = async {
-            crate::strict_combination::check_label_mode(&live, &final_use::runtime()?,
-                NativeCellReplayLabelModeV1::SingleSuccessfulMcpCall).await?;
-            std::assert_eq!(service.calls().len(), 1);
-            std::assert_eq!(live.server.received_requests().await.unwrap_or_default().iter()
-                .filter(|request| request.url.path().ends_with("/responses")).count(), 2);
-            Ok(())
-        }.await;
-        live.shutdown().await;
-        result
-    }).await
+async fn model_only_single_mcp_proposal_rejects_without_entering_selected_encoder() -> TestResult<()> {
+    run_rejection(live::McpScenario::Single).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn actual_zero_mcp_calls_reject_without_entering_selected_encoder() -> TestResult<()> {
-    run_rejection(live::McpScenario::Empty, NativeMcpProjectionFailureV1::CallCount).await
+async fn model_only_zero_mcp_proposals_reject_without_entering_selected_encoder() -> TestResult<()> {
+    run_rejection(live::McpScenario::Empty).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn actual_multiple_mcp_calls_reject_without_entering_selected_encoder() -> TestResult<()> {
-    run_rejection(live::McpScenario::Multiple, NativeMcpProjectionFailureV1::CallCount).await
+async fn model_only_multiple_mcp_proposals_reject_without_entering_selected_encoder() -> TestResult<()> {
+    run_rejection(live::McpScenario::Multiple).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn actual_failed_mcp_call_rejects_without_entering_selected_encoder() -> TestResult<()> {
-    run_rejection(live::McpScenario::Failed, NativeMcpProjectionFailureV1::UnsuccessfulCall).await
+async fn model_only_failed_service_arguments_reject_before_any_tool_or_encoder() -> TestResult<()> {
+    run_rejection(live::McpScenario::Failed).await
 }
 
 // DriverHost binds the process Codex home once. The repository's nextest
 // runner gives each top-level test its own process; distinct homes must not
 // be initialized sequentially inside one test or rebind that production guard.
-async fn run_rejection(scenario: live::McpScenario, expected: NativeMcpProjectionFailureV1) -> TestResult<()> {
+async fn run_rejection(scenario: live::McpScenario) -> TestResult<()> {
     tokio::task::LocalSet::new().run_until(async {
         let runtime = final_use::runtime()?;
-        let (live, _mcp, _service) = live::Live::start_mcp(scenario).await?;
-        let result = reject(&live, &runtime, expected).await;
+        let (live, _mcp, service) = live::Live::start_mcp(scenario).await?;
+        let result = reject(&live, &runtime, NativeMcpProjectionFailureV1::CallCount).await;
+        std::assert_eq!(service.calls().len(), 0);
         live.shutdown().await;
         result
     }).await
