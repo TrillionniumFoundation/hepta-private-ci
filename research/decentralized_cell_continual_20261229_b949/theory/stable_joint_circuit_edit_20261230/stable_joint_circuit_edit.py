@@ -71,7 +71,9 @@ def absolute_ray_limit(
     """Exact largest feasible alpha in [0,1] for sum_j v_j|x_j+alpha*d_j|.
 
     Weights must be positive, limit nonnegative, and alpha=0 feasible. The
-    convex sublevel set is an interval containing zero.
+    convex sublevel set is an interval containing zero. An ordered slope sweep
+    visits each zero crossing once after sorting. The arithmetic-operation
+    bound is O(m log m); rational bit complexity also depends on input sizes.
     """
     x = _vector(base, "base")
     d = _vector(direction, "direction", len(x))
@@ -79,24 +81,28 @@ def absolute_ray_limit(
     bound = _number(limit, "limit")
     if any(weight <= ZERO for weight in v) or bound < ZERO:
         raise ContractError("weights must be positive and limit nonnegative")
-    if _weighted_absolute(x, d, v, ZERO) > bound:
+    left_value = _weighted_absolute(x, d, v, ZERO)
+    if left_value > bound:
         raise ContractError("absolute-value baseline is infeasible")
-    points = {ZERO, ONE}
-    for value, step in zip(x, d):
+    # At an origin crossing use the right derivative. Every strictly interior
+    # crossing raises the slope by 2*v*|d|, including coincident crossings.
+    slope = ZERO
+    events = [(ONE, ZERO)]
+    for value, step, weight in zip(x, d, v):
+        slope += weight * (step if value > ZERO else -step if value < ZERO else abs(step))
         if step != ZERO:
             crossing = -value / step
             if ZERO < crossing < ONE:
-                points.add(crossing)
-    ordered = sorted(points)
-    left = ordered[0]
-    left_value = _weighted_absolute(x, d, v, left)
-    for right in ordered[1:]:
-        right_value = _weighted_absolute(x, d, v, right)
+                events.append((crossing, 2 * weight * abs(step)))
+    left = ZERO
+    for right, jump in sorted(events):
+        right_value = left_value + slope * (right - left)
         if right_value > bound:
-            if left_value > bound or right_value <= left_value:
+            if left_value > bound or slope <= ZERO:
                 raise ContractError("internal convex-segment invariant failed")
-            return left + (right - left) * (bound - left_value) / (right_value - left_value)
+            return left + (bound - left_value) / slope
         left, left_value = right, right_value
+        slope += jump
     return ONE
 
 
