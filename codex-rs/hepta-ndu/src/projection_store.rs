@@ -93,6 +93,16 @@ fn sync_descriptor(file: &File) -> io::Result<()> {
     }
 }
 
+fn read_projection_image(reader: &mut impl Read) -> io::Result<Vec<u8>> {
+    // One extra byte distinguishes an oversized image without draining the
+    // file or allocating in proportion to its full length.
+    let mut bytes = Vec::new();
+    reader
+        .take(MAX_BACKUP_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+
 impl ProjectionPersistenceV1 for FsProjectionPersistenceV1 {
     fn write_temp(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
@@ -202,8 +212,7 @@ impl NduProjectionStoreV1 {
                 if !file.metadata()?.is_file() {
                     return Err(NduProjectionStoreError::NotRegular);
                 }
-                let mut bytes = Vec::new();
-                file.read_to_end(&mut bytes)?;
+                let bytes = read_projection_image(&mut file)?;
                 if bytes.len() > MAX_BACKUP_BYTES {
                     return Err(NduProjectionStoreError::BackupTooLarge);
                 }
