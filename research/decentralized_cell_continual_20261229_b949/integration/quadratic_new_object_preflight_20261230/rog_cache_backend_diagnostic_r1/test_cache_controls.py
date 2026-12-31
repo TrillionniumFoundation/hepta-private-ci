@@ -29,8 +29,9 @@ def runtime(arm, capability):
         "torch_interop_threads": 1, "affinity": [0, 1], "torch_default_dtype": "torch.float32",
         "deterministic": True, "grad_enabled": False, "blas_pools": [{"num_threads": 2}],
         "override": None if arm == "A" else "default", "capability": capability,
+        "torch_config": "PyTorch built with:\n  - fixed compiler\n  - CPU capability usage: " + capability + "\n  - fixed build settings\n",
         **{key: "fixed-fixture" for key in ("python", "torch", "numpy", "torch_git",
-           "torch_config", "python_executable", "platform", "processor")}}
+           "python_executable", "platform", "processor")}}
 
 
 def completed_a():
@@ -212,6 +213,30 @@ class Controls(unittest.TestCase):
                 stream.truncate((4 << 20) + 1)
             with self.assertRaises(ValueError):
                 working_files(root)
+
+
+    def test_dynamic_configuration_line_is_bound_and_raw_text_retained(self):
+        a, b = runtime("A", "AVX512"), runtime("B", "DEFAULT")
+        original_a, original_b = a["torch_config"], b["torch_config"]
+        self.assertNotEqual(original_a, original_b)
+        fixed.check_capabilities(a, b)
+        self.assertEqual(a["torch_config"], original_a)
+        self.assertEqual(b["torch_config"], original_b)
+        changed = copy.deepcopy(b)
+        changed["torch_config"] = changed["torch_config"].replace("fixed compiler", "different compiler")
+        with self.assertRaises(ValueError):
+            fixed.check_capabilities(a, changed)
+
+    def test_configuration_missing_duplicate_or_wrong_capability_is_rejected(self):
+        a, b = runtime("A", "AVX512"), runtime("B", "DEFAULT")
+        for raw in (
+            "PyTorch built with:\n  - fixed compiler\n",
+            b["torch_config"] + "  - CPU capability usage: DEFAULT\n",
+            b["torch_config"].replace("usage: DEFAULT", "usage: AVX512")):
+            changed = copy.deepcopy(b)
+            changed["torch_config"] = raw
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                fixed.check_capabilities(a, changed)
 
 
 if __name__ == "__main__":

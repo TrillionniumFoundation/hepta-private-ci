@@ -92,3 +92,7 @@ RUN_DRAFT 的 run_admitted=false，H_EXECUTION_SPEC_TEMPLATE 的准入 SHA 是�
 
 若要识别历史原因，还需原隐藏数组，或原实际 wheel／CPU dispatch／BLAS／编译配置环境的可验证身份。只有旧 Python/Torch/NumPy 版本字符串不足。
 
+
+## 冻结前功能修复补记
+
+show_config 的唯一有效 CPU capability 行必须与各自 API 观测相等；仅该已核值跨臂占位比较，其余完整配置逐字相等，原全文保留。同臂仍核完整原文。参见 DISPATCH_CONFIGURATION_FIX_ZH.md。对应后继16项标准库控制实际通过；旧14项只归07539，不代替真实wheel资格。

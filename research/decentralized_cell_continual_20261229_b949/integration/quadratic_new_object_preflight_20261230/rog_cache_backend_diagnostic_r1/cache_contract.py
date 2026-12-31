@@ -142,6 +142,23 @@ def verify_inputs(run, check=lambda: None):
             "all_exact": True}
 
 
+def static_torch_configuration(value):
+    raw = value["torch_config"]
+    require(type(raw) is str, "Torch configuration must be complete text")
+    marker = "CPU capability usage: "
+    lines = raw.splitlines(keepends=True)
+    matches = [index for index, line in enumerate(lines) if marker in line]
+    require(len(matches) == 1, "one explicit runtime CPU capability configuration line required")
+    index = matches[0]
+    before, tail = lines[index].split(marker, 1)
+    capability = tail.rstrip("\r\n")
+    require(before.strip() == "-" and capability == value["capability"],
+            "configuration capability must equal the actual runtime API observation")
+    ending = tail[len(capability):]
+    lines[index] = before + marker + "<effective-runtime-capability>" + ending
+    return "".join(lines)
+
+
 def check_capabilities(a, b):
     for arm, value in (("A", a), ("B", b)):
         require(value["arm"] == arm and value["model_forward_calls"] == 0
@@ -156,7 +173,9 @@ def check_capabilities(a, b):
     require(a["override"] is None and b["override"] == "default"
             and b["capability"] == "DEFAULT" and a["capability"] != b["capability"],
             "B must be supported and actually distinct before any model call")
-    for key in ("python", "torch", "numpy", "torch_git", "blas_pools", "torch_config",
+    require(static_torch_configuration(a) == static_torch_configuration(b),
+            "non-dispatch Torch configuration differs")
+    for key in ("python", "torch", "numpy", "torch_git", "blas_pools",
                 "python_executable", "platform", "processor"):
         require(a[key] == b[key], "non-dispatch environment differs: " + key)
 
