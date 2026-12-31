@@ -1,0 +1,167 @@
+{
+  "Git_writes_here": 0,
+  "H_calls_here": 0,
+  "actual": null,
+  "arms": [
+    {
+      "beta": [
+        0,
+        1
+      ],
+      "effective_noise": "zero",
+      "name": "D4"
+    },
+    {
+      "beta": [
+        0,
+        1
+      ],
+      "effective_noise": "registered four atoms",
+      "name": "S0"
+    },
+    {
+      "beta": [
+        1,
+        2
+      ],
+      "effective_noise": "registered four atoms",
+      "name": "Sbeta"
+    }
+  ],
+  "atom_order": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "continuation_horizon": 1,
+  "cost": {
+    "base": 312832,
+    "denominator": 67108864,
+    "four_branch_shared_refiner_enumeration": 206848,
+    "metric": "dense forward MAC only; other operations separately retained",
+    "one_continuation": 56320,
+    "selector": 260
+  },
+  "data_counts": {
+    "diagnostic_reused_test": 8,
+    "refiner_train": 64,
+    "selection_gate": 16,
+    "selector_fit": 16
+  },
+  "dimensions": {
+    "encoded_Z0": 128,
+    "output_state_h": 64,
+    "refiner_concat": 128,
+    "refiner_hidden": 32,
+    "selector_features": 130
+  },
+  "extra_gradient_diagnostics": {
+    "arm": "S0",
+    "backward_calls": 5,
+    "parameter_updates": 0,
+    "role": "refiner_train",
+    "row": 0
+  },
+  "future_wall_and_storage_implementation_pending": true,
+  "new_source_implemented": false,
+  "noise": {
+    "directions": [
+      "e0 in R64",
+      "e1 in R64"
+    ],
+    "scale": [
+      1,
+      8
+    ],
+    "trainable": false
+  },
+  "p": [
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "parent_manifest_sha256": "dfc2aaf9a42fa3a4015445e41150348d9ce5ddcca7107a06699af11171e080a6",
+  "peer_scope": "Only independent paper narrow check of uniform-four-law monotonicity and frozen one-step beta threshold; no whole-package peer",
+  "registered_counts": {
+    "arms": 3,
+    "decode_calls_max": 572,
+    "dense_forward_including_mlp_max": 697801384,
+    "draws_max": 72,
+    "extra_backward": 5,
+    "full_encoder_role_batches": 4,
+    "head_calls": 120,
+    "refiner_primitive_calls_max": 196,
+    "training_backward": 96
+  },
+  "resource_profile_inherited": false,
+  "risk": {
+    "actual_sampler_remains_nominal_p": true,
+    "gamma": [
+      1,
+      1
+    ],
+    "global_monotone_condition": "beta^2*h <= 1/3",
+    "h": [
+      1,
+      1
+    ],
+    "saved_valuation_beta": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "training_beta": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "root_execution_approved": false,
+  "schema": "ndu.postencoder-four-branch-design.v1",
+  "scientific_functions_executed_here": 0,
+  "status": "PAPER_AND_PSEUDO_INTERFACE_ONLY",
+  "updates_per_arm": {
+    "refiner": 16,
+    "selector": 16
+  }
+}

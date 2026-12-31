@@ -1,0 +1,54 @@
+{
+  "all_assertions_passed": true,
+  "direct_risk_f32": 0.0,
+  "direct_risk_f32_le_hex": "00000000",
+  "exact_input_mean": {
+    "denominator": "1073741824",
+    "numerator": "-53687091"
+  },
+  "exact_input_variance": {
+    "denominator": "1152921504606846976",
+    "numerator": "576458795"
+  },
+  "exact_risk_lower_approx": 1.249995755618503e-10,
+  "exact_risk_upper_approx": 1.249995755618503e-10,
+  "f32_mean": -0.05000000074505806,
+  "f32_reduction_contract": "each aggregate sum is performed in Python F64, then rounded once to F32; sqrt input and output rounded to F32",
+  "f32_sqrt": 1.0,
+  "f32_variance": 4.999983205244973e-10,
+  "input_f32_le_hex": [
+    "42ec4cbd",
+    "49d74cbd",
+    "50c24cbd",
+    "58ad4cbd"
+  ],
+  "input_values": [
+    -0.050030000507831573,
+    -0.05000999942421913,
+    -0.04998999834060669,
+    -0.049970000982284546
+  ],
+  "mean_minus_stable_f32": -0.05000000074505806,
+  "positive_exact_risk_lower": {
+    "denominator": "42535295870434201862459216096746305549",
+    "numerator": "5316893930201999652274831360"
+  },
+  "positive_exact_risk_upper": {
+    "denominator": "680564733926947229799347457547940888783",
+    "numerator": "85070302883231994436397301760"
+  },
+  "schema": "ndu.constructed-f32-risk-cancellation.v1",
+  "scope": "four constructed F32 inputs; no project data, no model, no gradient claim",
+  "source_sha256": "9248d7f4604c77c40e656a317712f1dbf83b969fdd882605d28c3e85f9e4133f",
+  "sqrt_rational_lower": {
+    "denominator": "340282366920938463463374607431768211456",
+    "numerator": "340282367006008766335972850116172677327"
+  },
+  "sqrt_rational_upper": {
+    "denominator": "21267647932558653966460912964485513216",
+    "numerator": "21267647937875547895998303132260792333"
+  },
+  "stable_positive_but_final_subtraction_unchanged": true,
+  "stable_risk_f32": 1.2499958013112433e-10,
+  "stable_risk_f32_le_hex": "4170092f"
+}

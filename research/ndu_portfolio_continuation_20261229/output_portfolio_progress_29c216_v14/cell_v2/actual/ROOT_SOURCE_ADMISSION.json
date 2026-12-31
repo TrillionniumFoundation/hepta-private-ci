@@ -1,0 +1,30 @@
+{
+  "active_change_only": [
+    "cell_runtime.py"
+  ],
+  "math_input_vendor_unchanged": true,
+  "prior_failure_originals_identical": true,
+  "producer_review": {
+    "bytes": 449,
+    "sha256": "57cfadbd2f9311c54a17f1e6050b46052922b17f71f8f8fc9d9dde6767b48482"
+  },
+  "request": {
+    "cmd": "set -o pipefail\n/usr/bin/timeout --signal=TERM --kill-after=5s 210s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -E -s -S -B -u /workspace/library-files/hepta_private_ci_29c216_restored/ndu_theory/continuous_parameter_cell_reference_v2/source_package/RUN_CELLS.py --out /workspace/library-files/hepta_private_ci_29c216_restored/continuous_parameter_cell_local_v2/producer_v1 --source-sha 532da4ba65ea4ae22d737c3d60e85ad3544caf57b71e4e8f378d29f2eb2dde1e --review /workspace/library-files/hepta_private_ci_29c216_restored/continuous_parameter_cell_local_v2/PRODUCER_ROOT_REVIEW.json --review-sha 57cfadbd2f9311c54a17f1e6050b46052922b17f71f8f8fc9d9dde6767b48482 2>/workspace/library-files/hepta_private_ci_29c216_restored/continuous_parameter_cell_local_v2/producer.external.stderr | /usr/bin/tee /workspace/library-files/hepta_private_ci_29c216_restored/continuous_parameter_cell_local_v2/producer.external.stdout",
+    "login": false,
+    "max_output_tokens": 2000,
+    "shell": "/bin/bash",
+    "workdir": "/",
+    "yield_time_ms": 1000
+  },
+  "root_full_v2_runtime_and_delta_read": true,
+  "scope": "fresh v2 bounded full-domain producer; mathematical actual not yet admitted",
+  "source_files": 49,
+  "source_manifest": {
+    "bytes": 7392,
+    "sha256": "532da4ba65ea4ae22d737c3d60e85ad3544caf57b71e4e8f378d29f2eb2dde1e"
+  },
+  "source_zip": {
+    "bytes": 622152,
+    "sha256": "8ec6d328dcd825e9e196d15fcf9b320787cb83ae0d3222fb02c4e5aa13da398a"
+  }
+}

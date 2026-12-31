@@ -1,0 +1,11 @@
+--- rog_parent/nir_io.py
++++ postencoder/pc_io.py
+@@ -1,7 +1,7 @@
+ """Bounded create-only retention and byte identity. No torch dependency."""
+ import hashlib, io, json, math, os, resource, signal, stat, time, zipfile
+ from pathlib import Path, PurePosixPath
+-import nir_contract as C
++import pc_contract as C
+ 
+ def require(ok, why):
+     if not ok: raise ValueError(why)

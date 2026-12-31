@@ -1,0 +1,26 @@
+{
+  "schema": "ndu.postencoder-image-output-control.v1.source-interface",
+  "status": "SOURCE_DRAFT_NOT_FROZEN",
+  "actual": null,
+  "producer": {
+    "signature": "produce(source, writer, guard) -> result",
+    "calls": {
+      "new_full_image_encodes": 4,
+      "warmup_updates": 16,
+      "selector_updates": 16,
+      "new_backward_calls": 32
+    }
+  },
+  "reader": {
+    "signature": "verify(source, producer_output, review, writer, guard) -> result",
+    "imports_torch": false,
+    "reexecutes_model": false
+  },
+  "deployment": {
+    "visible_features": "(h0,h_t,t/2,(2-t)/2)",
+    "target_is_known_input": true,
+    "primary_selector_latent_only": true,
+    "no_unpaid_future_branch": true
+  },
+  "scope": "Registered finite deterministic reconstruction pilot; not a stochastic conditional-NDU experiment, heldout generalization theorem, or joint encoder training."
+}

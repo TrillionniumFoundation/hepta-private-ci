@@ -1,0 +1,38 @@
+{
+  "actual": null,
+  "conditional_transition": "deterministic Dirac; beta=0",
+  "external_peer_complete": false,
+  "metadata_copy": "COPY_ASSETS.py",
+  "parameter_count": 6502,
+  "producer": {
+    "H_seconds": 240,
+    "entry": "RUN_PRODUCER.py",
+    "function": "run(source, writer)",
+    "module": "pc_producer.py",
+    "work_close_absolute": [
+      180,
+      30,
+      210
+    ]
+  },
+  "registered_test_is_reused": true,
+  "root_flags_must_be_filled_by_root": true,
+  "runtime": "explicit local ROG, no cloud attestation",
+  "saved": {
+    "H_seconds": 180,
+    "entry": "RUN_SAVED.py",
+    "function": "verify(source, mf_sha, producer_output, root_review, writer)",
+    "imports_producer_or_model_or_torch": false,
+    "module": "pc_saved.py",
+    "work_close_absolute": [
+      120,
+      30,
+      150
+    ]
+  },
+  "schema": "ndu.postencoder-image-output-control.v1.interface",
+  "selector_updates": 16,
+  "status": "SOURCE_ONLY_FIXED_REGISTRATION",
+  "teacher_and_deployable_policy_distinct": true,
+  "warmup_updates": 16
+}

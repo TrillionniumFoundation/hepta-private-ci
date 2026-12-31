@@ -1,0 +1,13 @@
+--- rog_parent/nir_entry.py
++++ postencoder/pc_entry.py
+@@ -1,8 +1,8 @@
+ """Shared lifecycle only; it does not import either scientific implementation."""
+ import argparse, io, os, signal, sys, traceback, zipfile
+ from pathlib import Path
+-import nir_contract as C
+-import nir_io as I
++import pc_contract as C
++import pc_io as I
+ 
+ def main(role,handler):
+     limits=C.LIMITS[role];clock=I.Clock(limits);writer=None;before=None;passed=False;failure=None;code=1

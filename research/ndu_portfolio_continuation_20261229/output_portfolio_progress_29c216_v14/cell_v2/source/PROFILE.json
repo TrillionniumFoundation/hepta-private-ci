@@ -1,0 +1,66 @@
+{
+  "actual": null,
+  "by_role": {
+    "producer": {
+      "absolute_seconds": 180,
+      "address_space_bytes": 805306368,
+      "close_seconds": 60,
+      "cpu_hard_seconds": 120,
+      "cpu_soft_seconds": 90,
+      "file_bytes": 33554432,
+      "file_descriptors": 64,
+      "nice_at_least": 15,
+      "outer_kill_after_seconds": 5,
+      "outer_timeout_seconds": 210,
+      "output_bytes_nonrefundable": 536870912,
+      "output_file_slots_nonrefundable": 256,
+      "single_cpu": true,
+      "work_seconds": 120
+    },
+    "reader": {
+      "absolute_seconds": 300,
+      "address_space_bytes": 805306368,
+      "close_seconds": 60,
+      "cpu_hard_seconds": 240,
+      "cpu_soft_seconds": 210,
+      "file_bytes": 33554432,
+      "file_descriptors": 64,
+      "nice_at_least": 15,
+      "outer_kill_after_seconds": 5,
+      "outer_timeout_seconds": 330,
+      "output_bytes_nonrefundable": 536870912,
+      "output_file_slots_nonrefundable": 256,
+      "single_cpu": true,
+      "work_seconds": 240
+    }
+  },
+  "mathematics_unchanged": true,
+  "parent_source_manifest_sha256": "68d322f80656d228f1631387179cd9ab5a1cb6530d311131b392e3fa6b0a442b",
+  "roles": [
+    "producer",
+    "reader"
+  ],
+  "root_approved": false,
+  "runtime_kind": "root_local_process",
+  "schema": "ndu.q4.cell-execution-profile.v2",
+  "science": {
+    "centers_max": 9,
+    "local_q_LP_implemented": false,
+    "negative_originals": 16,
+    "root_pairs_max": 3744,
+    "scope": "full-history finite feedback; no shared neural actor qualification",
+    "splits_max": 4,
+    "tables_max": 18,
+    "theta_box": "[-1,1]^3"
+  },
+  "statuses": {
+    "abnormal": "FAILED/PREFIX_HOLD",
+    "normal": [
+      "CERTIFIED_EPS_REFERENCE",
+      "BUDGET_HOLD"
+    ],
+    "prefix_reader_implemented": false,
+    "producer_commit_is_only_a_proposal": true
+  },
+  "task": "ndu-continuous-cell-reference-29c21622-v2"
+}

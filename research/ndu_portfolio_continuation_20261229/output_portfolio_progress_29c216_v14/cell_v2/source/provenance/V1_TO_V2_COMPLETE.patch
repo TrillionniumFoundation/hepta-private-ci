@@ -1,0 +1,214 @@
+--- v1/cell_runtime.py
++++ v2/cell_runtime.py
+@@ -5,13 +5,23 @@
+ import cell_io as I
+ 
+ 
++ROLE_LIMITS={
++    'producer':{'work_seconds':120,'close_seconds':60,'absolute_seconds':180,
++                'cpu_soft_seconds':90,'cpu_hard_seconds':120},
++    'reader':{'work_seconds':240,'close_seconds':60,'absolute_seconds':300,
++              'cpu_soft_seconds':210,'cpu_hard_seconds':240},
++}
++
++
+ class Clock:
+-    def __init__(self):
+-        self.started=time.monotonic_ns();self.absolute=self.started+180_000_000_000
++    def __init__(self,role):
++        self.limits=dict(ROLE_LIMITS[role])
++        self.started=time.monotonic_ns()
++        self.absolute=self.started+self.limits['absolute_seconds']*1_000_000_000
+         self.close_state=None;self.phase='initialization';self.first_work_alarm=None
+         for sig in (signal.SIGALRM,signal.SIGXCPU,signal.SIGXFSZ):
+             signal.signal(sig,self.work_alarm)
+-        signal.setitimer(signal.ITIMER_REAL,120.0)
++        signal.setitimer(signal.ITIMER_REAL,self.limits['work_seconds'])
+ 
+     @staticmethod
+     def hard_close(signum,frame):os._exit(124)
+@@ -35,7 +45,7 @@
+         raise TimeoutError('Registered work signal; closure is already armed')
+ 
+     def guard(self):
+-        if self.close_state is not None or time.monotonic_ns()-self.started>=120_000_000_000:
++        if self.close_state is not None or time.monotonic_ns()-self.started>=self.limits['work_seconds']*1_000_000_000:
+             self.close();raise TimeoutError('No new work after work deadline')
+ 
+     def phase_set(self,value):self.guard();self.phase=value
+@@ -46,7 +56,7 @@
+         self.clock=clock;self.role=role;self.out=None;self.records={}
+         self.reserved=(0,0);self.completed_bytes=0;self.parent=None
+         self.source=Path(__file__).resolve().parent;self.source_sha=args.source_sha
+-        resource.setrlimit(resource.RLIMIT_CPU,(90,120))
++        resource.setrlimit(resource.RLIMIT_CPU,(clock.limits['cpu_soft_seconds'],clock.limits['cpu_hard_seconds']))
+         resource.setrlimit(resource.RLIMIT_AS,(768<<20,768<<20))
+         resource.setrlimit(resource.RLIMIT_FSIZE,(K.FILE_CAP,K.FILE_CAP))
+         resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+@@ -135,8 +145,10 @@
+             'source_manifest_sha256':self.source_sha,'elapsed_ns':time.monotonic_ns()-self.clock.started,
+             'first_work_alarm':self.clock.first_work_alarm,'preservation_errors':[],
+             'runtime_kind':'root_local_process','pid':os.getpid(),'single_cpu':len(os.sched_getaffinity(0))==1,
+-            'cpu_soft_seconds':90,'cpu_hard_seconds':120,'address_space_bytes':768<<20,
+-            'work_seconds':120,'close_seconds':60,'absolute_seconds':180,
++            'cpu_soft_seconds':self.clock.limits['cpu_soft_seconds'],
++            'cpu_hard_seconds':self.clock.limits['cpu_hard_seconds'],'address_space_bytes':768<<20,
++            'work_seconds':self.clock.limits['work_seconds'],'close_seconds':60,
++            'absolute_seconds':self.clock.limits['absolute_seconds'],
+             'mathematical_actual_inherited':False}
+         self.emit('PROCESS.json',I.encode(process))
+         names,_=I.inventory(self.out)
+@@ -174,7 +186,7 @@
+ 
+ 
+ def dispatch(role,body):
+-    clock=Clock();runtime=None
++    clock=Clock(role);runtime=None
+     try:
+         parser=argparse.ArgumentParser()
+         for name in ('out','source-sha','review','review-sha'):parser.add_argument('--'+name,required=True)
+--- v1/README_ZH.md
++++ v2/README_ZH.md
+@@ -1,4 +1,4 @@
+-# 连续参数全覆盖：有限 cell reference v1
++# 连续参数全覆盖：有限 cell reference v2
+ 
+ 本包实现已审全盒 Lipschitz 证明的一条有限路径：完整参数盒 `[-1,1]^3`，最多四次二分、九个 cell／中心、十八张完整值表。真实目标固定为概率约束 `G+`、gamma=1、h=1/4、beta=1/2、固定请求测度各 1/2、计算单价 1/2000、物理时间单价 1/1000。
+ 
+@@ -31,3 +31,7 @@
+ source、producer、reader 输出双向隔离，读者在任何写入之前完成父来源准入。root 对真实外部工具响应语义负责；reader 另核严格 exit0、整个 stdout=receipt、空 stderr、完整原件清单、source ZIP／源前后／当前源。producer 自报 passed 不代替该门。
+ 
+ 本包提供有限 full-history feedback 的界，不保证共享神经 actor 能实现全部决策；不修改项目权重。旧 gamma=.8 排名不用于新目标。文件 fsync 和当前读回不声称抗整机断电的目录耐久性。
++
++## v2 唯一执行变更
++
++v1 producer 已完成，但独立 reader 在 negative 阶段遇到真实 SIGALRM=14；旧部分正例不能升级为实际 gap 准入。该版本仅把 reader 工作／关闭上限改为240+60秒、绝对300秒、CPU210/240和外部timeout330；producer仍120+60/180、CPU90/120、外部210。六数学模块、十四vendor、固定CELL_INPUT、16负例和epsilon逐字不变。新source/output namespace与MF独立，不接受v1 producer作本轮父实际；根须新跑完整producer和reader。旧源码ZIP、MF、ERROR和FAILURE_PROCESS原字均在provenance。旧输入中的v1 task是保留的数学登记，不是本轮执行身份。
+--- v1/EXECUTION_CONTRACT_ZH.md
++++ v2/EXECUTION_CONTRACT_ZH.md
+@@ -1,20 +1,20 @@
+-# 两次独立本地进程合同
++# v2 两次独立本地进程合同
+ 
+ ## 固定计算与硬上限
+ 
+-| 项目 | 每个角色的上限或固定值 |
+-|---|---|
+-| 工作／关闭／绝对墙钟 | 120 秒／最多 60 秒／180 秒 |
+-| OS CPU soft／hard | 90／120 秒 |
+-| OS 地址空间 | 768 MiB |
+-| CPU affinity／nice | 单 CPU／至少 15 |
+-| 文件大小／新输出合计 | 32 MiB／512 MiB |
+-| 新文件槽 | 256 |
+-| 文件描述符 | 64 |
+-| 外部保护 | timeout TERM 210 秒，kill-after 5 秒 |
+-| 数学范围 | 完整 Theta；最多 4 split、9 center、18 表 |
+-| 每中心值核 | 416 端点调用／根对，最多 3744 |
+-| 错误输入 | 固定 16 个完整原件，全部必须非 no-op |
++| 项目 | producer | reader |
++|---|---|---|
++| 工作／关闭／绝对墙钟 | 120／60／180 秒 | 240／60／300 秒 |
++| OS CPU soft／hard | 90／120 秒 | 210／240 秒 |
++| OS 地址空间 | 768 MiB | 768 MiB |
++| CPU affinity／nice | 单 CPU／至少 15 | 单 CPU／至少 15 |
++| 文件大小／新输出合计 | 32 MiB／512 MiB | 32 MiB／512 MiB |
++| 新文件槽 | 256 | 256 |
++| 文件描述符 | 64 | 64 |
++| 外部保护 | TERM 210 秒，kill-after 5 秒 | TERM 330 秒，kill-after 5 秒 |
++| 数学范围 | 完整 Theta；最多 4 split、9 center、18 表 | 全部保存原件重核 |
++| 每中心值核 | 416 端点调用／根对，最多 3744 | 0 求根；核全部平方关系 |
++| 错误输入 | 固定 16 个完整原件 | 全 16 个精确 code/path 拒绝 |
+ 
+ CPU600 云 profile 的文件和产物限制不适用于本包；这是显式 `root_local_process`。这些是硬预算，不是成功完成时间或内存的先验测量。达到限制须失败并保留可能保存的前缀，不能暗缩 Theta、删除 cell／动作／错误输入或放宽 epsilon。
+ 
+@@ -22,7 +22,7 @@
+ 
+ ## 工作与保全
+ 
+-Clock 从入口初始化起启动。工作超时或 CPU／文件大小信号先发布完整不可延长的 close tuple，再安装不可捕获的硬退出 handler，才抛异常。所有正常结束与错误保全复用同一个 Clock；退出前不取消 hard-close。关闭期间不能启动新的科学工作，只能读回和封存既有结果。若主进程遭 SIGKILL、内核硬限制或关闭期限到达，失败前缀可能不完整，不能伪称保存成功。
++Clock 从入口初始化起按 role 启动：producer 120 秒工作／180 秒绝对，reader 240 秒工作／300 秒绝对；两者关闭段均最多 60 秒。工作超时或 CPU／文件大小信号先发布完整不可延长的 close tuple，再安装不可捕获的硬退出 handler，才抛异常。所有正常结束与错误保全复用同一个 Clock；退出前不取消 hard-close。关闭期间不能启动新的科学工作，只能读回和封存既有结果。若主进程遭 SIGKILL、内核硬限制或关闭期限到达，失败前缀可能不完整，不能伪称保存成功。
+ 
+ 每次 emit 在任何写入前不可退款预留完整 bytes 和文件槽；写入、fsync 或读回失败也不退。工作阶段留 4 MiB／8 槽给关闭和失败记录；关闭仍不得越 512 MiB／256 总帽。文件 O_EXCL 新建，原件不得覆盖。异常保存 ERROR 和 FAILURE_PROCESS，后者登记实际 signal、phase、elapsed、额度和已完成清单；不会从 TimeoutError 名称猜 CPU 或墙钟。
+ 
+@@ -42,7 +42,7 @@
+ 
+ `--producer-root PRODUCER_OUT --producer-admission ADMISSION --producer-admission-sha ADMISSION_SHA`
+ 
+-所有 entry／OUT／review／admission 均填真实 absolute path。source 与后续 reader 使用同一冻结路径和原字；source 安装 token 若变化则不静默接受。根应先填写真实 argv，再用 shlex.join 构造外层 shell，不能替换已经引用的 shell 占位串。外部 shell 使用 `set -o pipefail`；完整 stdout tee 到 OUT 外，stderr 独立重定向到 OUT 外；保留 exec 及所有 poll 原返回。传回的终态 exit 需与完整日志相接。
++所有 entry／OUT／review／admission 均填真实 absolute path。source 与后续 reader 使用同一冻结路径和原字；source 安装 token 若变化则不静默接受。producer 外层 timeout 为210秒，reader 为330秒，均 kill-after 5秒。根应先填写真实 argv，再用 shlex.join 构造外层 shell，不能替换已经引用的 shell 占位串。外部 shell 使用 `set -o pipefail`；完整 stdout tee 到 OUT 外，stderr 独立重定向到 OUT 外；保留 exec 及所有 poll 原返回。传回的终态 exit 需与完整日志相接。
+ 
+ ## 根 producer admission
+ 
+--- v1/PROFILE.json
++++ v2/PROFILE.json
+@@ -1,28 +1,48 @@
+ {
+   "actual": null,
+-  "per_role": {
+-    "absolute_seconds": 180,
+-    "address_space_bytes": 805306368,
+-    "close_seconds": 60,
+-    "cpu_hard_seconds": 120,
+-    "cpu_soft_seconds": 90,
+-    "file_bytes": 33554432,
+-    "file_descriptors": 64,
+-    "nice_at_least": 15,
+-    "outer_kill_after_seconds": 5,
+-    "outer_timeout_seconds": 210,
+-    "output_bytes_nonrefundable": 536870912,
+-    "output_file_slots_nonrefundable": 256,
+-    "single_cpu": true,
+-    "work_seconds": 120
++  "by_role": {
++    "producer": {
++      "absolute_seconds": 180,
++      "address_space_bytes": 805306368,
++      "close_seconds": 60,
++      "cpu_hard_seconds": 120,
++      "cpu_soft_seconds": 90,
++      "file_bytes": 33554432,
++      "file_descriptors": 64,
++      "nice_at_least": 15,
++      "outer_kill_after_seconds": 5,
++      "outer_timeout_seconds": 210,
++      "output_bytes_nonrefundable": 536870912,
++      "output_file_slots_nonrefundable": 256,
++      "single_cpu": true,
++      "work_seconds": 120
++    },
++    "reader": {
++      "absolute_seconds": 300,
++      "address_space_bytes": 805306368,
++      "close_seconds": 60,
++      "cpu_hard_seconds": 240,
++      "cpu_soft_seconds": 210,
++      "file_bytes": 33554432,
++      "file_descriptors": 64,
++      "nice_at_least": 15,
++      "outer_kill_after_seconds": 5,
++      "outer_timeout_seconds": 330,
++      "output_bytes_nonrefundable": 536870912,
++      "output_file_slots_nonrefundable": 256,
++      "single_cpu": true,
++      "work_seconds": 240
++    }
+   },
++  "mathematics_unchanged": true,
++  "parent_source_manifest_sha256": "68d322f80656d228f1631387179cd9ab5a1cb6530d311131b392e3fa6b0a442b",
+   "roles": [
+     "producer",
+     "reader"
+   ],
+   "root_approved": false,
+   "runtime_kind": "root_local_process",
+-  "schema": "ndu.q4.cell-execution-profile.v1",
++  "schema": "ndu.q4.cell-execution-profile.v2",
+   "science": {
+     "centers_max": 9,
+     "local_q_LP_implemented": false,
+@@ -42,5 +62,5 @@
+     "prefix_reader_implemented": false,
+     "producer_commit_is_only_a_proposal": true
+   },
+-  "task": "ndu-continuous-cell-reference-29c21622-v1"
++  "task": "ndu-continuous-cell-reference-29c21622-v2"
+ }

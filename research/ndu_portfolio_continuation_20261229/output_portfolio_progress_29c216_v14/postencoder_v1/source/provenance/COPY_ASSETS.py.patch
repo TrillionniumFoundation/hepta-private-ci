@@ -1,0 +1,13 @@
+--- rog_parent/COPY_ASSETS.py
++++ postencoder/COPY_ASSETS.py
+@@ -4,8 +4,8 @@
+ """
+ import argparse,io,os,stat,sys,traceback,zipfile
+ from pathlib import Path
+-import nir_contract as C
+-import nir_io as I
++import pc_contract as C
++import pc_io as I
+ DONOR=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-natural-image-two-action-colab-29c21622-v2/prepared_inputs/files')
+ PINS={
+  'IMAGE_PRIVATE.part00':{'bytes':3145728,'sha256':'8243a92bdcdf525b3073a784a217dac8f1ecb7fc9266bd59082ac5e5a82c21bd'},

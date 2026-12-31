@@ -1,0 +1,11 @@
+--- cell_runtime.before_root_close_fix.original.py
++++ cell_runtime.py
+@@ -150,7 +150,7 @@
+             'external_exit_and_full_logs_required':True,'actual':None}
+         raw=I.encode(receipt);self.emit('RECEIPT.json',raw)
+         sys.stdout.buffer.write(raw);sys.stdout.buffer.flush()
+-        signal.setitimer(signal.ITIMER_REAL,0.0)
++        # Keep the original absolute hard-close armed through interpreter exit.
+ 
+     def fail(self):
+         self.clock.close();errors=[];original=traceback.format_exc().encode('utf-8')
