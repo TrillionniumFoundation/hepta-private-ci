@@ -1,0 +1,813 @@
+{
+  "source": "d0b741e452cde900e98e4ab5adccda4aa9b50cc2",
+  "switching": {
+    "r": 1.3,
+    "fixedMaximum": 0.09624246284172604,
+    "unitMeshFixedMaximum": 0.09534764813742974,
+    "K": 0.13043478260869568,
+    "counterFour": 0.10490709309137725,
+    "Z": 2.3,
+    "target": 0.11735754212311257,
+    "approach": [
+      [
+        1,
+        0.09534764813742974
+      ],
+      [
+        2,
+        0.11123590335078497
+      ],
+      [
+        4,
+        0.11578340770521788
+      ],
+      [
+        16,
+        0.11725827547357316
+      ],
+      [
+        256,
+        0.11735715413165697
+      ],
+      [
+        4096,
+        0.11735754060751741
+      ]
+    ],
+    "schedules": 65536,
+    "all_binary_input_checks": 16640,
+    "best": 0.12538084648418818,
+    "exceeds_fixed_bound": 37952
+  },
+  "summary": {
+    "tests": 14,
+    "rne_target": 5,
+    "rne_exact_protection_nonempty": 0,
+    "slack_target": 14,
+    "neighbors": 6656,
+    "certified": 3428,
+    "selected": 14,
+    "upper_drift_strict": 5.908e-8,
+    "lower_excess_strict": 9e-11
+  },
+  "profiles": {
+    "fast": {
+      "rank": [
+        {
+          "rows": 7,
+          "sign": -1,
+          "bits": 672,
+          "stable_entry_error_exponent": -16
+        },
+        {
+          "rows": 7,
+          "sign": -1,
+          "bits": 671,
+          "stable_entry_error_exponent": -16
+        },
+        {
+          "rows": 10,
+          "sign": 1,
+          "bits": 938,
+          "stable_entry_error_exponent": -22
+        }
+      ],
+      "replica": 0,
+      "drift": 0.011684357673653167,
+      "old_terminal_margin": 0.10734470174963053,
+      "patches": [
+        {
+          "k": 0,
+          "extra": 0,
+          "bounded": {
+            "tested": 256,
+            "strict": 78,
+            "robust": 78,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539106236417708156236057021889751269114959740763662245693760826935083008",
+            "exact_upper_numerator": "0",
+            "target_floor": 0.25000000072299255,
+            "protected_ceiling": 0,
+            "norm": 0.265198187061567,
+            "selected": [
+              0,
+              -0.0656043291091919,
+              1.0031312704086304,
+              -0.9933476448059082,
+              0.022176187485456467,
+              0.028916727751493454,
+              0.029426226392388344,
+              0.029426226392388344,
+              0,
+              0,
+              -0.0656043216586113
+            ]
+          },
+          "rho": 1.650298203474983,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.2651981865248703,
+          "stored_norm": 0.2651981844030477,
+          "stored_margin": 0.24999999714091342,
+          "target_ok": false,
+          "exact_protection": true,
+          "worst_protected_margin_drift": 0,
+          "measured_spectrum_margin_change": 0.003690129119717445
+        },
+        {
+          "k": 1,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 174,
+            "robust": 174,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539108052624729467414596493217847235718341341083838281286687379228196864",
+            "exact_upper_numerator": "17585454755231643619771734172822794438017580160502836387985227776",
+            "target_floor": 0.2500000087537484,
+            "protected_ceiling": 7.77579271086938e-11,
+            "norm": 0.39665279328214703,
+            "selected": [
+              0.10324333608150482,
+              -0.043518248945474625,
+              1.0169869661331177,
+              -0.9820446372032166,
+              0.045914147049188614,
+              0.05225902795791626,
+              0.056237488985061646,
+              0.056237488985061646,
+              0,
+              0,
+              -0.043518248945474625
+            ]
+          },
+          "rho": 1.1033733002446018,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.3966527835047259,
+          "stored_norm": 0.39665279506713685,
+          "stored_margin": 0.2500000033496557,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.004569377410179e-8,
+          "measured_spectrum_margin_change": 0.00712658401299654
+        },
+        {
+          "k": 2,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 382,
+            "robust": 382,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539106093555247007193619827264727928599337721280670859007145291953471488",
+            "exact_upper_numerator": "216597859604697279474933382376807204935107700942144412514393260032",
+            "target_floor": 0.25000000009129497,
+            "protected_ceiling": 9.577347196000502e-10,
+            "norm": 0.7373675409363858,
+            "selected": [
+              -0.026754610240459442,
+              0.03467637300491333,
+              1.0521130561828613,
+              -0.9315257668495178,
+              0.11734827607870102,
+              0.1468803435564041,
+              0.14958079159259796,
+              0.14958079159259796,
+              0,
+              0,
+              0.03467637300491333
+            ]
+          },
+          "rho": 0.5935385903898713,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.7373675408356152,
+          "stored_norm": 0.7373675025602947,
+          "stored_margin": 0.2499999882573386,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 8.40628525917286e-9,
+          "measured_spectrum_margin_change": 0.018939141308204465
+        },
+        {
+          "k": 3,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 216,
+            "robust": 216,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539108452642569757045758745461593196974029039562553517907912350746279936",
+            "exact_upper_numerator": "218451604372739625137146742530876950151808176756288076281829916672",
+            "target_floor": 0.2500000105225146,
+            "protected_ceiling": 9.659314567648185e-10,
+            "norm": 1.2774142506544621,
+            "selected": [
+              -0.006364786997437477,
+              0.03766435757279396,
+              0.9027259945869446,
+              -0.7866483330726624,
+              -0.151099294424057,
+              0.400404155254364,
+              0.12440088391304016,
+              0.12440088391304016,
+              0,
+              0,
+              0.03766435384750366
+            ]
+          },
+          "rho": 0.342610946024344,
+          "qr_f32_changes": 0,
+          "ideal_norm": 1.2774142095148342,
+          "stored_norm": 1.2774142021725268,
+          "stored_margin": 0.24999998091000455,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.23359799288954e-8,
+          "measured_spectrum_margin_change": 0.019883561345120593
+        },
+        {
+          "k": 4,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 276,
+            "robust": 276,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539113409759772070799367588268331437320195886833027474493755191392731136",
+            "exact_upper_numerator": "4564311636745786039791198202080154259230738257440045429408760070144",
+            "target_floor": 0.25000003244149044,
+            "protected_ceiling": 2.0182100292052795e-8,
+            "norm": 20.940694207864507,
+            "selected": [
+              -0.043501853942871094,
+              0.24815335869789124,
+              1.1743041276931763,
+              -5.891382217407227,
+              2.3795621395111084,
+              5.657646656036377,
+              -2.3804526329040527,
+              -2.3804526329040527,
+              0,
+              0,
+              0.24815335869789124
+            ]
+          },
+          "rho": 0.02089979022323366,
+          "qr_f32_changes": 0,
+          "ideal_norm": 20.940692997975074,
+          "stored_norm": 20.940692947058672,
+          "stored_margin": 0.2499998786631109,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 6.493199248046072e-8,
+          "measured_spectrum_margin_change": 0.09945607271512452
+        },
+        {
+          "k": 5,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 356,
+            "robust": 356,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539114026590223992623166983523153143526032599338824853046375172492230656",
+            "exact_upper_numerator": "7050313099018834094748717285492550789048763661431642596667706834944",
+            "target_floor": 0.2500000351689409,
+            "protected_ceiling": 3.1174498452130264e-8,
+            "norm": 25.677150369607006,
+            "selected": [
+              -0.061308354139328,
+              -0.10147711634635925,
+              4.6625237464904785,
+              -2.268038749694824,
+              3.505634307861328,
+              6.413407325744629,
+              -4.5507354736328125,
+              -4.5507354736328125,
+              0,
+              0,
+              -0.10147711634635925
+            ]
+          },
+          "rho": 0.017044574885803833,
+          "qr_f32_changes": 0,
+          "ideal_norm": 25.67714910574473,
+          "stored_norm": 25.67714844564342,
+          "stored_margin": 0.2500003091525762,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 2.6052095623947324e-7,
+          "measured_spectrum_margin_change": 0.0806779825292595
+        },
+        {
+          "k": 6,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 352,
+            "robust": 352,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539109696434904063402578188714682815913427778337380602794652878392786944",
+            "exact_upper_numerator": "5120335975214377576089432668866364475959729084564974875872394739712",
+            "target_floor": 0.2500000160222139,
+            "protected_ceiling": 2.264068328482061e-8,
+            "norm": 28.670295207604266,
+            "selected": [
+              0.005050132051110268,
+              -0.01841435581445694,
+              0.9365918636322021,
+              -0.4838820993900299,
+              6.4517741203308105,
+              6.15175724029541,
+              -5.35056209564209,
+              -5.35056209564209,
+              0,
+              0,
+              -0.01841435581445694
+            ]
+          },
+          "rho": 0.015265141268657632,
+          "qr_f32_changes": 0,
+          "ideal_norm": 28.670294174441207,
+          "stored_norm": 28.670294559769122,
+          "stored_margin": 0.24999969329816848,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 2.5233999130739965e-7,
+          "measured_spectrum_margin_change": 0.05594251018925345
+        }
+      ],
+      "boosted": [
+        {
+          "k": 0,
+          "extra": 0.000001,
+          "rho": 1.650298203474983,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.2651981865248703,
+          "stored_norm": 0.26519893867335975,
+          "stored_margin": 0.25000101349211656,
+          "target_ok": true,
+          "exact_protection": true,
+          "worst_protected_margin_drift": 0,
+          "measured_spectrum_margin_change": 0.003690139375702338
+        },
+        {
+          "k": 1,
+          "extra": 0.000001,
+          "rho": 1.1033733002446018,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.3966527835047259,
+          "stored_norm": 0.3966539014480777,
+          "stored_margin": 0.2500010074037687,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 3.525544548325833e-10,
+          "measured_spectrum_margin_change": 0.00712660402520666
+        },
+        {
+          "k": 2,
+          "extra": 0.000001,
+          "rho": 0.5935385903898713,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.7373675408356152,
+          "stored_norm": 0.7373695845998134,
+          "stored_margin": 0.2500009985817739,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.5438039631694238e-8,
+          "measured_spectrum_margin_change": 0.018939194321878777
+        },
+        {
+          "k": 3,
+          "extra": 0.000001,
+          "rho": 0.342610946024344,
+          "qr_f32_changes": 0,
+          "ideal_norm": 1.2774142095148342,
+          "stored_norm": 1.277417724997249,
+          "stored_margin": 0.2500009800716316,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 8.534285470880859e-9,
+          "measured_spectrum_margin_change": 0.01988361651623677
+        },
+        {
+          "k": 4,
+          "extra": 0.000001,
+          "rho": 0.02089979022323366,
+          "qr_f32_changes": 0,
+          "ideal_norm": 20.940692997975074,
+          "stored_norm": 20.94075172098634,
+          "stored_margin": 0.2500013026121458,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.8321866128817968e-7,
+          "measured_spectrum_margin_change": 0.09945636375570224
+        },
+        {
+          "k": 5,
+          "extra": 0.000001,
+          "rho": 0.017044574885803833,
+          "qr_f32_changes": 0,
+          "ideal_norm": 25.67714910574473,
+          "stored_norm": 25.677221238126478,
+          "stored_margin": 0.2500013916762885,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 3.046016776129567e-7,
+          "measured_spectrum_margin_change": 0.08067820653968183
+        },
+        {
+          "k": 6,
+          "extra": 0.000001,
+          "rho": 0.015265141268657632,
+          "qr_f32_changes": 0,
+          "ideal_norm": 28.670294174441207,
+          "stored_norm": 28.670374389579738,
+          "stored_margin": 0.25000104260960926,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 5.557352305835604e-8,
+          "measured_spectrum_margin_change": 0.0559426664684301
+        }
+      ]
+    },
+    "slow": {
+      "rank": [
+        {
+          "rows": 7,
+          "sign": -1,
+          "bits": 655,
+          "stable_entry_error_exponent": -22
+        },
+        {
+          "rows": 7,
+          "sign": -1,
+          "bits": 654,
+          "stable_entry_error_exponent": -22
+        },
+        {
+          "rows": 10,
+          "sign": -1,
+          "bits": 908,
+          "stable_entry_error_exponent": -26
+        }
+      ],
+      "replica": 0,
+      "drift": 0.001948276967250806,
+      "old_terminal_margin": 0.02654165814969099,
+      "patches": [
+        {
+          "k": 0,
+          "extra": 0,
+          "bounded": {
+            "tested": 256,
+            "strict": 160,
+            "robust": 160,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539106509247028527842286370263194168823289390861466154949836921852919808",
+            "exact_upper_numerator": "0",
+            "target_floor": 0.25000000192936694,
+            "protected_ceiling": 0,
+            "norm": 0.23318274802082445,
+            "selected": [
+              0,
+              -0.06554068624973297,
+              0.9964384436607361,
+              -1.0026917457580566,
+              0.00890818890184164,
+              0.0105081582441926,
+              0.011434469372034073,
+              0.011434469372034073,
+              0,
+              0,
+              -0.06554069370031357
+            ]
+          },
+          "rho": 1.452478722301156,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.23318274639395076,
+          "stored_norm": 0.23318273566948677,
+          "stored_margin": 0.24999998728137693,
+          "target_ok": false,
+          "exact_protection": true,
+          "worst_protected_margin_drift": 0,
+          "measured_spectrum_margin_change": 0.0002495959749085754
+        },
+        {
+          "k": 1,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 246,
+            "robust": 246,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539106899473797973358644004057944713945736193895116128979100676237819904",
+            "exact_upper_numerator": "194472415704055769083250641285238077307346683582904058461196124160",
+            "target_floor": 0.2500000036548398,
+            "protected_ceiling": 8.599022394043502e-10,
+            "norm": 0.38725792017750515,
+            "selected": [
+              0.1204628199338913,
+              -0.060304030776023865,
+              1.0048271417617798,
+              -0.9937217235565186,
+              0.02405405603349209,
+              0.027268778532743454,
+              0.03021123632788658,
+              0.03021123632788658,
+              0,
+              0,
+              -0.060304030776023865
+            ]
+          },
+          "rho": 0.8745927844879398,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.38725791425692985,
+          "stored_norm": 0.38725792449431784,
+          "stored_margin": 0.24999999765531278,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.4488635519785938e-8,
+          "measured_spectrum_margin_change": 0.0006589134630229491
+        },
+        {
+          "k": 2,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 168,
+            "robust": 168,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539108270786375801167887233195063683526922814105291845203709324731351040",
+            "exact_upper_numerator": "848391112671883449180290754862274815639502614654273457474768994304",
+            "target_floor": 0.2500000097183977,
+            "protected_ceiling": 3.751346508635396e-9,
+            "norm": 1.110648136136343,
+            "selected": [
+              -0.00644293799996376,
+              -0.00387703999876976,
+              1.0912725925445557,
+              -0.8945697546005249,
+              0.18410110473632812,
+              0.2106260508298874,
+              0.23218046128749847,
+              0.23218046128749847,
+              0,
+              0,
+              -0.00387703999876976
+            ]
+          },
+          "rho": 0.30495076061571585,
+          "qr_f32_changes": 0,
+          "ideal_norm": 1.110648082533444,
+          "stored_norm": 1.1106480703864683,
+          "stored_margin": 0.2500000048540954,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 8.17343488800433e-9,
+          "measured_spectrum_margin_change": 0.005066088383739882
+        },
+        {
+          "k": 3,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 274,
+            "robust": 274,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539109575586555389936441839628060362318837878523255870808307147930075136",
+            "exact_upper_numerator": "276293292591432841193515654768661551746457522512913987212809338880",
+            "target_floor": 0.25000001548785655,
+            "protected_ceiling": 1.2216911080763602e-9,
+            "norm": 3.0121117200845835,
+            "selected": [
+              -0.0016276942333206534,
+              0.0014203634345903993,
+              0.6389033198356628,
+              -0.4943636953830719,
+              -0.5126871466636658,
+              0.8845691084861755,
+              0.20094773173332214,
+              0.20094773173332214,
+              0,
+              0,
+              0.0014203634345903993
+            ]
+          },
+          "rho": 0.11244369930800524,
+          "qr_f32_changes": 0,
+          "ideal_norm": 3.0121116579170337,
+          "stored_norm": 3.012111585043313,
+          "stored_margin": 0.24999999835729783,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 3.396763167608808e-9,
+          "measured_spectrum_margin_change": 0.008078649041570981
+        },
+        {
+          "k": 4,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 176,
+            "robust": 176,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539140634153800139342296242340573901806810420769094656299809073526734848",
+            "exact_upper_numerator": "13360129641172338127362525606661100334623600598478909248106917789696",
+            "target_floor": 0.2500001528200917,
+            "protected_ceiling": 5.907472972752782e-8,
+            "norm": 49.771414721656065,
+            "selected": [
+              -0.004408521577715874,
+              1.3995801210403442,
+              -4.986123085021973,
+              -17.817176818847656,
+              1.3613790273666382,
+              9.355481147766113,
+              0.6776673197746277,
+              0.6776673197746277,
+              0,
+              0,
+              1.3995801210403442
+            ]
+          },
+          "rho": 0.006804969755393019,
+          "qr_f32_changes": 0,
+          "ideal_norm": 49.77141555648236,
+          "stored_norm": 49.77141472165606,
+          "stored_margin": 0.25000015282017307,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 5.907464740305701e-8,
+          "measured_spectrum_margin_change": 0.08459810876412785
+        },
+        {
+          "k": 5,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 178,
+            "robust": 178,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539129179316868865239481801233503711661606748506506372436332303739781120",
+            "exact_upper_numerator": "7946271216332933924955367380977677338824130541391074543533392134144",
+            "target_floor": 0.2500001021700296,
+            "protected_ceiling": 3.513617285567824e-8,
+            "norm": 134.76539369570494,
+            "selected": [
+              -0.049781691282987595,
+              -0.712144672870636,
+              29.676204681396484,
+              -17.871171951293945,
+              4.775221347808838,
+              34.40473556518555,
+              -18.874391555786133,
+              -18.874393463134766,
+              0,
+              0,
+              -0.712144672870636
+            ]
+          },
+          "rho": 0.0025132044024214436,
+          "qr_f32_changes": 0,
+          "ideal_norm": 134.765392428341,
+          "stored_norm": 134.76539219051415,
+          "stored_margin": 0.25000065889973583,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 2.2343447037745916e-7,
+          "measured_spectrum_margin_change": 0.09269057816545145
+        },
+        {
+          "k": 6,
+          "extra": 0,
+          "bounded": {
+            "tested": 512,
+            "strict": 392,
+            "robust": 392,
+            "exact_denominator_exponent": 247,
+            "exact_lower_numerator": "56539106142293499723736383280694552752174315734067021444812920981427322880",
+            "exact_upper_numerator": "4564601305048766400176744729447414806719905917358966429756323528704",
+            "target_floor": 0.2500000003068018,
+            "protected_ceiling": 2.0183381123689073e-8,
+            "norm": 193.5008266574549,
+            "selected": [
+              0.00010241671407129616,
+              0.018816424533724785,
+              0.7909078598022461,
+              -1.0901743173599243,
+              42.819740295410156,
+              42.79686737060547,
+              -35.88365936279297,
+              -35.8836555480957,
+              0,
+              0,
+              0.018816426396369934
+            ]
+          },
+          "rho": 0.0017503437410126507,
+          "qr_f32_changes": 0,
+          "ideal_norm": 193.5008362123267,
+          "stored_norm": 193.5008359641546,
+          "stored_margin": 0.24999989620334498,
+          "target_ok": false,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 6.164893881200177e-8,
+          "measured_spectrum_margin_change": 0.0454615506614256
+        }
+      ],
+      "boosted": [
+        {
+          "k": 0,
+          "extra": 0.000001,
+          "rho": 1.452478722301156,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.23318274639395076,
+          "stored_norm": 0.2331835820610739,
+          "stored_margin": 0.2500009910543299,
+          "target_ok": true,
+          "exact_protection": true,
+          "worst_protected_margin_drift": 0,
+          "measured_spectrum_margin_change": 0.0002495968840334359
+        },
+        {
+          "k": 1,
+          "extra": 0.000001,
+          "rho": 0.8745927844879398,
+          "qr_f32_changes": 0,
+          "ideal_norm": 0.38725791425692985,
+          "stored_norm": 0.38725931025082644,
+          "stored_margin": 0.25000099276774607,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 6.173941067543311e-9,
+          "measured_spectrum_margin_change": 0.0006589158337591564
+        },
+        {
+          "k": 2,
+          "extra": 0.000001,
+          "rho": 0.30495076061571585,
+          "qr_f32_changes": 0,
+          "ideal_norm": 1.110648082533444,
+          "stored_norm": 1.110652110721629,
+          "stored_margin": 0.25000099589966257,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 7.734172923286913e-9,
+          "measured_spectrum_margin_change": 0.005066106652756967
+        },
+        {
+          "k": 3,
+          "extra": 0.000001,
+          "rho": 0.11244369930800524,
+          "qr_f32_changes": 0,
+          "ideal_norm": 3.0121116579170337,
+          "stored_norm": 3.0121225931136753,
+          "stored_margin": 0.25000099175923646,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.920519826951558e-9,
+          "measured_spectrum_margin_change": 0.008078678320333547
+        },
+        {
+          "k": 4,
+          "extra": 0.000001,
+          "rho": 0.006804969755393019,
+          "qr_f32_changes": 0,
+          "ideal_norm": 49.77141555648236,
+          "stored_norm": 49.77159488427681,
+          "stored_margin": 0.25000081576134997,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.354495794737206e-7,
+          "measured_spectrum_margin_change": 0.08459841128531949
+        },
+        {
+          "k": 5,
+          "extra": 0.000001,
+          "rho": 0.0025132044024214436,
+          "qr_f32_changes": 0,
+          "ideal_norm": 134.765392428341,
+          "stored_norm": 134.76587572967964,
+          "stored_margin": 0.25000062211560775,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 2.4363056642670143e-7,
+          "measured_spectrum_margin_change": 0.09269092345796903
+        },
+        {
+          "k": 6,
+          "extra": 0.000001,
+          "rho": 0.0017503437410126507,
+          "qr_f32_changes": 0,
+          "ideal_norm": 193.5008362123267,
+          "stored_norm": 193.5015347456185,
+          "stored_margin": 0.2500006674908384,
+          "target_ok": true,
+          "exact_protection": false,
+          "worst_protected_margin_drift": 1.7727873296919825e-7,
+          "measured_spectrum_margin_change": 0.045461708981674065
+        }
+      ]
+    }
+  }
+}
