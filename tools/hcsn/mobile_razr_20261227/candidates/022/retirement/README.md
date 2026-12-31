@@ -1,0 +1,11 @@
+# Exact legacy experiment retirement
+
+The installed 022 HCSN package, active runtime configuration, OCR and QNN DSP libraries were retained. 143 previously inventoried regular files (2,360,115 logical bytes) were removed and their absence checked. Three separately installed old probes/runtimes were uninstalled once; Package Manager returned Success and absence was verified for users 0 and 10. No Activity launch, task deletion or phone input was used by the retirement scripts.
+
+The first preflight exposed an Android shell here-document temporary-file permission problem. The final exact-file script passes quoted arguments to a shell function and needs no shell temporary file. All other original checks remain unchanged.
+
+The exact-file execution completed its deletions and absence verification, then exhausted the HOST /tmp user quota before the first probe uninstall. Its final RESULT.json is incomplete and must not be presented as a completed receipt. The saved PROGRESS.json and command records were reconciled, the 143-file absence was checked again, and a new operation retired only the three still-installed, unattempted probes. It wrote evidence under the existing /home/qq release directory. The original deletion operation was not repeated and no outcome was inferred from a missing receipt.
+
+Both scripts require the private immutable inventories and pinned original installer/guard modules. They refuse mismatched APKs, UIDs, process states, active tasks or runtime transitions. The published scripts are exact implementation records, not a generic recursive cleaner. Private inventory paths and raw device dumps are not included in this publication.
+
+The unaligned intermediate APK (58,793,558 bytes) was also removed from the HOST release build after its 45 uncompressed ZIP entries were compared with the retained aligned unsigned APK. The final signed and aligned APKs remain available. Older compiled dependencies needed by the current build remain until full source reconstruction is complete; this result does not claim all historical source paths were removed.

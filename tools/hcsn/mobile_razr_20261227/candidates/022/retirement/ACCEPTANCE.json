@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.legacy-retirement-acceptance.v1",
+  "installed_version_code": 568766022,
+  "installed_apk_sha256": "c3db897fe2ef5e06d736afcfa56ce4bb7d459de0ebe430812cd94bbcc0be321c",
+  "exact_legacy_files_removed": 143,
+  "exact_legacy_logical_bytes_removed": 2360115,
+  "original_file_removals_repeated": false,
+  "probe_packages": [
+    {
+      "package": "org.trillionnium.hepta.mobi059probe",
+      "version_code": 4,
+      "apk_sha256": "a9d9dc3f0652507d640b379bfdcf1accc59b7e13c0570f7e4e1f49d7d0405d50",
+      "apk_bytes": 72107636,
+      "installed_users_before": [
+        0
+      ],
+      "outcome": "PACKAGE_MANAGER_SUCCESS_AND_ABSENCE_OBSERVED",
+      "returncode": 0
+    },
+    {
+      "package": "org.trillionnium.hepta.litert021probe",
+      "version_code": 7,
+      "apk_sha256": "b85a1e4acb6e39c047aacd39d06a486043101d9721d53e7f57a4f05b2c544309",
+      "apk_bytes": 26341566,
+      "installed_users_before": [
+        0,
+        10
+      ],
+      "outcome": "PACKAGE_MANAGER_SUCCESS_AND_ABSENCE_OBSERVED",
+      "returncode": 0
+    },
+    {
+      "package": "org.trillionnium.hepta.mobi0510runtime",
+      "version_code": 1,
+      "apk_sha256": "eeed941888d6116d538b13bd4cdf702ca9227016dea99ce6059db4f1da6037e6",
+      "apk_bytes": 24528303,
+      "installed_users_before": [
+        0
+      ],
+      "outcome": "PACKAGE_MANAGER_SUCCESS_AND_ABSENCE_OBSERVED",
+      "returncode": 0
+    }
+  ],
+  "config_hcsn_qnn_ocr_preserved": true,
+  "android_inputs": 0,
+  "activity_launches": 0,
+  "task_deletions": 0,
+  "probe_phase_df_before": "Filesystem       1024-blocks     Used Available Capacity Mounted on\n/dev/block/dm-62   220823532 54951964 165740496      25% /system_ext/etc/selinux/system_ext_seapp_contexts",
+  "probe_phase_df_after": "Filesystem       1024-blocks     Used Available Capacity Mounted on\n/dev/block/dm-62   220823532 54601168 166091292      25% /system_ext/etc/selinux/system_ext_seapp_contexts",
+  "free_space_delta_is_observed_not_causally_exclusive": true,
+  "partial_run": {
+    "cause": "HOST /tmp user quota exhausted after verified exact file removals and before any probe uninstall",
+    "original_progress_bytes": 117859,
+    "original_progress_sha256": "1ea029c7750c500314efe41c511d09b8adcbc1187e690cbea87c3f94b681c2ca",
+    "original_result_file_complete": false,
+    "read_only_reconciliation_performed": true
+  },
+  "completed_result": {
+    "bytes": 249177,
+    "sha256": "b02a4b94e1fb7960ea0e28fe90f312c2fb3ec0125f6e5d1b0115ca3da104c6f1"
+  },
+  "host_derived_apk": {
+    "removed_logical_bytes": 58793558,
+    "removed_sha256": "1358048853db6edead670d892fbac33228c2c7907690d717fadf4599f70b5733",
+    "uncompressed_zip_entries_equal_to_retained_aligned_apk": 45,
+    "final_signed_and_aligned_apks_retained": true,
+    "receipt_sha256": "24077abe3c156c3596aabe4b99eabec9e3cd84e4f7cbbb6f04531242a83bb297"
+  },
+  "all_legacy_source_code_removed": false,
+  "source_cold_rebuild_dependency_cleanup_complete": false
+}
