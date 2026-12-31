@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.hcsn.r13.saved-compiler-source.v1",
+  "request_id": "hcsn-joint-rate-fano-compile-r13-20261231-v1",
+  "source_files": {
+    "compile_saved.py": {
+      "bytes": 22237,
+      "sha256": "e7f0f3bce08c54e03c38126b536157fc11fce34fac9f41d11683a43a5773a01b"
+    },
+    "run_isolated.py": {
+      "bytes": 13893,
+      "sha256": "308c742420ffb17cccc03d3736a84f037af9472b0965e1ddc8df27f8d8c158d4"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3963,
+      "sha256": "8e026735609bffaf873d274d705b500b7603c567721e39f487cbe895268f6491"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 5371,
+      "sha256": "5857077c677b55a331b1fa84604c48b69dc892c6a5dec4242f133533e9a81517"
+    },
+    "RESOURCE_CONTRACT_ZH.md": {
+      "bytes": 3446,
+      "sha256": "f64a11b968a5cc8dde690591dde2bb4f50c00f23e574c9f78436a2c9d21fd77f"
+    }
+  },
+  "inputs": {
+    "r11": {
+      "commit": "eec777cfa6d679a6033ea17908434021160e4180",
+      "path": "tools/hcsn/rate_variability_20261231_r11/run_v1/science/RESULTS.json",
+      "bytes": 179016,
+      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+    },
+    "newton": {
+      "commit": "81bafa2625b6c22b1c9b244208f6ec66a258ef9e",
+      "path": "tools/hcsn/rate_variability_20261231_r11/finite_inverse/monotone_fixed_box_20261231/run_v1/RESULTS.json",
+      "bytes": 597456,
+      "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
+    }
+  },
+  "mathematical_basis": {
+    "monotone_ideal_field_commit": "3708e368736e5c1686b0db38cde99f2fa4c8529e",
+    "mean_second_derivative": "0 <= m_cc <= 2*a/(-c0-rho_old)^3 < 22",
+    "mean_remainder": "[0,11*(c-c0)^2]",
+    "interval_grid_bits": 192,
+    "exact_target_rate": "21/50",
+    "target_C_source": "saved_newton.normalized_target",
+    "target_Fano_source": "saved_newton.fano_target",
+    "h": "1/5",
+    "a": "17/20"
+  },
+  "fixed_candidates": [
+    {
+      "format": "F64",
+      "c_bytes_hex": "bc9025459ba2dbbf",
+      "c": "-1944653033727023/4503599627370496",
+      "rate_tolerance": "1/1000000000",
+      "Fano_tolerance": "1/1000000000"
+    },
+    {
+      "format": "F32",
+      "c_bytes_hex": "da14ddbe",
+      "c": "-7244397/16777216",
+      "rate_tolerance": "1/10000000",
+      "Fano_tolerance": "1/10000000"
+    }
+  ],
+  "expected_gate_count": 15,
+  "new_calls": {
+    "ODE": 0,
+    "financial": 0,
+    "FIELD": 0,
+    "root": 0,
+    "Newton": 0,
+    "forward": 0,
+    "BP": 0,
+    "GD": 0,
+    "FD": 0
+  },
+  "fixed_outputs": {
+    "formats": 2,
+    "mean_enclosures": 2,
+    "observation_enclosures": 2,
+    "clock_proposals": 2,
+    "parameter_write_attempts": 4,
+    "parameter_write_completions": 4,
+    "qualified_copies_written": 2,
+    "runtime_adopted": false
+  },
+  "resources": {
+    "CPU": 0,
+    "parent_AS_soft_bytes": 67108864,
+    "parent_AS_hard_bytes": 268435456,
+    "worker_AS_soft_and_hard_bytes": 201326592,
+    "total_concurrent_AS_soft_bytes": 268435456,
+    "inner_seconds": 20,
+    "outer_kernel_alarm_seconds": 25,
+    "subprocess_wait_deadline_seconds": 24,
+    "worker_PDEATHSIG": "SIGKILL with PR_GET readback",
+    "free_persistent_output_min_bytes": 16777216,
+    "RESULT_max_bytes": 1048576,
+    "compressed_RESULT_max_bytes": 49152
+  },
+  "execution_state": "not_executed; static review required"
+}
