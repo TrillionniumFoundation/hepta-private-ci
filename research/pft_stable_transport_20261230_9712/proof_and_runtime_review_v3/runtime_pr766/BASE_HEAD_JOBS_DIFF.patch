@@ -1,0 +1,188 @@
+--- 22e35749/jobs.rs
++++ e7507cab/jobs.rs
+@@ -4262,6 +4262,20 @@
+ 	}
+ }
+ 
++// Only static codes enter public/durable diagnostics. Never format the error,
++// ACK, request, SSH target, command, path, or stdin into this projection.
++fn unknown_diagnostic(operation: &'static str, code: &'static str) -> Value {
++	json!({
++		"schema":"hepta.process-unknown-diagnostic.v1",
++		"operation":operation,
++		"code":code
++	})
++}
++
++fn remote_call_diagnostic(error: &anyhow::Error) -> &'static str {
++	super::ssh::remote_failure_code(error).unwrap_or("remote_call_failed")
++}
++
+ fn preserve_launch_outcome<F>(
+ 	record: &mut JobRecord,
+ 	outcome: Result<Value>,
+@@ -4270,6 +4284,10 @@
+ where
+ 	F: FnOnce(&JobRecord) -> Result<()>,
+ {
++	let diagnostic_code = match &outcome {
++		Err(error) => remote_call_diagnostic(error),
++		Ok(_) => "launch_acknowledgement_invalid",
++	};
+ 	let value = match outcome {
+ 		Ok(value) if trusted_launch_ack(record, &value) => {
+ 			let remote_state = if record.system_jobctl
+@@ -4299,14 +4317,17 @@
+ 		Ok(_) | Err(_) => {
+ 			// Invalid ACKs and transport failures cannot prove the supervisor did not launch.
+ 			record.launch_state = "launch_unknown".to_string();
+-			record.launch_error = Some("Remote launch outcome unavailable".to_string());
++			record.launch_error = Some(format!(
++				"Remote launch outcome unavailable [{diagnostic_code}]"
++			));
+ 			json!({
+ 				"job_id":record.id,
+ 				"state":"launch_unknown",
+ 				"outcome":"unknown",
+ 				"status_authoritative":false,
+ 				"automatic_retry":false,
+-				"reconcile_via":"process_status"
++				"reconcile_via":"process_status",
++				"diagnostic":unknown_diagnostic("launch", diagnostic_code)
+ 			})
+ 		}
+ 	};
+@@ -4357,6 +4378,25 @@
+         "status_authoritative":false,"automatic_retry":false})
+ }
+ 
++fn unavailable_status_after_error(job_id: &str, error: &anyhow::Error) -> Value {
++	let mut value = unavailable_status(job_id);
++	let code = super::ssh::remote_failure_code(error).unwrap_or("status_observation_failed");
++	value["diagnostic"] = unknown_diagnostic("status", code);
++	value
++}
++
++// Keep policy/configuration/identity failures as their original hard errors.
++// Only classified transport/decoder failures become non-authoritative status.
++fn retain_status_observation(job_id: &str, outcome: Result<Value>) -> Result<Value> {
++	match outcome {
++		Ok(value) => Ok(value),
++		Err(error) if super::ssh::remote_failure_code(&error).is_some() => {
++			Ok(unavailable_status_after_error(job_id, &error))
++		}
++		Err(error) => Err(error),
++	}
++}
++
+ async fn read_reuse_status<G>(
+ 	record: &JobRecord,
+ 	retry: bool,
+@@ -4371,7 +4411,7 @@
+ 	}
+ 	read_status
+ 		.await
+-		.unwrap_or_else(|_| unavailable_status(&record.id))
++		.unwrap_or_else(|error| unavailable_status_after_error(&record.id, &error))
+ }
+ 
+ fn retain_cancel_outcome(job_id: &str, outcome: Result<Value>) -> Value {
+@@ -4852,7 +4892,9 @@
+ 				"process_start_reused",
+ 				&params.host,
+ 				&existing.id,
+-				&json!({"phase":"result","reused":true,"retried_launch":retry}),
++				&json!({"phase":"result","reused":true,"retried_launch":retry,
++					"launch_diagnostic":result.pointer("/launch/diagnostic"),
++					"status_diagnostic":result.pointer("/status/diagnostic")}),
+ 				&start_guard,
+ 				&owner_admission,
+ 			)
+@@ -4923,7 +4965,8 @@
+ 		"process_start",
+ 		&params.host,
+ 		&id,
+-		&json!({"phase":"result","launch_state":record.launch_state}),
++		&json!({"phase":"result","launch_state":record.launch_state,
++			"diagnostic":result.pointer("/launch/diagnostic")}),
+ 		&start_guard,
+ 		&owner_admission,
+ 	)
+@@ -4934,12 +4977,13 @@
+ 
+ pub async fn status_job(params: ProcessRefParams) -> Result<String> {
+ 	let record = check_ref(&params)?;
+-	let status = status_observation(&record, 0).await?;
++	let status = retain_status_observation(&record.id, status_observation(&record, 0).await)?;
+ 	let completion = observation_completion_audit(
+ 		"process_status",
+ 		&params.host,
+ 		&params.job_id,
+-		&json!({"phase":"observation","ok":true}),
++		&json!({"phase":"observation","ok":status["state"]!="status_unavailable",
++			"diagnostic":status.get("diagnostic")}),
+ 	)
+ 	.await;
+ 	Ok(serde_json::to_string_pretty(
+@@ -4954,12 +4998,13 @@
+ 	};
+ 	let record = check_ref(&reference)?;
+ 	let wait = params.timeout_seconds.unwrap_or(10).min(30);
+-	let status = status_observation(&record, wait).await?;
++	let status = retain_status_observation(&record.id, status_observation(&record, wait).await)?;
+ 	let completion = observation_completion_audit(
+ 		"process_wait",
+ 		&params.host,
+ 		&params.job_id,
+-		&json!({"phase":"observation","ok":true}),
++		&json!({"phase":"observation","ok":status["state"]!="status_unavailable",
++			"diagnostic":status.get("diagnostic")}),
+ 	)
+ 	.await;
+ 	Ok(serde_json::to_string_pretty(
+@@ -5197,10 +5242,13 @@
+ }
+ 
+ fn retain_retirement_outcome(record: &JobRecord, remote: Result<Value>) -> Value {
+-	if let (Ok(value), Ok(())) = (
+-		remote,
+-		validate_retirement_compiled_sources(&retirement_compiled_sources()),
+-	) {
++	let qualified = validate_retirement_compiled_sources(&retirement_compiled_sources());
++	let diagnostic_code = match (&remote, &qualified) {
++		(Err(error), _) => remote_call_diagnostic(error),
++		(Ok(_), Err(_)) => "retirement_source_binding_invalid",
++		(Ok(_), Ok(())) => "retirement_acknowledgement_invalid",
++	};
++	if let (Ok(value), Ok(())) = (remote, qualified) {
+ 		if let Ok(ack) = serde_json::from_value::<RetirementAck>(value.clone()) {
+ 			// A complete typed ACK proves only this management publication. It
+ 			// never supplies a historical exit code or business success.
+@@ -5234,7 +5282,8 @@
+ 		"historical_execution_outcome":"unknown","future_original_launch_fenced":null,
+ 		"status_authoritative":false,"automatic_retry":false,
+ 		"original_request_must_not_be_replayed":true,
+-		"reconcile_via":"process_status or same-identity process_retire_unobserved"})
++		"reconcile_via":"process_status or same-identity process_retire_unobserved",
++		"diagnostic":unknown_diagnostic("retirement", diagnostic_code)})
+ }
+ 
+ pub async fn retire_unobserved_job(params: ProcessRetireUnobservedParams) -> Result<String> {
+@@ -5287,7 +5336,8 @@
+ 		&params.host,
+ 		&params.job_id,
+ 		&json!({"phase":"result","management_publication_confirmed":output["retirement_publication_confirmed"]==true,
+-			"historical_execution_outcome":"unknown","fence_sha256":output["fence_sha256"]}),
++			"historical_execution_outcome":"unknown","fence_sha256":output["fence_sha256"],
++			"diagnostic":output.get("diagnostic")}),
+ 	);
+ 	let output = complete_cancel_audit(output, completion, custody, append_audit).await;
+ 	// The original JobRecord is deliberately never rewritten by this action.
+@@ -5698,3 +5748,7 @@
+ #[cfg(all(test, unix))]
+ #[path = "jobs_inline_argument_tests.rs"]
+ mod inline_argument_tests;
++
++#[cfg(test)]
++#[path = "jobs_diagnostics_tests.rs"]
++mod diagnostic_tests;

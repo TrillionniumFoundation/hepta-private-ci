@@ -1,0 +1,739 @@
+{
+  "head": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+  "normal_merge_gates_complete": false,
+  "observation_time_note": "GitHub timestamps retained; tool-call wall clock was not independently captured",
+  "original_worker": {
+    "artifact": {
+      "bytes": 1714419,
+      "path": "artifact/PR766_Original_Worker_18341457966.zip",
+      "sha256": "2cfd2cbd12ba9825d4fa45a539cc9101eb134f92d142da26f501201c4b1c4e8f"
+    },
+    "artifact_id": 18341457966,
+    "causal_claim_scope": "no changed bytes in this extracted Python startup path; no runtime base-head counterfactual executed",
+    "execution_proved": false,
+    "first_case": "failed",
+    "job_id": 164056816942,
+    "journal_record_count": 3,
+    "kernel_audit_history_complete": false,
+    "lease_release_authorized": false,
+    "member_count": 111,
+    "observed_launch_errno": 13,
+    "ordinary_launch_alternative_for_same_frozen_lane_proved": false,
+    "original_case_count_completed": 0,
+    "original_total_cpu_seconds": null,
+    "original_total_rss_bytes": null,
+    "permission_cause_determined": false,
+    "reported_error": "ValueError: original loaded unit invocation was not observed",
+    "reported_status": "FAIL",
+    "selected_startup_sources_equal_base_and_head": true,
+    "source_prechecks": {
+      "hosted_admission": 41,
+      "kernel_window": 17,
+      "sealed_exec_diagnostic": 15
+    },
+    "source_prechecks_passed": true,
+    "steps": [
+      {
+        "exit": 0,
+        "name": "terminal-build",
+        "status": "PASS",
+        "wall_seconds": 0.8156309809999982
+      },
+      {
+        "exit": 0,
+        "name": "ledger-build",
+        "status": "PASS",
+        "wall_seconds": 0.2144177429999985
+      },
+      {
+        "exit": 1,
+        "name": "formal-worker",
+        "status": "FAILED",
+        "wall_seconds": 0.5649631420000105
+      }
+    ],
+    "strong_diagnostic_correlation": "same boot/window, same observed child PID, same FD target; no authority upgrade"
+  },
+  "pr_reported_base": "22e35749ffb1a9b6aeb21297436c955c4b05958e",
+  "prospective_merge": "0b3634394495a960bf4e160652683018a85fdc88",
+  "prospective_parents": [
+    "22e35749ffb1a9b6aeb21297436c955c4b05958e",
+    "e7507cab3c2e054e54bfec79c7d2d18edfac698a"
+  ],
+  "pull_request": 766,
+  "push_run": {
+    "conclusion": "success",
+    "id": 52977107901,
+    "prospective_job_conclusion": "skipped",
+    "status": "completed"
+  },
+  "raw_mergeable": true,
+  "raw_mergeable_state": "unstable",
+  "recommendation": "retain_failure_and_pending_gates_do_not_merge",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "schema": "pr766.normal-gates-readonly-review.v1",
+  "scope": "bounded fixed-source and existing-CI review; not a complete repository semantic audit",
+  "separate_main_observation": "b882c2c2a5c0c2705dfae0cd4608bb994ecf4442",
+  "this_review_actions": {
+    "branch_mutation": 0,
+    "merge": 0,
+    "native_runs": 0,
+    "science_runs": 0,
+    "service_mutation": 0,
+    "source_execution": 0,
+    "source_imports": 0,
+    "test_runs": 0,
+    "workflow_cancel": 0,
+    "workflow_dispatch": 0,
+    "workflow_rerun": 0
+  },
+  "this_review_full_cpu_rss_io_measurement": null,
+  "workflow_snapshots": [
+    {
+      "conclusion": null,
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074839",
+      "id": 52986074839,
+      "jobs": [
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074839/job/164056818492",
+          "id": 164056818492,
+          "name": "Rust exact-head validation",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Install pinned nextest",
+              "number": 11,
+              "started_at": "2026-12-31T16:02:06Z",
+              "status": "in_progress"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Install integration test tools",
+              "number": 12,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Test in isolated processes",
+              "number": 13,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Descriptor-relative file safety",
+              "number": 14,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Frozen REA local mapping checks",
+              "number": 15,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "REA qualification evidence regressions",
+              "number": 16,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Control-plane regression",
+              "number": 17,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "X230 qualification evidence regressions",
+              "number": 18,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Unbounded ingress and collector regressions",
+              "number": 19,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Test without remote filesystem in isolated processes",
+              "number": 20,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release build",
+              "number": 21,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release JavaScript MCP cancellation and recovery",
+              "number": 22,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain JavaScript cancellation evidence",
+              "number": 23,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release binary REA parser and Linux syscall-denial smoke",
+              "number": 24,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Independent Python ZIP writer to shipped Rust worker static checks",
+              "number": 25,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain independent static ZIP fixtures and result",
+              "number": 26,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release MCP replies under stderr backpressure",
+              "number": 27,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain original stderr backpressure evidence",
+              "number": 28,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout exact source HEAD",
+              "number": 56,
+              "started_at": null,
+              "status": "pending"
+            }
+          ],
+          "started_at": "2026-12-31T15:54:27Z",
+          "status": "in_progress"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074839/job/164056818981",
+          "id": 164056818981,
+          "name": "Rust prospective-merge validation",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Install pinned nextest",
+              "number": 11,
+              "started_at": "2026-12-31T16:04:03Z",
+              "status": "in_progress"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Install integration test tools",
+              "number": 12,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Test in isolated processes",
+              "number": 13,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Test without remote filesystem in isolated processes",
+              "number": 14,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Descriptor-relative file safety",
+              "number": 15,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Frozen REA local mapping checks",
+              "number": 16,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "REA qualification evidence regressions",
+              "number": 17,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Control-plane regression",
+              "number": 18,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "X230 qualification evidence regressions",
+              "number": 19,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release build",
+              "number": 20,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release JavaScript MCP cancellation and recovery",
+              "number": 21,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain JavaScript cancellation evidence",
+              "number": 22,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Release MCP replies under stderr backpressure",
+              "number": 23,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain original stderr backpressure evidence",
+              "number": 24,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout GitHub prospective merge",
+              "number": 48,
+              "started_at": null,
+              "status": "pending"
+            }
+          ],
+          "started_at": "2026-12-31T15:56:45Z",
+          "status": "in_progress"
+        }
+      ],
+      "name": "Hepta Runtime CI",
+      "run_attempt": 1,
+      "status": "in_progress",
+      "updated_at": "2026-12-31T15:56:45Z"
+    },
+    {
+      "conclusion": null,
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986075371",
+      "id": 52986075371,
+      "jobs": [
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986075371/job/164056818547",
+          "id": 164056818547,
+          "name": "Audited candidate original complete-pipeline route",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Complete source pipeline through actual MCP and original SSH owners",
+              "number": 22,
+              "started_at": "2026-12-31T16:06:36Z",
+              "status": "in_progress"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Execute the reviewed MCP object through the same-source HIA linker",
+              "number": 23,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Preserve original stage outcomes",
+              "number": 24,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain raw qualification reports, source exports and MCP records",
+              "number": 25,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Install qualification Python",
+              "number": 48,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout the frozen Hepta candidate",
+              "number": 49,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout exact Runtime candidate",
+              "number": 50,
+              "started_at": null,
+              "status": "pending"
+            }
+          ],
+          "started_at": "2026-12-31T15:53:57Z",
+          "status": "in_progress"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986075371/job/164056818894",
+          "id": 164056818894,
+          "name": "Audited candidate original native route",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Original Typed Agent and installed worker controls from the same cold",
+              "number": 19,
+              "started_at": "2026-12-31T16:07:01Z",
+              "status": "in_progress"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Bind the original successful Agent fixture manifests for Typed MCP",
+              "number": 20,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Real stdio MCP, SSH worker, native image and consumer lifecycle",
+              "number": 21,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Complete source pipeline through actual MCP and original SSH owners",
+              "number": 22,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Execute the reviewed MCP object through the same-source HIA linker",
+              "number": 23,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Preserve original stage outcomes",
+              "number": 24,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain raw qualification reports, source exports and MCP records",
+              "number": 25,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Install qualification Python",
+              "number": 48,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout the frozen Hepta candidate",
+              "number": 49,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout exact Runtime candidate",
+              "number": 50,
+              "started_at": null,
+              "status": "pending"
+            }
+          ],
+          "started_at": "2026-12-31T15:54:53Z",
+          "status": "in_progress"
+        }
+      ],
+      "name": "HIA audited candidate native integration",
+      "run_attempt": 1,
+      "status": "in_progress",
+      "updated_at": "2026-12-31T15:54:53Z"
+    },
+    {
+      "conclusion": "failure",
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074850",
+      "id": 52986074850,
+      "jobs": [
+        {
+          "completed_at": "2026-12-31T15:54:01Z",
+          "conclusion": "failure",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074850/job/164056816942",
+          "id": 164056816942,
+          "name": "Original sealed Worker and same-keeper recovery",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": "2026-12-31T15:53:56Z",
+              "conclusion": "failure",
+              "name": "Execute the original Worker custody route",
+              "number": 7,
+              "started_at": "2026-12-31T15:53:48Z",
+              "status": "completed"
+            }
+          ],
+          "started_at": "2026-12-31T15:53:27Z",
+          "status": "completed"
+        }
+      ],
+      "name": "HIA original Worker terminal qualification",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-31T15:54:02Z"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986075356",
+      "id": 52986075356,
+      "jobs": [
+        {
+          "completed_at": "2026-12-31T15:58:08Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986075356/job/164056819239",
+          "id": 164056819239,
+          "name": "repository-hygiene",
+          "non_success_or_skipped_steps": [],
+          "started_at": "2026-12-31T15:55:27Z",
+          "status": "completed"
+        }
+      ],
+      "name": "Repository Hygiene",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-31T15:58:09Z"
+    },
+    {
+      "conclusion": null,
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074905",
+      "id": 52986074905,
+      "jobs": [
+        {
+          "completed_at": "2026-12-31T16:06:49Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074905/job/164056818696",
+          "id": 164056818696,
+          "name": "Exact pair complete-pipeline",
+          "non_success_or_skipped_steps": [],
+          "started_at": "2026-12-31T15:48:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074905/job/164056819125",
+          "id": 164056819125,
+          "name": "Exact pair scalar-call",
+          "non_success_or_skipped_steps": [
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Scalar calls through actual MCP, original owners and reopened leases",
+              "number": 20,
+              "started_at": "2026-12-31T16:05:14Z",
+              "status": "in_progress"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Recheck all original source bytes after the selected MCP chain",
+              "number": 21,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Preserve the separate slice outcome and its original owners",
+              "number": 22,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Retain the fresh cold and all selected original MCP evidence",
+              "number": 23,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Install qualification Python",
+              "number": 44,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout the frozen Hepta candidate",
+              "number": 45,
+              "started_at": null,
+              "status": "pending"
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "name": "Post Checkout exact Runtime candidate",
+              "number": 46,
+              "started_at": null,
+              "status": "pending"
+            }
+          ],
+          "started_at": "2026-12-31T15:55:34Z",
+          "status": "in_progress"
+        }
+      ],
+      "name": "HIA explicit product integration",
+      "run_attempt": 1,
+      "status": "in_progress",
+      "updated_at": "2026-12-31T15:55:34Z"
+    },
+    {
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "e7507cab3c2e054e54bfec79c7d2d18edfac698a",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074856",
+      "id": 52986074856,
+      "jobs": [
+        {
+          "completed_at": "2026-12-31T15:55:05Z",
+          "conclusion": "success",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/52986074856/job/164056816847",
+          "id": 164056816847,
+          "name": "documentary-provenance",
+          "non_success_or_skipped_steps": [],
+          "started_at": "2026-12-31T15:54:38Z",
+          "status": "completed"
+        }
+      ],
+      "name": "Public documentary evidence provenance",
+      "run_attempt": 1,
+      "status": "completed",
+      "updated_at": "2026-12-31T15:55:06Z"
+    }
+  ]
+}

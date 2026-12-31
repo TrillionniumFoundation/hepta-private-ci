@@ -1,0 +1,200 @@
+{
+  "actual_M_computed": false,
+  "actual_parameter_bytes_read": false,
+  "baseline": "parent_checkpoint; select exactly one candidate before any future execution",
+  "candidate_selection": {
+    "alternatives_not_both_to_be_evaluated": {
+      "new_KL": {
+        "patch_archive_sha256": null,
+        "patch_member_sha256": null,
+        "required_before_actual": [
+          "sealed patch archive/member identity",
+          "fixed row IDs",
+          "original_rows SHA equals parent_selected_rows",
+          "candidate rows raw bytes SHA",
+          "parameter install state and unchanged body/outside provenance",
+          "completed independent array audit or equivalent source binding"
+        ],
+        "rows_bytes": 1536,
+        "rows_dtype": "float32",
+        "rows_sha256": null,
+        "rows_shape": [
+          3,
+          128
+        ],
+        "unknown_identity_not_invented": true
+      },
+      "stored_v3": {
+        "evidence_only_not_read_or_evaluated_here": true,
+        "existing_recorded_rows": {
+          "bytes": 1536,
+          "dtype": "float32",
+          "offset": 24088,
+          "sha256": "27d1cb8fa39b916ee888af9a2576c68314868959446886c3be9b178faa728d93",
+          "shape": [
+            3,
+            128
+          ]
+        },
+        "full_head": {
+          "bytes": 25755648,
+          "dtype": "float32",
+          "sha256": "271fed8c6a9325dd1f2b2edd01377bfe3ab49fe87e3e62f6aea68f220009d8fc",
+          "shape": [
+            50304,
+            128
+          ]
+        }
+      }
+    },
+    "currently_frozen_for_actual": false
+  },
+  "capsule_binary": {
+    "bytes": 26296,
+    "path": "CAPSULE_DATA.bin",
+    "sha256": "de23f8c17c26b7106183dba4110c37f463654532dacfbc55ded68e7cfb8ccdce"
+  },
+  "capsule_json": {
+    "bytes": 92818,
+    "path": "/workspace/scratch/9712401570d1/pythia_kl_science_v1/source/data/CAPSULE.json",
+    "sha256": "6b6521724f1cad28789ba4e4a43894345287fd4e627b006f8db697b69054d923"
+  },
+  "checkpoint_promotion_policy": "accept frozen actual F16/F32 tensor layouts only; bit-exact promotion to F32 must reproduce recorded gamma/beta hashes; other dtypes fail closed",
+  "config": {
+    "bytes": 698,
+    "path": "/workspace/scratch/9712401570d1/pythia_kl_science_v1/source/config.json",
+    "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+  },
+  "dimensions": {
+    "edited_rows": [
+      0,
+      2502,
+      4797
+    ],
+    "hidden": 128,
+    "outside_rows": 50301,
+    "pairs": 6,
+    "vocabulary": 50304
+  },
+  "executions": {
+    "candidate_or_optimizer": 0,
+    "cloud": 0,
+    "isqrt_envelope_core": 0,
+    "model": 0,
+    "new_or_old_tests": 0,
+    "parameter_arrays": 0
+  },
+  "ideal_geometry_assumptions": [
+    "unchanged body",
+    "head bias unchanged or absent",
+    "at least one outside row really unchanged",
+    "actual LayerNorm gamma/beta and axis bound",
+    "same positive softmax temperature"
+  ],
+  "layernorm": {
+    "beta": {
+      "bytes": 512,
+      "dtype": "float32",
+      "key": "gpt_neox.final_layer_norm.bias",
+      "sha256": "844534aaf486536ab1b4c8f8ad8e8d5006520e48c9d4e1d2147632dbd03f410b",
+      "shape": [
+        128
+      ]
+    },
+    "diagonal_affine": true,
+    "epsilon_config": "1e-05",
+    "gamma": {
+      "bytes": 512,
+      "dtype": "float32",
+      "key": "gpt_neox.final_layer_norm.weight",
+      "sha256": "049faa6b518c132c49aec911d2f29101873e93cb04de6fb990d38779a022bea3",
+      "shape": [
+        128
+      ]
+    },
+    "hash_semantics": "existing recorded contiguous F32 tensor bytes after exact promotion; not independently read in this task",
+    "positive_epsilon": true,
+    "variance_divisor": 128
+  },
+  "loader_and_official_source_pins_recorded_in_protocol": {
+    "accepted_modes": [
+      "identity",
+      "unique_legacy_head_rename"
+    ],
+    "all_tensor_finiteness_checked_by_this_helper": false,
+    "allowed_legacy_head_key": "embed_out.weight",
+    "checkpoint_dtypes": [
+      "torch.float16",
+      "torch.float32"
+    ],
+    "expected_head_key": "lm_head.weight",
+    "expected_state_dtype": "torch.float32",
+    "key_character_cap": 256,
+    "official_conversion_mapping_sha256": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c",
+    "official_model_source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+    "only_key_renaming": true,
+    "raw_header_duplicate_keys_checked_by_this_helper": false,
+    "raw_header_parser": "fixed safetensors.load_file, not reimplemented",
+    "schema": "hepta.pythia14m.strict-head-schema-policy.v2",
+    "strict_state_load": true,
+    "tensor_count_cap": 256,
+    "tensor_objects_preserved": true
+  },
+  "model": {
+    "checkpoint": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "checkpoint_logical_name": "model.safetensors",
+    "new_checkpoint_fetch_permitted_in_this_task": false,
+    "repository": "EleutherAI/pythia-14m",
+    "revision": "f1545025bb394553a7f4e547db0874886f05ef9c"
+  },
+  "native_population_KL_guarantee_claimed": false,
+  "parent_head": {
+    "bytes": 25755648,
+    "dtype": "float32",
+    "loaded_key": "lm_head.weight",
+    "sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "shape": [
+      50304,
+      128
+    ]
+  },
+  "parent_selected_rows": {
+    "bytes": 1536,
+    "dtype": "float32",
+    "offset": 22552,
+    "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab",
+    "shape": [
+      3,
+      128
+    ]
+  },
+  "proposed_core_input_bytes": {
+    "beta_f32": 512,
+    "candidate_rows_f32": 1536,
+    "gamma_f32": 512,
+    "parent_rows_f32": 1536,
+    "scalar_f32_decodes": 1024,
+    "sum": 4096
+  },
+  "raw_checkpoint_tensor_dtype_not_inferred_from_config": true,
+  "row_id_bytes": {
+    "bytes": 24,
+    "dtype": "int64",
+    "offset": 0,
+    "sha256": "63590eff9d42e916dfa709c74533bffac52436044056dafcb230a98096266da4",
+    "shape": [
+      3
+    ]
+  },
+  "schema": "pft.layernorm-integer-envelope.parameter-only-design.v1",
+  "scientific_protocol": {
+    "bytes": 5391,
+    "path": "/workspace/scratch/9712401570d1/pythia_kl_science_v1/source/SCIENTIFIC_PROTOCOL.json",
+    "sha256": "123faef385f1a7fbd88cd5c372b767aa7cbba84cd094296482136f4cabdeade4"
+  },
+  "status": "design_only_not_an_actual_admission_request",
+  "uniform_native_eta_known": false
+}
