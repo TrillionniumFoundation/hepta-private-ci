@@ -1,0 +1,57 @@
+{
+  "version": "qnext/1",
+  "primary": "entity_protected",
+  "arms": [
+    "entity_protected",
+    "entity",
+    "T10_previous",
+    "algebra",
+    "protected_short",
+    "direct",
+    "reject_conflict",
+    "entity_first",
+    "protected_first"
+  ],
+  "input": "UTF-8 compact JSON, array of plain strings; no final newline",
+  "response": "UTF-8 compact JSON, array of number strings or null; no final newline",
+  "eligibility": {
+    "minimum_rows_per_language": 30,
+    "maximum_rows_per_language": 200,
+    "minimum_words_en": 8,
+    "minimum_han_zh": 10,
+    "minimum_visible_ascii_numerals": 1,
+    "maximum_codepoints": 1400,
+    "maximum_question_marks": 1,
+    "maximum_reference_denominator": 1000000,
+    "maximum_reference_absolute": 1000000000000
+  },
+  "selection": {
+    "phase": "before any new prediction",
+    "selection_prefix": "qnext/selection/1",
+    "ordering_prefix": "qnext/order/1",
+    "near_similarity": [
+      4,
+      5
+    ],
+    "numeric_min_length": 4,
+    "numeric_min_distinct": 3,
+    "old_first": true,
+    "replace": false
+  },
+  "score": {
+    "right": 1,
+    "wrong": -4,
+    "abstention": 0,
+    "min_attempt_fraction": [
+      3,
+      20
+    ],
+    "require_each_net_above": 0,
+    "language_independent": true,
+    "allow_diagnostic_selection": false
+  },
+  "contextual_terms_en": "price pay paid cost money dollar mile speed hour day distance travel rate pound ounce liter age people book ticket work worker item time weight total average amount count number of share capacity",
+  "contextual_terms_zh": "元 钱 价格 售价 购买 利润 收入 成本 公里 千米 千克 米 秒 小时 分钟 天 年 岁 速度 路程 重量 总数 人数 同学 学生 车 工厂 生产 商店 商品 票 质量 抽取 比例 次数 统计",
+  "forbidden_en": "following|above|below|preceding|previous (?:example|exercise)|table|chart|graph|figure|diagram|nearest|round(?:ed|ing)? (?:to|your)|estimate|approximately|approx\\.|sketch|explain|prove|choose|which of|select|answer choices|true or false|justify|give an example|express as|write as|percent|percentage",
+  "forbidden_zh": "如图|图中|下图|图示|如表|表中|下表|上题|前题|已知上述|如上|以下选项|下列|下述|哪项|选项|说法|选出|选择正确|判断正误|近似|精确到|四舍五入|保留.{0,6}位|约为|大约|估计|证明|解释|画出|作图|分别|的范围|取值范围|区间|百分之几|百分比"
+}
