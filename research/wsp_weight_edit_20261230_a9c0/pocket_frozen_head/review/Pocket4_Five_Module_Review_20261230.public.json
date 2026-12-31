@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.wsp.pocket-five-module-review.v1",
+  "status": "THREE_REPRODUCED_IMPLEMENTATION_DEFECTS_FIXED_AND_CPU_VERIFIED",
+  "scope": "Five modules; 32 previously exposed historical rows; CPU cached-head replay only",
+  "reviewed_before_sha256": {
+    "pocket_core.py": "f6c045e7a8ac0d94b5b6f2f2df07043e0d4c4255a18912a4fb39ce8ff722c952",
+    "pocket_optimizers.py": "9534fae39849ca1bf4a904372828ad867487b40d086e95609320137ae60970a5",
+    "pocket_fit.py": "4966159dfc954ddd135cccf2537a0186eb8c396cfbf20fb15921ac2f9b700642",
+    "pocket_replay.py": "ea8384568df9af0905cc3ba2f1130590a3beedf9a3628f9c11e5cd35bc1ca143",
+    "pocket_diagnose.py": "d2533cbd8757e95951c135101460ad063e8d0a392ea4bec0cc266b6d85fdb9f1"
+  },
+  "final_source_sha256": {
+    "pocket_core.py": "f6c045e7a8ac0d94b5b6f2f2df07043e0d4c4255a18912a4fb39ce8ff722c952",
+    "pocket_optimizers.py": "9534fae39849ca1bf4a904372828ad867487b40d086e95609320137ae60970a5",
+    "pocket_fit.py": "4966159dfc954ddd135cccf2537a0186eb8c396cfbf20fb15921ac2f9b700642",
+    "pocket_replay.py": "4f8856db2a0a46dbc4a7eaffcafe8285c86b8fd7970e52bdec7fa174c31cd319",
+    "pocket_diagnose.py": "7ca10771cc5670b40a1abe6248f6f0dca6c4a0f28e6d79a5fcd38f9d3cef8444"
+  },
+  "modified_root_files": [
+    "pocket_replay.py",
+    "pocket_diagnose.py"
+  ],
+  "unchanged_root_files": [
+    "pocket_core.py",
+    "pocket_optimizers.py",
+    "pocket_fit.py"
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "issue": "Fit pins verified, but alternate CLI inputs were not required to equal the frozen source; diagnose also omitted protocol and source checks.",
+      "old_reproduced": {
+        "original_input_pins_valid": true,
+        "altered_labels_accepted": 1
+      },
+      "fix": "Replay and diagnose require exact input-pin equality and coherent protocol/result/frozen selections. Diagnose verifies source pins. Replay binds metadata target identities and rechecks its own source and metadata.",
+      "validation": {
+        "diagnose": {
+          "message": "diagnostic inputs differ from the frozen fit source",
+          "refused": true,
+          "selector_written": false
+        },
+        "replay": {
+          "message": "replay inputs differ from the frozen fit source",
+          "refused": true,
+          "selector_written": false
+        }
+      },
+      "status": "FIXED"
+    },
+    {
+      "id": "R2",
+      "severity": "P1",
+      "issue": "Handled exceptions after candidate selection could leave the offline selector on the candidate.",
+      "old_reproduced": {
+        "injected_budget_failure_left_candidate_selected": true
+      },
+      "fix": "A try/finally region begins before candidate selection; restore the pinned parent, verify bitwise parent PRICE logits, and write a per-family recovery receipt on handled exits.",
+      "validation": {
+        "budget": {
+          "parent_logits_bitwise_restored": true,
+          "parent_selector_restored": true,
+          "process_crash_safe": false,
+          "readable_recovery_receipt": true
+        },
+        "candidate_load": {
+          "parent_logits_bitwise_restored": true,
+          "parent_selector_restored": true,
+          "process_crash_safe": false,
+          "readable_recovery_receipt": true
+        }
+      },
+      "scope": "Offline selector and cached PRICE logits only; not process-crash safe; no production adoption.",
+      "status": "FIXED"
+    },
+    {
+      "id": "R3",
+      "severity": "P2",
+      "issue": "Legal None selections caused missing artifact-directory or missing metrics/direction exceptions.",
+      "old_reproduced": {
+        "replay": "FileNotFoundError",
+        "diagnose": "KeyError"
+      },
+      "fix": "Create the artifact directory before candidate iteration, safely summarize missing candidates, count actual selected candidates, and expose unavailable direction comparisons as null.",
+      "validation": {
+        "diagnose": {
+          "completed": true,
+          "unavailable_comparisons": [
+            "direct_vs_permuted_effective_delta_cosine",
+            "direct_vs_CE_PGD_effective_delta_cosine"
+          ]
+        },
+        "replay": {
+          "completed": true,
+          "parent_selector_retained": true,
+          "selected_candidates": 0
+        }
+      },
+      "status": "FIXED"
+    }
+  ],
+  "forward_and_metrics": {
+    "all_original_markers_valid": true,
+    "child_all32_metrics": {
+      "accuracy": 0.03125,
+      "brier": 0.9829789595495182,
+      "ce": 2.350429465466698,
+      "correct": 1,
+      "financial_return_ndu_measured": false,
+      "logscore_ndu_beta_0_1": -2.468991704801478,
+      "rows": 32
+    },
+    "child_recorded_maxabs": 6.198883056640625e-06,
+    "fixed_B_nonzero": true,
+    "parent_all32_metrics": {
+      "accuracy": 0.03125,
+      "brier": 0.9836788334544836,
+      "ce": 2.352706005379142,
+      "correct": 1,
+      "financial_return_ndu_measured": false,
+      "logscore_ndu_beta_0_1": -2.471407591618783,
+      "rows": 32
+    },
+    "parent_recorded_maxabs": 6.4373016357421875e-06,
+    "recorded_tolerance": 2e-05
+  },
+  "analytical_gradient_vs_autograd_maxabs": {
+    "False": 2.4424906541753444e-15,
+    "True": 2.4424906541753444e-15
+  },
+  "f32_budget": {
+    "all_eight_selected_candidates_within_profile": true,
+    "relative_layer_min": 0.004949998530335158,
+    "relative_layer_max": 0.004950002429630653,
+    "global_relative_conservative_max": 0.00010526322470055245,
+    "fixed_nonzero_scalar_B": true,
+    "effective_coordinates": 768
+  },
+  "normal_rejection_check": {
+    "adopted": 0,
+    "candidates": 8,
+    "parent_logits_bitwise_restored_all": true,
+    "parent_selector_final": true,
+    "process_crash_safe": false,
+    "recovery_receipts": 8
+  },
+  "review_accounting": {
+    "new_encoder_calls": 0,
+    "new_gpu_calls": 0,
+    "native_calls": 0,
+    "new_optimizer_steps": 0,
+    "production_writes": 0,
+    "uses_native_and_publisher_test_stubs": true
+  },
+  "scientific_limits": [
+    "All 32 rows were previously exposed; fit/selection/retrospective partition is not an independent holdout.",
+    "CE, Brier and logscore NDU are probability-quality statistics, not measured financial return or wealth NDU.",
+    "The direct solver solves a constrained ridge target-logit surrogate. This is not a proof of global optimum for original HeptaRuntime financial NDU.",
+    "Adam/PGD baselines share the fixed 768-dimensional support, radius and four candidate settings per family; they do not reproduce the production AdamW factor-training procedure.",
+    "Historical child is a descriptive two-layer/control reference, not a matched equal-data or equal-compute training experiment.",
+    "Retained direct is a soft penalty on fit rows; aggregate correct-count selection does not enforce per-row hard retention.",
+    "The affine reachability diagnostic is explicitly not a full unmerged F32 or two-layer bound.",
+    "ACT forward and downstream trading returns were not measured by these five modules.",
+    "Native/publisher fault checks used explicit test stubs and must not count as real HIA calls.",
+    "Recovery covers handled Python exits. SIGKILL, power loss, full-filesystem failures and durable production activation remain outside the demonstrated guarantee."
+  ],
+  "source_zip_xattr_repair": {
+    "version": 0,
+    "sha256": "05de381e40454823977f52a246d6e359a840e2de7b89a4ca837cd2dc2746017d",
+    "verified": true,
+    "duplicate_upload": false
+  }
+}
