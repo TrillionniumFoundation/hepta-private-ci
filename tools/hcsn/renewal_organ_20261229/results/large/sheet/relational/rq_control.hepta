@@ -1,0 +1,19 @@
+hia-asm.v1 hepta.hia.program.v9 rq_control
+fn address(s:u64,e:u64) -> (u64) effects(trap) entry(start)
+block start(s:u64,e:u64)
+  width:u64 = const() {"value":16}
+  base:u64 = int.mul.checked(s,width)
+  idx:u64 = int.add.checked(base,e)
+  ret(idx)
+end
+fn response(word:u64,enabled:u64) -> (u64) effects(trap) entry(start)
+block start(word:u64,enabled:u64)
+  eleven:u64 = const() {"value":11}
+  mask:u64 = const() {"value":2047}
+  nxt:u64 = int.shr.checked(word,eleven)
+  body:u64 = bit.and(word,mask)
+  effective:u64 = int.mul.checked(nxt,enabled)
+  high:u64 = int.shl.checked(effective,eleven)
+  out:u64 = int.add.checked(high,body)
+  ret(out)
+end
