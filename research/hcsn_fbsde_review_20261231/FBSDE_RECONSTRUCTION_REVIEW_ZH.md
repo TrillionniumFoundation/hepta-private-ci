@@ -110,7 +110,7 @@ HIA 适合承担规范化参数、状态与观测身份、核应用、固定顺�
 
 本轮 controlled-belief 的完整推导与实际结果分别保存在同目录 `CONTINUOUS_BELIEF_THEORY_ZH.md`、`CONTROLLED_BELIEF_RESULTS.json`。预固定的 8 个参数案例使用四层 belief 网格：28 次 CTMC 策略迭代与吸收求解，以及 4 个无信息端点检查；另有 19 个拒绝检查。数值运行不涉及外部传感器、GPU 训练、HIA 执行或手机任务。
 
-同一轮还把已有任意有理先验停止理论补成了独立精确模块 `tools/hcsn/arbitrary_prior_stopping_20261231/`。17 个预定案例共 233 个保存状态通过了 34 条隐藏态条件吸收链的精确回报检查；小包络枚举 1979 个策略，另有 25 项拒绝检查。完整范围与证据见 [任意先验实现报告](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md)。这关闭了已有模型的一项具体实现缺口，原半先验代码和历史结果保持冻结，不把这一工作表述为 FBSDE 的新理论优势。
+同一轮完成任意先验独立参考后，发布前发现 main 已并行增加同目标实现及 N+1 单调界。因此复用 binary_stopping_field_20261231/arbitrary_solver.py、arbitrary_prior.py，不发布第二套活跃 compiler。独立参考归档保留 17 案例、233 状态、34 条精确隐藏态吸收链、1979 个小包络策略及 25 项拒绝；对规范实现新增 16 个共同域案例、122 状态和 32 条独立吸收链的精确核对，109 内点案例按 64 内点预算拒绝。完整范围、原件与上传限制见 [任意先验整合报告](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md)。这是一项已有模型的实现整合及独立资格工作，不是一般 FBSDE 新理论优势。
 
 仍应分别取得证据的核心目标是：真实 observation law 与 encoder 后验校准；多 cell 预算约束和时变任务的联合收益；first-passage/reset 与 state propagation 的同模型数值闭环；持久状态、真实费用和反馈的执行闭环；HIA 原生误差与性能；同任务、同数据、同成本下相对现有方法的端到端改善。
 

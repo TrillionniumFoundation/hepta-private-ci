@@ -1,0 +1,59 @@
+{
+  "schema": "hcsn.concurrent-comparison.observed-summary.v1",
+  "kind": "derived_summary_of_completed_runs_not_original_raw_result",
+  "canonical_commit": "93652f5b63fef6b57266189c2afce215d990b456",
+  "inputs": 17,
+  "shared_cases": 16,
+  "shared_states": 122,
+  "exact_q_components": 366,
+  "independent_hidden_state_chains": 32,
+  "semantic_fields_equal": [
+    "posterior",
+    "value",
+    "three_action_Q",
+    "action",
+    "children",
+    "success_probability",
+    "expected_observation_count"
+  ],
+  "exact_max_error": "0",
+  "expected_rejection": {
+    "case": "weak_signal",
+    "reference_interior_states": 109,
+    "canonical_max_interior_states": 64,
+    "reason": "max_interior_states"
+  },
+  "external_initial_observe_Q": [
+    42713,
+    50000
+  ],
+  "both_cross_format_loads_rejected": true,
+  "policy_evaluations_bound": "N+1",
+  "bound_scope": "All-stop monotone stopping policy expansion; rational-operation count, not bit complexity or wall time.",
+  "original_run": {
+    "wall_seconds": 0.268003828,
+    "cpu_seconds": 0.249858454,
+    "result_sha256": "cbe706c24bb78351a73cce341700088f9ccb83d36f91079a9f3c7c556975b172",
+    "script_sha256": "a2ec055d18fffa65f92b85d776773d6e104f922b843d719530c761a674fac1c5"
+  },
+  "relocation": {
+    "passed": true,
+    "unrelated_cwd": true,
+    "unchanged_input_hashes": 29,
+    "case_records_equal_to_original": true,
+    "wall_seconds": 0.358819213,
+    "script_sha256": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45",
+    "protocol_sha256": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec",
+    "result_sha256": "c0d6ca564cb0b93643c668f1087b78c9af6983fe37f27f870c7d018e4a16df39"
+  },
+  "raw_cross_comparison_files_uploaded": false,
+  "publication_limitation": "The workspace went offline after successful execution and readback, before the raw comparison files could be uploaded. This summary preserves observed results and their recorded digests; it does not replace raw evidence.",
+  "reference_archive": {
+    "filename": "FROZEN_REFERENCE_V3.tar.gz",
+    "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd",
+    "bytes": 125330,
+    "verified_members": 71
+  },
+  "canonical_runtime_adoption": false,
+  "native_profile_qualified": false
+}
