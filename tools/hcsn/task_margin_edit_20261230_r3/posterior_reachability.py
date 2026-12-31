@@ -65,9 +65,12 @@ def exact_dual_bound(signed_features, required, prior, rms, multipliers):
 
 
 
-def probe(name, rows, prior24, old_plan, joint, new_rms):
+def probe(name, rows, prior24, old_plan, joint, new_rms, result_tree, fields, save, save_fields):
     global LP_CALLS
     started = time.perf_counter()
+    info = dict(representation=name+"_plus_joint_posterior", phase="preparing", lp_call_attempts=0)
+    result_tree["probes"][name] = info
+    save()
     h24 = np.asarray([r["features"][name] for r in rows], dtype=np.float64)
     old_rms = np.asarray(old_plan["rms"], dtype=np.float64)
     assert np.array_equal(old_rms, np.sqrt(np.maximum(np.mean(h24*h24, axis=0), 1e-12)))
@@ -88,7 +91,7 @@ def probe(name, rows, prior24, old_plan, joint, new_rms):
     rhs[len(ids):len(ids)+48] = beta0
     a[len(ids)+48:, :48], a[len(ids)+48:, 48:] = -np.eye(48), -np.eye(48)
     rhs[len(ids)+48:] = -beta0
-    info = dict(representation=name+"_plus_joint_posterior",
+    info.update(representation=name+"_plus_joint_posterior",
         selected_seeds=old_plan["selected_seeds"],
         old_constraint_row_indices=old_plan["constraint_row_indices"],
         old_constraint_row_ids=old_plan["constraint_row_ids"],
@@ -99,23 +102,41 @@ def probe(name, rows, prior24, old_plan, joint, new_rms):
         belief_alone_failed_constraints=16, lp_variables=96, lp_inequalities=len(a),
         internal_norm_cap=None, margin_buffer=MARGIN_BUFFER, admission_budget=BUDGET,
         solver_options=SOLVER_OPTIONS, lp_call_attempts=1)
+    fields[name+"_prior"] = prior
+    save_fields()
     LP_CALLS += 1
+    info["phase"] = "solver_running"
+    save()
     solver_start = time.perf_counter()
-    result = linprog(np.r_[np.zeros(48), np.ones(48)], A_ub=a, b_ub=rhs,
-        bounds=[(None, None)]*48+[(0., None)]*48, method="highs-ds", options=SOLVER_OPTIONS)
+    try:
+        result = linprog(np.r_[np.zeros(48), np.ones(48)], A_ub=a, b_ub=rhs,
+            bounds=[(None, None)]*48+[(0., None)]*48, method="highs-ds", options=SOLVER_OPTIONS)
+    except Exception as error:
+        info.update(solver_seconds=time.perf_counter()-solver_start,
+                    solver_error=type(error).__name__+": "+str(error), phase="solver_exception")
+        save()
+        raise
     info.update(solver_status=int(result.status), solver_success=bool(result.success),
         solver_message=str(result.message), simplex_iterations=int(result.nit),
-        solver_seconds=time.perf_counter()-solver_start)
+        solver_seconds=time.perf_counter()-solver_start, phase="solver_returned")
+    save()
     candidate = None
     if result.success and result.status == 0:
         beta = np.asarray(result.x[:48], dtype=np.float64)
         info.update(reported_minimum_buffered_lp_cost=float(result.fun),
             normalized_coefficients=beta.tolist(), absolute_update_epigraph=result.x[48:].tolist(),
-            maximum_buffered_lp_violation=max(0., float(np.max(a@result.x-rhs))),
-            exact_required_margin_dual=exact_dual_bound(signs[:, None]*h[ids], required,
-                prior, rms, -np.asarray(result.ineqlin.marginals[:len(ids)])))
+            maximum_buffered_lp_violation=max(0., float(np.max(a@result.x-rhs))))
+        save()
+        info["exact_required_margin_dual"] = exact_dual_bound(signs[:, None]*h[ids], required,
+            prior, rms, -np.asarray(result.ineqlin.marginals[:len(ids)]))
+        save()
         try:
             candidate = materialize(beta, rms)
+            fields[name+"_posterior_probe"] = candidate
+            info.update(stored_field_sha256=hashlib.sha256(candidate.tobytes()).hexdigest(),
+                        phase="candidate_stored")
+            save_fields()
+            save()
             check = certify(candidate, prior, h[ids], signs, required, rms, BUDGET)
             labels = np.asarray([r["label"] for r in rows])
             static = np.asarray([r["kind"] == "static" for r in rows])
@@ -133,7 +154,8 @@ def probe(name, rows, prior24, old_plan, joint, new_rms):
             info["materialization_error"] = str(error)
     else:
         info["status_scope"] = "Floating solver status only; no infeasibility theorem."
-    info["total_seconds"] = time.perf_counter()-started
+    info.update(total_seconds=time.perf_counter()-started, phase="completed")
+    save()
     return prior, candidate, info
 
 
@@ -185,9 +207,20 @@ def main(training_archive, old_archive, output_directory, source_commit):
         scope="Fixed TRAIN and stored rows only. No unseen-task or full-chain guarantee.",
         status="running", probes={})
     fields = {}
+    def save_fields():
+        stream = io.BytesIO()
+        np.savez(stream, **fields)
+        raw = stream.getvalue()
+        pending = output/"FIELDS.npz.pending"
+        pending.write_bytes(raw)
+        pending.replace(output/"FIELDS.npz")
+        result.update(field_archive_sha256=hashlib.sha256(raw).hexdigest(),
+            field_archive_bytes=len(raw), field_array_payload_bytes=sum(int(v.nbytes) for v in fields.values()))
     def save():
         result.update(actual_lp_call_attempts=LP_CALLS, elapsed_seconds=time.perf_counter()-started)
-        (output/"RESULTS.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+        pending = output/"RESULTS.json.pending"
+        pending.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+        pending.replace(output/"RESULTS.json")
     save()
     try:
         result["shared_replays"] = 1
@@ -214,7 +247,8 @@ def main(training_archive, old_archive, output_directory, source_commit):
                 assert np.array_equal(prior24, previous[name+"_prior"])
                 result["active_probe"] = name
                 save()
-                prior, candidate, info = probe(name, rows, prior24, old["probes"][name], joint, new_rms)
+                prior, candidate, info = probe(name, rows, prior24, old["probes"][name], joint, new_rms,
+                                              result, fields, save, save_fields)
                 fields[name+"_prior"] = prior
                 if candidate is not None: fields[name+"_posterior_probe"] = candidate
                 result["probes"][name] = info
@@ -224,10 +258,7 @@ def main(training_archive, old_archive, output_directory, source_commit):
         result.update(status="failed", error=type(error).__name__+": "+str(error))
         raise
     finally:
-        with (output/"FIELDS.npz").open("xb") as handle: np.savez(handle, **fields)
-        result["field_archive_sha256"] = hashlib.sha256((output/"FIELDS.npz").read_bytes()).hexdigest()
-        result["field_archive_bytes"] = (output/"FIELDS.npz").stat().st_size
-        result["field_array_payload_bytes"] = sum(int(v.nbytes) for v in fields.values())
+        save_fields()
         save()
     print(json.dumps(result, separators=(",", ":"), allow_nan=False), flush=True)
 
