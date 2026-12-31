@@ -1,0 +1,125 @@
+--- a/global_allocator.py
++++ b/global_allocator.py
+@@ -41,6 +41,8 @@
+             'INPUT_SCHEMA')
+     require(type(spec['id']) is str and 1 <= len(spec['id']) <= 64, 'INPUT_ID')
+     require(type(spec['max_splits']) is int and 0 <= spec['max_splits'] <= 4096, 'SPLIT_CAP')
++    require(all(type(spec[k]) is list for k in ('r','R','L','z0')) and
++            all(type(row) is list for row in spec['R']+spec['L']), 'INPUT_SEQUENCE')
+     r = tuple(map(scalar, spec['r']))
+     R = tuple(tuple(map(scalar, row)) for row in spec['R'])
+     L = tuple(tuple(map(scalar, row)) for row in spec['L'])
+--- a/verify_global_saved.py
++++ b/verify_global_saved.py
+@@ -33,13 +33,39 @@
+     check(type(row) is dict and set(row)==set(names.split()),'SCHEMA')
+ 
+ 
++
++def same(a,b):
++    if type(a) is not type(b):return False
++    if type(a) is dict:
++        return set(a)==set(b) and all(same(a[k],b[k]) for k in a)
++    if type(a) is list:
++        return len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
++    return type(a) in (str,int,bool,type(None)) and a==b
++
++
++def raw_rational(s):
++    check(type(s) is str and len(s)<=80,'INPUT_RATIONAL')
++    value=F(s)
++    check(str(value)==s and max(abs(value.numerator).bit_length(),
++                              value.denominator.bit_length())<=64,'INPUT_RATIONAL')
++    return value
++
++
++def raw_vector(v):
++    check(type(v) is list,'INPUT_SEQUENCE')
++    return tuple(raw_rational(x) for x in v)
++
++
+ def verify(records, expected_spec, *, deadline_ns):
+     check(type(records) is list and 1 <= len(records) <= 32780,'RECORD_COUNT')
+     keys(expected_spec,'id r R L z0 beta epsilon max_splits')
+     check(type(expected_spec['max_splits']) is int and 0<=expected_spec['max_splits']<=4096,'SPLIT_CAP')
+-    r=vector(expected_spec['r']);R=tuple(vector(x) for x in expected_spec['R'])
+-    L=tuple(vector(x) for x in expected_spec['L']);z0=vector(expected_spec['z0'])
+-    beta,epsilon=f(expected_spec['beta']),f(expected_spec['epsilon'])
++    check(type(expected_spec['id']) is str and 1<=len(expected_spec['id'])<=64,'INPUT_ID')
++    check(all(type(expected_spec[k]) is list for k in ('r','R','L','z0')) and
++          all(type(row) is list for row in expected_spec['R']+expected_spec['L']),'INPUT_SEQUENCE')
++    r=raw_vector(expected_spec['r']);R=tuple(raw_vector(x) for x in expected_spec['R'])
++    L=tuple(raw_vector(x) for x in expected_spec['L']);z0=raw_vector(expected_spec['z0'])
++    beta,epsilon=raw_rational(expected_spec['beta']),raw_rational(expected_spec['epsilon'])
+     check(len(r)==len(R)==4 and all(len(x)==4 for x in R),'FOUR_DIMENSIONS')
+     check(1<=len(z0)==len(L)<=4 and all(len(x)==4 for x in L),'RISK_SHAPE')
+     check(all(R[i][j]==R[j][i] for i in range(4) for j in range(4)),'SYMMETRIC_R')
+@@ -63,7 +89,7 @@
+             if name in row:check(type(row[name]) is list and all(type(x) is int and x>=0 for x in row[name]),'INTEGER_IDENTITY')
+         if count==0:
+             keys(row,'type spec scope bits')
+-            check(kind=='input' and row['spec']==expected_spec and row['scope']=='original F over Delta4'
++            check(kind=='input' and same(row['spec'],expected_spec) and row['scope']=='original F over Delta4'
+                   and type(row['bits']) is int and row['bits']==96,'ORIGINAL_INPUT')
+             continue
+         if kind=='point':
+@@ -164,7 +190,9 @@
+                              'root_constructions':len(point_table),'records_before_final':count}
+             check(row['counts']==expected_counts and all(type(x) is int for x in row['counts'].values()),'FINAL_COUNTS')
+             if upper-lower<=epsilon:check(row['status']=='COMPLETE_EPSILON','FALSE_HOLD')
+-            else:check(row['status']=='HOLD_DEADLINE' or (row['status']=='HOLD_SPLIT_CAP' and splits==expected_spec['max_splits']), 'FALSE_PRECISION')
++            elif splits==expected_spec['max_splits']:
++                check(row['status']=='HOLD_SPLIT_CAP','STOP_PRIORITY')
++            else:check(row['status']=='HOLD_DEADLINE','FALSE_PRECISION')
+             check(row['scope']=='global original-objective interval over Delta4; no neural-model claim','FINAL_SCOPE')
+             final=row
+         else:
+@@ -173,4 +201,7 @@
+     return {'passed':True,'id':expected_spec['id'],'status':final['status'],'allocation':final['allocation'],
+             'lower':final['lower'],'upper':final['upper'],'gap':final['gap'],
+             'checked_records':len(records),'checked_cells':len(cell_table),'checked_points':len(point_table),
+-            'new_square_roots':0,'producer_imports':0,'physical_model_calls':0}
++            'new_square_roots':0,'producer_imports':0,'physical_model_calls':0,
++            'producer_deadline_trigger_independently_observed':False,
++            'stop_reason_scope':('producer_declared_deadline_external_evidence_required'
++                if final['status']=='HOLD_DEADLINE' else 'exact_saved_precision_or_split_condition')}
+--- a/README.md
++++ b/README.md
+@@ -4,8 +4,9 @@
+ global_allocator.py 构造点值与完整覆盖树；verify_global_saved.py 独立核保存关系，
+ 不导入前者、不构造新平方根、不重新优化。两者只处理四维裸 simplex。
+ 
+-固定四例各最多2048次二分。所有参数和精度在运行前冻结。达到帽先返回 HOLD
+-及有效区间，不放宽 epsilon 或删困难例。Q96、64-bit原始输入、8192-bit保存
++固定四例各最多2048次二分。所有参数和精度在运行前冻结。完整 refinement
++边界的 split/time 帽返回 HOLD 及有效区间；位宽/产物拒绝或中途异常
++只保留失败前缀，不给完整 final。不放宽 epsilon 或删困难例。Q96、64-bit原始输入、8192-bit保存
+ 有理数为当前接口。完整外部资源及云载体待冻结，源码没有外部实际执行资格。
+ 
+ ## 解析参照
+@@ -27,3 +28,9 @@
+ 中断且缺 final 时只有前缀。外层另保存原 stderr 和进程终态。
+ 本库不写文件、不联网、不启动进程。预算多面体需要另有完整顶点覆盖证明，
+ 当前没有把 caller 给的可行顶点列表当成这项能力。
++
++## v1r1 保存接口修复
++
++NG-B01：完整原spec严格类型相等，双实现独立准入list/shape/id/64-bit原标量。
++NG-B02：COMPLETE→SPLIT_CAP→DEADLINE优先级一致；reader不冒称独立观察producer时钟。
++数学公式、四原输入、Q96、epsilon与split数原字不变。原a07c及其HOLD审阅保留。
+--- a/THEORY_ZH.md
++++ b/THEORY_ZH.md
+@@ -103,8 +103,11 @@
+ \]
+ 
+ 空活动集合取 U=B。归纳覆盖和每项剪枝证明 (9)。只有 U-B<=epsilon
+-才称达到精度。节点、位宽、时间或产物帽先到，则保留 [B,U] 并返回 HOLD；
+-不能删除失败 cell 后仍声称覆盖完整。
++才称达到精度。实现只有在一次 refinement 完成后的边界，因 split 数或工作 deadline
++停止时才正常保存 [B,U] 和 HOLD。位宽拒绝、emit 失败或中途硬终止
++只留下完整已写前缀，缺 final 就不是完整覆盖证书。不能删除失败 cell
++后仍声称覆盖完整。saved 核验遵循精度、split cap、deadline 的顺序；
++deadline 触发的真实时钟来源由外层另证，不由 reader 自己的时钟替代。
+ 
+ ## 6. 收敛的自含几何证明
+ 

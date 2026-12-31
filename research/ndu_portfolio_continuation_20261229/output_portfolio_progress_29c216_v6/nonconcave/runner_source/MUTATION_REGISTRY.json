@@ -1,0 +1,101 @@
+{
+  "all_actual_rejections": null,
+  "domain_calls_in_both_roles": [
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06"
+  ],
+  "negative_count": 16,
+  "negatives": [
+    {
+      "change": "saved max_splits 2048.0",
+      "id": "N01",
+      "required_rejection": "ORIGINAL_INPUT"
+    },
+    {
+      "change": "r string, not list",
+      "id": "N02",
+      "required_rejection": "INPUT_SEQUENCE"
+    },
+    {
+      "change": "bool id",
+      "id": "N03",
+      "required_rejection": "INPUT_ID"
+    },
+    {
+      "change": "65-character id",
+      "id": "N04",
+      "required_rejection": "INPUT_ID"
+    },
+    {
+      "change": "65-bit raw beta",
+      "id": "N05",
+      "required_rejection": "INPUT_RATIONAL"
+    },
+    {
+      "change": "float raw max_splits",
+      "id": "N06",
+      "required_rejection": "SPLIT_CAP"
+    },
+    {
+      "change": "wrong root upper endpoint",
+      "id": "N07",
+      "required_rejection": "CANONICAL_ROOT"
+    },
+    {
+      "change": "bool root bits",
+      "id": "N08",
+      "required_rejection": "ROOT_INPUT"
+    },
+    {
+      "change": "wrong standard root simplex",
+      "id": "N09",
+      "required_rejection": "ROOT_CELL"
+    },
+    {
+      "change": "wrong child midpoint coverage",
+      "id": "N10",
+      "required_rejection": "CHILD_GEOMETRY"
+    },
+    {
+      "change": "swapped child completion",
+      "id": "N11",
+      "required_rejection": "SPLIT_COMPLETION"
+    },
+    {
+      "change": "wrong global gap",
+      "id": "N12",
+      "required_rejection": "FINAL_GAP"
+    },
+    {
+      "change": "bool point count",
+      "id": "N13",
+      "required_rejection": "FINAL_COUNTS"
+    },
+    {
+      "change": "dropped live-cell cover",
+      "id": "N14",
+      "required_rejection": "FINAL_COVERAGE"
+    },
+    {
+      "change": "deadline instead of split cap",
+      "id": "N15",
+      "required_rejection": "STOP_PRIORITY"
+    },
+    {
+      "change": "wrong Taylor cell upper",
+      "id": "N16",
+      "required_rejection": "CELL_UPPER"
+    }
+  ],
+  "positive_control": {
+    "changed_max_splits": 0,
+    "final_gap": "3/8",
+    "from_case": "positive_quadratic_known",
+    "original_records": 7,
+    "scope": "derived saved fixture, no new solve/root"
+  },
+  "schema": "ng.mutation-registry.v1"
+}

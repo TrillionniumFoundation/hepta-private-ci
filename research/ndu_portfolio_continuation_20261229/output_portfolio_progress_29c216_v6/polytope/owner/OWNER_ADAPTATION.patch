@@ -1,0 +1,242 @@
+--- parent_scalar_owner.18c530f.original.py
++++ polytope_allocator_local_v1/owner.py
+@@ -1,4 +1,4 @@
+-"""Bounded local owner for the independently reviewed scalar simplex allocator modules."""
++"""Bounded local owner for the frozen registered polytope allocator and saved verifier."""
+ import argparse
+ import hashlib
+ import json
+@@ -9,10 +9,13 @@
+ import stat
+ import sys
+ import time
+-
+-SOURCE_SHA = "70c41a4bf5576321b64c9423c7ead2112d172f5c9ba8d4814dc082cae41d5bdd"
+-INPUT_SHA = "62898e14a2a0583a7f726115a968fe0bf9834d8ca7c2636e95db81ac5e0892a1"
+-MAX_FILE, MAX_TOTAL = 8 << 20, 160 << 20
++import traceback
++
++SOURCE_SHA = "a7bc93e783196b2602adb39a38948c7c1cea81935db0c1fb062eb07593c5179d"
++INPUT_SHA = "5ea24d031dd713f819b24a3b19c1665e2ebc57684bda145aa9092ba90d59890c"
++MAX_FILE, MAX_TOTAL, MAX_NAMES = 8 << 20, 96 << 20, 352
++MATH_FILE, MATH_TOTAL, MATH_NAMES = 1 << 20, 64 << 20, 288
++METADATA_TOTAL, METADATA_NAMES = 32 << 20, 64
+ 
+ 
+ def need(ok, message):
+@@ -54,13 +57,15 @@
+ 
+ def source_snapshot(root):
+     raw, t = read(root / "SOURCE_MANIFEST.json", 65536)
+-    need(pin(raw)["sha256"] == SOURCE_SHA, "frozen scalar allocator source manifest")
++    need(pin(raw)["sha256"] == SOURCE_SHA, "frozen polytope allocator source manifest")
+     manifest = json.loads(raw)
+     rows = manifest["files"]
+     expected = {r["path"]: {"bytes": r["bytes"], "sha256": r["sha256"]} for r in rows}
+     expected["SOURCE_MANIFEST.json"] = pin(raw)
+-    actual = {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file()}
+-    need(actual == set(expected) and len(actual) == 12, "exact scalar allocator source namespace")
++    paths = list(root.rglob("*"))
++    need(all(not p.is_symlink() and (p.is_file() or p.is_dir()) for p in paths), "source has no symlinks or special files")
++    actual = {str(p.relative_to(root)) for p in paths if p.is_file()}
++    need(actual == set(expected) and len(actual) == 15, "exact polytope allocator source namespace")
+     result = {}
+     for name, value in expected.items():
+         body, state = read(root / name)
+@@ -113,7 +118,7 @@
+         self.close()
+         self.alarm = {"signal": int(signum), "phase": phase,
+                       "elapsed_ns": time.monotonic_ns() - self.started}
+-        raise TimeoutError("scalar allocator owner work limit")
++        raise TimeoutError("polytope allocator owner work limit")
+ 
+     def work(self):
+         if self.deadline is not None or time.monotonic_ns() - self.started >= 120_000_000_000:
+@@ -138,18 +143,27 @@
+         sync_directory(root)
+         (root / "math/cases").mkdir()
+         sync_directory(root / "math")
+-        self.reserved = (0, frozenset())
++        self.reserved = (0, frozenset(), 0, 0, 0, 0)
+         self.complete = {}
+ 
+     def put(self, name, raw):
+         need(type(name) is str and not name.startswith("/") and
+-             all(x not in ("", ".", "..") for x in name.split("/")) and len(name.split("/")) <= 3,
++             all(x not in ("", ".", "..") for x in name.split("/")) and len(name.split("/")) <= 3
++             and len(name.encode("utf-8")) <= 256,
+              "relative artifact name")
+         need(type(raw) is bytes and len(raw) <= MAX_FILE, "complete artifact cap")
+-        total, names = self.reserved
+-        need(name not in names and len(names) < 256 and total + len(raw) <= MAX_TOTAL,
++        total, names, math_bytes, math_count, meta_bytes, meta_count = self.reserved
++        need(name not in names and len(names) < MAX_NAMES and total + len(raw) <= MAX_TOTAL,
+              "nonrefundable output cap")
+-        self.reserved = (total + len(raw), names | {name})
++        if name.startswith("math/"):
++            need(len(raw) <= MATH_FILE and math_count < MATH_NAMES and math_bytes + len(raw) <= MATH_TOTAL,
++                 "registered mathematical output caps")
++            math_bytes, math_count = math_bytes + len(raw), math_count + 1
++        else:
++            need(meta_count < METADATA_NAMES and meta_bytes + len(raw) <= METADATA_TOTAL,
++                 "separate full failure and metadata reserve")
++            meta_bytes, meta_count = meta_bytes + len(raw), meta_count + 1
++        self.reserved = (total + len(raw), names | {name}, math_bytes, math_count, meta_bytes, meta_count)
+         fd = os.open(str(self.root / name), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+         try:
+             at = 0
+@@ -172,10 +186,11 @@
+     total = 0
+     for p in sorted(root.rglob("*")):
+         need(not p.is_symlink(), "no symlinks in retained namespace")
++        need(p.is_file() or p.is_dir(), "no special retained files")
+         if p.is_file():
+             raw, state = read(p)
+             total += len(raw)
+-            need(total <= MAX_TOTAL and len(files) < 256, "retained namespace cap")
++            need(total <= MAX_TOTAL and len(files) < MAX_NAMES, "retained namespace cap")
+             files[str(p.relative_to(root))] = {"pin": pin(raw), "token": state}
+     return files
+ 
+@@ -193,7 +208,7 @@
+     return json.loads(raw, object_pairs_hook=pairs, parse_float=reject, parse_constant=reject)
+ 
+ 
+-def parent_check(root, observation, source_sha, owner_sha):
++def parent_check(root, observation, source_sha, owner_sha, current_source):
+     need(type(observation) is dict and set(observation) == {
+         "exit_code", "receipt", "output_manifest", "stdout_path", "stderr_path"}, "parent observation fields")
+     need(type(observation["exit_code"]) is int and observation["exit_code"] == 0, "root observed exit0")
+@@ -211,6 +226,9 @@
+     need(set(before) == expected, "full successful parent namespace")
+     for name, expected_pin in manifest["files"].items():
+         need(encode(before[name]["pin"]) == encode(expected_pin), "all complete parent bytes")
++    for name in ("SOURCE_BEFORE.json", "SOURCE_AFTER.json"):
++        body, _ = read(root / name)
++        need(encode(parse(body)) == encode(current_source), "parent and current full source generation")
+     process_raw, _ = read(root / "PROCESS.json")
+     process = parse(process_raw)
+     need(process["status"] == "COMPLETE" and process["mode"] == "producer" and
+@@ -228,6 +246,7 @@
+     parser.add_argument("--producer")
+     args = parser.parse_args()
+     clock, output = Clock(), None
++    arithmetic_encode = None
+     try:
+         clock.setup()
+         owner_path = Path(__file__).resolve()
+@@ -249,7 +268,7 @@
+         review = parse(review_raw)
+         need(set(review) == {"schema", "approved", "mode", "source_manifest_sha256",
+                              "owner_sha256", "parent_observation"} and
+-             review["schema"] == "ndu.scalar4.root-review.v1" and review["approved"] is True and
++             review["schema"] == "ndu.polytope4.root-review.v1" and review["approved"] is True and
+              review["mode"] == args.mode and review["source_manifest_sha256"] == SOURCE_SHA and
+              review["owner_sha256"] == args.owner_sha, "explicit source and owner review")
+         before = source_snapshot(source)
+@@ -262,30 +281,32 @@
+         if args.mode == "producer":
+             need(args.producer is None and review["parent_observation"] is None, "producer separation")
+             sys.path.insert(0, str(source / "source"))
+-            import scalar_allocator
++            import polytope_allocator
++            arithmetic_encode = polytope_allocator.encode
+             def put(name, raw):
+                 clock.work()
+                 clock.phase = "producer:emit:" + name
+-                need(len(raw) <= (512 << 10), "original mathematical single-file cap")
++                need(len(raw) <= MATH_FILE, "registered mathematical single-file cap")
+                 output.put("math/" + name, raw)
+                 clock.phase = "producer:next-evaluation"
+-            result = scalar_allocator.produce_registered(original_input, put)
++            result = polytope_allocator.produce_registered(original_input, put, clock.work)
+             summary = {"counts": result["result"]["counts"],
++                       "optimization_status": result["result"]["status"],
+                        "retained_after_result": result["retained_after_result"]}
+         else:
+             need(args.producer is not None, "saved producer required")
+-            parent_before = parent_check(parent, review["parent_observation"], SOURCE_SHA, args.owner_sha)
++            parent_before = parent_check(parent, review["parent_observation"], SOURCE_SHA, args.owner_sha, before)
+             sys.path.insert(0, str(source / "saved"))
+-            import verify_allocator
++            import verify_polytope
+             def saved_read(name):
+                 clock.work()
+                 clock.phase = "reader:" + name
+-                raw, state = read(parent / "math" / name, 512 << 10)
++                raw, state = read(parent / "math" / name, MATH_FILE)
+                 need(encode({"pin": pin(raw), "token": state}) == encode(parent_before["math/" + name]),
+                      "stable full saved math original")
+                 return raw
+             names = [name[len("math/"):] for name in parent_before if name.startswith("math/")]
+-            summary = verify_allocator.verify_registered(original_input, saved_read, names)
++            summary = verify_polytope.verify_registered(original_input, saved_read, names, clock.work)
+             need(encode(inventory(parent)) == encode(parent_before), "complete parent unchanged after read")
+             output.put("PRODUCER_FULL_OBSERVATION.json", encode(parent_before))
+         clock.phase = "close"
+@@ -295,7 +316,7 @@
+         output.put("SOURCE_AFTER.json", encode(after))
+         output.put("SUMMARY.json", encode(summary))
+         usage = resource.getrusage(resource.RUSAGE_SELF)
+-        process = {"schema": "ndu.scalar4.local-process.v1", "mode": args.mode, "status": "COMPLETE",
++        process = {"schema": "ndu.polytope4.local-process.v1", "mode": args.mode, "status": "COMPLETE",
+                    "source_manifest_sha256": SOURCE_SHA, "owner_sha256": args.owner_sha,
+                    "elapsed_ns": time.monotonic_ns() - clock.started,
+                    "user_cpu_seconds_hex": usage.ru_utime.hex(), "system_cpu_seconds_hex": usage.ru_stime.hex(),
+@@ -308,11 +329,11 @@
+                                  "affinity": sorted(os.sched_getaffinity(0)),
+                                  "nice": os.getpriority(os.PRIO_PROCESS, 0)}}
+         output.put("PROCESS.json", encode(process))
+-        need(output.reserved == (sum(v["bytes"] for v in output.complete.values()), frozenset(output.complete)),
++        need(output.reserved[:2] == (sum(v["bytes"] for v in output.complete.values()), frozenset(output.complete)),
+              "no unreported partial reservation")
+-        manifest = {"schema": "ndu.scalar4.local-outputs.v1", "files": dict(output.complete)}
++        manifest = {"schema": "ndu.polytope4.local-outputs.v1", "files": dict(output.complete)}
+         manifest_pin = output.put("OUTPUT_MANIFEST.json", encode(manifest))
+-        receipt = {"schema": "ndu.scalar4.local-receipt.v1", "mode": args.mode, "passed": True,
++        receipt = {"schema": "ndu.polytope4.local-receipt.v1", "mode": args.mode, "passed": True,
+                    "source_manifest_sha256": SOURCE_SHA, "owner_sha256": args.owner_sha,
+                    "output_manifest": manifest_pin, "process": output.complete["PROCESS.json"],
+                    "summary": output.complete["SUMMARY.json"], "runtime": "local", "H_execution": False}
+@@ -325,15 +346,38 @@
+         if output is not None:
+             candidates = []
+             if hasattr(exc, "prefix"):
+-                candidates.append(("FAILURE_ARITHMETIC_PREFIX.json", encode(exc.prefix)))
++                try:
++                    need(args.mode == "producer" and arithmetic_encode is not None,
++                         "producer-only exact Fraction failure wire")
++                    raw_prefix = arithmetic_encode(exc.prefix)
++                    need(type(raw_prefix) is bytes and len(raw_prefix) <= (8 << 20),
++                         "complete arithmetic failure prefix cap")
++                    candidates.append(("FAILURE_ARITHMETIC_PREFIX.json", raw_prefix))
++                except Exception as failure:
++                    failures.append("arithmetic_prefix: " + type(failure).__name__ + ": " + str(failure))
+             pending = getattr(exc, "pending_bytes", None)
+             if type(pending) is bytes:
+-                candidates.append(("PENDING.original.bin", pending))
++                try:
++                    need(len(pending) <= MATH_FILE, "complete pending original cap")
++                    candidates.append(("PENDING.original.bin", pending))
++                    candidates.append(("PENDING_IDENTITY.json", encode({
++                        "name": getattr(exc, "pending_name", None), "pin": pin(pending)})))
++                except Exception as failure:
++                    failures.append("pending_original: " + type(failure).__name__ + ": " + str(failure))
++            try:
++                full_trace = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)).encode()
++                need(len(full_trace) <= (1 << 20), "full failure traceback cap")
++                candidates.append(("FAILURE_TRACEBACK.txt", full_trace))
++            except Exception as failure:
++                failures.append("traceback: " + type(failure).__name__ + ": " + str(failure))
+             error = {"status": "FAILED", "mode": args.mode, "error_type": type(exc).__name__,
+                      "message": str(exc)[:1000], "phase": clock.phase, "alarm": clock.alarm,
+                      "elapsed_ns": time.monotonic_ns() - clock.started,
+                      "reserved_bytes": output.reserved[0],
+-                     "reserved_names": sorted(output.reserved[1]), "complete": output.complete}
++                     "reserved_names": sorted(output.reserved[1]), "complete": output.complete,
++                     "math_reservation": {"bytes": output.reserved[2], "files": output.reserved[3]},
++                     "metadata_reservation": {"bytes": output.reserved[4], "files": output.reserved[5]},
++                     "preservation_errors_before_writes": list(failures)}
+             candidates.append(("FAILURE_PROCESS.json", encode(error)))
+             for name, raw in candidates:
+                 try:

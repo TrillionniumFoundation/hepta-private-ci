@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.nonconcave-global-source-findings.v1",
+  "manifest_sha256": "a07c38a769c082253a9e8908de84382868dc58723995a6bafa2b357136ef7d9e",
+  "verdict": "HOLD_PENDING_SAVED_INTERFACE_FIXES",
+  "must_fix": [
+    {
+      "id": "NG-B01",
+      "location": "verify_global_saved.py:66",
+      "reason": "Ordinary dict equality does not preserve complete original JSON types.",
+      "mutation": {
+        "path": "records[0].spec.max_splits",
+        "original_json": "2048",
+        "replacement_json": "2048.0"
+      },
+      "additional_domain_mismatch": "producer accepts r='0000' by iteration; reader lacks original 64-bit/id gate",
+      "executed": false
+    },
+    {
+      "id": "NG-B02",
+      "location": "verify_global_saved.py:166-167",
+      "reason": "HOLD_DEADLINE accepted at split cap, violating COMPLETE/CAP/DEADLINE priority; producer trigger clock not in core evidence.",
+      "paper_case": {
+        "base": "positive_quadratic_known",
+        "max_splits": 0,
+        "lower": "1/2",
+        "upper": "7/8",
+        "gap": "3/8",
+        "expected": "HOLD_SPLIT_CAP",
+        "mutant": "HOLD_DEADLINE"
+      },
+      "executed": false
+    }
+  ],
+  "mathematical_core_must_fix": [],
+  "project_calls": 0,
+  "H_calls": 0,
+  "Git_calls": 0
+}
+

@@ -1,0 +1,124 @@
+{
+  "active_full_read": [
+    {
+      "bytes": 22629,
+      "git_blob_sha": "40c5cf12b2f883dd05ef7196409e5db68918424b",
+      "path": "source/polytope_allocator.py",
+      "sha256": "7259975e599ac0d7d0a0d95eb8cb8bd3060e9125a24aaa9435bd86e3ad05b91b"
+    },
+    {
+      "bytes": 22991,
+      "git_blob_sha": "72c4605b422ac769aa1f853ab786c097ef9b4a28",
+      "path": "saved/verify_polytope.py",
+      "sha256": "9741e12ae7f554894407541dac08b84659e4def1d2fb1575f3b8ffd5be0a4a90"
+    }
+  ],
+  "actual": null,
+  "bound_limits": [
+    "The registered caps do not prove wall/CPU completion. There is no runtime owner or install/dispatch normal in this package.",
+    "Only instrumented Fraction operations are counted; saved reader checks their type/range and reconstructs finite solve/basis/root counts, not all Python operation counts.",
+    "Full source/input/H lifecycle and durable output semantics remain the separately reviewed owner responsibility.",
+    "The 81 MiB streamed ZIP / 27 parts cloud envelope is a proposed arithmetic envelope, not an implemented or admitted owner."
+  ],
+  "checks": [
+    {
+      "check": "AST parse source/polytope_allocator.py",
+      "passed": true
+    },
+    {
+      "check": "AST parse saved/verify_polytope.py",
+      "passed": true
+    },
+    {
+      "check": "full fixed input SHA",
+      "passed": true
+    },
+    {
+      "check": "five registered case identities",
+      "passed": true
+    },
+    {
+      "check": "exact input SHA literal source/polytope_allocator.py",
+      "passed": true
+    },
+    {
+      "check": "exact input SHA literal saved/verify_polytope.py",
+      "passed": true
+    },
+    {
+      "check": "saved allowed stdlib imports only",
+      "passed": true
+    },
+    {
+      "check": "saved no producer/root/elimination invocation",
+      "passed": true
+    },
+    {
+      "check": "registered matrix dimensions",
+      "passed": true
+    },
+    {
+      "check": "complete parent copy POLYTOPE_THEORY.original.md",
+      "passed": true
+    },
+    {
+      "check": "complete parent copy POLYTOPE_IMPLEMENTATION_PLAN.original.json",
+      "passed": true
+    },
+    {
+      "check": "complete parent copy SCALAR_RISK_MULTIPLIER.original.md",
+      "passed": true
+    },
+    {
+      "check": "complete parent copy BARE_SIMPLEX_SOURCE_MANIFEST.original.json",
+      "passed": true
+    },
+    {
+      "check": "fixed maximum QP metadata sum",
+      "passed": true
+    },
+    {
+      "check": "fixed basis metadata sum",
+      "passed": true
+    },
+    {
+      "check": "success filenames metadata upper bound",
+      "passed": true
+    },
+    {
+      "check": "future raw envelope metadata sum",
+      "passed": true
+    },
+    {
+      "check": "future uncompressed format envelope",
+      "passed": true
+    },
+    {
+      "check": "future parts and artifact arithmetic",
+      "passed": true
+    }
+  ],
+  "executed": {
+    "AST_parse_only": true,
+    "Git_writes": 0,
+    "H_jobs": 0,
+    "candidate_functions": 0,
+    "mathematical_tests": 0,
+    "metadata_JSON_hash_and_byte_checks_only": true,
+    "project_imports": 0,
+    "saved_functions": 0
+  },
+  "failure_prefix_bound_note": "At most 42 already capped 64 KiB basis records, plus fewer than 512 additional rational operands at 4096 bits and bounded descriptor/error metadata, fit conservatively in the separately reserved 8 MiB logical prefix. A separate pending complete callback payload is at most 1 MiB. The owner must retain both and split logical objects where a physical file cap requires it.",
+  "independent_peer": false,
+  "mathematical_source_review": [
+    "Full original equality implication maps and independent rank relations; all ordered independent inequality bases, nonnegative full-index multipliers and exact original slacks.",
+    "Independent QP KKT matrix is nonsingular for R positive diagonal and independent C; unexpected singularity fails the library rather than being a candidate rejection.",
+    "Shared fixed K for every tau; monotone w(tau), explicit beta-zero branch and bounded 64 midpoint sequence.",
+    "Original F and gradients use common Q96 multiplier interval; gap and distance depend on exact QP KKT, not a heuristic residual.",
+    "Saved module checks all raw constraints/KKT/rank/square/search relations without importing the producer, performing row elimination, or taking a square root.",
+    "Current complete basis result placed into failure context before its byte-cap guard."
+  ],
+  "metadata_check_count": 19,
+  "schema": "ndu.polytope4.author-static-review.v1",
+  "status": "AUTHOR_SOURCE_REVIEW_ONLY"
+}
