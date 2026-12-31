@@ -109,6 +109,11 @@ pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
 
+#[path = "native_canonical_learning.rs"]
+mod canonical_learning;
+pub use canonical_learning::NativeCanonicalLearningComposerV1;
+pub use canonical_learning::NativeCanonicalLearningRunV1;
+
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio::time::timeout_at;
