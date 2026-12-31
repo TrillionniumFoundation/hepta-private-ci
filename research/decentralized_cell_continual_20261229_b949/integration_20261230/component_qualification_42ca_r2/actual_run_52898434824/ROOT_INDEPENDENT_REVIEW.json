@@ -1,0 +1,747 @@
+{
+  "schema": "hepta.component-execution-independent-root-review.v1",
+  "source_commit": "3092ee073b4cf15bfeff5141843f5c4efdf26e4c",
+  "actual_ci_source": {
+    "commit": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "dirty": false,
+    "parents": [
+      "42ca0e2085d1f8cfda258dd8b2ff43e20a647a8c"
+    ],
+    "tree": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6"
+  },
+  "run_id": 52898434824,
+  "job_id": 163767088104,
+  "github_original_conclusion": "failure",
+  "all_30_git_blobs_match": true,
+  "original_zip_members": [
+    {
+      "name": "00-controls.json",
+      "bytes": 1555,
+      "sha256": "35bb46e5cf6b9b62f664bea12b6e02515511e80b6fc8ed93fdc262a9b1c43088",
+      "crc32": 554971159
+    },
+    {
+      "name": "00-controls.json.f6a367a8da674e5286d7102aea0e264d.log",
+      "bytes": 4464,
+      "sha256": "a50704b3f2b25a308793064bf2f010fcc35fbb7a3ccdb224b33a7854bb8ed584",
+      "crc32": 1880089693
+    },
+    {
+      "name": "01-observed-turn-client.cases.json",
+      "bytes": 1287,
+      "sha256": "b8369128db2f134b6141d8864a69068bd6585c70f65048a270127b69b1c7ac98",
+      "crc32": 1325615157
+    },
+    {
+      "name": "01-observed-turn-client.json",
+      "bytes": 1571,
+      "sha256": "7226f65ac3858bf72b2d1fb7836ea793d17f24ff1555b330f2a4fa6fecb529ab",
+      "crc32": 149762087
+    },
+    {
+      "name": "01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log",
+      "bytes": 114046,
+      "sha256": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+      "crc32": 4179525340
+    },
+    {
+      "name": "02-same-source-cli-build.json",
+      "bytes": 1512,
+      "sha256": "fa4207ec1a195c090b60f5fb9d188e5f2e53d022a4ed346a506d96e6c79054fe",
+      "crc32": 2810248300
+    },
+    {
+      "name": "02-same-source-cli-build.json.f759460dc606462fb63d4933da1d810d.log",
+      "bytes": 56025,
+      "sha256": "850f656a7bd3774f13dbcb979e5a36b130979b9f70cb737e7e0fd84dfb2af235",
+      "crc32": 2894852662
+    },
+    {
+      "name": "03-adoption-next-request.cases.json",
+      "bytes": 102,
+      "sha256": "c6318485b8fd74344edd36c38060f4885507154a240a3266c7aaae255fe5d4dd",
+      "crc32": 592798437
+    },
+    {
+      "name": "03-adoption-next-request.json",
+      "bytes": 1695,
+      "sha256": "802a812d71787a2e5d282df53c7d67e3ea8bdf8ebc0f3273701da7a6811f0bf7",
+      "crc32": 245570940
+    },
+    {
+      "name": "03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log",
+      "bytes": 58891,
+      "sha256": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+      "crc32": 3349312292
+    },
+    {
+      "name": "ADMISSIONS.json",
+      "bytes": 251,
+      "sha256": "b0b8909c2c6ef33a6e26e4effd204365896f22c0686a0d49847b6a7351187f43",
+      "crc32": 3080040066
+    },
+    {
+      "name": "CLI_AFTER_ADOPTION.json",
+      "bytes": 307,
+      "sha256": "3fb77416e805a51ac65f9eaa885bf336f65bedbfae0981903fe7206e7985f74d",
+      "crc32": 3416688639
+    },
+    {
+      "name": "CLI_BINARY.json",
+      "bytes": 660,
+      "sha256": "0cf9c9bf4692b33219447f4ddf9b3b955428b7cc246f84cf873a85d69df393db",
+      "crc32": 2228582083
+    },
+    {
+      "name": "FORMAT_BASE.txt",
+      "bytes": 82,
+      "sha256": "8a5023ac3d92a6915b93ccbb3245b939843402cd21132b7acf2217fce2849abb",
+      "crc32": 2771015624
+    },
+    {
+      "name": "POSTPROCESS.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": 0
+    },
+    {
+      "name": "POSTPROCESS_NOT_STARTED.json",
+      "bytes": 86,
+      "sha256": "563067adf15601a438ee92fb99704e939900872e0b0b280703f1c834d778b286",
+      "crc32": 1365886379
+    },
+    {
+      "name": "PRODUCTION_BASE.txt",
+      "bytes": 82,
+      "sha256": "edeb2dae641a9ff8046538fe77ae17a29240eeedc742d37d358fbbe72a29a964",
+      "crc32": 3119419858
+    },
+    {
+      "name": "SCOPE.json",
+      "bytes": 1074,
+      "sha256": "273f08628429d0e6f904f33077f27415cc5bf92d189de4c64c7ac88cd5811d1a",
+      "crc32": 455959107
+    },
+    {
+      "name": "SOURCE.json",
+      "bytes": 2173,
+      "sha256": "83b849ee50d7fb76383051a3bc684e2804ff86ced814db0de627e93440638222",
+      "crc32": 2818337808
+    },
+    {
+      "name": "SUMMARY.json",
+      "bytes": 7683,
+      "sha256": "c493153b00ec898c4c5189a8345a2a30394d32ccd8ef9070ee7882463edd6229",
+      "crc32": 2646385825
+    },
+    {
+      "name": "TOOLS.json",
+      "bytes": 533,
+      "sha256": "6603095367fae7b0abd07717b695e6de923c233fa762ca1dfef787d054f4880b",
+      "crc32": 2699507049
+    },
+    {
+      "name": "disk-after.json",
+      "bytes": 1223,
+      "sha256": "72c4edd8a7a663fa779c003b5c81c26e604a06736d78c07d25f54917ff45d06c",
+      "crc32": 3746996540
+    },
+    {
+      "name": "disk-before.json",
+      "bytes": 3884,
+      "sha256": "3273d3a6044bd1d756b3898a5f3128767e1ce1471e602a971bd0db399b77784d",
+      "crc32": 2220996110
+    }
+  ],
+  "original_file_inventory": [
+    {
+      "file": "EXECUTION_FINDINGS_ZH.md",
+      "bytes": 3734,
+      "sha256": "cc3f07e425e28e620a08211fd08e81808c75f4022f20e60fc1362166cc15465f",
+      "git_blob": "39770fe195192fccaba2426ddb50cfea9d8fcd14"
+    },
+    {
+      "file": "ORIGINAL_ARTIFACT.zip",
+      "bytes": 49861,
+      "sha256": "62c5ac47b7b76a553808ad29f87d7fc2d46139efc1d99fb13e24bf28b76615de",
+      "git_blob": "71c40e690c065c33d299e118ee384aa10608827c"
+    },
+    {
+      "file": "ORIGINAL_JOB.log",
+      "bytes": 493148,
+      "sha256": "6ee15f09e0ece163673d12111f9b7054520763ba0e511996f468273a3208c26d",
+      "git_blob": "0c712b2c2e56d5082eeea2ddaf51d3b68877e3dc"
+    },
+    {
+      "file": "REST_ARTIFACTS_NORMALIZED.json",
+      "bytes": 969,
+      "sha256": "cd223fce8be749b8cf8328178584abca6d2655f425e4f274885de131f16e218d",
+      "git_blob": "f5d9b2e7e45d0f41dbda87ebbf647ffbe336327d"
+    },
+    {
+      "file": "REST_JOBS_NORMALIZED.json",
+      "bytes": 3964,
+      "sha256": "c16f1bd7b8cac8075dcb4e3b28fed13a63716d57fe1384ab4c62441d0c69719c",
+      "git_blob": "4193667adefe1051312a36042905bdf5ef6fa090"
+    },
+    {
+      "file": "REST_RUN.json",
+      "bytes": 14899,
+      "sha256": "723b20549800f2bd483926048af39f3883c26003082691c57889d72b26029e98",
+      "git_blob": "9acf015684b7d0636a925d1d54c33d90a1cf09b0"
+    },
+    {
+      "file": "ZIP_READBACK.json",
+      "bytes": 4699,
+      "sha256": "d0e7fca1a9379624fd53d9b4fa49c9a179f26bac871f8220c2e23b2d53c529d9",
+      "git_blob": "49e4ac65f5c050220aeb67a2b8d5c9791163db35"
+    },
+    {
+      "file": "raw/00-controls.json",
+      "bytes": 1555,
+      "sha256": "35bb46e5cf6b9b62f664bea12b6e02515511e80b6fc8ed93fdc262a9b1c43088",
+      "git_blob": "057240be8319f4200b3915778be56660c437e8c2"
+    },
+    {
+      "file": "raw/00-controls.json.f6a367a8da674e5286d7102aea0e264d.log",
+      "bytes": 4464,
+      "sha256": "a50704b3f2b25a308793064bf2f010fcc35fbb7a3ccdb224b33a7854bb8ed584",
+      "git_blob": "6646daf53241e2f5bcce5aa74990656c534543ac"
+    },
+    {
+      "file": "raw/01-observed-turn-client.cases.json",
+      "bytes": 1287,
+      "sha256": "b8369128db2f134b6141d8864a69068bd6585c70f65048a270127b69b1c7ac98",
+      "git_blob": "0c6d308c96272e82f6093e6860f0cd457f95933f"
+    },
+    {
+      "file": "raw/01-observed-turn-client.json",
+      "bytes": 1571,
+      "sha256": "7226f65ac3858bf72b2d1fb7836ea793d17f24ff1555b330f2a4fa6fecb529ab",
+      "git_blob": "528f58687e96078a3426862df43d269346046d41"
+    },
+    {
+      "file": "raw/01-observed-turn-client.json.a555db0dc4fd4757b72e5a0602600e98.log",
+      "bytes": 114046,
+      "sha256": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763",
+      "git_blob": "4a1b5b1c46caf6cb965de464bb852eeeab6da682"
+    },
+    {
+      "file": "raw/02-same-source-cli-build.json",
+      "bytes": 1512,
+      "sha256": "fa4207ec1a195c090b60f5fb9d188e5f2e53d022a4ed346a506d96e6c79054fe",
+      "git_blob": "1d17ea36ab784789d187a555c920632f5bcaeeb3"
+    },
+    {
+      "file": "raw/02-same-source-cli-build.json.f759460dc606462fb63d4933da1d810d.log",
+      "bytes": 56025,
+      "sha256": "850f656a7bd3774f13dbcb979e5a36b130979b9f70cb737e7e0fd84dfb2af235",
+      "git_blob": "6cd8e089a5cd7ef219af3e3f90d1816684d6cdb2"
+    },
+    {
+      "file": "raw/03-adoption-next-request.cases.json",
+      "bytes": 102,
+      "sha256": "c6318485b8fd74344edd36c38060f4885507154a240a3266c7aaae255fe5d4dd",
+      "git_blob": "ea7825b02ccd3e5059492717e4d0eec85149f9a1"
+    },
+    {
+      "file": "raw/03-adoption-next-request.json",
+      "bytes": 1695,
+      "sha256": "802a812d71787a2e5d282df53c7d67e3ea8bdf8ebc0f3273701da7a6811f0bf7",
+      "git_blob": "361f18bd42af9ef4ba8ffa16be5d85550844a766"
+    },
+    {
+      "file": "raw/03-adoption-next-request.json.e57128543000415fb262d6c1bf8f64eb.log",
+      "bytes": 58891,
+      "sha256": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc",
+      "git_blob": "1209386ede227005fdcb7b1f4908680969dc530b"
+    },
+    {
+      "file": "raw/ADMISSIONS.json",
+      "bytes": 251,
+      "sha256": "b0b8909c2c6ef33a6e26e4effd204365896f22c0686a0d49847b6a7351187f43",
+      "git_blob": "22a63a64c99f35c59f4205606f1e5416fc077f5e"
+    },
+    {
+      "file": "raw/CLI_AFTER_ADOPTION.json",
+      "bytes": 307,
+      "sha256": "3fb77416e805a51ac65f9eaa885bf336f65bedbfae0981903fe7206e7985f74d",
+      "git_blob": "b6af85ee00e7137f4a0a0429fa126b4cd2037e8e"
+    },
+    {
+      "file": "raw/CLI_BINARY.json",
+      "bytes": 660,
+      "sha256": "0cf9c9bf4692b33219447f4ddf9b3b955428b7cc246f84cf873a85d69df393db",
+      "git_blob": "f256401a6ece8bb7403b879a8a93f0e966c09ca4"
+    },
+    {
+      "file": "raw/FORMAT_BASE.txt",
+      "bytes": 82,
+      "sha256": "8a5023ac3d92a6915b93ccbb3245b939843402cd21132b7acf2217fce2849abb",
+      "git_blob": "3b80180d7b61988b0a98932a73e1cff16180eb1f"
+    },
+    {
+      "file": "raw/POSTPROCESS.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "raw/POSTPROCESS_NOT_STARTED.json",
+      "bytes": 86,
+      "sha256": "563067adf15601a438ee92fb99704e939900872e0b0b280703f1c834d778b286",
+      "git_blob": "4e2747f86ce04d370c05c09ac70e7a72dff49403"
+    },
+    {
+      "file": "raw/PRODUCTION_BASE.txt",
+      "bytes": 82,
+      "sha256": "edeb2dae641a9ff8046538fe77ae17a29240eeedc742d37d358fbbe72a29a964",
+      "git_blob": "ab1379f798a165c0d8600afcc5cf43c923893ad2"
+    },
+    {
+      "file": "raw/SCOPE.json",
+      "bytes": 1074,
+      "sha256": "273f08628429d0e6f904f33077f27415cc5bf92d189de4c64c7ac88cd5811d1a",
+      "git_blob": "3c74e29f3e77503d38d333c293719c707d789b45"
+    },
+    {
+      "file": "raw/SOURCE.json",
+      "bytes": 2173,
+      "sha256": "83b849ee50d7fb76383051a3bc684e2804ff86ced814db0de627e93440638222",
+      "git_blob": "02a27120c12fff8e9be2776212b82ba4ae1d1174"
+    },
+    {
+      "file": "raw/SUMMARY.json",
+      "bytes": 7683,
+      "sha256": "c493153b00ec898c4c5189a8345a2a30394d32ccd8ef9070ee7882463edd6229",
+      "git_blob": "5c3c0450881272724a412c5a8368f94e46adc1f7"
+    },
+    {
+      "file": "raw/TOOLS.json",
+      "bytes": 533,
+      "sha256": "6603095367fae7b0abd07717b695e6de923c233fa762ca1dfef787d054f4880b",
+      "git_blob": "2977e4f3fae5e9dbd21d8f587b9d28d530690985"
+    },
+    {
+      "file": "raw/disk-after.json",
+      "bytes": 1223,
+      "sha256": "72c4edd8a7a663fa779c003b5c81c26e604a06736d78c07d25f54917ff45d06c",
+      "git_blob": "622cda65d11d768c4190af5237c1eefe7284f063"
+    },
+    {
+      "file": "raw/disk-before.json",
+      "bytes": 3884,
+      "sha256": "3273d3a6044bd1d756b3898a5f3128767e1ce1471e602a971bd0db399b77784d",
+      "git_blob": "28fb326603f0ae9d6f6fee0e76a25965535c8565"
+    }
+  ],
+  "source_and_locks_unchanged": true,
+  "actual_observed_test_passes": [
+    {
+      "stage": "01-observed-turn-client",
+      "observed_passes": 4,
+      "nextest_lines": [
+        " Nextest run ID 5c1f0430-4b46-4c6f-b3ee-d2172509ea97 with nextest profile: local",
+        "    Starting 4 tests across 1 binary (27 tests skipped)",
+        "        PASS [   0.057s] codex-app-server-client observed_turn_start::tests::actual_request_matches_complete_params_and_oversize_is_never_dispatched",
+        "        PASS [   0.057s] codex-app-server-client observed_turn_start::tests::actual_server_rejection_retains_request_provenance_without_success",
+        "        PASS [   0.020s] codex-app-server-client observed_turn_start::tests::full_serialization_accepts_exact_byte_limit_and_rejects_utf8_overflow",
+        "        PASS [   0.058s] codex-app-server-client observed_turn_start::tests::malformed_actual_response_cannot_construct_observed_exchange",
+        "     Summary [   0.194s] 4 tests run: 4 passed, 27 skipped"
+      ],
+      "whole_command_seconds": 495.61578907600006,
+      "log_sha256": "c0f9c38f4c897cfcbc6187cc695d362f496ab5ff9a87f07817743ad177d32763"
+    },
+    {
+      "stage": "03-adoption-next-request",
+      "observed_passes": 3,
+      "nextest_lines": [
+        " Nextest run ID c0244010-7b67-47ca-8dae-ec6f0c2ee6ef with nextest profile: local",
+        "    Starting 3 tests across 1 binary (15 tests skipped)",
+        "  TRY 1 SLOW [> 30.000s] codex-hepta-agentd::native_q24_encoder adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "        PASS [  31.803s] codex-hepta-agentd::native_q24_encoder adoption_tests::adopted_native_use_rechecks_next_source_and_actual_withdrawal_owner",
+        "  TRY 1 SLOW [> 30.000s] codex-hepta-agentd::native_q24_encoder adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "        PASS [  30.957s] codex-hepta-agentd::native_q24_encoder adoption_tests::adopted_native_use_rechecks_training_source_and_actual_withdrawal_owner",
+        "  TRY 1 SLOW [> 30.000s] codex-hepta-agentd::native_q24_encoder adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "        PASS [  31.282s] codex-hepta-agentd::native_q24_encoder adoption_tests::published_head_adopts_same_owners_and_next_original_request_consumes_new_generation",
+        "     Summary [  94.046s] 3 tests run: 3 passed (3 slow), 15 skipped"
+      ],
+      "whole_command_seconds": 325.42549728799986,
+      "log_sha256": "08084a1585372208133e7c2a6bbe650ab49b2a7dbc8ba65839e14937d2c47ffc"
+    }
+  ],
+  "same_cli_identity_before_after": {
+    "bytes": 563576608,
+    "device": 2049,
+    "inode": 4995971,
+    "mtime_ns": 1798691123560321800,
+    "path": "/home/runner/work/_temp/hepta-cell-components-target/debug/codex",
+    "sha256": "5227a3ea2903418f6ca91560ff7cb58ff42c811c05a99a37b5ad831a70961f6f"
+  },
+  "cli_body_retained": false,
+  "fix_fmt_started": false,
+  "original_failure_records_unchanged": true,
+  "review_scope": "Original bytes, names, counts, statuses, source and CLI receipts. No Rust, model, training, fix or fmt rerun; no claim that later source is qualified.",
+  "independent_current_run_readback": {
+    "id": 52898434824,
+    "name": "Hepta Cell components Ubuntu qualification",
+    "node_id": "WFR_kwLOTrgxoM8AAAAMUP4PCA",
+    "head_branch": "research/hepta-components-qualification-r2-20261230-b949",
+    "head_sha": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+    "path": ".github/workflows/hepta-cell-components-ubuntu-qualification.yml",
+    "display_title": "Add isolated exact-source component qualification on the r2 activatio…",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 475205214,
+    "check_suite_id": 143074343226,
+    "check_suite_node_id": "CS_kwDOTrgxoM8AAAAhT-U5Og",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824",
+    "pull_requests": [],
+    "created_at": "2026-12-31T04:04:12Z",
+    "updated_at": "2026-12-31T04:30:55Z",
+    "actor": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-31T04:04:12Z",
+    "triggering_actor": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824/jobs",
+    "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824/logs",
+    "check_suite_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-suites/143074343226",
+    "artifacts_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824/artifacts",
+    "cancel_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824/cancel",
+    "rerun_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/52898434824/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/475205214",
+    "head_commit": {
+      "id": "3a173352f87f8c5bde268c4adddf4d8c456e1ac0",
+      "tree_id": "8b2fc8c44d1fe161b3472f8475dee3c183733fb6",
+      "message": "Add isolated exact-source component qualification on the r2 activation branch\n\nPreserve the 42ca production tree and all original full qualification gates. Only five new CI/request/scope files are introduced. Relative to reviewed 17eae7d, only five activation-branch string occurrences differ; commands and admission checks are identical.\n\nEight Python orchestration controls passed on these exact files. The r2 branch is seeded at 42ca before its non-forced fast-forward so actual push execution can be reconciled separately from the earlier ref-only activation.",
+      "timestamp": "2026-12-31T04:03:49Z",
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com"
+      }
+    },
+    "repository": {
+      "id": 1320694176,
+      "node_id": "R_kgDOTrgxoA",
+      "name": "hepta-private-ci",
+      "full_name": "TrillionniumFoundation/hepta-private-ci",
+      "private": false,
+      "owner": {
+        "login": "TrillionniumFoundation",
+        "id": 262513357,
+        "node_id": "O_kgDOD6WizQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/TrillionniumFoundation",
+        "html_url": "https://github.com/TrillionniumFoundation",
+        "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+        "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+        "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+        "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+        "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+        "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+      "description": "Private verification-only mirror for Hepta hosted CI",
+      "fork": false,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+      "forks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/forks",
+      "keys_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/teams",
+      "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/hooks",
+      "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/events",
+      "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/tags",
+      "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/languages",
+      "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/stargazers",
+      "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contributors",
+      "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscribers",
+      "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscription",
+      "commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/merges",
+      "archive_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/downloads",
+      "issues_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/labels{/name}",
+      "releases_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/deployments"
+    },
+    "head_repository": {
+      "id": 1320694176,
+      "node_id": "R_kgDOTrgxoA",
+      "name": "hepta-private-ci",
+      "full_name": "TrillionniumFoundation/hepta-private-ci",
+      "private": false,
+      "owner": {
+        "login": "TrillionniumFoundation",
+        "id": 262513357,
+        "node_id": "O_kgDOD6WizQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/262513357?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/TrillionniumFoundation",
+        "html_url": "https://github.com/TrillionniumFoundation",
+        "followers_url": "https://api.github.com/users/TrillionniumFoundation/followers",
+        "following_url": "https://api.github.com/users/TrillionniumFoundation/following{/other_user}",
+        "gists_url": "https://api.github.com/users/TrillionniumFoundation/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/TrillionniumFoundation/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/TrillionniumFoundation/subscriptions",
+        "organizations_url": "https://api.github.com/users/TrillionniumFoundation/orgs",
+        "repos_url": "https://api.github.com/users/TrillionniumFoundation/repos",
+        "events_url": "https://api.github.com/users/TrillionniumFoundation/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/TrillionniumFoundation/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+      "description": "Private verification-only mirror for Hepta hosted CI",
+      "fork": false,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci",
+      "forks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/forks",
+      "keys_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/teams",
+      "hooks_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/hooks",
+      "issue_events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/events",
+      "assignees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/tags",
+      "blobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/languages",
+      "stargazers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/stargazers",
+      "contributors_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contributors",
+      "subscribers_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscribers",
+      "subscription_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/subscription",
+      "commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/merges",
+      "archive_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/downloads",
+      "issues_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/labels{/name}",
+      "releases_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/deployments"
+    }
+  },
+  "independent_current_jobs_readback": [
+    {
+      "id": 163767088104,
+      "name": "exact-source",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 52898434824,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout exact event source and complete Rust build inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Bind paths on the assigned hosted runner",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Retain exact source, locks and one shared time budget",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Record capacity and reclaim only hosted-runner SDK caches",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare original Linux native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install pinned Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Install original pinned test tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Install original DotSlash",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Bind stable DotSlash executable path",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Install pinned formatter runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Resolve original checksum-verified V8 archive and bindings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Fetch only the fixed production and formatter commits and trees",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Validate fail-closed qualification orchestration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Execute the two named components then final scoped fix and fmt",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15
+        },
+        {
+          "name": "Collect completed, failed and unstarted evidence without re-execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Record final runner disk and target use",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Retain exact-source receipts, raw logs and uncommitted final patch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Install pinned formatter runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 35
+        },
+        {
+          "name": "Post Checkout exact event source and complete Rust build inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37
+        }
+      ]
+    }
+  ]
+}
