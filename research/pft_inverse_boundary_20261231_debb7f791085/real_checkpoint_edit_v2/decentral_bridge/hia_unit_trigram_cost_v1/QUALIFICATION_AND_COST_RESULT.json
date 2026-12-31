@@ -1,0 +1,844 @@
+{
+  "schema": "pft.hia-unit-trigram-public-cost.v1",
+  "status": "UNIT_TRIGRAM_124_QUALIFIED_AND_PAIRED_COST_COMPLETE",
+  "claim": "Exact bounded bridge qualified; measured bridge slower than both predeclared bigint alternatives in the reported median comparison.",
+  "profile": "normal HeptaRuntime ROG process; no Colab or Kaggle claim",
+  "runtime": {
+    "python": "3.14.4",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "cpu_affinity_count": 1,
+    "nice": 15,
+    "limits": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        10,
+        12
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        128,
+        128
+      ]
+    }
+  },
+  "identities": {
+    "protocol": {
+      "bytes": 12564,
+      "sha256": "d73776a099b3281bb4dc7678b011784378c6d7126bece180bfd4676e299ed5d5"
+    },
+    "result": {
+      "bytes": 33146,
+      "sha256": "a7a75e4d77d0bdf91969c04d30958b789ebe765b52178ff9f643c7ed9e521fcd"
+    },
+    "terminal": {
+      "bytes": 907,
+      "sha256": "88e08bfd76176b22466ab03232bb285d283709c5cf9dfa761a68b8bada8fb978"
+    },
+    "cost": {
+      "bytes": 1396,
+      "sha256": "da6e9b182e482cdd96edfe3d1ce84fc02959a7680aa4759fe9dc4b72cb8a463f"
+    },
+    "native_image": {
+      "bytes": 38376,
+      "sha256": "9b8906fce55f665c3fe75abec05fab31ceaa03d25c838b1ec6785fd4af9aba61"
+    },
+    "frozen_source_archive": {
+      "bytes": 66720,
+      "sha256": "2f1e48c8f604855beec7d187408789ff5bee76ea6f062eb74b5edd6fd20fd348"
+    },
+    "raw_archive": {
+      "bytes": 640967,
+      "sha256": "c377ef0c96f14e8bbf5d7af373b5bd140360d5c62c54db0602490c601dff5d8c"
+    }
+  },
+  "domain": {
+    "unit_weights_only": true,
+    "m_max": 32,
+    "k_max": 33,
+    "source_bits": 124,
+    "component_bits": 62,
+    "denominator_exponent": 248,
+    "output_schema": "pft.host-wide-unit-Gram-den248.v1",
+    "host_wide_composition": true,
+    "fully_HIA_native_bridge": false
+  },
+  "qualification": {
+    "direct_bigint_Gram_evaluations": 12,
+    "native_invocations": 18,
+    "pure_refusals": [
+      {
+        "name": "empty",
+        "rejected": true
+      },
+      {
+        "name": "too_many_rows",
+        "rejected": true
+      },
+      {
+        "name": "too_many_columns",
+        "rejected": true
+      },
+      {
+        "name": "ragged",
+        "rejected": true
+      },
+      {
+        "name": "bool_source",
+        "rejected": true
+      },
+      {
+        "name": "float_source",
+        "rejected": true
+      },
+      {
+        "name": "positive_boundary",
+        "rejected": true
+      },
+      {
+        "name": "negative_boundary",
+        "rejected": true
+      },
+      {
+        "name": "undeclared_width",
+        "rejected": true
+      },
+      {
+        "name": "wrong_workspace_length",
+        "rejected": true
+      },
+      {
+        "name": "bad_sign",
+        "rejected": true
+      },
+      {
+        "name": "signed_zero",
+        "rejected": true
+      },
+      {
+        "name": "large_limb",
+        "rejected": true
+      },
+      {
+        "name": "nonzero_unused_slot",
+        "rejected": true
+      },
+      {
+        "name": "component_bound",
+        "rejected": true
+      },
+      {
+        "name": "negative_diagonal",
+        "rejected": true
+      },
+      {
+        "name": "negative_component_decoding",
+        "rejected": true
+      },
+      {
+        "name": "negative_component_composition",
+        "rejected": true
+      }
+    ],
+    "synthetic_cases": [
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "scalar_maximum",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 1728672,
+          "including_serialization_wall_ns": 1942948,
+          "path_cpu_ns": 1728672,
+          "path_wall_ns": 1887554,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 55394
+        },
+        "output_bytes": 342,
+        "output_sha256": "6bde8b3c27c05146cfe9bd0cc29f05d1f8f74aa6e7b99ebbc1132b7fc057039e",
+        "pass": true,
+        "shape": [
+          1,
+          1
+        ]
+      },
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "signed_cross_cancellation",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 568777,
+          "including_serialization_wall_ns": 1315814,
+          "path_cpu_ns": 568777,
+          "path_wall_ns": 1280177,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 35637
+        },
+        "output_bytes": 426,
+        "output_sha256": "234adb9f632f213f7dcecb8f6cfecd779439a23cf0489a6b4f0c6d765eaab185",
+        "pass": true,
+        "shape": [
+          4,
+          2
+        ]
+      },
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "radix_boundary",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 1110422,
+          "including_serialization_wall_ns": 1162938,
+          "path_cpu_ns": 1110422,
+          "path_wall_ns": 1127712,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 35226
+        },
+        "output_bytes": 1134,
+        "output_sha256": "3eac2f8cf35674e10bbbe4870a548367932b27940336702a0279f9f09e2f3e8a",
+        "pass": true,
+        "shape": [
+          1,
+          6
+        ]
+      },
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "zero_low_terms",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 591960,
+          "including_serialization_wall_ns": 1139224,
+          "path_cpu_ns": 591960,
+          "path_wall_ns": 1113485,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 25739
+        },
+        "output_bytes": 879,
+        "output_sha256": "cb74565810a6a5d876610db36de110d868b9178cd5ac0fb6ba420881af378362",
+        "pass": true,
+        "shape": [
+          3,
+          4
+        ]
+      },
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "asymmetric_signed_split",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 768882,
+          "including_serialization_wall_ns": 1265730,
+          "path_cpu_ns": 768882,
+          "path_wall_ns": 1240623,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 25107
+        },
+        "output_bytes": 955,
+        "output_sha256": "d764c00b4e28be8ca0cc89e9c7d59f02f60c95bea59ab195613f84e35e452bef",
+        "pass": true,
+        "shape": [
+          7,
+          5
+        ]
+      },
+      {
+        "denominator_exponent": 248,
+        "direct_bigint_algorithms_agree": true,
+        "name": "full_domain_32x33",
+        "native_calls": 3,
+        "native_path_timing": {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 15989616,
+          "including_serialization_wall_ns": 16297906,
+          "path_cpu_ns": 15989616,
+          "path_wall_ns": 16101007,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 196899
+        },
+        "output_bytes": 45418,
+        "output_sha256": "c01d5f061c85a5dc6de27fe704e2b4e63096b5d2d5006ae2dea3f46d574dd3a0",
+        "pass": true,
+        "shape": [
+          32,
+          33
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "native_invocations": 48,
+    "synthetic_native_invocations": 18,
+    "warmup_native_invocations": 6,
+    "measured_native_invocations": 24,
+    "direct_bigint_Gram_evaluations": 32,
+    "parents": 2,
+    "measured_repetitions": 4
+  },
+  "parents": [
+    {
+      "best_predeclared_python_baseline": "python_rowwise",
+      "input_sha256": "6b97fda536d8995c4d98f213a082169d6dfde539a155238d2de9770d6df428b8",
+      "medians": {
+        "native_bridge": {
+          "including_serialization_cpu_ns": 17499612.5,
+          "including_serialization_wall_ns": 17539891,
+          "path_cpu_ns": 17499612.5,
+          "path_wall_ns": 17340463,
+          "serialization_wall_ns": 200650.5
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1227491.5,
+          "including_serialization_wall_ns": 1490115,
+          "path_cpu_ns": 999283.5,
+          "path_wall_ns": 1318263,
+          "serialization_wall_ns": 171852
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 1224091,
+          "including_serialization_wall_ns": 1434626.5,
+          "path_cpu_ns": 1000286.5,
+          "path_wall_ns": 1264022,
+          "serialization_wall_ns": 170604.5
+        }
+      },
+      "native_calls_including_warmup": 15,
+      "native_over_best_python_including_serialization": 12.226102752179749,
+      "output_bytes": 40652,
+      "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+      "parent": "configured_parent",
+      "ratio_interpretation": "Above1 means this native bridge path was slower.",
+      "samples": [
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 16679730,
+          "including_serialization_wall_ns": 16811237,
+          "native_calls": 3,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 15689554,
+          "path_wall_ns": 16603909,
+          "repetition": 0,
+          "serialization_cpu_ns": 990176,
+          "serialization_wall_ns": 207328
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 999986,
+          "including_serialization_wall_ns": 1436590,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 999986,
+          "path_wall_ns": 1265019,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 171571
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1999930,
+          "including_serialization_wall_ns": 1482045,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 999865,
+          "path_wall_ns": 1311766,
+          "repetition": 0,
+          "serialization_cpu_ns": 1000065,
+          "serialization_wall_ns": 170279
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1455249,
+          "including_serialization_wall_ns": 1584476,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 456086,
+          "path_wall_ns": 1377960,
+          "repetition": 1,
+          "serialization_cpu_ns": 999163,
+          "serialization_wall_ns": 206516
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1000587,
+          "including_serialization_wall_ns": 1432663,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1000587,
+          "path_wall_ns": 1263025,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 169638
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 16999309,
+          "including_serialization_wall_ns": 16863895,
+          "native_calls": 3,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 16999309,
+          "path_wall_ns": 16666235,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 197660
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 18048968,
+          "including_serialization_wall_ns": 18247997,
+          "native_calls": 3,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 18048968,
+          "path_wall_ns": 18047892,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 200105
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 998833,
+          "including_serialization_wall_ns": 1491974,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 998833,
+          "path_wall_ns": 1319140,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 172834
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1999820,
+          "including_serialization_wall_ns": 1415240,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 1999820,
+          "path_wall_ns": 1252586,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 162654
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1447595,
+          "including_serialization_wall_ns": 1471234,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 447579,
+          "path_wall_ns": 1267834,
+          "repetition": 3,
+          "serialization_cpu_ns": 1000016,
+          "serialization_wall_ns": 203400
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 999734,
+          "including_serialization_wall_ns": 1488256,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 999734,
+          "path_wall_ns": 1317386,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 170870
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 17999916,
+          "including_serialization_wall_ns": 18215887,
+          "native_calls": 3,
+          "order_index": 2,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "pass": true,
+          "path_cpu_ns": 17999916,
+          "path_wall_ns": 18014691,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 201196
+        }
+      ],
+      "shape": [
+        32,
+        32
+      ],
+      "statistical_significance_claimed": false,
+      "warmups": [
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 16270142,
+          "including_serialization_wall_ns": 16878723,
+          "native_calls": 3,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 16270142,
+          "path_wall_ns": 16662939,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 215784
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 2000101,
+          "including_serialization_wall_ns": 1458081,
+          "native_calls": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 1000166,
+          "path_wall_ns": 1283133,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 999935,
+          "serialization_wall_ns": 174948
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1000035,
+          "including_serialization_wall_ns": 1500189,
+          "native_calls": 0,
+          "output_sha256": "87d51412ee453c002cef5ff4bfdd64ad0d28a0e725226813239c1649d9f717c9",
+          "path_cpu_ns": 1000035,
+          "path_wall_ns": 1332896,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 167293
+        }
+      ]
+    },
+    {
+      "best_predeclared_python_baseline": "python_columnsum",
+      "input_sha256": "acd84f6a7fab8ce7bed13cb45dbae6e8098769acc828bc915334b81a46be0d9c",
+      "medians": {
+        "native_bridge": {
+          "including_serialization_cpu_ns": 17998998.5,
+          "including_serialization_wall_ns": 18047912,
+          "path_cpu_ns": 17998998.5,
+          "path_wall_ns": 17850372.5,
+          "serialization_wall_ns": 200009.5
+        },
+        "python_columnsum": {
+          "including_serialization_cpu_ns": 1999825.5,
+          "including_serialization_wall_ns": 1574428,
+          "path_cpu_ns": 1884990,
+          "path_wall_ns": 1344958.5,
+          "serialization_wall_ns": 229469.5
+        },
+        "python_rowwise": {
+          "including_serialization_cpu_ns": 1999715.5,
+          "including_serialization_wall_ns": 1908749,
+          "path_cpu_ns": 1499933,
+          "path_wall_ns": 1702062,
+          "serialization_wall_ns": 206867.5
+        }
+      },
+      "native_calls_including_warmup": 15,
+      "native_over_best_python_including_serialization": 11.463154872753787,
+      "output_bytes": 40653,
+      "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+      "parent": "latest_retained",
+      "ratio_interpretation": "Above1 means this native bridge path was slower.",
+      "samples": [
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 18536702,
+          "including_serialization_wall_ns": 19290059,
+          "native_calls": 3,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 18536702,
+          "path_wall_ns": 18977914,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 312145
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 2000111,
+          "including_serialization_wall_ns": 2082029,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 2000111,
+          "path_wall_ns": 1867567,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 214462
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1999570,
+          "including_serialization_wall_ns": 1511330,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1999570,
+          "path_wall_ns": 1325091,
+          "repetition": 0,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 186239
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1770410,
+          "including_serialization_wall_ns": 2390025,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1770410,
+          "path_wall_ns": 2082599,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 307426
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1999320,
+          "including_serialization_wall_ns": 1735469,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1999320,
+          "path_wall_ns": 1536557,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 198912
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 18000376,
+          "including_serialization_wall_ns": 18078079,
+          "native_calls": 3,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 18000376,
+          "path_wall_ns": 17884216,
+          "repetition": 1,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 193863
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 17682571,
+          "including_serialization_wall_ns": 18017745,
+          "native_calls": 3,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 17682571,
+          "path_wall_ns": 17816529,
+          "repetition": 2,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 201216
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 2000401,
+          "including_serialization_wall_ns": 1637526,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 999915,
+          "path_wall_ns": 1364826,
+          "repetition": 2,
+          "serialization_cpu_ns": 1000486,
+          "serialization_wall_ns": 272700
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 2001303,
+          "including_serialization_wall_ns": 2130049,
+          "native_calls": 0,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 1000546,
+          "path_wall_ns": 1894868,
+          "repetition": 2,
+          "serialization_cpu_ns": 1000757,
+          "serialization_wall_ns": 235181
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 711785,
+          "including_serialization_wall_ns": 1453842,
+          "native_calls": 0,
+          "order_index": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 711785,
+          "path_wall_ns": 1254569,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 199273
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 2000081,
+          "including_serialization_wall_ns": 1495270,
+          "native_calls": 0,
+          "order_index": 1,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 2000081,
+          "path_wall_ns": 1324530,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 170740
+        },
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 17997621,
+          "including_serialization_wall_ns": 17861514,
+          "native_calls": 3,
+          "order_index": 2,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "pass": true,
+          "path_cpu_ns": 17997621,
+          "path_wall_ns": 17662711,
+          "repetition": 3,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 198803
+        }
+      ],
+      "shape": [
+        32,
+        32
+      ],
+      "statistical_significance_claimed": false,
+      "warmups": [
+        {
+          "algorithm": "native_bridge",
+          "including_serialization_cpu_ns": 17866365,
+          "including_serialization_wall_ns": 18620184,
+          "native_calls": 3,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 17866365,
+          "path_wall_ns": 18318980,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 301204
+        },
+        {
+          "algorithm": "python_rowwise",
+          "including_serialization_cpu_ns": 1999390,
+          "including_serialization_wall_ns": 1574959,
+          "native_calls": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 1999390,
+          "path_wall_ns": 1318809,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 256150
+        },
+        {
+          "algorithm": "python_columnsum",
+          "including_serialization_cpu_ns": 1001468,
+          "including_serialization_wall_ns": 1549341,
+          "native_calls": 0,
+          "output_sha256": "02e29570ab6317d250f1723b2ded822a4cf97b9776b41d586f2577be7e52aa31",
+          "path_cpu_ns": 1001468,
+          "path_wall_ns": 1361209,
+          "reported_as_measured_sample": false,
+          "serialization_cpu_ns": 0,
+          "serialization_wall_ns": 188132
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "worker_self_cpu_seconds": 0.447665,
+    "worker_observation_wall_seconds": 0.6975517339888029,
+    "worker_peak_rss_bytes": 50733056,
+    "observer_recursive_children_cpu_seconds": 0.660505,
+    "observer_self_cpu_seconds": 0.0007027979999999975,
+    "observer_wall_seconds": 1.0159058410208672,
+    "worker_is_nested_in_observer_do_not_sum": true,
+    "later_packaging_cpu_seconds": 0.476565641,
+    "later_packaging_wall_seconds": 0.4916960640111938,
+    "packaging_is_separate_from_benchmark": true,
+    "timing_scope": "In-process bounded same-source paths; outer process records initialization, source checks and raw artifact writes; later packaging measured separately.",
+    "timers_exclude": [
+      "primary source I/O and hash bookends",
+      "cached ELF load",
+      "durable audit journal and final artifact writes"
+    ],
+    "common_serialization_reported_separately_and_in_total": true,
+    "compile_cost": "Cached original SO reused; original build recursive CPU0.642603s / observer wall0.695933810s kept separate, no new compilation."
+  },
+  "completion": {
+    "H_definitive_exit_zero": true,
+    "H_logs_complete_and_durable": true,
+    "internal_terminal_confirmed": true,
+    "unique_reap_exit_zero": true,
+    "remaining_live_owned_members": 0,
+    "all_packed_status_zero": true,
+    "all_input_allocations_unchanged": true,
+    "all_output_outside_unchanged": true
+  },
+  "artifacts": {
+    "raw_files": 115,
+    "raw_bytes": 2100407,
+    "per_file_limit_bytes": 4194304,
+    "total_limit_bytes": 16777216,
+    "archive_members_checked": 117,
+    "manifest_files_SHA_checked": 115,
+    "private_raw_data_published": false
+  },
+  "nonclaims": {
+    "statistical_significance": false,
+    "universal_hardware_speedup": false,
+    "full_physical_prior": false,
+    "Typed_source_admission_replaced": false,
+    "arbitrary_52bit_weights": false,
+    "new_HIA_compile_calls": 0,
+    "new_model_loads": 0,
+    "new_model_forwards": 0,
+    "new_training_steps": 0,
+    "old_48_plus_4_repeated": false,
+    "old_unknown_modified": false,
+    "full_2520_tiles_per_parent_executed": false,
+    "physical_decentralized_workers": 0
+  }
+}
