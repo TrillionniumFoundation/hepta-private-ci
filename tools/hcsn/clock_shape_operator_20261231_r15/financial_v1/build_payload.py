@@ -12,10 +12,10 @@ import argparse,ast,hashlib,json,stat,uuid
 from pathlib import Path
 DIRECTORY="tools/hcsn/clock_shape_operator_20261231_r15/financial_v1"
 REQUEST="hcsn-r15-financial-five-moment-20261231-v1"
-SCIENCE_COMMIT="7883ea30eff7ac4b747c76b915f725e2df631d3b"
-MANIFEST_COMMIT="4b141a8ebc9970b5ea700fe4d8b69dd658c14296"
-SCIENCE_MANIFEST_SHA="c8a5193fb86e83b8423a0c958a320f7d59ac6f1c112c18e4e44238d721bdc081"
-WRAPPER_SHA="5d98aa419806e9575d2ed79512a81e68dc63b6942c83527e9abc89f6720cbdd4"
+SCIENCE_COMMIT="b95356dba05084d4cecd4fb625b8f62ca908c05c"
+MANIFEST_COMMIT="17aadd450bf148b8dd76c1d4599a04c341af171b"
+SCIENCE_MANIFEST_SHA="133106f63bf17144539383d4eacd8ca0bcce6ea6599ec3ec8c260a5415df299a"
+WRAPPER_SHA="f2cf209eafaac8dbc718a88ac1b3fa24fff7da6d0b1de6d68e3fbf832e3e2236"
 SOURCE_MAX=262144
 def need(v,m):
     if not v:raise ValueError(m)
@@ -202,7 +202,11 @@ def build(args,result,checkpoint):
         "files":source_pins,"ordinary_input_pins":science["inputs"],"numeric_dependencies":[],
         "resource_contract":{"science_seconds":120,"worker_seconds":180,"outer_seconds":240,
             "parent_AS_bytes":256<<20,"worker_AS_bytes":768<<20,"single_cpu":True},
-        "fixed_science":{"maximum_solves":4,"maximum_steps":349,"expected_fields":18}}
+        "fixed_science":{"maximum_solves":4,"maximum_steps":349,"expected_fields":18},
+        "artifact_contract":{"user_declared_count":14,"colab_platform_generated_count":2,
+            "colab_expected_collected_count":16,"reserved_system_names":
+                ["hepta-input-attestation.json","hepta-process-resources.json"],
+            "private_manifest_owning_task_equals_CLI_request_id":True}}
     execution_raw=json_body(execution)
     need(read(root/DIRECTORY/"EXECUTION_SOURCE_MANIFEST.json")==execution_raw,"Frozen execution manifest exact bytes")
     files[DIRECTORY+"/EXECUTION_SOURCE_MANIFEST.json"]=execution_raw.decode()
@@ -237,11 +241,17 @@ def build(args,result,checkpoint):
     ast.parse(source,filename="R15F_PAYLOAD.py")
     put(dest/"R15F_PAYLOAD.py",body);put(dest/"EXECUTION_SOURCE_MANIFEST.json",execution_raw)
     artifacts=["R15F_ARTIFACT_%02d.zip"%i for i in range(12)]+["R15F_RECEIPT.json","R15F_BOOTSTRAP_RECEIPT.json"]
-    if args.provider=="colab_cpu600":artifacts+=["hepta-input-attestation.json","hepta-process-resources.json"]
+    system_artifacts=["hepta-input-attestation.json","hepta-process-resources.json"] if args.provider=="colab_cpu600" else []
+    # Only user artifacts are passed to plan; the official router adds both reserved names.
+    collected_artifacts=artifacts+system_artifacts
     result.update(provider=provider,payload=identity(body),
         private_input_manifest=identity(read(dest/"PRIVATE_INPUT_MANIFEST.json")),
         execution_manifest=identity(execution_raw),ordinary_input_total=1790802,sources=source_pins,
-        artifacts=artifacts,artifact_count=len(artifacts),formal_input_schema="hepta-colab-private-inputs-cpu600-v1",
+        user_declared_artifacts=artifacts,user_declared_artifact_count=len(artifacts),
+        platform_generated_artifacts=system_artifacts,platform_generated_artifact_count=len(system_artifacts),
+        expected_collected_artifacts=collected_artifacts,expected_collected_artifact_count=len(collected_artifacts),
+        CLI_request_id_equals_private_manifest_owning_task=REQUEST,
+        formal_input_schema="hepta-colab-private-inputs-cpu600-v1",
         formal_plan_timeout=600,profile="private-ml-cpu600-as16g-art96m-v1",source_limit=SOURCE_MAX,
         contains_compressed_source=False,downloads_required=False,coefficient_fields_created=0,
         parameter_fields_created=0,new_ODE=0,wrapper_runtime_executions=0)
