@@ -107,13 +107,15 @@ pub struct HeadTrainingRowV1 {
 }
 
 /// Exact unregularized integer moments. A solver adds the global prior only once.
-/// RHS is action-major; Gram includes the final constant bias coordinate.
+/// RHS and target energy are action-major; Gram includes the constant bias.
+/// The energy retains the objective's constant term, including unfittable targets.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct HeadStatisticsV1 {
     contract: HeadLearningContractV1,
     samples: BTreeSet<Digest32>,
     gram_q48: Vec<i128>,
     rhs_q48: Vec<i128>,
+    target_energy_q48: Vec<i128>,
 }
 
 impl HeadStatisticsV1 {
@@ -130,6 +132,7 @@ impl HeadStatisticsV1 {
             samples: BTreeSet::new(),
             gram_q48: vec![0; width * width],
             rhs_q48: vec![0; width * contract.action_ids.len()],
+            target_energy_q48: vec![0; contract.action_ids.len()],
             contract,
         };
         for row in rows {
@@ -147,6 +150,10 @@ impl HeadStatisticsV1 {
             if !value.samples.insert(row.sample_id) {
                 return Err(HeadLearningErrorV1::DuplicateSample);
             }
+            for (energy, target) in value.target_energy_q48.iter_mut().zip(&row.targets_q24) {
+                let target = i128::from(*target);
+                *energy += target * target;
+            }
             let features: Vec<_> = row.features_q24.iter().copied().chain([Q24]).collect();
             for (i, x) in features.iter().copied().enumerate() {
                 for (j, y) in features.iter().copied().enumerate() {
@@ -157,7 +164,8 @@ impl HeadStatisticsV1 {
                 }
             }
         }
-        // Every sum is bounded by 2^16 * (8 * 2^24)^2 = 2^70 < i128::MAX.
+        // Each moment and per-action energy is bounded by
+        // 2^16 * (8 * 2^24)^2 = 2^70 < i128::MAX.
         Ok(value)
     }
 
@@ -175,6 +183,13 @@ impl HeadStatisticsV1 {
 
     pub fn rhs_q48(&self) -> &[i128] {
         &self.rhs_q48
+    }
+
+    /// Sum of squared targets for each action, before any prior or regularization.
+    /// Together with Gram/RHS this determines the unrounded affine squared-error
+    /// objective. It does not measure quantized action success or authenticate data.
+    pub fn target_energy_q48(&self) -> &[i128] {
+        &self.target_energy_q48
     }
 
     pub fn merge_exact(&self, source: &Self) -> Result<Self, HeadLearningErrorV1> {
@@ -232,6 +247,9 @@ impl HeadStatisticsV1 {
         }
         let width = self.contract.feature_width + 1;
         for (destination, action) in source_indices.iter().copied().enumerate() {
+            merged.target_energy_q48[destination] = merged.target_energy_q48[destination]
+                .checked_add(source.target_energy_q48[action])
+                .ok_or(HeadLearningErrorV1::ArithmeticOverflow)?;
             for feature in 0..width {
                 let sum = &mut merged.rhs_q48[destination * width + feature];
                 *sum = sum
