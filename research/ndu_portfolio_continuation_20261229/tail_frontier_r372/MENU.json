@@ -1,0 +1,249 @@
+{
+  "schema": "ndu.r372.tail-frontier.fixed-menu.v1",
+  "execution_state": "SOURCE_ONLY_NOT_EXECUTED",
+  "scope": "exact rational KKT witness validation, grouping, tail intervals and finite DAG; no new NDU roots, sqrt, model, native or training",
+  "saved_input": {
+    "path": "/workspace/scratch/282018167c22/ndu_r372_probability_endpoint/actual_v1/RESULT.json",
+    "bytes": 204518,
+    "sha256": "96dc663b492bc7ed3884af1ee0f39322a7c9a8140e7e7394e108ef2eba2540ec",
+    "blob": "15a2063df5afb8c75b0037afec526979e403b85a",
+    "selected_ids": [
+      "interior",
+      "active_face"
+    ]
+  },
+  "risk": {
+    "beta": "1",
+    "delta": "1/16",
+    "threshold": "23/16"
+  },
+  "grouping": {
+    "p": [
+      "1/2",
+      "1/8",
+      "3/8"
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "qbar": [
+      "17/40",
+      "23/40"
+    ],
+    "nonproportional_q": [
+      "17/40",
+      "3/20",
+      "17/40"
+    ]
+  },
+  "tail": {
+    "known_p": [
+      "1/2"
+    ],
+    "known_values": [
+      [
+        "3/8",
+        "3/8"
+      ]
+    ],
+    "mass": "1/2",
+    "payoff": [
+      "0",
+      "3/8"
+    ]
+  },
+  "active_tail": {
+    "known_p": [
+      "3/4"
+    ],
+    "known_values": [
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "mass": "1/4",
+    "payoff": [
+      "4",
+      "5"
+    ],
+    "beta": "1",
+    "delta": "4/9",
+    "threshold": "8/3"
+  },
+  "dag": [
+    {
+      "kind": "stop",
+      "value": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "kind": "stop",
+      "value": [
+        "3/8",
+        "3/8"
+      ]
+    },
+    {
+      "kind": "stop",
+      "value": [
+        "35/64",
+        "35/64"
+      ]
+    },
+    {
+      "kind": "continue",
+      "edges": [
+        {
+          "child": 0,
+          "p": "1/2",
+          "reward": [
+            "0",
+            "0"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "child": 1,
+          "p": "1/2",
+          "reward": [
+            "0",
+            "0"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "tail": {
+        "mass": "0",
+        "payoff": [
+          "0",
+          "0"
+        ],
+        "envelope_reference": "empty tail; both finite children explicit"
+      },
+      "beta": "1",
+      "delta": "1/16",
+      "threshold": "23/16",
+      "cost": [
+        "0",
+        "0"
+      ],
+      "outer": {
+        "profile": "affine_reference",
+        "gain": "1",
+        "offset": "0"
+      }
+    },
+    {
+      "kind": "continue",
+      "edges": [
+        {
+          "child": 3,
+          "p": "1/2",
+          "reward": [
+            "0",
+            "0"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "child": 2,
+          "p": "1/2",
+          "reward": [
+            "0",
+            "0"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        }
+      ],
+      "tail": {
+        "mass": "0",
+        "payoff": [
+          "0",
+          "0"
+        ],
+        "envelope_reference": "empty tail; both finite children explicit"
+      },
+      "beta": "1",
+      "delta": "1/16",
+      "threshold": "103/64",
+      "cost": [
+        "0",
+        "0"
+      ],
+      "outer": {
+        "profile": "affine_reference",
+        "gain": "1",
+        "offset": "0"
+      }
+    }
+  ],
+  "positive_checks": [
+    "saved-interior-input",
+    "saved-interior-exact-in-interval",
+    "saved-active-input",
+    "saved-active-exact-in-interval",
+    "original-risk-tail-order-fails",
+    "proportional-lift",
+    "proportional-chi-equality",
+    "nonproportional-chi-excess",
+    "nonproportional-feasible-ball",
+    "lower-exact-value-q",
+    "whole-tail-upper-exact-constant",
+    "tail-width-strictly-exceeds-nominal",
+    "optimizer-tail-cap-exact",
+    "actual-optimal-tail-below-cap",
+    "range-weight-width-covers",
+    "ball-upper-square-identity",
+    "beta-zero-exact-mean",
+    "tau-zero-no-coordinate",
+    "tau-zero-exact-point",
+    "tau-one-exact-interval",
+    "constant-tail-exactness",
+    "active-face-zero-tail-weight",
+    "active-face-tail-width-zero",
+    "interval-product-negative-values",
+    "affine-inverse-cost-sides",
+    "stop-no-inverse",
+    "recursive-inner-value",
+    "recursive-root-value",
+    "flattened-mean-variance",
+    "flattening-is-not-recursion",
+    "intersect-refinement",
+    "conditional-mean-fixedweights"
+  ],
+  "negative_checks": [
+    "negative-unbalanced-tail",
+    "negative-reversed-tail",
+    "negative-overlapping-groups",
+    "negative-false-kkt",
+    "negative-invalid-penalty",
+    "negative-forward-child",
+    "negative-stop-continuation",
+    "negative-negative-gamma"
+  ],
+  "expected_mathematical_checks": 40,
+  "expected_negative_rejections": 8,
+  "expected_new_root_solves": 0,
+  "expected_sqrt_calls": 0
+}
