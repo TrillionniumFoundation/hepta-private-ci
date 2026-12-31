@@ -8,6 +8,7 @@ import math
 from tools.hcsn.state_generator_20261230_r5 import arithmetic as A
 
 MAX_TIME_BITS = 1084
+MAX_QUERY_TIME_BITS = 1080
 
 
 def admit_time(grid, duration):
@@ -30,7 +31,8 @@ def poisson_table(grid, duration, budget, record):
     record.update(status="started", grid=grid, duration=duration, nu=nu, z=z,
                   K=degree, weights_completed=0, weights=[],
                   denominator=str(A.POISSON_DEN),
-                  arbitrary_rational_active_time=True)
+                  arbitrary_rational_active_time=True,
+                  exp_seed_attempted=False, exp_seed_completed=False)
     with budget.scope("weight_table", grid=grid, duration=str(duration)):
         if duration == 0:
             weights = (1.0,) + (0.0,) * degree
@@ -51,7 +53,9 @@ def poisson_table(grid, duration, budget, record):
             return dict(grid=grid, duration=duration, nu=nu, z=z, K=degree,
                         weights=weights, rational_weights=rational,
                         tail=F(0), epsilon=F(0), mass=F(1))
+        record["exp_seed_attempted"] = True
         low, high = A.exp_negative_interval(z, budget)
+        record["exp_seed_completed"] = True
         weights, rational_weights = [], []
         epsilon, mass = F(0), F(0)
         prefix_low, prefix_high = 0, 0
@@ -112,6 +116,9 @@ def poisson_table(grid, duration, budget, record):
 def active_times(duration):
     """At most twelve positive exact times for the two fixed count channels."""
     admit_time("coarse", duration)
+    A.require(duration.numerator.bit_length() <= MAX_QUERY_TIME_BITS
+              and duration.denominator.bit_length() <= MAX_QUERY_TIME_BITS,
+              "Four spare bits for exact fixed-delay subtraction")
     times = set()
     for delay in (F(0), F(1, 10)):
         for n in range(6):
@@ -127,7 +134,9 @@ def prepare_count_tables(grid, duration, budget, records):
 
     The caller's existing Cascade must already have its validated stored matrix
     and powers. This function does not build a generator or a power sequence.
-    Zero duration has no positive count term and returns an empty dictionary.
+    Query time has at most 1080 numerator/denominator bits; derived active
+    times fit the direct-table limit of 1084 bits. Every nonnegative binary64
+    time in the window is included. Zero duration returns an empty dictionary.
     """
     admit_time(grid, duration)
     A.require(isinstance(records, list), "Owned table records")
