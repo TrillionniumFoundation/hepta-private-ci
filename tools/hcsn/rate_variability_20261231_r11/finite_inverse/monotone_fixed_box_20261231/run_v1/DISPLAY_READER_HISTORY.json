@@ -1,0 +1,14 @@
+{
+  "first_read_only_failure": {
+    "chunk_id": "6d8b48",
+    "wall_time_seconds": 0.03475327,
+    "exit_code": 1,
+    "original_token_count": 126,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"<stdin>\", line 8, in down\n  File \"<stdin>\", line 5, in conv\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py\", line 241, in __new__\n    numerator = int(m.group('num') or '0')\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 7487 digits; use sys.set_int_max_str_digits() to increase the limit\n"
+  },
+  "successful_display_seconds": 0.23206542600382818,
+  "new_source_executions": 0,
+  "new_domain_evaluations": 0,
+  "new_newton_proposals": 0,
+  "correction": "Read-only integer conversion limit raised from Python default4300 to the frozen writer30000; raw result unchanged."
+}

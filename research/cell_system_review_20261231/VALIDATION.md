@@ -234,3 +234,28 @@ UTC 11:18:23按原19-op请求身份及完整2445字节再次观察，仍返回UN
 隔离合并预检已覆盖Stage1 formatted→RootV4/CellR1→Stage3→Stage4，共41源码文件。Stage5在此后加入真实canonical prefix→原Cell checkpoint→原finish/trace接口，三新文件、四父补丁、六项authored测试；独审完成，实际编译门待运行。它限定默认Sparse、非late、allowed正概率Action，不接普通Agentd runner/原permit/RunStart/Generator后置签名。
 
 严格冷恢复另有18文件生产/测试候选，四项Ledger回归和四项Agentd真实文件close/reopen回归已写好，独审完成，尚未编译执行。恢复查询限制1MiB payload、16,384历史记录与4,096来源/签名关系，完整历史receipt从原writer重导，当前Arc只由新runtime签发。RecoverPublication校验原ACK、签名manifest和query字节，返回待加载publication；磁盘模型字节仍须经过后续原Load/load_pinned_candidate及Predict。成功测试实际关闭并销毁旧Learning/Memory owner，再从原独立witness文件和原Artifact签名头重开；负例区分无ACK与认证后原ACK保留。测试的同进程组件重开不等于OS重启、外部独立双回滚检测或已有耐久intent wire协议。以上新增源码不继承前述410项投影资格。
+
+## 15. R8完整原始ZIP与日志：独立只读核验
+
+固定审计截止93e72da7、原产物19785260。完整ZIP 6,534,664字节，SHA256 `f57ae51bcf4e887640937ca42a256f5db497deefcbf37b8d1c2bb4cc9d8085c3`，Git blob `b1fc3c218f51e246e7c43032dec06b358df53cc9`。原未完成传输确认终态后，按同一不可变URL续取剩余HTTP 206范围；先核保留前缀，再核完整原件。
+
+独立核验器实际exit 0，253,291个保存结构/算术断言通过。覆盖31个ZIP成员及CRC、30项manifest精确集合、12份外部固定Git源码实际字节、157个FIELD patch、完整1,253事件/1,006步骤、106,636项残差系数恒等式、64,384项最近网格舍入条件、全部状态/误差连续关系、10条查询和原操作计数。8字节F64和4字节F32原件均已从ZIP打开并解码，与各自原查询吻合。字段生成、金融oracle、ODE、模型和provider科学调用均为0。
+
+资源检查核的是原保存记录：原科学10.261038691秒、worker10.279567876秒、归档前wrapper10.496776513秒，原parent/worker限制与身份链、单次science gate、worker正常退出/reap一致。独立只读复核自身约12.51秒，单列为材料核验成本。原归档 `allocation_release_claimed=false`，历史UNKNOWN请求不由该ZIP改判。
+
+报告见[R8_RAW_ARTIFACT_INDEPENDENT_REVIEW_ZH.md](R8_RAW_ARTIFACT_INDEPENDENT_REVIEW_ZH.md)，原机器结果见[r8_raw_readonly/R8_RAW_READONLY_RECHECK.json](r8_raw_readonly/R8_RAW_READONLY_RECHECK.json)。核验器不导入原solver；其结论是保存字节、有限系数代数及记录一致性，解析残差包围、理想HX场和模型假设仍按原理论单独审查。新增源码读取辅助程序只按12条固定来源身份重建输入，不重复复制上游代码到审计目录。
+
+## 16. R9/R10 原成功执行与独立保存字段重核
+
+固定读取 `e5f6da5ac7034e53327618f78b5b4ba0e2cc4abf`，原执行源码为 `b508b6d24e9c84212f4b894fddcac2b29e5eed1b`。R9 与 R10 均有各自原 wrapper/result UUID、实际字段记录和成功回执；第13节的 source-only 是较早的固定快照。原科学输入及门槛未改。
+
+本次独立脚本实测282项通过、exit 0：八份输入完整字节/SHA256/Git blob及检查后不变；实际F64/F32分别绑定其原R8查询；字段hex与原manifest；整数/Fraction IEEE舍入；R9全部四顶点、实际行增益、目标残差和delta/(1−q)；R10原c字节、正clock、固定物理h与倒数区间。脚本不导入原compiler/helper/solver。本次没有重新打开四个.bin和配置文件，不将hex一致性称为新的原文件读回。
+
+| 原字段构造 | F64 误差上界 | F32 误差上界 | 原门结果 |
+| --- | ---: | ---: | --- |
+| R9 两cell静态固定点 | 1.0588202922674626e−12 | 1.2604282711718554e−6 | 1e−8 / 1e−5，均通过 |
+| R10 固定物理h的时钟编辑 | 7.230349710111292e−13 | 5.826095692439628e−9 | 1e−9 / 1e−7，均通过 |
+
+原R9 compiler/wrapper部分窗口为0.089397820/0.252706039秒；R10为0.023611217/0.071088804秒。wrapper计时在imports、配置读取、目录创建之后开始，在最终manifest及receipt写入之前结束；RUSAGE_SELF是累计CPU，不能除以上述窗口解释并行度。原R8求解成本另记，新增ODE调用0不等于基础包围免费。
+
+只读检查器首版因CORE_SHA转录为59字符在身份检查拒绝，未进入字段检查；恢复原64字符固定身份后，以新结果文件取得282项通过。首版失败源码/JSON保留在执行证据，不改写为成功。最终检查器 SHA256 `57b6ca556af3df43cb4b8dce5488d5c61330619c8a90913fd92eaaff3231dc0e`，结果 SHA256 `13734eb1126ee304a25d440d66fdee84284a71fb09d6fa1db6e1c8a8f3791359`。完整范围和原UUID见 [R9/R10报告](r9_r10_saved_review/R9_R10_SAVED_RESULT_REVIEW_ZH.md)、[282项结果](r9_r10_saved_review/R9_R10_SAVED_RESULT_RECHECK_V2.json)和[只读检查器](r9_r10_saved_review/recheck_saved_r9_r10.py)。

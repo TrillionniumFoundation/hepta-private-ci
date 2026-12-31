@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.hcsn.observer.raw-source-preparation.v1",
+  "accepted": false,
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "evidence_ref": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "steps": [
+    {
+      "name": "original_fetch_head",
+      "args": [
+        "/usr/bin/git",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "status": "completed",
+      "started": 221788.634347117,
+      "pid": 1502044,
+      "returncode": 0,
+      "elapsed_seconds": 0.003837876982288435,
+      "reaped": true
+    },
+    {
+      "name": "original_tree",
+      "args": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "-l",
+        "-z",
+        "FETCH_HEAD"
+      ],
+      "status": "completed",
+      "started": 221788.638327896,
+      "pid": 1502054,
+      "returncode": 0,
+      "elapsed_seconds": 0.06386976598878391,
+      "reaped": true
+    }
+  ],
+  "files": [],
+  "failures": [
+    {
+      "stage": "preparation",
+      "type": "ValueError",
+      "message": "invalid literal for int() with base 10: 'BAD'"
+    }
+  ],
+  "preceding_result_sha256": "cb173dfe49606dd8e8c420657436f5c9101b7d2c7fa89d9534a1981fb08d674d",
+  "preceding_job_id": "1a2cc9d3f29-13a23-4ec4",
+  "preceding_state": "failed",
+  "source_only": true,
+  "science_replays": 0,
+  "live_controller_reads": 0,
+  "deployments": 0,
+  "resource_limits": {
+    "wall_seconds": 360,
+    "external_seconds": 390,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "download_threads": 8,
+    "max_source_bytes": 67108864
+  },
+  "elapsed_seconds": 0.07196343402029015
+}

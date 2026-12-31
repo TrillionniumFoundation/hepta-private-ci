@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.hcsn.r12.source-model-static-review.v1",
+  "reviewer": "source_model",
+  "scope": "Full static read of frozen qualifier, exact failure-record delta, owned wrapper, transport builder, manifest and resource contract; zero source imports and zero executions",
+  "qualifier_commit": "0db0566a3bc844420d91b080091f115829db0f46",
+  "wrapper_commit": "8f002e40209b849d55f56a33a35f3e006a63bf70",
+  "source_sha256": {
+    "qualify": "3d09e8549cda2be4b9854c49cc40222eda245e230fc1571ab42a6183f5c399f0",
+    "run_isolated": "c4dc9e2b4cbcc4a9bbfeb50e1e34b2c66adebd898fe87250e11005a403ced9ce",
+    "build_payload": "5e51341022d24232b3a94349ac07061f17d5f6fbb4a6c52368e5308c912abdef",
+    "execution_manifest": "028add7630ca68aa22b6ba628fdaf8c2c46f512771360e810b11c62e716538ad"
+  },
+  "blocking_findings": [],
+  "closed_finding": {
+    "prior_commit": "fcff5840fee55b0c0566bb4ab1e48172c2693955",
+    "issue": "validate_edit built checks locally and could raise before attaching completed/failed checks to the outer result",
+    "fix": "Outer result checks passed by reference and updated before raises; exact three-edit delta checked"
+  },
+  "reviewed_contracts": [
+    "Fourteen required checks and b+2 successful solve/query count identity bind actual saved records",
+    "Raw EDIT_RESULTS equals outer edit record; actual qualified F64/F32 copies equal proposed bytes and match required sizes",
+    "Two fixed JSON inputs alone may be compressed; exact compressed and expanded SHA/length, EOF and no trailing data; sources stay plaintext",
+    "Dynamic parent soft ceiling before expansion and hardening after fork; worker 768 MiB and one shared logical CPU",
+    "Actual PDEATHSIG readback, direct child PID/PGID/start_ticks ownership, single G gate and intent/confirmed distinction",
+    "Unknown Popen return remains unreaped; owned cleanup and failed/partial archives retained; no automatic retry",
+    "Source/input pre/post identities and accepted artifact set checked without new scientific calls"
+  ],
+  "qualification_limits": [
+    "Static review is not numerical execution, interval validation or proof of provider release",
+    "Worker 240 s includes readiness; complete 360 s transport/archive deadline belongs to actual external supervisor dispatch and must be checked in its receipt",
+    "Combined address limit is actual B+768 MiB, equal to 1 GiB only if B=256 MiB",
+    "Actual constructed payload bytes and later provider receipts are not covered by this source-only review"
+  ],
+  "scientific_imports": 0,
+  "new_scientific_executions": 0
+}

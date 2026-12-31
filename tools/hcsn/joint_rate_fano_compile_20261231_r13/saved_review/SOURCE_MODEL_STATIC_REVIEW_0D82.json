@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.hcsn.r13-saved-review-static-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "0d82e1a8d785255ccc15b2be0c7b5b737338afac",
+  "reviewed_file": "tools/hcsn/joint_rate_fano_compile_20261231_r13/saved_review/review_saved.py",
+  "source_sha256": "115d361a1f00462dfb5d90effbbb62de9f7940e0844c5bd8b8e06c0afbc63058",
+  "git_blob": "72e2b4996becbc4162db6b2e1efd96072f3d3a55",
+  "review_scope": "Full 334-line static read; no import, saved arithmetic or scientific execution.",
+  "finding": "No blocking mathematical or failure-record issue found for the pinned inputs.",
+  "checks": [
+    "Seven original files have fixed size/SHA before use and after review; duplicate JSON keys and nonfinite JSON constants are rejected.",
+    "Actual stored F64/F32 c,s are decoded and converted exactly with Fraction.from_float, and matched to each format's own prior step and actual bytes.",
+    "The sign of d is handled by sorting mc endpoint products; the mean interval adds [0,11*d*d] only after independently checking the original curvature upper bound is below 22.",
+    "Each format uses its own normalized residual; saved Q192 intervals must contain the independent exact Fraction mean/C intervals.",
+    "Positive mean, clock and active fraction justify reciprocal rate endpoints and the monotone positive product for Fano endpoints.",
+    "Exact endpoint errors must fit the saved errors and unchanged 1e-9/1e-7 tolerances; no display rounding is used for these gates.",
+    "The four stored writes, counts and eligible-for-use records are checked against actual saved bytes.",
+    "Gate count is 6 preliminary + 2*5 format + write identity + postflight = 18. Errors retain previous checks, row stages and attempts; incomplete runs cannot be accepted."
+  ],
+  "qualifications": [
+    "One CPU/256 MiB must be imposed before the process; the checker validates these limits but does not itself prove the external 25-second supervisor.",
+    "The external process receipt must retain any source/argument failure before Review construction and any hard kill; an internal saved prefix cannot establish unobserved completion.",
+    "This checker audits conditional inherited R11/parent interval evidence and actual field bytes; it performs no new solve and does not establish runtime adoption."
+  ],
+  "new_scientific_calls": 0,
+  "new_saved_arithmetic_runs": 0
+}

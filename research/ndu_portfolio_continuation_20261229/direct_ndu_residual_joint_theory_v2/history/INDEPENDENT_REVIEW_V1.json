@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.direct-ndu-training.independent-review.v1",
+  "status": "REQUIRES_TWO_NARROW_CORRECTIONS",
+  "reviewer": "general_ndu_solver",
+  "paper": {
+    "blob": "837ebe753d09ad5b2d182a97cba65e801823f12c",
+    "bytes": 16608,
+    "sha256": "96d4c995fe5db1fd8bde737624a772dfab345eb8b6860a744909f70045dcb966",
+    "lines": 276
+  },
+  "scope": "全文数学审；另全文读7a33f38d递归凹性basis与0c97534e旧M9合同。未审实际结果。",
+  "checks": [
+    {
+      "id": "P01",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "固定 DAG/law/信息/特征，物理校准保持外部前提。"
+    },
+    {
+      "id": "P02",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "Delta=1 明确，不冒称删除 Var/Delta 后的连续极限。"
+    },
+    {
+      "id": "P03",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "9 beta<=1 保证盒内每坐标导数非负，零质量边也保留。"
+    },
+    {
+      "id": "P04",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "F∈[-9,0]、h(-9)=-9-kappa、kappa>=1/32 与费用帽闭合不变域。"
+    },
+    {
+      "id": "P05",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "B=(15/16)b+1/(16K) 归一且 K<=256 时至少1/4096。"
+    },
+    {
+      "id": "P06",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "特征范数<=1和联合 gauge 球半径1/4确实界每个logit。"
+    },
+    {
+      "id": "P07",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "q>=B exp(-1/2)，文中正项多项式证明 log2<7/10，故log叶>-8.9。"
+    },
+    {
+      "id": "P08",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "零编辑保持B而非b；log(b/B)<=log(16/15)只是一侧分数界。"
+    },
+    {
+      "id": "P09",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "固定特征的offset log-softmax连续凹。"
+    },
+    {
+      "id": "P10",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "固定非负eta且和<=1保留完整paired叶的范围与凹性。"
+    },
+    {
+      "id": "P11",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "sqrt(1+||A_p y||²)凸，故固定p的F凹。"
+    },
+    {
+      "id": "P12",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "h递增凸故逆递增凹；共享DAG不改变点态归纳。"
+    },
+    {
+      "id": "P13",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "费用c连续凸，以-c进入且需逐节点保持原帽。"
+    },
+    {
+      "id": "P14",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "紧凸非空头类与连续根给最大值取得，未自动给唯一性。"
+    },
+    {
+      "id": "P15",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "根mu二次费使RHS mu强凹；负盒h'<=1+rho，故逆斜率>=1/(1+rho)，强凹系数成立。"
+    },
+    {
+      "id": "P16",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "同点隐式系数a_vj和费用导数正确，共享父路径累加。"
+    },
+    {
+      "id": "P17",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "gauge球线性最大化精确为r||P_Gg||-<g,Theta_hat>。"
+    },
+    {
+      "id": "P18",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "同点梯度误差贡献<=delta_g(r+||Theta_hat||)，值区间给U-ell。"
+    },
+    {
+      "id": "P19",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "联合Hessian在a0为[[0,1/2],[1/2,-w²/4]]，det=-1/4；接递增逆仍不凹。"
+    },
+    {
+      "id": "P20",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "固定w半、q1四分一、q2半时Q3/8,Q'3/32,Q''3/64，logQ二阶=1/16。"
+    },
+    {
+      "id": "P21",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "epsilon simplex和正概率使责任权重在共同紧集上正且连续。"
+    },
+    {
+      "id": "P22",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "Jensen给Z<=Y并同点相切，冻结责任后联合凹。"
+    },
+    {
+      "id": "P23",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "D_k是紧凸superlevel交，当前点有统一余量；Z在[-9,0]。"
+    },
+    {
+      "id": "P24",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "同图/律/费用逐节点单调给tildeJ<=J和旧点相等，故合法下界改进保证原目标非减。"
+    },
+    {
+      "id": "P25",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "单调有界值收敛不代表参数收敛或联合全局最优。"
+    },
+    {
+      "id": "P26",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "C1费用、紧集、正支持和统一余量给统一可行短步/一阶余项，exact M步聚点驻定证明成立。"
+    },
+    {
+      "id": "P27",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "责任权重和范数界给||gradTheta Y||<=sqrt2。"
+    },
+    {
+      "id": "P28",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "q_i/Q<=1/w_i给权重梯度界；非负备份系数和<=C_h给L_v递推。"
+    },
+    {
+      "id": "P29",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "已验证delta-net和有效点区间给J*<=maxu+Ldelta；覆盖/投影误差仍须另核。"
+    },
+    {
+      "id": "P30",
+      "status": "PASS_WITH_ASSUMPTIONS",
+      "finding": "既有CE实际不改称NDU训练；实际新增成本须在发生节点收费，净收益未知。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "section": "7覆盖点gap",
+      "status": "REQUIRED_V1_CORRECTION",
+      "finding": "扣max ell必须明确选中实际保存且达到该最大下界的同一可行覆盖点；否则只能扣ell_selected。",
+      "counterexample": "二分类均匀B、phi1、eta1、gauge W=(a/2,-a/2)，|a|<=A=sqrt2*r。叶J=log sigma(a)，J(A)-J(-A)=A。足够细有限网含两端且端点区间精确，若选-A却扣ell(A)，原展示的gap可小于A。",
+      "minimal_fix": "明确argmax ell选择并返回同一保存点，或扣该选中点自己的ell。"
+    },
+    {
+      "id": "R2",
+      "section": "5与旧M9接线",
+      "status": "REQUIRED_V1_SCOPE_CORRECTION",
+      "finding": "新头保证仅q>=exp(-1/2)/4096；冻结M9 contract要求每项q>=1/4096及32bit exact Fraction，故不能称整个新头类直接可用。",
+      "counterexample": "K256,b_y0使B_y=1/4096；单位特征上该行编辑-a、其余a/255，a1/8。gauge合法且Frobenius²=4/255<1/16，q_y=B_y exp(-a)/[B_y exp(-a)+(1-B_y)exp(a/255)]<B_y，仍在新log域。",
+      "minimal_fix": "只复用数学结构；整个新类需另版概率门、相应梯度界和有理输出误差桥，不改旧源或移用旧actual。"
+    }
+  ],
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "roots": 0,
+    "AD": 0,
+    "models": 0,
+    "training": 0,
+    "provider": 0,
+    "refs": 0
+  }
+}

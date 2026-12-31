@@ -21,12 +21,26 @@ use crate::PlasticityRuntimeHandleV1;
 /// writers, anchor stores, trust roots or authoritative owner stores.
 #[derive(Clone)]
 pub(crate) struct AgentdLearningPlasticityProducerV1 {
-    handle: PlasticityRuntimeHandleV1,
+    handle: ProducerHandleV1,
+}
+
+#[derive(Clone)]
+enum ProducerHandleV1 {
+    Legacy(PlasticityRuntimeHandleV1),
+    SharedParameter(crate::SharedTerminalRuntimeHandleV1),
 }
 
 impl AgentdLearningPlasticityProducerV1 {
     pub(crate) fn new(handle: PlasticityRuntimeHandleV1) -> Self {
-        Self { handle }
+        Self {
+            handle: ProducerHandleV1::Legacy(handle),
+        }
+    }
+
+    pub(crate) fn shared_parameter(handle: crate::SharedTerminalRuntimeHandleV1) -> Self {
+        Self {
+            handle: ProducerHandleV1::SharedParameter(handle),
+        }
     }
 
     pub(crate) async fn submit_parameter(
@@ -34,7 +48,27 @@ impl AgentdLearningPlasticityProducerV1 {
         request: ParameterPlasticityProductRequestV1,
         now: u64,
     ) -> Result<ParameterPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
-        self.handle.propose_parameter(request, now).await
+        match &self.handle {
+            ProducerHandleV1::Legacy(handle) => handle.propose_parameter(request, now).await,
+            ProducerHandleV1::SharedParameter(handle) => {
+                // The legacy argument cannot backdate this native owner. Its
+                // signatures and owner receipts must use Unix milliseconds.
+                let reply = handle
+                    .call(crate::SharedTerminalRuntimeRequestV1::ProposeParameter {
+                        request: Box::new(request),
+                    })
+                    .await
+                    .map_err(|error| {
+                        PlasticityRuntimeCallErrorV1::SharedParameter(Box::new(error))
+                    })?;
+                let crate::SharedTerminalRuntimeReplyV1::ParameterProposal(receipt) = reply else {
+                    return Err(PlasticityRuntimeCallErrorV1::SharedParameter(Box::new(
+                        crate::SharedTerminalRuntimeErrorV1::Binding("parameter proposal reply"),
+                    )));
+                };
+                Ok(*receipt)
+            }
+        }
     }
 
     pub(crate) async fn submit_topology(
@@ -42,6 +76,9 @@ impl AgentdLearningPlasticityProducerV1 {
         request: TopologyPlasticityProductRequestV1,
         now: u64,
     ) -> Result<TopologyPlasticityProductReceiptV1, PlasticityRuntimeCallErrorV1> {
-        self.handle.propose_topology(request, now).await
+        match &self.handle {
+            ProducerHandleV1::Legacy(handle) => handle.propose_topology(request, now).await,
+            ProducerHandleV1::SharedParameter(_) => Err(PlasticityRuntimeCallErrorV1::Unavailable),
+        }
     }
 }

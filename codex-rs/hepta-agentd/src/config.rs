@@ -91,6 +91,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    shared_terminal_process_bootstrap: Option<crate::SharedTerminalProcessBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -216,6 +217,7 @@ impl AgentdConfig {
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
+            shared_terminal_process_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -433,9 +435,12 @@ impl AgentdConfig {
                 "retrieval learning requires a configured current retrieval context".to_string(),
             ));
         }
-        if self.cognitive_retrieval_learning.is_some() {
+        if self.cognitive_retrieval_learning.is_some()
+            || self.shared_terminal_process_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
-                "cognitive retrieval learning sink already configured".to_string(),
+                "cognitive retrieval learning conflicts with an existing learning composition"
+                    .into(),
             ));
         }
         self.cognitive_retrieval_learning = Some(sink);
@@ -456,6 +461,16 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::PlasticityRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        if self.shared_terminal_process_bootstrap.is_some()
+            || self
+                .shared_terminal_bootstrap
+                .as_ref()
+                .is_some_and(crate::SharedTerminalRuntimeBootstrapV1::has_parameter_plasticity)
+        {
+            return Err(AgentdError::Invalid(
+                "shared parameter owner and legacy plasticity owner are mutually exclusive".into(),
+            ));
+        }
         if self.plasticity_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "plasticity runtime bootstrap already configured".to_string(),
@@ -484,7 +499,14 @@ impl AgentdConfig {
             )
         })?;
         bootstrap.require_policy_host(host)?;
-        if self.shared_terminal_bootstrap.is_some() {
+        if bootstrap.has_parameter_plasticity() && self.plasticity_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "shared parameter owner and legacy plasticity owner are mutually exclusive".into(),
+            ));
+        }
+        if self.shared_terminal_bootstrap.is_some()
+            || self.shared_terminal_process_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
                 "shared terminal runtime already configured".into(),
             ));
@@ -499,6 +521,34 @@ impl AgentdConfig {
         self.shared_terminal_bootstrap
             .take()
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+    }
+
+    /// Select one recovered process owner. Runtime supplies its already opened
+    /// local Memory; standalone plasticity/retrieval learning remain separate profiles.
+    pub fn with_shared_terminal_process_bootstrap(
+        mut self,
+        bootstrap: crate::SharedTerminalProcessBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.shared_terminal_process_bootstrap.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+            || self.intuition_policy_host.is_some()
+            || self.plasticity_bootstrap.is_some()
+            || self.cognitive_retrieval_learning.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "shared process owner conflicts with an existing learning composition".into(),
+            ));
+        }
+        self.intuition_policy_host = Some(std::sync::Arc::clone(&bootstrap.host));
+        self.shared_terminal_process_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_shared_terminal_process_bootstrap(
+        &mut self,
+    ) -> Option<crate::SharedTerminalProcessBootstrapV1> {
+        self.shared_terminal_process_bootstrap.take()
     }
 
     /// Attach the authenticated current intuition-policy product caller.
@@ -641,3 +691,7 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "shared_terminal_process_bootstrap_tests.rs"]
+mod shared_terminal_process_tests;

@@ -44,6 +44,10 @@ mod eligibility;
 pub use eligibility::CellHistoricalEligibilityV1;
 pub use eligibility::CellWitnessedEligibilityHistoryV1;
 
+#[path = "cell_journal_plasticity.rs"]
+mod plasticity;
+pub use plasticity::CellPlasticityActionV1;
+
 #[path = "cell_journal_readback.rs"]
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;

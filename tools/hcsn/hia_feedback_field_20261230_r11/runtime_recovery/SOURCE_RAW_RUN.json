@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.hcsn.observer.raw-source-run.v1",
+  "status": "frozen_before_preparation",
+  "source_sha256": "13052aa307bbddb36d3ff2e97a82e3af417223bb2592891b96f4bec0b29d805d",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "patch_sha256": "3085b97fc353a3faec9ca573000203bba7dacc1505ef826bbcff2d557f933825",
+  "source": "prepare_raw_runtime.py",
+  "mechanism": "Read the existing pinned Git tree metadata without lazy fetch, then materialize only the source closure through immutable raw URLs. Verify exact Git blob identities and byte counts. Keep the old worktree untouched; do not repeat the failed checkout.",
+  "additional_literal_embedded_inputs": "Only exact paths found in existing source and in the same fixed tree; same size/count limits.",
+  "limits": {
+    "max_source_files": 2000,
+    "max_source_bytes": 67108864,
+    "max_file_bytes": 16777216,
+    "download_threads": 8,
+    "wall_seconds": 360,
+    "outer_seconds": 390,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "prior": {
+    "job_id": "1a2cc9d3f29-13a23-4ec4",
+    "state": "failed",
+    "exit_code": 1,
+    "result_sha256": "cb173dfe49606dd8e8c420657436f5c9101b7d2c7fa89d9534a1981fb08d674d",
+    "stderr_sha256": "dbcc4dce38066a3223043b215a80a7acdd2dd1e2f52063de42801d63d931e5ff",
+    "children_reaped": true
+  },
+  "scope": {
+    "science": 0,
+    "live_controller": 0,
+    "deployment": 0,
+    "compile_tests": 0,
+    "format": true,
+    "nextest_release": "0.9.137"
+  },
+  "run_key": "hcsn-r11-observer-ee6104-raw-source-prepare-v1"
+}

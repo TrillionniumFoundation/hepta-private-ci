@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hcsn.monotone-fixed-domain.source-model-review.v1",
+  "reviewer": "source_model",
+  "initial_commit": "5e1e09fc8bcfb4fa4f30dfdac18b13522c0e54ce",
+  "intermediate_commit": "2cc3bfb420869ead2d0abdb91465b2f2de011964",
+  "final_commit": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+  "final_source_sha256": "ef2ab72f001b95ffffcbd37ec6dba287fa7491de6c7c80532631a8188a330e9d",
+  "source_bytes": 13765,
+  "source_imports": 0,
+  "scientific_runs": 0,
+  "saved_arithmetic_runs_by_reviewer": 0,
+  "reviewed": [
+    "Full initial theorem, protocol, source and source-state",
+    "Full intermediate failure-record revision",
+    "Exact final encoding-only delta: no additional mathematical or gate changes"
+  ],
+  "mathematical_checks": [
+    "Fixed-price cashflow/resolvent comparison makes ideal g nondecreasing; beta=-c0-rho concerns the fixed ideal field",
+    "Green exponential domination gives nonnegative m_c,m_cc,v_c,v_cc and stated moment bounds",
+    "J'=m*v_cc-m_c*v_c-2*v*m_cc yields signed bounds [-B,A]",
+    "With whole-box J>0 and m_c>=0, C'' lower includes -3J*m_c/m^4 and upper can discard that nonpositive term",
+    "Actual F64/F32 segments use original small domain; error contains interval widths, exact encoded linear residual and quadratic Taylor remainder",
+    "Fixed radius1/200, original R12 target and ten box plus six Newton gates are unchanged",
+    "Expanded normalized target/rate guarantee is not asserted as containment of the entire previous two-dimensional target domain"
+  ],
+  "closed_findings": [
+    {
+      "issue": "Completed domain/proposal/first encoding could disappear if a later stage raised",
+      "fix": "Two stage records attached before calls; per-encoding rows attached before attempts and retained on failure"
+    },
+    {
+      "issue": "Redundant F64 prepack occurred before candidate-attempt logging",
+      "fix": "F64 conversion/pack/decode moved into started row, actual decoded F64 passed to F32; exact final delta verified"
+    }
+  ],
+  "blocking_findings": [],
+  "execution_opinion": "No remaining static mathematical or wiring blocker for the single predeclared saved-data arithmetic run under actual external CPU0/256MiB/20,25s limits",
+  "limits": [
+    "Actual numeric gates have not been run or independently reproduced in this review",
+    "The script does not itself set external resource limits; actual dispatch/receipts must bind them",
+    "This does not qualify encoded-point mean/variance, actual rate/Fano parameter files, dynamic network learning or whole-network inversion"
+  ]
+}

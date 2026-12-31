@@ -1,0 +1,128 @@
+{
+  "schema": "hcsn-shared-parameter-producer-v1",
+  "source_base": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+  "credit_prerequisite": "cb1e2feb2485e917822c8f76b384d2d315d8c618",
+  "snapshot_prerequisite": "11be353d9d636efbe2f99703c68902706542cc8f",
+  "toolchain": "1.96.0",
+  "original_workspace_members": 190,
+  "scope": {
+    "package": "codex-hepta-agentd",
+    "binary": "lib",
+    "passed": 44,
+    "skipped": 246,
+    "full_workspace_suite": false
+  },
+  "test_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--offline",
+    "--locked",
+    "--test-threads=1",
+    "-E",
+    "test(plasticity_runtime) | test(plasticity_host) | test(plasticity_owner_evidence) | test(shared_terminal_runtime_tests)"
+  ],
+  "fix_command": [
+    "just",
+    "fix",
+    "-p",
+    "codex-hepta-agentd",
+    "--offline",
+    "--locked"
+  ],
+  "source_unchanged_after_fix": true,
+  "manifests_unchanged": true,
+  "prior_source_unchanged": true,
+  "unrelated_clippy_diff_retained_then_restored": true,
+  "source": [
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "sha256": "bfb760d0498301b9e9997faad5991dca7465c5f095dc4aa2cd3257c173fb2b12",
+      "bytes": 25600
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "29aabaef70636ce138df039a27fbf4f0972186310e4b974ef1280495ee759a20",
+      "bytes": 16805
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "sha256": "918cafd5d62eec01553f1fd12f0e3462f5c8080fc660b82a0152c16d25bcf029",
+      "bytes": 3456
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "sha256": "e5da78b81a29699845b017cc6640feef4e31fd902854f074fead330da63bfa77",
+      "bytes": 12816
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+      "sha256": "78674a8f973feb2d725b719e0d33734362ad89cdbb9e968ea19f624761d93f84",
+      "bytes": 40041
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_shared_parameter_tests.rs",
+      "sha256": "ecc3b08f8ca1d81487f8792f7bc9e5e5ff6f34173653ff5e154178775d10edbe",
+      "bytes": 6470
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_parameter_plasticity.rs",
+      "sha256": "d49001e18b4b7fe0359bd9cb2ee4fcde290b32a4a4f337d059acd4b8cb96efe2",
+      "bytes": 5565
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "809d2d0e6026512e0ec84f6ab053f9544c3f22c15622658d6949f1a890b4c6a4",
+      "bytes": 22756
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "34454ab43a553a0a8bdee985b41620b594c6949809af55b7d596966b44f06723",
+      "bytes": 12060
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "fb595a8e111a527088ee5673753ebcc5aba70bdf78f17c68c7eff1f9115f1b39",
+      "bytes": 9109
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "sha256": "c6880b52f426527b2c723540dd52b0679ccd86f9ec09cdfb061e26dc6b815368",
+      "bytes": 38809
+    }
+  ],
+  "failed_runs_retained": [
+    {
+      "stage": "build01",
+      "exit_code": 101,
+      "reason": "Send-only resolver made existing owner async reads non-Send; fixed inside new resource container"
+    },
+    {
+      "stage": "build02",
+      "exit_code": 100,
+      "passed": 43,
+      "failed": 1,
+      "reason": "fixture expected frontier mismatch; actual native witness is poisoned after failed durable advance; exact typed expectation corrected"
+    }
+  ],
+  "evidence_sha256": {
+    "build03": "fe34a874c1e1badb45b0321925449ce8545f49c9cb3bf4d38aea11dfcaf37904",
+    "test03_stderr": "21459fed7ca340953d7fe8bbd26e4c4ced627099014a33d43e91323c1b506ff7",
+    "fix03_stderr": "666b5bfd7932c361b73d8203bf998ff9f747b78708d4a8feeb609fedc8a3c026"
+  },
+  "boundaries": {
+    "embedded_opt_in": true,
+    "legacy_default_preserved": true,
+    "shared_topology_supported": false,
+    "cli_shared_bootstrap": false,
+    "ordinary_worker_trigger": false,
+    "native_successful_parameter_proposal_exercised": false,
+    "independent_external_outcome": false,
+    "new_model_materialization": false,
+    "new_model_activation": false,
+    "model_adoption": false,
+    "new_historical_parameter_endpoint": false
+  }
+}

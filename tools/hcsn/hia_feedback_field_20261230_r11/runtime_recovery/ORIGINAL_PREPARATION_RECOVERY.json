@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hcsn.observer.original-preparation-recovery.v1",
+  "idempotency_key": "hcsn-r11-observer-ee6104-6ea99c-source-prepare-v1",
+  "job_id": "1a2cc884552-13a23-4e26",
+  "request_digest": "b2bc31a966acaf2f70e07156af762fad8fdff3d45e63459e1ffd7fd9c651d025",
+  "reused": true,
+  "retried_launch": false,
+  "status": {
+    "at_unix_ms": 1798727949357,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2cc884552-13a23-4e26",
+    "launch_nonce": "801e8c41e385e39ab309e1cd7ab1da92",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2322,
+        "stored": 2322
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "earlier_observations": [
+    "MCP process_start timed out without job ID",
+    "Same-key process_start recovery timed out without job ID"
+  ],
+  "scientific_calls": 0,
+  "private_controller_reads": 0,
+  "scope": "Original source-preparation identity; not the original HIA source-registration identity."
+}

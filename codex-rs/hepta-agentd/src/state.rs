@@ -240,6 +240,15 @@ impl AgentdState {
             .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
     }
 
+    pub(crate) fn attach_shared_parameter_plasticity(
+        &self,
+        handle: crate::SharedTerminalRuntimeHandleV1,
+    ) -> Result<(), AgentdError> {
+        self.plasticity_runtime
+            .set(crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1::shared_parameter(handle))
+            .map_err(|_| AgentdError::Protocol("plasticity runtime already attached".to_string()))
+    }
+
     /// Named Agentd-owned producer boundary for governed parameter plasticity.
     /// Callers never receive the mutable writer or a second owner handle.
     pub(crate) async fn submit_parameter_plasticity_v1(

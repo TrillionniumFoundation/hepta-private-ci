@@ -34,7 +34,9 @@ CASES = (
 
 def raw_worker(args):
     work = Path(args.work)
-    state = limit_worker(256*MIB, (3,5), args.cpu, args.parent_pid)
+    expected_parent = dict(pid=args.parent_pid, pgid=args.parent_pgid,
+                           start_ticks=args.parent_start_ticks)
+    state = limit_worker(256*MIB, (3,5), args.cpu, args.parent_pid, expected_parent)
     state.update(case_index=args.case_index, native_calls=0, gate_read=False)
     native = ServiceFeedback(args.build, args.build_manifest_sha256)
     name, word, transform, length = CASES[args.case_index]
@@ -81,8 +83,10 @@ def run_case(index, build, manifest_sha, output, cpu, deadline, record):
     work.mkdir()
     (work/"OUTPUT_SHARED.bin").write_bytes(bytes([165])*32)
     record.update(index=index, name=CASES[index][0], state="prepared",
-                  native_call_count=None, accepted=False, automatic_retries=0)
+                  native_call_count=None, accepted=False, automatic_retries=0,
+                  popen_attempted=False, popen_returned_handle=False, startup_state="not_attempted")
     save(work/"PARENT_STATE.json", record)
+    parent_identity = identity(os.getpid())
     gate_read, gate_write = os.pipe()
     child, expected = None, None
     try:
@@ -90,11 +94,18 @@ def run_case(index, build, manifest_sha, output, cpu, deadline, record):
                    "--raw-worker", "--case-index", str(index), "--work", str(work),
                    "--build", str(Path(build).resolve()), "--build-manifest-sha256", manifest_sha,
                    "--cpu", str(cpu), "--parent-pid", str(os.getpid()),
+                   "--parent-pgid", str(parent_identity["pgid"]),
+                   "--parent-start-ticks", str(parent_identity["start_ticks"]),
                    "--gate-fd", str(gate_read)]
         final_deadline = min(deadline, time.monotonic()+10.)
         with (work/"STDOUT.txt").open("xb") as stdout, (work/"STDERR.txt").open("xb") as stderr:
+            record.update(popen_attempted=True, startup_state="popen_call_inflight")
+            save(work/"PARENT_STATE.json", record)
             child = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=stdout,
                 stderr=stderr, pass_fds=(gate_read,))
+            record.update(popen_returned_handle=True, startup_state="owned_handle_returned",
+                          child_pid=child.pid)
+            save(work/"PARENT_STATE.json", record)
             os.close(gate_read)
             gate_read = None
             expected = identity(child.pid)
@@ -108,7 +119,9 @@ def run_case(index, build, manifest_sha, output, cpu, deadline, record):
                     and ready["parent_pid"] == os.getpid()
                     and ready["rlimit_as"] == [256*MIB]*2
                     and ready["rlimit_cpu"] == [3,5] and ready["rlimit_core"] == [0,0]
-                    and ready["parent_death_signal"] == "SIGKILL"
+                    and ready["parent_death_signal_number"] == signal.SIGKILL
+                    and ready["parent_death_signal_get"] is True
+                    and ready["parent_identity_before"] == ready["parent_identity_after"] == parent_identity
                     and all(mask == [cpu] for mask in ready["thread_affinities"].values()),
                     "Guard exact identity and resource handshake")
             require(poll_owned(child, record) is None, "Guard died before gate")
@@ -135,9 +148,15 @@ def run_case(index, build, manifest_sha, output, cpu, deadline, record):
                       failure=dict(type=type(exc).__name__, message=str(exc),
                                    traceback=traceback.format_exc()))
     finally:
+        record.setdefault("descriptor_close_errors", [])
         for fd in (gate_read, gate_write):
             if fd is not None:
-                os.close(fd)
+                try:
+                    os.close(fd)
+                except BaseException as exc:
+                    record["descriptor_close_errors"].append(dict(fd=fd,
+                        type=type(exc).__name__, message=str(exc)))
+                    record["accepted"] = False
         try:
             terminate_owned(child, expected, record)
         except BaseException as exc:
@@ -145,6 +164,10 @@ def run_case(index, build, manifest_sha, output, cpu, deadline, record):
             record["accepted"] = False
         if child is not None:
             record["reaped"] = child.returncode is not None
+        elif record["popen_attempted"]:
+            record.update(reaped=None, startup_state="unknown_after_popen_attempt", accepted=False)
+        else:
+            record.update(reaped=True, startup_state="not_attempted")
         record["output_all_32_bytes_unchanged"] = (
             (work/"OUTPUT_SHARED.bin").read_bytes() == bytes([165])*32)
         save(work/"PARENT_STATE.json", record)
@@ -157,7 +180,7 @@ def main():
     parser.add_argument("--raw-worker", action="store_true", required=True)
     for name in ("work", "build", "build-manifest-sha256"):
         parser.add_argument("--"+name, required=True)
-    for name in ("cpu", "parent-pid", "gate-fd", "case-index"):
+    for name in ("cpu", "parent-pid", "parent-pgid", "parent-start-ticks", "gate-fd", "case-index"):
         parser.add_argument("--"+name, type=int, required=True)
     return raw_worker(parser.parse_args())
 
