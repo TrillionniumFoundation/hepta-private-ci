@@ -6,13 +6,64 @@ R2 研究与开发续进版 · 2026-12-31 · 用户时区 America/New_York
 
 **近期可行路线是：经授权的 Agent/MCP 可观察轨迹 → 版本化 Cell 局部学习 → 独立任务验证 → 当前 owner 采用 → 真实后继使用 → 分布式保管和工作资格。当前证据尚未证明用户越多就会自动形成更强 foundation model，也未证明权重编辑可以全面替代 BP。**
 
-本轮已完成九臂冻结读出消融、同权重双算子实际前向、轨迹因果条件和表示迁移推导，发布 CI、普通 Agent/MCP 观察、Cell 来源、普通评分消费者、原 owner 历史查询及 Chain C29 修复。最新完整 Hepta 清单固定到 79313c58。普通 MCP V3 的 189 项、历史 owner 的 58 项原生检查已经通过；公开 trace V2 的原生资格、masked-value 的 owner 接线、真实参数采用及后继收益仍分别验收。当前状态和原始执行成本见下一节，较早章节保留其当时的证据。
+本轮已完成九臂冻结读出消融、同权重双算子实际前向、轨迹因果条件、表示迁移推导、Circuit通信误差预算和真实特征消息编码，持续推进原生MCP与原owner接线。最新完整Hepta清单固定到325d0835；公开MCP V2已通过243个独立原生方法并发布。当前仍需闭合真实完整cohort/输入消费、新参数采用及后继净收益，最新证据见下一节；较早截面继续保留为历史。
 
 所有状态按实际证据记录。完整文件清单不等于每一行都经过语义审查；来源绑定不等于实际 scorer 消费权重；同机冷进程不等于独立 operator；推送不等于 CI 或生产资格通过。本文中的前序实验均标明，没有把旧运行重复计为本轮新实验。
 
 本次续进实际始于 08:33:04 纽约时间（13:33:04 UTC）。未把尚未发生的 20 小时记为完成，没有设置每小时自动任务替代持续推导、实验和修复。
 
-## 后续执行补充：2026-12-31 20:43:36 UTC
+## 当前核验结果：2026-12-31 16:36 纽约时间
+
+### 最新主线与代码进展
+
+最新完整 Hepta 目录核验固定到 325d08350a779e25d7b0089fd6dd7ace603ce958（主线提交时间 15:52:54 纽约时间），root tree 为 4a30161eae3be10463fd4e60a0b14702ad7140c8。共有47,375项、40,807个blob、6,569个含root的tree、981,639,138个Git声明字节。45个新目录查询均非截断，复用670个身份相同子树，全部tree按Git编码重算一致；相对79313增加381个文件、修改18个、删除0个。新增79份固定文件做完整字节身份核对，具体语义审阅范围另列。完整库存与逐行语义审计分别记账，原79313原件未改。来源：[目录回执](R2/latest_325d/INVENTORY_RECEIPT.json)、[范围与增量审阅](R2/latest_325d/OWNER_DELTA_REVIEW_ZH.md)。
+
+普通原生CLI已能实际调用同一Agentd、当前artifact owner及完整参数载荷。新的hcsn-stopping-comparison将两个真实停止头在同一时钟、同一完整episode目标下比较，固定理想观察律中值差为253/3584。上游80 passed / 820 skipped的资格有28/28份源和依赖与325d一致；早期71项资格的24份源只剩10份相同，不能沿用为当前全树资格。两条调用仍为DENY_ALL、无新learning ledger、无独立经验选择/采用。依据：[原生比较原文](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/325d08350a779e25d7b0089fd6dd7ace603ce958/research/hcsn_stopping_pair_consumption_20261231/README.md)、[实际资格](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/325d08350a779e25d7b0089fd6dd7ace603ce958/research/hcsn_stopping_pair_consumption_20261231/QUALIFICATION.json)。
+
+HIA已有新的有限原生资格：clock memory为153 owned +6 build=159 native，另6次Core VM；lattice stopping为103 owned +12 build=115 native，另12次Core VM。不能继续把这些模块概称为只在解释器运行；也不能把这些固定ABI例子扩大为任意Cell、持久belief恢复或自然任务收益。根已独立读取固定README和账目；未重跑上游资格。依据：[clock账目](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/325d08350a779e25d7b0089fd6dd7ace603ce958/research/clock_memory_native_qualification_20261231/ACCOUNTING.json)、[lattice账目](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/325d08350a779e25d7b0089fd6dd7ace603ce958/research/lattice_stopping_native_qualification_20261231/ACCOUNTING_ADDENDUM.json)。
+
+### 本轮实际完成的消息编码实验
+
+从Circuit误差与精度分配推导，已前进到真实checkpoint的body→head字节协议。固定同一166个参数和全部已曝光5,249行特征，三种delta预先固定；编码器只使用特征、权重及固定规则，不用原预测或标签选位数、选回退。四条流先完成flush/fsync及ENCODING_SEAL，再独立读取原logits/预测核验。
+
+| delta | 八维位数 | 压缩行 / 原64B回退 | 完整消息字节 | 相对raw少 | 决策变化 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1/4 | 6,6,6,6,7,7,7,7 | 4,084 / 1,165 | 348,494 | 39.819680% | 0 |
+| 1/16 | 8,8,8,8,9,9,9,9 | 4,948 / 301 | 309,144 | 46.614907% | 0 |
+| 1/64 | 10,10,10,10,11,11,11,11 | 5,170 / 79 | 307,283 | 46.936277% | 0 |
+
+raw完整流579,083字节；上述成本包括每行46字节身份头、完整context、padding、压缩payload和全部回退。更小delta增大单个压缩payload，却降低昂贵回退，因此完整流在本次更小。这不是包括CPU/未来分布在内的全局最优证明。
+
+统一二进制浮点舍入界约1.0922e-14，包含次正规数项和中间值上界。压缩head用精确Fraction，只有严格margin>2delta才压缩；否则发送原64字节，接收方按原顺序binary64 head重放。原5,249行logits逐位匹配，三个方案各自没有误差界违反、身份变化或预测变化。十二组控制覆盖端点、零bit、padding、非法mask/来源、超范围、非有限值、严格等号及数值边界。
+
+CPU代价必须一起计入：raw pack与unpack+head共0.086690秒；三臂各自规划、编码与解码核验分别2.287649、2.485301、2.573491秒。科学worker wall8.618763792秒、CPU8.606049秒、峰值RSS69,353,472字节。总47,241次head求值等于冻结9N上限；0新body forward、0训练、0参数写入、0native编译、0网络消息。当前实现明确有字节收益及CPU劣势，还不能声称端到端加速。后续快速decoder将单独冻结和验收。
+
+完整48成员原件2,858,653字节，SHA256 debea5deecae517420f1852efef5fa5b494ef27f403bd65513e9567eb6679e37；包括源、12份固定输入、四条真实流、逐行核验、控制与原始日志。[完整结果](R2/feature_message_codec/publication/RESULTS_ZH.md)、[原件](R2/feature_message_codec/FEATURE_MESSAGE_CODEC_V1_ORIGINALS.zip)。
+
+### 普通MCP V2已实际资格并发布
+
+[PR #8913](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8913)正常CAS追加到b3b23882307b27cf3c343dc3ac80190b40ab0c89，父为受测候选72eeecfc749ac1487dff26bcbc9858fb8d5199d5。adapter 53/53、host library 190/190，共243个独立方法；2个真实HTTP控制先单独运行，随后已包含在190项内，不重复相加。旧model-only driver对真实MCP的拒绝保留，正向控制经过公开trace API与同一原始事件流。
+
+新增控制包括typed start/source关联、同流序号、元数据预算、未poll future丢弃、撤销/取消和首次poll不延长deadline。原任务退出0、日志完整；4GiB峰值触及上限，memory.max事件12,693，OOM/kill为0，不能说没有内存压力。按照原AGENTS顺序测试后做scoped fix/fmt，未在fmt后重测；六文件变化经独立词法差异与对应块审查，保留格式化前/后的不同身份。
+
+这是显式Remote client库入口与受控实际HTTP资格，生产TUI默认安装、真实完整cohort和每次动作的实际输入消费仍未完成。本轮生产cohort/input-consumption测试数为0。正在由原Core采样所有者生成有界、完整性明确的可见response批次，再沿同一AppServer监听器和普通接收流传递；缺少合法final-use回执的输入消费保持Unknown。[固定资格全文](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b3b23882307b27cf3c343dc3ac80190b40ab0c89/research/decentralized_cell_learning_20261231_ed6d/ordinary_mcp_trace_native_001/README_ZH.md)。
+
+### 最新权重编辑技术的关键区分
+
+对RLSEdit官方固定commit6688b89e1ea03a9e788ec8f940f4b658e36d1848的源码核查，递归小矩阵权重更新之前仍调用compute_z：该函数对delta创建梯度、用Adam，并执行loss.backward与opt.step；Llama3-8B配置为25步。因而其RLS更新不能被概括为整条编辑链无BP。本文没有执行该大模型复现。[论文](https://arxiv.org/abs/2601.15686)、[固定compute_z](https://github.com/Euphoria040201/RLSEdit/blob/6688b89e1ea03a9e788ec8f940f4b658e36d1848/RLSEdit/compute_z.py)、[固定配置](https://github.com/Euphoria040201/RLSEdit/blob/6688b89e1ea03a9e788ec8f940f4b658e36d1848/hparams/RLSEdit/Llama3-8B.json)。
+
+2026-12-30的Weight-Space Programming实验证据也应按具体任务解释，不能升级为任意表示或全面训练优势。针对Hepta，解析局部字段、固定特征读出和受约束的小参数更新是已能严格推进的对象；encoder/新表示、缺失反馈、跨来源泛化和teacher脱离能力仍需独立数据与比较。[一手稿](https://arxiv.org/abs/2612.48142)。
+
+### CI与采用链的下一实际门
+
+Codespell最新真实GitHub失败为固定a65下145个文件的552条finding。已用实际2.4.3逐字复现；恢复原配置skip后仍是同552条，原exit65和所有输出保留。窄位置审阅修复的14项行为测试与同源扫描首次通过，只有完整Git blob、路径、行号、token、建议及次数全匹配才接受；新词、新位置、变化源和未知工具错误继续拒绝。当前仍待独立审阅、完整仓库扫描与远端CI，没有将局部通过写成required CI通过。
+
+PR8914仍只关闭了原live owner历史参数查询的有限工程门：58项owner测试与另11项registry检查。旧签名seed得到NoAdmissibleUpdate，不能算成功采用。325d新的两个参数头consumer也没有改变这点：其ArtifactKind=Parameters及实际读值，不等于从同profile新参数提案物化到模型字节、独立选择、升级Cell并在下一任务消费。正在沿原writer、当前历史、同profile对象与真实consumer逐段推进。
+
+Chain C30已正常推送，根独立回读PR #1120当前head为720d318ed183b0fd8cc5da7d19731a9f8021a954。同一source e415a434daf35d42f0e1a63e5c94e6c169b36250通过34/34 publication方法及44/44 source方法；真实metadata、staged、clean、pre-push和structure-only门完成。普通native Git保留原hook、无force，精确source→metadata对由代理逐字核验；此前57学习方法未重跑，四个相关源文件身份保持。HOLD_NO_GO、旧KeyError29、资源失败、UNKNOWN和原始压力期限失败保留。远端全CI及真实多operator收益仍分别验收。[PR #1120](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)。
+
+
+## 历史执行补充：2026-12-31 20:43:36 UTC
 
 ### 从稳定性推导推进到通信精度合同
 

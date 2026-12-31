@@ -1,0 +1,38 @@
+{
+  "launch": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1798751686657,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2cdf49001-13a23-5bd8\",\n    \"idempotency_key\": \"hepta-cut325d-source-verify-001-ed6d\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2cdf49001-13a23-5bd8\",\n    \"request_digest\": \"d32afd0152e097e4b44ad75c52b4a4f1a1e864b256eaaa3ec15aa0aada4cff25\",\n    \"request_fingerprint\": 15216252473151887332,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cdf49001-13a23-5bd8\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 44577,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2cdf49001-13a23-5bd8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cdf49001-13a23-5bd8\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696c6573223a2037392c20227175616c696669636174696f6e73223a205b7b2270617468223a202272657365617263682f6863736e5f6c6174746963655f636f6e73756d7074696f6e5f32303236313233312f534f555243455f4d414e49464553542e6a736f6e222c20226d617463686564223a2031302c2022746f74616c223a2032347d2c207b2270617468223a202272657365617263682f6863736e5f73746f7070696e675f706169725f636f6e73756d7074696f6e5f32303236313233312f534f555243455f4d414e49464553542e6a736f6e222c20226d617463686564223a2032382c2022746f74616c223a2032387d2c207b2270617468223a202272657365617263682f6863736e5f73746f7070696e675f74687265655f737465705f32303236313233312f5155414c494649434154494f4e2e6a736f6e222c20226d617463686564223a20392c2022746f74616c223a20397d5d2c2022736f757263655f766572696669636174696f6e5f736861323536223a202264353738623762313937663966623330646538663634643636383239386431613661626331323063323335343032303762363963643831393836363066363833227d0a\",\n    \"eof\": true,\n    \"next_offset\": 449,\n    \"offset\": 0,\n    \"size\": 449,\n    \"text\": \"{\\\"files\\\": 79, \\\"qualifications\\\": [{\\\"path\\\": \\\"research/hcsn_lattice_consumption_20261231/SOURCE_MANIFEST.json\\\", \\\"matched\\\": 10, \\\"total\\\": 24}, {\\\"path\\\": \\\"research/hcsn_stopping_pair_consumption_20261231/SOURCE_MANIFEST.json\\\", \\\"matched\\\": 28, \\\"total\\\": 28}, {\\\"path\\\": \\\"research/hcsn_stopping_three_step_20261231/QUALIFICATION.json\\\", \\\"matched\\\": 9, \\\"total\\\": 9}], \\\"source_verification_sha256\\\": \\\"d578b7b197f9fb30de8f64d668298d1a6abc120c23540207b69cd8198660f683\\\"}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1798751687011,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cdf49001-13a23-5bd8\",\n  \"launch_nonce\": \"0b9523b58e66d81b9e4a00d6d7cecae0\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 449,\n      \"stored\": 449\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  }
+}

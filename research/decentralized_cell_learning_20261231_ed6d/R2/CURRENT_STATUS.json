@@ -1,7 +1,7 @@
 {
-  "schema": "hepta.decentral-learning.current-status.v4",
+  "schema": "hepta.decentral-learning.current-status.v5",
   "report_state": "Research and engineering continuation, not full production closure",
-  "source_inventory_hepta": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "source_inventory_hepta": "325d08350a779e25d7b0089fd6dd7ace603ce958",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
     "mcp_projection": {
@@ -41,13 +41,18 @@
     },
     "ordinary_trace_v2": {
       "pr": 8913,
-      "commit": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
+      "commit": "b3b23882307b27cf3c343dc3ac80190b40ab0c89",
+      "tested_candidate": "72eeecfc749ac1487dff26bcbc9858fb8d5199d5",
       "draft": true,
-      "new_native_executions": 1,
-      "native_attempt_state": "cold_build_in_progress",
-      "native_completed": false,
-      "native_passed": null,
-      "native_job": "1a2cdc7d2aa-13a23-5991"
+      "native_attempt_state": "succeeded",
+      "native_completed": true,
+      "adapter_passed": 53,
+      "host_library_passed": 190,
+      "distinct_methods": 243,
+      "targeted_repeats": 2,
+      "native_job": "1a2cdc7d2aa-13a23-5991",
+      "post_fmt_retest": false,
+      "production_cohort_input_consumption_methods": 0
     },
     "historical_parameter_query": {
       "pr": 8914,
@@ -90,9 +95,9 @@
     "significance_or_production_benefit_established": false
   },
   "ongoing": {
-    "same_owner_http_mcp": "V3 2 HTTP controls and 189 library methods passed/published; public ordinary V2 native qualification pending. Trace-to-consumed-input/cohort/outcome/owner adoption and benefit remain open.",
+    "same_owner_http_mcp": "V2 completed/published 243 distinct methods. Real sampling cohort owner and legal final-input consumption remain separate ongoing work.",
     "historical_parameter_query": "Published 2448f2b5 after actual 58/58 live owner methods and scoped fix/fmt; cgroup peak 4GiB, memory.max events 9289, OOM/kill0. Registry earlier11/11 separate. Successful parameter adoption unexercised.",
-    "immutable_ci_event_identity": "a65 published with 83 local methods. Remote 9 check-runs remain queued at latest read; no overall required-CI pass.",
+    "immutable_ci_event_identity": "a65 published; actual Codespell job failed with 552 findings. Fixed-source reproduction and 14 precise review-boundary controls passed; independent review, complete checkout and remote required gates remain pending.",
     "HIA_tracking_native": "original request UNKNOWN; no new execution or activation",
     "request_input_observer": "6ad1 has a transport trait and setters; no concrete implementation/installer found in the fixed codex-rs Rust symbol search. No actual input-consumption owner is inferred."
   },
@@ -110,8 +115,8 @@
   "all_blockers_closed": false,
   "twenty_hours_claimed_complete": false,
   "timed_automations_created": 0,
-  "latest_complete_hepta_inventory": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
-  "latest_complete_hepta_blob_files": 40426,
+  "latest_complete_hepta_inventory": "325d08350a779e25d7b0089fd6dd7ace603ce958",
+  "latest_complete_hepta_blob_files": 40807,
   "ci_latest_published_head": "a65a4efb155a68c9187d55fd825eafd967f4e9ef",
   "additional_completed": {
     "sequential_usefulness_exact_groups": 6,
@@ -120,8 +125,8 @@
     "new_model_training_in_these_controls": 0,
     "ci_final_local_controls": 83
   },
-  "latest_complete_hepta_blob_bytes": 970633330,
-  "status_observation_cutoff_utc": "2026-12-31 20:43:36 UTC",
+  "latest_complete_hepta_blob_bytes": 981639138,
+  "status_observation_cutoff_utc": "2026-12-31 21:35:58 UTC",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -149,7 +154,8 @@
     "historical_resource_error_subcases": 2,
     "source_contract_controls_passed": 44,
     "metadata_stage_exit_code": 2,
-    "metadata_stage_error": "project boundary failed: 29"
+    "metadata_stage_error": "project boundary failed: 29",
+    "historical_snapshot": true
   },
   "masked_native_kernel": {
     "baseline": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
@@ -178,6 +184,63 @@
     "model_forwards": 0,
     "network_messages": 0,
     "native_compilations": 0,
-    "actual_checkpoint_codec_executed": false
+    "actual_checkpoint_codec_executed": true
+  },
+  "chain_c30c": {
+    "source_commit": "e415a434daf35d42f0e1a63e5c94e6c169b36250",
+    "metadata_commit": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "published": true,
+    "publication_methods_passed": 34,
+    "source_contract_controls_passed": 44,
+    "actual_metadata_staged_clean_prepush_structure_passed": true,
+    "learning_57_methods_rerun": false,
+    "normal_native_git_push": true,
+    "root_pr_head_readback": true
+  },
+  "feature_message_codec": {
+    "frozen_parameters": 166,
+    "rows_per_arm": 5249,
+    "arms": 3,
+    "delta": [
+      "1/4",
+      "1/16",
+      "1/64"
+    ],
+    "complete_bytes": [
+      348494,
+      309144,
+      307283
+    ],
+    "raw_complete_bytes": 579083,
+    "decision_changes": [
+      0,
+      0,
+      0
+    ],
+    "controls_passed": 12,
+    "science_wall_seconds": 8.618763792,
+    "science_cpu_seconds": 8.606049,
+    "peak_rss_bytes": 69353472,
+    "total_head_evaluations": 47241,
+    "body_forwards": 0,
+    "training": 0,
+    "parameter_writes": 0,
+    "native_or_network_calls": 0,
+    "all_rows_previously_exposed": true,
+    "cpu_acceleration_established": false,
+    "archive_sha256": "debea5deecae517420f1852efef5fa5b494ef27f403bd65513e9567eb6679e37"
+  },
+  "upstream_native_325d": {
+    "stopping_pair_passed": 80,
+    "stopping_pair_unselected": 820,
+    "matching_source_manifest": 28,
+    "clock_native_owned": 153,
+    "clock_native_build": 6,
+    "clock_core_vm_separate": 6,
+    "lattice_native_owned": 103,
+    "lattice_native_build": 12,
+    "lattice_core_vm_separate": 12,
+    "root_scientific_reruns": 0,
+    "changed_parameter_adoption": false
   }
 }
