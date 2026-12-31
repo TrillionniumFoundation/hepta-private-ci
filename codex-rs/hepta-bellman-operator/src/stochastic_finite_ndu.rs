@@ -142,15 +142,24 @@ pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
     control: &WorkControlV1,
 ) -> Result<StochasticFiniteNduPlanV1, StochasticFiniteNduErrorV1> {
     let mut completed = 0;
-    tick(control, &mut completed)?;
-    let graph = input::parse(bytes, control, &mut completed)?;
+    solve_with_counter(bytes, control, &mut completed)
+}
+
+/// Shared counter for bounded in-crate graph assembly; the public API still starts at zero.
+pub(crate) fn solve_with_counter(
+    bytes: &[u8],
+    control: &WorkControlV1,
+    completed: &mut u64,
+) -> Result<StochasticFiniteNduPlanV1, StochasticFiniteNduErrorV1> {
+    tick(control, completed)?;
+    let graph = input::parse(bytes, control, completed)?;
     let n = graph.nodes.len();
     let mut optimal = vec![[0.0, 0.0]; n];
     let mut policy = vec![[0.0, 0.0]; n];
     let mut choices = vec![StochasticFiniteNduChoiceV1::Terminal; n];
     let mut all_actions = vec![Vec::new(); n];
     for state in (0..n).rev() {
-        tick(control, &mut completed)?;
+        tick(control, completed)?;
         match &graph.nodes[state] {
             Node::Terminal { value, .. } => {
                 optimal[state] = *value;
@@ -160,8 +169,8 @@ pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
                 let mut best = [f64::NEG_INFINITY; 2];
                 let mut chosen = 0;
                 for (index, action) in actions.iter().enumerate() {
-                    tick(control, &mut completed)?;
-                    let interval = backup(&graph, action, &optimal, control, &mut completed)?;
+                    tick(control, completed)?;
+                    let interval = backup(&graph, action, &optimal, control, completed)?;
                     if interval[0] > best[0] {
                         best[0] = interval[0];
                         chosen = index;
@@ -171,7 +180,7 @@ pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
                 }
                 optimal[state] = best;
                 let selected = &actions[chosen];
-                policy[state] = backup(&graph, selected, &policy, control, &mut completed)?;
+                policy[state] = backup(&graph, selected, &policy, control, completed)?;
                 if optimal[state][1] < policy[state][0] {
                     return Err(StochasticFiniteNduErrorV1::InvalidInput(
                         "contradictory optimal and policy intervals",
@@ -188,7 +197,7 @@ pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
         return Err(StochasticFiniteNduErrorV1::InvalidInput("invalid root gap"));
     }
     let digest = Digest32::of_bytes(bytes);
-    tick(control, &mut completed)?;
+    tick(control, completed)?;
     Ok(StochasticFiniteNduPlanV1 {
         input_digest: digest,
         binding_digests: graph.bindings,
@@ -203,7 +212,7 @@ pub fn solve_stochastic_finite_ndu_tsv_controlled_v1(
         policy_value_intervals_f64: policy,
         action_intervals_f64: all_actions,
         root_policy_gap_upper_f64: gap,
-        completed_operations: completed,
+        completed_operations: *completed,
         authority: AuthorityPosture::DENY_ALL,
     })
 }
