@@ -1,0 +1,65 @@
+{
+  "schema": "pft.feature-extractor-validation-summary.v1",
+  "scientific_model_executed": false,
+  "metadata_preflight": {
+    "status": "METADATA_VALIDATED_MODEL_NOT_EXECUTED",
+    "torch_imported": false,
+    "model_loads": 0,
+    "model_load_attempts": 0,
+    "full_forwards": 0,
+    "full_forward_attempts": 0,
+    "full_base_payload_verified": false
+  },
+  "real_host_admission_probe": {
+    "status": "PASS",
+    "same_process_and_source_binding_checked": true,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota": 100000,
+    "cpu_period": 100000,
+    "affinity_count": 1,
+    "nice": 15,
+    "resource_limits": {
+      "RLIMIT_AS": [
+        8589934592,
+        8589934592
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        900,
+        910
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ],
+      "RLIMIT_NOFILE": [
+        128,
+        128
+      ]
+    },
+    "timer_survived_exec": true,
+    "preexisting_inherited_flock_verified_without_reacquisition": true,
+    "negative_control_rejections": {
+      "lost_inherited_lock": "The inherited descriptor has no existing exclusive task flock",
+      "wrong_plan_sha256": "External admission is not bound to this live process and frozen source",
+      "wrong_receipt_sha256": "External receipt hash differs from the wrapper handoff"
+    },
+    "torch_imported": false,
+    "model_loads": 0,
+    "model_forward_calls": 0,
+    "outer_exit_code": 0
+  },
+  "private_evidence_sha256": {
+    "probe_exec_status.private.json": "d4a1ff96bc59f8e323ec7eedeef82b3afa8caff2defbcf15ad869490280f7fb2",
+    "probe_exec_read.private.json": "2942c8fe18dee58ed87b6047ade093697fb1b037e484acf1fe913abe6cad18aa"
+  },
+  "execution_remaining": [
+    "Complete and verify pinned isolated CPU dependencies",
+    "Root review and freeze of the scientific plan",
+    "One admitted 98-forward extraction event",
+    "Validate retained actual artifacts before cloud editing"
+  ]
+}

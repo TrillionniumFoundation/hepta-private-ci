@@ -1,0 +1,652 @@
+{
+  "schema": "pft.feature-artifact-size-layout.v1",
+  "kind": "size-only declared-shape bound; no model executed",
+  "assumptions": [
+    "int64 tokens <=1024 per original untruncated input",
+    "feature binding <=64KiB each",
+    "head binding <=128KiB+128B",
+    "terminal <=256KiB",
+    "DEFLATE conservative compressBound addition applied to each NPY member"
+  ],
+  "one_parent_feature": {
+    "array_count": 50,
+    "array_payload_bytes": 3032969,
+    "zip_stored_bytes": 3046707,
+    "conservative_deflate_bound_bytes": 3048272,
+    "arrays": {
+      "training_features": {
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 688128
+      },
+      "training_scorer1_input": {
+        "shape": [
+          32,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 688128
+      },
+      "training_scorer1_preactivation": {
+        "shape": [
+          32,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 3584
+      },
+      "training_action_input": {
+        "shape": [
+          32,
+          772
+        ],
+        "dtype": "float32",
+        "bytes": 98816
+      },
+      "training_action_prelinear": {
+        "shape": [
+          32,
+          256
+        ],
+        "dtype": "float32",
+        "bytes": 32768
+      },
+      "training_logits": {
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 896
+      },
+      "training_probs": {
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 896
+      },
+      "training_action_logits": {
+        "shape": [
+          32,
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 256
+      },
+      "training_pooled": {
+        "shape": [
+          32,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 98304
+      },
+      "training_marker_pos": {
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "int64",
+        "bytes": 1792
+      },
+      "training_marker_mask": {
+        "shape": [
+          32,
+          7
+        ],
+        "dtype": "bool",
+        "bytes": 224
+      },
+      "training_qtype": {
+        "shape": [
+          32
+        ],
+        "dtype": "int64",
+        "bytes": 256
+      },
+      "training_token_ids_flat": {
+        "shape": [
+          32768
+        ],
+        "dtype": "int64",
+        "bytes": 262144
+      },
+      "training_token_offsets": {
+        "shape": [
+          33
+        ],
+        "dtype": "int64",
+        "bytes": 264
+      },
+      "training_raw_input_json": {
+        "shape": [
+          54393
+        ],
+        "dtype": "uint8",
+        "bytes": 54393
+      },
+      "training_row_id": {
+        "shape": [
+          32
+        ],
+        "dtype": "<U68",
+        "bytes": 8704
+      },
+      "protection_features": {
+        "shape": [
+          16,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 344064
+      },
+      "protection_scorer1_input": {
+        "shape": [
+          16,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 344064
+      },
+      "protection_scorer1_preactivation": {
+        "shape": [
+          16,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 1792
+      },
+      "protection_action_input": {
+        "shape": [
+          16,
+          772
+        ],
+        "dtype": "float32",
+        "bytes": 49408
+      },
+      "protection_action_prelinear": {
+        "shape": [
+          16,
+          256
+        ],
+        "dtype": "float32",
+        "bytes": 16384
+      },
+      "protection_logits": {
+        "shape": [
+          16,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 448
+      },
+      "protection_probs": {
+        "shape": [
+          16,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 448
+      },
+      "protection_action_logits": {
+        "shape": [
+          16,
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 128
+      },
+      "protection_pooled": {
+        "shape": [
+          16,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 49152
+      },
+      "protection_marker_pos": {
+        "shape": [
+          16,
+          7
+        ],
+        "dtype": "int64",
+        "bytes": 896
+      },
+      "protection_marker_mask": {
+        "shape": [
+          16,
+          7
+        ],
+        "dtype": "bool",
+        "bytes": 112
+      },
+      "protection_qtype": {
+        "shape": [
+          16
+        ],
+        "dtype": "int64",
+        "bytes": 128
+      },
+      "protection_token_ids_flat": {
+        "shape": [
+          16384
+        ],
+        "dtype": "int64",
+        "bytes": 131072
+      },
+      "protection_token_offsets": {
+        "shape": [
+          17
+        ],
+        "dtype": "int64",
+        "bytes": 136
+      },
+      "protection_raw_input_json": {
+        "shape": [
+          24894
+        ],
+        "dtype": "uint8",
+        "bytes": 24894
+      },
+      "protection_row_id": {
+        "shape": [
+          16
+        ],
+        "dtype": "<U68",
+        "bytes": 4352
+      },
+      "development_features": {
+        "shape": [
+          1,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 21504
+      },
+      "development_scorer1_input": {
+        "shape": [
+          1,
+          7,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 21504
+      },
+      "development_scorer1_preactivation": {
+        "shape": [
+          1,
+          7,
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 112
+      },
+      "development_action_input": {
+        "shape": [
+          1,
+          772
+        ],
+        "dtype": "float32",
+        "bytes": 3088
+      },
+      "development_action_prelinear": {
+        "shape": [
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "bytes": 1024
+      },
+      "development_logits": {
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 28
+      },
+      "development_probs": {
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "float32",
+        "bytes": 28
+      },
+      "development_action_logits": {
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 8
+      },
+      "development_pooled": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "development_marker_pos": {
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "int64",
+        "bytes": 56
+      },
+      "development_marker_mask": {
+        "shape": [
+          1,
+          7
+        ],
+        "dtype": "bool",
+        "bytes": 7
+      },
+      "development_qtype": {
+        "shape": [
+          1
+        ],
+        "dtype": "int64",
+        "bytes": 8
+      },
+      "development_token_ids_flat": {
+        "shape": [
+          1024
+        ],
+        "dtype": "int64",
+        "bytes": 8192
+      },
+      "development_token_offsets": {
+        "shape": [
+          2
+        ],
+        "dtype": "int64",
+        "bytes": 16
+      },
+      "development_raw_input_json": {
+        "shape": [
+          1227
+        ],
+        "dtype": "uint8",
+        "bytes": 1227
+      },
+      "development_row_id": {
+        "shape": [
+          1
+        ],
+        "dtype": "<U68",
+        "bytes": 272
+      },
+      "training_labels": {
+        "shape": [
+          32
+        ],
+        "dtype": "int64",
+        "bytes": 256
+      },
+      "binding_json": {
+        "shape": [
+          65536
+        ],
+        "dtype": "uint8",
+        "bytes": 65536
+      }
+    }
+  },
+  "shared_head": {
+    "array_count": 30,
+    "array_payload_bytes": 966372,
+    "zip_stored_bytes": 975034,
+    "conservative_deflate_bound_bytes": 975710,
+    "arrays": {
+      "base_scorer3_weight": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "base_scorer3_bias": {
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "bytes": 4
+      },
+      "base_scorer1_weight_rows": {
+        "shape": [
+          4,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 12288
+      },
+      "base_scorer1_bias_rows": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "bytes": 16
+      },
+      "base_act_head0_weight": {
+        "shape": [
+          256,
+          772
+        ],
+        "dtype": "float32",
+        "bytes": 790528
+      },
+      "base_act_head0_bias": {
+        "shape": [
+          256
+        ],
+        "dtype": "float32",
+        "bytes": 1024
+      },
+      "base_act_head2_weight": {
+        "shape": [
+          2,
+          256
+        ],
+        "dtype": "float32",
+        "bytes": 2048
+      },
+      "base_act_head2_bias": {
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 8
+      },
+      "scorer1_rows": {
+        "shape": [
+          4
+        ],
+        "dtype": "int64",
+        "bytes": 32
+      },
+      "configured_parent__scorer3_A": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "configured_parent__scorer3_B": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "bytes": 4
+      },
+      "configured_parent__scorer1_A": {
+        "shape": [
+          2,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 6144
+      },
+      "configured_parent__scorer1_B": {
+        "shape": [
+          4,
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 32
+      },
+      "configured_parent__act_head2_A": {
+        "shape": [
+          1,
+          64
+        ],
+        "dtype": "float32",
+        "bytes": 256
+      },
+      "configured_parent__act_head2_B": {
+        "shape": [
+          2,
+          1
+        ],
+        "dtype": "float32",
+        "bytes": 8
+      },
+      "configured_parent__parent_scorer3_merged_weight": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "configured_parent__parent_layer_base_squared": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "bytes": 24
+      },
+      "configured_parent__parent_layer_names": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U10",
+        "bytes": 120
+      },
+      "configured_parent__parent_tensor_mask": {
+        "shape": [
+          4
+        ],
+        "dtype": "<U16",
+        "bytes": 256
+      },
+      "latest_retained__scorer3_A": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "latest_retained__scorer3_B": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "bytes": 4
+      },
+      "latest_retained__scorer1_A": {
+        "shape": [
+          2,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 6144
+      },
+      "latest_retained__scorer1_B": {
+        "shape": [
+          4,
+          2
+        ],
+        "dtype": "float32",
+        "bytes": 32
+      },
+      "latest_retained__act_head2_A": {
+        "shape": [
+          1,
+          64
+        ],
+        "dtype": "float32",
+        "bytes": 256
+      },
+      "latest_retained__act_head2_B": {
+        "shape": [
+          2,
+          1
+        ],
+        "dtype": "float32",
+        "bytes": 8
+      },
+      "latest_retained__parent_scorer3_merged_weight": {
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "float32",
+        "bytes": 3072
+      },
+      "latest_retained__parent_layer_base_squared": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "bytes": 24
+      },
+      "latest_retained__parent_layer_names": {
+        "shape": [
+          3
+        ],
+        "dtype": "<U10",
+        "bytes": 120
+      },
+      "latest_retained__parent_tensor_mask": {
+        "shape": [
+          6
+        ],
+        "dtype": "<U18",
+        "bytes": 432
+      },
+      "binding_json": {
+        "shape": [
+          131200
+        ],
+        "dtype": "uint8",
+        "bytes": 131200
+      }
+    }
+  },
+  "two_parent_plus_head_terminal_upper_bytes": 7334398,
+  "private_total_limit_bytes": 8388608,
+  "private_file_limit_bytes": 4194304,
+  "spare_bytes": 1054210,
+  "passes": true
+}

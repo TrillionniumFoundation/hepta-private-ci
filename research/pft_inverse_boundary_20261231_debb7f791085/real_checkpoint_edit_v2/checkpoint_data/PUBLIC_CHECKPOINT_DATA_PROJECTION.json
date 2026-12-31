@@ -1,0 +1,85 @@
+{
+  "client_date": "2026-12-31",
+  "exposure_audit": {
+    "bytes_read": 699137292,
+    "confirmed_accounted_applied_unique_row_ids": 2451,
+    "confirmed_accounted_attempted_unique_row_ids": 2451,
+    "confirmed_accounted_measured_unique_row_ids": 2451,
+    "coverage": "current 116 retained jobs, not all archives or upstream pretraining",
+    "cpu_seconds": 16.557770753,
+    "declared_or_reserved_unique_training_row_ids": 4830,
+    "declared_rows_all_mapped_to_intervals": true,
+    "evidence_sha256": "30714342cae9ed8a8e0701ed6bad54a8623e2ca70045184b88338f44ae1b4e33",
+    "interval_collection_sha256": "9952fdbfcaa985e2d84f0db5330c77eacd1f9ee29c466d2382bf03281d73d573",
+    "missing_intervals": 0,
+    "retained_jobs": 116,
+    "wall_seconds": 19.860093427
+  },
+  "frozen_data": {
+    "construction_rows": 32,
+    "development_labels_used_or_disclosed": false,
+    "exposed_development_rows": 1,
+    "input_sha256": {
+      "construction": "4fbb42cb01cfe474eaf3e1858ccb59ab5125bf3490326bd72e865613adc5ca62",
+      "development": "d1373a8319e422cb7626ff15ff428d54a77e77cc58bc9552d3559683ae1c2953",
+      "protection": "e27fb274c18065858f77e4e4bed5f2ee25c9dc76983d3c309b4d80ca325e7ffc"
+    },
+    "prospective_holdout_rows": 0,
+    "protection_rows": 16,
+    "qualified_historical_holdout_rows": 0
+  },
+  "independent_evaluation_qualified": false,
+  "model_snapshot": {
+    "all_full_payload_hashes_match": true,
+    "base_manifest_canonical_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+    "cpu_seconds": 0.485474832,
+    "manifest_file_count": 5,
+    "model_safetensors_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "peak_rss_kib": 23400,
+    "small_original_head_slices_bytes": 9538,
+    "small_original_head_slices_sha256": "f2cd29df142bed007ab088fb449c7ac7dd90d1bbb3d5f4f1bc815310d398f738",
+    "torch_imported_by_this_verification": false,
+    "total_bytes_streamed": 678201614,
+    "wall_seconds": 0.899264463
+  },
+  "operations": {
+    "all_new_remote_processes_terminal": true,
+    "broker_replays": 0,
+    "credential_file_reads": 0,
+    "new_model_forwards_by_this_branch": 0,
+    "old_unknown_jobs_replayed": 0,
+    "orders_sent": 0,
+    "production_mutations": 0,
+    "service_restarts": 0
+  },
+  "private_manifest": {
+    "bytes": 64912,
+    "file_count": 355,
+    "sha256": "34d253325313a988abe2318e5590b3d7667851e389b97f7c6204a97ce4a4898e",
+    "total_evidence_bytes": 15560426
+  },
+  "production_adopted": false,
+  "public_whitelist_only": true,
+  "runner_review": {
+    "followup_fixes_require_new_hash_and_actual_run": true,
+    "mode": "independent static review with bounded scalar norm counterexample; not a Torch execution",
+    "reviewed_input_contract_sha256": "1c215207035c573db9e09ffbd3949b5611092899c6f83116ac0757246d30b758",
+    "reviewed_runner_sha256": "248cd52ee8b8caa448191c000916ce6798d3ea3616ed865094e5e2071e1ca52b"
+  },
+  "schema": "pft.checkpoint-data-continuation-public-projection.v1",
+  "source_status": {
+    "branch_paused_pending_real_terminal_evidence": true,
+    "current_execution_reason": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "current_gateway_reason": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT:connect failed",
+    "fixed_recent_complete_segments": 8,
+    "historical_e5_diagnosis_reproved_from_current_full_inputs": false,
+    "last_positive_retained_quote_observed_new_york": "2026-11-03 23:59:12.990",
+    "last_positive_scope": "numeric segment receipt scan only",
+    "latest_complete_segment_failure_count": 362,
+    "latest_complete_segment_failure_reason": "SOCKET_CONNECT_FAILED",
+    "latest_complete_segment_quote_count": 0,
+    "tools_socket_lstat_errno": 2,
+    "valid_quotes_in_fixed_segments": 0
+  },
+  "timezone": "America/New_York"
+}
