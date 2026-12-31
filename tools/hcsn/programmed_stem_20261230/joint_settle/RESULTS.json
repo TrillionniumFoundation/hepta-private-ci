@@ -1,0 +1,135 @@
+{
+  "accepted": {
+    "both_over": {
+      "full": 25,
+      "joint": 0,
+      "mass": 0,
+      "peer": 66,
+      "source": 66,
+      "tested": 66
+    },
+    "changed_event_common_reference": {
+      "full": 1,
+      "joint": 1,
+      "mass": 1,
+      "peer": 1,
+      "source": 1,
+      "tested": 1
+    },
+    "changed_event_external_reference": {
+      "full": 0,
+      "joint": 0,
+      "mass": 0,
+      "peer": 1,
+      "source": 0,
+      "tested": 1
+    },
+    "different_parent": {
+      "full": 1,
+      "joint": 0,
+      "mass": 1,
+      "peer": 1,
+      "source": 0,
+      "tested": 1
+    },
+    "good": {
+      "full": 66,
+      "joint": 66,
+      "mass": 66,
+      "peer": 66,
+      "source": 66,
+      "tested": 66
+    },
+    "moved": {
+      "full": 0,
+      "joint": 0,
+      "mass": 65,
+      "peer": 65,
+      "source": 65,
+      "tested": 65
+    }
+  },
+  "controls": {
+    "moved": {
+      "different": 2,
+      "full": false,
+      "joint": false,
+      "mass": true,
+      "peer": true,
+      "reported_minus_expected": 0,
+      "source": true
+    },
+    "saturated_both": {
+      "different": 3,
+      "full": false,
+      "joint": false,
+      "mass": false,
+      "peer": true,
+      "reported_minus_expected": 16777216,
+      "source": true
+    },
+    "unsaturated_both": {
+      "different": 0,
+      "full": true,
+      "joint": false,
+      "mass": false,
+      "peer": true,
+      "reported_minus_expected": 16777216,
+      "source": true
+    }
+  },
+  "event_slice": "196a6a95bfc000c8a4b97036a5d5a296c3aca3d9a76fe67a18cf4245c67ed0af",
+  "initial_digest": "0e34175d90bfe0b6911aebd375c881750d508a48fe67cbab960d82b48ea55f4a",
+  "ledger": {
+    "common_event_accepted_by_changed_plan": true,
+    "common_event_rejected_by_original_plan": true,
+    "competing": [
+      "committed",
+      "replayed"
+    ],
+    "effect_counts": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      3
+    ],
+    "interrupts": [
+      "after_mass",
+      "before_commit",
+      "after_commit"
+    ],
+    "old_record_idempotent": true,
+    "rejected": [
+      "wrong origin",
+      "mismatch",
+      "wrong predecessor",
+      "conflict",
+      "not requested"
+    ],
+    "replayed_from_input": [
+      4,
+      5
+    ]
+  },
+  "message_replay": {
+    "refusal": "sequence"
+  },
+  "other_digest": "d233e038c4ea6b0783c74ec3f5f924aa1e5df20ea15501d77d890d417c8211fe",
+  "page": "018d5b94b365ae728e9582def8473a66d1ff3da140821ab12efb05f9a60f85cf",
+  "per_clean_step": {
+    "coordinates": 96,
+    "mass_pre_scale_sums": 1
+  },
+  "position_noop": 1,
+  "rust_files": 97,
+  "source": "6b1c5f943748344b708a6752b5294dde3cdde307",
+  "stream": "59c2b3f934326a54d2b97635288398e1a209b0ed9b232d8a55eb03f020039643",
+  "traffic": {
+    "controller_bytes": 189442,
+    "frames_per_clean_step": 6,
+    "relayed_peer_bytes": 93824,
+    "rounds_per_clean_step": 3
+  }
+}
