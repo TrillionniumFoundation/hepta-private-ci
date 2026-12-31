@@ -1,0 +1,72 @@
+{
+ "artifact": "0ae29440782d7fb4f7e39bd459dfc341ffb08220cebae99ad26eb0a90e59a68b",
+ "clock": {
+  "checks_each": 5677056,
+  "clock32": "7a600153f6c6d57cdd85221957d0626d31be5998d202a529471d27b5fed66635",
+  "clock49": "2534183c16d70b1815287d457e21271d44b38e7cdece642997133f94030a0816",
+  "driver": {
+   "artifact": "19213fb6859e904f0ade3f4d869828a4724aa3d8e793a882f21563287b37672b",
+   "flags": [
+    "/usr/bin/cc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O3",
+    "-std=c11",
+    "-fPIC",
+    "-shared",
+    "history_av_cross_native.c",
+    "-o",
+    "compare.so"
+   ],
+   "source": "07262e11b3511bd3ac7d5a9bdf75593b5270f33927d9b13c92fdd9ba5e0dfaa3"
+  },
+  "rows": 128,
+  "unit": 825
+ },
+ "probes": {
+  "all_accepted_cost_classes": 25920,
+  "errors_beyond_bound": 72,
+  "generic": 16384,
+  "half_words": 196608,
+  "indeterminate": 720,
+  "partial": 41472,
+  "small": 2523915
+ },
+ "replay": {
+  "baseline_recovered": true,
+  "episodes": 1152,
+  "ltw": {
+   "initial": [
+    7,
+    0,
+    121
+   ],
+   "misattached": [
+    197,
+    0,
+    955
+   ],
+   "repaired": [
+    63,
+    0,
+    1089
+   ],
+   "unaligned": [
+    398,
+    0,
+    754
+   ]
+  },
+  "queries": 128,
+  "rejections": 1152,
+  "seed": 95073214,
+  "values_with_negative_control": 59904,
+  "writes_with_negative_control": 2048
+ },
+ "search": {
+  "last_moves": 146,
+  "trials": 11
+ },
+ "source": "7e58046ab8cc62190c287d4f95dc42a743479c4c19c45aaae733b744d71cc8c4"
+}
