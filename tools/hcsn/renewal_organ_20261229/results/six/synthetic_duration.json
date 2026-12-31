@@ -1,0 +1,194 @@
+{
+  "scope": "synthetic_Q9_only",
+  "seed": 62190,
+  "numpy": "2.3.5",
+  "threads": 1,
+  "train_ms": 35.566402999393176,
+  "training_rows": 180,
+  "train_frames": 11498,
+  "schema": {
+    "masked_and_identity_invariant": true,
+    "zero_background_unobserved_classes": true,
+    "expected_exceptions": 4,
+    "invalid_empty_returns_six_abstentions": true,
+    "parameter_bytes": 237660,
+    "npz_bytes": 239632
+  },
+  "synthetic": {
+    "queries": 60,
+    "words": 360,
+    "per_slot": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      60
+    ],
+    "exact": 60,
+    "exact_word_intervals": 360,
+    "boundary_mean_abs_frames": 0.0,
+    "max_abs_frames": 0
+  },
+  "oracle": {
+    "phrases": 20,
+    "enumerated_paths": 8760,
+    "max_abs_error": 1.4210854715202004e-13,
+    "gap_endpoints": 2800
+  },
+  "pressure": {
+    "noisy": {
+      "both": {
+        "queries": 60,
+        "words": 360,
+        "per_slot": [
+          44,
+          30,
+          36,
+          15,
+          18,
+          33
+        ],
+        "exact": 2,
+        "exact_word_intervals": 3,
+        "boundary_mean_abs_frames": 6.081944444444445,
+        "max_abs_frames": 29
+      },
+      "frame_only": {
+        "queries": 60,
+        "words": 360,
+        "per_slot": [
+          48,
+          41,
+          50,
+          36,
+          43,
+          49
+        ],
+        "exact": 9,
+        "exact_word_intervals": 80,
+        "boundary_mean_abs_frames": 1.3069444444444445,
+        "max_abs_frames": 11
+      },
+      "segment_only": {
+        "queries": 60,
+        "words": 360,
+        "per_slot": [
+          38,
+          22,
+          34,
+          9,
+          11,
+          31
+        ],
+        "exact": 0,
+        "exact_word_intervals": 0,
+        "boundary_mean_abs_frames": 7.333333333333333,
+        "max_abs_frames": 34
+      },
+      "duration_only": {
+        "queries": 60,
+        "words": 360,
+        "per_slot": [
+          12,
+          13,
+          15,
+          5,
+          4,
+          16
+        ],
+        "exact": 0,
+        "exact_word_intervals": 9,
+        "boundary_mean_abs_frames": 2.504166666666667,
+        "max_abs_frames": 11
+      }
+    },
+    "words_reversed_vs_clean_targets": {
+      "queries": 60,
+      "words": 360,
+      "per_slot": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "exact": 60,
+      "exact_word_intervals": 134,
+      "boundary_mean_abs_frames": 0.8055555555555556,
+      "max_abs_frames": 8
+    },
+    "fourth_word_removed_vs_clean_targets": {
+      "queries": 60,
+      "words": 360,
+      "per_slot": [
+        60,
+        60,
+        60,
+        8,
+        60,
+        60
+      ],
+      "exact": 8,
+      "exact_word_intervals": 358,
+      "boundary_mean_abs_frames": 0.004166666666666667,
+      "max_abs_frames": 2
+    },
+    "no_information": {
+      "tests": 60,
+      "non_abstentions": 60
+    }
+  },
+  "timing": {
+    "limits": [
+      [
+        4,
+        78
+      ],
+      [
+        6,
+        86
+      ],
+      [
+        3,
+        66
+      ],
+      [
+        2,
+        74
+      ],
+      [
+        4,
+        94
+      ],
+      [
+        8,
+        101
+      ]
+    ],
+    "milliseconds_by_frames": {
+      "141": {
+        "runs": 12,
+        "median_ms": 7.051066499116132,
+        "p95_ms": 8.09282515083396,
+        "max_ms": 8.34335400031705,
+        "projected_3300s": 23.50360292421101
+      },
+      "248": {
+        "runs": 12,
+        "median_ms": 16.058983000220906,
+        "p95_ms": 25.32689109939383,
+        "max_ms": 26.37296799912292,
+        "projected_3300s": 61.34605537454263
+      },
+      "393": {
+        "runs": 12,
+        "median_ms": 31.48043450073601,
+        "p95_ms": 46.950617850598064,
+        "max_ms": 47.64194200106431,
+        "projected_3300s": 114.3456674265053
+      }
+    }
+  }
+}
