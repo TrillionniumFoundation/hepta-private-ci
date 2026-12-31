@@ -143,6 +143,25 @@ class MarginReadoutTests(unittest.TestCase):
             minimum_margin_patch(w, [1., 0.], 1, 1., protected_basis=[[2.], [0.]])
 
 
+
+    def test_materialized_norm_rounding_must_obey_budget(self):
+        field = np.full((2, 1), 1e16)
+        query = np.array([1.])
+        with self.assertRaisesRegex(ValueError, "materialized edit"):
+            minimum_margin_patch(field, query, 0, 3., max_update_norm=2.2)
+        left, right, info = minimum_margin_patch(
+            field, query, 0, 3., max_update_norm=3.)
+        candidate = apply_margin_patch(
+            field, left, right,
+            expected_field_sha256=info["base_field_sha256"])
+        actual = np.linalg.norm(candidate-field)
+        self.assertAlmostEqual(actual, np.sqrt(8.))
+        self.assertAlmostEqual(info["requested_update_frobenius_norm"], np.sqrt(4.5))
+        self.assertEqual(info["update_frobenius_norm"], actual)
+        self.assertEqual(info["materialized_update_frobenius_norm"], actual)
+        self.assertGreaterEqual(info["materialized_f64_margin"], 3.)
+
+
 if __name__ == "__main__":
     unittest.main()
 

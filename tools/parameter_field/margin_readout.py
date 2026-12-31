@@ -122,7 +122,8 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
     Q defines a protected column span. A complete QR resolves its complement;
     full-dimensional protection is handled exactly as a no-edit condition.
     The materialized F64 candidate is checked. Other storage formats require
-    their own consumer validation. No live model is changed by this function.
+    their own consumer validation. Both requested and materialized F64 changes
+    must obey the norm budget. No live model is changed by this function.
     """
     w = _real(field, 2, "field")
     h = _real(hidden, 1, "hidden")
@@ -168,6 +169,11 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
     if not np.isfinite(candidate).all():
         raise ValueError("materialized candidate is not finite")
     actual = _margin(candidate @ h, int(target), float(margin))
+    with np.errstate(over="ignore", invalid="ignore"):
+        materialized_delta = candidate-w
+    actual_update_norm = _norm(materialized_delta)
+    if budget is not None and actual_update_norm > budget:
+        raise ValueError("materialized edit exceeds the supplied update budget")
     protected_drift = _norm(candidate @ q-w @ q)
     return _freeze(left), _freeze(right), {
         **projection,
@@ -175,7 +181,9 @@ def minimum_margin_patch(field, hidden, target, margin, *, protected_basis=None,
         "protected_basis_columns": q.shape[1],
         "protected_basis_orthogonality_residual": orthogonality,
         "resolved_feature_norm": rho, "original_feature_norm": h_norm,
-        "update_frobenius_norm": update_norm,
+        "requested_update_frobenius_norm": update_norm,
+        "materialized_update_frobenius_norm": actual_update_norm,
+        "update_frobenius_norm": actual_update_norm,
         "materialized_f64_protected_score_drift_fro": protected_drift,
         "materialized_f64_margin": actual,
         "materialized_f64_margin_violation": max(0.0, float(margin)-actual),

@@ -92,3 +92,10 @@ f′(0)≤0，因此 τ≥0。把 g_j 降序排列，令 A={j:g_j>τ}，则
 - *AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models*, ICLR 2025。[正式论文页面](https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html)。零空间保护也是已有路线；本实现没有重跑或替代其 LLM 评估。
 
 本文完整给出本项目的目标、代数和接口，不将经典方法重新命名为新的普遍逆问题理论。
+
+
+## 实存 F64 预算补充核查
+
+当 parent 两行均为 1e16、hidden=1、目标 margin=3 时，实数最小修改为 (+1.5,−1.5)，Frobenius 范数约 2.12132；F64 物化实际变成 (+2,−2)，范数约 2.82843。只检查请求范数会错误接受 budget=2.2，尽管实际 margin=4 已满足。
+
+现在预算同时检查请求和 materialized F64 权重差，以上案例明确拒绝；budget=3 的案例仍通过。诊断新增 requested_update_frobenius_norm 与 materialized_update_frobenius_norm，update_frobenius_norm 指向实际 F64 差。独立测试包含该上舍入案例，原120个完整QP参照继续通过。F32或其他落盘格式仍须由实际消费者按实存权重另行检查。
