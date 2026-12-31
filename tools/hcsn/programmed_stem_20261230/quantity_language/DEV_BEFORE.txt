@@ -1,0 +1,15 @@
+0 盒子里原有12支铅笔,拿走3支,又放入7支。现在还剩多少支？ None 16 decline unclear_change N 1
+[('START', 'N', ('GROUP', 'START'), ()), ('OUT', 'N', ('OUT',), ()), ('UNK', 'N', (), ())] 现在还剩多少支? ('END', 'LEFT', 'ASK')
+14 After selling 4 pens, Dan now has 5 pens. How many did he have originally? None 9 decline invalid_inverse N 1
+[('UNK', 'N', ('THEN',), ()), ('HAVE', 'N', ('END', 'HAVE'), ())]  how many did he have originally? ('ASK', 'HAVE', 'START')
+16 每件售价15元，买4件，付了100元。应找回多少元？ None 40 decline unclear_change C 1
+[('UNK', 'C', ('EACH', 'PRICE'), ()), ('UNK', 'N', (), ()), ('UNK', 'C', ('PRICE',), ())] 应找回多少元? ('ASK',)
+17 一杯水300毫升，另一杯200毫升。共有多少升？ None 1/2 decline unclear_change V 1000
+[('UNK', 'V', (), ()), ('UNK', 'V', (), ())] 共有多少升? ('HAVE', 'ASK')
+18 20块糖拿走6块，后来放回3块，还剩多少块？ None 17 decline unclear_change N 1
+[('OUT', 'N', (), ('OUT',)), ('OUT', 'N', ('OUT',), ()), ('UNK', 'N', ('THEN',), ())] 还剩多少块? ('LEFT', 'ASK')
+19 A $24 shirt is discounted by 25%. How much is the final price? 6 18 percent ok C 1
+[('UNK', 'C', (), ()), ('UNK', 'R', (), ('RATIO',))]  how much is the final price? ('ASK', 'END', 'PRICE')
+25 一块硬盘容量100 GB，已用40 GB，又写入3 GB，剩余空间多少 GB？ 63 57 history ok B 1000000000
+[('CAP', 'B', ('CAP',), ()), ('USED', 'B', ('USED',), ()), ('IN', 'B', ('IN',), ())] 剩余空间多少 gb? ('LEFT', 'CAP', 'ASK')
+Counter({'right': 26, 'silent': 5, 'wrong': 2}) [0, 1, 2, 9, 12, 16, 18, 33, 37, 64, 73, 136, 199, 256, 257, 258, 265, 266, 272, 274, 288, 303, 320, 329, 393, 448]
