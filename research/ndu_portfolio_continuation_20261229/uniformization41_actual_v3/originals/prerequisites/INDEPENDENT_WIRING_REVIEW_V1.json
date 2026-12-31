@@ -1,0 +1,183 @@
+{
+  "actual_execution_authorized": false,
+  "candidate": {
+    "bytes": 4306,
+    "lines": 124,
+    "sha256": "a781861b73f64a8de0cb066a4d7b0a63a05d37c64d43094a70502532d980d8d6"
+  },
+  "checks": [
+    {
+      "finding": "Passive original 9P23R fixtures, typed bad input recipes and all INPUT_CASES bytes are persisted before candidate import.",
+      "id": "W01",
+      "source": "q_inputs",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Only passive fixture namespace is imported preseal; block_reference/reference_guard both absent and original initializer does not import them.",
+      "id": "W02",
+      "source": "q_admission; original __init__",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Exactly 9 positive and 23 actual refusals in fixed order. Returned data or real exception/work saved before checks. No candidate retry.",
+      "id": "W03",
+      "source": "q_candidate",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "23 names/codes follow true first guard order; R22 is attempts2/limit1 and R23 attempts1/deadline0 only, no late-failure coverage claim.",
+      "id": "W04",
+      "source": "q_candidate; original contract",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Exact nominal result, matrix shape/stochastic P/zero-row F, original bounds/rate/horizon, null and DENY fields, work receipt checked.",
+      "id": "W05",
+      "source": "q_checks",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "All32 saved outputs, input bytes/object, source/module identity and 64-event prefix checked before create-only CANDIDATE_SEAL and readback.",
+      "id": "W06",
+      "source": "q_run",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Second absent-reference check and persistent REFERENCE_IMPORT_BOUNDARY precede explicit block_reference import.",
+      "id": "W07",
+      "source": "q_run",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Reference receives original Q,D,h only, never candidate R/matrix/rate/Work. Fixed K64 and76000, one call per positive, zero per rejection.",
+      "id": "W08",
+      "source": "q_reference",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Matrix/interval/receipt names align. Exact per-size and by-kind operations,64 series and65 tail terms match frozen API.",
+      "id": "W09",
+      "source": "q_checks; original BlockReference",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "TV uses half-row-l1 center distance plus half row-l1 reference tail; direction uses full row-l1 plus full tail. No multiplication by N.",
+      "id": "W10",
+      "source": "q_reference.compare",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Both upper errors must be covered for PASS; otherwise INCONCLUSIVE with lower-exceeds flags. No degree/input/threshold changes or extra calls.",
+      "id": "W11",
+      "source": "q_reference; q_run",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Nine predeclared algebraic/sign anchors consume existing outputs. Additional arithmetic is host work, not new exponential/FD/AD/ref calls.",
+      "id": "W12",
+      "source": "q_anchors",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "153 candidate terms;64 candidate plus18 reference events. Candidate event-prefix hash preserved; reference totals171212/576/585.",
+      "id": "W13",
+      "source": "q_run",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Complete matrices/scalars use exact signed hexadecimal Fraction encoding with preformat width gates; tuple/list and bool/int kept in input wire.",
+      "id": "W14",
+      "source": "q_io.wire",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Fixed66 names =32candidate+9reference+9comparison+16control; additional FAILURE gives67. Literal cross-map independently checked as text/metadata.",
+      "id": "W15",
+      "source": "q_contract; budget",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Per-record/source-writer caps include attempted writes and full serialized bytes. Paper28708872 normal and28774408 withFAILURE below32MiB; each below2MiB.",
+      "id": "W16",
+      "source": "q_io.Writer; capacity",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Self bytes/files included by bounded fixed point, own SHA deferred to ECHILD collector; no preflush record claimed final success.",
+      "id": "W17",
+      "source": "q_io.manifest",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Exact source set, nominal modules, file/spec/function origin and before/after identity are wired. This review does not duplicate ROOT full29-origin mechanical gate.",
+      "id": "W18",
+      "source": "q_admission",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "First error/traceback retained through close and diagnostics. Persistent BaseException deadline remains distinct from expected TimeoutError; final flush/disarm monotonic checks present.",
+      "id": "W19",
+      "source": "q_io.Failure; q_entry",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "INCONCLUSIVE returns2 with normal evidence. Overall success requires actual exit0, noFAILURE, complete manifests and future ECHILD; no current RUN/actual authority.",
+      "id": "W20",
+      "source": "q_entry; protocol",
+      "status": "PASS_SOURCE"
+    },
+    {
+      "finding": "Fixed finite affine CTMC only. AS is per-process, aggregatefalse. HCSN/encoder/critic/calibration/fullphysicalcost remain unqualified/null.",
+      "id": "W21",
+      "source": "protocol/scope",
+      "status": "PASS_SOURCE"
+    }
+  ],
+  "decision": "PASS_SOURCE_WITH_SCOPE",
+  "freeze": {
+    "bytes": 14995,
+    "lines": 399,
+    "sha256": "4d6686c2b6acdb09831fdc1e6a14c8e36f988dc5109c481325ab98077863ec7a"
+  },
+  "full_new_runtime_read": [
+    "RUN_QUALIFICATION.py",
+    "science_repo/uniformization_qualification_v1/__init__.py",
+    "science_repo/uniformization_qualification_v1/q_contract.py",
+    "science_repo/uniformization_qualification_v1/q_io.py",
+    "science_repo/uniformization_qualification_v1/q_admission.py",
+    "science_repo/uniformization_qualification_v1/q_inputs.py",
+    "science_repo/uniformization_qualification_v1/q_checks.py",
+    "science_repo/uniformization_qualification_v1/q_candidate.py",
+    "science_repo/uniformization_qualification_v1/q_reference.py",
+    "science_repo/uniformization_qualification_v1/q_anchors.py",
+    "science_repo/uniformization_qualification_v1/q_run.py",
+    "science_repo/uniformization_qualification_v1/q_entry.py"
+  ],
+  "identity_report": {
+    "bytes": 10314,
+    "lines": 351,
+    "path": "/tmp/ndu-general-ca8ebade3ce1/uniformization_qualification_wiring_review_v1/SOURCE_IDENTITY_READBACK_V1.json",
+    "sha256": "620bf4ec97af4809c0a7d72a9a1e7dcbbfd41af8c790ef7a4de3087f8f9b5f78"
+  },
+  "limits": [
+    "No candidate/reference/fixture/AST/numerical/model/native/provider/Git call.",
+    "ROOT retains final combined mathematics, deadline, primary and outer-exit acceptance.",
+    "Late failure branches source-read only; no injected dynamic coverage.",
+    "Actual bounds may remain INCONCLUSIVE; no promise of future numerical success.",
+    "Worker/ZIP/platform caps, interpreter exact patch version and final RUN still require separate transport gate."
+  ],
+  "other_full_read": [
+    "QUALIFICATION_PROTOCOL_V1_ZH.md",
+    "OUTPUT_CAPACITY_V1_ZH.md",
+    "FREEZE_SOURCE_ONLY.py",
+    "original fixtures and contract"
+  ],
+  "partial_API_read": [
+    "original candidate core result/entry declarations",
+    "original block_reference result/admission declarations"
+  ],
+  "required_changes": [],
+  "reviewer_role": "Independent of Runtime new qualification code; author of inherited block reference. NOT independent re-review of own reference mathematics.",
+  "schema": "hepta.uniformization-qualification-independent-wiring-review.v1",
+  "target_root": "/tmp/ndu-runtime-ca8ebade3ce1/uniformization_qualification_source_v1"
+}
