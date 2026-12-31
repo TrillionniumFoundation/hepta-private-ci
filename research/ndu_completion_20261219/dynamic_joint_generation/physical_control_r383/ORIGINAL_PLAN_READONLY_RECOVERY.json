@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.cpu600-route-v5.normal-plan.readonly-recovery-after-physical-review.v1",
+  "state": "TUNNEL_UNREACHABLE_ORIGINAL_PLAN_OUTCOME_UNKNOWN",
+  "completed_source_review": {
+    "blob": "5f458e9f29092c3963b0f431797d518eea7d2dd8",
+    "bytes": 176642,
+    "sha256": "38932dbc1d2b5e6298389d0f2514e5bdc4a2dea682e2f6e9894d451cbbbf8266"
+  },
+  "observation_request": {
+    "host": "rog",
+    "limit": 128
+  },
+  "observation_count_for_this_authorization": 1,
+  "original_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected."
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "type": "http_error",
+        "code": 404,
+        "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+        "payload": {
+          "error": {
+            "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+            "type": "invalid_request_error",
+            "param": null,
+            "code": "tunnel_client_not_seen"
+          }
+        },
+        "url": "https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6b166b7780ac819184255aac0bf47d5c"
+      }
+    },
+    "isError": true
+  },
+  "original_normal_plan_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan-close-private-stage-cpu600",
+      "--request-id",
+      "ndu-r381-constructed-joint-282018-colab-sunfo-v1"
+    ],
+    "cwd": "/home/qian-qi",
+    "idempotency_key": "ndu-r381-joint-cpu600-close-plan-282018-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 720
+  },
+  "interpretation": {
+    "original_start_repeated": false,
+    "new_start_count": 0,
+    "job_id_recovered": false,
+    "next_cursor_received": false,
+    "original_plan_execution_outcome": "UNKNOWN",
+    "original_plan_artifact_sha_obtained": false,
+    "installed_route_and_after_qualification": "Prior accepted facts remain separate; no fresh production entry observation was obtained.",
+    "provider_close_issued": false,
+    "science_resubmitted": false,
+    "ledger_modified": false,
+    "next_step": "Retain the original key and first-page position; no repeated polling while the tunnel remains unavailable."
+  },
+  "previous_observation_blob": "60fd63f7bcface87f88264395a9436c824e6ef7c"
+}
