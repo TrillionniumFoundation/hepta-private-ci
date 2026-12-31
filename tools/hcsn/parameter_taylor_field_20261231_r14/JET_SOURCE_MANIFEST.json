@@ -1,21 +1,31 @@
 {
   "schema": "hepta.hcsn.r14.jet-source-manifest.v1",
-  "state": "source_and_AST_only",
+  "state": "source_and_AST_only_after_factory_identity_review",
   "files": [
     {
       "path": "tools/hcsn/parameter_taylor_field_20261231_r14/jet_core.py",
-      "bytes": 20001,
-      "sha256": "915d3008fc1988923dd9b302350d5dd6dbe93bf5976016969e48e3fbc6b4009d"
+      "bytes": 20550,
+      "sha256": "29895a9825680da3dc35aad3e7b4b6132c493bce864a7f22db6f5b2f49272476"
     },
     {
-      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/DYADIC_IMPLEMENTATION_ZH.md",
-      "bytes": 5596,
-      "sha256": "9b57e526c0fca6f7453b8263ac33d3b956aeffd20950f08fd51882804ebbd0df"
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/FACTORY_IDENTITY_REVISION.diff",
+      "bytes": 3166,
+      "sha256": "e1e6954ac490435a2922fd5d9a762ae537e7f253a2368575a377d1caded20ade"
     },
     {
-      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_AST_ONLY.json",
-      "bytes": 371,
-      "sha256": "8215e5482c23484e157e6cc0c68492457944f887c6982d10c6c3a26f6493ee57"
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/FACTORY_IDENTITY_REVISION_ZH.md",
+      "bytes": 1398,
+      "sha256": "4901a07b0272543d40682dc83e729134b710108204586260086b73e2072a894f"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_EDITOR_AST_ONLY.json",
+      "bytes": 3908,
+      "sha256": "9d2df15eac69a19f2ba5dd051ec3330d4b6c5275b99b9e9cebc3e8926f5785f8"
+    },
+    {
+      "path": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_EDITOR_AST_EXECUTION.json",
+      "bytes": 1481,
+      "sha256": "8d2733085d6509ec0606ac8cef31487b1ce5b2e7ab7ac1b19c1cc92526182a6e"
     }
   ],
   "dependencies": {
@@ -49,5 +59,11 @@
   "planned_core_multiplication_slots": 21716874,
   "planned_solves": 4,
   "planned_steps": 349,
-  "qualifier_and_runtime_wrapper_not_yet_frozen": true
+  "qualifier_and_runtime_wrapper_not_yet_frozen": true,
+  "history": {
+    "before_factory_identity_commit": "e9686aec7e92a004a3611088bd2eb4a24b40bce8",
+    "before_factory_identity_sha256": "915d3008fc1988923dd9b302350d5dd6dbe93bf5976016969e48e3fbc6b4009d",
+    "old_AST_retained": "tools/hcsn/parameter_taylor_field_20261231_r14/JET_AST_ONLY.json",
+    "math_and_scientific_limits_unchanged": true
+  }
 }
