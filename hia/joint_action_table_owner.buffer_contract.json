@@ -1,0 +1,165 @@
+{
+  "schema": "codex.hia.joint-action-table-owner-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_joint_action_table_owner",
+  "compiler_pin": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "source_bytes": 31629,
+  "source_sha256": "59359e2f03b94b869e9657f8e02b33ee4c36fd3740aaa1d2c6c952c920dd690b",
+  "source_revision": "257f999c8daaea4de5fd9050e6f1f88dc0f78ebf",
+  "integration_parent": "2a7da342bbae88232cc798973aa039947ced5567",
+  "source": {
+    "header_bytes": 16,
+    "header": [
+      "version_u64_le=1",
+      "action_count_u64_le"
+    ],
+    "max_actions": 64,
+    "key_slot_bytes": 144,
+    "key_slot": [
+      "length_u64_le in 1..128",
+      "reserved_u64_le=0",
+      "128 physical key bytes"
+    ],
+    "over_limit_encoding": "Header only; ActionLimit follows the original host checkpoint.",
+    "equality": "Exact unsigned key bytes and logical lengths, excluding padding.",
+    "complete_buffer_unchanged": true
+  },
+  "request": {
+    "bytes": 64,
+    "fields": [
+      "version=1",
+      "event",
+      "argument",
+      "reserved=0",
+      "32 digest bytes"
+    ],
+    "events": [
+      "start",
+      "checkpoint passed",
+      "prediction atom count",
+      "estimate digest",
+      "hash digest"
+    ],
+    "unused_fields_zero": true,
+    "request_prefix_unchanged": true
+  },
+  "reply": {
+    "offset": 64,
+    "bytes": 64,
+    "fields": [
+      "version=1",
+      "command",
+      "index",
+      "work",
+      "detail",
+      "count",
+      "event echo",
+      "reserved=0"
+    ],
+    "commands": {
+      "1": "checkpoint",
+      "2": "predict",
+      "3": "evaluate",
+      "4": "hash preimage",
+      "5": "complete",
+      "6": "domain error"
+    },
+    "errors": {
+      "1": "empty",
+      "2": "limit",
+      "3": "first duplicate",
+      "4": "arithmetic"
+    },
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "bytes": 16384,
+    "source_copy_offset": 64,
+    "preimage_offset": 9296,
+    "digest_offset": 11416,
+    "ownership": "Private zero-initialized caller storage, subsequently mutated only by HIA; not an authenticated or serialized external state.",
+    "validation": "Bounded version/phase/index/count, zero reserved words, exact event and copied source before writes.",
+    "max_calls": "6 * action_count + 4",
+    "terminal_replay_rejected": true
+  },
+  "returns": {
+    "128": "complete reply",
+    "4294967295": "invalid envelope or continuation; no writes"
+  },
+  "digest_preimage": "Original 53-byte prefix, count and work as big-endian u64, then ordered output digests.",
+  "owner_boundary": "HIA owns ordered uniqueness, checked work, complete scheduling, preimage assembly and completion state. Rust retains the actual predictor, entropic arithmetic, real clocks/cancellation, original digest primitive, typed admission and complete result construction. No Rust table fallback.",
+  "original_owner": {
+    "revision": "2a7da342bbae88232cc798973aa039947ced5567",
+    "git_blob": "17acd6a685cb78b9a304fcee34b5c446b8e9de1c",
+    "test_blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+    "body_retained_exactly_for_tests": true
+  },
+  "qualification": {
+    "raw_abi_and_rust_and_full_crate_are_separate": true,
+    "current_candidate": "not_executed_in_source_metadata",
+    "full_product_qualification_transferred": false,
+    "performance_qualified": false
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/joint_action_table_owner.hepta",
+      "bytes": 31629,
+      "sha256": "59359e2f03b94b869e9657f8e02b33ee4c36fd3740aaa1d2c6c952c920dd690b"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_action_table_native.rs",
+      "bytes": 10642,
+      "sha256": "6a27f3aa36f259e960170f7515b2bd007aaf74d7c49f9134faf8b704270ceb3b"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_action_table.rs",
+      "bytes": 6379,
+      "sha256": "223fe22a87cd52ac80536f862e773217a1ca30747e44c32ef222d518488b55d1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/joint_action_table_owner.rs",
+      "bytes": 548,
+      "sha256": "e684cb043b741cc183ee294f3dab63885064cedd1e126835c5cd3cafd3bd0b91"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "bytes": 842,
+      "sha256": "a5ff39e323f04d8012f38834ffd936e9f163d05e18332802a1627b84dc116ae3"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5598,
+      "sha256": "e6809d80626fe34c671fc2168a192fa7406a4172d7ab5f7d41b41dd813c86b8e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 17336,
+      "sha256": "26e7eccb74eb31ede0da2bf34c74d888bacf7480ba61458b218daa66497df107"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 29449,
+      "sha256": "9cccacfbe8b67533e23bdf8c17fa033a3d712fbf7b44b43f0bd617624c1ca951"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_action_table_native_tests.rs",
+      "bytes": 6561,
+      "sha256": "8dd56a3d7f738cab2d3f938eb5f17aea17daa32eb88fc1631afc6cdadca622ce"
+    },
+    {
+      "path": "hia/tests/test_joint_action_table_owner_abi.py",
+      "bytes": 13235,
+      "sha256": "92823f88b2f6fa523dec769e8e4360e24e0dfdfa7d8d8f225dd3e4d2422e52cd"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs",
+      "bytes": 7893,
+      "sha256": "8bfcd0893316afe6623d199f3518b842707521100c2d9a12ae69d447b7dfb460"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+      "bytes": 3472,
+      "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d"
+    }
+  ]
+}
