@@ -95,7 +95,7 @@ fn invalid_requests_and_capacity_leave_both_durable_files_unchanged() {
     let mut wrong_scope = genesis();
     wrong_scope.identity.scope_digest = digest("other scope");
     wrong_scope.seal().expect("other valid scope");
-    assert!(journal.publish(request(wrong_scope, "other operation", receipt.head_digest)).is_err());
+    assert!(journal.publish(request(wrong_scope, "operation:other-scope", receipt.head_digest)).is_err());
     assert_eq!(journal.publish(initial).expect("replay at capacity"), replayed(receipt));
     assert_eq!((bytes(&files.journal()), bytes(&files.witness())), before);
 }
