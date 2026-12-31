@@ -1,0 +1,332 @@
+{
+  "schema": "a053.interval-risk-gate.exact.v27",
+  "status": "completed",
+  "profiles": [
+    {
+      "profile": "known_high_hazard",
+      "p_bounds": [
+        "3602879701896397/4503599627370496",
+        "3602879701896397/4503599627370496"
+      ],
+      "h_bounds": [
+        "1/4",
+        "1/4"
+      ],
+      "reference_parameter_paths": 1,
+      "totals": {
+        "prefixes": 2046,
+        "containment_checks": 2046,
+        "admitted_changes": 2046,
+        "rejected_changes": 2046,
+        "accepted_risk_checks": 2046
+      },
+      "by_depth": [
+        {
+          "depth": 1,
+          "prefixes": 2,
+          "containment_checks": 2,
+          "admitted_changes": 2,
+          "rejected_changes": 2,
+          "accepted_risk_checks": 2
+        },
+        {
+          "depth": 2,
+          "prefixes": 4,
+          "containment_checks": 4,
+          "admitted_changes": 4,
+          "rejected_changes": 4,
+          "accepted_risk_checks": 4
+        },
+        {
+          "depth": 3,
+          "prefixes": 8,
+          "containment_checks": 8,
+          "admitted_changes": 8,
+          "rejected_changes": 8,
+          "accepted_risk_checks": 8
+        },
+        {
+          "depth": 4,
+          "prefixes": 16,
+          "containment_checks": 16,
+          "admitted_changes": 16,
+          "rejected_changes": 16,
+          "accepted_risk_checks": 16
+        },
+        {
+          "depth": 5,
+          "prefixes": 32,
+          "containment_checks": 32,
+          "admitted_changes": 32,
+          "rejected_changes": 32,
+          "accepted_risk_checks": 32
+        },
+        {
+          "depth": 6,
+          "prefixes": 64,
+          "containment_checks": 64,
+          "admitted_changes": 64,
+          "rejected_changes": 64,
+          "accepted_risk_checks": 64
+        },
+        {
+          "depth": 7,
+          "prefixes": 128,
+          "containment_checks": 128,
+          "admitted_changes": 128,
+          "rejected_changes": 128,
+          "accepted_risk_checks": 128
+        },
+        {
+          "depth": 8,
+          "prefixes": 256,
+          "containment_checks": 256,
+          "admitted_changes": 256,
+          "rejected_changes": 256,
+          "accepted_risk_checks": 256
+        },
+        {
+          "depth": 9,
+          "prefixes": 512,
+          "containment_checks": 512,
+          "admitted_changes": 512,
+          "rejected_changes": 512,
+          "accepted_risk_checks": 512
+        },
+        {
+          "depth": 10,
+          "prefixes": 1024,
+          "containment_checks": 1024,
+          "admitted_changes": 1024,
+          "rejected_changes": 1024,
+          "accepted_risk_checks": 1024
+        }
+      ]
+    },
+    {
+      "profile": "bounded_markov",
+      "p_bounds": [
+        "5404319552844595/9007199254740992",
+        "8106479329266893/9007199254740992"
+      ],
+      "h_bounds": [
+        "0",
+        "1/4"
+      ],
+      "reference_parameter_paths": 9,
+      "totals": {
+        "prefixes": 2046,
+        "containment_checks": 18414,
+        "admitted_changes": 48,
+        "rejected_changes": 4044,
+        "accepted_risk_checks": 432
+      },
+      "by_depth": [
+        {
+          "depth": 1,
+          "prefixes": 2,
+          "containment_checks": 18,
+          "admitted_changes": 2,
+          "rejected_changes": 2,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 2,
+          "prefixes": 4,
+          "containment_checks": 36,
+          "admitted_changes": 2,
+          "rejected_changes": 6,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 3,
+          "prefixes": 8,
+          "containment_checks": 72,
+          "admitted_changes": 2,
+          "rejected_changes": 14,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 4,
+          "prefixes": 16,
+          "containment_checks": 144,
+          "admitted_changes": 2,
+          "rejected_changes": 30,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 5,
+          "prefixes": 32,
+          "containment_checks": 288,
+          "admitted_changes": 2,
+          "rejected_changes": 62,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 6,
+          "prefixes": 64,
+          "containment_checks": 576,
+          "admitted_changes": 2,
+          "rejected_changes": 126,
+          "accepted_risk_checks": 18
+        },
+        {
+          "depth": 7,
+          "prefixes": 128,
+          "containment_checks": 1152,
+          "admitted_changes": 6,
+          "rejected_changes": 250,
+          "accepted_risk_checks": 54
+        },
+        {
+          "depth": 8,
+          "prefixes": 256,
+          "containment_checks": 2304,
+          "admitted_changes": 8,
+          "rejected_changes": 504,
+          "accepted_risk_checks": 72
+        },
+        {
+          "depth": 9,
+          "prefixes": 512,
+          "containment_checks": 4608,
+          "admitted_changes": 10,
+          "rejected_changes": 1014,
+          "accepted_risk_checks": 90
+        },
+        {
+          "depth": 10,
+          "prefixes": 1024,
+          "containment_checks": 9216,
+          "admitted_changes": 12,
+          "rejected_changes": 2036,
+          "accepted_risk_checks": 108
+        }
+      ]
+    },
+    {
+      "profile": "unrestricted_flip",
+      "p_bounds": [
+        "5404319552844595/9007199254740992",
+        "8106479329266893/9007199254740992"
+      ],
+      "h_bounds": [
+        "0",
+        "1"
+      ],
+      "reference_parameter_paths": 11,
+      "totals": {
+        "prefixes": 2046,
+        "containment_checks": 22506,
+        "admitted_changes": 2,
+        "rejected_changes": 4090,
+        "accepted_risk_checks": 22
+      },
+      "by_depth": [
+        {
+          "depth": 1,
+          "prefixes": 2,
+          "containment_checks": 22,
+          "admitted_changes": 2,
+          "rejected_changes": 2,
+          "accepted_risk_checks": 22
+        },
+        {
+          "depth": 2,
+          "prefixes": 4,
+          "containment_checks": 44,
+          "admitted_changes": 0,
+          "rejected_changes": 8,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 3,
+          "prefixes": 8,
+          "containment_checks": 88,
+          "admitted_changes": 0,
+          "rejected_changes": 16,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 4,
+          "prefixes": 16,
+          "containment_checks": 176,
+          "admitted_changes": 0,
+          "rejected_changes": 32,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 5,
+          "prefixes": 32,
+          "containment_checks": 352,
+          "admitted_changes": 0,
+          "rejected_changes": 64,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 6,
+          "prefixes": 64,
+          "containment_checks": 704,
+          "admitted_changes": 0,
+          "rejected_changes": 128,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 7,
+          "prefixes": 128,
+          "containment_checks": 1408,
+          "admitted_changes": 0,
+          "rejected_changes": 256,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 8,
+          "prefixes": 256,
+          "containment_checks": 2816,
+          "admitted_changes": 0,
+          "rejected_changes": 512,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 9,
+          "prefixes": 512,
+          "containment_checks": 5632,
+          "admitted_changes": 0,
+          "rejected_changes": 1024,
+          "accepted_risk_checks": 0
+        },
+        {
+          "depth": 10,
+          "prefixes": 1024,
+          "containment_checks": 11264,
+          "admitted_changes": 0,
+          "rejected_changes": 2048,
+          "accepted_risk_checks": 0
+        }
+      ]
+    }
+  ],
+  "total_prefixes": 6138,
+  "out_of_profile_counterexample": {
+    "observations": "++-",
+    "assumed_p": "4/5",
+    "assumed_h": "1/4",
+    "actual_p": "3/5",
+    "actual_h": "0",
+    "assumed_margin": "-129/455",
+    "actual_margin": "1/5",
+    "parent": 1,
+    "candidate": -1,
+    "wrong_profile_accepts": true,
+    "actual_risk_increase": "1/5",
+    "prerequisite_violated": "Actual process is outside the declared parameter box."
+  },
+  "python": "3.12.16",
+  "seconds": 0.9764950380013033,
+  "new_task_samples": 0,
+  "model_calls": 0,
+  "training": false,
+  "candidate_adoption": false,
+  "Owner_integration": false,
+  "scope": "Analytic conditional guarantee and exact finite arithmetic checks; no evidence that a real production process belongs to a chosen box."
+}

@@ -1,0 +1,703 @@
+{
+  "schema": "a053.R4.retained-prediction-diagnosis.v26",
+  "status": "completed",
+  "original_archive_sha256": "72f2f01c5d18858c06842d2cd09d59d456af14c2beca1b7d7be5e138efaf395c",
+  "source_commit": "93a45fc0561cd4c958dfc37cf56e2a69123aa64d",
+  "science_execution_id": "d6dba7cb-66e1-4306-81a6-1ceac0d58249",
+  "source_pins_verified": {
+    "tools/hcsn/direct_stem_20261227/program.py": {
+      "bytes": 11578,
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    "tools/hcsn/theta_memory_20261229/memory.py": {
+      "bytes": 13747,
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b"
+    },
+    "tools/hcsn/direct_stem_20261227/source_profiles.py": {
+      "bytes": 4831,
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff"
+    },
+    "tools/hcsn/foundation_20261227/artifacts.py": {
+      "bytes": 18253,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+    },
+    "tools/hcsn/direct_stem_20261227/__init__.py": {
+      "bytes": 67,
+      "sha256": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb"
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/__init__.py": {
+      "bytes": 68,
+      "sha256": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0"
+    },
+    "tools/hcsn/leased_stem_20261230/hia_kernel.py": {
+      "bytes": 8916,
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad"
+    },
+    "tools/hcsn/leased_stem_20261230/affine_step.hepta": {
+      "bytes": 14721,
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f"
+    },
+    "tools/hcsn/leased_stem_20261230/model.py": {
+      "bytes": 15362,
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b"
+    },
+    "tools/hcsn/evidence_cell_20261230/model.py": {
+      "bytes": 3556,
+      "sha256": "4304283fe9676da23cd362b2ba62e96672cb505b95c3a696665a03f55b4e61d7"
+    },
+    "tools/hcsn/clock_organ_20261230/model.py": {
+      "bytes": 12441,
+      "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6"
+    },
+    "tools/parameter_field/mergeable_readout.py": {
+      "bytes": 8210,
+      "sha256": "f5c411891252fefcfd92bcfc1de9ace67123e0fb2e8ce8ad68ade0730091c7d9"
+    },
+    "tools/parameter_field/summary_transport.py": {
+      "bytes": 9148,
+      "sha256": "6af2dbf452d6e2f81ec947b970160b3207368404532717830608d75ac30e18cf"
+    },
+    "tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz": {
+      "bytes": 6838,
+      "sha256": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187"
+    },
+    "tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz": {
+      "bytes": 6900,
+      "sha256": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316"
+    },
+    "tools/hcsn/task_edit_20261230_r2/model.py": {
+      "bytes": 8823,
+      "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599"
+    },
+    "tools/hcsn/task_edit_20261230_r2/tasks.py": {
+      "bytes": 5156,
+      "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4"
+    },
+    "tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json": {
+      "bytes": 4224,
+      "sha256": "b99df5453051634133fcd92f3e0810b7efdf8630814d56edee4580bfc49e892b"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/__init__.py": {
+      "bytes": 67,
+      "sha256": "3e7abdb93c0fc7307fe98a63f5d83512aeaf00ad129fa6b4013aa473bee41bee"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/contract.py": {
+      "bytes": 5636,
+      "sha256": "8f1f2d82189f17eac31d831b81a181625e508ea362840795a584d5c32e9d3fc5"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/run.py": {
+      "bytes": 13996,
+      "sha256": "7c7b111aca5544271af239a075b179b008a8b5161adf35598c59ee369d3b7e76"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/verify.py": {
+      "bytes": 15366,
+      "sha256": "0c6ecedd476b923aef1f1a61ae225bfdd136fcce693d727595492dfda2bb3da8"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/execute.py": {
+      "bytes": 7849,
+      "sha256": "de89597df604f370b8cd515c613d1be0d0ce73741032dcbbff1af9c1cf6ca731"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/PROTOCOL_ZH.md": {
+      "bytes": 11296,
+      "sha256": "82bf83c0d11ce5e20f7256eb533553f451249e8d2159ef1377dbbc2426898ef9"
+    },
+    "tools/hcsn/posterior_validation_20261230_r4/SOURCE_MANIFEST.json": {
+      "bytes": 9135,
+      "sha256": "f2f2777f989150f07aa87eac23733ae938d606932c2fbdace4c555f212681c05"
+    }
+  },
+  "source_pin_count": 27,
+  "field_archive_pin_verified": true,
+  "rows": 1536,
+  "independent_pairs": 768,
+  "decoded_bytes": 6486940,
+  "families": {
+    "static_iid": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 244,
+        "ewma_fast": 204,
+        "ewma_parent": 204,
+        "ewma_posterior": 226,
+        "ewma_posterior_erase_both": 236,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 198,
+        "ewma_posterior_erase_slow": 228,
+        "ewma_posterior_reset_belief": 200,
+        "ewma_slow": 256,
+        "hcsn_equal": 236,
+        "hcsn_fast": 204,
+        "hcsn_parent": 204,
+        "hcsn_posterior": 226,
+        "hcsn_posterior_erase_both": 232,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 184,
+        "hcsn_posterior_erase_slow": 228,
+        "hcsn_posterior_reset_belief": 194,
+        "hcsn_slow": 256,
+        "known_process_bayes": 256,
+        "last": 162,
+        "majority": 256,
+        "uniform": 128,
+        "unknown_bayes": 238
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 22,
+          "regressions": 0,
+          "both_correct": 204,
+          "both_wrong": 30,
+          "mean_accuracy_change_exact": "11/128",
+          "pair_delta_counts": {
+            "0": 117,
+            "1": 11
+          }
+        },
+        "ewma": {
+          "repairs": 22,
+          "regressions": 0,
+          "both_correct": 204,
+          "both_wrong": 30,
+          "mean_accuracy_change_exact": "11/128",
+          "pair_delta_counts": {
+            "0": 117,
+            "1": 11
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 226,
+          "reset_correct": 194,
+          "parent_correct": 204,
+          "reset_minus_parent_exact": "-5/128"
+        },
+        "ewma": {
+          "candidate_correct": 226,
+          "reset_correct": 200,
+          "parent_correct": 204,
+          "reset_minus_parent_exact": "-1/64"
+        }
+      }
+    },
+    "markov_iid": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 216,
+        "ewma_fast": 212,
+        "ewma_parent": 212,
+        "ewma_posterior": 210,
+        "ewma_posterior_erase_both": 66,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 60,
+        "ewma_posterior_erase_slow": 210,
+        "ewma_posterior_reset_belief": 214,
+        "ewma_slow": 168,
+        "hcsn_equal": 212,
+        "hcsn_fast": 212,
+        "hcsn_parent": 212,
+        "hcsn_posterior": 210,
+        "hcsn_posterior_erase_both": 68,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 60,
+        "hcsn_posterior_erase_slow": 208,
+        "hcsn_posterior_reset_belief": 214,
+        "hcsn_slow": 170,
+        "known_process_bayes": 212,
+        "last": 206,
+        "majority": 142,
+        "uniform": 128,
+        "unknown_bayes": 218
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 4,
+          "regressions": 6,
+          "both_correct": 206,
+          "both_wrong": 40,
+          "mean_accuracy_change_exact": "-1/128",
+          "pair_delta_counts": {
+            "0": 123,
+            "-1": 3,
+            "1": 2
+          }
+        },
+        "ewma": {
+          "repairs": 4,
+          "regressions": 6,
+          "both_correct": 206,
+          "both_wrong": 40,
+          "mean_accuracy_change_exact": "-1/128",
+          "pair_delta_counts": {
+            "0": 123,
+            "-1": 3,
+            "1": 2
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 210,
+          "reset_correct": 214,
+          "parent_correct": 212,
+          "reset_minus_parent_exact": "1/128"
+        },
+        "ewma": {
+          "candidate_correct": 210,
+          "reset_correct": 214,
+          "parent_correct": 212,
+          "reset_minus_parent_exact": "1/128"
+        }
+      }
+    },
+    "forced_iid": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 236,
+        "ewma_fast": 238,
+        "ewma_parent": 238,
+        "ewma_posterior": 238,
+        "ewma_posterior_erase_both": 2,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 90,
+        "ewma_posterior_erase_slow": 236,
+        "ewma_posterior_reset_belief": 240,
+        "ewma_slow": 120,
+        "hcsn_equal": 222,
+        "hcsn_fast": 236,
+        "hcsn_parent": 236,
+        "hcsn_posterior": 234,
+        "hcsn_posterior_erase_both": 4,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 66,
+        "hcsn_posterior_erase_slow": 234,
+        "hcsn_posterior_reset_belief": 236,
+        "hcsn_slow": 152,
+        "known_process_bayes": 256,
+        "last": 196,
+        "majority": 0,
+        "uniform": 128,
+        "unknown_bayes": 240
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 0,
+          "regressions": 2,
+          "both_correct": 234,
+          "both_wrong": 20,
+          "mean_accuracy_change_exact": "-1/128",
+          "pair_delta_counts": {
+            "0": 127,
+            "-1": 1
+          }
+        },
+        "ewma": {
+          "repairs": 2,
+          "regressions": 2,
+          "both_correct": 236,
+          "both_wrong": 16,
+          "mean_accuracy_change_exact": "0",
+          "pair_delta_counts": {
+            "0": 126,
+            "1": 1,
+            "-1": 1
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 234,
+          "reset_correct": 236,
+          "parent_correct": 236,
+          "reset_minus_parent_exact": "0"
+        },
+        "ewma": {
+          "candidate_correct": 238,
+          "reset_correct": 240,
+          "parent_correct": 238,
+          "reset_minus_parent_exact": "1/128"
+        }
+      }
+    },
+    "static_long_shift": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 238,
+        "ewma_fast": 186,
+        "ewma_parent": 186,
+        "ewma_posterior": 230,
+        "ewma_posterior_erase_both": 232,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 230,
+        "ewma_posterior_erase_slow": 232,
+        "ewma_posterior_reset_belief": 176,
+        "ewma_slow": 238,
+        "hcsn_equal": 218,
+        "hcsn_fast": 174,
+        "hcsn_parent": 174,
+        "hcsn_posterior": 232,
+        "hcsn_posterior_erase_both": 232,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 228,
+        "hcsn_posterior_erase_slow": 234,
+        "hcsn_posterior_reset_belief": 170,
+        "hcsn_slow": 238,
+        "known_process_bayes": 253,
+        "last": 158,
+        "majority": 253,
+        "uniform": 128,
+        "unknown_bayes": 244
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 64,
+          "regressions": 6,
+          "both_correct": 168,
+          "both_wrong": 18,
+          "mean_accuracy_change_exact": "29/128",
+          "pair_delta_counts": {
+            "1": 32,
+            "0": 93,
+            "-1": 3
+          }
+        },
+        "ewma": {
+          "repairs": 50,
+          "regressions": 6,
+          "both_correct": 180,
+          "both_wrong": 20,
+          "mean_accuracy_change_exact": "11/64",
+          "pair_delta_counts": {
+            "1": 25,
+            "0": 100,
+            "-1": 3
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 232,
+          "reset_correct": 170,
+          "parent_correct": 174,
+          "reset_minus_parent_exact": "-1/64"
+        },
+        "ewma": {
+          "candidate_correct": 230,
+          "reset_correct": 176,
+          "parent_correct": 186,
+          "reset_minus_parent_exact": "-5/128"
+        }
+      }
+    },
+    "markov_high_hazard": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 170,
+        "ewma_fast": 196,
+        "ewma_parent": 196,
+        "ewma_posterior": 188,
+        "ewma_posterior_erase_both": 88,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 76,
+        "ewma_posterior_erase_slow": 188,
+        "ewma_posterior_reset_belief": 194,
+        "ewma_slow": 154,
+        "hcsn_equal": 196,
+        "hcsn_fast": 196,
+        "hcsn_parent": 196,
+        "hcsn_posterior": 184,
+        "hcsn_posterior_erase_both": 82,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 68,
+        "hcsn_posterior_erase_slow": 188,
+        "hcsn_posterior_reset_belief": 192,
+        "hcsn_slow": 158,
+        "known_process_bayes": 196,
+        "last": 196,
+        "majority": 154,
+        "uniform": 128,
+        "unknown_bayes": 188
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 4,
+          "regressions": 16,
+          "both_correct": 180,
+          "both_wrong": 56,
+          "mean_accuracy_change_exact": "-3/64",
+          "pair_delta_counts": {
+            "0": 118,
+            "1": 2,
+            "-1": 8
+          }
+        },
+        "ewma": {
+          "repairs": 4,
+          "regressions": 12,
+          "both_correct": 184,
+          "both_wrong": 56,
+          "mean_accuracy_change_exact": "-1/32",
+          "pair_delta_counts": {
+            "0": 120,
+            "1": 2,
+            "-1": 6
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 184,
+          "reset_correct": 192,
+          "parent_correct": 196,
+          "reset_minus_parent_exact": "-1/64"
+        },
+        "ewma": {
+          "candidate_correct": 188,
+          "reset_correct": 194,
+          "parent_correct": 196,
+          "reset_minus_parent_exact": "-1/128"
+        }
+      }
+    },
+    "double_switch": {
+      "rows": 256,
+      "independent_pairs": 128,
+      "model_correct_counts": {
+        "clock_gate": 232,
+        "ewma_fast": 236,
+        "ewma_parent": 236,
+        "ewma_posterior": 236,
+        "ewma_posterior_erase_both": 24,
+        "ewma_posterior_erase_both_reset_belief": 128,
+        "ewma_posterior_erase_fast": 70,
+        "ewma_posterior_erase_slow": 236,
+        "ewma_posterior_reset_belief": 236,
+        "ewma_slow": 168,
+        "hcsn_equal": 230,
+        "hcsn_fast": 236,
+        "hcsn_parent": 236,
+        "hcsn_posterior": 236,
+        "hcsn_posterior_erase_both": 32,
+        "hcsn_posterior_erase_both_reset_belief": 128,
+        "hcsn_posterior_erase_fast": 72,
+        "hcsn_posterior_erase_slow": 236,
+        "hcsn_posterior_reset_belief": 236,
+        "hcsn_slow": 176,
+        "known_process_bayes": 256,
+        "last": 206,
+        "majority": 139,
+        "uniform": 128,
+        "unknown_bayes": 250
+      },
+      "primary_comparisons": {
+        "hcsn": {
+          "repairs": 0,
+          "regressions": 0,
+          "both_correct": 236,
+          "both_wrong": 20,
+          "mean_accuracy_change_exact": "0",
+          "pair_delta_counts": {
+            "0": 128
+          }
+        },
+        "ewma": {
+          "repairs": 0,
+          "regressions": 0,
+          "both_correct": 236,
+          "both_wrong": 20,
+          "mean_accuracy_change_exact": "0",
+          "pair_delta_counts": {
+            "0": 128
+          }
+        }
+      },
+      "belief_reset_comparison": {
+        "hcsn": {
+          "candidate_correct": 236,
+          "reset_correct": 236,
+          "parent_correct": 236,
+          "reset_minus_parent_exact": "0"
+        },
+        "ewma": {
+          "candidate_correct": 236,
+          "reset_correct": 236,
+          "parent_correct": 236,
+          "reset_minus_parent_exact": "0"
+        }
+      }
+    }
+  },
+  "high_hazard": {
+    "rows": 256,
+    "independent_pairs": 128,
+    "p_exact_source_f64": "3602879701896397/4503599627370496",
+    "h_exact": "1/4",
+    "oriented_margin_lower_exact": "450359962737050/3152519739159347",
+    "oriented_margin_upper_exact": "1651319863369182/1951559838527215",
+    "observed_min_margin_rounded": 0.2586475222876606,
+    "observed_max_margin_rounded": 0.8081429668754497,
+    "known_process_bayes_last_disagreements": 0,
+    "models": {
+      "hcsn_parent": {
+        "disagreements_with_last": 36,
+        "repairs_vs_last": 18,
+        "losses_vs_last": 18,
+        "disagreement_fraction_exact": "9/64",
+        "observed_accuracy_change_vs_last_exact": "0",
+        "sample_conditional_excess_risk_lower_exact": "2733034734555827/72057594037927936",
+        "sample_conditional_excess_risk_upper_exact": "10932138938223317/288230376151711744",
+        "sample_conditional_excess_risk_interval": [
+          0.037928476117552276,
+          0.037928476117552304
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "2026619832316725/100880631653099104",
+          "7430939385161319/62449914832870880"
+        ]
+      },
+      "ewma_parent": {
+        "disagreements_with_last": 36,
+        "repairs_vs_last": 18,
+        "losses_vs_last": 18,
+        "disagreement_fraction_exact": "9/64",
+        "observed_accuracy_change_vs_last_exact": "0",
+        "sample_conditional_excess_risk_lower_exact": "2733034734555827/72057594037927936",
+        "sample_conditional_excess_risk_upper_exact": "10932138938223317/288230376151711744",
+        "sample_conditional_excess_risk_interval": [
+          0.037928476117552276,
+          0.037928476117552304
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "2026619832316725/100880631653099104",
+          "7430939385161319/62449914832870880"
+        ]
+      },
+      "hcsn_posterior": {
+        "disagreements_with_last": 52,
+        "repairs_vs_last": 20,
+        "losses_vs_last": 32,
+        "disagreement_fraction_exact": "13/64",
+        "observed_accuracy_change_vs_last_exact": "-3/64",
+        "sample_conditional_excess_risk_lower_exact": "43594129652090881/576460752303423488",
+        "sample_conditional_excess_risk_upper_exact": "43594129652090907/576460752303423488",
+        "sample_conditional_excess_risk_interval": [
+          0.07562376012225869,
+          0.07562376012225873
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "2927339757790825/100880631653099104",
+          "10733579111899683/62449914832870880"
+        ]
+      },
+      "ewma_posterior": {
+        "disagreements_with_last": 48,
+        "repairs_vs_last": 20,
+        "losses_vs_last": 28,
+        "disagreement_fraction_exact": "3/16",
+        "observed_accuracy_change_vs_last_exact": "-1/32",
+        "sample_conditional_excess_risk_lower_exact": "9816145805593059/144115188075855872",
+        "sample_conditional_excess_risk_upper_exact": "9816145805593065/144115188075855872",
+        "sample_conditional_excess_risk_interval": [
+          0.0681131942902942,
+          0.06811319429029422
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "675539944105575/25220157913274776",
+          "2476979795053773/15612478708217720"
+        ]
+      },
+      "unknown_bayes": {
+        "disagreements_with_last": 24,
+        "repairs_vs_last": 8,
+        "losses_vs_last": 16,
+        "disagreement_fraction_exact": "3/32",
+        "observed_accuracy_change_vs_last_exact": "-1/32",
+        "sample_conditional_excess_risk_lower_exact": "24039333712643711/576460752303423488",
+        "sample_conditional_excess_risk_upper_exact": "24039333712643723/576460752303423488",
+        "sample_conditional_excess_risk_interval": [
+          0.04170159653816374,
+          0.041701596538163764
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "675539944105575/50440315826549552",
+          "2476979795053773/31224957416435440"
+        ]
+      },
+      "clock_gate": {
+        "disagreements_with_last": 66,
+        "repairs_vs_last": 20,
+        "losses_vs_last": 46,
+        "disagreement_fraction_exact": "33/128",
+        "observed_accuracy_change_vs_last_exact": "-13/128",
+        "sample_conditional_excess_risk_lower_exact": "68022260147413359/576460752303423488",
+        "sample_conditional_excess_risk_upper_exact": "4251391259213337/36028797018963968",
+        "sample_conditional_excess_risk_interval": [
+          0.11799981156671954,
+          0.1179998115667196
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "7430939385161325/201761263306198208",
+          "27246777745591503/124899829665741760"
+        ]
+      },
+      "hcsn_posterior_reset_belief": {
+        "disagreements_with_last": 36,
+        "repairs_vs_last": 16,
+        "losses_vs_last": 20,
+        "disagreement_fraction_exact": "9/64",
+        "observed_accuracy_change_vs_last_exact": "-1/64",
+        "sample_conditional_excess_risk_lower_exact": "5415610626424407/144115188075855872",
+        "sample_conditional_excess_risk_upper_exact": "10831221252848823/288230376151711744",
+        "sample_conditional_excess_risk_interval": [
+          0.037578347561631524,
+          0.03757834756163156
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "2026619832316725/100880631653099104",
+          "7430939385161319/62449914832870880"
+        ]
+      },
+      "ewma_posterior_reset_belief": {
+        "disagreements_with_last": 38,
+        "repairs_vs_last": 18,
+        "losses_vs_last": 20,
+        "disagreement_fraction_exact": "19/128",
+        "observed_accuracy_change_vs_last_exact": "-1/128",
+        "sample_conditional_excess_risk_lower_exact": "23097724307410797/576460752303423488",
+        "sample_conditional_excess_risk_upper_exact": "180450971151647/4503599627370496",
+        "sample_conditional_excess_risk_interval": [
+          0.040068164597705645,
+          0.04006816459770568
+        ],
+        "structural_bound_at_observed_disagreement_rate": [
+          "4278419646001975/201761263306198208",
+          "15687538702007229/124899829665741760"
+        ]
+      }
+    }
+  },
+  "scope": {
+    "new_trajectories": 0,
+    "model_calls": 0,
+    "field_changes": 0,
+    "candidate_selection": false,
+    "population_quality_proven": false,
+    "conditional_risk_uses_declared_law_only_for_diagnosis": true,
+    "hidden_scenario_routing_proposed": false,
+    "all_original_12_quality_gates_preserved": true,
+    "time_seconds": 1.0321798580007453
+  }
+}
