@@ -1,17 +1,17 @@
 {
   "schema": "hepta.decentralized-learning.r2.v18.manifest.v1",
   "state": "ACTIVE_FINAL_CI_REPAIR",
-  "cutoff_utc": "2027-01-01 10:52:53 UTC",
+  "cutoff_utc": "2027-01-01 11:23:14 UTC",
   "all_blockers_closed": false,
   "active_started_utc": "2026-12-31 13:33:04 UTC",
-  "elapsed_wall_seconds": 76789,
-  "base_research_commit": "c840f50616ed5045290a6b5c0daf3e498cd86868",
+  "elapsed_wall_seconds": 78610,
+  "base_research_commit": "f13d8aa1d8e06205f6fc59317cb23faeee9bde0a",
   "self_excluded": "R2/V18/MANIFEST.json",
   "root_identity_and_links_check": {
-    "specs": 94,
-    "bytes": 5460451,
+    "specs": 116,
+    "bytes": 7299205,
     "duplicate_or_identity_errors": [],
-    "new_relative_links": 34,
+    "new_relative_links": 46,
     "missing": []
   },
   "files": [
@@ -713,25 +713,179 @@
       "sha256": "aed0ae1b12f94426888fe9232018b7fb3971ba739d878d9a087f47004d1690e5"
     },
     {
+      "path": "R2/V18/audit/V18_PROGRESS_PUBLICATION_RECEIPT.json",
+      "encoding": "utf-8",
+      "bytes": 4745,
+      "sha": "2887d3ce506ad6173c66c071fae9f3b9db815269",
+      "sha256": "b82fa166a42706f8c9a09dafc27331ad4fe7ae78973bcc8b4f2c91b6d4e7075b"
+    },
+    {
+      "path": "R2/V18/custody/V18_PROGRESS_LIBRARY_CUSTODY.json",
+      "encoding": "utf-8",
+      "bytes": 3701,
+      "sha": "24948bd27a8e4b227d84a3bca5ecdd492d1f6325",
+      "sha256": "b12c9619d154adc358eb4a554c889d3e7579a68e5632af026a2e884fe5e89018"
+    },
+    {
+      "path": "R2/V18/source/PR8937_BAZEL_SHARED_CRATE_IDENTITY001.json",
+      "encoding": "utf-8",
+      "bytes": 79155,
+      "sha": "552b8b57f0fce6f6daad542daeff46d5e5e6feed",
+      "sha256": "fb092b8948c9a3c27a37875f6ba20b5313422254b87d4dccdc44a87ca7d448d4"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_B38_ARCHITECTURE_REQUIRED_ORIGINAL.json",
+      "encoding": "utf-8",
+      "bytes": 3227,
+      "sha": "3fd58f901340e2921947df8fddeeebd8f293813b",
+      "sha256": "29f4ee0512caac7c68b7547c62e51593dc6c18ceb19d3ec3d6331bbac8788706"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_BAZEL_SHARED_CRATE_INDEPENDENT_REVIEW.json",
+      "encoding": "utf-8",
+      "bytes": 5781,
+      "sha": "af4e93fc94df727ccebb6464f5b5c9be9929da86",
+      "sha256": "d9b4dee4b0e450321f0597b7e885d86b314434b9e29770b799b1042996af5b07"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_HIA_EXTENDED_INPUT_IMPACT.json",
+      "encoding": "utf-8",
+      "bytes": 13912,
+      "sha": "d5e01af563ef4a395b3751b6af1315cbfead4b1a",
+      "sha256": "7e370f76beb5fde25783c722a8ded362cae3dd1c87f862fedf5da41f9c913fe9"
+    },
+    {
+      "path": "R2/V18/source/PR8937_WINDOWS_MEMORY_PRIVATE_FIXTURE_CANDIDATE.json",
+      "encoding": "utf-8",
+      "bytes": 79780,
+      "sha": "5ab5eb191b5e0a263a4c4994e65e08e9e0836c14",
+      "sha256": "d9c3ccccf058422757b0d145bbb44ec7afbc7a42c4401d7bba6353d6f836eb18"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_WINDOWS_MEMORY_ORIGINAL_FAILURES.json",
+      "encoding": "utf-8",
+      "bytes": 464642,
+      "sha": "f414721a36195e7e3c469c82ae320bc74f263e00",
+      "sha256": "2e66de2e74cc73f46785d236d09039fa5aee0b5193026067010a7bc931313209"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_WINDOWS_MEMORY_DEPENDENCY_SOURCES.json",
+      "encoding": "utf-8",
+      "bytes": 318796,
+      "sha": "743379a4bc98b9a56cd3d00a5df3e8469397d259",
+      "sha256": "238233f9cf977ed1a61cedc992f677c61da8da4cb201cd1a492d47e48bdd67b2"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_WINDOWS_MEMORY_ROOT_REVIEW.json",
+      "encoding": "utf-8",
+      "bytes": 1690,
+      "sha": "29c605914dde3f24b9a402d4e87a74dd2348dd9e",
+      "sha256": "f8ce2472cb69f56f4d9877e576aa443b61357f47c0c567390628b626acaf4241"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_WINDOWS_MEMORY_BAZEL_WIRING.md",
+      "encoding": "utf-8",
+      "bytes": 1184,
+      "sha": "cdf996f022e27d278a640b79d11450a182535205",
+      "sha256": "dc2bdc72f8966957110063858488b1d505123649ff941638a6e730d4008da407"
+    },
+    {
+      "path": "R2/V18/custody/PR8937_WINDOWS_MEMORY_PRIVATE_FIXTURE_LIBRARY.json",
+      "encoding": "utf-8",
+      "bytes": 1050,
+      "sha": "cc90dd9cbdbffd9629a16266dedfbddcb9816f5f",
+      "sha256": "2fa81f309a9f5cda8a24dab2dc2e5d011b073b637bb95012480a974d2e3b6798"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_BAZEL_DOWNLOAD002_TERMINAL.json",
+      "encoding": "utf-8",
+      "bytes": 13029,
+      "sha": "d53acc178949afad0767c0903fa248378951e654",
+      "sha256": "cacb27ddd84b6c86606f012447d96cc060ad9d4564275c58afe7c0a78d5b564a"
+    },
+    {
+      "path": "R2/V18/source/PR8937_OFFICIAL_BAZEL_ACQUISITION003.json",
+      "encoding": "utf-8",
+      "bytes": 7240,
+      "sha": "728d6375c9727eba80ebb5812931e469d1d8334b",
+      "sha256": "547d1622fbcc78496582316a5dd5d4a18b6ff10f6e037d91a50329fae04c8b76"
+    },
+    {
+      "path": "R2/V18/custody/PR8937_B38_LATE_CI_LIBRARY.json",
+      "encoding": "utf-8",
+      "bytes": 969,
+      "sha": "05b65355bbf045348b3d7ced1901022f434484f9",
+      "sha256": "61fe27e184f1e4f7201f5efdc1e3d8a29d1c595b9eea4eda1b654c4b6ca0a4a8"
+    },
+    {
+      "path": "R2/V18/source/PR8937_LATE_NATIVE_FIXTURE_CANDIDATE001.json",
+      "encoding": "utf-8",
+      "bytes": 21080,
+      "sha": "f5b41655c1f9311cd4169e090469a2c820bca811",
+      "sha256": "524d93135539aed718ec0bd9a1af01cab49fb5aa5f23621f73693fbb38c146d2"
+    },
+    {
+      "path": "R2/V18/source/PR8937_MEMORY_WORKSPACE_NAME_CORRECTION005.json",
+      "encoding": "utf-8",
+      "bytes": 16044,
+      "sha": "45d0a82362ef1f638aa74b3de627eb9597d83793",
+      "sha256": "8f255fceb1ee0fde78930ba543aba960dada8ad488051a2b1468000be5425f1b"
+    },
+    {
+      "path": "R2/V18/actual/PR8937_CARGO_SYNC004_FAILED.json",
+      "encoding": "utf-8",
+      "bytes": 62873,
+      "sha": "d187e02d562e79379e52013c8795a86622470979",
+      "sha256": "d1fc32acbeef0a3c583e83e8ef7cebe5d1a12eeee776543ca1dcf1115c1191a5"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_LATE_CI_ROOT_REVIEW001.json",
+      "encoding": "utf-8",
+      "bytes": 451356,
+      "sha": "51d68bf3cb2831865e9bd50e18aad5e06449980e",
+      "sha256": "a2a3cacebb37a1f88cff312924acaab556d1999d7de8ee34ce1a69b6c4a7824a"
+    },
+    {
+      "path": "R2/V18/audit/PR8937_MEMORY_WORKSPACE_NAME_ROOT_REVIEW.json",
+      "encoding": "utf-8",
+      "bytes": 37300,
+      "sha": "65efcfc98749e9689e794d937870c44336740ea7",
+      "sha256": "3c99226414202113484911a880cf19f7f951059d53911bb678cf6442279cdf14"
+    },
+    {
+      "path": "R2/V18/actual/PR8937_CARGO_SYNC005_COMPLETE.json",
+      "encoding": "utf-8",
+      "bytes": 247218,
+      "sha": "767938a9ed5d3c1ce1fc9746793d9172e3dedc32",
+      "sha256": "876d504f1e189176e7766b4040da08675f7798989b9a56a178b827b8c99a7d6f"
+    },
+    {
+      "path": "R2/V18/actual/PR8937_OFFICIAL_BAZEL003_TOOL_ACQUISITION.json",
+      "encoding": "utf-8",
+      "bytes": 3982,
+      "sha": "7a04fe7dcd3a6f2ff5b90258c9de18e838f43ccd",
+      "sha256": "258df5812674a058e612e7195e7544500d426b00f146bcf3eee8b8b0ea919d51"
+    },
+    {
       "path": "Hepta_Decentralized_Learning_Audit_20261231_ZH.md",
       "encoding": "utf-8",
-      "bytes": 54133,
-      "sha": "7436a8dce77c3fb536bafea6fabe843580466203",
-      "sha256": "ff7df79e6f7100dd8b6566640b911c129a74109c1c300c354eafafb11b4a3388"
+      "bytes": 59216,
+      "sha": "168ef1ef56f2a452f763c63d8094a7cb6953e561",
+      "sha256": "73bf4c0438bb3571dd1fa592bf803ca9be5759683f087fdb614ea086a0b3b072"
     },
     {
       "path": "R2/V18/REPORT_ZH.md",
       "encoding": "utf-8",
-      "bytes": 53963,
-      "sha": "8ed7fda199a8b2ccdd0f3c2f6d94265442270991",
-      "sha256": "092412ae86bab55b74c4e6048c452e5546ee6e0c22021afede12430cc4395a87"
+      "bytes": 58986,
+      "sha": "db3ad7793fc531c09bacb3e00d8f509525b1cfad",
+      "sha256": "a9376db591e2f5e415a30a3a75a78d7257034db198603b298e8b94b8cdd7a37b"
     },
     {
       "path": "R2/CURRENT_STATUS.json",
       "encoding": "utf-8",
-      "bytes": 120629,
-      "sha": "ca10a20bc70978ce3155b2e060c3aa58765d278a",
-      "sha256": "746b10365bd67a3f9388e0b600c96f76d74a1076f5d35d2f8acaf38f78585e30"
+      "bytes": 126349,
+      "sha": "ee796ed12057dc74857c42e71b11c8526ad9e8c9",
+      "sha256": "6c2ed3ae7be4e2d0db5290fdf63eb636e38bb1859c3aed930fc93610bdf9af8c"
     }
   ]
 }

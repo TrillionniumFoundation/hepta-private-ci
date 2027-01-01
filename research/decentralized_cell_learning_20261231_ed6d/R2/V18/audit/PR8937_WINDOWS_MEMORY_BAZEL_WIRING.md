@@ -1,0 +1,11 @@
+# 三文件候选001：Bazel 依赖接线只读补充
+
+候选5ab5eb191b5e0a263a4c4994e65e08e9e0836c14冻结后，额外检查固定b38原Bazel宏；不改变候选字节，不执行生成器/构建。
+
+- defs.bzl，blob92b41afaf89068ec09f34e88d951cd4073db6bfe：unit rust_test的aliases使用normal_dev=True，deps在416行调用rust_test_dependencies(..., normal_dev=True)。
+- bazel/rules/testing/rust_test_dependencies.bzl，blob140bde6995e31f11dcafaee0484e01baecb99d6c：完整已读；启用normal_dev时遍历deps与dev_deps，并分别保留*_by_platform选择。Memory的state test-only replacement不会吞掉新的path-utils平台dev依赖。
+- hepta-memory/BUILD.bazel已有unit_test_dependency_replacements，原宏仍按正常Cargo/Bazel生成的DEP_DATA取本地workspace依赖。
+
+因此本三文件候选不需要为了此测试调用添加额外手工unit_test_deps_extra；前提是正常锁与Bazel生成图确实更新，最终生成后像仍须核验。这个静态数据流结论不能替代真实Windows编译。
+
+检查范围为defs.bzl依赖/alias/测试构造相关完整代码块与rust_test_dependencies.bzl全文。0项目执行、0原生、0ref修改。

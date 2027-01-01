@@ -1,0 +1,33 @@
+{
+  "schema": "official-bazel003-actual-toolchain-only-v1",
+  "source_packet": "728d6375c9727eba80ebb5812931e469d1d8334b",
+  "original_bazel_failure": "d53acc178949afad0767c0903fa248378951e654",
+  "scope": "One official Range transfer and version probe; no repository mutation, no project compilation/tests.",
+  "timing_note": "The frozen 600s guard is checked before blocking reads (45s socket timeout), not a hard whole-transfer deadline. Actual transfer 601.152451s; version probe 3.499574s; outer 720s was not exceeded. Preserve actual timing rather than claiming <=600s.",
+  "files": [
+    {
+      "path": "RESULT.json",
+      "content": "{\n  \"schema\": \"official-bazel9.2.0-partial-delivery-continuation-v1\",\n  \"source_url\": \"https://github.com/bazelbuild/bazel/releases/download/9.2.0/bazel-9.2.0-darwin-arm64\",\n  \"expected_bytes\": 60465184,\n  \"expected_sha256\": \"dd466352a3e4d3581b8898740ee1ff208866ccbe25f8d367c5dcb950219587e6\",\n  \"outer_retries\": 0,\n  \"repository_mutation\": false,\n  \"native_project_tests\": 0,\n  \"started_unix\": 1798801906.427441,\n  \"retained_original_partial\": {\n    \"path\": \"/Users/qianqi/Library/Caches/bazelisk/downloads/_tmp/download3597071545\",\n    \"version\": [\n      16777232,\n      914437591,\n      33152,\n      1,\n      51575872,\n      1798801468799229464,\n      1798801468799229464\n    ],\n    \"bytes\": 51575872,\n    \"sha256\": \"7b647f802698a564f73b0f4a46dc022eede91c89d98fd042c3cbed79c4b5211e\"\n  },\n  \"range_request_start_unix\": 1798801906.4902809,\n  \"response\": {\n    \"status\": 206,\n    \"content_range\": \"bytes 51575872-60465183/60465184\",\n    \"content_length\": \"8889312\"\n  },\n  \"range_bytes_received\": 8889312,\n  \"range_wall_seconds\": 601.1524512090255,\n  \"actual_sha256\": \"dd466352a3e4d3581b8898740ee1ff208866ccbe25f8d367c5dcb950219587e6\",\n  \"actual_bytes\": 60465184,\n  \"version_probe\": {\n    \"argv\": [\n      \"/Users/qianqi/hepta-zbus0752-d87-ed6d/bazel-toolchain-acquisition003/bazel-9.2.0-darwin-arm64\",\n      \"--version\"\n    ],\n    \"returncode\": 0,\n    \"wall_seconds\": 3.4995739459991455,\n    \"stdout\": \"bazel 9.2.0\\n\",\n    \"stderr\": \"\"\n  },\n  \"tool_path\": \"/Users/qianqi/hepta-zbus0752-d87-ed6d/bazel-toolchain-acquisition003/bazel-9.2.0-darwin-arm64\",\n  \"path_prefix\": \"/Users/qianqi/hepta-zbus0752-d87-ed6d/bazel-toolchain-acquisition003/bin\",\n  \"result\": \"verified_official_toolchain\",\n  \"ended_unix\": 1798802511.303137\n}\n",
+      "bytes": 1723,
+      "sha256": "4fc5883569239ac237dcb998ba3e9247b5c1ef68d41cd0a453e13c757fd5da03"
+    },
+    {
+      "path": "version.stdout",
+      "content": "bazel 9.2.0\n",
+      "bytes": 12,
+      "sha256": "cb32e2494c820223b2b7424a4f5ee4276b8f94e0237b58e7ea0a938a77e2475c"
+    },
+    {
+      "path": "version.stderr",
+      "content": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "EXTERNAL_TERMINAL.json",
+      "content": "{\n  \"at_unix_ms\": 1798802511406,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d0f2d9bc-5600-548\",\n  \"launch_nonce\": \"909238cbe6db6c66fd60b9c0ba52627d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 259,\n      \"stored\": 259\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+      "bytes": 728,
+      "sha256": "0fae4594d783756f721fb5673dd80e13211166abadf2eebd839154fe538de63e"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.pr8937.windows-private-fixture.root-review.v1",
+  "status": "ACCEPTED_SOURCE_ONLY_PENDING_NEW_LOCKS_FORMAT_AND_WINDOWS_CI",
+  "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "bundle_sha": "5ab5eb191b5e0a263a4c4994e65e08e9e0836c14",
+  "whole_payload_identity_checks": 35,
+  "three_beforeimages_equal_independent_root_git_reads": true,
+  "unique_original_failed_tests": 243,
+  "original_failure_body_lines_equal": 1426,
+  "root_full_semantic_read": [
+    "Three original and candidate files; full candidate patch and report",
+    "private_state_windows_directory.rs; private_state_windows_security.rs; hepta-memory/BUILD.bazel"
+  ],
+  "root_relevant_function_read": [
+    "private_state_windows open/create entrypoints and DACL validation",
+    "sqlite_windows_security snapshot and SID helpers",
+    "cognitive_store recursive private directory preparation"
+  ],
+  "review": [
+    "Windows helper creates owner-only protected ACL for new fleet; existing objects are not repaired.",
+    "Same TempDir reuse uses OpenOrCreate and validates returned handle; later SQLite validation remains unchanged.",
+    "Both local_outcome constructions use common layout; second native-only construction is source-derived, not observed failure.",
+    "Non-Windows common layout still uses original create_dir_all; local_outcome paths become temp/fleet on all platforms.",
+    "Only explicit Windows dev dependency is added; requires real Cargo and Bazel lock generation before final batch.",
+    "No production SQLite rule, permissions, owner checks, test expected errors or business assertions weakened."
+  ],
+  "new_project_execution": 0,
+  "old_pass_inherited": false
+}
