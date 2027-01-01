@@ -1,0 +1,79 @@
+{
+  "schema": "pft.disjoint-rank-one-native88.root-dispatch-admission.v1",
+  "status": "ADMITTED_ONCE",
+  "science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
+  "source_freeze": {
+    "blob": "c5a5a06f672033b079e231e9b813d166e0d69966",
+    "bytes": 2289,
+    "sha256": "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"
+  },
+  "science_peer": {
+    "tree": "7f0a03125987116bc014c555037827904ffd55df",
+    "r1_report_blob": "5588019eb1c859d1da135655abbbb9a34b32a588",
+    "unresolved_must_fix": 0
+  },
+  "root_source_read": [
+    "gated_native_driver.py",
+    "frozen_cell_router.py",
+    "gated_native_inputs.py",
+    "gated_native_outer.py",
+    "PROTOCOL_V1.json",
+    "SOURCE_FREEZE_V1.json",
+    "complete transport template",
+    "normal requests",
+    "stage specification"
+  ],
+  "transport_peer": {
+    "agent": "/root/interval_verify",
+    "status": "STATIC_REVIEW_PASSED_NO_MUST_FIX",
+    "report_blob": null,
+    "report_preservation": "Completed independent conclusion received; full report preservation follows.",
+    "source_archive_full_identity_crc_and_member_bindings": true
+  },
+  "transport": {
+    "template_exact_expansion": true,
+    "entry_sha": "4d78674201dfa90afcfc482e2ed685b450eabe242de0d888620046b070c37ba0",
+    "entry_bytes": 237011,
+    "entry_ascii": true,
+    "under_source_cap": true,
+    "payload_chars": 209140,
+    "zip_pin": {
+      "bytes": 167312,
+      "sha256": "cbe8de1d19ba8b8345213957bcaea2e121770b7a787fab5ded307885405fdcc7"
+    },
+    "template_sha": "690c9fd503c8f4183fd9c06f72e724ed6ab27f2be68e4c5cd61ff6550c6ced2e",
+    "no_extra_payload_marker": true
+  },
+  "entry_blob": "bbf4440ac5e5c5f8b45a8607d642fde6b7970f94",
+  "requests_blob": "b02cdfd54241d04ea8e32d5090a06ae9095ae88d",
+  "stage_blob": "4bfb6a308d3e2f780678a4d0dfbf92f3e2979f8b",
+  "request_id": "pft971240-disjoint-rankone-native88-colab-v1",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "limits": {
+    "provider_wall_seconds": 600,
+    "artifact_bytes": 33554432,
+    "work_file_bytes": 1073741824,
+    "entry_cap_bytes": 262144,
+    "scientific_child_forward_cap": 88,
+    "scientific_position_cap": 1136,
+    "model_loads": 1,
+    "new_baseline_forwards": 0,
+    "new_candidate_solves": 0,
+    "weight_rounding": 0,
+    "backprop": 0,
+    "HIA_execution": 0
+  },
+  "rules": [
+    "Create-only stage and verify normal file_info exact SHA/size/mode/version before plan.",
+    "Use only the frozen normal requests: plan, same request execute, terminal/cloud-stopped observation, collect and release verification.",
+    "Follow original operation/job/key on accepted or unknown; no fresh key or automatic retry.",
+    "Retain complete scientific failures, original negative history, restoration records, raw traces and captures.",
+    "Do not change model, source, assets, profile, thresholds, geometry or candidate after observing results.",
+    "Whole-child wait4 cost and nested parent/transport costs remain separate; missing provider/monetary costs remain null.",
+    "The 64 protection cases are already exposed development cases, not fresh holdout."
+  ],
+  "actual_execution_at_admission": false,
+  "scope": "12 distinct fixed Cell patches through the original full-vocabulary head; last-token routing in a serial owned CPU model. No deployment, cross-operator adoption, broad generalization or efficiency claim."
+}

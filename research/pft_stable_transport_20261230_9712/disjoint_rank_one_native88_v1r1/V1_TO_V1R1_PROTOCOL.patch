@@ -1,0 +1,154 @@
+--- a/source/PROTOCOL_V1.json
++++ b/source/PROTOCOL_V1.json
+@@ -119,43 +119,74 @@
+     "shared_old_candidate_native_pass_does_not_transfer": true
+   },
+   "gate": {
+-    "body_layout": [
+-      {
+-        "name": "centers_i32_le",
+-        "offset": 0,
+-        "bytes": 6144,
++    "body_layout": {
++      "asset": "gate_body",
++      "bytes": 6528,
++      "record_count": 12,
++      "record_stride_bytes": 544,
++      "record_fields": [
++        {
++          "name": "prototype_hidden_f32_le",
++          "relative_offset": 0,
++          "bytes": 512,
++          "shape": [
++            128
++          ],
++          "use": "exact-byte teacher-hidden binding, then fixed Q16 center setup"
++        },
++        {
++          "name": "historical_factor_coefficients_f64_le",
++          "relative_offset": 512,
++          "bytes": 24,
++          "shape": [
++            3
++          ],
++          "use": "retained opaque bytes; no coefficient decoding or weight reconstruction"
++        },
++        {
++          "name": "radius_squared_u64_le",
++          "relative_offset": 536,
++          "bytes": 8,
++          "shape": [
++            1
++          ],
++          "use": "load exact published radius"
++        }
++      ],
++      "patch_asset": {
++        "name": "patch_bundle",
++        "bytes": 18432,
+         "shape": [
+           12,
+-          128
+-        ]
+-      },
+-      {
+-        "name": "radii_squared_u64_le",
+-        "offset": 6144,
+-        "bytes": 96,
+-        "shape": [
+-          12
+-        ]
+-      },
+-      {
+-        "name": "candidate_rows_f32_le",
+-        "offset": 6240,
+-        "bytes": 1536,
+-        "shape": [
+           3,
+           128
++        ],
++        "dtype": "f32_le",
++        "cell_stride_bytes": 1536,
++        "edited_row_ids": [
++          0,
++          2502,
++          4797
+         ]
+       }
+-    ],
++    },
+     "scale": 65536,
+     "absolute_domain_bound": 256,
+     "rounding": "exact integer ties-to-even from F32 raw word",
+     "out_of_domain": "parent route",
+     "all_12_distances_for_valid_hidden": true,
+-    "frozen_radius_squared": "floor(original nearest protected squared distance/4)",
+-    "overlap_policy": "same candidate once, no summed edits",
++    "frozen_radius_squared": "floor(min(original protected-anchor squared distance, nearest other teacher squared distance)/16); the published 12 constants are loaded unchanged",
++    "radius_source_blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
++    "overlap_policy": "zero hits selects parent; exactly one hit selects that cell's absolute three-row patch; more than one hit raises an error",
++    "route_codes": {
++      "parent": 0,
++      "cell_index_plus_one": [
++        1,
++        12
++      ]
++    },
+     "no_refit_from_new64": true,
+-    "no_radius_change": true
++    "no_radius_change_in_this_program": true
+   },
+   "resources": {
+     "normal_profile": "public-ml-600s-work1g-art32m-v1",
+@@ -187,9 +218,6 @@
+     "source_cap_applies_to_future_normal_transport_entry": true
+   },
+   "provenance": {
+-    "root_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
+-    "root_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
+-    "fixed_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
+     "original_native_source_tree": "a1d1594c72722d6c814f6f1b5180edac5e391420",
+     "retention64_source_tree": "fdfddffe27e3e3ef5edd2952b34371b7eec95172",
+     "retention64_raw_delivery_tree": "d159d0e1bb15576168e7403c8eb7f6a410fa1c5d",
+@@ -243,7 +271,10 @@
+       "blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
+       "bytes": 11398,
+       "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+-    }
++    },
++    "base_shared_gate_composition_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
++    "base_shared_gate_composition_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
++    "historical_shared_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4"
+   },
+   "setup_cost_scope": {
+     "input_file_bytes_per_complete_sweep": 59662304,
+@@ -271,13 +302,13 @@
+     "patch_words_finite_checked": 4608,
+     "factor_payload_bytes": 6528,
+     "absolute_patch_bundle_bytes": 18432,
+-    "runtime_input_payload_bytes_excluding_model_and_prior_captures": 24960,
+     "selected_head_expected_hashes_max": 4,
+     "selected_head_expected_hash_bytes_max": 103022592,
+     "parent_full_head_reference_copy_bytes": 25755648,
+     "parent_raw_for_expected_hash_bytes": 25755648,
+     "patch_numpy_tensor_views_share_storage": true,
+-    "historical_npz_decodes_are_read_only": true
++    "historical_npz_decodes_are_read_only": true,
++    "factor_and_patch_asset_bytes": 24960
+   },
+   "status": "prepared_source_only_not_dispatched",
+   "historical_shared_patch": {
+
+--- a/source/SOURCE_FREEZE_V1.json
++++ b/source/SOURCE_FREEZE_V1.json
+@@ -2,8 +2,8 @@
+   "schema": "pft.cell.disjoint-rank-one-native88.source-freeze.v1",
+   "files": {
+     "PROTOCOL_V1.json": {
+-      "bytes": 11632,
+-      "sha256": "96cbda82c037b5ef1b3c45812ce862ad6ac66b4eef5ad36b39288d331d6780bc"
++      "bytes": 12764,
++      "sha256": "b5b5970a98f21de1e3b060770e1eab91c385af14ee72291ec7fbda620d0853c1"
+     },
+     "frozen_cell_router.py": {
+       "bytes": 8822,

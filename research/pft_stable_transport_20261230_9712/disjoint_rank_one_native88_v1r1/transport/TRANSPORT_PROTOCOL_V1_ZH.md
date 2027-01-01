@@ -1,0 +1,20 @@
+# 12-patch R1：单次普通 Colab 运输合同
+
+
+本文件冻结准备合同；执行结果另存。Root准入blob7394e0c90d55997a54c3b1b2584b30f2638c3dd0。科学树d5278511c91e0349eec79582ad37341433c20c0d，R1仅协议gate及freeze修订，14其他源不变；greedy R1 peer7f0a03125987116bc014c555037827904ffd55df通过。
+
+entry237011B/SHA4d78674201dfa90afcfc482e2ed685b450eabe242de0d888620046b070c37ba0；模板27811B；ZIP167312B/cbe8de1d19ba8b8345213957bcaea2e121770b7a787fab5ded307885405fdcc7。16 STORED成员，209140字符B85。callback替换并独立行切片/B85/CRC/SHA验证；0Python执行。详细字节证据见BYTE_BUILD_VALIDATION和SOURCE_ZIP_MANIFEST。
+
+12固定资产59662304B，来源/逐项SHA见PUBLIC_INPUTS。新6528B因子+18432B绝对patch只加载；不求解、不重新取整。完整head按cell索引选择3行；teacher/free仅hidden+50301未编辑行gold，64完整父logits保护，margin≥1/1÷5000/argmax/EOS/76恢复原门不改。完整负面80–88调用；正面必须88/1136。6原NPZ只读，无baseline forward。
+
+预算及逐文件cap以STATIC_RESOURCE_LEDGER为规范组成部分：prep30s；child450/460CPU、480wall；同PID原outer500/510CPU、550alarm+5cleanup；pack10s、末阶段<595s、normal600s。AS8GiB、单核nice≥15。原outer一次main/一次child Popen，父累计CPU含准备；重叠阶段不相加，完整wait4另列，provider未知成本null。
+
+每资产create-only partial→流式字节账本→fsync→全SHA→原子admit。最多16HTTP open含model4官方redirect。无retry/安装/账户指定；partial前缀SHA留记录/工作目录，不声称归入archive。缺失或失配在model前拒绝。
+
+最多18archive成员，单项cap合计连开销23148792B；archive≤26MiB、完整OP≤512KiB，总≤27787264B<32MiB。科学24MiB及metadata1.5MiB原门不变，metadata不含logs。完整negative可完成；错误/incomplete不得completed。OP文件写失败标失败并尝试独立完整stdout，不以digest-only替代。stdout≤655360B低于既有normal8MiB容量，但实际EOF/SHA/持久化仍待collect；磁盘或终止丢失必须标retention incomplete。
+
+精确SOURCE_STAGE/NORMAL_REQUESTS为规范组成部分：新request pft971240-disjoint-rankone-native88-colab-v1；create-only0600→file_info长度/SHA/version→known-success plan→execute→terminal/cloud_stopped→collect/release。plan有--json；execute/collect无--json，collect33554432。controller plan120s、其余900s/CPU100/512MiB/nice10。UNKNOWN只原job/request/key观察，绝不新key重派。
+
+execute/collect依据已读CLI blobfb7f3662d7fa79fcbae41b2ee74ea1bdbaff1680及原准入5f5664b29718c83b7931b3009a18d0af7fc34f06；该parser片段不证明profile flag，plan profile来自原成功普通合同。最终JSON等普通I/O仍受normal600s边界，不虚构更强强制终止。
+
+完整回执/partial/失败及科学原件按实际SHA保全。public科学材料与含账户/session的原collection回执分开；public仓文件名.private不构成私有访问控制。无新资格/旧UNKNOWN重放；Root负责ref。

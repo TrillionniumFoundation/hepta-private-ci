@@ -1,0 +1,16 @@
+{
+  "schema": "pft.preservation-capacity.theory-r1-delta.v1",
+  "original_blob": "c67db732837ae22cb3477173e67b8048dc1e7a43",
+  "reason": "Independent mathematical review requested explicit action convention/optimization domain and a real symmetric matrix before orthogonal spectral projection.",
+  "replacements": [
+    {
+      "old": "若U=∫₀ᵀu_tdt且T>0，平方可积控制的最小动作能量为||U*||²_F/T，由u_t=U*/T取得。",
+      "new": "固定T>0，令U=∫₀ᵀu_tdt、J(u)=∫₀ᵀ||u_t||²_Fdt；在所有满足UH=0、UK=R的L²控制中共同优化终端U与路径。最小动作能量为||U*||²_F/T，由u_t=U*/T取得。若终端U已经预先固定，则最小值为||U||²_F/T；若动作另采用1/2系数，最小值相应除以2。"
+    },
+    {
+      "old": "右侧第一项可对C_hat作谱分解。ξ须由另行误差分析或验证得到，不能默认0；经验二阶矩亦不等于未见分布的总体二阶矩。",
+      "new": "用于实正交谱投影的估计矩阵须为实对称。若原C_hat不对称，先令S=(C_hat+C_hatᵀ)/2；因C实对称，||C−S||₂≤ξ且tr(U C_hat Uᵀ)=tr(U S Uᵀ)，再对S应用谱界。ξ须由另行误差分析或验证得到，不能默认0；经验二阶矩亦不等于未见分布的总体二阶矩。"
+    }
+  ],
+  "scientific_execution": false
+}

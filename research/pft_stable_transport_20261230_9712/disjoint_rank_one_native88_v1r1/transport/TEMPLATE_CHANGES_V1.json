@@ -1,0 +1,70 @@
+{
+  "schema": "pft.disjoint-rank-one-native88.transport-delta.v1",
+  "base_template": {
+    "blob": "044edd439a509aa2f977e72fb98723e50268837d",
+    "bytes": 27486,
+    "sha256": "23adab89e57005be96975fcfd6b0c47d1908196d42fb47b044f65dc748b7bb74"
+  },
+  "changes": [
+    {
+      "before": "\"\"\"Frozen Cell gated-native88 public transport; one fixed scientific child.\"\"\"",
+      "after": "\"\"\"Disjoint twelve-patch native88 public transport; one fixed scientific child.\"\"\""
+    },
+    {
+      "before": "TASK = \"pft971240_cell_gated_native88_v1\"",
+      "after": "TASK = \"pft971240_disjoint_rankone_native88_v1\""
+    },
+    {
+      "before": "REQUEST_ID = \"pft971240-cell-gated-native88-colab-v1\"",
+      "after": "REQUEST_ID = \"pft971240-disjoint-rankone-native88-colab-v1\""
+    },
+    {
+      "before": "FREEZE_SHA = \"8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0\"",
+      "after": "FREEZE_SHA = \"3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46\""
+    },
+    {
+      "before": "\"gate_body\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/cell_gated_parameter_field_v1/actual_v1/CELL_FIELD_BODY_V1.bin\",",
+      "after": "\"gate_body\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/de29efa5e6ae428413415101b961ac11abbebbf4/research/pft_stable_transport_20261230_9712/disjoint_cell_factor_codec_v1/FACTOR_PAYLOAD_V1.bin\",\n    \"patch_bundle\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/82d420463848a317f4f77ad3a47df0bcb603ad75/research/pft_stable_transport_20261230_9712/disjoint_local_rank_one_v1/LOCAL_ABSOLUTE_ROWS_F32_LE.bin\","
+    },
+    {
+      "before": "ORDER = (\"gate_body\",",
+      "after": "ORDER = (\"gate_body\", \"patch_bundle\","
+    },
+    {
+      "before": "len(PAYLOAD) == 193624",
+      "after": "len(PAYLOAD) == 209140"
+    },
+    {
+      "before": "\"bytes\": 2276, \"sha256\": FREEZE_SHA",
+      "after": "\"bytes\": 2289, \"sha256\": FREEZE_SHA",
+      "count": 2
+    },
+    {
+      "before": "sum(x.file_size for x in entries) == 152853",
+      "after": "sum(x.file_size for x in entries) == 165266"
+    },
+    {
+      "before": "pft.cell.gated-native88.",
+      "after": "pft.cell.disjoint-rank-one-native88.",
+      "count": 3
+    },
+    {
+      "before": "\"User-Agent\": \"HeptaRuntime-cell-gated-native88-v1\"",
+      "after": "\"User-Agent\": \"HeptaRuntime-disjoint-rankone-native88-v1\""
+    },
+    {
+      "before": "== 59645120,",
+      "after": "== 59662304,"
+    },
+    {
+      "before": "\"gated_native88_frozen_outer\"",
+      "after": "\"disjoint_rankone_native88_frozen_outer\""
+    },
+    {
+      "before": "\"unchanged; this acquisition belongs only to the new gated-native88 request\"",
+      "after": "\"unchanged; this acquisition belongs only to the new disjoint-rankone-native88 request\""
+    }
+  ],
+  "payload_insertion": "callback replacement; independently read final assignment and decode; never replacement-string interpolation",
+  "science_entry_executed": false
+}

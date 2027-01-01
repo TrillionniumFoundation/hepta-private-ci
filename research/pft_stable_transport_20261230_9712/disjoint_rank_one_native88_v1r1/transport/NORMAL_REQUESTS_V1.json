@@ -1,0 +1,93 @@
+{
+  "schema": "pft.disjoint-rank-one-native88.normal-requests.v1",
+  "status": "prepared_not_dispatched",
+  "request_id": "pft971240-disjoint-rankone-native88-colab-v1",
+  "source_identity": {
+    "bytes": 237011,
+    "sha256": "4d78674201dfa90afcfc482e2ed685b450eabe242de0d888620046b070c37ba0"
+  },
+  "source_git_blob": "bbf4440ac5e5c5f8b45a8607d642fde6b7970f94",
+  "plan": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--request-id",
+      "pft971240-disjoint-rankone-native88-colab-v1",
+      "--source",
+      "/home/qian-qi/pft971240-disjoint-rankone-native88-colab-v1.py",
+      "--artifact",
+      "pft971240_disjoint_rankone_native88_v1/OPERATOR_RESULT.json",
+      "--artifact",
+      "pft971240_disjoint_rankone_native88_v1/RESULTS_ARCHIVE.zip",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1",
+      "--json"
+    ],
+    "idempotency_key": "pft971240-disjoint-rankone-native88-plan-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "execute": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "timeout_seconds": 900,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "args": [
+      "execute",
+      "--request-id",
+      "pft971240-disjoint-rankone-native88-colab-v1"
+    ],
+    "idempotency_key": "pft971240-disjoint-rankone-native88-execute-v1"
+  },
+  "collect": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "timeout_seconds": 900,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "args": [
+      "collect",
+      "--request-id",
+      "pft971240-disjoint-rankone-native88-colab-v1",
+      "--max-bytes",
+      "33554432"
+    ],
+    "idempotency_key": "pft971240-disjoint-rankone-native88-collect-v1"
+  },
+  "required_profile": "public-ml-600s-work1g-art32m-v1",
+  "required_profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "sequence": [
+    "create-only stage and file_info exact size/SHA/mode/version",
+    "known successful plan",
+    "same request execute",
+    "known remote terminal and cloud_stopped",
+    "same request collect including terminal failure",
+    "full artifacts/log EOF/cursor/SHA and release confirmation"
+  ],
+  "automatic_retry": false,
+  "account_override": false,
+  "profile_override": false,
+  "unknown_action": "retain original operation/job/request/key; normal status/read only; no new dispatch",
+  "provenance": {
+    "prior_successful_transport_plan_blob": "82fbe60ba192909e2403519b33740cf98927c066",
+    "prior_root_admission_blob": "5f5664b29718c83b7931b3009a18d0af7fc34f06",
+    "execute_collect_parser_blob": "fb7f3662d7fa79fcbae41b2ee74ea1bdbaff1680",
+    "parser_profile_flag_claim": false,
+    "profile_flag_source": "prior successful normal-profile plan and Root's fixed profile contract, not the older parser excerpt",
+    "controller_limits": "same explicitly declared limits used for the completed gated-native88 request; not a model quota increase"
+  },
+  "new_readiness_probe": false,
+  "new_model_or_cloud_dispatch": false
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "pft.rankone-native88.normal-rejection.public.v1",
+  "status": "INFRASTRUCTURE_REJECTION_NOT_SCIENCE_FAILURE",
+  "admission_blob": "7394e0c90d55997a54c3b1b2584b30f2638c3dd0",
+  "transport_tree": "8353c16ca79f19f164c4d921c10dc251d7679059",
+  "science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
+  "request_id": "pft971240-disjoint-rankone-native88-colab-v1",
+  "source": {
+    "blob": "bbf4440ac5e5c5f8b45a8607d642fde6b7970f94",
+    "bytes": 237011,
+    "sha256": "4d78674201dfa90afcfc482e2ed685b450eabe242de0d888620046b070c37ba0",
+    "create_only_mode_0600_and_independent_file_info": true
+  },
+  "plan": {
+    "controller_exit": 0,
+    "state": "PLANNED",
+    "evaluation_elapsed_seconds": 18.504,
+    "stdout_bytes": 4034,
+    "stdout_sha256": "07ffe9fd21320c81b68407e3342345e00e8d53f2c070ba1d6a6969cd6991ee6c",
+    "stderr_bytes": 0,
+    "complete_durable": true
+  },
+  "execute": {
+    "controller_exit": 0,
+    "router_state": "REJECTED",
+    "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "outcome": {
+      "compute_succeeded": false,
+      "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+      "provider_terminal_state": "not_dispatched",
+      "resource_released": false
+    },
+    "reservation_disposition": "released_not_dispatched",
+    "owned_runtime": false,
+    "owned_kernel": false,
+    "runtime_submit_attempts": 0,
+    "kernel_submit_attempts": 0,
+    "stdout_bytes": 6060,
+    "stdout_sha256": "4725fdea3bbf406f388d9b94393e959b0f11f3fd986c1df55776dbcc5bfcf8df",
+    "stderr_bytes": 0,
+    "complete_durable": true
+  },
+  "science": {
+    "entry_calls": 0,
+    "model_loads": 0,
+    "forwards": 0,
+    "results_available": false
+  },
+  "collect": {
+    "calls": 0,
+    "cloud_execution_stopped_observation": null,
+    "reason": "not_dispatched ownership refusal; no task-owned scientific runtime; reservation release is not runtime release"
+  },
+  "automatic_retry": false,
+  "account_override": false,
+  "non_owned_runtime_touched": false,
+  "cost": {
+    "controller_cpu_seconds": null,
+    "controller_peak_rss_bytes": null,
+    "provider_currency_cost": null,
+    "readiness_allocation_attempt_overhead_exists": true
+  },
+  "private_retention": {
+    "bytes": 57982,
+    "sha256": "714ec2061c41b566c033074fef4dc0f30e2df730cae8bfeeec3e8b7f1cccbf4b",
+    "Library_saved": true,
+    "xattrs_and_local_byte_readback": true
+  },
+  "raw_account_endpoint_session_fields_omitted": true,
+  "projection_not_raw_receipt": true
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "pft.disjoint-rank-one-native88.r1-static-delta-peer.v1",
+  "prior_source_tree": "fafeb6566aa68f948370f13589ea2db1591a0c6e",
+  "source_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
+  "prior_peer_tree": "934d642fc410d7aecc1639cf5cc3a9c3598dcecd",
+  "result": "protocol_must_fix_closed_no_remaining_static_blocker_in_reviewed_scope",
+  "checks": {
+    "diff_checks": [
+      {
+        "path": "source/PROTOCOL_V1.json",
+        "hunks": 4,
+        "exact_output_matches": true
+      },
+      {
+        "path": "source/SOURCE_FREEZE_V1.json",
+        "hunks": 1,
+        "exact_output_matches": true
+      }
+    ],
+    "source_blob_changes": [
+      {
+        "path": "PROTOCOL_V1.json",
+        "old_blob": "737ef366e7c856a0a62081370c55692c8c4f0661",
+        "new_blob": "7278114ea782908e7a6dc119c0b42d09fc948aa3",
+        "unchanged": false
+      },
+      {
+        "path": "SOURCE_FREEZE_V1.json",
+        "old_blob": "73a9f4916220ab7fc9f08d73da493e20c604c22d",
+        "new_blob": "c5a5a06f672033b079e231e9b813d166e0d69966",
+        "unchanged": false
+      },
+      {
+        "path": "frozen_cell_router.py",
+        "old_blob": "7b4b2139595ca1a4906a2f638599667f7a79ea13",
+        "new_blob": "7b4b2139595ca1a4906a2f638599667f7a79ea13",
+        "unchanged": true
+      },
+      {
+        "path": "gated_native_driver.py",
+        "old_blob": "158c69441f81a33c2ff9f20430a97dc46ce2022e",
+        "new_blob": "158c69441f81a33c2ff9f20430a97dc46ce2022e",
+        "unchanged": true
+      },
+      {
+        "path": "gated_native_inputs.py",
+        "old_blob": "dc78426a5b2b1a69e815f404cef34beb8e683958",
+        "new_blob": "dc78426a5b2b1a69e815f404cef34beb8e683958",
+        "unchanged": true
+      },
+      {
+        "path": "gated_native_outer.py",
+        "old_blob": "da73a7a59707cb2e63d466107a34679949287145",
+        "new_blob": "da73a7a59707cb2e63d466107a34679949287145",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/config.json",
+        "old_blob": "d79c7e3f60eb0966575057b690330e3d6d4fcd5c",
+        "new_blob": "d79c7e3f60eb0966575057b690330e3d6d4fcd5c",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/data/SOFTWARE_LOCK.json",
+        "old_blob": "8a398b5f83aaf0986ca23bb643cdf9398d6e1361",
+        "new_blob": "8a398b5f83aaf0986ca23bb643cdf9398d6e1361",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/greedy_io.py",
+        "old_blob": "e3b6a786e8611536138537dbd2aea513ef263a4b",
+        "new_blob": "e3b6a786e8611536138537dbd2aea513ef263a4b",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/greedy_loader_compat.py",
+        "old_blob": "e4d2651c7996ce593fbaa03220e02e0db78bf488",
+        "new_blob": "e4d2651c7996ce593fbaa03220e02e0db78bf488",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/kl_io.py",
+        "old_blob": "a6b44b0c0716611f48b76a41c03c6736d2d1a208",
+        "new_blob": "a6b44b0c0716611f48b76a41c03c6736d2d1a208",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/kl_metrics.py",
+        "old_blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a",
+        "new_blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/kl_native.py",
+        "old_blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97",
+        "new_blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/retention64_inputs.py",
+        "old_blob": "7b715a84768833573b395c9d6cb9b824f8104383",
+        "new_blob": "7b715a84768833573b395c9d6cb9b824f8104383",
+        "unchanged": true
+      },
+      {
+        "path": "reuse/science/retention64_metrics.py",
+        "old_blob": "ed36c5c0c50ac892527d1b2114b4b6e786cd94ff",
+        "new_blob": "ed36c5c0c50ac892527d1b2114b4b6e786cd94ff",
+        "unchanged": true
+      },
+      {
+        "path": "wire_process_cleanup_v2.py",
+        "old_blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+        "new_blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+        "unchanged": true
+      }
+    ],
+    "freeze_checks": [
+      {
+        "path": "PROTOCOL_V1.json",
+        "pass": true
+      },
+      {
+        "path": "frozen_cell_router.py",
+        "pass": true
+      },
+      {
+        "path": "gated_native_driver.py",
+        "pass": true
+      },
+      {
+        "path": "gated_native_inputs.py",
+        "pass": true
+      },
+      {
+        "path": "gated_native_outer.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/config.json",
+        "pass": true
+      },
+      {
+        "path": "reuse/data/SOFTWARE_LOCK.json",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/greedy_io.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/greedy_loader_compat.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/kl_io.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/kl_metrics.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/kl_native.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/retention64_inputs.py",
+        "pass": true
+      },
+      {
+        "path": "reuse/science/retention64_metrics.py",
+        "pass": true
+      },
+      {
+        "path": "wire_process_cleanup_v2.py",
+        "pass": true
+      }
+    ],
+    "protocol": {
+      "bytes": 12764,
+      "sha256": "b5b5970a98f21de1e3b060770e1eab91c385af14ee72291ec7fbda620d0853c1"
+    },
+    "freeze": {
+      "bytes": 2289,
+      "sha256": "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"
+    },
+    "diff": {
+      "bytes": 5295,
+      "sha256": "68d5c3b758a474ec252218660d5957798456b03156cfdbfe6dafbafda7fb2b6d"
+    }
+  },
+  "report": {
+    "bytes": 3434,
+    "sha256": "a7d25512d9d24dd10017ee0b09839bc9d5db7a255c389339f5eb64229ea99feb"
+  },
+  "science_execution": 0,
+  "source_import": 0,
+  "git_ref_mutations": 0
+}

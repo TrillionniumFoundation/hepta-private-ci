@@ -1,0 +1,61 @@
+{
+  "schema": "pft.protected-hidden-rank128.root-static-review.v1",
+  "status": "STATIC_REVIEW_PASSED_PENDING_STAGER_PEER",
+  "source_tree": "9da902b6483f5c2a70e65496b4cf44e2c34ef895",
+  "read_coverage": {
+    "core_full_lines": 405,
+    "runner_full_lines": 155,
+    "theory_full": true,
+    "protocol_full": true,
+    "freeze_full": true,
+    "input_raw_metadata_only": true
+  },
+  "source_bindings": {
+    "source/rank128_core.py": {
+      "bytes": 18710,
+      "sha256": "763c74ccc3d99ab7d7a1928e28bd7fb2a290f52719531c7f9480b21f12ad51bf"
+    },
+    "source/run_rank128.py": {
+      "bytes": 7154,
+      "sha256": "f057816be3207c74c2cfbc3b6d8b200eff224a4d442dc1c33bc35ebe38e554c0"
+    },
+    "input/INPUT.json": {
+      "bytes": 95559,
+      "sha256": "04756c8354112a3c43253864760d30a3c1b3a204e5f4739f62f8f20e866add04"
+    }
+  },
+  "findings": [
+    {
+      "topic": "F32 conversion",
+      "conclusion": "Full integer scale2^149 and separate byte-field modular powers path match the finite binary32 formula; powers cover exponent254 and explicit integer bound277."
+    },
+    {
+      "topic": "elimination witness",
+      "conclusion": "Fixed first-nonzero pivots, row operations on both matrices, every inverse explicitly multiplied back to one; saved dense EA verification uses second decoded matrix."
+    },
+    {
+      "topic": "rank interpretation",
+      "conclusion": "Full EA=I establishes real full rank; deficient modular RREF proves only lower bound. No second modulus or altered input."
+    },
+    {
+      "topic": "fixed controls",
+      "conclusion": "All four literal 2x2 rank/RREF/E triples checked symbolically, including mod-blind diag(1,65521)."
+    },
+    {
+      "topic": "finite cost",
+      "conclusion": "128^3 dense products and bounded Gauss-Jordan; stated16852218 arithmetic upper bound follows source loops. 128*(65520)^2 is below2^39; CPU30/35 andAS256MiB with internal45s remain."
+    },
+    {
+      "topic": "output and failure",
+      "conclusion": "Successful witness retained in result; failures during reduction retain active E/RREF. Explicit cap failure is incomplete. Snapshot excludes final serialization and H controller."
+    },
+    {
+      "topic": "single process staging",
+      "conclusion": "New create-only stager uses os.execv in same PID, no child Python supervisor; preserves original science core/runner/input. H timeout50s includes staging+exec+final output."
+    }
+  ],
+  "model_calls": 0,
+  "scientific_executions": 0,
+  "imports_or_AST_performed": false,
+  "actual_rank": null
+}

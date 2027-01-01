@@ -1,0 +1,54 @@
+{
+  "schema": "pft.protected-hidden-rank128.root-admission.v1",
+  "status": "ADMITTED_ONCE",
+  "prepared_tree": "9da902b6483f5c2a70e65496b4cf44e2c34ef895",
+  "core_blob": "bee38dd6f4041a93197072e72d8729f39a2a7b9d",
+  "runner_blob": "5657d3637d58293b7c03597390a77248acc4afb0",
+  "input_blob": "3d916451c98da3081167ab2b1752b79292b9cf62",
+  "stager_blob": "4df3f2cf5aa50d4cabd07e40b69616f20588232c",
+  "bundle_blob": "8aa1b1605b71a8fe60f9c69f1c31c331fd38a8b1",
+  "root_source_review_blob": "4975eb3ad42a4efd61d5201442ec2e83fc90bdc5",
+  "independent_stager_peer": {
+    "agent": "/root/interval_verify",
+    "status": "FULL_READ_AND_THREE_SOURCE_BYTE_BINDINGS_PASSED",
+    "report_blob": null,
+    "report_preservation_pending": true
+  },
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "key": "pft971240-protection-rank128-v1",
+  "limits": {
+    "whole_h_process_seconds": 50,
+    "cpu_percent": 100,
+    "h_memory_bytes": 402653184,
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 35,
+    "address_space_bytes": 268435456,
+    "nice": 15,
+    "runner_wall_seconds": 45,
+    "stdout_bytes": 262144
+  },
+  "permitted": {
+    "same_pid_exec_replacement": 1,
+    "additional_child_processes": 0,
+    "audit_calls": 1,
+    "literal_controls": 4,
+    "actual_128_matrix_reductions": 1,
+    "moduli": 1,
+    "new_models": 0,
+    "new_gate_queries": 0,
+    "NPZ_reads": 0
+  },
+  "accepted_results": [
+    "full_real_rank_established",
+    "real_rank_lower_bound_only"
+  ],
+  "failure_policy": "Retain authoritative terminal and original complete or partial outputs. No retry on unknown, no input/modulus/threshold replacement.",
+  "cloud_priority_observed": {
+    "colab": "COLAB_RUNTIME_NOT_TASK_OWNED; science not dispatched",
+    "kaggle": "Unique normal evaluation: configured accounts not ready, authentication401; no scientific submission"
+  },
+  "cost_scope": "Runner snapshot includes prior same-PID staging CPU; wall starts after runner imports and excludes final serialization/output. Whole H process CPU/RSS not inferred.",
+  "scientific_execution_at_admission": false,
+  "actual_rank": null
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "pft.rank-one.kaggle-normal-readiness-public.v1",
+  "command": [
+    "hepta-compute",
+    "evaluate",
+    "--provider",
+    "kaggle",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "600",
+    "--json"
+  ],
+  "single_evaluate": true,
+  "observed_exit_code": 0,
+  "stdout": {
+    "bytes": 1379,
+    "sha256": "b7dd49c62858ddf0823728f48523523527f472796370e4e3d6a809e005451b3d",
+    "eof": true,
+    "durable": true
+  },
+  "stderr": {
+    "bytes": 0,
+    "eof": true,
+    "durable": true
+  },
+  "evaluate_ok": true,
+  "candidates": [
+    {
+      "ordinal": 1,
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      }
+    },
+    {
+      "ordinal": 2,
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      }
+    },
+    {
+      "ordinal": 3,
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      }
+    }
+  ],
+  "elapsed_seconds_reported": 4.079,
+  "cpu_seconds": null,
+  "max_rss": null,
+  "quota_is_allocation_guarantee": false,
+  "new_plans": 0,
+  "new_science_submissions": 0,
+  "new_model_calls": 0,
+  "explicit_authentication_retries": 0,
+  "normal_readiness_may_refresh_oauth": true,
+  "credentials_or_account_identity_in_public_projection": false,
+  "prior_colab_rejection": {
+    "state": "REJECTED",
+    "error": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "provider_terminal_state": "not_dispatched",
+    "runtime_submit_attempts": 0,
+    "kernel_submit_attempts": 0,
+    "reservation_released_not_dispatched": true,
+    "nonowned_runtime_release_proven": false,
+    "old_execute_replayed": false
+  },
+  "source_changed": false,
+  "account_ownership_profile_changed": false,
+  "private_raw_retained_separately": true
+}

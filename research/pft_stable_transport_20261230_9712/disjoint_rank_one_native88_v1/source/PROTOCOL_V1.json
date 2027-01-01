@@ -1,0 +1,327 @@
+{
+  "schema": "pft.cell.disjoint-rank-one-native88.protocol.v1",
+  "stage_caps": {
+    "kl_teacher": 12,
+    "kl_protect": 32,
+    "kl_new32": 32,
+    "kl_free": 12
+  },
+  "inputs": {
+    "model": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "gate_body": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "native88_results": {
+      "bytes": 268425,
+      "sha256": "9668fdf1a07032ece2fe8d4d52d5f1cd00b34eee46ea93cd9a2a059a5a11a0f0"
+    },
+    "retention64_results": {
+      "bytes": 527506,
+      "sha256": "e9ece9e78939b55905f54350ec56ca53e97af23360a8889ff7d4cdce75fe482e"
+    },
+    "retention64_inputs": {
+      "bytes": 30297,
+      "sha256": "2fe85e7a41554886a67d787af269d6551b64bc4f0acf5261a9a39f882784fbe1"
+    },
+    "teacher_gold": {
+      "bytes": 2421386,
+      "sha256": "0be528f1711ed181b666602b31adef0a026df6e69adac1f16e39d9f038fe9224"
+    },
+    "free_gold": {
+      "bytes": 2421386,
+      "sha256": "20343babc42eab1bc04a0509cf0e0b86f0df234fea11f3410267441a90695fe7"
+    },
+    "parent_a": {
+      "bytes": 6456106,
+      "sha256": "8d2b69100fec9af5eebe93c7fe3cc5f99587b0e43b20d92f44814e38676e38a4"
+    },
+    "parent_b": {
+      "bytes": 6456106,
+      "sha256": "95991e48d2750c6771c2e2add7434d273de51a348d198ec103bf7e96438909e9"
+    },
+    "candidate_a": {
+      "bytes": 6456106,
+      "sha256": "59514ef74cd5f0c20fa179235cb2142a1ad50f086f5730f80c1145508f631519"
+    },
+    "candidate_b": {
+      "bytes": 6456106,
+      "sha256": "1a1ecb881b4b7a40b9169e99987a15a07712917a42392d694b737191903c625d"
+    },
+    "patch_bundle": {
+      "bytes": 18432,
+      "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+    }
+  },
+  "policy": {
+    "maximum_forwards": 88,
+    "maximum_positions": 1136,
+    "complete_positions_by_stage": {
+      "kl_teacher": 120,
+      "kl_protect": 438,
+      "kl_new32": 458,
+      "kl_free": 120
+    },
+    "new64_role": "already exposed development protection; fixed original 64 token sequences",
+    "maximum_greedy_steps_per_sequence": 3,
+    "eos_id": 0,
+    "edited_row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "target_margin": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "retention_max_abs_logit_change": {
+      "numerator": 1,
+      "denominator": 5000
+    },
+    "route_only_from_actual_current_hidden": true,
+    "reference_outputs_not_visible_to_router": true,
+    "full_original_head_shape": [
+      50304,
+      128
+    ],
+    "replace_head_forward": false,
+    "full_head_weight_copy_on_restore": true,
+    "exclusive_serial_model": true,
+    "candidate_weight_construction_calls": 0,
+    "candidate_weight_rounding_calls": 0,
+    "source_field_architecture_change": true,
+    "same_single_global_linear_head_claim": false,
+    "new_forward_baselines": 0,
+    "new_tokenizer_calls": 0,
+    "downloads_in_scientific_driver": 0,
+    "installations": 0,
+    "HIA_execution_required": false,
+    "automatic_retry": false,
+    "early_eos_stops_without_padding": true,
+    "normal_negative_is_complete_execution": true,
+    "stage_roles": {
+      "kl_teacher": "12 original teacher prefixes",
+      "kl_protect": "first 32 exposed retention64 prefixes",
+      "kl_new32": "last 32 exposed retention64 prefixes",
+      "kl_free": "four actual recursive greedy chains"
+    },
+    "routing_scope": "last-token hidden selects one full head parameter state for this whole model call; only last-token logits are assessed",
+    "teacher_and_matching_free_gold": "Only exact actual hidden and 50301 unedited logits. The three new rows are tested by actual margin, never matched to historical W1 logits.",
+    "exposed64_gold": "Original complete parent captures; full 50304 logits byte comparison, unchanged 1/5000 and argmax gates.",
+    "parameter_states": 13,
+    "protection_must_select_parent": true,
+    "teacher_must_select_corresponding_cell": true,
+    "historical_candidate_npz_role": "Immutable prior source/row lineage and hidden identity only; no comparison of new candidate logits to historical W1.",
+    "numeric_gate_setup": "Exact F32-word to Q16 conversion of 1536 fixed prototype words; fixed radii are loaded unchanged. This is neither weight reconstruction nor a repeated rank-one solve.",
+    "shared_old_candidate_native_pass_does_not_transfer": true
+  },
+  "gate": {
+    "body_layout": [
+      {
+        "name": "centers_i32_le",
+        "offset": 0,
+        "bytes": 6144,
+        "shape": [
+          12,
+          128
+        ]
+      },
+      {
+        "name": "radii_squared_u64_le",
+        "offset": 6144,
+        "bytes": 96,
+        "shape": [
+          12
+        ]
+      },
+      {
+        "name": "candidate_rows_f32_le",
+        "offset": 6240,
+        "bytes": 1536,
+        "shape": [
+          3,
+          128
+        ]
+      }
+    ],
+    "scale": 65536,
+    "absolute_domain_bound": 256,
+    "rounding": "exact integer ties-to-even from F32 raw word",
+    "out_of_domain": "parent route",
+    "all_12_distances_for_valid_hidden": true,
+    "frozen_radius_squared": "floor(original nearest protected squared distance/4)",
+    "overlap_policy": "same candidate once, no summed edits",
+    "no_refit_from_new64": true,
+    "no_radius_change": true
+  },
+  "resources": {
+    "normal_profile": "public-ml-600s-work1g-art32m-v1",
+    "normal_total_wall_seconds": 600,
+    "normal_artifact_cap_bytes": 33554432,
+    "normal_work_file_cap_bytes": 1073741824,
+    "child_cpu_soft_seconds": 450,
+    "child_cpu_hard_seconds": 460,
+    "child_wall_seconds": 480,
+    "parent_cpu_soft_seconds": 500,
+    "parent_cpu_hard_seconds": 510,
+    "parent_alarm_seconds": 550,
+    "cleanup_wall_seconds": 5,
+    "address_space_bytes": 8589934592,
+    "cores": 1,
+    "nice_at_least": 15,
+    "file_kernel_cap_bytes": 33554432,
+    "core_dump_bytes": 0,
+    "open_files": 128,
+    "science_output_total_cap_bytes": 25165824,
+    "metadata_cap_excluding_stdout_stderr_bytes": 1572864,
+    "main_result_cap_bytes": 1048576,
+    "gate_trace_cap_bytes": 524288,
+    "route_events_cap_bytes": 524288,
+    "outer_receipt_cap_bytes": 131072,
+    "native_stdout_cap_bytes": 262144,
+    "native_stderr_cap_bytes": 1048576,
+    "source_cap_bytes": 262144,
+    "source_cap_applies_to_future_normal_transport_entry": true
+  },
+  "provenance": {
+    "root_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
+    "root_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
+    "fixed_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
+    "original_native_source_tree": "a1d1594c72722d6c814f6f1b5180edac5e391420",
+    "retention64_source_tree": "fdfddffe27e3e3ef5edd2952b34371b7eec95172",
+    "retention64_raw_delivery_tree": "d159d0e1bb15576168e7403c8eb7f6a410fa1c5d",
+    "parent_head": {
+      "bytes": 25755648,
+      "dtype": "float32",
+      "sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "complete_original_model_state_fields": 76,
+    "historical_root_router_blob": "e5c24e968607a4f09aee1502a07f0d1b390c7f57",
+    "historical_root_router_sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c",
+    "historical_shared_candidate_head": {
+      "bytes": 25755648,
+      "dtype": "float32",
+      "sha256": "a657043b49ef2b2b8e0bd0f39c97735c1a073c98f9e660107e4b589cd68921dc",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "original_gate_native_science_zip": {
+      "bytes": 154899,
+      "sha256": "adb5c3c5dfe73cc26f9e91e0d30fc4f7e78299b49b07e9d206011b84b34b2189",
+      "blob": "8489e1f6e22f37da8ae372cb4f1206fa6fba7bff"
+    },
+    "disjoint_rank_one_publication_commit": "82d420463848a317f4f77ad3a47df0bcb603ad75",
+    "disjoint_geometry": {
+      "blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+      "bytes": 4719,
+      "sha256": "382ab11c0fe20c69d2a196aa0999b68f765dbba9aa4d01f95068e70fb5a8acd3"
+    },
+    "absolute_patch_blob": "0f5beb0a5514831647c3f11f1e641c538374d02c",
+    "factor_payload_blob": "3b4c6e313755c533244d5a57871878f2e600de91",
+    "factor_decoder_prior_actual": {
+      "blob": "66591f6d847e8551d0180b83282a58201d2c73e0",
+      "bytes": 98633,
+      "sha256": "67c29ecb046640df180de6e2408394a184b14a4b2c3205596bfff683520560d1",
+      "reexecuted": false
+    },
+    "historical_gate_body_blob": "d205be4fdcd709cab72575a4d5f5900e5194288a",
+    "disjoint_rank_one_theory": {
+      "blob": "e8913a7971749ded6fc71b31825270236d1434cb",
+      "bytes": 9839,
+      "sha256": "2098b61e2f57024dcc2ed9ba1e925fd83c497ebda43e4ddd4b0720ef89b12b0d"
+    },
+    "factor_input": {
+      "blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
+      "bytes": 11398,
+      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+    }
+  },
+  "setup_cost_scope": {
+    "input_file_bytes_per_complete_sweep": 59662304,
+    "full_input_sweeps_in_child": 2,
+    "prior_npz_files": 6,
+    "prior_npy_arrays": 18,
+    "prior_rows": 152,
+    "reference_logits_elements": 7646208,
+    "reference_hidden_elements": 19456,
+    "expected_full_state_observations": 6,
+    "output_capture_rows_max": 88,
+    "output_raw_payload_bytes_max": 17752768,
+    "output_npz_total_bytes_max": 17754984,
+    "gate_word_quantizations_max": 11264,
+    "gate_distance_coordinates_max": 135168,
+    "three_row_copy_calls_max": 88,
+    "logical_patch_bytes_per_copy": 1536,
+    "approximate_full_KL_pairs": 64,
+    "approximate_exp_arguments": 6438912,
+    "kernel_hardware_operation_counts": null,
+    "provider_cost": null,
+    "input_files_per_complete_sweep": 12,
+    "factor_anchor_quantizations": 1536,
+    "factor_prototype_byte_comparisons": 12,
+    "patch_words_finite_checked": 4608,
+    "factor_payload_bytes": 6528,
+    "absolute_patch_bundle_bytes": 18432,
+    "runtime_input_payload_bytes_excluding_model_and_prior_captures": 24960,
+    "selected_head_expected_hashes_max": 4,
+    "selected_head_expected_hash_bytes_max": 103022592,
+    "parent_full_head_reference_copy_bytes": 25755648,
+    "parent_raw_for_expected_hash_bytes": 25755648,
+    "patch_numpy_tensor_views_share_storage": true,
+    "historical_npz_decodes_are_read_only": true
+  },
+  "status": "prepared_source_only_not_dispatched",
+  "historical_shared_patch": {
+    "bytes": 1536,
+    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+  },
+  "patch_bundle": {
+    "bytes": 18432,
+    "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+  },
+  "parent_rows": {
+    "bytes": 1536,
+    "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+  },
+  "geometry": {
+    "cells": 12,
+    "dimensions": 128,
+    "scale": 65536,
+    "domain_absolute_maximum": 256,
+    "factor_record_bytes": 544,
+    "per_record_hidden_bytes": 512,
+    "per_record_unused_f64_coefficient_bytes": 24,
+    "radius_offset": 536,
+    "radius_bytes": 8,
+    "radii_squared": [
+      "748308861141",
+      "886419935919",
+      "325714761185",
+      "828238748242",
+      "546405637321",
+      "530532589187",
+      "754577015430",
+      "886419935919",
+      "530532589187",
+      "748308861141",
+      "546405637321",
+      "325714761185"
+    ],
+    "route_zero_is_parent": true,
+    "route_one_to_twelve_means_cell_index_plus_one": true,
+    "complete_query_distance_scan": true,
+    "more_than_one_hit_is_error": true,
+    "radii_changed_by_this_program": false,
+    "setup_prototypes_bound_bitwise_to_teacher_hidden": true,
+    "weight_factor_decoder_executed": false
+  }
+}

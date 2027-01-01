@@ -1,0 +1,773 @@
+--- a/PROTOCOL_V1.json
++++ b/PROTOCOL_V1.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "pft.cell.disjoint-rank-one-native88.protocol.v1",
+-  "schema": "pft.cell.gated-native88.protocol.v1",
+   "stage_caps": {
+     "kl_teacher": 12,
+     "kl_protect": 32,
+@@ -12,8 +12,8 @@
+       "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+     },
+     "gate_body": {
++      "bytes": 6528,
++      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+-      "bytes": 7776,
+-      "sha256": "61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744"
+     },
+     "native88_results": {
+       "bytes": 268425,
+@@ -50,12 +50,12 @@
+     "candidate_b": {
+       "bytes": 6456106,
+       "sha256": "1a1ecb881b4b7a40b9169e99987a15a07712917a42392d694b737191903c625d"
++    },
++    "patch_bundle": {
++      "bytes": 18432,
++      "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+     }
+   },
+-  "patch": {
+-    "bytes": 1536,
+-    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+-  },
+   "policy": {
+     "maximum_forwards": 88,
+     "maximum_positions": 1136,
+@@ -108,7 +108,15 @@
+       "kl_new32": "last 32 exposed retention64 prefixes",
+       "kl_free": "four actual recursive greedy chains"
+     },
++    "routing_scope": "last-token hidden selects one full head parameter state for this whole model call; only last-token logits are assessed",
++    "teacher_and_matching_free_gold": "Only exact actual hidden and 50301 unedited logits. The three new rows are tested by actual margin, never matched to historical W1 logits.",
++    "exposed64_gold": "Original complete parent captures; full 50304 logits byte comparison, unchanged 1/5000 and argmax gates.",
++    "parameter_states": 13,
++    "protection_must_select_parent": true,
++    "teacher_must_select_corresponding_cell": true,
++    "historical_candidate_npz_role": "Immutable prior source/row lineage and hidden identity only; no comparison of new candidate logits to historical W1.",
++    "numeric_gate_setup": "Exact F32-word to Q16 conversion of 1536 fixed prototype words; fixed radii are loaded unchanged. This is neither weight reconstruction nor a repeated rank-one solve.",
++    "shared_old_candidate_native_pass_does_not_transfer": true
+-    "routing_scope": "last-token hidden selects one full head parameter state for this whole model call; only last-token logits are assessed"
+   },
+   "gate": {
+     "body_layout": [
+@@ -179,12 +187,9 @@
+     "source_cap_applies_to_future_normal_transport_entry": true
+   },
+   "provenance": {
+-    "root_router_blob": "e5c24e968607a4f09aee1502a07f0d1b390c7f57",
+-    "root_router_sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c",
+     "root_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
+     "root_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
+     "fixed_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
+-    "gate_body_blob": "d205be4fdcd709cab72575a4d5f5900e5194288a",
+     "original_native_source_tree": "a1d1594c72722d6c814f6f1b5180edac5e391420",
+     "retention64_source_tree": "fdfddffe27e3e3ef5edd2952b34371b7eec95172",
+     "retention64_raw_delivery_tree": "d159d0e1bb15576168e7403c8eb7f6a410fa1c5d",
+@@ -197,7 +202,10 @@
+         128
+       ]
+     },
++    "complete_original_model_state_fields": 76,
++    "historical_root_router_blob": "e5c24e968607a4f09aee1502a07f0d1b390c7f57",
++    "historical_root_router_sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c",
++    "historical_shared_candidate_head": {
+-    "candidate_head": {
+       "bytes": 25755648,
+       "dtype": "float32",
+       "sha256": "a657043b49ef2b2b8e0bd0f39c97735c1a073c98f9e660107e4b589cd68921dc",
+@@ -206,10 +214,39 @@
+         128
+       ]
+     },
++    "original_gate_native_science_zip": {
++      "bytes": 154899,
++      "sha256": "adb5c3c5dfe73cc26f9e91e0d30fc4f7e78299b49b07e9d206011b84b34b2189",
++      "blob": "8489e1f6e22f37da8ae372cb4f1206fa6fba7bff"
++    },
++    "disjoint_rank_one_publication_commit": "82d420463848a317f4f77ad3a47df0bcb603ad75",
++    "disjoint_geometry": {
++      "blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
++      "bytes": 4719,
++      "sha256": "382ab11c0fe20c69d2a196aa0999b68f765dbba9aa4d01f95068e70fb5a8acd3"
++    },
++    "absolute_patch_blob": "0f5beb0a5514831647c3f11f1e641c538374d02c",
++    "factor_payload_blob": "3b4c6e313755c533244d5a57871878f2e600de91",
++    "factor_decoder_prior_actual": {
++      "blob": "66591f6d847e8551d0180b83282a58201d2c73e0",
++      "bytes": 98633,
++      "sha256": "67c29ecb046640df180de6e2408394a184b14a4b2c3205596bfff683520560d1",
++      "reexecuted": false
++    },
++    "historical_gate_body_blob": "d205be4fdcd709cab72575a4d5f5900e5194288a",
++    "disjoint_rank_one_theory": {
++      "blob": "e8913a7971749ded6fc71b31825270236d1434cb",
++      "bytes": 9839,
++      "sha256": "2098b61e2f57024dcc2ed9ba1e925fd83c497ebda43e4ddd4b0720ef89b12b0d"
++    },
++    "factor_input": {
++      "blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
++      "bytes": 11398,
++      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
++    }
+-    "complete_original_model_state_fields": 76
+   },
+   "setup_cost_scope": {
++    "input_file_bytes_per_complete_sweep": 59662304,
+-    "input_file_bytes_per_complete_sweep": 59645120,
+     "full_input_sweeps_in_child": 2,
+     "prior_npz_files": 6,
+     "prior_npy_arrays": 18,
+@@ -227,7 +264,64 @@
+     "approximate_full_KL_pairs": 64,
+     "approximate_exp_arguments": 6438912,
+     "kernel_hardware_operation_counts": null,
++    "provider_cost": null,
++    "input_files_per_complete_sweep": 12,
++    "factor_anchor_quantizations": 1536,
++    "factor_prototype_byte_comparisons": 12,
++    "patch_words_finite_checked": 4608,
++    "factor_payload_bytes": 6528,
++    "absolute_patch_bundle_bytes": 18432,
++    "runtime_input_payload_bytes_excluding_model_and_prior_captures": 24960,
++    "selected_head_expected_hashes_max": 4,
++    "selected_head_expected_hash_bytes_max": 103022592,
++    "parent_full_head_reference_copy_bytes": 25755648,
++    "parent_raw_for_expected_hash_bytes": 25755648,
++    "patch_numpy_tensor_views_share_storage": true,
++    "historical_npz_decodes_are_read_only": true
++  },
++  "status": "prepared_source_only_not_dispatched",
++  "historical_shared_patch": {
++    "bytes": 1536,
++    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
++  },
++  "patch_bundle": {
++    "bytes": 18432,
++    "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
++  },
++  "parent_rows": {
++    "bytes": 1536,
++    "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+-    "provider_cost": null
+   },
++  "geometry": {
++    "cells": 12,
++    "dimensions": 128,
++    "scale": 65536,
++    "domain_absolute_maximum": 256,
++    "factor_record_bytes": 544,
++    "per_record_hidden_bytes": 512,
++    "per_record_unused_f64_coefficient_bytes": 24,
++    "radius_offset": 536,
++    "radius_bytes": 8,
++    "radii_squared": [
++      "748308861141",
++      "886419935919",
++      "325714761185",
++      "828238748242",
++      "546405637321",
++      "530532589187",
++      "754577015430",
++      "886419935919",
++      "530532589187",
++      "748308861141",
++      "546405637321",
++      "325714761185"
++    ],
++    "route_zero_is_parent": true,
++    "route_one_to_twelve_means_cell_index_plus_one": true,
++    "complete_query_distance_scan": true,
++    "more_than_one_hit_is_error": true,
++    "radii_changed_by_this_program": false,
++    "setup_prototypes_bound_bitwise_to_teacher_hidden": true,
++    "weight_factor_decoder_executed": false
++  }
+-  "status": "prepared_source_only_not_dispatched"
+ }
+--- a/SOURCE_FREEZE_V1.json
++++ b/SOURCE_FREEZE_V1.json
+@@ -1,26 +1,26 @@
+ {
++  "schema": "pft.cell.disjoint-rank-one-native88.source-freeze.v1",
+-  "schema": "pft.cell.gated-native88.source-freeze.v1",
+   "files": {
++    "PROTOCOL_V1.json": {
++      "bytes": 11632,
++      "sha256": "96cbda82c037b5ef1b3c45812ce862ad6ac66b4eef5ad36b39288d331d6780bc"
++    },
+     "frozen_cell_router.py": {
++      "bytes": 8822,
++      "sha256": "064f96bb42698419478051524ca53c70846cc0fc1af164c2942afae852ba08dc"
+-      "bytes": 6919,
+-      "sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c"
+     },
+     "gated_native_driver.py": {
++      "bytes": 42427,
++      "sha256": "8aaa782ce299fee276fe00dcf8d21e6675e67b33ff6cfa23462253d72f500032"
+-      "bytes": 38925,
+-      "sha256": "b3089026813513e67c5408942a1b36082a42279408b86f246b7ae283825db8bb"
+     },
+     "gated_native_inputs.py": {
++      "bytes": 15645,
++      "sha256": "e57735dd68144fb7763265df2790485d82b7a6902c11f5d7248a1afd65dbae1d"
+-      "bytes": 15329,
+-      "sha256": "02725c0da706ef05f8411ae35d2dfd1552a14fb2a416ea04aaa1fe2368e0ddc0"
+     },
+     "gated_native_outer.py": {
++      "bytes": 26205,
++      "sha256": "897444d090a3e04241a8cf76d4303ce213793edddb738f901511a6e4898c00f9"
+-      "bytes": 24774,
+-      "sha256": "0edd6a6ae1dbef9aa05f3a2e00adbcc9bee2582fe8b5d14eb5e45b6338ce820e"
+     },
+-    "PROTOCOL_V1.json": {
+-      "bytes": 7516,
+-      "sha256": "61359cf328e179bebc65406d1501c8b61d17805b6422a2ea8164f9beeab50d50"
+-    },
+     "reuse/config.json": {
+       "bytes": 698,
+       "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+--- a/frozen_cell_router.py
++++ b/frozen_cell_router.py
+@@ -1,10 +1,14 @@
++"""Frozen disjoint 12-cell native router. No loading, solving or weight rounding."""
+-"""Frozen gate V1. No model loading, tokenization, solving or implicit execution."""
+ import hashlib
+ import struct
+ import time
+ 
++BODY_SHA = "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
++PATCH_SHA = "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
++PARENT_ROWS_SHA = "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
++RADII = (748308861141, 886419935919, 325714761185, 828238748242,
++         546405637321, 530532589187, 754577015430, 886419935919,
++         530532589187, 748308861141, 546405637321, 325714761185)
+-BODY_SHA = "61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744"
+-PATCH_SHA = "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+ ROWS = (0, 2502, 4797)
+ DEN = 1 << 133
+ BOUND = 1 << 24
+@@ -20,17 +24,33 @@
+ 
+ 
+ class FrozenCellRouter:
++    def __init__(self, body, setup, max_queries=88):
++        require(type(setup) is dict and setup == {}, "EMPTY_SETUP_TRACE")
++        self.setup = setup
++        setup.update(anchor_words_inspected=0, anchor_quantizations_returned=0,
++                     centers_completed=0, radii_read=0, patch_words_finite_checked=0,
++                     weight_constructions=0, weight_roundings=0)
++        require(type(body) is bytes and len(body) == 6528 and digest(body) == BODY_SHA,
++                "FROZEN_FACTOR_BODY")
+-    def __init__(self, body, max_queries=88):
+-        require(type(body) is bytes and len(body) == 7776 and digest(body) == BODY_SHA,
+-                "FROZEN_BODY")
+         require(type(max_queries) is int and 1 <= max_queries <= 88, "QUERY_BUDGET")
++        centers, radii = [], []
++        for cell in range(12):
++            # Interleaved: 512 raw F32 bytes, 24 unused F64 coefficient
++            # bytes, then one u64 radius. No codec/RNE weight build.
++            offset = cell * 544
++            center = []
++            for word in struct.unpack("<128I", body[offset:offset+512]):
++                setup["anchor_words_inspected"] += 1
++                center.append(self.quantize(word))
++                setup["anchor_quantizations_returned"] += 1
++            centers.append(tuple(center))
++            setup["centers_completed"] += 1
++            radii.append(struct.unpack("<Q", body[offset+536:offset+544])[0])
++            setup["radii_read"] += 1
++        self.centers, self.radii = tuple(centers), tuple(radii)
+-        flat = struct.unpack("<1536i", body[:6144])
+-        self.centers = tuple(tuple(flat[i*128:(i+1)*128]) for i in range(12))
+-        self.radii = struct.unpack("<12Q", body[6144:6240])
+-        self.patch = body[6240:]
+-        require(len(self.patch) == 1536 and digest(self.patch) == PATCH_SHA, "PATCH")
+         require(all(-BOUND <= a <= BOUND for c in self.centers for a in c), "CENTERS")
++        require(len(set(self.centers)) == 12 and self.radii == RADII and
++                all(0 < r <= (1 << 55) for r in self.radii), "FROZEN_DISJOINT_GEOMETRY")
+-        require(all(r <= (1 << 55) for r in self.radii), "RADII")
+         self.max_queries, self.records = max_queries, []
+ 
+     @staticmethod
+@@ -48,7 +68,7 @@
+         require(type(raw) is bytes and len(raw) == 512, "HIDDEN_F32_LE")
+         require(len(self.records) < self.max_queries, "QUERY_CAP")
+         rec = dict(query=len(self.records)+1, hidden_sha256=digest(raw),
++                   route=None, cell_index=None, valid_domain=False, reason=None, returned=False,
+-                   route=None, valid_domain=False, reason=None, returned=False,
+                    quantized=[], distances=[], hits=[], words_inspected=0,
+                    distance_coordinates=0)
+         self.records.append(rec)
+@@ -72,7 +92,10 @@
+             rec["distances"].append(distance)
+             if distance <= self.radii[index]:
+                 rec["hits"].append(index)
++        require(len(rec["hits"]) <= 1, "FROZEN_CELL_OVERLAP")
++        cell = rec["hits"][0] if rec["hits"] else None
++        rec.update(route=0 if cell is None else cell+1, cell_index=cell,
++                   reason="frozen_disjoint_cell_query", returned=True)
+-        rec.update(route=int(bool(rec["hits"])), reason="frozen_ball_query", returned=True)
+         return rec
+ 
+ 
+@@ -82,19 +105,24 @@
+     This is not a concurrency lock. No prompt label, target or golden logits
+     enter this class. Every valid call records all 12 distances.
+     """
++    def __init__(self, head, torch, np, body, patches, setup):
+-    def __init__(self, head, torch, np, body):
+         require(tuple(head.weight.shape) == (50304, 128) and head.bias is None, "HEAD_SHAPE")
+         require(head.weight.device.type == "cpu" and head.weight.dtype == torch.float32,
+                 "HEAD_CPU_F32")
+         require(not head.training and not head.weight.requires_grad, "INFERENCE_HEAD")
+         self.head, self.torch, self.np = head, torch, np
++        self.router = FrozenCellRouter(body, setup)
++        require(type(patches) is bytes and len(patches) == 18432 and digest(patches) == PATCH_SHA,
++                "FROZEN_TWELVE_ABSOLUTE_PATCHES")
++        patch_array = np.frombuffer(patches, dtype="<f4").reshape(12,3,128).copy()
++        require(np.isfinite(patch_array).all(), "FINITE_ABSOLUTE_PATCHES")
++        setup["patch_words_finite_checked"] = 4608
+-        self.router = FrozenCellRouter(body)
+         self.index = torch.tensor(ROWS, dtype=torch.long, device="cpu")
+         parent = head.weight.detach().index_select(0, self.index).contiguous().clone()
++        self.rows = (parent,) + tuple(torch.from_numpy(patch_array[i]) for i in range(12))
+-        candidate = torch.from_numpy(np.frombuffer(self.router.patch, dtype="<f4").reshape(3,128).copy())
+-        self.rows = (parent, candidate)
+         self.raw_rows = tuple(t.detach().contiguous().numpy().tobytes(order="C") for t in self.rows)
++        require(digest(self.raw_rows[0]) == PARENT_ROWS_SHA and
++                b"".join(self.raw_rows[1:]) == patches, "NATIVE_PARENT_AND_PATCH_IDENTITIES")
+-        require(digest(self.raw_rows[1]) == PATCH_SHA, "NATIVE_PATCH_IDENTITY")
+         self.current_route, self.records, self.handle = 0, [], None
+         self.installed = self.removed = False
+ 
+@@ -114,7 +142,9 @@
+             tick = time.monotonic_ns()
+             query = self.router.query(raw)
+             rec["router_wall_ns"] = time.monotonic_ns()-tick
++            rec.update(query=query["query"], route=query["route"], cell_index=query["cell_index"],
++                       selected_rows_sha256=digest(self.raw_rows[query["route"]]),
++                       hidden_sha256=query["hidden_sha256"])
+-            rec.update(query=query["query"], route=query["route"], hidden_sha256=query["hidden_sha256"])
+             previous = self.head.weight.detach().index_select(0,self.index).contiguous().numpy().tobytes(order="C")
+             require(previous == self.raw_rows[self.current_route], "PREVIOUS_ROWS")
+             tick = time.monotonic_ns()
+--- a/gated_native_driver.py
++++ b/gated_native_driver.py
+@@ -46,7 +46,7 @@
+         os.environ[name] = "1"
+     os.environ["TOKENIZERS_PARALLELISM"] = "false"
+     inputs = set(paths.values())
++    weights = {paths[k] for k in ("model", "gate_body", "patch_bundle")}
+-    weights = {paths[k] for k in ("model", "gate_body")}
+     counts = {"network_attempts": 0, "process_attempts": 0,
+               "unexpected_weight_attempts": 0, "input_write_attempts": 0,
+               "allowed_weight_read_open_events": 0}
+@@ -175,7 +175,9 @@
+         I.require(all(p != out and out not in p.parents for p in paths.values()), "INPUT_OUTPUT_OVERLAP")
+         admitted = I.admit_metadata(protocol, raw, freeze["files"])
+         result["input_manifest_identity"] = manifest_pin
++        result["gate_body_identity"] = protocol["inputs"]["gate_body"]
++        result["candidate_rows_identity"] = protocol["patch_bundle"]
++        result["historical_shared_patch_identity"] = protocol["historical_shared_patch"]
+-        result["gate_body_identity"], result["candidate_rows_identity"] = protocol["inputs"]["gate_body"], protocol["patch"]
+         result["prior_observed_outcomes"] = {
+             "constant_candidate_native88_passed": admitted["old"]["scientific_gates_passed"],
+             "constant_candidate_retention64_status": admitted["prior"]["status"],
+@@ -224,6 +226,11 @@
+         I.require(torch.get_num_threads() == torch.get_num_interop_threads() == 1, "TORCH_THREADS")
+         result["stage"] = "six_prior_captures_before_model"
+         gold = prepare_gold(np, raw, admitted, result)
++        for cell in range(12):
++            prototype = raw["gate_body"][cell*544:cell*544+512]
++            I.require(prototype == gold["teacher_gold"]["hidden"][cell].tobytes(order="C"),
++                      "FACTOR_PROTOTYPE_TEACHER_ORDER")
++            I.bump(result["setup_counts"], "factor_prototypes_bound")
+         result["stage"] = "single_model_load"
+         loads = result["load_counts"]
+         loads["config_attempted"] += 1
+@@ -282,7 +289,8 @@
+         evaluator = kl_native.NativeEvaluator(model, torch, np, out, 1136, result["io"])
+         result["capture_constructor_returned"] += 1
+         result["gate_constructor_attempted"] += 1
++        gate = frozen_cell_router.ExclusiveCPUHeadGate(
++            head, torch, np, raw["gate_body"], raw["patch_bundle"], result["router_setup"])
+-        gate = frozen_cell_router.ExclusiveCPUHeadGate(head, torch, np, raw["gate_body"])
+         result["gate_constructor_returned"] += 1
+         result["gate_install_attempted"] += 1
+         gate.install()
+@@ -297,12 +305,44 @@
+             "cache_disabled": True, "separate_three_row_matmul": False,
+             "hardware_kernel_graph_introspection": False}
+         result["stage_parameter_states"] = []
++        parent_raw = parent_head.tobytes(order="C")
++        result["expected_selected_head_hash_work"] = {
++            "attempted": 0, "returned": 0, "bytes_submitted": 0, "scope": "byte hashing only"}
+ 
++        def selected_state():
++            if gate.current_route == 0:
++                return before_state
++            import hashlib
++            work = result["expected_selected_head_hash_work"]
++            work["attempted"] += 1
++            digest = hashlib.sha256()
++            cursor = 0
++            patch = gate.raw_rows[gate.current_route]
++            for index, row in enumerate(I.ROWS):
++                offset = row * I.D * 4
++                segment = parent_raw[cursor:offset]
++                digest.update(segment)
++                work["bytes_submitted"] += len(segment)
++                segment = patch[index*512:(index+1)*512]
++                digest.update(segment)
++                work["bytes_submitted"] += len(segment)
++                cursor = offset + 512
++            segment = parent_raw[cursor:]
++            digest.update(segment)
++            work["bytes_submitted"] += len(segment)
++            expected = dict(before_state)
++            expected[head_key] = {**before_state[head_key], "sha256": digest.hexdigest()}
++            work["returned"] += 1
++            return expected
++
+         def stage_state(label):
+             observed = state(label)
++            expected = selected_state()
+-            expected = admitted["old"]["installed_parameter_state"] if gate.current_route else before_state
+             result["stage_parameter_states"].append(
++                {"label": label, "last_route": gate.current_route,
++                 "last_cell_index": None if gate.current_route == 0 else gate.current_route-1,
++                 "selected_rows_sha256": I.identity(gate.raw_rows[gate.current_route])["sha256"],
++                 "expected_head_identity": expected[head_key], "state": observed,
+-                {"label": label, "last_route": gate.current_route, "state": observed,
+                  "matches_bound_selected_state": observed == expected})
+             I.require(observed == expected, "STAGE_ONLY_BOUND_THREE_ROWS_CHANGED")
+ 
+@@ -323,23 +363,32 @@
+                       query["query"] == hook["query"] == x["call_id"] and
+                       query["hidden_sha256"] == hook["hidden_sha256"] == x["record"]["hidden_sha256"] and
+                       hook["input_shape"] == [1, len(ids), I.D] and
++                      hook["route"] == query["route"] in range(13) and
++                       hook["cell_index"] == query["cell_index"] ==
++                       (None if query["route"] == 0 else query["route"]-1),
++                       "ACTUAL_ROUTING_CALL_LINK")
++            x["route"], x["cell_index"] = query["route"], query["cell_index"]
+-                      hook["route"] == query["route"] in (0, 1), "ACTUAL_ROUTING_CALL_LINK")
+-            x["route"] = query["route"]
+             result["routing_call_links"].append({"call_id": x["call_id"], "stage": stage,
+                 "label": label, "query": query["query"], "route": query["route"],
++                "cell_index": query["cell_index"], "selected_rows_sha256": hook["selected_rows_sha256"],
+                 "hidden_sha256": query["hidden_sha256"], "head_input_shape": hook["input_shape"],
+                 "head_input_stride": hook["input_stride"]})
+             kl_native.append_event(out / "ROUTE_EVENTS.jsonl",
+                 {"call_id": x["call_id"], "query": query, "hook": hook}, result["io"])
+             return x
+ 
++        def compare_gold(x, name, index, available=True, full_required=False):
+-        def compare_gold(x, name, index, available=True):
+             rec = {"call_id": x["call_id"], "stage": x["record"]["stage"],
+                    "label": x["record"]["label"], "actual_route": x["route"],
++                   "actual_cell_index": x["cell_index"],
+                    "reference_name": name if available else None,
+                    "reference_row": index if available else None,
++                   "reference_available_for_actual_prefix": bool(available),
++                   "full_logits_required": bool(full_required),
++                   "edited_rows_compared_as_gate": bool(full_required),
++                   "expected_cell_index": index if available and not full_required else None,
++                   "selected_cell_matches_reference": False,
++                   "hidden_bitwise_equal": False, "full_logits_bitwise_equal": None,
+-                   "reference_available_for_actual_prefix_and_route": bool(available),
+-                   "hidden_bitwise_equal": False, "full_logits_bitwise_equal": False,
+                    "outside_bitwise_equal": False}
+             if available:
+                 source_rec = admitted["captures"][name]["records"][index]
+@@ -348,20 +397,24 @@
+                 rec.update(reference_call_id=source_rec["call_id"],
+                     reference_hidden_sha256=source_rec["hidden_sha256"],
+                     reference_logits_sha256=source_rec["logits_sha256"],
++                    selected_cell_matches_reference=(x["route"] == 0 if full_required
++                                                     else x["cell_index"] == index),
+                     hidden_bitwise_equal=x["hidden"].tobytes() == h.tobytes(),
++                    full_logits_bitwise_equal=(x["logits"].tobytes() == logits.tobytes()
++                                               if full_required else None),
+-                    full_logits_bitwise_equal=x["logits"].tobytes() == logits.tobytes(),
+                     outside_bitwise_equal=kl_io.outside_bytes(x["logits"]) == kl_io.outside_bytes(logits))
+             else:
++                rec["reason"] = "no_saved_reference_for_actual_recursive_prefix"
+-                rec["reason"] = "no_saved_reference_for_actual_prefix_or_selected_route"
+             result["golden_comparisons"].append(rec)
+             return rec
+ 
+         result["stage"] = "gated_teacher12"
+         for index, row in enumerate(admitted["teacher"]):
+             x = call(row["input_ids"], "kl_teacher", row["label"], row["metrics"]["target"])
++            comparison = compare_gold(x, "teacher_gold", index)
+-            comparison = compare_gold(x, "teacher_gold", index, x["route"] == 1)
+             result["teacher"].append({"id": row["label"], "call_id": x["call_id"],
++                "route": x["route"], "cell_index": x["cell_index"], "expected_cell_index": index,
++                "gold_comparison_index": len(result["golden_comparisons"]) - 1,
+-                "route": x["route"], "gold_comparison_index": len(result["golden_comparisons"]) - 1,
+                 **x["record"]["metrics"]})
+         evaluator.flush("kl_teacher")
+         stage_state("after_teacher12")
+@@ -369,11 +422,11 @@
+             result["stage"] = "gated_exposed64_" + suffix
+             for index, row in enumerate(admitted["new64"][start:start + 32]):
+                 x = call(row["input_ids"], stage, row["id"])
++                name = "parent_" + suffix
++                compare_gold(x, name, index, full_required=True)
+-                name = ("candidate_" if x["route"] else "parent_") + suffix
+-                compare_gold(x, name, index)
+                 parent = gold["parent_" + suffix]["logits"][index]
+                 result["exposed64_protection"].append({"id": row["id"], "index": start + index,
++                    "call_id": x["call_id"], "route": x["route"], "cell_index": x["cell_index"],
+-                    "call_id": x["call_id"], "route": x["route"],
+                     "reference_parent_capture": "parent_" + suffix, "reference_parent_row": index,
+                     **pair_measurement(np, kl_io, kl_metrics, retention64_metrics, parent, x["logits"], result)})
+             evaluator.flush(stage)
+@@ -385,7 +438,7 @@
+             def predict(ids, step, wanted):
+                 x = call(ids, "kl_free", sequence["id"] + "_step_" + str(step), wanted)
+                 index = free_lookup.get(tuple(ids))
++                compare_gold(x, "free_gold", index, index is not None)
+-                compare_gold(x, "free_gold", index, index is not None and x["route"] == 1)
+                 return x
+             decoded = kl_native.greedy_decode(predict, sequence["prompt_ids"], sequence["target_ids"], 0)
+             result["free"].append({"id": sequence["id"], **decoded})
+@@ -404,17 +457,21 @@
+         comparisons = result["golden_comparisons"]
+         result["scientific_gates"] = {
+             "teacher12_margin_at_least_one": all(row["margin_at_least_one"] for row in result["teacher"]),
++            "teacher12_select_corresponding_cell": all(
++                row["cell_index"] == index and row["route"] == index+1
++                for index, row in enumerate(result["teacher"])),
++            "exposed64_select_parent": all(row["route"] == 0 for row in result["exposed64_protection"]),
+-            "teacher12_select_frozen_candidate": all(row["route"] == 1 for row in result["teacher"]),
+             "exposed64_retention_threshold_and_argmax": all(row["passed"] for row in result["exposed64_protection"]),
+             "exposed64_full_vocab_parent_bitwise": all(
+                 row["full_vocabulary_parent_bitwise_equal"] for row in result["exposed64_protection"]),
+             "four_recursive_sequences_including_eos_and_margin": all(
+                 row["exact_sequence_including_eos"] and row["stopped_on_eos"] and
+                 all(step["margin_at_least_one"] for step in row["steps"]) for row in result["free"]),
++            "actual_hidden_and_unedited_logits_bitwise": all(
++                row["reference_available_for_actual_prefix"] and row["selected_cell_matches_reference"] and
++                row["hidden_bitwise_equal"] and row["outside_bitwise_equal"] and
++                (not row["full_logits_required"] or row["full_logits_bitwise_equal"])
++                for row in comparisons)}
+-            "actual_hidden_and_selected_full_logits_bitwise": all(
+-                row["reference_available_for_actual_prefix_and_route"] and
+-                row["hidden_bitwise_equal"] and row["full_logits_bitwise_equal"] and
+-                row["outside_bitwise_equal"] for row in comparisons)}
+         result["all_stages_completed"] = True
+     finally:
+         if gate is not None:
+@@ -434,7 +491,8 @@
+                 "distance_coordinates": sum(r["distance_coordinates"] for r in gate.router.records),
+                 "complete_distances": sum(len(r["distances"]) for r in gate.router.records),
+                 "parent_routes": sum(r["route"] == 0 for r in gate.router.records),
++                "candidate_routes": sum(r["route"] is not None and r["route"] > 0 for r in gate.router.records),
++                "cell_routes": [sum(r["cell_index"] == i for r in gate.router.records) for i in range(12)],
+-                "candidate_routes": sum(r["route"] == 1 for r in gate.router.records),
+                 "invalid_domain_parent_routes": sum(r["reason"] == "invalid_domain_parent" for r in gate.router.records),
+                 "hook_attempts": len(gate.records),
+                 "hook_returns": sum(r["returned"] for r in gate.records),
+@@ -444,8 +502,9 @@
+                 "native_memory_traffic_measurement": False}
+             try:
+                 result["gate_trace"] = I.write_bound(out / "GATE_TRACE.json",
++                    {"schema": "pft.cell.disjoint-rank-one-native88.gate-trace.v1",
++                     "body": protocol["inputs"]["gate_body"], "patch_bundle": protocol["patch_bundle"],
++                      "setup": result["router_setup"], "geometry": protocol["geometry"],
+-                    {"schema": "pft.cell.gated-native88.gate-trace.v1",
+-                     "body": protocol["inputs"]["gate_body"], "patch": protocol["patch"],
+                      "queries": gate.router.records, "hooks": gate.records,
+                      "work": result["gate_work"], "installed": gate.installed, "removed": gate.removed},
+                     result["io"], 524288)
+@@ -530,7 +589,7 @@
+         "scalar_logs_validated", "KL_sum_batches_attempted", "KL_sum_batches_returned",
+         "KL_sum_batches_validated", "exact_native_pairs_attempted", "exact_native_pairs_returned",
+         "exact_native_pairs_validated", "outside_mismatch_pairs")
++    result = {"schema": "pft.cell.disjoint-rank-one-native88.result.v1", "stage": "entry", "completed": False,
+-    result = {"schema": "pft.cell.gated-native88.result.v1", "stage": "entry", "completed": False,
+         "all_stages_completed": False, "scientific_gates_passed": False, "scientific_gates": {},
+         "io": {}, "setup_counts": {}, "metric_work": {key: 0 for key in metric_keys},
+         "cleanup_errors": [], "source_freeze_sha256": args.freeze_sha256,
+@@ -538,7 +597,7 @@
+             "model_init_attempted", "model_init_completed", "model_to_f32_cpu_attempted",
+             "model_to_f32_cpu_completed", "safetensors_load_attempted", "safetensors_load_completed",
+             "strict_state_load_attempted", "strict_state_load_completed")},
++        "gate_constructor_attempted": 0, "gate_constructor_returned": 0, "router_setup": {},
+-        "gate_constructor_attempted": 0, "gate_constructor_returned": 0,
+         "gate_install_attempted": 0, "gate_install_returned": 0,
+         "gate_remove_attempted": 0, "gate_remove_returned": 0,
+         "capture_constructor_attempted": 0, "capture_constructor_returned": 0,
+--- a/gated_native_inputs.py
++++ b/gated_native_inputs.py
+@@ -8,7 +8,7 @@
+ ROWS = (0, 2502, 4797)
+ V, D = 50304, 128
+ STAGES = {"kl_teacher": 12, "kl_protect": 32, "kl_new32": 32, "kl_free": 12}
++INPUT_NAMES = {"model", "gate_body", "patch_bundle", "native88_results", "retention64_results",
+-INPUT_NAMES = {"model", "gate_body", "native88_results", "retention64_results",
+                "retention64_inputs", "teacher_gold", "free_gold",
+                "parent_a", "parent_b", "candidate_a", "candidate_b"}
+ 
+@@ -94,7 +94,7 @@
+     raw = read_bound(path, {"bytes": size, "sha256": freeze_sha}, counts, 65536)
+     freeze = parse(raw)
+     require(set(freeze) == {"schema", "files"} and
++            freeze["schema"] == "pft.cell.disjoint-rank-one-native88.source-freeze.v1", "SOURCE_FREEZE_SCHEMA")
+-            freeze["schema"] == "pft.cell.gated-native88.source-freeze.v1", "SOURCE_FREEZE_SCHEMA")
+     require(type(freeze["files"]) is dict and 1 <= len(freeze["files"]) <= 32, "SOURCE_ROSTER_CAP")
+     return freeze
+ 
+@@ -140,7 +140,7 @@
+     counts = result["io"]
+     protocol = parse(read_bound(source / "PROTOCOL_V1.json",
+                                freeze["files"]["PROTOCOL_V1.json"], counts, 65536))
++    require(protocol["schema"] == "pft.cell.disjoint-rank-one-native88.protocol.v1" and
+-    require(protocol["schema"] == "pft.cell.gated-native88.protocol.v1" and
+             protocol["stage_caps"] == STAGES and set(protocol["inputs"]) == INPUT_NAMES and
+             protocol["policy"]["maximum_forwards"] == 88 and
+             protocol["policy"]["maximum_positions"] == 1136, "FIXED_PROTOCOL")
+@@ -149,7 +149,7 @@
+                              counts, 65536)
+     manifest = parse(manifest_raw)
+     require(set(manifest) == {"schema", "paths"} and
++            manifest["schema"] == "pft.cell.disjoint-rank-one-native88.input-paths.v1" and
+-            manifest["schema"] == "pft.cell.gated-native88.input-paths.v1" and
+             set(manifest["paths"]) == INPUT_NAMES, "INPUT_PATH_ROSTER")
+     paths = {name: Path(value) for name, value in manifest["paths"].items()
+              if type(value) is str and 0 < len(value) <= 4096}
+@@ -197,7 +197,8 @@
+     require(old["input_before"]["model"] == prior["input_before"]["model"] ==
+             protocol["inputs"]["model"], "SAME_CHECKPOINT")
+     require(old["candidate_input_identity"] == prior["candidate_identity"] ==
++            prior["input_before"]["candidate_rows"] == protocol["historical_shared_patch"],
++            "SAME_HISTORICAL_SHARED_PATCH")
+-            prior["input_before"]["candidate_rows"] == protocol["patch"], "SAME_FROZEN_PATCH")
+     parent, candidate = old["parent_parameter_state"], old["installed_parameter_state"]
+     require(parent == old["restored_parent_state"] == prior["parent_parameter_state"] ==
+             prior["restored_parent_parameter_state"] and len(parent) == 76,
+@@ -222,8 +223,11 @@
+             require(old["source_before"][rel] == prior["source_before"][rel] == pin,
+                     "REUSED_CONFIG_SOFTWARE_CLEANUP")
+     require(identity(raw["gate_body"]) == protocol["inputs"]["gate_body"] and
++            len(raw["gate_body"]) == 6528 and
++            identity(raw["patch_bundle"]) == protocol["inputs"]["patch_bundle"] == protocol["patch_bundle"] and
++            len(raw["patch_bundle"]) == 18432 and
++            protocol["geometry"]["factor_record_bytes"] == 544 and
++            protocol["geometry"]["cells"] == 12, "FROZEN_FACTOR_AND_ABSOLUTE_PATCHES")
+-            len(raw["gate_body"]) == 7776 and identity(raw["gate_body"][6240:]) == protocol["patch"],
+-            "FROZEN_BODY_AND_PATCH")
+     require(inputs["schema"] == "pft.joint76.retention64.token-inputs.v1" and
+             inputs["S"] == 896 and inputs["complete_positions"] == 1792 and
+             inputs["complete_forwards"] == 128 and len(inputs["prefixes"]) == 64 and
+--- a/gated_native_outer.py
++++ b/gated_native_outer.py
+@@ -135,7 +135,7 @@
+         ("status", "completed", "all_stages_completed", "scientific_gates_passed",
+          "scientific_gates", "stage", "forward_counts", "load_counts", "gate_work",
+          "parent_restored_bitwise", "failure", "cleanup_errors")}
++    I.require(child.get("schema") == "pft.cell.disjoint-rank-one-native88.result.v1" and
+-    I.require(child.get("schema") == "pft.cell.gated-native88.result.v1" and
+               child.get("completed") is True and child.get("all_stages_completed") is True and
+               child.get("cleanup_errors") == [] and child.get("parent_restored_bitwise") is True,
+               "CHILD_COMPLETION_AND_RESTORE")
+@@ -146,7 +146,9 @@
+     I.require(child["input_before"] == child["input_after"] == protocol["inputs"] and
+               child["all_input_assets_present_and_hashed_before_numeric_imports"] is True and
+               child["gate_body_identity"] == protocol["inputs"]["gate_body"] and
++              child["candidate_rows_identity"] == protocol["patch_bundle"] and
++               child["historical_shared_patch_identity"] == protocol["historical_shared_patch"],
++               "CHILD_INPUT_CHAIN")
+-              child["candidate_rows_identity"] == protocol["patch"], "CHILD_INPUT_CHAIN")
+     f = child["forward_counts"]
+     I.require(80 <= f["attempted"] <= 88 and
+               f["attempted"] == f["invoked"] == f["returned"] == f["native_schema_validated"] and
+@@ -180,7 +182,12 @@
+                    "strict_state_load_attempted", "strict_state_load_completed")) and
+               child["setup_counts"]["prior_npz_decodes_completed"] == 6 and
+               child["setup_counts"]["prior_npz_arrays_validated"] == 18 and
++              child["setup_counts"]["prior_rows_validated"] == 152 and
++               child["setup_counts"]["factor_prototypes_bound"] == 12 and
++               child["router_setup"] == {
++                   "anchor_words_inspected": 1536, "anchor_quantizations_returned": 1536,
++                   "centers_completed": 12, "radii_read": 12, "patch_words_finite_checked": 4608,
++                   "weight_constructions": 0, "weight_roundings": 0}, "CHILD_SETUP_COUNTS")
+-              child["setup_counts"]["prior_rows_validated"] == 152, "CHILD_SETUP_COUNTS")
+     I.require(all(child[key] == 0 for key in ("tokenizer_operations", "candidate_constructions",
+               "candidate_weight_RNE", "solver_calls", "optimizer_or_backprop_calls",
+               "reference_model_forward_calls", "baseline_model_forward_calls", "radius_changes", "HIA_calls")),
+@@ -190,6 +197,10 @@
+               len(child["stage_parameter_states"]) == 4 and
+               all(row["matches_bound_selected_state"] is True for row in child["stage_parameter_states"]) and
+               child["restored_parent_state"] == child["parent_parameter_state"], "CHILD_PARAMETER_STATES")
++    hash_work = child["expected_selected_head_hash_work"]
++    I.require(0 <= hash_work["attempted"] == hash_work["returned"] <= 4 and
++              hash_work["bytes_submitted"] == 25755648 * hash_work["returned"],
++              "SELECTED_EXPECTED_HEAD_HASH_COUNTS")
+     for stage, artifact in child["stage_artifacts"].items():
+         I.require(stage in I.STAGES, "CHILD_ARTIFACT_STAGE")
+         name = "science/" + stage.upper() + ".npz"
+@@ -200,8 +211,9 @@
+               "GATE_TRACE_IDENTITY")
+     trace = I.parse(trace_raw)
+     work = child["gate_work"]
++    I.require(trace["schema"] == "pft.cell.disjoint-rank-one-native88.gate-trace.v1" and
++              trace["body"] == protocol["inputs"]["gate_body"] and trace["patch_bundle"] == protocol["patch_bundle"] and
++               trace["setup"] == child["router_setup"] and trace["geometry"] == protocol["geometry"] and
+-    I.require(trace["schema"] == "pft.cell.gated-native88.gate-trace.v1" and
+-              trace["body"] == protocol["inputs"]["gate_body"] and trace["patch"] == protocol["patch"] and
+               trace["installed"] is True and trace["removed"] is True and trace["work"] == work and
+               len(trace["queries"]) == len(trace["hooks"]) ==
+               len(child["routing_call_links"]) == len(child["golden_comparisons"]) == f["attempted"],
+@@ -211,6 +223,7 @@
+                    "row_copy_attempts", "row_copy_returns")) and
+               work["logical_copy_bytes_returned"] == 1536 * f["attempted"] and
+               work["parent_routes"] + work["candidate_routes"] == f["attempted"] and
++               len(work["cell_routes"]) == 12 and sum(work["cell_routes"]) == work["candidate_routes"] and
+               work["domain_word_inspections"] <= 128 * f["attempted"] and
+               work["exact_integer_quantizations_returned"] <= 128 * f["attempted"] and
+               work["distance_coordinates"] <= 1536 * f["attempted"], "GATE_WORK_SCOPE")
+@@ -221,13 +234,18 @@
+                   hook["copy_returned"] is True and
+                   query["hidden_sha256"] == hook["hidden_sha256"] ==
+                   link["hidden_sha256"] == forward["hidden_sha256"] and
++                  query["route"] == hook["route"] == link["route"] in range(13) and
++                   query["cell_index"] == hook["cell_index"] == link["cell_index"] ==
++                   (None if query["route"] == 0 else query["route"]-1) and
++                   query["hits"] == ([] if query["route"] == 0 else [query["cell_index"]]) and
++                   hook["selected_rows_sha256"] == link["selected_rows_sha256"] and
+-                  query["route"] == hook["route"] == link["route"] and
+                   hook["input_shape"] == [1, forward["input_length"], I.D], "ROUTE_FORWARD_METADATA_LINK")
+     gates = child["scientific_gates"]
++    I.require(set(gates) == {"teacher12_margin_at_least_one", "teacher12_select_corresponding_cell",
++               "exposed64_select_parent",
+-    I.require(set(gates) == {"teacher12_margin_at_least_one", "teacher12_select_frozen_candidate",
+               "exposed64_retention_threshold_and_argmax", "exposed64_full_vocab_parent_bitwise",
+               "four_recursive_sequences_including_eos_and_margin",
++              "actual_hidden_and_unedited_logits_bitwise"} and
+-              "actual_hidden_and_selected_full_logits_bitwise"} and
+               all(type(v) is bool for v in gates.values()) and
+               child["scientific_gates_passed"] is all(gates.values()), "SCIENTIFIC_GATE_SCHEMA")
+     expected = "completed_passed" if all(gates.values()) else "completed_with_failed_scientific_gates"
+@@ -245,7 +263,7 @@
+         parser.add_argument("--" + name, required=True)
+     args = parser.parse_args()
+     started = time.monotonic()
++    result = {"schema": "pft.cell.disjoint-rank-one-native88.outer.v1", "status": "preparing", "completed": False,
+-    result = {"schema": "pft.cell.gated-native88.outer.v1", "status": "preparing", "completed": False,
+         "scientific_completed": False, "scientific_gates_passed": False,
+         "errors": [], "io": {}, "artifacts": {}, "automatic_retry": False,
+         "inventory_complete": False, "retention_incomplete": False,
+@@ -287,7 +305,7 @@
+         result["argv"] = [sys.executable, "-I", "-B", str(SOURCE / "gated_native_driver.py"),
+                          "--inputs", str(manifest), "--inputs-sha256", args.inputs_sha256,
+                          "--freeze-sha256", args.freeze_sha256, "--out", str(out / "science")]
++        I.write_bound(out / "INTENT.json", {"schema": "pft.cell.disjoint-rank-one-native88.intent.v1",
+-        I.write_bound(out / "INTENT.json", {"schema": "pft.cell.gated-native88.intent.v1",
+             "argv": result["argv"], "source_freeze_sha256": args.freeze_sha256,
+             "source_before": result["source_before"], "input_manifest": manifest_pin,
+             "stage_caps": I.STAGES, "max_forward_calls": 88, "max_reserved_positions": 1136,

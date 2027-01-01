@@ -1,0 +1,147 @@
+{
+  "schema": "pft.disjoint-rank-one-native88.transport-template-static-diff",
+  "old_blob": "044edd439a509aa2f977e72fb98723e50268837d",
+  "new_blob": "816188a1e346606527becaca435e91128681150a",
+  "line_diff": [
+    {
+      "add_line": 1,
+      "text": "\"\"\"Disjoint twelve-patch native88 public transport; one fixed scientific child.\"\"\""
+    },
+    {
+      "remove_line": 1,
+      "text": "\"\"\"Frozen Cell gated-native88 public transport; one fixed scientific child.\"\"\""
+    },
+    {
+      "add_line": 25,
+      "text": "TASK = \"pft971240_disjoint_rankone_native88_v1\""
+    },
+    {
+      "add_line": 26,
+      "text": "REQUEST_ID = \"pft971240-disjoint-rankone-native88-colab-v1\""
+    },
+    {
+      "remove_line": 25,
+      "text": "TASK = \"pft971240_cell_gated_native88_v1\""
+    },
+    {
+      "remove_line": 26,
+      "text": "REQUEST_ID = \"pft971240-cell-gated-native88-colab-v1\""
+    },
+    {
+      "add_line": 29,
+      "text": "FREEZE_SHA = \"3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46\""
+    },
+    {
+      "remove_line": 29,
+      "text": "FREEZE_SHA = \"8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0\""
+    },
+    {
+      "add_line": 32,
+      "text": "    \"gate_body\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/de29efa5e6ae428413415101b961ac11abbebbf4/research/pft_stable_transport_20261230_9712/disjoint_cell_factor_codec_v1/FACTOR_PAYLOAD_V1.bin\","
+    },
+    {
+      "add_line": 33,
+      "text": "    \"patch_bundle\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/82d420463848a317f4f77ad3a47df0bcb603ad75/research/pft_stable_transport_20261230_9712/disjoint_local_rank_one_v1/LOCAL_ABSOLUTE_ROWS_F32_LE.bin\","
+    },
+    {
+      "remove_line": 32,
+      "text": "    \"gate_body\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/cell_gated_parameter_field_v1/actual_v1/CELL_FIELD_BODY_V1.bin\","
+    },
+    {
+      "add_line": 48,
+      "text": "ORDER = (\"gate_body\", \"patch_bundle\", \"native88_results\", \"retention64_results\", \"retention64_inputs\", \"teacher_gold\", \"free_gold\", \"parent_a\", \"parent_b\", \"candidate_a\", \"candidate_b\", \"model\")"
+    },
+    {
+      "remove_line": 47,
+      "text": "ORDER = (\"gate_body\", \"native88_results\", \"retention64_results\", \"retention64_inputs\", \"teacher_gold\", \"free_gold\", \"parent_a\", \"parent_b\", \"candidate_a\", \"candidate_b\", \"model\")"
+    },
+    {
+      "add_line": 143,
+      "text": "    require(len(PAYLOAD) == 209140 and PAYLOAD.isascii(), \"SOURCE_ENCODING\")"
+    },
+    {
+      "remove_line": 142,
+      "text": "    require(len(PAYLOAD) == 193624 and PAYLOAD.isascii(), \"SOURCE_ENCODING\")"
+    },
+    {
+      "add_line": 151,
+      "text": "        require(identity(freeze_raw) == {\"bytes\": 2289, \"sha256\": FREEZE_SHA}, \"SOURCE_FREEZE_IDENTITY\")"
+    },
+    {
+      "remove_line": 150,
+      "text": "        require(identity(freeze_raw) == {\"bytes\": 2276, \"sha256\": FREEZE_SHA}, \"SOURCE_FREEZE_IDENTITY\")"
+    },
+    {
+      "add_line": 154,
+      "text": "                freeze[\"schema\"] == \"pft.cell.disjoint-rank-one-native88.source-freeze.v1\" and"
+    },
+    {
+      "remove_line": 153,
+      "text": "                freeze[\"schema\"] == \"pft.cell.gated-native88.source-freeze.v1\" and"
+    },
+    {
+      "add_line": 157,
+      "text": "        pins[\"SOURCE_FREEZE_V1.json\"] = {\"bytes\": 2289, \"sha256\": FREEZE_SHA}"
+    },
+    {
+      "remove_line": 156,
+      "text": "        pins[\"SOURCE_FREEZE_V1.json\"] = {\"bytes\": 2276, \"sha256\": FREEZE_SHA}"
+    },
+    {
+      "add_line": 159,
+      "text": "        require(sum(x.file_size for x in entries) == 165266, \"SOURCE_RAW_BYTES\")"
+    },
+    {
+      "remove_line": 158,
+      "text": "        require(sum(x.file_size for x in entries) == 152853, \"SOURCE_RAW_BYTES\")"
+    },
+    {
+      "add_line": 207,
+      "text": "                \"Accept-Encoding\": \"identity\", \"User-Agent\": \"HeptaRuntime-disjoint-rankone-native88-v1\"})"
+    },
+    {
+      "remove_line": 206,
+      "text": "                \"Accept-Encoding\": \"identity\", \"User-Agent\": \"HeptaRuntime-cell-gated-native88-v1\"})"
+    },
+    {
+      "add_line": 316,
+      "text": "    result = {\"schema\": \"pft.cell.disjoint-rank-one-native88.colab-transport.v1\", \"request_id\": REQUEST_ID,"
+    },
+    {
+      "remove_line": 315,
+      "text": "    result = {\"schema\": \"pft.cell.gated-native88.colab-transport.v1\", \"request_id\": REQUEST_ID,"
+    },
+    {
+      "add_line": 324,
+      "text": "        \"old_unknown_fetch\": \"unchanged; this acquisition belongs only to the new disjoint-rankone-native88 request\","
+    },
+    {
+      "remove_line": 323,
+      "text": "        \"old_unknown_fetch\": \"unchanged; this acquisition belongs only to the new gated-native88 request\","
+    },
+    {
+      "add_line": 371,
+      "text": "        require(sum(v[\"body_bytes_returned\"] for v in result[\"assets\"].values()) == 59662304,"
+    },
+    {
+      "remove_line": 370,
+      "text": "        require(sum(v[\"body_bytes_returned\"] for v in result[\"assets\"].values()) == 59645120,"
+    },
+    {
+      "add_line": 373,
+      "text": "        manifest = {\"schema\": \"pft.cell.disjoint-rank-one-native88.input-paths.v1\","
+    },
+    {
+      "remove_line": 372,
+      "text": "        manifest = {\"schema\": \"pft.cell.gated-native88.input-paths.v1\","
+    },
+    {
+      "add_line": 383,
+      "text": "        spec = importlib.util.spec_from_file_location(\"disjoint_rankone_native88_frozen_outer\", source / \"gated_native_outer.py\")"
+    },
+    {
+      "remove_line": 382,
+      "text": "        spec = importlib.util.spec_from_file_location(\"gated_native88_frozen_outer\", source / \"gated_native_outer.py\")"
+    }
+  ]
+}

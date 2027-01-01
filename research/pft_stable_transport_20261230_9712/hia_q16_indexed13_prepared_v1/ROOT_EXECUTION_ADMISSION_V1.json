@@ -1,0 +1,48 @@
+{
+  "schema": "pft.q16-indexed13.root-dispatch-admission.v1",
+  "status": "ADMITTED_ONCE",
+  "prepared_public_commit": "254ef58dd4b4af7d1a77da113e3aa3de09ced9cb",
+  "prepared_tree": "e892fb8b377894a8563b3becb3307ee56e44bb0a",
+  "root_review_blob": "2f77b352f50bfb6c5a5b09732d4feccfa59a2dd3",
+  "root_review_checks_passed": 94,
+  "independent_review": {
+    "agent": "/root/runtime_reconcile",
+    "status": "STATIC_REVIEW_PASSED_NO_MUST_FIX",
+    "full_report_blob": null,
+    "report_preservation": "Completed review conclusion received before this admission; full report preservation is in progress.",
+    "scope": "Full RUN/CHECK/protocol/request/literal/Core/diff/buffer/ABI/schema/freeze read; 26 raw input identities and all manual status/loan expectations matched."
+  },
+  "namespace": "pft971240-q16-indexed13-v1",
+  "actual_state_key": "q16_indexed13_v1_actual_state",
+  "source_identities": {
+    "driver_blob": "389d6d9bf507e2ff0a0ee92c7da4e17a96cf2df4",
+    "driver_sha256": "1b4febd8b94976050e36e3d00ae02cbaf2736b8227f712c38ca5338845d848db",
+    "checker_blob": "ed218ccec14ccde5d4b89587b399ec0e0dbcd85c",
+    "checker_sha256": "f1288e37f203db7e3b9bd4e34a5bf9b4a222f9fcb4529d66287906a8b0b714c1",
+    "workload_blob": "528abf2acce046c79d11faeac0cac7e2402f0402",
+    "workload_sha256": "7c239f22142c0ba9587ca21d40e29fc381cd14b27a6173c4018e12a564a399fa"
+  },
+  "permitted": {
+    "normal_frozen_driver_invocations": 1,
+    "normal_mutations": 8,
+    "VM_observations": 26,
+    "native_observations": 26,
+    "native_builds": 2,
+    "retained_checker_invocations": 1,
+    "models": 0,
+    "production_adoptions": 0,
+    "context_wall_budget_seconds": 300,
+    "inline_workload_characters": 62331,
+    "inline_existing_limit": 65536
+  },
+  "requirements": [
+    "Require absent prior actual state and exact six input identities before the first mutation.",
+    "Use the unchanged known backend/profile and original namespace/keys.",
+    "Checkpoint every returned operation and reconcile accepted/unknown only on its original operation/job/key; no fresh-key retry.",
+    "Collect complete bounded artifacts, original object/ELF, exact observations and scoped costs.",
+    "Global ledger and unfiltered RPC records remain private. Publish only exact-context scoped records.",
+    "Stop science on a genuine blocker and preserve it; no automatic budget/profile expansion."
+  ],
+  "actual_execution_at_admission": false,
+  "scope": "13 fixed synthetic/index/status cases only. Not the blocked 140 real-query workload, a machine-semantics proof, a speed comparison or production adoption."
+}
