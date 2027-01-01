@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.recovery-focus.v8",
+  "state": "focused_default_phase_a_passed",
+  "commands": [
+    {
+      "name": "initial_fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798824082.49593,
+      "exit_code": 0,
+      "elapsed_seconds": 1.6314878463745117,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/initial_fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/initial_fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "matching_cli",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/original_recipe_worker.py"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798824087.4718628,
+      "exit_code": 0,
+      "elapsed_seconds": 6.206559419631958,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/matching_cli.stdout",
+        "bytes": 1123486,
+        "sha256": "89b5872b8217979a32b63a5e621e1c38c100f113e8bcddc42d2eb27a9496954a"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/matching_cli.stderr",
+        "bytes": 40348,
+        "sha256": "ad27e53407da132defba4958621edc30bd5dd7c5c492881b9541680a5af2993f"
+      }
+    },
+    {
+      "name": "recovery_cases",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--test-threads",
+        "4",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(recovery_failures::pending_cold_intent_rechecks_)"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798824098.5460286,
+      "exit_code": 0,
+      "elapsed_seconds": 144.77107572555542,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/recovery_cases.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v8_recovery_focus/recovery_cases.stderr",
+        "bytes": 70768,
+        "sha256": "29d6bfb441192fe7af77e2f284b55783f3cad4df9903cd9ca773ee0a7ea8c592"
+      }
+    }
+  ],
+  "junit": {
+    "available": true,
+    "source_path": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 1848,
+    "sha256": "719621f8d4c7fe3aa9a1018cd27e8ddc5e9547d5e905974f2707af3bf59ae6e3",
+    "cases": 4,
+    "failed": 0,
+    "skipped_nodes": 0,
+    "failed_cases": []
+  },
+  "cases": [
+    {
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_observer_key",
+      "seconds": "19.635",
+      "failed": false,
+      "reruns": []
+    },
+    {
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_replay_grant",
+      "seconds": "19.823",
+      "failed": false,
+      "reruns": []
+    },
+    {
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_runtime_cancellation",
+      "seconds": "19.960",
+      "failed": false,
+      "reruns": []
+    },
+    {
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_objective_authority",
+      "seconds": "20.277",
+      "failed": false,
+      "reruns": []
+    }
+  ],
+  "phases": [
+    {
+      "case": "observer-key",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 23907,
+      "phase": "begin",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "observer-key",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19539159148,
+      "phase": "provider_completed",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "observer-key",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19574935122,
+      "phase": "phase_a_finished",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "replay-grant",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 38258,
+      "phase": "begin",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "replay-grant",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19734393514,
+      "phase": "provider_completed",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "replay-grant",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19768681942,
+      "phase": "phase_a_finished",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "runtime-cancelled",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 44532,
+      "phase": "begin",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "runtime-cancelled",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19858547139,
+      "phase": "provider_completed",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "runtime-cancelled",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 19890737791,
+      "phase": "phase_a_finished",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "objective-authority",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 28905,
+      "phase": "begin",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "objective-authority",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 20174308179,
+      "phase": "provider_completed",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    },
+    {
+      "case": "objective-authority",
+      "clock": "std::time::Instant",
+      "elapsed_wall_ns": 20211025644,
+      "phase": "phase_a_finished",
+      "schema": "hepta.cold-recovery-case-cost.v1"
+    }
+  ],
+  "all_physical_case_wall_seconds": 79.69500000000001,
+  "history_retention_enabled": false,
+  "history_fault_branches_executed": false,
+  "rollback_switch_source_sha256": "9609c1ec4a39d899694024c33baaaaccb4ab5525f18d3f43df24194dc5f48238",
+  "original_four_scenario_mapping_preserved_in_source": true,
+  "old_shared_sixty_second_ceiling_not_preserved_as_a_combined_limit": true,
+  "per_case_timeout_and_retry_configuration_changed": false,
+  "request_deadline_seconds": 2,
+  "test_threads": 4,
+  "source_manifest_sha256": "10e1cd6acb76cc4a4db1b8aa97301546c652bfa9be0e340c7a9e7cb6d5b9dc01",
+  "source_changes_during_tests": [],
+  "fix_or_final_format_executed": false,
+  "scope": "Four isolated default rollback Phase A scenarios only. Full v7 remains failed; no retained-history fault qualification or latest-main gate inferred."
+}
