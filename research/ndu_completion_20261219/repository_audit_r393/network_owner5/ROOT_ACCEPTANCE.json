@@ -1,0 +1,38 @@
+{
+  "schema": "ndu.repository.owner5.root-acceptance.v1",
+  "status": "PASS",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "fixed_denominator": 3898,
+  "accepted_before": 2000,
+  "accepted_after": 2005,
+  "remaining_before": 1898,
+  "remaining_after": 1893,
+  "complete_packet_members_checked": 20,
+  "new_source_bytes": 269066,
+  "new_source_lines": 7394,
+  "complete_packet_and_remaining_git_readbacks_equal": true,
+  "ordered_full_field_delta_checked": true,
+  "root_fresh_five_source_identity": "a77441d0e076ca02d6b35843933f87d44d98a3b3",
+  "semantic_basis": "Delegated five full EOF reads; root all notes and exact methods supporting both findings.",
+  "root_additional_source_reads": [
+    "proxy.rs 1490-1620",
+    "runtime.rs 484-537,810-910"
+  ],
+  "root_did_not_reread_all_five_source_bodies": true,
+  "contract_or_support_credit": 0,
+  "current_identity_credit": 0,
+  "findings": [
+    "Public wait/shutdown can drop taken raw JoinHandles before all owned listeners receive abort.",
+    "Configuration update paths can overwrite intervening blocked-event additions/drains with old snapshots.",
+    "force_reload preserves blocked entries but omits the cumulative blocked_total."
+  ],
+  "counterevidence": [
+    "Normal LocalProcess stream/exit tasks are independently spawned; RPC cancellation is not automatically their cancellation.",
+    "replace_config_state already preserves both blocked fields from the final write guard.",
+    "The external observer receives its own event; no lost NDU charge or actual incident is established."
+  ],
+  "repair_status": "Two narrow source successors and meaningful ownership/state regressions are being prepared; no Rust run claimed.",
+  "h_calls": 0,
+  "rust_runs": 0,
+  "model_runs": 0
+}
