@@ -1,0 +1,10 @@
+{
+  "status": "STATIC_COMPARISON_FAILED_BEFORE_CANDIDATE_EXECUTION",
+  "tool_chunk_id": "04f3e4",
+  "exit_code": 1,
+  "source_sha256": "8dd19200264107dce768646da44d03854a8c1601988c6254bacb01b6d7927598",
+  "failure": "AssertionError at line 69 comparing whole limits dictionaries",
+  "difference": "New freeze explicitly records free_disk_floor=268435456; parent freeze omitted this key while unchanged launcher enforces this floor. All other fields equal.",
+  "correction": "Compare parent dictionary plus that exact field; no owner, launcher, input, numeric module or execution request changed.",
+  "candidate_calls": 0
+}
