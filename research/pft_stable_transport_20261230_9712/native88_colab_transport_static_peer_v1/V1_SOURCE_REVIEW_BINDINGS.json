@@ -1,0 +1,324 @@
+{
+  "schema": "pft.native88-transport.static-peer.pre-retention-fix.v1",
+  "source_tree": "bfc7475c6a0d8d540d61aa0fea4481a8518d64da",
+  "status": "two_must_fixes_not_cleared_by_this_v1_record",
+  "sources": [
+    {
+      "name": "NORMAL_PLAN_PREPARED_V1.json",
+      "path": "native88_colab_transport_v1/NORMAL_PLAN_PREPARED_V1.json",
+      "blob": "9a5e521bb7cfbbf7c754c7991b0f860bd9644c7c",
+      "bytes": 1621,
+      "sha256": "4c5d2122881ff8906d5449d2003507ebb12fe38d00c35403c60290baa512c21e"
+    },
+    {
+      "name": "PUBLIC_ASSETS_PENDING_V1.json",
+      "path": "native88_colab_transport_v1/PUBLIC_ASSETS_PENDING_V1.json",
+      "blob": "606c70eaccfe01972a3e80fdf18ba0f1af8fe9e7",
+      "bytes": 3337,
+      "sha256": "f8a35cdecededf2dfa7ec8a40d94e33441fe99113447b4358fd38b6f100e5c85"
+    },
+    {
+      "name": "SOURCE_ZIP_MANIFEST_V1.json",
+      "path": "native88_colab_transport_v1/SOURCE_ZIP_MANIFEST_V1.json",
+      "blob": "d98b0bd2926fc1e041f1442bcc95f15dbe6b43fc",
+      "bytes": 4868,
+      "sha256": "37b1b4eff48749064dde02bd097abb6db98c2c42e4ddc116f03cde6677403e38"
+    },
+    {
+      "name": "TRANSPORT_PROTOCOL_V1_ZH.md",
+      "path": "native88_colab_transport_v1/TRANSPORT_PROTOCOL_V1_ZH.md",
+      "blob": "f3d234b8b9fc16aaf4bccfb8106e7c95c21419d7",
+      "bytes": 6197,
+      "sha256": "42f9dbce446618ab5a3fa2fe2392bb48e02213b714cc62f0e4ffea4c149f1ce3"
+    },
+    {
+      "name": "TRANSPORT_REVIEW_MANIFEST_V1.json",
+      "path": "native88_colab_transport_v1/TRANSPORT_REVIEW_MANIFEST_V1.json",
+      "blob": "5d08f4454e9bf8c860d4596ece316d76743a59bc",
+      "bytes": 1256,
+      "sha256": "80093095c4a9df35f7aff91fcc90585852382565b45784d0a4e3c189a16463e7"
+    },
+    {
+      "name": "native88_public_transport.py.in",
+      "path": "native88_colab_transport_v1/native88_public_transport.py.in",
+      "blob": "db43e7e6c6ed32f3e1dba6c2821afc38b35e8dca",
+      "bytes": 24531,
+      "sha256": "a4ee2f5a390486e556b757a54ee1f9716f00a7f78f6694617fbaee3be8d6829c"
+    }
+  ],
+  "original_interfaces": [
+    {
+      "name": "original_outer",
+      "path": null,
+      "blob": "3db43c62e584a0a183493ae76d5c226479a6c1c2",
+      "bytes": 20047,
+      "sha256": "81ac59969922a972a78b30c210f7c5e400f982cfb7bbd2a9d7da07a06239eec9"
+    },
+    {
+      "name": "original_driver",
+      "path": null,
+      "blob": "a999655534a998b6e56dc9faaef9acb5c6e27168",
+      "bytes": 26377,
+      "sha256": "c339064f5fc4503f94971b3be67fd80755bd9d8491e2d8e082853d33948a2969"
+    },
+    {
+      "name": "original_inputs",
+      "path": null,
+      "blob": "9db487d909ba12ca2773f44dc135e9e22752cda9",
+      "bytes": 12341,
+      "sha256": "d95371f36a4dae41d71ed5fd3fdaa90a8e93bd5ace5c580b8c74135bc4373b61"
+    }
+  ],
+  "original_contracts": [
+    {
+      "path": "PROTOCOL_V1.json",
+      "blob": "80a2ca02bcf8c532a93b6b111b354ca383eded97",
+      "bytes": 4769,
+      "sha256": "ee74529f5ba07e5efd10846818a1bc32fe73c8a684c4fd1bd2a9ac3d96c55689"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "blob": "917fa17c5425e7cb51445e0d74584c6c7e07bb0c",
+      "bytes": 2989,
+      "sha256": "d3ae179f84a937f5254d9ac7fcb1c630294ca61269b886b199421af687cd87d5"
+    },
+    {
+      "path": "reuse/data/SOFTWARE_LOCK.json",
+      "blob": "8a398b5f83aaf0986ca23bb643cdf9398d6e1361",
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    {
+      "path": "wire_process_cleanup_v2.py",
+      "blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  ],
+  "findings": {
+    "status": "two_retention_must_fixes_before_dispatch",
+    "findings": [
+      {
+        "id": "R1",
+        "lines": "435-439,347",
+        "summary": "Identity-only receipt overflow fallback discards full receipt; metadata.version values currently have no bound before storage, so a 131072B upper bound is not proven."
+      },
+      {
+        "id": "R2",
+        "lines": "440-447",
+        "summary": "Receipt file write failure skips stdout fallback; separate error retention and final capped stdout are required."
+      }
+    ],
+    "nonblocking_scope": [
+      "Direct create-only final-name writes are not rename-atomic; the all-nine hash/re-read barrier prevents partial science admission.",
+      "Asset partials remain in owned assets directory but are excluded from the declared collected ZIP; prefix counts/hash are preserved.",
+      "Scientific completion exposed by transport is the stricter outer.completed; inner scientific_completed remains in native_terminal.",
+      "500/510 CPU is cumulative same-PID including preparation; 550 alarm begins at original outer.main. Provider600 bounds exceptional overhang.",
+      "Source ZIP binary could not be independently fetched through UTF8 Git fetch or contents API at a tree ref; final generated UTF8 source can close byte-level envelope review."
+    ],
+    "scientific_execution": 0,
+    "source_mutations": 0,
+    "ref_updates": 0
+  },
+  "metadata_checks": [
+    {
+      "name": "review_file_native88_public_transport.py.in",
+      "passed": true
+    },
+    {
+      "name": "review_file_PUBLIC_ASSETS_PENDING_V1.json",
+      "passed": true
+    },
+    {
+      "name": "review_file_NORMAL_PLAN_PREPARED_V1.json",
+      "passed": true
+    },
+    {
+      "name": "review_file_SOURCE_ZIP_MANIFEST_V1.json",
+      "passed": true
+    },
+    {
+      "name": "review_file_TRANSPORT_PROTOCOL_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "zip_manifest_identity",
+      "passed": true
+    },
+    {
+      "name": "21_unique_members",
+      "passed": true
+    },
+    {
+      "name": "raw_source_byte_total",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_INPUT_PATHS.template.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_PREPARATION_STATUS_V1.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_PROTOCOL_V1.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_README_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_SOURCE_FREEZE_V1.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_SOURCE_REUSE_V1.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_joint_native_driver.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_joint_native_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_joint_native_outer.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/EXECUTION_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/SCIENTIFIC_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/config.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/data/SOFTWARE_LOCK.json",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/greedy_io.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/greedy_loader_compat.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/kl_io.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/kl_metadata.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/kl_metrics.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/kl_native.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_reuse/science/run_kl_comparison.py",
+      "passed": true
+    },
+    {
+      "name": "manifest_vs_original_freeze_wire_process_cleanup_v2.py",
+      "passed": true
+    },
+    {
+      "name": "9_assets",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_model",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_capsule_metadata",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_capsule_data",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_old_results",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_old_operator",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_parent_new32_npz",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_candidate_rows",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_storage_receipt",
+      "passed": true
+    },
+    {
+      "name": "asset_pin_storage_outer",
+      "passed": true
+    },
+    {
+      "name": "asset_total_bytes",
+      "passed": true
+    },
+    {
+      "name": "only_pending_npz",
+      "passed": true
+    },
+    {
+      "name": "science_caps_unchanged",
+      "passed": true
+    },
+    {
+      "name": "public_two_artifact_cap",
+      "passed": true
+    }
+  ],
+  "full_zip_independent_byte_verification": false,
+  "source_retrieval_errors": [
+    {
+      "method": "github_fetch binary blob",
+      "error": "UTF-8-only tool rejection"
+    },
+    {
+      "method": "github_fetch_file base64 with tree ref",
+      "error": "404 No commit found for tree ref"
+    }
+  ],
+  "scientific_calls": 0,
+  "python_imports": 0,
+  "qualifications": 0,
+  "remote_h_calls": 0,
+  "git_ref_updates": 0,
+  "report": {
+    "path": "native88_colab_transport_static_peer_v1/V1_REVIEW_BEFORE_RETENTION_FIXES_ZH.md",
+    "bytes": 5946,
+    "sha256": "b51009bcbc6c6aab8c55b4328c26a626d7834065869f393d3a8c1257dafe25e9"
+  },
+  "peer_authoring_correction": {
+    "scope": "unpublished peer text only; no transport/science mutation",
+    "before_report_blob": "9733b11a690164385a1ddcf5753bf809f44f227f",
+    "change": "Conservative 17-member wording corrected to actual whitelist upper count 16 (12+1+3).",
+    "scientific_runs": 0
+  }
+}

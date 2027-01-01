@@ -1,3 +1,11 @@
+## Native88 正常派发更新
+
+运输R2已经完成独立终审，原21科学源码175203字节及原阈值不变。最终入口248289 B/SHA297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298已create-only暂存ROG，独立file_info全SHA一致。正常Colab plan已成功，使用原public-ml-600s-work1g-art32m-v1合同。
+
+首次controller execute因部署parser不接受--json而exit2，完整381 B错误已保留；去掉这个参数后继续同一cloud request，并未重放科学任务或更改source。目前修正后的controller仍在运行，实际模型次数、cloud终态和结果收取尚未观察。后续必须读取原身份的终态、完整日志与artifact，不能把静态通过、plan或启动记为native结果。
+
+[精确派发记录](../native88_colab_transport_v2/NORMAL_DISPATCH_OBSERVATION_V1.json)、[R2入口与协议](../native88_colab_transport_v2/TRANSPORT_PROTOCOL_V2_ZH.md)、[独立终审](../native88_colab_transport_static_peer_v2/R2_FINAL_STATIC_PEER_ZH.md)。较早的准备状态保持为对应时刻记录，以此新增派发观察为准。
+
 # 当前研究状态：teacher、归约深度与 Colab 接线
 
 ## 本次新增结果

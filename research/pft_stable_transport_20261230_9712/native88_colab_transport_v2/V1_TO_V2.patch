@@ -1,0 +1,117 @@
+--- V1/native88_public_transport.py.in
++++ V2/native88_public_transport.py.in
+@@ -41,11 +41,11 @@
+  ("old_results",1,"RESULTS.json"),("old_operator",1,"OPERATOR_RESULT.json"),
+  ("storage_receipt",2,"child/STORAGE_RECEIPT.json"),("storage_outer",2,"OUTER_RECEIPT.json"),
+  ("candidate_rows",3,"HOUSEHOLDER_ROWS_F32_LE.private.bin"))}
++URLS["parent_new32_npz"] = "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/a732f142957284c691ca03f1a6ee24aef2d876a9/research/pft_stable_transport_20261230_9712/joint76_native_public_inputs_v1/PARENT_NEW32.npz"
+-URLS["parent_new32_npz"] = "__PARENT_NPZ_FIXED_PUBLIC_URL__"
+ URLS["model"] = "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors"
++PAYLOAD = "__SOURCE_ZIP_BASE85__"
+-PAYLOAD = "__SOURCE_ZIP_BASE64__"
+ BLOCK, PREP_SECONDS, PACK_SECONDS = 1 << 20, 30, 10
++ARCHIVE_CAP, RECEIPT_CAP = 26 << 20, 524288
+-ARCHIVE_CAP, RECEIPT_CAP = 26 << 20, 131072
+ ORDER = ("capsule_metadata", "capsule_data", "old_results", "old_operator",
+          "parent_new32_npz", "candidate_rows", "storage_receipt", "storage_outer", "model")
+ 
+@@ -72,14 +72,19 @@
+ def bump(record, key, n=1):
+     record[key] = record.get(key, 0) + n
+ 
++def kind(value):
++    return type(value).__name__.encode("ascii", "backslashreplace").decode("ascii")[:80]
++
+ def safe_error(error, stage):
+     reason = getattr(error, "reason", None)
+     code = str(error) if type(error) in (ValueError, TimeoutError) else None
++    number = getattr(reason, "errno", getattr(error, "errno", None))
++    status = error.code if isinstance(error, urllib.error.HTTPError) else None
++    return {"stage": stage, "type": kind(error),
++            "code": code if code is not None and code.isascii() and code.replace("_", "").isalnum() and len(code) < 120 else None,
++            "http_status": status if type(status) is int and 100 <= status <= 599 else None,
++            "reason_type": kind(reason) if reason is not None else None,
++            "errno": number if type(number) is int and -(1 << 31) <= number < (1 << 31) else None,
+-    return {"stage": stage, "type": type(error).__name__,
+-            "code": code if code is not None and code.replace("_", "").isalnum() and len(code) < 120 else None,
+-            "http_status": error.code if isinstance(error, urllib.error.HTTPError) else None,
+-            "reason_type": type(reason).__name__ if reason is not None else None,
+-            "errno": getattr(reason, "errno", getattr(error, "errno", None)),
+             "raw_exception_text_omitted": True}
+ 
+ def read_file(path, cap, record):
+@@ -136,9 +141,10 @@
+             "AS_is_not_RSS_limit": True}
+ 
+ def unpack_source(source, record):
++    bump(record, "base85_decodes_attempted")
++    require(len(PAYLOAD) == 222317 and PAYLOAD.isascii(), "SOURCE_ENCODING")
++    raw = base64.b85decode(PAYLOAD)
++    bump(record, "base85_decodes_returned")
+-    bump(record, "base64_decodes_attempted")
+-    raw = base64.b64decode(PAYLOAD, validate=True)
+-    bump(record, "base64_decodes_returned")
+     require(identity(raw) == ZIP_PIN, "SOURCE_ZIP_IDENTITY")
+     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+         entries = archive.infolist()
+@@ -180,7 +186,7 @@
+     p = urllib.parse.urlsplit(url)
+     h = p.hostname or ""
+     require(p.scheme == "https" and p.port in (None, 443) and p.username is None and
++            p.password is None and not p.fragment and h.isascii() and len(h) <= 253, "HTTPS_ONLY")
+-            p.password is None and not p.fragment, "HTTPS_ONLY")
+     if model:
+         require(h in ("huggingface.co", "hf.co") or h.endswith(".huggingface.co") or h.endswith(".hf.co"),
+                 "HF_REDIRECT_HOST")
+@@ -344,8 +350,13 @@
+         result["metadata_environment"] = observed
+         for name in sorted(lock["packages"]):
+             bump(result["io"], "package_metadata_attempted")
++            version = importlib.metadata.version(name)
+-            observed["packages"][name] = importlib.metadata.version(name)
+             bump(result["io"], "package_metadata_returned")
++            result["metadata_value_admission"] = {"package": name, "type": kind(version),
++                "characters": len(version) if type(version) is str else None, "accepted": False}
++            require(type(version) is str and len(version) <= 128 and version.isascii(), "METADATA_VALUE_BOUND")
++            result["metadata_value_admission"]["accepted"] = True
++            observed["packages"][name] = version
+         require(observed == {key: lock[key] for key in ("python", "machine", "packages")},
+                 "FROZEN_SOFTWARE_METADATA")
+         require(not any(name in sys.modules for name in ("numpy", "torch", "transformers", "safetensors")),
+@@ -398,6 +409,7 @@
+                 if (actual / "OUTER_RECEIPT.json").exists():
+                     raw = read_file(actual / "OUTER_RECEIPT.json", 65536, result["io"])
+                     receipt = parse(raw)
++                    require(encoded(receipt) == raw, "CANONICAL_NATIVE_RECEIPT")
+                     result["native_receipt_identity"] = identity(raw)
+                     result["native_terminal"] = {k: receipt.get(k) for k in (
+                         "status", "completed", "scientific_completed", "scientific_gates_passed",
+@@ -432,15 +444,22 @@
+             "scope": "self through packing; child/final receipt/provider excluded"}
+         result["accounting_note"] = ("Self-phase costs overlap; only wait4 child is disjoint. Body bytes exclude wire overhead. "
+             "Final receipt I/O/serialization is excluded.")
++        # All admitted foreign fields are bounded; see the static output ledger.
++        def final_bytes():
++            raw = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
++            require(len(raw) <= RECEIPT_CAP, "FINAL_RECEIPT_CAP")
++            return raw
++        raw = final_bytes()
+-        raw = encoded(result)
+-        if len(raw) > RECEIPT_CAP:
+-            raw = encoded({"schema": result["schema"], "completed": False, "status": "transport_receipt_over_cap",
+-                "terminal_unknown": result["terminal_unknown"], "full_receipt_identity": identity(raw)})
+-            result["completed"] = False
+         try:
+-            require(len(raw) <= RECEIPT_CAP, "FINAL_RECEIPT_CAP")
+             if own:
+                 write_file(task / "OPERATOR_RESULT.json", raw, RECEIPT_CAP, {})
++        except BaseException as error:
++            result["errors"].append(safe_error(error, "operator_file_write"))
++            result.update(completed=False, status="failed_receipt_publication",
++                          operator_artifact_may_be_partial_or_outdated=True)
++            raw = final_bytes()
++        # A failed artifact write must not suppress the independent complete stdout attempt.
++        try:
+             sys.stdout.write(raw.decode())
+             sys.stdout.flush()
+         except BaseException:

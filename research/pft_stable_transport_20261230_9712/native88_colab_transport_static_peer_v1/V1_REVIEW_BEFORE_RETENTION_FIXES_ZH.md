@@ -1,0 +1,41 @@
+# Native88 公共运输入口：独立静态审阅记录 V1
+
+## 冻结候选与发现
+
+待审候选tree bfc7475c6a0d8d540d61aa0fea4481a8518d64da。模板blob db43e7e6c6ed32f3e1dba6c2821afc38b35e8dca，24531B/SHA a4ee2f5a390486e556b757a54ee1f9716f00a7f78f6694617fbaee3be8d6829c；协议blob f3d234b8b9fc16aaf4bccfb8106e7c95c21419d7，6197B/SHA42f9dbce446618ab5a3fa2fe2392bb48e02213b714cc62f0e4ffea4c149f1ce3。此V1尚缺parent NPZ固定URL，不可直接派发。
+
+新模板452行、协议及四份文本清单全文已读；原joint_native_outer、inputs、protocol、freeze、SOFTWARE_LOCK、cleanup相关接线全文已读。原driver只作运输接口的定点对照，不把本次重称全部21科学源码的新数学资格。所有科学字节、88/680门、算法与阈值须保持原冻结。
+
+V1两项must-fix：
+1. 模板435–439行完整receipt超过128KiB时只保留identity。当前不能由字段证明完整receipt总在该cap内：347行installed version字符串先存入metadata_environment，未限长，软件失配失败也保留该值。需明确外来字段界及最终大小证明，或有界完整超限原件保存路线；不能把仅hash说成完整留存。
+2. 440–447行将OP文件write/flush/fsync和stdout放在同一try；文件写失败直接return1，跳过仍在内存中的receipt stdout。应分离文件错误记录与stdout完整fallback，重新编码后再核最终cap。
+
+两项均仅运输层，原21份科学文件不需改。无import、compile、下载、模型、资格、H/云或ref执行。本审阅只用Git取原文及JS元数据操作。
+
+## 正常路由与资源
+
+原科学协议9资产pin与新公共资产清单逐项一致，合计35276036应用body字节（模型28143920、其它7132116）。8个非模型资产先全部成功，模型最后；每个一次逻辑取得，HF最多4次受限HTTPS重定向，Git raw不跟重定向，无retry/range/resume。每次body返回、buffer写返回、完整文件再读/重哈希及阶段wall/CPU分开记录，不能把这些数当TLS/DNS/headers物理流量。
+
+文件直接以最终资产名create-only写入，故不是rename原子提交；不过9个完整长度/SHA及落盘再读全部通过后才生成INPUT_PATHS，再进入科学outer。partial不能由本入口被当合格输入。失败的部分资产不删除，留在任务assets；它们不在声明的collect ZIP里，保留的prefix SHA/返回写字节不等于永久归档原下载partial。
+
+模板同PID导入原outer并只调用main一次，原outer仍拥有唯一Popen/setsid科学child及wait4/cleanup。transport.scientific_completed取原outer.completed，是包含资源/终态/来源的更严格接受条件；原inner scientific_completed和质量门仍分别保存在native_terminal。完成实验与科学质量门通过有区别，原outer允许completed_with_failed_scientific_gates。
+
+父CPU500/510限制累积到同一PID，包含准备；原outer不会重置CPU已用量。550秒alarm从原outer.main起，child仍450/460CPU、480wall、8GiB AS、单核nice≥15，cleanup5秒。准备30、outer550、cleanup5、打包10不是所有finally和阻塞的独立总硬保证；normal600s是最终外部界，最终595秒检查只是成功准入线。AS不是RSS，准备/outer/transport self CPU重叠不能相加；原wait4 child费用另列。
+
+## 打包与费用边界
+
+固定normal artifact只有OPERATOR_RESULT.json及RESULTS_ARCHIVE.zip，避免把可能不存在的EXCEPTION列成必需collect项。ZIP按原outer的LIMITS白名单保留现存原native日志、NPZ、结果、EXCEPTION及outer receipt，另含原sourceZIP、INPUT_PATHS、PREPARATION；不解NPZ、不重新跑模型。最多16个现存文件（原LIMITS12+outer receipt1+运输元数据3），低于20成员cap。文件非regular/超尺寸、合计超界或读取失败均使运输失败；已有原件不删除。某些publication异常可中止打包，不保证所有失败都有完整archive，不能虚报archive_completed。
+
+原native内容24MiB门独立不变，1.5MiB元数据与日志单独门也不变。新archive26MiB、receipt128KiB，两个声明cap合计27394048B，小于profile33554432B。成功路径额外sourceZIP177853B+PREPARATION65536B+INPUT8192B+ZIP8192B相对26MiB有余量；源还对实际原文件大小与条目名重新核验。日志已在archive真实白名单，不被无意遗漏。
+
+receipt只记录transport self成本到最终序列化/写出之前；native父进程同PID的CPU是重叠观察。provider服务与金额无证据则null。Popen无handle或native.main未可靠返回保留unknown，不能推断0 child工作。normal终态、cloud_stopped、collect/release仍由正常外层协议判定，本源码没有发计划/执行或接管他人的runtime。
+
+## 来源核对与待闭合封装
+
+43项元数据核对通过：5文本清单原SHA、21源manifest对原freeze逐项bytes/SHA、原文合计175203B、9资产完整pin、35276036B合计、原88/680/8GiB/480秒预算及两artifact上界。SOURCE_ZIP_MANIFEST记ZIP_STORED177853B/SHA35eea42bd335353ad705781b33e495dd8142b8f89bd9fc58273674fc0a6a1a08；本阶段尚未独立取得二进制ZIP原件。
+
+一次Git fetch被明确拒绝为仅UTF8；一次contents(base64)因未引用tree不是commit而404。这两次都是有界只读来源取得失败，未触碰H/模型。后续可从最终生成的UTF8入口中按字节解出内嵌编码核ZIP和21成员，不能把目前仅对manifest的核对冒称完整ZIP回读。
+
+V1 pending完整entry已接近262144源码cap，修补后须重新核最终长度/SHA及固定URL，不能沿用旧entry数值。使用更紧凑的source内文本编码可以保持同一ZIP和所有21科学原件，但须新版本明确编码与最终pin，不把执行代码移到数据通道。
+
+本记录保留V1原问题及未执行状态，最终R1/R2应另列精确差分与验证。所有输出仅未引用Git候选，Root决定后续准入与ref更新。

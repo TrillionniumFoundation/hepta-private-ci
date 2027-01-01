@@ -1,0 +1,55 @@
+{
+  "schema": "pft.joint76.native88-normal-plan.prepared.v1",
+  "status": "COMPLETE_REQUEST_AWAITING_ROOT_REVIEW_NOT_DISPATCHED",
+  "source_final_identity": {
+    "bytes": 248289,
+    "sha256": "297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298"
+  },
+  "blocking_field": null,
+  "normal_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--request-id",
+      "pft971240-joint76-native88-colab-v1",
+      "--source",
+      "/home/qian-qi/pft971240-joint76-native88-colab-v1.py",
+      "--artifact",
+      "pft971240_joint76_native88_v1/OPERATOR_RESULT.json",
+      "--artifact",
+      "pft971240_joint76_native88_v1/RESULTS_ARCHIVE.zip",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1",
+      "--json"
+    ],
+    "idempotency_key": "pft971240-joint76-native88-plan-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "required_profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "no_profile_changes": true,
+  "no_plan_dispatch": true,
+  "no_model_fetch": true,
+  "no_science_dispatch": true,
+  "readiness_observation": {
+    "job_id": "1a2cedd8360-13a23-610c",
+    "request_digest": "2d7cb1ae0ff13b9fc9d9edc878b0082cd32a55c6a0d12e4dfe8908683944a126",
+    "terminal": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 2235,
+    "stderr_bytes": 0,
+    "ready_accounts": 3,
+    "active_runtimes": 0,
+    "allocation_guaranteed": false,
+    "atomic_snapshot": false
+  }
+}

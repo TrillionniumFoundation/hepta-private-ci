@@ -1,0 +1,84 @@
+{
+  "schema": "pft.joint76.native88.normal-dispatch.v1",
+  "request_id": "pft971240-joint76-native88-colab-v1",
+  "provider": "colab",
+  "source": {
+    "bytes": 248289,
+    "sha256": "297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298",
+    "blob": "0052868fd14734643f2174792b2267db6d3c95eb"
+  },
+  "static_peer_tree": "2889e1a2a593ed62f42dad0f889d415caf61f2c3",
+  "root_byte_review": {
+    "template_full_diff_reviewed": true,
+    "entry_exact_template_plus_payload": true,
+    "entry_bytes": 248289,
+    "entry_sha256": "297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298",
+    "original_zip_bytes": 177853,
+    "original_zip_sha256": "35eea42bd335353ad705781b33e495dd8142b8f89bd9fc58273674fc0a6a1a08",
+    "base85_transport_decodes": 1,
+    "scientific_source_execution": 0,
+    "model": 0,
+    "npz": 0,
+    "thresholds_unchanged": true
+  },
+  "staging": {
+    "bytes": 248289,
+    "sha256": "297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298",
+    "mode": "0600",
+    "create_only": true,
+    "independent_full_file_info_verified": true
+  },
+  "plan": {
+    "state": "PLANNED",
+    "digest": "694a2032a9c566f71ad9e4b02f9165f0330ccb0ba7cecbe369e5340baebb077f",
+    "source_sha256": "297c50a9d08cc2c9dae98011f57b4605a5483f524f25be422f2cb88cdb5cd298",
+    "resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 1073741824
+      },
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "schema": "hepta-colab-resource-v2",
+      "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+    },
+    "full_stdout_identity": {
+      "bytes": 3922,
+      "sha256": "87ca42255b985877fa697880e3e122fb481732b6c85119847cec61015a6bc217",
+      "job_id": "1a2cf00d90f-13a23-624e",
+      "eof": true,
+      "stderr_bytes": 0
+    },
+    "controller_exit_code": 0
+  },
+  "controller_execute_attempts": [
+    {
+      "job_id": "1a2cf01dfcc-13a23-625b",
+      "exit_code": 2,
+      "error": "Deployed execute parser rejects --json",
+      "stdout_bytes": 0,
+      "stderr_bytes": 381,
+      "stage": "argument parsing before normal execution",
+      "retained": true
+    },
+    {
+      "job_id": "1a2cf031f44-13a23-626a",
+      "request_digest": "d511b3bdccf973fb193cb3a0549cb5b2b53e383f0f65590451016b006e43eb27",
+      "args": [
+        "execute",
+        "--request-id",
+        "pft971240-joint76-native88-colab-v1"
+      ],
+      "state": "running at latest observation",
+      "controller_timeout_seconds": 900,
+      "provider_science_timeout_seconds": 600
+    }
+  ],
+  "scientific_result_status": "not_observed",
+  "model_call_count": null,
+  "cloud_terminal": null,
+  "artifact_collection": null,
+  "old_unknown_jobs": "unchanged",
+  "source_or_scientific_threshold_changes": 0
+}
