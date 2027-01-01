@@ -1,0 +1,20 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
+@@ -66,7 +66,7 @@
+     let directory = tempfile::tempdir().unwrap();
+     let capacity = 8;
+     let maximum_in_flight = 1;
+-    let mut control = DurableInferenceControl::open(&directory.path().join("native"), capacity).unwrap();
++    let mut control = DurableInferenceControl::open(directory.path().join("native"), capacity).unwrap();
+     let (pending, _) = pending();
+     let intent = &pending.binding.intent;
+     let app = intent.app_server_binding.as_ref().unwrap();
+@@ -173,7 +173,7 @@
+     }
+     let bounded = owner(1);
+     let (pending, output) = pending();
+-    let (_bounded_directory, control, _) = journal(Some(output.clone()));
++    let (_bounded_directory, control, _) = journal(Some(output));
+     bounded
+         .publish(&config(), "message-a", pending, &control)
+         .unwrap();

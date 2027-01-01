@@ -83,8 +83,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
-            .await
+        self.prepare_with_run_fence(
+            request, inputs, generation, fence, /*memory_cells*/ None,
+        )
+        .await
+        .map(|result| result.outcome)
     }
 
     /// The signed ObjectiveStart path supplies the previously revalidated durable
@@ -94,12 +97,14 @@ impl AgentdIntelligenceProductRunnerV1 {
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
+    ) -> Result<AgentdCanonicalOwnerResultV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            memory_cells,
         )
         .await
     }
@@ -110,7 +115,8 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
+    ) -> Result<AgentdCanonicalOwnerResultV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -162,19 +168,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+            ports.memory_cells = memory_cells;
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
+                .map(|outcome| (outcome, ports.effective_intuition_request))
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
-            .await
-            .map_err(|_| {
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
-            .map_err(AgentdIntelligenceProductError::Canonical)?;
+        let (outcome, intuition_request) =
+            timeout(Duration::from_micros(timeout_micros), &mut worker)
+                .await
+                .map_err(|_| {
+                    worker.abort();
+                    AgentdIntelligenceProductError::TimedOut
+                })?
+                .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
+                .map_err(AgentdIntelligenceProductError::Canonical)?;
 
-        match outcome {
+        let outcome = match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
                 let mut oracle = FileBackedFreshnessOracleV1::new(
                     self.authority_file.clone(),
@@ -214,22 +223,22 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(
-                    PreparedAgentdIntelligenceRunV1 {
-                        envelope,
-                        dispatch_proposal_digest,
-                        snapshot,
-                        candidate_ids,
-                        run_snapshot,
-                        context_attachment,
-                    },
-                ))
+                AgentdIntelligenceProductOutcomeV1::Ready(PreparedAgentdIntelligenceRunV1 {
+                    envelope,
+                    dispatch_proposal_digest,
+                    snapshot,
+                    candidate_ids,
+                    run_snapshot,
+                    context_attachment,
+                })
             }
-            CanonicalRunOutcomeV1::Abstained(_) => {
-                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
-            }
-            CanonicalRunOutcomeV1::SlowPath(_) => Ok(AgentdIntelligenceProductOutcomeV1::SlowPath),
-        }
+            CanonicalRunOutcomeV1::Abstained(_) => AgentdIntelligenceProductOutcomeV1::Abstained,
+            CanonicalRunOutcomeV1::SlowPath(_) => AgentdIntelligenceProductOutcomeV1::SlowPath,
+        };
+        Ok(AgentdCanonicalOwnerResultV1 {
+            outcome,
+            intuition_request,
+        })
     }
 
     /// Execute the canonical seven-owner composition and immediately admit the

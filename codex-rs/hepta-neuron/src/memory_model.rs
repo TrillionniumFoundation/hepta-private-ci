@@ -25,6 +25,9 @@ use crate::NeuronModelRequestV1;
 use crate::NeuronRuntimeConfigV1;
 use crate::canonical_model_output_digest_v1;
 
+#[path = "memory_model_control.rs"]
+mod control;
+
 const Q12: i64 = 4_096;
 const Q24: i64 = 1 << 24;
 const HEADER_BYTES: usize = 24;

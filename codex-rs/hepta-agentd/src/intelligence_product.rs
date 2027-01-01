@@ -6,10 +6,12 @@
 //! fact. Only the Agentd caller, after a final currentness fence, may publish the
 //! proposal digest or append the exact Decision/Outcome event.
 //!
-//! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
-//! represented explicitly and reconciled only by replaying the exact event with
-//! its original predecessor through a freshly recovered journal.
+//! A timed-out worker may finish numerical work or retain opt-in advisory Cell
+//! journal facts after its caller has stopped waiting. It cannot publish a dispatch
+//! proposal or learning fact. The Cell owner keeps real committed/pending prefixes;
+//! cancellation never turns those prefixes into successful task admission.
+//! Learning-ledger uncertainty is reconciled only by the original exact event and
+//! predecessor through a freshly recovered journal.
 
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_intelligence::AdvisoryDecisionV1;
@@ -247,6 +249,9 @@ struct AgentdOwnerPortsV1 {
     evaluation_request: Option<EvaluationRequest>,
     evaluation_session: Option<AgentdEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
+    // The exact numerical request consumed by a successful intuition stage.
+    effective_intuition_request: Option<CalibratedDecisionRequestV1>,
+    memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
 }
 
 impl AgentdOwnerPortsV1 {
@@ -271,6 +276,8 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            effective_intuition_request: None,
+            memory_cells: None,
         }
     }
 
@@ -414,6 +421,19 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some(cells) = self.memory_cells.as_ref() {
+            let started = Instant::now();
+            let output = cells
+                .collect(input)
+                .map_err(|_| Self::reject(input.stage, "selected Memory Cell run"))?;
+            Self::within_budget(input, started)?;
+            return Self::receipt(
+                input,
+                "neuron.runtime",
+                output,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;
@@ -473,7 +493,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "intuition objective"));
         }
         let started = Instant::now();
-        let receipt = decide_calibrated_v2(request)
+        let receipt = decide_calibrated_v2(request.clone())
             .map_err(|_| Self::reject(input.stage, "intuition decision"))?;
         Self::within_budget(input, started)?;
         if receipt.authority.grants_any() {
@@ -497,7 +517,10 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             CalibratedDispositionV1::Abstained(_) => CanonicalPortDecisionV1::Abstained,
             CalibratedDispositionV1::SlowPath(_) => CanonicalPortDecisionV1::SlowPath,
         };
-        Self::receipt(input, "intuition.policy", receipt.receipt_digest, decision)
+        let port_receipt =
+            Self::receipt(input, "intuition.policy", receipt.receipt_digest, decision)?;
+        self.effective_intuition_request = Some(request);
+        Ok(port_receipt)
     }
 
     fn compile_context(
@@ -578,6 +601,14 @@ impl PreparedAgentdIntelligenceRunV1 {
     pub fn context_attachment(&self) -> crate::AgentContextAttachment {
         self.context_attachment.clone()
     }
+}
+
+/// Internal worker handoff; absence means no successful intuition stage ran.
+/// This carries the original score units and grants no qualification or authority.
+#[derive(Debug)]
+pub(crate) struct AgentdCanonicalOwnerResultV1 {
+    pub(crate) outcome: AgentdIntelligenceProductOutcomeV1,
+    pub(crate) intuition_request: Option<CalibratedDecisionRequestV1>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -741,3 +772,6 @@ mod tests;
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
 mod evaluation_tests;
+
+#[cfg(test)]
+pub(crate) use tests::handoff_fixture::synthetic_handoff_fixture;

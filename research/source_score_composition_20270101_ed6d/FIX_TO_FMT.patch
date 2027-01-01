@@ -1,0 +1,1937 @@
+--- a/codex-rs/hepta-agentd/src/intelligence_effective_request_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_effective_request_tests.rs
+@@ -19,16 +19,22 @@
+         objective_digest: value.request.snapshot.objective_digest(),
+         candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
+             value.request.legal_candidates.clone(),
+-        ).expect("original legal set").candidate_set_digest,
++        )
++        .expect("original legal set")
++        .candidate_set_digest,
+         predecessor_digest: digest("test prompt receipt"),
+         budget_micros: 10_000_000,
+         stage: CanonicalStageV1::IntuitionDecided,
+     }
+ }
+ 
+-fn commitments(request: &CalibratedDecisionRequestV1)
+-    -> (CanonicalPolicyProfileV1, ScoringCommitmentV2, AssignmentCommitmentV2)
+-{
++fn commitments(
++    request: &CalibratedDecisionRequestV1,
++) -> (
++    CanonicalPolicyProfileV1,
++    ScoringCommitmentV2,
++    AssignmentCommitmentV2,
++) {
+     let profile = CanonicalPolicyProfileV1 {
+         profile_id: id("test:effective-score"),
+         policy_digest: request.policy_digest,
+@@ -78,22 +84,30 @@
+     let stale = value.inputs.intuition_request.clone();
+     let (profile, old_scoring, assignment) = commitments(&stale);
+     let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_session*/ None);
+-    let actual = ports.intuition_request.as_mut().expect("unconsumed original request");
+-    actual.candidates[0].utility = FixedQ32::from_raw(
+-        actual.candidates[0].utility.raw() + FixedQ32::ONE.raw() / 4,
+-    );
++    let actual = ports
++        .intuition_request
++        .as_mut()
++        .expect("unconsumed original request");
++    actual.candidates[0].utility =
++        FixedQ32::from_raw(actual.candidates[0].utility.raw() + FixedQ32::ONE.raw() / 4);
+     actual.completeness.candidate_set_digest =
+         canonical_candidate_set_digest_v1(&actual.candidates).expect("updated complete scores");
+     let expected = actual.clone();
+-    let receipt = ports.decide_intuition(&input).expect("real calibrated decision");
+-    let consumed = ports.effective_intuition_request.as_ref().expect("actual successful input");
++    let receipt = ports
++        .decide_intuition(&input)
++        .expect("real calibrated decision");
++    let consumed = ports
++        .effective_intuition_request
++        .as_ref()
++        .expect("actual successful input");
+     assert_eq!(consumed, &expected);
+     let old_decision = decide_calibrated_v2(stale.clone()).expect("old decision");
+     let actual_decision = decide_calibrated_v2(consumed.clone()).expect("actual decision");
+     assert_eq!(old_decision.disposition, actual_decision.disposition);
+     assert_eq!(receipt.output_digest, actual_decision.receipt_digest);
+     assert!(
+-        canonical_runtime_commitment_payload_v2(&stale, &profile, &old_scoring, &assignment).is_ok()
++        canonical_runtime_commitment_payload_v2(&stale, &profile, &old_scoring, &assignment)
++            .is_ok()
+     );
+     assert!(matches!(
+         canonical_runtime_commitment_payload_v2(consumed, &profile, &old_scoring, &assignment),
+@@ -140,15 +154,21 @@
+             request.candidates[0].legal = false;
+             request.candidates[0].assignment_probability = ProbabilityQ32::ZERO;
+             request.completeness.candidate_set_digest =
+-                canonical_candidate_set_digest_v1(&request.candidates).expect("complete ineligible set");
++                canonical_candidate_set_digest_v1(&request.candidates)
++                    .expect("complete ineligible set");
+         }
+         let expected = request.clone();
+-        let receipt = ports.decide_intuition(&input).expect("successful nonselection stage");
++        let receipt = ports
++            .decide_intuition(&input)
++            .expect("successful nonselection stage");
+         assert_eq!(ports.effective_intuition_request, Some(expected));
+         assert_eq!(
+             receipt.decision,
+-            if high_risk { CanonicalPortDecisionV1::SlowPath }
+-            else { CanonicalPortDecisionV1::Abstained },
++            if high_risk {
++                CanonicalPortDecisionV1::SlowPath
++            } else {
++                CanonicalPortDecisionV1::Abstained
++            },
+         );
+     }
+ }
+--- a/codex-rs/hepta-agentd/src/intelligence_effective_serving_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_effective_serving_tests.rs
+@@ -1,7 +1,6 @@
+ //! Actual serving-entry branch controls with the existing durable writer and
+ //! three registered synthetic signer roles. These are not live-user qualification.
+ use super::*;
+-use std::sync::Arc;
+ use crate::AgentdIntuitionPolicyHostV1;
+ use crate::AgentdIntuitionPolicyPinsV2;
+ use crate::AgentdIntuitionProductInvocationV1;
+@@ -10,10 +9,11 @@
+ use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+ use crate::intuition_policy_serving::ServingProfile;
+ use crate::intuition_policy_serving::authenticate_canonical_intuition;
+-use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+ use codex_hepta_intuition::canonical_completeness_evidence_payload_v1;
+ use codex_hepta_intuition::canonical_policy_profile_digest_v1;
+ use codex_hepta_intuition::canonical_profile_qualification_payload_v1;
++use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++use std::sync::Arc;
+ 
+ #[tokio::test]
+ async fn serving_requires_the_consumed_request_before_any_durable_append() {
+@@ -37,65 +37,109 @@
+         &canonical_runtime_commitment_payload_v2(&request, &profile, &scoring, &assignment)
+             .expect("original V2 runtime bytes"),
+     );
+-    let host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
+-        owner.identity.agent_id.clone(), owner.identity.spawn_generation,
+-        Arc::clone(&owner.signing.verifier),
+-        AgentdIntuitionPolicyPinsV2 {
+-            policy_profile_digest: canonical_policy_profile_digest_v1(&profile).expect("profile pin"),
+-            policy_digest: profile.policy_digest,
+-            policy_generation: PolicyGeneration::new(profile.generation).expect("generation"),
+-            objective_class_digest: profile.objective_class_digest,
+-            model_artifact_digest: profile.scorer.model_digest,
+-            scorer_contract_digest: profile.scorer.scorer_contract_digest,
+-            calibration_artifact_digest: profile.calibration_artifact_digest,
+-            ood_artifact_digest: profile.ood_artifact_digest,
+-            risk_rule_digest: crate::intuition_risk_rule_digest_v1(profile.risk_rule),
+-            rng_owner_digest: None,
+-        },
+-        Arc::clone(&owner.learning),
+-    ).expect("same activated trust and actual durable writer"));
++    let host = Arc::new(
++        AgentdIntuitionPolicyHostV1::new_product(
++            owner.identity.agent_id.clone(),
++            owner.identity.spawn_generation,
++            Arc::clone(&owner.signing.verifier),
++            AgentdIntuitionPolicyPinsV2 {
++                policy_profile_digest: canonical_policy_profile_digest_v1(&profile)
++                    .expect("profile pin"),
++                policy_digest: profile.policy_digest,
++                policy_generation: PolicyGeneration::new(profile.generation).expect("generation"),
++                objective_class_digest: profile.objective_class_digest,
++                model_artifact_digest: profile.scorer.model_digest,
++                scorer_contract_digest: profile.scorer.scorer_contract_digest,
++                calibration_artifact_digest: profile.calibration_artifact_digest,
++                ood_artifact_digest: profile.ood_artifact_digest,
++                risk_rule_digest: crate::intuition_risk_rule_digest_v1(profile.risk_rule),
++                rng_owner_digest: None,
++            },
++            Arc::clone(&owner.learning),
++        )
++        .expect("same activated trust and actual durable writer"),
++    );
+     let state = AgentdState::new_with_intuition_profile(
+-        owner.identity.clone(), owner.registry.clone(), /*event_capacity*/ 16,
++        owner.identity.clone(),
++        owner.registry.clone(),
++        /*event_capacity*/ 16,
+         ServingProfile::Production,
+-    ).expect("production state");
+-    state.intuition_policy.set(Arc::clone(&host)).map_err(|_| "duplicate host")
++    )
++    .expect("production state");
++    state
++        .intuition_policy
++        .set(Arc::clone(&host))
++        .map_err(|_| "duplicate host")
+         .expect("attach actual product host");
+-    state.require_intuition_host_configuration().expect("real configured host");
++    state
++        .require_intuition_host_configuration()
++        .expect("real configured host");
+     let episode = id("effective-serving:episode");
+     let snapshot = digest("effective-serving:snapshot");
+     let now = owner.signing.now;
+     // Establish that the complete material passes the original host, pin,
+     // independent-role and signature checks. Preparation does not append.
+-    let prepared = host.prepare_v3(
+-        &owner.identity.agent_id, owner.identity.spawn_generation,
+-        request, profile.clone(), scoring.clone(), assignment.clone(),
+-        codex_hepta_intelligence::IntuitionQualificationEvidenceV2 {
+-            completeness: &completeness_evidence,
+-            profile_qualification: &profile_qualification_evidence,
+-            runtime: &runtime_evidence,
+-        },
+-        episode.clone(), snapshot, now,
+-    ).expect("original qualified preparation");
+-    let decision_evidence = prepared.decision_signing_payload().expect("original Decision bytes")
+-        .map(|bytes| owner.signing.sign(LearningEvidenceRoleV1::Generator, &bytes));
++    let prepared = host
++        .prepare_v3(
++            &owner.identity.agent_id,
++            owner.identity.spawn_generation,
++            request,
++            profile.clone(),
++            scoring.clone(),
++            assignment.clone(),
++            codex_hepta_intelligence::IntuitionQualificationEvidenceV2 {
++                completeness: &completeness_evidence,
++                profile_qualification: &profile_qualification_evidence,
++                runtime: &runtime_evidence,
++            },
++            episode.clone(),
++            snapshot,
++            now,
++        )
++        .expect("original qualified preparation");
++    let decision_evidence = prepared
++        .decision_signing_payload()
++        .expect("original Decision bytes")
++        .map(|bytes| {
++            owner
++                .signing
++                .sign(LearningEvidenceRoleV1::Generator, &bytes)
++        });
+     let product = AgentdIntuitionProductInvocationV1 {
+-        profile, scoring, assignment, completeness_evidence,
+-        profile_qualification_evidence, runtime_evidence,
+-        expected_ledger_head: Digest32::ZERO, decision_evidence,
++        profile,
++        scoring,
++        assignment,
++        completeness_evidence,
++        profile_qualification_evidence,
++        runtime_evidence,
++        expected_ledger_head: Digest32::ZERO,
++        decision_evidence,
+     };
+-    let before = owner.learning.with_writer(|writer| writer.snapshot())
+-        .expect("writer").expect("snapshot");
++    let before = owner
++        .learning
++        .with_writer(|writer| writer.snapshot())
++        .expect("writer")
++        .expect("snapshot");
+     assert!(before.records().is_empty());
+     let error = authenticate_canonical_intuition(
+-        &state, Some(product), /*request*/ None, episode, snapshot,
+-        &AgentdIntelligenceProductOutcomeV1::SlowPath, now,
+-    ).expect_err("missing consumed request must reject");
++        &state,
++        Some(product),
++        /*request*/ None,
++        episode,
++        snapshot,
++        &AgentdIntelligenceProductOutcomeV1::SlowPath,
++        now,
++    )
++    .expect_err("missing consumed request must reject");
+     assert!(matches!(
+         error, crate::AgentdError::Protocol(ref code)
+             if code == "agentd.intuition.service.scoring_stage_not_observed"
+     ));
+-    let after = owner.learning.with_writer(|writer| writer.snapshot())
+-        .expect("same writer").expect("snapshot");
++    let after = owner
++        .learning
++        .with_writer(|writer| writer.snapshot())
++        .expect("same writer")
++        .expect("snapshot");
+     assert_eq!(after.records(), before.records());
+ }
+ 
+@@ -105,14 +149,26 @@
+     // Reopen only after the actual original Prompt owner has released its locks.
+     assert_eq!(Arc::strong_count(&owner.state), 1);
+     drop(owner.state);
+-    for profile in [ServingProfile::Development, ServingProfile::Test, ServingProfile::Production] {
++    for profile in [
++        ServingProfile::Development,
++        ServingProfile::Test,
++        ServingProfile::Production,
++    ] {
+         let state = AgentdState::new_with_intuition_profile(
+-            owner.identity.clone(), owner.registry.clone(), /*event_capacity*/ 16, profile,
+-        ).expect("explicit state profile");
++            owner.identity.clone(),
++            owner.registry.clone(),
++            /*event_capacity*/ 16,
++            profile,
++        )
++        .expect("explicit state profile");
+         let result = authenticate_canonical_intuition(
+-            &state, /*product*/ None, /*request*/ None,
+-            id("effective-serving:no-host"), digest("effective-serving:unexecuted"),
+-            &AgentdIntelligenceProductOutcomeV1::SlowPath, owner.signing.now,
++            &state,
++            /*product*/ None,
++            /*request*/ None,
++            id("effective-serving:no-host"),
++            digest("effective-serving:unexecuted"),
++            &AgentdIntelligenceProductOutcomeV1::SlowPath,
++            owner.signing.now,
+         );
+         match profile {
+             ServingProfile::Development | ServingProfile::Test => {
+--- a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+@@ -175,13 +175,13 @@
+         })?;
+         let (outcome, intuition_request) =
+             timeout(Duration::from_micros(timeout_micros), &mut worker)
+-            .await
+-            .map_err(|_| {
+-                worker.abort();
+-                AgentdIntelligenceProductError::TimedOut
+-            })?
+-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
+-            .map_err(AgentdIntelligenceProductError::Canonical)?;
++                .await
++                .map_err(|_| {
++                    worker.abort();
++                    AgentdIntelligenceProductError::TimedOut
++                })?
++                .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
++                .map_err(AgentdIntelligenceProductError::Canonical)?;
+ 
+         let outcome = match outcome {
+             CanonicalRunOutcomeV1::Ready(envelope) => {
+@@ -223,21 +223,22 @@
+                     context_digest: envelope.context_receipt_digest.to_string(),
+                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
+                 };
+-                AgentdIntelligenceProductOutcomeV1::Ready(
+-                    PreparedAgentdIntelligenceRunV1 {
+-                        envelope,
+-                        dispatch_proposal_digest,
+-                        snapshot,
+-                        candidate_ids,
+-                        run_snapshot,
+-                        context_attachment,
+-                    },
+-                )
++                AgentdIntelligenceProductOutcomeV1::Ready(PreparedAgentdIntelligenceRunV1 {
++                    envelope,
++                    dispatch_proposal_digest,
++                    snapshot,
++                    candidate_ids,
++                    run_snapshot,
++                    context_attachment,
++                })
+             }
+             CanonicalRunOutcomeV1::Abstained(_) => AgentdIntelligenceProductOutcomeV1::Abstained,
+             CanonicalRunOutcomeV1::SlowPath(_) => AgentdIntelligenceProductOutcomeV1::SlowPath,
+         };
+-        Ok(AgentdCanonicalOwnerResultV1 { outcome, intuition_request })
++        Ok(AgentdCanonicalOwnerResultV1 {
++            outcome,
++            intuition_request,
++        })
+     }
+ 
+     /// Execute the canonical seven-owner composition and immediately admit the
+--- a/codex-rs/hepta-agentd/src/intuition_policy_admission.rs
++++ b/codex-rs/hepta-agentd/src/intuition_policy_admission.rs
+@@ -25,9 +25,10 @@
+         &self,
+     ) -> Option<(&crate::PreparedAgentdIntelligenceRunV1, &crate::RunReceipt)> {
+         match &self.outcome {
+-            AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, run_receipt } => {
+-                Some((prepared, run_receipt))
+-            }
++            AgentdIntelligenceAdmittedOutcomeV1::Ready {
++                prepared,
++                run_receipt,
++            } => Some((prepared, run_receipt)),
+             AgentdIntelligenceAdmittedOutcomeV1::Abstained
+             | AgentdIntelligenceAdmittedOutcomeV1::SlowPath => None,
+         }
+--- a/codex-rs/hepta-agentd/src/intuition_policy_serving.rs
++++ b/codex-rs/hepta-agentd/src/intuition_policy_serving.rs
+@@ -111,9 +111,9 @@
+ 
+         // No pre-worker clone or fabricated empty scoring row can stand in for
+         // a stage that did not successfully consume this numerical request.
+-        let request = request.ok_or_else(|| AgentdError::Protocol(
+-            "agentd.intuition.service.scoring_stage_not_observed".to_string(),
+-        ))?;
++        let request = request.ok_or_else(|| {
++            AgentdError::Protocol("agentd.intuition.service.scoring_stage_not_observed".to_string())
++        })?;
+         let AgentdIntuitionProductInvocationV1 {
+             profile,
+             scoring,
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -264,8 +264,8 @@
+ pub use objective_input_replay::AgentdStoredObjectiveInputV1;
+ pub use objective_input_replay::ObjectiveInputReplayErrorV1;
+ pub use objective_runtime::AgentdObjectiveInputOwnerV1;
++pub use objective_runtime::AgentdObservedCanonicalHandoffV1;
+ pub use objective_runtime::AgentdObservedObjectiveInputV1;
+-pub use objective_runtime::AgentdObservedCanonicalHandoffV1;
+ pub use objective_runtime::ObjectiveInputCapacityV1;
+ pub use plasticity_host::AgentdPlasticityAdmissionInputV1;
+ pub use plasticity_host::AgentdPlasticityAnchorStoreV1;
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs
+@@ -15,8 +15,8 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
++use super::AgentdMemoryCellHostObservationV1;
+ use super::failure;
+-use super::AgentdMemoryCellHostObservationV1;
+ use crate::AgentdError;
+ use crate::AgentdIdentity;
+ 
+@@ -56,8 +56,13 @@
+         plans: Vec<AgentdMemoryCellPlanV1>,
+     ) -> Result<Self, AgentdError> {
+         Self::new_bound(
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, plans, /*host_observation*/ None,
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            plans,
++            /*host_observation*/ None,
+         )
+     }
+ 
+@@ -73,8 +78,13 @@
+         host_observation: AgentdMemoryCellHostObservationV1,
+     ) -> Result<Self, AgentdError> {
+         Self::new_bound(
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, plans, Some(host_observation),
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            plans,
++            Some(host_observation),
+         )
+     }
+ 
+@@ -116,8 +126,10 @@
+             &plans,
+             host_observation.as_ref(),
+         )?;
+-        let expected_observation = host_observation.as_ref()
+-            .map_or(record.objective_function_v1_bytes.as_slice(), AgentdMemoryCellHostObservationV1::bytes);
++        let expected_observation = host_observation.as_ref().map_or(
++            record.objective_function_v1_bytes.as_slice(),
++            AgentdMemoryCellHostObservationV1::bytes,
++        );
+         let mut cells = BTreeSet::new();
+         let mut table = b"hepta.agentd.memory-cell-table.v1".to_vec();
+         table.extend_from_slice(&(plans.len() as u64).to_be_bytes());
+@@ -168,7 +180,8 @@
+             clock_epoch,
+             table_digest,
+         );
+-        let support_digest = host_observation.as_ref()
++        let support_digest = host_observation
++            .as_ref()
+             .map_or(support_digest, |value| value.bind_support(support_digest));
+         Ok(Self {
+             record,
+@@ -196,8 +209,13 @@
+         plans: &[AgentdMemoryCellPlanV1],
+     ) -> Result<Digest32, AgentdError> {
+         Self::source_frontier_bound(
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, plans, /*host_observation*/ None,
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            plans,
++            /*host_observation*/ None,
+         )
+     }
+ 
+@@ -211,8 +229,13 @@
+         host_observation: &AgentdMemoryCellHostObservationV1,
+     ) -> Result<Digest32, AgentdError> {
+         Self::source_frontier_bound(
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, plans, Some(host_observation),
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            plans,
++            Some(host_observation),
+         )
+     }
+ 
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_observation.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_observation.rs
+@@ -19,23 +19,37 @@
+         source_digest: Digest32,
+         bytes: Vec<u8>,
+     ) -> Result<Self, AgentdError> {
+-        if profile_digest.is_zero() || source_digest.is_zero()
+-            || bytes.is_empty() || bytes.len() > 65_536
++        if profile_digest.is_zero()
++            || source_digest.is_zero()
++            || bytes.is_empty()
++            || bytes.len() > 65_536
+         {
+             return Err(failure("invalid host observation descriptor"));
+         }
+-        Ok(Self { profile_digest, source_digest, bytes })
++        Ok(Self {
++            profile_digest,
++            source_digest,
++            bytes,
++        })
+     }
+ 
+-    pub fn profile_digest(&self) -> Digest32 { self.profile_digest }
+-    pub fn source_digest(&self) -> Digest32 { self.source_digest }
+-    pub fn bytes(&self) -> &[u8] { &self.bytes }
++    pub fn profile_digest(&self) -> Digest32 {
++        self.profile_digest
++    }
++    pub fn source_digest(&self) -> Digest32 {
++        self.source_digest
++    }
++    pub fn bytes(&self) -> &[u8] {
++        &self.bytes
++    }
+ 
+     pub(super) fn bind_support(&self, original: Digest32) -> Digest32 {
+         Digest32::of_parts(&[
+             b"hepta.agentd.memory-cell-host-observation.v1",
+-            original.as_array(), self.profile_digest.as_array(),
+-            self.source_digest.as_array(), Digest32::of_bytes(&self.bytes).as_array(),
++            original.as_array(),
++            self.profile_digest.as_array(),
++            self.source_digest.as_array(),
++            Digest32::of_bytes(&self.bytes).as_array(),
+         ])
+     }
+ }
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_observation_tests.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_observation_tests.rs
+@@ -1,7 +1,7 @@
+ //! Host-descriptor controls only; arbitrary test bytes are not opaque provenance.
+ use super::*;
++use crate::AgentdMemoryCellClockV1;
+ use crate::AgentdMemoryCellHostObservationV1;
+-use crate::AgentdMemoryCellClockV1;
+ 
+ fn bind_host(
+     value: &Fixture,
+@@ -9,45 +9,88 @@
+     observation: AgentdMemoryCellHostObservationV1,
+ ) -> AgentdMemoryCellRunBindingV1 {
+     let mut plans = case.plans.clone();
+-    for plan in &mut plans { plan.input.observation = observation.bytes().to_vec(); }
++    for plan in &mut plans {
++        plan.input.observation = observation.bytes().to_vec();
++    }
+     let frontier = AgentdMemoryCellRunBindingV1::source_frontier_with_host_observation(
+-        &case.record, &id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), &plans, &observation,
+-    ).expect("complete host input frontier");
+-    for plan in &mut plans { plan.input.source_frontier = frontier; }
++        &case.record,
++        &id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        case.clock.epoch(),
++        &plans,
++        &observation,
++    )
++    .expect("complete host input frontier");
++    for plan in &mut plans {
++        plan.input.source_frontier = frontier;
++    }
+     AgentdMemoryCellRunBindingV1::new_with_host_observation(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), plans, observation,
+-    ).expect("bound host descriptor")
++        case.record.clone(),
++        id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        case.clock.epoch(),
++        plans,
++        observation,
++    )
++    .expect("bound host descriptor")
+ }
+ 
+ #[test]
+ fn explicit_host_profile_preserves_original_objective_contract_and_rejects_old_selection() {
+     let value = fresh_fixture();
+-    let mut case = Case::new(&value, "host-profile", /*version*/ 1, /*count*/ 1, /*invalid*/ None);
++    let mut case = Case::new(
++        &value,
++        "host-profile",
++        /*version*/ 1,
++        /*count*/ 1,
++        /*invalid*/ None,
++    );
+     let legacy = case.binding.clone();
+     let unchanged = AgentdMemoryCellRunBindingV1::new(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), case.plans.clone(),
+-    ).expect("original objective input");
++        case.record.clone(),
++        id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        case.clock.epoch(),
++        case.plans.clone(),
++    )
++    .expect("original objective input");
+     assert_eq!(unchanged, legacy);
+     assert!(legacy.host_observation().is_none());
+     let declared = AgentdMemoryCellHostObservationV1::new(
+-        digest("declared-test-profile"), digest("declared-test-source"),
++        digest("declared-test-profile"),
++        digest("declared-test-source"),
+         case.record.objective_function_v1_bytes.clone(),
+-    ).expect("even identical bytes have a different declared meaning");
++    )
++    .expect("even identical bytes have a different declared meaning");
+     let bound = bind_host(&value, &case, declared.clone());
+     assert_eq!(bound.host_observation(), Some(&declared));
+     assert_ne!(bound.support_digest(), legacy.support_digest());
+     assert_ne!(bound.table_digest(), legacy.table_digest());
+-    assert!(AgentdMemoryCellRunBindingV1::new_with_host_observation(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), case.plans.clone(), declared,
+-    ).is_err(), "original objective frontier cannot be relabeled");
++    assert!(
++        AgentdMemoryCellRunBindingV1::new_with_host_observation(
++            case.record.clone(),
++            id(TEST_AGENT),
++            value.request.snapshot.digest(),
++            case.stage.candidate_set_digest,
++            case.clock.epoch(),
++            case.plans.clone(),
++            declared,
++        )
++        .is_err(),
++        "original objective frontier cannot be relabeled"
++    );
+     let original_record = case.record.clone();
+     case.binding = bound;
+-    assert!(case.open().err().expect("original selection must reject changed support")
+-        .to_string().contains("independent selection"));
++    assert!(
++        case.open()
++            .err()
++            .expect("original selection must reject changed support")
++            .to_string()
++            .contains("independent selection")
++    );
+     assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+     assert_eq!(case.record, original_record);
+ }
+@@ -55,7 +98,13 @@
+ #[test]
+ fn host_profile_binds_source_profile_and_complete_body_without_relaxing_legacy_input() {
+     let value = fresh_fixture();
+-    let case = Case::new(&value, "host-bindings", /*version*/ 1, /*count*/ 1, /*invalid*/ None);
++    let case = Case::new(
++        &value,
++        "host-bindings",
++        /*version*/ 1,
++        /*count*/ 1,
++        /*invalid*/ None,
++    );
+     let mut digests = std::collections::BTreeSet::new();
+     for (profile, source, body) in [
+         ("p", "s", b"history".to_vec()),
+@@ -63,23 +112,35 @@
+         ("p", "different-s", b"history".to_vec()),
+         ("p", "s", b"history\0".to_vec()),
+     ] {
+-        let declared = AgentdMemoryCellHostObservationV1::new(
+-            digest(profile), digest(source), body,
+-        ).expect("bounded declaration");
++        let declared =
++            AgentdMemoryCellHostObservationV1::new(digest(profile), digest(source), body)
++                .expect("bounded declaration");
+         let bound = bind_host(&value, &case, declared);
+         assert!(digests.insert(bound.support_digest().to_string()));
+     }
+     let mut plans = case.plans.clone();
+     plans[0].input.observation = b"history".to_vec();
+     let frontier = AgentdMemoryCellRunBindingV1::source_frontier(
+-        &case.record, &id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), &plans,
+-    ).expect("commitment utility does not admit the input");
++        &case.record,
++        &id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        case.clock.epoch(),
++        &plans,
++    )
++    .expect("commitment utility does not admit the input");
+     plans[0].input.source_frontier = frontier;
+-    assert!(AgentdMemoryCellRunBindingV1::new(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(),
+-        case.stage.candidate_set_digest, case.clock.epoch(), plans,
+-    ).is_err());
++    assert!(
++        AgentdMemoryCellRunBindingV1::new(
++            case.record.clone(),
++            id(TEST_AGENT),
++            value.request.snapshot.digest(),
++            case.stage.candidate_set_digest,
++            case.clock.epoch(),
++            plans,
++        )
++        .is_err()
++    );
+ }
+ 
+ #[test]
+@@ -92,8 +153,7 @@
+     ] {
+         assert!(AgentdMemoryCellHostObservationV1::new(profile, source, bytes).is_err());
+     }
+-    let exact = AgentdMemoryCellHostObservationV1::new(
+-        digest("p"), digest("s"), vec![0; 65_536],
+-    ).expect("inclusive byte bound");
++    let exact = AgentdMemoryCellHostObservationV1::new(digest("p"), digest("s"), vec![0; 65_536])
++        .expect("inclusive byte bound");
+     assert_eq!(exact.bytes().len(), 65_536);
+ }
+--- a/codex-rs/hepta-agentd/src/objective_handoff_fixture.rs
++++ b/codex-rs/hepta-agentd/src/objective_handoff_fixture.rs
+@@ -12,28 +12,42 @@
+ use codex_hepta_paths::HeptaFleetRoot;
+ 
+ pub(crate) async fn synthetic_handoff_fixture() -> (
+-    tempfile::TempDir, crate::AgentdIdentity, RunStartRecordV1,
+-    RunStartAppendReceipt, AgentdIntelligenceAdmittedOutcomeV1,
++    tempfile::TempDir,
++    crate::AgentdIdentity,
++    RunStartRecordV1,
++    RunStartAppendReceipt,
++    AgentdIntelligenceAdmittedOutcomeV1,
+ ) {
+     let (value, trust) = signed::signed_fixture();
+     let directory = tempfile::tempdir().expect("directory");
+     let root = directory.path().canonicalize().expect("absolute root");
+     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000041").expect("agent");
+-    let layout = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet")
+-        .layout().agent(&agent_id);
++    let layout = HeptaFleetRoot::parse(root.join("fleet"))
++        .expect("fleet")
++        .layout()
++        .agent(&agent_id);
+     let identity = crate::AgentdIdentity {
+-        agent_id, spawn_generation: 2, home_root: layout.home_root().to_owned(),
+-        run_root: layout.run_root().to_owned(), fleet_root: root.join("fleet"),
+-        workspace: root.join("work"), control_socket: root.join("control.sock"),
++        agent_id,
++        spawn_generation: 2,
++        home_root: layout.home_root().to_owned(),
++        run_root: layout.run_root().to_owned(),
++        fleet_root: root.join("fleet"),
++        workspace: root.join("work"),
++        control_socket: root.join("control.sock"),
+         app_server_socket: root.join("app.sock"),
+-        resources: ResourceBudget::local_default(), layout,
++        resources: ResourceBudget::local_default(),
++        layout,
+     };
+     let authority = root.join("authority.json");
+     write_authority_file(
+-        &authority, &value.owners, value.request.snapshot.revocation_frontier_digest(),
++        &authority,
++        &value.owners,
++        value.request.snapshot.revocation_frontier_digest(),
+     );
+     let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+-        .expect("runner").with_evaluation_trust(trust).expect("evaluator trust");
++        .expect("runner")
++        .with_evaluation_trust(trust)
++        .expect("evaluator trust");
+     // The compatibility runner uses this frozen coordinator generation/fence.
+     // This fixture is not the separate AuthBus/Fleet-generation admission proof.
+     let mut fence = b"hepta:agentd:objective-fence:v1\0".to_vec();
+@@ -41,39 +55,69 @@
+     fence.extend_from_slice(&3_u64.to_be_bytes());
+     fence.extend_from_slice(&3_u64.to_be_bytes());
+     let template = crate::objective_runtime::test_run_start_record(
+-        value.request.run_id.as_str(), /*sequence*/ 1, RunStartObjectiveDispositionV1::Compiled,
++        value.request.run_id.as_str(),
++        /*sequence*/ 1,
++        RunStartObjectiveDispositionV1::Compiled,
+     );
+-    let file = std::fs::OpenOptions::new().create_new(true).read(true).write(true)
+-        .open(root.join("run-start.journal")).expect("new journal");
+-    let mut journal = DurableRunStartJournal::create(file, digest("journal"), /*max_records*/ 4)
+-        .expect("journal");
++    let file = std::fs::OpenOptions::new()
++        .create_new(true)
++        .read(true)
++        .write(true)
++        .open(root.join("run-start.journal"))
++        .expect("new journal");
++    let mut journal =
++        DurableRunStartJournal::create(file, digest("journal"), /*max_records*/ 4)
++            .expect("journal");
+     let publication = compile_and_publish_objective_run_v1(
+-        &value.inputs.objective_envelope, &value.inputs.objective_profile,
++        &value.inputs.objective_envelope,
++        &value.inputs.objective_profile,
+         &value.inputs.objective_context,
+         ObjectiveRunBindingsV1 {
+-            authentication: template.authentication, run_id: value.request.run_id.clone(),
++            authentication: template.authentication,
++            run_id: value.request.run_id.clone(),
+             runtime_body_digest: template.runtime_body_digest,
+             preference_state_digest: template.snapshot.preference_state_digest,
+             model_tuple_digest: template.snapshot.model_tuple_digest,
+             prompt_registry_digest: template.snapshot.prompt_registry_digest,
+             artifact_set_digest: template.snapshot.artifact_set_digest,
+-            authority_epoch: value.request.snapshot.authority_epoch(), generation: 3,
++            authority_epoch: value.request.snapshot.authority_epoch(),
++            generation: 3,
+             fence_digest: Digest32::of_bytes(&fence),
+             expected_run_start_head: Digest32::ZERO,
+-        }, &mut journal,
+-    ).expect("actual compiler and durable publication");
+-    let record = journal.get(&value.request.run_id).expect("readback")
+-        .expect("published record").clone();
++        },
++        &mut journal,
++    )
++    .expect("actual compiler and durable publication");
++    let record = journal
++        .get(&value.request.run_id)
++        .expect("readback")
++        .expect("published record")
++        .clone();
+     let mut coordinator = AgentRunCoordinator::compose_runtime(RuntimeComposition {
+-        agent_id: identity.agent_id.to_string(), supervisor_generation: 3,
+-        agentd_generation: 3, configuration_digest: digest("configuration").to_string(),
+-        ports_digest: digest("ports").to_string(), max_active_runs: 1,
+-    }).expect("coordinator");
+-    let admitted = runner.prepare_and_admit(&mut coordinator, value.request, value.inputs)
+-        .await.expect("actual owner preparation and context admission");
++        agent_id: identity.agent_id.to_string(),
++        supervisor_generation: 3,
++        agentd_generation: 3,
++        configuration_digest: digest("configuration").to_string(),
++        ports_digest: digest("ports").to_string(),
++        max_active_runs: 1,
++    })
++    .expect("coordinator");
++    let admitted = runner
++        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
++        .await
++        .expect("actual owner preparation and context admission");
+     let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, .. } = &admitted else {
+         panic!("ready fixture");
+     };
+-    assert_eq!(prepared.run_snapshot().fence_digest, record.snapshot.fence_digest.to_string());
+-    (directory, identity, record, publication.publication, admitted)
++    assert_eq!(
++        prepared.run_snapshot().fence_digest,
++        record.snapshot.fence_digest.to_string()
++    );
++    (
++        directory,
++        identity,
++        record,
++        publication.publication,
++        admitted,
++    )
+ }
+--- a/codex-rs/hepta-agentd/src/objective_input_handoff.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_handoff.rs
+@@ -71,7 +71,8 @@
+             || snapshot.fence_digest != record.snapshot.fence_digest.to_string()
+             || snapshot.request_digest != prepared.envelope.trace_digest.to_string()
+             || attachment.context_digest != prepared.envelope.context_receipt_digest.to_string()
+-            || attachment.compilation_receipt_digest != prepared.envelope.envelope_digest.to_string()
++            || attachment.compilation_receipt_digest
++                != prepared.envelope.envelope_digest.to_string()
+             || prepared.dispatch_proposal_digest.is_zero()
+             || receipt.run_id != snapshot.run_id
+             || receipt.revision == 0
+@@ -134,8 +135,11 @@
+             }
+             return Ok(());
+         }
+-        state.rows.get_mut(&record.snapshot.run_id)
+-            .ok_or_else(|| invalid("retained row disappeared"))?.canonical_handoff = Some(value);
++        state
++            .rows
++            .get_mut(&record.snapshot.run_id)
++            .ok_or_else(|| invalid("retained row disappeared"))?
++            .canonical_handoff = Some(value);
+         Ok(())
+     }
+ }
+--- a/codex-rs/hepta-agentd/src/objective_input_handoff_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_handoff_tests.rs
+@@ -6,14 +6,17 @@
+ 
+ fn owner(identity: &AgentdIdentity) -> AgentdObjectiveInputOwnerV1 {
+     AgentdObjectiveInputOwnerV1::new(
+-        identity.agent_id.clone(), identity.spawn_generation,
+-        ObjectiveInputCapacityV1 { maximum_records: 1, maximum_objective_bytes: 1_048_576 },
+-    ).expect("owner")
+-}
+-
+-fn admitted(
+-    outcome: AgentdIntelligenceAdmittedOutcomeV1,
+-) -> CanonicalIntuitionAdmissionV2 {
++        identity.agent_id.clone(),
++        identity.spawn_generation,
++        ObjectiveInputCapacityV1 {
++            maximum_records: 1,
++            maximum_objective_bytes: 1_048_576,
++        },
++    )
++    .expect("owner")
++}
++
++fn admitted(outcome: AgentdIntelligenceAdmittedOutcomeV1) -> CanonicalIntuitionAdmissionV2 {
+     finish_canonical_admission(Ok(outcome), /*policy_receipt*/ None)
+         .expect("explicit compatibility; not a production qualification")
+ }
+@@ -22,30 +25,53 @@
+ async fn canonical_handoff_retains_the_exact_parent_and_actual_admitted_tuple() {
+     let (_directory, identity, record, publication, outcome) = synthetic_handoff_fixture().await;
+     let owner = owner(&identity);
+-    owner.observe(&identity, record.snapshot.generation, &record, &publication).expect("observe");
+-    let before = owner.get(&record.snapshot.run_id).expect("lookup").expect("parent");
++    owner
++        .observe(&identity, record.snapshot.generation, &record, &publication)
++        .expect("observe");
++    let before = owner
++        .get(&record.snapshot.run_id)
++        .expect("lookup")
++        .expect("parent");
+     assert!(before.canonical_handoff().is_none());
+     let admission = admitted(outcome);
+-    owner.observe_canonical_handoff(&identity, &record, &publication, &admission).expect("associate");
+-    let after = owner.get(&record.snapshot.run_id).expect("lookup").expect("parent");
++    owner
++        .observe_canonical_handoff(&identity, &record, &publication, &admission)
++        .expect("associate");
++    let after = owner
++        .get(&record.snapshot.run_id)
++        .expect("lookup")
++        .expect("parent");
+     assert_eq!(after.record(), before.record());
+     assert_eq!(after.observation_digest(), before.observation_digest());
+     assert!(before.canonical_handoff().is_none());
+     let handoff = after.canonical_handoff().expect("associated source");
+-    let payload: serde_json::Value = serde_json::from_slice(handoff.payload_bytes()).expect("payload");
++    let payload: serde_json::Value =
++        serde_json::from_slice(handoff.payload_bytes()).expect("payload");
+     let (prepared, receipt) = admission.ready().expect("ready");
+-    assert_eq!(payload["snapshot"], serde_json::to_value(prepared.run_snapshot()).expect("snapshot"));
+-    assert_eq!(payload["attachment"], serde_json::to_value(prepared.context_attachment()).expect("attachment"));
+-    assert_eq!(payload["run_receipt"], serde_json::json!({
+-        "run_id": receipt.run_id, "revision": receipt.revision, "phase": "context_attached",
+-        "context_digest": receipt.context_digest,
+-        "compilation_receipt_digest": receipt.compilation_receipt_digest,
+-        "authority_epoch": receipt.authority_epoch, "generation": receipt.generation,
+-        "fence_digest": receipt.fence_digest, "deadline_ms": receipt.deadline_ms,
+-        "cancel_reason": receipt.cancel_reason, "cancel_ack_deadline_ms": receipt.cancel_ack_deadline_ms,
+-        "terminal_observed": receipt.terminal_observed, "idempotent": receipt.idempotent,
+-    }));
+-    assert_eq!(payload["objective_observation_digest"], before.observation_digest().to_string());
++    assert_eq!(
++        payload["snapshot"],
++        serde_json::to_value(prepared.run_snapshot()).expect("snapshot")
++    );
++    assert_eq!(
++        payload["attachment"],
++        serde_json::to_value(prepared.context_attachment()).expect("attachment")
++    );
++    assert_eq!(
++        payload["run_receipt"],
++        serde_json::json!({
++            "run_id": receipt.run_id, "revision": receipt.revision, "phase": "context_attached",
++            "context_digest": receipt.context_digest,
++            "compilation_receipt_digest": receipt.compilation_receipt_digest,
++            "authority_epoch": receipt.authority_epoch, "generation": receipt.generation,
++            "fence_digest": receipt.fence_digest, "deadline_ms": receipt.deadline_ms,
++            "cancel_reason": receipt.cancel_reason, "cancel_ack_deadline_ms": receipt.cancel_ack_deadline_ms,
++            "terminal_observed": receipt.terminal_observed, "idempotent": receipt.idempotent,
++        })
++    );
++    assert_eq!(
++        payload["objective_observation_digest"],
++        before.observation_digest().to_string()
++    );
+     assert_eq!(payload["owner"], identity.agent_id.as_str());
+     assert_eq!(payload["spawn_generation"], identity.spawn_generation);
+     assert_ne!(identity.spawn_generation, receipt.generation);
+@@ -53,33 +79,70 @@
+     assert!(payload["policy_service_receipt_digest"].is_null());
+     assert_eq!(handoff.authority(), AuthorityPosture::DENY_ALL);
+     assert!(handoff.payload_bytes().len() <= 8192);
+-    assert_eq!(handoff.digest(), Digest32::of_parts(&[
+-        b"hepta.agentd.observed-canonical-handoff.v1",
+-        before.observation_digest().as_array(), handoff.payload_bytes(),
+-    ]));
+-    owner.observe_canonical_handoff(&identity, &record, &publication, &admission).expect("exact replay");
+-    assert_eq!(owner.get(&record.snapshot.run_id).expect("lookup"), Some(after.clone()));
+-    assert_eq!(owner.take(&record.snapshot.run_id).expect("drain"), Some(after));
+-    owner.observe_canonical_handoff(&identity, &record, &publication, &admission).expect("missing parent");
+-    assert!(owner.get(&record.snapshot.run_id).expect("lookup").is_none());
++    assert_eq!(
++        handoff.digest(),
++        Digest32::of_parts(&[
++            b"hepta.agentd.observed-canonical-handoff.v1",
++            before.observation_digest().as_array(),
++            handoff.payload_bytes(),
++        ])
++    );
++    owner
++        .observe_canonical_handoff(&identity, &record, &publication, &admission)
++        .expect("exact replay");
++    assert_eq!(
++        owner.get(&record.snapshot.run_id).expect("lookup"),
++        Some(after.clone())
++    );
++    assert_eq!(
++        owner.take(&record.snapshot.run_id).expect("drain"),
++        Some(after)
++    );
++    owner
++        .observe_canonical_handoff(&identity, &record, &publication, &admission)
++        .expect("missing parent");
++    assert!(
++        owner
++            .get(&record.snapshot.run_id)
++            .expect("lookup")
++            .is_none()
++    );
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn canonical_handoff_rejects_changed_publication_and_all_malformed_admission_prefixes() {
+     let (_directory, identity, record, publication, outcome) = synthetic_handoff_fixture().await;
+     let owner = owner(&identity);
+-    owner.observe(&identity, record.snapshot.generation, &record, &publication).expect("observe");
+-    let before = owner.get(&record.snapshot.run_id).expect("lookup").expect("parent");
++    owner
++        .observe(&identity, record.snapshot.generation, &record, &publication)
++        .expect("observe");
++    let before = owner
++        .get(&record.snapshot.run_id)
++        .expect("lookup")
++        .expect("parent");
+     let admission = admitted(outcome.clone());
+     let mut changed = publication.clone();
+     changed.record_digest = Digest32::of_bytes(b"changed record");
+-    assert!(owner.observe_canonical_handoff(&identity, &record, &changed, &admission).is_err());
++    assert!(
++        owner
++            .observe_canonical_handoff(&identity, &record, &changed, &admission)
++            .is_err()
++    );
+     let mut changed_record = record.clone();
+-    changed_record.snapshot.model_tuple_digest = Digest32::of_bytes(b"changed original model table");
+-    assert!(owner.observe_canonical_handoff(&identity, &changed_record, &publication, &admission).is_err());
++    changed_record.snapshot.model_tuple_digest =
++        Digest32::of_bytes(b"changed original model table");
++    assert!(
++        owner
++            .observe_canonical_handoff(&identity, &changed_record, &publication, &admission)
++            .is_err()
++    );
+     for case in 0..7 {
+         let mut invalid = outcome.clone();
+-        let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, run_receipt } = &mut invalid else {
++        let AgentdIntelligenceAdmittedOutcomeV1::Ready {
++            prepared,
++            run_receipt,
++        } = &mut invalid
++        else {
+             panic!("ready fixture");
+         };
+         match case {
+@@ -92,18 +155,27 @@
+             6 => prepared.envelope.context_receipt_digest = Digest32::of_bytes(b"foreign envelope"),
+             _ => unreachable!(),
+         }
+-        assert!(owner.observe_canonical_handoff(
+-            &identity, &record, &publication, &admitted(invalid),
+-        ).is_err());
+-        assert_eq!(owner.get(&record.snapshot.run_id).expect("lookup"), Some(before.clone()));
++        assert!(
++            owner
++                .observe_canonical_handoff(&identity, &record, &publication, &admitted(invalid),)
++                .is_err()
++        );
++        assert_eq!(
++            owner.get(&record.snapshot.run_id).expect("lookup"),
++            Some(before.clone())
++        );
+     }
+     for outcome in [
+         AgentdIntelligenceAdmittedOutcomeV1::Abstained,
+         AgentdIntelligenceAdmittedOutcomeV1::SlowPath,
+     ] {
+-        owner.observe_canonical_handoff(&identity, &record, &publication, &admitted(outcome))
++        owner
++            .observe_canonical_handoff(&identity, &record, &publication, &admitted(outcome))
+             .expect("non-ready has no handoff");
+-        assert_eq!(owner.get(&record.snapshot.run_id).expect("lookup"), Some(before.clone()));
++        assert_eq!(
++            owner.get(&record.snapshot.run_id).expect("lookup"),
++            Some(before.clone())
++        );
+     }
+ }
+ 
+@@ -111,8 +183,11 @@
+ async fn canonical_handoff_keeps_the_first_receipt_when_a_retry_changes_metadata() {
+     let (_directory, identity, record, publication, outcome) = synthetic_handoff_fixture().await;
+     let owner = owner(&identity);
+-    owner.observe(&identity, record.snapshot.generation, &record, &publication).expect("observe");
+-    owner.observe_canonical_handoff(&identity, &record, &publication, &admitted(outcome.clone()))
++    owner
++        .observe(&identity, record.snapshot.generation, &record, &publication)
++        .expect("observe");
++    owner
++        .observe_canonical_handoff(&identity, &record, &publication, &admitted(outcome.clone()))
+         .expect("associate");
+     let first = owner.get(&record.snapshot.run_id).expect("lookup");
+     let mut changed = outcome;
+@@ -120,8 +195,10 @@
+         panic!("ready fixture");
+     };
+     run_receipt.idempotent = !run_receipt.idempotent;
+-    assert!(owner.observe_canonical_handoff(
+-        &identity, &record, &publication, &admitted(changed),
+-    ).is_err());
++    assert!(
++        owner
++            .observe_canonical_handoff(&identity, &record, &publication, &admitted(changed),)
++            .is_err()
++    );
+     assert_eq!(owner.get(&record.snapshot.run_id).expect("lookup"), first);
+ }
+--- a/codex-rs/hepta-agentd/src/objective_runtime.rs
++++ b/codex-rs/hepta-agentd/src/objective_runtime.rs
+@@ -55,8 +55,8 @@
+ #[path = "objective_input.rs"]
+ mod input;
+ pub use input::AgentdObjectiveInputOwnerV1;
++pub use input::AgentdObservedCanonicalHandoffV1;
+ pub use input::AgentdObservedObjectiveInputV1;
+-pub use input::AgentdObservedCanonicalHandoffV1;
+ pub use input::ObjectiveInputCapacityV1;
+ 
+ pub(crate) enum ObjectiveStartResult {
+@@ -364,7 +364,10 @@
+                         // failure cannot erase an already-committed policy receipt.
+                         if let Some(owner) = agentd.objective_input_owner.get()
+                             && let Err(error) = owner.observe_canonical_handoff(
+-                                agentd.identity(), &record, &published.publication, &admission,
++                                agentd.identity(),
++                                &record,
++                                &published.publication,
++                                &admission,
+                             )
+                         {
+                             tracing::warn!(
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -84,16 +84,16 @@
+ mod memory_history_input;
+ #[path = "native_memory_history_provider.rs"]
+ mod memory_history_provider;
++use capture::PendingIntelligenceSource;
++use capture::PendingNativeTurn;
++pub use control::NativeAdmission;
++pub use control::NativeIntelligenceRunBinding;
+ pub use memory_history_input::NATIVE_HISTORICAL_MEMORY_INPUT_PROFILE_V1;
+ pub use memory_history_input::NativeHistoricalMemoryInputV1;
+ pub use memory_history_provider::NativeHistoricalMemoryInvocationProviderV1;
+ pub use memory_history_provider::NativeHistoricalMemoryOpenV1;
+ pub use memory_history_provider::NativeHistoricalMemoryPlanV1;
+ pub use memory_history_provider::NativeHistoricalMemoryResourcesV1;
+-use capture::PendingIntelligenceSource;
+-use capture::PendingNativeTurn;
+-pub use control::NativeAdmission;
+-pub use control::NativeIntelligenceRunBinding;
+ 
+ #[path = "native_terminal_learning.rs"]
+ mod learning;
+--- a/codex-rs/hepta-infer-worker-host/src/native_memory_history_input.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_memory_history_input.rs
+@@ -41,12 +41,15 @@
+         clock_epoch: Digest32,
+         mut plans: Vec<AgentdMemoryCellPlanV1>,
+     ) -> Result<Self, AgentdError> {
+-        let joined = history.canonical_history()
++        let joined = history
++            .canonical_history()
+             .ok_or_else(|| failure("missing actual canonical history"))?;
+-        let source = history.intelligence_source()
++        let source = history
++            .intelligence_source()
+             .ok_or_else(|| failure("missing actual settled source"))?;
+         let old = joined.objective();
+-        let handoff = old.canonical_handoff()
++        let handoff = old
++            .canonical_handoff()
+             .ok_or_else(|| failure("missing original admission"))?;
+         if history.owner() != &identity.agent_id
+             || history.generation() != identity.spawn_generation
+@@ -62,51 +65,85 @@
+             || request.snapshot.objective_digest() != record.snapshot.objective_digest
+             || !(1..=16).contains(&plans.len())
+         {
+-            return Err(failure("historical owner, successor or source scope mismatch"));
++            return Err(failure(
++                "historical owner, successor or source scope mismatch",
++            ));
+         }
+         // The source already existed before this host call; no current-turn
+         // result is used to construct that same run's pre-action observation.
+         let frame = frame_bytes(
+-            joined.digest(), history.digest(), record.snapshot.run_id.as_str(),
+-            record.authentication.scope_digest, record.snapshot.objective_digest,
++            joined.digest(),
++            history.digest(),
++            record.snapshot.run_id.as_str(),
++            record.authentication.scope_digest,
++            record.snapshot.objective_digest,
+             &[
+                 &record.objective_function_v1_bytes,
+                 &old.record().objective_semantic_bytes,
+                 &old.record().objective_function_v1_bytes,
+-                handoff.payload_bytes(), source.payload(),
+-                history.request_payload(), history.terminal_payload(), history.output_payload(),
++                handoff.payload_bytes(),
++                source.payload(),
++                history.request_payload(),
++                history.terminal_payload(),
++                history.output_payload(),
+             ],
+         )?;
+         let declared = AgentdMemoryCellHostObservationV1::new(
+             Digest32::of_bytes(NATIVE_HISTORICAL_MEMORY_INPUT_PROFILE_V1),
+-            joined.digest(), frame,
++            joined.digest(),
++            frame,
+         )?;
+         let agent = StableId::new(identity.agent_id.as_str()).map_err(failure)?;
+         let candidates = build_legal_candidates(request.legal_candidates.clone())
+-            .map_err(failure)?.candidate_set_digest;
+-        for plan in &mut plans { plan.input.observation = declared.bytes().to_vec(); }
++            .map_err(failure)?
++            .candidate_set_digest;
++        for plan in &mut plans {
++            plan.input.observation = declared.bytes().to_vec();
++        }
+         let frontier = AgentdMemoryCellRunBindingV1::source_frontier_with_host_observation(
+-            &record, &agent, request.snapshot.digest(), candidates,
+-            clock_epoch, &plans, &declared,
++            &record,
++            &agent,
++            request.snapshot.digest(),
++            candidates,
++            clock_epoch,
++            &plans,
++            &declared,
+         )?;
+-        for plan in &mut plans { plan.input.source_frontier = frontier; }
++        for plan in &mut plans {
++            plan.input.source_frontier = frontier;
++        }
+         let binding = AgentdMemoryCellRunBindingV1::new_with_host_observation(
+-            record.clone(), agent, request.snapshot.digest(), candidates,
+-            clock_epoch, plans.clone(), declared,
++            record.clone(),
++            agent,
++            request.snapshot.digest(),
++            candidates,
++            clock_epoch,
++            plans.clone(),
++            declared,
+         )?;
+         Ok(Self {
+-            record, agent_id: identity.agent_id.clone(),
++            record,
++            agent_id: identity.agent_id.clone(),
+             spawn_generation: identity.spawn_generation,
+-            snapshot_digest: request.snapshot.digest(), candidates_digest: candidates,
+-            history, binding, plans,
++            snapshot_digest: request.snapshot.digest(),
++            candidates_digest: candidates,
++            history,
++            binding,
++            plans,
+         })
+     }
+ 
+     /// Supply these exact descriptors to the existing independent artifact
+     /// publisher/selector. This accessor never signs or accepts a model.
+-    pub fn binding(&self) -> &AgentdMemoryCellRunBindingV1 { &self.binding }
+-    pub fn plans(&self) -> &[AgentdMemoryCellPlanV1] { &self.plans }
+-    pub fn historical_turn(&self) -> &NativeObservedTurnV1 { &self.history }
++    pub fn binding(&self) -> &AgentdMemoryCellRunBindingV1 {
++        &self.binding
++    }
++    pub fn plans(&self) -> &[AgentdMemoryCellPlanV1] {
++        &self.plans
++    }
++    pub fn historical_turn(&self) -> &NativeObservedTurnV1 {
++        &self.history
++    }
+ }
+ 
+ fn frame_bytes(
+@@ -123,12 +160,17 @@
+     bytes.extend_from_slice(current_scope.as_array());
+     bytes.extend_from_slice(current_objective.as_array());
+     append(&mut bytes, current_run.as_bytes())?;
+-    for section in sections { append(&mut bytes, section)?; }
++    for section in sections {
++        append(&mut bytes, section)?;
++    }
+     Ok(bytes)
+ }
+ 
+ fn append(bytes: &mut Vec<u8>, field: &[u8]) -> Result<(), AgentdError> {
+-    if bytes.len().checked_add(4).and_then(|n| n.checked_add(field.len()))
++    if bytes
++        .len()
++        .checked_add(4)
++        .and_then(|n| n.checked_add(field.len()))
+         .is_none_or(|n| n > MAX_BYTES)
+     {
+         return Err(failure("complete historical input exceeds 64 KiB"));
+--- a/codex-rs/hepta-infer-worker-host/src/native_memory_history_input_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_memory_history_input_tests.rs
+@@ -7,8 +7,16 @@
+     let turn = Digest32::of_bytes(b"turn");
+     let scope = Digest32::of_bytes(b"scope");
+     let objective = Digest32::of_bytes(b"objective");
+-    let parts: [&[u8]; 8] = [b"new", b"old-sem", b"old-fn", b"handoff",
+-        b"source-body", b"request", b"terminal", b"output"];
++    let parts: [&[u8]; 8] = [
++        b"new",
++        b"old-sem",
++        b"old-fn",
++        b"handoff",
++        b"source-body",
++        b"request",
++        b"terminal",
++        b"output",
++    ];
+     let frame = frame_bytes(source, turn, "next", scope, objective, &parts).unwrap();
+     let mut expected = b"HNHI0001".to_vec();
+     for digest in [source, turn, scope, objective] {
+@@ -26,7 +34,10 @@
+     assert_eq!(frame, expected);
+     let mut changed = parts;
+     changed.swap(5, 7);
+-    assert_ne!(frame, frame_bytes(source, turn, "next", scope, objective, &changed).unwrap());
++    assert_ne!(
++        frame,
++        frame_bytes(source, turn, "next", scope, objective, &changed).unwrap()
++    );
+ }
+ 
+ #[test]
+--- a/codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs
+@@ -1,8 +1,5 @@
+ //! Lazy host adapter: the actual durable RunStart arrives through State::build.
+ //! Required resource owners supply real selections/files; no signature is minted.
+-use std::fs::File;
+-use std::sync::Arc;
+-use std::sync::Mutex;
+ use codex_hepta_agentd::AgentdError;
+ use codex_hepta_agentd::AgentdIdentity;
+ use codex_hepta_agentd::AgentdIntelligenceInvocationProviderV1;
+@@ -17,6 +14,9 @@
+ use codex_hepta_learning_ledger::RunStartRecordV1;
+ use codex_hepta_neuron::FileAnchorWitnessStore;
+ use codex_hepta_types::Digest32;
++use std::fs::File;
++use std::sync::Arc;
++use std::sync::Mutex;
+ 
+ use super::NativeObservedTurnV1;
+ use super::NativeTurnObservationOwnerV1;
+@@ -41,11 +41,15 @@
+ /// by this interface; missing material must return an error, never fake a token.
+ pub trait NativeHistoricalMemoryResourcesV1: Send + Sync {
+     fn prepare(
+-        &self, identity: &AgentdIdentity, record: &RunStartRecordV1,
+-        invocation: &AgentdIntelligenceInvocationV1, history: &NativeObservedTurnV1,
++        &self,
++        identity: &AgentdIdentity,
++        record: &RunStartRecordV1,
++        invocation: &AgentdIntelligenceInvocationV1,
++        history: &NativeObservedTurnV1,
+     ) -> Result<NativeHistoricalMemoryPlanV1, AgentdError>;
+     fn select(
+-        &self, input: &NativeHistoricalMemoryInputV1,
++        &self,
++        input: &NativeHistoricalMemoryInputV1,
+     ) -> Result<NativeHistoricalMemoryOpenV1, AgentdError>;
+ }
+ 
+@@ -85,8 +89,13 @@
+         if request_id.is_empty() || request_id.len() > 256 {
+             return Err(failure("invalid original Native request identity"));
+         }
+-        Ok(Self { delegate, source, request_id, resources,
+-            preparation: Mutex::new(Preparation::default()) })
++        Ok(Self {
++            delegate,
++            source,
++            request_id,
++            resources,
++            preparation: Mutex::new(Preparation::default()),
++        })
+     }
+ 
+     pub fn historical_turn(&self) -> Result<Option<NativeObservedTurnV1>, AgentdError> {
+@@ -96,9 +105,11 @@
+ }
+ 
+ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocationProviderV1 {
+-    fn build(&self, identity: &AgentdIdentity, record: &RunStartRecordV1)
+-        -> Result<AgentdIntelligenceInvocationV1, AgentdError>
+-    {
++    fn build(
++        &self,
++        identity: &AgentdIdentity,
++        record: &RunStartRecordV1,
++    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+         let previous = {
+             let mut state = self.preparation.lock().map_err(failure)?;
+             match &state.ready {
+@@ -106,43 +117,71 @@
+                     require_successor(ready, identity, record)?;
+                     Some((ready.snapshot_digest, ready.candidates_digest))
+                 }
+-                None if state.attempted =>
+-                    return Err(failure("uncertain preparation requires original-owner reconciliation")),
+-                None => { state.attempted = true; None }
++                None if state.attempted => {
++                    return Err(failure(
++                        "uncertain preparation requires original-owner reconciliation",
++                    ));
++                }
++                None => {
++                    state.attempted = true;
++                    None
++                }
+             }
+         };
+         // No preparation/source mutex is held across any external owner call.
+         let invocation = self.delegate.build(identity, record)?;
+-        if self.delegate.memory_cells_for_run_start(identity, record)?.is_some() {
++        if self
++            .delegate
++            .memory_cells_for_run_start(identity, record)?
++            .is_some()
++        {
+             return Err(failure("delegate already owns a selected Memory resource"));
+         }
+         let candidates = build_legal_candidates(invocation.request.legal_candidates.clone())
+-            .map_err(failure)?.candidate_set_digest;
++            .map_err(failure)?
++            .candidate_set_digest;
+         if let Some((snapshot, original_candidates)) = previous {
+-            if snapshot != invocation.request.snapshot.digest() || original_candidates != candidates {
++            if snapshot != invocation.request.snapshot.digest() || original_candidates != candidates
++            {
+                 return Err(failure("delegate changed the frozen canonical invocation"));
+             }
+             return Ok(invocation);
+         }
+-        let history = self.source.get(&self.request_id).map_err(failure)?
++        let history = self
++            .source
++            .get(&self.request_id)
++            .map_err(failure)?
+             .ok_or_else(|| failure("original settled Native observation unavailable"))?;
+-        let plan = self.resources.prepare(identity, record, &invocation, &history)?;
++        let plan = self
++            .resources
++            .prepare(identity, record, &invocation, &history)?;
+         let input = NativeHistoricalMemoryInputV1::bind(
+-            history, identity, record.clone(), &invocation.request,
+-            plan.clock.epoch(), plan.plans,
++            history,
++            identity,
++            record.clone(),
++            &invocation.request,
++            plan.clock.epoch(),
++            plan.plans,
+         )?;
+         // The selector sees the exact support only now, after the actual record
+         // and historical source exist. There is no pre-signed future RunStart.
+         let selected = self.resources.select(&input)?;
+         let run = AgentdMemoryCellRunV1::open(
+-            input.binding, selected.selected, selected.journal,
+-            selected.witness, selected.mode, plan.clock,
++            input.binding,
++            selected.selected,
++            selected.journal,
++            selected.witness,
++            selected.mode,
++            plan.clock,
+         )?;
+         let ready = Prepared {
+-            record: input.record, agent_id: input.agent_id,
++            record: input.record,
++            agent_id: input.agent_id,
+             spawn_generation: input.spawn_generation,
+-            snapshot_digest: input.snapshot_digest, candidates_digest: input.candidates_digest,
+-            run: Arc::new(run), history: input.history,
++            snapshot_digest: input.snapshot_digest,
++            candidates_digest: input.candidates_digest,
++            run: Arc::new(run),
++            history: input.history,
+         };
+         self.preparation.lock().map_err(failure)?.ready = Some(ready);
+         // The exact original request, utility/confidence/OOD, assignment and
+@@ -150,24 +189,33 @@
+         Ok(invocation)
+     }
+ 
+-    fn memory_cells_for_run_start(&self, identity: &AgentdIdentity, record: &RunStartRecordV1)
+-        -> Result<Option<Arc<AgentdMemoryCellRunV1>>, AgentdError>
+-    {
++    fn memory_cells_for_run_start(
++        &self,
++        identity: &AgentdIdentity,
++        record: &RunStartRecordV1,
++    ) -> Result<Option<Arc<AgentdMemoryCellRunV1>>, AgentdError> {
+         let state = self.preparation.lock().map_err(failure)?;
+-        let ready = state.ready.as_ref()
++        let ready = state
++            .ready
++            .as_ref()
+             .ok_or_else(|| failure("no completed original-run preparation"))?;
+         require_successor(ready, identity, record)?;
+         Ok(Some(Arc::clone(&ready.run)))
+     }
+ }
+ 
+-fn require_successor(ready: &Prepared, identity: &AgentdIdentity, record: &RunStartRecordV1)
+-    -> Result<(), AgentdError>
+-{
++fn require_successor(
++    ready: &Prepared,
++    identity: &AgentdIdentity,
++    record: &RunStartRecordV1,
++) -> Result<(), AgentdError> {
+     if identity.agent_id != ready.agent_id
+-        || identity.spawn_generation != ready.spawn_generation || record != &ready.record
++        || identity.spawn_generation != ready.spawn_generation
++        || record != &ready.record
+     {
+-        return Err(failure("provider belongs to another original successor RunStart"));
++        return Err(failure(
++            "provider belongs to another original successor RunStart",
++        ));
+     }
+     Ok(())
+ }
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -269,7 +269,8 @@
+         };
+         // Read and release the Objective owner's mutex before this capture mutex.
+         // A drained/unavailable original parent is never reconstructed from JSON.
+-        let historical_objective = match (&self.objective_input_owner, &pending.intelligence_source) {
++        let historical_objective = match (&self.objective_input_owner, &pending.intelligence_source)
++        {
+             (Some(owner), Some(source)) => owner
+                 .get(&StableId::new(source.intelligence_run_id.as_str())?)
+                 .map_err(|error| format!("historical objective owner: {error}"))?
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
+@@ -66,42 +66,56 @@
+     let directory = tempfile::tempdir().unwrap();
+     let capacity = 8;
+     let maximum_in_flight = 1;
+-    let mut control = DurableInferenceControl::open(directory.path().join("native"), capacity).unwrap();
++    let mut control =
++        DurableInferenceControl::open(directory.path().join("native"), capacity).unwrap();
+     let (pending, _) = pending();
+     let intent = &pending.binding.intent;
+     let app = intent.app_server_binding.as_ref().unwrap();
+     let config = config();
+-    control.reserve_native(
+-        codex_hepta_infer_core::durable_control::native::NativeRequest {
+-            request_id: "message-a".into(),
+-            principal_id: config.agent_id.to_string(),
+-            worker_generation: config.generation,
+-            model: config.model,
+-            payload_digest: app.source_admission_digest.to_string(),
+-        },
+-        maximum_in_flight,
+-    ).unwrap();
+-    let dispatched = control.dispatch_native("message-a", NativeDispatch {
+-        thread_id: intent.thread_id.to_string(),
+-        model_provider: "provider".into(),
+-        context_digest: Digest32::of_bytes(b"fixture context").to_string(),
+-        owner_context_digest: None,
+-        codex_payload_digest: Some(intent.payload_digest.to_string()),
+-        codex_request_digest: Some(codex_request_digest(intent).to_string()),
+-        app_server_version: Some(app.app_server_version.clone()),
+-        protocol_id: Some(app.protocol_id.to_string()),
+-        codex_source_admission_digest: Some(app.source_admission_digest.to_string()),
+-        codex_home_digest: Some(app.codex_home_digest.to_string()),
+-        codex_connection_id: Some(app.connection_id),
+-        codex_session_id: Some(app.session_id.to_string()),
+-        codex_deadline_ms: Some(intent.deadline_ms),
+-        codex_authority_epoch: Some(1),
+-        codex_revocation_revision: Some(1),
+-        codex_revocation_head_sha256: Some(Digest32::of_bytes(b"fixture revocation").to_string()),
+-        codex_authority_witness_sha256: Some(Digest32::of_bytes(b"fixture witness").to_string()),
+-    }).unwrap();
++    control
++        .reserve_native(
++            codex_hepta_infer_core::durable_control::native::NativeRequest {
++                request_id: "message-a".into(),
++                principal_id: config.agent_id.to_string(),
++                worker_generation: config.generation,
++                model: config.model,
++                payload_digest: app.source_admission_digest.to_string(),
++            },
++            maximum_in_flight,
++        )
++        .unwrap();
++    let dispatched = control
++        .dispatch_native(
++            "message-a",
++            NativeDispatch {
++                thread_id: intent.thread_id.to_string(),
++                model_provider: "provider".into(),
++                context_digest: Digest32::of_bytes(b"fixture context").to_string(),
++                owner_context_digest: None,
++                codex_payload_digest: Some(intent.payload_digest.to_string()),
++                codex_request_digest: Some(codex_request_digest(intent).to_string()),
++                app_server_version: Some(app.app_server_version.clone()),
++                protocol_id: Some(app.protocol_id.to_string()),
++                codex_source_admission_digest: Some(app.source_admission_digest.to_string()),
++                codex_home_digest: Some(app.codex_home_digest.to_string()),
++                codex_connection_id: Some(app.connection_id),
++                codex_session_id: Some(app.session_id.to_string()),
++                codex_deadline_ms: Some(intent.deadline_ms),
++                codex_authority_epoch: Some(1),
++                codex_revocation_revision: Some(1),
++                codex_revocation_head_sha256: Some(
++                    Digest32::of_bytes(b"fixture revocation").to_string(),
++                ),
++                codex_authority_witness_sha256: Some(
++                    Digest32::of_bytes(b"fixture witness").to_string(),
++                ),
++            },
++        )
++        .unwrap();
+     if let Some(output) = output {
+-        control.native_started("message-a", output.turn_id.clone()).unwrap();
++        control
++            .native_started("message-a", output.turn_id.clone())
++            .unwrap();
+         control.settle_native("message-a", output).unwrap();
+     }
+     (directory, control, dispatched)
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_history.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_history.rs
+@@ -52,7 +52,8 @@
+             || left.publication_record_digest != objective.record_digest().to_string()
+             || left.publication_chain_digest != objective.chain_digest().to_string()
+             || left.snapshot.run_id != objective.record().snapshot.run_id.as_str()
+-            || left.snapshot.objective_digest != objective.record().snapshot.objective_digest.to_string()
++            || left.snapshot.objective_digest
++                != objective.record().snapshot.objective_digest.to_string()
+             || source.observed_turn_digest().is_zero()
+             || source.settled_revision() <= right.native_dispatch_revision
+         {
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_history_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_history_tests.rs
+@@ -55,7 +55,10 @@
+     let left: Handoff = serde_json::from_value(left).expect("header");
+     let right: Source = serde_json::from_value(right).expect("source");
+     assert_ne!(left.spawn_generation, left.run_receipt.generation);
+-    assert_ne!(left.snapshot.request_digest, right.native_request.payload_digest);
++    assert_ne!(
++        left.snapshot.request_digest,
++        right.native_request.payload_digest
++    );
+     assert!(require_handoff_match(&left, &right).is_ok());
+ }
+ 
+@@ -64,7 +67,10 @@
+     let (left, original) = headers();
+     let left: Handoff = serde_json::from_value(left).expect("header");
+     for (path, value) in [
+-        (vec!["native_request", "principal_id"], json!("foreign-agent")),
++        (
++            vec!["native_request", "principal_id"],
++            json!("foreign-agent"),
++        ),
+         (vec!["native_request", "worker_generation"], json!(9)),
+         (vec!["intelligence_run_id"], json!("foreign-run")),
+         (vec!["expected_run_revision"], json!(8)),
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
+@@ -1,7 +1,11 @@
+ use super::*;
+ use codex_hepta_agentd::AgentRunReceipt;
+ 
+-fn intelligence() -> (NativeIntelligenceRunBinding, IntelligenceHandoffFence, AgentRunReceipt) {
++fn intelligence() -> (
++    NativeIntelligenceRunBinding,
++    IntelligenceHandoffFence,
++    AgentRunReceipt,
++) {
+     let binding = NativeIntelligenceRunBinding {
+         run_id: "intelligence:fixture".into(),
+         expected_revision: 7,
+@@ -9,7 +13,10 @@
+         envelope_digest: Digest32::of_bytes(b"original compilation").to_string(),
+     };
+     // Fleet lifecycle generation deliberately differs from worker generation 1.
+-    let handoff = IntelligenceHandoffFence { revision: 7, generation: 9 };
++    let handoff = IntelligenceHandoffFence {
++        revision: 7,
++        generation: 9,
++    };
+     let ack = AgentRunReceipt {
+         run_id: binding.run_id.clone(),
+         revision: 8,
+@@ -37,7 +44,9 @@
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+     let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+-    owner.publish(&config(), "message-a", pending, &control).unwrap();
++    owner
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
+     let captured = owner.get("message-a").unwrap().unwrap();
+     let source = captured.intelligence_source().unwrap();
+     let body: serde_json::Value = serde_json::from_slice(source.payload()).unwrap();
+@@ -56,26 +65,48 @@
+         }),
+     );
+     assert_eq!(source.observed_turn_digest(), captured.digest());
+-    assert_eq!(source.settled_revision(), control.native_record("message-a").unwrap().revision);
+-    assert_eq!(source.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        source.settled_revision(),
++        control.native_record("message-a").unwrap().revision
++    );
++    assert_eq!(
++        source.authority(),
++        codex_hepta_types::AuthorityPosture::DENY_ALL
++    );
+ 
+     let legacy = self::owner(/*maximum_payload_bytes*/ 1024 * 1024);
+     let (pending, _) = self::pending();
+-    legacy.publish(&config(), "message-a", pending, &control).unwrap();
++    legacy
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
+     let legacy = legacy.get("message-a").unwrap().unwrap();
+     assert!(legacy.intelligence_source().is_none());
+     assert_eq!(
+-        (captured.digest(), captured.request_payload(), captured.terminal_payload(), captured.output_payload()),
+-        (legacy.digest(), legacy.request_payload(), legacy.terminal_payload(), legacy.output_payload()),
+-    );
+-    let retained = captured.request_payload().len() + captured.terminal_payload().len()
+-        + captured.output_payload().len() + source.payload().len();
++        (
++            captured.digest(),
++            captured.request_payload(),
++            captured.terminal_payload(),
++            captured.output_payload()
++        ),
++        (
++            legacy.digest(),
++            legacy.request_payload(),
++            legacy.terminal_payload(),
++            legacy.output_payload()
++        ),
++    );
++    let retained = captured.request_payload().len()
++        + captured.terminal_payload().len()
++        + captured.output_payload().len()
++        + source.payload().len();
+     let tight = self::owner(retained - 1);
+     let (mut pending, _) = self::pending();
+     pending.intelligence_source = Some(
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+-    tight.publish(&config(), "message-a", pending, &control).unwrap();
++    tight
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
+     assert!(tight.get("message-a").unwrap().is_none());
+     assert_eq!(tight.capacity_refusals().unwrap(), 1);
+ }
+@@ -92,14 +123,18 @@
+             3 => ack.generation = dispatch.request.worker_generation,
+             4 => ack.revision = binding.expected_revision,
+             5 => ack.context_digest = Some(Digest32::of_bytes(b"wrong context").to_string()),
+-            6 => ack.compilation_receipt_digest = Some(Digest32::of_bytes(b"wrong envelope").to_string()),
++            6 => {
++                ack.compilation_receipt_digest =
++                    Some(Digest32::of_bytes(b"wrong envelope").to_string())
++            }
+             7 => ack.terminal_observed = true,
+             8 => ack.cancel_reason = Some("cancelled".into()),
+             9 => ack.cancel_ack_deadline_ms = Some(9000),
+             _ => ack.fence_digest = "x".repeat(8193),
+         }
+         assert!(
+-            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).is_err(),
++            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack)
++                .is_err(),
+             "change={change}",
+         );
+     }
+@@ -112,15 +147,20 @@
+         let (_directory, mut control, dispatch) = journal(/*output*/ None);
+         let (mut pending, mut output) = pending();
+         pending.intelligence_source = Some(
+-            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
++            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack)
++                .unwrap(),
+         );
+         if reject_settlement {
+-            control.native_started("message-a", output.turn_id.clone()).unwrap();
++            control
++                .native_started("message-a", output.turn_id.clone())
++                .unwrap();
+             output.turn_id = "wrong-turn".into();
+             assert!(control.settle_native("message-a", output).is_err());
+         }
+         let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+-        owner.publish(&config(), "message-a", pending, &control).unwrap();
++        owner
++            .publish(&config(), "message-a", pending, &control)
++            .unwrap();
+         assert!(owner.get("message-a").unwrap().is_none());
+     }
+ }
+@@ -136,38 +176,56 @@
+         match change {
+             0 => foreign.request.principal_id = "another-principal".into(),
+             1 => foreign.request.model = "another-model".into(),
+-            _ => foreign.dispatch.as_mut().unwrap().context_digest =
+-                Digest32::of_bytes(b"another-dispatch-context").to_string(),
++            _ => {
++                foreign.dispatch.as_mut().unwrap().context_digest =
++                    Digest32::of_bytes(b"another-dispatch-context").to_string()
++            }
+         }
+         pending.intelligence_source = Some(
+-            PendingIntelligenceSource::after_dispatch_ack(&foreign, &binding, handoff, &ack).unwrap(),
++            PendingIntelligenceSource::after_dispatch_ack(&foreign, &binding, handoff, &ack)
++                .unwrap(),
+         );
+         let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+-        assert!(owner.publish(&config(), "message-a", pending, &control).is_err());
++        assert!(
++            owner
++                .publish(&config(), "message-a", pending, &control)
++                .is_err()
++        );
+         assert!(owner.get("message-a").unwrap().is_none());
+     }
+ }
+ 
+ #[test]
+ fn configured_empty_objective_owner_never_backfills_a_historical_source() {
+-    let objective_owner = Arc::new(codex_hepta_agentd::AgentdObjectiveInputOwnerV1::new(
+-        config().agent_id, config().generation,
+-        codex_hepta_agentd::ObjectiveInputCapacityV1 {
+-            maximum_records: 1, maximum_objective_bytes: 1024 * 1024,
+-        },
+-    ).unwrap());
++    let objective_owner = Arc::new(
++        codex_hepta_agentd::AgentdObjectiveInputOwnerV1::new(
++            config().agent_id,
++            config().generation,
++            codex_hepta_agentd::ObjectiveInputCapacityV1 {
++                maximum_records: 1,
++                maximum_objective_bytes: 1024 * 1024,
++            },
++        )
++        .unwrap(),
++    );
+     let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024)
+-        .with_objective_input_owner(Arc::clone(&objective_owner)).unwrap();
++        .with_objective_input_owner(Arc::clone(&objective_owner))
++        .unwrap();
+     let (binding, handoff, ack) = intelligence();
+     let (mut pending, output) = pending();
+     let (_directory, control, dispatch) = journal(Some(output));
+     pending.intelligence_source = Some(
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+-    owner.publish(&config(), "message-a", pending, &control).unwrap();
++    owner
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
+     let captured = owner.get("message-a").unwrap().unwrap();
+     assert!(captured.intelligence_source().is_some());
+     assert!(captured.canonical_history().is_none());
+-    assert_eq!(captured.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        captured.authority(),
++        codex_hepta_types::AuthorityPosture::DENY_ALL
++    );
+     assert!(owner.with_objective_input_owner(objective_owner).is_err());
+ }

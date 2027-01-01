@@ -76,7 +76,7 @@ impl ServingProfile {
 pub(crate) fn authenticate_canonical_intuition(
     state: &AgentdState,
     product: Option<AgentdIntuitionProductInvocationV1>,
-    request: CalibratedDecisionRequestV1,
+    request: Option<CalibratedDecisionRequestV1>,
     episode_id: StableId,
     run_snapshot_digest: Digest32,
     canonical: &AgentdIntelligenceProductOutcomeV1,
@@ -109,6 +109,11 @@ pub(crate) fn authenticate_canonical_intuition(
             }
         };
 
+        // No pre-worker clone or fabricated empty scoring row can stand in for
+        // a stage that did not successfully consume this numerical request.
+        let request = request.ok_or_else(|| {
+            AgentdError::Protocol("agentd.intuition.service.scoring_stage_not_observed".to_string())
+        })?;
         let AgentdIntuitionProductInvocationV1 {
             profile,
             scoring,

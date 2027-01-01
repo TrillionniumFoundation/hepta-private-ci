@@ -21,6 +21,19 @@ pub(crate) struct CanonicalIntuitionAdmissionV2 {
 }
 
 impl CanonicalIntuitionAdmissionV2 {
+    pub(crate) fn ready(
+        &self,
+    ) -> Option<(&crate::PreparedAgentdIntelligenceRunV1, &crate::RunReceipt)> {
+        match &self.outcome {
+            AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                prepared,
+                run_receipt,
+            } => Some((prepared, run_receipt)),
+            AgentdIntelligenceAdmittedOutcomeV1::Abstained
+            | AgentdIntelligenceAdmittedOutcomeV1::SlowPath => None,
+        }
+    }
+
     pub(crate) fn disposition(&self) -> &'static str {
         match &self.outcome {
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",

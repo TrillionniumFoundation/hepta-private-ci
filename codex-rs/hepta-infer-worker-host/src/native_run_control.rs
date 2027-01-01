@@ -181,7 +181,7 @@ impl AppServerModelDriver {
                     .observation
                     .ok_or("durable execution settlement omitted its normalized observation")?;
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
-                    owner.publish(&self.config, &request_id, pending, &output)?;
+                    owner.publish(&self.config, &request_id, pending, control)?;
                 }
                 Ok(output)
             }

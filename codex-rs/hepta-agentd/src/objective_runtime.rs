@@ -55,6 +55,7 @@ const RUN_START_FILE: &str = "journal.bin";
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
+pub use input::AgentdObservedCanonicalHandoffV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
 
@@ -358,6 +359,22 @@ impl ObjectiveRuntimeHost {
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd.start_canonical_intelligence(&record).await? {
                     Some(admission) => {
+                        // The same owner joins the original publication to the
+                        // actual admitted snapshot/context. Optional observation
+                        // failure cannot erase an already-committed policy receipt.
+                        if let Some(owner) = agentd.objective_input_owner.get()
+                            && let Err(error) = owner.observe_canonical_handoff(
+                                agentd.identity(),
+                                &record,
+                                &published.publication,
+                                &admission,
+                            )
+                        {
+                            tracing::warn!(
+                                run_id = %record.snapshot.run_id, %error,
+                                "optional canonical handoff observation refused"
+                            );
+                        }
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process
                         // result retains the full authenticated policy receipt.

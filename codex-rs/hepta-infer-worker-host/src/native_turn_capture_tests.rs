@@ -54,9 +54,71 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
             payload,
             binding,
             event,
+            intelligence_source: None,
         },
         output,
     )
+}
+
+fn journal(
+    output: Option<NativeRunOutput>,
+) -> (tempfile::TempDir, DurableInferenceControl, NativeRunRecord) {
+    let directory = tempfile::tempdir().unwrap();
+    let capacity = 8;
+    let maximum_in_flight = 1;
+    let mut control =
+        DurableInferenceControl::open(directory.path().join("native"), capacity).unwrap();
+    let (pending, _) = pending();
+    let intent = &pending.binding.intent;
+    let app = intent.app_server_binding.as_ref().unwrap();
+    let config = config();
+    control
+        .reserve_native(
+            codex_hepta_infer_core::durable_control::native::NativeRequest {
+                request_id: "message-a".into(),
+                principal_id: config.agent_id.to_string(),
+                worker_generation: config.generation,
+                model: config.model,
+                payload_digest: app.source_admission_digest.to_string(),
+            },
+            maximum_in_flight,
+        )
+        .unwrap();
+    let dispatched = control
+        .dispatch_native(
+            "message-a",
+            NativeDispatch {
+                thread_id: intent.thread_id.to_string(),
+                model_provider: "provider".into(),
+                context_digest: Digest32::of_bytes(b"fixture context").to_string(),
+                owner_context_digest: None,
+                codex_payload_digest: Some(intent.payload_digest.to_string()),
+                codex_request_digest: Some(codex_request_digest(intent).to_string()),
+                app_server_version: Some(app.app_server_version.clone()),
+                protocol_id: Some(app.protocol_id.to_string()),
+                codex_source_admission_digest: Some(app.source_admission_digest.to_string()),
+                codex_home_digest: Some(app.codex_home_digest.to_string()),
+                codex_connection_id: Some(app.connection_id),
+                codex_session_id: Some(app.session_id.to_string()),
+                codex_deadline_ms: Some(intent.deadline_ms),
+                codex_authority_epoch: Some(1),
+                codex_revocation_revision: Some(1),
+                codex_revocation_head_sha256: Some(
+                    Digest32::of_bytes(b"fixture revocation").to_string(),
+                ),
+                codex_authority_witness_sha256: Some(
+                    Digest32::of_bytes(b"fixture witness").to_string(),
+                ),
+            },
+        )
+        .unwrap();
+    if let Some(output) = output {
+        control
+            .native_started("message-a", output.turn_id.clone())
+            .unwrap();
+        control.settle_native("message-a", output).unwrap();
+    }
+    (directory, control, dispatched)
 }
 
 #[test]
@@ -84,9 +146,10 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
                 )
             }
         }
+        let (_directory, control, _) = journal(Some(output.clone()));
         assert!(
             owner
-                .publish(&config(), "message-a", pending, &output)
+                .publish(&config(), "message-a", pending, &control)
                 .is_err()
         );
         assert!(owner.get("message-a").unwrap().is_none());
@@ -116,22 +179,24 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
             }
             _ => output.stop_reason = Some("settlement rejected".into()),
         }
+        let (_directory, control, _) = journal(Some(output.clone()));
         owner
-            .publish(&config(), "message-a", pending, &output)
+            .publish(&config(), "message-a", pending, &control)
             .unwrap();
         assert!(owner.get("message-a").unwrap().is_none());
     }
     let bounded = owner(1);
     let (pending, output) = pending();
+    let (_bounded_directory, control, _) = journal(Some(output));
     bounded
-        .publish(&config(), "message-a", pending, &output)
+        .publish(&config(), "message-a", pending, &control)
         .unwrap();
     assert!(bounded.get("message-a").unwrap().is_none());
     assert_eq!(bounded.capacity_refusals().unwrap(), 1);
     let available = owner(1024 * 1024);
     let (pending, output) = self::pending();
     available
-        .publish(&config(), "message-a", pending, &output)
+        .publish(&config(), "message-a", pending, &control)
         .unwrap();
     let captured = available.take("message-a").unwrap().unwrap();
     assert_eq!(
@@ -143,9 +208,12 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
         output
     );
     assert!(available.get("message-a").unwrap().is_none());
-    let (pending, output) = self::pending();
+    let (pending, _) = self::pending();
     available
-        .publish(&config(), "message-a", pending, &output)
+        .publish(&config(), "message-a", pending, &control)
         .unwrap();
     assert!(available.get("message-a").unwrap().is_some());
 }
+
+#[path = "native_turn_source_tests.rs"]
+mod source_tests;

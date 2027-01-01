@@ -75,12 +75,25 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+pub use capture::NativeObservedCanonicalHistoryV1;
+pub use capture::NativeObservedIntelligenceSourceV1;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
+#[path = "native_memory_history_input.rs"]
+mod memory_history_input;
+#[path = "native_memory_history_provider.rs"]
+mod memory_history_provider;
+use capture::PendingIntelligenceSource;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use memory_history_input::NATIVE_HISTORICAL_MEMORY_INPUT_PROFILE_V1;
+pub use memory_history_input::NativeHistoricalMemoryInputV1;
+pub use memory_history_provider::NativeHistoricalMemoryInvocationProviderV1;
+pub use memory_history_provider::NativeHistoricalMemoryOpenV1;
+pub use memory_history_provider::NativeHistoricalMemoryPlanV1;
+pub use memory_history_provider::NativeHistoricalMemoryResourcesV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -523,6 +536,7 @@ impl AppServerModelDriver {
             None => None,
         };
         let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
+        let mut pending_intelligence_source = None;
         let ingress = owner.session_ingress().await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
@@ -708,7 +722,7 @@ impl AppServerModelDriver {
             codex_revocation_head_sha256: Some(revocation_head_digest),
             codex_authority_witness_sha256: Some(authority_witness),
         };
-        let (_, pre_effect_abort) =
+        let (native_dispatch, pre_effect_abort) =
             control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
         verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
 
@@ -748,6 +762,19 @@ impl AppServerModelDriver {
                 return Err(reason.into());
             }
             intelligence_revision = Some(dispatched.revision);
+            if self.observation_owner.is_some()
+                && let Some(handoff) = intelligence_handoff
+            {
+                // Optional bounded evidence cannot create or replace an ACK.
+                // Refusal retains no source; the original execution gates remain.
+                pending_intelligence_source = PendingIntelligenceSource::after_dispatch_ack(
+                    &native_dispatch,
+                    binding,
+                    handoff,
+                    &dispatched,
+                )
+                .ok();
+            }
         }
 
         let post_health = match owner.health().await {
@@ -1074,6 +1101,7 @@ impl AppServerModelDriver {
                 payload: turn_payload,
                 binding,
                 event,
+                intelligence_source: pending_intelligence_source,
             });
         }
         Ok(output)

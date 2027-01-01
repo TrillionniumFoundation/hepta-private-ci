@@ -19,6 +19,10 @@ use codex_hepta_types::StableId;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+#[path = "objective_input_handoff.rs"]
+mod handoff;
+pub use handoff::AgentdObservedCanonicalHandoffV1;
+
 /// Only the ordinary signed ObjectiveStart path can construct an observation.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdObservedObjectiveInputV1 {
@@ -29,6 +33,7 @@ pub struct AgentdObservedObjectiveInputV1 {
     record_digest: Digest32,
     chain_digest: Digest32,
     observation_digest: Digest32,
+    canonical_handoff: Option<AgentdObservedCanonicalHandoffV1>,
 }
 
 impl AgentdObservedObjectiveInputV1 {
@@ -55,6 +60,11 @@ impl AgentdObservedObjectiveInputV1 {
     pub fn observation_digest(&self) -> Digest32 {
         self.observation_digest
     }
+    /// A later read can observe the actual canonical admission associated with
+    /// this publication. Previously cloned observations remain unchanged.
+    pub fn canonical_handoff(&self) -> Option<&AgentdObservedCanonicalHandoffV1> {
+        self.canonical_handoff.as_ref()
+    }
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
     }
@@ -64,7 +74,8 @@ impl AgentdObservedObjectiveInputV1 {
 pub struct ObjectiveInputCapacityV1 {
     pub maximum_records: usize,
     /// Bounds the two retained objective byte vectors, not RSS or downstream
-    /// copies held by callers. Metadata is separately bounded by record count.
+    /// copies held by callers. Metadata is separately bounded by record count;
+    /// an optional canonical handoff retains at most 8 KiB per record.
     pub maximum_objective_bytes: usize,
 }
 
@@ -216,6 +227,7 @@ impl AgentdObjectiveInputOwnerV1 {
             record_digest: publication.record_digest,
             chain_digest: publication.chain_digest,
             observation_digest,
+            canonical_handoff: None,
         };
         state.rows.insert(record.snapshot.run_id.clone(), value);
         state.objective_bytes = total;
