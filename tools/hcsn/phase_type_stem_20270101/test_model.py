@@ -137,5 +137,69 @@ class PhaseTests(unittest.TestCase):
             self.assertEqual((root / "result.json").read_bytes(), model.checkpoint(expected))
 
 
+    def test_tiny_constructor_emissions_are_rejected_before_observation(self):
+        tiny = float(np.nextafter(np.float32(0.), np.float32(1.)))
+        sensors = tuple(f"sensor{i:02d}" for i in range(16))
+        channel = np.array([[1-tiny, 1-tiny, tiny, tiny],
+                            [tiny, tiny, 1-tiny, 1-tiny]], dtype="<f4")
+        emission = np.repeat(channel[None, :, :], len(sensors), axis=0)
+        with self.assertRaisesRegex(ValueError, "stored emissions"):
+            Model(np.array([1.], dtype="<f4"), sensors, emission)
+
+    def test_sixteen_extreme_supported_sensors_retain_positive_evidence(self):
+        maximum = float(np.nextafter(np.float32(1.), np.float32(0.)))
+        model = Model.authored(1., {f"sensor{i:02d}": maximum for i in range(16)})
+        reversed_model = Model(model.rate, model.sensors, model.emission[:, ::-1, :], parent=model.identity)
+        for candidate, phase in ((model, 2), (reversed_model, 0)):
+            with self.subTest(reversed_weights=phase == 0):
+                probabilities = np.eye(4)[phase]
+                state = replace(candidate.initial(), probabilities=probabilities)
+                observations = {sensor: 1 for sensor in candidate.sensors}
+                with np.errstate(all="raise"):
+                    updated, evidence = candidate.observe_many(state, observations, 0.)
+                    mixed, joint_evidence = candidate.observe_many(
+                        candidate.initial(), {sensor: 1 if i < 8 else -1
+                                              for i, sensor in enumerate(candidate.sensors)}, 0.)
+                self.assertEqual(evidence, math.ldexp(1., -384))
+                np.testing.assert_array_equal(updated.probabilities, probabilities)
+                self.assertGreater(joint_evidence, 0.)
+                np.testing.assert_array_equal(mixed.probabilities, np.full(4, .25))
+
+    def test_positive_elapsed_must_advance_absolute_clock(self):
+        state = replace(self.model.initial(), physical_time=1e16,
+                        probabilities=np.array([1., 0., 0., 0.]))
+        original = self.model.checkpoint(state)
+        calls = (("forecast", lambda: self.model.forecast(state, 1.)),
+                 ("delayed_forecast", lambda: self.model.forecast(state, 0., delay=1.)),
+                 ("advance", lambda: self.model.advance(state, 1.)),
+                 ("observe", lambda: self.model.observe(state, 1, "coarse", 1.)),
+                 ("observe_many", lambda: self.model.observe_many(state, {"coarse": 1}, 1.)))
+        for name, call in calls:
+            with self.subTest(operation=name), self.assertRaisesRegex(ValueError, "clock resolution"):
+                call()
+        self.assertEqual(self.model.checkpoint(state), original)
+        advanced = self.model.advance(state, 2.)
+        self.assertGreater(advanced.physical_time, state.physical_time)
+        simultaneous, _ = self.model.observe(state, 1, "coarse", 0.)
+        self.assertEqual(simultaneous.physical_time, state.physical_time)
+        self.assertEqual(simultaneous.cursor, state.cursor + 1)
+
+    def test_noop_and_same_f32_edits_preserve_identity_and_state(self):
+        state, _ = self.model.observe(self.model.initial(), 1, "coarse", .4)
+        raw = self.model.checkpoint(state)
+        expected, expected_evidence = self.model.observe(state, -1, "precise", .2)
+        proposals = (self.model.edit(),
+                     self.model.edit(rate=np.nextafter(float(self.model.rate[0]), math.inf)),
+                     self.model.edit(accuracy_by_sensor={
+                         "precise": np.nextafter(self.model.accuracy_by_sensor["precise"], math.inf)}))
+        for proposal in proposals:
+            self.assertEqual(proposal.identity, self.model.identity)
+            self.assertEqual(proposal.parent, self.model.identity)
+            self.assertEqual(proposal.checkpoint(proposal.restore(raw)), raw)
+            actual, evidence = proposal.observe(state, -1, "precise", .2)
+            self.assertEqual((proposal.checkpoint(actual), evidence),
+                             (self.model.checkpoint(expected), expected_evidence))
+
+
 if __name__ == "__main__":
     unittest.main()

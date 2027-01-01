@@ -22,6 +22,7 @@ RUNTIME_ID = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 _NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]{0,63}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
 _MAX_BYTES = 65536
+_MIN_EMISSION = 2.0**-24
 
 
 def _frozen(values, dtype="<f8") -> np.ndarray:
@@ -45,6 +46,28 @@ def _seconds(value, name="elapsed") -> float:
     if result < 0:
         raise ValueError(f"{name} must be nonnegative")
     return result
+
+
+def _advance_time(current, elapsed) -> float:
+    current = _seconds(current, "physical_time")
+    advanced = _seconds(current + elapsed, "physical_time")
+    if elapsed > 0 and advanced <= current:
+        raise ValueError("positive elapsed is below the absolute F64 clock resolution")
+    return advanced
+
+
+def _positive_mass(values) -> float:
+    mass = float(np.sum(values))
+    if not math.isfinite(mass) or mass <= 0:
+        raise ArithmeticError("normalization mass must be positive and finite")
+    return mass
+
+
+def _checked_evidence(value) -> float:
+    evidence = _real(value, "evidence")
+    if not 0 < evidence <= 1 + 1e-12:
+        raise ArithmeticError("evidence outside (0,1]")
+    return evidence
 
 
 def _canonical(document) -> bytes:
@@ -122,6 +145,8 @@ class Model:
             raise ValueError("sensor names must be unique, sorted identifiers (1..16)")
         if self.emission.shape != (len(self.sensors), 2, 4):
             raise ValueError("emission shape must be (sensors, 2, 4)")
+        if not np.all((self.emission >= _MIN_EMISSION) & (self.emission <= 1-_MIN_EMISSION)):
+            raise ValueError("stored emissions must be interior F32 complements in [2^-24,1-2^-24]")
         for channel in self.emission:
             p = float(channel[1, 0])
             expected = np.array([[1-p, 1-p, p, p], [p, p, 1-p, 1-p]], dtype="<f4")
@@ -166,7 +191,11 @@ class Model:
         return cls(rate_weight, sensors, emission, parent=parent)
 
     def edit(self, *, rate=None, accuracy_by_sensor=None) -> "Model":
-        """Write a new weight identity. Old states require replay under the new model."""
+        """Compile a proposal; only changed F32 weights require history replay.
+
+        No-op or same-F32 edits preserve weight identity and accept old states.
+        The parent field records proposal provenance, not an identity change.
+        """
         accuracies = self.accuracy_by_sensor
         if accuracy_by_sensor is not None:
             if not isinstance(accuracy_by_sensor, Mapping) or not set(accuracy_by_sensor) <= set(self.sensors):
@@ -212,7 +241,7 @@ class Model:
             w = np.array([1+e2+2*e*c, 1-e2+2*e*s, 1+e2-2*e*c, 1-e2-2*e*s]) / 4
         if not np.isfinite(w).all() or np.any(w < 0):
             raise ArithmeticError("invalid transition probabilities")
-        return _frozen(w / w.sum())
+        return _frozen(w / _positive_mass(w))
 
     def transition_matrix(self, elapsed) -> np.ndarray:
         """Row-stochastic matrix: T[i,j] = w[(j-i)%4]."""
@@ -222,9 +251,9 @@ class Model:
     def forecast(self, state: State, elapsed, delay=0) -> Prediction:
         self.validate(state)
         duration = _seconds(_seconds(elapsed) + _seconds(delay, "delay"))
-        physical_time = _seconds(state.physical_time + duration, "physical_time")
+        physical_time = _advance_time(state.physical_time, duration)
         p = state.probabilities @ self.transition_matrix(duration)
-        return Prediction(p / p.sum(), physical_time)
+        return Prediction(p / _positive_mass(p), physical_time)
 
     def advance(self, state: State, elapsed) -> State:
         prediction = self.forecast(state, elapsed)
@@ -246,7 +275,7 @@ class Model:
                 or not set(observations) <= set(self.sensors)):
             raise ValueError("expected a nonempty mapping of known sensors")
         elapsed = _seconds(elapsed)
-        physical_time = _seconds(state.physical_time + elapsed, "physical_time")
+        physical_time = _advance_time(state.physical_time, elapsed)
         likelihood = np.ones(4)
         for sensor in sorted(observations):
             observed = observations[sensor]
@@ -256,13 +285,11 @@ class Model:
         transition = self.transition_matrix(elapsed)
         if kernel is None:
             posterior = (state.probabilities @ transition) * likelihood
-            evidence = float(posterior.sum())
+            evidence = _checked_evidence(_positive_mass(posterior))
             posterior /= evidence
         else:
             posterior, evidence = kernel(state.probabilities, transition, _frozen(likelihood))
-        evidence = _real(evidence, "evidence")
-        if not 0 < evidence <= 1 + 1e-12:
-            raise ArithmeticError("evidence outside (0,1]")
+            evidence = _checked_evidence(evidence)
         updated = State(self.identity, RUNTIME_ID, state.cursor+1, physical_time, posterior)
         self.validate(updated)
         return updated, evidence

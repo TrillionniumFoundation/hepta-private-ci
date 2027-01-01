@@ -55,7 +55,11 @@ def state_error(state, reference):
     return float(np.max(np.abs(np.asarray(state.probabilities) - reference.probabilities)))
 
 
-def run(output, episodes=2000, native=None):
+def run(output, episodes=2000, native=None, *, seed_offset=0):
+    if type(seed_offset) is not int or not 0 <= seed_offset <= 10**9:
+        raise ValueError("seed_offset must be an integer in [0,1000000000]")
+    groups = {name: (spacings, delays, seed + seed_offset)
+              for name, (spacings, delays, seed) in GROUPS.items()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     parent = Model.authored(.5, ACCURACIES)
@@ -66,7 +70,8 @@ def run(output, episodes=2000, native=None):
                              parent=model.identity)
     source = Path(__file__).parent
     manifest = {
-        "schema": "hepta.hcsn.phase-belief-qualification.v1", "groups": GROUPS,
+        "schema": "hepta.hcsn.phase-belief-qualification.v1", "groups": groups,
+        "seed_offset": seed_offset,
         "episodes_per_group": episodes, "events_per_episode": EVENTS,
         "missing_probability": MISSING, "stored_rate": stored_rate,
         "stored_sensor_accuracies": accuracies, "candidate_id": model.identity,
@@ -90,7 +95,7 @@ def run(output, episodes=2000, native=None):
     errors = dict(state=0., evidence=0., output=0., frozen_intervention=0., native=0.)
     aggregate, start = {}, time.perf_counter()
     with (output / "episodes.jsonl").open("wb") as records:
-        for group, (spacings, delays, seed) in GROUPS.items():
+        for group, (spacings, delays, seed) in groups.items():
             rng = np.random.default_rng(seed)
             probabilities, labels = {}, []
             for episode in range(episodes):
@@ -173,10 +178,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True)
     parser.add_argument("--episodes", type=int, default=2000)
+    parser.add_argument("--seed-offset", type=int, default=0)
     args = parser.parse_args()
     if not 1 <= args.episodes <= 100000:
         parser.error("episodes must be in [1,100000]")
-    run(args.output, args.episodes)
+    if not 0 <= args.seed_offset <= 10**9:
+        parser.error("seed-offset must be in [0,1000000000]")
+    run(args.output, args.episodes, seed_offset=args.seed_offset)
 
 
 if __name__ == "__main__":
