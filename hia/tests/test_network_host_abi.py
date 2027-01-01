@@ -191,6 +191,9 @@ def native_inputs(library, source, profile, report):
         if profile == 'current-locked':
             profile_module_count(source, profile)
             modules = lock['modules']
+        entry_profiles = {'token_budget': 'u64-pair-to-u64-v1', 'prefix_admission': 'u64-pair-to-u64-v1'}
+        if profile == 'current-locked' and 'neuron_phase_belief' in modules:
+            entry_profiles['neuron_phase_belief'] = 'borrowed-buffers-u32-v1'
         if (build.get('status') != 'built'
                 or (not source_producer and build.get('build_mode') != 'native-selfhost')
                 or build.get('compiler_fixed_point') is not True
@@ -200,7 +203,7 @@ def native_inputs(library, source, profile, report):
                 or lock.get('target') != 'x86_64-unknown-linux-gnu'
                 or lock.get('modules') != modules
                 or set(build.get('modules', {})) != set(modules)
-                or lock.get('entry_profiles') != {'token_budget': 'u64-pair-to-u64-v1', 'prefix_admission': 'u64-pair-to-u64-v1'}):
+                or lock.get('entry_profiles') != entry_profiles):
             raise RuntimeError(f'{profile} lock/compiler/module contract is invalid')
         bind(lock_path, build['toolchain_lock_sha256'])
         bind(source.parent / 'build.py', build['build_driver_sha256'])

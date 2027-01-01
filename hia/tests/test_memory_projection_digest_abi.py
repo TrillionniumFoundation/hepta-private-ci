@@ -53,11 +53,13 @@ CURRENT_INPUTS = [
   "hia/memory_projection_digest.hepta",
   "hia/memory_projection_digest_composition.json",
   "hia/memory_projection_digest_composition.py",
+  "hia/neuron_phase_belief.hepta",
   "hia/tests/memory_projection_digest_raw.py",
   "hia/tests/test_memory_projection_digest_abi.py",
   "hia/tests/test_memory_projection_digest_composition.py",
   "hia/tests/test_memory_projection_digest_source.py",
   "hia/tests/test_network_host_abi.py",
+  "hia/tests/test_neuron_phase_belief_registration.py",
   "hia/toolchain.json",
   "justfile",
   "scripts/run-nextest.py"
