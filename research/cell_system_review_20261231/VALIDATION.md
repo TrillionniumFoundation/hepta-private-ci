@@ -777,3 +777,28 @@ R1在52轮长除后加入E=0边界分支：q=2^53−1时返回最小normal，其
 offset136是本次观察前forecast。T64消费后的next-forecast不由当前图提供，gp_step(T64)必须拒绝；后续只读算子需要独立源与门。官方parse、compiler、CoreVM、native、host-filter与业务owner资格全部0。包内原scalar/GEMM来源用于固定审计，不改变现有服务安装。原R0准备状态与原产物保留，不回填为R1执行。
 
 [边界证明](pred_continuous_prior/hia_pairwise_r1/DIVISION_MIN_NORMAL_EDGE_R1_ZH.md)、[余量与时点](pred_continuous_prior/hia_pairwise_r1/EVIDENCE_AND_FORECAST_BOUND_R1_ZH.md)、[ABI/owner](pred_continuous_prior/hia_pairwise_r1/ABI_AND_OWNER_BOUNDARY_R1_ZH.md)、[完整源码索引](pred_continuous_prior/hia_pairwise_r1/PUBLIC_DELIVERY_INDEX_R1.json)。
+
+
+## 80. Gamma 严格默认入口 R1：实际正向兼容重放
+
+新CLI的默认路径实际执行原科学驱动一次，原外层exit0、驱动exit0；RESULT和CLOSED均在，FAILURE不存在。前述13项子进程合同用例继续保留，本项不是新的随机面板：重用原六轨迹、固定权重，新增科学驱动调用1，随机轨迹/拟合/provider调用0。
+
+208行原records文件与新文件完全相同。两个NPZ均有精确12个NPY成员，CRC通过，每个成员8352B、逐字一致。完整科学RESULT只排除environment与elapsed_seconds后相等，九门全部为严格bool true，CLI最终回执绑定19513B结果SHA256 3f2fbb467307cf5e3f7e704e1e1802d2bc41f67db0711e1c81512784c3b1650c。root另以标准库只读核18个CLOSED成员、11原输入、全部records/NPY与完整RESULT，没有导入模型或重跑科学。公开ZIP也已按固定Git提交取回完整字节并与原包比较。
+
+11输入、8来源文件和冻结环境的前后检查通过。新执行环境固定3307个文件及四个包目录完整集合；相同版本号不被用来补造旧运行的逐库身份。原驱动内部elapsed约5.149秒；默认子进程含日志同步约6.604秒；外层含启动和日志同步约9.062秒，后者不包括随后外层终态写入。不同截点不用于宣称速度提升。
+
+本门闭合严格CLI执行原面板的兼容性；旧裸qualify.py保持原退出语义，消费者应使用严格入口。没有新增任意结果认证、HIA/owner采用、实际任务能力或RSI资格。[完整报告](gamma_phase_cli_v2/default_entry_r1/DEFAULT_ENTRY_RESULT_R1_ZH.md)、[实际摘要](gamma_phase_cli_v2/default_entry_r1/DEFAULT_ENTRY_SUMMARY_R1.json)、[root复核](gamma_phase_cli_v2/default_entry_r1/ROOT_SAVED_REVIEW_R1.json)、[公共原产物](gamma_phase_cli_v2/default_entry_r1/DEFAULT_ENTRY_PUBLIC_RAW_R1.zip)。
+
+## 81. Gaussian HIA R1：官方 assembly 实际拒绝
+
+源准备实际退出0：原6341文件与候选6343文件身份、1025个存在依赖和47个应缺失路径均符合冻结清单。随后限定编译请求实际退出1，输出完整且非超时；官方assemble_program进入1次、成功返回0次，第518行报expected typed instruction or explicit terminator。原call trace和空tool-command列表确认verifier、机器码发射、compile入口及linker未进入，VM/native/model/owner也均为0。
+
+定位到生成器无输出操作的文本形式：原parser要求`_ = buffer.store.u64.le(...)`，R1生成的是不带输出赋值的store。修订应只补空输出语法并另立源码身份，保留全部运算与边界；本失败不能解释为数值算法失败，也不能被静态证明覆盖。原失败保管完整，候选修复与后续官方资格继续推进。
+
+[实际失败JSON](pred_continuous_prior/hia_pairwise_r1/COMPILER_ONLY_FAILURE_R1.json)绑定原Core/runner/manifest及真实失败SHA；[独立封套审阅](pred_continuous_prior/hia_pairwise_r1/COMPILER_ENVELOPE_INDEPENDENT_REVIEW_R1_ZH.md)只说明编译流程审阅范围。其[措辞澄清](pred_continuous_prior/hia_pairwise_r1/PROTOCOL_WORDING_CLARIFICATION_R1.json)明确源/工具/依赖的后验检查在归档之前，归档之后复核的是产物树；本次在更早的assembly就已失败，并未到达成功后验段。
+
+## 82. 原 Gaussian 投影任务：固定 runtime 缺失，科学结果仍未知
+
+原身份只读定位保留原账户、dispatcher、adapter、launcher和原job，取得静态错误码fixed_cloud_runtime_no_longer_exists：原guarded provider在当前云分配中找不到固定endpoint。该观察控制本身实际退出0；科学submit/run调用均0，原提交尝试次数仍1，科学退出码、结果、终态回执和已停止证明仍缺失。
+
+runtime当前缺失不能推出原实验从未启动，也不能推出成功、失败或取消。原UNKNOWN历史和初始HTTPError、后续IntegrityError均保留；没有换key重投原科学。后续未派发node属于另一候选，旧runtime绑定已不适用，需重新核可用资源、源码和环境后才能执行。[去操作标识原状态摘要](pred_continuous_prior/gaussian_projection_r1/PROJECTION_UNRESOLVED_RUNTIME_OBSERVATION_R1.json)。

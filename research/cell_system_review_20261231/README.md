@@ -297,3 +297,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [Gamma严格CLI](gamma_phase_cli_v2/RESULTS_R0_ZH.md)已实际通过13个独立子进程合同用例。九门必须是完整且一致的JSON布尔值；失败门返回1，缺项、错误类型、重复键、非有限数值、来源漂移和覆盖旧输出等返回2。新入口要求隔离解释器，并在候选导入前核固定源码。此处闭合退出码和拒绝行为，默认正向科学驱动尚未通过这次新入口重放。[执行摘要](gamma_phase_cli_v2/EXECUTION_SUMMARY_R0.json)。
 
 [Gaussian HIA R1](pred_continuous_prior/hia_pairwise_r1/README.md)补齐正正规除法从subnormal精确商舍入到最小normal的边界。原R0反例与独立有理见证保留；R1仅改变一个除法函数，另外15个函数逐字不变。静态seed/step上界为2,606,801 / 7,328,998 ticks，局部scratch43,560B；官方解析、编译、VM、native和业务owner执行仍为0。前观察forecast与T64后next-forecast时点明确分开，不互换结果。[验证第77—79节](VALIDATION.md)。
+
+
+## 当前增量：Gamma 默认入口实际通过，HIA 语法拒绝已定位
+
+[Gamma 严格默认入口 R1](gamma_phase_cli_v2/default_entry_r1/DEFAULT_ENTRY_RESULT_R1_ZH.md)已沿原六条轨迹实际运行一次，外层和驱动均退出0，九个科学门全部为严格true。208条记录和12个NPY成员与原产物逐字一致；完整科学结果只排除环境与计时两个字段后相等。该项闭合新入口的正向兼容性，新增随机样本、拟合和provider作业均为0。[root保存原件复核](gamma_phase_cli_v2/default_entry_r1/ROOT_SAVED_REVIEW_R1.json)。
+
+[Gaussian HIA R1 实际失败](pred_continuous_prior/hia_pairwise_r1/COMPILER_ONLY_FAILURE_R1.json)发生在官方assembly：第518行的无输出store缺少 `_ =`。原外层退出1，assembly进入1次、成功0次，后续verifier、发射、链接、VM及native均未进入。原失败完整保留，正在据原parser修正生成器；静态预算和数学界不替代实际编译。
+
+[原投影任务的只读观察](pred_continuous_prior/gaussian_projection_r1/PROJECTION_UNRESOLVED_RUNTIME_OBSERVATION_R1.json)进一步取得固定runtime已不在原账户当前分配中的静态错误码。原科学终态仍未知、未重投；未派发的后续候选将重新核当前资源与环境绑定，不能套用已经消失的运行时。详见[验证第80—82节](VALIDATION.md)。
