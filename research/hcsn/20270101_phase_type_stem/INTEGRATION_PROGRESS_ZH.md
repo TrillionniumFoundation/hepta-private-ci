@@ -28,7 +28,7 @@
 源码：[model.py](../../../tools/hcsn/phase_type_stem_20270101/model.py)、[理论](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)。
 证据：[实存参数](evidence/authored_weights.json)、[初始结果](evidence/python_v1_results.json)、[确认结果](evidence/confirmation_v2_results.json)、[旧 HIA 结果](evidence/hia_v1_results.json)。
 
-## 2. Rust 生产接口切片：17 个 F32，503 → 506
+## 2. Rust 生产接口切片：17 个 F32，503 → 506 → 507
 
 两传感器、rate=1.25、预测窗口 300,000 微秒的独立 profile 使用 17 个 F32，不继承上述 25 F32 的任务成绩。
 sealed PhaseBelief 复用 Prediction／Predictor／InferenceOnly、原 typed journal 与 witness。
@@ -42,14 +42,25 @@ checkpoint 保留完整四相 F64 bits；首事件只锚定时间，后续先做
 新增 genesis 首帧保存完整 p4 与来源；随后普通 CJ03 格式不变，两子代分别推进、恢复和去重。
 定向测试 3/3；完整 crate **506/506 通过、1 默认忽略、8 binaries**，含 27 项原 Temporal 回归。
 两轮唯一默认忽略项均为旧 E64 私有 ZIP fixture 测试，不属于新 Phase 测试。
-Phase 新测试只验证同进程 drop/reopen；旧 Temporal 的新进程结果不能转记为 Phase 跨进程资格。
+上述506项历史面板仅验证同进程 drop/reopen；后续 Phase 自己的新进程资格见下节，旧 Temporal 结果不转记。
 父代仍可写，这里完成同模型 shadow clone，尚未实现权重分化、父代 fencing 或路由切换。
 
 clone 的 `just fix -p codex-hepta-neuron` 与 `just fmt` 均 exit 0；fix 仅删除测试中多余的 `genesis.clone()`。
 实际测试的 `tested_v2` 与格式后的 `final_source` 分别保留身份；生产文件仅格式整理，按仓库要求没有随后重复测试。
-早先 503 基线 formatter 的终态仍未知；四个自有只读诊断作业也未确认取消，不能用本次成功覆盖这段历史。
+早先503基线formatter的终态仍未知，未盲目重跑。HeptaRuntime恢复后，原幂等材料化请求已在ROG成功准备固定d10工作树；四个原自有只读诊断作业均已读回终态（两项exit0、两项exit1），不再属于悬挂作业。旧取消动作本身未被追认为成功；ROG材料化没有执行新Rust gate。
 源码：[Phase kernel](../../../codex-rs/hepta-neuron/src/phase_belief_cell.rs)、[clone](../../../codex-rs/hepta-neuron/src/phase_belief_clone.rs)、[journal 入口](../../../codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs)。
 证据：[503 接入结果](RUST_INTEGRATION_RESULT_ZH.md)、[506 完整原件归档](evidence/rust_phase_clone_v1/README_ZH.md)，后者已发布于 `178ba767`。
+
+## 2.1 父与两个子代：实际新 OS 进程恢复
+
+固定d10生产基线加冻结V2的GitHub CPU运行53121079421已完成：定向1项通过，完整crate **507通过、1跳过、8 binaries**，含27项原Temporal回归。同一新增case在两命令中各执行一次，不计为508不同案例。
+producer创建父历史与两个shadow子代后，父和两子继续推进；producer退出后，新consumer从原journal/witness及可信定义/谱系恢复三路完整状态。
+四个旧操作重放得到原receipt，且无encoder/model调用和写盘；父已离开clone点后，旧receipt再prepare返回CommitConflict。三路随后各提交一次，终态sequence均为4，其余状态隔离保持。
+两轮worker PID分别10797/10799、11013/11021；正常退出、同binary/platform，未做OS重启、断电或跨平台恢复。
+
+后续just fix/fmt均exit0。被测process为308行，格式后539行；身份与变化分别保留，未在格式后重复测试。并发6407ddd7另有双child与不中断control恢复测试，本轮以不同文件名互补整合于de845c21，没有覆盖它；两套507不相加，整合main未宣称508已过。
+原42成员ZIP与22成员外层回执已逐件核对并发布于0e924bb7。JUnit XML、ELF本体及journal/witness二进制的缺失明确列出；完整日志、worker IO、state/receipt、源码和摘要保留。前三次workflow配置失败为0job/0科学，失败和修复同样留档。
+源码：[父与子新进程测试](../../../codex-rs/hepta-neuron/src/cell_phase_belief_parent_process_tests.rs)；[实际结果与原件](evidence/rust_phase_parent_process_ci_v2/README_ZH.md)。该范围关闭正常退出后跨进程恢复，不关闭不同参数分化、父fence/cutover、daemon admission或RSI。
 
 ## 3. 完整 HIA 数值步骤：179 + 33 = 212
 
@@ -76,13 +87,17 @@ HIA 执行整数时间转换、Poisson 残基与循环平方、四相传播、�
 
 段内 rate 固定但未知时，以 `Gamma(2,2秒)` 先验保存总跳数与四相的联合后验，不将参数不确定性压成一个均值。
 M=256 对应 1,028 个非负系数，用两份 F64 数组外包，并分别保留首次越界量与当前遗漏证据。
-理论要求初相位与 rate 独立、外生观察时刻、条件独立且不显含 rate 的发射；先验族外问题另行处理。
+原冻结数值面板采用初相位与rate独立、外生观察时刻及条件独立且不显含rate的发射；先验族外问题另行处理。
 一次冻结执行为六条预定轨迹、每条 12 次观测、每条末尾两个 forecast，九个检查门全部通过。
 三条轨迹在 M=4、12、24 的小截断域共 **6,708/6,708** 次 Fraction 系数检查通过；M=256 六条主轨迹另有 **12/12** 个独立 Gamma 积分预测落入区间。
 最大完整区间宽度 `8.326672684688674e-14`；约 `2.50e-39` 的遗漏预算不是机器预测精度。
 6,708 是系数核对次数，12 是预测项；积分误差为估计，不能写成严格积分外包或新独立任务轨迹。
 该组件尚未接 owner、HIA 或设备；截断状态不得重新归一化后冒充完整后验。
 源码与证据：[Gamma README](../../../tools/hcsn/gamma_phase_belief_20270101/README_ZH.md)、[理论](../../../tools/hcsn/gamma_phase_belief_20270101/THEORY_ZH.md)、[原始结果](../../../tools/hcsn/gamma_phase_belief_20270101/results_v1.json)。
+
+新增[自适应采样证明](gamma_adaptive_sampling_v1/PROOF_ZH.md)允许策略只按完整已建模历史和独立随机化选择下一间隔、传感器或停止：固定已实现历史后，共同策略因子约分，Gamma／跳数后验递推保持。核心evidence是去策略因子的测量质量；隐藏率驱动到达、相位相关漏报或物理控制需另写likelihood。该证明没有新增策略实验，原六轨迹资格范围不变。
+[观察API边界](gamma_adaptive_sampling_v1/API_BOUNDARY_ZH.md)区分请求与实际测量、同刻独立新噪声与重复读数。并发[有限NDU控制推导](../../ndu_portfolio_continuation_20261229/gamma_adaptive_control_v1/GAMMA_ADAPTIVE_FINITE_CONTROL_V3_ZH.md)补充同目标风险及全历史误差条件，也未执行有限自适应树资格。
+严格launcher另做一次原六轨迹兼容重放：208行records、12个NPY成员逐字一致，除environment/elapsed外完整RESULT一致；新增随机轨迹0。本次全文核对公开报告与摘要，没有重复模型或核完其全部私密环境闭包，见[固定增量审阅](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)。
 
 ## 5. PFT：三项已复现错误与有限修复
 
@@ -106,6 +121,8 @@ V3 新增四项方法，其中一项包含预先固定种子的 24 个有限漂�
 pairwise 版本还明示 filter 未实现、HIA／native 调用为零；条件误差表不是预测轨迹或模型测速。
 `math.fsum` 的全输入条件、固定树实现、Gaussian 完整 HIA 图与 owner 接入仍分别开放，T64 后不能清零 cursor 冒充延续后验。
 源码：[Gaussian consumer](../../../tools/hcsn/gaussian_node_filter_20261231/gaussian_node_filter.py)；证据与边界：[独立原件审阅](GAUSSIAN_PROFILE_REVIEW_ZH.md)、[源码清单](GAUSSIAN_PROFILE_SOURCE_MANIFEST.json)。
+
+固定ddf18b的后继Gaussian pairwise R1官方编译门实际停在assembly：第518行无输出buffer.store缺少`_ =`前缀，outer exit1、未超时。assembly进入1次、成功返回0，verify/emit/link/VM/native/model/adopt均0。后验源检查与成功归档未到达；此前静态审阅不等于编译通过。本页仅核其公开失败摘要与独审，见[固定增量审阅](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)。
 
 固定 `759ceeb6` 的非退化耦合 FBSDE 反例证明：给定系数后有唯一解，不等于端点或有限网格观测能识别任意历史参数场。
 PFT 应在指定行为、编辑空间、保护约束与度量下选择有效代表；选出最小改动代表不等于恢复历史真值，也不否定受限规格的直接赋权。
@@ -139,12 +156,12 @@ entropy 原资格来自本地 CPU，限定匹配二次漂移费用、共同常�
 PFT 管理可证明的坐标编辑，theta 保留物理时间与成本；生产 owner 管理代际、采用和回退。
 同源子代不等于独立证据；融合须保存共同历史与观察时刻，参见 [融合合同](FUSION_CONTRACT_ZH.md)。
 新增[时钟与分化合同](CLOCK_AND_DIFFERENTIATION_CONTRACT_ZH.md)区分计算服务、环境物理率、输出敞口与观察动作，属于静态设计而非新增运行。
-跨参数分化分别判断追溯历史重放／已证迁移与未来分段模型初始化；修改 belief 模型不表示物理环境已经切换，也不扩大现有 owner 的准入。
+跨参数分化分别判断追溯历史重放／已证迁移与未来分段模型初始化；修改belief模型不表示物理环境已切换，也不扩大现有owner准入。[forecast/readout接口审阅](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)说明保持过滤律时可复用posterior，但当前clone连只改horizon也会拒绝；这项生产分化仍待实现。
 
 | 未闭合项 | 必须得到的实际证据 |
 | --- | --- |
 | 真实准入与参数 loader | 认证 runtime／时钟、实际 artifact 消费、CAS／代际绑定与真实业务端口 |
-| Phase 跨进程恢复 | 新 OS 进程消费完整身份与 journal，恢复、去重、拒绝和回退均保留原件 |
+| 跨进程后的部署连接 | 正常退出后父与两子恢复已过；继续验证实际daemon/artifact消费、目标设备和业务故障恢复 |
 | 分化与切换 | 追溯改模的历史重放／已证迁移，或声明未来采用的合法初始状态；跨 cell 参数采用、父代 fencing 与路由切换分别取证 |
 | HIA 生产消费 | Rust owner 实际调用完整 HIA、目标设备后端、总成本与失败恢复 |
 | 语义 Encoder／Decoder | 原始文本／像素／音频到可校准语义，以及真实可解码的多模态输出 |
