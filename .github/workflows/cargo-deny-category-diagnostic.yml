@@ -51,7 +51,7 @@ jobs:
           python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
           python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
       - name: Run one existing cargo-deny check category
-        uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa
         with:
           rust-version: 1.96.0
           manifest-path: ./codex-rs/Cargo.toml
