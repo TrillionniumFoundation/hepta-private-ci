@@ -1,0 +1,158 @@
+{
+  "schema": "pft.reviewed-implementation-binding.v1",
+  "prior_commit": "136d5d94f1aa7e6118fd06c789c5a33df30a864f",
+  "source_only": true,
+  "scientific_executions_of_these_new_modules": 0,
+  "modules": [
+    {
+      "name": "joint76 physical replay",
+      "source_tree": "3b0d35d1fc30cc6f22d7b5dc3ee3e22d51bc4b5e",
+      "peer_tree": "f5c44d65a63d1f2ee861ec3b51f795e5a77bb675",
+      "root_scope": "Full main/spec and protocol read; peer independently verified metadata and math",
+      "remaining": "Owned bounded driver, full raw packets/replies and terminal; 50MiB proposal is not admitted under old32MiB profile"
+    },
+    {
+      "name": "Brownian unconditional Laplace interval inverse",
+      "source_tree": "19ed1d3f6f05eb8dd1f8dd91e0772dc21330dc30",
+      "peer_tree": "7a15dd41d12cd3f5a1bf18a9758ecbb7d1e6668c",
+      "root_scope": "Full core/protocol and independent mathematical peer read",
+      "remaining": "Independent finite oracle and bounded outer; 3976 is operation upper bound not constant successful count"
+    },
+    {
+      "name": "SciPy pivoted QR candidate",
+      "source_tree": "9bf76db42fb9af2adfb788dd11aa72468690ffd7",
+      "initial_peer_tree": "d636445f8af315b20a4b709e7d970d7fa1b443ac",
+      "final_peer_tree": "b8266ded9a7bf6dc92bfc5c867b728ded4e1f713",
+      "root_scope": "Authored and full reviewed R2 sources; all four independent must-fix findings resolved before execution",
+      "remaining": "Local executor offline; not dispatched. V8 source is a separate pending observation."
+    }
+  ],
+  "files": [
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/DELIVERY_MANIFEST_V1.json",
+      "git_blob": "f81b4cd934838dcb26a3a48aa1b9401ee979cb8f"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/EVIDENCE_AND_INTERFACE_REVIEW_ZH.md",
+      "git_blob": "bbe4e7c59201cee7c91e26101ab843edc8a314fc"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/PROTOCOL_V1_ZH.md",
+      "git_blob": "d840e747815b6535e36191cb1f42ac6b9951c8bd"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/READ_SOURCE_IDENTITIES_V1.json",
+      "git_blob": "c273b9b32d06e6f460fcca17a73b518ab406b6f9"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/SOURCE_FREEZE_V1.json",
+      "git_blob": "f3120f75df8c60ef655ebebfbaffb3ac8f67508f"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/SOURCE_STATUS_V1.json",
+      "git_blob": "43318473d4be79cdd67c400d57f333f51a5b0a1c"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/affine_actual_spec.py",
+      "git_blob": "d32c21060cf6156203ce9b8e3baa4404d955814a"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_v1/physical_replay.py",
+      "git_blob": "b4839b25c26daea89af84f16ceab14c18b59ab2b"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_static_peer_v1/INDEPENDENT_STATIC_REVIEW_V1_ZH.md",
+      "git_blob": "825d0325be60f539e785465e03e8187ff90bbcdd"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_static_peer_v1/REVIEW_IDENTITIES_V1.json",
+      "git_blob": "f857c67c80ff7935555983c20b327c83da16354b"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/joint76_physical_replay_static_peer_v1/STATIC_INTERFACE_METADATA_V1.json",
+      "git_blob": "7c1a72f7699fcbdb20756f6fe1441303b3e8f643"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_core_v1/SOURCE_REVIEW_MANIFEST_V1.json",
+      "git_blob": "92c909befb6265ad1ac8713dc4eb690f9d00c993"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md",
+      "git_blob": "54821271e67628dea18eb4786642a1c6966a0296"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_core_v1/brownian_laplace_box.py",
+      "git_blob": "d84d0a304f1481802897e18881c0e071c321c84c"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md",
+      "git_blob": "7452f1977685adc9276a1c80391c83d4ec602b3e"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_peer_v1/PEER_SOURCE_IDENTITIES_V1.json",
+      "git_blob": "502ec3585b8d544f7955b888823cabea0748ec44"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/brownian_laplace_interval_peer_v1/PUBLIC_DELIVERY_MANIFEST_V1.json",
+      "git_blob": "21fe64d8127b9afaa35832b03895d62a2713ac7e"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_static_peer_v1/R2_FINAL_STATIC_ACCEPTANCE_ZH.md",
+      "git_blob": "61703be5a48531aff8a5e42c76e3638f5a17ca5f"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_static_peer_v1/REVIEW_IDENTITIES_R2.json",
+      "git_blob": "31e57ea30854eea49f99081bdb80ffc1ff2ad2fa"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/PROTOCOL_V1_ZH.md",
+      "git_blob": "63a81ee5c0ac4456571146f124e7e5b981abc1e2"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/R1_PREEXECUTION_DELTA.json",
+      "git_blob": "c02ebe7c8e930c6f612c19b27461eb8a76ffd8c2"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/R2_PREEXECUTION_DELTA.json",
+      "git_blob": "d2ce83634f2afa17025b0c9efa3803391ca55143"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/ROOT_STATIC_REVIEW_V1.json",
+      "git_blob": "8b928676b7b0458e508677a5bd788c1e648cf580"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/SOURCE_FREEZE_V1.json",
+      "git_blob": "14531ff6e3ea51661f854afa76d15bcee1b6ff09"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/data/AFFINE_INPUT_V1.json",
+      "git_blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/data/EXACT_JOINT_ROWS_F32_LE.private.bin",
+      "git_blob": "e66bb318c231279335696674966b1319963d38e2"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/local_once.py",
+      "git_blob": "7c60bf589500d9c376d30e1bedac42544e8945d7"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/run_qr.py",
+      "git_blob": "633f445fec08ffab0918502d352480f3665c32b0"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_v1/wire_process_cleanup_v2.py",
+      "git_blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_static_peer_v1/INITIAL_STATIC_REVIEW_V1_R1_ZH.md",
+      "git_blob": "6b952742c3a98e2df59c608df7fbe60b122779cf"
+    },
+    {
+      "path": "research/pft_stable_transport_20261230_9712/direct_qr_candidate_static_peer_v1/REVIEW_IDENTITIES_V1_R1.json",
+      "git_blob": "6383f5ad6340b0433e722cffc82040bf48ec375a"
+    }
+  ],
+  "automatic_retry": false,
+  "historical_unknowns_unchanged": true
+}

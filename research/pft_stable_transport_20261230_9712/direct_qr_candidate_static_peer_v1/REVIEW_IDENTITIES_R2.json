@@ -1,0 +1,109 @@
+{
+  "schema": "pft.joint76.direct-qr.independent-r2-acceptance.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "9bf76db42fb9af2adfb788dd11aa72468690ffd7",
+  "initial_review_tree": "d636445f8af315b20a4b709e7d970d7fa1b443ac",
+  "source_identities": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "blob": "63a81ee5c0ac4456571146f124e7e5b981abc1e2",
+      "bytes": 4924,
+      "sha256": "992b6956647bafe5b1d40e5b66438e856adead9737625e74f7ad6a6d9382f85e"
+    },
+    {
+      "path": "R1_PREEXECUTION_DELTA.json",
+      "blob": "c02ebe7c8e930c6f612c19b27461eb8a76ffd8c2",
+      "bytes": 522,
+      "sha256": "0fb54c0d11163b93d7b7f11acab4ec59e70cabbaac53a6d6077a786b030b17db"
+    },
+    {
+      "path": "R2_PREEXECUTION_DELTA.json",
+      "blob": "d2ce83634f2afa17025b0c9efa3803391ca55143",
+      "bytes": 768,
+      "sha256": "a1f685e84e0bb2296e709c2c12f8f788cfcc00db72c8f2b7e533386e2cdc99ec"
+    },
+    {
+      "path": "ROOT_STATIC_REVIEW_V1.json",
+      "blob": "8b928676b7b0458e508677a5bd788c1e648cf580",
+      "bytes": 2693,
+      "sha256": "37978a565875e172b0ae36255c77b65fce942b56e0af9868af52e47499ea113c"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "blob": "14531ff6e3ea51661f854afa76d15bcee1b6ff09",
+      "bytes": 961,
+      "sha256": "ef17e679fef01044df2b6e8fa3ea2f7cb86215f77b3d842d1e60ebe80971f0c3"
+    },
+    {
+      "path": "local_once.py",
+      "blob": "7c60bf589500d9c376d30e1bedac42544e8945d7",
+      "bytes": 11516,
+      "sha256": "a41e8f9501dc71f5a974920061046b7bc3d48392cf06b8875e1f4b27a4b7efdb"
+    },
+    {
+      "path": "run_qr.py",
+      "blob": "633f445fec08ffab0918502d352480f3665c32b0",
+      "bytes": 10967,
+      "sha256": "d1cb16269be9c63306748dfe2ec607d5b69b3238c2c8d980721131453e5769b6"
+    },
+    {
+      "path": "wire_process_cleanup_v2.py",
+      "blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  ],
+  "freeze_source_checks": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "match": true
+    },
+    {
+      "path": "local_once.py",
+      "match": true
+    },
+    {
+      "path": "run_qr.py",
+      "match": true
+    },
+    {
+      "path": "wire_process_cleanup_v2.py",
+      "match": true
+    }
+  ],
+  "data_reads": "Git blob/size and pinned metadata only; actual data/capsule/reference arrays not read or decoded",
+  "data_blobs_unchanged": [
+    "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+    "e66bb318c231279335696674966b1319963d38e2"
+  ],
+  "finding": "All four initial required fixes closed. No remaining blocking source issue within fixed task scope. Execution and byte-identity outcomes remain unobserved.",
+  "acceptance_scope": [
+    "full outer and cleanup helper reading",
+    "full R2 driver, protocol and revised metadata reading",
+    "Popen session and finally bounded cleanup",
+    "no-handle or unknown terminal gives null whole-child costs",
+    "wait4 usage preserved after post-reap failures",
+    "bounded outer input/result/inventory reads",
+    "attempt/returned/validated gates and persisted candidate equality",
+    "unchanged pivoted-QR mathematical construction and data identity"
+  ],
+  "limitation": "Explicit read caps are claimed for outer; child rereads its own fixed-size outputs with read_bytes under its fixed-output/FSIZE scope.",
+  "report": {
+    "path": "R2_FINAL_STATIC_ACCEPTANCE_ZH.md",
+    "bytes": 5437,
+    "sha256": "d78734d06d5e2f005b8fb1d7ebb0a49e546de5c8a9df8385c9c3d81a8d40cd08"
+  },
+  "execution": {
+    "imports_or_ast": 0,
+    "numerical_calls": 0,
+    "casts": 0,
+    "array_decodes": 0,
+    "models": 0,
+    "qualifications": 0,
+    "cloud": 0,
+    "old_replays": 0,
+    "source_edits": 0,
+    "commits": 0,
+    "ref_updates": 0
+  }
+}

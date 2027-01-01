@@ -1,0 +1,80 @@
+{
+  "schema": "pft.joint76.physical-replay.preparation-status.v1",
+  "status": "source_only_unexecuted",
+  "source": {
+    "file": "physical_replay.py",
+    "bytes": 21338,
+    "sha256": "acc41f5d45c6f30ddbe2d49e7f1d385fb5bb76b4bed7bdce7b80174bb88540ae",
+    "lines": 415
+  },
+  "context_scope": "one fixed exact Schur candidate, 76 ordered columns, 3 editable rows, four disjoint physical coordinate blocks",
+  "authoring_actions": {
+    "source_imports": 0,
+    "ast_checks": 0,
+    "qualification_runs": 0,
+    "actual_replay_runs": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "npz_decodes": 0,
+    "actual_capsule_decodes": 0,
+    "real_parameter_array_reads": 0,
+    "h_calls": 0,
+    "ci_runs": 0,
+    "commit_or_ref_mutations": 0
+  },
+  "preparation_plan": {
+    "prepare_calls": 1,
+    "block_generation_calls": 4,
+    "complete_merge_calls": 1,
+    "common_bytes_cap": 4194304,
+    "each_packet_bytes_cap": 32768,
+    "each_reply_bytes_cap": 8388608,
+    "merged_bytes_cap": 8388608,
+    "all_artifacts_bytes_cap": 52428800,
+    "proposed_cpu_seconds": [
+      120,
+      125
+    ],
+    "proposed_wall_seconds": 150,
+    "proposed_address_space_bytes": 268435456,
+    "execution_admission": "pending root review and explicit once-only task"
+  },
+  "inherited_observation": {
+    "science_commit": "7dd45d79122ae19cdd0793598ee369973e0c912a",
+    "metadata_blob": "e4f8fa1119d23db920fb72664535f2922076e93e",
+    "joint_rank": 76,
+    "schur_rank": 32,
+    "compatible": true,
+    "independent_numeric_repeat": false,
+    "raw_schur_witness_numeric_read_in_this_task": false
+  },
+  "peer_symbolic_note": {
+    "agent": "/root/interval_verify",
+    "scope": "formulas and partition/stationarity conditions only, not source qualification",
+    "statement": "Exact common Lambda and complete disjoint physical coordinates make C/energy additive; F32-rounded blocks do not inherit exact stationarity; partial replies do not establish global feasibility."
+  },
+  "remaining": [
+    "final static source review",
+    "freeze actual packet bytes and context SHA using sealed inputs",
+    "one bounded data replay with full accounting",
+    "separate F32/native evidence binding",
+    "real F32 parent artifact and supported owner quality/publication route",
+    "multi-host evidence if later claimed"
+  ],
+  "current_tool_catalog_observation": {
+    "read_only_metadata_enumeration": true,
+    "observed": [
+      "weight_artifact_patch",
+      "weight_artifact_restore"
+    ],
+    "cohort_tool_observed": false,
+    "no_h_service_query": true
+  },
+  "trust_boundary": [
+    "trusted byte-pinned Python source and standard library",
+    "outer verifies exact source freeze before import and supplies its hash",
+    "expected context comes from trusted frozen admission, not worker self-assertion",
+    "pure data version checks are not live owner generation/epoch CAS"
+  ],
+  "storage": "Existing Git research project: unreferenced tree only; repository exception, no Library duplication claimed"
+}

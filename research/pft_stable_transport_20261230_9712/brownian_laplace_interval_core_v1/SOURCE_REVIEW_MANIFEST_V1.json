@@ -1,0 +1,111 @@
+{
+  "schema": "pft.brownian-laplace-interval.prepared-source-review.v1",
+  "status": "prepared_for_static_review; unexecuted",
+  "public_api": "invert_laplace_box(request, trace)",
+  "files": [
+    {
+      "path": "brownian_laplace_box.py",
+      "bytes": 13517,
+      "sha256": "1c455927610a9c5c94ef55099e5a69d278014bbb16eb53233877793c6b663ddd"
+    },
+    {
+      "path": "THEORY_AND_PROTOCOL_V1_ZH.md",
+      "bytes": 10087,
+      "sha256": "fa43f1df8780bff3ce4fb3eb355a23b3ab0e1839fdbbaed852ab35b37c96a572"
+    }
+  ],
+  "algorithm": {
+    "log_bits": 256,
+    "log_series_terms": 96,
+    "log_series_calls": 5,
+    "successful_series_terms": 480,
+    "range_reductions": 4,
+    "isqrt_calls": 2,
+    "input_rational_bits": 128,
+    "canonical_fraction_bits": 8192,
+    "retained_integer_bits": 32768,
+    "explicit_arithmetic_cap": 20000,
+    "static_full_success_work_upper": 3976
+  },
+  "source_theory": {
+    "tree": "dc83add1004c06fc5a5c672afa89cf40de834fcf",
+    "blob": "31d3369f0fdbdcca145e535ba175084ff1b1e224",
+    "bytes": 17258,
+    "sha256": "1d55c7e44b854f5aa98dfc2bac02487939172ca81c24de8feb30aa1acd74cdb8"
+  },
+  "minimal_request_example": {
+    "schema": "hepta.brownian.unconditional-laplace-box.v1",
+    "observation_contract": "continuous_unconditional_first_hit_laplace",
+    "law_id": "analytic-ln2-example-unexecuted",
+    "source_id": "symbolic-specification-only",
+    "rho1": [
+      "1",
+      "1"
+    ],
+    "rho2": [
+      "3",
+      "1"
+    ],
+    "distance": [
+      "1",
+      "1"
+    ],
+    "q1": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "q2": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ]
+  },
+  "future_process_budget": {
+    "status": "not enforced; root must bind an owned supervisor before execution",
+    "processes": 1,
+    "cpus": 1,
+    "address_space_bytes": 536870912,
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 35,
+    "wall_seconds": 45,
+    "cleanup_max_seconds": 5,
+    "input_json_byte_cap": 4096,
+    "output_json_with_trace_byte_cap": 65536
+  },
+  "provenance": "source/law IDs are caller declarations; this core cannot authenticate unconditional provenance or statistical confidence",
+  "exclusions": [
+    "reset-value inversion",
+    "general parameter fields",
+    "LLM weights",
+    "conditional-on-hit data",
+    "statistical confidence",
+    "adaptive precision"
+  ],
+  "execution": {
+    "imports": 0,
+    "ast_or_syntax_execution": 0,
+    "tests": 0,
+    "qualification": 0,
+    "numerical_evaluations": 0,
+    "simulations": 0,
+    "models": 0,
+    "arrays": 0,
+    "checkpoint_or_old_data_reads": 0,
+    "cloud": 0,
+    "subprocesses": 0,
+    "commits": 0,
+    "ref_updates": 0
+  },
+  "storage": "New unreferenced Git tree; no executor or local filesystem dependency"
+}

@@ -94,3 +94,11 @@ e_n\le c+q^{\lceil n/(D+1)\rceil}(e_0-c)_+,\qquad c=\varepsilon/(1-q).
 混合历史分量或“当前点加旧残差”有失效反例，因此Cell实现必须绑定完整版本，不能仅用每个分量的时间戳代替共同状态。上述证明仍需实际取得导数界、右逆、完整oracle/存储误差，并计入构造和每次forward费用。
 
 [原生接线的已读源码与资源缺口](../joint76_native_readiness_v1/NATIVE_READONLY_DISCOVERY_V1_ZH.md)固定11份旧实际源。最小新候选验证上限为88次forward、680个token positions，teacher12、旧保护32、新曝光保护32及4条真实greedy含EOS；候选直接读取本轮1536 B，不重新求解、取整、分词或重跑旧父forward。旧完整结果包不含checkpoint。当前还需固定模型、合格执行环境及新32父基线原F32值；准备接口不计为原生验收通过。
+
+## 三份实现完成独立静态审阅
+
+[同版本物理分块实现](../joint76_physical_replay_v1/PROTOCOL_V1_ZH.md)已经具备prepare、四个generate和完整merge接口；[独立审阅](../joint76_physical_replay_static_peer_v1/INDEPENDENT_STATIC_REVIEW_V1_ZH.md)接受数学与原始字段接线。共同乘子在物理坐标分块，merge从收到的绝对候选减父行，独立重算响应和能量，强制4/4同版本完整集合。源码预计178560次受检有理操作、20224个F32解码词；这些是静态计数，当前没有实际packet或多机执行。完整wire的保守留存上界44.125MiB，拟定50MiB总留存不能套用旧art32MiB profile；外层仍须落实资源和逐消息原字节保存。
+
+[无条件Laplace严格区间核](../brownian_laplace_interval_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md)及[独立审阅](../brownian_laplace_interval_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md)已完成。五次固定96项atanh级数在每步2^256网格向外取整，另用严格解析尾界，参数盒再以准确有理运算和两次isqrt包围。3976是显式Work上界，解析dyadic例的人工预计为3972。not_established仅说明这一充分包围没有建立，不等于整个观测盒无可行law。有限独立oracle与有界执行入口正在编写，尚未数值运行。
+
+[直接QR入口R2](../direct_qr_candidate_v1/PROTOCOL_V1_ZH.md)已修复目标hex字串解析、owned child异常清理、终态费用保留、有界读取及部分科学步骤计数。[R2终审](../direct_qr_candidate_static_peer_v1/R2_FINAL_STATIC_ACCEPTANCE_ZH.md)接受四项修复；旧初审原件保留。当前本地执行器offline，因此SciPy QR尚未启动。另有独立V8 Householder实现正在审阅，用于同固定数据的一次候选构造；两条路径均不替代native/EOS验证。

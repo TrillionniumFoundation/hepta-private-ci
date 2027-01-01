@@ -1,0 +1,136 @@
+{
+  "schema": "pft.joint76.direct-qr.independent-static-review.v1-r1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "original_tree": "f143439125010744a826e931f5d92e97d18f4355",
+  "corrected_hex_tree": "e58e69df0ad1612efaef694f93ae10ed12fbbb1d",
+  "original_full_source_reads": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "blob": "42fda07db90a62cf37ceaa81df03db2baf6ad973",
+      "bytes": 3586,
+      "sha256": "ed98035225150c950506a9a38ab59d9b8c1028b381656fedd0a9aebb60177bd2"
+    },
+    {
+      "path": "ROOT_STATIC_REVIEW_V1.json",
+      "blob": "de2433577a8ed76e97c93ada38750016d52e06b7",
+      "bytes": 1951,
+      "sha256": "f99ac6c1c2a1fcabee4def1f3459d762dd3510d762febf9dfd8929be11e024b2"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "blob": "710065cc2163d0e1fe9edf511eb6a6de0ce175e4",
+      "bytes": 812,
+      "sha256": "02246a00bb208feb8fd16cb858729eb57a4e2be68e3b47657deb15927dda8a17"
+    },
+    {
+      "path": "local_once.py",
+      "blob": "eaded16e7e125ac0c3ce4bd14f32f99429636b0c",
+      "bytes": 7180,
+      "sha256": "380dd4a5ea3dd05d7c09043f31088f3efb1d16c047849b79da25df91e4575ae9"
+    },
+    {
+      "path": "run_qr.py",
+      "blob": "8aca70f67f9253b7c127e73cdb91f5681b299bbc",
+      "bytes": 9238,
+      "sha256": "caa2296f00ead1a7366fff7aed158cec6e3cfa0943db9710b567e89cf6db06f6"
+    }
+  ],
+  "r1_reads": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "blob": "20b886be1e8bb1fb4eba8255d5201a7dc4002f8b",
+      "bytes": 3629,
+      "sha256": "77d05a12b80a6d8664d230a93ff968871ca70f6495a5a0d7aee61075ffb36e80"
+    },
+    {
+      "path": "R1_PREEXECUTION_DELTA.json",
+      "blob": "c02ebe7c8e930c6f612c19b27461eb8a76ffd8c2",
+      "bytes": 522,
+      "sha256": "0fb54c0d11163b93d7b7f11acab4ec59e70cabbaac53a6d6077a786b030b17db"
+    },
+    {
+      "path": "ROOT_STATIC_REVIEW_V1.json",
+      "blob": "d4d4230cdc949910de550c074639038a1976838d",
+      "bytes": 2208,
+      "sha256": "853ccc494aa331a431f4b2c351e33a3085cf667c011ad43e45ccaed0c3fd256e"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "blob": "8d3818395ad3c8891b6b3f805a242d8ef0160e63",
+      "bytes": 812,
+      "sha256": "3d5c0481f380c2185f428cf5ace286d5556c1eb955ec607788cbcafa6afd8345"
+    },
+    {
+      "path": "run_qr.py",
+      "blob": "f6a0f8b00cd3a79427862444c25717acf1476201",
+      "bytes": 9583,
+      "sha256": "8fa1050c6d58b10ba30ecffa8a67308292076183612b858e3514feaec59d2fa2"
+    }
+  ],
+  "r1_driver_scope": "Full original source plus exact replacement; 75 prefix lines and 83 suffix lines unchanged. New hex replacement read in full.",
+  "data_identity_scope": [
+    {
+      "path": "data/AFFINE_INPUT_V1.json",
+      "git_blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256_from_source_pin": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316",
+      "review_mode": "Git tree and source metadata only; raw input not read or decoded"
+    },
+    {
+      "path": "data/EXACT_JOINT_ROWS_F32_LE.private.bin",
+      "git_blob": "e66bb318c231279335696674966b1319963d38e2",
+      "bytes": 1536,
+      "sha256_from_source_pin": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7",
+      "review_mode": "Git tree and source metadata only; binary not read or decoded"
+    }
+  ],
+  "source_freeze_checks": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "match": true
+    },
+    {
+      "path": "run_qr.py",
+      "match": true
+    },
+    {
+      "path": "local_once.py",
+      "match": true
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.linalg.qr.html",
+      "scope": "Complete public API page; pivot and economic-shape semantics"
+    },
+    {
+      "url": "https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.linalg.solve_triangular.html",
+      "scope": "Complete public API page; lower-triangular and multi-RHS semantics"
+    }
+  ],
+  "disposition": "Mathematical construction accepted; R1 not executable-approved pending owned-child abnormal cleanup, retained wait4 costs, partial scientific counts and bounded metadata reads.",
+  "author_found_fix": "R1 closes canonical F64 hex parsing; credited to root, not independent reviewer.",
+  "required_fixes": [
+    "finally cleanup and bounded reap after owned fork on all parent exception paths",
+    "unknown terminal states retain null complete child costs; observed usage survives post-reap failures",
+    "pre-attached attempted/returned scientific counters without additional calls",
+    "bounded SOURCE_FREEZE reads and bounded/reused RESULTS bytes"
+  ],
+  "report": {
+    "path": "INITIAL_STATIC_REVIEW_V1_R1_ZH.md",
+    "bytes": 6812,
+    "sha256": "64a0b577f734f9c7ec327508dece0193226c202801a1a96f18deb63bea62aa0b"
+  },
+  "execution": {
+    "processes": 0,
+    "numerical_calls": 0,
+    "casts": 0,
+    "arrays_or_capsule_decodes": 0,
+    "models": 0,
+    "tests_or_qualifications": 0,
+    "cloud": 0,
+    "original_source_changes": 0,
+    "commits": 0,
+    "ref_updates": 0
+  }
+}
