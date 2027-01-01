@@ -486,7 +486,7 @@ def codex_rust_crate(
     cargo_env = {}
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
-        features, binary_deps = opt_in_binaries.get(binary, ([], maybe_deps))
+        features, binary_deps = opt_in_binaries.get(binary, (crate_features, maybe_deps))
         opt_in_tags = ["manual"] if binary in opt_in_binaries else []
         if not opt_in_tags:
             sanitized_binaries.append(binary)
@@ -495,7 +495,6 @@ def codex_rust_crate(
         rust_binary(
             name = binary,
             crate_name = binary.replace("-", "_"),
-            crate_features = crate_features,
             crate_root = main,
             crate_features = features,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
