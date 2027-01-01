@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.canonical.root-acceptance.v1",
+  "snapshot": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "previous_accepted": 1795,
+  "added": 8,
+  "accepted": 1803,
+  "denominator": 3898,
+  "remaining": 2095,
+  "before_remaining": {
+    "bytes": 357210,
+    "sha256": "4cdd7d8c076012cdcca41948865139d245b59f83d2f31c3a240c9e8f2451e95f"
+  },
+  "after_remaining": {
+    "bytes": 356008,
+    "sha256": "e7eebb1d46c790ec07491d5843ecdd978a3964d8f40a85079729cceb6aaa94d5"
+  },
+  "current_research_source_head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25",
+  "root_checks": {
+    "complete_packet_and_member_pins": true,
+    "ordered_exact_remaining_deletion": true,
+    "contiguous_peer_full_read_to_eof": true,
+    "root_full_semantic_notes_and_findings_read": true,
+    "fresh_current_whole_source_equal": true,
+    "source_only_review_is_not_execution": true,
+    "main_or_entire_repository_completion_claim": false
+  },
+  "current_source_readbacks": [
+    {
+      "path": "codex-rs/core/src/session_startup_prewarm.rs",
+      "bytes": 12969,
+      "sha256": "20801fe563f19772de9b70a91f5b261c3c6e155ea8a872ec5aab0fa545c6310e",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/core/src/hook_mcp_executor.rs",
+      "bytes": 3633,
+      "sha256": "46aab51b2383fbe04d9eb6bbfca2683aaec6433154f27df0381b50b4ea95aace",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/core/src/session_prefix.rs",
+      "bytes": 2034,
+      "sha256": "ee14ee878910c87eb45555b5777a56f33afbbf06f878ffdf21c574a3553d0f64",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/core/src/state_db_bridge.rs",
+      "bytes": 240,
+      "sha256": "008a81a24eecdb9fe3cf915ad002359e30287aed97059bb36ac0963d49d81584",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/hooks/src/engine/mcp_runner.rs",
+      "bytes": 5013,
+      "sha256": "88ce69335449b05a461f5411622a2720c7c1da663ae9643c39dca08349df077d",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/hooks/src/mcp.rs",
+      "bytes": 837,
+      "sha256": "4217d5c462227392b6534bc7c0e32acfd279f09eae27868a4e6c35f1ff7cd5ab",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/context-fragments/src/fragment.rs",
+      "bytes": 4470,
+      "sha256": "b48f8533c5f4eb7e8f102c2ab86a9e436e1daae0669f6cb214b06c32365c5dff",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    },
+    {
+      "path": "codex-rs/context-fragments/src/lib.rs",
+      "bytes": 407,
+      "sha256": "14e12765d422a31d16abdbe639cddf6c5a290abe91ffef64ada41e10b0e72f2b",
+      "full_equal": true,
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25"
+    }
+  ],
+  "interpretation": "本批接合预热生命周期、hook MCP 治理/环境/超时接口及子代理完成消息渲染八件。正常 shutdown 与提交 channel EOF 都执行 abort 后 await；resolve 超时仅请求 abort。完成消息的 1000-token 测试只针对错误路径，不扩为全部消息合同。"
+}
