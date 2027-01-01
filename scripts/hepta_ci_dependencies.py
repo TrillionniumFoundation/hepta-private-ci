@@ -691,21 +691,29 @@ def plan(
     )
 
 
-def execution_shard(selected: dict, index: int, count: int) -> dict:
-    """Partition exact Cargo owners without narrowing a full-workspace fallback."""
+def execution_shard(
+    selected: dict, index: int, count: int, *, action: str = "test"
+) -> dict:
+    """Partition owners, or full-workspace tests without narrowing the build graph."""
     if not 1 <= count <= 4 or not 0 <= index < count:
         raise ValueError("expected 1-4 shards and a zero-based index")
     packages = selected["packages"]
     if packages != sorted(set(packages)):
         raise ValueError("Cargo impact packages must be unique and sorted")
+    full_test = selected["full_workspace"] and action in ("plan", "test")
     if selected["full_workspace"]:
-        assigned = packages if index == 0 else []
+        assigned = packages if full_test or index == 0 else []
     else:
         assigned = packages[index::count]
     return {
         "index": index,
         "count": count,
         "packages": assigned,
+        "test_partition": (
+            f"count:{index + 1}/{count}"
+            if full_test and packages and count > 1
+            else None
+        ),
         "full_selected_packages": len(packages),
         "coverage_digest": hashlib.sha256(
             json.dumps(packages, separators=(",", ":")).encode("utf-8")
@@ -713,7 +721,9 @@ def execution_shard(selected: dict, index: int, count: int) -> dict:
     }
 
 
-def execution_command(selected: dict, action: str) -> list[str] | None:
+def execution_command(
+    selected: dict, action: str, *, test_partition: str | None = None
+) -> list[str] | None:
     """Apply one exact-revision impact plan to each native check."""
     if action == "plan" or not selected["packages"]:
         return None
@@ -721,12 +731,26 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # hepta_ci_v8.py stages the production ptrcomp_sandbox_release pair.
+    # Keep the Rust feature in agreement with that native library; the
+    # dedicated V8 canary separately exercises both feature variants.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
+            *(
+                ["--partition", test_partition, "--no-tests=fail"]
+                if test_partition
+                else []
+            ),
         ]
     if action == "fmt":
         return [
@@ -742,6 +766,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",
@@ -784,14 +809,16 @@ def main() -> None:
         parser.error("checkout differs from --tested")
     git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
     selected = plan(args.root, args.base, args.tested, force_full=args.full)
+    action = "test" if args.run else args.action
     try:
-        shard = execution_shard(selected, args.shard_index, args.shard_count)
+        shard = execution_shard(
+            selected, args.shard_index, args.shard_count, action=action
+        )
     except ValueError as error:
         parser.error(str(error))
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}
     if args.shard_count > 1:
         payload["execution_shard"] = shard
-    action = "test" if args.run else args.action
     runtime = None
     binary_plan = []
     if action == "test" and shard["packages"]:
@@ -812,7 +839,11 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
-    command = execution_command({**selected, "packages": shard["packages"]}, action)
+    command = execution_command(
+        {**selected, "packages": shard["packages"]},
+        action,
+        test_partition=shard["test_partition"],
+    )
     if command is not None:
         environment = None
         if binary_plan:
