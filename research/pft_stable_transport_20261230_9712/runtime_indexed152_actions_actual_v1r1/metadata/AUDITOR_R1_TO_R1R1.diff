@@ -1,0 +1,11 @@
+--- review_saved_partial_r1.py
++++ review_saved_partial_r1r1.py
+@@ -211,7 +211,7 @@
+     check(before==after and before["bound_count"]==381 and before["freeze"]==
+           {"bytes":SOURCE_FREEZE[0],"sha256":SOURCE_FREEZE[1]} and
+           before["unchanged_from_admitted_v1r1_381"] is True,"ACTIONS_SOURCE_AFTER_BOUND")
+-    check(before["observed_identity_map_sha256"]==digest(expected_sources),"OUTER_SOURCE_MAP")
++    check(before["observed_identity_map_sha256"]==hashlib.sha256(canonical(expected_sources)+b"\n").hexdigest(),"OUTER_SOURCE_MAP")
+     check(outer["source_before"]==outer["source_after"] and outer["source_unchanged"] is True,
+           "SUPPLY_SOURCE_AFTER")
+     phase=outer["phases"][-1]

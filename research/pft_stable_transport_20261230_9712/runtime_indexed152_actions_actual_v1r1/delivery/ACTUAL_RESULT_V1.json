@@ -1,0 +1,206 @@
+{
+  "schema": "pft.indexed152-actions-r1.actual-failure-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "aba2470d29fe5d0d096255e4510d46625f28a98b",
+  "run_id": 53167599817,
+  "job_id": 164642088492,
+  "run_attempt": 1,
+  "terminal": "completed_failure",
+  "owner_status": "failed_retained_prefix",
+  "full_scientific_completed": false,
+  "full_scientific_gates_passed": false,
+  "owner_terminal_unknown": false,
+  "whole_owned_tree_empty": true,
+  "artifact_downloads": [
+    {
+      "id": 18414030520,
+      "path": "artifacts/18414030520.zip",
+      "bytes": 314396,
+      "sha256": "360184d98e157c84319da90ada1332cb9a89285e9e0704a7e5b92e8eaa75d2a1",
+      "all_member_crc_verified": true
+    },
+    {
+      "id": 18413711296,
+      "path": "artifacts/18413711296.zip",
+      "bytes": 14162,
+      "sha256": "8c167893f73437aeeecd45c25cbd8043d660ee36d81a6e4b9bcebc99e7d89e13",
+      "all_member_crc_verified": true
+    },
+    {
+      "id": 18413681697,
+      "path": "artifacts/18413681697.zip",
+      "bytes": 37235,
+      "sha256": "89e34da9b2222551ba72cdb66b0b2759146eb619272ce661f8dd58cdc4827732",
+      "all_member_crc_verified": true
+    },
+    {
+      "id": 18412409968,
+      "path": "artifacts/18412409968.zip",
+      "bytes": 25707818,
+      "sha256": "30e5c0bace25e5213a7b0f5acbe491013849f298c23f4d51bebaaf4fb9a19176",
+      "all_member_crc_verified": true
+    }
+  ],
+  "original_artifact_bytes": 26073611,
+  "interface_actual": {
+    "groups": 8,
+    "API_entries": 9,
+    "returns": 4,
+    "expected_refusals": 5,
+    "passed": true,
+    "new_model_or_ELF": 0,
+    "saved_record_checks": 2821
+  },
+  "complete_model_response_counts": {
+    "complete_field_responses": 49,
+    "complete_native_calls": 49,
+    "complete_parent_responses": 37,
+    "complete_probe_responses": 86,
+    "full_workload_expected_forwards": 152,
+    "full_workload_expected_native": 88,
+    "recursive_forwards_returned": 0,
+    "returned_positions": 1148,
+    "unanswered_parent_requests": 1
+  },
+  "partial_gates": {
+    "complete_37_pairs_full_parent_bytes": true,
+    "complete_37_pairs_tolerance": true,
+    "teacher12_margin_ge1": true
+  },
+  "pending_request": {
+    "id": "indexed12-088-probe",
+    "request_sha256": "b72aac23b7c39ea15d759a763d39eda4d8ac0172c3ffeb5886906bf1d71763d1",
+    "role": "parent_counterfactual",
+    "reserved_input_positions": 18,
+    "model_invocation_known": false,
+    "model_return_known": false,
+    "restoration_known": false,
+    "must_not_replay_original_identity": true
+  },
+  "observed_failure": {
+    "error_type": "FileNotFoundError",
+    "errno": null,
+    "filename": null,
+    "traceback": null,
+    "no_reconstructed_missing_filename": true,
+    "phase": "model",
+    "primary_handle_returned": true,
+    "normal_primary_terminal_observed_before_error": false,
+    "cleanup_wait4": [
+      {
+        "pid": 2492,
+        "origin": "cleanup",
+        "exit_code": -9,
+        "user_seconds": 12.181022,
+        "system_seconds": 2.297123,
+        "peak_rss_kib": 20948
+      },
+      {
+        "pid": 2493,
+        "origin": "cleanup",
+        "exit_code": -9,
+        "user_seconds": 48.409793,
+        "system_seconds": 3.386636,
+        "peak_rss_kib": 667012
+      }
+    ],
+    "last_successful_disk_observation": {
+      "entries": 28870,
+      "hard_aggregate_quota": false,
+      "logical_bytes": 1359885852
+    }
+  },
+  "source_scope": {
+    "actions_before_after_381": true,
+    "inner_after_missing": true,
+    "inner_before_381": true,
+    "inner_completion_missing": true
+  },
+  "source_observation_note": "Outer 12 Actions and 381 indexed source before/after match. Inner after/completion receipt absent; do not infer it.",
+  "saved_record_reviews": {
+    "interface": {
+      "bytes": 4821,
+      "sha256": "c0626c396233bfd2bbe03b6c80cb8080f9ed130d136b0719efe6b1d09d044b3e"
+    },
+    "partial_model_initial_auditor_failure": {
+      "bytes": 526,
+      "sha256": "5a34ef8c5495fe09b4046e2a1b45f5b673f8bd54d6dcc1ed867240bd0ddc4592"
+    },
+    "partial_model_corrected": {
+      "bytes": 117898,
+      "sha256": "64cefe6aa26dce38955553d15dc8a5feb68a0db8e629c88ea2960118f675c1a3"
+    },
+    "partial_model_checks": 4523571,
+    "initial_auditor_failure_reason": "Audit omitted canonical JSON final LF from map digest; original actual data unchanged.",
+    "new_model_calls": 0,
+    "new_ELF_calls": 0,
+    "new_geometry_or_RNE_calls": 0
+  },
+  "cost": {
+    "phases": [
+      {
+        "name": "A",
+        "whole_owned_cpu_seconds": 1.1074359999999999,
+        "wall_seconds_through_cleanup": 2.6263184109999997,
+        "peak_rss_max_kib": 31616
+      },
+      {
+        "name": "B",
+        "whole_owned_cpu_seconds": 5.4863230000000005,
+        "wall_seconds_through_cleanup": 7.503708256999971,
+        "peak_rss_max_kib": 46424
+      },
+      {
+        "name": "venv",
+        "whole_owned_cpu_seconds": 0.055021,
+        "wall_seconds_through_cleanup": 0.1132018549999998,
+        "peak_rss_max_kib": 16544
+      },
+      {
+        "name": "install",
+        "whole_owned_cpu_seconds": 7.916028000000001,
+        "wall_seconds_through_cleanup": 9.158500881999998,
+        "peak_rss_max_kib": 76008
+      },
+      {
+        "name": "pip_check",
+        "whole_owned_cpu_seconds": 0.9510339999999999,
+        "wall_seconds_through_cleanup": 1.40859264300002,
+        "peak_rss_max_kib": 37140
+      },
+      {
+        "name": "installed",
+        "whole_owned_cpu_seconds": 2.440282,
+        "wall_seconds_through_cleanup": 3.041165448000015,
+        "peak_rss_max_kib": 32916
+      },
+      {
+        "name": "model",
+        "whole_owned_cpu_seconds": 66.274574,
+        "wall_seconds_through_cleanup": 84.46232570000001,
+        "peak_rss_max_kib": 667012
+      }
+    ],
+    "sum_seven_phase_whole_owned_CPU_seconds": 84.230698,
+    "model_whole_owned_CPU_seconds": 66.274574,
+    "model_wall_through_cleanup_seconds": 84.46232570000001,
+    "model_max_recorded_RSS_KiB": 667012,
+    "model_RSS_is_simultaneous_sum": false,
+    "separate_native_wait4_CPU_RSS": null,
+    "separate_native_original_stdout_stderr_bytes": null,
+    "nested_inner_cost_added_again": false,
+    "monetary_cost": null
+  },
+  "diagnosis": {
+    "status": "candidate_cause_reproduced_not_unique_actual_cause",
+    "candidate": "Active task tree enumeration can race with legitimate atomic file cleanup; original disk_usage propagates enumerated-child ENOENT.",
+    "other_unexcluded_FileNotFound_sources": [
+      "phase stdout/stderr stat",
+      "log_usage directory iteration/lstat",
+      "disk root/child scandir/stat/path resolution"
+    ],
+    "source_only_R2_fix": "At most four fresh full scans, only enumerated-child ENOENT; unchanged caps, root and all other errors fail; bounded detailed diagnostics and cumulative cost.",
+    "root_filesystem_controls": "One old real deletion race plus eight new groups passed; no model/HIA/network/process, not proof of actual R1 missing path."
+  },
+  "retention_scope": "All four original upload ZIPs are preserved. Model nested ZIP has all 1133 retained members including pending prefix, raw full logits and native parsed evidence. Incomplete runtime operations remain incomplete."
+}
