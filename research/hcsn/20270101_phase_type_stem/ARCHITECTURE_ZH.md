@@ -216,7 +216,7 @@ HIA 作为数值程序与执行合同的基础语言，承载已声明权重、�
 状态恢复应绑定编译器／运行时版本、数值 profile 与实际 kernel；仅有源文件哈希不足以承诺跨平台逐位恢复。
 
 生产接入通过已有 `CellKernelV1`、frontier、checkpoint 与 journal；当前 mixed 枚举中的核必须按具体状态类型重放。[S4]、[S9]
-phase-type 需要正式新增可消费的 typed kernel、编码器适配与 checkpoint schema，不能把 Python 对象直接视为已接入。
+后续已新增有界两传感器 Phase typed kernel，以完整 p4 checkpoint 接入原 journal；503 项新基线项目测试通过，格式作业结果仍在核对。该切片使用 fixture transport，真实参数 loader、准入、校准和 clone 仍待接线，详见 [Rust 实际结果](RUST_INTEGRATION_RESULT_ZH.md)。
 分片加载按实际字节和布局验收；共享核心、增量版本和冷加载需要真实消费者，参数规模声明本身不提供它们。[S8]
 
 原生验收覆盖完整轨迹、同时观测、非法值拒绝、中断恢复、来源错配及独立后端对照。

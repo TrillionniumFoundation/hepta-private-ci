@@ -1,0 +1,43 @@
+--- verify_gaussian_roundoff.py
++++ verify_pairwise_roundoff.py
+@@ -1,4 +1,4 @@
+-"""Exact conditional inequalities and original literals; never import a filter."""
++"""Exact fixed binary-tree reduction bounds; no filter or native execution."""
+ import argparse
+ from fractions import Fraction as F
+ import hashlib
+@@ -90,7 +90,16 @@
+         records.append({"rule": name, "bytes": len(raw), "sha256": expected,
+                         "coefficient_min": qhex(min(coefficients)),
+                         "weight_min": qhex(min(ws)), "weight_sum": qhex(sum(ws))})
+-    u, sigma, delta = power_two(-53), power_two(-52), power_two(-1074)
++    u, delta = power_two(-53), power_two(-1074)
++    sigma = 12*u/(1-12*u)
++    check(sigma >= 12*u and sigma < 1, "fixed depth twelve sum coefficient")
++    for n, depth in ((1089, 11), (2178, 12)):
++        levels = 0; additions = 0; width = n
++        while width > 1:
++            additions += width//2; width = (width+1)//2; levels += 1
++        check(levels == depth and additions == n-1, "fixed pairwise tree work and depth")
++    for degree in range(3):
++        check((1-u*u)**(degree+1) >= 1-sigma*sigma, "signed moment double sided bound")
+     l, r = 1-u, 1+u
+     ml, mu = l/(1+sigma), r/(1-sigma)
+     a = power_two(-11)
+@@ -132,11 +141,13 @@
+         rows.append({"observations": t, "path_error_layers": k,
+                      "upper_bounds_qhex": {n: ceiling(v) for n, v in values.items()}})
+     check(Path(__file__).read_bytes() == source, "checker source unchanged")
+-    result = {"schema": "hepta.gaussian-node.conditional-roundoff.exact-inequalities.r0",
++    result = {"schema": "hepta.gaussian-node.pairwise-roundoff.exact-inequalities.r0",
+               "status": "passed_exact_arithmetic_under_explicit_rounding_assumptions",
+               "source_sha256": source_sha, "original_rules": records, "horizons": rows,
+-              "unit_roundoff": qhex(u), "assumed_fsum_error_coefficient": qhex(sigma),
+-              "platform_fsum_all_input_proof": False, "binary64_runtime_qualification": False,
++              "unit_roundoff": qhex(u), "pairwise_depth12_error_coefficient": qhex(sigma),
++              "pairwise_source_implemented": False, "binary64_runtime_qualification": False,
++              "parent_checker_git_blob": "c66b02efd50467b73b79e71b19a5aef0c64bab0a",
++              "reduction_depth_maximum": 12, "native_calls": 0, "HIA_calls": 0,
+               "candidate_imports": 0, "candidate_forward_calls": 0, "Gaussian_constructor_calls": 0,
+               "original_scientific_reexecutions": 0, "checks_before_output": CHECKS,
+               "elapsed_before_output_seconds": time.monotonic()-STARTED,

@@ -398,3 +398,14 @@ Gaussian R0原Colab实验完成10条规则的根隔离、正权重、正交关�
 对于分化数量，这仍是PRED族内一种整数实现取得资格，不是新增一种功能族。后续与连续计数和Gaussian节点的取舍，要把同先验、同观察的正确性和完整成本放在同一比较中，再由业务owner采用合格版本。
 
 [验证第75节](VALIDATION.md)、[完整原结果说明](pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)、[独立原件复核](pred_count_kernel/COUNT_FRAME_READONLY_RESULT_R0.json)。
+
+
+## 20. 浮点后继的最小架构改动已经明确
+
+Gaussian PRED已补条件舍入推导及固定二叉归约的逐操作界。两次各自冻结的精确算术检查完成；后者以γ12覆盖T≤64，下一观察概率条件相对界<7.42e-14。该界负责字面节点模型到浮点算术，连续先验投影、实际平台执行与业务收益保持各自证据层。
+
+现有Hepta并非完全没有F64：两个明确的native研究profile已有标量加乘、GEMM完整图及机器字节检查。通用Core仍为整数，原服务尚无新profile选择。最小路线是复用这些叶子和完整图机制，补除法、固定归约、完整帧及原owner接线；不必为了一个PRED数值专化先重构整个语言和框架。
+
+确定归约改变的是PRED内数值实现，不是新的细胞功能族。有限33阶节点表示的64步合同也不能靠重置状态延长。跨时域需要真实历史重放、可证明充分状态或明示近似迁移，并计入生命周期成本。共同干细胞协议仍应承载多种kernel、版本和真实观察；仅数值稳定性不能推出RSI或新任务收益。
+
+[验证第76节](VALIDATION.md)、[实际算术与设计说明](pred_continuous_prior/gaussian_node_r0/NUMERICAL_PROFILE_PROGRESS_R0_ZH.md)、[F64实现审查](pred_continuous_prior/gaussian_node_r0/HIA_F64_EXISTING_PROFILE_REVIEW_R0_ZH.md)。

@@ -35,7 +35,7 @@ pub struct CellOwnerJournalReadbackV1<W: AnchorWitnessStore, K: CellKernelV1 = S
     owner: CellPartitionOwnerV1<K>,
     witness: W,
     head: JournalAnchor,
-    genesis_receipt: Option<CellTemporalSplitReceiptV1>,
+    genesis_receipt: Option<genesis::GenesisReceipt>,
 }
 
 impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
@@ -182,7 +182,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W, TemporalTraceConfigV2>
     pub fn split_genesis_receipt(&self) -> Result<CellTemporalSplitReceiptV1, CellExecutionError> {
         self.require_current()?;
         self.genesis_receipt
-            .clone()
+            .as_ref()
+            .and_then(|receipt| match receipt {
+                genesis::GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
+                genesis::GenesisReceipt::Phase(_) => None,
+            })
             .ok_or(CellExecutionError::OperationConflict)
     }
 }

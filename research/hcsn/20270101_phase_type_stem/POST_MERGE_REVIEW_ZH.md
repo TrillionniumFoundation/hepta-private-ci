@@ -1,6 +1,6 @@
 # 主线历史合并后的 HCSN 增量核查
 
-日期：2027-01-01（America/New_York）。合并范围基准：`80601ec0b78f20a5d7840229eb6505c131a1ab12`；第 5、6 节分别补查 `4c2c01fd` 与 `06bd3a6b` 的后续结果。
+日期：2027-01-01（America/New_York）。合并范围基准：`80601ec0b78f20a5d7840229eb6505c131a1ab12`；第 5–7 节分别补查 `4c2c01fd`、`06bd3a6b` 与 `a8db55c0` 的后续结果。
 
 本轮已发布的 `f27d84da` 随后成为合并提交 `a24e7a2e` 的第二父提交；第一父提交为 `3c2d41d9`，合入另一工作线的 HIA union 历史。
 终点相对 `f27d84da` ahead 2,005，包含历史合并；不能解释成 2,005 次新的研究实验。
@@ -101,3 +101,17 @@
 
 [S5]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/06bd3a6b356f5027329b050ea0a1c2a24da4f2c6/research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md
 [S6]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/06bd3a6b356f5027329b050ea0a1c2a24da4f2c6/research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0.json
+
+## 7. 固定 H/M 的直接费用编辑已有完整区域
+
+后续七个提交固定到 `a8db55c09783f7028ea1022b7faa6a4a316b2131`，新增费用区域构造、冻结输入和 Colab 原结果；没有改动本轮 Rust crate。本轮完整读取 153 行 `cost_region.py`、255 行理论及 RUN、STATUS 和区域摘要，未重跑原资格。
+
+在固定观察律、先验、整数格、通道顺序和终端效用下，已验证源策略的值为 `v(c)=HG−Mc`。全内部域的各动作 Bellman 不等式成为费用向量的有理线性半空间；新包络包含于原内部域另由最近两个外部点的完全信息优势给出。该区域对既有缓存准入合同是必要充分的，不是所有策略或所有新任务的最大可解域。[S7]
+
+原 Colab CPU 一次执行完成 127/127 检查，40 个实际 Budget 的新线性求解、策略评价和缓存生成次数均为零；11 次异常为冻结协议中的预期拒绝。两通道基线共 24 条约束：20 条 Bellman、两条正费用、两条外部包络。固定第二费用 `7/50` 时，第一费用精确截面为 `[7/160, 233/2800]`；固定第一费用 `2/25` 时，第二费用为 `[202/1475, 14/75]`。此前 `1/12` 编辑的 `1/12000` 状态缺口恰对应越过第一截面的上端。[S8]
+
+端点可能改变规范平局动作，源 H/M 仍代表原见证策略，不能重贴成新规范策略的实际占用或唯一梯度。这里可复用的是有明确数学域的参数编辑与越界定位；未建立自然模态语义、未知观察律、业务采用或自主 RSI。原执行科学墙钟 0.266691071 秒，自有 Colab 资源已确认释放；这些是并行工作线的记录。[S9]
+
+[S7]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a8db55c09783f7028ea1022b7faa6a4a316b2131/tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/THEORY_ZH.md
+[S8]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a8db55c09783f7028ea1022b7faa6a4a316b2131/tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/colab_validation/REGION_SUMMARY.json
+[S9]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a8db55c09783f7028ea1022b7faa6a4a316b2131/tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/RUN_ZH.md

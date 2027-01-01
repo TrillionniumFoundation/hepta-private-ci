@@ -735,3 +735,14 @@ root额外执行一次只读checker，2.314230359秒：直接从保存的十条�
 本项取得固定输入上的HIA代码与实际缓冲生命周期资格。它不赋予PRED/Agentd当前业务owner、任意历史认证、任意alias、Beta积分或模型采用资格。成功关闭后的tmpfs保管不等于跨重启恢复旧owner/lease。
 
 [交付索引](pred_count_kernel/COUNT_FRAME_DELIVERY_R0.json)、[公开原结果](pred_count_kernel/COUNT_FRAME_RESULT_R0.json)、[独立原件复核](pred_count_kernel/COUNT_FRAME_READONLY_RESULT_R0.json)、[完整说明](pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)、[collector源码](../../tools/hcsn/pred_observation_counts_20261231/collect_count_frame_r0.py)。
+
+
+## 76. Gaussian 共同归一化与固定二叉归约：两组原精确算术
+
+原 fsum 候选的条件理论R1补齐S0实际含义和有符号两侧误差；原checker一次执行保留2453个输出前检查、65个时域的完整结果。σ=2u是显式分析条件，Python文档不提供目标解释器全输入证明；未重跑旧滤波或改动该原结果。
+
+后继固定相邻树设计的独立静审通过：2178项需2177加法、最大12层；σ=γ12来自逐条RNE/渐进下溢加法。新checker冻结后一次实际执行约1.004秒/exit0，2459输出前检查，六条原规则及T0—64全部有理不等式通过。完整86,462B原结果SHA256 `5f80c603f32d24a6bf18cac9708fcc0c8ed073d6931f988a2cbc1c37fdeb7c72`；规则构造/滤波/HIA/native/业务owner调用均0。64步下一观察概率条件相对界<7.42e-14、累计evidence<4.55e-14、三个协方差绝对界最大<2.96e-13。它不是实测平台误差、连续先验投影界或任务收益。
+
+既有binary64路径审查固定两个Hepta版本共17源条目：通用Core整数，显式scalar add/mul与F32-lifted GEMM profile已存在。服务接口尚不能直接选择新Gaussian；归一化div、确定树、完整图/帧和owner链仍需新实现。固定节点的有限时域必须由消费者处理，不能通过cursor重置延长原精确性。操作元数据与原执行封套保持私密。
+
+[完整进展与文件索引](pred_continuous_prior/gaussian_node_r0/NUMERICAL_PROFILE_PROGRESS_R0_ZH.md)、[原二叉算术结果](pred_continuous_prior/gaussian_node_r0/PAIRWISE_ROUNDOFF_EXACT_RESULT_R0.json)、[源路径审查](pred_continuous_prior/gaussian_node_r0/HIA_F64_EXISTING_PROFILE_REVIEW_R0_ZH.md)。

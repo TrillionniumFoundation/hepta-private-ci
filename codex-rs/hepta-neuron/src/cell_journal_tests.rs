@@ -40,6 +40,9 @@ mod kernel_compat;
 #[path = "cell_program_journal_tests.rs"]
 mod program;
 
+#[path = "cell_phase_belief_journal_tests.rs"]
+mod phase_belief;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 struct Fixture(PathBuf);

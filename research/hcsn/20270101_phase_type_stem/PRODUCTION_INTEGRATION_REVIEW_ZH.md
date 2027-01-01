@@ -2,6 +2,8 @@
 
 日期：2027-01-01（America/New_York）。本报告只读审查，不提交 Rust 改动，不把已有 Python/HIA 数值资格等同于生产接入资格。
 
+**后续状态：** 这是实施前的固定接口审计，正文保留当时时点。随后已完成两个传感器的 Phase sealed kernel 与原 journal 切片，并在新 `80601ec0` 基线执行 503 项通过、1 项默认跳过；新基线格式作业结果仍在核对。当前实现、源身份和明确的未接线范围见 [Rust 实际结果](RUST_INTEGRATION_RESULT_ZH.md)。
+
 ## 结论
 
 **存在可复用的真实生产状态链，无须再造研究 owner。** 在固定 `7ef551bb88742cd8bf49d4dc5d80469ddc4505ed`，`CellOwnerJournalV1<W, K>`、`CellPopulationRunV1<W, K>`、`CellRoleKernelV1<K>` 都以 sealed `CellKernelV1` 为边界，ProgramCell 已有真实文件 journal、独立 witness、冷恢复、原操作去重及原推理回执读回测试。四相核可以作为 hepta-neuron crate 内的新内建 profile 接入这些边界。[S1]、[S3]、[S6]

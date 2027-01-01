@@ -30,10 +30,23 @@ def _matrix(value, name):
 
 
 def _norm2(a):
-    with np.errstate(over="ignore", invalid="ignore"):
-        value = float(np.dot(a.ravel(), a.ravel()))
-    if not math.isfinite(value) or value < 0.0:
-        raise ValueError("squared norm is not finite and nonnegative")
+    """Scaled squared norm: exact zero or positive normal F64 energy only."""
+    if a.size == 0:
+        return 0.0
+    scale = float(np.max(np.abs(a)))
+    if scale == 0:
+        return 0.0
+    if not math.isfinite(scale):
+        raise ValueError("squared norm input is not finite")
+    scaled = a / scale
+    sum_squared = float(np.dot(scaled.ravel(), scaled.ravel()))
+    mantissa, exponent = math.frexp(scale)
+    try:
+        value = math.ldexp((mantissa * mantissa) * sum_squared, 2 * exponent)
+    except OverflowError as exc:
+        raise ValueError("squared norm is outside the resolved floating-point domain") from exc
+    if not math.isfinite(value) or value < np.finfo(np.float64).tiny:
+        raise ValueError("positive squared norm is outside the resolved floating-point domain")
     return value
 
 
