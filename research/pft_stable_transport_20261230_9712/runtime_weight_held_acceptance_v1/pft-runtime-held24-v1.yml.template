@@ -1,0 +1,62 @@
+name: PFT held generation 24 controls once V1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1/CONTROLS_ACTIONS_ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-held24-actions-v1
+  cancel-in-progress: false
+jobs:
+  controls_once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1
+      PFT_ADMISSION_SHA: __ROOT_ADMISSION_SHA256__
+      PFT_FREEZE_SHA: __CONTROLS_ACTIONS_FREEZE_SHA256__
+    steps:
+      - name: Sparse checkout frozen candidate and independent controls owner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v1/
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1/
+          sparse-checkout-cone-mode: false
+      - name: Set up the previously admitted official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Run exactly the frozen 24 controls under Linux ownership
+        id: controls
+        timeout-minutes: 1
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/control_actions_entry.py" \
+            --admission "$PACKAGE/CONTROLS_ACTIONS_ADMISSION.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA"
+      - name: Retain all raw control results and failure prefixes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-held24-controls-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-held24-actions-v1-${{ github.run_id }}/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn

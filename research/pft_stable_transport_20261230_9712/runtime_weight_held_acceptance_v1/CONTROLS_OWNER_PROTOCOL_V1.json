@@ -1,0 +1,63 @@
+{
+  "compatibility_correction": "Old providers and API remain available. The held production candidate adds provider_budget:null to done.counts for old profiles; old journal serialization is not claimed byte-identical.",
+  "controls": {
+    "count": 24,
+    "delivery_groups": 10,
+    "expected_refusals": 9,
+    "new_control_imports_or_execution_so_far": 0,
+    "no_new_control_case": true,
+    "normal_returns": 15,
+    "protocol_groups": 14
+  },
+  "entry": [
+    "<root-admitted-python>",
+    "-I",
+    "-B",
+    "-S",
+    "source/control_owner_once.py",
+    "--admission",
+    "<authorized-absolute-admission>"
+  ],
+  "failure_custody": "Create-only output with raw stdout/stderr, controls report, full synthetic failure journal files and full byte inventory. Missing files/partial inventory/late terminal never accepted. SIGKILL or second alarm may leave only observed prefix; never promised complete.",
+  "frozen_held_package": {
+    "bytes": 1184830,
+    "files": 61,
+    "freeze": {
+      "bytes": 14364,
+      "sha256": "4158c1280db4dd7e9433384d120c267efc55d7a980503048bc7ae7379d178aa3"
+    },
+    "tree": "e3dac6f66aa2ecbba2fea3cf48d90a1bd1dfb5a0"
+  },
+  "limits": {
+    "affinity_count": 1,
+    "child_as_bytes": 268435456,
+    "cleanup_seconds": 5,
+    "cpu_hard": 15,
+    "cpu_soft": 10,
+    "file_bytes": 4194304,
+    "nice_minimum": 15,
+    "output_bytes": 8388608,
+    "owner_as_bytes": 536870912,
+    "owner_result_bytes": 1048576,
+    "stderr_bytes": 1048576,
+    "stdout_bytes": 262144,
+    "wall_seconds": 20
+  },
+  "output": "Original child stdout must equal complete CONTROLS.json. Fixed serialized OWNER_RESULT bytes are written once and emitted unchanged to stdout. Its io/cost cutoff precedes its own final serialization/write. Positive result requires owner exit0 as well as the retained candidate result. 8MiB is monitored/post-validated total, not a kernel filesystem quota; per-file hardcap4MiB. Overflow files are retained and failure is reported.",
+  "owner_freeze": {
+    "bytes": 770,
+    "sha256": "3406695df90980dfe1e02167aac7bd52ba1a0eec1feb2ec654de1b8c14136edb"
+  },
+  "ownership": "Original subreaper/pidfd/proc ownership gates retained. A virtual or unavailable proc contract fails before child; no fallback to unowned execution. Exactly one Popen attempt and wait4 only. No new key/retry on no-handle UNKNOWN.",
+  "schema": "pft.held24-owner-protocol.v1",
+  "scientific_scope": {
+    "geometry_queries": 0,
+    "helper_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_qualification_cases": 0,
+    "production_ref_updates": 0
+  },
+  "status": "SOURCE_ONLY",
+  "time": "20s from owner main entry, including preparation, child and post-validation. One shared cleanup interval ending at +25s. First alarm raises; next alarm at +25s exits124. CPU 10/15 applies individually to owner and child; one CPU affinity and actual wait4 accounting. No sum of owner prefix and child RSS."
+}
