@@ -2,6 +2,25 @@
 
 日期：2026-12-31；时区 America/New_York。本文给出当前接受状态。原始失败、成功观察、原文件可用性和新执行资格分别记账。**生产采用为0，全部blocker尚未闭合。**
 
+
+## 最新实际增量：scorer3 对照与最大合法端点
+
+scorer3 的 Python 3.12 求和兼容修复已经实际合成验证并通过最终源审。ROG 唯一模型作业 `1a2cfe5c021-17916-583` 已成功退出，完整 durable 输出与进程清理均确认。它保留原 759 份输入、原父权重范数锚、固定 B 和另外五组 factor，只比较同一 768 维 A（形状 1×768），使用 32 条原训练行及 40 条 ACT 保护行。原内建 PRICE apply 与镜像在 2,376 行上逐位一致；旧 r4 因求和语义不符被阻断，未科学执行。
+
+| 原固定 consumer、原预算 | Identity | DIRECT ridge | BP 64步 |
+| --- | ---: | ---: | ---: |
+| PRICE32 Brier | 0.7949825836913207 | 0.7949743680855335 | 0.7949813768438904 |
+| PRICE32 命中 | 9/32 | 9/32 | 9/32 |
+| ACT40 动作数 | 0 | 0 | 0 |
+| ACT40 平均原费用 | 0.5 | 0.5 | 0.5 |
+| 独立臂耗时（秒） | 共享基线 | 0.125196513 | 2.247646560 |
+
+两臂各评价 4 个非 identity 候选；DIRECT 4 次解析 ridge/1 次SVD/0次backward，BP 64 次step/backward。共享设置 0.116101 秒，含导入的 worker 4.115065 秒，owner 含最终fsync 5.269589 秒。共同选择查询上限不等于相同总计算量；时间为单次 CPU 实验，不是通用加速比。六组参数逐字恢复、BP优化器恢复为空初态、866项绑定执行前后全相同。训练Brier有微小改善，离散命中和ACT成本都未改善；fresh holdout 为0，生产采用为0。[完整聚合、原结果SHA与逐项计数](pocket4/scorer3_actual_r5/ROOT_ACTUAL_SUMMARY.json)。
+
+HIA 最大合法权重端点作业 `1a2cfd89831-17916-4ec` 也已实际exit0，含最终fsync 0.599118秒。两组原保护检查708行、4次原生字段调用、3072次候选head及4次restore probe均完成；保存对照的3072逐行决策均不变，非仅12个汇总净变化为0。质量仍10/12，高hazard两组180/256；原parent为186/188，末次观察为202。该结果关闭“把同一方向推到最大预算即可修好”的端点猜测；整段可行区间结论仍需保存分数与误差界的单独证明。
+
+Trader六文件CI修复已推 `b4ab76b9be85b879dee79ea042c1e5ad0bd81fec`，12项原选中回归测试全部通过；不冒称完整GitHub workflow绿色。行情链当前只读诊断为socket连接失败→execution catchup无效→gateway事件就绪超时，尚未更改服务或订单账本。下一步聚焦状态/Belief支持与消费者可表达性，而非继续无区分重训。
+
 ## 核心结论
 
 直接编辑能够修复可定位、可表达的局部读出问题。本轮已完成真实 checkpoint 对照、Pocket4 完整父子前向、原生字段编辑/恢复，以及有限 HMM 的无梯度全局规划复现；目前仍未得到足以采纳到真实交易模型的端到端收益。
@@ -25,6 +44,8 @@ Pocket4 base 为 643,835,514 字节、170 个 tensor，含 321,908,995 个 F16 �
 Parent/child 共有部分 2,214 个值改变，child 新增 66 个 ACT 参数。正式评价在加载 child 前保存 parent 的 zero-B ACT，并在完成后恢复全部 factor 原字。base 冻结、RNG 不变和 factor 恢复检查均通过。
 
 ### 当前训练与版本复查
+
+最新只读观察为纽约12月31日23:52:27：status报mature_rows=0、new_mature_rows=0并等待标签；稍早PSI HOLD没有刷新数据，彼时行数仍UNKNOWN。source-health仍拒绝新窗口，最新权威报价停在2026-11-04 04:59:12.990 UTC，且历史跨度、新鲜度和端点/路径覆盖三项均不足。BTC导出目录缺失、EUR只见8项旧文件。服务active不能证明报价进入；canonical owner未连接是独立采用门，尚无证据证明其导致行情停止。[当前原字聚合与解释](pocket4/current_metadata_v5/README_ZH.md)
 
 纽约 22:02–22:07 的新只读快照确认：训练/评估/feed 服务 active，但任务队列为 114 完成、2 失败、0 RUNNING、0 ADMITTED，等待新成熟标签。注册仍是 child8fe51f…、job c216bb…；114 个 artifact metadata 中按 mtime 最新的仍是该子版本。两份小 adapter、父子 metadata、当前训练配置和九份关键源码均匹配冻结身份，没有发现新 Checkpoint。base 只核 stat 版本，未重新读643MB。NO_FORWARD_TRIAL / NO_CONTINUOUS_OPEN_WINDOW_FITS 是窗口状态，不能当作性能否决。canonical owner 未连接，自动交易 false。[快照与来源](pocket4/current_metadata_v4/REPORT_ZH.md)
 
@@ -194,7 +215,7 @@ g_i=s_i(q_plus−q_minus)−Γ(q_plus+q_minus)，Γ=99/(2^53−99)；常数项�
 
 新Fraction参考helper已通过独立源审，并实际完成唯一一次34个合成边界用例（IEEE解码、次正规/极值、向内端点及实数非空但F32空集），外部exit0；保存输出独审通过，未重跑。原七份训练输入已从Library v8既有完整包核SHA找回。[参考、原件与独审](high_hazard_ray_interval_v1/reference_and_unit_v1/DELIVERY_MANIFEST.json)、[余量等价证明](high_hazard_ray_interval_v1/START_SLACK_EQUIVALENCE_ZH.md)。
 
-真实两组354条约束的interval runner正在准备源/输入/环境绑定；当前尚未科学派发，没有新候选、1536标签选择或新head结果。若新构造把既有合格a0排除，首先报告来源/实现不一致，不能称为“该方向无解”。区间只处理原保护与预算，不证明high-hazard收益改善；已暴露面板不能充当新终验。
+真实两组354条原约束的唯一分析现已完成：ROG原job 1a2cfada3ab-17916-365 exit0，含终态fsync为0.340385秒，子进程已回收。两个既有a0均通过；最大合法F32有效系数为HCSN 0.016018239781260、EWMA 0.021257657557725，分别可比原值增加3.4270%与0.51347%。上限由原保护行14和行1决定，而非总预算4。实际读取384训练行、构造708有理约束；新候选、模型/head、1536面板及native调用仍为0。下一步各取一个已固定端点，实际检查原guard、全部12质量门和逐字恢复。该区间不等于high-hazard质量通过，已暴露面板仍不能充当新终验。独立保存结果审查已通过61成员、708行方程与末端/紧邻F32边界核对；该审查没有重跑原特征乘积或模型。[完整实际分析与61成员原包](high_hazard_ray_rog_v2/ACTUAL_ANALYSIS_ZH.md)
 
 ### 强基线与状态消融
 
@@ -278,6 +299,12 @@ F^*-F(\pi_{\rm selected})
 \]
 
 统一模型/状态近似差ηstate增加2ηstate，实际可行权重编译损失增加εcompile。这些界要由实际系统给出；无约束DP解不能冒充原F32/L1预算头族的最优权重。该路线已经完成解析审阅，真实checkpoint规划与编译尚未执行。[完整证明](global_ndu_planning_v1/GLOBAL_NDU_AUXILIARY_DP_INDEPENDENT_REVIEW_ZH.md)
+
+本轮在上述已有表示上进一步得到精确恒等式
+\[
+F_\pi-\Psi_\pi(a,b)=\frac{\beta}{2a}\{(b-m_\pi)^2+\Delta(a-a_\pi)^2\}.
+\]
+因此同一可行集合、a≥1及共同网格覆盖下，网格项可改用\(\beta(\Delta\delta_a^2+\delta_b^2)/2\)，再加原内层误差及\(2\epsilon_{\rm eval}\)。固定参数下二维网格点数的误差依赖为\(O(\epsilon^{-1})\)。这只改进辅助网格，不消除共享神经权重的内层求解难度；\((\lambda,\eta)\)与\((a,b)\)是同一表示的换元。[精确证明](global_ndu_planning_v1/NDU_AUXILIARY_SECOND_ORDER_GRID_BOUND_ZH.md)、[独立数学审查](global_ndu_planning_v1/NDU_AUXILIARY_SECOND_ORDER_GRID_INDEPENDENT_REVIEW.json)。
 
 未知regime的三步精确例已完成256个确定策略枚举，分类minimax regret为516/13375；两个冲突历史各以43/107概率选末次。新增推导进一步证明：在同一指定二值收益下，F、U与0–1 regret的最优混合不同，\(0<t_F<t_U<t_{01}=86/107\)。共同单调变换保留固定law内的排序，却不保留跨law、相对不同oracle的minimax regret权重。[原N=3材料](recovered_original_artifacts/unknown_regime_three_step/)，[新价值目标证明](global_ndu_planning_v1/N3_VALUE_MINIMAX_REGRET_MIXTURE_ORDER_ZH.md)
 
@@ -493,11 +520,15 @@ $
 
 ### 固定消费者下Brier仍有独立可优化空间
 
+已补全PRICE到ACT的解析扰动界：即使ACT参数不变，scorer3修改仍会经概率、top-gap和entropy输入改变ACT输出；`detach`只阻断梯度，不固定数值。新证明保留原parent预算中心、softmax公共平移不变性、实际嵌套F32误差和原ACT温度门，可用于检验某次编辑是否有足够能力影响最终动作。当前没有读取新cache或测量该界中的实际算子范数，故不据此宣布额外不可达性。[完整传播界](pocket4/PRICE_BRIER_ACT_PROPAGATION_BOUND_ZH.md)、[独立审查](pocket4/PRICE_BRIER_ACT_PROPAGATION_INDEPENDENT_REVIEW.json)。
+
 固定q=a+wp的强收缩消费者，argmax不可达不意味着Brier不变。给定条件标签分布η，其理想最优q是η在可达集合上的Euclidean投影；固定样本与共享神经参数还会收紧集合。校准w很小可能反映训练相关性弱，不能直接定为缺陷。[Brier几何与目标区分](new_math_supplements/fixed_consumer_brier_v1/BRIER_GEOMETRY_AND_WSP_GOALS_ZH.md)、[独审](new_math_supplements/fixed_consumer_brier_review_v1/BRIER_INDEPENDENT_MATH_REVIEW.json)。
 
-Pocket新增五臂direct/BP静态协议及scorer3-only路线：原F32基线残差锚定的logit ridge、原parent预算球、固定其余层、原嵌套F32实现与完整ACT重算。这是无梯度监督代理拟合，与Brier-BP使用相同最终评价，不声称训练目标或计算工作相同。当前新拟合与候选为0，未暴露成熟selection/final仍须获得。[六模块与下一比较](pocket4/SIX_MODULE_MAP_AND_NEXT_COMPARISON_ZH.md)。
+Pocket新增五臂direct/BP静态协议及scorer3-only路线：原F32基线残差锚定的logit ridge、原parent预算球、固定其余层、原嵌套F32实现与完整ACT重算。这是无梯度监督代理拟合，与Brier-BP使用相同最终评价，不声称训练目标或计算工作相同。r5后续实际已完成4次ridge与64步BP及8个非identity候选，训练Brier改善但命中/ACT均不变；未暴露成熟selection/final仍须获得。[六模块与下一比较](pocket4/SIX_MODULE_MAP_AND_NEXT_COMPARISON_ZH.md)。
 
 ## 最新文献与实际复现范围
+
+本轮另核12月11日机器人策略修复与12月25日跨物种时钟WSP原文：前者禁止在提供日志上做优化，不能把本任务岭回归记为其完整复现；后者提示必须同时报告保护资格、回退和分组质量。相关经典均值—方差辅助控制与本项目NDU表示的关系、各方法的实际边界见[追加原始文献核查](WSP_ADDITIONAL_PRIMARY_RESEARCH_ZH.md)。作者报告数字与本任务真实实验分开。
 
 检索日期2026-12-31。以下12月成果按arXiv预印本和作者仓库记录；论文中的作者结果与本项目执行结果分别列出。[此前检索与源码审计](LITERATURE_REVIEW.md)、[12月更新](WSP_DECEMBER_UPDATE_ZH.md)。
 
@@ -545,7 +576,7 @@ posterior 联合 shadow 的浮点 head 使用 NumPy，该实验的 HIA 原生部
 
 ## 仓内相关主线的最新核对
 
-再次观察到 main 为997da6981c92f05d3a1fbac476046ab7a1dda0d6，比下述版本前进104个commit。比较API只返回300文件，不能当作全仓完整差异；新增主线继续按原文核对。下述具体结论仍绑定各自已读版本。
+最新main已推进到e033eec5cf03dbd1328af8dc872928024f7f46a8，比997da698再前进119个commit。本轮定域读取12份相关原文，比较API仍只返回300文件，未声称全仓增量完整。新PRED确认reset微小改善与参数支持错配并存；H36完整图及bulk HIA均有新增有限资格，详见[最新对接](read_only_main_increment_v3/SCOPED_UPDATE_ZH.md)。下述历史结论继续绑定原版本。
 
 此前完成深入核对的 main 为4a5867e73cb34d5ce532768e6c295c4739046b57，观察最晚时间2027-01-01 00:13:28 UTC，即纽约12月31日19:13:28。相对ce800679前进59个commit；比较API恰返300文件，另核相关目录身份，未声称全仓增量完整。PR的base SHA不是最新main。[固定版本、范围及25份上游原文](read_only_main_increment_v1/MAIN_INCREMENT_REVIEW_ZH.md)
 
@@ -582,7 +613,7 @@ C1 的共享 writer/历史读取组合 23 个选中测试通过；CLI 两项通�
 
 执行宿主曾恢复并完成下述实验，现再次offline；HeptaRuntime配置和pocket4/rog认证健康读已重新成功，具体资源与路径须分别绑定。Pocket4 的 170 次完整前向、原生联合 shadow、V8 矩库及正常 Colab CPU Python 矩库均已有真实执行结果。Colab 子进程 exit 0，provider succeeded，产物已正常 collect，拥有的 runtime 已 released。旧 UNKNOWN 作业没有重跑。
 
-继续闭合的工作：真实状态充分性及收益/动作/费用身份；Pocket4 固定 consumer 下的可表达能力与新数据验证；两个 high-hazard 门；真实 Call/Put/Continue；全局规划到受预算约束真实权重的映射；真实任务的 HIA 状态/法则消费；installed owner、并发及崩溃恢复。公共合成任务的正常 Colab 路线已实际可用，私有大 checkpoint 的云输入合同、Kaggle owner/版本仍须独立验证。
+继续闭合的工作：真实状态充分性及收益/动作/费用身份；Pocket4 固定 consumer 下的可表达能力与新数据验证；两个 high-hazard 门；真实 Call/Put/Continue；全局规划到受预算约束真实权重的映射；真实任务的 HIA 状态/法则消费；installed owner、并发及崩溃恢复。历史公共合成任务已在正常Colab成功；本次优先路线复查中，Colab资格查询观察超时、Kaggle返回未认证，不能借历史成功假定当前可用。当前短CPU实验使用HeptaRuntime调度ROG。私有大checkpoint的云输入合同、Kaggle owner/版本仍须独立验证。
 
 真实 decoder 的 direct/BP 对照已完成，但双方未胜过静音。固定 HMM 验证解析矩库规划和编译，没有声称击败未执行的 BP 基线。后续修复不能在已暴露测试标签上重新选候选。
 
@@ -594,8 +625,8 @@ C1 的共享 writer/历史读取组合 23 个选中测试通过；CLI 两项通�
 
 - [hepta-private-ci PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：真实重建对照、posterior、电路映射、全局规划、数学推导及本报告。
 - [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生事务实际结果，已推提交9869ecf1361c42d997e8cad50432c2345b08cdc7。
-- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交381beab97740cf4edcec774c554b03438f711fa2。
+- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交b4ab76b9be85b879dee79ea042c1e5ad0bd81fec；22处研究文档链接与六文件CI修复均已提交，12项原选中回归实际通过，完整workflow状态另查。
 - [完整目录清单](ARTIFACT_MANIFEST.json)保留每个文件的字节数、SHA-256及Git blob身份，排除自身哈希。
-- Library已确认私有证据包第8版为25,474,060字节、596成员，SHA-256 4fc0a380dd5b412881a780cf57b7bf818c826a3c3cad46b4aa5e3f715c19baaa，保留此前561成员原字。新增C=1完整包、六模块/r3/scorer3与本次数学已保存在Git；下一Library增量尚待宿主恢复与归档完成，不把待保存写成已保存。旧 A14/A15/portable 原文件的重新包装遇到控制面错误，Pocket 提交状态 UNKNOWN、ROG 未派；不能声称这些缺失旧归档已恢复，详见[保全状态](pocket4/old_archive_preservation_v1/PRESERVATION_STATUS_PROJECTION.json)。
+- Library已确认私有证据包第8版为25,474,060字节、596成员，SHA-256 4fc0a380dd5b412881a780cf57b7bf818c826a3c3cad46b4aa5e3f715c19baaa，保留此前561成员原字。新增C=1完整包、六模块/r3/scorer3与本次数学已保存在Git；下一Library增量尚待宿主恢复与归档完成，不把待保存写成已保存。旧A14/A15/portable归档重新包装的UNKNOWN记录仍原样保留，详见[历史状态](pocket4/old_archive_preservation_v1/PRESERVATION_STATUS_PROJECTION.json)。随后另一次原字恢复已在ROG完成759/759成员（8,166,709字节），原PORTABLE_MANIFEST的SHA80634300…保持不变；恢复的是完整原始输入，不把它改称旧压缩归档已恢复。[759成员恢复回执](pocket4/original72_recovery_v1/RECOVERY_MANIFEST.public.json)保留完整计数。scorer3对照已绑定只读Python3.12.3/Torch2.9.1+cpu/NumPy2.3.5环境、同一原parent预算、相同固定B的768个A参数（形状1×768）、32条训练与40条ACT保护输入。r4因Python内建浮点sum与Tensor逐项求和的语义差异被源审阻断。r5保留原逐行位一致门并使用已独审原生sum桥接，随后唯一实际比较完成；结果见本文最新增量。
 
 仓库当前均为public，只提交研究源码、合成实验及经筛选的聚合证据。Pocket4原checkpoint、私有行情逐行材料及凭据未上传公共Git。生产参数未采用任何候选，共享main未合并或强推。

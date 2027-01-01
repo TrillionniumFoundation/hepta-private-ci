@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.posterior-ray-training-analysis.admission.v1",
+  "execution_id": "bd719729-high-hazard-ray-training-analysis-rog-v2-once",
+  "scientific_execution_admitted": false,
+  "freeze_sha256": null,
+  "environment_binding_sha256": "c24ef4d7e3ce430207c55010dca6c2c1e38c6009db46a5c7905bdd64a0d85893",
+  "output_directory": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/analysis_source_v2/actual_once",
+  "source_review": {
+    "path": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "materialization_receipt": {
+    "path": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "candidate_materialization_admitted": false,
+  "exposed_panel_analysis_admitted": false,
+  "score_or_guard_execution_admitted": false,
+  "limits": {
+    "internal_wall_seconds": 25,
+    "cpu_seconds": 20,
+    "address_space_bytes": 536870912,
+    "outer_wall_seconds": 30,
+    "outer_kill_grace_seconds": 2,
+    "max_output_bytes": 8388608
+  },
+  "outer_contract": {
+    "kind": "python-pgid-owner-v2",
+    "success_wall_seconds": 30,
+    "absolute_cleanup_wall_seconds": 32,
+    "owner_cpu_seconds": 3,
+    "owner_as_bytes": 134217728,
+    "child_cpu_seconds": 20,
+    "child_as_bytes": 536870912,
+    "maximum_child_count": 1,
+    "per_stream_log_bytes": 65536,
+    "require_both_original_a_pass": true
+  },
+  "external_host_supervision": {
+    "tool": "h_process_start",
+    "host": "rog",
+    "timeout_seconds": 32,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 805306368
+  }
+}

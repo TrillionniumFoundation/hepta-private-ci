@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.pocket.scorer3.source-and-runtime-followup.public.v1",
+  "record_kind": "SANITIZED_PROJECTION_OF_ALREADY_SAVED_METADATA_NOT_NEW_PRIVATE_READ",
+  "observation_utc": "2027-01-01T04:52:27.041228+00:00",
+  "observation_America_New_York": "2026-12-31 23:52:27 -05:00",
+  "pocket_job_id": "1a2cf979067-17916-264",
+  "full_original_public_source_chain": {
+    "tree": "b1bd918b4b7303885d88ed31805c1146b9dd15fc",
+    "blob": "66b4be9a2191c64909b87436031e769d1a16ef0f",
+    "bytes": 21744,
+    "sha256": "42888f6d992b36f09541c4595f170fdf9f259012f1dd3e1b3d53337147c147b6"
+  },
+  "status_identity": {
+    "bytes": 7030,
+    "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json",
+    "sha256": "b6412fbbda9d3ffea83902982dce5fd47f4905071e48381c77a16ba27ffb1b50",
+    "stable_read": true,
+    "version": [
+      66306,
+      33448226,
+      7030,
+      1798779088736804000,
+      1798779088736804000
+    ]
+  },
+  "status": {
+    "at_ms": 1798779088736,
+    "state": "WAITING_FOR_NEW_MATURE_LABELS",
+    "mature_rows": 0,
+    "new_mature_rows": 0,
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "canonical_agentd_owner_connected": false,
+    "automatic_trading": false,
+    "current_blockers": [
+      "WAITING_FOR_NEW_MATURE_LABELS"
+    ]
+  },
+  "source_health": {
+    "identity": {
+      "bytes": 71486,
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/source-readiness/61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f/status.json",
+      "sha256": "e614e6edf1ae971790d9dc06a13ae4f91f0d4b34a6d4f7ca4f9c3b952da84e6e",
+      "stable_read": true,
+      "version": [
+        66306,
+        33973817,
+        71486,
+        1798779133932692000,
+        1798779133933458700
+      ]
+    },
+    "at_ms": 1798779133896,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "latest_source_quote_ms": 1793768352990,
+    "latest_source_quote_utc": "2026-11-04T04:59:12.990Z",
+    "latest_quote_age_ms": 5010780906,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "source_revalidation_pending": true,
+    "automatic_trial_registration": false
+  },
+  "source_export_directory_metadata": [
+    {
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/input/BTC.USD",
+      "exists": false,
+      "observed_entries": null,
+      "maximum_mtime_ns": null,
+      "payload_contents_read": false
+    },
+    {
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/input/EUR.USD",
+      "exists": true,
+      "observed_entries": 8,
+      "maximum_mtime_ns": 1791340250098948900,
+      "payload_contents_read": false
+    }
+  ],
+  "units": [
+    {
+      "unit": "heptatrader-laya-trainer.service",
+      "state": "active",
+      "substate": "running",
+      "main_pid": "3370",
+      "exit_status": "0"
+    },
+    {
+      "unit": "heptatrader-laya-evaluator.service",
+      "state": "active",
+      "substate": "running",
+      "main_pid": "3275",
+      "exit_status": "0"
+    },
+    {
+      "unit": "heptatrader-laya-feed.service",
+      "state": "active",
+      "substate": "running",
+      "main_pid": "3276",
+      "exit_status": "0"
+    },
+    {
+      "unit": "heptatrader-learning-source-health.service",
+      "state": "active",
+      "substate": "running",
+      "main_pid": "3277",
+      "exit_status": "0"
+    },
+    {
+      "unit": "heptatrader-pnl.service",
+      "state": "active",
+      "substate": "running",
+      "main_pid": "3515",
+      "exit_status": "0"
+    }
+  ],
+  "historical_PSI_observation": {
+    "utc_scope": "2027-01-01 about 04:47 UTC",
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "full_PSI_avg60": 0.95,
+    "unchanged_max_full_PSI_avg60": 0.1,
+    "training_data_refresh_performed": false,
+    "mature_rows": "UNKNOWN_AT_THAT_UNREFRESHED_OBSERVATION",
+    "authority": "Prior actual observation and README in b1bd918b4b7303885d88ed31805c1146b9dd15fc; not re-read here"
+  },
+  "interpretation": {
+    "later_status_reports_zero": true,
+    "read_only_observer_did_not_trigger_label_refresh": true,
+    "canonical_owner_missing_is_independent_registration_adoption_gate": true,
+    "canonical_owner_missing_proven_quote_stoppage_cause": false,
+    "true_quote_producer_or_exporter_failure_cause": "STILL_NOT_IDENTIFIED_FROM_THESE_RECORDS",
+    "active_feed_is_not_evidence_of_fresh_quotes": true
+  },
+  "new_science": {
+    "model_forwards": 0,
+    "fit": 0,
+    "consumer": 0,
+    "new_labels": 0,
+    "production": 0,
+    "config_changes": 0,
+    "UNKNOWN_replay": 0
+  }
+}

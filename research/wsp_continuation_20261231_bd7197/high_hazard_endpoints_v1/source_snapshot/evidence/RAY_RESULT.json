@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.posterior-ray-training-analysis.result.v1",
+  "execution_id": "bd719729-high-hazard-ray-training-analysis-rog-v2-once",
+  "status": "completed_parameter_analysis",
+  "counts": {
+    "training_json_rows_decoded": 384,
+    "npz_containers_opened": 5,
+    "npz_arrays_decoded": 10,
+    "standalone_npy_arrays_decoded": 1,
+    "q_f64_fraction_decodes": 9216,
+    "feature_f64_fraction_decodes": 18432,
+    "field_f32_fraction_decodes": 384,
+    "rms_fraction_decodes": 96,
+    "margin_fraction_decodes": 708,
+    "protected_rows_constructed": 708,
+    "exact_c_products": 32568,
+    "exact_A_products": 32568,
+    "protected_interval_calls_attempted": 2,
+    "protected_interval_calls_completed": 2,
+    "independent_original_slack_rows": 708,
+    "independent_interval_reductions": 2,
+    "endpoint_parameter_fraction_decodes": 4,
+    "helper_source_executions": 1,
+    "numpy_import_attempts": 1,
+    "numpy_imports_completed": 1,
+    "original_guard_calls": 0,
+    "score_calls": 0,
+    "head_calls": 0,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "optimizer_calls": 0,
+    "candidate_materializations": 0,
+    "exposed_1536_rows_decoded": 0,
+    "new_seeds": 0,
+    "explicit_scientific_RNG_calls": 0,
+    "target_ELF_loads": 0,
+    "target_native_calls": 0,
+    "production_adoptions": 0
+  },
+  "probes": {
+    "hcsn": {
+      "representation": "hcsn",
+      "original_candidate_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "original_parent_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+      "original_half_word": "0x3bfdbf33",
+      "original_four_ray_words": [
+        "0xbbfdbf33",
+        "0x3bfdbf33",
+        "0x3bfdbf33",
+        "0xbbfdbf33"
+      ],
+      "original_a_exact": "16629555/1073741824",
+      "original_weighted_L1_exact": "10959464222587868836554103/19342813113834066795298816",
+      "original_old24_L1_exact": "4380253953476265624776335/9671406556917033397649408",
+      "original_q24_L1_exact": "2198956315635337587001433/19342813113834066795298816",
+      "fixed_other46_L1_exact": "5451794565471625802499689/9671406556917033397649408",
+      "pair_rms_sum_exact": "3359987182135495/18014398509481984",
+      "original_budget_exact": "4",
+      "interval_status": "NONEMPTY_F32_RAY",
+      "interval_lower_exact": "16629555/1073741824",
+      "interval_upper_exact": "137560351873413437017251196209584280977688422723976979974589276573982989421015952244304900974368174613810872172745514375873807578904574697074583201815502215590753921365623071878422579799909766709301819822498722384036578495940799188614567163662547861276012175927337748219339437040299004156174748364836370639671950249389777701804886201075/8587731569591250368295098651870185538335820271953478282366367484118518383955195278456769626018039062304948479615678562489635240684896949409420286819407174339727489048508653437250479011564321361272604447099431679868713253892313778180208399169902978838326197044615465808068079141604198098175312042849651452855625813283504854898890300719104",
+      "first": {
+        "half_word": "0x3bfdbf33",
+        "effective_a_exact": "16629555/1073741824",
+        "materialized": false
+      },
+      "last": {
+        "half_word": "0x3c0338af",
+        "effective_a_exact": "8599727/536870912",
+        "materialized": false
+      },
+      "lower_active_reasons": [
+        "NONDECREASING_ORIGINAL_COEFFICIENT"
+      ],
+      "upper_active_reasons": [
+        "PROTECTED_ROW:hcsn:14:24020014"
+      ],
+      "constant_conflicts": [],
+      "original_a_pass": true,
+      "original_pass_scope": "Exact stored constraints and budget only; original observed F64 readout enclosure not called",
+      "independent_slack_interval_check": {
+        "applicable": true,
+        "delta_max_exact": "4558031138858511532357725894599974964513945054971395501876180294927617554925694202128492636756086236457539688664773643507284651221977982339391720833285513676116605213102295794081573912860965195021189876314760019244537169225005680038733308970625260656720660191176629374920123604241771366012193181803251156666195114142503793521216983795/8587731569591250368295098651870185538335820271953478282366367484118518383955195278456769626018039062304948479615678562489635240684896949409420286819407174339727489048508653437250479011564321361272604447099431679868713253892313778180208399169902978838326197044615465808068079141604198098175312042849651452855625813283504854898890300719104",
+        "lower_exact": "16629555/1073741824",
+        "upper_exact": "137560351873413437017251196209584280977688422723976979974589276573982989421015952244304900974368174613810872172745514375873807578904574697074583201815502215590753921365623071878422579799909766709301819822498722384036578495940799188614567163662547861276012175927337748219339437040299004156174748364836370639671950249389777701804886201075/8587731569591250368295098651870185538335820271953478282366367484118518383955195278456769626018039062304948479615678562489635240684896949409420286819407174339727489048508653437250479011564321361272604447099431679868713253892313778180208399169902978838326197044615465808068079141604198098175312042849651452855625813283504854898890300719104",
+        "canonical_original_word": "0x3bfdbf33"
+      },
+      "has_strictly_larger_F32_half": true,
+      "stored_training_feature_F64_sha256": "d5230471f45a20cbfd483378275423b4cc172dc08f2712fe686110c760b38c9f",
+      "original_rms_F64_sha256": "2537a9744cc9eb76846cfd054f49939a3b4dff73841b85028f80663c73d866f4",
+      "parameter_rows_artifact": {
+        "bytes": 490971,
+        "sha256": "d7e6bbda5cee22ab05599fa783434568d946de59fb5d4bce61c8854eecbd8503"
+      },
+      "protected_row_count": 354,
+      "numerical_centering_pass": true,
+      "parent_positive_zero_q_bytes_pass": true,
+      "all_12_q_pairs_nonnegative_antisymmetric_pass": true,
+      "original_signed_zero_words_preserved": true,
+      "candidate_materialized": false,
+      "actual_consumer_evaluated": false
+    },
+    "ewma": {
+      "representation": "ewma",
+      "original_candidate_sha256": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e",
+      "original_parent_sha256": "34ab9a89305be149b0f6ef73bc2b65a68261d66ffa68f72c11f96aa89fb22e6c",
+      "original_half_word": "0x3c2d40cd",
+      "original_four_ray_words": [
+        "0xbc2d40cd",
+        "0x3c2d40cd",
+        "0x3c2d40cd",
+        "0xbc2d40cd"
+      ],
+      "original_a_exact": "11354317/536870912",
+      "original_weighted_L1_exact": "21829041356725998442799175/38685626227668133590597632",
+      "original_old24_L1_exact": "4376621917282611056489475/9671406556917033397649408",
+      "original_q24_L1_exact": "4322553687595554216841275/38685626227668133590597632",
+      "fixed_other46_L1_exact": "21676439918398385854071515/38685626227668133590597632",
+      "pair_rms_sum_exact": "3359987182135495/18014398509481984",
+      "original_budget_exact": "4",
+      "interval_status": "NONEMPTY_F32_RAY",
+      "interval_lower_exact": "11354317/536870912",
+      "interval_upper_exact": "892196039407014030187567557728486888789381081940860343739857522581757952825955595501785360390836505410575866582250165899079778219875036007797680242254423895371818133622251178938223761447232794902445623571068434340649673309522867180624661829482150777978194585731708173844597223023632887784913971529023601596720222867991649295997113209587/41970569872136160065972972759877446237011406290595986455319326111430244560490781588753701564871856730688700225612553783913064613570342502462519421439765907016823434239426038482849709526012759150364762581520409623599781171736986359977415965049125508046899910193690498632122600205149784426722854120739639234649877340557683593420144342204416",
+      "first": {
+        "half_word": "0x3c2d40cd",
+        "effective_a_exact": "11354317/536870912",
+        "materialized": false
+      },
+      "last": {
+        "half_word": "0x3c2e248a",
+        "effective_a_exact": "5706309/268435456",
+        "materialized": false
+      },
+      "lower_active_reasons": [
+        "NONDECREASING_ORIGINAL_COEFFICIENT"
+      ],
+      "upper_active_reasons": [
+        "PROTECTED_ROW:ewma:1:24020001"
+      ],
+      "constant_conflicts": [],
+      "original_a_pass": true,
+      "original_pass_scope": "Exact stored constraints and budget only; original observed F64 readout enclosure not called",
+      "independent_slack_interval_check": {
+        "applicable": true,
+        "delta_max_exact": "4557792768530795409897118120066819039942617971292647843898896133476247209283985369044247214358198277364800232698237032241792287122228249919514308608723764645537315146659901256048525035339774634116800458519038413975596851953149274470540169732606382563915840805603253194349020354132170147459706114036584501906765483642064147693468390131/41970569872136160065972972759877446237011406290595986455319326111430244560490781588753701564871856730688700225612553783913064613570342502462519421439765907016823434239426038482849709526012759150364762581520409623599781171736986359977415965049125508046899910193690498632122600205149784426722854120739639234649877340557683593420144342204416",
+        "lower_exact": "11354317/536870912",
+        "upper_exact": "892196039407014030187567557728486888789381081940860343739857522581757952825955595501785360390836505410575866582250165899079778219875036007797680242254423895371818133622251178938223761447232794902445623571068434340649673309522867180624661829482150777978194585731708173844597223023632887784913971529023601596720222867991649295997113209587/41970569872136160065972972759877446237011406290595986455319326111430244560490781588753701564871856730688700225612553783913064613570342502462519421439765907016823434239426038482849709526012759150364762581520409623599781171736986359977415965049125508046899910193690498632122600205149784426722854120739639234649877340557683593420144342204416",
+        "canonical_original_word": "0x3c2d40cd"
+      },
+      "has_strictly_larger_F32_half": true,
+      "stored_training_feature_F64_sha256": "6409bba2237a88e5b73e4ac2a29cebb07581e4513d1d7fa3e98471a46e1a2e2f",
+      "original_rms_F64_sha256": "0ac25868c5a9332a6cffe23230a5ab4794b6db840926f93f787d93becb9bc2de",
+      "parameter_rows_artifact": {
+        "bytes": 490773,
+        "sha256": "3fc98740ac8eba22933b36fc13bf52dbafab57f7e0e4285cf63f57f5afc7d83b"
+      },
+      "protected_row_count": 354,
+      "numerical_centering_pass": true,
+      "parent_positive_zero_q_bytes_pass": true,
+      "all_12_q_pairs_nonnegative_antisymmetric_pass": true,
+      "original_signed_zero_words_preserved": true,
+      "candidate_materialized": false,
+      "actual_consumer_evaluated": false
+    }
+  },
+  "candidate_materialization_admitted": false,
+  "production_adoptions": 0,
+  "data_summary": {
+    "q_payload_sha256": "e6807c20d377c5b8417056df2a90205b1be6e2219e8d7146f6c83d89b59c3b2d",
+    "expanded_train_bytes": 740858,
+    "training_rows": 384,
+    "posterior_shape": [
+      384,
+      24
+    ]
+  },
+  "source_and_input_identity_pass": true,
+  "original_exact_numeric_conditions_all_pass": true,
+  "actual_original_readout_enclosure_evaluated": false,
+  "historical_qualifications_overwritten": false,
+  "runtime_import_internal_rng_activity": "NOT_INSTRUMENTED",
+  "measured_environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy_distribution": "2.3.5",
+    "selected_cpu": 0,
+    "parent_pid": 1031673,
+    "parent_executable": "/usr/bin/python3.14",
+    "parent_argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/analysis_source_v2/supervise_analysis_once.py",
+      "--freeze",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/analysis_source_v2/SOURCE_FREEZE.json",
+      "--freeze-sha256",
+      "933ee87af090f5cf8e324e9fb24bd6824e5bd73cfbeccf2f758f26cedb5af844",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/analysis_source_v2/ROOT_ADMISSION.v2.json",
+      "--admission-sha256",
+      "c9dc82ab0a27166253a7d5c4616bf53c54483733538dc09edc1f8c1d2b84040e"
+    ],
+    "mem_available_bytes": 95707856896,
+    "free_disk_bytes": 47276978176
+  },
+  "elapsed_before_result_fsync_seconds": 0.24320040100064944,
+  "rusage": {
+    "user_cpu": 0.21052099999999999,
+    "system_cpu": 0.024647,
+    "maxrss_kib": 59872
+  }
+}

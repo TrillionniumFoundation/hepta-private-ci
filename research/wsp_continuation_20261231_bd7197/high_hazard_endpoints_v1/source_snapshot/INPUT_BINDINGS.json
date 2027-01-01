@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.posterior-ray-endpoint-evaluation.inputs.v1",
+  "training": {
+    "TRAIN_EPISODES.jsonl.gz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/TRAIN_EPISODES.jsonl.gz",
+      "bytes": 183544,
+      "sha256": "4f06e81ffe4c62de086f221de7f798c85d52a02d20a2042b98f2abbcb98cb9ea"
+    },
+    "TRAIN_FIELDS.npz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/TRAIN_FIELDS.npz",
+      "bytes": 5691,
+      "sha256": "4c0ebc1168033f79994a5dafa733b144a79ce05af2444027c3cdfbc3073f0c06"
+    },
+    "ORIGINAL_CONSTRAINTS.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/ORIGINAL_CONSTRAINTS.json",
+      "bytes": 95551,
+      "sha256": "9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4"
+    },
+    "ORIGINAL_FIELDS.npz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/ORIGINAL_FIELDS.npz",
+      "bytes": 1798,
+      "sha256": "e74696c55170d88fe2bbf6de8f4940ef2e6dedb7f22a44fbf0e123bf9d8c5ec5"
+    },
+    "POSTERIOR_FIT_RESULT.json": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_FIT_RESULT.json",
+      "bytes": 113446,
+      "sha256": "2294fa3cbd23cae51cb60d1e656257a19daff9b738d0ab6b1902273482501718"
+    },
+    "POSTERIOR_FIELDS.npz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_FIELDS.npz",
+      "bytes": 2606,
+      "sha256": "b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade"
+    },
+    "POSTERIOR_JOINT.npy": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_JOINT.npy",
+      "bytes": 73856,
+      "sha256": "d3cd33ec3d5aeb726b67a1b59d3289c70b98925156cb44878460880c31949358"
+    },
+    "HCSN_FIELDS.npz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/HCSN_FIELDS.npz",
+      "bytes": 1314,
+      "sha256": "2a688d9d69d057ec253fb463a53f78b13e4acbc901ac25621c754c309b2797ee"
+    },
+    "EWMA_FIELDS.npz": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/EWMA_FIELDS.npz",
+      "bytes": 1314,
+      "sha256": "22be685859e7083ba52e1b1249a5eb13367a005aeeef067a2d070cab119d9261"
+    }
+  },
+  "panel": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/inputs/EPISODES.jsonl.gz",
+    "bytes": 1366475,
+    "sha256": "0066ad620e94aff521319cbc0094d19edf20bb35522255b1c88ff3ee4fb7dd44"
+  },
+  "native_library": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/assets/field96_stage_restore_v8.so",
+    "bytes": 19240,
+    "sha256": "1cc734a850c3158747474e78d324dab0c30b560183fce7e339951fbaafccc24d"
+  },
+  "modules": {
+    "legacy": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/legacy_functions.py",
+      "bytes": 5290,
+      "sha256": "8f09da63a41c5d322093955a56677fdd688fc3ca1ddb3a3485f87a90eaf06a00"
+    },
+    "training": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/training_inputs.py",
+      "bytes": 12116,
+      "sha256": "267aaad7727cf60212728a1db4cac200e9119deac809aae6c5c3cd4dedca7019"
+    },
+    "guard": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/posterior_guard_original.py",
+      "bytes": 5385,
+      "sha256": "4ffbc05df2e4cce7a350ba621ca1617214dfad37a6978bac0944b8f11187f54f"
+    },
+    "dyadic": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/dyadic_readout.py",
+      "bytes": 4011,
+      "sha256": "a1bbb53311da250d1554293d4d3f6fea7bba21460a0d0923441551b994559720"
+    },
+    "native": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/shadow_native_original.py",
+      "bytes": 8446,
+      "sha256": "2febb4142efe50c12514da5c30f02fe0ac3ce46d3d7a1350e2263cdd677de0d9"
+    }
+  },
+  "saved_evidence": {
+    "ray_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/RAY_RESULT.json",
+      "bytes": 12439,
+      "sha256": "fe5070f1cb23077faf49285458a99192ce73226eb62356e2c535e52235943bdb"
+    },
+    "ray_outer": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/RAY_OUTER_TERMINAL.json",
+      "bytes": 3811,
+      "sha256": "33cdd9939e042e7b42e2b845c2405a4b0ffecb66094e6b3cd18b834e3272ca3e"
+    },
+    "ray_actual_review": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/RAY_ACTUAL_INDEPENDENT_REVIEW.json",
+      "bytes": 9435,
+      "sha256": "a431483edfcd4c3c66f9c890d2a46bc99285d0d27895aa2df07c85ac8f67b129"
+    },
+    "numeric_report": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/ORIGINAL_NUMERIC_REPORT.json",
+      "bytes": 9267,
+      "sha256": "8b66ddbb6467619ea9654f552173469a5a97785b4848cb7352262325a307bb60"
+    },
+    "numeric_review": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/NUMERIC_EVIDENCE_REVIEW.json",
+      "bytes": 14479,
+      "sha256": "a030ca784ad741cac1f7a2eab70c7275bc4a6f776b3f43db066eb544ed4b359a"
+    },
+    "archive_review": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/FULL_ARCHIVE_INDEPENDENT_REVIEW.json",
+      "bytes": 6385,
+      "sha256": "37a33fa06e3a3bdcddbb4272420a4273c9cfe9a5339212dfadd70714781e0161"
+    },
+    "origin_admission": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/ORIGINAL_COMPOSITE_ORIGIN_ADMISSION.json",
+      "bytes": 16052,
+      "sha256": "5f86166ea7517dc1d5006755cecf61378e270fe682e35a4fd47835be8234a641"
+    },
+    "panel_manifest": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/ORIGINAL_PANEL_ARTIFACT_MANIFEST.json",
+      "bytes": 5360,
+      "sha256": "6f060b06519a317485cdb93ab527d77f1999b7c7b218218cd6336987b18fbf5a"
+    },
+    "native_build": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/NATIVE_FIELD_BUILD.json",
+      "bytes": 7622,
+      "sha256": "c30ea86faa4419b733b8018df6a11599c1b1d3c7a00ebcb51597fd4dd8cc0584"
+    },
+    "native_qualification": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/evidence/NATIVE_FIELD_QUALIFICATION.json",
+      "bytes": 10336,
+      "sha256": "f9d8cf7792fc79cd52e766caae22ea30b9011b9b6aac72f793cfe66010c3f885"
+    }
+  },
+  "candidate_proposals": {
+    "hcsn": "0x3c0338af",
+    "ewma": "0x3c2e248a"
+  },
+  "source_only_at_creation": true,
+  "scientific_dispatch_authorized": false
+}

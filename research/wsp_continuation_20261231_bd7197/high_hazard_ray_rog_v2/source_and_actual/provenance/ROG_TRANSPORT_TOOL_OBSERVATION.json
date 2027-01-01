@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.posterior-ray-rog-original-byte-transport-observation.v1",
+  "document_kind": "new document containing original readback/terminal tool return objects",
+  "original_host": "rog",
+  "job_id": "1a2cf947d53-17916-22b",
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798778968595,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf947d53-17916-22b\",\n  \"launch_nonce\": \"[REDACTED_CAPABILITY_VALUE]\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 397,\n      \"stored\": 397\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cf947d53-17916-22b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022726573746f7265645f65786163745f6f726967696e616c5f6279746573222c2022636f756e7473223a207b22687474705f617474656d707473223a20352c2022687474705f636f6d706c65746564223a20352c202263616368655f7265616473223a20302c20226f626a6563745f6279746573223a20313630323637322c202273656c65637465645f7261775f6d656d62657273223a20382c2022726573746f7265645f66696c6573223a20392c20226e756d657269635f6465636f646573223a20302c2022747261696e696e675f6a736f6e5f726f77735f6465636f646564223a20302c2022616e616c797369735f63616c6c73223a20302c202268656c7065725f63616c6c73223a20302c202263616e6469646174655f6d6174657269616c697a6174696f6e73223a20302c20227461726765745f6e61746976655f63616c6c73223a20307d2c2022656c61707365645f696e636c7564696e675f6673796e635f7365636f6e6473223a2032332e3033393430303933333939393738377d0a\",\n    \"eof\": true,\n    \"next_offset\": 397,\n    \"offset\": 0,\n    \"size\": 397,\n    \"text\": \"{\\\"status\\\": \\\"restored_exact_original_bytes\\\", \\\"counts\\\": {\\\"http_attempts\\\": 5, \\\"http_completed\\\": 5, \\\"cache_reads\\\": 0, \\\"object_bytes\\\": 1602672, \\\"selected_raw_members\\\": 8, \\\"restored_files\\\": 9, \\\"numeric_decodes\\\": 0, \\\"training_json_rows_decoded\\\": 0, \\\"analysis_calls\\\": 0, \\\"helper_calls\\\": 0, \\\"candidate_materializations\\\": 0, \\\"target_native_calls\\\": 0}, \\\"elapsed_including_fsync_seconds\\\": 23.039400933999787}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "exact_receipt_file_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/RESTORED_INPUT_BINDINGS.json\",\"sha256\":\"c1e2b89b7c00aa76f535c144b1afb56dca113b968e6b253059d6e4f9a54ab34b\",\"size\":3330,\"text\":\"{\\n  \\\"schema\\\": \\\"hepta.posterior-ray-original-byte-restoration.v1\\\",\\n  \\\"status\\\": \\\"restored_exact_original_bytes\\\",\\n  \\\"plan_sha256\\\": \\\"f21a469a44221a250055a57a94a84cc3d9010dfbe32073548cb2c162b9befa3a\\\",\\n  \\\"mode\\\": \\\"http\\\",\\n  \\\"credential_value_logged\\\": false,\\n  \\\"counts\\\": {\\n    \\\"http_attempts\\\": 5,\\n    \\\"http_completed\\\": 5,\\n    \\\"cache_reads\\\": 0,\\n    \\\"object_bytes\\\": 1602672,\\n    \\\"selected_raw_members\\\": 8,\\n    \\\"restored_files\\\": 9,\\n    \\\"numeric_decodes\\\": 0,\\n    \\\"training_json_rows_decoded\\\": 0,\\n    \\\"analysis_calls\\\": 0,\\n    \\\"helper_calls\\\": 0,\\n    \\\"candidate_materializations\\\": 0,\\n    \\\"target_native_calls\\\": 0\\n  },\\n  \\\"data\\\": {\\n    \\\"TRAIN_EPISODES.jsonl.gz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/TRAIN_EPISODES.jsonl.gz\\\",\\n      \\\"bytes\\\": 183544,\\n      \\\"sha256\\\": \\\"4f06e81ffe4c62de086f221de7f798c85d52a02d20a2042b98f2abbcb98cb9ea\\\"\\n    },\\n    \\\"TRAIN_FIELDS.npz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/TRAIN_FIELDS.npz\\\",\\n      \\\"bytes\\\": 5691,\\n      \\\"sha256\\\": \\\"4c0ebc1168033f79994a5dafa733b144a79ce05af2444027c3cdfbc3073f0c06\\\"\\n    },\\n    \\\"ORIGINAL_CONSTRAINTS.json\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/ORIGINAL_CONSTRAINTS.json\\\",\\n      \\\"bytes\\\": 95551,\\n      \\\"sha256\\\": \\\"9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4\\\"\\n    },\\n    \\\"ORIGINAL_FIELDS.npz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/ORIGINAL_FIELDS.npz\\\",\\n      \\\"bytes\\\": 1798,\\n      \\\"sha256\\\": \\\"e74696c55170d88fe2bbf6de8f4940ef2e6dedb7f22a44fbf0e123bf9d8c5ec5\\\"\\n    },\\n    \\\"POSTERIOR_FIT_RESULT.json\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_FIT_RESULT.json\\\",\\n      \\\"bytes\\\": 113446,\\n      \\\"sha256\\\": \\\"2294fa3cbd23cae51cb60d1e656257a19daff9b738d0ab6b1902273482501718\\\"\\n    },\\n    \\\"POSTERIOR_FIELDS.npz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_FIELDS.npz\\\",\\n      \\\"bytes\\\": 2606,\\n      \\\"sha256\\\": \\\"b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade\\\"\\n    },\\n    \\\"POSTERIOR_JOINT.npy\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/POSTERIOR_JOINT.npy\\\",\\n      \\\"bytes\\\": 73856,\\n      \\\"sha256\\\": \\\"d3cd33ec3d5aeb726b67a1b59d3289c70b98925156cb44878460880c31949358\\\"\\n    },\\n    \\\"HCSN_FIELDS.npz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/HCSN_FIELDS.npz\\\",\\n      \\\"bytes\\\": 1314,\\n      \\\"sha256\\\": \\\"2a688d9d69d057ec253fb463a53f78b13e4acbc901ac25621c754c309b2797ee\\\"\\n    },\\n    \\\"EWMA_FIELDS.npz\\\": {\\n      \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs/EWMA_FIELDS.npz\\\",\\n      \\\"bytes\\\": 1314,\\n      \\\"sha256\\\": \\\"22be685859e7083ba52e1b1249a5eb13367a005aeeef067a2d070cab119d9261\\\"\\n    }\\n  },\\n  \\\"new_locator_binding_requires_new_freeze\\\": true,\\n  \\\"new_environment_binding_required\\\": true,\\n  \\\"scientific_execution_admitted\\\": false\\n}\\n\",\"version\":\"66306:54578787:3330:1798778968570556572:1798778968570556572\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "arrays_decoded_by_this_reviewer": 0,
+  "scientific_calls": 0
+}

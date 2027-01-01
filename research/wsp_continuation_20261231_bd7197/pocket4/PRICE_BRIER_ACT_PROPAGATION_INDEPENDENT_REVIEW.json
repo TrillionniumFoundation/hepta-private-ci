@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.price-brier-act-propagation.independent-math-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "review_scope": "Pure mathematical and stated-interface review; no numerical experiment or checkpoint verification",
+  "source": {
+    "repository": "TrillionniumFoundation/heptatrader",
+    "tree": "c4990ce591d0dc57302fd20a6ad1d9b2cd215016",
+    "git_blob_sha": "5bea10c4753455bf84671ec075982d240ab81058",
+    "bytes": 5933,
+    "sha256": "6083929668f87f9d22ee370a30747569361fc787e75e75cadddac3052f3c8a45"
+  },
+  "previous_source": {
+    "tree": "011630cedd09a8cc6caf18cdb3b7ae91142cc5b5",
+    "git_blob_sha": "d695b0da64c4e9e91e036a12f2c33148ca61e5b2",
+    "bytes": 4730,
+    "sha256": "63d6b6a5a799a96f7b5289d851d54716a038af4968d2da5f07462e3df2d54f4b",
+    "preserved": true
+  },
+  "resolved_v1_precision_gaps": [
+    "v2 explicitly requires finite strictly positive ACT temperature and unchanged threshold/mask/K.",
+    "v2 explicitly requires numerical error bounds uniform over the full allowed original-parent edit domain before rejecting the whole domain. A candidate-specific error bound supports only that candidate."
+  ],
+  "checks": [
+    {
+      "claim": "Softmax quotient Lipschitz bounds",
+      "pass": true,
+      "proof": "J=diag(p)-pp^T is symmetric. Row i has absolute sum 2p_i(1-p_i)<=1/2, hence both infinity and spectral operator norms are at most 1/2. Since J1=0 and softmax ignores common real shifts, line integration gives ||p'-p||2<=||C dz||2/2 and ||p'-p||infinity<=inf_c||dz-c1||infinity/2."
+    },
+    {
+      "claim": "Brier variation under fixed affine probability consumer",
+      "pass": true,
+      "proof": "With ell>=0, sum ell=1-b and 0<=b<=1, q and q' lie in the simplex. For onehot y each ||q-y||2<=sqrt(2). The squared-norm difference is bounded by 2sqrt(2)||q'-q||2, yielding sqrt(2)b||C dz||2. This is the sum-of-squares Brier convention; any different implementation normalization must be retained."
+    },
+    {
+      "claim": "Four raw PRICE summary bound",
+      "pass": true,
+      "proof": "Each sorted probability coordinate changes by at most ||p'-p||infinity, giving top1<=dinf/2 and the top1-top2 gap<=dinf. Entropy obeys dH/dz_i=-p_i(log p_i+H), sum absolute derivatives<=2H<=2log K, and derivative sum zero. Normalized entropy changes by at most 2dinf. The fixed K/255 term contributes zero. Euclidean combination gives sqrt(21)dinf/2."
+    },
+    {
+      "claim": "Frozen ACT propagation",
+      "pass": true,
+      "proof": "For the stated fixed two-layer affine/coordinatewise-activation structure and unchanged pooled h, the first-layer preactivation difference is W_conf delta_u. The final difference-of-two-output rows is a. Composition gives |delta_D|<=||a||2 L_G ||W_conf||op ||delta_u||2. Fixed biases cancel. Frozen parameters alone do not freeze inputs or forward values."
+    },
+    {
+      "claim": "Exact GELU bound",
+      "pass": true,
+      "proof": "For g(x)=x Phi(x), g'=Phi(x)+x phi(x). Thus |g'|<=1+max_x |x|phi(x)=1+1/sqrt(2 pi e)<1.25. This does not certify a tanh approximation or finite-precision implementation."
+    },
+    {
+      "claim": "Binary ACT acceptance interval",
+      "pass": true,
+      "proof": "For fixed finite T>0, p0=sigmoid(D/T)>=5/6 iff D>=T log 5. Combining the original ideal OOD rule |D|<=10T yields the closed interval [T log 5,10T]. Disjoint outward bounds exclude ACT; intersection does not prove reachability. ACT is not order permission."
+    },
+    {
+      "claim": "Original-parent budget ball",
+      "pass": true,
+      "proof": "If the true remaining allowed scorer3 edit domain is contained in ||delta-c||2<=R with c=w_parent-w_child, write delta=c+e, ||e||2<=R. Then ||CH delta||2<=||CHc||2+R||CH||op. The chosen common shift gives dinf<=||CH delta||infinity<=d2. R must be derived from the original parent budgets and other fixed heads; a negative squared remaining radius denotes an empty domain."
+    },
+    {
+      "claim": "Nested F32 error transfer",
+      "pass": true,
+      "proof": "If the actual new-minus-old logits equal H delta+e with ||e||infinity<=epsilon, then ||Ce||2<=sqrt(K)epsilon and the quotient infinity seminorm of e is at most epsilon. These are additions to ideal logit bounds, not replacements for downstream softmax/summary/GELU/consumer machine-error bounds."
+    },
+    {
+      "claim": "Simplex Brier minimum",
+      "pass": true,
+      "proof": "Let A=1-ell_k-b=sum_{j!=k}ell_j>=0. Relative to p=e_k, B(p)-Bmin=2Ab(1-p_k)+b^2(1-p_k)^2+2b sum_{j!=k}ell_j p_j+b^2 sum_{j!=k}p_j^2>=0. Thus Bmin=(1-ell_k-b)^2+sum_{j!=k}ell_j^2. For b>0 the minimizer in the closed simplex is unique; for finite logits K>=2 it is an infimum, not an attained onehot."
+    },
+    {
+      "claim": "Simplex Brier maximum and range",
+      "pass": true,
+      "proof": "Convexity gives B(p)<=sum_j p_j B(e_j)<=max_j B(e_j). For j!=k, B(e_j)-B(e_k)=2b(1-ell_k+ell_j), so max-minus-min is exactly 2b(1-ell_k+max_{j!=k}ell_j). At b=0 all values coincide and the formula is zero. The range can cap the ideal Lipschitz difference bound; machine errors must then be added separately."
+    }
+  ],
+  "conditions_required_before_actual_rejection": [
+    "Bind the actual PRICE consumer and verify the ideal affine probability domain ell>=0, sum ell=1-b, 0<=b<=1; a floating denominator cannot silently become an exact constant.",
+    "Fix K, valid options, pooled h, post-GELU option matrix H and the actual ACT forward architecture for the intended edit scope. Changes to encoder/scorer1, mask or pooled state require a new bound.",
+    "Derive a valid outer domain from the true original-parent budgets; do not recenter budget at the current child. Low-rank representation restrictions may shrink the actual domain but do not enlarge a correctly derived outer ball.",
+    "Numerical norms and error bounds used to reject a whole class must be certified uniformly over that class. Pointwise candidate bounds are not uniform guarantees.",
+    "Include both baseline and candidate nested-F32 paths, cache precision, and downstream numerical errors. Common real shifts and merged BA are not claimed bitwise-equivalent implementations.",
+    "Use actual fixed label roles for any batch average. No held-out label may be read or repurposed under this mathematical review.",
+    "No bound above proves improvement direction, a reachable candidate, checkpoint quality gain, financial Call/Put semantics, or production permission."
+  ],
+  "blocking_math_defects_remaining": [],
+  "actual_numeric_exclusion_claimed": false,
+  "actual_brier_improvement_claimed": false,
+  "actual_interface_verified_in_this_review": false,
+  "executions": {
+    "cache_reads": 0,
+    "profile_numeric_calculations": 0,
+    "matrix_norms": 0,
+    "consumer_calls": 0,
+    "head_calls": 0,
+    "model_forwards": 0,
+    "candidate_selection_or_writes": 0,
+    "training": 0,
+    "rng": 0,
+    "native": 0,
+    "orders": 0
+  },
+  "git_ref_updates": 0
+}

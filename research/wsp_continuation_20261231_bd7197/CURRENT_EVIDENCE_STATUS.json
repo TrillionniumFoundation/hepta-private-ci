@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.wsp.current-evidence-status.v3",
+  "schema": "hepta.wsp.current-evidence-status.v4",
   "created_at_utc": "2026-12-31T23:23:37Z",
   "timezone_for_user": "America/New_York",
   "production_adoptions": 0,
@@ -13,9 +13,11 @@
     "new_remote_resource_measurement": true,
     "normal_colab_cpu_verified": true,
     "private_large_checkpoint_cloud_route_qualified": false,
-    "pocket_latest_observation_scope": "2026-12-31 22:02–22:07 EST, multi-file non-atomic metadata",
-    "current_control_plane": "New configuration/health reads succeeded; old unknown jobs are not replayed.",
-    "new_guard_colab_readiness": "qiqian not ready: existing runtime requires explicit binding; all-provider task terminal UNKNOWN"
+    "pocket_latest_observation_scope": "2026-12-31 23:52:27 EST, sanitized already-saved metadata; read-only observer did not refresh labels",
+    "current_control_plane": "ROG bounded actual ray analysis succeeded; Pocket metadata and ROG existing CPU environment qualification continue",
+    "new_guard_colab_readiness": "qiqian not ready: existing runtime requires explicit binding; all-provider task terminal UNKNOWN",
+    "normal_colab_current_query": "UNQUALIFIED: observed query timeout; historical H3 success unchanged",
+    "kaggle_current_query": "UNAUTHENTICATED 401; no scientific dispatch"
   },
   "preserved_science": {
     "decoder_arms": 10,
@@ -117,11 +119,14 @@
       "new_models": 0,
       "new_labels": 0,
       "new_direct_candidates": 0,
-      "new_BP_steps": 0
+      "new_BP_steps": 0,
+      "actual_run_status": "NOT_DISPATCHED",
+      "r4_frozen_tree": "77db399ed34883ed765e11c5d6478cb37da7b304",
+      "r4_final_review": "BLOCKED_ON_ORIGINAL_FLOAT_SUM_SEMANTICS"
     }
   },
   "storage": {
-    "github_study_base_commit": "3e3a8990c6961b6920fea09f4df183ddc47f1676",
+    "github_study_base_commit": "71b17c84a129b1c01c93ac44aa2d33db46e91ec6",
     "library_evidence_version": 8,
     "library_evidence_filename": "WSP_Hepta_Checkpoint_Evidence_20261231.private.zip",
     "library_evidence_bytes": 25474060,
@@ -131,9 +136,26 @@
     "subsequent_new_math_source": "current research branch",
     "library_report_snapshot_commit": "3e3a8990c6961b6920fea09f4df183ddc47f1676",
     "runtime_actual_commit": "9869ecf1361c42d997e8cad50432c2345b08cdc7",
-    "pocket_actual_commit": "381beab97740cf4edcec774c554b03438f711fa2",
+    "pocket_actual_commit": "b4ab76b9be85b879dee79ea042c1e5ad0bd81fec",
     "old_a467_archive_recovery": "New Pocket pack UNKNOWN; ROG not dispatched; no newly recovered archive",
-    "library_v8_append": "COMPLETE; 561 previous members unchanged, 596 total"
+    "library_v8_append": "COMPLETE; 561 previous members unchanged, 596 total",
+    "original_payload_recovery": {
+      "host": "rog",
+      "job_id": "1a2cf9bdc15-17916-29e",
+      "exit_code": 0,
+      "members": 759,
+      "bytes": 8166709,
+      "manifest_sha256": "806343003f75dc38bc8947a8a4d2d96ffc70ef5e63cc5f8590aaacbc4febde22",
+      "old_compressed_archive_recovery_claimed": false,
+      "public_metadata_tree": "b1bd918b4b7303885d88ed31805c1146b9dd15fc"
+    },
+    "public_projection": {
+      "ray_source_tree": "508ad480ecb85fe17e548352a721fe96b1c674f5",
+      "public_zip_bytes": 620465,
+      "public_zip_sha256": "c21efcd2464f2e62d1e61261f7f4c8b21030ddb62c0fba994146b23de736f9a0",
+      "kind": "CAPABILITY_FILTERED_PUBLIC_PROJECTION",
+      "original_private_bytes_preserved": true
+    }
   },
   "distinction": "Old successful terminal observations remain historical evidence; unavailable original proof bytes are not recreated from hashes. New draft code, new proofs, and new execution counts are distinct.",
   "counters_for_this_status_and_report_write": {
@@ -144,11 +166,11 @@
     "rng_calls": 0,
     "training_steps": 0
   },
-  "updated_at_utc": "2027-01-01 04:35:30 UTC",
+  "updated_at_utc": "2027-01-01T05:49:34Z",
   "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
-  "upstream_latest_observed_main": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
-  "upstream_latest_deep_reviewed_main": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
-  "upstream_latest_deep_review_scope": "Scoped NDU gap/C1, 56 originals; compare300 truncated; not all repo",
+  "upstream_latest_observed_main": "e033eec5cf03dbd1328af8dc872928024f7f46a8",
+  "upstream_latest_deep_reviewed_main": "e033eec5cf03dbd1328af8dc872928024f7f46a8",
+  "upstream_latest_deep_review_scope": "12 selected documents;11 full and CONTROL changed sections6–8;119 newer commits;compare300 capped;not whole repository",
   "pocket_current_metadata": {
     "training_running": 0,
     "completed": 114,
@@ -185,7 +207,9 @@
     "global_ndu_portfolio_error_transfer_v1": "ACQUISITION_CONDITION_GAP_FOUND; original preserved",
     "global_ndu_portfolio_error_transfer_v2": "INDEPENDENT_SYMBOLIC_REVIEW_PASS; supremum gap does not assume attainment; distance bound requires it",
     "c1_runtime_commit": "9869ecf1361c42d997e8cad50432c2345b08cdc7",
-    "c1_complete_files": 377
+    "c1_complete_files": 377,
+    "ndu_auxiliary_second_order_grid": "INDEPENDENT_MATH_REVIEW_PASS; exact quadratic auxiliary loss; same feasible policy class; outer grid count only",
+    "price_brier_act_propagation": "INDEPENDENT_MATH_REVIEW_PASS; no numeric operator-norm or candidate measurement"
   },
   "pocket_source_map": {
     "status": "SOURCE_AND_SAVED_AGGREGATE_MAP",
@@ -195,22 +219,134 @@
     "production_agent_integrated": false
   },
   "pocket_scorer3_interface": {
-    "status": "SOURCE_AND_IDEAL_MATH_ONLY",
+    "status": "ACTUAL_R5_EXPLORATORY_COMPLETE_EXIT_0",
     "original_helper_post_gelu_field_present": true,
-    "current_byte_availability": "NOT_YET_ESTABLISHED",
+    "current_byte_availability": "COMPLETE_ORIGINAL_759_MEMBER_INPUT_PAYLOAD_RECOVERED_AND_SHA_VERIFIED",
     "ideal_design_rank_upper_bound": 192,
     "ideal_parameter_dimension": 768,
-    "solver_runs": 0,
-    "candidates": 0
+    "solver_runs": 4,
+    "candidates": 8,
+    "next_actual_run": "No automatic replay; independent actual review and fresh data required",
+    "new_BP_steps": 64,
+    "identity_evaluations_shared": 1,
+    "actual_summary": "pocket4/scorer3_actual_r5/ROOT_ACTUAL_SUMMARY.json",
+    "job_id": "1a2cfe5c021-17916-583",
+    "direct_training_Brier": 0.7949743680855335,
+    "BP_training_Brier": 0.7949813768438904,
+    "baseline_training_Brier": 0.7949825836913207,
+    "all_three_hits": 9,
+    "all_three_ACT40_actions": 0,
+    "fresh_holdout_rows": 0,
+    "production_adoptions": 0
   },
   "high_hazard_interval": {
     "helper_source_review": "PASS",
     "synthetic_unit_cases": 34,
     "unit_actual_exit": 0,
     "unit_replays": 0,
-    "original_training_files_recovered": 7,
-    "actual_two_ray_runner": "SOURCE_PREPARATION_IN_PROGRESS",
-    "actual_real_input_interval_execution": 0,
-    "quality_panel_reads_for_new_planning": 0
+    "original_training_files_recovered": 9,
+    "actual_two_ray_runner": "ACTUAL_COMPLETED_EXIT_0",
+    "actual_real_input_interval_execution": 1,
+    "quality_panel_reads_for_new_planning": 0,
+    "actual_job_id": "1a2cfada3ab-17916-365",
+    "actual_result_sha256": "fe5070f1cb23077faf49285458a99192ce73226eb62356e2c535e52235943bdb",
+    "actual_elapsed_including_terminal_fsync_seconds": 0.3403851360017143,
+    "original_a0_pass": {
+      "hcsn": true,
+      "ewma": true
+    },
+    "strictly_larger_F32_endpoint": {
+      "hcsn": true,
+      "ewma": true
+    },
+    "constraints_total": 708,
+    "original_guard_calls": 0,
+    "candidate_materializations": 0,
+    "new_head_calls": 0,
+    "new_native_calls": 0,
+    "independent_saved_parameter_review": "PASS",
+    "independent_saved_parameter_review_sha256": "a431483edfcd4c3c66f9c890d2a46bc99285d0d27895aa2df07c85ac8f67b129",
+    "independent_review_scope": {
+      "zip_members": 61,
+      "saved_parameter_rows": 708,
+      "additional_saved_only_audit_seconds": 0.05148618100065505,
+      "original_feature_products_recomputed": false,
+      "model_calls": 0
+    },
+    "feasible_halfwords_including_original": {
+      "hcsn": 358781,
+      "ewma": 58302
+    }
+  },
+  "pocket_current_source_status": {
+    "source": "pocket4/current_metadata_v5/CURRENT_POCKET_SOURCE_STATE.public.json",
+    "observation_utc": "2027-01-01T04:52:27.041228+00:00",
+    "state": "WAITING_FOR_NEW_MATURE_LABELS",
+    "mature_rows": 0,
+    "new_mature_rows": 0,
+    "prior_PSI_HOLD_row_count": "UNKNOWN; training_data_refresh_performed=false",
+    "source_state": "HOLD_NEW_FUSION_WINDOW",
+    "latest_source_quote_utc": "2026-11-04T04:59:12.990Z",
+    "quote_failure_cause": "Current feed SOCKET_CONNECT_FAILED; execution restart catchup invalid; gateway execution-event readiness timeout",
+    "canonical_owner_missing_proven_quote_cause": false,
+    "production": 0,
+    "current_fault_observation_utc": "2027-01-01T05:58:03.245Z",
+    "feed_current_segment_failures": 111,
+    "feed_current_segment_quotes": 0,
+    "execution_current_reason": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "gateway_current_reason": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT",
+    "historical_full_ledger_diagnosis_only": "20261225 upstream E5 nonterminal; current task has not rescanned complete OMS and has not altered it",
+    "read_only_observation_namespace_inventory": "Prepared namespaces present; current authenticated socket availability not yet qualified"
+  },
+  "high_hazard_maximum_endpoints": {
+    "status": "ACTUAL_COMPLETE_EXIT_0",
+    "job_id": "1a2cfd89831-17916-4ec",
+    "result_sha256": "7bc46d74d3438003ecc691a55f93b20e85ecd738b92dc7516827b6ffb0d55348",
+    "elapsed_including_terminal_fsync_seconds": 0.5991181509998569,
+    "original_guard_calls": 2,
+    "protected_rows": 708,
+    "candidate_head_calls": 3072,
+    "native_field_calls": 4,
+    "restore_probe_head_calls": 4,
+    "original_quality_gates_passed": 10,
+    "original_quality_gates_total": 12,
+    "ideal_q_ambiguous_rows": 0,
+    "paired_decision_changes_versus_old_joint": 0,
+    "high_hazard_correct": {
+      "hcsn": 180,
+      "ewma": 180,
+      "total_each": 256
+    },
+    "original_parent_correct": {
+      "hcsn": 186,
+      "ewma": 188
+    },
+    "last_observation_baseline_correct": 202,
+    "always_restore_pass": true,
+    "production_adoptions": 0,
+    "independent_saved_actual_review": "PENDING",
+    "whole_ray_stability": "PROOF_AND_SAVED_ANALYSIS_PREPARATION_ONLY",
+    "complete_public_package": "high_hazard_endpoints_v1",
+    "public_projection_tree": "e3e7a47a4cfce932b19eabd02c8bbf6ad75cc224"
+  },
+  "trader_ci_selected_regression": {
+    "actual_tests": 12,
+    "passed": 12,
+    "skipped": 0,
+    "external_exit_code": 0,
+    "job_id": "1a2cfc96d07-17916-454",
+    "full_workflow_pass_claimed": false
+  },
+  "independent_watch_discovery": {
+    "receipt_sha256": "3c190bebc47e4aea8164b9e7b35d3a70ad191cbbe3a7bd8a4d84d41db0c0411c",
+    "receipt_bytes": 9928,
+    "cycle": "obs-wsp-bd719729-20261231",
+    "historical_capture_complete": true,
+    "quotes": 1098,
+    "failures": 54,
+    "role_and_full_payload_requalification": "PENDING_READ_ONLY_CHECK",
+    "new_candidate_evaluation": false,
+    "new_candidate_training": false,
+    "does_not_change_scorer3_fresh_holdout_zero": true
   }
 }

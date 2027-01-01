@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.ndu.auxiliary-quadratic-grid.independent-math-review.v1",
+  "reviewer": "independent /root/shadow_resume",
+  "review_pass": true,
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "33914d7b9dbeaf08e7608f37a1a134c0183c328f",
+    "blob": "35803376cd3fe3990dec3ef405bf5d7601e07791",
+    "bytes": 6378,
+    "sha256": "28743836ef607e92231d651690aca15e6035dc952f9fa4477c471031bfa75f1b"
+  },
+  "scope": "Pure mathematical and immutable-source audit; zero data, moments, grid construction, DP, model, candidate, head or native execution.",
+  "claims": [
+    {
+      "claim": "Exact auxiliary gap",
+      "pass": true,
+      "statement": "F_pi-Psi_pi(a,b)=beta*((b-m_pi)^2+Delta*(a-a_pi)^2)/(2*a)",
+      "conditions": "a>0, Delta>0, beta>=0; the same law and finite second moment in F and Psi.",
+      "proof": "E(G-b)^2=v+(m-b)^2 and v+Delta=Delta*a_pi^2 yield a quadratic in a. Subtracting F completes the square exactly. With beta>0 both nonnegative squares vanish iff b=m and a=a_pi; with beta=0 the gap is identically0.",
+      "qualification": "No Taylor remainder, derivative of the optimized envelope, or optimal-policy attainment is used."
+    },
+    {
+      "claim": "Uniform bounded rectangle and one shared grid point",
+      "pass": true,
+      "statement": "G_pi in[L,U] uniformly over the original Pi gives m_pi in[L,U] and a_pi in[1,sqrt(1+(U-L)^2/(4Delta))].",
+      "qualification": "Covering coordinates with two unrelated grid indices is insufficient; the text correctly requires one j simultaneously within both radii. The bound uses a_j>=1, not merely a_j>0."
+    },
+    {
+      "claim": "Global quadratic grid gap with feasible inexact inner solves",
+      "pass": true,
+      "statement": "sup_Pi F-max_j F_pi_j <= beta*(Delta*delta_a^2+delta_b^2)/2 + max_j epsilon_j",
+      "proof": "For arbitrary feasible pi choose its covering j; exact gap bounds F_pi by Psi_pi(theta_j)+qgrid. Inner guarantee raises Psi_pi by at most epsilon_j to the feasible returned pi_j; exact gap then gives Psi_pi_j<=F_pi_j. Take sup over pi only after this pointwise inequality.",
+      "qualification": "Finite nonempty grid coverage and each returned pi_j in the same Pi are essential. An inner relaxation's upper bound without a feasible return-gap certificate does not satisfy the hypothesis. No policy pasting across different j and no existence of a maximizing policy are required."
+    },
+    {
+      "claim": "Estimated ranking adds2epsilon_eval",
+      "pass": true,
+      "proof": "On the simultaneous error event, max_jF_j<=max_jFhat_j+epsilon_eval=Fhat_hatj+epsilon_eval<=F_hatj+2epsilon_eval.",
+      "qualification": "The event must cover the actual data-dependent compared policies. Estimated inner objectives require their own error inside epsilon_j; hard feasibility is not an additive objective-error allowance."
+    },
+    {
+      "claim": "Point-count scaling",
+      "pass": true,
+      "statement": "delta_a<=sqrt(epsilon/(2betaDelta)), delta_b<=sqrt(epsilon/(2beta)) allocate epsilon/4 per coordinate, hence epsilon/2 total grid loss.",
+      "qualification": "For fixed positive beta,D,Delta the Cartesian point count is O(epsilon^-1), compared with O(epsilon^-2) when two first-order bounds set coordinate radii O(epsilon). This counts only auxiliary grid points and says nothing by itself about inner neural optimization, sample complexity, wall time, or globally optimal weight-edit complexity. beta0 and D0 are correctly treated separately."
+    },
+    {
+      "claim": "Equivalent parameterizations",
+      "pass": true,
+      "statement": "lambda=beta/(2a), eta=b for beta>0 identifies the already-reviewed two-parameter envelope exactly.",
+      "qualification": "This is one auxiliary representation in different coordinates, not an independent new algorithm or a literature-novelty certification."
+    }
+  ],
+  "implementation_boundaries": [
+    "Pi fixes true transition/reward/reset laws, information, costs, original budget and shared parameter constraints at every grid point.",
+    "The true uniform return bound is not the finite-sample min/max.",
+    "The quadratic identity concerns the global trajectory law; it does not turn a nonlinear global F into an unqualified statewise recursive Bellman objective.",
+    "The partial-observation recommendation to retain accumulated reward/joint information is a sufficient implementation route, not a proof that a full joint distribution is always necessary. Previously proved sufficient closed moment statistics remain admissible under their own conditions.",
+    "Finite-grid exact-real bounds do not certify current F32 consumers; state/model/compilation/evaluation errors remain separate unless rigorously absorbed into the stated epsilon terms.",
+    "Existing H3/Q29/C1/Pocket/ray experiment outcomes are unchanged; no end-to-end gain follows from this theorem alone."
+  ],
+  "counterfactual_boundaries": [
+    "If grid nodes were allowed arbitrarily close to a=0, the denominator1/a would invalidate the displayed coefficient beta/2; the actual restriction a>=1 closes this.",
+    "If different j used different feasible policy classes, the pointwise inner bridge would compare different optimization problems; the text explicitly forbids this.",
+    "If a returned policy violates a hard budget, a small reported epsilon_j cannot repair its membership in Pi."
+  ],
+  "original_source_bytes_unchanged": true,
+  "new_scientific_execution": 0,
+  "new_math_numeric_experiment": 0,
+  "model_or_native_calls": 0,
+  "refs_updated": false
+}

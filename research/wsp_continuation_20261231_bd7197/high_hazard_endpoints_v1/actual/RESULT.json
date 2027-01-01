@@ -1,0 +1,3549 @@
+{
+  "schema": "hepta.posterior-ray-endpoint-evaluation.result.v1",
+  "status": "completed_endpoint_evaluation",
+  "execution_id": "bd719729-high-hazard-ray-max-endpoints-rog-v1-once",
+  "source_and_input_identity_pass": true,
+  "counts": {
+    "training_json_rows_decoded": 384,
+    "npz_containers_opened": 5,
+    "npz_arrays_decoded": 10,
+    "standalone_npy_arrays_decoded": 1,
+    "field_f32_fraction_decodes": 768,
+    "protected_rows_constructed": 708,
+    "training_feature_values_consumed": 18432,
+    "candidate_materialization_attempts": 2,
+    "candidate_materializations_completed": 2,
+    "changed_original_f32_words": 8,
+    "original_guard_attempts": 2,
+    "original_guard_returns": 2,
+    "original_guard_qualified": 2,
+    "guard_row_readout_equivalents_scheduled": 708,
+    "guard_row_readout_equivalents_returned": 708,
+    "guard_row_dot_equivalents_scheduled": 1416,
+    "guard_row_dot_equivalents_returned": 1416,
+    "exposed_1536_rows_decoded": 1536,
+    "candidate_head_attempts": 3072,
+    "candidate_head_returns": 3072,
+    "candidate_readout_enclosures_passed": 3072,
+    "candidate_ideal_q_stability_passed": 3072,
+    "probe_head_attempts": 4,
+    "probe_head_returns": 4,
+    "probe_readout_enclosures_passed": 4,
+    "original_score_function_attempts": 3076,
+    "original_score_function_returns": 3076,
+    "head_row_dot_equivalents_attempted": 6152,
+    "head_row_dot_equivalents_returned": 6152,
+    "dyadic_readout_attempts": 3072,
+    "dyadic_readout_returns": 3072,
+    "target_ELF_load_attempts": 1,
+    "target_ELF_loads_completed": 1,
+    "numpy_import_attempts": 1,
+    "numpy_imports_completed": 1,
+    "source_module_executions": 5,
+    "native_field_attempts": 4,
+    "native_field_returns": 4,
+    "native_ndu_attempts": 0,
+    "native_ndu_returns": 0,
+    "model_calls": 0,
+    "core_state_calls": 0,
+    "posterior_reference_calls": 0,
+    "protected_interval_calls": 0,
+    "training_steps": 0,
+    "optimizer_calls": 0,
+    "generator_calls": 0,
+    "bootstrap_calls": 0,
+    "explicit_scientific_RNG_calls": 0,
+    "new_samples": 0,
+    "additional_parameter_trials": 0,
+    "native_compiles": 0,
+    "production_adoptions": 0
+  },
+  "candidate_bindings": {
+    "hcsn": {
+      "representation": "hcsn",
+      "old_sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "parent_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+      "candidate_sha256": "a2b5c1552c2105b52b2aea79b9f32797dc6b84b58300fa938812cb654d9a20f9",
+      "endpoint_half_word": "0x3c0338af",
+      "effective_a_exact": "8599727/536870912",
+      "changed_word_indices": [
+        46,
+        47,
+        94,
+        95
+      ],
+      "unchanged_other_words": 92,
+      "original_parent_metric_L1_exact": "2740344768980745168254777/4835703278458516698824704",
+      "original_parent_metric_budget": 4,
+      "selection_rule": "sole maximum legal halfword from admitted TRAIN-only ray",
+      "exposed_panel_rows_read_at_selection": 0,
+      "production_adopted": false
+    },
+    "ewma": {
+      "representation": "ewma",
+      "old_sha256": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e",
+      "parent_sha256": "34ab9a89305be149b0f6ef73bc2b65a68261d66ffa68f72c11f96aa89fb22e6c",
+      "candidate_sha256": "b762bcd163e1f374dfc2b82537cd2347d7cf21009f7d946fc0583410fb3a4ea8",
+      "endpoint_half_word": "0x3c2e248a",
+      "effective_a_exact": "5706309/268435456",
+      "changed_word_indices": [
+        46,
+        47,
+        94,
+        95
+      ],
+      "unchanged_other_words": 92,
+      "original_parent_metric_L1_exact": "21829824919176821168775155/38685626227668133590597632",
+      "original_parent_metric_budget": 4,
+      "selection_rule": "sole maximum legal halfword from admitted TRAIN-only ray",
+      "exposed_panel_rows_read_at_selection": 0,
+      "production_adopted": false
+    }
+  },
+  "original_guards": {
+    "hcsn": {
+      "protected_rows": 354,
+      "exact_stored_margin_pass": true,
+      "stored_metric_budget_pass": true,
+      "accepted": true,
+      "minimum_certified_signed_margin": 0.00010000001846240903,
+      "minimum_certified_excess": 1.846240902905325e-11,
+      "maximum_readout_evaluation_error_bound": 4.728366833295848e-15,
+      "stored_rms_coordinate_l1_update": 0.5666900161529945,
+      "stored_metric_budget": 4.0,
+      "failed_margin_rows": [],
+      "observed_readout_values_inside_error_bounds": true,
+      "arithmetic_model": "Finite stored F64 feature rows and promoted F32 weights; binary64 round-to-nearest dot/subtraction with no overflow and gradual underflow. Bound uses gamma_(2d+3) and (4d+4)*2^-1074. Feature generation is not enclosed.",
+      "unseen_task_retention_claimed": false
+    },
+    "ewma": {
+      "protected_rows": 354,
+      "exact_stored_margin_pass": true,
+      "stored_metric_budget_pass": true,
+      "accepted": true,
+      "minimum_certified_signed_margin": 0.00010000008241566714,
+      "minimum_certified_excess": 8.241566713773506e-11,
+      "maximum_readout_evaluation_error_bound": 4.440739529358188e-15,
+      "stored_rms_coordinate_l1_update": 0.5642877483928135,
+      "stored_metric_budget": 4.0,
+      "failed_margin_rows": [],
+      "observed_readout_values_inside_error_bounds": true,
+      "arithmetic_model": "Finite stored F64 feature rows and promoted F32 weights; binary64 round-to-nearest dot/subtraction with no overflow and gradual underflow. Bound uses gamma_(2d+3) and (4d+4)*2^-1074. Feature generation is not enclosed.",
+      "unseen_task_retention_claimed": false
+    }
+  },
+  "summaries": {
+    "hcsn": {
+      "static_iid": {
+        "candidate": {
+          "correct": 236,
+          "total": 256,
+          "accuracy": 0.921875,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 240,
+            "total": 256,
+            "accuracy": 0.9375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 226,
+            "total": 256,
+            "accuracy": 0.8828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 178,
+            "total": 256,
+            "accuracy": 0.6953125,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 253,
+            "total": 256,
+            "accuracy": 0.98828125,
+            "zero_scores": 2
+          },
+          "last": {
+            "correct": 154,
+            "total": 256,
+            "accuracy": 0.6015625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 253,
+            "total": 256,
+            "accuracy": 0.98828125,
+            "zero_scores": 2
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 4,
+            "regressions": 0,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_fast": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "hcsn_slow": {
+            "repairs": 0,
+            "regressions": 16,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "hcsn_equal": {
+            "repairs": 14,
+            "regressions": 4,
+            "net_change": 10,
+            "mean_accuracy_change": 0.0390625
+          },
+          "clock_gate": {
+            "repairs": 2,
+            "regressions": 8,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 6,
+            "net_change": -2,
+            "mean_accuracy_change": -0.0078125
+          },
+          "ewma_fast": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "ewma_slow": {
+            "repairs": 0,
+            "regressions": 16,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "last": {
+            "repairs": 82,
+            "regressions": 0,
+            "net_change": 82,
+            "mean_accuracy_change": 0.3203125
+          },
+          "majority": {
+            "repairs": 1,
+            "regressions": 18,
+            "net_change": -17,
+            "mean_accuracy_change": -0.06640625
+          },
+          "uniform": {
+            "repairs": 118,
+            "regressions": 10,
+            "net_change": 108,
+            "mean_accuracy_change": 0.421875
+          },
+          "known_process_bayes": {
+            "repairs": 1,
+            "regressions": 18,
+            "net_change": -17,
+            "mean_accuracy_change": -0.06640625
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 253,
+          "total": 256,
+          "names": [
+            "majority"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 253,
+          "total": 256,
+          "accuracy": 0.98828125,
+          "zero_scores": 2
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": 13
+      },
+      "markov_iid": {
+        "candidate": {
+          "correct": 220,
+          "total": 256,
+          "accuracy": 0.859375,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 204,
+            "total": 256,
+            "accuracy": 0.796875,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 218,
+            "total": 256,
+            "accuracy": 0.8515625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 176,
+            "total": 256,
+            "accuracy": 0.6875,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 156,
+            "total": 256,
+            "accuracy": 0.609375,
+            "zero_scores": 20
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 10,
+            "regressions": 2,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_slow": {
+            "repairs": 50,
+            "regressions": 6,
+            "net_change": 44,
+            "mean_accuracy_change": 0.171875
+          },
+          "hcsn_equal": {
+            "repairs": 12,
+            "regressions": 4,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "clock_gate": {
+            "repairs": 10,
+            "regressions": 2,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "unknown_bayes": {
+            "repairs": 12,
+            "regressions": 8,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_slow": {
+            "repairs": 46,
+            "regressions": 6,
+            "net_change": 40,
+            "mean_accuracy_change": 0.15625
+          },
+          "last": {
+            "repairs": 18,
+            "regressions": 10,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "majority": {
+            "repairs": 78,
+            "regressions": 14,
+            "net_change": 64,
+            "mean_accuracy_change": 0.25
+          },
+          "uniform": {
+            "repairs": 110,
+            "regressions": 18,
+            "net_change": 92,
+            "mean_accuracy_change": 0.359375
+          },
+          "known_process_bayes": {
+            "repairs": 10,
+            "regressions": 2,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 216,
+          "total": 256,
+          "names": [
+            "hcsn_fast",
+            "unknown_bayes",
+            "ewma_fast"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 212,
+          "total": 256,
+          "accuracy": 0.828125,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      },
+      "forced_iid": {
+        "candidate": {
+          "correct": 242,
+          "total": 256,
+          "accuracy": 0.9453125,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 240,
+            "total": 256,
+            "accuracy": 0.9375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 130,
+            "total": 256,
+            "accuracy": 0.5078125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 226,
+            "total": 256,
+            "accuracy": 0.8828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 152,
+            "total": 256,
+            "accuracy": 0.59375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 208,
+            "total": 256,
+            "accuracy": 0.8125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 0,
+            "total": 256,
+            "accuracy": 0.0,
+            "zero_scores": 0
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 2,
+            "regressions": 4,
+            "net_change": -2,
+            "mean_accuracy_change": -0.0078125
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 4,
+            "regressions": 0,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_fast": {
+            "repairs": 2,
+            "regressions": 4,
+            "net_change": -2,
+            "mean_accuracy_change": -0.0078125
+          },
+          "hcsn_slow": {
+            "repairs": 90,
+            "regressions": 0,
+            "net_change": 90,
+            "mean_accuracy_change": 0.3515625
+          },
+          "hcsn_equal": {
+            "repairs": 20,
+            "regressions": 4,
+            "net_change": 16,
+            "mean_accuracy_change": 0.0625
+          },
+          "clock_gate": {
+            "repairs": 4,
+            "regressions": 0,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 4,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_fast": {
+            "repairs": 2,
+            "regressions": 4,
+            "net_change": -2,
+            "mean_accuracy_change": -0.0078125
+          },
+          "ewma_slow": {
+            "repairs": 112,
+            "regressions": 0,
+            "net_change": 112,
+            "mean_accuracy_change": 0.4375
+          },
+          "last": {
+            "repairs": 36,
+            "regressions": 2,
+            "net_change": 34,
+            "mean_accuracy_change": 0.1328125
+          },
+          "majority": {
+            "repairs": 242,
+            "regressions": 0,
+            "net_change": 242,
+            "mean_accuracy_change": 0.9453125
+          },
+          "uniform": {
+            "repairs": 121,
+            "regressions": 7,
+            "net_change": 114,
+            "mean_accuracy_change": 0.4453125
+          },
+          "known_process_bayes": {
+            "repairs": 0,
+            "regressions": 14,
+            "net_change": -14,
+            "mean_accuracy_change": -0.0546875
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 244,
+          "total": 256,
+          "names": [
+            "hcsn_fast",
+            "ewma_fast"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 256,
+          "total": 256,
+          "accuracy": 1.0,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      },
+      "static_long_shift": {
+        "candidate": {
+          "correct": 230,
+          "total": 256,
+          "accuracy": 0.8984375,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 206,
+            "total": 256,
+            "accuracy": 0.8046875,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 230,
+            "total": 256,
+            "accuracy": 0.8984375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 254,
+            "total": 256,
+            "accuracy": 0.9921875,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 160,
+            "total": 256,
+            "accuracy": 0.625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 254,
+            "total": 256,
+            "accuracy": 0.9921875,
+            "zero_scores": 0
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 228,
+            "total": 256,
+            "accuracy": 0.890625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 48,
+            "regressions": 2,
+            "net_change": 46,
+            "mean_accuracy_change": 0.1796875
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 4,
+            "regressions": 8,
+            "net_change": -4,
+            "mean_accuracy_change": -0.015625
+          },
+          "hcsn_fast": {
+            "repairs": 48,
+            "regressions": 2,
+            "net_change": 46,
+            "mean_accuracy_change": 0.1796875
+          },
+          "hcsn_slow": {
+            "repairs": 4,
+            "regressions": 20,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "hcsn_equal": {
+            "repairs": 28,
+            "regressions": 4,
+            "net_change": 24,
+            "mean_accuracy_change": 0.09375
+          },
+          "clock_gate": {
+            "repairs": 4,
+            "regressions": 18,
+            "net_change": -14,
+            "mean_accuracy_change": -0.0546875
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 2,
+            "net_change": 2,
+            "mean_accuracy_change": 0.0078125
+          },
+          "ewma_fast": {
+            "repairs": 48,
+            "regressions": 2,
+            "net_change": 46,
+            "mean_accuracy_change": 0.1796875
+          },
+          "ewma_slow": {
+            "repairs": 4,
+            "regressions": 20,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "last": {
+            "repairs": 74,
+            "regressions": 4,
+            "net_change": 70,
+            "mean_accuracy_change": 0.2734375
+          },
+          "majority": {
+            "repairs": 2,
+            "regressions": 26,
+            "net_change": -24,
+            "mean_accuracy_change": -0.09375
+          },
+          "uniform": {
+            "repairs": 115,
+            "regressions": 13,
+            "net_change": 102,
+            "mean_accuracy_change": 0.3984375
+          },
+          "known_process_bayes": {
+            "repairs": 2,
+            "regressions": 26,
+            "net_change": -24,
+            "mean_accuracy_change": -0.09375
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 254,
+          "total": 256,
+          "names": [
+            "majority"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 254,
+          "total": 256,
+          "accuracy": 0.9921875,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": 13
+      },
+      "markov_high_hazard": {
+        "candidate": {
+          "correct": 180,
+          "total": 256,
+          "accuracy": 0.703125,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 188,
+            "total": 256,
+            "accuracy": 0.734375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 174,
+            "total": 256,
+            "accuracy": 0.6796875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 188,
+            "total": 256,
+            "accuracy": 0.734375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 148,
+            "total": 256,
+            "accuracy": 0.578125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 174,
+            "total": 256,
+            "accuracy": 0.6796875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 150,
+            "total": 256,
+            "accuracy": 0.5859375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 144,
+            "total": 256,
+            "accuracy": 0.5625,
+            "zero_scores": 16
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 6,
+            "regressions": 12,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 16,
+            "regressions": 2,
+            "net_change": 14,
+            "mean_accuracy_change": 0.0546875
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 12,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "hcsn_slow": {
+            "repairs": 50,
+            "regressions": 20,
+            "net_change": 30,
+            "mean_accuracy_change": 0.1171875
+          },
+          "hcsn_equal": {
+            "repairs": 14,
+            "regressions": 14,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "clock_gate": {
+            "repairs": 24,
+            "regressions": 14,
+            "net_change": 10,
+            "mean_accuracy_change": 0.0390625
+          },
+          "unknown_bayes": {
+            "repairs": 18,
+            "regressions": 24,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "ewma_fast": {
+            "repairs": 4,
+            "regressions": 12,
+            "net_change": -8,
+            "mean_accuracy_change": -0.03125
+          },
+          "ewma_slow": {
+            "repairs": 52,
+            "regressions": 20,
+            "net_change": 32,
+            "mean_accuracy_change": 0.125
+          },
+          "last": {
+            "repairs": 18,
+            "regressions": 40,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          },
+          "majority": {
+            "repairs": 56,
+            "regressions": 20,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "uniform": {
+            "repairs": 90,
+            "regressions": 38,
+            "net_change": 52,
+            "mean_accuracy_change": 0.203125
+          },
+          "known_process_bayes": {
+            "repairs": 18,
+            "regressions": 40,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 202,
+          "total": 256,
+          "names": [
+            "last"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 202,
+          "total": 256,
+          "accuracy": 0.7890625,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": false,
+        "original_required_net": -5
+      },
+      "double_switch": {
+        "candidate": {
+          "correct": 250,
+          "total": 256,
+          "accuracy": 0.9765625,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 176,
+            "total": 256,
+            "accuracy": 0.6875,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 160,
+            "total": 256,
+            "accuracy": 0.625,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 172,
+            "total": 256,
+            "accuracy": 0.671875,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 123,
+            "total": 256,
+            "accuracy": 0.48046875,
+            "zero_scores": 14
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "hcsn_parent": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_mixed_sign_control": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_slow": {
+            "repairs": 84,
+            "regressions": 2,
+            "net_change": 82,
+            "mean_accuracy_change": 0.3203125
+          },
+          "hcsn_equal": {
+            "repairs": 18,
+            "regressions": 2,
+            "net_change": 16,
+            "mean_accuracy_change": 0.0625
+          },
+          "clock_gate": {
+            "repairs": 8,
+            "regressions": 2,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 4,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_slow": {
+            "repairs": 92,
+            "regressions": 2,
+            "net_change": 90,
+            "mean_accuracy_change": 0.3515625
+          },
+          "last": {
+            "repairs": 40,
+            "regressions": 2,
+            "net_change": 38,
+            "mean_accuracy_change": 0.1484375
+          },
+          "majority": {
+            "repairs": 127,
+            "regressions": 0,
+            "net_change": 127,
+            "mean_accuracy_change": 0.49609375
+          },
+          "uniform": {
+            "repairs": 125,
+            "regressions": 3,
+            "net_change": 122,
+            "mean_accuracy_change": 0.4765625
+          },
+          "known_process_bayes": {
+            "repairs": 0,
+            "regressions": 6,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 250,
+          "total": 256,
+          "names": [
+            "unknown_bayes"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 256,
+          "total": 256,
+          "accuracy": 1.0,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      }
+    },
+    "ewma": {
+      "static_iid": {
+        "candidate": {
+          "correct": 236,
+          "total": 256,
+          "accuracy": 0.921875,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 240,
+            "total": 256,
+            "accuracy": 0.9375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 226,
+            "total": 256,
+            "accuracy": 0.8828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 236,
+            "total": 256,
+            "accuracy": 0.921875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 178,
+            "total": 256,
+            "accuracy": 0.6953125,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 200,
+            "total": 256,
+            "accuracy": 0.78125,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 253,
+            "total": 256,
+            "accuracy": 0.98828125,
+            "zero_scores": 2
+          },
+          "last": {
+            "correct": 154,
+            "total": 256,
+            "accuracy": 0.6015625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 253,
+            "total": 256,
+            "accuracy": 0.98828125,
+            "zero_scores": 2
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 4,
+            "regressions": 0,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_fast": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "hcsn_slow": {
+            "repairs": 0,
+            "regressions": 16,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "hcsn_equal": {
+            "repairs": 14,
+            "regressions": 4,
+            "net_change": 10,
+            "mean_accuracy_change": 0.0390625
+          },
+          "clock_gate": {
+            "repairs": 2,
+            "regressions": 8,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 6,
+            "net_change": -2,
+            "mean_accuracy_change": -0.0078125
+          },
+          "ewma_fast": {
+            "repairs": 36,
+            "regressions": 0,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "ewma_slow": {
+            "repairs": 0,
+            "regressions": 16,
+            "net_change": -16,
+            "mean_accuracy_change": -0.0625
+          },
+          "last": {
+            "repairs": 82,
+            "regressions": 0,
+            "net_change": 82,
+            "mean_accuracy_change": 0.3203125
+          },
+          "majority": {
+            "repairs": 1,
+            "regressions": 18,
+            "net_change": -17,
+            "mean_accuracy_change": -0.06640625
+          },
+          "uniform": {
+            "repairs": 118,
+            "regressions": 10,
+            "net_change": 108,
+            "mean_accuracy_change": 0.421875
+          },
+          "known_process_bayes": {
+            "repairs": 1,
+            "regressions": 18,
+            "net_change": -17,
+            "mean_accuracy_change": -0.06640625
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 253,
+          "total": 256,
+          "names": [
+            "majority"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 253,
+          "total": 256,
+          "accuracy": 0.98828125,
+          "zero_scores": 2
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": 13
+      },
+      "markov_iid": {
+        "candidate": {
+          "correct": 220,
+          "total": 256,
+          "accuracy": 0.859375,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 204,
+            "total": 256,
+            "accuracy": 0.796875,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 220,
+            "total": 256,
+            "accuracy": 0.859375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 214,
+            "total": 256,
+            "accuracy": 0.8359375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 218,
+            "total": 256,
+            "accuracy": 0.8515625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 176,
+            "total": 256,
+            "accuracy": 0.6875,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 156,
+            "total": 256,
+            "accuracy": 0.609375,
+            "zero_scores": 20
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 216,
+            "total": 256,
+            "accuracy": 0.84375,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 8,
+            "regressions": 2,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "hcsn_slow": {
+            "repairs": 50,
+            "regressions": 6,
+            "net_change": 44,
+            "mean_accuracy_change": 0.171875
+          },
+          "hcsn_equal": {
+            "repairs": 12,
+            "regressions": 4,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "clock_gate": {
+            "repairs": 10,
+            "regressions": 2,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "unknown_bayes": {
+            "repairs": 12,
+            "regressions": 8,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_fast": {
+            "repairs": 6,
+            "regressions": 2,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_slow": {
+            "repairs": 46,
+            "regressions": 6,
+            "net_change": 40,
+            "mean_accuracy_change": 0.15625
+          },
+          "last": {
+            "repairs": 18,
+            "regressions": 10,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "majority": {
+            "repairs": 78,
+            "regressions": 14,
+            "net_change": 64,
+            "mean_accuracy_change": 0.25
+          },
+          "uniform": {
+            "repairs": 110,
+            "regressions": 18,
+            "net_change": 92,
+            "mean_accuracy_change": 0.359375
+          },
+          "known_process_bayes": {
+            "repairs": 10,
+            "regressions": 2,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 216,
+          "total": 256,
+          "names": [
+            "hcsn_fast",
+            "unknown_bayes",
+            "ewma_fast"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 212,
+          "total": 256,
+          "accuracy": 0.828125,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      },
+      "forced_iid": {
+        "candidate": {
+          "correct": 244,
+          "total": 256,
+          "accuracy": 0.953125,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 240,
+            "total": 256,
+            "accuracy": 0.9375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 130,
+            "total": 256,
+            "accuracy": 0.5078125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 226,
+            "total": 256,
+            "accuracy": 0.8828125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 238,
+            "total": 256,
+            "accuracy": 0.9296875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 152,
+            "total": 256,
+            "accuracy": 0.59375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 208,
+            "total": 256,
+            "accuracy": 0.8125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 0,
+            "total": 256,
+            "accuracy": 0.0,
+            "zero_scores": 0
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 2,
+            "regressions": 2,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "hcsn_fast": {
+            "repairs": 2,
+            "regressions": 2,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_slow": {
+            "repairs": 92,
+            "regressions": 0,
+            "net_change": 92,
+            "mean_accuracy_change": 0.359375
+          },
+          "hcsn_equal": {
+            "repairs": 20,
+            "regressions": 2,
+            "net_change": 18,
+            "mean_accuracy_change": 0.0703125
+          },
+          "clock_gate": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 2,
+            "net_change": 2,
+            "mean_accuracy_change": 0.0078125
+          },
+          "ewma_fast": {
+            "repairs": 2,
+            "regressions": 2,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_slow": {
+            "repairs": 114,
+            "regressions": 0,
+            "net_change": 114,
+            "mean_accuracy_change": 0.4453125
+          },
+          "last": {
+            "repairs": 38,
+            "regressions": 2,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "majority": {
+            "repairs": 244,
+            "regressions": 0,
+            "net_change": 244,
+            "mean_accuracy_change": 0.953125
+          },
+          "uniform": {
+            "repairs": 122,
+            "regressions": 6,
+            "net_change": 116,
+            "mean_accuracy_change": 0.453125
+          },
+          "known_process_bayes": {
+            "repairs": 0,
+            "regressions": 12,
+            "net_change": -12,
+            "mean_accuracy_change": -0.046875
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 244,
+          "total": 256,
+          "names": [
+            "hcsn_fast",
+            "ewma_fast"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 256,
+          "total": 256,
+          "accuracy": 1.0,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      },
+      "static_long_shift": {
+        "candidate": {
+          "correct": 232,
+          "total": 256,
+          "accuracy": 0.90625,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 232,
+            "total": 256,
+            "accuracy": 0.90625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 206,
+            "total": 256,
+            "accuracy": 0.8046875,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 230,
+            "total": 256,
+            "accuracy": 0.8984375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 242,
+            "total": 256,
+            "accuracy": 0.9453125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 184,
+            "total": 256,
+            "accuracy": 0.71875,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 254,
+            "total": 256,
+            "accuracy": 0.9921875,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 160,
+            "total": 256,
+            "accuracy": 0.625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 254,
+            "total": 256,
+            "accuracy": 0.9921875,
+            "zero_scores": 0
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 228,
+            "total": 256,
+            "accuracy": 0.890625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 50,
+            "regressions": 2,
+            "net_change": 48,
+            "mean_accuracy_change": 0.1875
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 4,
+            "regressions": 4,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "hcsn_fast": {
+            "repairs": 50,
+            "regressions": 2,
+            "net_change": 48,
+            "mean_accuracy_change": 0.1875
+          },
+          "hcsn_slow": {
+            "repairs": 4,
+            "regressions": 18,
+            "net_change": -14,
+            "mean_accuracy_change": -0.0546875
+          },
+          "hcsn_equal": {
+            "repairs": 30,
+            "regressions": 4,
+            "net_change": 26,
+            "mean_accuracy_change": 0.1015625
+          },
+          "clock_gate": {
+            "repairs": 4,
+            "regressions": 16,
+            "net_change": -12,
+            "mean_accuracy_change": -0.046875
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 0,
+            "net_change": 4,
+            "mean_accuracy_change": 0.015625
+          },
+          "ewma_fast": {
+            "repairs": 50,
+            "regressions": 2,
+            "net_change": 48,
+            "mean_accuracy_change": 0.1875
+          },
+          "ewma_slow": {
+            "repairs": 4,
+            "regressions": 18,
+            "net_change": -14,
+            "mean_accuracy_change": -0.0546875
+          },
+          "last": {
+            "repairs": 76,
+            "regressions": 4,
+            "net_change": 72,
+            "mean_accuracy_change": 0.28125
+          },
+          "majority": {
+            "repairs": 2,
+            "regressions": 24,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          },
+          "uniform": {
+            "repairs": 116,
+            "regressions": 12,
+            "net_change": 104,
+            "mean_accuracy_change": 0.40625
+          },
+          "known_process_bayes": {
+            "repairs": 2,
+            "regressions": 24,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 254,
+          "total": 256,
+          "names": [
+            "majority"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 254,
+          "total": 256,
+          "accuracy": 0.9921875,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": 13
+      },
+      "markov_high_hazard": {
+        "candidate": {
+          "correct": 180,
+          "total": 256,
+          "accuracy": 0.703125,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 188,
+            "total": 256,
+            "accuracy": 0.734375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 174,
+            "total": 256,
+            "accuracy": 0.6796875,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 170,
+            "total": 256,
+            "accuracy": 0.6640625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 188,
+            "total": 256,
+            "accuracy": 0.734375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 148,
+            "total": 256,
+            "accuracy": 0.578125,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 166,
+            "total": 256,
+            "accuracy": 0.6484375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 174,
+            "total": 256,
+            "accuracy": 0.6796875,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 180,
+            "total": 256,
+            "accuracy": 0.703125,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 150,
+            "total": 256,
+            "accuracy": 0.5859375,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 202,
+            "total": 256,
+            "accuracy": 0.7890625,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 144,
+            "total": 256,
+            "accuracy": 0.5625,
+            "zero_scores": 16
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 186,
+            "total": 256,
+            "accuracy": 0.7265625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 4,
+            "regressions": 12,
+            "net_change": -8,
+            "mean_accuracy_change": -0.03125
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 16,
+            "regressions": 2,
+            "net_change": 14,
+            "mean_accuracy_change": 0.0546875
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 12,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "hcsn_slow": {
+            "repairs": 50,
+            "regressions": 20,
+            "net_change": 30,
+            "mean_accuracy_change": 0.1171875
+          },
+          "hcsn_equal": {
+            "repairs": 14,
+            "regressions": 14,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "clock_gate": {
+            "repairs": 24,
+            "regressions": 14,
+            "net_change": 10,
+            "mean_accuracy_change": 0.0390625
+          },
+          "unknown_bayes": {
+            "repairs": 18,
+            "regressions": 24,
+            "net_change": -6,
+            "mean_accuracy_change": -0.0234375
+          },
+          "ewma_fast": {
+            "repairs": 4,
+            "regressions": 12,
+            "net_change": -8,
+            "mean_accuracy_change": -0.03125
+          },
+          "ewma_slow": {
+            "repairs": 52,
+            "regressions": 20,
+            "net_change": 32,
+            "mean_accuracy_change": 0.125
+          },
+          "last": {
+            "repairs": 18,
+            "regressions": 40,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          },
+          "majority": {
+            "repairs": 56,
+            "regressions": 20,
+            "net_change": 36,
+            "mean_accuracy_change": 0.140625
+          },
+          "uniform": {
+            "repairs": 90,
+            "regressions": 38,
+            "net_change": 52,
+            "mean_accuracy_change": 0.203125
+          },
+          "known_process_bayes": {
+            "repairs": 18,
+            "regressions": 40,
+            "net_change": -22,
+            "mean_accuracy_change": -0.0859375
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 202,
+          "total": 256,
+          "names": [
+            "last"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 202,
+          "total": 256,
+          "accuracy": 0.7890625,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": false,
+        "original_required_net": -5
+      },
+      "double_switch": {
+        "candidate": {
+          "correct": 252,
+          "total": 256,
+          "accuracy": 0.984375,
+          "zero_scores": 0
+        },
+        "original_saved_methods": {
+          "clock_gate": {
+            "correct": 244,
+            "total": 256,
+            "accuracy": 0.953125,
+            "zero_scores": 0
+          },
+          "ewma_fast": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_mixed_sign_control": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "ewma_nonnegative_residual_erase_fast": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_erase_slow": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          },
+          "ewma_nonnegative_residual_reset_belief": {
+            "correct": 176,
+            "total": 256,
+            "accuracy": 0.6875,
+            "zero_scores": 0
+          },
+          "ewma_parent": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "ewma_slow": {
+            "correct": 160,
+            "total": 256,
+            "accuracy": 0.625,
+            "zero_scores": 0
+          },
+          "hcsn_equal": {
+            "correct": 234,
+            "total": 256,
+            "accuracy": 0.9140625,
+            "zero_scores": 0
+          },
+          "hcsn_fast": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_mixed_sign_control": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_both_reset_belief": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "hcsn_nonnegative_residual_erase_fast": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_erase_slow": {
+            "correct": 252,
+            "total": 256,
+            "accuracy": 0.984375,
+            "zero_scores": 0
+          },
+          "hcsn_nonnegative_residual_reset_belief": {
+            "correct": 172,
+            "total": 256,
+            "accuracy": 0.671875,
+            "zero_scores": 0
+          },
+          "hcsn_parent": {
+            "correct": 246,
+            "total": 256,
+            "accuracy": 0.9609375,
+            "zero_scores": 0
+          },
+          "hcsn_slow": {
+            "correct": 168,
+            "total": 256,
+            "accuracy": 0.65625,
+            "zero_scores": 0
+          },
+          "known_process_bayes": {
+            "correct": 256,
+            "total": 256,
+            "accuracy": 1.0,
+            "zero_scores": 0
+          },
+          "last": {
+            "correct": 212,
+            "total": 256,
+            "accuracy": 0.828125,
+            "zero_scores": 0
+          },
+          "majority": {
+            "correct": 123,
+            "total": 256,
+            "accuracy": 0.48046875,
+            "zero_scores": 14
+          },
+          "uniform": {
+            "correct": 128,
+            "total": 256,
+            "accuracy": 0.5,
+            "zero_scores": 256
+          },
+          "unknown_bayes": {
+            "correct": 250,
+            "total": 256,
+            "accuracy": 0.9765625,
+            "zero_scores": 0
+          }
+        },
+        "comparisons": {
+          "ewma_parent": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "ewma_nonnegative_residual": {
+            "repairs": 0,
+            "regressions": 0,
+            "net_change": 0,
+            "mean_accuracy_change": 0.0
+          },
+          "ewma_mixed_sign_control": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "hcsn_fast": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "hcsn_slow": {
+            "repairs": 84,
+            "regressions": 0,
+            "net_change": 84,
+            "mean_accuracy_change": 0.328125
+          },
+          "hcsn_equal": {
+            "repairs": 18,
+            "regressions": 0,
+            "net_change": 18,
+            "mean_accuracy_change": 0.0703125
+          },
+          "clock_gate": {
+            "repairs": 8,
+            "regressions": 0,
+            "net_change": 8,
+            "mean_accuracy_change": 0.03125
+          },
+          "unknown_bayes": {
+            "repairs": 4,
+            "regressions": 2,
+            "net_change": 2,
+            "mean_accuracy_change": 0.0078125
+          },
+          "ewma_fast": {
+            "repairs": 6,
+            "regressions": 0,
+            "net_change": 6,
+            "mean_accuracy_change": 0.0234375
+          },
+          "ewma_slow": {
+            "repairs": 92,
+            "regressions": 0,
+            "net_change": 92,
+            "mean_accuracy_change": 0.359375
+          },
+          "last": {
+            "repairs": 40,
+            "regressions": 0,
+            "net_change": 40,
+            "mean_accuracy_change": 0.15625
+          },
+          "majority": {
+            "repairs": 129,
+            "regressions": 0,
+            "net_change": 129,
+            "mean_accuracy_change": 0.50390625
+          },
+          "uniform": {
+            "repairs": 126,
+            "regressions": 2,
+            "net_change": 124,
+            "mean_accuracy_change": 0.484375
+          },
+          "known_process_bayes": {
+            "repairs": 0,
+            "regressions": 4,
+            "net_change": -4,
+            "mean_accuracy_change": -0.015625
+          }
+        },
+        "strongest_available_nonprivileged_saved_baseline": {
+          "correct": 250,
+          "total": 256,
+          "names": [
+            "unknown_bayes"
+          ]
+        },
+        "privileged_known_process_bayes": {
+          "correct": 256,
+          "total": 256,
+          "accuracy": 1.0,
+          "zero_scores": 0
+        },
+        "original_parent_gate_pass": true,
+        "original_required_net": -5
+      }
+    }
+  },
+  "original_twelve_gates": {
+    "hcsn": {
+      "static_iid": true,
+      "markov_iid": true,
+      "forced_iid": true,
+      "static_long_shift": true,
+      "markov_high_hazard": false,
+      "double_switch": true
+    },
+    "ewma": {
+      "static_iid": true,
+      "markov_iid": true,
+      "forced_iid": true,
+      "static_long_shift": true,
+      "markov_high_hazard": false,
+      "double_switch": true
+    }
+  },
+  "passed_quality_gate_count": 10,
+  "total_quality_gates": 12,
+  "numeric_qualification": {
+    "hcsn": {
+      "ambiguous_rows": 0,
+      "ideal_q_transfer_pass": true,
+      "reference_recomputations": 0,
+      "epsilon_exact": "5795789545137829/2535301200456458802993406410752",
+      "q_weight_l1_exact": "236657707/268435456",
+      "ideal_q_transfer_bound_exact": "1371618264006891610098103/680564733841876926926749214863536422912",
+      "maximum_readout_bound_exact": "3080106828727929408982817037420495885854909361182358924384562121417143332200025331669968263301562809307724767193701633617851335459186124355560023224081879242818585071938088308773181866979398911495728393876650045132569458197056771654255095049577454112160170663966293304629284302611284898971565154877385809315428385063606152461/455769356286871411757622020492034662665268599289546834831991541068014295986707829343571890804490857760665757452131735287013968772512332619975650509902663927424114229830793207197014708673168205826259528550845794108872650042381855212647299555863817272769222020487456884022936617982878460000118943209363777727951944564117047218529918441750528",
+      "criterion": "sufficient global uniform-q error transfer; ambiguity is not a proved decision change",
+      "scope": "Only the declared original twelve-hypothesis q model on the frozen 1536 rows"
+    },
+    "ewma": {
+      "ambiguous_rows": 0,
+      "ideal_q_transfer_pass": true,
+      "reference_recomputations": 0,
+      "epsilon_exact": "5795789545137829/2535301200456458802993406410752",
+      "q_weight_l1_exact": "241733587/268435456",
+      "ideal_q_transfer_bound_exact": "1401036996243265813562623/680564733841876926926749214863536422912",
+      "maximum_readout_bound_exact": "2907128141338273077797041609422301687695750532063776483240230831820672457054779415542745718423704443471782635938980373708499929899252815591417150794883839209543380336060238488324941554697697507560466947151559492330355032321647307219306875822471632099040760448874269072541231994528132579399195875425050959562794146600713186573/455769356286871411757622020492034662665268599289546834831991541068014295986707829343571890804490857760665757452131735287013968772512332619975650509902663927424114229830793207197014708673168205826259528550845794108872650042381855212647299555863817272769222020487456884022936617982878460000118943209363777727951944564117047218529918441750528",
+      "criterion": "sufficient global uniform-q error transfer; ambiguity is not a proved decision change",
+      "scope": "Only the declared original twelve-hypothesis q model on the frozen 1536 rows"
+    }
+  },
+  "qualification": {
+    "hcsn": {
+      "original_guard_pass": true,
+      "original_six_quality_gates_pass": false,
+      "new_field_ideal_q_transfer_pass": true,
+      "isolated_stage_readout_restore_pass": true,
+      "quality_adoption_eligible": false,
+      "production_adopted": false
+    },
+    "ewma": {
+      "original_guard_pass": true,
+      "original_six_quality_gates_pass": false,
+      "new_field_ideal_q_transfer_pass": true,
+      "isolated_stage_readout_restore_pass": true,
+      "quality_adoption_eligible": false,
+      "production_adopted": false
+    }
+  },
+  "restoration": {
+    "hcsn": {
+      "generation": "2",
+      "restore_confirmed": true,
+      "target_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+      "parent_sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+      "target_equals_parent": true,
+      "canary_intact": true,
+      "target_address": "136791689579424",
+      "pending_phase": null,
+      "exact_parent_probe_restored": true
+    },
+    "ewma": {
+      "generation": "2",
+      "restore_confirmed": true,
+      "target_sha256": "34ab9a89305be149b0f6ef73bc2b65a68261d66ffa68f72c11f96aa89fb22e6c",
+      "parent_sha256": "34ab9a89305be149b0f6ef73bc2b65a68261d66ffa68f72c11f96aa89fb22e6c",
+      "target_equals_parent": true,
+      "canary_intact": true,
+      "target_address": "136791689578592",
+      "pending_phase": null,
+      "exact_parent_probe_restored": true
+    }
+  },
+  "always_restore_pass": true,
+  "production_adoptions": 0,
+  "historical_strict_v5_status": "FAILED",
+  "historical_360_seconds_status": "CLOSED_FAILED",
+  "baseline_scope": "Original saved scores; no new full-panel parent replay or new baseline model calls",
+  "new_ablation_scope": "None; original saved terminal ablations are reported as historical baselines only",
+  "numeric_scope": "New field sufficient q-error transfer; no population/true-environment posterior guarantee",
+  "ndu_scope": "No NDU objective evaluation or native NDU call in this task",
+  "runtime_import_internal_RNG_activity": "NOT_INSTRUMENTED",
+  "total_new_head_readout_equivalents": 3784,
+  "total_new_row_dot_equivalents": 7568,
+  "measured_environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy_distribution": "2.3.5",
+    "selected_cpu": 0,
+    "parent_pid": 1084007,
+    "parent_executable": "/usr/bin/python3.14",
+    "parent_argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/supervise_endpoints_once.py",
+      "--freeze",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/SOURCE_FREEZE.json",
+      "--freeze-sha256",
+      "6188bbbfd822db458740f408d10d62d4af033b7ce80b3b025e227810196ae437",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-endpoints-bd719729-20261231-r1/ROOT_ADMISSION.json",
+      "--admission-sha256",
+      "331288ce382703ef98cfeb93d9936cb4f8b40b0dcc5cf4fedb3f2a26ba35c75a"
+    ],
+    "mem_available_bytes": 95783211008,
+    "free_disk_bytes": 45980356608
+  },
+  "elapsed_before_result_fsync_seconds": 0.4771796679997351,
+  "rusage": {
+    "user_cpu": 0.410653,
+    "system_cpu": 0.03635,
+    "maxrss_kib": 79276
+  }
+}
