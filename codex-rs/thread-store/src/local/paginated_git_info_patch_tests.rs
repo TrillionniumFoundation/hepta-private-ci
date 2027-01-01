@@ -69,12 +69,13 @@ async fn combined_literal_patch_fills_paginated_git_fields_after_an_explicit_cle
         .expect("combined metadata update")
         .expect("updated thread");
     assert_eq!(
-        result.git_info,
-        Some(GitInfo {
+        serde_json::to_value(&result.git_info).expect("serialize updated Git info"),
+        serde_json::to_value(Some(GitInfo {
             commit_hash: Some(codex_git_utils::GitSha::new("literal-sha")),
             branch: Some("literal-branch".to_string()),
             repository_url: Some("literal-origin".to_string()),
-        })
+        }))
+        .expect("serialize expected Git info")
     );
     let actual = runtime.get_thread(id).await.unwrap().unwrap();
     assert_eq!(
