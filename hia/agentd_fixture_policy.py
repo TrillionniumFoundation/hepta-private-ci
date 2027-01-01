@@ -64,7 +64,7 @@ SOURCES = {
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs":
         "69443b933fdf99e821fb00ae429f48b2425391e05e3e4aac923081489fdd17b5",
     "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs":
-        "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5",
+        "a07855e66ce9e94ad23f54a1a13beffd5201302e458d2bd2f9638b55f9b7e587",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_supervisor.rs":
         "24dcba999e150f532c433b37337a669bb1f969c41e5316e6a2673ac110179637",
 }
