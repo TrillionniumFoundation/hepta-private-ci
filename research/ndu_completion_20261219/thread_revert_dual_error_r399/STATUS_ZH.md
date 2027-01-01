@@ -1,0 +1,10 @@
+# 发布状态
+
+三文件源码修复已提交0ca2c72e2a93313f750a509b35462f87692d2e68，125 additions / 6 deletions。
+原始完整审阅包9c6681bc8d921113cee68bb1879384a00d56608f保留于Library完整归档：
+Hepta_NDU_R398_Actual_and_R399_Source.private.zip，SHA256 d989dbd32ae4b22763c47296f5a89f6488ff7899676f1521887af2472fc5ccd0。
+root审阅7b7f2aaaa87a73b753e7e782627ce6ffb2ad271f；完整发布回执0ce22f0e8e3a21c87c66952387d03252c9fd2a76。
+发布前核对3个当前前像与11份未改合同，逐文件全字读取；发布后确认远端ref与完整文件身份。
+下面保留的AUTHOR报告描述其制作时的SOURCE_ONLY状态。当前源码已经远端发布，普通Rust TEST/FIX/FMT仍UNRUN。
+新回归采用一处非法header造成两个阶段错误；未声称两个独立物理故障。
+canonical新增覆盖信用为0，正式2031/3898。

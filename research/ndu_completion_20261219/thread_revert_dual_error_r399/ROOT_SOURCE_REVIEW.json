@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.r399-thread-dual-error-root-review.v1",
+  "status": "SOURCE_ONLY_ACCEPTED_FOR_RESEARCH_BRANCH",
+  "source_packet": "9c6681bc8d921113cee68bb1879384a00d56608f",
+  "fixed_source_parent": "711b17178ac2beb5e5a6118c501c8f9c44666221",
+  "expected_new_parent": "24aabe018bb0bbf1bc9b8d4e1b68f304321d2b94",
+  "whole_member_pin_checks": 56,
+  "patch_reconstructions": [
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "passed": true
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_revert.rs",
+      "passed": true
+    },
+    {
+      "path": "codex-rs/app-server/README.md",
+      "passed": true
+    }
+  ],
+  "read_scope": [
+    "Complete patch, author analysis, regression design and normal gate plan",
+    "Complete final thread_revert integration test file",
+    "Complete thread_revert_response and reload_paginated_thread source context",
+    "Complete RPC error types and local revert implementation",
+    "Exact read_thread error wrappers and unknown history-mode rejection",
+    "Complete rollout path resolver; shutdown and recorder-write context"
+  ],
+  "finding": "The old reload await question-mark returns before revert_result is inspected when both fail. Preserve runtime reload then match both complete RPC Results.",
+  "expected_branches": {
+    "both_ok": "original response",
+    "revert_only": "original revert error",
+    "reload_only": "original reload error",
+    "both_err": "revert code/message with complete nested revertError/reloadError"
+  },
+  "regression_scope": "One invalid persisted header causes two actual stage errors through the public JSON-RPC boundary; not two independent physical failures.",
+  "resources_and_semantics": "No altered permission, timeout, retries, dependency or reload side-effect order.",
+  "ordinary_rust_gates": "UNRUN: exact snapshot TEST then FIX then FMT; no post-format tests.",
+  "coverage_new_credit": 0,
+  "checks_not_candidate_execution": true
+}

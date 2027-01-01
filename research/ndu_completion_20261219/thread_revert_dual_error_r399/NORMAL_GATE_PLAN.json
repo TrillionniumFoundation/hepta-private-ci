@@ -1,0 +1,96 @@
+{
+  "schema": "source_only_normal_gate_plan_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "711b17178ac2beb5e5a6118c501c8f9c44666221",
+  "status": {
+    "source_review": "SOURCE_ONLY",
+    "rust_compile": "UNRUN",
+    "rust_tests": "UNRUN",
+    "fix": "UNRUN",
+    "fmt": "UNRUN",
+    "candidate_AST": "UNRUN",
+    "H_calls": 0,
+    "model_calls": 0,
+    "ordinary_ref_writes": 0
+  },
+  "cwd": "<isolated-complete-checkout>/codex-rs",
+  "prepare": [
+    "Use a complete isolated checkout at base_commit, validate all three full before images plus the recorded manifests, lock, rules and normal entry scripts.",
+    "Apply exactly COMPLETE.patch as a reviewable dirty difference; original normal formatter discovers the two changed Rust files. Preserve the API README change as well.",
+    "Keep existing toolchain/features/lock/sandbox/default retries/timeouts and dependencies. Retain full stdout/stderr and real terminal result; do not reuse unrelated prior gate results."
+  ],
+  "sequence": [
+    {
+      "id": "TEST",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-app-server"
+      ],
+      "depends_on": "exact source admission"
+    },
+    {
+      "id": "FIX",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-app-server"
+      ],
+      "depends_on": "TEST succeeded"
+    },
+    {
+      "id": "FMT",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "depends_on": "FIX succeeded"
+    }
+  ],
+  "no_test_after_fix_or_fmt": true,
+  "default_test_entry": {
+    "unix": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py -p codex-app-server",
+    "nextest_argv": [
+      "cargo",
+      "nextest",
+      "run",
+      "--no-fail-fast",
+      "-p",
+      "codex-app-server"
+    ],
+    "profile": "local inherits default",
+    "default_retries": 1,
+    "default_slow_timeout": {
+      "period": "30s",
+      "terminate_after": 2
+    },
+    "overrides": "Entire original nextest.toml retained, including existing app-server/test overrides; no added or weakened selector."
+  },
+  "prerequisites": {
+    "rust": "1.96.0",
+    "tools": [
+      "just",
+      "Python as chosen by justfile",
+      "cargo",
+      "cargo-nextest",
+      "rustfmt",
+      "clippy"
+    ],
+    "fixture": "Existing TestAppServer binary discovery and automatic exec environment, plus existing loopback mock Responses server. No external provider/science invocation authorized here.",
+    "added_dependencies": [],
+    "modified_dependencies": [],
+    "bazel": "Existing BUILD.bazel preserved, including binary prerequisites and long integration-test timeout; Bazel execution UNRUN.",
+    "schema": "No protocol struct or schema shape change; existing JSONRPCErrorError.data is Option<serde_json::Value>. README explains the dual-error data semantics."
+  },
+  "regressions": {
+    "new_public_json_rpc_tests": 1,
+    "strengthened_existing_tests": 1,
+    "unchanged_existing_active_turn_test": 1,
+    "execution": "UNRUN"
+  },
+  "broader_workspace_gate_required": false,
+  "reason": "Only app-server implementation/tests/API README changed. Root may bind a wider combined snapshot, but all its TEST stages must precede any FIX/FMT.",
+  "failure_policy": "Retain the first real failure and complete logs; stop dependent gates, do not filter, change features, rewrite locks, weaken sandbox or extend existing test deadlines."
+}
