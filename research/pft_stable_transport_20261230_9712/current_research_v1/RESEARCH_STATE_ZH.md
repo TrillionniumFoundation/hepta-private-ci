@@ -1,6 +1,8 @@
-# 当前研究状态：固定Cell门控真实88前向通过；局部场与精确编码推进
+# 当前研究状态：真实Cell门控通过；追加几何已执行，连续场证明与HIA索引推进
 
 ## 最新结论
+
+[Append-only几何的唯一实际资格](../append_only_cell_geometry_qualification_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成24次API调用，10次正常返回、14次指定拒绝，321断言及139项Root后验核查通过。10592次主要操作；单科学子进程CPU0.048199秒、RSS21016KiB。全部是明示合成控制，0模型/旧query/生产CAS，不能升级为活动模型采纳。
 
 [原冻结Cell门控的真实完整模型实验](../cell_gated_native88_actual_v1/ACTUAL_RESULTS_V1_ZH.md)已完成并正常COLLECTED/释放资源：88/88前向、1136输入位置，六科学门全部通过，12目标单位margin、64完整父词表逐位保持、4条真实递归EOS及76字段父恢复。Root已存记录193项核查通过；原ZIP在ROG完整收取，Git全字节分块搬运仍单列推进。新12-Cell闭式候选和6528B精确因子编码也已完成构造，尚需其自己的native验证。
 
@@ -122,3 +124,21 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 [140条真实raw-F32准备](../hia_q16_gate140_prepared_v1/README_ZH.md)完成：原71680B query、216项已存SHA绑定、12384B biased-u64门体，3.67MB workload全文Git回读。未运行140门、VM或native；当前artifact profile仅给出一个允许capture根的摘要而不提供路径，host/path保持null，未猜路径或改配置。另准备合法inline边界资格以验证完整Core机器执行，不能将其称140原数据验证。
 
 [Typed-owner研究接口](../field_owner_binding_v1/DESIGN_AND_INTERFACE_MAP_V1_ZH.md)已形成纯stdlib源码，绑定完整field generation/lease/原pending/发布CAS/Outcome引用，并明确当前生产Q24最多16动作与研究F32/50304词表的类型差异。该包尚未import/执行或生产采纳；结构检查通过也不生成authority/durability/native/adoption事实。真实owner记录缺口保留为null。
+
+## 新增：保持全部旧支持的追加条件与实际资格
+
+[完整证明及源码](../append_only_cell_geometry_v1/THEORY_AND_SCOPE_V1_ZH.md)给出D>Ri+R且(D−Ri−R)²>4RiR的无平方根严格闭球分离判据、至多57轮的最大整数平方半径搜索、R+1阻断见证和同批新新冲突检查。旧条目顺序和字节合同保持；支持内逐点保持来自证明，24项合成资格验证实现及拒绝路径。
+
+当前固定12项factor codec仍要求R>0，HIA仍固定12项且R≤2^55。几何上合法的R0或第13项不能直接发给旧decoder。正在设计明确的新版本；原V1及所有已执行候选保持原样。生成局部提议可以独立，发布完整generation仍须真实owner原子CAS。
+
+## 新增：连续场逼近的条件性构造
+
+[连续参数场推导](../continuous_parameter_field_v1/THEORY_V1_ZH.md)已获[独立完整数学审阅](../continuous_parameter_field_static_peer_v1/STATIC_MATHEMATICAL_PEER_V1_ZH.md)。固定非零特征下界m、连续目标g及r/2覆盖，局部rank-one代表经cardinal混合和零延拓给出输出误差ωg(r)+Gr/m、参数场误差ωg(r)/m+Gr/m²及能量收敛；中心精确插值。绝对patch必须扣除重复父项，完整词表执行误差、量化合法域与原中心条件均已明确补入。
+
+这是待实现的新混合场，不是既有hard gate运行结果。有限样本不提供未知连续模或覆盖外正确性，固定Q16不能凭半径趋零实现任意精度；旧hard场加连续残差也不会自动消除旧跳变。已有12patch native仍需自己的实际验收。
+
+## 新增：HIA索引与完整门的有限执行
+
+[新索引Core](../hia_indexed_cell_gate_prepared_v1/THEORY_AND_ABI_V1_ZH.md)返回0父、1..12具体Cell、13非法query父fallback、14非法body拒绝、15分配失败拒绝，已通过[完整独立静态审阅](../hia_indexed_cell_gate_static_peer_v1/STATIC_REVIEW_V1_ZH.md)。它有4函数/21块/137注册op，尚未获得新模块的VM/native通过，不能沿用旧布尔gate成功当作执行证据。
+
+[原未改布尔完整gate的两例inline资格](../hia_q16_gate_inline2_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)已完成正常8阶段链，服务原measurements中4VM+4native均返回预期[1]/[0]、buffer不变，完整retained与二进制保全仍在推进。它验证−128/+128与获准R=2^55边界，不是140条真实数据或全输入机器证明。140原数据的capture根路径仍未获得，不猜路径、不改profile。

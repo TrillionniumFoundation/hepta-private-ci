@@ -1,0 +1,43 @@
+{
+  "schema": "pft.append-only-q16-qualification-source-freeze.v1",
+  "status": "source_only_pending_Root_review_and_unique_admission",
+  "core_original_blob": "747019ee86a54d5c9be557ea9c76b1775d4c2c2a",
+  "files": [
+    {
+      "path": "qualify_append_geometry.py",
+      "bytes": 41674,
+      "sha256": "7948ba9a396f8c79b6af846c130a1ff6a291e7337fc182424d29e9e59d208cc9"
+    },
+    {
+      "path": "pinned/append_geometry.py",
+      "bytes": 14896,
+      "sha256": "72265114a911bccc5b219481747ea9888d2acc27a61bb5476ac76b1cfb19f2ee"
+    },
+    {
+      "path": "PROTOCOL_V1.json",
+      "bytes": 6924,
+      "sha256": "4ee0c48d8b3633fedd31a7ff44abcc675df3e2441b1a4eb0d4830a3c4885d72e"
+    },
+    {
+      "path": "REVIEW_NOTES_V1_ZH.md",
+      "bytes": 2864,
+      "sha256": "0a7b27bab178dafd51ba70ff18763aa0ba9faf4a0b20be08edc451506838b038"
+    }
+  ],
+  "execution": {
+    "Python_import": 0,
+    "AST_compile": 0,
+    "harness": 0,
+    "core_calls": 0,
+    "model": 0,
+    "HIA": 0,
+    "old_suite": 0,
+    "commit_or_ref": 0
+  },
+  "new_qualification_expected_not_observed": {
+    "calls": 24,
+    "returns": 10,
+    "rejections": 14
+  },
+  "notes": "Embedded core bytes unchanged. Only a future admitted harness run may compile/exec them; metadata authoring/readback is not qualification."
+}

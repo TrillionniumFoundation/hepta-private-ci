@@ -1,0 +1,122 @@
+{
+  "schema": "pft.append-only-q16-preparation-protocol.v1",
+  "status": "source_only_no_execution_authorized_or_performed",
+  "scope": {
+    "dimensions": 128,
+    "old_nonempty": true,
+    "total_cells_max": 64,
+    "additions_per_batch_max": 2,
+    "coordinate_abs_max": 16777216,
+    "squared_radius_max": "144115188075855872",
+    "existing_hia_squared_radius_cap": "36028797018963968",
+    "source_is_deployed_ABI": false,
+    "patch_bytes": 1536,
+    "patch_payloads_read": 0,
+    "model_calls": 0,
+    "gate_queries": 0,
+    "old_data_reads": 0
+  },
+  "entrypoints": [
+    "propose(state_raw:bytes,request_raw:bytes,trace:empty dict)",
+    "prepare_append(state_raw:bytes,proposal_raws:list[bytes],trace:empty dict)"
+  ],
+  "invariants": [
+    "all old cells remain identical in order and value",
+    "same context and exact predecessor commitment",
+    "strict real closed-ball separation of every old-new and new-new pair",
+    "no automatic shrink, retry, winner selection, storage or CAS",
+    "prepared successors carry no production authority or invented Outcome",
+    "zero-radius remains unsupported by the current factor codec"
+  ],
+  "bounds": {
+    "per_raw_bytes": 262144,
+    "max_input_bytes_per_call": 786432,
+    "output_bytes": 262144,
+    "json_depth": 8,
+    "json_nodes": 10000,
+    "json_array": 128,
+    "json_object": 16,
+    "json_string": 256,
+    "max_binary_iterations": 57,
+    "max_explicit_operations": 1200000,
+    "max_operation_result_bits": 128,
+    "analytical_max_explicit_operations": {
+      "state_validation": 788256,
+      "propose": 814252,
+      "prepare_append": 788272
+    },
+    "excludes_from_operation_count": [
+      "JSON/schema",
+      "hashing",
+      "metadata counters",
+      "memory operations",
+      "Python integer internals"
+    ],
+    "cpu_seconds_observed": null,
+    "rss_bytes_observed": null
+  },
+  "planned_only_controls": [
+    {
+      "id": "zero_only_clearance",
+      "old": "c=0,R=1",
+      "new": "c=2",
+      "expected": "max_real radius 0; zero mode also valid; current factor codec remains incompatible"
+    },
+    {
+      "id": "strict_tangency",
+      "old": "c=0,R=1",
+      "new": "c=3",
+      "expected": "max_real radius 3; radius 4 fails strict separation"
+    },
+    {
+      "id": "center_inside_or_boundary",
+      "old": "c=0,R=1",
+      "new": "c=0 or c=1",
+      "expected": "reject CENTER_IN_OLD_CLOSED_SUPPORT"
+    },
+    {
+      "id": "empty_state",
+      "old": "empty",
+      "expected": "reject NONEMPTY_STATE_CAP; no fabricated unrestricted maximum"
+    },
+    {
+      "id": "concurrent_conflict",
+      "old": "c=0,R=1",
+      "new": "c=3 maxR3 and c=5 maxR15",
+      "expected": "separate proposals valid; joint batch rejects NEW_NEW_SUPPORT_CONFLICT; predecessor bytes unchanged"
+    },
+    {
+      "id": "concurrent_zero",
+      "old": "c=0,R=1",
+      "new": "c=3 R0 and c=5 R0",
+      "expected": "two additions prepared atomically, with fresh generation but no actual CAS"
+    },
+    {
+      "id": "same_center",
+      "old": "c=0,R=1",
+      "new": "two c=3,R0 with different IDs/patch references",
+      "expected": "new-new conflict even radius zero"
+    },
+    {
+      "id": "identity_rejections",
+      "expected": "stale state digest/generation, mismatched context, duplicate IDs and max witness forgery reject before any successor return"
+    },
+    {
+      "id": "real_vs_lattice",
+      "old": "c=(0,0),R=3",
+      "new": "c=(3,1)",
+      "expected": "max_real R2; R3 rejected by real-ball policy although lattice supports are disjoint"
+    },
+    {
+      "id": "coordinate_extrema",
+      "old": "all -2^24,R0",
+      "new": "all +2^24",
+      "expected": "D=2^57; max_real R=2^57-1; at most57 iterations; existing HIA radius-cap flag false"
+    }
+  ],
+  "planned_control_interpretation": "All unlisted coordinates are zero. These are handwritten expected values, not observed test results. No test module or extra suite was executed.",
+  "qualification_next_step": "Root must review final source and this plan before choosing a single bounded qualification. Do not import/execute merely to prepare the artifact.",
+  "failure_contract": "Ordinary exceptions preserve admitted/returned/validated work in caller trace when writable. Process kill or resource exhaustion may prevent complete trace. Never claim a successor was committed.",
+  "hash_semantics": "Research canonical state SHA256 only. No deployed Rust wire, authentication, lease or ledger claim.",
+  "native_boundary": "No proof of model hidden reachability, logits, native kernel, global quality, or independent samples."
+}

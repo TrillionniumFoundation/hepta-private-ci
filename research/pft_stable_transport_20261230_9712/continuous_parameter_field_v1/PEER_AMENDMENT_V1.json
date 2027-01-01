@@ -1,0 +1,32 @@
+{
+  "schema": "pft.continuous-field.peer-amendment.v1",
+  "reviewed_draft_blob": "7e5110f742470ac848d6eec8e3c23d5728585f39",
+  "reviewed_draft_sha256": "9ebdace87307a47054439a45af886699cc07926c1a784410d5368f9dda9f1119",
+  "peer_report_blob": "ece7d59ba8fe451bf1c4bf81a6e36629c8ebcc5e",
+  "current_blob": "b137446d36ec307f82c25aa7c5e21e9d18e565db",
+  "current_sha256": "519363fe3f0501bd41d31f445cdfcffe6f4b1d52ba1ef67ee43e184365c6b4e0",
+  "changes": [
+    {
+      "from": "由于β_i=τ α_i≥0、Σβ_i≤1，额外输出误差≤e||h||≤eH。",
+      "to": "由于β_i=τ α_i≥0、Σβ_i≤1，额外输出误差≤e||h||≤eH。存储的是绝对patch时，实际对应的理想混合为(1−Σ_iβ_i)P+Σ_iβ_i(P+U_i+E_i)，避免把父P重复加入每个Cell。"
+    },
+    {
+      "from": "要保持正margin，需ε<γ/2；",
+      "to": "这里的η_exec必须覆盖完整词表，包括可编辑行之外的坐标；或者另行证明同一hidden与同一机器图下这些坐标原字节不变，再令该部分误差为零。要保持正margin，需ε<γ/2；"
+    },
+    {
+      "from": "只要量化后的覆盖仍保证τ=1、量化中心彼此不同，(1)可相应改为",
+      "to": "此量化构造的U_i仍由原始实特征中心h_i及g(h_i)计算，量化值只参与路由权重；不能悄悄把U_i中的h_i换成量化中心。只要量化后的覆盖仍保证τ=1、量化中心彼此不同，(1)可相应改为"
+    },
+    {
+      "from": "新目标的g需相对于W_old(h)h定义；",
+      "to": "这里连续的是新增残差场U_r；如果W_old本身含hard-gate跳变，W_old+U_r并不因此成为全域连续场。新目标的g需相对于W_old(h)h定义；"
+    },
+    {
+      "from": "此量化构造的U_i仍由原始实特征中心h_i及g(h_i)计算，",
+      "to": "这一量化版本要求K及全部中心均在量化合法域内，且没有额外clipping或非法fallback改变覆盖。此量化构造的U_i仍由原始实特征中心h_i及g(h_i)计算，"
+    }
+  ],
+  "reverse_changes_recover_original_utf8": true,
+  "math_formulas_or_experiments_changed": false
+}

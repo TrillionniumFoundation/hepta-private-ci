@@ -1,0 +1,217 @@
+{
+  "schema": "pft.append-only-q16-qualification-protocol.v1",
+  "status": "prepared_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_core": {
+    "blob": "747019ee86a54d5c9be557ea9c76b1775d4c2c2a",
+    "bytes": 14896,
+    "sha256": "72265114a911bccc5b219481747ea9888d2acc27a61bb5476ac76b1cfb19f2ee",
+    "source_bytes_unchanged": true,
+    "embedded_base64": true,
+    "hash_check_before_compile_and_exec": true,
+    "core_constants_not_overridden": true
+  },
+  "environment": {
+    "target": "ROG standard-library Python, separate Root admission required",
+    "processes": 1,
+    "child_processes_created_by_harness": 0,
+    "proposed_external_limits": {
+      "cpu_soft_seconds": 5,
+      "cpu_hard_seconds": 6,
+      "address_space_bytes": 134217728,
+      "cpu_affinity_count": 1,
+      "wall_seconds": 15,
+      "supervisor_timeout_seconds": 30
+    },
+    "interpreter_binding": "Root must preserve actual executable/version from the one normal H process; no local execution substituted",
+    "proposed_command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-c",
+      "<exact qualify_append_geometry.py UTF-8 text>"
+    ],
+    "stdin_bytes": 0,
+    "files_written_by_harness": 0,
+    "explicit_input_files_read": 0
+  },
+  "boundaries": {
+    "api_call_cap": 32,
+    "expected_calls": 24,
+    "expected_returns": 10,
+    "expected_GeometryError_rejections": 14,
+    "per_call_operations": 2048,
+    "total_operations": 65536,
+    "per_call_binary_iterations": 57,
+    "stdout_bytes": 131072,
+    "hard_operation_guard": "A scoped sys.setprofile callback checks the pinned core op code object's call entry before each primitive. It refuses a third-party trace, per-call >=2048 or total >=65536 before that op executes. Original op/globals/bit/work constants are not replaced.",
+    "guard_accounting": "Guard invocations are separately reported; they are not counted as core primitives. Complete ordinary calls require guard_checks==core operations_attempted==admitted==returned==validated.",
+    "fixed_case_analytical_bounds": "Every state has one old Cell. The longest max search has 1024 explicit operations; a generic two-proposal merge in this fixture class has at most1189. Each is below2048. At most24*2048=49152 admitted operations can arise in the fixed list;65536 is an independent safety cap.",
+    "excludes_from_major_work": "JSON, SHA, base64, compile/import, metadata arithmetic, assertions, profiling and Python internals are included in observed body/whole-process cost but not the geometry primitive ledger"
+  },
+  "source_of_inputs": {
+    "all_synthetic": true,
+    "coordinate_dim": 128,
+    "baseline_generation": "7",
+    "zero_padding_except_extreme": true,
+    "test_only_digest_prefix": "TEST_ONLY_NOT_A_PRODUCTION_REFERENCE::",
+    "declared_patch_bytes": 1536,
+    "no_patch_payload_created_or_hash_claimed": true,
+    "no_old_model_or_query_or_patch_read": true,
+    "no_actual_identity_forged": true,
+    "checkpoint_reads": 0
+  },
+  "cases": [
+    [
+      "01_c2_max_zero",
+      "propose",
+      "return R0"
+    ],
+    [
+      "02_c2_zero",
+      "propose",
+      "return R0"
+    ],
+    [
+      "03_c3_max_three",
+      "propose",
+      "return R3"
+    ],
+    [
+      "04_tangent_radius_four",
+      "prepare_append",
+      "NEW_OLD_SUPPORT_CONFLICT"
+    ],
+    [
+      "05_center_inside",
+      "propose",
+      "CENTER_IN_OLD_CLOSED_SUPPORT"
+    ],
+    [
+      "06_center_boundary",
+      "propose",
+      "CENTER_IN_OLD_CLOSED_SUPPORT"
+    ],
+    [
+      "07_empty_state",
+      "propose",
+      "NONEMPTY_STATE_CAP"
+    ],
+    [
+      "08_c5_max_fifteen",
+      "propose",
+      "return R15"
+    ],
+    [
+      "09_concurrent_max_conflict",
+      "prepare_append",
+      "NEW_NEW_SUPPORT_CONFLICT"
+    ],
+    [
+      "10_c3_zero",
+      "propose",
+      "return R0"
+    ],
+    [
+      "11_c5_zero",
+      "propose",
+      "return R0"
+    ],
+    [
+      "12_two_zero_success",
+      "prepare_append",
+      "return two additions, old tuple unchanged, generation7->8"
+    ],
+    [
+      "13_same_center_different_patch",
+      "prepare_append",
+      "NEW_NEW_SUPPORT_CONFLICT"
+    ],
+    [
+      "14_stale_digest",
+      "prepare_append",
+      "STALE_BASE_STATE"
+    ],
+    [
+      "15_stale_generation",
+      "prepare_append",
+      "STALE_BASE_GENERATION"
+    ],
+    [
+      "16_context_mismatch",
+      "prepare_append",
+      "CONTEXT_MISMATCH"
+    ],
+    [
+      "17_old_id",
+      "prepare_append",
+      "DUPLICATE_CELL_ID"
+    ],
+    [
+      "18_forged_max_radius_two",
+      "prepare_append",
+      "MAXIMALITY_POSTCHECK"
+    ],
+    [
+      "19_unknown_max_witness",
+      "prepare_append",
+      "MAXIMALITY_BLOCKER_ID"
+    ],
+    [
+      "20_zero_mode_positive_radius",
+      "prepare_append",
+      "ZERO_MODE"
+    ],
+    [
+      "21_real_class_max_two",
+      "propose",
+      "old R3/new(3,1): return R2"
+    ],
+    [
+      "22_lattice_safe_but_real_overlap",
+      "prepare_append",
+      "NEW_OLD_SUPPORT_CONFLICT"
+    ],
+    [
+      "23_coordinate_extrema",
+      "propose",
+      "return R144115188075855871,57iterations,HIAcapfalse"
+    ],
+    [
+      "24_extreme_append",
+      "prepare_append",
+      "return generation8 and HIAcapfalse"
+    ]
+  ],
+  "records": {
+    "every_call": "name, entry, expected error, before/after input byte identities, complete returned object including trace OR exact GeometryError plus complete trace; timing snapshot and validation status",
+    "errors": "Unexpected ordinary error stops remaining calls and retains all accumulated records. No retry or replacement case.",
+    "output_failure": "One stdout write and flush only. A failed or oversized final serialization is not a qualification success; compact failure may report that complete records could not be preserved.",
+    "catastrophic_failure": "Process kill or unwritable memory/stdio can prevent a complete report. External terminal/raw logs remain required; do not infer unrecorded completed calls."
+  },
+  "acceptance": [
+    "authoritative normal process exit0",
+    "stdout complete <=131072B and report status passed",
+    "24 attempted/invoked/validated,10 returns,14 exact expected GeometryError rejections",
+    "all input bytes/SHA unchanged",
+    "all call/operation/binary/trace gates pass",
+    "zero model/native/HIA/production-CAS authority and no actual patch payloads",
+    "full source and request identities preserved by Root"
+  ],
+  "cost_boundary": {
+    "body_timing": "starts before embedded source verification; snapshot ends before final JSON encoding/stdout write/flush",
+    "whole_process_cost": "must come from external supervisor",
+    "rss_in_child_report": null
+  },
+  "execution_performed": {
+    "harness_compile": 0,
+    "harness_run": 0,
+    "core_compile": 0,
+    "core_run": 0,
+    "API_calls": 0,
+    "model": 0,
+    "HIA": 0,
+    "old_suites": 0,
+    "ref_or_commit": 0
+  }
+}
