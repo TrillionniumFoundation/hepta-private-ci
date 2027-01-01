@@ -1,0 +1,32 @@
+# R395 返回值留存与 bit 范围：独立窄补充审阅
+
+## 结论
+
+最小后继源码接受；没有发现新的固定菜单阻断。已完整读新qualifier253行、SPEC及41行差分，并独立按旧原文精确重建两个改动文件，结果逐字相同。候选未import/AST/执行；0H/Rust/model/provider/refs，旧SOURCE_ONLY原件和原独审不覆盖。
+
+本补充基于主审d5eee601bc20d6c66797540eeb3fe5281e327fbb与完整包cab4be309a1006bc1e078e85e6da6b3fbde86704。新qualifier：15224 B / 1c45f1fc5f131a4402fceaa9fd7cd7d43c8c2642aa233d6a287b16601cd8a1e0；SPEC：3108 B / fa5744771113ebe67c79b3eef04655d4ff6b1a87a3515112cb9bbf7e7cb346c5；diff：3037 B / 021abe8469c00af9adc801ebd82262900e462dcd25165db1325b5448686e73c4。
+
+## 返回值的真实顺序
+
+call在调用前建立candidate_calls行，初值returned_value=None、returned_value_recorded=False。function正常返回后先增加calls_returned，再把asdict(result)保存至该行，随后置recorded=True，之后才检查“原本是否要求拒绝”和journal COMPLETE。reducer/evaluator/bound的所有字面与独立参考断言都发生在call返回之后。因此原来的对照失败窗口已闭合：正常dataclass返回值会先留下精确字段，再由原断言使资格失败，不把失败改成接受。
+
+三类正常返回分别Moments、Evaluation、DifferenceBound，均为固定、有限字段dataclass；其Fraction/tuple内容经asdict后仍由未变owner的exact_value保留整数分子分母，而非转float或preview。若asdict本身因资源/类型等失败，recorded仍False，calls_returned反映API已经返回，外层原FAILED路径保留；不能把recorded=False解释成没有运行API。
+
+预期ValueError拒绝仍在except分支，消息/REFUSED检查与15个计数均原字不变，不伪造returned对象。非法输入意外正常返回时，同样在“invalid input accepted”拒绝前保存其正常dataclass结果。
+
+## 算法、菜单和资源合同
+
+独立字面重建确认qualifier只有两个块变化：初始化call_row和正常返回后留存。8 law、27 evaluation、7 risk参考、3 bound/10比较、15拒绝、3 profile、53进入/38正常返回均未改。模块的Work算术、循环、常数及所有公式完全未改，纸面1084次成功受检算术预测保留；新增asdict复制是证据保留开销，未算成候选Work运算或实际运行成绩。
+
+SPEC将256bit明确为接纳输入和受检结果的界，注明临时值/拒绝结果检查前可更大，已关闭旧措辞歧义。不改变MAX_BITS、8192工作界或owner资源数值。返回值多保存一份仍受未变RESULT2MiB逻辑界与owner AS256MiB；本审阅没有跑实际大小/时间，不提前断言实际资源PASS。
+
+## 未变原文的独立当前核验
+
+本次读取并核了四个完整当前字节，与主审完全一致：
+
+- joint_moment_state.py：11423 / 1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db。
+- RUN_OWNER.py：13316 / 87fc9d50e4cd00981d3c3e41c1bfc97893553b389339ae4df977c1ec8a2299fd。
+- RUN_ONCE.py：9148 / 2ac12c51f5945517c0d90d2caee56679738daf588392df8e6362b22a4c123777。
+- OWNER_ONLY_DIFF.patch：4814 / f24c58a9dd37aec63a495c918e1b5fd5ed191a42b2b713a416ea4cbbbcf544df。
+
+最终freeze必须改绑新qualifier和SPEC的精确pins，其他源沿上列原字。实际唯一启动、外层终态、双流与完整RESULT接合仍由Root负责；没有继承旧菜单实际、没有后改已执行结果、canonical信用零。
