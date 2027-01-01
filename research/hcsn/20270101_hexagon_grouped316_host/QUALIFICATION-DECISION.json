@@ -1,0 +1,118 @@
+{
+  "actual_vendor_backend_loaded": false,
+  "atol": 3e-05,
+  "descriptor_checks": 217,
+  "descriptor_failures": 0,
+  "direct_fp16_candidate_rejected": true,
+  "events": 1344,
+  "first_passage_reset_model_source_unchanged": true,
+  "fp16_output_grid_lower_bound": {
+    "checked_dense_values": 849408,
+    "values_with_no_representable_half_inside_original_tolerance": 390767,
+    "worst": {
+      "global_event": 29,
+      "minimum_absolute_error": 0.0009763240814208984,
+      "nearest_half": -2.00390625,
+      "reference": -2.002929925918579,
+      "row": 63,
+      "slot": 7,
+      "tolerance": 9.008789777755738e-05,
+      "tolerance_fraction": 10.837461029800158
+    }
+  },
+  "fp32_trajectory_bit_mismatches": 0,
+  "git_ref_operations": 0,
+  "hardware_hmx_qualified": false,
+  "host_grouping_and_api_construction_passed": true,
+  "logical_slices_per_event": 11,
+  "mac_pairs_per_event": 38792,
+  "open_qualification": [
+    "actual six-group NPU backend integration and execution",
+    "backend exact dtype/shape acceptance",
+    "original owner/deadline/cleanup protocol integration",
+    "HMX instruction execution evidence",
+    "device latency comparison",
+    "training or general foundation capability"
+  ],
+  "original_f64_state_function_retained": true,
+  "original_weights_unchanged": true,
+  "phone_operations": 0,
+  "phone_speedup_measured": false,
+  "physical_groups_per_event": 6,
+  "product_mutations": 0,
+  "quantized_variants": [
+    {
+      "exact_cursor_clock_receipt_mismatches": 0,
+      "head_argmax_mismatches": 2,
+      "mode": "F16_WEIGHT_STORAGE_F32_MATH",
+      "trajectory_violations": 62067
+    },
+    {
+      "exact_cursor_clock_receipt_mismatches": 0,
+      "head_argmax_mismatches": 1,
+      "mode": "F16_INPUT_WEIGHT_BIAS_AND_OUTPUT_F32_ACCUMULATION_HYPOTHESIS",
+      "trajectory_violations": 91340
+    },
+    {
+      "exact_cursor_clock_receipt_mismatches": 0,
+      "head_argmax_mismatches": 1,
+      "mode": "STATIC_A16W16_INT64_ACCUMULATION_F32_OUTPUT_HYPOTHESIS",
+      "trajectory_violations": 25606
+    },
+    {
+      "exact_cursor_clock_receipt_mismatches": 0,
+      "head_argmax_mismatches": 0,
+      "mode": "F16_OUTPUT_GRID_ONLY_F32_INPUT_WEIGHT_MATH",
+      "trajectory_violations": 55811
+    }
+  ],
+  "required_new_receipt_abi": "six physical groups and eleven referenced logical slices; no duplicated hardware execute claims",
+  "rtol": 3e-05,
+  "runtime_adoption_allowed": false,
+  "schema": "hepta.grouped316.composed-host-qualification.v1",
+  "scope": "HOST_CAUSAL_GROUPING_NUMERICS_AND_API_CONSTRUCTION_ONLY",
+  "six_groups": [
+    [
+      0
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5,
+      6,
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9,
+      10
+    ]
+  ],
+  "source_lineage": {
+    "descriptor_followup_original_result": {
+      "bytes": 5939,
+      "sha256": "57d96567ad8752d15e6eb8874f364bf386b4e900f782494446b404014a8a3f15"
+    },
+    "descriptor_followup_passed": true,
+    "include_only_candidate_header_repair": true,
+    "numerical_original_overall_result": {
+      "bytes": 18144,
+      "sha256": "1138baab61b7b63f385a79eb5b993ce3a9e858cce41fe7bb2ddf86edd38adfc9"
+    },
+    "numerical_run_was_successful": true,
+    "numerical_source_unchanged_and_not_rerun_for_include_repair": true,
+    "original_overall_failure": "compile-qnn-descriptor failed with exit 1; missing C11 stdbool.h before vendor header",
+    "original_overall_result_passed": false
+  },
+  "static_a16w16_candidate_rejected": true,
+  "temporary_weight_embedding_host_binaries_removed_bytes": 394944,
+  "trajectory_values_compared": 595392
+}

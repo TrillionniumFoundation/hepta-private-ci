@@ -1,0 +1,24 @@
+--- original/ordinary_htp316_note_workflow.py
++++ candidate/ordinary_htp316_note_workflow.py
+@@ -821,7 +821,7 @@
+     work, binding, unused = _scope(terminal, task)
+     need(owner.get("owner") == state.get("instruction") and owner.get("owner_sha256") == state.get("instruction_sha256")
+          and owner.get("model_profile") == PROFILE and owner.get("compute") == "npu", "ORIGINAL_HTP_CLEANUP_OWNER")
+-    validate_cleanup_binding(binding, identity, owner, terminal, state)
++    validate_cleanup_binding(binding, identity, owner, terminal, state, journal)
+     plan = _exact_record(data, base + "notally-plan-" + work["workflow_id"] + ".json")
+     model = validate_leased_model(data, state, terminal, binding, plan, plan.get("raw_model_output"))
+     return {"schema": "hepta.leased-stem-htp-controller-cleanup.v1", "task_id": task,
+@@ -831,10 +831,10 @@
+             "serialized_evidence_grants_authority": False}
+ 
+ 
+-def validate_cleanup_binding(binding, identity, owner, terminal, state):
++def validate_cleanup_binding(binding, identity, owner, terminal, state, journal):
+     """Same independent controller anchors as the complete Notes validator."""
+     need(_deployment is not None, "INDEPENDENT_CLEANUP_DEPLOYMENT")
+-    target, journal = identity["target"], identity["raw_journal"]
++    target = identity["target"]
+     need(target.get("package") == PACKAGE and type(target.get("user")) is int and target["user"] == 10,
+          "EXACT_CLEANUP_TARGET")
+     c.equal_fields(binding, {"task_id": state["general_task_id"], "generation": identity["generation"],

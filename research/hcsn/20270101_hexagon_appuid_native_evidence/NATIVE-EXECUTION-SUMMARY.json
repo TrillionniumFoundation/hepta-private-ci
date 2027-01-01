@@ -1,0 +1,129 @@
+{
+  "actual_complete_numeric_events": 16,
+  "actual_profiled_model_dense_calls": 176,
+  "all_model_outputs_finite_and_admitted": true,
+  "apk_sha256": "7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50",
+  "app_uid_verified_and_cross_joined": true,
+  "backend": "QNN237-HTP-custom-scalar-FP32",
+  "background_generation_uuid_matched_without_changing_domain": true,
+  "business_goal_independently_qualified_by_this_review": false,
+  "canonical_private_original_archive": {
+    "bytes": 577612,
+    "sha256": "96a4d648de734f4a08277ca9b825a0390a4d28a921950a0700847085b671c82a"
+  },
+  "checks_completed": 3918,
+  "compute_and_close_owner_thread_verified": true,
+  "effect_commits": 4,
+  "failed_checks": [],
+  "hardware_precision_observed": false,
+  "historical_capture_consumer_error": "KeyError: 'raw_journal'",
+  "historical_capture_consumer_passed": false,
+  "historical_capture_result_unchanged": true,
+  "hmx_utilization_observed": false,
+  "independent_verifier_history": "An earlier private checker used slot instead of 2*slot for weight_index; the correction follows the unchanged production bridge. The original failed checker result and revision are preserved privately.",
+  "jni_sha256": "5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca",
+  "native_cleanup_known": true,
+  "native_opaque_handle_released": true,
+  "native_receipts": 195,
+  "no_cpu_dense_fallback": true,
+  "no_external_or_retired_llm_used": true,
+  "operation_counts": {
+    "begin_event": 16,
+    "close": 1,
+    "dense": 176,
+    "open": 1,
+    "retire": 1
+  },
+  "original_deadlines_and_slot_order_validated": true,
+  "outer_model_rounds": 1,
+  "passed": true,
+  "phone_benchmark_speedup_claimed": false,
+  "phone_operations_during_review": 0,
+  "product_mutations": 0,
+  "review_checks_original": {
+    "bytes": 329891,
+    "file": "CHECKS.private.json",
+    "sha256": "d06b57cdf8b0c1eacfe7fc7fe0d00f13d41769045ff76766be963a33ec4f68b4"
+  },
+  "review_result_original": {
+    "bytes": 4990,
+    "sha256": "ae8adbfe545d6b571f34520f512f59ce5e4b4f4bbabe70d381a77d89fdfbcd3f"
+  },
+  "schema": "hepta.appuid-native-execution.public-review.v1",
+  "scope": "INDEPENDENT_CAPTURED_APP_UID_EXECUTION_BINDING_AND_CLEANUP",
+  "sdk_build": "v2.37.0.250724175447_124859",
+  "separate_affine_profiled_call": 1,
+  "software_version_code": 568766027,
+  "state_cursor": 8,
+  "supported_cross_thread_retire_count": 1,
+  "task_worker_runtime_owner_and_display_lease_joined": true,
+  "timing": {
+    "native_close_ns": 252568489,
+    "native_dense_envelope_ns": {
+      "count": 176,
+      "max": 4606146,
+      "mean": 3206624.022727273,
+      "min": 2726770,
+      "p50": 3203646,
+      "p95": 4189323,
+      "sum": 564365828
+    },
+    "native_open_ns": 1417747656,
+    "native_outer_minus_raw_ns": {
+      "count": 176,
+      "max": 116509,
+      "mean": 47134.17613636364,
+      "min": 32657,
+      "p50": 38281,
+      "p95": 79531,
+      "sum": 8295615
+    },
+    "open_start_to_close_end_ns": 27605282021,
+    "per_numeric_event_begin_to_last_dense_ns": {
+      "count": 16,
+      "max": 93130156,
+      "mean": 70869316.5,
+      "min": 55892500,
+      "p50": 68370000,
+      "p95": 93130156,
+      "sum": 1133909064
+    },
+    "raw_admission_to_finish_ns": {
+      "count": 176,
+      "max": 2396,
+      "mean": 1010.3579545454545,
+      "min": 521,
+      "p50": 781,
+      "p95": 1927,
+      "sum": 177823
+    },
+    "raw_return_to_admission_ns": {
+      "count": 176,
+      "max": 24219,
+      "mean": 11488.767045454546,
+      "min": 8489,
+      "p50": 10469,
+      "p95": 16094,
+      "sum": 2022023
+    },
+    "raw_start_to_return_ns": {
+      "count": 176,
+      "max": 4517657,
+      "mean": 3146990.721590909,
+      "min": 2680937,
+      "p50": 3154843,
+      "p95": 4107969,
+      "sum": 553870367
+    },
+    "reported_model_accelerator_3004_us": {
+      "count": 176,
+      "max": 3161,
+      "mean": 2576.028409090909,
+      "min": 2188,
+      "p50": 2633,
+      "p95": 3021,
+      "sum": 453381
+    }
+  },
+  "timing_interpretation": "3004 includes applicable scheduling/resource wait; native envelope is not the complete Java/JNI round trip. No HMX utilization or isolated arithmetic latency inferred."
+}
