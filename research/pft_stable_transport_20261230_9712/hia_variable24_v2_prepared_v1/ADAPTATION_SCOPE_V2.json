@@ -1,0 +1,44 @@
+{
+  "schema": "pft.q16-variable24.adaptation.v2",
+  "new_runtime_driver_function": "runQ16Variable24V2",
+  "new_retained_checker_function": "checkQ16Variable24Retained",
+  "unchanged_lifecycle_regions": [
+    {
+      "name": "rpc",
+      "bytes": 1191,
+      "sha256": "c37deee572c05fffc2a74074bcf5c6be66f509833b0c8e1f7599c0dd8532984b",
+      "exactly_identical": true
+    },
+    {
+      "name": "operation",
+      "bytes": 2139,
+      "sha256": "ff512f152688417d1ee8eee72cec85aa59bd8a194093063d3ab8d6700264acd8",
+      "exactly_identical": true
+    },
+    {
+      "name": "readCritical",
+      "bytes": 1387,
+      "sha256": "024b920092740ab37f912b6771cf15c4f7ed5d568ea73b9bd8ae4a6054dfadac",
+      "exactly_identical": true
+    },
+    {
+      "name": "verifyCheck",
+      "bytes": 1052,
+      "sha256": "2c0133e4d9f993bfc524acd3ef34c582c43054cbb3673bd47cb29645d60bd363",
+      "exactly_identical": true
+    }
+  ],
+  "changes": [
+    "New namespace/state and file pins",
+    "New Core export signature: two readbuf plus two u32",
+    "24 byte-only fixtures and hand expected routes/resources",
+    "Frozen counts 48 VM + 48 native and 2 builds",
+    "Retained checker pins/counts/return-resource tables and explicit N64=false scope"
+  ],
+  "core_changes": 0,
+  "old_source_modified": false,
+  "new_core_executions": 0,
+  "retained_checker_invocations": 0,
+  "profiles_changed": false,
+  "allocator_failure_injected": false
+}

@@ -1,0 +1,288 @@
+{
+  "schema": "pft.rankone.exact-environment-stage-plan.v1",
+  "status": "PREPARED_ONLY_ROOT_ADMISSION_REQUIRED",
+  "target_root_basename": "pft971240-rankone-exact-env-v1",
+  "resolved_private_root_retained_separately": true,
+  "create_only": true,
+  "directory_mode": "0700",
+  "file_mode": "0600",
+  "source_mode_policy": "Preserve executable mode only for verified CPython source executable scripts; no setuid/setgid/sticky mode; no arbitrary ownership restoration.",
+  "scope": "Environment and fixed byte acquisition only; no scientific driver invocation.",
+  "unchanged_science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
+  "stages": [
+    {
+      "id": "A_acquire",
+      "idempotency_key_proposed": "pft971240-rankone-exact-env-acquire-v1",
+      "operation": "Fetch once each object from ENVIRONMENT_SUPPLY_LOCK_V1.json; no install",
+      "paths": [
+        "downloads/Python-3.13.18.tar.xz",
+        "wheelhouse/{filename}",
+        "assets/{name}"
+      ],
+      "validation": "Create each .part with O_EXCL and O_NOFOLLOW; reject declared lengths above exact expected bytes; count every returned/written byte; SHA-256 exact full body and length, fsync file, rename without overwrite, fsync parent. Retain every partial and its actual length/prefix hash on failure. No success alias for a partial. Failure stops remaining objects.",
+      "limits": {
+        "wall_seconds": 600,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "address_space_bytes": 536870912,
+        "memory_max_bytes": 536870912,
+        "rlimit_cpu_seconds": [
+          60,
+          90
+        ],
+        "rlimit_fsize_bytes": 209715200,
+        "rlimit_core_bytes": 0,
+        "parallel_downloads": 1,
+        "total_body_cap_bytes": 402653184,
+        "exact_objects": 52,
+        "body_get_attempts_max": 52,
+        "redirect_hops_max": 4,
+        "http_open_attempts_max": 56,
+        "automatic_retry": false,
+        "range_resume": false
+      }
+    },
+    {
+      "id": "B_static_preflight",
+      "idempotency_key_proposed": "pft971240-rankone-exact-env-preflight-v1",
+      "operation": "Read verified archive metadata and source bytes, no package imports",
+      "validation": [
+        "Check all 52 full hashes again.",
+        "Inspect all wheel names/versions/tags, internal METADATA and declared dependencies; no unselected extras. Compare to the frozen declaration closure, reject any unresolved difference.",
+        "Inspect the Transformers wheel paths for the three exact original class-file SHA256 values before compiling CPython.",
+        "Reject archive absolute paths, traversal, duplicate normalized targets, devices/FIFOs, all symlinks/hardlinks and unsupported member types; do not silently rewrite or skip members.",
+        "No model safetensors, NPZ arrays or tokenizers are decoded; the 12 scientific assets remain opaque byte files."
+      ],
+      "limits": {
+        "wall_seconds": 60,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "address_space_bytes": 536870912,
+        "memory_max_bytes": 536870912,
+        "rlimit_cpu_seconds": [
+          30,
+          45
+        ],
+        "rlimit_core_bytes": 0,
+        "tar_member_cap": 20000,
+        "tar_uncompressed_cap_bytes": 536870912,
+        "wheel_member_cap_total": 100000,
+        "wheel_uncompressed_cap_bytes": 2147483648,
+        "individual_archive_member_cap_bytes": 1073741824,
+        "models_or_arrays_decoded": 0
+      },
+      "exact_transformers_wheel_members": [
+        {
+          "path": "transformers/models/gpt_neox/configuration_gpt_neox.py",
+          "sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+        },
+        {
+          "path": "transformers/models/gpt_neox/modeling_gpt_neox.py",
+          "sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+        },
+        {
+          "path": "transformers/models/gpt_neox/tokenization_gpt_neox.py",
+          "sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+        }
+      ]
+    },
+    {
+      "id": "C_build",
+      "idempotency_key_proposed": "pft971240-rankone-exact-env-build-v1",
+      "operation": "Build official CPython 3.13.18 in the new task tree",
+      "cwd": "{TASK_ROOT}/source/Python-3.13.18",
+      "argv_sequence": [
+        [
+          "./configure",
+          "--prefix={TASK_ROOT}/cpython-3.13.18",
+          "--with-ensurepip=install"
+        ],
+        [
+          "/usr/bin/make",
+          "-j1"
+        ],
+        [
+          "/usr/bin/make",
+          "altinstall"
+        ]
+      ],
+      "environment_policy": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "CONFIG_SITE": "/dev/null",
+        "TMPDIR": "{TASK_ROOT}/tmp",
+        "remove_prefixes": [
+          "PYTHON",
+          "PIP_"
+        ],
+        "remove_exact": [
+          "LD_PRELOAD",
+          "LD_LIBRARY_PATH",
+          "VIRTUAL_ENV",
+          "CONDA_PREFIX",
+          "CC",
+          "CXX",
+          "CFLAGS",
+          "CPPFLAGS",
+          "LDFLAGS",
+          "MAKEFLAGS",
+          "MFLAGS"
+        ],
+        "do_not_change_HOME": true
+      },
+      "validation": "No --enable-optimizations, --with-lto, free-threading option, apt, system prefix, source patch, test suite, make test or make regen. Bundled ensurepip is supplied by the exact source archive; no get-pip download. Record configure logs and every compiler/installation stage terminal. Preserve source bytes and SHA identities.",
+      "limits": {
+        "wall_seconds": 1200,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "memory_max_bytes": 2147483648,
+        "rlimit_as_bytes": 2147483648,
+        "rlimit_cpu_per_process_seconds": [
+          900,
+          960
+        ],
+        "rlimit_fsize_bytes": 1073741824,
+        "rlimit_core_bytes": 0,
+        "make_jobs": 1,
+        "network_requests": 0,
+        "tests": 0,
+        "pgo": false,
+        "lto": false,
+        "cpu_limit_scope": "Per-process RLIMIT_CPU plus one-CPU cgroup quota and whole-tree wall timeout; no claim that RLIMIT_CPU is a cumulative descendant CPU quota."
+      }
+    },
+    {
+      "id": "D_install_and_check",
+      "idempotency_key_proposed": "pft971240-rankone-exact-env-install-v1",
+      "operation": "Create one isolated venv and install the frozen wheel closure offline",
+      "argv_sequence": [
+        [
+          "{TASK_ROOT}/cpython-3.13.18/bin/python3.13",
+          "-I",
+          "-B",
+          "-m",
+          "venv",
+          "--copies",
+          "{TASK_ROOT}/venv"
+        ],
+        [
+          "{TASK_ROOT}/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "pip",
+          "--isolated",
+          "--disable-pip-version-check",
+          "install",
+          "--no-cache-dir",
+          "--prefix",
+          "{TASK_ROOT}/venv",
+          "--no-index",
+          "--find-links",
+          "{TASK_ROOT}/wheelhouse",
+          "--require-hashes",
+          "--no-deps",
+          "--only-binary=:all:",
+          "--no-compile",
+          "-r",
+          "{TASK_ROOT}/REQUIREMENTS_LOCK_V1.txt"
+        ],
+        [
+          "{TASK_ROOT}/venv/bin/python",
+          "-I",
+          "-B",
+          "-m",
+          "pip",
+          "--isolated",
+          "--disable-pip-version-check",
+          "check"
+        ]
+      ],
+      "validation": [
+        "Use existing venv bundled pip only; no pip upgrade, --upgrade-deps, --clear, --system-site-packages, system install, dependency resolver download or source package build.",
+        "Record exact installed distribution metadata and executable SHA/version; require Python3.13.18, x86_64, little endian and all five original package versions.",
+        "Read the three installed Transformers files and require the original SHA256 values; separately retain all 39 distribution RECORD identities.",
+        "Only standard-library startup capability and distribution metadata checks in this stage; no model construction, tokenizer execution or scientific array access. Real class alias resolution remains the unchanged scientific driver's pre-model gate."
+      ],
+      "limits": {
+        "wall_seconds": 180,
+        "cpu_quota_percent": 100,
+        "nice": 15,
+        "memory_max_bytes": 2147483648,
+        "rlimit_as_bytes": 2147483648,
+        "rlimit_cpu_per_process_seconds": [
+          120,
+          150
+        ],
+        "rlimit_fsize_bytes": 1073741824,
+        "rlimit_core_bytes": 0,
+        "pip_installs_max": 1,
+        "pip_check_max": 1,
+        "network_requests": 0,
+        "model_imports": 0
+      },
+      "environment_policy": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "CONFIG_SITE": "/dev/null",
+        "TMPDIR": "{TASK_ROOT}/tmp",
+        "remove_prefixes": [
+          "PYTHON",
+          "PIP_"
+        ],
+        "remove_exact": [
+          "LD_PRELOAD",
+          "LD_LIBRARY_PATH",
+          "VIRTUAL_ENV",
+          "CONDA_PREFIX",
+          "CC",
+          "CXX",
+          "CFLAGS",
+          "CPPFLAGS",
+          "LDFLAGS",
+          "MAKEFLAGS",
+          "MFLAGS"
+        ],
+        "do_not_change_HOME": true
+      }
+    }
+  ],
+  "shared_limits": {
+    "disk": {
+      "minimum_statvfs_available_before_bytes": 6442450944,
+      "task_tree_monitor_stop_threshold_bytes": 4294967296,
+      "monitor_interval_seconds": 1,
+      "hard_aggregate_disk_quota_proven": false,
+      "scope": "Create-only task tree, aggregate threshold monitored by the owning supervisor; detection can overshoot between polls. Per-file RLIMIT_FSIZE and exact download/extraction caps are separate hard bounds. No user quota reservation is claimed."
+    },
+    "retention": {
+      "per_stage_stdout_bytes": 4194304,
+      "per_stage_stderr_bytes": 4194304,
+      "all_stage_logs_bytes": 33554432,
+      "receipts_bytes": 1048576,
+      "partial_files_retained": true,
+      "source_inputs_before_after": true,
+      "wait4_per_started_stage_required": true,
+      "no_handle_unknown_no_replay": true
+    }
+  },
+  "future_science": {
+    "authorized_by_this_plan": false,
+    "normal_hepta_compute_local_provider_exists": false,
+    "old_colab_request_replayed": false,
+    "new_H_CPU_transport_requires_separate_frozen_request": true,
+    "original_software_lock_must_pass": true,
+    "original_model_calls_budget_preserved": true,
+    "child_cpu_seconds": [
+      450,
+      460
+    ],
+    "child_wall_seconds": 480,
+    "child_as_bytes": 8589934592,
+    "outer_wall_seconds": 550,
+    "normal_total_seconds": 600,
+    "scientific_thresholds_unchanged": true
+  }
+}

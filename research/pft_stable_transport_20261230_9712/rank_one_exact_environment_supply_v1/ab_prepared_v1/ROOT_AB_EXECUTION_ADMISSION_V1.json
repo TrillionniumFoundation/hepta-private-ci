@@ -1,0 +1,71 @@
+{
+  "schema": "pft.exact-environment-ab-root-admission.v1",
+  "prepared_tree": "339fed1e72719260b771dff37f419a09faf73bc7",
+  "frozen_source_files": [
+    {
+      "name": "AB_PROTOCOL_V1.json",
+      "bytes": 5955,
+      "sha256": "576d20f627427057eff488859eb9581f0754f1af4fa5cf3f1427b22f00634010",
+      "match": true
+    },
+    {
+      "name": "env_supply_owner.py",
+      "bytes": 18738,
+      "sha256": "ff1405f7366da9274bc7dbd25d40c1ccfb44ef57b872848426f5af086953369c",
+      "match": true
+    },
+    {
+      "name": "env_supply_worker.py",
+      "bytes": 29123,
+      "sha256": "822fe0c0f2a45645f5d513b3453d7a2d9c8ddad34d9da06b02a0fb495fc281c2",
+      "match": true
+    },
+    {
+      "name": "ENVIRONMENT_SUPPLY_LOCK_V1.json",
+      "bytes": 69357,
+      "sha256": "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059",
+      "match": true
+    },
+    {
+      "name": "REQUIREMENTS_LOCK_V1.txt",
+      "bytes": 3745,
+      "sha256": "30e48e2270c6e86003849fe290e4dfb509e99ee5185855eb800ef549ac9d2ee3",
+      "match": true
+    },
+    {
+      "name": "SOFTWARE_LOCK_ORIGINAL.json",
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836",
+      "match": true
+    },
+    {
+      "name": "wire_process_cleanup_v2.py",
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2",
+      "match": true
+    }
+  ],
+  "freeze_sha256": "8ad91b45f0be5ee8804be8ab1bb6f92e9e2be9469bb81fa26b34eb1dd15aebf1",
+  "review": {
+    "owner": "Full source read including Popen/wait4, bounded cleanup, unknown-handle, late-terminal, source before/after and receipt write branches.",
+    "worker": "Full source read including exact 52-object roster, early three original class checks, fixed-origin HTTPS/redirect limits, no retry/range/auth, streaming SHA, create-only publication, 39 wheel metadata and two-pass tar extraction.",
+    "cleanup": "Full unchanged 5292 byte implementation read; terminal child costs use wait4 once.",
+    "protocol": "Full A/B protocol, request and static bounds read.",
+    "source_only_preparation": "7 source identities and separate freeze verified; no experiment or model invoked."
+  },
+  "decision": "Proceed with one A acquisition using the exact prepared key; B only after authoritative A terminal and complete retained outputs agree.",
+  "scope": {
+    "environment_acquisition": true,
+    "static_preflight": true,
+    "compilation": false,
+    "installation": false,
+    "model_import": false,
+    "scientific_dispatch": false,
+    "old_cloud_retries": false
+  },
+  "remaining": {
+    "C_D_require_separate_review": true,
+    "native88_requires_original_gates": true
+  },
+  "blocking_findings": []
+}

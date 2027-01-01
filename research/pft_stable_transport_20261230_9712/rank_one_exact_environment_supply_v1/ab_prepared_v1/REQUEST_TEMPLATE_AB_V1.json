@@ -1,0 +1,65 @@
+{
+  "schema": "pft.rankone.environment-ab-requests.v1",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "source_root": "{SOURCE_ROOT}",
+  "task_root": "{TASK_ROOT}",
+  "staging": {
+    "create_only": true,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "file_count": 8,
+    "verify_all_bytes_sha_and_versions": true,
+    "overwrite": false
+  },
+  "acquire": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "args": [
+      "-I",
+      "-B",
+      "-S",
+      "{SOURCE_ROOT}/env_supply_owner.py",
+      "--stage",
+      "acquire",
+      "--task-root",
+      "{TASK_ROOT}",
+      "--freeze-sha",
+      "8ad91b45f0be5ee8804be8ab1bb6f92e9e2be9469bb81fa26b34eb1dd15aebf1"
+    ],
+    "idempotency_key": "pft971240-rankone-exact-env-acquire-v1",
+    "timeout_seconds": 610
+  },
+  "verify": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "args": [
+      "-I",
+      "-B",
+      "-S",
+      "{SOURCE_ROOT}/env_supply_owner.py",
+      "--stage",
+      "verify",
+      "--task-root",
+      "{TASK_ROOT}",
+      "--freeze-sha",
+      "8ad91b45f0be5ee8804be8ab1bb6f92e9e2be9469bb81fa26b34eb1dd15aebf1"
+    ],
+    "idempotency_key": "pft971240-rankone-exact-env-preflight-v1",
+    "timeout_seconds": 70
+  },
+  "verify_dispatch_gate": [
+    "Root admission of this source/request",
+    "A H terminal succeeded/exit0 with full stdout/stderr EOF/durability",
+    "OWNER_ACQUIRE and stdout identical, completed true",
+    "all 52 file pins and early original 3-class gate accepted",
+    "no terminal_unknown; no automatic same-stage replay"
+  ],
+  "unknown_policy": "Retain original request/key/job. Observe the same durable identity only. Never start a fresh key or replay a stage automatically.",
+  "exclusion": "This is environment supply, not a hepta-compute local provider, model experiment, cloud retry, compilation, pip install or qualification."
+}

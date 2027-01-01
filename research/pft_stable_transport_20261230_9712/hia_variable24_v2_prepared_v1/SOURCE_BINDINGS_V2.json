@@ -1,0 +1,74 @@
+{
+  "schema": "pft.q16-variable24.source-bindings.v2",
+  "core": {
+    "tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+    "path": "hia_variable_roster_gate_v2_prepared_v1/Q16_CELL_INDEX_BOUNDED_V2.core.json",
+    "blob": "f619eaf7537157478fdc7f97fe95be4dcb4eb3b9",
+    "bytes": 33359,
+    "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+    "functions": 4,
+    "blocks": 27,
+    "source_ops": 195
+  },
+  "core_static_package": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+  "lifecycle_basis": {
+    "tree": "fecf105656ed916f422fa9f8fb5a99c4871de535",
+    "prefix": "hia_q16_indexed13_actual_v1/prepared/",
+    "driver": {
+      "file": "RUN_INDEXED13_V1.js",
+      "bytes": 23773,
+      "sha256": "1b4febd8b94976050e36e3d00ae02cbaf2736b8227f712c38ca5338845d848db"
+    },
+    "checker": {
+      "file": "CHECK_RETAINED_INDEXED13_V1.js",
+      "bytes": 12730,
+      "sha256": "f1288e37f203db7e3b9bd4e34a5bf9b4a222f9fcb4529d66287906a8b0b714c1"
+    },
+    "actual_observations_are_only_old_core": true
+  },
+  "prior_gate140": {
+    "commit": "de29efa5e6ae428413415101b961ac11abbebbf4",
+    "tree": "b028be06b1ce661570da0dba8767d761b1cf7a1d",
+    "prefix": "research/pft_stable_transport_20261230_9712/hia_q16_gate140_prepared_v1",
+    "coverage": "Profile, original profile receipt, capture reports and source identities only; not the 140 workload or raw hidden."
+  },
+  "capture_source_reads": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_agent_worker.py",
+      "blob": "f1162ca66439dfc8a5df5076e7925a92344352b2",
+      "bytes": 26276,
+      "sha256": "4b9d389057fd3a8c5ef74832f9f18fcc854910aa9d7379e70c28032ea91c7be2",
+      "coverage": "CLI and service-construction selected source only; not current installation identity",
+      "one_based_lines": [
+        [
+          1,
+          42
+        ],
+        [
+          311,
+          339
+        ]
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_agent_store.py",
+      "blob": "b7810563a5fcdeb450832861e38d132fae89e984",
+      "bytes": 24044,
+      "sha256": "3b009fff3c6dda6884ced18ad7fb090dd664d01d909ecb73e693749077c55d83",
+      "coverage": "capture_path complete function and surrounding source; not imported",
+      "one_based_lines": [
+        [
+          185,
+          277
+        ]
+      ]
+    }
+  ],
+  "current_new_manifest_received": false,
+  "config_root_observed": false,
+  "byte_preparation_is_not_core_execution": true
+}

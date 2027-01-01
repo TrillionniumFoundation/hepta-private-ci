@@ -1,0 +1,140 @@
+{
+  "schema": "pft.hia.variable-roster-gate.api.v2",
+  "status": "SOURCE_ONLY",
+  "core_schema": "hepta.hia.program.v9",
+  "function": "q16_cell_index_bounded_v2",
+  "parameters": [
+    {
+      "name": "query",
+      "type": "readbuf",
+      "exact_bytes": 512
+    },
+    {
+      "name": "body",
+      "type": "readbuf",
+      "exact_bytes": "32 + 520*N",
+      "N_min": 1,
+      "N_max": 64
+    },
+    {
+      "name": "expected_generation_lo",
+      "type": "u32"
+    },
+    {
+      "name": "expected_generation_hi",
+      "type": "u32"
+    }
+  ],
+  "generation": {
+    "meaning": "expected_generation = lo + 2^32*hi; each argument is an exact u32. Compare both header halves. Never convert the full u64 to JS Number.",
+    "wire_source": "Canonical u64 decimal text, BigInt, or original 8 LE bytes",
+    "maximum_lo": 4294967295,
+    "maximum_hi": 4294967295
+  },
+  "body_header": [
+    {
+      "offset": 0,
+      "bytes": 8,
+      "value_hex": "5046544749563200",
+      "meaning": "PFTGIV2 NUL"
+    },
+    {
+      "offset": 8,
+      "bytes": 4,
+      "u32_le": 2
+    },
+    {
+      "offset": 12,
+      "bytes": 4,
+      "meaning": "N 1..64"
+    },
+    {
+      "offset": 16,
+      "bytes": 8,
+      "meaning": "generation u64 LE"
+    },
+    {
+      "offset": 24,
+      "bytes": 4,
+      "u32_le": 128
+    },
+    {
+      "offset": 28,
+      "bytes": 4,
+      "u32_le": 0
+    }
+  ],
+  "record": {
+    "stride_bytes": 520,
+    "base": "32 + 520*i",
+    "centers": {
+      "offset": 0,
+      "count": 128,
+      "type": "u32_le",
+      "meaning": "Q16+2^24",
+      "minimum": 0,
+      "maximum": 33554432
+    },
+    "radius_squared": {
+      "offset": 512,
+      "type": "u64_le",
+      "minimum": "0",
+      "maximum": "36028797018963968"
+    }
+  },
+  "output": {
+    "type": "u32",
+    "miss": "0",
+    "hit": "1..N (first hit in frozen order)",
+    "invalid_query": "2147483648",
+    "invalid_body": "2147483649",
+    "allocation_failure": "2147483650",
+    "generation_mismatch": "2147483651"
+  },
+  "priority": [
+    "query byte length",
+    "body minimum length",
+    "magic/version/dimension/reserved/count",
+    "exact body extent",
+    "both generation halves",
+    "all N*128 center values and all N radius values",
+    "owned allocation",
+    "all 128 query words and cache",
+    "ordered first-hit or miss"
+  ],
+  "boundaries": {
+    "radius_cap_power": 55,
+    "distance_sum_upper_power": 57,
+    "cache_bytes": 1024,
+    "max_body_bytes": 33312,
+    "max_external_bytes_per_call": 33824,
+    "query_quantizer_scale": 65536,
+    "query_abs_bound": 256
+  },
+  "proposed_foreign_buffer_export": {
+    "function": "q16_cell_index_bounded_v2",
+    "max_buffer_bytes": 33312
+  },
+  "native_wrapper": {
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "expanded_sysv_words": [
+      "query_ptr",
+      "query_len",
+      "body_ptr",
+      "body_len",
+      "generation_lo_u32",
+      "generation_hi_u32"
+    ],
+    "return": "uint64 packed wrapper status in upper 32 bits, Core u32 in lower 32 bits. Reject nonzero wrapper status before interpreting Core.",
+    "qualified_for_this_new_core": false
+  },
+  "source_only": {
+    "HIA_calls": 0,
+    "Core_VM_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "active_generation_changed": false,
+    "old_Core_modified": false,
+    "transport_or_capture_root_closed": false
+  }
+}

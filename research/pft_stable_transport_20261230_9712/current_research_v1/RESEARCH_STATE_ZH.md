@@ -1,4 +1,14 @@
-# 当前研究状态：保护特征满秩已证，V2资格完成，局部补丁与HIA接线推进
+# 当前研究状态：有限生成证明、typed-owner资格及可变Cell原生接线
+
+## 本次连续推进增量
+
+[typed-owner的64例唯一实际资格](../field_owner_qualification_v1/actual_v1/RESULTS_V1_ZH.md)已完成：20个完整返回、44个指定拒绝、0意外异常/不匹配；61份TEST_ONLY声明与8个源前后不变。完整stdout71950B及外层终态保全，Root275项原存记录核验通过，并附[独立保存记录审阅](../field_owner_qualification_saved_record_peer_v1/OWNER64_SAVED_RECORDS_PEER_V1_ZH.md)。唯一资格子进程完整CPU0.281647秒、RSS12912KiB、fork至reap wall0.300838613秒；不把声明计划校验写成真实授权或跨主机CAS。生产F32全词表端口仍需接线。
+
+[可变N HIA Gate V2完整源码](../hia_variable_roster_gate_v2_prepared_v1/ROOT_STATIC_REVIEW_V2_ZH.md)已实现，4函数/27块/195源op，Root344项静态核验与[独立Core/ABI审阅](../hia_variable_roster_gate_v2_independent_peer_v1/STATIC_CORE_AND_ABI_PEER_V2_ZH.md)完成。新[24例固定资格包](../hia_variable24_v2_prepared_v1/EXECUTION_PROTOCOL_V2_ZH.md)和[独立审阅](../hia_variable24_v2_independent_peer_v1/VARIABLE24_STATIC_PEER_V2_ZH.md)已冻结并正式准入一次正常链；本快照不预写实际成功。计划48VM+48native、2build，只覆盖合法N1/2/12、generation两精确u32、闭球边界及完整body/query拒绝顺序；N64运输、alloc失败、real140与全输入机器语义证明仍各自保留。
+
+[原软件环境的完整供应计划](../rank_one_exact_environment_supply_v1/ENVIRONMENT_PREPARATION_PLAN_V1_ZH.md)及[A/B实际入口](../rank_one_exact_environment_supply_v1/ab_prepared_v1/README_AB_V1_ZH.md)已冻结并完成Root全文审阅。官方52对象共335617260B，A先核Transformers三个原类文件，再获取余项；B对52对象前后全hash、39wheel静态核对并提取固定CPython原源码。原Colab提交前拒绝与Kaggle未就绪保留；不改云owner、不放宽软件或科学门。A/B已准入，当前没有编译/安装/模型就绪的正面结论，12patch native88仍须待独立环境与原门通过。
+
+indexed13的两个机器工件另外完成[Root完整Git二进制回读](../hia_q16_indexed13_actual_v1/ROOT_BINARY_GIT_READBACK_V1.json)：object9576B、ELF22216B的全部字节与原manifest一致；未重执行VM/native。
 
 ## 最新结论
 
@@ -12,9 +22,9 @@
 
 [保护预算与容量的完整推导R1](../preservation_capacity_v1/PRESERVATION_AND_CAPACITY_V1R1_ZH.md)给出UH=0、UK=R的可达条件及最小能量解、小特征值空间的平均/逐点界、泄漏与数值矩阵误差处理。[独立审阅](../preservation_capacity_math_peer_v1/INDEPENDENT_MATH_REVIEW_V1_R1_ZH.md)已通过；原V1和两处定义补正分别保留。
 
-[V2可变Cell格式的唯一实际资格](../variable_roster_factor_codec_v2_actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成46次API调用：12正常返回、34指定拒绝，Root128项原存记录核查通过。完整321670B原stdout和5034B外层回执已保全；单科学子进程CPU0.267055秒、峰值RSS20128KiB、362231主要操作尝试。N1..64、R0、浮点舍入和第13项结构追加通过固定样例。真实旧6528B仅包装，不重解码；V2 gate-body尚未成为新HIA gate，结构追加不执行几何或生产CAS。
+[V2可变Cell格式的唯一实际资格](../variable_roster_factor_codec_v2_actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成46次API调用：12正常返回、34指定拒绝，Root128项原存记录核查通过。完整321670B原stdout和5034B外层回执已保全；单科学子进程CPU0.267055秒、峰值RSS20128KiB、362231主要操作尝试。N1..64、R0、浮点舍入和第13项结构追加通过固定样例。真实旧6528B仅包装，不重解码；V2 gate-body已有独立HIA V2源码接线，新的机器资格按24例namespace另记；结构追加不执行几何或生产CAS。
 
-[12独立patch完整R1准备](../disjoint_rank_one_native88_v1r1/ROOT_EXECUTION_ADMISSION_V1.json)与全部原V1/R1源码、协议修补和独立审阅已保全。[正常Colab拒绝](../disjoint_rank_one_native88_normal_rejection_v1/NORMAL_REJECTION_V1_ZH.md)发生于提交前：COLAB_RUNTIME_NOT_TASK_OWNED、0科学执行。[正常Kaggle和本地只读核验](../rank_one_native88_cloud_local_readiness_v1/CLOUD_AND_LOCAL_READINESS_V1_ZH.md)中三账号均HTTP401/not-ready；认证remote_effect_unknown与科学0提交分别保留。限定ROG任务范围未找到12资产，系统Python/依赖也不匹配冻结软件门。正在准备有界、独占环境供应；未重试云认证、修改所有权门或放宽原科学阈值。
+[12独立patch完整R1准备](../disjoint_rank_one_native88_v1r1/ROOT_EXECUTION_ADMISSION_V1.json)与全部原V1/R1源码、协议修补和独立审阅已保全。[正常Colab拒绝](../disjoint_rank_one_native88_normal_rejection_v1/NORMAL_REJECTION_V1_ZH.md)发生于提交前：COLAB_RUNTIME_NOT_TASK_OWNED、0科学执行。[正常Kaggle和本地只读核验](../rank_one_native88_cloud_local_readiness_v1/CLOUD_AND_LOCAL_READINESS_V1_ZH.md)中三账号均HTTP401/not-ready；认证remote_effect_unknown与科学0提交分别保留。限定ROG任务范围未找到12资产，系统Python/依赖也不匹配冻结软件门。已冻结并准入有界、独占环境A/B供应；实际编译、安装和模型运行仍另行验收，未重试云认证、修改所有权门或放宽原科学阈值。
 
 [Append-only几何的唯一实际资格](../append_only_cell_geometry_qualification_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成24次API调用，10次正常返回、14次指定拒绝，321断言及139项Root后验核查通过。10592次主要操作；单科学子进程CPU0.048199秒、RSS21016KiB。全部是明示合成控制，0模型/旧query/生产CAS，不能升级为活动模型采纳。
 
@@ -163,7 +173,7 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 
 ## 扩展格式与下一项有限资格的冻结准备
 
-[V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；新V2实现及46例实际资格已完成，结果见文件开头，V2 HIA gate仍未实现。
+[V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；新V2实现及46例实际资格已完成，结果见文件开头，V2 HIA gate源码和独立静态审阅已完成，24例正式资格按其新namespace另行记录。
 
 [indexed13独立准备](../hia_q16_indexed13_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)冻结13个手算边界，正常inline为62331字符，计划26VM+26native；Root全文审协调器、checker、请求、协议、预言和ABI，并核94项字面原件身份。准备时状态为SOURCE_ONLY；独立peer及明确准入后已经执行本namespace唯一正常context，8阶段链已结束，冻结checker已报告194/194、26VM及26native通过；完整49文件公开保全与Root295项后验核对已完成，见最新结果。没有把执行链结束直接写成全部科学验收通过，也不称140原始hidden资格。
 

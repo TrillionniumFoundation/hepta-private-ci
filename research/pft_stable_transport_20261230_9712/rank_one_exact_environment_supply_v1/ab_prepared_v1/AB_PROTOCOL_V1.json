@@ -1,0 +1,152 @@
+{
+  "schema": "pft.rankone.environment-ab-protocol.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "purpose": "Acquire the exact prior software and 12 opaque assets, then static wheel/source verification only.",
+  "plan_tree": "e15ff8741612a506871abf11fdaa64099720fc60",
+  "unchanged_source_lock": {
+    "blob": "c07d682cd92ec45a4c2cf7c0b0ab253ff594774d",
+    "bytes": 69357,
+    "sha256": "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059",
+    "full_readback_equal": true
+  },
+  "unchanged_science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
+  "fixed_objects": 52,
+  "download_bytes": 335617260,
+  "total_returned_body_cap": 402653184,
+  "order": "Transformers wheel first, immediate 3 original class SHA gates; then remaining wheels in the frozen lock order, Python source, and 12 frozen assets. B rehashes all 52 before and after static verification.",
+  "early_gate_override_from_plan": "Explicitly approved optimization of A ordering only; all 52 objects and all source/class pins unchanged. A stops before other large acquisition on a class SHA mismatch.",
+  "body_get_attempts_max": 52,
+  "redirect_hops_max": 4,
+  "http_open_attempts_max": 56,
+  "automatic_retry": false,
+  "range_resume": false,
+  "network_parallelism": 1,
+  "object_promotion": "Atomic create-only hardlink from the fully verified/fsynced .part to a previously absent final name, fsync parent, remove only the owned completed .part, fsync parent. Never overwrite a final path.",
+  "redirect_policy": "Same pinned original HF HTTPS host suffix gate for the one model URL; no other redirects; never record signed query strings.",
+  "owner": {
+    "normal_deadline_seconds": {
+      "acquire": 585,
+      "verify": 50
+    },
+    "positive_phase_budget_seconds": {
+      "acquire": 600,
+      "verify": 60
+    },
+    "H_outer_guard_seconds": {
+      "acquire": 610,
+      "verify": 70
+    },
+    "cleanup_max_seconds": 5,
+    "final_pipe_drain_max_seconds": 1,
+    "cpu_rlimit_seconds": {
+      "acquire": [
+        60,
+        90
+      ],
+      "verify": [
+        30,
+        45
+      ]
+    },
+    "address_space_bytes": 536870912,
+    "core_bytes": 0,
+    "fsize_bytes": {
+      "acquire": 209715200,
+      "verify": 1073741824
+    },
+    "affinity_count": 1,
+    "nice_min": 15,
+    "worker_processes_per_invocation": 1,
+    "wait4_poll_cap": 12000,
+    "stdout_and_stderr_each_cap": 4194304,
+    "owner_receipt_cap": 1048576,
+    "source_before_after_full_hashes": true,
+    "late_terminal_never_success": true,
+    "no_handle_unknown_stops": true,
+    "parent_time_scope": "Normal deadline begins at the first module-level monotonic observation before other imports; parent process CPU cutoff is absolute time.process_time(), including prior imports. External H launch/startup is retained separately."
+  },
+  "workers": {
+    "acquire": {
+      "CPU": [
+        60,
+        90
+      ],
+      "AS": 536870912,
+      "FSIZE": 209715200
+    },
+    "verify": {
+      "CPU": [
+        30,
+        45
+      ],
+      "AS": 536870912,
+      "FSIZE": 1073741824
+    },
+    "CORE": 0,
+    "no_subprocesses": true
+  },
+  "static_verification": {
+    "scientific_assets": "Only full byte hashes; no safetensors/NPZ/numeric/tokenizer decoding.",
+    "wheels": 39,
+    "wheel_member_cap_total": 100000,
+    "wheel_uncompressed_bytes_cap_total": 2147483648,
+    "metadata_per_wheel_cap": 1048576,
+    "WHEEL_metadata_per_wheel_cap": 65536,
+    "original_class_member_cap": 8388608,
+    "all_requires_dist_equal": true,
+    "no_selected_extras": true,
+    "wheel_CRC_scope": "METADATA/WHEEL and 3 original class members; all original compressed wheel bytes are protected by full SHA256.",
+    "source_tar_member_cap": 20000,
+    "source_tar_uncompressed_cap": 536870912,
+    "source_member_cap": 1073741824,
+    "source_inventory_cap": 8388608,
+    "source_types": [
+      "directory",
+      "regular file"
+    ],
+    "symlinks_and_hardlinks": "reject",
+    "source_extraction_create_only": true
+  },
+  "disk": {
+    "statvfs_free_minimum": 6442450944,
+    "task_tree_poll_stop_bytes": 4294967296,
+    "poll_interval_seconds": 1,
+    "hard_aggregate_quota": false,
+    "disappearing_promoted_partial_entries": "counted and skipped during live approximate disk scans; final scan occurs after terminal",
+    "final_disk_scan_required": true
+  },
+  "completion": {
+    "requires": [
+      "original H terminal exit0 with complete durable outer stdout/stderr",
+      "one owned worker terminal exit0",
+      "worker completed true, errors/cleanup_errors empty",
+      "complete child logs EOF, untruncated, fsynced",
+      "unchanged complete frozen source roster",
+      "deadline acceptance",
+      "owner receipt and full stdout agreement when both available"
+    ],
+    "acquire_output": "52 exact bytes and early class identity only; not build/import/model readiness.",
+    "verify_output": "static wheel metadata/source extraction and 52 before/after pins only; not build/install/alias/model readiness."
+  },
+  "failure_retention": {
+    "intent_before_spawn": true,
+    "partial_files_retained": true,
+    "worker_result_and_full_log_prefixes": true,
+    "all_typed_errors": true,
+    "signed_URLs_or_credentials_in_errors": false,
+    "unreaped_or_no_handle_costs_null": true,
+    "unavoidable_process_or_filesystem_failure_may_prevent_final_receipt": true,
+    "actual_io_cutoff": "Worker JSON IO snapshot precedes its own final result-file/stdout writes; owning wait4 includes the whole worker. Parent cutoff precedes final parent serialization/write; H terminal is separate."
+  },
+  "not_implemented_or_authorized_by_this_package": [
+    "C/D build/install stages",
+    "model package imports",
+    "tokenization",
+    "models",
+    "arrays",
+    "forwards",
+    "cloud auth/plan/execute/collect",
+    "any retry of old cloud requests"
+  ],
+  "source_only_validation_allowed": "UTF8/bytes/hash and Python AST parsing only, no module import or API invocation."
+}

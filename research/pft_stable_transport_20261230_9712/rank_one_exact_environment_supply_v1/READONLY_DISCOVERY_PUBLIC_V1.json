@@ -1,0 +1,219 @@
+{
+  "schema": "pft.rankone.fixed-environment-readonly-discovery.v1",
+  "scope": "Read-only task-host interpreter, build-tool and public package metadata. No environment provisioning or science.",
+  "python_usr_bin_roster": [
+    {
+      "bytes": 7477160,
+      "is_symlink": true,
+      "mode": "0o755",
+      "path": "/usr/bin/python3",
+      "resolved": "/usr/bin/python3.14",
+      "returncode": 0,
+      "uid": 0,
+      "version_stderr": "",
+      "version_stdout": "Python 3.14.4"
+    },
+    {
+      "bytes": 8020928,
+      "is_symlink": false,
+      "mode": "0o755",
+      "path": "/usr/bin/python3.12",
+      "resolved": "/usr/bin/python3.12",
+      "returncode": 0,
+      "uid": 0,
+      "version_stderr": "",
+      "version_stdout": "Python 3.12.3"
+    },
+    {
+      "bytes": 7477160,
+      "is_symlink": false,
+      "mode": "0o755",
+      "path": "/usr/bin/python3.14",
+      "resolved": "/usr/bin/python3.14",
+      "returncode": 0,
+      "uid": 0,
+      "version_stderr": "",
+      "version_stdout": "Python 3.14.4"
+    }
+  ],
+  "matching_python_3_13_18_observed_in_usr_bin": false,
+  "global_other_prefix_absence_claimed": false,
+  "build_host": {
+    "architecture": "x86_64",
+    "libc": "glibc 2.43",
+    "tools": {
+      "ar": "/usr/bin/ar",
+      "dpkg-query": "/usr/bin/dpkg-query",
+      "gcc": "/usr/bin/gcc",
+      "ld": "/usr/bin/ld",
+      "make": "/usr/bin/make",
+      "pkg-config": "/usr/bin/pkg-config"
+    },
+    "package_metadata": {
+      "returncode": 1,
+      "stderr": "dpkg-query: no packages found matching libreadline-dev\n",
+      "stdout": "gcc\tinstalled\t4:15.2.0-5ubuntu1\nlibbz2-dev:amd64\tinstalled\t1.0.8-6ubuntu0.1\nlibc6-dev:amd64\tinstalled\t2.43-2ubuntu2.9\nlibffi-dev:amd64\tinstalled\t3.5.2-4\nliblzma-dev:amd64\tinstalled\t5.8.3-1ubuntu0.1\nlibncursesw5-dev\tnot-installed\t\nlibsqlite3-dev:amd64\tinstalled\t3.46.1-9ubuntu0.7\nlibssl-dev:amd64\tinstalled\t3.5.5-1ubuntu3.8\nmake\tinstalled\t4.4.1-3\nuuid-dev:amd64\tinstalled\t2.41.3-3ubuntu2.4\nzlib1g-dev:amd64\tinstalled\t1:1.3.dfsg+really1.3.1-1ubuntu3.2\n"
+    },
+    "filesystem_observation": {
+      "available_bytes": 49720401920,
+      "available_inodes": 39797097,
+      "quota_reservation_proven": false
+    }
+  },
+  "official_interpreter": {
+    "version": "3.13.18",
+    "source_only_release": true,
+    "source": {
+      "filename": "Python-3.13.18.tar.xz",
+      "url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz",
+      "bytes": 23243936,
+      "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+      "provenance": [
+        "https://www.python.org/downloads/release/python-31318/",
+        "https://www.python.org/ftp/python/3.13.18/"
+      ],
+      "body_fetched": false,
+      "distribution_type": "official source; not a prebuilt interpreter"
+    },
+    "prebuilt_linux_binary_claimed": false
+  },
+  "exact_original_packages_official_wheel_metadata_found": true,
+  "selected_wheel_count": 39,
+  "declared_active_dependency_edges": 49,
+  "all_large_files_pending_download_and_full_hash": true,
+  "original_class_file_sha_match_pending": true,
+  "actual_import_compatibility_pending": true,
+  "observations": [
+    {
+      "observation": "official_metadata_result",
+      "http_attempts": 7,
+      "returned_metadata_body_bytes": 635604,
+      "elapsed_seconds_observed": 18.8212243199996,
+      "stdout_identity": {
+        "bytes": 16778,
+        "sha256": "6b08bec87b098a53a97cd6254920882610d75b05d3d7234840a12d3d86e7c380"
+      },
+      "cpu_seconds": null,
+      "peak_rss_bytes": null,
+      "large_artifact_body_bytes": 0,
+      "installations": 0,
+      "model_imports": 0
+    },
+    {
+      "observation": "direct_metadata_result",
+      "http_attempts": 6,
+      "returned_metadata_body_bytes": 4916005,
+      "elapsed_seconds_observed": 76.92515411299973,
+      "stdout_identity": {
+        "bytes": 8894,
+        "sha256": "694d482b1addd50e5849825d1976abbe65e74fdacc32cd9732356ea8277b8a06"
+      },
+      "cpu_seconds": null,
+      "peak_rss_bytes": null,
+      "large_artifact_body_bytes": 0,
+      "installations": 0,
+      "model_imports": 0
+    },
+    {
+      "observation": "fixed_dependency_result",
+      "http_attempts": 16,
+      "returned_metadata_body_bytes": 478175,
+      "elapsed_seconds_observed": 22.223825293996924,
+      "stdout_identity": {
+        "bytes": 19217,
+        "sha256": "0c31e25084adc93b2ce94e0dda2f54c096468926e95f00cc41644b75e36afc00"
+      },
+      "cpu_seconds": null,
+      "peak_rss_bytes": null,
+      "large_artifact_body_bytes": 0,
+      "installations": 0,
+      "model_imports": 0
+    },
+    {
+      "observation": "closure_r1_result",
+      "http_attempts": 15,
+      "returned_metadata_body_bytes": 509481,
+      "elapsed_seconds_observed": 22.091466108999157,
+      "stdout_identity": {
+        "bytes": 13066,
+        "sha256": "f564604b05e995322529d66b233fb191a0296f7a3aff926748b2c21b69b55a8b"
+      },
+      "cpu_seconds": null,
+      "peak_rss_bytes": null,
+      "large_artifact_body_bytes": 0,
+      "installations": 0,
+      "model_imports": 0
+    },
+    {
+      "observation": "certifi_fixed_result",
+      "http_attempts": 1,
+      "returned_metadata_body_bytes": 4631,
+      "elapsed_seconds_observed": 0.9242820879990177,
+      "stdout_identity": {
+        "bytes": 990,
+        "sha256": "3dda03b127511226ba7c807601fad908e08a886e813189029cfbf2fb6ed13390"
+      },
+      "cpu_seconds": null,
+      "peak_rss_bytes": null,
+      "large_artifact_body_bytes": 0,
+      "installations": 0,
+      "model_imports": 0
+    }
+  ],
+  "metadata_totals": {
+    "http_attempts": 45,
+    "returned_metadata_body_bytes": 6543896,
+    "summed_inside_script_elapsed_seconds": 140.98595192399443,
+    "whole_pipeline_wall_seconds": null,
+    "cpu_seconds": null,
+    "rss_bytes": null,
+    "web_tool_request_costs_included": false
+  },
+  "preserved_failures": [
+    {
+      "stage": "initial_directory_view",
+      "kind": "SSH255",
+      "later_resolution": "Explicit bounded metadata process enumerated /usr/bin; failed view remains retained."
+    },
+    {
+      "stage": "official_metadata_log_read",
+      "kind": "preterminal empty stdout sample and JSON parse error",
+      "later_resolution": "The original job completed; offset0/EOF reads recovered its exact16778B stdout. No job replay."
+    },
+    {
+      "stage": "latest_dependency_exploration",
+      "kind": "one URLError, one RuntimeError and deadline-cutoff records",
+      "later_resolution": "Use fixed-version JSON endpoints with new metadata-only requests; partial original remains retained."
+    },
+    {
+      "stage": "fixed_dependency_metadata",
+      "kind": "pydantic2.12.4 TimeoutError",
+      "later_resolution": "One explicit later fixed-version metadata observation succeeded; no installation/scientific retry."
+    },
+    {
+      "stage": "first_closure_helper",
+      "kind": "NameError null",
+      "before_any_HTTP": true,
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 111,
+      "later_resolution": "Separate R1 changed only specs JSON parsing. Original failure retained."
+    },
+    {
+      "stage": "R1_closure_metadata",
+      "kind": "certifi latest endpoint TimeoutError",
+      "later_resolution": "Official project page supplied fixed2026.11.20; one bounded fixed-version metadata request succeeded."
+    },
+    {
+      "stage": "certifi_log_read",
+      "kind": "INVALID_ARGUMENT at limit16384",
+      "later_resolution": "Same original completed job, offset0 bounded4096 read returned990B stdout/EOF and0stderr. No metadata process replay."
+    }
+  ],
+  "limits": "Metadata declares compatibility; does not establish wheel source identity, native linkage, quota reservation, successful build or model correctness.",
+  "unchanged_cloud_failures": {
+    "colab_not_dispatched": true,
+    "kaggle_not_ready_401_and_remote_effect_unknown_retained": true,
+    "cloud_auth_retry": false
+  }
+}

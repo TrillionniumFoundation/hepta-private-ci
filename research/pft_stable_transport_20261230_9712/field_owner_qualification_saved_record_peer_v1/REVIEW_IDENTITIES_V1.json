@@ -1,0 +1,149 @@
+{
+  "schema": "pft.owner64.saved-record-review-identities.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "visibility": "public",
+  "prepared_source_tree": "9a4c40ad24519776977e54f75dc66dba9e9d9215",
+  "local_root": "/workspace/scratch/9712401570d1/pft_owner_qualification_v1",
+  "reviewed_local_identities": [
+    {
+      "path": "source/FIXTURES_V1.json",
+      "bytes": 253261,
+      "sha256": "0173db2788df62c9bc43d69612e11ad637bd9a919eb65e92cbe243184686e8ad"
+    },
+    {
+      "path": "source/PRODUCTION_INTERFACE_MAP_V1_ZH.md",
+      "bytes": 6781,
+      "sha256": "7aa7bf7562ea687eeb1780f52d4483dde8fa852592a5cdb37d87f511efce1807"
+    },
+    {
+      "path": "source/PROTOCOL_V1_ZH.md",
+      "bytes": 9897,
+      "sha256": "4dde552b99f74741721ec38d1a5479a4c6ef59524ae814db3fec30ed90efcb9e"
+    },
+    {
+      "path": "source/SOURCE_FREEZE_V1.json",
+      "bytes": 1198,
+      "sha256": "cc4b1c86576df684fe52e89022d197f405208119fbd650e6ea59fde6c6f75d61"
+    },
+    {
+      "path": "source/SOURCE_IDENTITIES_V1.json",
+      "bytes": 5921,
+      "sha256": "71c7ed124c0ee57a5ca8e1f151789088c2e2617d433c2ab078604b1aabede8d1"
+    },
+    {
+      "path": "source/SOURCE_STATUS_V1.json",
+      "bytes": 1217,
+      "sha256": "2dce1ccc02de6a6dc6d633b4becc9ce54c2349e5c7a2ac36cf9e073db4bad6ce"
+    },
+    {
+      "path": "source/field_owner_schema.py",
+      "bytes": 20534,
+      "sha256": "9e0cf74a6fb1a800cc4612acc250328ac171b9c177cb19d6e04b7f213b38e149"
+    },
+    {
+      "path": "source/qualify_field_owner.py",
+      "bytes": 15466,
+      "sha256": "7bf21c858b86f8d23ed304c1e0733f25432b48dbdd5874c0555e7e7be1c426f7"
+    },
+    {
+      "path": "RUN_ONCE_V1.py",
+      "bytes": 5610,
+      "sha256": "e5de454a9df3c32880520b34e518cac0d692af2362d01b07142ba8c2646af521"
+    },
+    {
+      "path": "ROOT_ADMISSION_V1.json",
+      "bytes": 2665,
+      "sha256": "5c4149573e30892fd1d8ba484626b2a65093efdf6d01ceb34d7b2545406e587c"
+    },
+    {
+      "path": "actual_v1/OUTER_RESULT_V1.json",
+      "bytes": 3868,
+      "sha256": "0967eab9d5df3cfd75467c15f24c6a22f8b1070b81545fba1b01a72f98bbb513"
+    },
+    {
+      "path": "actual_v1/STARTED_V1.json",
+      "bytes": 1623,
+      "sha256": "51958e30c7cd45fc60f3186ccd276798e9cc6cfa06d679de573bfc61d6350ff2"
+    },
+    {
+      "path": "actual_v1/stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual_v1/stdout.json",
+      "bytes": 71950,
+      "sha256": "c2d3ac417299f6d5a9a8597785025014cebeb4fe1dda7c6b1dfe4f4fe035699a"
+    }
+  ],
+  "prepared_literal_blob": "fd770423eaee08e2be21c8a867cd8418aa65e695",
+  "prepared_harness_blob": "755c55c588abaecbbc304f45f3f54163f67b4efb",
+  "actual_scope": {
+    "attempted": 64,
+    "returned": 20,
+    "schema_rejected": 44,
+    "unexpected_exceptions": 0,
+    "mismatches": 0,
+    "production_owner": false,
+    "real_CAS": false,
+    "model": false
+  },
+  "peer_scope": {
+    "qualification_reexecuted": false,
+    "core_imported": false,
+    "APIs_called": 0,
+    "model_calls": 0,
+    "cloud_dispatches": 0,
+    "commit_created": false,
+    "ref_updated": false,
+    "operation": "read_saved_originals_and_compare_metadata_to_frozen_literal_expectations"
+  },
+  "checks": {
+    "all_docs_61_match": true,
+    "all_records_64_match": true,
+    "source_matches_freeze": true,
+    "child_pre_post_match": true,
+    "outer_pre_post_match": true,
+    "freeze_pre_post_match": true,
+    "io_expected_double_roster_bytes": 628550,
+    "io_actual": {
+      "bytes_read": 628550,
+      "reads_attempted": 16,
+      "reads_completed": 16,
+      "reads_returned": 16
+    },
+    "zero_error_list": true,
+    "outer_exit": 0,
+    "outer_terminal": true,
+    "outer_timeout": false,
+    "stdout_full_pin_match": true,
+    "stderr_empty": true,
+    "started_source_match": true,
+    "admission_source_match": true,
+    "runtime_pid_match": true,
+    "start_argv_match": true,
+    "whole_cpu_sum_microseconds": true
+  },
+  "api_counts": {
+    "validate_bundle": {
+      "calls": 31,
+      "returned": 13,
+      "schema_rejected": 18
+    },
+    "validate_inference": {
+      "calls": 19,
+      "returned": 5,
+      "schema_rejected": 14
+    },
+    "validate_transition": {
+      "calls": 14,
+      "returned": 2,
+      "schema_rejected": 12
+    }
+  },
+  "report": {
+    "path": "OWNER64_SAVED_RECORDS_PEER_V1_ZH.md",
+    "bytes": 7453,
+    "sha256": "6a93fda77b9da767200236eed9c6989df297acb37d57d667d7df80b2cf4072a5"
+  }
+}

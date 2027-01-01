@@ -1,0 +1,497 @@
+{
+  "schema": "pft.q16.variable24.request-sequence.v2",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "independent_from_v1": true,
+  "original_prepared_tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+  "installation": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "canonical_sha256": "a3c8e04cf089c5278dfa853b4efb9dbf2726b2ee63ff2736ad920885972b9936",
+  "raw_core_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+  "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+  "profiles": {
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    }
+  },
+  "reused_artifacts": {
+    "objective_artifact": {
+      "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+      "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+      "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+    },
+    "cost_artifact": {
+      "id": "a-e5c1da9592b043f0beebf2ce00357920",
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+    }
+  },
+  "budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_total_wall_ms": 300000,
+    "max_native_wall_ms": 10000,
+    "max_memory_bytes": "268435456"
+  },
+  "mutation_requests": 8,
+  "pre_context_artifact_registrations": 2,
+  "critical_read_labels": [
+    "context_manifest",
+    "candidate_diagnostics",
+    "build_receipt"
+  ],
+  "collection": {
+    "max_bytes": 16777216,
+    "max_pages": 512,
+    "max_artifacts": 64,
+    "global_ledger": "private retention only; publish experiment-attributed projection and full digest"
+  },
+  "sequence": [
+    {
+      "step": "core_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-core-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$file_utf8": "Q16_CELL_INDEX_BOUNDED_V2.core.json",
+            "bytes": 33359,
+            "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa"
+          }
+        }
+      },
+      "accept": {
+        "status": "completed",
+        "artifact_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+        "byte_length": "33359"
+      }
+    },
+    {
+      "step": "workload_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-workload-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$file_utf8": "WORKLOAD_VARIABLE24_V2.json",
+            "bytes": 55423,
+            "sha256": "003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd"
+          }
+        }
+      },
+      "accept": {
+        "status": "completed",
+        "artifact_sha256": "003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd",
+        "byte_length": "55423"
+      }
+    },
+    {
+      "step": "context",
+      "tool": "hia_context",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-context",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+        },
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+        },
+        "baseline_program": {
+          "$completed_result": "core_artifact",
+          "field": "artifact"
+        },
+        "workload": {
+          "$completed_result": "workload_artifact",
+          "field": "artifact"
+        },
+        "objective": {
+          "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+          "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+          "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+        },
+        "budget": {
+          "max_candidates": 1,
+          "max_model_tokens": 0,
+          "max_total_wall_ms": 300000,
+          "max_native_wall_ms": 10000,
+          "max_memory_bytes": "268435456",
+          "cost_policy": {
+            "id": "a-e5c1da9592b043f0beebf2ce00357920",
+            "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+            "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+          }
+        }
+      },
+      "accept": {
+        "status": "completed",
+        "then": "Read exact returned context manifest; check installation/profiles/frozen workload/objective/budget and retained baseline Core SHA before next mutation."
+      }
+    },
+    {
+      "step": "candidate",
+      "tool": "hia_candidate",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-candidate",
+        "context": {
+          "$completed_result": "context",
+          "field": "context"
+        },
+        "change": {
+          "kind": "import",
+          "format": "core-json",
+          "source": {
+            "$completed_result": "core_artifact",
+            "field": "artifact"
+          }
+        }
+      },
+      "accept": {
+        "status": "completed",
+        "core_admitted": true,
+        "then": "Check diagnostics input_sha256 and core_sha256 against independently frozen canonical SHA. Original raw SHA remains bound by registered artifact, context.baseline_program and candidate source."
+      }
+    },
+    {
+      "step": "verify_core",
+      "tool": "hia_verify",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-verify-core",
+        "context": {
+          "$completed_result": "context",
+          "field": "context"
+        },
+        "candidate": {
+          "$completed_result": "candidate",
+          "field": "candidate"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "accept": {
+        "status": "completed",
+        "checks": [
+          {
+            "claim": "core_admission",
+            "status": "proved"
+          }
+        ]
+      }
+    },
+    {
+      "step": "emit",
+      "tool": "hia_emit",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-emit",
+        "context": {
+          "$completed_result": "context",
+          "field": "context"
+        },
+        "candidate": {
+          "$completed_result": "candidate",
+          "field": "candidate"
+        },
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+        },
+        "output_kind": "shared",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+          }
+        },
+        "verification_receipts": [
+          {
+            "$completed_result": "verify_core",
+            "field": "verification_receipt"
+          }
+        ]
+      },
+      "accept": {
+        "status": "completed",
+        "codegen_backend": "hia-direct",
+        "llvm_codegen_used": false,
+        "external_assembler_used": false,
+        "native_execution_observed": false,
+        "then": "Read exact retained build/object/final image identities and installation; no shell compiler substitute."
+      }
+    },
+    {
+      "step": "verify_encoding",
+      "tool": "hia_verify",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-verify-encoding",
+        "context": {
+          "$completed_result": "context",
+          "field": "context"
+        },
+        "candidate": {
+          "$completed_result": "candidate",
+          "field": "candidate"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+          },
+          "native_artifact": {
+            "$completed_result": "emit",
+            "field": "native_artifact"
+          },
+          "build_receipt": {
+            "$completed_result": "emit",
+            "field": "build_receipt"
+          }
+        },
+        "claims": [
+          "encoding_check"
+        ]
+      },
+      "accept": {
+        "status": "completed",
+        "checks": [
+          {
+            "claim": "encoding_check",
+            "status": "proved"
+          }
+        ],
+        "note": "This normal verification re-emits/relinks once; include its full cost. It is same-implementation byte consistency, not an independent machine semantic proof."
+      }
+    },
+    {
+      "step": "evaluate",
+      "tool": "hia_evaluate",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-variable24-v2-evaluate",
+        "context": {
+          "$completed_result": "context",
+          "field": "context"
+        },
+        "baseline_artifact": {
+          "$completed_result": "emit",
+          "field": "native_artifact"
+        },
+        "candidate_artifact": {
+          "$completed_result": "emit",
+          "field": "native_artifact"
+        },
+        "build_receipt": {
+          "$completed_result": "emit",
+          "field": "build_receipt"
+        },
+        "verification_receipts": [
+          {
+            "$completed_result": "verify_core",
+            "field": "verification_receipt"
+          },
+          {
+            "$completed_result": "verify_encoding",
+            "field": "verification_receipt"
+          }
+        ]
+      },
+      "accept": {
+        "status": "completed",
+        "planned_workload_complete": true,
+        "termination_confirmed": true,
+        "outcome": "unchanged",
+        "adopted": false,
+        "then": "Exactly 24 frozen byte cases in each of two VM and two native roles, all 48 VM + 48 native observations, unchanged readbuf bytes and exact two-u32 generation arguments, all original terminals/builds/cost retained. Fixed valid N=1,2,12 only; no N64, allocation-failure or universal machine proof."
+      }
+    }
+  ],
+  "expected_native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+  "expected_call_counts": {
+    "artifact_registrations": 2,
+    "context": 1,
+    "candidate_import": 1,
+    "core_verify": 1,
+    "emit": 1,
+    "encoding_verify": 1,
+    "evaluate": 1,
+    "reference_batches": 2,
+    "reference_top_level_calls": 48,
+    "native_batches": 2,
+    "native_top_level_calls": 48,
+    "native_warmup_calls": 0,
+    "internal_quantizer_calls_all_roles": 4100,
+    "adopt": 0,
+    "model": 0,
+    "vm_allocations_all_roles": 18,
+    "native_allocations_expected_not_instrumented": 18,
+    "hand_source_distance_coordinates_all_roles": 3124,
+    "hand_vm_loans_started_both_roles": 3608
+  },
+  "fixed64_v2_actual_tree": "1987a7ae5a5af606ab524bd92f2e10b004e1df4c",
+  "gate140_prepared_tree": "4bc5f4bed873215830cefa0bda2183b85d0f7a33",
+  "canonical_bytes": 33358,
+  "foreign_buffer_exports": [
+    [
+      "q16_cell_index_bounded_v2",
+      33312
+    ]
+  ],
+  "expected_exports": [
+    "f32_q16_rne_bits",
+    "q16_bounded_magnitude",
+    "q16_cell_index_bounded_v2"
+  ],
+  "expected_signatures": {
+    "f32_q16_rne_bits": {
+      "params": [
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ]
+    },
+    "q16_bounded_magnitude": {
+      "params": [
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ]
+    },
+    "q16_cell_index_bounded_v2": {
+      "params": [
+        "readbuf",
+        "readbuf",
+        "u32",
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+      "max_buffer_bytes": 33312
+    }
+  },
+  "scope": {
+    "cases": 24,
+    "hand_literal": true,
+    "expected_returns": [
+      1,
+      2,
+      12,
+      1,
+      0,
+      1,
+      0,
+      2147483651,
+      2147483651,
+      2147483649,
+      2147483649,
+      2147483648,
+      2147483648,
+      2147483648,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483649,
+      2147483651
+    ],
+    "core_unchanged_from_prepared_v2": true,
+    "valid_counts_tested": [
+      1,
+      2,
+      12
+    ],
+    "generation_u64_via_two_u32": true,
+    "all_body_before_any_cell": true,
+    "all_query_before_any_cell": true,
+    "allocation_failure_case": false,
+    "N64_execution": false,
+    "gate140_executed": false,
+    "all_input_native_proof": false,
+    "capture_path_gap_unchanged": true,
+    "zero_length_is_legal_wire_descriptor": true,
+    "valid_max_generation_hex": "ffffffffffffffff",
+    "invalid_returns_observed_if_passed": [
+      "80000000",
+      "80000001",
+      "80000003"
+    ],
+    "unobserved_core_error": "80000002"
+  },
+  "profile_currentness": "Exact installation/profiles successfully observed by the separate indexed13 actual. New manifest discovery attempt timed out; no replacement assumed. New context/proof/build must match these pins or stop. Captured path remains unavailable; this finite inline workload does not use one.",
+  "source": {
+    "tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+    "path": "hia_variable_roster_gate_v2_prepared_v1/Q16_CELL_INDEX_BOUNDED_V2.core.json",
+    "blob": "f619eaf7537157478fdc7f97fe95be4dcb4eb3b9",
+    "bytes": 33359,
+    "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+    "functions": 4,
+    "blocks": 27,
+    "source_ops": 195
+  },
+  "lifecycle_basis_actual_tree": "fecf105656ed916f422fa9f8fb5a99c4871de535",
+  "namespace": "pft971240-q16-variable24-v2",
+  "state_key": "q16_variable24_v2_actual_state"
+}

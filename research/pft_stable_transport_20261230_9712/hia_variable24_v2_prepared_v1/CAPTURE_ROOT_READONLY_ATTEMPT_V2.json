@@ -1,0 +1,31 @@
+{
+  "schema": "pft.q16-variable24.capture-observation.v2",
+  "read_only_attempt": {
+    "schema": "pft.capture-root.readonly-attempt.v1",
+    "tool": "h.hia_describe",
+    "request": {
+      "section": "manifest",
+      "max_bytes": 32768
+    },
+    "returned": true,
+    "is_error": true,
+    "error": "MCP request timed out",
+    "new_contexts": 0,
+    "execution_calls": 0,
+    "retry_performed": false
+  },
+  "raw_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.hia_describe`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "existing_own_process_wait_path_candidates": [],
+  "new_config_paths_found": 0,
+  "new_contexts": 0,
+  "path_probes": 0,
+  "profile_changes": 0
+}

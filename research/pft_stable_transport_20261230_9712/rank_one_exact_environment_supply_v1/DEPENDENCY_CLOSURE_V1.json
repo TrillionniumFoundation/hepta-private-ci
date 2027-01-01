@@ -1,0 +1,507 @@
+{
+  "schema": "pft.rankone.dependency-closure-metadata.v1",
+  "target": {
+    "python": "3.13.18",
+    "implementation": "CPython",
+    "gil": "standard",
+    "architecture": "x86_64",
+    "os": "Linux",
+    "byteorder": "little"
+  },
+  "selected_extras": [],
+  "active_edge_count": 49,
+  "ignored_edge_count": 633,
+  "active_edges": [
+    {
+      "from": "anyio",
+      "requirement": "idna>=2.8",
+      "to": "idna",
+      "selected_version": "3.11",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "anyio",
+      "requirement": "sniffio>=1.1",
+      "to": "sniffio",
+      "selected_version": "1.3.1",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpcore2",
+      "requirement": "certifi",
+      "to": "certifi",
+      "selected_version": "2026.11.20",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpcore2",
+      "requirement": "h11>=0.16",
+      "to": "h11",
+      "selected_version": "0.16.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpx2",
+      "requirement": "anyio",
+      "to": "anyio",
+      "selected_version": "4.11.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpx2",
+      "requirement": "certifi",
+      "to": "certifi",
+      "selected_version": "2026.11.20",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpx2",
+      "requirement": "httpcore2==2.0.0",
+      "to": "httpcore2",
+      "selected_version": "2.0.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "httpx2",
+      "requirement": "idna",
+      "to": "idna",
+      "selected_version": "3.11",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "click<9.0.0,>=8.4.2",
+      "to": "click",
+      "selected_version": "8.4.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "filelock>=3.10.0",
+      "to": "filelock",
+      "selected_version": "3.20.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "fsspec>=2023.5.0",
+      "to": "fsspec",
+      "selected_version": "2025.10.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "hf-xet<2.0.0,>=1.8.0; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"arm64\" or platform_machine == \"ARM64\" or platform_machine == \"aarch64\"",
+      "to": "hf-xet",
+      "selected_version": "1.8.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "httpx2<3,>=2.0.0",
+      "to": "httpx2",
+      "selected_version": "2.0.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "packaging>=20.9",
+      "to": "packaging",
+      "selected_version": "25.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "pyyaml>=5.1",
+      "to": "pyyaml",
+      "selected_version": "6.0.5",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "tqdm>=4.42.1",
+      "to": "tqdm",
+      "selected_version": "4.70.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "huggingface-hub",
+      "requirement": "typing-extensions>=4.1.0",
+      "to": "typing-extensions",
+      "selected_version": "4.15.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "jinja2",
+      "requirement": "MarkupSafe>=2.0",
+      "to": "markupsafe",
+      "selected_version": "3.0.3",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "markdown-it-py",
+      "requirement": "mdurl~=0.1",
+      "to": "mdurl",
+      "selected_version": "0.1.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "pydantic",
+      "requirement": "annotated-types>=0.6.0",
+      "to": "annotated-types",
+      "selected_version": "0.7.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "pydantic",
+      "requirement": "pydantic-core==2.41.5",
+      "to": "pydantic-core",
+      "selected_version": "2.41.5",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "pydantic",
+      "requirement": "typing-extensions>=4.14.1",
+      "to": "typing-extensions",
+      "selected_version": "4.15.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "pydantic",
+      "requirement": "typing-inspection>=0.4.2",
+      "to": "typing-inspection",
+      "selected_version": "0.4.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "pydantic-core",
+      "requirement": "typing-extensions>=4.14.1",
+      "to": "typing-extensions",
+      "selected_version": "4.15.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "rich",
+      "requirement": "pygments<3.0.0,>=2.13.0",
+      "to": "pygments",
+      "selected_version": "2.19.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "rich",
+      "requirement": "markdown-it-py>=2.2.0",
+      "to": "markdown-it-py",
+      "selected_version": "4.0.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "sympy",
+      "requirement": "mpmath<1.4,>=1.1.0",
+      "to": "mpmath",
+      "selected_version": "1.3.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "tokenizers",
+      "requirement": "huggingface-hub<3.0,>=0.16.4",
+      "to": "huggingface-hub",
+      "selected_version": "2.9.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "filelock",
+      "to": "filelock",
+      "selected_version": "3.20.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "typing-extensions>=4.10.0",
+      "to": "typing-extensions",
+      "selected_version": "4.15.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "setuptools>=77.0.3",
+      "to": "setuptools",
+      "selected_version": "80.9.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "sympy>=1.13.3",
+      "to": "sympy",
+      "selected_version": "1.14.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "networkx>=2.5.1",
+      "to": "networkx",
+      "selected_version": "3.5",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "jinja2",
+      "to": "jinja2",
+      "selected_version": "3.1.6",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "torch",
+      "requirement": "fsspec>=0.8.5",
+      "to": "fsspec",
+      "selected_version": "2025.10.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "huggingface-hub<3.0,>=1.31.0",
+      "to": "huggingface-hub",
+      "selected_version": "2.9.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "numpy>=1.17",
+      "to": "numpy",
+      "selected_version": "2.4.6",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "packaging>=20.0",
+      "to": "packaging",
+      "selected_version": "25.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "pyyaml>=5.1",
+      "to": "pyyaml",
+      "selected_version": "6.0.5",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "regex>=2025.10.22",
+      "to": "regex",
+      "selected_version": "2025.10.22",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "tokenizers<0.24.0,>=0.23.1",
+      "to": "tokenizers",
+      "selected_version": "0.23.3",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "typer",
+      "to": "typer",
+      "selected_version": "0.35.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "safetensors>=0.8.0",
+      "to": "safetensors",
+      "selected_version": "0.8.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "transformers",
+      "requirement": "tqdm>=4.60",
+      "to": "tqdm",
+      "selected_version": "4.70.2",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "typer",
+      "requirement": "pydantic>=2.5.3",
+      "to": "pydantic",
+      "selected_version": "2.12.4",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "typer",
+      "requirement": "shellingham>=1.3.0",
+      "to": "shellingham",
+      "selected_version": "1.5.4",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "typer",
+      "requirement": "rich>=13.8.0",
+      "to": "rich",
+      "selected_version": "14.2.0",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "typer",
+      "requirement": "annotated-doc>=0.0.2",
+      "to": "annotated-doc",
+      "selected_version": "0.0.4",
+      "satisfied_by_pinned_metadata": true
+    },
+    {
+      "from": "typing-inspection",
+      "requirement": "typing-extensions>=4.12.0",
+      "to": "typing-extensions",
+      "selected_version": "4.15.0",
+      "satisfied_by_pinned_metadata": true
+    }
+  ],
+  "notes": [
+    "This is a static declared-metadata closure, not pip execution or proof of import behavior.",
+    "The small numeric version comparisons cover only the literal clauses present in these 39 frozen records; this is not a general PEP 440 resolver.",
+    "Wheel bodies, internal METADATA, RECORD, native linkage, and original class-file SHA checks remain pending acquisition."
+  ],
+  "ignored_groups": [
+    {
+      "from": "annotated-types",
+      "reason": "target Python 3.13",
+      "count": 1
+    },
+    {
+      "from": "anyio",
+      "reason": "target Python 3.13",
+      "count": 2
+    },
+    {
+      "from": "anyio",
+      "reason": "no extras selected",
+      "count": 1
+    },
+    {
+      "from": "click",
+      "reason": "target Linux",
+      "count": 1
+    },
+    {
+      "from": "fsspec",
+      "reason": "no extras selected",
+      "count": 101
+    },
+    {
+      "from": "hf-xet",
+      "reason": "no extras selected",
+      "count": 1
+    },
+    {
+      "from": "httpcore2",
+      "reason": "no extras selected",
+      "count": 4
+    },
+    {
+      "from": "httpx2",
+      "reason": "no extras selected",
+      "count": 8
+    },
+    {
+      "from": "huggingface-hub",
+      "reason": "target Python 3.13",
+      "count": 1
+    },
+    {
+      "from": "huggingface-hub",
+      "reason": "no extras selected",
+      "count": 92
+    },
+    {
+      "from": "idna",
+      "reason": "no extras selected",
+      "count": 4
+    },
+    {
+      "from": "jinja2",
+      "reason": "no extras selected",
+      "count": 1
+    },
+    {
+      "from": "markdown-it-py",
+      "reason": "no extras selected",
+      "count": 26
+    },
+    {
+      "from": "mpmath",
+      "reason": "no extras selected",
+      "count": 8
+    },
+    {
+      "from": "networkx",
+      "reason": "no extras selected",
+      "count": 30
+    },
+    {
+      "from": "pydantic",
+      "reason": "no extras selected",
+      "count": 2
+    },
+    {
+      "from": "pygments",
+      "reason": "no extras selected",
+      "count": 1
+    },
+    {
+      "from": "rich",
+      "reason": "no extras selected",
+      "count": 1
+    },
+    {
+      "from": "safetensors",
+      "reason": "no extras selected",
+      "count": 36
+    },
+    {
+      "from": "setuptools",
+      "reason": "no extras selected",
+      "count": 51
+    },
+    {
+      "from": "sympy",
+      "reason": "no extras selected",
+      "count": 2
+    },
+    {
+      "from": "tokenizers",
+      "reason": "no extras selected",
+      "count": 11
+    },
+    {
+      "from": "torch",
+      "reason": "no extras selected",
+      "count": 3
+    },
+    {
+      "from": "tqdm",
+      "reason": "target Linux",
+      "count": 1
+    },
+    {
+      "from": "tqdm",
+      "reason": "no extras selected",
+      "count": 7
+    },
+    {
+      "from": "transformers",
+      "reason": "no extras selected",
+      "count": 235
+    },
+    {
+      "from": "typer",
+      "reason": "target Python 3.13",
+      "count": 1
+    },
+    {
+      "from": "typer",
+      "reason": "target Linux",
+      "count": 1
+    }
+  ],
+  "complete_ignored_requirement_texts": "Preserved, without omission, in ENVIRONMENT_SUPPLY_LOCK_V1.json wheels[].requires_dist. This grouped projection avoids duplicating 633 inactive edges."
+}

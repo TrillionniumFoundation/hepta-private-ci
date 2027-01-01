@@ -1,0 +1,286 @@
+{
+  "schema": "pft.variable24.root-execution-admission.v2",
+  "source_tree": "d66872719ddb52f9d1c928893af7752807c2fe24",
+  "core_source_tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+  "core_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+  "review": {
+    "root": "Full RUN, CHECK, request sequence, protocol and adaptation read. All 24 fixed branch expectations, exact u32 generation halves, ABI high-status distinction, body/query precedence, source-path allocation/loan counts, readback and deadline stops reviewed.",
+    "root_previous_core_review": "Full four functions/27 blocks/195 ops, 344 static identity and control-flow checks retained separately.",
+    "independent_core_peer": "3f02d29ce81680e014d7977426d26dc1384eb24c",
+    "independent_qualification_peer": "237ccae7756ddc3bbb85c2fb94511255f304f480",
+    "root_byte_identities": [
+      {
+        "kind": "freeze",
+        "path": "ADAPTATION_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "basis/CORE_API_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "basis/hia_agent_buffers.py.txt",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "basis/hia_native_byte_abi.py.txt",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "BYTE_FIXTURE_PREPARATION_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "CAPTURE_ROOT_READONLY_ATTEMPT_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "CAPTURE_ROOT_READONLY_FINDING_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "CHECK_RETAINED_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "contracts/backend_profile.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "contracts/validation_profile.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "contracts/workload_schema.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "COST_POLICY_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "EXECUTION_PROTOCOL_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "LITERAL_ORACLE_VARIABLE24_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "metadata/ARTIFACT_PROFILE.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "metadata/PROFILE_READ_RECEIPT_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "OBJECTIVE_FINITE_OBSERVATION_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "PREPARE_LITERAL_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "Q16_CELL_INDEX_BOUNDED_V2.core.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "REQUEST_SEQUENCE_VARIABLE24_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "RUN_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "SOURCE_BINDINGS_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "SOURCE_STATUS_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "freeze",
+        "path": "WORKLOAD_VARIABLE24_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "ADAPTATION_SCOPE_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "basis/CORE_API_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "basis/hia_agent_buffers.py.txt",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "basis/hia_native_byte_abi.py.txt",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "BYTE_FIXTURE_PREPARATION_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "CAPTURE_ROOT_READONLY_ATTEMPT_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "CAPTURE_ROOT_READONLY_FINDING_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "CHECK_RETAINED_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "contracts/backend_profile.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "contracts/validation_profile.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "contracts/workload_schema.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "COST_POLICY_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "EXECUTION_PROTOCOL_V2_ZH.md",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "LITERAL_ORACLE_VARIABLE24_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "metadata/ARTIFACT_PROFILE.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "metadata/PROFILE_READ_RECEIPT_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "OBJECTIVE_FINITE_OBSERVATION_V1.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "PREPARE_LITERAL_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "Q16_CELL_INDEX_BOUNDED_V2.core.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "REQUEST_SEQUENCE_VARIABLE24_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "RUN_VARIABLE24_V2.js",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "SOURCE_BINDINGS_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "SOURCE_FREEZE_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "SOURCE_STATUS_V2.json",
+        "passed": true
+      },
+      {
+        "kind": "delivery",
+        "path": "WORKLOAD_VARIABLE24_V2.json",
+        "passed": true
+      }
+    ]
+  },
+  "decision": "One invocation of original runQ16Variable24V2 with unchanged six input files, original normal profiles and issued refs, frozen namespace/key and 300-second new-call window.",
+  "namespace": "pft971240-q16-variable24-v2",
+  "state_key": "q16_variable24_v2_actual_state",
+  "planned": {
+    "mutation_steps": 8,
+    "reference_top_level_calls": 48,
+    "native_top_level_calls": 48,
+    "builds": 2,
+    "retained_checker_invocations": 1,
+    "models": 0,
+    "adoptions": 0
+  },
+  "unknown_policy": "Retain original identity and exact arguments. No fresh-key resubmit, driver reinvocation, profile override, state reset or implicit deadline extension.",
+  "retention": "Complete original artifacts, both object/ELF byte hashes and separate scoped costs required. Full global ledger and unrelated RPC history remain private.",
+  "scope": {
+    "N_valid_tested": [
+      1,
+      2,
+      12
+    ],
+    "N64_executed": false,
+    "allocation_failure_injection": false,
+    "real140_queries": false,
+    "all_input_native_proof": false,
+    "production_adoption": false
+  },
+  "blocking_findings": []
+}
