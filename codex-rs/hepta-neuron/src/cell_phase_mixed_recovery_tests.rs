@@ -1,6 +1,7 @@
 //! Recovery retains the original phase age, complete state and deadline.
 use pretty_assertions::assert_eq;
 
+use super::super::super::journal_bytes as held_journal_bytes;
 use super::*;
 
 #[test]
@@ -100,8 +101,8 @@ fn pending_phase_readback_restores_original_age_and_full_state_without_fresh_dea
         /*max_records*/ 64,
     ));
     assert_eq!(checked(journal.snapshot(&pending.scope)), before);
-    let journal_bytes = checked(std::fs::read(fixture.0.join(MIXED)));
-    let witness_bytes = checked(std::fs::read(fixture.0.join("witness")));
+    let journal_bytes = held_journal_bytes(&mut journal);
+    let witness_bytes = checked(journal.witness.snapshot_bytes());
     let mut extended = pending.clone();
     extended.deadline_micros += 1;
     assert!(matches!(
@@ -116,11 +117,8 @@ fn pending_phase_readback_restores_original_age_and_full_state_without_fresh_dea
         Err(CellExecutionError::OperationConflict)
     ));
     assert_eq!((transport.phase.inner.calls, transport.phase.reads), (2, 0));
-    assert_eq!(checked(std::fs::read(fixture.0.join(MIXED))), journal_bytes);
-    assert_eq!(
-        checked(std::fs::read(fixture.0.join("witness"))),
-        witness_bytes
-    );
+    assert_eq!(held_journal_bytes(&mut journal), journal_bytes);
+    assert_eq!(checked(journal.witness.snapshot_bytes()), witness_bytes);
     let recovered = checked(recover_cell_inference(
         &definition,
         &journal,
