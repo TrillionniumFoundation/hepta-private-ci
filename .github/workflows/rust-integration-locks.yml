@@ -41,9 +41,16 @@ jobs:
     # Match the existing Linux Bazel cold-job ceiling. No test deadline changes.
     timeout-minutes: 180
     env:
-      EVIDENCE_DIR: ${{ github.workspace }}/../rust-integration-locks
       CARGO_INCREMENTAL: "0"
     steps:
+      - name: Initialize the evidence directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_evidence_dir="$RUNNER_TEMP/rust-integration-locks"
+          mkdir -p "$task_evidence_dir"
+          printf 'EVIDENCE_DIR=%s\n' "$task_evidence_dir" >> "$GITHUB_ENV"
+
       - name: Checkout the exact pushed commit without persisted credentials
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
