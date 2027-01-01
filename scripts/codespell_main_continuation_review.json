@@ -1,0 +1,1280 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-main-continuation-scan-review",
+  "review_date": "2027-01-01",
+  "review_timezone": "America/New_York",
+  "source_commit": "c89c01b0ddc8184174589f893393fe78ecd78176",
+  "source_tree": "342d759ce4799ffd8a9b5a2ebd9a6f0a0277db97",
+  "source_snapshots": {
+    "main": {
+      "commit": "c89c01b0ddc8184174589f893393fe78ecd78176",
+      "tree": "342d759ce4799ffd8a9b5a2ebd9a6f0a0277db97",
+      "parents": [
+        "35557f98c778825b6b3ecf74f8550bf2b68fc919",
+        "88cf93d39c9fb57697bc08868a2e3bcfbc1d1e2c"
+      ]
+    },
+    "history": {
+      "commit": "d7214f895a866d903bb6553fc169501bb66b6ad2",
+      "tree": "fa9217355bfa77c9d7086078c6cccb656925929f",
+      "parents": [
+        "c89c01b0ddc8184174589f893393fe78ecd78176",
+        "f1db84ed4a88cdce50c3ce5c7a896de79cade833"
+      ]
+    },
+    "integration": {
+      "commit": "2ae67063a6a2e44a4b616b0899d2aeb4760c49e0",
+      "tree": "c7621b2b174b665f60c154383b981dd6eaba6362",
+      "parents": [
+        "c89c01b0ddc8184174589f893393fe78ecd78176",
+        "d8b7fa0dc0567404020b7662b48b5eb9155d38d6"
+      ]
+    }
+  },
+  "scanner_version": "2.4.3",
+  "base_review_sha256": "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a",
+  "base_supplement_sha256": "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565",
+  "prior_main_review_sha256": "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81",
+  "integration_review_sha256": "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed",
+  "review_method": "The two failed repository scans have the same additional multiset: 109 diagnostic coordinates and 120 occurrences in 36 byte-identical source files. A fresh pinned scanner run of those exact files reproduces all 120 occurrences. Blanking only the encoded fields in isolated comparison copies removes exactly 119, leaving one existing TeX notation occurrence. Every previous review and configuration remains byte-identical. This certifies lexical context only; no research claim, missing transport bytes or execution result is inferred.",
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "entries": [
+    {
+      "path": "research/hcsn_fbsde_review_20261231/control_performance_20270101/INDEPENDENT_V1_V2_REVIEW_ZH.md",
+      "blob": "62fca98c6296a4a5eb111d64d63aa772720db1de",
+      "review_basis": "mathematical identifier or published author address",
+      "review_note": "The single diagnostic is the existing transpose-and-matrix product inside a delimited TeX display, not prose. Source bytes and notation are retained; no mathematical claim is assessed.",
+      "diagnostics": [
+        {
+          "line": 15,
+          "diagnostic_sha256": "4a0ba28def1052e51499bac2219ae5faec1358085e05aa7ed89f38360ed27fcf",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0000.json",
+      "blob": "cfaf90ba4edb3ae0d6910df65c3f0490a4dc53c1",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "7a3c019ae54409b1d58c5905442ecde2ea41e168d0fce34d60e8fff81edf71d1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0001.json",
+      "blob": "ce3b0160de06a600ba937af7dcb4072a5557d665",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "82b5a00dcab744820790a82223c7b50d22e52b3fe695eeffb58d01ced83724b2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0002.json",
+      "blob": "a3e5f469b03edd0466cfde0852d8c977dba854f7",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "385db2beb6c3dddb6562d2ca1d4e82da0b2a7362b30ecc3a999342c6e1e10415",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "e6eeba47b3c4dc10c613625ade257e66139f83eb2df32e39554bb0ed5c493b21",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0003.json",
+      "blob": "189fc071ba8c260e371fd7959bfeb9bf5db533a4",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "5b405cd77b3171c43d35534d2268dca0ddf152ffc01b8d6755362076abd4022a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0005.json",
+      "blob": "34b8096d5e1c30bf500a3d7762d44ab2347de244",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "0dd9db6b66900a02709c02eb799b03560191f63acfa58830d2c933c4d42bcc62",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "ded4541909907222539737804fa9f6dc8a4efdf4f4c41287f152d72a62624ed5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0006.json",
+      "blob": "dfdb95d0536accdd3d2bec472f4c2e9423ed7dd2",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "5a5a141578632d6e729e1006eaf8705392160012a85b886ad69f15c4e9dfae9f",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0007.json",
+      "blob": "fd015e19914f97ac857d5a3c7197bec4953274e2",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "492c5b7bc2078cfe3b6c76b7e64a433afd7d75e4874d215b03d7419f23c8291e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cac672251058a245f04775e58892216636daf67e2e3268cce4805962b14975d8",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "f3eeacfe4fc6053042ac467d3bbc38ee472533e4848c0ccd291f9996fca5fe66",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0008.json",
+      "blob": "225824ef105cc46a5a47439db7c9ea1353c8b6ce",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "690ee23843dac2c730420680c1d6b0b38367a8d7873e93ebc6c43ff5cc31db65",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0010.json",
+      "blob": "7f2b5520db01d43871f23634460d0226ca800062",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "810ed151f96b32b106f562321e31e95d5228365cd34f2278c449960575e50998",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0011.json",
+      "blob": "5a7eae56289ff82722191f4b6ccb1c10a72a875e",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "18a3b2562521eaec60824bb86afb73db08eaad00e38fe8d65634b35c1bb58295",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0012.json",
+      "blob": "834c30854fc105c2207b19e0496548a5f3afcefe",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0013.json",
+      "blob": "2c91ee5f395cd8d03ac28a54e39f9148d91e58cc",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0014.json",
+      "blob": "5c518bac52e5f48c77e4618aa8f81ae0aa804c6c",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "9a252d99ffe278a167fa720116921ed9266e4416b38dbdc43db9d85de16f59be",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0015.json",
+      "blob": "bcab195fb489c50fbe45398b23e8cd68817f911a",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "50860fc875f6d4fa52aa5cb54ff98a82dbabb56340c88bb2218f6c9f813ce511",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "be74ad13fef88d7f1e584224eaf9d8e9925607b49523fccaba0da2e996963498",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0016.json",
+      "blob": "f5efc13f61f04a310b63b8492fc31f17cc5332e5",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0017.json",
+      "blob": "1ff52b7452bf1b7bceb72c0c4f3f8408ee162f19",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "403255f14e65a31be9bac56182f8b96970add6d1098cc83299c72c8f2718908c",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "bbb0a116a85d53320fca78b5e9fc8530b36f3dffa246bf6aa3a5788461cc9a81",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0018.json",
+      "blob": "21a7c7d8baba5eab3f37ca4be63f680c65ee3349",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "f84f0f7241bdb639c31173741bbe7e0916de0e2323574b57c06883f9d235b54c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0020.json",
+      "blob": "24cd0b8c0aeef6bc0023c0fbbe624649d8fde1f0",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "8a0cec94af62be9eb6bf5f64b5d8dce73f45c93cc845cbe7e32ca0db89d7cc13",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0021.json",
+      "blob": "4d6a9ad3c17e5843b332c2967661f94a06c59747",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "a90354892b6e8dc4d165cc47437acc6c628e6e44a7fd856847c5abec092db821",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0022.json",
+      "blob": "a2c9d96955669bd5855bb8b274c3d7cbe43037a0",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "4c5ba3a0cae616eb2e485c27e35c8a5b36f9aba9338f95cac9fbb71646e5fc4b",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c9d262452599c93395ceda4c75c7e30a86976550bdfc79657fd98d682aacd38c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0024.json",
+      "blob": "4f738985e3c92bb468f607877f7ef2511c87159c",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0025.json",
+      "blob": "8da998277c56132c718d97be29ce1105f5645130",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "ec14652cf966eef9431c73e3d83f739422b833bfc971051e3fece66a96b316f2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0026.json",
+      "blob": "bce923af76d9b2340d77bc2843c9ba67bafda85b",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "99807fb0e0753f13852cbdcc0a0d8b6aa1284ad4422bd0ea948c2f35e0862deb",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "e5170e598482933fe005cc94d7a08bd79f50ba265ca19c83739fbb960ca3eb91",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0027.json",
+      "blob": "1c0752efedeeb1fc4035c431febed261507de934",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "ac9416942ca45d800cca7434770527d863551f1dbbe8fb424fd0242af49c8aef",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0029.json",
+      "blob": "c788969c17d3894de78b019f8eb0e4580177da9b",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "c07542f9cc632b79775168f6ae2dff436c67b627aab09f860ca3b6c8c1bc9d0d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0030.json",
+      "blob": "a4606f76891c253728c280a4f732e00bcf14c081",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "700e0c2ff70af1537f82075c1372d7932569584241071e56c4bc5b90977765d1",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0000.json",
+      "blob": "4078bd7ab7184a847edac267b959256ab525afea",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "000fab613ba3af3037671106c04ba83339f1a8d6a480e6bfeea3dc7a57e288ee",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "0a761a3853929899ca3677733cacce4542f05d0f5c2bafa4d12f459801a19d25",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0001.json",
+      "blob": "928f5f8a2d326c50b072aff688003d2329ed80e7",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "2ee8daee540c7660cace2ddd8cb0212fa8ade79275753c926b66d8e86429a9ef",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "32adcd1691a317098ad0a710d30e5944b04f555eb3ed2ac444c0a0269f3e188e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "47dbd512d7b36f87ff74aa9a5e9dd1718895ffe59747446b698c392b9cff2e49",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4b9042075e248199e1dc213dd40b403f105dddbc7cd287658b294f7a2107b380",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "5baa79b20a0a0ac30a5fa4fd8773e67051967decfde2a5ae4e54f20366ac7d6a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "6ab3c354f6e60cded8fa1503e27f7f1b9a1f0a2e8aff72442943fd774f726cc3",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a4b57a23fb17a3f5dca0df355e7882399f861f6f52a9ece91ce30de031ca2525",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 5
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "ca65b78b3897d66c991892df9d5c54ca8a59634940c82a50a24d1ed783d4ef05",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cc4b227cbe69917b1af6c7d6324c329ab45d5baef28083a87c623491ce05225d",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "e0dbfe12d2503103b739cf4319eb57aef32f226bc2895c5c8ea29a458e390055",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "e2849c513e92f8247c02993c387b9fd37d21be956ddc53a89ee4fd1a00040372",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0002.json",
+      "blob": "ee3be6ca2f9ded618d7582c4be99fdf8bd71b1bd",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0003.json",
+      "blob": "6731d264c400d50038d7dea332c86e484d9ef7cf",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "16095b76cf1fa4380a2a1fc9534d6241f42ccf405898bdcbe1858e09a93af233",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "24707adcfb575fb01ffe630cfaaacbcfcfcbd101f1a01b229fbd152878b2b018",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "2f5694ab1791fee15a1c8b6af05eb59af1dad1d1e092c06749cb94c50f7c5d0f",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "851d87022ad635d15d7376a8141789f15ff49089702a2ee5d81f40feaf9c1637",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a572aebb7a871377d246b2a5b315d048002ef65d691b003df9b8d8de945513cb",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a5f01fbd9a4e3a0e2a0619d3421b241fbaebd0010e572693a305180d3787e922",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "b27d7af491811b87b2078c60e9208879ab3f66ab6e365ebf71b07cf8f0717ae6",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "dff55c6e2d97e95c031c6217fcd3e8ac386b7014dc93194d74348f24eb7c2aea",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "e7d361f082a3d174c7d03ceb2630b5d7c0d2999237bc1e649b2562755ac70d93",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0004.json",
+      "blob": "6e24ec0136eb1c15acd170dedf8c489dfe68ab41",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "59b3ba72884cfd9e1d73c12c5ff8dd6cd1eb8f121cc943a730abcb5494eccb22",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "bbf960a640008ddf1bceff81b7e150f55e6d05ea3f2f2ce479f499f42b2b787f",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "ff1c03f975905d31ed5b4ad2fa354660ee4a0772a3a25cca9fc5ad9bc506cb4e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0005.json",
+      "blob": "041f6637f679dbd7cfa58f2427082d7ff9fe4526",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "7beefbe453832aa4eb9d44921d8345fd8a3cc64b049cda2af7409ead1e1c7a00",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "f5baa6d8a0d6478d39507da8a235e7a9455c4d2d1d616e6132d6e8c8987d9c36",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0006.json",
+      "blob": "4fb68418281e67df5417e0b70199bbc2c6012550",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "5217db49bcf76ecceeb5e5d9218c4dd0da47066ffdb86b298df4f3b925174689",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "a50b8540110b07f363748f7fd8a4ad04b01c63ebd80f2f204b3f543c7967fe7a",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "c8553c0d8cf3457f412ed2e789e6a78d3369aaf49d9350db70863442633caa2e",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "dba8acde904dfcc8f641051805cfdfb65f573374e4c792a1cb84eb0ad667a391",
+          "count": 1
+        },
+        {
+          "line": 1,
+          "diagnostic_sha256": "fb90e6f79928043f8070ed1841b00fdd8e7d14b8db8a929696ec954d4e1b8fc6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0007.json",
+      "blob": "b16d3af7baa5814e051065b831afa7a6c7217914",
+      "review_basis": "encoded source payload",
+      "review_note": "All pinned diagnostics occur inside the JSON data_base64 field. Strict canonical Base64 decoding matches the declared byte length and SHA256; offset and container bounds are valid. Blanking only this encoded field removes its diagnostics. The carrier and any archive contents are not executed or reassembled.",
+      "diagnostics": [
+        {
+          "line": 1,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/publication_data_read/ORIGINAL_TRUNCATED_DATA_RESPONSE_V1.json",
+      "blob": "e18703e745abf236db881850cf6c07a628b7b8e1",
+      "review_basis": "encoded source payload",
+      "review_note": "The pinned diagnostics lie in long Base64 fragments inside the recorded original_result.output transport string. The source explicitly records truncation; parsing reproduces the exact truncation offset. Only those encoded fragments are blanked in an isolated lexical comparison. No missing bytes are reconstructed and no complete archive or execution result is claimed.",
+      "diagnostics": [
+        {
+          "line": 13,
+          "diagnostic_sha256": "000fab613ba3af3037671106c04ba83339f1a8d6a480e6bfeea3dc7a57e288ee",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "0a761a3853929899ca3677733cacce4542f05d0f5c2bafa4d12f459801a19d25",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "338549949d3b8e3e568fc5389a5844c125e54f402dc8faa6cf916b4619275061",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "405141dffe9fb3e074e69a8791bc00574b90c701c12f831f27f20eb6e3a7e2df",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "4e406927f9c38d4e2ea748b4f3e4f2c0ce0ea03431a7acaa654955314e10f62a",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "7beefbe453832aa4eb9d44921d8345fd8a3cc64b049cda2af7409ead1e1c7a00",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "8d18f91fa21e7112e3abbf7465ffe9ba2eb86a15169e4ef5f74182086a270f9d",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "9874fd0086e7f399ae6e8af28c594b571f0029d9a627e77bb2249fa87f0f227c",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 4
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+          "count": 3
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "d1967c08e553a09538077456c8a418748ecb34ca824293c42c3b80cf14cb057c",
+          "count": 2
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 2
+        },
+        {
+          "line": 13,
+          "diagnostic_sha256": "f6a2aeb8cd3f54456de2bc2d36108d5c8eda692c47725c962935be05b680aebf",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "existing_encoding_warnings": [],
+  "structure_verification": {
+    "execution_performed": false,
+    "source_bytes_changed": false,
+    "complete_base64_parts": [
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0000.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "ccfa5a16caeb73d0260ea1880a0755178cc6cea3723dcc249e4099f1a11c9eac",
+        "offset": 0,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0001.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "750dae6654ad680d750c4ab5cd74de7011deabe7fc015eeedf68f8a438ec7ad6",
+        "offset": 65536,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0002.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "d85ee3ab81b50ee77159fcb55454aaa198eb51c07270cf6f416194f128e82dfa",
+        "offset": 131072,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0003.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "79ef10839a174f183cc9cd9dee6534f4e355ef4fa6ea5743c9b418e3c8c9a798",
+        "offset": 196608,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0005.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "49a2d1866bfe8c39725a6305f303e73d9c747072783147aa76a9c0381bc4b087",
+        "offset": 327680,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0006.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "a01e197327f8bb4660bb3eadfa4e3d43a7aab639be2c8da79664aae58026acfc",
+        "offset": 393216,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0007.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "4d0b3b3bd64082a9d1d750ab4f8bc2750d3c0dc5b9260758888d0df6e72b9195",
+        "offset": 458752,
+        "total_bytes": 2170789,
+        "diagnostic_count": 3
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0008.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "2c4c65eb6e280c01f40109a87cd2e96a48e972270f108a83c50e7a137d6b4c48",
+        "offset": 524288,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0010.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "8ac0c9f17e6d491b793a55237076acca4da1230fffe423985795c6d3aebc088d",
+        "offset": 655360,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0011.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "700ce6f1a734a5b97163d78672383bd11ac7074a9ba00e3c4dce4dd458b424f1",
+        "offset": 720896,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0012.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "e11d432cc286ee2cab1571edff15a58c24e156822ba2cb447f6ae5cd6a01cc70",
+        "offset": 786432,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0013.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "41b3b53743f7e12d1028564b9f360cdfda35bf26acece9c89b93d39715e7db87",
+        "offset": 851968,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0014.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "641beb4415fb47bb02edf72eb7c1114b534a91fc94d3dcbcdfa07e5b49217747",
+        "offset": 917504,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0015.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "efcd163cd56af20fd556409d441ee6744550a9c69e344f70ef2fb504093850c1",
+        "offset": 983040,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0016.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "a55c3d417064d5d0a0c86c772eaa02996f7da995212f57d372d785ae196de909",
+        "offset": 1048576,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0017.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "cd99613ca29e5df0d9019a65389dcb70501ffdf3ec60b65fba72145e90263f48",
+        "offset": 1114112,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0018.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "91772eb55106c27608e37370637bc9a0558a75f34aad3efd9f994109aacae2a5",
+        "offset": 1179648,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0020.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "583417a7105f83d05df9bc1b58b269e0b97a02ee2ac5e6971272811e51a08bbe",
+        "offset": 1310720,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0021.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "97a8becb3dc0ca59fa4c58416d4c7d7eec7496a71f3f01465eb19b73b22da74b",
+        "offset": 1376256,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0022.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "e30752e68c07cbd8975fe32270d58b985fc6c4322ee916381fb0105ef2cb0e21",
+        "offset": 1441792,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0024.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "e65c489635ea700b4a3ada2a7aa21b3f8a6f362ec5b388b893a27b6b4db4dbb4",
+        "offset": 1572864,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0025.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "bbbae19a5f911ff4e49594d28a60447f556b997e04d885ac48968d3cfa7c23c1",
+        "offset": 1638400,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0026.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "590c014f42e5a7cbd3aa1403d384c2d2a49e3499a4e45ef115a6e5141729d2bb",
+        "offset": 1703936,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0027.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "793f75e1053b59e7875ab0494b50c27295b4bd961eeb6ecc3a39ce499ad27c52",
+        "offset": 1769472,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0029.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "eacc7c6fa1c07c7f80def936e1775e14cc6c9d0354cf7bab8ecebbf046347c2b",
+        "offset": 1900544,
+        "total_bytes": 2170789,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/active_owner_ndu_source_v1/ordinary6_v1/archive_byte_carrier/ZIP_PART_0030.json",
+        "field": "data_base64",
+        "base64_chars": 87384,
+        "decoded_bytes": 65536,
+        "decoded_sha256": "3859dc120a27422239bfd34ec374d8d79465db072088bad54b775563c0985121",
+        "offset": 1966080,
+        "total_bytes": 2170789,
+        "diagnostic_count": 2
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0000.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "4acd9263bafc815c92b85c7a445e68978ead48c79703b56fcb9e575cdd1ee510",
+        "offset": 0,
+        "total_bytes": 1914478,
+        "diagnostic_count": 5
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0001.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "d624c2e8823c6bbff253b48bf847641ef6f07bbd15605e70d185c5862d9f5ee9",
+        "offset": 262144,
+        "total_bytes": 1914478,
+        "diagnostic_count": 22
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0002.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "caad7613b0a49017dd7ade59786353f4d02c8ee50d89bc436cc4c0c840367b68",
+        "offset": 524288,
+        "total_bytes": 1914478,
+        "diagnostic_count": 1
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0003.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "6ea339b2ef6d39208b2679dfdd63c2dd2133b0f9a482371ba9193f7a47b86521",
+        "offset": 786432,
+        "total_bytes": 1914478,
+        "diagnostic_count": 14
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0004.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "8dea50589a1464a998e362e62e510a2e78858aa11923b900dbc80422e3f94874",
+        "offset": 1048576,
+        "total_bytes": 1914478,
+        "diagnostic_count": 4
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0005.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "d4283fbb6c000d13679535663f1d6f1f994ad7a8506d873c07c083fbc095d83e",
+        "offset": 1310720,
+        "total_bytes": 1914478,
+        "diagnostic_count": 3
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0006.json",
+        "field": "data_base64",
+        "base64_chars": 349528,
+        "decoded_bytes": 262144,
+        "decoded_sha256": "535c1bad1d586aef4b8e52d02b57859d4558041e14e2c9703224edd6d5a2652e",
+        "offset": 1572864,
+        "total_bytes": 1914478,
+        "diagnostic_count": 8
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/actual_v1/byte_carrier/ZIP_PART_0007.json",
+        "field": "data_base64",
+        "base64_chars": 105960,
+        "decoded_bytes": 79470,
+        "decoded_sha256": "f239536cbaeae179e83d1041e9d9b5fb02849431708e5f427f80fc64c025c227",
+        "offset": 1835008,
+        "total_bytes": 1914478,
+        "diagnostic_count": 1
+      }
+    ],
+    "captured_incomplete_transport": [
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/hia_renderer_serial_window_v1/serial2_v2/publication_data_read/ORIGINAL_TRUNCATED_DATA_RESPONSE_V1.json",
+        "field": "original_result.output",
+        "captured_chars": 1048607,
+        "parse_error": {
+          "message": "Invalid control character at",
+          "position": 524288
+        },
+        "diagnostic_count": 23,
+        "base64_fragments": [
+          {
+            "start": 320,
+            "end": 524288,
+            "chars": 523968
+          },
+          {
+            "start": 524319,
+            "end": 1022797,
+            "chars": 498478
+          }
+        ]
+      }
+    ],
+    "mathematical_contexts": [
+      {
+        "path": "research/hcsn_fbsde_review_20261231/control_performance_20270101/INDEPENDENT_V1_V2_REVIEW_ZH.md",
+        "line": 15,
+        "display_start": 14,
+        "display_end": 18,
+        "diagnostic_count": 1
+      }
+    ],
+    "exact_source_diagnostics": 120,
+    "encoded_field_diagnostics": 119,
+    "remaining_notation_diagnostics": 1,
+    "scanner_outputs": [
+      {
+        "name": "exact-sources",
+        "exit": 65,
+        "diagnostics": 120,
+        "stdout_sha256": "9b5d4f8d4ba16f9d865113b75942d0fb833ac159fb804f5e3967afe8b9bf268d",
+        "stderr_sha256": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b"
+      },
+      {
+        "name": "only-encoded-fields-blanked",
+        "exit": 65,
+        "diagnostics": 1,
+        "stdout_sha256": "920035fc7ccc482d15c7b6410d8dc61c96d7dece0272404904060c3794f26854",
+        "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    ],
+    "scope": "Complete parts were canonically Base64-decoded and checked against their declared lengths and hashes. The recorded truncated response remains incomplete. No archive was reconstructed, decompressed or executed."
+  }
+}

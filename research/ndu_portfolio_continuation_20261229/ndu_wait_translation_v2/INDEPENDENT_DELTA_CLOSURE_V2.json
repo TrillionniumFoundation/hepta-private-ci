@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.ndu-wait-translation.independent-delta-closure.v2",
+  "status": "PASS_SOURCE_MATH_WITH_DECLARED_SCOPE",
+  "reviewed_paper": {
+    "git_blob": "133dec0e6d9def0433c26d83f4d3684f5158ddcb",
+    "bytes": 5290,
+    "sha256": "5c35701ed9c1023bc583c37501e71d3bb5090106a7fef8b4f03aeeecf5aed2f9",
+    "lines": 76
+  },
+  "v1_paper": "5a1738b349745a7e44c3cc40448f13c3767460a0",
+  "v1_independent_review": "8c4d879422a69b33adeab652a9f0addc35674cdc",
+  "v1_peer_packet": "c87de9d825408a8896ab1ed1c0b7515a3f206891",
+  "original_finding_retained": true,
+  "R1": {
+    "status": "CLOSED",
+    "known_action_duration": "action-specific transformed driver explicitly required",
+    "random_duration": "exact old equation retains U_tau-b_tau inside the same Phi",
+    "counterexample": "two continuation values yield distinct constant-shift corrections for the original positive M9 beta",
+    "risk_neutral_scope": "the beta=0 case is not included in this risk counterexample"
+  },
+  "additional_delta_checks": [
+    {
+      "change": "full rhs interval and old h=1 gate",
+      "result": "correct and matches original elementary.inverse"
+    },
+    {
+      "change": "G=-1,c=1/256 positive-fee analytic instance",
+      "result": "correct; rho=4lambda and lambda>1/256 from fixed words"
+    },
+    {
+      "change": "status and historical review attribution",
+      "result": "source-only scope preserved; V1 unchanged"
+    }
+  ],
+  "unchanged_core": "original wait threshold, fee inequalities, zero/positive-fee nonattainment and deterministic-stage translation remain as independently reviewed",
+  "original_gamma_design_changed": false,
+  "original_gamma_calls_changed": false,
+  "AST": 0,
+  "imports": 0,
+  "numerical_calls": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "git_refs": 0
+}

@@ -1,0 +1,17 @@
+--- a/RUN_ORDINARY_TESTS.py
++++ b/RUN_ORDINARY_TESTS.py
+@@ -1,4 +1,4 @@
++"""Run the frozen module-guard unittest module under the reviewed subreaper."""
+-"""Run the original Bank425 CPU unittest module under the reviewed subreaper."""
+ import time
+ START = time.monotonic()
+ import base64
+@@ -121,7 +121,7 @@
+                 row = identity(path)
+                 row["path"] = prefix + "/" + path.relative_to(root).as_posix()
+                 entries.append(row)
++    if len(entries) > 445 or sum(row["bytes"] for row in entries) > 32 << 20:
+-    if len(entries) > 439 or sum(row["bytes"] for row in entries) > 32 << 20:
+         raise ValueError("ARCHIVE_INCLUSIVE_CAP")
+     manifest = raw({"originals": entries, "all_sources_retained": True,
+                     "new_application_calls_by_archive": 0})

@@ -67,6 +67,12 @@ CURRENT_MAIN_SYNC_COMMIT = "b63d56340a6d74e00c911b47ea61b2954d67c285"
 MAIN_SYNC_SHARED_SOURCES = {
     "tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/cloud_v1_blocked/entropy_control_colab_capsule_v1.py": "a7f0a4aa1a6d263614736fa2cbea3f331c152460",
 }
+CURRENT_MAIN_CONTINUATION_PATH = "scripts/codespell_main_continuation_review.json"
+CURRENT_MAIN_CONTINUATION_DIGEST = (
+    "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626"
+)
+CURRENT_MAIN_CONTINUATION_COMMIT = "c89c01b0ddc8184174589f893393fe78ecd78176"
+CURRENT_MAIN_CONTINUATION_TREE = "342d759ce4799ffd8a9b5a2ebd9a6f0a0277db97"
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -466,6 +472,38 @@ def load_main_sync_review(data, expected_digest):
     )
 
 
+def load_main_continuation_review(data, expected_digest):
+    """Keep later main diagnostics separate from every previous reviewed scope."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main continuation review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_MAIN_CONTINUATION_COMMIT
+        or review.get("source_tree") != CURRENT_MAIN_CONTINUATION_TREE
+        or review.get("base_review_sha256") != CURRENT_REVIEW_DIGEST
+        or review.get("base_supplement_sha256") != CURRENT_SUPPLEMENT_DIGEST
+        or review.get("prior_main_review_sha256") != CURRENT_MAIN_SYNC_DIGEST
+        or review.get("integration_review_sha256")
+        != "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed"
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("main continuation source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-main-continuation-scan-review",
+        (36, 120, 0),
+        {
+            "encoded source payload",
+            "mathematical identifier or published author address",
+        },
+    )
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -674,6 +712,14 @@ def main():
         current_files, current_expected, current_warnings = combine_main_sync_review(
             (current_files, current_expected, current_warnings), main_sync
         )
+        continuation_path = root / CURRENT_MAIN_CONTINUATION_PATH
+        continuation = load_main_continuation_review(
+            continuation_path.read_bytes(), CURRENT_MAIN_CONTINUATION_DIGEST
+        )
+        continuation_blob = actual_blob(root, CURRENT_MAIN_CONTINUATION_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), continuation
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -755,6 +801,8 @@ def main():
             raise ValueError("current scan supplement changed during scan")
         if actual_blob(root, CURRENT_MAIN_SYNC_PATH) != main_sync_blob:
             raise ValueError("main scan review changed during scan")
+        if actual_blob(root, CURRENT_MAIN_CONTINUATION_PATH) != continuation_blob:
+            raise ValueError("main continuation review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -762,6 +810,9 @@ def main():
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
         load_current_supplement(supplement_path.read_bytes(), CURRENT_SUPPLEMENT_DIGEST)
         load_main_sync_review(main_sync_path.read_bytes(), CURRENT_MAIN_SYNC_DIGEST)
+        load_main_continuation_review(
+            continuation_path.read_bytes(), CURRENT_MAIN_CONTINUATION_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -772,7 +823,7 @@ def main():
             "The current full-repository scan matches exactly the original "
             "132 diagnostics and 3 encoding warnings plus the separately reviewed "
             "538 diagnostics and 13 encoding warnings, plus the separate main "
-            "review of 22 diagnostics and no encoding warnings. All configuration, exact-line "
+            "review of 22 diagnostics and no encoding warnings, plus the separate main continuation review of 120 diagnostics and no encoding warnings. All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )
