@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.gamma-history-control.output-limits.v1",
+  "status": "PREDECLARED_SOURCE_ONLY",
+  "scope": "ordinary scientific/retention files only; Runtime source/env/stdout/stderr receipts are separate",
+  "fresh_canonical_output_root_required": true,
+  "normal_count": 17,
+  "allowed_count": 19,
+  "normal": [
+    "complete/weights.json",
+    "complete/candidate.json",
+    "complete/candidate_trace.json",
+    "complete/CANDIDATE_SEAL.json",
+    "complete/reference.json",
+    "complete/reference_trace.json",
+    "complete/REFERENCE_SEAL.json",
+    "complete/RELATIONS.json",
+    "input_rejections/bad_weights.json",
+    "input_rejections/changed_words.json",
+    "input_rejections/noncanonical_path.json",
+    "work_rejections/foreign.json",
+    "work_rejections/oversized_map.json",
+    "budget_rejections/budget.json",
+    "budget_rejections/deadline.json",
+    "synthetic_late_return/trace.json",
+    "reference_input_rejection/trace.json"
+  ],
+  "allowed": [
+    "complete/weights.json",
+    "complete/candidate.json",
+    "complete/candidate_trace.json",
+    "complete/CANDIDATE_SEAL.json",
+    "complete/reference.json",
+    "complete/reference_trace.json",
+    "complete/REFERENCE_SEAL.json",
+    "complete/RELATIONS.json",
+    "input_rejections/bad_weights.json",
+    "input_rejections/changed_words.json",
+    "input_rejections/noncanonical_path.json",
+    "work_rejections/foreign.json",
+    "work_rejections/oversized_map.json",
+    "budget_rejections/budget.json",
+    "budget_rejections/deadline.json",
+    "synthetic_late_return/trace.json",
+    "reference_input_rejection/trace.json",
+    "complete/candidate_failure.json",
+    "complete/reference_failure.json"
+  ],
+  "per_path_max_bytes": {
+    "complete/weights.json": 477,
+    "complete/candidate.json": 8388608,
+    "complete/candidate_trace.json": 33554432,
+    "complete/CANDIDATE_SEAL.json": 16384,
+    "complete/reference.json": 4194304,
+    "complete/reference_trace.json": 33554432,
+    "complete/REFERENCE_SEAL.json": 16384,
+    "complete/RELATIONS.json": 16384,
+    "input_rejections/bad_weights.json": 477,
+    "input_rejections/changed_words.json": 1048576,
+    "input_rejections/noncanonical_path.json": 1048576,
+    "work_rejections/foreign.json": 1048576,
+    "work_rejections/oversized_map.json": 1048576,
+    "budget_rejections/budget.json": 1048576,
+    "budget_rejections/deadline.json": 1048576,
+    "synthetic_late_return/trace.json": 1048576,
+    "reference_input_rejection/trace.json": 1048576,
+    "complete/candidate_failure.json": 33554432,
+    "complete/reference_failure.json": 33554432
+  },
+  "total_ordinary_bytes_cap": 134217728,
+  "writer_single_file_hard_cap": 33554432,
+  "all_prefix_and_partial_files_must_be_retained": true,
+  "no_filename_or_extension_filter_omissions": true,
+  "mutually_exclusive_failure_paths": "A complete/candidate_failure.json outcome aborts that method before reference import, so complete/reference_failure.json cannot arise in the same fresh one-shot method.",
+  "paper_caps": {
+    "candidate_json_generated_upper_bytes": 6291456,
+    "candidate_json_hard_cap": 8388608,
+    "candidate_main_rows": [
+      [
+        "91 original state rows",
+        91,
+        4096
+      ],
+      [
+        "73 original summaries",
+        73,
+        1024
+      ],
+      [
+        "109 probability rows",
+        109,
+        24576
+      ],
+      [
+        "182 action rows",
+        182,
+        8192
+      ],
+      [
+        "347 call metadata rows",
+        347,
+        128
+      ],
+      [
+        "73 bounds rows",
+        73,
+        192
+      ],
+      [
+        "remaining histories/identity/library/static metadata",
+        1,
+        65536
+      ],
+      [
+        "two Work snapshots",
+        2,
+        262144
+      ]
+    ],
+    "reference_json_generated_upper_bytes": 3145728,
+    "reference_json_hard_cap": 4194304,
+    "reference_main_rows": [
+      [
+        "91 exact-state rows",
+        91,
+        16384
+      ],
+      [
+        "218 backup rows",
+        218,
+        4096
+      ],
+      [
+        "two complete value tables",
+        1,
+        65536
+      ],
+      [
+        "two maximum admitted Work snapshots",
+        2,
+        262144
+      ],
+      [
+        "remaining histories/policy/library/control metadata",
+        1,
+        65536
+      ]
+    ],
+    "candidate_trace_upper_bytes": 32505856,
+    "reference_trace_upper_bytes": 25165824,
+    "trace_scope": "Concrete bounded typed source graph, strong-reference alias tracking, original documents kept as byte hex. Hard 32 MiB write gate remains authoritative.",
+    "trace_node_visits_hard_cap": 100000,
+    "trace_depth_hard_cap": 32,
+    "trace_sequence_hard_cap": 4096,
+    "trace_dictionary_hard_cap": 1024,
+    "original_state_numeric_bytes": 149240,
+    "original_state_words_including_ticks": 18655,
+    "maximum_normal_named_caps_bytes": 88130490,
+    "maximum_reference_failure_named_caps_bytes": 121684922,
+    "full_allowed_name_caps_sum_not_used_as_concurrent_total": true
+  },
+  "notes": [
+    "All generated original buffers are preserved before later return checks; a capacity violation is a real failure, never a truncated success.",
+    "The planned negative traces are at most 1 MiB by their bounded pre-model prefixes; an unexpected larger diagnostic is a retention failure.",
+    "The total 128 MiB cap must be enforced by Runtime's concrete collector/supervisor as well as its finite absolute cleanup deadline.",
+    "No archive symlinks are created by these methods; noncanonical-path rejection uses a /./ alias string.",
+    "Reference final 4 MiB cap is a first-freeze source choice within the unchanged 8 MiB logical record reservation."
+  ]
+}
