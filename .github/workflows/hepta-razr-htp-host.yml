@@ -9,6 +9,7 @@ on:
       - 'tools/hcsn/mobile_razr_20261227/candidates/027/**'
       - 'tools/hcsn/mobile_razr_20261227/phone_readout_editor/**'
       - 'research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/**'
+      - 'tools/hcsn/mobile_razr_20261227/grouped_htp/**'
   workflow_dispatch:
 
 permissions:
@@ -401,5 +402,55 @@ jobs:
           path: |
             ${{ runner.temp }}/razr-htp316-reader/RESULT.json
             ${{ runner.temp }}/razr-htp316-reader/HOST-FIXTURE.json
+          if-no-files-found: error
+          retention-days: 7
+
+  grouped-production-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/grouped_htp
+            tools/hcsn/mobile_razr_20261227/candidates/027/native/source
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter
+      - name: Compile and run explicit HOST grouped contracts
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          export JAVA_HOME="${JAVA_HOME_21_X64:?JDK 21 is required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          task_source="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/grouped_htp/production"
+          task_native="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/native/source"
+          task_model="$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter"
+          task_out="$RUNNER_TEMP/razr-grouped-production-host"
+          mkdir "$task_out"
+          gcc -std=c11 -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -Wno-misleading-indentation \
+            -I "$task_model" -I "$task_native" -I "$task_source/native" -I "$task_source" \
+            "$task_source/tests/bridge_contract.c" "$task_source/htp_process_lease.c" -pthread -lm -o "$task_out/bridge" \
+            > "$task_out/compile-bridge.stdout" 2> "$task_out/compile-bridge.stderr"
+          "$task_out/bridge" "$task_out/bridge_receipts.jsonl" > "$task_out/bridge-result.json" 2> "$task_out/bridge.stderr"
+          javac --release 8 -Xlint:all -Werror -proc:none -implicit:none -d "$task_out/classes" \
+            "$task_source/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemReceiptLedger.java" "$task_source/tests/GroupedLedgerHostTests.java" \
+            > "$task_out/compile-ledger.stdout" 2> "$task_out/compile-ledger.stderr"
+          java -cp "$task_out/classes" org.trillionnium.hepta.hcsn.renewal.GroupedLedgerHostTests > "$task_out/ledger-result.json" 2> "$task_out/ledger.stderr"
+      - name: Retain HOST grouped outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-grouped-production-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-grouped-production-host/*.json
+            ${{ runner.temp }}/razr-grouped-production-host/*.jsonl
+            ${{ runner.temp }}/razr-grouped-production-host/*.stdout
+            ${{ runner.temp }}/razr-grouped-production-host/*.stderr
           if-no-files-found: error
           retention-days: 7
