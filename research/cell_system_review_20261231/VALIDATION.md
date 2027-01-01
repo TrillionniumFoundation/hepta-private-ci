@@ -495,3 +495,7 @@ Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec671
 ## 51. HIA 桥接 R2 的实际步数阻断
 
 原唯一 `1a2cef85a16-13a23-6215`：service1、compiler emissions2、CoreVM reference process1/case1，10000001步触发10M上限，正常case0/native0/owner未获取。reference确定终止9.383853094s、wrapper失败19.354855492s、outer1且输出完整。104成员原件逐103个hash核验，失败及不完整全成本保持。固定4959的公开context无steps参数；source-only接口审查不是新运行资格。见 `finite_native_bridge/NATIVE_R2_RESULT_ZH.md`。
+
+## 52. 原 scoped lint 范围失败后的独立格式化收尾
+
+fresh R1原 `1a2cefe2a4f-13a23-6238`：fix0，285.561519s；因两处等价poison写法位于12候选外，wrapper1/292.052783s，未fmt。逐段审查后新format-only `1a2cf0ccec1-13a23-62bb`：fmt0/3.305691s、outer0/12.409894s，13最终源与冻结输入完全相同；原12受测候选、原10807库存及旧失败receipt不变。根直接读两job终态并比对13完整源码。仅额外两处等价代码修改被本次main采用；新测试/fix/科学/provider均0。旧23成绩仍为Stage1组合资格，clean-main闭包与新增R1的14测试另行验证。详见 `c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md`。

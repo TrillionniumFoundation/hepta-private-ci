@@ -198,3 +198,5 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 ## 多代采用判据与 HIA R2 实际结果
 
 [多代采用判据](rsi_acceptance_r0/RSI_ACCEPTANCE_SEQUENCE_THEORY_ZH.md)补充跨确认轮次的错误预算、完整任务流统计单位和未决区间处理；精确有理数参考的原46项算术检查通过，独立静态审查完成，真实Agent任务/HIA调用/采用均为0。[HIA R2原件核对](finite_native_bridge/NATIVE_R2_RESULT_ZH.md)确认首个CoreVM case达到10M步上限，outer1、native0；接口复核已定位固定预算入口，下一步推进ABI保持优化。
+
+[共享写入器 scoped lint 收尾](c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md)：原fix0但范围守卫wrapper1保持；逐段审查两处等价poison写法后，新format-only原执行fmt0/outer0、13源不变，0重跑测试。干净main整合仍单独执行，不能沿用缺少Stage1模块的组合源覆盖主线。
