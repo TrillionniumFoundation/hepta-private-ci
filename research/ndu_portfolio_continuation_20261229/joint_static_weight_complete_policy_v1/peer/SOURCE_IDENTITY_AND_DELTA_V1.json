@@ -1,0 +1,215 @@
+{
+  "schema": "h36.static_weight_policy.independent_math_identity.v1",
+  "reviewer": "general_ndu_solver",
+  "author": "ROOT",
+  "status_v1": "REQUIRES_THREE_DOMAIN_AND_BUDGET_SCOPE_CORRECTIONS",
+  "status_v2": "PASS_MATHEMATICS_WITH_DECLARED_SCOPE",
+  "manual_checks": 32,
+  "findings_closed_in_v2": [
+    "R1 nonnegative epsilon/simplex",
+    "R2 complete terminal closed box after cleanup and positive-floor limitation",
+    "R3 monotonicity only under fixed reserved execution budget and policy set"
+  ],
+  "direct_source_count": 7,
+  "direct_sources": [
+    {
+      "name": "paper_v1",
+      "git_blob": "d817bd467bfdcc003669cbb49bf3b95dfd6e9b17",
+      "bytes": 8419,
+      "sha256": "b7be4b68ec62a1743823d75553bf22e2eee86bb49a0006c1251acc61dc8beb94",
+      "lines": 108,
+      "readback_exact": true
+    },
+    {
+      "name": "paper_v2",
+      "git_blob": "b74e607d1c0854f802c4c4b433bbafd5dd8e9cf3",
+      "bytes": 9672,
+      "sha256": "9f6ab140a0670b115d2736b54afa9294e270696e2acc65e8645911ec917e4c71",
+      "lines": 112,
+      "readback_exact": true
+    },
+    {
+      "name": "full_graph_source_math",
+      "git_blob": "449a26cac7306bf67eef88f57bdf7f55e1ba50a1",
+      "bytes": 8663,
+      "sha256": "823e25d3f68696dbe1ee2a7f9de9f4a96ff2c7554fe49e54fda15c2337fd8430",
+      "lines": 131,
+      "readback_exact": true
+    },
+    {
+      "name": "prior_full_graph_peer",
+      "git_blob": "d6130c119601d32db8a695e9d63a3f5810523c19",
+      "bytes": 10150,
+      "sha256": "9e23a47f731fcf65bfe6b90949051a00af0d5fa5df0df972c2b263eac458f460",
+      "lines": 111,
+      "readback_exact": true
+    },
+    {
+      "name": "prior_full_graph_identity",
+      "git_blob": "549cd97045d6d21d308d308c0fc5d70cd3fe7ae4",
+      "bytes": 6527,
+      "sha256": "14936338cf073c89a95d9c12d1403b9f4615aaae0f4609ab35ed5d05cf8fe46d",
+      "lines": 159,
+      "readback_exact": true
+    },
+    {
+      "name": "h36_source_method",
+      "git_blob": "777ef85ea476f0533667fba09986ffe4d3b34a23",
+      "bytes": 8104,
+      "sha256": "b652f66171813169330ae1e43d4007843d2056ff2865a110330a39088c38cf3c",
+      "lines": 122,
+      "readback_exact": true
+    },
+    {
+      "name": "h36_source_contract_v2",
+      "git_blob": "5616cc1bbd948a80562cbee0495951c3df464aff",
+      "bytes": 11177,
+      "sha256": "8ea196ff085d09d673cb7a7b5c881f57a61e31ba695063145c3a5045b2686f29",
+      "lines": 173,
+      "readback_exact": true
+    }
+  ],
+  "text_delta": {
+    "unchanged_lines": 101,
+    "edits": [
+      {
+        "op": "remove",
+        "line": 1,
+        "text": "# 联合输出权重与完整动态政策的全局包围 V1"
+      },
+      {
+        "op": "add",
+        "line": 1,
+        "text": "# 联合输出权重与完整动态政策的全局包围 V2"
+      },
+      {
+        "op": "remove",
+        "line": 15,
+        "text": " W_F=\\{w_m\\ge\\epsilon_F,\\ \\sum_{m\\in F}w_m=1\\}."
+      },
+      {
+        "op": "add",
+        "line": 15,
+        "text": " W_F=\\{w_m\\ge\\epsilon_F,\\ \\sum_{m\\in F}w_m=1\\},\\qquad 0\\le\\epsilon_F\\le1/|F|."
+      },
+      {
+        "op": "remove",
+        "line": 26,
+        "text": "规划Work与执行资源必须同时明确。若规划会消耗政策原本需要的执行资源，应先预留规划额度并冻结余下执行预算，或在更新资源后重新验证整个lower政策。不能把在旧预算上可行的下界政策贴到消耗后的状态。原累计Work、绝对截止和失败尝试费用不重置。"
+      },
+      {
+        "op": "add",
+        "line": 26,
+        "text": "规划Work与执行资源必须同时明确。以下单调细化结论采用先预留规划额度、再冻结余下执行预算和Π_F的同一个问题版本。若规划消耗导致执行资源改变，应绑定新问题版本并重新验证整个lower政策；失去可行性的旧lower只留历史，不能参加新的max，新lower可能下降或未知，不能继续声称跨版本单调。不能把在旧预算上可行的下界政策贴到消耗后的状态。原累计Work、绝对截止和失败尝试费用不重置。"
+      },
+      {
+        "op": "remove",
+        "line": 36,
+        "text": "A在1/2处的有效切面向左严格下降，而B在ε处的值严格高于中点。故A的切面在ε处甚至不是联合目标的上界。保留全部π的切面并取max可以给上界，但遗漏任一π就失去该结论。现有同政策多点bundle的证明完全保留；新接口只防止越过其政策身份。"
+      },
+      {
+        "op": "add",
+        "line": 36,
+        "text": "A在1/2处的有效切面向左严格下降，而B在ε处的值严格高于中点。故A的切面在ε处甚至不是联合目标的上界。保留全部π的切面并取max可以给上界，但遗漏任一π就失去该结论。相同非凹反例可在当前二分类bounded-score叶上取J_A(w)=g(-((1-w)/2)^2)、J_B(w)=g(-(w/2)^2)，不依赖改换为log目标。现有同政策多点bundle的证明完全保留；新接口只防止越过其政策身份。"
+      },
+      {
+        "op": "remove",
+        "line": 47,
+        "text": "若全部合法终点的同一终值族满足"
+      },
+      {
+        "op": "add",
+        "line": 47,
+        "text": "另须对所有合法终点p和全部w∈W_F显式验证完整终值（已含cleanup/close）G_F(p,w)∈[-4,0]；Lipschitz性质本身不推出这个闭盒，不能裁剪越域终值来调用原逆算子。若该同一终值族还满足"
+      },
+      {
+        "op": "remove",
+        "line": 61,
+        "text": "一个可检查的终值例子是固定正确事件概率q_m∈[p_min,1]的log混合分数。沿权重线段，Σδw=0给出"
+      },
+      {
+        "op": "add",
+        "line": 61,
+        "text": "一个可检查的终值例子是固定正确事件概率q_m∈[p_min,1]、0<p_min≤1的log混合分数，且必须另外通过上述全域完整终值闭盒门。单有p_min>0不保证log终值≥−4。沿权重线段，Σδw=0给出"
+      },
+      {
+        "op": "remove",
+        "line": 70,
+        "text": "对每个F保存有限闭覆盖𝒞_F。每个非空单元B⊆W_F有可行代表w_B及可验证半径r_B，使所有w∈B满足||w−w_B||₁≤r_B。单纯形与有理闭盒相交是一个可实现选择；单点域r_B=0。"
+      },
+      {
+        "op": "add",
+        "line": 70,
+        "text": "对每个F保存有限闭覆盖𝒞_F。每个非空单元B⊆W_F有可行代表w_B及可验证半径r_B，使所有w∈B满足||w−w_B||₁≤r_B。单纯形与有理闭盒相交是一个可实现选择；单点域r_B=0。代表点还必须通过实际数值入口的原始准入。若连接当前两遍入口，其128位权重共同分母门保持；bundle的高位宽LP见证不能自动当下一次已准入点。"
+      },
+      {
+        "op": "remove",
+        "line": 95,
+        "text": "当前H36初始仿射包络本身有非零数值／解析松弛，不能因为不断细分w就声称任意精度收敛。只有在合法预算内使点值η与覆盖半径共同缩小时，才能达到相应τ。固定P256向外误差也必须保留为实际分辨率下限；不得更换更窄的无依据端点。预算或绝对截止用尽时返回已保留的L、U、未处理覆盖及完整见证，而不是返回“已全局最优”。"
+      },
+      {
+        "op": "add",
+        "line": 95,
+        "text": "当前H36初始仿射包络本身有非零数值／解析松弛，不能因为不断细分w就声称任意精度收敛。只有在合法预算内使点值η与覆盖半径共同缩小时，才能达到相应τ。固定P256向外误差及实际入口有限权重表示造成的覆盖分辨率限制也必须保留；不得更换更窄的无依据端点。预算或绝对截止用尽时返回已保留的L、U、未处理覆盖及完整见证，而不是返回“已全局最优”。"
+      },
+      {
+        "op": "add",
+        "line": 110,
+        "text": "## V2 独立审阅修订"
+      },
+      {
+        "op": "add",
+        "line": 111,
+        "text": ""
+      },
+      {
+        "op": "add",
+        "line": 112,
+        "text": "原V1完整正文d817bd467bfdcc003669cbb49bf3b95dfd6e9b17保持。General指出需显写非负epsilon门、完整终值全域[-4,0]门、log例适用域以及固定执行预算下的单调性；V2补齐这些前提，并明确原权重准入及被剪枝单元上界继续保留。数学复核尚待其完成，不新增科学执行。"
+      },
+      {
+        "op": "add",
+        "line": 113,
+        "text": ""
+      }
+    ]
+  },
+  "coverage": {
+    "v1_complete_lines": 108,
+    "v2_complete_lines": 112,
+    "h36_method_complete_lines": 122,
+    "h36_contract_reopened_lines": "1..76",
+    "prior_fullgraph_peer_reused": true,
+    "fresh_all96_source_audit": false,
+    "bundle_own_prior_design_not_claimed_independently_reviewed": true
+  },
+  "scope": "Fixed episode weights and finite complete H36 policies, same problem/owner-feasible budget version, terminal M4 gate and w-independent fees/law/successor assumptions.",
+  "not_implemented": [
+    "complete graph point oracle for new target",
+    "rational cell coverage and representative selection",
+    "runtime reservation and artifact capacity",
+    "continuous-domain arbitrary accuracy",
+    "neural/global-parameter training"
+  ],
+  "execution": {
+    "Python_AST": 0,
+    "imports": 0,
+    "candidates": 0,
+    "fixtures": 0,
+    "references": 0,
+    "root_solves": 0,
+    "models": 0,
+    "native": 0,
+    "tests": 0,
+    "provider": 0,
+    "owner_mutation": 0,
+    "refs": 0
+  },
+  "history": {
+    "paper_v1_unchanged": true,
+    "paper_v2_unchanged": true,
+    "H36_source96_unchanged": true,
+    "original_actuals_not_reaudited": true,
+    "unknown_jobs_untouched": true
+  }
+}

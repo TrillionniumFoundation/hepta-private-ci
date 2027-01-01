@@ -1,0 +1,342 @@
+{
+  "schema": "hepta.natural46.isolated-environment-recovery.contract.v1",
+  "status": "CANDIDATE_CONTRACT_PENDING_ROOT_REVIEW",
+  "authorized_for_installation": false,
+  "authorized_for_science": false,
+  "scope": "Recover a new self-contained importable runtime only. No Natural46 candidate, model construction, torch.load, checkpoint deserialization, forward, fit, old runner, provider allocation, or AUTH installation.",
+  "request_id": "ndu-natural46-environment-recovery-rog-ca8ebade3ce1-v1",
+  "proposed_host": "rog",
+  "old_observations": {
+    "readiness_handoff_blob": "dcf40e0c9945be181aac4c07a85725c1299625f2",
+    "readiness_stdout_blob": "551064e17b955273bb061369b56c5a727f303a0d",
+    "readiness_stdout_bytes": 71262,
+    "readiness_stdout_sha256": "e107a0773ac6e545de421064c3e05545e3aa4fcd4a19ee647ee7da044d5a12d1",
+    "readiness_safe_terminal_blob": "050145e311ffcf6e48ac90f640462d1edf96d265",
+    "readiness_job_id": "1a2cf2f16f7-13a23-63d9",
+    "readiness_status": "failed",
+    "readiness_exit_code": 1,
+    "readiness_imports": 0,
+    "readiness_science_submissions": 0,
+    "observed_free_bytes": 30120226816,
+    "observed_free_is_reservation": false,
+    "finding": "65 source files, both private input files, private binding and negative AUTH matched before and after. Four of 14 environment files matched; ten missing files were under the three historical UV archive roots. Import phase did not begin.",
+    "history_report_blob": "7f9d363416055c9d4a9be56290a0bec6fcdfec5f"
+  },
+  "paths": {
+    "task_root": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3",
+    "venv": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv",
+    "wheelhouse": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/wheelhouse",
+    "metadata": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/metadata",
+    "logs": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/logs",
+    "receipts": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/receipts",
+    "temporary": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/tmp",
+    "locks": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/locks",
+    "final_metadata_zip": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/ENVIRONMENT_RECOVERY_ORIGINALS_V1.zip",
+    "final_receipt": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/ENVIRONMENT_RECOVERY_RECEIPT_V1.json",
+    "path_policy": "Fresh root must not exist, be a symlink, or belong to another owner. Validate parent chain and owner UID1000. Atomic mkdir0700 and exclusive files only; partial failed root is retained, never recycled. Bind the actual root identity/inode before child launch."
+  },
+  "preserved_paths": {
+    "old_environment": "/home/qian-qi/.local/share/ndu-natural-residual-env-ca8ebade3ce1-v2",
+    "old_scientific_source": "/home/qian-qi/.local/share/ndu-natural-residual-transport-ca8ebade3ce1-v1",
+    "old_auth": "/home/qian-qi/.local/share/ndu-natural-residual-transport-ca8ebade3ce1-v1/EXECUTION_AUTHORIZATION_V1.json",
+    "old_auth_blob": "717bd463e70f4d9f3a4b22baa682a810819946bd",
+    "old_auth_sha256": "419faabec765683065964287d9e8f92d8fd90adbf12e6eb22ffcee30b73bbcf0",
+    "old_auth_bytes": 1835,
+    "old_science_key": "ndu-natural-residual-two-seed-rog-ca8ebade3ce1-v1",
+    "old_key_policy": "Remain revoked. Do not install positive AUTH, mutate the negative fence, reuse old scientific key, or replay UNKNOWN metadata.",
+    "private_archive": {
+      "path": "/home/qian-qi/.local/share/hcsn-probability-r2-20261230-v1/legacy_private.zip",
+      "bytes": 720350,
+      "sha256": "8668461a54ef227cfb2d61c7715dbd0e3c12faef758dff5f73222c63ebcdb3a6"
+    },
+    "private_book": {
+      "path": "/home/qian-qi/.local/share/hcsn-probability-r2-20261230-v1/alice.txt",
+      "bytes": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    "source_packet_65_blob": "f54e387b3f2962c38a29e7704af9e4714d98c01a",
+    "science_packet_46_blob": "6299f342c8d1b2ef02c2bce446f55c522ce8c8b7",
+    "original_science_acceptance_blob": "d200a989924345550c11b91f6635123e5d593f6d",
+    "before_after_policy": "Read and bind exact 65 original source files, the four known input/binding/fence files, and the four surviving old environment-control files before and after recovery. Never deserialize inputs or import scientific modules."
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.12",
+    "bytes": 8020928,
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "version": "3.12.3",
+    "full_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "abi": "cp312",
+    "machine": "x86_64",
+    "operating_system": "Linux",
+    "fresh_checks": [
+      "Exact executable bytes and SHA256",
+      "Exact Python version and real executable",
+      "Linux x86_64",
+      "glibc version supports manylinux_2_28; actual value recorded",
+      "venv and ensurepip availability, bundled pip wheel identity/version",
+      "fresh task root, owner, space and actual resource limits"
+    ],
+    "if_changed": "Stop this proposed contract. A different interpreter or missing bootstrap requires an explicit revised binding, not silent substitution."
+  },
+  "bootstrap": {
+    "command": [
+      "/usr/bin/python3.12",
+      "-B",
+      "-I",
+      "-m",
+      "venv",
+      "--copies",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv"
+    ],
+    "uses_system_site_packages": false,
+    "uses_network": false,
+    "automatic_upgrade": false,
+    "ensurepip_policy": "Use only the existing pinned interpreter's available ensurepip/bundled pip. Record its wheel/version/hash before executing it. No pip upgrade, get-pip, apt, sudo, or shared-base mutation. If unavailable or required pip flags unsupported, preserve failure and stop before dependency install.",
+    "old_external_pth_reused": false,
+    "new_external_pth_created": false
+  },
+  "packages_file": "PACKAGE_CANDIDATES_V1.json",
+  "runtime_distribution_count": 12,
+  "cache_policy": {
+    "priority": "Use only an already identified exact wheel with the required official digest if supplied and read-verified before this attempt. No such verified wheel cache is currently available.",
+    "historical_extracted_cache_roots": [
+      "/home/qian-qi/.cache/uv/archive-v0/eyh179b1n3fuujha6ccb6iwx",
+      "/home/qian-qi/.cache/uv/archive-v0/yuknjcqyixzwrsvckt5osyyq",
+      "/home/qian-qi/.cache/uv/archive-v0/wz2kznfrdpzr0kjw9663iqqa"
+    ],
+    "known_status": "Fresh preflight observed their required files missing. These are extracted caches, not verified wheel archives. Do not regenerate them or link the new environment to them.",
+    "broad_filesystem_scan": false,
+    "default_if_no_verified_wheel": "Obtain the twelve exact fixed wheels from their official sources using the bounded metadata/download gate."
+  },
+  "network": {
+    "https_only": true,
+    "hostname_allowlist": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "download-r2.pytorch.org"
+    ],
+    "credentials_or_other_host_tokens": false,
+    "metadata_requests": 12,
+    "wheel_downloads_maximum": 12,
+    "physical_http_requests_including_redirects_maximum": 64,
+    "redirects_per_logical_request_maximum": 3,
+    "retry_count": 0,
+    "socket_timeout_seconds": 20,
+    "individual_metadata_response_bytes": 2097152,
+    "aggregate_metadata_response_bytes": 16777216,
+    "individual_wheel_bytes": 268435456,
+    "aggregate_wheel_bytes": 536870912,
+    "stream_chunk_bytes": 65536,
+    "identity_gate": "For the eleven PyPI wheels, official JSON filename and sha256 must equal the already verified candidate manifest. For Torch, one exact +cpu/cp312/manylinux_2_28_x86_64 anchor with an official SHA256 must be obtained from the CPU index. Freeze URLs/hashes before wheel bytes. Accept only approved redirect hosts. Record headers, status and final URL; enforce byte caps while streaming, not after an unbounded read.",
+    "failure_policy": "No mirrored substitute, default PyPI Torch build, dependency resolver expansion, alternate version, source distribution, or automatic retry. Network failure preserves partial data and first error."
+  },
+  "wheel_validation": {
+    "only_wheels": true,
+    "distribution_count_exact": 12,
+    "archive_members_total_maximum": 100000,
+    "archive_member_uncompressed_bytes_maximum": 1073741824,
+    "archive_uncompressed_total_bytes_maximum": 2147483648,
+    "member_path_maximum_bytes": 1024,
+    "metadata_member_maximum_bytes": 2097152,
+    "reject": [
+      "encrypted entries",
+      "absolute paths",
+      "parent traversal",
+      "duplicate member names",
+      "symlinks or special files",
+      "unsupported wheel tags",
+      "unexpected active runtime requirement",
+      "unlisted dependency",
+      "optional extra or CUDA dependency"
+    ],
+    "validation_order": "Verify complete SHA256 and compressed size, inspect bounded central directory, then stream each member within declared and aggregate lengths and verify CRC. Parse selected wheel WHEEL/METADATA and all active Requires-Dist markers for CPython3.12/Linux/x86_64 with extras empty. The exact pinned closure must satisfy every active requirement. Record the parser/tool identity. No install until every wheel passes.",
+    "record_scope": "Only the selected twelve downloaded wheels establish actual package metadata; upstream setup files alone are not an installation lock."
+  },
+  "offline_install": {
+    "command": [
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+      "-B",
+      "-I",
+      "-m",
+      "pip",
+      "--isolated",
+      "--disable-pip-version-check",
+      "install",
+      "--no-index",
+      "--find-links",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/wheelhouse",
+      "--no-deps",
+      "--only-binary=:all:",
+      "--no-compile",
+      "--no-cache-dir",
+      "--require-hashes",
+      "--report",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/receipts/PIP_INSTALL_REPORT_V1.json",
+      "-r",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/locks/REQUIREMENTS_LOCKED_V1.txt"
+    ],
+    "requirements_rows_exact": 12,
+    "requirements_policy": "Exactly name==version plus one verified --hash=sha256:<digest> per selected wheel. Generate only after the official digest and wheel validation gates.",
+    "check_command": [
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+      "-B",
+      "-I",
+      "-m",
+      "pip",
+      "--isolated",
+      "--disable-pip-version-check",
+      "check"
+    ],
+    "install_attempts_maximum": 1,
+    "resolver_network": false,
+    "builds_or_compilers": false,
+    "extra_packages_policy": "Only the fixed12 runtime distributions and the recorded bootstrap pip may exist. No automatic optional-dependency install."
+  },
+  "resources": {
+    "cpu_affinity": [
+      0
+    ],
+    "h_cpu_quota_percent": 100,
+    "h_memory_max_bytes": 2147483648,
+    "per_process_rlimit_as_bytes": 17179869184,
+    "per_process_rlimit_fsize_bytes": 1073741824,
+    "per_process_rlimit_cpu_seconds": 900,
+    "program_wall_seconds": 900,
+    "h_outer_seconds": 960,
+    "phase_wall_caps_seconds": {
+      "readiness_and_bootstrap": 90,
+      "official_metadata": 60,
+      "download": 420,
+      "wheel_validation": 120,
+      "offline_install": 180,
+      "version_check": 60,
+      "final_receipt_and_archive": 60
+    },
+    "phase_scope": "All phase timers also share the single 900-second program deadline. Maxima are not additive allowances and may not extend the whole run.",
+    "termination": "One supervised process tree; propagate first failure, terminate remaining owned children, drain bounded stdout/stderr, reap to ECHILD, then archive. H authoritative terminal is independent of program receipt.",
+    "claim_scope": "Require fresh own-cgroup CPU/memory observations if the H implementation supplies them. AS is per process. Do not claim a nonexistent aggregate AS bound, filesystem hard quota or time reservation."
+  },
+  "storage": {
+    "minimum_free_before_bytes": 8589934592,
+    "minimum_free_during_bytes": 2147483648,
+    "owned_root_sampled_stop_bytes": 4294967296,
+    "sample_period_seconds": 1,
+    "walk_entry_cap": 200000,
+    "walk_depth_cap": 64,
+    "scan_follows_symlinks": false,
+    "scan_policy": "Inspect owned task root only; account regular-file logical and allocated sizes plus directory blocks, report actual sampling gaps and peaks. Reject special files. Stop owned child tree if free space or sampled stop fails. This is detection and termination, not a hard quota; live writes can overshoot between scans.",
+    "temporary_policy": "TMPDIR and all installer cache/temporary locations point inside this task. No deletion of other tasks or shared caches.",
+    "partial_policy": "Leave the new failed environment, downloaded partials, logs and receipts intact; never remove the only error evidence."
+  },
+  "retention": {
+    "log_bytes_per_stream": 2097152,
+    "aggregate_log_bytes": 8388608,
+    "metadata_originals_bytes": 67108864,
+    "metadata_archive_bytes": 67108864,
+    "metadata_file_cap": 2048,
+    "installed_inventory_entry_cap": 40000,
+    "installed_inventory_bytes": 16777216,
+    "h_summary_stdout_bytes": 131072,
+    "required": [
+      "complete original H invocation and authoritative start/status/read outputs",
+      "exact contract and source identities",
+      "pre/post source/input/negative AUTH identities",
+      "official metadata bodies and URL/hash lock",
+      "wheel bytes/hash/size/CRC/tag/METADATA identities",
+      "bootstrap and pip install/check commands with raw stdout/stderr and returns",
+      "installed distribution list plus RECORD/WHEEL/METADATA and bounded full installed-file manifest",
+      "one version-import command and its complete stdout/stderr",
+      "own resource/space samples, actual peaks and elapsed timings",
+      "first error and secondary cleanup/close errors",
+      "process-tree termination and ECHILD proof",
+      "final archive manifest, nonempty ZIP identity and delivery receipts"
+    ],
+    "wheel_and_venv_location": "The wheelhouse and environment stay in the task-owned ROG root; only bounded metadata/control archive is transferred. Do not claim that a metadata archive contains the full installed environment or wheel binaries.",
+    "delivery": "Within the same orchestration preserve the complete authoritative responses and immutable metadata ZIP/carrier to private Git with exact readback, and use an authorized Library host helper for standalone archives when available. If Library fails, retain the exact Git/remote bytes and a TRANSFER_GAP; never rerun installation/science for transfer.",
+    "private_control": "Transport nonce and private connection material remain in private Library/control retention, not public source publication."
+  },
+  "verification": {
+    "maximum_version_import_processes": 1,
+    "maximum_version_import_seconds": 60,
+    "imports": [
+      "sys",
+      "json",
+      "numpy",
+      "scipy",
+      "scipy.special",
+      "torch"
+    ],
+    "expected_versions": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.9.1+cpu"
+    },
+    "expected_prefix": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv",
+    "expected_torch_num_threads": 1,
+    "expected_torch_cuda": null,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "TMPDIR": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/tmp"
+    },
+    "no_model_or_tensor_operations": true,
+    "all_runtime_module_paths_inside_new_venv": true,
+    "selected_native_files": "Record and hash actual NumPy _multiarray_umath, SciPy special extension and Torch _C/libtorch_cpu dependencies that were loaded or selected, using actual paths from the new environment. Historical extension hashes are observations, not automatic equality requirements for this newly downloaded official wheel build.",
+    "acceptance": "Require pip check0, exact version/prefix/path results, recorded native identities, source/input/fence unchanged, bounded originals intact, ECHILD, and authoritative exit0. Environment success is not Natural46 success."
+  },
+  "first_error_policy": {
+    "preserve_original_exception_and_traceback": true,
+    "secondary_errors_separate": true,
+    "callbacks_inside_protection": "Existence checks, diagnostic writes, flush/fsync/close, source-after reads, archive construction and delivery all occur within first-error-preserving callbacks.",
+    "unknown_policy": "If launch or terminal is UNKNOWN, preserve original request/job/key and observe only that identity. Do not issue a new recovery attempt, overwrite its root or infer no effect from missing paths.",
+    "retry_automatic": false
+  },
+  "following_science": {
+    "natural46_prior_scientific_submissions": 0,
+    "natural46_all_routes_maximum": 1,
+    "new_concrete_run_required": true,
+    "new_positive_authorization_required": true,
+    "old_negative_authorization_remains_unchanged": true,
+    "original_46_source_unchanged": true,
+    "fixed_plan": {
+      "fits": 2,
+      "feature_batches_planned": 526,
+      "maximum_updates_per_fit": 128,
+      "science_seconds": 540,
+      "outer_profile_seconds": 600
+    },
+    "not_in_this_contract": [
+      "provider probes",
+      "old UNKNOWN reconciliation",
+      "weight loading",
+      "model construction or forward",
+      "residual fitting",
+      "candidate execution",
+      "Natural46 RUN creation or authorization"
+    ],
+    "next_gate": "After a successful retained environment recovery, bind the actual new interpreter/dependencies, exact old inputs and unchanged46 sources to one new concrete scientific RUN. ROOT reviews that RUN and issues its distinct positive AUTH. This candidate contract does not do so."
+  },
+  "present_execution_counts": {
+    "new_remote_metadata": 0,
+    "venv_created": 0,
+    "wheels_downloaded": 0,
+    "installation_attempts": 0,
+    "version_imports": 0,
+    "natural46_scientific_calls": 0
+  },
+  "no_success_claim": true,
+  "remaining_before_any_remote_recovery_launch": [
+    "ROOT review of this contract",
+    "concrete installer/supervisor source and exact H invocation, preserving all gates"
+  ],
+  "gates_to_resolve_inside_a_future_authorized_attempt": [
+    "official Torch CPU-index SHA256 and exact wheel sizes, under the bounded metadata phase and before wheel-body download",
+    "fresh bootstrap ensurepip/pip availability and actual glibc/platform compatibility",
+    "fresh task-root absence and 8GiB free-space/resource checks"
+  ]
+}
