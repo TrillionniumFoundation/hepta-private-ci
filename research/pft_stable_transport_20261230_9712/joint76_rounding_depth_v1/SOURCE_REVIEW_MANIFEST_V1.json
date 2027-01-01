@@ -1,0 +1,126 @@
+{
+  "schema": "pft.joint76.rounding-depth.source-review.v1",
+  "status": "source_only_not_compiled_or_called",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "path": "joint76_rounding_depth_v1/joint76_rounding_depth.js",
+      "bytes": 20087,
+      "sha256": "e9b9ca8c7b9b18a565320e31ec291b99d7bb01d02feb1470ed6330aa18c07291"
+    },
+    {
+      "path": "joint76_rounding_depth_v1/THEORY_V1_ZH.md",
+      "bytes": 6960,
+      "sha256": "d411bfb4fca0175dcea5301980dee0d76941c3f688eca83ea5525aad78c101c4"
+    },
+    {
+      "path": "joint76_rounding_depth_v1/PROTOCOL_V1_ZH.md",
+      "bytes": 2470,
+      "sha256": "5414c05061e4e865417cce2ea8c6b33ac367305b2244f7bd43a075117e117ddb"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "bound_RESULTS.private.json",
+      "blob": "dec1d6432e797782ff1b866e84006fc25a9cb2d4",
+      "bytes": 62901,
+      "sha256": "0396517802b6366f467c01267745cde6ace7e22a6ad8268b6a3f8011dd9e27ad",
+      "tree": "a60c76cd8ebbacca59e17b62a9c145a6ecb97292"
+    },
+    {
+      "name": "STORAGE_DIAGNOSTICS.private.json",
+      "blob": "5336009ee2ca2d324c2ed7a5281f1ada19540294",
+      "bytes": 51695,
+      "sha256": "e1acaaf4e9193d930f92e12e420e7fdd3242e1501168e1b609c7f1f3da8b0269",
+      "commit": "5bc7574808480b593d7b2584a34b828c21eee427"
+    }
+  ],
+  "inherited_bound_source": {
+    "tree": "e021588464251f709ecc317f355f6e5aac762e8c",
+    "blob": "4bef680ca868f69c25fc4fa6ce6838fcee026287",
+    "bytes": 27766,
+    "sha256": "b00f99e0fc8da4a56aa3d1614153918bebdc377f7ccb964c3d99d08d7b090ae6"
+  },
+  "fixed_h": 8,
+  "h_budget_domain": {
+    "min": 1,
+    "max": 128,
+    "zero_is_no_admitted_positive_depth": true
+  },
+  "limits": {
+    "input_characters": 114596,
+    "output_bytes": 131072,
+    "major_arithmetic_actions": 10000,
+    "integer_result_bits": 2048
+  },
+  "planned_counts": {
+    "core_calls": 1,
+    "hash_calls": 2,
+    "logical_hash_bytes": 114596,
+    "json_parses": 2,
+    "integer_parses": 912,
+    "inherited_overflow_boolean_checks": 456,
+    "h128_numerator_identity_checks": 228,
+    "h128_denominator_identity_checks": 1,
+    "all_h8_increment_bounds": 228,
+    "protection_depth_budgets": 192,
+    "euclidean_floor_stages": 192,
+    "primitive_trunc_divisions": 192,
+    "primitive_remainders": 192,
+    "depth_scan_steps": 0,
+    "major_arithmetic_formula": "4980 + 2*negative_remainder_adjustments + successor_witness_checks",
+    "major_arithmetic_upper_bound": 5556
+  },
+  "input_hex_length_metadata": {
+    "S_parent_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 76
+    },
+    "S_candidate_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 76
+    },
+    "legacyN_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 77
+    },
+    "R_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 67,
+      "max": 70
+    },
+    "metadata_only_no_numeric_parses": true
+  },
+  "preparation_authoring_failures": [
+    {
+      "action": "store source end and assemble text",
+      "outcome": "functions script parse failure before evaluation",
+      "error": "SyntaxError: Unexpected end of input",
+      "scientific_dispatch": false,
+      "new_source_compiled": false
+    }
+  ],
+  "preparation_execution": {
+    "new_source_compiled": 0,
+    "factory_calls": 0,
+    "core_calls": 0,
+    "numerical_depth_results": 0,
+    "f32_decodes": 0,
+    "new_dots": 0,
+    "residual_recomputations": 0,
+    "rne": 0,
+    "solver": 0,
+    "model": 0,
+    "npz": 0,
+    "new_qualifications": 0
+  },
+  "existing_teacher_source_unchanged": true,
+  "root_owns_actual_and_refs": true
+}

@@ -1,0 +1,358 @@
+{
+  "schema": "pft.joint76.rounding-depth.independent-static-peer.v1",
+  "status": "static_review_no_must_fix",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "cf9c7521d46a8efbc4e70d631f926ee41228304f",
+  "reviewed_sources": [
+    {
+      "name": "core",
+      "path": "joint76_rounding_depth_v1/joint76_rounding_depth.js",
+      "blob": "1c9eacff87b789cb8df0b5bf805c6db8957d7b20",
+      "bytes": 20087,
+      "sha256": "e9b9ca8c7b9b18a565320e31ec291b99d7bb01d02feb1470ed6330aa18c07291"
+    },
+    {
+      "name": "theory",
+      "path": "joint76_rounding_depth_v1/THEORY_V1_ZH.md",
+      "blob": "5641579cdc189f41476e06e57150de50dcd54df7",
+      "bytes": 6960,
+      "sha256": "d411bfb4fca0175dcea5301980dee0d76941c3f688eca83ea5525aad78c101c4"
+    },
+    {
+      "name": "protocol",
+      "path": "joint76_rounding_depth_v1/PROTOCOL_V1_ZH.md",
+      "blob": "adcb8bba5bf3c54b8e605adc894e651aa7c11abc",
+      "bytes": 2470,
+      "sha256": "5414c05061e4e865417cce2ea8c6b33ac367305b2244f7bd43a075117e117ddb"
+    },
+    {
+      "name": "manifest",
+      "path": "joint76_rounding_depth_v1/SOURCE_REVIEW_MANIFEST_V1.json",
+      "blob": "b197d911e839f67959eaf555e9f714e04f0a79ae",
+      "bytes": 3653,
+      "sha256": "fdd897b3771636b77f44f5247da9d03cf8e5a5092a24eaf7d6c877546689118d"
+    }
+  ],
+  "reviewed_input_metadata": [
+    {
+      "name": "bound_RESULTS.private.json",
+      "blob": "dec1d6432e797782ff1b866e84006fc25a9cb2d4",
+      "bytes": 62901,
+      "sha256": "0396517802b6366f467c01267745cde6ace7e22a6ad8268b6a3f8011dd9e27ad",
+      "tree": "a60c76cd8ebbacca59e17b62a9c145a6ecb97292"
+    },
+    {
+      "name": "STORAGE_DIAGNOSTICS.private.json",
+      "blob": "5336009ee2ca2d324c2ed7a5281f1ada19540294",
+      "bytes": 51695,
+      "sha256": "e1acaaf4e9193d930f92e12e420e7fdd3242e1501168e1b609c7f1f3da8b0269",
+      "commit": "5bc7574808480b593d7b2584a34b828c21eee427"
+    }
+  ],
+  "inherited_bound_source": {
+    "tree": "e021588464251f709ecc317f355f6e5aac762e8c",
+    "blob": "4bef680ca868f69c25fc4fa6ce6838fcee026287",
+    "bytes": 27766,
+    "sha256": "b00f99e0fc8da4a56aa3d1614153918bebdc377f7ccb964c3d99d08d7b090ae6"
+  },
+  "review_operations": {
+    "full_source_text_read": 4,
+    "metadata_checks": 53,
+    "scientific_bigint_input_parses": 0,
+    "new_source_compile": 0,
+    "factory_calls": 0,
+    "checker_calls": 0,
+    "depth_results": 0,
+    "new_dot_products": 0,
+    "f32_decodes": 0,
+    "rne": 0,
+    "solver": 0,
+    "models": 0,
+    "npz": 0,
+    "qualifications": 0,
+    "h_runtime": 0,
+    "ref_updates": 0
+  },
+  "metadata_checks": [
+    {
+      "name": "source_core_bytes",
+      "passed": true
+    },
+    {
+      "name": "source_core_sha256",
+      "passed": true
+    },
+    {
+      "name": "manifest_core",
+      "passed": true
+    },
+    {
+      "name": "source_theory_bytes",
+      "passed": true
+    },
+    {
+      "name": "source_theory_sha256",
+      "passed": true
+    },
+    {
+      "name": "manifest_theory",
+      "passed": true
+    },
+    {
+      "name": "source_protocol_bytes",
+      "passed": true
+    },
+    {
+      "name": "source_protocol_sha256",
+      "passed": true
+    },
+    {
+      "name": "manifest_protocol",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_bytes",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_sha256",
+      "passed": true
+    },
+    {
+      "name": "bound_pinned_bytes",
+      "passed": true
+    },
+    {
+      "name": "bound_pinned_sha256",
+      "passed": true
+    },
+    {
+      "name": "diagnostic_pinned_bytes",
+      "passed": true
+    },
+    {
+      "name": "diagnostic_pinned_sha256",
+      "passed": true
+    },
+    {
+      "name": "combined_input_characters",
+      "passed": true
+    },
+    {
+      "name": "legacy_result_schema",
+      "passed": true
+    },
+    {
+      "name": "legacy_not_established",
+      "passed": true
+    },
+    {
+      "name": "legacy_protection_0_of_192",
+      "passed": true
+    },
+    {
+      "name": "legacy_trace_schema",
+      "passed": true
+    },
+    {
+      "name": "legacy_trace_normal_return",
+      "passed": true
+    },
+    {
+      "name": "legacy_arithmetic_118757",
+      "passed": true
+    },
+    {
+      "name": "legacy_lineage_true",
+      "passed": true
+    },
+    {
+      "name": "diagnostic_bound_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "candidate_bound_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "affine_bound_bytes_sha",
+      "passed": true
+    },
+    {
+      "name": "diagnostic_schema_encoding_units",
+      "passed": true
+    },
+    {
+      "name": "diagnostic_shape",
+      "passed": true
+    },
+    {
+      "name": "bound_shape",
+      "passed": true
+    },
+    {
+      "name": "both_edited_rows",
+      "passed": true
+    },
+    {
+      "name": "common_column_order",
+      "passed": true
+    },
+    {
+      "name": "common_units",
+      "passed": true
+    },
+    {
+      "name": "old_denominator_wire",
+      "passed": true
+    },
+    {
+      "name": "parent_abs_product_sums_3x76",
+      "passed": true
+    },
+    {
+      "name": "candidate_abs_product_sums_3x76",
+      "passed": true
+    },
+    {
+      "name": "all_increment_error_numerators_3x76",
+      "passed": true
+    },
+    {
+      "name": "parent_no_overflow_sufficient_3x76",
+      "passed": true
+    },
+    {
+      "name": "candidate_no_overflow_sufficient_3x76",
+      "passed": true
+    },
+    {
+      "name": "residual_3x76",
+      "passed": true
+    },
+    {
+      "name": "inherited_456_bool_true",
+      "passed": true
+    },
+    {
+      "name": "inherited_input_noDAZ",
+      "passed": true
+    },
+    {
+      "name": "S_parent_hex_text_canonical_text",
+      "passed": true
+    },
+    {
+      "name": "S_parent_hex_text_manifest_lengths",
+      "passed": true
+    },
+    {
+      "name": "S_candidate_hex_text_canonical_text",
+      "passed": true
+    },
+    {
+      "name": "S_candidate_hex_text_manifest_lengths",
+      "passed": true
+    },
+    {
+      "name": "legacyN_hex_text_canonical_text",
+      "passed": true
+    },
+    {
+      "name": "legacyN_hex_text_manifest_lengths",
+      "passed": true
+    },
+    {
+      "name": "R_hex_text_canonical_text",
+      "passed": true
+    },
+    {
+      "name": "R_hex_text_manifest_lengths",
+      "passed": true
+    },
+    {
+      "name": "source_has_no_top_level_call",
+      "passed": true
+    },
+    {
+      "name": "fixed_work_base",
+      "passed": true
+    },
+    {
+      "name": "fixed_work_worst",
+      "passed": true
+    },
+    {
+      "name": "integer_parse_total",
+      "passed": true
+    }
+  ],
+  "measured_hex_text_lengths": {
+    "S_parent_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 76
+    },
+    "S_candidate_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 76
+    },
+    "legacyN_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 76,
+      "max": 77
+    },
+    "R_hex_text": {
+      "rows": 3,
+      "columns": 76,
+      "min": 67,
+      "max": 70
+    }
+  },
+  "static_work": {
+    "constants": 12,
+    "all_items": 228,
+    "all_item_actions": 10,
+    "protection_items": 192,
+    "protection_base_actions": 14,
+    "base_actions": 4980,
+    "negative_adjustment_extra_actions": 2,
+    "maximum_negative_adjustments": 192,
+    "successor_extra_actions": 1,
+    "maximum_successor_checks": 192,
+    "maximum_major_actions": 5556,
+    "cap": 10000,
+    "integer_input_strings": 912
+  },
+  "conclusions": {
+    "negative_division_floor_and_remainder": true,
+    "zero_means_no_positive_depth": true,
+    "maximal_point_and_successor": true,
+    "h8_three_way_agreement": true,
+    "h128_old_bound_scaling": true,
+    "protection_only_triangle_gate": true,
+    "no_original_failure_rewrite": true,
+    "new_teacher_transfer": false,
+    "native_verified": false
+  },
+  "limits": {
+    "input_characters": 114596,
+    "output_bytes": 131072,
+    "major_arithmetic": 10000,
+    "integer_result_bits": 2048
+  },
+  "report": {
+    "path": "joint76_rounding_depth_static_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md",
+    "bytes": 5830,
+    "sha256": "188fc4cbbdb980c38474adf3fc83c2eaf89398fd2666e949b60dab6d4ac32e06"
+  },
+  "preparation_history": {
+    "metadata_call_aborted_before_dispatch": 1,
+    "complete_report_write_aborted_before_dispatch": 2,
+    "scientific_calls_from_aborted_calls": 0
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "pft.compute-entry.read-identities.v1",
+  "scope": "readonly current deployed entry discovery and already-collected original-task metadata; no scientific execution",
+  "files": [
+    {
+      "name": "hepta-compute",
+      "bytes": 470,
+      "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8",
+      "read_scope": "complete source"
+    },
+    {
+      "name": "hepta-colab-account",
+      "bytes": 1025,
+      "sha256": "0c8c88319c00947a5764a4055378e81257ec9c05462c4b335dac0540cee48f75",
+      "read_scope": "complete source"
+    },
+    {
+      "name": "hepta-kaggle-account",
+      "bytes": 1309,
+      "sha256": "514920509cb8a4f45a8871bf6abe1badbb6b20dd62d3127fa1c363a6d380c053",
+      "read_scope": "complete source"
+    },
+    {
+      "name": "bootstrap_fixed.py",
+      "bytes": 4618,
+      "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0",
+      "read_scope": "complete source"
+    },
+    {
+      "name": "scoped_cpu600_dispatcher.py",
+      "bytes": 13258,
+      "sha256": "f90a3ffc453eceda1a9d6b40d7b7e38e0a99a1263d48a9a31e3da68565a2a822",
+      "read_scope": "complete source"
+    },
+    {
+      "name": "runtime-files.json",
+      "bytes": 2488,
+      "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5",
+      "read_scope": "whole-file metadata hash only"
+    },
+    {
+      "name": "hepta_compute_adoption.py",
+      "bytes": 27808,
+      "sha256": "577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d",
+      "read_scope": "parser and main dispatch only; whole-file metadata hash"
+    },
+    {
+      "name": "hepta_compute_base.py",
+      "bytes": 144607,
+      "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f",
+      "read_scope": "parser only; whole-file metadata hash; additional lifecycle read timed out"
+    },
+    {
+      "name": "original_science_source.py",
+      "bytes": 156157,
+      "sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097",
+      "read_scope": "main and asset-path search only; whole-file metadata hash"
+    }
+  ],
+  "original_operator": {
+    "bytes": 37824,
+    "sha256": "d04f93e91cb406d2e3b3a8b13682062b22816d863129624a6346ef13b3c86def",
+    "full_text_read": true
+  },
+  "original_router_receipt": {
+    "bytes": 12983,
+    "sha256": "c6eca767e1c4a981fb1193a085d68d6ed424dd2c7a216eb68ed4ad46de9d6277",
+    "full_text_read": true,
+    "public_payload": false
+  },
+  "original_archive": {
+    "bytes": 31448929,
+    "sha256": "5ccc579ee8c3f1600025108fe8cd1739d1971b5d7203a48047c1420b42f6ed2b",
+    "whole_file_metadata_hash_verified": true,
+    "binary_payload_read": false,
+    "npz_decodes": 0
+  },
+  "public_repository_source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "e8ae5b5fd2dbf8ced7c7a443581cf4556198efed",
+    "files": [
+      {
+        "path": "tools/cloud-compute/README.md",
+        "blob": "207099fca151faa270ef2be1469f512f87774d78",
+        "bytes": 8248,
+        "read_scope": "complete"
+      },
+      {
+        "path": "tools/cloud-compute/router/README.md",
+        "blob": "801e897660df074d1e6f348b8141302e0f23934b",
+        "bytes": 6222,
+        "read_scope": "complete"
+      },
+      {
+        "path": "tools/cloud-compute/colab/SCOPED_RELEASE_DEPLOYMENT.md",
+        "blob": "db0b2dae45f51ddd9ebffeefbd3efa32ac26313c",
+        "bytes": 13977,
+        "read_scope": "selected deployment and admission sections"
+      }
+    ]
+  },
+  "private_raw_retention": "Tool responses and exact private locator handoff retained in agent store; original jobs/files remain on the configured host. No new Library file was claimed while local workspace was offline.",
+  "failed_read": {
+    "tool": "h.view",
+    "target_basename": "hepta_compute_base.py",
+    "requested_content": "^    def collect|^    def inspect|^    def evaluate",
+    "result": "Mcp error: -32603: MCP request timed out",
+    "retried": false,
+    "absence_inferred": false
+  }
+}

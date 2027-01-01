@@ -1,0 +1,124 @@
+{
+  "schema": "pft.joint76.conditional-teacher-margin-transfer.source-review.v1",
+  "status": "source_only_not_compiled_or_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "path": "joint76_teacher_margin_transfer_v1/joint76_teacher_margin_transfer.js",
+      "bytes": 26503,
+      "sha256": "64067ed1207e3daaf0ca614f4137cff61f5fa2ed2a804e6e5e3f0348e67baf2f"
+    },
+    {
+      "path": "joint76_teacher_margin_transfer_v1/THEORY_V1_ZH.md",
+      "bytes": 8676,
+      "sha256": "1443dc4c23d005bf5ceba3c4dc0906472631fc0fb71654b391f49f234ef25048"
+    },
+    {
+      "path": "joint76_teacher_margin_transfer_v1/PROTOCOL_V1_ZH.md",
+      "bytes": 3282,
+      "sha256": "a31c3aa52c3f594dae41a1359970494191623c2a72ac48faf893f2950f47104c"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "AFFINE_INPUT_V1.json",
+      "blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316"
+    },
+    {
+      "name": "old_RESULTS.json",
+      "blob": "f7c403f449bb970dbd7dd1cd5c9ac3ef8089ff3a",
+      "bytes": 509760,
+      "sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e",
+      "source_commit": "cd22ed74ebb6943f146a3e62225a9d8e825d9a96"
+    },
+    {
+      "name": "dot_bound_RESULTS.private.json",
+      "blob": "dec1d6432e797782ff1b866e84006fc25a9cb2d4",
+      "bytes": 62901,
+      "sha256": "0396517802b6366f467c01267745cde6ace7e22a6ad8268b6a3f8011dd9e27ad",
+      "tree": "a60c76cd8ebbacca59e17b62a9c145a6ecb97292"
+    },
+    {
+      "name": "dot_bound_INVOCATION_RECEIPT.json",
+      "blob": "bf3f47805e4132471c7d1fdd3e408e55ae202f57",
+      "bytes": 1247,
+      "sha256": "de9c18d6bde4a7e3c21ca0bd6370f350cc861fe522cf377dcf4152d1575b5f51",
+      "tree": "a60c76cd8ebbacca59e17b62a9c145a6ecb97292"
+    }
+  ],
+  "bound_source": {
+    "tree": "e021588464251f709ecc317f355f6e5aac762e8c",
+    "blob": "4bef680ca868f69c25fc4fa6ce6838fcee026287",
+    "bytes": 27766,
+    "sha256": "b00f99e0fc8da4a56aa3d1614153918bebdc377f7ccb964c3d99d08d7b090ae6"
+  },
+  "old_source_semantics": [
+    {
+      "path": "science/kl_metrics.py",
+      "blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a",
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    {
+      "path": "science/kl_native.py",
+      "blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97",
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    {
+      "path": "science/run_kl_comparison.py",
+      "blob": "4c52e686101f4893bd581a0590c36cbe33337292",
+      "bytes": 24059,
+      "sha256": "4a2cf750e27d5e936a5546cb90099619afcdb437be4f5f5a549292641794e46d"
+    },
+    {
+      "path": "science/kl_io.py",
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    }
+  ],
+  "planned_counts": {
+    "core_calls": 1,
+    "hash_calls": 4,
+    "logical_hash_bytes": 660371,
+    "json_parses": 4,
+    "desired_f64_exact_decodes": 36,
+    "old_q_and_margin_dyadic_decodes": 48,
+    "bound_numerator_decodes": 36,
+    "major_arithmetic": 146,
+    "old_catalog_entries": 152,
+    "selected_forward_metadata_records": 24,
+    "teacher_prefix_metadata_bindings": 12,
+    "inherited_teacher_overflow_bool_checks": 72,
+    "edited_competitor_max_comparisons": 24,
+    "old_unit_margin_comparisons": 12,
+    "positive_margin_comparisons": 12,
+    "new_unit_margin_comparisons": 12
+  },
+  "limits": {
+    "input_characters": 700000,
+    "output_bytes": 65536,
+    "integer_result_bits": 1024,
+    "common_unit_bits": 563,
+    "bound_numerator_bits": 581,
+    "major_arithmetic": 512
+  },
+  "preparation_execution": {
+    "compiled_new_source": 0,
+    "factory_calls": 0,
+    "core_calls": 0,
+    "new_numeric_transfers": 0,
+    "f32_decodes": 0,
+    "new_dots": 0,
+    "old_margins_recomputed": 0,
+    "rne": 0,
+    "solver": 0,
+    "model": 0,
+    "npz": 0,
+    "new_qualification": 0
+  },
+  "scope": "Conditional fixed-prefix margin/EOS transfer only; original protection and unit-margin gates not relaxed; no new native execution",
+  "root_owns_actual_and_refs": true
+}

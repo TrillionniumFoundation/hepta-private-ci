@@ -1,0 +1,220 @@
+{
+  "schema": "pft.compute-entry.current-observations.v1",
+  "capability": {
+    "cloud_compute_named_tools_found": 0,
+    "plugin_query": "HeptaRuntime Colab Kaggle",
+    "plugin_matches": 0,
+    "does_not_establish_cli_absence": true,
+    "actual_cli_entries_found": [
+      "hepta-compute",
+      "hepta-colab-account",
+      "hepta-kaggle-account"
+    ],
+    "cli_help_supported_commands": [
+      "evaluate",
+      "plan",
+      "execute",
+      "inspect",
+      "collect"
+    ],
+    "fresh_cloud_readiness_evaluated": false,
+    "current_cloud_capacity_or_auth_verified": false
+  },
+  "read_only_discovery": [
+    {
+      "operation": "which existing three executable names",
+      "idempotency_key": "pft971240-compute-entry-which-readonly-20261230-v1",
+      "request_digest": "0b10138b55fa827ca56966661f0cf8cb1b2698c29e812d37d393c12411ec852d",
+      "job_id": "1a2ced2f85b-13a23-6092",
+      "requested_limits": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 134217728,
+        "timeout_seconds": 10
+      },
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "automatic_retry": false,
+        "terminal_publication_confirmed": true,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 130,
+            "stored": 130
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "whole_process_cpu_seconds": null,
+        "whole_process_wall_seconds": null,
+        "peak_rss_kib": null
+      }
+    },
+    {
+      "operation": "existing hepta-compute --help",
+      "idempotency_key": "pft971240-compute-entry-help-readonly-20261230-v1",
+      "request_digest": "6000f5ea432b02694aaa9748d7eb139a690d07804a13e7deee84bc53aeb5c792",
+      "job_id": "1a2ced558a5-13a23-60b7",
+      "requested_limits": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 268435456,
+        "timeout_seconds": 15
+      },
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "automatic_retry": false,
+        "terminal_publication_confirmed": true,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1972,
+            "stored": 1972
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "whole_process_cpu_seconds": null,
+        "whole_process_wall_seconds": null,
+        "peak_rss_kib": null
+      },
+      "stdout": {
+        "bytes": 1972,
+        "sha256": "e36ef892b6d2e86c1c301c001ba62aed2640778acafe74bb474b70bd70962c18"
+      }
+    }
+  ],
+  "successful_prior_scientific_task": {
+    "state": "COLLECTED",
+    "provider": "colab",
+    "normal_route": "public-ml-600s-work1g-art32m-v1",
+    "source_sha256": "3b987362a191bdf6d7a9b6d41798177592d376f9d192eff8d5e487ba2cfc0097",
+    "provider_terminal_state": "succeeded",
+    "cloud_execution_stopped": true,
+    "release_phase": "released",
+    "model_fetch_status": "completed_fixed_public_assets",
+    "model_acquisition_attempted": 1,
+    "model_rehash_verified": true,
+    "model_final_identity": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "config_final_identity": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "checkpoint_in_result_archive": false,
+    "current_retained_checkpoint_location_verified": false,
+    "old_unrelated_fetch_status": "UNKNOWN unchanged"
+  },
+  "retained_archive": {
+    "bytes": 31448929,
+    "sha256": "5ccc579ee8c3f1600025108fe8cd1739d1971b5d7203a48047c1420b42f6ed2b",
+    "current_full_sha_metadata_matches_original": true,
+    "format": "ZIP_STORED",
+    "member_count": 26,
+    "contents_independently_redecoded_this_audit": false,
+    "selected_original_member_identities": [
+      {
+        "identity": {
+          "bytes": 6456106,
+          "sha256": "e63562948940b22828bf18c915b38cb5b84689fd6b00bbbe9a53848cf4d5d511"
+        },
+        "included": true,
+        "name": "science/science/KL_NEW32.npz",
+        "observed_bytes": 6456106
+      },
+      {
+        "identity": {
+          "bytes": 3658,
+          "sha256": "26d7738be009f7c03672f08719ff049cebaf081bb384620871ed09f8db40d94b"
+        },
+        "included": true,
+        "name": "science/science/KL_PATCH.npz",
+        "observed_bytes": 3658
+      },
+      {
+        "identity": {
+          "bytes": 6456106,
+          "sha256": "1d771654b9207b8e17618354ee55a37243167324dc8c0dd7f64f20110da6e112"
+        },
+        "included": true,
+        "name": "science/science/PARENT_NEW32.npz",
+        "observed_bytes": 6456106
+      },
+      {
+        "identity": {
+          "bytes": 6456106,
+          "sha256": "639e9a118c3bc0e0003c86f0287b5281a2dcfd6a30be65fc6708c31746ac4643"
+        },
+        "included": true,
+        "name": "science/science/V3_NEW32.npz",
+        "observed_bytes": 6456106
+      }
+    ]
+  },
+  "operation_counts": {
+    "new_readonly_process_starts": 2,
+    "new_scientific_processes": 0,
+    "new_cloud_evaluate": 0,
+    "new_cloud_plan": 0,
+    "new_cloud_execute": 0,
+    "new_cloud_collect": 0,
+    "new_model_downloads": 0,
+    "model_loads": 0,
+    "forwards": 0,
+    "npz_decodes": 0,
+    "old_unknown_replays": 0,
+    "library_list_pages": 0
+  },
+  "bounded_linear_forward": {
+    "contract_read": true,
+    "existing_matching_controller_safetensors_location_verified": false,
+    "invocations": 0,
+    "scope": "single-layer sequential finite-F32 Rust operation; not evidence about the Torch full model"
+  },
+  "next_step_not_executed": {
+    "preferred": "use the observed normal hepta-compute executable for a fresh read-only Colab evaluate; retain the full result before selecting a new frozen request",
+    "arguments": [
+      "evaluate",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "fallback_provider": "kaggle",
+    "original_inspect_arguments": [
+      "inspect",
+      "--request-id",
+      "pft971240-colab-normal-readiness-plan-v1"
+    ],
+    "do_not_reexecute_original_task": true,
+    "model_reuse_requirement": "a normal original-identity read/inspect must establish an accessible retained checkpoint with complete SHA before reuse; archived outputs currently prove only retained result arrays/patches"
+  },
+  "limitations": {
+    "file_info_full_hash_physical_io_cost": null,
+    "physical_network_bytes": null,
+    "provider_cost": null,
+    "discovery_actual_resource_enforcement_independently_measured": false,
+    "base_lifecycle_additional_source_read_timed_out": true
+  }
+}

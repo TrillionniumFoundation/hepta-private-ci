@@ -1,0 +1,768 @@
+{
+  "schema": "pft.joint76.teacher-margin-transfer.independent-static-peer.v1",
+  "status": "static_review_complete_no_must_fix_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "60f9bdca2b96f14e9c00ee76bf5b8ad8e361e0c2",
+  "reviewed_files": [
+    {
+      "name": "core",
+      "blob": "a985af32f41029c2d03f434a7e606a4dd73746aa",
+      "bytes": 26503,
+      "sha256": "64067ed1207e3daaf0ca614f4137cff61f5fa2ed2a804e6e5e3f0348e67baf2f"
+    },
+    {
+      "name": "theory",
+      "blob": "6722bb9a9edd13f341b8c4158bf39de7dd99cdae",
+      "bytes": 8676,
+      "sha256": "1443dc4c23d005bf5ceba3c4dc0906472631fc0fb71654b391f49f234ef25048"
+    },
+    {
+      "name": "protocol",
+      "blob": "2b2f57f493ddf9b64c06e09e90c6e1486b47071e",
+      "bytes": 3282,
+      "sha256": "a31c3aa52c3f594dae41a1359970494191623c2a72ac48faf893f2950f47104c"
+    },
+    {
+      "name": "manifest",
+      "blob": "e5b18947246be5edfed0f64fa47eb8ac07f58af9",
+      "bytes": 4220,
+      "sha256": "5333ae6320f4d643dc357ab9ccf7d9afea3b27de93c90edab16a9e8c91da7c8b"
+    }
+  ],
+  "old_producer_sources": [
+    {
+      "name": "io",
+      "blob": "a6b44b0c0716611f48b76a41c03c6736d2d1a208",
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    },
+    {
+      "name": "metrics",
+      "blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a",
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    {
+      "name": "native",
+      "blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97",
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    {
+      "name": "science",
+      "blob": "4c52e686101f4893bd581a0590c36cbe33337292",
+      "bytes": 24059,
+      "sha256": "4a2cf750e27d5e936a5546cb90099619afcdb437be4f5f5a549292641794e46d"
+    }
+  ],
+  "input_text_identities": [
+    {
+      "name": "affine_input",
+      "blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316"
+    },
+    {
+      "name": "old_results",
+      "blob": "f7c403f449bb970dbd7dd1cd5c9ac3ef8089ff3a",
+      "bytes": 509760,
+      "sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e"
+    },
+    {
+      "name": "result",
+      "blob": "dec1d6432e797782ff1b866e84006fc25a9cb2d4",
+      "bytes": 62901,
+      "sha256": "0396517802b6366f467c01267745cde6ace7e22a6ad8268b6a3f8011dd9e27ad"
+    },
+    {
+      "name": "receipt",
+      "blob": "bf3f47805e4132471c7d1fdd3e408e55ae202f57",
+      "bytes": 1247,
+      "sha256": "de9c18d6bde4a7e3c21ca0bd6370f350cc861fe522cf377dcf4152d1575b5f51"
+    }
+  ],
+  "metadata_checks": [
+    {
+      "name": "freeze:core",
+      "pass": true
+    },
+    {
+      "name": "freeze:theory",
+      "pass": true
+    },
+    {
+      "name": "freeze:protocol",
+      "pass": true
+    },
+    {
+      "name": "old_text_pin",
+      "pass": true
+    },
+    {
+      "name": "affine_old_binding",
+      "pass": true
+    },
+    {
+      "name": "affine_rows_dimensions",
+      "pass": true
+    },
+    {
+      "name": "desired_delta_exact_string_matrix",
+      "pass": true
+    },
+    {
+      "name": "old_completed",
+      "pass": true
+    },
+    {
+      "name": "old_source_prepost",
+      "pass": true
+    },
+    {
+      "name": "producer_pin:science/kl_io.py",
+      "pass": true
+    },
+    {
+      "name": "producer_pin:science/kl_metrics.py",
+      "pass": true
+    },
+    {
+      "name": "producer_pin:science/kl_native.py",
+      "pass": true
+    },
+    {
+      "name": "producer_pin:science/run_kl_comparison.py",
+      "pass": true
+    },
+    {
+      "name": "old_science_gates",
+      "pass": true
+    },
+    {
+      "name": "bound_shape",
+      "pass": true
+    },
+    {
+      "name": "bound_completed_not_established",
+      "pass": true
+    },
+    {
+      "name": "bound_work_matches_fixed",
+      "pass": true
+    },
+    {
+      "name": "bound_lineage",
+      "pass": true
+    },
+    {
+      "name": "bound_affine_identity",
+      "pass": true
+    },
+    {
+      "name": "bound_candidate_identity",
+      "pass": true
+    },
+    {
+      "name": "bound_units",
+      "pass": true
+    },
+    {
+      "name": "bound_no_daz_agreement",
+      "pass": true
+    },
+    {
+      "name": "bound_receipt_pin",
+      "pass": true
+    },
+    {
+      "name": "bound_receipt_source_pin",
+      "pass": true
+    },
+    {
+      "name": "bound_receipt_single",
+      "pass": true
+    },
+    {
+      "name": "catalog_152_exact_order",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_and_affine_shapes",
+      "pass": true
+    },
+    {
+      "name": "teacher_segment_shape",
+      "pass": true
+    },
+    {
+      "name": "chain_contract:0",
+      "pass": true
+    },
+    {
+      "name": "call_context:0",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:0",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:0",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:0",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:0",
+      "pass": true
+    },
+    {
+      "name": "prompt_without_eos:0",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:0",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:0",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:0",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:0",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:0",
+      "pass": true
+    },
+    {
+      "name": "call_context:1",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:1",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:1",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:1",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:1",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:1",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:1",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:1",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:1",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:1",
+      "pass": true
+    },
+    {
+      "name": "call_context:2",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:2",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:2",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:2",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:2",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:2",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:2",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:2",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:2",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:2",
+      "pass": true
+    },
+    {
+      "name": "chain_contract:1",
+      "pass": true
+    },
+    {
+      "name": "call_context:3",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:3",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:3",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:3",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:3",
+      "pass": true
+    },
+    {
+      "name": "prompt_without_eos:1",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:3",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:3",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:3",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:3",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:3",
+      "pass": true
+    },
+    {
+      "name": "call_context:4",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:4",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:4",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:4",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:4",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:4",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:4",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:4",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:4",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:4",
+      "pass": true
+    },
+    {
+      "name": "call_context:5",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:5",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:5",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:5",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:5",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:5",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:5",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:5",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:5",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:5",
+      "pass": true
+    },
+    {
+      "name": "chain_contract:2",
+      "pass": true
+    },
+    {
+      "name": "call_context:6",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:6",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:6",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:6",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:6",
+      "pass": true
+    },
+    {
+      "name": "prompt_without_eos:2",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:6",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:6",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:6",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:6",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:6",
+      "pass": true
+    },
+    {
+      "name": "call_context:7",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:7",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:7",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:7",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:7",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:7",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:7",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:7",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:7",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:7",
+      "pass": true
+    },
+    {
+      "name": "call_context:8",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:8",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:8",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:8",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:8",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:8",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:8",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:8",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:8",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:8",
+      "pass": true
+    },
+    {
+      "name": "chain_contract:3",
+      "pass": true
+    },
+    {
+      "name": "call_context:9",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:9",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:9",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:9",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:9",
+      "pass": true
+    },
+    {
+      "name": "prompt_without_eos:3",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:9",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:9",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:9",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:9",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:9",
+      "pass": true
+    },
+    {
+      "name": "call_context:10",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:10",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:10",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:10",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:10",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:10",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:10",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:10",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:10",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:10",
+      "pass": true
+    },
+    {
+      "name": "call_context:11",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_teacher:11",
+      "pass": true
+    },
+    {
+      "name": "forward:kl_free:11",
+      "pass": true
+    },
+    {
+      "name": "teacher_free_match:11",
+      "pass": true
+    },
+    {
+      "name": "affine_capture_match:11",
+      "pass": true
+    },
+    {
+      "name": "autoregressive_chain:11",
+      "pass": true
+    },
+    {
+      "name": "margin_metadata:11",
+      "pass": true
+    },
+    {
+      "name": "delta_metadata:11",
+      "pass": true
+    },
+    {
+      "name": "rational_string_shapes:11",
+      "pass": true
+    },
+    {
+      "name": "teacher_bound_coordinate_strings:11",
+      "pass": true
+    },
+    {
+      "name": "metadata_positions_only",
+      "pass": true
+    },
+    {
+      "name": "input_chars_total",
+      "pass": true
+    },
+    {
+      "name": "old_failed_protection_untouched",
+      "pass": true
+    }
+  ],
+  "metadata_scope": "frozen JSON/schema/string checks and recorded forward/prefix metadata only; no BigInt scientific conversions and no new forward",
+  "static_counts": {
+    "major_arithmetic": 146,
+    "desired_f64_exact_decodes": 36,
+    "old_dyadic_decodes": 48,
+    "bound_numerator_decodes": 36,
+    "hash_calls": 4,
+    "hash_bytes": 660371,
+    "selected_forward_records": 24,
+    "catalog_entries": 152,
+    "teacher_metadata_positions": 120,
+    "free_metadata_positions": 120
+  },
+  "execution": {
+    "new_source_compiles": 0,
+    "factory_calls": 0,
+    "checker_calls": 0,
+    "numeric_transfer_calls": 0,
+    "desired_f64_conversions": 0,
+    "old_dyadic_conversions": 0,
+    "bound_numerator_conversions": 0,
+    "base64_decodes": 0,
+    "f32_decodes": 0,
+    "new_dots": 0,
+    "old_margin_recomputations": 0,
+    "rne_calls": 0,
+    "npz_decodes": 0,
+    "solver_calls": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "qualification_calls": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "limits_of_review": [
+    "All results are conditional on the same parent native anchor covered by the bound.",
+    "New hidden/cache/outside/kernel/decoder execution conditions are not verified by source metadata.",
+    "Strict positive and unit-margin sufficient gates remain separate.",
+    "Old protection 0/192 remains not_established; no target transfer repairs it.",
+    "Root owns the one actual invocation and refs."
+  ],
+  "report": {
+    "path": "INDEPENDENT_STATIC_PEER_V1_ZH.md",
+    "bytes": 8368,
+    "sha256": "e1ad40f4eac055e86cf0a530ba840c069e695c7a60ef07e3531b583ba0489847"
+  }
+}

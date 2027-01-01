@@ -1,4 +1,46 @@
-# PFT、共享权重与 Hepta：当前可复核结论
+# 当前研究状态：teacher、归约深度与 Colab 接线
+
+## 本次新增结果
+
+固定 h=8 的归约合同下，192/192 个保护项满足原阈值 1/5000，共同最大准入深度为48。原 h≤128 的0/192保持原值。新结论要求parent和candidate两个实际点积均满足FP32图/精度合同，尚不是Torch/HIA原生验证。
+
+Teacher迁移唯一执行得到12/12严格正margin下界与四条条件性EOS链；原margin≥1充分门仍0/12。共同父锚、hidden、outside、解码状态和正常完成仍是外部条件。全部逐项见证、原结果、费用范围和独立审阅均已保存。
+
+- [h8理论](../joint76_rounding_depth_v1/THEORY_V1_ZH.md)、[h8实际](../joint76_rounding_depth_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)
+- [teacher实际](../joint76_teacher_margin_transfer_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)
+- [HIA接线审计](../hia_balanced128_fp32_bridge_static_v1/HIA_BALANCED128_FP32_BRIDGE_STATIC_REVIEW_V1_ZH.md)
+- [父基线恢复](../joint76_native_public_inputs_v1/README.md)
+
+h8调用完成5172主要动作、912既有整数解析，raw88734 B/SHA91f1a5b30909a0f9c898aae5beb38473b9573d20c35eb66bfe4648095c0911f4。Teacher调用146主要动作，raw30215 B/SHA3bb630e87d619f5c6f487aba3670fc168f56185383128472e5b5e77065119b7c。二者均无新model、solver、dot或NPZ；Date.now分别140ms/668ms，CPU/RSS均null，不能当完整进程加速比。
+
+## 当前执行条件
+
+本地执行器已经恢复。ROG正常hepta-compute、Colab/Kaggle入口已定位，--help实际成功；协调线程后续另做一次正常Colab readiness。只读入口报告中的evaluate=0是其较早快照，readiness也不等于新任务已分配或运行。
+
+PARENT_NEW32.npz已按原字节恢复并推送a732f142957284c691ca03f1a6ee24aef2d876a9：6456106 B/SHA1d771654b9207b8e17618354ee55a37243167324dc8c0dd7f64f20110da6e112。99成功区块与全成员身份均核验；无NPZ解码、重算hidden/logits或重跑旧模型。这32点仍是曝光数据。正常Colab获取将再核完整公共HTTP字节。
+
+新native88固定为21科学源175203 B、9输入、最多88 forward/680 positions，覆盖teacher、两组保护和含EOS自由生成。运输V1的超限回执丢原文、文件失败连带丢stdout两项缺陷正在执行前修复；原科学源码及阈值不变。当前新native模型调用为0。旧成功checkpoint获取和早期UNKNOWN是不同任务；后者身份/终态不改，新任务如重新获取模型需独立计费。
+
+## HIA与剩余阻断
+
+所读固定manifest/backend和完整54-opcode registry没有FP32/F64乘加及FP环境语义；其独立native refinement未覆盖一般borrowed-buffer浮点整图。这是所读版本结论，不代表未审别版本。HIA的Core、资源/借用、字节身份与执行链有用；旧WSP Q28整数求解不能替代FP32证明。
+
+| 问题 | 尚需完成 |
+| --- | --- |
+| joint76真实模型行为 | 正常Colab native88完整输出、保护、margin、生成/EOS与费用 |
+| 单位margin稳健性 | 保持≥1验收门，构造设计余量并验证 |
+| 新任务/泛化 | 独立新留出、真实收益和长期回归 |
+| HIA FP32 | 数值原语、机器图、FP环境、精度与性能 |
+| 多运营商Cell | 真实packet、共同父版本、通信/失败成本和质量接受 |
+| 活跃权重闭环 | 发布、消费、切换、回滚及恢复实测 |
+| 非线性全模型 | 真实导数/余项/误差界及完整任务结果 |
+
+一般有限文本输入/输出仍不能唯一恢复任意历史全权重。已闭合的是明确条件下的最小编辑及受限两参数反演。原阈值、失败和不同证据层均保留；未创建小时续研任务，没有证明全部blocker闭合或持续运行满二十小时。
+
+## 前一发布的研究记录（历史快照）
+
+以下全文保留76ce7380发布时的状态。“当前”、环境故障和待执行措辞均指该历史时点，以本文上方新增状态为准。既有数学和原始结果继续有效；新结果不覆盖旧失败。
+
 
 本文件跟踪固定源与已观察结果。原研究目标是从输入/目标行为构造权重，并形成可接受、可组合、有实际收益的 Hepta Cell 编辑过程。目录枚举、源码审阅、有限数值结果与完整系统运行分别计数。
 
@@ -17,7 +59,7 @@ PFT 原稿的初态包含参数、优化器记忆、上下文；采样律、动�
 
 固定 untied head 和 body 后，X=[K,H]、B=[0,D]、G=XᵀX；共同可达当且仅当 B=B G†G，可达时 DeltaW*=B G†Xᵀ。这给出一个指定父模型与 metric 下的最小编辑。物理 Cell 必须共享同一 Gram 和 multiplier；把各自完整目标的局部编辑相加通常错误。完整 SPD metric 的跨块项也必须保留。
 
-## 当前阻断状态
+## 历史阻断状态
 
 | 问题 | 当前证据 | 仍需闭合的部分 |
 | --- | --- | --- |
@@ -56,7 +98,7 @@ Root 已打开原作者博客与两个作者预印本。原 WSP 的局部机制�
 
 [joint_schur_actual_v1/stored_f32_bridge_v1](../joint_schur_actual_v1/stored_f32_bridge_v1/STORED_F32_JOINT76_BRIDGE_V1_ZH.md)的条件性RNE与残差实现已接入实际数据。I/O adapter静态审阅拦截metadata float序列化错误，最小R1修复和终审完成后唯一实际执行已退出0；384个绝对F32权重、228个残差、192个保护门完整保留。新加入保护最大绝对残差2.477142676941303e-7；全部192保护满足1/5000。存储半能量0.48892823488103215，理想半能量0.4889282325638792；因为存储点严格等式不成立，有符号差2.317153059232597e-9不作为严格可行最优性间隙。CPU1.226292秒、wall1.388938901秒、RSS27572 KiB，0次模型forward/solver/NPZ。实际二进制1536 B已保存，尚未安装到活跃模型。
 
-## 当前执行事实
+## 历史执行事实
 
 belief与给定event jet的实际结果已完成并推送。HeptaRuntime先前出现tunnel_client_not_seen；本轮最新host_list/effective_config已恢复，x230通过authenticated healthy的只读检查（SSH往返45.191084毫秒）。本地执行器最新仍为HTTP502。本地Python3.13.5、NumPy2.2.4、SciPy1.15.3及固定源/归档核验后，Schur和Phase各唯一执行一次并已完整退出。Schur直接子进程CPU102.244455秒、wall133.41996437秒、RSS34080 KiB；Phase直接子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB。父进程成本仅有截止记录，不冒称完整服务费用。历史只读回收曾在exec-server HTTP502处失败；环境恢复后全量23份raw已成功回收并随本轮提交入库，Schur和Phase未重跑。新增F32后处理唯一执行成功。新的native环境只读检查发现本地无Torch/Transformers及固定checkpoint；原Colab运行的约606 MiB RSS也说明不能沿用纯整数后处理的512 MiB限制。GitHub Actions备用入口未推送workflow、未触发科学。
 
