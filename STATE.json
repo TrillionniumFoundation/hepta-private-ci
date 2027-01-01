@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 5,
+  "sequence": 6,
   "created_ms": 1798810276165,
-  "previous_commit": "a54759a91b744071eb3e38928f5e528cfc887f2d",
-  "phase": "SCIENCE_WAIT_RESERVED",
+  "previous_commit": "bc3f8886f9304938a9b36521f3057cf9448be73b",
+  "phase": "SCIENCE_STATUS_OBSERVED",
   "science": {
     "reserved": true,
     "job": {
@@ -18,8 +18,35 @@
       "id": "1a2d172c77e-5600-cdd"
     },
     "authority": {
-      "state": "running",
-      "job_id": "1a2d172c77e-5600-cdd"
+      "state": "succeeded",
+      "exit_code": 0,
+      "job_id": "1a2d172c77e-5600-cdd",
+      "at_unix_ms": 1798810363931,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1318,
+          "stored": 1318
+        }
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
     },
     "safe_carrier": null,
     "start_attempts": 1,
@@ -49,5 +76,5 @@
   "collection": null,
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810342342
+  "updated_ms": 1798810368486
 }
