@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import json, os, resource, runpy, sys\nfrom pathlib import Path\nresource.setrlimit(resource.RLIMIT_CPU, (120, 125))\nresource.setrlimit(resource.RLIMIT_AS, (2147483648, 2147483648))\nresource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432))\nresource.setrlimit(resource.RLIMIT_CORE, (0, 0))\nos.sched_setaffinity(0, {min(os.sched_getaffinity(0))})\nos.nice(15)\nroot, dest = Path(sys.argv[1]), Path(sys.argv[2])\nwith (dest/'ENVIRONMENT.json').open('x') as f:\n    json.dump({'python':sys.version,'executable':sys.executable,'pid':os.getpid(),\n      'affinity':sorted(os.sched_getaffinity(0)),'nice':os.getpriority(os.PRIO_PROCESS,0),\n      'limits':{k:list(resource.getrlimit(getattr(resource,k))) for k in\n       ('RLIMIT_CPU','RLIMIT_AS','RLIMIT_FSIZE','RLIMIT_CORE')}},f,sort_keys=True)\n    f.write('\\n')\nsys.path.insert(0, str(root))\nsys.argv = [str(root/'qualify_affine_improvement.py'), str(dest/'RESULT.json')]\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
+    "/workspace/scratch/282018167c22/r386_policy_bridge",
+    "/workspace/scratch/282018167c22/r386_policy_bridge/actual_v2"
+  ],
+  "freeze": {
+    "bytes": 1474,
+    "sha256": "c762f63e85317ed83c783fd4634d15ded60f799bdcf5bcadb9e1a2d0f9248d4f"
+  },
+  "runner": {
+    "bytes": 3432,
+    "sha256": "f6a52e08e3b39637c94293f0817595d24c41a2513cec7e72aa92908f7941cf98"
+  },
+  "source_before": {
+    "affine_portfolio_improvement.py": {
+      "bytes": 10350,
+      "sha256": "c98b1ebf283236ec963d93eee5fe2c77a24d553f633eec8fce6a8b9cc4b75bd0"
+    },
+    "qualify_affine_improvement.py": {
+      "bytes": 12928,
+      "sha256": "4740f688394ec4a717646fa6ab717b1c74c82e49306bceb7ef17699152bba6c5"
+    }
+  },
+  "timeout_seconds": 150
+}
