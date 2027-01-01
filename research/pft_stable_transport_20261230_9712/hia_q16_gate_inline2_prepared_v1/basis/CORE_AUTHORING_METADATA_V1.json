@@ -1,0 +1,49 @@
+{
+  "schema": "pft.q16-fullgate.source-authoring-metadata.v1",
+  "scope": "Static JSON field/name/type-edge bookkeeping only; no HIA verifier/import/interpreter/compiler/execution.",
+  "functions": [
+    {
+      "function": "q16_bounded_magnitude",
+      "definitions": 31,
+      "blocks": 1,
+      "ops": 30
+    },
+    {
+      "function": "f32_q16_rne_bits",
+      "definitions": 13,
+      "blocks": 1,
+      "ops": 12
+    },
+    {
+      "function": "load_f32_word_le",
+      "definitions": 13,
+      "blocks": 1,
+      "ops": 11
+    },
+    {
+      "function": "q16_distance_gate12x128",
+      "definitions": 123,
+      "blocks": 18,
+      "ops": 82
+    }
+  ],
+  "total_definitions": 180,
+  "total_operations": 135,
+  "total_edges": 22,
+  "all_literals_safe_JS_integers": true,
+  "reuse": [
+    {
+      "name": "q16_bounded_magnitude",
+      "identical": true,
+      "canonical_fragment_sha256": "c729a290a26dd20239c5f55362e821da04b73e843d2f1725233ca3f6657936b8",
+      "canonical_fragment_bytes": 3478
+    },
+    {
+      "name": "f32_q16_rne_bits",
+      "identical": true,
+      "canonical_fragment_sha256": "326f46ae9ffb7248bbc2aaa80cdbeaccfa0bd56d7b5c5e88ffa3f4f5c011c583",
+      "canonical_fragment_bytes": 1524
+    }
+  ],
+  "hia_admission_executed": false
+}

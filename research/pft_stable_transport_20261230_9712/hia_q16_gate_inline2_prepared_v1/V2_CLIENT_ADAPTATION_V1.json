@@ -1,0 +1,97 @@
+{
+  "schema": "pft.q16-gate-inline2.client-adaptation.v1",
+  "basis_tree": "2178a0e6870ca299676e4dedc15a3bfbd5edbce3",
+  "basis_driver_blob": "c4f0ef8eb11118c1d15354736139ee371b7252fa",
+  "basis_checker_blob": "dc39750bd323d43da589b58cbab07792d01466a3",
+  "driver_changes": [
+    "header",
+    "function",
+    "state key",
+    "six file pins",
+    "tool artifact",
+    "schema",
+    "file resolution",
+    "new six file names",
+    "eight steps",
+    "two raw-byte literal preflight",
+    "artifact result gates",
+    "context borrowed ABI",
+    "build borrowed ABI signatures",
+    "native exact exports",
+    "progress label"
+  ],
+  "checker_changes": [
+    "function",
+    "schema",
+    "eight chain steps",
+    "independent fixed file pins",
+    "canonical length",
+    "new workload artifact",
+    "two cases and four calls per kind",
+    "both original readbuf hashes",
+    "sample-specific resources and source",
+    "count label",
+    "private global ledger boundary",
+    "cost scope",
+    "result status"
+  ],
+  "unchanged": [
+    "core raw/canonical bytes",
+    "issued default profiles and 300s/10s/256MiB normal budget",
+    "original-identity accepted/unknown reconciliation and bounded 30s wait",
+    "sha256 helper source",
+    "0 warmup/1 repetition/same ELF two roles/0 adopt"
+  ],
+  "case_correction": {
+    "schema": "pft.q16-inline2.radius-contract-precheck.v1",
+    "core_sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+    "status": "STATIC_MISMATCH_CORRECTED_BEFORE_SUBMISSION",
+    "original_root_proposal": {
+      "query_raw_word_hex": "c3800000",
+      "center_real": "+256",
+      "radius_A": "144115188075855872",
+      "radius_B": "144115188075855871",
+      "stated_expected": [
+        1,
+        0
+      ]
+    },
+    "evidence": {
+      "block": "body_word",
+      "radius_cap_expression": "u64(33554432) << u64(30)",
+      "radius_cap": "36028797018963968",
+      "radius_cap_power": 55,
+      "comparison": "body_word_value <= body_word_cap",
+      "failure_target": "invalid_body",
+      "source_implied_return": 3
+    },
+    "root_accepted_correction": {
+      "query_raw_word_hex": "c3000000",
+      "center_real": "+128",
+      "biased_center_u64": "25165824",
+      "radius_A": "36028797018963968",
+      "radius_B": "36028797018963967",
+      "per_coordinate_square": "281474976710656",
+      "full_distance": "36028797018963968",
+      "expected_A": 1,
+      "expected_B": 0,
+      "source_unchanged": true
+    },
+    "distinction": "The global arithmetic distance bound <=2^57 is still correct. Accepted radius is restricted to <=2^55. The first proposal was never run; it is not an actual failure.",
+    "scientific_execution": 0
+  },
+  "zero_executions": [
+    "new coordinator",
+    "new retained checker",
+    "Core verifier",
+    "HIA emit/link",
+    "VM",
+    "native"
+  ],
+  "schema_gate_notes": [
+    "foreign_buffer_exports is the issued context/build list-of-pairs shape, not workload dict shape",
+    "native export name set includes both scalar helpers and the foreign entry",
+    "native/readbuf snapshots checked exactly",
+    "private global ledger not embedded in public result"
+  ]
+}

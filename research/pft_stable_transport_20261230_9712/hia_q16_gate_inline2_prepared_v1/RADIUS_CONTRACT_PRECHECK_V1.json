@@ -1,0 +1,38 @@
+{
+  "schema": "pft.q16-inline2.radius-contract-precheck.v1",
+  "core_sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+  "status": "STATIC_MISMATCH_CORRECTED_BEFORE_SUBMISSION",
+  "original_root_proposal": {
+    "query_raw_word_hex": "c3800000",
+    "center_real": "+256",
+    "radius_A": "144115188075855872",
+    "radius_B": "144115188075855871",
+    "stated_expected": [
+      1,
+      0
+    ]
+  },
+  "evidence": {
+    "block": "body_word",
+    "radius_cap_expression": "u64(33554432) << u64(30)",
+    "radius_cap": "36028797018963968",
+    "radius_cap_power": 55,
+    "comparison": "body_word_value <= body_word_cap",
+    "failure_target": "invalid_body",
+    "source_implied_return": 3
+  },
+  "root_accepted_correction": {
+    "query_raw_word_hex": "c3000000",
+    "center_real": "+128",
+    "biased_center_u64": "25165824",
+    "radius_A": "36028797018963968",
+    "radius_B": "36028797018963967",
+    "per_coordinate_square": "281474976710656",
+    "full_distance": "36028797018963968",
+    "expected_A": 1,
+    "expected_B": 0,
+    "source_unchanged": true
+  },
+  "distinction": "The global arithmetic distance bound <=2^57 is still correct. Accepted radius is restricted to <=2^55. The first proposal was never run; it is not an actual failure.",
+  "scientific_execution": 0
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "pft.q16-gate-inline2.source-bindings.v1",
+  "core_origin": {
+    "tree": "56233fd2302f09c82da7ea53c86855517c73748b",
+    "blob": "f94f1e1f4b7de6e1201bf1a757aea96db80853a6",
+    "bytes": 22277,
+    "sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291"
+  },
+  "gate140": {
+    "tree": "4bc5f4bed873215830cefa0bda2183b85d0f7a33",
+    "published_commit_reported_by_root": "de29efa5e6ae428413415101b961ac11abbebbf4",
+    "capture_path_status": "EXACT_PERMITTED_PATH_NOT_OBSERVED",
+    "altered_or_executed": false
+  },
+  "lifecycle_basis": {
+    "tree": "2178a0e6870ca299676e4dedc15a3bfbd5edbce3",
+    "driver_blob": "c4f0ef8eb11118c1d15354736139ee371b7252fa",
+    "checker_blob": "dc39750bd323d43da589b58cbab07792d01466a3",
+    "root_review_blob": "b4ad143d48b85b576efdaab1fc8fb35d62bd3588",
+    "scope": "Only source lifecycle reuse; old actual state/context/key are not resumed."
+  },
+  "supplemental_primary_read": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "path": "hepta/hia_program_runtime.py",
+    "bytes": 30899,
+    "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+    "coverage": "Read resources/report schema, allocator/drop/borrow/loan bookkeeping, invocation and external-root report boundaries. No import/execution; not a complete installed closure audit."
+  },
+  "other_primary_source_coverage": "basis/SOURCE_READING_IDENTITIES_V1.json retains fixed source paths and explicit whole/selected coverage.",
+  "producer_field_checks": [
+    "hia_agent_service._signatures includes scalar helpers and workload foreign export; context/build use list-of-pairs.",
+    "hia_agent_service._vm_observation sets borrowed reference max_steps to 10000000; external roots are caller-owned.",
+    "hia_agent_buffers.reference_observation hashes both returned snapshots and appends external_buffers accounting.",
+    "hia_program_runtime._Machine.resources/report emits resource/values/input/Core fields checked by the retained checker.",
+    "hia_agent_service._hia_evaluate preserves two reference batches, two native role batches and fixed case indices/arguments."
+  ],
+  "identity_limits": "Fixed repository source plus issued installation/profile identities. Future responses must pass the frozen installation and full receipt gates; preparation is not current native admission."
+}
