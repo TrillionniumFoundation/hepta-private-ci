@@ -74,7 +74,8 @@ fn assert_both(
     );
     let actual = (
         input_with_chunks(scope, heads, chunk_bytes).expect("complete native input digest"),
-        output_with_chunks(scope, nodes, edges, chunk_bytes).expect("complete native output digest"),
+        output_with_chunks(scope, nodes, edges, chunk_bytes)
+            .expect("complete native output digest"),
     );
     assert_eq!(actual, expected);
 }
@@ -82,7 +83,13 @@ fn assert_both(
 #[test]
 fn complete_original_fields_and_full_signed_values_match_rust() {
     for value in [i64::MIN, -1, 0, 1, i64::MAX] {
-        assert_both("scope:\0汉🦀", &[head(value)], &[node(value)], &[edge(value)], CHUNK_BYTES);
+        assert_both(
+            "scope:\0汉🦀",
+            &[head(value)],
+            &[node(value)],
+            &[edge(value)],
+            CHUNK_BYTES,
+        );
     }
     for count in [0_usize, 1, 2, 7, 31] {
         let heads = (0..count).map(|n| head(n as i64)).collect::<Vec<_>>();
@@ -168,12 +175,20 @@ fn every_original_field_and_row_order_reaches_the_native_digest() {
 
 #[test]
 fn chunk_boundaries_preserve_scalars_utf8_and_sha_padding() {
-    for length in [0, 1, 7, 8, 9, 31, 55, 56, 63, 64, 65, 127, 128, 129, 255, 256] {
+    for length in [
+        0, 1, 7, 8, 9, 31, 55, 56, 63, 64, 65, 127, 128, 129, 255, 256,
+    ] {
         let scope = "x".repeat(length);
         let mut value = node(i64::MIN);
         value.label = format!("{}汉\0🦀", "a".repeat(length));
         for chunk_bytes in [1, 7, 8, 31, 64, 257, CHUNK_BYTES] {
-            assert_both(&scope, &[head(i64::MAX)], &[value.clone()], &[edge(-1)], chunk_bytes);
+            assert_both(
+                &scope,
+                &[head(i64::MAX)],
+                &[value.clone()],
+                &[edge(-1)],
+                chunk_bytes,
+            );
         }
     }
 }
@@ -187,15 +202,39 @@ fn complete_fields_beyond_the_generic_buffer_limit_are_not_truncated() {
     a.content_sha256 = "a".repeat(length);
     b.label = "b".repeat(length);
     c.relation = "c".repeat(length);
-    assert_both("large", &[a.clone()], &[b.clone()], &[c.clone()], CHUNK_BYTES);
-    for position in [CHUNK_BYTES - 1, CHUNK_BYTES, MAX_SOURCE_BYTES - 1, MAX_SOURCE_BYTES, length - 1] {
+    assert_both(
+        "large",
+        &[a.clone()],
+        &[b.clone()],
+        &[c.clone()],
+        CHUNK_BYTES,
+    );
+    for position in [
+        CHUNK_BYTES - 1,
+        CHUNK_BYTES,
+        MAX_SOURCE_BYTES - 1,
+        MAX_SOURCE_BYTES,
+        length - 1,
+    ] {
         let mut changed_head = a.clone();
         let mut changed_node = b.clone();
         let mut changed_edge = c.clone();
-        changed_head.content_sha256.replace_range(position..position + 1, "z");
-        changed_node.label.replace_range(position..position + 1, "z");
-        changed_edge.relation.replace_range(position..position + 1, "z");
-        assert_both("large", &[changed_head], &[changed_node], &[changed_edge], CHUNK_BYTES);
+        changed_head
+            .content_sha256
+            .replace_range(position..position + 1, "z");
+        changed_node
+            .label
+            .replace_range(position..position + 1, "z");
+        changed_edge
+            .relation
+            .replace_range(position..position + 1, "z");
+        assert_both(
+            "large",
+            &[changed_head],
+            &[changed_node],
+            &[changed_edge],
+            CHUNK_BYTES,
+        );
     }
 }
 
@@ -234,8 +273,14 @@ fn none_and_minimum_timestamp_keep_the_original_same_bytes() {
 fn packet(session: &Session, action: Action, payload: &[u8]) -> Vec<u8> {
     let mut result = Vec::with_capacity(HEADER_BYTES + payload.len());
     for word in [
-        1, action as u64, session.domain as u64, session.sequence,
-        session.first, session.second, payload.len() as u64, session.typed_bytes,
+        1,
+        action as u64,
+        session.domain as u64,
+        session.sequence,
+        session.first,
+        session.second,
+        payload.len() as u64,
+        session.typed_bytes,
     ] {
         result.extend_from_slice(&word.to_le_bytes());
     }
@@ -257,7 +302,10 @@ fn rejected_without_mutation(session: &mut Session, source: &[u8], expected: Nat
 #[test]
 fn invalid_chunks_and_incomplete_finish_preserve_the_complete_private_state() {
     let mut session = Session::start(
-        Domain::Heads, /*first_count*/ 0, /*second_count*/ 0, CHUNK_BYTES,
+        Domain::Heads,
+        /*first_count*/ 0,
+        /*second_count*/ 0,
+        CHUNK_BYTES,
     )
     .expect("native begin");
     let finish = packet(&session, Action::Finish, &[]);
@@ -267,25 +315,38 @@ fn invalid_chunks_and_incomplete_finish_preserve_the_complete_private_state() {
     let invalid = packet(&session, Action::Chunk, &extra);
     rejected_without_mutation(&mut session, &invalid, NativeAbiError::InvalidRequest);
     let too_large_text = packet(&session, Action::Chunk, &u64::MAX.to_le_bytes());
-    rejected_without_mutation(&mut session, &too_large_text, NativeAbiError::InvalidRequest);
+    rejected_without_mutation(
+        &mut session,
+        &too_large_text,
+        NativeAbiError::InvalidRequest,
+    );
 
     session.feed(&[0, 0, 0]).expect("partial original length");
-    session.exchange(Action::Chunk).expect("accept partial scalar");
+    session
+        .exchange(Action::Chunk)
+        .expect("accept partial scalar");
     let finish = packet(&session, Action::Finish, &[]);
     rejected_without_mutation(&mut session, &finish, NativeAbiError::InvalidRequest);
     session.feed(&[0; 5]).expect("remaining length bytes");
     let replay = packet(&session, Action::Chunk, &[0; 5]);
-    session.exchange(Action::Chunk).expect("complete original empty scope");
+    session
+        .exchange(Action::Chunk)
+        .expect("complete original empty scope");
     rejected_without_mutation(&mut session, &replay, NativeAbiError::InvalidRequest);
     let finish = packet(&session, Action::Finish, &[]);
-    session.exchange(Action::Finish).expect("complete original empty projection");
+    session
+        .exchange(Action::Finish)
+        .expect("complete original empty projection");
     rejected_without_mutation(&mut session, &finish, NativeAbiError::InvalidRequest);
 }
 
 #[test]
 fn bad_option_and_cursor_rejections_do_not_commit_a_valid_chunk_prefix() {
     let mut session = Session::start(
-        Domain::Output, /*first_count*/ 1, /*second_count*/ 0, CHUNK_BYTES,
+        Domain::Output,
+        /*first_count*/ 1,
+        /*second_count*/ 0,
+        CHUNK_BYTES,
     )
     .expect("native begin");
     let mut body = Vec::new();
@@ -300,9 +361,24 @@ fn bad_option_and_cursor_rejections_do_not_commit_a_valid_chunk_prefix() {
 
     let original_workspace = session.workspace;
     for (offset, value) in [
-        (0, 2_u64), (8, 2), (24, 64), (32, 3), (40, 0), (48, u64::MAX), (56, 1),
-        (128, 5), (136, 1), (144, 1), (152, 3), (160, 1), (168, 1), (176, 8),
-        (184, 2), (192, 1), (200, 1), (312, 1),
+        (0, 2_u64),
+        (8, 2),
+        (24, 64),
+        (32, 3),
+        (40, 0),
+        (48, u64::MAX),
+        (56, 1),
+        (128, 5),
+        (136, 1),
+        (144, 1),
+        (152, 3),
+        (160, 1),
+        (168, 1),
+        (176, 8),
+        (184, 2),
+        (192, 1),
+        (200, 1),
+        (312, 1),
     ] {
         session.workspace = original_workspace;
         session.workspace[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
@@ -314,7 +390,10 @@ fn bad_option_and_cursor_rejections_do_not_commit_a_valid_chunk_prefix() {
 #[test]
 fn every_changed_reply_byte_is_rejected_without_a_rust_digest_fallback() {
     let mut session = Session::start(
-        Domain::Heads, /*first_count*/ 0, /*second_count*/ 0, CHUNK_BYTES,
+        Domain::Heads,
+        /*first_count*/ 0,
+        /*second_count*/ 0,
+        CHUNK_BYTES,
     )
     .expect("native begin");
     let original = session.reply;
@@ -322,20 +401,31 @@ fn every_changed_reply_byte_is_rejected_without_a_rust_digest_fallback() {
         session.reply = original;
         session.reply[offset] ^= 1;
         assert!(matches!(
-            session.admit(Action::Begin, REPLY_BYTES as u32, /*expected_sequence*/ 1, /*expected_typed*/ 0),
+            session.admit(
+                Action::Begin,
+                REPLY_BYTES as u32,
+                /*expected_sequence*/ 1,
+                /*expected_typed*/ 0
+            ),
             Err(CognitiveStoreError::NativeBoundary(_)),
         ));
     }
     session.reply = original;
     session.workspace[0..8].copy_from_slice(&2_u64.to_le_bytes());
     session.text("").expect("queue original empty scope");
-    assert!(matches!(session.finish(), Err(CognitiveStoreError::NativeBoundary(_))));
+    assert!(matches!(
+        session.finish(),
+        Err(CognitiveStoreError::NativeBoundary(_))
+    ));
 }
 
 #[test]
 fn short_and_over_capacity_calls_leave_all_buffers_unchanged() {
     let mut request = vec![0; HEADER_BYTES];
-    for (slot, value) in request.chunks_exact_mut(8).zip([1_u64, 1, 1, 0, 0, 0, 0, 0]) {
+    for (slot, value) in request
+        .chunks_exact_mut(8)
+        .zip([1_u64, 1, 1, 0, 0, 0, 0, 0])
+    {
         slot.copy_from_slice(&value.to_le_bytes());
     }
     let mut output = [0x5a; REPLY_BYTES - 1];

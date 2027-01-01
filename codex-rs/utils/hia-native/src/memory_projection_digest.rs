@@ -18,5 +18,10 @@ pub fn memory_projection_digest(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    borrowed::invoke(codex_hia_memory_projection_digest, source, output, workspace)
+    borrowed::invoke(
+        codex_hia_memory_projection_digest,
+        source,
+        output,
+        workspace,
+    )
 }

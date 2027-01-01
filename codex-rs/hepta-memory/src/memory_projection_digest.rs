@@ -36,6 +36,8 @@ pub(crate) fn output_digest(
     }
     #[cfg(not(feature = "hia-native"))]
     {
-        Ok(crate::cognitive_kg_store::output_digest(scope, nodes, edges))
+        Ok(crate::cognitive_kg_store::output_digest(
+            scope, nodes, edges,
+        ))
     }
 }

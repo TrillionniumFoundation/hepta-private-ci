@@ -45,15 +45,37 @@ enum Field {
 }
 
 const HEAD_FIELDS: [Field; 6] = [
-    Field::Text, Field::Number, Field::Text, Field::Text, Field::Text, Field::Text,
+    Field::Text,
+    Field::Number,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Text,
 ];
 const NODE_FIELDS: [Field; 10] = [
-    Field::Text, Field::Text, Field::Text, Field::Text, Field::Number,
-    Field::Optional, Field::Text, Field::Number, Field::Text, Field::Number,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Number,
+    Field::Optional,
+    Field::Text,
+    Field::Number,
+    Field::Text,
+    Field::Number,
 ];
 const EDGE_FIELDS: [Field; 11] = [
-    Field::Text, Field::Text, Field::Text, Field::Text, Field::Text,
-    Field::Number, Field::Optional, Field::Text, Field::Number, Field::Text, Field::Number,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Text,
+    Field::Number,
+    Field::Optional,
+    Field::Text,
+    Field::Number,
+    Field::Text,
+    Field::Number,
 ];
 
 fn boundary(message: impl Into<String>) -> CognitiveStoreError {
@@ -136,10 +158,7 @@ impl Session {
             payload,
             self.typed_bytes,
         ];
-        for (destination, value) in self.packet[..HEADER_BYTES]
-            .chunks_exact_mut(8)
-            .zip(header)
-        {
+        for (destination, value) in self.packet[..HEADER_BYTES].chunks_exact_mut(8).zip(header) {
             destination.copy_from_slice(&value.to_le_bytes());
         }
         let written = codex_utils_hia_native::memory_projection_digest(
@@ -186,22 +205,42 @@ impl Session {
             return Err(boundary("projection digest workspace header is invalid"));
         }
         for (reply_offset, workspace_offset) in [
-            (16, 40), (24, 32), (32, 48), (40, 16), (48, 128), (56, 136),
-            (64, 144), (72, 152), (80, 160), (88, 176), (96, 184),
-            (104, 192), (144, 8),
+            (16, 40),
+            (24, 32),
+            (32, 48),
+            (40, 16),
+            (48, 128),
+            (56, 136),
+            (64, 144),
+            (72, 152),
+            (80, 160),
+            (88, 176),
+            (96, 184),
+            (104, 192),
+            (144, 8),
         ] {
             if word(&self.reply, reply_offset)? != word(&self.workspace, workspace_offset)? {
-                return Err(boundary("projection digest reply disagrees with its private workspace"));
+                return Err(boundary(
+                    "projection digest reply disagrees with its private workspace",
+                ));
             }
         }
         if self.workspace[200..320].iter().any(|byte| *byte != 0) {
-            return Err(boundary("projection digest workspace reserved bytes changed"));
+            return Err(boundary(
+                "projection digest workspace reserved bytes changed",
+            ));
         }
         let total = word(&self.reply, 40)?;
         let buffered = word(&self.workspace, 24)?;
-        let expected_buffered = if action == Action::Finish { 0 } else { total & 63 };
+        let expected_buffered = if action == Action::Finish {
+            0
+        } else {
+            total & 63
+        };
         if total > MAX_SHA_BYTES || expected_typed > total || buffered != expected_buffered {
-            return Err(boundary("projection digest complete byte progress is invalid"));
+            return Err(boundary(
+                "projection digest complete byte progress is invalid",
+            ));
         }
         self.admit_cursor(action, total)?;
         if action == Action::Finish {
@@ -210,7 +249,9 @@ impl Session {
                 destination.copy_from_slice(&word(&self.workspace, 320 + 8 * index)?.to_be_bytes());
             }
             if self.reply[112..144] != state_digest {
-                return Err(boundary("projection digest final bytes disagree with its private state"));
+                return Err(boundary(
+                    "projection digest final bytes disagree with its private state",
+                ));
             }
         } else if self.reply[112..144].iter().any(|byte| *byte != 0) {
             return Err(boundary("projection digest returned premature final bytes"));
@@ -244,7 +285,9 @@ impl Session {
             return Err(boundary("projection digest complete cursor is invalid"));
         }
         if action == Action::Finish || remaining > MAX_SHA_BYTES - total {
-            return Err(boundary("projection digest finished before its complete typed population"));
+            return Err(boundary(
+                "projection digest finished before its complete typed population",
+            ));
         }
         let field_index = usize::try_from(field)
             .map_err(|_| boundary("projection digest field index is not representable"))?;
@@ -326,7 +369,12 @@ fn input_with_chunks(
     heads: &[ProjectionHead],
     chunk_bytes: usize,
 ) -> Result<Sha256Digest, CognitiveStoreError> {
-    let mut session = Session::start(Domain::Heads, heads.len(), /*second_count*/ 0, chunk_bytes)?;
+    let mut session = Session::start(
+        Domain::Heads,
+        heads.len(),
+        /*second_count*/ 0,
+        chunk_bytes,
+    )?;
     session.text(scope)?;
     for head in heads {
         session.text(&head.memory_id)?;
