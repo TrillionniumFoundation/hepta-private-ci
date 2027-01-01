@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Perception | shared encoder 一次执行、不可变特征共享及有界投影 | 冻结真实 encoder，比较共享底座加专用 head 与独立编码器；覆盖缺失模态、跨域和端到端成本 |
 | Memory | HMCELL3 int16 两层整数 readout 与冷加载接口 | 真实查询容量、干扰、删除/撤销与长期保持；现有 `prediction_q24=0` 不能当预测能力 |
-| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；实际 native 历史；连续运行与明确迁移 |
+| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；生产单入口ABI与静态链接；连续运行与明确迁移 |
 | Control | native router、margin/uncertainty abstain、选中 child 执行 | 固定总预算的选择性计算、多步预测搜索和 NDU 真实成本收益；不能只看路由分数 |
 | Action | prepare/infer/decide/commit、候选限制、原截止时间和 durable receipt | 原 action owner 的 FinalUse 与实际终态；UNKNOWN 按原 operation 对账 |
 | Verification | 角色与 metric profile、结构核验和独立评价接口 | 对冻结候选的完整覆盖、因果反馈、保持集与强基线；评价规则不由被评候选重写 |
@@ -102,7 +102,7 @@ Dohare 等的持续学习实验提示：保留旧任务性能与保持继续学�
 
 | 工作 | 具体实现对象 | 完成时应交付的证据 |
 | --- | --- | --- |
-| PRED 原生状态链 | 固定 gp_seed/gp_step 的实际输出连用、每步原请求与全 frame；T64 明确拒绝 | 原执行终态、66 个原调用、65 个实际成功状态、相邻实际输入输出逐字关系；不重算 oracle 替代输入 |
+| PRED 生产 typed 接入 | 研究图真实64步链已完成；新单入口三缓冲区封装承载完整17,584B状态，与现有正式链接器组合 | 新profile自己的解析、固定点编译、ET_REL链接与完整codec/调用结果；原66次研究native不能替代此资格 |
 | PRED 新任务诊断 | 新 seed 的随机 regime；旧失败家族作为显式诊断对象；Gaussian/direct/fixed-hazard 同输入同预算 | 固定源码、模型/基线、seed 不碰撞、完整时间序列与成本；镜像对作为独立单位；不混入 privileged 参数 |
 | ACT/MEM 执行链 | 84 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
 | LEARN 单 head 改进 | 原任务到参数组的 typed eligibility，受约束 exact payload，完整候选评价与采用 | baseline/new bytes、原选择/采用 receipt、不同任务冷加载和回滚；no-change 不计为能力增长 |
@@ -124,6 +124,8 @@ HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 
 同一论证可用于比较更新器本身，但需要新的外层任务数据及真正的版本谱系。该命题既不保证候选生成器总能找到改进，也不推出无限代提升、所有环境普遍优势或任意相关部署下的单调收益。它的作用是把“真正 RSI”变为可失败、可复核的目标，而不是把旧测试通过率改名为 RSI。
 
 当前最重要的开放项是：实际不同任务的 changed-adoption、自然任务上的稳定净收益、typed 非 Sparse 学习信号、生产 split/route handoff、持续 horizon 语义和更强共享表示。已有负结果必须继续参与下一轮设计：数值更准确、NLL 更低或可运行更久，都没有逻辑保证动作收益更高。
+
+新增[可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)进一步给出：精确33阶张量Gaussian规则保持规定次数内的有限未来轨迹概率；任务条件分布TV误差与计算误差共同控制动作价值区间。对连续参数后验本身，有限原子表示的TV仍为1，不能混用两个对象。19项精确数学例子检查还验证了NLL/Brier同时改善而阈值动作收益下降的情形，因此新实验继续同时报告完整分族预测分数、动作收益与全部成本。
 
 ## 8. 审计覆盖与交付口径
 

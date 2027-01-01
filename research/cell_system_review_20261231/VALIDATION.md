@@ -874,3 +874,14 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 实际native measured合计64,324,042ns，66 child wall合计5,770,053,169ns；runner结果写入前区间9.795556586s不是完整外层wall。一次进度手工误抄的6,581,416,521ns已明确更正，原件从未改变。固定源Core/ELF保持，未重编译。
 
 该门限于uniform先验的64次负号序列，使用66个一次性原进程；未取得任意序列、持续业务进程、冷恢复owner、当前观察来源或采用资格。T64后只读下一预测不受本HIA图支持。研究ET_DYN图的此项结果也不自动等于生产静态链接profile通过。[实际报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)、[最终索引](pred_continuous_prior/hia_pairwise_r2/native_history_r0/FINAL_DELIVERY_INDEX_R0.json)、[root复核](pred_continuous_prior/hia_pairwise_r2/native_history_r0/ROOT_SAVED_READBACK_R0.json)。
+
+
+## 92. 有限可观测分布与动作价值：数学推导及两个确切反例
+
+[新增推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)按固定被动二元隐状态模型逐路径证明：长度T的likelihood对p/h次数至多T/T−1，精确张量Gaussian规则在对应次数内保持联合与条件未来轨迹概率。t=0单独处理，后验矩增加相应次数。连续参数后验与有限节点参数后验的TV=1，并不与有限可观测轨迹相等矛盾。
+
+对固定行动/continuation/任务合同，若真实任务分布与候选分布TV≤ε、净效用范围R、计算误差≤η，则动作价值误差≤Rε+η；有限argmax regret、严格区间间隔及扣除全部新增成本的改善条件随之成立。这些条件尚未由当前数值面板建立。
+
+配套标准库程序真实exit0、19项Fraction/有理log区间检查通过，结果11,221B/SHA117bfc33ac654d46cd814b7a28680b0d0538382202089d8bf15b5f342bf73b1f。第一例检验单节点保持第一矩但第二矩相差1/48；第二例真实p=.51、baseline=.9、candidate=.49时，NLL/Brier改善但阈值动作奖励由.51降至.49。log比较使用64项atanh级数及精确有理尾界；展示浮点数不参与证明比较。
+
+并行审阅核对推导和脚本，未发现阻断，并补明t=0矩条件。此次模型import、随机样本、训练、候选执行与业务采用均为0；这是明确数学反例及条件命题，不是任务实验成功或无限时域资格。[核验脚本](verify_observable_action_examples.py)、[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)、[审阅范围](OBSERVABLE_ACTION_REVIEW.json)。
