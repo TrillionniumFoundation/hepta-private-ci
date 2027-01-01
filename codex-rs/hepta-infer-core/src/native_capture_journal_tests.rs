@@ -580,7 +580,7 @@ fn native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen() -> T
     let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
     let native = physical(&mut owner, "budget-fault")?;
     let capture = request(&native)?;
-    let before = fs::read(directory.path())?;
+    let before = super::super::tests::journal_bytes(&owner.file)?;
     for fault in [
         Fault::Written,
         Fault::Byte(0),
@@ -594,13 +594,13 @@ fn native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen() -> T
             ))
             .is_err()
         );
-        assert_eq!(fs::read(directory.path())?, before);
+        assert_eq!(super::super::tests::journal_bytes(&owner.file)?, before);
         assert_eq!(owner.native_capture_record("budget-fault")?, None);
         assert_eq!(owner.native_record("budget-fault"), Some(&native));
         assert!(!owner.poisoned);
     }
     let pending = owner.begin_native_capture(capture.clone())?;
-    let before = fs::read(directory.path())?;
+    let before = super::super::tests::journal_bytes(&owner.file)?;
     for fault in [
         Fault::Written,
         Fault::Byte(0),
@@ -618,7 +618,7 @@ fn native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen() -> T
                 ))))
             .is_err()
         );
-        assert_eq!(fs::read(directory.path())?, before);
+        assert_eq!(super::super::tests::journal_bytes(&owner.file)?, before);
         assert_eq!(owner.native_capture_record("budget-fault")?, Some(&pending));
         assert!(!owner.poisoned);
     }

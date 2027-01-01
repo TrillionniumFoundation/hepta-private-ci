@@ -1,4 +1,5 @@
 //! Real-file lifecycle checks for the original owner's borrowed terminal view.
+use super::super::super::tests::journal_bytes;
 use super::*;
 
 fn start_from(
@@ -29,7 +30,7 @@ fn terminal_read_borrows_exact_original_without_capture_or_writes() -> TestResul
     let directory = Directory::new()?;
     let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
     let native = physical(&mut owner, "one")?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     let read = owner.native_terminal_read("one")?;
     assert_eq!(read.record(), &native);
     assert_eq!(Some(read.dispatch()), native.dispatch.as_ref());
@@ -49,7 +50,7 @@ fn terminal_read_borrows_exact_original_without_capture_or_writes() -> TestResul
         NativeBoundaryStatus::Quarantined
     );
     assert!(!read.output().succeeded());
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
 
@@ -62,18 +63,18 @@ fn terminal_read_preserves_pending_and_response_across_original_file_reopen() ->
         let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
         native = physical(&mut owner, "one")?;
         pending = owner.begin_native_capture(request(&native)?)?;
-        let bytes = fs::read(directory.path())?;
+        let bytes = journal_bytes(&owner.file)?;
         assert_eq!(owner.native_terminal_read("one")?.capture(), Some(&pending));
-        assert_eq!(fs::read(directory.path())?, bytes);
+        assert_eq!(journal_bytes(&owner.file)?, bytes);
     }
     let response;
     {
         let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
-        let bytes = fs::read(directory.path())?;
+        let bytes = journal_bytes(&owner.file)?;
         let read = owner.native_terminal_read("one")?;
         assert_eq!(read.record(), &native);
         assert_eq!(read.capture(), Some(&pending));
-        assert_eq!(fs::read(directory.path())?, bytes);
+        assert_eq!(journal_bytes(&owner.file)?, bytes);
         response = owner.record_native_capture_response(
             "one",
             &pending.request.attempt_id,
@@ -82,11 +83,11 @@ fn terminal_read_preserves_pending_and_response_across_original_file_reopen() ->
         )?;
     }
     let owner = DurableInferenceControl::open(directory.path(), 2)?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     let read = owner.native_terminal_read("one")?;
     assert_eq!(read.record(), &native);
     assert_eq!(read.capture(), Some(&response));
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
 
@@ -98,7 +99,7 @@ fn terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_sl
     let mut pending = template.request.clone();
     pending.request_id = "pending".to_string();
     owner.reserve_native(pending, 1)?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     assert_eq!(
         owner.native_terminal_read("missing"),
         Err(Error::RequestNotFound)
@@ -107,14 +108,14 @@ fn terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_sl
         owner.native_terminal_read("pending"),
         Err(Error::TerminalObservationMissing)
     );
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     owner.stop_native_before_dispatch("pending", "fixture stop".to_string())?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     assert_eq!(
         owner.native_terminal_read("pending"),
         Err(Error::TerminalObservationMissing)
     );
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     start_from(&mut owner, &template, "unknown")?;
     let mut output = template.observation.clone().ok_or("template observation")?;
     output.terminal_observed = false;
@@ -123,7 +124,7 @@ fn terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_sl
     output.stop_reason = None;
     output.codex_terminal_correlation_digest = None;
     let unknown = owner.settle_native("unknown", output)?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     assert_eq!(
         owner.native_terminal_read("unknown"),
         Err(Error::TerminalObservationMissing)
@@ -132,7 +133,7 @@ fn terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_sl
     let mut next = template.request.clone();
     next.request_id = "next".to_string();
     assert_eq!(owner.reserve_native(next, 1), Err(Error::CapacityExceeded));
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
 
@@ -190,7 +191,7 @@ fn terminal_read_keeps_failed_cancelled_and_lost_authority_facts() -> TestResult
             NativeRunStatus::Indeterminate => return Err("unexpected fixture status".into()),
         };
         let terminal = owner.settle_native(id, output)?;
-        let bytes = fs::read(directory.path())?;
+        let bytes = journal_bytes(&owner.file)?;
         let read = owner.native_terminal_read(id)?;
         assert_eq!(read.record(), &terminal);
         assert_eq!(Some(read.output()), terminal.observation.as_ref());
@@ -202,7 +203,7 @@ fn terminal_read_keeps_failed_cancelled_and_lost_authority_facts() -> TestResult
                 NativeBoundaryStatus::Cancelled
             );
         }
-        assert_eq!(fs::read(directory.path())?, bytes);
+        assert_eq!(journal_bytes(&owner.file)?, bytes);
     }
     Ok(())
 }
@@ -217,11 +218,11 @@ fn terminal_read_rejects_old_capture_after_real_usage_revision_without_repair() 
     refined.observed_output_tokens = Some(7);
     let updated = owner.settle_native("one", refined)?;
     assert_ne!(updated.revision, native.revision);
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     assert_eq!(owner.native_terminal_read("one"), Err(Error::Conflict));
     assert_eq!(owner.native_record("one"), Some(&updated));
     assert_eq!(owner.capture.records.get("one"), Some(&original));
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
 
@@ -257,7 +258,7 @@ fn terminal_read_poison_fences_existing_and_missing_until_explicit_reopen() -> T
                 )
                 .is_err()
         );
-        let bytes = fs::read(directory.path())?;
+        let bytes = journal_bytes(&locked)?;
         // The old diagnostic Option is not a source-bound view after an
         // uncertain persistence failure.
         assert_eq!(owner.native_record("one"), Some(&native));
@@ -269,16 +270,16 @@ fn terminal_read_poison_fences_existing_and_missing_until_explicit_reopen() -> T
             owner.native_terminal_read("missing"),
             Err(Error::WriterUnavailable)
         );
-        assert_eq!(fs::read(directory.path())?, bytes);
+        assert_eq!(journal_bytes(&locked)?, bytes);
         drop(owner);
         drop(locked);
     }
     let owner = DurableInferenceControl::open(directory.path(), 2)?;
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     let read = owner.native_terminal_read("one")?;
     assert_eq!(read.record(), &native);
     assert_eq!(read.capture(), Some(&pending));
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
 
@@ -294,7 +295,7 @@ fn terminal_read_preserves_exact_request_capture_after_later_independent_termina
         first_capture.request.attempt_id,
         second_capture.request.attempt_id
     );
-    let bytes = fs::read(directory.path())?;
+    let bytes = journal_bytes(&owner.file)?;
     for (id, native, capture) in [
         ("first", &first, &first_capture),
         ("second", &second, &second_capture),
@@ -303,6 +304,6 @@ fn terminal_read_preserves_exact_request_capture_after_later_independent_termina
         assert_eq!(read.record(), native);
         assert_eq!(read.capture(), Some(capture));
     }
-    assert_eq!(fs::read(directory.path())?, bytes);
+    assert_eq!(journal_bytes(&owner.file)?, bytes);
     Ok(())
 }
