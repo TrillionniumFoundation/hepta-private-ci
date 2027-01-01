@@ -54,6 +54,17 @@ The boundary repair and new seeds are recorded in
 The independent oracle builds its own generator and uses SciPy `expm`; it does
 not import the candidate's transition formula.
 
+The frozen scorer clips probabilities to `[1e-12, 1-1e-12]` before computing
+natural-log loss. Descriptive paired 95% intervals use the mean per-episode loss
+difference plus or minus `1.96 * SE`, where `SE` is its sample standard deviation
+divided by the square root of the episode count. They are normal approximations
+without simultaneous multiple-comparison correction.
+
+`episodes.jsonl` contains per-episode outputs and input summaries: input hash,
+observation count, remaining time, delay, target and predicted probabilities.
+It does not contain the full observation sequence or hidden-phase path; inputs
+can be regenerated with the frozen generator, seeds and environment.
+
 ## HIA numerical execution
 
 Use an isolated Hepta checkout at commit
@@ -72,8 +83,9 @@ run("/tmp/phase_hia_fresh_confirmation", 2000, native, seed_offset=1000)
 
 HIA emits native integer instructions for binary64 scalar arithmetic. Python
 validates and traverses arrays, transports bits, and supplies transition and
-emission coefficients. Complete-model native execution, ARM64/NPU support and
-production adoption are separate tasks.
+emission coefficients. HIA participates in observation updates; final delayed
+forecasts still use Python/NumPy `Model.forecast`. Complete-model native
+execution, ARM64/NPU support and production adoption are separate tasks.
 
 The native numerical controls can be replayed with:
 
