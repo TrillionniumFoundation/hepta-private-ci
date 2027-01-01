@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
+LEDGER_DIGEST = "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
