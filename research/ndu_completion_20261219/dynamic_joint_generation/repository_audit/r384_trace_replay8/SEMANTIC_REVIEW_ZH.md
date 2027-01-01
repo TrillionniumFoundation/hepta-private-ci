@@ -1,0 +1,68 @@
+# model/mod.rs：图身份与运行态的默认值
+
+全文123行已读。RolloutTrace分别保留trace_id（诊断捕获身份）、rollout_id（业务会话身份）和root_thread_id，并按实体类型维护BTreeMap。thread、turn、inference、tool、code cell、terminal、compaction和信息流边是不同对象，不能用昵称或一个通用字符串ID代替跨域归属。
+
+new构造器设status=Running、ended=None、全部map空；没有读文件、补终态或成功判定。schema_version是传入值，调用处用本crate常量；本model不能证明manifest/event schema已验证。raw_payloads只存引用，不把body物化到图。本批全文子model已另列，不把re-export对应的未读reducer自动计入。
+
+
+# model/runtime.rs：运行结果、模型观察和资源生命周期分离
+
+全文334行已读，连续1–180、181–334。CodeCell区分初始响应、yield、整段execution及runtime status；其source item与运行cell ID分开。ToolCall区分model-visible call、CodeMode ID、MCP ID、canonical invocation/result和runtime observations。TerminalOperation与TerminalSession生命周期独立，yield/短时写入返回不等于process退出。
+
+TerminalResult明确是runtime看到的stdout/stderr/exit_code，而不是模型必然看到的同字节；TerminalModelObservation另指向model-visible items，符合前批ToolDispatch的caller-facing结果时点。Compaction是安装checkpoint，CompactionRequest是耗时远端尝试，不把成功请求当安装。
+
+ToolCallSummary的“bounded”是语义注释与producer格式行为，类型里的String/Vec本身不强制cap；不存在从此model推导全局输出内存上限。字段中没有物理费用计量或NDU采用规则；原始token count是观察值，不是货币或策略质量。零执行/无新增权限。
+
+
+# model/session.rs：Running包括partial，线程结束不等于整个rollout结束
+
+全文110行已读。RolloutStatus与ExecutionStatus分开；后者保留Cancelled和Aborted，不把所有非成功归成同一终态。Running文档明确包含对象仍live或trace缺末端event的情形。ExecutionWindow使用seq作配对/同毫秒排序，wall time仅显示与latency；类型并不验证seq单调。
+
+AgentThread保存独立execution；子线程关闭不自动结束root rollout。AgentOrigin保留父线程、spawn edge、task/role，昵称不是identity。CodexTurn是一段activation而非一对聊天消息；模型对话在另一个结构中。没有在这个类型层执行调度/资源释放，也不把末端观察当执行取消确认。
+
+
+# model/conversation.rs：模型可见内容与token汇总的边界
+
+全文193行已读。ConversationItem的body为模型实际可见语义，runtime只能附produced_by引用而不能改写所见内容；compaction marker与实际summary分开。Summary、Text、Code、JSON/raw-ref以及不解码的Encoded内容不混用；本审只核已有类型和功能，不涉及任何加密算法研究。
+
+InferenceCall保存请求/响应item顺序、execution、实际model/provider、response/upstream request ID及原payload引用。usage是Option<TokenUsage>，五类计数为u64、cache_write缺省0，None保留未知。它没有货币、调用费用、retry总计、输入law或NDU梯度字段。comments说完整request snapshot需由producer/normalizer共同保证，本类型不能证明WebSocket wire字节、所有stream delta或缺失payload。
+
+这份可视/诊断model不是训练或adoption入口；本批不把自然媒体质量或所有失败费用映射到token计数。
+
+
+# reducer/mod.rs：顺序重放、严格解析与未覆盖的完整性准入
+
+全文487行已读，连续1–240、241–487。replay_bundle读固定manifest.json与trace.jsonl，逐物理行解析、跳过空行、逐事件apply；任何line I/O、JSON解析或所调用typed reducer错误立即返回Err，末端再解pending spawn fallback，成功返回RolloutTrace。没有读取state.json缓存或自动修复半行，也没有调用测试。
+
+这关闭前批producer的一个范围疑问：writer若留下半行，reader并非静默把它当正常完整EOF；它会报含行号的解析错误。反之合法JSON前缀的EOF可以成功返回partial Running图，不等于完整成功或费用0。由调用分支决定哪些payload会实际打开；单纯insert_raw_payload不验证文件存在，故不能声称所有引用都经过物化检查。
+
+本层按日志物理顺序执行，不检查event seq严格单调/连续、不核manifest/event schema compatibility，也不保证raw_payload_id重复的引用一致。read_payload_json直接bundle_dir.join(path)后读取；BufRead::lines与serde读没有字节cap。这些是公共本地bundle接口的信任/完整性前件；尚未补齐外部导入caller，不把任意恶意bundle直接称生产可达权限事故，不任意新增上限。
+
+ProtocolEventObserved只保原ref，不造语义实体；Other显式拒绝。code-cell/agent边等待后到的真实model-visible item，说明不能强令runtime事件先于其来源响应；详细code_cell/tool/conversation子reducer另待全文，不借本dispatcher获得其信用。
+
+
+# reducer/inference.rs：turn-end补偿与迟到部分证据
+
+全文231行已读。start拒绝重复inference ID、未知turn、thread/turn不一致；先normalize真实request，再插入Running对象。未见把request缺失转换成成功空输入；具体normalizer本批未读。
+
+关键反证：close_running_inference_calls_for_turn_end在owning turn终结时将仍Running的call关闭，Completed/Cancelled turn对应Cancelled inference，Failed/Aborted分别保留。调用来自完整已读thread reducer，不需要producer handle的Drop。因此前批“handle无Drop”不能外推所有取消永远Running。
+
+complete对未知call拒绝；终态payload可含partial response，先做response normalization。若call已被turn-end关闭，不覆盖其终态和终态seq，但仍保留迟到response/upstream ID/raw payload/items。它不是对原provider取消成功的证明，也不能因此补回未知token费用。后到terminal再次写payload字段而不改终态的行为应按原日志关联解释，不能无条件当exactly-once durable收据。外置inference_tests未读/未运行。
+
+
+# reducer/compaction.rs：尝试终态与安装归属检查
+
+全文183行已读。start拒绝重复request ID、未知thread/turn、thread错配；构造Running请求，request payload只存ID。complete验证request存在且compaction_id与start一致，设置终态及可选response ref；它不修改conversation，也不读取该response正文。
+
+installed拒绝重复checkpoint、未知thread/turn及错配，调用conversation::reduce_compaction_checkpoint后保存marker/input/replacement，并建立下一sampling request的pending replacement快照。request_ids按相同compaction_id收集，不是“每一个均成功”的保证。
+
+与inference不同，本文件没有turn-end自动关闭compaction request，complete也不拒绝重复terminal写；不能仅凭API可重复就称正常caller重派。异常cancel缺终态时仍保Running/partial，费用不能默认为零。完整checkpoint归一化另待conversation模块全文，不以dispatcher阅读代替。
+
+
+# reducer/thread.rs：真实turn-end清理与身份优先级
+
+全文270行已读。start_thread拒绝重复ID；V2 session_source.subagent.thread_spawn里的agent_path/parent/task/role优先于denormalized event和顶层metadata，不以昵称作路由身份。缺少spawn metadata会按Root归类，此为既有fallback，不证明业务agent实际成为root或获得权限。
+
+start_codex_turn要求线程存在且turn ID不重复；end_codex_turn校验可选thread归属，更新turn终态后调用code-cell终止和inference补偿。code-cell helper若返回Err则整个replay失败，不把部分mutated局部对象对外当完整成功。end_thread只改该线程execution，不冒充root rollout结束，也不独立重放所有turn-end清理。
+
+解析metadata时保留原payload读取/serde错误；task_name在缺字段时取agent_path最后非空段，是展示/关联推断而非新执行授权。无调度、费用、模型调用或文件修改。本批未运行任何已有/新增测试。
