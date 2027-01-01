@@ -1,7 +1,0 @@
-# Integer526 构建账目补充
-
-原526数字准确表示520次owned原生调用加6次构建准入原生调用。重新读取已保留的measurements发现，标准构建准入还执行了6次非原生Core VM，baseline和candidate各3次，全部标记native_code_executed=false。它们应另行记账。
-
-此次只读核对没有重跑原生代码、Core VM或完整alpha科学参考，没有修改原协议或原结果。原文new_reference_query_calls=0的范围是没有重新生成科学full-alpha参考查询，不能解释为完全没有解释器执行。
-
-原始measurements为679198字节，SHA-256 c9857e111bf273b470b14e440e2815b84eea1f23942b27be01a08fe387a174d3。补充结果、输入原件摘要及独立reader源码一起提供。首次reader将ZIP内目录误写成r/，触发KeyError；修正为实际actual_run/后完成。本次路径修正只影响审阅器，原模型与记录均未变化。

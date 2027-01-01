@@ -1,9 +1,0 @@
-hia-asm.v1 hepta.hia.program.v8 ndu_budget_guard
-fn remaining(budget:u32,text:u32,audio:u32,image:u32,video:u32) -> (u32) effects(trap) entry(entry)
-block entry(budget:u32,text:u32,audio:u32,image:u32,video:u32)
-  after_text:u32 = int.sub.checked(budget,text)
-  after_audio:u32 = int.sub.checked(after_text,audio)
-  after_image:u32 = int.sub.checked(after_audio,image)
-  after_video:u32 = int.sub.checked(after_image,video)
-  ret(after_video)
-end

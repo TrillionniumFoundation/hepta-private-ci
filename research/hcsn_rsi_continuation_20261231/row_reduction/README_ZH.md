@@ -1,9 +1,0 @@
-# 不改变原策略的精确评分压紧
-
-完整head、目标和policy tree均未修改。固定20张表的同动作支配证明允许压紧评分视图，并把原生返回索引映射回原policy索引。Dense64 ordinary_2为38→17行、genesis_2为38→19行；原最大值、每动作上下区间、regret界、平局规则与child语义均保持。
-
-全18条既有查询的算术复核通过。独立复核核对20表、280原行、174删除边与106保留行；原评分配置总字节为95296，压紧后为38464。随后18条压紧配置通过实际owned HIA执行，逐字节等于调用前冻结的期望输出；没有重跑旧完整表baseline。另单独记录构建baseline/candidate共6次native准入执行，新增native总数24。科学样本、模型状态更新、参数编辑均为0。
-
-源码、定理与结果在research/ndu_exact_row_reduction_20261231；独立数学审阅在research/ndu_dominance_independent_review_20261231。公开包保留所有20个视图、完整head、18条原查询的派生数值、原生输入输出、实际image和构建准入报告。内部artifact引用删除id/uri，派生文件记录原SHA、字节数和具体删除字段。完整原服务记录及首次算术读取失败均存Library。
-
-原typed Cell查询与有限episode资格未中途替换，后续采用需要新的binding/runtime身份。内核乘加项数与配置字节减少不等于已经测得端到端加速，也不等于任务质量或通用RSI达成。

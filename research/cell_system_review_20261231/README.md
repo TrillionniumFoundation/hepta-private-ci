@@ -32,6 +32,8 @@
 
 ## 当前交付状态
 
+**最新 C1 执行结果：** 原 Stage2 已取回 942 run（928 pass、14 fail，另 7 skipped）；共享 retrieval writer 与 Ledger 历史只读组合实际 23/23 PASS；两项 CLI 测试实际 PASS，原采集器 outer 1 与只读补收结果分别保留。canonical fixture 资格仍为 11/12；短 socket 和 scoped lint 后续仅到 cache preflight。详情与限定源码清单见 [C1_CONTINUATION_ACTUAL_R1_ZH.md](C1_CONTINUATION_ACTUAL_R1_ZH.md)。Library V5 已保存全部旧 102 成员和新增原件，共 336 成员。
+
 最终hepta-neuron在三crate精确源码投影内实测410/410、0 skipped；最终13文件已发布且逐字节等于测试源码。394与397是前两阶段递进回归，不与410累加。形态比较系统V2在heptaruntime Colab真实执行15项，全部通过，完整收集并释放资源。
 
 19-op与26-op分别完成17112、21087个本地算术输入核对。19-op原HIA身份仍UNKNOWN；26-op尚无native admission/execution。这些不构成Agentd生产资格或速度提升证明。
@@ -50,7 +52,7 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 新增固定 `f01bb236` 审查读取R8资格程序、R9耦合推导/编译源以及正重心的已完成阴性结果。R9带噪异步界已补上初始误差地板；确切反例表明E_init=0时不能直接递推首周期epsilon。独立10项有理检查通过，未调用字段编译或网络求值。另核三常场已保存结果的12项摘要/端点检查；正重心面板则保留原15/36检查点失败，不以三常场或静态耦合结论覆盖它。
 
-新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；当前阶段的编译/测试终态尚未取得。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
+新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；该阶段终态已取得：原 Stage2 为 942 run、928 pass、14 fail，另 7 skipped；后续限定资格见最新 C1 报告。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
 
 ## 固定身份与发布
 
@@ -115,7 +117,7 @@ V2 首次因模型记录顺序关联错误而失败的源码和结果保留；�
 
 ## 原工作区门与 Objective 输入切片
 
-[Stage1 精确执行范围](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)补齐原完整工作区结果：723 个实际执行用例中 722 通过、1 失败，另 1 skipped；原失败来自测试需要的源码 CLI 缺失。恢复同源码 CLI 并使用短 Unix socket 临时目录后，该失败用例单独通过；不宣称一次 723/723 全绿。原增长测试另实际通过，Linux-only WorkerHost 新用例仍需 Linux 资格。当前后续 Mac Stage2 原作业终态在隧道中断后尚未读取，未重投。
+[Stage1 精确执行范围](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)补齐原完整工作区结果：723 个实际执行用例中 722 通过、1 失败，另 1 skipped；原失败来自测试需要的源码 CLI 缺失。恢复同源码 CLI 并使用短 Unix socket 临时目录后，该失败用例单独通过；不宣称一次 723/723 全绿。原增长测试另实际通过，Linux-only WorkerHost 新用例仍需 Linux 资格。该 Mac Stage2 原作业终态后来已只读取回，未重投：942 run、928 pass、14 fail，另 7 skipped。
 
 独立 Stage10 输入切片已发布至 [PR #8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)，固定 head c8ea58d13037de322383c1380ee290b516aa3ade，共 9 文件。它把实际 AuthBus/RunStart 的完整原输入以不可公开构造的借用视图交给既有 provider，并在 canonical runner 前逐值比较返回输入。四个真实 control socket/AuthBus/WAL 测试已写入；[独立编译边界审查](STAGE10_COMPILE_BOUNDARY_REVIEW_ZH.md)未发现必改问题。截至 2026-12-31 22:44:54 UTC，原 Linux CI run 53048257875 仍 queued，尚无编译、测试或合并通过结论。
 

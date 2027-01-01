@@ -1,6 +1,6 @@
 # Hepta Cell 系统：架构、研究进度与实际推进
 
-日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；早期功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；后续实际推进与当前判断见第11节。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
+日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；早期功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；后续实际推进与当前判断见第11、12节。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
 
 ## 1. 三个核心问题
 
@@ -215,7 +215,7 @@ Fraction检查器含120个带符号矩形矩阵的顶点枚举、消息/版本/r
 
 有限额度20件交付已在d6c847e完整回读：19UTF-8文件与原文相等，原ZIP 1049963字节逐字节相等。536原状态不能与检查数混计独立任务样本。完整证明、计数、失败拒绝、原始结果和资源口径见[有限额度资格](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)及[VALIDATION](VALIDATION.md)第27–31节。
 
-原R8/R9/R10后来已取得实际字段执行，不能继续按早期d4ab74e的0执行状态描述整个路线。R8完整原件、R9/R10保存字段及原Regime/CTMC归档已另行核验；这类核验没有重复原求解或原生运行。原三crate410回归、后续完整workspace Stage1的722/723及单项修复通过、仍未知的Stage2，各有不同源码/平台/范围，不合并成全树全绿。
+原R8/R9/R10后来已取得实际字段执行，不能继续按早期d4ab74e的0执行状态描述整个路线。R8完整原件、R9/R10保存字段及原Regime/CTMC归档已另行核验；这类核验没有重复原求解或原生运行。原三crate410回归、后续完整workspace Stage1的722/723及单项修复通过、已恢复终态的Stage2，各有不同源码/平台/范围，不合并成全树全绿。
 
 ### 11.2 统一stem应当统一什么
 
@@ -250,3 +250,14 @@ V6的仿射CTMC资源时钟推论允许把连续反馈Hamiltonian归约到完整
 本轮外部研发者写代码、局部权重编辑成功、更多cell实例或结构迁移正确，都不足以直接记为系统已递归自我改进。需要版本化的不仅是被改模型theta，还包括提出修改的过程phi；在相同父代、信息和总成本下，比较改进后的phi在后续未暴露任务上的贡献，同时保留旧能力和失败回退。
 
 ICML2026 Self-Evolvers的因果经验干预支持检验经验是否真正被使用；PLATE提供固定几何子空间、可训练低秩部分的强对照；2026树突向量教学及平台可塑性研究支持可检验的分组credit和事件触发更新。它们给出机制和对照，不替代Hepta自身的多代未来任务证据。当前可以继续推进cell-based架构，不能把已完成的局部合同写成全面超越现存Agent或全部blocker闭合。
+
+
+## 12. C1 原 owner 接通后的实际进度
+
+共享 retrieval writer 与同一 Ledger 的历史只读接口已经通过一组 23 项限定测试，原签名链、SQLite、同 Arc writer、source drift、witness 失败及之后继续写入的历史读取都有实际用例。五份受测格式化源码已同步 PR 8921。两项普通 CLI 通过新构建 worker 与真实 Agentd 消费已注册 head，原 outer 1 是收集器错误，后续只读恢复不增加执行数。[本轮详细结果](C1_CONTINUATION_ACTUAL_R1_ZH.md) 保留源码、组合 overlay 和失败范围。
+
+这支持沿现有框架定向改造：统一干细胞协议及生命周期，容纳连续/事件态、精确离散控制态、精确记忆三类状态语义；暂保留七个功能族，以消融收益决定进一步分化。新增细胞数和仿生名称本身不是能力证据。
+
+下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。当前 typed carrier 源码候选与借用式 NativeTerminalRead 草案仍须各自独立资格，不能继承前述 23 或 2 项成绩。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
+
+h/a 有限尝试参考另已完成 1800 posterior、1800 joint-history 与 54 个小状态完整枚举；它解决已知观察律的有限决策计算。新的 HIA 主机环境要先冻结真实 compiler/loader/source/预算，再取得原生运行结果。系统递归自我改进仍需可版本化改进器、多代未来任务、完整成本下的强基线、因果消融和实际采用；由外部开发者持续提交代码不能代替这些实验。

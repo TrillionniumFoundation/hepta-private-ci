@@ -1,9 +1,0 @@
-# 20例 Fraction：无损 materialization V4
-
-本版仅替换最外层公开source的编码/物化，不修改V3的173个packet文件、原RUN字节、151科学源、4个实际控制Python、20例或任何科学资源门。V3真实Colab plan已在validate_provider_intent返回COLAB_SOURCE_LIMIT_EXCEEDED，发生在request_lock/evaluate/insert之前；原失败、0科学状态及旧源码保留。通用2MiB不是Colab充分门，真实Colab source≤262144B。
-
-原packet的文件按原RUN中的现成顺序索引，不重复保存路径和SHA；相同字节只保留一个pool条目。原RUN本身和4个控制程序加入同一pool。header为长度/索引，整个pool用标准库XZ(LZMA2 preset6 extreme)和base85编码。入口限定解码输出≤2MiB、LZMA内存≤64MiB并核pool SHA，重新生成原canonical JSON packet并核原SHA；控制代码再逐件与原RUN SHA匹配。然后只启动原独立driver一次，原AS128MiB、20s科学树、90s driver、120sprovider、3artifact及40MiB collect保持。
-
-这是完整同文件的无损表示，不删引用源，不从网络或未声明输入取得依赖，不改caps、身份、profile或冻结科学。全部物化后的control文件集合和字节与V3五个PAYLOADS一致；新source不在worker额外生成pool文件或完整旧source，worker48MiB和3件用户artifact24MiB的原界保持。外层source实际<262144B另逐字绑定。原RUN/归档中保留的V3 entry/profile是历史物化说明；本次实际外层入口由MATERIALIZATION_FREEZE_V4、RUN_BINDING_V4及最终route明确绑定，不能说实际入口仍是V3模板。
-
-本次只做文本构建、AST和完整解码逐字核对，0候选导入、0模型/native/Fraction资格、0provider。最终正式请求继续原request_id；新source与route须ROOT末审后才plan，不把先前准入失败称科学补跑。旧Metric UNKNOWN完全独立。

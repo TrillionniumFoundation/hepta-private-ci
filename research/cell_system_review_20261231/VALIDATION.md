@@ -461,3 +461,20 @@ RESULT前0.801341363秒、出版后0.815738139秒、runtime创建至终态1.342�
 确认仓库 `private=false, visibility=public`。7 份环境/启动/完整运行时原记录经逐字 SHA256 核对后保存在授权主机的私密 ZIP（34,634 B；SHA256 `693b45eb842d33e99f6c7e54087eba468d77850f2471186af53516d72d29d6cf`）。当前树用 `finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json` 保留原执行身份、环境二进制哈希、预算、终态、计数、时间和接受条件。未改写 Git 历史；旧对象中的原元数据并未因此消失。Library 上传尚未完成。
 
 数学源码、协议、RESULT、INTENT、STDOUT、STDERR 和 ACCEPTANCE 的对象身份不变。此操作仅修正公开记录，新增数学/Python/HIA/native/生产任务调用均为 0。第 43 节的实际 R1 资格、73,673 项原结果只读核对及其范围均不改变。
+
+
+## 45. C1 共享 writer 与历史查询组合的实际资格
+
+新组合 run `73d66a48-d773-449f-a56b-7b33accf4bcc` 实际 23 项通过、选中失败/跳过均 0，test 与 outer 均 exit 0。nextest 6.128 秒，test 含编译 233.444254 秒，outer 256.493718 秒。444 skipped 属于过滤用例。原 Stage2 checkout 的 10,807 文件库存前后不变；12 个候选源的实际格式化字节与完整 SHA 清单见 [报告](C1_CONTINUATION_ACTUAL_R1_ZH.md) 和 [受测清单](c1_retrieval_actual_r1/TESTED_SOURCE_MANIFEST.json)。
+
+其中 5 个仅格式变化的精确源已推 PR 8921 的 `d0f4fb91eb6539645f9f42ba000ce602146c59da`。Ledger 两处保留原 current_read overlay，因此该成绩限定于组合工作区，不能转给干净 PR、当前 main 全仓、Linux 或新的 typed carrier。原 scoped lint 后续在 cache preflight 停止，fix/fmt/test 都为 0。
+
+## 46. C1 两项 CLI PASS 与原收集器 outer 1
+
+新原 worker 构建 exit 0、314.768995 秒；两项原 Agentd CLI 消费测试各 PASS 一次、test exit 0。nextest run `7048c7b1-ce38-4012-b0e8-2d290d91d5b9`，选中 skip 0，314 项未选中。原 wrapper 因查错 JUnit 位置 exit 1；后续只读恢复原 JUnit、47 源核验和 worker hash，没有重建或重跑。根已从 93 成员原始 ZIP 直接核原 RESULT、JUnit 与恢复记录。[公开摘要](c1_cli_recovery_r1/PUBLIC_CLI_RECOVERY_R1.json) 与 [恢复投影](c1_cli_recovery_r1/POST_RUN_RECONCILIATION_PUBLIC_R1.json) 保留不同退出状态。
+
+## 47. 原失败、后续未执行与证据保管
+
+五处 canonical parent 修复后的 12 项实际资格仍是 11 pass、1 fail，失败为 control socket 的 SUN_LEN。第六个短 socket fixture 候选的另一次尝试仅完成原源 guard/copy，因 cache 不存在在测试前停止，fmt/test 0。先前 shared-writer target 也在 scoped lint 准备时不存在；原因未确定。后续采用新身份和实际可用环境，原失败/未执行记录不改写。
+
+Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec6712e664ec3d4dfea830cc1f7807844271918aad86c0153f0`，原 V4 全部 102 成员逐字保留。封包/根读取 JUnit 是证据核对，新增科学或测试执行数为 0。原始环境路径仅保存在私密证据；公开 Git 当前视图保留必要执行摘要，旧历史没有改写。
