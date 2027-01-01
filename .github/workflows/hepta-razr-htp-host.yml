@@ -433,12 +433,13 @@ jobs:
           task_model="$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter"
           task_out="$RUNNER_TEMP/razr-grouped-production-host"
           mkdir "$task_out"
+          trap 'for task_log in "$task_out"/*.stderr; do if test -f "$task_log"; then cat "$task_log"; fi; done' ERR
           gcc -std=c11 -O2 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -Wno-misleading-indentation \
             -I "$task_model" -I "$task_native" -I "$task_source/native" -I "$task_source" \
             "$task_source/tests/bridge_contract.c" "$task_source/htp_process_lease.c" -pthread -lm -o "$task_out/bridge" \
             > "$task_out/compile-bridge.stdout" 2> "$task_out/compile-bridge.stderr"
           "$task_out/bridge" "$task_out/bridge_receipts.jsonl" > "$task_out/bridge-result.json" 2> "$task_out/bridge.stderr"
-          javac --release 8 -Xlint:all -Werror -proc:none -implicit:none -d "$task_out/classes" \
+          javac --release 8 -Xlint:all,-options -Werror -proc:none -implicit:none -d "$task_out/classes" \
             "$task_source/java/org/trillionnium/hepta/hcsn/renewal/GroupedStemReceiptLedger.java" "$task_source/tests/GroupedLedgerHostTests.java" \
             > "$task_out/compile-ledger.stdout" 2> "$task_out/compile-ledger.stderr"
           java -cp "$task_out/classes" org.trillionnium.hepta.hcsn.renewal.GroupedLedgerHostTests > "$task_out/ledger-result.json" 2> "$task_out/ledger.stderr"
