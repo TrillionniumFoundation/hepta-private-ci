@@ -1,0 +1,32 @@
+{
+  "schema": "pft.q16-indexed8.byte-preparation.v1",
+  "byte_materializations": 16,
+  "expected_routes": [
+    1,
+    12,
+    0,
+    13,
+    14,
+    14,
+    13,
+    0
+  ],
+  "workload": {
+    "bytes": 58153,
+    "sha256": "0e1bdefda71f926c63d2478bce7a18261803a2982f7fd7e20e0ec721aa827bd4"
+  },
+  "literal": {
+    "bytes": 8377,
+    "sha256": "8f9deda2b8a753fc0441ade6e8d93d0728043b8ee901af7c702527b382afd634"
+  },
+  "plan": {
+    "bytes": 15254,
+    "sha256": "77c74fddd059ba203cd8e6183a3d2d99359593ffd9fa7637842e52ba25b912ea"
+  },
+  "expanded_external_bytes_per_role": 77888,
+  "external_bytes_across_four_roles": 311552,
+  "internal_quantizer_calls_across_four_roles": 2560,
+  "vm_loans_started_expected_across_two_roles": 7702,
+  "all_counts_are_preexecution_bounds_not_timings": true,
+  "scientific_execution_calls": 0
+}

@@ -1,0 +1,21 @@
+--- r0/exact_witness.py
++++ r1/exact_witness.py
+@@ -90,6 +90,18 @@
+         a, b = abs(a), abs(b)
+         self.temporary(a)
+         self.temporary(b)
++        # gcd(a, 2**k) is the smaller of 2**k and a's lowest set bit.
++        # Charge the predicate and all fast-path bit operations before use;
++        # the generic Euclidean division budget is unchanged.
++        if b:
++            bits = max(1, a.bit_length(), b.bit_length())
++            self.charge(integer_operations=3, charged_bit_work=3 * bits)
++            if b & (b - 1) == 0:
++                self.charge(integer_operations=4, charged_bit_work=4 * bits)
++                if a == 0:
++                    return b
++                low_bit = self.temporary(a & (-a))
++                return low_bit if low_bit < b else b
+         while b:
+             self.charge(gcd_divisions=1, integer_operations=1,
+                         charged_bit_work=max(1, a.bit_length())

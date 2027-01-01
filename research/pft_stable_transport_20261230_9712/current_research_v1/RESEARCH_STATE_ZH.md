@@ -152,3 +152,14 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 [V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；V2实现和资格继续推进。
 
 [indexed13独立准备](../hia_q16_indexed13_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)冻结13个手算边界，正常inline为62331字符，计划26VM+26native；Root全文审协调器、checker、请求、协议、预言和ABI，并核94项字面原件身份。当前是SOURCE_ONLY，独立peer及明确准入后才打开唯一正常context。没有把准备包写成实际成功或140原始hidden资格。
+
+
+## 2027-01-01 R4：同目标原预算的严格排除与新边界资格
+
+[一次复用乘子的独立实际核验](../../pft_inverse_boundary_20261231_debb7f791085/same_target_reused_dual_v1/ROOT_RESULT_AND_NEXT_R4_ZH.md)已经完成：固定原F32的精确实数线性合同、当前T_c、三行更新及64点1/5000保护，平方范数下界2q=0.97766984024214012346严格超过原N=0.55487966132748901031，至少增加76.1949316908%。41组软件资格通过；228乘子一次转换、一次直接S核验，实际CPU0.971198秒、无新增model/Gram/solver。完整原件、源、异步回收修复及独立peer均在同目录/关联R1核验器中。
+
+[有限边界覆盖下界](../../pft_inverse_boundary_20261231_debb7f791085/theory/finite_boundary_coverage_v1/THEORY_FINITE_BOUNDARY_COVERAGE_ZH.md)补齐连续场的信息条件和旧区域保持必要界，已独立审阅。固定H的最坏误差至少min(G,Lrho)，没有从局部闭式解推断未知全域知识已学得。
+
+[独立indexed8边界/拒绝资格包](../hia_indexed8_qualification_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)已冻结并在原namespace启动一次正常链，源Core与indexed13相同；其8例含R=2^55闭边界及最后一坐标越界，另覆盖非法/空query/body和owned清理。当前尚待完整实际回执，不能声称新Core机器资格通过。它与上面的13例准备包独立，不继承彼此执行记录，未运行real140或12patch模型。
+
+同T_c的排除不覆盖只要求正确target token/margin的较大可行域；下一项从原保存teacher logits恢复未编辑行最大竞争值，继续该问题。原prior/旧56未知任务未重发。Colab/Kaggle正常发现均无ready后，本轮约一秒精确核验使用本地限额fallback；HIA正常worker资格另记。

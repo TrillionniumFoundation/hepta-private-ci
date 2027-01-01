@@ -1,0 +1,46 @@
+{
+  "schema": "pft.q16-gate-inline2.literal-oracle.v1",
+  "source_core_sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+  "entry": "q16_distance_gate12x128",
+  "dimension": 128,
+  "centers": 12,
+  "query_real": "-128",
+  "query_raw_f32_hex": "c3000000",
+  "query_little_endian_pattern_hex": "000000c3",
+  "query_bytes": 512,
+  "query_sha256": "b471e551043a9c4959eca89b49b971986858cdfa2a812be99433fa88be4c79b1",
+  "quantized_query_signed": "-8388608",
+  "quantized_query_u32_hex": "ff800000",
+  "biased_query_u64": "8388608",
+  "center_real": "+128",
+  "quantized_center_signed": "8388608",
+  "biased_center_u64": "25165824",
+  "center_little_endian_pattern_hex": "0000800100000000",
+  "absolute_difference": "16777216",
+  "coordinate_square": "281474976710656",
+  "full128_distance": "36028797018963968",
+  "accepted_radius_upper": "36028797018963968",
+  "theoretical_unrestricted_distance_upper": "144115188075855872",
+  "cases": [
+    {
+      "id": "closed_ball_equal",
+      "radius_hex_le": "0000000000008000",
+      "radius_decimal": "36028797018963968",
+      "route": 1,
+      "balls": 1,
+      "coordinates": 128,
+      "body_sha256": "4d2dff439dd0955ab827a65754e66321191bc652dda40fc1a3de751d50129a45"
+    },
+    {
+      "id": "all_balls_last_word_outside",
+      "radius_hex_le": "ffffffffffff7f00",
+      "radius_decimal": "36028797018963967",
+      "route": 0,
+      "balls": 12,
+      "coordinates": 1536,
+      "body_sha256": "2759d1296a34612038b6da70ee2578c09befc57b8adffd957ebe44e0133b96a4"
+    }
+  ],
+  "expected_method": "hand integer powers and inclusive-radius comparison; no production Core/VM/quantizer/distance execution used to construct expected",
+  "earlier_unexecuted_proposal": "±256/R2^57 and R2^57-1 were outside original radius cap and were corrected before any submission"
+}

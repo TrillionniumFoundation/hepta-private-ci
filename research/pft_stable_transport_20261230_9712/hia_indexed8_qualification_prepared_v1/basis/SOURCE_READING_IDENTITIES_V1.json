@@ -1,0 +1,137 @@
+{
+  "schema": "pft.q16-fullgate.source-reading-identities.v1",
+  "scope": "Source/contract reads only. Fixed source is not a complete proof of the currently installed selected-owner closure. No new HIA discovery or actual gate invocation.",
+  "primary_sources": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_schema.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_schema.py",
+      "bytes": 5793,
+      "sha256": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+      "read_coverage": "full text: primitive namespace/features v1-v9, not execution"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_native_byte_abi.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_native_byte_abi.py",
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+      "read_coverage": "full text: normalized borrowed exports, reference wrapper, selected-owner dispatch; not loaded"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_agent_buffers.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_agent_buffers.py",
+      "bytes": 8823,
+      "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3",
+      "read_coverage": "full text: immutable snapshots, validation, external-root observations; not loaded"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_opcodes.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_opcodes.py",
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "read_coverage": "selected type/effect/opcode/word-memory/range sections; not full file reread"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_program.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_program.py",
+      "bytes": 49522,
+      "sha256": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11",
+      "read_coverage": "selected closed SSA/function/edge/resource transitions/return/verification/export sections; not full file reread"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_agent_service.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_agent_service.py",
+      "bytes": 259408,
+      "sha256": "71e1fa3ee2409b0c73f99eb2afa106d1af21fde68f79a6de8f2c011abcbd074f",
+      "read_coverage": "selected _signatures and _vm_observation (101-137) plus prior V2 service review; not full service read"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_agent_contract.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_agent_contract.py",
+      "bytes": 31757,
+      "sha256": "68a4f82870359ec16217cbba48035003a433df8650d5f7253826a02061ffdd70",
+      "read_coverage": "selected workload.v2/snapshot/expected buffer schema (480-529); not full file reread"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "tools/qualify_hia_program.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/tools/qualify_hia_program.py",
+      "bytes": 24324,
+      "sha256": "3e0b0064ca8aa4c6a7fe6be12096d0393483cdb69b0851b19ac8cdf7cfef1c05",
+      "read_coverage": "lines 1-140: exact JSON constructor/CFG/resource examples only; LLVM-related imports not run"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "tests/test_hia_program_native.py",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/tests/test_hia_program_native.py",
+      "bytes": 34628,
+      "sha256": "581fc5c85819d902f19b496c57f3a337494e927fd6fb2426cde48f43b5cd49be",
+      "read_coverage": "selected first native/direct/CFG example sections only; tests not run"
+    }
+  ],
+  "prior_issued_contracts": [
+    {
+      "original_prepared_tree": "d3e053fb3d6ddd43c877f25954e4691bc72214e0",
+      "path": "discovery/backend_profile.json",
+      "bytes": 2637,
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76",
+      "currentness": "retained actual V1/V2 installation contract; not a new discovery observation"
+    },
+    {
+      "original_prepared_tree": "d3e053fb3d6ddd43c877f25954e4691bc72214e0",
+      "path": "discovery/workload_schema.json",
+      "bytes": 3525,
+      "sha256": "53b877e2c946727c3a95baccdf74eda8bcc32674626fb85fc2113cfbd665a48f",
+      "currentness": "retained actual V1/V2 installation contract; not a new discovery observation"
+    },
+    {
+      "original_prepared_tree": "d3e053fb3d6ddd43c877f25954e4691bc72214e0",
+      "path": "discovery/validation_profile.json",
+      "bytes": 2444,
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b",
+      "currentness": "retained actual V1/V2 installation contract; not a new discovery observation"
+    }
+  ],
+  "original_quantizer": {
+    "tree": "d3e053fb3d6ddd43c877f25954e4691bc72214e0",
+    "path": "hia_q16_native64_prepared_v1/F32_Q16_RNE_BITS.core.json",
+    "blob": "483fd16ad078c18f2f3fa24b8a484a0e085eb72e",
+    "bytes": 5120,
+    "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+    "read": "full original JSON; two function fragments reused"
+  },
+  "earlyexit_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "862d370519f69e76ea69481ea3da6268f0420aee",
+    "bytes": 6034,
+    "sha256": "54b87969ce339c4baddcebdcccf5bbd539f6d9b38db1cea4c8f972e3ed478888",
+    "read": "full 6034-byte author source; no input/result array read or replay",
+    "reported_result_basis": "Root observed once; statistics quoted as separately reported, not recomputed"
+  },
+  "operations_this_task": {
+    "repository_source_reads": true,
+    "json_authoring_metadata_only": true,
+    "h_service_calls": 0,
+    "model_calls": 0,
+    "array_reads": 0,
+    "core_verifier_imports_or_calls": 0,
+    "vm_or_native_calls": 0,
+    "qualification_runs": 0,
+    "branch_or_ref_mutations": 0
+  }
+}

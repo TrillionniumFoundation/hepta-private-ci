@@ -1,0 +1,112 @@
+{
+  "schema": "pft.hia.indexed8.readonly-discovery.v1",
+  "observations": [
+    {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-7e16f28ca5b3f4c30c6019f991856385aef6660905dc1591b18b35c18106f7d9",
+      "result": {
+        "artifact_profiles": [
+          {
+            "id": "hia-artifact-v1",
+            "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+          }
+        ],
+        "backend_profiles": [
+          {
+            "id": "hia-backend-v1",
+            "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+          }
+        ],
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "language_catalogs": [
+          {
+            "id": "hepta.hia.program.v8",
+            "sha256": "1919cdb0d4d55dc392ab3c97baa446260e140eedb1f41988740c068a1de11c81"
+          }
+        ],
+        "manifest": {
+          "id": "a-6a52baa79b384478a0a4db9c9b1d823d",
+          "sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+          "uri": "hia://artifacts/193156da8c4046f38b30e2793ea213f2"
+        },
+        "next_cursor": null,
+        "resources": [
+          {
+            "id": "a-6a52baa79b384478a0a4db9c9b1d823d",
+            "sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+            "uri": "hia://artifacts/193156da8c4046f38b30e2793ea213f2"
+          },
+          {
+            "id": "a-f54825c0960347cf8448c158b82373f5",
+            "sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "uri": "hia://artifacts/eea409558b9a4cf98a65a613e5c5c831"
+          }
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-4161a320cfbdd59bfa965e5c5f205fd0721ec3d2614fd3cafe6eff127f9a7c6e",
+      "result": {
+        "artifact": {
+          "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+          "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+          "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+        },
+        "content": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\n    \"core_admission\",\n    \"encoding_check\"\n  ],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0,\n  \"require_net_benefit\": false\n}\n",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-bf08aec42bb797d82ca6f4c2d9becd5b98060dde9d9a93d31a4229cfed729649",
+      "result": {
+        "artifact": {
+          "id": "a-e5c1da9592b043f0beebf2ce00357920",
+          "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+          "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+        },
+        "content": "{\n  \"schema\": \"hepta.hia.agent.cost-policy.v1\",\n  \"external_costs\": {\n    \"model_tokens\": null,\n    \"model_wall_ns\": null,\n    \"discovery_wall_ns\": null\n  },\n  \"external_costs_complete\": false,\n  \"expected_invocations\": \"0\"\n}\n",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-5fa9462bc06461761ce2a3ff5cee7733e284c009b6226a2033278fcbfb400bde",
+      "result": {
+        "artifact": {
+          "id": "a-dce0d685ade049dcbfb636a4308cc6a1",
+          "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76",
+          "uri": "hia://artifacts/885d626a71454687b8dcf1dda6d93369"
+        },
+        "content": "{\"borrowed_byte_snapshots\":{\"independent_native_refinement\":\"unsupported\",\"max_buffer_bytes\":1048576,\"max_workload_buffer_bytes\":33554432,\"observation\":\"all external bytes on return and confirmed abort; fresh initial bytes on every repetition\",\"pointer_authority\":\"child-owned distinct synchronous allocations; caller supplies bytes only\",\"profile\":\"hepta.hia.agent.borrowed-byte-snapshots.v1\",\"reference_limits\":{\"max_call_depth\":256,\"max_heap_bytes\":16777216,\"max_steps\":10000000},\"workload_schema\":\"hepta.hia.agent.workload.v2\"},\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"core_schemas\":[\"hepta.hia.program.v1\",\"hepta.hia.program.v2\",\"hepta.hia.program.v3\",\"hepta.hia.program.v4\",\"hepta.hia.program.v5\",\"hepta.hia.program.v6\",\"hepta.hia.program.v7\",\"hepta.hia.program.v8\",\"hepta.hia.program.v9\"],\"external_abi\":\"v1 integer/bool scalar inputs and at most one scalar/unit result; v2 explicit readbuf/mutbuf snapshots and one u32 result\",\"implementation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"max_exports\":128,\"max_stack_frame_bytes\":65536,\"native_resource_limits\":\"disposable child wall/CPU/address-space limits; no VM tick guarantee\",\"object_emission_external_tool\":false,\"opcodes\":[\"bit.and\",\"bit.not\",\"bit.or\",\"bit.xor\",\"bool.and\",\"bool.not\",\"bool.or\",\"borrow.mut\",\"borrow.read\",\"buffer.copy\",\"buffer.copy_range\",\"buffer.fill\",\"buffer.fill_range\",\"buffer.len\",\"buffer.load\",\"buffer.load.u64.be\",\"buffer.load.u64.le\",\"buffer.move_within\",\"buffer.new\",\"buffer.store\",\"buffer.store.u64.be\",\"buffer.store.u64.le\",\"buffer.swap\",\"buffer.try_new\",\"call\",\"chain.empty\",\"chain.head_mut\",\"chain.head_read\",\"chain.is_empty\",\"chain.pop\",\"chain.try_push\",\"compare.eq\",\"compare.ge\",\"compare.gt\",\"compare.le\",\"compare.lt\",\"compare.ne\",\"const\",\"int.add.checked\",\"int.add.wrap\",\"int.cast\",\"int.div.checked\",\"int.mul.checked\",\"int.mul.wrap\",\"int.neg.checked\",\"int.rem.checked\",\"int.shl.checked\",\"int.shr.checked\",\"int.sub.checked\",\"int.sub.wrap\",\"loan.end\",\"owner.drop\",\"owner.move\",\"select\"],\"profile\":\"hepta.hia.program.direct-linux-x86_64.v1\",\"runtime_imports\":[\"abort\",\"calloc\",\"free\",\"malloc\",\"memcpy\",\"memmove\",\"memset\"],\"schema\":\"hepta.hia.agent.backend-profile.v1\",\"self_hosted\":false,\"shared_linker\":\"GNU ld only\",\"target\":\"x86_64-unknown-linux-gnu\",\"universal_backend_refinement_proved\":false}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-d932f8ce54e17547a6f7a6297250e1bae7acf87a0e65e817d0e0fc3b83ac258c",
+      "result": {
+        "artifact": {
+          "id": "a-11732faa103b43a4abfb7b652691471c",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b",
+          "uri": "hia://artifacts/ad3e4ee3367c4b3881b59ffe69357916"
+        },
+        "content": "{\"behavior_equivalence\":[\"exact Core identity\",\"exhaustive pure acyclic scalar domain with at most 12 input bits\",\"optional existing pinned-Z3 structural scalar/effect profile\"],\"canonical_core_to_machine_refinement\":\"unsupported\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"core_admission\":\"existing whole-program verifier\",\"encoding_check\":\"rederive entire object and linked image; validate retained identities and ABI\",\"implementation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"independent_native_refinement\":{\"artifact_profile\":\"hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1\",\"entry_abi\":\"one unsigned scalar acyclic function; no borrowed or foreign entries\",\"foreign_buffer_exports\":[],\"inputs\":\"the exact retained build object, final ELF and canonical Core; no reemission\",\"limits\":{\"abi_argument_words\":6,\"blocks\":16,\"borrowed_ranges\":1,\"core_paths\":1024,\"foreign_extent\":1048576,\"functions\":1,\"machine_paths\":4096,\"machine_steps_across_paths\":65536,\"machine_text_bytes\":65536,\"operations\":64,\"stack_bytes\":16384},\"method\":\"independent_safe_core_machine_validation\",\"output_kind\":\"shared\",\"profile\":\"hia.agent.safe-core.scalar-supplied-elf.x86_64.v1\",\"proof_scope\":\"hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.\"},\"machine_plan_refinement\":\"separately checked layout, scratch-register, scalar register-lifetime, explicit compact frame and exact encoding choices relative to assumed-correct canonical lowering\",\"proof_result_schema\":\"hepta.hia.agent.proof-result.v1\",\"proved_meaning\":\"The identified checker established this property for this exact subject within this profile and under these assumptions. Unproved obligations remain open; this status is neither global safety nor execution authority.\",\"sample_tests_are_proofs\":false,\"schema\":\"hepta.hia.agent.validation-profile.v1\",\"unscoped_legacy_receipts_accepted\":false}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    }
+  ],
+  "native_or_vm_calls": 0,
+  "new_hia_mutations": 0,
+  "note": "Full manifest and current issued backend/validation retained. These identities are contracts, not target qualification."
+}

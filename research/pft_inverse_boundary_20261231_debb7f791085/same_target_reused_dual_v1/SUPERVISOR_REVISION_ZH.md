@@ -1,0 +1,11 @@
+# 子进程监督修订
+
+旧 owned_child_once.py 与 wire_process_cleanup_v2.py 原样保留，未用于本轮派发。peer 在执行前发现 SIGALRM/SIGINT 可能落在 wait4 已回收与终态写入之间；旧cleanup在ECHILD后仍可能killpg。
+
+最小修订：新launcher把wait4+observe_terminal置于ALRM/INT屏蔽区；finally先屏蔽两者再alarm(0)，保持到cleanup/cost/terminal文件落盘；新cleanup在初次wait4任意异常时保留UNKNOWN并停止发信号，ECHILD有专门原因。peer全文复核diff，结论NO_BLOCKING_FINDING。
+
+新launcher11111B SHA256 f52ad0bb8a27952420b04e3583bf7d59c740c40aee8c22bc7045da8932de9c19；新cleanup5848B SHA256 3b522b35681a4c2e521b5277dface6bdac3d3f4e3b812844299deb2fb423a791；diff6548B SHA256 166c699fc04f270ca6525f254727def52a0365d4d279f8fbaa4f098511c50190。
+
+qualify_cleanup_fake.py 固定五例：已有terminal、初始terminal、ECHILD、其它初始wait4错误、先运行再kill/reap。全过，真实wait4/killpg/process launch均0，result SHA256 94f403c28a1dd4744e3542786b5bd0e770a16f100c0227196546573155c69db5。假usage仅用于分支控制，非实测成本。
+
+实际执行使用SOURCE_AND_CONTROL_PLAN_V2.json、PROPOSAL_EXECUTION_PLAN_V2.json和EXACT_EXECUTION_PLAN.json。旧plan保留为历史；旧launcher未派发。原EXECUTION_PROTOCOL_ZH.md中旧监督器部分由此修订取代，固定数学问题、一次候选约束和资源上限不变。

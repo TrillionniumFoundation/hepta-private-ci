@@ -1,0 +1,288 @@
+{
+  "schema": "pft.q16-indexed8.literal-oracle.v1",
+  "entry": "q16_cell_index12x128",
+  "source_core_sha256": "9632aed0aac9572b6a2452d37d53c2815a2a3641b81268e542459b546da5fc60",
+  "dimension": 128,
+  "centers": 12,
+  "cases": [
+    {
+      "id": "first_cell_at_negative_bound_zero_radius",
+      "route": 1,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "1516abfcd9c9647084c11080efc480533ef653a9f5b98a1136f67ec1e95d4097"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "130d0890ba45996aaa45c0af139f951a3c3b623002e52708142a0de8937d0dd7"
+        }
+      ],
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "frees": 1,
+      "owners_created": 1,
+      "owners_dropped": 1,
+      "peak_bytes": 1024,
+      "loans_started": 256,
+      "loans_ended": 256,
+      "body_words_loaded": 1548,
+      "query_words_attempted": 128,
+      "quantized_words_stored": 128,
+      "distance_coordinates": 128,
+      "external_bytes": 12896,
+      "external_roots": 2
+    },
+    {
+      "id": "last_cell_closed_boundary",
+      "route": 12,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "b471e551043a9c4959eca89b49b971986858cdfa2a812be99433fa88be4c79b1"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "0f208c890e28b44ee9d1ec36a28a51a85fff5f2454124858ed3a1f9499415cba"
+        }
+      ],
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "frees": 1,
+      "owners_created": 1,
+      "owners_dropped": 1,
+      "peak_bytes": 1024,
+      "loans_started": 1664,
+      "loans_ended": 1664,
+      "body_words_loaded": 1548,
+      "query_words_attempted": 128,
+      "quantized_words_stored": 128,
+      "distance_coordinates": 1536,
+      "external_bytes": 12896,
+      "external_roots": 2
+    },
+    {
+      "id": "all_cells_last_coordinate_outside",
+      "route": 0,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "b471e551043a9c4959eca89b49b971986858cdfa2a812be99433fa88be4c79b1"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "2759d1296a34612038b6da70ee2578c09befc57b8adffd957ebe44e0133b96a4"
+        }
+      ],
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "frees": 1,
+      "owners_created": 1,
+      "owners_dropped": 1,
+      "peak_bytes": 1024,
+      "loans_started": 1664,
+      "loans_ended": 1664,
+      "body_words_loaded": 1548,
+      "query_words_attempted": 128,
+      "quantized_words_stored": 128,
+      "distance_coordinates": 1536,
+      "external_bytes": 12896,
+      "external_roots": 2
+    },
+    {
+      "id": "query_size_precedes_body_size",
+      "route": 13,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "frees": 0,
+      "owners_created": 0,
+      "owners_dropped": 0,
+      "peak_bytes": 0,
+      "loans_started": 0,
+      "loans_ended": 0,
+      "body_words_loaded": 0,
+      "query_words_attempted": 0,
+      "quantized_words_stored": 0,
+      "distance_coordinates": 0,
+      "external_bytes": 0,
+      "external_roots": 2
+    },
+    {
+      "id": "invalid_body_size",
+      "route": 14,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "frees": 0,
+      "owners_created": 0,
+      "owners_dropped": 0,
+      "peak_bytes": 0,
+      "loans_started": 0,
+      "loans_ended": 0,
+      "body_words_loaded": 0,
+      "query_words_attempted": 0,
+      "quantized_words_stored": 0,
+      "distance_coordinates": 0,
+      "external_bytes": 512,
+      "external_roots": 2
+    },
+    {
+      "id": "invalid_body_center_cap",
+      "route": 14,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "b16ad36b8a9b4ed90051f3c300bee44230744dd59862add0f4056eee0faa177f"
+        }
+      ],
+      "allocation_attempts": 0,
+      "allocations": 0,
+      "frees": 0,
+      "owners_created": 0,
+      "owners_dropped": 0,
+      "peak_bytes": 0,
+      "loans_started": 0,
+      "loans_ended": 0,
+      "body_words_loaded": 1,
+      "query_words_attempted": 0,
+      "quantized_words_stored": 0,
+      "distance_coordinates": 0,
+      "external_bytes": 12896,
+      "external_roots": 2
+    },
+    {
+      "id": "last_query_word_nan_owned",
+      "route": 13,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "5debbd514d744a5b5f76de6b0727b5c74fff3567252b1b5ad657a2e0d269e570"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "130d0890ba45996aaa45c0af139f951a3c3b623002e52708142a0de8937d0dd7"
+        }
+      ],
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "frees": 1,
+      "owners_created": 1,
+      "owners_dropped": 1,
+      "peak_bytes": 1024,
+      "loans_started": 127,
+      "loans_ended": 127,
+      "body_words_loaded": 1548,
+      "query_words_attempted": 128,
+      "quantized_words_stored": 127,
+      "distance_coordinates": 0,
+      "external_bytes": 12896,
+      "external_roots": 2
+    },
+    {
+      "id": "positive_bound_early_miss",
+      "route": 0,
+      "buffers": [
+        {
+          "argument": 0,
+          "kind": "readbuf",
+          "byte_length": 512,
+          "sha256": "3e019d8c9d4db28140a8f622f6be3452c73b4db4d0ea3903c076620a7f268166"
+        },
+        {
+          "argument": 1,
+          "kind": "readbuf",
+          "byte_length": 12384,
+          "sha256": "130d0890ba45996aaa45c0af139f951a3c3b623002e52708142a0de8937d0dd7"
+        }
+      ],
+      "allocation_attempts": 1,
+      "allocations": 1,
+      "frees": 1,
+      "owners_created": 1,
+      "owners_dropped": 1,
+      "peak_bytes": 1024,
+      "loans_started": 140,
+      "loans_ended": 140,
+      "body_words_loaded": 1548,
+      "query_words_attempted": 128,
+      "quantized_words_stored": 128,
+      "distance_coordinates": 12,
+      "external_bytes": 12896,
+      "external_roots": 2
+    }
+  ],
+  "facts": {
+    "bound": "256",
+    "scale": "65536",
+    "bias": "16777216",
+    "minus128_query_word_le": "000000c3",
+    "minus256_query_word_le": "000080c3",
+    "plus256_query_word_le": "00008043",
+    "quiet_nan_word_le": "0000c07f",
+    "plus128_biased_center_word_le": "0000800100000000",
+    "minus256_biased_center_word_le": "0000000000000000",
+    "minus128_plus128_coordinate_square": "281474976710656",
+    "minus128_plus128_distance128": "36028797018963968",
+    "minus256_plus256_coordinate_square": "1125899906842624",
+    "maximum_accepted_radius": "36028797018963968",
+    "last_cell_prior11_radius": "36028797018963967",
+    "last_cell_radius": "36028797018963968"
+  },
+  "expected_method": "hand powers, bounded F32/RNE, first-hit order, guard order, owner/loan transitions",
+  "production_evaluator_invocations_to_prepare_expected": 0,
+  "allocation_failure_return15_forced": false,
+  "middle_indices2_through11_observed": false,
+  "real_body_or_real140_executed": false,
+  "literal_supports_are_the_real_disjoint_geometry": false
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "pft.same-target-saved-result-peer.v1",
+  "status": "CHECKED_STRICT_BUDGET_EXCLUSION",
+  "review_scope": "saved reports, raw SHA links and exact scalar consistency; no true INPUT matrix parse or recomputation",
+  "source_peer_blob": "095d4cbb007b8867a5ce25b012d5502ca0db86b0",
+  "qualification": {
+    "identity": {
+      "path": "runs/exact-controls-r1-once/QUALIFICATION.json",
+      "bytes": 35770,
+      "sha256": "6e2cf2c2478968145dcd82ba02c44028c8d902a67f893b499bcdf3b01b41c678"
+    },
+    "counts": {
+      "F32_attempts": 18,
+      "F32_refusals": 6,
+      "F32_returns": 12,
+      "cases_passed": 41,
+      "cases_started": 41,
+      "oracle_dual_checks": 12,
+      "verify_attempts": 36,
+      "verify_raises": 20,
+      "verify_returns": 16
+    },
+    "case_names": [
+      "P01_primal_at_budget",
+      "P02_primal_upper_above_budget",
+      "P03_bad_teacher",
+      "P04_bad_protection",
+      "P05_positive_joint_dual",
+      "P06_negative_joint_dual",
+      "P07_equal_budget_not_strict",
+      "P08_lower_bound_only",
+      "P09_joint_KKT_above_budget",
+      "P10_rank_deficient_teacher",
+      "P11_no_strict_box_interior",
+      "P12_stationary_noncomplementary",
+      "P13_Farkas_exact_zero",
+      "P14_Farkas_near_zero",
+      "P15_Farkas_zero_alpha",
+      "P16_three_output_rows",
+      "R01_target_mismatch",
+      "R02_norm_mismatch",
+      "R03_wrong_epsilon",
+      "R04_nonreduced_rational",
+      "R05_negative_zero",
+      "R06_zero_denominator",
+      "R07_duplicate_JSON_key",
+      "R08_float_JSON",
+      "R09_nonfinite_JSON",
+      "R10_boolean_dimension",
+      "R11_dimension_limits",
+      "R12_problem_integer_bits",
+      "R13_witness_integer_bits",
+      "R14_external_SHA",
+      "R15_witness_binding",
+      "R16_rational_budget",
+      "R17_Euclidean_budget",
+      "R18_dyadic_integer_budget",
+      "R19_temporary_bits",
+      "R20_stored_bits",
+      "R21_input_byte_limits",
+      "R22_JSON_object_count",
+      "A01_Fraction_oracle",
+      "A02_gcd_oracle",
+      "A03_F32_integer_lift"
+    ],
+    "all_passed": true,
+    "real_capsule_reads": 0,
+    "actual_bind_actual_calls": 0
+  },
+  "fake_cleanup": {
+    "source_sha256": "605ac90080d6159b8166d440fa8ed1348cbc1bdedb34475e21ae9655cc633a2a",
+    "result_sha256": "94f403c28a1dd4744e3542786b5bd0e770a16f100c0227196546573155c69db5",
+    "status": "PASS",
+    "cases": 5,
+    "real_process_launches": 0,
+    "real_wait4_calls": 0,
+    "real_killpg_calls": 0,
+    "synthetic_usage_not_measured_cost": true
+  },
+  "owned": [
+    {
+      "identity": {
+        "path": "runs/exact-controls-r1-launch/OWNED_CHILD_RESULT.json",
+        "bytes": 5262,
+        "sha256": "023117c95bddf4d0cc1819f2864dbdd2d1493c179983982a755945a5f5759aed"
+      },
+      "run_id": "exact-controls-r1-launch",
+      "status": "CHILD_EXITED",
+      "launch_attempts": 1,
+      "launch_returns": 1,
+      "child_terminal_received": true,
+      "child_exit_code": 0,
+      "source_bookends_verified": true,
+      "complete_child_cost_available": true,
+      "terminal_unknown": false,
+      "whole_child_tree_cpu_seconds": 0.301772,
+      "whole_child_tree_wall_seconds": 0.5689707430001363,
+      "waited_process_peak_rss_kib": 21588,
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.063819,
+        "cpu_user_seconds": 0.237953,
+        "peak_rss_kib": 21588
+      },
+      "cleanup_kill_attempted": 0,
+      "pinned_hashes": {
+        "cleanup": "3b522b35681a4c2e521b5277dface6bdac3d3f4e3b812844299deb2fb423a791",
+        "config": "c8c90414a261d3933f6a70183859620f2704176bcd36fdbc19522d73538b21b0",
+        "helper": "e7b01acc938d9dd97163e642c9ac838805a409ae5da8aba46e58a029cc800ad5",
+        "runner": "f52ad0bb8a27952420b04e3583bf7d59c740c40aee8c22bc7045da8932de9c19",
+        "worker": "ecf916a732fae4ba619ee7791b0a0c9aa96b8aa40668966ae213e64cf8b7a8ee"
+      }
+    },
+    {
+      "identity": {
+        "path": "runs/reused-dual-proposal-launch/OWNED_CHILD_RESULT.json",
+        "bytes": 5100,
+        "sha256": "b74fb8e4c4cbe34f6a104f2fae5595dc577805ef6b893571dd5cf9347e8e4d52"
+      },
+      "run_id": "reused-dual-proposal-launch",
+      "status": "CHILD_EXITED",
+      "launch_attempts": 1,
+      "launch_returns": 1,
+      "child_terminal_received": true,
+      "child_exit_code": 0,
+      "source_bookends_verified": true,
+      "complete_child_cost_available": true,
+      "terminal_unknown": false,
+      "whole_child_tree_cpu_seconds": 0.125131,
+      "whole_child_tree_wall_seconds": 0.1627625830001307,
+      "waited_process_peak_rss_kib": 21052,
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.029632,
+        "cpu_user_seconds": 0.095499,
+        "peak_rss_kib": 21052
+      },
+      "cleanup_kill_attempted": 0,
+      "pinned_hashes": {
+        "cleanup": "3b522b35681a4c2e521b5277dface6bdac3d3f4e3b812844299deb2fb423a791",
+        "config": "3998b663dbfc24c14ab99f3e75d0b284fcb13f08544bc88695c304f4dcf714f4",
+        "helper": "e7b01acc938d9dd97163e642c9ac838805a409ae5da8aba46e58a029cc800ad5",
+        "runner": "f52ad0bb8a27952420b04e3583bf7d59c740c40aee8c22bc7045da8932de9c19",
+        "worker": "0ad740f5edaf74dc1cb7acd9c5409a4006aaad3bf006a44c78747b99dbe38ab1"
+      }
+    },
+    {
+      "identity": {
+        "path": "runs/reused-dual-exact-launch/OWNED_CHILD_RESULT.json",
+        "bytes": 5340,
+        "sha256": "93a65fa2877479a4e7b81f7231c20f92682d224b88f8e62d7caf3fbd70afd709"
+      },
+      "run_id": "reused-dual-exact-launch",
+      "status": "CHILD_EXITED",
+      "launch_attempts": 1,
+      "launch_returns": 1,
+      "child_terminal_received": true,
+      "child_exit_code": 0,
+      "source_bookends_verified": true,
+      "complete_child_cost_available": true,
+      "terminal_unknown": false,
+      "whole_child_tree_cpu_seconds": 0.9711979999999999,
+      "whole_child_tree_wall_seconds": 1.0300325629996223,
+      "waited_process_peak_rss_kib": 19820,
+      "observed_wait4_usage": {
+        "cpu_system_seconds": 0.053919999999999996,
+        "cpu_user_seconds": 0.9172779999999999,
+        "peak_rss_kib": 19820
+      },
+      "cleanup_kill_attempted": 0,
+      "pinned_hashes": {
+        "cleanup": "3b522b35681a4c2e521b5277dface6bdac3d3f4e3b812844299deb2fb423a791",
+        "config": "fb8d28f1fd39ba4a3fcba6b6aaaa137e0d1b3bd779e4c2eb7dbf68a6c1cc40d3",
+        "helper": "e7b01acc938d9dd97163e642c9ac838805a409ae5da8aba46e58a029cc800ad5",
+        "runner": "f52ad0bb8a27952420b04e3583bf7d59c740c40aee8c22bc7045da8932de9c19",
+        "worker": "e7b01acc938d9dd97163e642c9ac838805a409ae5da8aba46e58a029cc800ad5"
+      }
+    }
+  ],
+  "scalar_review": {
+    "case": {
+      "path": "runs/reused-dual-exact-once/CASE_reused-joint76-v1.json",
+      "bytes": 2310,
+      "sha256": "8e5e3bc3d6cd1cd416e1c7322733e3abb577ffd9b566862a0a212045bb24f4ac"
+    },
+    "twice_lower_equals_2alpha_minus_S2": true,
+    "strict_comparison": true,
+    "twice_lower": "0.9776698402421401234602785077110720903562",
+    "N": "0.5548796613274890103087284517514865544996",
+    "gap": {
+      "n": "1544771346827969972863946772581225091476894047840443",
+      "d": "3653754093327257295509212081790707549139831357440000"
+    },
+    "gap_decimal": "0.4227901789146511131515500559595855358566",
+    "energy_ratio_lower": "1.761949316908051321513333743775241214909",
+    "norm_ratio_lower_decimal": "1.327384389281436186317137490761354240672",
+    "actual_matrix_operations_repeated": 0
+  },
+  "workers": [
+    {
+      "identity": {
+        "path": "runs/exact-controls-r1-once/RESULT.json",
+        "bytes": 3080,
+        "sha256": "251c1df737352adff34bef083faa48686b7fc1bcf1f08dee8ec048eafd0945bc"
+      },
+      "status": "PASSED_41_FINITE_CONTROLS",
+      "source_bookends_verified": true,
+      "events": 85,
+      "last_event": {
+        "elapsed_seconds": 0.439841315999729,
+        "payload": {
+          "event": "TERMINAL_RESULT_FSYNCED",
+          "status": "PASSED_41_FINITE_CONTROLS"
+        },
+        "sequence": 85
+      }
+    },
+    {
+      "identity": {
+        "path": "runs/reused-dual-proposal-once/RESULT.json",
+        "bytes": 5051,
+        "sha256": "88994b1e4db7a34b7bdf40a6b7bd22eb5afab55df4708a974fbf657139f43c7d"
+      },
+      "status": "COMPLETED_ONE_PROPOSAL_NOT_VERIFIED",
+      "source_bookends_verified": true,
+      "events": 6,
+      "last_event": {
+        "detail": "COMPLETED_ONE_PROPOSAL_NOT_VERIFIED",
+        "elapsed_seconds": 0.10636531399995874,
+        "phase": "terminal_result_fsynced",
+        "sequence": 6
+      }
+    },
+    {
+      "identity": {
+        "path": "runs/reused-dual-exact-once/RESULT.json",
+        "bytes": 6832,
+        "sha256": "3e7e0d811bf905e33ec6e00ec1e901de2d755ad179e6e8d35f48f303ffe48dbd"
+      },
+      "status": "COMPLETED_ACTUAL_ONE_REUSED_WITNESS_CHECK",
+      "source_bookends_verified": true,
+      "events": 13,
+      "last_event": {
+        "detail": {
+          "status": "COMPLETED_ACTUAL_ONE_REUSED_WITNESS_CHECK"
+        },
+        "elapsed_seconds": 0.9076045390002037,
+        "phase": "terminal_result_fsynced",
+        "sequence": 13
+      }
+    }
+  ],
+  "raw_chain": {
+    "checks_passed": 10,
+    "input_sha256": "72f9c02af86a475055e34025f993fbc1145aac04396d433923d771f08cf50e6b",
+    "bundle_sha256": "ceaac6769cb94e851391295823d1aeb2fcc60075381d777fa823083e3ceb6718",
+    "derived_problem_sha256": "1232050126b28ae7b72a98683bf3580103b0a85cc39170f509f4ee763ef1b7b9",
+    "canonical_witness_sha256": "b5852276e735972a0c14d811b05cb3c3862071c095af9f1dfec5bcd56a65e2cd",
+    "case_sha256": "8e5e3bc3d6cd1cd416e1c7322733e3abb577ffd9b566862a0a212045bb24f4ac",
+    "binding_receipt_sha256": "c774a7765dfa49f8e560e215ccf9b2f674dde069800c0ac420428bfbeb5dd90c",
+    "actual_result_sha256": "3e7e0d811bf905e33ec6e00ec1e901de2d755ad179e6e8d35f48f303ffe48dbd"
+  },
+  "scientific_scope": {
+    "dimensions": {
+      "rows": 3,
+      "features": 128,
+      "teacher_columns": 12,
+      "protection_columns": 64
+    },
+    "epsilon": {
+      "n": "1",
+      "d": "5000"
+    },
+    "all_real_updates_in_fixed_feature_linear_head": true,
+    "budget_excluded": true,
+    "unbounded_feasibility_not_decided": true,
+    "exact_optimum_not_claimed": true,
+    "full_nonlinear_LLM_training_not_proved": true,
+    "new_search_or_matrix_recompute_by_peer": 0
+  }
+}

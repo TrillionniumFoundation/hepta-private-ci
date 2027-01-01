@@ -1,0 +1,44 @@
+{
+  "schema": "pft.indexed-gate.byte-binding.v1",
+  "status": "SOURCE_AND_BODY_PREPARED_NOT_EXECUTED",
+  "original_centers_blob": "130b7bb0252788d8b2144e48081bcb5d709c9345",
+  "geometry_blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+  "factor_actual_blob": "66591f6d847e8551d0180b83282a58201d2c73e0",
+  "candidate": {
+    "bytes": 18432,
+    "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+  },
+  "factor_payload": {
+    "bytes": 6528,
+    "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+  },
+  "body": {
+    "bytes": 12384,
+    "sha256": "ee9ee94de739f55ae7d5c4e31ebe9a549fbf8d1cdc37eaa8f3aa8729701f5afb"
+  },
+  "format": {
+    "centers": "1536 little-endian u64, q+2^24, row-major 12x128",
+    "radii": "12 little-endian u64 squared Q16 radii, tail offset12288",
+    "allowed_center_biased_max": "33554432",
+    "allowed_radius_max": "36028797018963968",
+    "positive_radius_required_by_factor_codec": true,
+    "core_alone_accepts_zero_radius": true
+  },
+  "work": {
+    "integer_center_binding_comparisons": 1536,
+    "radius_binding_comparisons": 12,
+    "u64_writes": 1548,
+    "output_bytes": 12384,
+    "new_f32_quantizations": 0,
+    "new_distances": 0,
+    "gate_queries": 0,
+    "model_calls": 0,
+    "vm_calls": 0,
+    "native_calls": 0
+  },
+  "unchanged": {
+    "original_shared_W1_body": true,
+    "old_Core": true,
+    "existing_native88": true
+  }
+}

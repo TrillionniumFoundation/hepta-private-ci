@@ -1,0 +1,121 @@
+--- wire_process_cleanup_v2.py
++++ wire_process_cleanup_v3.py
+@@ -1,4 +1,5 @@
+-"""Owned-child wait4 cleanup with a bounded reap and explicit unknown costs."""
++"""Owned-child cleanup; failed initial wait4 never authorizes a process-group signal."""
++import errno
+ import os
+ import signal
+ import time
+@@ -49,6 +50,14 @@
+     except BaseException as error:
+         result['cleanup_errors'].append({'stage': 'initial_poll',
+                                         'error_type': type(error).__name__, 'error': str(error)})
++        no_child = isinstance(error, ChildProcessError) or getattr(error, 'errno', None) == errno.ECHILD
++        result.update(cleanup_completed=False, terminal_unknown=True,
++                      partial_child_work_may_be_unknown=True,
++                      cleanup_signal_skipped=True,
++                      cleanup_signal_skip_reason=('ECHILD_UNREAPED_OWNERSHIP_LOST' if no_child
++                                                  else 'INITIAL_WAIT4_FAILED'),
++                      hard_termination_confirmed=False)
++        return
+     if not result.get('child_terminal_received'):
+         try:
+             result['cleanup_kill_attempted'] += 1
+
+--- owned_child_once.py
++++ owned_child_once_v2.py
+@@ -1,4 +1,4 @@
+-"""One local owned Python child; existing wait4 cleanup provides terminal and cost."""
++"""One owned child; atomic wait4 observation and signal-masked final cleanup."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -160,10 +160,15 @@
+         deadline = child_scope_start + profile["wall"]
+         poll_cap = profile["wall"] * 50 + 100
+         while time.monotonic() < deadline and result["wait4_poll_attempts"] < poll_cap:
+-            result["wait4_poll_attempts"] += 1
+-            waited = os.wait4(process.pid, os.WNOHANG)
+-            result["wait4_poll_returns"] += 1
+-            if cleanup.observe_terminal(process, result, waited, "normal_bounded_wait4"):
++            previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM, signal.SIGINT})
++            try:
++                result["wait4_poll_attempts"] += 1
++                waited = os.wait4(process.pid, os.WNOHANG)
++                result["wait4_poll_returns"] += 1
++                terminal = cleanup.observe_terminal(process, result, waited, "normal_bounded_wait4")
++            finally:
++                signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
++            if terminal:
+                 break
+             time.sleep(min(0.05, max(0.0, deadline - time.monotonic())))
+         if not result["child_terminal_received"]:
+@@ -173,36 +178,40 @@
+         result["status"] = "LAUNCH_OR_WAIT_FAILED"
+         result["error"] = {"type": type(error).__name__, "message": str(error)[:1000]}
+     finally:
++        cleanup_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM, signal.SIGINT})
+         signal.alarm(0)
+-        cleanup.cleanup_child(process, result)
+-        usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+-        cleanup.finalize_cost(process, result, usage_before, usage_after,
+-                              time.monotonic() - child_scope_start)
+-        if result["launch_attempts"] and process is None:
+-            result.update(status="UNKNOWN_LAUNCH_NO_OWNED_HANDLE", terminal_unknown=True,
+-                          complete_child_cost_available=False, whole_child_tree_cpu_seconds=None,
+-                          waited_process_peak_rss_kib=None)
+-        for fd in (stdout_fd, stderr_fd):
+-            if fd is not None:
+-                os.fsync(fd)
+-                os.close(fd)
+         try:
+-            for label, item in files.items():
+-                _raw, identity = io.read_pinned(item["path"], item["sha256"], item["cap"])
+-                if identity != item["identity"]:
+-                    raise ValueError("BOOKEND_IDENTITY_CHANGED_" + label)
+-            result["source_bookends_verified"] = len(files) == 5
+-        except Exception as error:
+-            result["status"] = "SOURCE_BOOKEND_FAILED"
+-            result["bookend_error"] = {"type": type(error).__name__, "message": str(error)[:1000]}
+-        result["pinned_files"] = files
+-        result["launcher_wall_to_result_assembly_seconds"] = time.monotonic() - start
+-        result["final_launcher_write_and_exit_excluded"] = True
+-        try:
+-            io.put_once(directory, "OWNED_CHILD_RESULT.json", io.encode(result))
+-            os.fsync(directory)
++            cleanup.cleanup_child(process, result)
++            usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
++            cleanup.finalize_cost(process, result, usage_before, usage_after,
++                                  time.monotonic() - child_scope_start)
++            if result["launch_attempts"] and process is None:
++                result.update(status="UNKNOWN_LAUNCH_NO_OWNED_HANDLE", terminal_unknown=True,
++                              complete_child_cost_available=False, whole_child_tree_cpu_seconds=None,
++                              waited_process_peak_rss_kib=None)
++            for fd in (stdout_fd, stderr_fd):
++                if fd is not None:
++                    os.fsync(fd)
++                    os.close(fd)
++            try:
++                for label, item in files.items():
++                    _raw, identity = io.read_pinned(item["path"], item["sha256"], item["cap"])
++                    if identity != item["identity"]:
++                        raise ValueError("BOOKEND_IDENTITY_CHANGED_" + label)
++                result["source_bookends_verified"] = len(files) == 5
++            except Exception as error:
++                result["status"] = "SOURCE_BOOKEND_FAILED"
++                result["bookend_error"] = {"type": type(error).__name__, "message": str(error)[:1000]}
++            result["pinned_files"] = files
++            result["launcher_wall_to_result_assembly_seconds"] = time.monotonic() - start
++            result["final_launcher_write_and_exit_excluded"] = True
++            try:
++                io.put_once(directory, "OWNED_CHILD_RESULT.json", io.encode(result))
++                os.fsync(directory)
++            finally:
++                os.close(directory)
+         finally:
+-            os.close(directory)
++            signal.pthread_sigmask(signal.SIG_SETMASK, cleanup_mask)
+     print(json.dumps({"run_id": args.run_id, "status": result["status"],
+                       "child_terminal_received": result["child_terminal_received"],
+                       "complete_child_cost_available": result["complete_child_cost_available"]},
