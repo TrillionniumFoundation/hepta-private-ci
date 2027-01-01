@@ -133,7 +133,6 @@ pub struct NativeTurnObservationOwnerV1 {
     objective_input_owner: Option<Arc<AgentdObjectiveInputOwnerV1>>,
 }
 
-
 /// Retains the already-existing payload and observed event until durable settle.
 /// The optional bounded intelligence link was frozen at the actual dispatch ACK.
 pub(super) struct PendingNativeTurn {
@@ -320,7 +319,12 @@ impl NativeTurnObservationOwnerV1 {
         let payload_bytes = pending
             .payload
             .len()
-            .checked_add(pending.intelligence_source.as_ref().map_or(0, |source| source.payload.len()))
+            .checked_add(
+                pending
+                    .intelligence_source
+                    .as_ref()
+                    .map_or(0, |source| source.payload.len()),
+            )
             .and_then(|bytes| bytes.checked_add(historical_bytes))
             .ok_or("native capture retained payload length overflow")?;
         let Some(maximum) = state.capture_budget(payload_bytes)? else {

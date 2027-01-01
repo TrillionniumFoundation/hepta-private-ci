@@ -5,11 +5,11 @@ use codex_hepta_agentd::AgentdIdentity;
 use codex_hepta_agentd::AgentdIntelligenceInvocationProviderV1;
 use codex_hepta_agentd::AgentdIntelligenceInvocationV1;
 use codex_hepta_agentd::AgentdIntelligenceInvocationV2;
-use codex_hepta_agentd::AgentdPublishedObjectiveInputV1;
 use codex_hepta_agentd::AgentdMemoryCellClockV1;
 use codex_hepta_agentd::AgentdMemoryCellOpenModeV1;
 use codex_hepta_agentd::AgentdMemoryCellPlanV1;
 use codex_hepta_agentd::AgentdMemoryCellRunV1;
+use codex_hepta_agentd::AgentdPublishedObjectiveInputV1;
 use codex_hepta_agentd::AgentdSelectedMemoryCellV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_intelligence::build_legal_candidates;
@@ -121,7 +121,8 @@ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocation
         objective: &AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         self.build_legacy_with(identity, objective.record(), || {
-            self.delegate.build_from_published_objective(identity, objective)
+            self.delegate
+                .build_from_published_objective(identity, objective)
         })
     }
 
@@ -131,7 +132,10 @@ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocation
         objective: &AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV2, AgentdError> {
         self.build_legacy_with(identity, objective.record(), || {
-            match self.delegate.build_with_owner_sources(identity, objective)? {
+            match self
+                .delegate
+                .build_with_owner_sources(identity, objective)?
+            {
                 AgentdIntelligenceInvocationV2::Legacy(value) => Ok(*value),
                 AgentdIntelligenceInvocationV2::CurrentMemory(_)
                 | AgentdIntelligenceInvocationV2::CurrentMemoryContext(_) => Err(failure(

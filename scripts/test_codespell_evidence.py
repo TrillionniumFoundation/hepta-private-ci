@@ -493,5 +493,122 @@ class CurrentScanReviewTests(unittest.TestCase):
                 self.load_changed(value)
 
 
+class C35ScanReviewTests(unittest.TestCase):
+    def data(self):
+        return Path(__file__).with_name("codespell_c35_scan_review.json").read_bytes()
+
+    def load_changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_c35_review(data, hashlib.sha256(data).hexdigest())
+
+    def test_c35_review_is_separate_from_the_unchanged_original_scope(self):
+        original = gate.load_current_review(
+            Path(__file__).with_name("codespell_current_scan_review.json").read_bytes(),
+            gate.CURRENT_REVIEW_DIGEST,
+        )
+        added = gate.load_c35_review(self.data(), gate.C35_REVIEW_DIGEST)
+        self.assertEqual(len({path for path, _, _ in original[1]}), 29)
+        self.assertEqual(sum(original[1].values()), 130)
+        self.assertEqual(sum(original[2].values()), 3)
+        self.assertEqual(len({path for path, _, _ in added[1]}), 115)
+        self.assertEqual(sum(added[1].values()), 428)
+        self.assertEqual(sum(added[2].values()), 13)
+        combined = gate.combine_current_reviews(original, added)
+        self.assertEqual(sum(combined[1].values()), 558)
+        self.assertEqual(sum(combined[2].values()), 16)
+        self.assertEqual(sum(original[1].values()), 130)
+        self.assertEqual(sum(added[1].values()), 428)
+
+    def test_c35_digest_source_and_configuration_are_required(self):
+        with self.assertRaisesRegex(ValueError, "C35 scan review changed"):
+            gate.load_c35_review(self.data() + b" ", gate.C35_REVIEW_DIGEST)
+        for change in ("source", "state", "scanner", "configuration"):
+            value = json.loads(self.data())
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "state":
+                value["review_state"] = "proposal"
+            elif change == "scanner":
+                value["scanner_version"] = "0.0.0"
+            else:
+                del value["configuration"][".codespell-exclude-lines"]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_c35_diagnostic_scope_rejects_missing_extra_and_duplicate_findings(self):
+        for change in ("missing file", "missing finding", "extra finding", "duplicate"):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "missing finding":
+                value["entries"][0]["diagnostics"].pop()
+            elif change == "extra finding":
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            else:
+                value["entries"][1] = dict(value["entries"][0])
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_c35_diagnostic_coordinates_and_review_basis_are_checked(self):
+        for change in ("path", "line", "count", "digest", "duplicate", "basis"):
+            value = json.loads(self.data())
+            entry = value["entries"][0]
+            if change == "path":
+                entry["path"] = "../outside.txt"
+            elif change == "duplicate":
+                entry["diagnostics"].append(dict(entry["diagnostics"][0]))
+            elif change == "basis":
+                entry["review_basis"] = "ignore all"
+            else:
+                key = "diagnostic_sha256" if change == "digest" else change
+                entry["diagnostics"][0][key] = "invalid" if change == "digest" else True
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_c35_encoding_warnings_remain_exact_and_source_bound(self):
+        for change in ("bytes", "count", "duplicate", "missing", "encoding"):
+            value = json.loads(self.data())
+            warnings = value["existing_encoding_warnings"]
+            if change == "missing":
+                warnings.pop()
+            elif change == "duplicate":
+                warnings[1] = dict(warnings[0])
+            elif change == "count":
+                warnings[0]["count"] = 2
+            elif change == "encoding":
+                warnings[0]["to_encoding"] = "utf-16"
+            else:
+                paths = {entry["path"] for entry in value["entries"]}
+                warning = next(entry for entry in warnings if entry["path"] in paths)
+                warning["blob"] = "0" * 40
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_reviews_cannot_overlap_or_disagree_about_configuration(self):
+        for change in ("source", "configuration", "diagnostic", "warning"):
+            original = gate.load_current_review(
+                Path(__file__)
+                .with_name("codespell_current_scan_review.json")
+                .read_bytes(),
+                gate.CURRENT_REVIEW_DIGEST,
+            )
+            files, expected, warnings = gate.load_c35_review(
+                self.data(), gate.C35_REVIEW_DIGEST
+            )
+            if change == "source":
+                path = next(p for p in original[0] if not p.startswith(".codespell"))
+                files[path] = original[0][path]
+            elif change == "configuration":
+                files[".codespellrc"] = "0" * 40
+            elif change == "diagnostic":
+                key = next(iter(original[1]))
+                expected[key] = 1
+            else:
+                path = next(iter(original[2]))
+                warnings[path] = 1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.combine_current_reviews(original, (files, expected, warnings))
+
+
 if __name__ == "__main__":
     unittest.main()

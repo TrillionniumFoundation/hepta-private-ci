@@ -223,8 +223,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         invocation_budget: Option<AgentdInvocationBudgetV1>,
         memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
     ) -> Result<AgentdCanonicalOwnerResultV1, AgentdIntelligenceProductError> {
-        if memory_cells.is_some()
-            && !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_))
+        if memory_cells.is_some() && !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_))
         {
             return Err(AgentdIntelligenceProductError::CurrentNeuron(
                 AgentdMemoryNeuronErrorV1::RunBinding,

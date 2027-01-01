@@ -11,12 +11,20 @@ use crate::intuition_policy::shared_terminal_runtime_tests::support as native;
 use codex_hepta_learning_ledger::DurableLedgerError;
 use codex_hepta_learning_ledger::ProductionLedgerError;
 
+fn parameter_bytes(files: &RuntimeFiles) -> (Vec<u8>, Vec<u8>) {
+    (
+        fs::read(&files.parameter_registry).expect("registry"),
+        fs::read(&files.parameter_anchor).expect("anchor"),
+    )
+}
+
 fn proposal_fixture(
     root: &Path,
 ) -> (
     RuntimeFiles,
     ParameterPlasticityProductRequestV1,
     SharedTerminalParameterPlasticityV1,
+    (Vec<u8>, Vec<u8>),
 ) {
     let files = runtime_files(root);
     let objective = digest("plasticity-objective");
@@ -40,13 +48,25 @@ fn proposal_fixture(
         32,
     )
     .expect("original proposal writer and independent anchor");
+    // Snapshot the complete original files between owner lifetimes. Windows
+    // excludes reads through another handle while these owners hold their locks.
+    drop(writer);
+    drop(anchor);
+    let before = parameter_bytes(&files);
+    let (writer, anchor) = crate::plasticity_host::resume_agentd_plasticity_writer_v1(
+        existing_file(&files.parameter_registry),
+        existing_file(&files.parameter_anchor),
+        digest("shared-parameter-scope"),
+        32,
+    )
+    .expect("resume the same unacknowledged fixture generation");
     let resources = SharedTerminalParameterPlasticityV1::new(
         Box::new(resolver(&sources)),
         sources.owner_policy,
         writer,
         anchor,
     );
-    (files, request, resources)
+    (files, request, resources, before)
 }
 
 #[tokio::test]
@@ -54,7 +74,7 @@ async fn shared_parameter_producer_uses_live_witness_and_artifact_owner() {
     for mode in [native::WitnessMode::Writable, native::WitnessMode::ReadOnly] {
         let read_only = matches!(mode, native::WitnessMode::ReadOnly);
         let input_root = tempfile::tempdir().expect("input root");
-        let (files, request, resources) = proposal_fixture(input_root.path());
+        let (files, request, resources, proposal_before) = proposal_fixture(input_root.path());
         let mut fixture = native::Fixture::with_bootstrap(mode, |bootstrap| {
             bootstrap
                 .with_parameter_plasticity(resources)
@@ -69,10 +89,6 @@ async fn shared_parameter_producer_uses_live_witness_and_artifact_owner() {
                 .await,
             Err(crate::PlasticityRuntimeCallErrorV1::Closed)
         ));
-        let proposal_before = (
-            fs::read(&files.parameter_registry).expect("registry"),
-            fs::read(&files.parameter_anchor).expect("anchor"),
-        );
         let task = fixture.start();
         let decision = native::decision("shared-parameter");
         let evidence = fixture.signing.sign(
@@ -131,22 +147,17 @@ async fn shared_parameter_producer_uses_live_witness_and_artifact_owner() {
             panic!("snapshot")
         };
         assert_eq!(after, before);
-        assert_eq!(
-            (
-                fs::read(&files.parameter_registry).expect("registry"),
-                fs::read(&files.parameter_anchor).expect("anchor"),
-            ),
-            proposal_before
-        );
         fixture.cancellation.cancel();
         task.await.expect("join").expect("shutdown");
+        drop(fixture);
+        assert_eq!(parameter_bytes(&files), proposal_before);
     }
 }
 
 #[tokio::test]
 async fn shared_parameter_bounds_reject_before_an_unstarted_queue() {
     let root = tempfile::tempdir().expect("input root");
-    let (_, mut request, resources) = proposal_fixture(root.path());
+    let (_, mut request, resources, _) = proposal_fixture(root.path());
     let fixture = native::Fixture::with_bootstrap(native::WitnessMode::Writable, |bootstrap| {
         bootstrap
             .with_parameter_plasticity(resources)

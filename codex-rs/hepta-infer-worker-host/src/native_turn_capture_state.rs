@@ -195,7 +195,15 @@ impl CapturedTurns {
             candidate.intelligence_source.as_ref(),
             candidate.canonical_history.as_ref(),
         );
-        let new = [prefix[0], prefix[1], prefix[2], prefix[3], prefix[4], candidate.terminal, candidate.output];
+        let new = [
+            prefix[0],
+            prefix[1],
+            prefix[2],
+            prefix[3],
+            prefix[4],
+            candidate.terminal,
+            candidate.output,
+        ];
         let lengths = [
             prefix.iter().map(|bytes| bytes.len()).sum::<usize>(),
             candidate.terminal.len(),
@@ -222,7 +230,15 @@ impl CapturedTurns {
                 value.intelligence_source.as_ref(),
                 value.canonical_history.as_ref(),
             );
-            let old = [prefix[0], prefix[1], prefix[2], prefix[3], prefix[4], value.terminal_payload(), value.output_payload()];
+            let old = [
+                prefix[0],
+                prefix[1],
+                prefix[2],
+                prefix[3],
+                prefix[4],
+                value.terminal_payload(),
+                value.output_payload(),
+            ];
             let lengths = [
                 prefix.iter().map(|bytes| bytes.len()).sum::<usize>(),
                 value.terminal_payload().len(),

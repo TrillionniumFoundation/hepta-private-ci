@@ -185,15 +185,19 @@ jobs:
               if "hia-native" not in features[package]:
                   raise ValueError("bridge omitted native owner feature: " + package)
           expected = {
-              "binary64-affine", "default", "hia-native", "memory-cell-q12",
-              "ndu-aggregation", "ndu-candidate-admission", "ndu-pareto",
+              "binary64-affine", "default", "hia-native", "joint-action-table-owner",
+              "memory-cell-q12",
+              "ndu-aggregation", "ndu-candidate-admission", "ndu-coefficient-profile",
+              "ndu-pareto",
               "ndu-preference", "ndu-recursive", "ndu-scalarization",
               "neuron-calibration", "neuron-calibration-profile", "neuron-f32-q24",
-              "neuron-f32le-q24", "neuron-interval-plan", "neuron-output-plan",
+              "neuron-f32le-q24", "neuron-interval-plan", "neuron-multimodal-affine",
+              "neuron-output-plan",
               "neuron-plasticity", "neuron-runtime-config", "neuron-sparse",
               "neuron-temporal-credit", "neuron-temporal-trace", "neuron-tick-input",
               "numeric-rescale", "tabular-cell-bounds", "tabular-grid-lookup",
               "tabular-statistics", "types-fixed", "types-identity",
+              "world-model-probabilities",
           }
           if features["codex-utils-hia-native"] != expected:
               raise ValueError("bridge native module closure changed and requires review")

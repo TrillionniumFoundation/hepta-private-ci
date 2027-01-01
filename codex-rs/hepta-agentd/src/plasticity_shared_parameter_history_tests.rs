@@ -15,6 +15,7 @@ fn seeded_history(
     RuntimeFiles,
     ParameterPlasticityProductReceiptV1,
     SharedTerminalParameterPlasticityV1,
+    (Vec<u8>, Vec<u8>),
 ) {
     let files = runtime_files(root);
     let objective = digest("plasticity-objective");
@@ -55,23 +56,32 @@ fn seeded_history(
         receipt.disposition,
         ParameterPlasticityDispositionV1::NoAdmissibleUpdate
     );
+    // Retain the exact bytes only after closing these original owner handles,
+    // then reopen against the independently committed anchor without a new fence.
+    drop(writer);
+    drop(anchor);
+    let before = parameter_bytes(&files);
+    let (writer, anchor) = reopen_agentd_plasticity_writer_v1(
+        existing_file(&files.parameter_registry),
+        existing_file(&files.parameter_anchor),
+        digest("shared-parameter-scope"),
+        32,
+    )
+    .expect("reopen the same acknowledged fixture generation");
     let resources = SharedTerminalParameterPlasticityV1::new(
         Box::new(resolver(&sources)),
         sources.owner_policy,
         writer,
         configure_anchor(anchor),
     );
-    (files, receipt, resources)
+    (files, receipt, resources, before)
 }
 
 #[tokio::test]
 async fn shared_parameter_history_reads_original_frame_after_live_ledger_advance() {
     let input_root = tempfile::tempdir().expect("input root");
-    let (files, original, resources) = seeded_history(input_root.path(), std::convert::identity);
-    let before = (
-        fs::read(&files.parameter_registry).expect("registry"),
-        fs::read(&files.parameter_anchor).expect("anchor"),
-    );
+    let (files, original, resources, before) =
+        seeded_history(input_root.path(), std::convert::identity);
     let mut fixture = native::Fixture::with_bootstrap(native::WitnessMode::Writable, |bootstrap| {
         bootstrap
             .with_parameter_plasticity(resources)
@@ -138,22 +148,17 @@ async fn shared_parameter_history_reads_original_frame_after_live_ledger_advance
             .expect("missing history"),
         Reply::HistoricalParameter(None)
     ));
-    assert_eq!(
-        (
-            fs::read(&files.parameter_registry).expect("registry"),
-            fs::read(&files.parameter_anchor).expect("anchor")
-        ),
-        before
-    );
     fixture.cancellation.cancel();
     task.await.expect("join owner").expect("clean shutdown");
+    drop(fixture);
+    assert_eq!(parameter_bytes(&files), before);
 }
 
 #[tokio::test]
 async fn shared_parameter_history_rejects_matching_anchor_from_other_scope_or_fence() {
     for scope in [digest("other-scope"), digest("shared-parameter-scope")] {
         let root = tempfile::tempdir().expect("input root");
-        let (_, original, resources) = seeded_history(root.path(), |original_anchor| {
+        let (_, original, resources, _) = seeded_history(root.path(), |original_anchor| {
             let anchor = original_anchor.anchor().expect("committed original anchor");
             let mut replacement = AgentdPlasticityAnchorStoreV1::open(
                 new_file(&root.path().join("wrong-context-anchor")),

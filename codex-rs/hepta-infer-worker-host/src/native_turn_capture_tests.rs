@@ -246,7 +246,9 @@ fn capture_replay_retains_exact_payload_arcs_and_rejects_changed_output() {
     )
     .unwrap();
     let (first, output) = pending();
-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    owner
+        .publish(&config, "message-a", first, &settled(&output).control)
+        .unwrap();
     let captured = owner.get("message-a").unwrap().unwrap();
     let (again, same_output) = pending();
     owner
@@ -270,7 +272,12 @@ fn capture_replay_retains_exact_payload_arcs_and_rejects_changed_output() {
     changed_output.output.push_str(" changed");
     assert!(
         owner
-            .publish(&config, "message-a", changed, &settled(&changed_output).control)
+            .publish(
+                &config,
+                "message-a",
+                changed,
+                &settled(&changed_output).control
+            )
             .is_err()
     );
     assert_eq!(owner.capacity_refusals().unwrap(), 0);
@@ -368,7 +375,9 @@ fn capture_one_shared_owner_serializes_concurrent_replays_gets_and_take() {
         .unwrap(),
     );
     let (first, output) = pending();
-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    owner
+        .publish(&config, "message-a", first, &settled(&output).control)
+        .unwrap();
     let before = owner.get("message-a").unwrap().unwrap();
     let threads: Vec<_> = (0..8)
         .map(|_| {
@@ -377,7 +386,12 @@ fn capture_one_shared_owner_serializes_concurrent_replays_gets_and_take() {
                 for _ in 0..8 {
                     let (replay, output) = pending();
                     owner
-                        .publish(&self::config(), "message-a", replay, &settled(&output).control)
+                        .publish(
+                            &self::config(),
+                            "message-a",
+                            replay,
+                            &settled(&output).control,
+                        )
                         .unwrap();
                     assert!(owner.get("message-a").unwrap().is_some());
                 }
@@ -415,7 +429,9 @@ fn capture_large_replay_uses_complete_payloads_beyond_generic_buffer_capacity() 
     // Its complete serialized NativeRunOutput still exceeds the generic 1 MiB
     // buffer, preserving this capture-state regression without bypassing settle.
     output.output = "x".repeat(1024 * 1024);
-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    owner
+        .publish(&config, "message-a", first, &settled(&output).control)
+        .unwrap();
     let captured = owner.get("message-a").unwrap().unwrap();
     assert!(captured.output_payload().len() > 1024 * 1024);
     let (replay, _) = pending();

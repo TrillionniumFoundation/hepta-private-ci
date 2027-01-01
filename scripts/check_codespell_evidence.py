@@ -33,6 +33,9 @@ CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
     "e208498f3e66618ca5094f89a6a97d8865dd5138d1c97ed839bc3224d265e883"
 )
+C35_REVIEW_PATH = "scripts/codespell_c35_scan_review.json"
+C35_REVIEW_COMMIT = "c35d156a427628d229815809c625285c86841741"
+C35_REVIEW_DIGEST = "c8499d40baaf13011d72c96a9127d119c164edc6f6358c3a7a2014433898a343"
 SKIP = (
     "./.git,"
     "./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,"
@@ -240,6 +243,109 @@ def load_current_review(data, expected_digest):
     return files, expected, warnings
 
 
+def load_c35_review(data, expected_digest):
+    """Load the separately reviewed, fixed C35 source and diagnostic additions."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("C35 scan review changed")
+    review = json.loads(data)
+    if (
+        review.get("schema") != 1
+        or review.get("review_state") != "task-authorized-c35-current-scan-review"
+        or review.get("source_commit") != C35_REVIEW_COMMIT
+        or review.get("scanner_version") != SCANNER_VERSION
+    ):
+        raise ValueError("unreviewed C35 source or scanner identity")
+    configuration = review["configuration"]
+    if set(configuration) != {
+        ".codespellrc",
+        ".codespellignore",
+        ".codespell-exclude-lines",
+    } or any(
+        not isinstance(blob, str) or not HEX40.fullmatch(blob)
+        for blob in configuration.values()
+    ):
+        raise ValueError("incomplete C35 scanner configuration")
+    files = dict(configuration)
+    expected = Counter()
+    paths = set()
+    for entry in review["entries"]:
+        path = canonical_path(entry["path"])
+        blob = entry["blob"]
+        if (
+            path in files
+            or not isinstance(blob, str)
+            or not HEX40.fullmatch(blob)
+            or entry.get("review_basis")
+            not in {
+                "preserved binary evidence",
+                "encoded source payload",
+                "mathematical identifier or published author address",
+                "technical terminology in a frozen protocol",
+            }
+            or not entry["diagnostics"]
+        ):
+            raise ValueError("duplicate or invalid C35 review file")
+        files[path] = blob
+        paths.add(path)
+        for item in entry["diagnostics"]:
+            line, digest, count = (
+                item["line"],
+                item["diagnostic_sha256"],
+                item["count"],
+            )
+            key = (path, line, digest)
+            if (
+                type(line) is not int
+                or line < 1
+                or not isinstance(digest, str)
+                or not HEX64.fullmatch(digest)
+                or type(count) is not int
+                or count < 1
+                or key in expected
+            ):
+                raise ValueError("invalid or duplicate C35 diagnostic")
+            expected[key] = count
+    if len(paths) != 115 or sum(expected.values()) != 428:
+        raise ValueError("C35 review scope must remain 115 files and 428 findings")
+    warnings = Counter()
+    for entry in review["existing_encoding_warnings"]:
+        path = canonical_path(entry["path"])
+        blob = entry["blob"]
+        if (
+            path in warnings
+            or (path in files and files[path] != blob)
+            or not isinstance(blob, str)
+            or not HEX40.fullmatch(blob)
+            or entry["from_encoding"] != "utf-8"
+            or entry["to_encoding"] != "iso-8859-1"
+            or type(entry["count"]) is not int
+            or entry["count"] != 1
+        ):
+            raise ValueError("invalid C35 scanner warning")
+        files[path] = blob
+        warnings[path] = 1
+    if len(warnings) != 13:
+        raise ValueError("C35 encoding fallback scope must remain 13 files")
+    return files, expected, warnings
+
+
+def combine_current_reviews(original, additions):
+    """Require matching configuration and disjoint exact diagnostic scopes."""
+    files, expected, warnings = original
+    added_files, added_expected, added_warnings = additions
+    shared = files.keys() & added_files.keys()
+    if shared != {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}:
+        raise ValueError("current review source scopes overlap")
+    if any(files[path] != added_files[path] for path in shared):
+        raise ValueError("current review configurations differ")
+    if (
+        expected.keys() & added_expected.keys()
+        or warnings.keys() & added_warnings.keys()
+    ):
+        raise ValueError("current review diagnostic or warning scopes overlap")
+    return files | added_files, expected + added_expected, warnings + added_warnings
+
+
 def load_frozen_addendum(data, expected_digest):
     """Keep later frozen evidence separate from the original 220 findings."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -431,6 +537,12 @@ def main():
             current_path.read_bytes(), CURRENT_REVIEW_DIGEST
         )
         current_blob = actual_blob(root, CURRENT_REVIEW_PATH)
+        c35_path = root / C35_REVIEW_PATH
+        c35_review = load_c35_review(c35_path.read_bytes(), C35_REVIEW_DIGEST)
+        c35_blob = actual_blob(root, C35_REVIEW_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), c35_review
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -504,8 +616,11 @@ def main():
             raise ValueError("frozen evidence addendum changed during scan")
         if actual_blob(root, CURRENT_REVIEW_PATH) != current_blob:
             raise ValueError("current scan review changed during scan")
+        if actual_blob(root, C35_REVIEW_PATH) != c35_blob:
+            raise ValueError("C35 scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
+        load_c35_review(c35_path.read_bytes(), C35_REVIEW_DIGEST)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
@@ -516,9 +631,10 @@ def main():
             "reviewed source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
-            "The current full-repository scan matches exactly 130 diagnostics "
-            "and 3 encoding warnings, with all configuration and exact-line "
-            "exclusions bound to their reviewed bytes. "
+            "The current full-repository scan matches the original 130 diagnostics "
+            "and 3 encoding warnings plus the separate C35 review of exactly "
+            "428 diagnostics and 13 encoding warnings. All configuration and "
+            "exact-line exclusions remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )
         return 0

@@ -164,10 +164,18 @@ pub(crate) fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
             if e.file_type().expect("type").is_dir() {
                 walk(root, &p, result);
             } else {
-                result.insert(
-                    p.strip_prefix(root).expect("owned").to_path_buf(),
-                    std::fs::read(p).expect("bytes"),
-                );
+                let relative = p.strip_prefix(root).expect("owned").to_path_buf();
+                let bytes = if relative == Path::new("writer/owner.lock") {
+                    // This sole-writer fence has no payload. Preserve its entry
+                    // and verify exact emptiness without a competing range read.
+                    let metadata = std::fs::symlink_metadata(&p).expect("owner fence metadata");
+                    assert!(metadata.is_file() && !metadata.file_type().is_symlink());
+                    assert_eq!(metadata.len(), 0, "fixture owner fence must remain empty");
+                    Vec::new()
+                } else {
+                    std::fs::read(p).expect("bytes")
+                };
+                result.insert(relative, bytes);
             }
         }
     }

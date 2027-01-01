@@ -758,7 +758,11 @@ impl AgentdState {
         let record = objective.record();
         self.require_current_run_start(record)?;
         let (invocation, memory_cells, budget) = runner
-            .build_invocation_with_cells_from_published(&self.identity, objective, Arc::clone(provider))
+            .build_invocation_with_cells_from_published(
+                &self.identity,
+                objective,
+                Arc::clone(provider),
+            )
             .await?;
         self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;

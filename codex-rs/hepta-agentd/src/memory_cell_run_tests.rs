@@ -264,7 +264,12 @@ async fn selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owne
             .expect("evaluation trust");
         let expected_request = value.inputs.intuition_request.clone();
         let outcome = runner
-            .prepare_selected_cells_for_run_start(&case.record, value.request, value.inputs, Some(run.clone()))
+            .prepare_selected_cells_for_run_start(
+                &case.record,
+                value.request,
+                value.inputs,
+                Some(run.clone()),
+            )
             .await;
         if stale {
             assert!(outcome.is_err());
@@ -272,9 +277,7 @@ async fn selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owne
         } else {
             let result = outcome.expect("original seven-owner path");
             assert_eq!(result.intuition_request, Some(expected_request));
-            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) =
-                result.outcome
-            else {
+            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = result.outcome else {
                 panic!("expected original ready envelope");
             };
             assert_eq!(case.calls[0].load(Ordering::SeqCst), 1);
@@ -398,7 +401,6 @@ fn selected_memory_binds_legal_support_at_invocation_and_port() {
 
 #[path = "memory_cell_run_observation_tests.rs"]
 mod observation_tests;
-
 
 #[test]
 fn selected_cells_and_current_memory_port_refuse_before_either_source_is_consumed() {

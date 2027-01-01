@@ -133,11 +133,17 @@ impl Packet {
         workspace: &[u8],
     ) -> Result<Reply, CartError> {
         let read = |offset: usize| -> u64 {
-            u64::from_le_bytes(bytes[offset..offset + 8].try_into().expect("fixed reply word"))
+            u64::from_le_bytes(
+                bytes[offset..offset + 8]
+                    .try_into()
+                    .expect("fixed reply word"),
+            )
         };
         let source_word = |offset: usize| -> u64 {
             u64::from_le_bytes(
-                self.bytes[offset..offset + 8].try_into().expect("fixed source word"),
+                self.bytes[offset..offset + 8]
+                    .try_into()
+                    .expect("fixed source word"),
             )
         };
         if used != REPLY_BYTES as u32
@@ -197,10 +203,11 @@ impl Packet {
                         && match self.operation {
                             Operation::Emergency => values[3] == 1,
                             Operation::Command => {
-                                values[3] == u64::from(
-                                    source_word(/*offset*/ 240) == 1
-                                        || source_word(/*offset*/ 256) == 1,
-                                )
+                                values[3]
+                                    == u64::from(
+                                        source_word(/*offset*/ 240) == 1
+                                            || source_word(/*offset*/ 256) == 1,
+                                    )
                             }
                             _ => false,
                         }
@@ -208,8 +215,8 @@ impl Packet {
                 Operation::Advance => {
                     let position = i64::from_le_bytes(values[0].to_le_bytes());
                     let velocity = i64::from_le_bytes(values[1].to_le_bytes());
-                    let stopped = source_word(/*offset*/ 272) == 1
-                        || source_word(/*offset*/ 360) == 1;
+                    let stopped =
+                        source_word(/*offset*/ 272) == 1 || source_word(/*offset*/ 360) == 1;
                     position.unsigned_abs() <= CART_Q24_SCALE as u64
                         && velocity.unsigned_abs() <= CART_Q24_SCALE as u64
                         && {
@@ -219,7 +226,8 @@ impl Packet {
                             100 * position * scale + 25 * velocity * velocity + velocity * scale
                                 <= 100 * scale * scale
                         }
-                        && Some(values[2]) == source_word(/*offset*/ 264).checked_add(/*rhs*/ 1)
+                        && Some(values[2])
+                            == source_word(/*offset*/ 264).checked_add(/*rhs*/ 1)
                         && values[3] == u64::from(stopped)
                 }
                 Operation::ValidateState

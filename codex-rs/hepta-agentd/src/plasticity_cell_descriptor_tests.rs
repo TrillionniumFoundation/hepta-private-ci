@@ -119,6 +119,8 @@ fn json_roundtrip_reopens_original_owner_and_exact_old_action_without_inference(
             .expect("re-read original owner"),
         expected
     );
+    // The original owner has finished; release its OS locks before path reads.
+    drop(recovered);
     assert_eq!(source_bytes(&descriptor), before);
 }
 
@@ -277,6 +279,7 @@ fn json_bootstrap_cell_branch_resolves_original_parameter_signal_after_later_act
     ));
     assert!(resolver.resolve(&substituted).is_err());
     assert_eq!(decoded.paths().len(), 2);
+    drop(resolver);
     assert_eq!(source_bytes(&descriptor), bytes);
 }
 

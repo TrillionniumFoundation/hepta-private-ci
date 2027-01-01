@@ -3,6 +3,13 @@ use super::super::cli::AuthoredOperation;
 use super::super::cli::Invocation;
 use super::super::cli::parse;
 
+// Windows absolute paths require a drive as well as a root.
+const ABSOLUTE_PUBLICATION_CONFIG: &str = if cfg!(windows) {
+    r"C:\hepta-qualification\authored.json"
+} else {
+    "/tmp/authored.json"
+};
+
 #[test]
 fn authored_cli_profiles_are_explicit_and_cannot_mix_with_query_or_model_dispatch() {
     for (profile, expected) in [
@@ -16,7 +23,7 @@ fn authored_cli_profiles_are_explicit_and_cannot_mix_with_query_or_model_dispatc
             "--profile".into(),
             profile.into(),
             "--publication-config".into(),
-            "/tmp/authored.json".into(),
+            ABSOLUTE_PUBLICATION_CONFIG.into(),
             "--publication-config-digest".into(),
             "01".repeat(32),
         ];
@@ -30,7 +37,7 @@ fn authored_cli_profiles_are_explicit_and_cannot_mix_with_query_or_model_dispatc
             vec!["--state", "3"],
             vec!["--profile", "hcsn-lattice-query"],
             vec!["--profile", "hcsn-authored-publication-history"],
-            vec!["--publication-config", "/tmp/another.json"],
+            vec!["--publication-config", ABSOLUTE_PUBLICATION_CONFIG],
         ] {
             let mut changed = args.clone();
             changed.extend(extra.into_iter().map(str::to_owned));

@@ -32,6 +32,8 @@ codex_rust_crate(
 # their existing unit library, retaining this package's empty Bazel feature set.
 _AGENTD_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+    "//codex-rs/hepta-intelligence": "//codex-rs/hepta-intelligence:hepta-intelligence-test-lib",
+    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
 }
 
 rust_library(
