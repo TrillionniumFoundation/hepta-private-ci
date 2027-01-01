@@ -3,6 +3,8 @@ use std::time::Duration;
 
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
+use tokio::io::AsyncSeekExt;
+use tokio::io::AsyncWriteExt;
 
 use codex_app_server_transport::REMOTE_CONTROL_DISABLED_ENV_VAR;
 
@@ -11,6 +13,8 @@ use super::PidCommandKind;
 use super::PidFileState;
 use super::PidLogTail;
 use super::PidRecord;
+use super::STDERR_LOG_TAIL_BYTES;
+use super::read_log_tail_from_file;
 use super::read_process_start_time;
 use super::read_stderr_log_tail;
 use super::stderr_log_file_for_pid_file;
@@ -253,5 +257,85 @@ async fn read_stderr_log_tail_returns_recent_complete_lines() {
             path: log_file,
             contents: "recent error\nusage".to_string(),
         })
+    );
+}
+
+#[tokio::test]
+async fn read_log_tail_stops_at_observed_end_after_append() {
+    for (contents, expected) in [
+        ("observed error".to_string(), "observed error"),
+        (
+            format!("{}\nrecent error\nusage", "x".repeat(/*n*/ 4100)),
+            "recent error\nusage",
+        ),
+    ] {
+        let temp_dir = TempDir::new().expect("temp dir");
+        let log_file = temp_dir.path().join("app-server.stderr.log");
+        tokio::fs::write(&log_file, contents)
+            .await
+            .expect("write observed log");
+        let mut file = tokio::fs::File::open(&log_file)
+            .await
+            .expect("open observed log");
+        let observed_len = file.metadata().await.expect("observe log length").len();
+        let mut writer = tokio::fs::OpenOptions::new()
+            .append(true)
+            .open(&log_file)
+            .await
+            .expect("open appending writer");
+        writer
+            .write_all("unobserved append\n".repeat(/*n*/ 512).as_bytes())
+            .await
+            .expect("append after observing length");
+        writer.flush().await.expect("flush append");
+
+        let contents =
+            read_log_tail_from_file(&mut file, &log_file, observed_len, STDERR_LOG_TAIL_BYTES)
+                .await
+                .expect("read observed log window");
+
+        assert_eq!(
+            (
+                contents,
+                file.stream_position().await.expect("read file position"),
+            ),
+            (Some(expected.to_string()), observed_len),
+        );
+    }
+}
+
+#[tokio::test]
+async fn read_log_tail_does_not_complete_utf8_with_appended_bytes() {
+    let temp_dir = TempDir::new().expect("temp dir");
+    let log_file = temp_dir.path().join("app-server.stderr.log");
+    tokio::fs::write(&log_file, b"error: \xe2")
+        .await
+        .expect("write partial utf8");
+    let mut file = tokio::fs::File::open(&log_file)
+        .await
+        .expect("open observed log");
+    let observed_len = file.metadata().await.expect("observe log length").len();
+    let mut writer = tokio::fs::OpenOptions::new()
+        .append(true)
+        .open(&log_file)
+        .await
+        .expect("open appending writer");
+    writer
+        .write_all(b"\x82\xac\nunobserved append")
+        .await
+        .expect("append utf8 continuation after observing length");
+    writer.flush().await.expect("flush append");
+
+    let contents =
+        read_log_tail_from_file(&mut file, &log_file, observed_len, STDERR_LOG_TAIL_BYTES)
+            .await
+            .expect("read observed log window");
+
+    assert_eq!(
+        (
+            contents,
+            file.stream_position().await.expect("read file position"),
+        ),
+        (Some("error: \u{fffd}".to_string()), observed_len),
     );
 }

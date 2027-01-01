@@ -480,6 +480,15 @@ async fn read_log_tail(path: &Path, byte_limit: u64) -> Result<Option<String>> {
         .await
         .with_context(|| format!("failed to inspect stderr log {}", path.display()))?
         .len();
+    read_log_tail_from_file(&mut file, path, len, byte_limit).await
+}
+
+async fn read_log_tail_from_file(
+    file: &mut fs::File,
+    path: &Path,
+    len: u64,
+    byte_limit: u64,
+) -> Result<Option<String>> {
     if len == 0 {
         return Ok(None);
     }
@@ -489,7 +498,9 @@ async fn read_log_tail(path: &Path, byte_limit: u64) -> Result<Option<String>> {
         .await
         .with_context(|| format!("failed to seek stderr log {}", path.display()))?;
     let mut bytes = Vec::new();
-    file.read_to_end(&mut bytes)
+    // Appends after metadata must not extend this read beyond its observed end.
+    file.take(len - start)
+        .read_to_end(&mut bytes)
         .await
         .with_context(|| format!("failed to read stderr log {}", path.display()))?;
     if start > 0

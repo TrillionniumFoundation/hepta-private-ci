@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.pid-tail.root-review.v1",
+  "status": "SOURCE_REVIEW_ACCEPTED_NORMAL_GATES_UNRUN",
+  "base": "6a73ca5268748a9a21d749c705f0021f375916ef",
+  "packet": {
+    "blob": "230be5b71eadbba053d13303e98bd55bee1e7039",
+    "bytes": 760135,
+    "sha256": "68ec35f7de109329cb10b728bb73ab816e31dd40a1d426b6c5e5703ea1c80751"
+  },
+  "checks": [
+    {
+      "name": "all_28_complete_packet_members_match",
+      "passed": true
+    },
+    {
+      "name": "both_current_before_files_identical_at_6a73ca5",
+      "passed": true
+    },
+    {
+      "name": "complete_production_exact_two_replacements",
+      "passed": true
+    },
+    {
+      "name": "existing_tests_unchanged_and_two_appended_regressions",
+      "passed": true
+    }
+  ],
+  "reviewed_scope": [
+    "complete patch, changed production block and exact full-source reconstruction",
+    "complete resulting pid_tests.rs",
+    "README, regression design, normal gate plan and static author checks",
+    "upstream Take and ReadToEnd complete source; File poll_read and read-dispatch blocks at recorded 1.53.3 tag"
+  ],
+  "conclusion": "Fixed observed end limits raw reads to len-start <= original byte_limit. Appends after metadata cannot extend that read window; tests retain deterministic metadata/append/read ordering and compare content plus cursor.",
+  "not_claimed": [
+    "atomic file content snapshot",
+    "UTF8 output-byte bound equal to raw-byte bound",
+    "hard IO deadline",
+    "compiler or test execution",
+    "closure of separate spawn publication cancellation window"
+  ],
+  "normal_order": [
+    "just test -p codex-app-server-daemon",
+    "just fix -p codex-app-server-daemon",
+    "just fmt"
+  ],
+  "normal_gate_status": "UNRUN",
+  "post_fix_fmt_retest": false,
+  "source_changes": 97
+}
