@@ -1,0 +1,84 @@
+{
+  "schema": "ndu.execpolicy.cancel.normal-gates.unrun.v1",
+  "status": "UNRUN",
+  "base_commit": "ef53c581eb283faba7ee9b26fa64fd0caadc08be",
+  "base_tree": "36a9dc60dddd8ed0a5e590a94372025c95b8e75e",
+  "package": "codex-core",
+  "working_directory": "<isolated-fixed-checkout>/codex-rs",
+  "steps": [
+    {
+      "id": "test_core",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-core"
+      ],
+      "requires": [
+        "complete fixed checkout",
+        "exact three-file application",
+        "unchanged Cargo.lock and normal contracts"
+      ],
+      "status": "UNRUN"
+    },
+    {
+      "id": "test_all",
+      "argv": [
+        "just",
+        "test",
+        "--locked"
+      ],
+      "requires": [
+        "test_core success with complete real logs"
+      ],
+      "status": "UNRUN"
+    },
+    {
+      "id": "fix_core",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-core"
+      ],
+      "requires": [
+        "test_all success with complete real logs"
+      ],
+      "status": "UNRUN"
+    },
+    {
+      "id": "fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "requires": [
+        "fix_core complete"
+      ],
+      "status": "UNRUN"
+    }
+  ],
+  "normal_defaults": {
+    "runner": "scripts/run-nextest.py",
+    "profile": "local",
+    "cargo_nextest_flags": [
+      "--no-fail-fast"
+    ],
+    "profile_inherits": "default",
+    "default_retries": 1,
+    "default_slow_timeout": {
+      "period": "30s",
+      "terminate_after": 2
+    },
+    "overrides": "entire pinned nextest.toml unchanged"
+  },
+  "new_instances": 4,
+  "source_only_tests": "not compiled, not executed",
+  "no_test_after_fix_or_fmt": true,
+  "permission_and_sandbox_environment": "unchanged",
+  "dependencies_features_lock": "unchanged",
+  "resources": "Root must bind a qualified normal execution owner; this source packet does not allocate resources or claim old host readiness",
+  "authorization": "Root owns execution and ordinary refs; existing user/root authorization covers the complete normal suite."
+}
