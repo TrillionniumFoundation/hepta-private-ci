@@ -1,0 +1,222 @@
+{
+  "schema": "pft.joint76.retention64.protocol.v1",
+  "state": "source_only",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "design": {
+    "prefixes": 64,
+    "categories": 8,
+    "per_category": 8,
+    "new_candidate": false,
+    "new_weight_solver": false,
+    "new_RNE": false,
+    "new_rho": false,
+    "old_forward_replay": false,
+    "new_science_dispatches": 0
+  },
+  "model": {
+    "instances": 1,
+    "loads": 1,
+    "strict_loads": 1,
+    "candidate_installs": 1,
+    "full_parent_restore_required": true,
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "threads": 1,
+    "batch": 1,
+    "use_cache": false,
+    "temperature": 1,
+    "processors": false,
+    "sampling": false
+  },
+  "assets": {
+    "model": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "tokenizer": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    "tokenizer_config": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "candidate_rows": {
+      "bytes": 1536,
+      "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+    }
+  },
+  "data": {
+    "data/NEW_RETENTION64_PROMPTS_V1.json": {
+      "bytes": 15339,
+      "sha256": "88d25dcc64f5c14b630909019183a021a46d46b4480c5dd50bb31ea94d72ba6f"
+    },
+    "data/PRIOR_EXPOSURE_V1.json": {
+      "bytes": 61171,
+      "sha256": "129c098669c830719bbe60061d9e350b7b48185c6faf2b318a706c9ea3b901d4"
+    },
+    "data/MODEL_CONTEXT_V1.json": {
+      "bytes": 37753,
+      "sha256": "05ab7e6f7d193a83e745583d955a3025263548053a8d7b034009fe78df9891ec"
+    }
+  },
+  "tokens": {
+    "init": 1,
+    "encodes": 64,
+    "decodes": 64,
+    "min_per_prefix": 8,
+    "max_per_prefix": 32,
+    "no_bos_eos_or_special_addition": true,
+    "exact_text_roundtrip": true,
+    "before_model_initialization": true,
+    "no_conflict_replacements_or_skips": true,
+    "prior_records": 240,
+    "prior_unique_prefixes": 76,
+    "token_ids_materialized": false
+  },
+  "captures": [
+    {
+      "name": "parent_a",
+      "role": "parent",
+      "start": 0,
+      "count": 32,
+      "legacy_tag": "parent_new32",
+      "path": "captures/parent_a/PARENT_NEW32.npz"
+    },
+    {
+      "name": "parent_b",
+      "role": "parent",
+      "start": 32,
+      "count": 32,
+      "legacy_tag": "parent_new32",
+      "path": "captures/parent_b/PARENT_NEW32.npz"
+    },
+    {
+      "name": "candidate_a",
+      "role": "candidate",
+      "start": 0,
+      "count": 32,
+      "legacy_tag": "kl_new32",
+      "path": "captures/candidate_a/KL_NEW32.npz"
+    },
+    {
+      "name": "candidate_b",
+      "role": "candidate",
+      "start": 32,
+      "count": 32,
+      "legacy_tag": "kl_new32",
+      "path": "captures/candidate_b/KL_NEW32.npz"
+    }
+  ],
+  "limits": {
+    "forwards": 128,
+    "parent_forwards": 64,
+    "candidate_forwards": 64,
+    "paired_positions": 4096,
+    "exact_positions": "2*S",
+    "new_npz": 4,
+    "new_npy": 12,
+    "raw_array_bytes": 25822208,
+    "npz_total_max": 25825000,
+    "logit_vocabulary": 50304,
+    "hidden_dimension": 128,
+    "full_parameter_snapshots": 5,
+    "child_cpu_soft": 450,
+    "child_cpu_hard": 460,
+    "child_wall": 480,
+    "parent_cpu_soft": 500,
+    "parent_cpu_hard": 510,
+    "parent_whole_wall": 550,
+    "prefetch_wall": 30,
+    "final_archive_wall": 10,
+    "cleanup_wall": 5,
+    "AS": 8589934592,
+    "cpus": 1,
+    "nice_min": 15,
+    "nofile": 128,
+    "FSIZE": 33554432,
+    "CORE": 0,
+    "complete_archive": 31457280,
+    "external_operator": 262144,
+    "profile_all_artifacts": 33554432,
+    "archive_members": 32,
+    "executable_source": 262144,
+    "stdout": 65536,
+    "stderr": 1048576,
+    "result_json": 1048576,
+    "event_file_each": 262144,
+    "capture_evaluator_instances": 4,
+    "capture_positions_each": 1024,
+    "source_payload_in_archive": 524288,
+    "source_bundle_wire": 262144,
+    "source_frozen_files_max": 32,
+    "source_roster_entries_max": 96,
+    "output_scan_entries_max": 48,
+    "output_file_count_max": 24,
+    "token_prefix_pair_checks_max": 16000,
+    "total_input_asset_bytes": 30264332,
+    "raw_output_files_max_bytes": 29740776,
+    "archive_static_bound": 30144638,
+    "archive_plus_receipt_static_bound": 30406782,
+    "extra_transport_artifacts": 1048576,
+    "all_profile_static_bound": 31455358
+  },
+  "gates": {
+    "hidden": "paired raw bytes equal",
+    "outside": "complete unedited logit raw bytes equal",
+    "strict_protection": "exact max abs three-row native difference <= 1/5000",
+    "argmax": "full vocab first maximum unchanged",
+    "retention": "strict_protection AND argmax after hidden/outside integrity",
+    "negative_retention_is_completed_measurement": true,
+    "integrity_failure_is_failed": true,
+    "all128required_for_complete": true
+  },
+  "KL": {
+    "direction": "parent||candidate",
+    "full_vocabulary": true,
+    "arithmetic": "F64 stabilized logsumexp; measured not rigorous interval",
+    "exp_batches": 128,
+    "exp_arguments": 6438912,
+    "normalization_sums": 128,
+    "KL_sum_batches": 64,
+    "scalar_logs": 128,
+    "negative_roundoff_clamped": false,
+    "underflow_counts_kept": true,
+    "no_KL_acceptance_threshold": true
+  },
+  "scope": {
+    "independent_of_new_outputs": true,
+    "random_sample": false,
+    "iid": false,
+    "probability_independent": false,
+    "data_blind": false,
+    "semantic_novelty_or_pretraining_leakage_proved": false,
+    "population_generalization": false,
+    "free_generation": false,
+    "EOS_test": false
+  },
+  "transport": {
+    "same_normal_profile": true,
+    "reuse_existing_assets_after_full_hash": true,
+    "no_unconditional_download": true,
+    "no_install_or_auto_retry": true,
+    "child_offline": true,
+    "old_unknown_jobs_untouched": true,
+    "transport_wrapper_status": "source-only core package; normal transport URL/host/runtime/executable-size binding still required before root dispatch",
+    "outer_wall_scope": "550s from outer entry, including archive; prefetch <=30s is separate, combined <=580s before final bounded return within normal600s"
+  },
+  "lifecycle": {
+    "late_exit_after_deadline": "failed",
+    "Popen_attempt_no_handle": "unknown and complete CPU/RSS null",
+    "wait4_whole_child_cost": true,
+    "source_and_input_before_after": true,
+    "parent_restore_in_finally": true,
+    "all_observed_native_outputs_archived": "true only after complete raw inventory with all hashes; partial archive explicitly reports false and reasons",
+    "failed_scientific_gate_kept": true,
+    "failed_integrity_or_incomplete_forward_round_is_failed": true,
+    "archive_failure_does_not_change_child_scientific_history": true,
+    "result_io_scope": "snapshot before its own final write/fsync/stdout; complete wait4 cost contains them",
+    "fixture_scope_text_clarification": "fixture historical check_scope mentions152; actual immutable PRIOR_EXPOSURE has152+88=240 records/76 unique and tokenizer checks all240; fixture text and selection unchanged"
+  }
+}

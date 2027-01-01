@@ -1,0 +1,104 @@
+{
+  "original_issue": {
+    "schema": "pft.retention64.static-review-issue.v1",
+    "tree": "2c8417a78f004c4768957e05cf55726a98d6a368",
+    "source_path": "joint76_new_retention64_v1/source/retention64_outer.py",
+    "blob": "860f7818432f8a8110702fe73480569ef9c37774",
+    "sha256": "063b766926a64fa1aab5a40f7db0fc9a9495bb98f2a68271fa1b60681aa2afd8",
+    "id": "R1_RAW_INVENTORY_COMPLETENESS",
+    "severity": "must_fix_before_dispatch",
+    "mechanism": "scan(hash_files=True) exposes a partial records dict before full inventory. An oversized or unknown entry can abort scan; archive_all can still archive this subset while its manifest unconditionally says all_observed_outputs_retained_including_gate_failures=true.",
+    "example": "retention.stderr exceeds 1048576 B; OUTPUT_FILE_CAP rejects it before records insertion; a subset archive can be written with a false completeness claim.",
+    "minimum_change": "Explicit inventory_complete=false until full scan and successful per-file hashes; archive manifest inherits actual flag and bounded partial reasons. Keep science,64 fixture,128 calls,original caps and no-retry unchanged.",
+    "status": "author_accepted_pending_R1",
+    "source_execution": 0
+  },
+  "final_status": "closed_by_V1R1_static_delta",
+  "final_outer": {
+    "path": "joint76_new_retention64_v1r1/source/retention64_outer.py",
+    "relative": "retention64_outer.py",
+    "blob": "68ee9f574ea4f3cf262255632b6b3702208050d6",
+    "bytes": 25571,
+    "sha256": "6fd9d40849a736978393697d9ea91825011630aae5c97e90e53e8930a814d491",
+    "unchanged_from_v1": false
+  },
+  "outer_line_delta": [
+    {
+      "side": "+",
+      "line": 86,
+      "text": "        result[\"inventory_complete\"] = False"
+    },
+    {
+      "side": "+",
+      "line": 115,
+      "text": "    if hash_files:"
+    },
+    {
+      "side": "+",
+      "line": 116,
+      "text": "        result[\"inventory_complete\"] = all(\"sha256\" in pin and not pin.get(\"identity_unavailable\")"
+    },
+    {
+      "side": "+",
+      "line": 117,
+      "text": "                                           for pin in records.values())"
+    },
+    {
+      "side": "+",
+      "line": 228,
+      "text": "            \"all_observed_outputs_retained_including_gate_failures\":result[\"inventory_complete\"],"
+    },
+    {
+      "side": "+",
+      "line": 229,
+      "text": "            \"raw_inventory_complete\":result[\"inventory_complete\"],"
+    },
+    {
+      "side": "+",
+      "line": 230,
+      "text": "            \"partial_inventory_failures\":[{\"stage\":e[\"stage\"],\"type\":e[\"type\"]} for e in result[\"errors\"]"
+    },
+    {
+      "side": "+",
+      "line": 231,
+      "text": "                if e[\"stage\"]==\"artifact_inventory\" or e[\"stage\"].startswith(\"artifact:\")],"
+    },
+    {
+      "side": "-",
+      "line": 224,
+      "text": "            \"all_observed_outputs_retained_including_gate_failures\":True,"
+    },
+    {
+      "side": "+",
+      "line": 274,
+      "text": "        \"inventory_complete\":False,"
+    },
+    {
+      "side": "+",
+      "line": 409,
+      "text": "            result[\"scientific_completed\"] and result[\"inventory_complete\"] and result[\"complete_child_cost_available\"] and"
+    },
+    {
+      "side": "-",
+      "line": 401,
+      "text": "            result[\"scientific_completed\"] and result[\"complete_child_cost_available\"] and"
+    }
+  ],
+  "protocol_field_delta": [
+    {
+      "path": "protocol.lifecycle.all_observed_native_outputs_archived",
+      "old": true,
+      "new": "true only after complete raw inventory with all hashes; partial archive explicitly reports false and reasons"
+    },
+    {
+      "path": "protocol.lifecycle.result_io_scope",
+      "new": "snapshot before its own final write/fsync/stdout; complete wait4 cost contains them"
+    },
+    {
+      "path": "protocol.lifecycle.fixture_scope_text_clarification",
+      "new": "fixture historical check_scope mentions152; actual immutable PRIOR_EXPOSURE has152+88=240 records/76 unique and tokenizer checks all240; fixture text and selection unchanged"
+    }
+  ],
+  "numerical_algorithm_changes": false,
+  "qualifications_executed": 0
+}

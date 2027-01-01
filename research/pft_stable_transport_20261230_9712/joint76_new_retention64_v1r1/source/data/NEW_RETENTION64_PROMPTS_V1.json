@@ -1,0 +1,496 @@
+{
+  "schema": "pft.joint76.fixed-new-retention64.prompts.v1",
+  "selection_rule": "Eight declared categories, eight author-fixed original prefixes per category, in the listed order. No new-prefix model output, loss, logits, residuals, KL or candidate-dependent score is used to select, rank, replace or discard an entry.",
+  "comparison_scope": "fixed nonrandom inputs not used to design the frozen candidate; not iid, probability-independent, representative, data-blind or a general-knowledge/OOD guarantee",
+  "candidate_frozen_before_fixture": {
+    "bytes": 1536,
+    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+  },
+  "prefix_count": 64,
+  "category_count": 8,
+  "items_per_category": 8,
+  "text_policy": {
+    "encoding": "UTF-8",
+    "normalization": "exact ASCII text as written; no added prefix/suffix or whitespace normalization",
+    "post_result_replacements": false
+  },
+  "token_policy": {
+    "token_ids_currently_materialized": false,
+    "min_tokens": 8,
+    "max_tokens": 32,
+    "add_special_tokens": false,
+    "add_bos_token": false,
+    "add_eos_token": false,
+    "add_prefix_space": false,
+    "clean_up_tokenization_spaces": false,
+    "decode_roundtrip_required": true,
+    "eos_id": 0,
+    "exclude_token_id_zero": true,
+    "vocab_size": 50304,
+    "tokenizer_calls_planned": {
+      "init": 1,
+      "encode": 64,
+      "decode": 64
+    }
+  },
+  "overlap_policy": {
+    "exact_duplicate_new_text": "reject entire experiment",
+    "exact_duplicate_new_tokens": "reject entire experiment",
+    "exact_old_token_sequence": "reject entire experiment",
+    "complete_prefix_overlap_minimum_shorter_sequence_tokens": 4,
+    "shared_contiguous_token_ngram_length": 8,
+    "check_scope": "all bound prior 152 full forward-record prefixes, including recursive generated prefixes, and every pair of the new 64 prefixes",
+    "on_rejection": "retain metadata failure; no model initialization, skipping, replacement, extra prompting or automatic retry",
+    "semantic_or_training_corpus_novelty_proved": false
+  },
+  "prefixes": [
+    {
+      "id": "ret64_01_01",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 1,
+      "text": "The bronze kettle sat beside a folded blue map. Describe the scene in one sentence:"
+    },
+    {
+      "id": "ret64_01_02",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 2,
+      "text": "A mechanic labels the spare bolts by size so that the next repair"
+    },
+    {
+      "id": "ret64_01_03",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 3,
+      "text": "After the glass jar was washed, it was placed upside down to"
+    },
+    {
+      "id": "ret64_01_04",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 4,
+      "text": "The recipe says to whisk the eggs gently before adding the flour because"
+    },
+    {
+      "id": "ret64_01_05",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 5,
+      "text": "Before moving a heavy table, the two neighbors cleared a path through"
+    },
+    {
+      "id": "ret64_01_06",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 6,
+      "text": "A cloth bag with a torn handle can be repaired by first"
+    },
+    {
+      "id": "ret64_01_07",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 7,
+      "text": "To keep a wooden cutting board clean after use, the cook should"
+    },
+    {
+      "id": "ret64_01_08",
+      "category": "household",
+      "category_index": 1,
+      "item_index": 8,
+      "text": "The cupboard contains bowls on the lower shelf and cups on the"
+    },
+    {
+      "id": "ret64_02_01",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 1,
+      "text": "In a small garden, rainwater collects under the pear tree because the ground"
+    },
+    {
+      "id": "ret64_02_02",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 2,
+      "text": "Explain in plain language why a shadow changes length during the day:"
+    },
+    {
+      "id": "ret64_02_03",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 3,
+      "text": "After several dry weeks, the first rain made the garden soil feel"
+    },
+    {
+      "id": "ret64_02_04",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 4,
+      "text": "A bird builds its nest above the ground partly to protect it from"
+    },
+    {
+      "id": "ret64_02_05",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 5,
+      "text": "The river moves more quickly where the channel becomes narrow because the water"
+    },
+    {
+      "id": "ret64_02_06",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 6,
+      "text": "When sunlight passes through a thin curtain, the room becomes bright but"
+    },
+    {
+      "id": "ret64_02_07",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 7,
+      "text": "Leaves floating on a pond move when a light breeze pushes them toward"
+    },
+    {
+      "id": "ret64_02_08",
+      "category": "nature",
+      "category_index": 2,
+      "item_index": 8,
+      "text": "A telescope gathers light from distant objects using a lens or a"
+    },
+    {
+      "id": "ret64_03_01",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 1,
+      "text": "Mara packed two notebooks and a pencil before leaving for her morning"
+    },
+    {
+      "id": "ret64_03_02",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 2,
+      "text": "When organizing a library shelf, one useful rule is to group books by"
+    },
+    {
+      "id": "ret64_03_03",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 3,
+      "text": "The team listed the tasks for the week before deciding which one to"
+    },
+    {
+      "id": "ret64_03_04",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 4,
+      "text": "Before inviting guests to dinner, the host checked how many clean plates were"
+    },
+    {
+      "id": "ret64_03_05",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 5,
+      "text": "A reminder written beside the front door can help someone remember to"
+    },
+    {
+      "id": "ret64_03_06",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 6,
+      "text": "For a meeting with five participants, each person needs one chair. The room needs"
+    },
+    {
+      "id": "ret64_03_07",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 7,
+      "text": "The first step in planning a quiet study session is to choose a"
+    },
+    {
+      "id": "ret64_03_08",
+      "category": "planning",
+      "category_index": 3,
+      "item_index": 8,
+      "text": "If two appointments overlap, it helps to check which one can be"
+    },
+    {
+      "id": "ret64_04_01",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 1,
+      "text": "Write a polite note asking a neighbor to return a borrowed ladder:"
+    },
+    {
+      "id": "ret64_04_02",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 2,
+      "text": "Compare a paper calendar with a digital calendar in one brief sentence:"
+    },
+    {
+      "id": "ret64_04_03",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 3,
+      "text": "The following list contains three colors: amber, teal, and a darker shade of"
+    },
+    {
+      "id": "ret64_04_04",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 4,
+      "text": "Rewrite this message more politely: Please close the window before you leave the"
+    },
+    {
+      "id": "ret64_04_05",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 5,
+      "text": "A clear instruction usually states the action before adding details about when to"
+    },
+    {
+      "id": "ret64_04_06",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 6,
+      "text": "The sentence describes a person waiting patiently beside a closed shop. The person is"
+    },
+    {
+      "id": "ret64_04_07",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 7,
+      "text": "To make a paragraph easier to follow, related ideas should appear close"
+    },
+    {
+      "id": "ret64_04_08",
+      "category": "language",
+      "category_index": 4,
+      "item_index": 8,
+      "text": "A useful title tells the reader what the main topic of a passage"
+    },
+    {
+      "id": "ret64_05_01",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 1,
+      "text": "There are four empty boxes and one lid for each box. The number of lids is"
+    },
+    {
+      "id": "ret64_05_02",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 2,
+      "text": "A ribbon is cut into two equal pieces. Each piece is one half of"
+    },
+    {
+      "id": "ret64_05_03",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 3,
+      "text": "Three friends bring one notebook each to a study group. Together they bring"
+    },
+    {
+      "id": "ret64_05_04",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 4,
+      "text": "A shelf holds six books, and two are removed. The shelf then holds"
+    },
+    {
+      "id": "ret64_05_05",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 5,
+      "text": "If a lamp is switched off after being on, its new state is"
+    },
+    {
+      "id": "ret64_05_06",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 6,
+      "text": "A list has a first item, a middle item, and a final item. It contains"
+    },
+    {
+      "id": "ret64_05_07",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 7,
+      "text": "The red cup is to the left of the blue cup, so the blue cup is"
+    },
+    {
+      "id": "ret64_05_08",
+      "category": "quantities",
+      "category_index": 5,
+      "item_index": 8,
+      "text": "A jar contains only buttons, and every button is round. Any item taken from"
+    },
+    {
+      "id": "ret64_06_01",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 1,
+      "text": "A loop in a computer program repeats a sequence of instructions until a"
+    },
+    {
+      "id": "ret64_06_02",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 2,
+      "text": "Saving a second copy of a document helps when the original file is"
+    },
+    {
+      "id": "ret64_06_03",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 3,
+      "text": "A search box lets a user enter words that describe the information they"
+    },
+    {
+      "id": "ret64_06_04",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 4,
+      "text": "Sorting names in alphabetical order makes it easier to find a particular"
+    },
+    {
+      "id": "ret64_06_05",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 5,
+      "text": "A password manager stores login details so that a person does not need to"
+    },
+    {
+      "id": "ret64_06_06",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 6,
+      "text": "When a program reports an error, the message can help identify the step that"
+    },
+    {
+      "id": "ret64_06_07",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 7,
+      "text": "A progress bar gives a rough indication of how much of a task has"
+    },
+    {
+      "id": "ret64_06_08",
+      "category": "computing",
+      "category_index": 6,
+      "item_index": 8,
+      "text": "A spreadsheet cell can contain a number, a label, or a formula that"
+    },
+    {
+      "id": "ret64_07_01",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 1,
+      "text": "A train leaves the station at noon and travels slowly through the nearby"
+    },
+    {
+      "id": "ret64_07_02",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 2,
+      "text": "The hiking guide recommends carrying a compass in case the marked path becomes"
+    },
+    {
+      "id": "ret64_07_03",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 3,
+      "text": "Before crossing a busy street, a pedestrian should look carefully in both"
+    },
+    {
+      "id": "ret64_07_04",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 4,
+      "text": "A traveler checks the platform number before walking toward the waiting train because"
+    },
+    {
+      "id": "ret64_07_05",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 5,
+      "text": "The museum is one block beyond the bakery, so a visitor should continue"
+    },
+    {
+      "id": "ret64_07_06",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 6,
+      "text": "A map uses symbols to show roads, rivers, and other features of the"
+    },
+    {
+      "id": "ret64_07_07",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 7,
+      "text": "When packing for a rainy walk, a waterproof jacket helps keep the person"
+    },
+    {
+      "id": "ret64_07_08",
+      "category": "travel",
+      "category_index": 7,
+      "item_index": 8,
+      "text": "The bus stops beside a sign where passengers can read the route and"
+    },
+    {
+      "id": "ret64_08_01",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 1,
+      "text": "A potter shapes soft clay with water before leaving the finished bowl to"
+    },
+    {
+      "id": "ret64_08_02",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 2,
+      "text": "A pencil makes a lighter mark when it touches the paper with less"
+    },
+    {
+      "id": "ret64_08_03",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 3,
+      "text": "The musician places the sheet music on a stand so it can be"
+    },
+    {
+      "id": "ret64_08_04",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 4,
+      "text": "A woven basket is made by passing strips over and under one another to"
+    },
+    {
+      "id": "ret64_08_05",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 5,
+      "text": "A camera tripod helps keep the camera still while a photograph is being"
+    },
+    {
+      "id": "ret64_08_06",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 6,
+      "text": "The painter mixed a small amount of white into the blue paint to"
+    },
+    {
+      "id": "ret64_08_07",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 7,
+      "text": "A rough stone feels different from a polished stone because its surface has"
+    },
+    {
+      "id": "ret64_08_08",
+      "category": "materials",
+      "category_index": 8,
+      "item_index": 8,
+      "text": "A bookmark placed between pages helps a reader return to the place where"
+    }
+  ]
+}

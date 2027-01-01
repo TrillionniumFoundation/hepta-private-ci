@@ -1,0 +1,83 @@
+{
+  "schema": "pft.retention64.fixed-public-assets.v1",
+  "source_science_tree": "fdfddffe27e3e3ef5edd2952b34371b7eec95172",
+  "assets": {
+    "model": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors"
+    },
+    "tokenizer": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/tokenizer.json"
+    },
+    "tokenizer_config": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/tokenizer_config.json"
+    },
+    "candidate_rows": {
+      "bytes": 1536,
+      "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0295efb277e2b5b60dadb02b733cfebc15f9f3ee/research/pft_stable_transport_20261230_9712/v8_householder_candidate_v1/actual_v1/HOUSEHOLDER_ROWS_F32_LE.private.bin"
+    }
+  },
+  "exact_asset_payload_bytes": 30264332,
+  "network_acquisition_max": 4,
+  "HTTP_method": "GET",
+  "network_retries": 0,
+  "package_installs": 0,
+  "range_resume": false,
+  "HF_redirect_cap_per_asset": 4,
+  "github_redirects": 0,
+  "HTTPS_only": true,
+  "credentials": false,
+  "environment_proxy_disabled": true,
+  "bounded_cache": {
+    "relative_root": "pft971240_joint76_native88_v1/assets",
+    "names": [
+      "model",
+      "candidate_rows"
+    ],
+    "source": "same working-directory namespace of the already completed native88; no other path/job/account search",
+    "present": "canonical regular exact-sized file; full SHA then create-only copy and full copy SHA; invalid present cache refuses without HTTP fallback",
+    "absent": "one fixed public acquisition only",
+    "cache_currently_observed": false
+  },
+  "runtime_lock": {
+    "machine": "x86_64",
+    "official_class_source_sha256": {
+      "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+      "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+      "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "requested_official_aliases": {
+      "transformers.GPTNeoXConfig": {
+        "resolved_class": "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig",
+        "source_sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "transformers.GPTNeoXForCausalLM": {
+        "resolved_class": "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM",
+        "source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "transformers.GPTNeoXTokenizerFast": {
+        "resolved_class": "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer",
+        "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    }
+  },
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "provider_runtime_currently_qualified": false,
+  "qualification": "Root must compare the normal plan/profile admission to these fixed bytes; no environment install or replacement here",
+  "HTTP_open_max_including_redirects": 16
+}

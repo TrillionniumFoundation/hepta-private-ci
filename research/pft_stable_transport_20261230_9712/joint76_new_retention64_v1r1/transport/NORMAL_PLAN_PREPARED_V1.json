@@ -1,0 +1,57 @@
+{
+  "schema": "pft.joint76.retention64-normal-plan.prepared.v1",
+  "status": "COMPLETE_SOURCE_ONLY_AWAITING_ROOT_REVIEW_NOT_DISPATCHED",
+  "source_final_identity": {
+    "bytes": 127974,
+    "sha256": "8a8282de407e2045bff5e0cd7702fefd50a4d38f317c62ad65184942e70b0220"
+  },
+  "source_zip": {
+    "bytes": 70678,
+    "sha256": "47e84907eab3451b1a6fff8235270e6142bb9c4d0dbe0543605cf27df60df6b7",
+    "blob": "97f38cad5d29364c7e38a33237bf9e8768ba1c6f"
+  },
+  "blocking_field": null,
+  "normal_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--request-id",
+      "pft971240-joint76-retention64-colab-v1",
+      "--source",
+      "/home/qian-qi/pft971240-joint76-retention64-colab-v1.py",
+      "--artifact",
+      "pft971240_joint76_retention64_v1/OPERATOR_RESULT.json",
+      "--artifact",
+      "pft971240_joint76_retention64_v1/RESULTS_ARCHIVE.zip",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1",
+      "--json"
+    ],
+    "idempotency_key": "pft971240-joint76-retention64-plan-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "required_profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "no_profile_changes": true,
+  "standalone_entry_embeds_all_source_bytes": true,
+  "source_size_cap": 262144,
+  "stronger_prepared_entry_cap": 131072,
+  "remote_source_staged": false,
+  "plan_calls": 0,
+  "execute_calls": 0,
+  "inspect_calls": 0,
+  "collect_calls": 0,
+  "tokenizer_calls": 0,
+  "model_calls": 0,
+  "cli_contract": "Only plan uses --json; execute/inspect/collect do not support --json. Their normal arguments follow the admitted plan and are not executed by this preparation.",
+  "root_actions": "Review frozen source and byte identities, stage this exact entry, use normal plan once, compare admission profile; Root alone owns subsequent execute/inspect/collect. No adoption, release or modification of another task."
+}

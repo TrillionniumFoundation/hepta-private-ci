@@ -1,0 +1,112 @@
+{
+  "schema": "pft.physical4.normal-plan.v1",
+  "status": "READY_FOR_ROOT_REVIEW_NOT_DISPATCHED",
+  "source_final_identity": {
+    "bytes": 158907,
+    "sha256": "70463dd1c3663af60d49013c16f01166c3a9b928543161a08769b69ff9a6e92e"
+  },
+  "normal_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--request-id",
+      "pft971240-joint76-physical4-raw-v1",
+      "--source",
+      "/home/qian-qi/pft971240-joint76-physical4-raw-v1.py",
+      "--artifact",
+      "pft971240_joint76_physical4_raw_v1/OPERATOR_RESULT.json",
+      "--artifact",
+      "pft971240_joint76_physical4_raw_v1/RESULTS_ARCHIVE.zip",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1",
+      "--json"
+    ],
+    "idempotency_key": "pft971240-joint76-physical4-raw-plan-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "child_argv_template": [
+    "<current-python>",
+    "-I",
+    "-B",
+    "<source-dir>/raw_replay_once.py",
+    "--inputs",
+    "<owned-input-dir>",
+    "--output",
+    "<create-only-child-dir>",
+    "--freeze-sha256",
+    "115729cb8eafa818f5064ef42d0c8adb08a3d52635134ef23e7ee72d2071e151"
+  ],
+  "planned_child_count": 1,
+  "planned_core_calls": {
+    "prepare": 1,
+    "generate": 4,
+    "merge": 1
+  },
+  "asset_fetch_attempts_max": 4,
+  "asset_body_bytes": 2880097,
+  "model_fetches": 0,
+  "model_forwards": 0,
+  "solver_calls": 0,
+  "old_scientific_runs": 0,
+  "source_zip_cap_bytes": 131072,
+  "source_entry_cap_bytes": 262144,
+  "child_limits": {
+    "cpu_soft_seconds": 120,
+    "cpu_hard_seconds": 125,
+    "address_space_bytes": 268435456,
+    "file_size_bytes": 8388608,
+    "wall_seconds": 150,
+    "affinity_count": 1,
+    "nice_min": 15,
+    "nofile": 64,
+    "core_bytes": 0
+  },
+  "outer_requirements": {
+    "owned_single_child": true,
+    "full_wait4": true,
+    "cleanup_seconds_max": 5,
+    "stdout_cap_bytes": 65536,
+    "stderr_cap_bytes": 65536,
+    "archive_cap_bytes": 31457280,
+    "operator_json_cap_bytes": 524288,
+    "unknown_no_replay": true,
+    "automatic_retry": false,
+    "drain_seconds_max": 2,
+    "after_verification_seconds_max": 20,
+    "packing_seconds_max": 40
+  },
+  "actual_plan_calls": 0,
+  "actual_scientific_calls": 0,
+  "source_archive": {
+    "bytes": 93220,
+    "sha256": "dfa7e62075bfcc0affff1537fa0ff0d72c59b6065ee7d55e3513459a84c25682"
+  },
+  "bundle_freeze": {
+    "bytes": 1361,
+    "sha256": "7c9ba44617dcc8461e593caae2c6f3b0fe02d1cd576c39dc0f72c838cddf617d"
+  },
+  "owner_limits": {
+    "cpu_soft_seconds": 220,
+    "cpu_hard_seconds": 230,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 33554432,
+    "nofile": 128,
+    "affinity_count": 1,
+    "nice_min": 15
+  },
+  "entry_basename": "physical4_public_entry.py",
+  "staging_expected_version": "absent",
+  "staging_file_mode": "0600",
+  "final_request_authority": "root only"
+}
