@@ -1,0 +1,195 @@
+{
+  "acceptance": {
+    "actual_native_calls": 138,
+    "all_512_output_bytes_equal": true,
+    "all_query_words_and_signs_equal": true,
+    "all_rejections_keep_original_mutable_bytes": true,
+    "both_752_limb_products_equal": true,
+    "complete_zip_actual_size_crc_hashes_and_readback_required": true,
+    "failure_file_absent_required": true,
+    "original_outer_exit_zero_required": true,
+    "original_provider_stopped_exit_zero_required_if_provider_used": true,
+    "result_or_commit_marker_alone_is_insufficient": true,
+    "source_before_after_equal": true
+  },
+  "buffers": {
+    "all_input_domain_checks_before_writes": true,
+    "all_mutable_ranges_exclusive": true,
+    "input_bytes": 1088,
+    "internal_arithmetic_refusal_can_mutate_work_but_not_output": true,
+    "output_bytes": 512,
+    "work_bytes": 22336
+  },
+  "execution_authorized_by_this_source_document": false,
+  "expected_compiler_counts": {
+    "assemble_entered_returned": 1,
+    "compile_entered_returned": 1,
+    "emit_entered_returned_including_original_compile_reemission": 2,
+    "linker_version_and_link_calls": 2
+  },
+  "expected_native_counts": {
+    "RNG_calls": 0,
+    "VM_executions": 0,
+    "entered": 138,
+    "new_scientific_observations": 0,
+    "original_abi_alias_refusals": 1,
+    "owner_adoptions": 0,
+    "positive": 110,
+    "returned": 138,
+    "structural_domain_extent_refusals": 27
+  },
+  "expected_reference_counts": {
+    "complete_grid_objectives": 2637,
+    "component_histories": 63,
+    "component_values": 126,
+    "exact_adapter_rejections": 12,
+    "hidden_path_visits_including_seed": 1366,
+    "limb_add_cases": 20,
+    "limb_multiply_cases": 120,
+    "limb_subtract_cases": 20,
+    "positive_selectors": 110
+  },
+  "general_float_counterexamples": {
+    "Q4_and_Q24_plus_minus_2pow_neg200": "Out of D5; adapter rejection cases only. Not mislabeled as legal-domain selector positives."
+  },
+  "hia_functions": [
+    "f0",
+    "d5_zero",
+    "d5_copy",
+    "d5_get",
+    "d5_compare",
+    "d5_multiply_small",
+    "d5_add",
+    "d5_subtract",
+    "d5_valid",
+    "d5_flat",
+    "d5_slope",
+    "d5_query",
+    "d5_product",
+    "d5_publish"
+  ],
+  "inputs": {
+    "generate_hia.py": {
+      "bytes": 29066,
+      "sha256": "c131e61fd80530c0da699a5b69c8b3b567bc34cb5bed84098d295770641bf852"
+    },
+    "hazard_d5_selector.hepta": {
+      "bytes": 42465,
+      "sha256": "c939ea28027539d28c96e78df95511f5c54db3f1e45b4d4331f93649b544b0c6"
+    },
+    "oracle_mixture_fit.py": {
+      "bytes": 3636,
+      "sha256": "bc65618e57a0290e5aa9da5d4019ee4abb87277811b15723e9ab11dfc16f37a3"
+    },
+    "oracle_path_evidence.py": {
+      "bytes": 1294,
+      "sha256": "481e631079c76a65be30ffae8f5dc1d5cfeef6befac432d56bd4c39cf0689242"
+    },
+    "qualification_cases.py": {
+      "bytes": 6978,
+      "sha256": "534e2656d7a8cd1c12ef1517e68b0db624eed551ef39d537699ad7800dbce1fc"
+    },
+    "qualify_once.py": {
+      "bytes": 24051,
+      "sha256": "caf96d5cd585dac73eb37f7af84e1a26efdb9098ed08f086aafa881b8632b25b"
+    },
+    "selector_d5.py": {
+      "bytes": 10226,
+      "sha256": "f5e6016ddcce84821499c21c9356ca7284a6cadde3d2ad6872af4a0afa1e8e9e"
+    }
+  },
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "all_source_and_inputs_frozen_before_sole_attempt": true,
+    "automatic_retries": 0,
+    "closed_zip_bytes": 33554432,
+    "core_dump_bytes": 0,
+    "cpu_hard_seconds": 190,
+    "cpu_soft_seconds": 180,
+    "descendant_escape_isolation_qualified": false,
+    "file_size_rlimit_bytes": 33554432,
+    "linkage_call_seconds": 60,
+    "main_wall_seconds": 240,
+    "native_is_not_vm_step_limited": true,
+    "outer_installs_and_child_checks_exact_process_limits": true,
+    "outer_seconds": 300,
+    "raw_output_bytes": 16777216,
+    "raw_output_files": 1024,
+    "source_operation_terminator_static_upper": 62300172
+  },
+  "numeric_domain": {
+    "bits": [
+      2,
+      24
+    ],
+    "declared_t": [
+      0,
+      5
+    ],
+    "declared_t_and_numeric_membership_do_not_authenticate_history": true,
+    "denominator": 7372800,
+    "fraction_reduced_denominator_must_divide_D5": true,
+    "lambda_interval": [
+      "1/4",
+      "3/4"
+    ],
+    "no_float_or_rounding_fallback": true,
+    "rows": [
+      1,
+      32
+    ],
+    "total_multiplicity": [
+      1,
+      256
+    ]
+  },
+  "observation_scope": {
+    "native_calls": 0,
+    "official_parser_verify_emit": 0,
+    "reference_or_selector_qualification": 0,
+    "source_construction_only_exit0": true,
+    "source_materializer_initial_syntax_failure_preserved": true
+  },
+  "official_interface_inputs": {
+    "hia_agent_assembly.py": {
+      "bytes": 15306,
+      "sha256": "629e7699588becbb290f50e300d89bc480a900d3ae22889ec66fec8458736790"
+    },
+    "hia_native_byte_abi.py": {
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    "hia_opcodes.py": {
+      "bytes": 21931,
+      "sha256": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"
+    },
+    "hia_program.py": {
+      "bytes": 45270,
+      "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+    },
+    "hia_program_native.py": {
+      "bytes": 53423,
+      "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+    }
+  },
+  "original_hazard_fit_r0_changed": false,
+  "schema": "hepta.hazard-d5.selector-qualification.r0",
+  "scope": "Bounded exact algebraic selector and official direct native path; no stochastic sample, empirical training, owner, adoption, or task-benefit gate",
+  "source_revision": "r0",
+  "status": "authored_not_executed",
+  "toolchain": {
+    "actual_environment": "not yet frozen; no environment or execution results invented",
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "core_schema": "hepta.hia.program.v9",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        22336
+      ]
+    ],
+    "native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "repository": "TrillionniumFoundation/Hepta",
+    "required_full_checkout_guard": "The separately frozen outer must materialize and hash the entire immutable source/dependency closure before candidate imports. The five interface pins below alone are not a complete toolchain guard.",
+    "target": "Linux x86_64 LP64 little-endian"
+  }
+}

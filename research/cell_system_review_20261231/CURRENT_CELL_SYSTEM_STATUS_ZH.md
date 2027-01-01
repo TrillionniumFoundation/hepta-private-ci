@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31，原执行 UTC 日期不变。本次研究材料以 `a2c8f0d4873f0a0d3ed225624207756048bea23e` 为父树，保留并发 CI 及原共享 learning owner 修复；新增固定有限网格的统一数值误差推导与精确前提核对。活动 Gaussian 源已在 `14e9b584625b0605da6a29a997350da7e1569824` 发布，其 578/604/4 项资格各自保持固定源码范围。本轮新增 hazard prior 的 402 次真实 native 资格、完整 episode 精确拟合和两族保存件复核，不把不同执行相加为全仓通过或 RSI 收益。
+日期按用户时区记为 2026-12-31，原执行 UTC 日期不变。本次增量接续 `7cdd2feaae93a4a9e85155333128b6517178667b` 的研究记录，发布前观察主线 `3c3ad76133539a319d9687719cbee6719d52f203`，保留其并发 Memory、Phase 与 HIA 注册贡献。新增 D5 选择器的 138 次原生调用结果、原件逐字复核和有误差界的缩放乘积验收推导。活动 Gaussian 源的 578/604/4 项、hazard prior 的 402 次调用和本轮 138 次调用分别绑定原源码；不同固定快照的成绩不能相加为当前全仓通过或 RSI 收益。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -60,7 +60,11 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 
 原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较。R3原执行现已outer0，全部24阶段成功，Clippy约285.98秒、完整outer约312.34秒；143个原件成员保管完整。此阶段测试仍为0。[原结果](native_current84_fix_r3/RESULT_PUBLIC_R3.json)。固定84源的R0完整门现已完成codex与worker实际构建（约421.14/228.61秒）及五lib、三integration全部编译/list；完整清单有1323非ignored lib、2 ignored和7 integration，73必现lib均找到。外层错误地将3个target当作3个case，在实际测试前exit1，测试数0。[原失败](native_current84_gate_r0/CURRENT84_GATE_R0_REVIEW_ZH.md)完整保留。修订R1只改封套、复用同一源码/锁/flags及10个已核产物，但被原完整编译后实际target大小触发32GiB自设上限，8.21秒退出1，实际测试仍0。根端已据只读stat准入R2有限target容量45GiB：原逻辑42.24GiB、独立inode实际37.63GiB、磁盘余量约185.31GiB，保留80GiB余量底线；不重建、不删旧产物、不改测试范围。[R1原失败与容量依据](native_current84_gate_r0/CURRENT84_GATE_R1_RESULT.json)。
 
+固定 84 源的后续 R4 门已经实际执行全部 1323 项非 ignored lib 测试：1320 通过、3 失败；2 项既有 ignored 保留，7 项 integration 尚未执行。失败定位为 SQLite 故障注入计数偏一、测试通过全局 registry 保留旧 owner、Darwin 临时 socket 路径过长。四件夹具最小修正不改变生产逻辑或断言目标；扩为 85 源后的 scoped fix/fmt 实际完成，26 阶段全 0，最终源码无额外变化。新 1323+7 门沿该固定输入继续；旧 R4 三项失败不会被格式通过替换。原封套另一次在二进制 stat 身份检查处失败，原因是控制 JSON 经 binary64 数值序列化丢失 4 个纳秒整数低位，后继改为保留原整数，完整 SHA、mode 与 mtime 检查均保留。
+
 Gaussian 单入口现已进入活动源码，并完成正式 191 模块、2 平台固定点构建。显式 allocator profile 保留旧六节合同，新增七节 ELF 与 calloc/free 准入。固定 3b 的真实组合门为 578/578；最新 ead9 组合门为 604/604，均另有 1 项要求原 E64 私密 ZIP 的既有跳过。ead9 门包括 68 次 Gaussian 正常返回和 truncated/reserved/numeric/terminal 四类拒绝。主线随后合入 ff52 的 Phase 构建错误传播修复，最终合并完整保留该修改，另补 evidence getter 文档；实际 4 项受影响用例通过，包含 Gaussian 3 次调用和 Phase 数值/身份/失败拒绝。最终 24 件中 22 件与 604 门逐字相同，未把这 4 项说成重跑全部 604。[实现与分层结果](gaussian_native_integration_r5/README_ZH.md)及完整原件继续保留旧失败、告警与跳过。当前仍需闭合 calloc trap 的进程隔离与原生产 owner 的实际采用；普通输入拒绝不替代该故障资格。
+
+Gaussian worker 的标准 Rust 编译已产生独立 479,302,184 字节产物，满足原 512 MiB 上限。只读 ELF 检查保留实际分配节，准确区分 4510 字节调试器脚本索引与 DWARF 信息；未执行该脚本、未手改 ELF。后继原 18 项测试的第一次封装在 C 故障夹具编译处失败，实际测试为 0；最小修正检查诊断 write 的完整返回值，保留 -Werror、calloc(43560)→NULL、SIGILL 断言和生产 Rust/worker 字节。原 18 项门的后继实际退出 0：18/18 通过，所选用例无跳过，另有 819 项未选择；测试报告时长 28.286 秒，含前后守卫与保管的阶段耗时约 356.401 秒。完整结果与原 708 固定源码绑定，公开 execute future 在真正派发后丢弃、Bazel 锁门与业务 owner 恢复仍开放。[原分层结果](gaussian_worker_fault_gate_r6/RESULT_PUBLIC_R6.json)、[全部 18 项用例](gaussian_worker_fault_gate_r6/ACTUAL_TEST_RESULT_R6.json)。
 
 普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。进一步源码审查发现冷启动撤销前沿缺口：Artifact原install只更新内存，原open直接接受config中的withdrawal registry，旧descriptor冷重开可能再次绑定；旧Weak失效只能约束旧实例。原Ledger同writer revalidate可拒绝其自身已撤销源，但不能代替Artifact独立撤销前沿。正在补原owner冷反例、持久前沿方案和真实启动验证。
 
@@ -100,17 +104,29 @@ Gaussian 单入口现已进入活动源码，并完成正式 191 模块、2 平�
 
 λ=1/4、1/2、3/4 的两条固定64步历史上完成402调用、390完整帧、849420槽及4290连续精确比较；384条下一请求携带上一实际输出，两类拒绝各6项。原ZIP及2435 payload完整保管，根审另读402份原请求、输出、回执与全部joint。score最大误差约2.4231e−16，Q24保持明确误差界。原R0错误解释offset128而在7次正常返回后失败的记录、原静审与勘误保留；R1固定同kernel/同容差，修正条件因子与累计证据的区分。[完整结果](hazard_prior_native_r1/RESULT_ZH.md)
 
-### 3.11 精确候选选择与跨族结果
+### 3.11 精确候选选择、D5 原生实现与跨族结果
 
-完整episode混合NLL在λ坐标凸，可用至多25次精确查询定位Q24候选。唯一参考通过63历史/126分量、38拟合/2070完整目标、5 Q24及10拒绝。条件项与logit坐标的负曲率、前缀重复计数翻转最优端点的反例保留。短域D5整数HIA已有位宽/进位/拒绝推导，尚未将参考成绩冒充原生资格。[拟合与HIA](hazard_prior_exact_fit_r0/RESULT_ZH.md)
+完整 episode 混合 NLL 在 λ 坐标凸，可用至多 25 次精确查询定位 Q24 候选。原参考已通过 63 历史/126 分量、38 拟合/2070 完整目标、5 Q24 及 10 拒绝；条件项与 logit 坐标的负曲率、前缀重复计数翻转最优端点的反例继续保留。[参考结果](hazard_prior_exact_fit_r0/RESULT_ZH.md)
+
+D5 整数 HIA 选择器现已完成唯一原生数值执行：**110 次完整成功返回、28 次拒绝返回**，对应 14 个函数、92 个块、677 个含终结指令的操作。每次成功的 512 字节输出和两组各 752 个 limb 的完整乘积均保存并核对；输入范围为每分量正整数单位、至多 32 行、总 multiplicity≤256、2≤Q bits≤24。独立只读 checker 完成 14,976 项核对，覆盖 2637 个完整有限网格目标、精确导数、最优点与平局规则、全缓冲区和拒绝不变性。根端另核 834 件公共负载与原归档逐字相同，并核 28 个拒绝输入的准确字节、长度和别名条件；两轮复核均未重跑 native。[原实现、结果与边界](hazard_d5_native_qualification/ACTUAL_RESULTS_AND_SCOPE_ZH.md)、[独立复核](hazard_d5_native_qualification/INDEPENDENT_SAVED_REVIEW_R1.json)、[原件绑定复核](hazard_d5_native_qualification/D5_ORIGINAL_BINDING_REVIEW_R0.json)。
+
+原云端数值进程退出 0 且已停止；provider 的原交付状态仍为 **failed / artifact_contract_failed**。原因是两件仅失败时生成的文件被声明为必需产物，成功路径未生成它们。科学输出和完整原件已取回，但该交付失败不被改写，也不为修复声明而重跑科学实验。两个名称含 interior 的 Q24 用例实际落在下界，报告按真实结果计数。该实现仍是有界数值内核，不包含训练观测、业务采用或 n=16384 验证门。
 
 原新种子两族大归档均完整取回，独立只读核8320帧/20775168连续槽、199680 baseline槽及20480评分，309020比较最大差3.331e−16；原child0/outer1保留。Gaussian对rho_1_128在high-hazard分类提高0.04296875、终点不变；IID分类下降0.005859375、终点下降0.0625，观察预测NLL略变差，不能合称统一收益。[全方法与六比较](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)
 
-这些结果分别闭合有限数值一致性、候选选择参考和原件保管。普通启动/冷撤回实际门、原生故障隔离、HIA选择器及后续独立净收益继续沿各自固定源推进。外部研发提交不等于系统自主递归改进。
+这些结果分别推进有限数值一致性、原生候选选择和原件保管。普通启动/冷撤回实际门、原生故障隔离、大样本 HIA 验收与独立净收益继续沿各自固定源推进。外部研发提交不等于系统自主递归改进。
 
 ### 3.12 固定有限网格的统一舍入界
 
 [正值过滤推导与实际前提核对](positive_filter_roundoff_r0/RESULT_ZH.md)利用累计证据与存储后验的共同归一化因子消去，给出任意t≤64二值历史的条件解析界：后验相对/L1误差<2^-43，累计证据相对误差<2^-44，本步条件因子与观测前预测相对误差<2^-43。唯一只读检查实际0，4模型792正正规字、264补概率、99权重RNE、197精确不等式通过；另有不重执行的独立静审。此项是固定有限网格/RNE源算法的数值传播证明，未增加native轨迹或科学样本，连续Gauss误差、机器码全域正确性和任务收益分别开放。
+
+### 3.13 大样本学习验收的有界缩放乘积
+
+独立验证采用完整 episode 的似然比乘积，并在训练候选冻结之后才生成验证数据。固定 K=96、每门阈值 M=1920，在正确归一化模型、独立完整 episode 和训练/验证分离条件下，方向错误采用概率的并集上界为 1/20。对训练点与 baseline 之间的回缩点，人口 NLL 的方向和强凸下界可由混合结构直接推导；分类准确率、动作回报和 NDU 不自动继承该结论。
+
+直接大整数比较在 N≤16384 时可涉及约 77 万位。新增缩放表示把正乘积写为 `m·2^e`，以精确二次幂归一化保持 m 在 [1/2,1)。重复平方必须展开为 N 个除法叶子和 N−1 个乘法节点计误差，不能仅按实际调用次数计误差。以 u=2^-53、C=1+2^-38，有 `Ehat/C≤E`；阈值 `1920·C=1920+15·2^-31` 精确可表示，因此接受 `Ehat≥1920·C` 保留原门的错误概率上界，并允许临界处保守拒绝。
+
+原数学 checker 实际完成 10 项固定界检查和 n=1…16384 的表达式树计数；单行实际乘法最大值 26，文中总至多 927 次使用更松上界。独立全文数学审阅未发现阻断错误。当前阶段没有增加 native 或随机样本，后续实现须单独核对软件 binary64、指数 codec、全部缩放路径、拒绝与实际 ABI。[推导](scaled_validation_gate_r0/SCALED_PRODUCT_GATE_THEORY_R0_ZH.md)、[原算术检查](scaled_validation_gate_r0/SCALED_GATE_FIXED_BOUND_RESULT_R0.json)、[独立审阅](scaled_validation_gate_r0/INDEPENDENT_STATIC_REVIEW_ZH.md)。
 
 ## 4. 对框架的三项增量重构
 
@@ -156,7 +172,7 @@ Dohare 等的持续学习实验提示：保留旧任务性能与保持继续学�
 | --- | --- | --- |
 | PRED 生产 typed 接入 | 研究图真实64步链已完成；新单入口三缓冲区封装承载完整17,584B状态，与现有正式链接器组合 | 新profile自己的解析、固定点编译、ET_REL链接与完整codec/调用结果；原66次研究native不能替代此资格 |
 | PRED 新任务诊断 | 新 seed 的随机 regime；旧失败家族作为显式诊断对象；Gaussian/direct/fixed-hazard 同输入同预算 | 固定源码、模型/基线、seed 不碰撞、完整时间序列与成本；镜像对作为独立单位；不混入 privileged 参数 |
-| ACT/MEM 执行链 | 84 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
+| ACT/MEM 执行链 | 85 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
 | LEARN 单 head 改进 | 原任务到参数组的 typed eligibility，受约束 exact payload，完整候选评价与采用 | baseline/new bytes、原选择/采用 receipt、不同任务冷加载和回滚；no-change 不计为能力增长 |
 | CTRL 多步价值 | 已有固定终点wait/observe/abstain精确参考；下一步实现HIA有界只读query，再接continuation Q/NDU真实单位 | 精确面板与预算耗尽、原frame不变；同观测同总预算的真实任务对照与全部成本 |
 | PERC/MEM 扩展 | 固定真实共享 encoder，organ adapter/细胞 head；记忆的因果存取 | 缺失模态、容量/干扰、删除与保持；不把四种独立请求称为同输入多模态融合 |
@@ -188,3 +204,4 @@ HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 
 本轮完成过仓库树/分支清单核对、关键模块与研究材料的逐源审阅，并对明确源码集合运行实际测试和数值实验。仓库在并发变化；一个快照的全量文件清单不等于对所有文件、所有分支、所有 feature 的逐行语义证明。各项实际资格以对应 commit、源码 digest、原命令与完整回执为准。
 
 本报告与原始证据持续随有效进展推送；没有创建每小时续研任务，也没有把运行时长当作闭合标准。未取得证据的 blocker 保持开放，后续源码和实验继续按上表具体终点推进。
+

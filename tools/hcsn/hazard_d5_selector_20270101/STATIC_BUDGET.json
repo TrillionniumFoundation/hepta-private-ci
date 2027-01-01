@@ -1,0 +1,82 @@
+{
+  "schema": "hazard-d5.static-source-budget.r0",
+  "scope": "Source-operation/terminator upper bound, not measured VM fuel or machine instructions",
+  "derivative_queries_max": 25,
+  "rows_max": 32,
+  "multiplicity_total_max": 256,
+  "multiply_columns": 616448,
+  "u16_products_max": 1849344,
+  "source_op_terms": {
+    "f0": 3224,
+    "validation": 4224,
+    "flat": 660,
+    "query": 625,
+    "slope_local": 87450,
+    "product_local": 27166,
+    "publish": 1508,
+    "zero": 5964,
+    "copy_derivative": 1216000,
+    "copy_products": 6168576,
+    "multiply_derivative": 11872800,
+    "multiply_products": 19714560,
+    "get": 16644096,
+    "compare_derivative": 1748000,
+    "compare_products": 17319,
+    "magnitude_add": 2204000,
+    "magnitude_subtract": 2584000
+  },
+  "source_op_upper": 62300172,
+  "call_graph": {
+    "f0": [
+      "d5_compare",
+      "d5_flat",
+      "d5_product",
+      "d5_publish",
+      "d5_query",
+      "d5_valid"
+    ],
+    "d5_zero": [],
+    "d5_copy": [],
+    "d5_get": [],
+    "d5_compare": [],
+    "d5_multiply_small": [
+      "d5_get"
+    ],
+    "d5_add": [],
+    "d5_subtract": [],
+    "d5_valid": [],
+    "d5_flat": [],
+    "d5_slope": [
+      "d5_add",
+      "d5_compare",
+      "d5_copy",
+      "d5_multiply_small",
+      "d5_subtract",
+      "d5_zero"
+    ],
+    "d5_query": [
+      "d5_slope"
+    ],
+    "d5_product": [
+      "d5_copy",
+      "d5_multiply_small",
+      "d5_zero"
+    ],
+    "d5_publish": []
+  },
+  "reference_lowering_longest_stack_chain": [
+    6160,
+    [
+      "f0",
+      "d5_query",
+      "d5_slope",
+      "d5_multiply_small",
+      "d5_get"
+    ]
+  ],
+  "input_bytes": 1088,
+  "output_bytes": 512,
+  "work_bytes": 22336,
+  "core_heap_allocation_operations": 0,
+  "official_parse_or_execution": 0
+}
