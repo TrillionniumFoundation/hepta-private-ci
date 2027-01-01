@@ -191,11 +191,11 @@ fn phase_belief_role_journal_reopens_full_state_and_replays_without_contact() {
             .iter()
             .any(|p| (p * Q as f64).fract() != 0.0)
     );
-    let bytes = checked(std::fs::read(restarted.0.join(JOURNAL)));
+    let bytes = journal_bytes(&mut right);
     drop(right);
     let mut right = checked(open(&restarted, definition.clone()));
     assert_eq!(checked(right.snapshot(&scope("run1"))), saved);
-    assert_eq!(checked(std::fs::read(restarted.0.join(JOURNAL))), bytes);
+    assert_eq!(journal_bytes(&mut right), bytes);
     let third = request("third", /*time*/ 900010, [1, 1]);
     assert_eq!(
         commit(&mut left, &definition, &encoder, &mut a, third.clone()),

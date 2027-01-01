@@ -64,6 +64,11 @@ fn retained(fixture: &Fixture) -> (Vec<u8>, Vec<u8>) {
     )
 }
 
+// Read complete bytes through the current exclusive owner without reopening.
+fn retained_owner(owner: &mut Journal) -> (Vec<u8>, Vec<u8>) {
+    (journal_bytes(owner), checked(owner.witness.snapshot_bytes()))
+}
+
 fn child_request(
     spec: &Spec,
     operation: &str,
@@ -109,7 +114,7 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
         child("left", 2, NUMERIC, d("clock-epoch"), p.digest()),
         child("right", 2, NUMERIC, d("clock-epoch"), p.digest()),
     ];
-    let original = retained(&fixture);
+    let original = retained_owner(&mut parent);
     let genesis = checked(parent.prepare_phase_clone_genesis(
         &source.scope,
         &source_receipt.operation_id,
@@ -118,9 +123,9 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
         targets.clone(),
     ));
     let identity = genesis.identity();
-    assert_eq!(retained(&fixture), original);
+    assert_eq!(retained_owner(&mut parent), original);
     assert_eq!(checked(parent.snapshot(&source.scope)), saved_parent);
-    let owner = checked(Journal::open_with_phase_clone_genesis(
+    let mut owner = checked(Journal::open_with_phase_clone_genesis(
         children_fixture.file(JOURNAL),
         children_fixture.witness(),
         genesis,
@@ -158,7 +163,7 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
         initial.push(snapshot);
     }
     assert_ne!(initial[0].checkpoint, initial[1].checkpoint);
-    let saved_bytes = retained(&children_fixture);
+    let saved_bytes = retained_owner(&mut owner);
     drop(owner);
     let mut owner = checked(Journal::reopen_with_phase_clone_genesis(
         children_fixture.file(JOURNAL),
@@ -176,7 +181,7 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
             .collect::<Vec<_>>(),
         initial
     );
-    assert_eq!(retained(&children_fixture), saved_bytes);
+    assert_eq!(retained_owner(&mut owner), saved_bytes);
     let left_input = child_request(&targets[0], "left-step", start + 900_000, [2, 2]);
     let left_receipt = commit(
         &mut owner,
@@ -208,9 +213,9 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
             .as_ref()
             .map(PhaseBeliefCheckpointV1::probability_bits)
     );
-    let saved_bytes = retained(&children_fixture);
+    let saved_bytes = retained_owner(&mut owner);
     drop(owner);
-    let owner = checked(Journal::reopen_with_phase_clone_genesis(
+    let mut owner = checked(Journal::reopen_with_phase_clone_genesis(
         children_fixture.file(JOURNAL),
         children_fixture.witness(),
         source.clone(),
@@ -226,7 +231,7 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
         saved
     );
     assert_eq!(checked(owner.phase_clone_genesis_receipt()), receipt);
-    assert_eq!(retained(&children_fixture), saved_bytes);
+    assert_eq!(retained_owner(&mut owner), saved_bytes);
     let counts = (encoder.0.get(), transport.calls);
     let replay = checked(enter_cell_step(
         &targets[0].definition,
@@ -240,7 +245,7 @@ fn phase_clone_preserves_full_state_and_replays_independent_children() {
     };
     assert_eq!(*replayed, left_receipt);
     assert_eq!((encoder.0.get(), transport.calls), counts);
-    assert_eq!(retained(&fixture), original);
+    assert_eq!(retained_owner(&mut parent), original);
     assert_eq!(checked(parent.snapshot(&source.scope)), saved_parent);
     // This is a shadow clone: the original remains writable in its own scope.
     commit(
@@ -297,7 +302,7 @@ fn phase_clone_rejects_incompatible_children_and_retained_source_without_mutatio
             d("unwitnessed-parent"),
         ),
     ];
-    let before = retained(&fixture);
+    let before = retained_owner(&mut parent);
     for right in invalid {
         assert!(
             parent
@@ -311,7 +316,7 @@ fn phase_clone_rejects_incompatible_children_and_retained_source_without_mutatio
                 .is_err()
         );
         assert_eq!(
-            (retained(&fixture), checked(parent.snapshot(&source.scope))),
+            (retained_owner(&mut parent), checked(parent.snapshot(&source.scope))),
             (before.clone(), snapshot.clone())
         );
     }
@@ -405,7 +410,7 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
         child("left", 2, NUMERIC, d("clock-epoch"), checkpoint),
         child("right", 2, NUMERIC, d("clock-epoch"), checkpoint),
     ];
-    let before = retained(&fixture);
+    let before = retained_owner(&mut parent);
     for (operation, digest) in [
         (&old.operation_id, old.semantic_request_digest),
         (&current.operation_id, d("wrong-request")),
@@ -422,7 +427,7 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
                 .is_err()
         );
         assert_eq!(
-            (retained(&fixture), checked(parent.snapshot(&scope("run1")))),
+            (retained_owner(&mut parent), checked(parent.snapshot(&scope("run1")))),
             (before.clone(), snapshot.clone())
         );
     }
@@ -438,7 +443,7 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
     ));
     checked(parent.admit_inference(admission));
     let pending = checked(parent.pending_inference(&scope("run1")));
-    let before = retained(&fixture);
+    let before = retained_owner(&mut parent);
     assert_eq!(
         parent.prepare_phase_clone_genesis(
             &scope("run1"),
@@ -451,7 +456,7 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
     );
     assert_eq!(
         (
-            retained(&fixture),
+            retained_owner(&mut parent),
             checked(parent.snapshot(&scope("run1"))),
             checked(parent.pending_inference(&scope("run1")))
         ),
