@@ -1,0 +1,93 @@
+{
+  "schema": "pft.held24-runtime-stat-protocol.v1",
+  "state": "SOURCE_ONLY",
+  "root_only_ref_and_dispatch": true,
+  "purpose": "Record individual predicates of the composite interpreter-file guard without admitting or executing the controls.",
+  "original_failure": {
+    "commit": "5c05db83de550bbea9207669127c59698c7175a4",
+    "run_id": "53217020192",
+    "job_id": "164798683067",
+    "setup_python": "3.13.18",
+    "failed_statement": "exe_pin = pin(read_exact(exe, system=True))",
+    "exception": "REGULAR_FILE_IDENTITY",
+    "individual_predicates_recorded": false,
+    "controls_owner_execs": 0,
+    "control_child_launches": 0,
+    "artifacts": 0
+  },
+  "immutable_prior": {
+    "held_source_commit": "8e67197ccf4e397fe78eaec6715db08f0d3e7011",
+    "held_freeze_sha256": "4158c1280db4dd7e9433384d120c267efc55d7a980503048bc7ae7379d178aa3",
+    "controls_actions_freeze_sha256": "5fb0c6f3343b3aa0b6a105abb1fb5c1052da558836004bf93b1b87eb9ab215d6",
+    "modified": false
+  },
+  "setup_python": {
+    "action": "actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "python": "3.13.18",
+    "architecture": "x64",
+    "mirror": "https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231"
+  },
+  "limits": {
+    "wall_seconds": 15,
+    "finalization_grace_seconds": 5,
+    "cpu_soft_seconds": 5,
+    "cpu_hard_seconds": 10,
+    "as_bytes": 134217728,
+    "file_bytes": 1048576,
+    "result_bytes": 262144,
+    "exe_read_bytes": 67108864,
+    "max_ancestors": 16
+  },
+  "workflow_minutes": 10,
+  "operation_scope": {
+    "targets": [
+      "sys.executable lstat",
+      "strictly resolved executable lstat/fstat/content SHA256",
+      "at most16 resolved ancestors metadata",
+      "optional /proc/self/exe link and stat"
+    ],
+    "maximum_executable_content_read_bytes": 67108864,
+    "content_bytes_saved": false,
+    "source_hash_before_after": true,
+    "whole_env_dump": false,
+    "credential_reads": false,
+    "network_calls_from_diagnostic": 0,
+    "children": 0,
+    "controls": 0,
+    "model": 0,
+    "HIA": 0
+  },
+  "timing": {
+    "validation_and_observation_wall_seconds": 15,
+    "hard_second_alarm_seconds": 20,
+    "CPU_limits": "5 soft /10 hard; timer also covers final recording",
+    "measurement": "time.process_time and monotonic main-entry prefixes only; whole-process wait4 remains null"
+  },
+  "retention": {
+    "workflow_intent": "created before setup; available if later setup or Python fails",
+    "logs": "shell opens complete stdout/stderr before Python, no command or environment secret dump",
+    "entered": "create-only fsync before admission/source/interpreter reads",
+    "result": "single encoded bytes for file and stdout; independent attempts; any write failure has separate stderr record and nonzero exit",
+    "partial": "never overwritten; include-hidden-files upload always, no guarantee under exhausted disk/service or hard termination",
+    "maximum_requested_artifact_bytes": 1048576
+  },
+  "acceptance": {
+    "diagnostic_complete": "source/admission bindings and bounded observations completed; it is not a controls PASS",
+    "old_file_policy": "all original predicates individually reported without changing them",
+    "causality": "a new runner snapshot cannot prove the missing original stat values",
+    "next_step": "Root reviews actual attributes before freezing any new trusted-interpreter contract; controls stay unexecuted"
+  },
+  "deployment": {
+    "workflow": ".github/workflows/pft-runtime-held24-stat-v1.yml",
+    "trigger": "new diagnostic ADMISSION.json only on fixed research branch, push attempt1",
+    "entry": "source/runtime_stat_once.py",
+    "future_publication_requires": [
+      "Root true diagnostic-only admission",
+      "fresh expected_before",
+      "exact freeze and admission hashes",
+      "single Root CAS push"
+    ],
+    "old_workflow_and_admission_changed": false,
+    "rerun": false
+  }
+}

@@ -1,0 +1,78 @@
+name: PFT held24 interpreter stat diagnosis once V1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_weight_held24_runtime_diagnostic_v1/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-held24-runtime-stat-v1
+  cancel-in-progress: false
+jobs:
+  diagnose_once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held24_runtime_diagnostic_v1
+      PFT_ADMISSION_SHA: 1b5153a66dee0014cdaf9d1f9fce665631b2c1561a6dd5426df5212302e161f1
+      PFT_FREEZE_SHA: 351f5beba46489fef419c5a0388d34a9d467c9d95534e364a07d9a50d2a4eaed
+    steps:
+      - name: Sparse checkout independent diagnostic only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held24_runtime_diagnostic_v1/
+          sparse-checkout-cone-mode: false
+      - name: Create durable failure prefix before setup or diagnostic reads
+        shell: bash
+        run: |
+          umask 077
+          set -o noclobber
+          output="$RUNNER_TEMP/pft971240-held24-runtime-stat-v1-$GITHUB_RUN_ID"
+          mkdir -- "$output"
+          printf '%s\n' '{"schema":"pft.held24.runtime-stat-workflow-intent.v1","diagnostic_only":true,"controls_owner_execs":0,"control_child_launches":0,"model_calls":0,"not_a_rerun":true}' > "$output/WORKFLOW_INTENT.json"
+      - name: Set up the same official exact CPython
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Observe exact interpreter attributes without starting controls
+        timeout-minutes: 1
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          umask 077
+          set -o noclobber
+          output="$RUNNER_TEMP/pft971240-held24-runtime-stat-v1-$GITHUB_RUN_ID"
+          set +e
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/runtime_stat_once.py" \
+            --admission "$PACKAGE/ADMISSION.json" --admission-sha256 "$PFT_ADMISSION_SHA" \
+            --freeze-sha256 "$PFT_FREEZE_SHA" --output "$output" \
+            > "$output/diagnostic.stdout" 2> "$output/diagnostic.stderr"
+          result=$?
+          set -e
+          printf '{"schema":"pft.held24.stat-shell-terminal.v1","python_exit_code":%s,"controls_owner_execs":0,"control_child_launches":0,"model_calls":0}\n' "$result" > "$output/SHELL_TERMINAL.json"
+          exit "$result"
+      - name: Retain complete observations and every available failure prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-held24-runtime-stat-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-held24-runtime-stat-v1-${{ github.run_id }}/
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true
+          if-no-files-found: warn

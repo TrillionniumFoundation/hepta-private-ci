@@ -1,0 +1,32 @@
+{
+  "schema": "pft.held24-runtime-stat-admission.v1",
+  "root_admitted": false,
+  "diagnostic_only_authorized": false,
+  "controls24_authorized": false,
+  "model152_authorized": false,
+  "namespace": "pft971240-held24-runtime-stat-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "ref": "refs/heads/research/pft-joint-transport-20261229-9712",
+  "expected_before": "ROOT_MUST_SET_FRESH_BEFORE",
+  "freeze_sha256": "ROOT_MUST_SET_FROZEN_SOURCE_SHA256",
+  "setup_python": {
+    "action": "actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "python": "3.13.18",
+    "architecture": "x64",
+    "mirror": "https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231"
+  },
+  "limits": {
+    "wall_seconds": 15,
+    "finalization_grace_seconds": 5,
+    "cpu_soft_seconds": 5,
+    "cpu_hard_seconds": 10,
+    "as_bytes": 134217728,
+    "file_bytes": 1048576,
+    "result_bytes": 262144,
+    "exe_read_bytes": 67108864,
+    "max_ancestors": 16
+  },
+  "no_retry": true,
+  "old_failed_run": "53217020192",
+  "old_failed_job": "164798683067"
+}

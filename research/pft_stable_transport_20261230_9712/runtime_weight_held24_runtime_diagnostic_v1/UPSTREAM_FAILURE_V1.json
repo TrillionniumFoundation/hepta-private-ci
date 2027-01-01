@@ -1,0 +1,27 @@
+{
+  "schema": "pft.held24-runtime-stat-upstream-failure.v1",
+  "scope": {
+    "schema": "pft.held24.actions-original-failure.v1",
+    "head": "5c05db83de550bbea9207669127c59698c7175a4",
+    "run_id": 53217020192,
+    "job_id": 164798683067,
+    "run_attempt": 1,
+    "conclusion": "failure",
+    "phase": "control_actions_entry.py:exe_pin=pin(read_exact(exe,system=True))",
+    "error": "REGULAR_FILE_IDENTITY",
+    "exact_failing_stat_predicate": "Not recorded; do not infer which conjunct failed",
+    "owner_exec_reached": false,
+    "owner_exec_scope": "Fixed source has its sole os.execv after the failing call",
+    "control_child_launched": false,
+    "artifact_count": 0,
+    "rerun": false
+  },
+  "root_scope_original_utf8": {
+    "bytes": 601,
+    "sha256": "98c8c230b24b03586ae3e6899bdada70e01b0169b1907f094513477a8e51f3d0"
+  },
+  "read_scope": "Full Root scope and final95 raw job-log lines; no claim to have recorded original executable stat.",
+  "old_originals": "Root retains JOB_LOGS.original.txt/JOBS.original.json/ARTIFACTS.original.json/ROOT_FAILURE_SCOPE.json in the original actual package.",
+  "originals_modified": false,
+  "diagnostic_or_controls_executed": false
+}
