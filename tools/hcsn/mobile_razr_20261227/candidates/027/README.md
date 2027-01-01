@@ -37,6 +37,12 @@ The device connector returns `tunnel_client_not_seen`. Reconcile and release the
 
 The original 64 candidates share a single 1500 ms observation bound. Cleanup waiting and each candidate cannot renew it. Standalone R4 timings do not establish App acceptance.
 
-The workflow configures six independent HOST jobs. The last observed five-job run at `132bdf70` had every job queued and no executed steps. Source configuration is not a CI PASS.
+The workflow configures seven independent HOST jobs. The last observed six-job run at `1e5d1def` was queued. Source configuration is not a CI PASS.
 
 See `STATUS.json`, `java/OWNER-RETIREMENT.md`, `java/JNI-DENSE-CONTRACT.json` and the original qualification records for exact pins and remaining conditions.
+
+## Android build entry
+
+`native/android-build/` contains the complete reviewed fixed-baseline recipe and an actually executed 43-case HOST preflight/parser/refusal suite. Twenty frozen source inputs were unchanged; the suite started no compiler, loaded no SDK and performed no device operation. Root verified all eight original package files and the execution streams against their hashes.
+
+The recipe requires actual existing SDK/NDK inputs and a new complete SDK inventory observation, generates real JNI headers, compiles eleven production C units, and requires six exact JNI exports, declared dependencies and a 16 KiB-compatible new ELF before publishing completion. It protects the SDK, source, eight runtime-parent and historical-manifest directories from overlapping output and retains its own source bytes before SDK scanning. Actual SDK capture, Android linking and APK integration have not executed. The scoped writer's edited candidates are not admitted by this fixed-baseline recipe.

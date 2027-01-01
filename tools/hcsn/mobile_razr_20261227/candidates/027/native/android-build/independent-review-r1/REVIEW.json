@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.027-android-native-builder-independent-source-review.v1",
+  "stage": "REVIEWED_R3_TWO_SOURCE_FINDINGS_RESOLVED",
+  "reviewed_builder": {
+    "git_blob": "ff2a79b36f66ad92369c70371e16485157147569",
+    "bytes": 37407,
+    "sha256": "5fb37e4169583811667c1f73d227728e8fd4318b829edbfbd3ba1caa1897938d"
+  },
+  "original_inputs_read": [
+    {
+      "name": "historical-native-inputs",
+      "blob": "1b4b567a764b750344ae93598736f7be1e14967a",
+      "bytes": 5803,
+      "sha256": "70d8f564625a38b1700fc259389e46ff98a058df99679f2d41b20c04b3c44e50"
+    },
+    {
+      "name": "actual-jni-source",
+      "blob": "e90d889b2eb86af4c00cf3849eb9fb34733b98da",
+      "bytes": 6891,
+      "sha256": "38824c979e5fc1f6260ab3b58e3d16e63502da102dabaa968a7d80b6594cd7f2"
+    },
+    {
+      "name": "java-native-declarations",
+      "blob": "1b7b13fd276fbd7daf4c129c4a1de86439c84b5e",
+      "bytes": 1619,
+      "sha256": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4"
+    }
+  ],
+  "no_sdk_execution": true,
+  "no_build_execution": true,
+  "no_phone_operations": true,
+  "no_host_suite_rerun": true,
+  "findings": [
+    {
+      "id": "BUILD_OUTPUT_RUNTIME_PARENT_OMISSION",
+      "status": "RESOLVED_IN_FIXED_R3_SOURCE",
+      "severity": "SOURCE_GUARD_GAP",
+      "functions": [
+        "capture",
+        "build",
+        "separate_output"
+      ],
+      "lines": {
+        "capture": [
+          345,
+          349
+        ],
+        "build": [
+          577,
+          581
+        ]
+      },
+      "observation": "capture protects runtime library resolved parents and historical-manifest parent, but build's forbidden roots omit both. A not-yet-existing output under an original runtime directory can pass the build guard while the same overlap is refused in capture.",
+      "proposed_resolution": "Include the same runtime and historical original resolved parents before build output creation.",
+      "resolution": {
+        "function": "build_protected_roots",
+        "evidence": "Adds every known_pins.runtime resolved parent and historical_manifest resolved parent; separate_output consumes this complete set before BuildRun creates output."
+      }
+    },
+    {
+      "id": "RECIPE_SNAPSHOT_AFTER_SDK_SCAN",
+      "status": "RESOLVED_IN_FIXED_R3_SOURCE",
+      "severity": "SOURCE_PROVENANCE_GAP",
+      "functions": [
+        "main",
+        "build",
+        "BuildRun.snapshot"
+      ],
+      "lines": [
+        574,
+        585
+      ],
+      "observation": "The executing recipe is first read/snapshotted after potentially long complete descriptor tree verification and source preflight. Its recorded bytes may then reflect a later file rewrite rather than the original execution input.",
+      "proposed_resolution": "Retain original recipe bytes/identity at entry before long work; snapshot those retained bytes and compare original path identity unchanged before compilation and completion.",
+      "resolution": {
+        "functions": [
+          "recipe_entry_snapshot",
+          "BuildRun.retained_snapshot",
+          "build"
+        ],
+        "evidence": "First statement in build captures recipe bytes/identity before descriptor verification; retained_snapshot checks identity unchanged and writes initial bytes before any compiler process; existing run.unchanged rechecks before successful completion."
+      }
+    }
+  ],
+  "positive_observations": [
+    "Real pinned historical clang/lld/CRT/JNI/QNN source identities are verified separately from fresh full SDK tree observations; no historical complete inventory is invented.",
+    "Actual fixed Java declaration is compiled with javac -h and checked through javap descriptors including the NativeDense constructor.",
+    "The pinned actual htpa_jni.c includes the generated Java header, so implementation prototypes are compiler checked against that actual header.",
+    "Production translation unit list excludes HOST test backends and synthetic fixture sources; fixed original parameter/head pins remain strict.",
+    "Compiler -MD depfiles are read and every resolved dependency must be staged input or reside in a declared SDK tree; staged bytes and descriptor are verified after link.",
+    "New library ELF class/type/machine, SONAME, no PT_INTERP, 16 KiB load alignment, no W+X, RELRO/NOW, no executable stack, bounded dynamic string table, allowed direct dependencies and exactly six JNI exports are checked.",
+    "Actual QNN/device execution and full Android App compilation/admission remain false even on a successful native build; vendor 16 KiB qualification is not inferred."
+  ],
+  "limitations": [
+    "Review did not execute the pinned SDK, javac, clang, linker, readelf or nm.",
+    "Availability and actual contents of the future complete build descriptor are external inputs; no real Android compile/link success is asserted.",
+    "The fixed original head remains the sole accepted bank input. New scoped writer candidates are not automatically adopted.",
+    "Host executable runtime libraries and modules are not fully hermetic, as the descriptor explicitly states."
+  ],
+  "previous_builder": {
+    "git_blob": "2ef73281f44705e6a089fef5eb15c1044abc5c3c",
+    "bytes": 36463,
+    "sha256": "d00e7fc4e46431a075ad670b8da79356877ecf681de8dfbdb2f61a8ea267dd9a"
+  },
+  "revision_diff": [
+    {
+      "old_start": 489,
+      "new_start": 489,
+      "removed": [],
+      "added": [
+        "    def retained_snapshot(self, identity, raw, relative):",
+        "        need(identity[\"bytes\"]==len(raw) and identity[\"sha256\"]==digest(raw),",
+        "             \"retained source snapshot identity\")",
+        "        need(file_identity(identity[\"path\"])==identity,",
+        "             \"original source changed after entry snapshot\")",
+        "        self.inputs.append(identity)",
+        "        target=self.root/relative",
+        "        write_new(target,raw)",
+        "        return target,raw",
+        ""
+      ]
+    },
+    {
+      "old_start": 496,
+      "new_start": 506,
+      "removed": [
+        "        self.inputs.append(identity)",
+        "        target = self.root/relative",
+        "        write_new(target, raw)",
+        "        return target, raw"
+      ],
+      "added": [
+        "        return self.retained_snapshot(identity,raw,relative)"
+      ]
+    },
+    {
+      "old_start": 569,
+      "new_start": 576,
+      "removed": [],
+      "added": [
+        "def recipe_entry_snapshot():",
+        "    path=Path(__file__).resolve()",
+        "    raw=regular_bytes(path)",
+        "    identity=file_identity(path)",
+        "    need(identity[\"bytes\"]==len(raw) and identity[\"sha256\"]==digest(raw),",
+        "         \"recipe changed while taking entry snapshot\")",
+        "    return identity,raw",
+        "",
+        "def build_protected_roots(args,data):",
+        "    roots=[args.native_root.resolve(),args.r4_source.resolve(),",
+        "           args.parameters.resolve().parent,args.native_java.resolve().parent]",
+        "    roots += [Path(x[\"root\"]).resolve() for x in data[\"trees\"].values()]",
+        "    roots += [Path(x[\"resolved_path\"]).parent for x in data[\"files\"].values()]",
+        "    roots += [Path(x[\"resolved_path\"]).parent for x in data[\"known_pins\"][\"runtime\"]]",
+        "    roots.append(Path(data[\"known_pins\"][\"historical_manifest\"][\"resolved_path\"]).parent)",
+        "    return roots",
+        ""
+      ]
+    },
+    {
+      "old_start": 570,
+      "new_start": 594,
+      "removed": [],
+      "added": [
+        "    recipe_identity,recipe_raw=recipe_entry_snapshot()"
+      ]
+    },
+    {
+      "old_start": 577,
+      "new_start": 602,
+      "removed": [
+        "    forbidden=[args.native_root.resolve(),args.r4_source.resolve(),",
+        "               args.parameters.resolve().parent,args.native_java.resolve().parent]",
+        "    forbidden += [Path(x[\"root\"]).resolve() for x in data[\"trees\"].values()]",
+        "    forbidden += [Path(x[\"resolved_path\"]).parent for x in data[\"files\"].values()]",
+        "    output=separate_output(output,forbidden)"
+      ],
+      "added": [
+        "    output=separate_output(output,build_protected_roots(args,data))"
+      ]
+    },
+    {
+      "old_start": 585,
+      "new_start": 606,
+      "removed": [
+        "        run.snapshot(Path(__file__).resolve(),\"recipe/build_android_jni.py\")"
+      ],
+      "added": [
+        "        run.retained_snapshot(recipe_identity,recipe_raw,\"recipe/build_android_jni.py\")"
+      ]
+    }
+  ],
+  "current_blocking_source_findings": [],
+  "author_qualification_manifest": {
+    "blob": "33f8e179652b2d2a9e244d09ce61fb5f4594e13a",
+    "bytes": 10523,
+    "sha256": "9f6f3a0edf00911e58b4e4055bf505ef8b5551d63b2bc315935638bcb8001f0b",
+    "recorded_tests_run": 43,
+    "recorded_failures": 0,
+    "reviewer_reran_tests": false,
+    "actual_android_sdk_build": "NOT_EXECUTED",
+    "records_full_read_and_verified": true
+  },
+  "author_qualification_records": [
+    {
+      "path": "qualification-a1/RESULT.json",
+      "bytes": 3996,
+      "sha256": "388bbf79d0e53601f434c1823773326ff93fd00f14eb6d7dc0ab90981f99b843",
+      "git_blob": "520bbf89b1b98fd7266b9afb841928fbd998ab73",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true,
+      "reviewer_full_read_and_sha256_verified": true
+    },
+    {
+      "path": "qualification-a1/stderr",
+      "bytes": 4710,
+      "sha256": "76e54967e9392d59a7e91af25cc1be96658f51a009a3055ba3a59fbe6a9f49c6",
+      "git_blob": "67f73578d311e9c46f92e462a3daf338be87e9bd",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true,
+      "reviewer_full_read_and_sha256_verified": true
+    },
+    {
+      "path": "qualification-a1/EXECUTION.json",
+      "bytes": 1726,
+      "sha256": "17c5bec580e63f5e73a6752921c127a490d89d7a3ec8c7189ab0d2d352bbcb45",
+      "git_blob": "d291e0481b5185a6fc9938f1ee0485baa592ee71",
+      "git_blob_actually_created": true,
+      "full_git_readback_exact": true,
+      "stable_workspace_bytes_verified": true,
+      "reviewer_full_read_and_sha256_verified": true
+    }
+  ]
+}

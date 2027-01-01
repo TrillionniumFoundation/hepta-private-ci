@@ -11,7 +11,9 @@
     "derived_r4_runtime_bank_interfaces_present": true,
     "complete_buildable_app": false,
     "java_owner_profile_artifact_candidates_implemented": true,
-    "actual_026_session_method_amended": false
+    "actual_026_session_method_amended": false,
+    "native_android_build_entry_complete": true,
+    "native_android_build_source_manifest": "native/android-build/SOURCE-MANIFEST.json"
   },
   "qualification": {
     "host_java_declarations_compiled": true,
@@ -32,7 +34,9 @@
     "owner_helper_and_amendment_tool_host_compiled": true,
     "owner_protocol_host_cases_passed": 21,
     "owner_source_and_fixture_gates_passed": 8,
-    "actual_026_jar_amended": false
+    "actual_026_jar_amended": false,
+    "android_build_entry_host_tests_passed": 43,
+    "android_build_entry_actual_compiler_processes": 0
   },
   "execution_limits": {
     "new_phone_operations_in_this_checkpoint": 0,
@@ -96,9 +100,10 @@
       "native-owner-contracts",
       "java-failure-contracts",
       "scoped-parameter-writer",
-      "owner-retirement-host"
+      "owner-retirement-host",
+      "android-build-preflight"
     ],
-    "status": "SIX_JOB_SOURCE_CONFIGURED_NOT_YET_OBSERVED_EXECUTED",
+    "status": "SEVEN_JOB_SOURCE_CONFIGURED_NOT_YET_OBSERVED_EXECUTED",
     "previous_two_job_run": {
       "run_id": 53052539814,
       "head_sha": "fa7fba78336e98fc22cf77858afac5dc781799cb",
@@ -121,6 +126,12 @@
       "observed_conclusion": null,
       "all_five_jobs_queued": true,
       "executed_steps_observed": 0
+    },
+    "current_six_job_run": {
+      "run_id": 53059873784,
+      "head_sha": "1e5d1defe43f4a61439d7914414d5052bfa33763",
+      "observed_status": "queued",
+      "observed_conclusion": null
     }
   },
   "host_contracts": {
@@ -211,6 +222,16 @@
       "streams": 24,
       "result": "qualification/native-writer-record-review/OWNER-RECORD-VERIFICATION.json",
       "tests_reexecuted": 0
+    },
+    "android_build_entry": {
+      "passed": true,
+      "host_cases": 43,
+      "original_result": "native/android-build/qualification-a1/RESULT.json",
+      "result_sha256": "388bbf79d0e53601f434c1823773326ff93fd00f14eb6d7dc0ab90981f99b843",
+      "frozen_inputs": 20,
+      "actual_sdk_capture": false,
+      "actual_ndk_link": false,
+      "actual_app_integration": false
     }
   },
   "cleanup": {
@@ -221,6 +242,21 @@
     "additional_owned_logical_duplicate_or_derived_bytes_removed": 2111549,
     "additional_owned_items": 8,
     "additional_record": "qualification/OWNED-CLEANUP-R2.json",
-    "actual_filesystem_free_delta_attributed": false
+    "actual_filesystem_free_delta_attributed": false,
+    "android_builder_owned_temporary_files": 48,
+    "android_builder_logical_bytes_removed": 317774,
+    "android_builder_record": "native/android-build/OWNED-TEMP-CLEANUP.json"
+  },
+  "native_android_build_scope": {
+    "fixed_original_head": "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929",
+    "edited_writer_candidates_accepted": false,
+    "actual_existing_sdk_required": true,
+    "old_complete_sdk_inventory_not_invented": true,
+    "new_full_sdk_snapshot_observation_required": true,
+    "entry_source_snapshot_before_sdk_scan": true,
+    "all_eight_runtime_parent_outputs_refused": true,
+    "original_input_manifest_parent_output_refused": true,
+    "new_jni_16k_elf_checked_by_recipe": true,
+    "unchanged_vendor_library_16k_qualification": false
   }
 }

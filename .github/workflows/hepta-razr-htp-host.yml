@@ -326,3 +326,46 @@ jobs:
             ${{ runner.temp }}/razr-owner-host/HOST-FIXTURE-PATCHED.jar.json
           if-no-files-found: error
           retention-days: 7
+
+  android-build-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027
+            tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1
+            research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4
+      - name: Bind source commit
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+      - name: Check fixed-source and ELF refusals without an SDK or compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027"
+          python3 -I "$candidate/native/android-build/test_android_build_refusals.py" \
+            --builder "$candidate/native/android-build/build_android_jni.py" \
+            --native-root "$candidate/native" \
+            --r4-source "$GITHUB_WORKSPACE/source/research/android-background-hcsn/hexagon-dense316-scalar-fp32-r4/scalar/adapter" \
+            --parameters "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/021/leased_stem_qnn_fp16_r5/parameters-r1/lsq_parameters.c" \
+            --native-java "$candidate/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java" \
+            --out "$RUNNER_TEMP/razr-android-build-HOST-RESULT.json" \
+            > "$RUNNER_TEMP/razr-android-build-HOST.stdout" 2> "$RUNNER_TEMP/razr-android-build-HOST.stderr"
+      - name: Retain original HOST preflight result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-android-build-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-android-build-HOST-RESULT.json
+            ${{ runner.temp }}/razr-android-build-HOST.stdout
+            ${{ runner.temp }}/razr-android-build-HOST.stderr
+          if-no-files-found: error
+          retention-days: 7
