@@ -1,0 +1,11 @@
+# WeightCode 官方 SCAN：资料物化完成，科学重放待执行
+
+固定代码为Gen-Verse/Weight-Intelligence的WeightCode分支401fe225f9553156a6f34bfa723dc965ee33a096；HF公开数据revision4c27541829737b8a4c438634d12792043409706d。242源码、19数据文件已在ROG按原字hash物化，唯一metadata作业exit0、complete/durable。70.484715544秒截止最终metadata fsync之前，不能冒称含全部fsync的总时长。数据15411750 B，源码4523639 B。
+
+本目录保存实际DATA_MANIFEST/METADATA_RESULT原件、Git源码身份、去除能力值的状态投影、资源路由结果及读取超时。private.json是作者公开数据文件名。未复制整个公开模型或242源码，也没有模型解码、程序应用、前向、梯度或新科学结果。
+
+程序centroid_meanrow_floor.py的预期SHA为b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320；预期canonical child为6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0。目标是重放作者保留程序，不调用LLM重新搜索。论文报告的257个改参数、新命令提升99.8053个百分点仍属作者记录，当前科学状态NOT_RUN。
+
+[官方路径独审](official_path_review/OFFICIAL_PATH_STATIC_REVIEW.json)核17份源。CLI最终按matches_paper返回退出码，但module.run本身仍可在child hash不同后消费测试；任何自写wrapper需保留硬门。经验核验前向、程序内部调用及完整流程资源都须计入。原父参数副本保留不冒同缓冲区原生恢复。
+
+正常Colab/Kaggle先检查并保留失败；没有更换账号或资源合同。ROG资料准备成功后的原程序读取发生控制面超时，原身份保留，科学程序未派发。

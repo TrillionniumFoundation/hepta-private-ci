@@ -2,6 +2,12 @@
 
 当前结论见[完整报告](WSP_CONTINUATION_REPORT_ZH.md)和[接受状态](CURRENT_EVIDENCE_STATUS.json)。原件、失败与UNKNOWN保留。生产采用0，真实下单0，全部blocker尚未闭合。
 
+## 最新源码与证明增量
+
+[最新PFT/FBSDE及count实证定位](read_only_main_increment_v4/LATEST_SOURCE_AND_NDU_UPDATE_ZH.md)已完成；[完整收益L2误差桥接](new_math_supplements/complete_return_l2_transfer_v1/COMPLETE_RETURN_L2_TRANSFER_ZH.md)及独立数学审查通过。它们保留实际目标、费用、耦合与递归边界，尚不能把Pocket Brier改善升级为金融收益。
+
+[官方WeightCode SCAN资料和静审](official_weightcode_scan_reproduction_v1/README_ZH.md)已固定242源及19数据，科学重放尚未派发。正常Colab/Kaggle当前未ready；H控制读取出现超时。新[Runtime SDK/解析planner源码](https://github.com/TrillionniumFoundation/hepta-runtime/tree/b130e4b0cfbc5ff752bbaaad0416a51ba3029c2a/experiments/weight)已推；最终SDK stager保留UNKNOWN，原生资格尚待真实执行。
+
 ## 已完成的实际工作
 
 | 对象 | 实际工作 | 结果与限制 |
@@ -53,6 +59,6 @@
 
 [一般MAP阈值](continuous_prior_quality_v1/threshold_proof/SYMMETRIC_HMM_LAST_MAP_THRESHOLD_ZH.md)给出均匀初态已知对称HMM的全有限历史边界h≥p(1−p)，临界有限历史仍严格。p=4/5时临界4/25，两个实验环境在两侧。[单终点NDU证明](continuous_prior_quality_v1/post_result_proof/POST_RESULT_HIGH_HAZARD_ORACLE_AND_NDU_ZH.md)仅覆盖固定终点纯误判收益。两者都是结果后数学分析，不否决Brier/NLL、费用、停止或其他控制目标，也未成为生产planner资格。
 
-[源复用审查](continuous_belief_reuse_v1/CONTINUOUS_PRIOR_REUSE_AUDIT_ZH.md)与[TV/NDU范围](continuous_belief_reuse_v1/UNIFORM_PRIOR_TV_NDU_SCOPE_REVIEW_ZH.md)继续保留。原HIA count源尚无parse/VM/native/owner资格，也未覆盖旧96/128步面板或原24维q接口。
+[源复用审查](continuous_belief_reuse_v1/CONTINUOUS_PRIOR_REUSE_AUDIT_ZH.md)与[TV/NDU范围](continuous_belief_reuse_v1/UNIFORM_PRIOR_TV_NDU_SCOPE_REVIEW_ZH.md)继续保留。上述b187快照中的count源当时尚无parse/VM/native/owner资格。后续主干已有固定profile的48 VM/72 native证据，见[最新定域复核](read_only_main_increment_v4/LATEST_SOURCE_AND_NDU_UPDATE_ZH.md)；它不替代本任务329f的Pocket SDK，也未覆盖旧96/128步面板或原24维q接口。
 
 [Runtime实际768字接线](https://github.com/TrillionniumFoundation/hepta-runtime/tree/ce1f99d879c6e2f5ed0d5979c7a847ae8bc6d986/experiments/weight/pocket_scorer3_factor_owner_v2)源审和实际输入绑定已完成；当前child事务锚与原parent有效权重预算锚严格分离。新真实SDK/lease与10次事务仍在准备，原生范数数学、生产owner、并发/崩溃恢复和新市场收益继续推进。

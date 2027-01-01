@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.wsp.complete-return-l2-transfer.author-checks.v1",
+  "status": "AUTHOR_DERIVATION_AND_SOURCE_REVIEW_COMPLETE",
+  "independent_peer_review": "not represented as completed by this file",
+  "root_review": "pending root disposition",
+  "theorem_checks": [
+    {
+      "id": "T1",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "L2 mean/center orthogonality; standard-deviation reverse triangle; risk sigma Lipschitz; Cauchy bound"
+    },
+    {
+      "id": "T2",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Global constant sharp as supremum on nontrivial centered L2; beta=0/constant-only cases separated"
+    },
+    {
+      "id": "T3",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Exact sigma secant and finite sigma cap"
+    },
+    {
+      "id": "T4",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Complete-return range variance cap R^2/4; sharp universal coefficient via interior two-point perturbation; R=0 exception"
+    },
+    {
+      "id": "T5",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Correct-marginal coupling required; action-dependent laws allowed only through a valid joint construction"
+    },
+    {
+      "id": "T6",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Random full fees and terminal costs included; Minkowski decomposition does not discard covariance"
+    },
+    {
+      "id": "T7",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Strict candidate improvement subtracts both complete-return bounds; overlapping intervals are inconclusive"
+    },
+    {
+      "id": "T8",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Uniform policy class gives eta+2epsilon sup gap without attainment assumption"
+    },
+    {
+      "id": "T9",
+      "finding": "PASS_AUTHOR_PROOF",
+      "claim": "Fixed H inverse derivative lower bound required for absolute U error; positive U lower improvement requires derivative upper bound"
+    },
+    {
+      "id": "T10",
+      "finding": "PASS_SCOPE",
+      "claim": "No conversion from Brier/logit/parameter difference to real return without a proved mapping; no generalized recursive-NDU claim"
+    }
+  ],
+  "implementation_status": {
+    "theorem_proven_in_real_arithmetic": true,
+    "machine_contract_written": true,
+    "arithmetic_checker_implemented": false,
+    "runtime_semantic_issuer_implemented": false,
+    "task_coupling_certificate_available": false,
+    "actual_market_objective_qualified": false,
+    "executed": false,
+    "native_modified": false,
+    "refs_updated": false
+  },
+  "preserved_historical_evidence": true,
+  "exact_source_bindings_file": "SOURCE_BINDINGS.json",
+  "complete_deliverables": [
+    "COMPLETE_RETURN_L2_TRANSFER_ZH.md",
+    "APPLICABILITY_CONTRACT.json",
+    "SOURCE_REVIEW_AND_DEDUP_ZH.md",
+    "SOURCE_BINDINGS.json",
+    "AUTHOR_CHECKLIST.json"
+  ],
+  "execution_counts": {
+    "model": 0,
+    "consumer": 0,
+    "filter": 0,
+    "dp": 0,
+    "oracle": 0,
+    "rng": 0,
+    "new_samples": 0,
+    "optimizer": 0,
+    "solver": 0,
+    "native": 0,
+    "qualification": 0,
+    "weight_edits": 0
+  },
+  "arithmetic_scope": "symbolic mathematical derivation only; byte-size/hash calculations are publication metadata, not model evidence"
+}

@@ -1,5 +1,14 @@
 # Hepta Weight-Space Programming：实际权重、实验与原生实现进展
 
+## 2027-01-01 后续增量：完整收益误差、当前主干与官方程序复现
+
+[定域对接全文](read_only_main_increment_v4/LATEST_SOURCE_AND_NDU_UPDATE_ZH.md)核对最新parameter-field metric transport、FBSDE物理时钟/事件奖励以及count原生结果。原count实验已完成48 VM、72 native；本轮是116项源码/结果元数据复核，非重新执行或全读私有归档。旧b187下native=0只作历史状态。
+
+[完整收益L2证明](new_math_supplements/complete_return_l2_transfer_v1/COMPLETE_RETURN_L2_TRANSFER_ZH.md)给出sqrt(1+beta²Delta)锐系数、完整收益区间的收紧及H^-1边界，独立数学审查通过。当前Pocket仍无所需完整收益耦合，配套合同保持NOT_COVERED。
+
+[官方WeightCode SCAN](official_weightcode_scan_reproduction_v1/README_ZH.md)完成242源/19数据原字物化及路径静审，程序重放和模型评估未执行。作者结果不计作本轮复现。正常Colab账户身份请求失败、Kaggle三账户401；ROG准备成功后，H读取/源stager出现MCP超时，按原身份保留UNKNOWN。Runtime已推最终Pocket SDK和精确HMM threshold planner的源与独审；新原生调用仍0。
+
+
 创建：2026-12-31；更新：2027-01-01；时区 America/New_York。本文给出当前接受状态。原始失败、成功观察、原文件可用性和新执行资格分别记账。**生产采用为0，全部blocker尚未闭合。**
 
 

@@ -1,4 +1,9 @@
-# 主线增量审阅：状态、Belief、Reset 与 NDU
+# 主干定域核对与历史记录
+
+## 2027-01-01 当前增量
+
+最新定域对接见[原文、来源和范围](read_only_main_increment_v4/LATEST_SOURCE_AND_NDU_UPDATE_ZH.md)。PFT/FBSDE固定e9f798，另有完整收益L2源码身份固定e367716；未声称全仓已读。最新count原实验已有48 VM/72 native，本次独审116项元数据，不替代本任务329f的Pocket SDK或实际金融收益。下文保留以前固定快照的审查，不能将其中旧native=0读作当前全仓状态。
+
 
 审阅日期：2026-12-31。仓库 TrillionniumFoundation/hepta-private-ci。
 基线 2b65676c72519ba04e220f21771082f1de91ba4d；固定终点 **014bd327fe8df5fcff06cce6970ba37529949e21**。只读 git rev-list --count BASE..HEAD 确认 **55 个提交**。本文“主线”只指固定终点，不指移动的 main。

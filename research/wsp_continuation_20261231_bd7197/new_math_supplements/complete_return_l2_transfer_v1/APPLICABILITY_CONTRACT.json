@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.wsp.complete-return-l2-transfer.applicability.v1",
+  "artifact_kind": "SOURCE_ONLY_MATHEMATICAL_CONTRACT",
+  "execution_implemented": false,
+  "execution_qualified": false,
+  "production_authority": false,
+  "current_semantic_issuer": null,
+  "default_decision": "NOT_COVERED",
+  "objective": {
+    "kind": "RAW_COMPLETE_RETURN_MEAN_VARIANCE_F",
+    "formula": "F(X)=E[X]-beta*Delta*(sqrt(1+Var(X)/Delta)-1)",
+    "beta": "finite real >= 0",
+    "Delta": "finite real > 0",
+    "normalization": "one immutable common utility, time and cost normalization",
+    "equal_on_both_sides": [
+      "beta",
+      "Delta",
+      "objective_identity",
+      "net_return_definition",
+      "task_endpoint_and_discount_convention"
+    ],
+    "exclusions": [
+      "arbitrary recursive NDU",
+      "incomplete-innovation Z risk",
+      "CVaR objective",
+      "different beta or Delta without an additional bound",
+      "local head value renamed complete return"
+    ]
+  },
+  "goals": {
+    "RAW_F_ABSOLUTE_ERROR_BOUND": {
+      "status_on_verified_premises": "BOUND_ONLY",
+      "bound": "abs(a)+k*b <= sqrt(1+beta^2*Delta)*d",
+      "variables": {
+        "a": "E[X-Y]",
+        "b": "sqrt(E[((X-Y)-E[X-Y])^2])",
+        "d": "sqrt(E[(X-Y)^2])",
+        "k": "beta*sqrt(Delta)"
+      }
+    },
+    "STRICT_COMPLETE_RETURN_F_IMPROVEMENT": {
+      "status_if_certified_lower_bound_exceeds_margin": "MATHEMATICAL_IMPROVEMENT_BOUND_ONLY",
+      "lower_bound": "L_proxy-epsilon_candidate-epsilon_baseline",
+      "acceptance": "L_proxy > margin + epsilon_candidate + epsilon_baseline",
+      "margin": "finite real >= 0",
+      "non_strict_or_overlapping": "INCONCLUSIVE",
+      "permissions_after_mathematical_acceptance": {
+        "edit_checkpoint": false,
+        "deploy": false,
+        "trade": false,
+        "override_quality_gates": false
+      }
+    },
+    "WHOLE_CLASS_OPTIMALITY_TRANSFER": {
+      "premise": "same nonempty feasible policy class, simultaneously valid uniform complete-return bound epsilon, proxy sup gap <= eta",
+      "conclusion": "sup_pi F(G_pi)-F(G_selected) <= eta+2*epsilon",
+      "maximum_attainment_required": false,
+      "pointwise_candidate_certificate_is_sufficient": false
+    },
+    "FIXED_H_SINGLE_BACKUP_ABSOLUTE_ERROR": {
+      "required_additional_certificate": "same fixed H; derivative lower bound m_H>0 across the relevant utility interval; node-known rewards; exact same one-step objective",
+      "bound": "(abs(a)+k_M*b+Delta*abs(r_X-r_Y))/m_H",
+      "not_covered": "changed H, unproved multiple-step composition, changed number of recursive backups or information revelation",
+      "preserves_actual_profile_restrictions": true
+    }
+  },
+  "trusted_required_bindings": [
+    {
+      "id": "objective",
+      "must_bind": [
+        "formula and objective kind",
+        "beta and Delta exact values/representations",
+        "units and normalization",
+        "fixed task endpoint",
+        "discount and score functions"
+      ],
+      "proof_scope": "both sides"
+    },
+    {
+      "id": "evaluated_artifacts",
+      "must_bind": [
+        "actual compiled candidate identity",
+        "actual baseline identity",
+        "consumer identity",
+        "policy mapping",
+        "parameter-to-action and action-to-return implementation"
+      ],
+      "proof_scope": "evaluated objects, not just intended weights"
+    },
+    {
+      "id": "complete_returns",
+      "must_bind": [
+        "all gross rewards",
+        "all random and deterministic costs",
+        "initial joint law and required history",
+        "observation/information convention",
+        "terminal settlement",
+        "stopping and failure behavior"
+      ],
+      "proof_scope": "actual complete net-return marginals"
+    },
+    {
+      "id": "coupling",
+      "must_bind": [
+        "common probability space or measurable shared exogenous noise construction",
+        "both correct marginal laws",
+        "action-dependent transitions and observations",
+        "randomization kernel identity",
+        "stopping and terminal cost coupling",
+        "measurability"
+      ],
+      "proof_scope": "requested candidate/model pair; different path laws are allowed if marginals are correct"
+    },
+    {
+      "id": "square_integrability",
+      "must_bind": [
+        "X in L2",
+        "Y in L2"
+      ],
+      "proof_scope": "actual complete returns"
+    },
+    {
+      "id": "error_bound",
+      "must_bind": [
+        "certified abs(mean difference) and centered L2 difference, or certified total L2 difference",
+        "validity domain or probability event",
+        "candidate-selection coverage",
+        "source/model assumptions"
+      ],
+      "proof_scope": "not inferred merely from empirical cache differences"
+    },
+    {
+      "id": "proxy_lower_bound",
+      "only_for": "STRICT_COMPLETE_RETURN_F_IMPROVEMENT",
+      "must_bind": [
+        "mathematical proxy improvement lower bound",
+        "numerical and solver errors",
+        "statistical validity if any",
+        "which terms are already charged"
+      ],
+      "proof_scope": "same evaluated pair and objective"
+    },
+    {
+      "id": "feasibility",
+      "must_bind": [
+        "unchanged hard constraints",
+        "actual parameter and consumer domain",
+        "edit budget",
+        "restoration and authority rules"
+      ],
+      "proof_scope": "mathematical acceptance never overrides these"
+    }
+  ],
+  "optional_sharpenings": {
+    "endpoint_stddev_secant": {
+      "requires": "certified sigma_X and sigma_Y, or a valid enclosing bound",
+      "coefficient": "beta*sqrt(Delta)*(sigma_X+sigma_Y)/(sqrt(Delta+sigma_X^2)+sqrt(Delta+sigma_Y^2))",
+      "use": "coefficient times abs(sigma_X-sigma_Y); may further use abs(sigma_X-sigma_Y)<=b"
+    },
+    "variance_cap": {
+      "requires": "certified max(sigma_X,sigma_Y)<=M with finite M>=0",
+      "k_M": "beta*sqrt(Delta)*M/sqrt(Delta+M^2)",
+      "L_M": "sqrt(1+k_M^2)"
+    },
+    "complete_return_range": {
+      "requires": "certified complete X,Y in common finite interval [ell,u] almost surely; ell<=u",
+      "R": "u-ell",
+      "k_R": "beta*sqrt(Delta)*R/sqrt(4*Delta+R^2)",
+      "L_R": "sqrt(1+beta^2*Delta*R^2/(4*Delta+R^2))",
+      "R_zero": "X=Y; error is zero; the displayed L_R=1 is valid but not sharp",
+      "observed_min_max_is_certificate": false,
+      "per_step_range_is_complete_return_range": false
+    }
+  },
+  "trust_boundary": {
+    "certificate_resolution": "Only a separately registered task-scoped resolver/issuer may supply verified semantic bindings. This package installs neither.",
+    "caller_booleans_are_evidence": false,
+    "caller_numbers_are_population_bounds": false,
+    "same_seed_or_row_id_is_coupling_proof": false,
+    "arithmetic_validity_proves_marginals": false,
+    "hia_source_context_proves_market_law": false,
+    "missing_or_unresolved_binding": "NOT_COVERED",
+    "actual_runtime_checker_shipped": false,
+    "actual_numeric_values_bound_in_this_package": false
+  },
+  "failure_and_non_coverage": [
+    "No complete-return or coupling certificate: NOT_COVERED, no numeric error bound.",
+    "Only logits, Brier, NLL, ACT, argmax, parameter norms or a saved finite sample difference: NOT_COVERED unless an additional proved map yields the required complete-return certificate.",
+    "Unknown random costs, altered scoring/discount/terminal endpoint, mismatched units or objective: NOT_COVERED.",
+    "Post-selection statistical certificate lacks selection-valid scope: NOT_COVERED for that selected candidate.",
+    "One pair certified but global optimum requested: NOT_COVERED for global claim.",
+    "Different action-dependent marginals evaluated on a stale fixed path without a justified construction: NOT_COVERED.",
+    "Only H inverse absolute-error lower derivative bound supplied: it gives absolute U error; a positive U improvement lower bound additionally requires an upper derivative bound.",
+    "Interval overlap: INCONCLUSIVE, never automatic evidence of no improvement.",
+    "No executable registry/issuer/validator is supplied: default NOT_COVERED in current task."
+  ],
+  "cost_and_error_accounting": {
+    "complete_net_return": "X=R_X-C_X, Y=R_Y-C_Y; random costs and correlations are inside the law",
+    "useful_decomposition": "||X-Y||2 <= ||R_X-R_Y||2+||C_X-C_Y||2",
+    "deterministic_cost": "exact mean shift; does not add variance",
+    "double_charging_prohibited": true,
+    "unknown_terms_must_not_be_zero": true,
+    "recursive_reward_double_count_prohibited": true
+  },
+  "sharpness_scope": {
+    "global": "sqrt(1+beta^2*Delta) is sharp as a supremum on any L2 space with a nonzero centered variable; if beta=0 or the space is constants only, optimal constant is 1.",
+    "bounded": "for R>0 the L_R coefficient is universally sharp over the class allowing an equiprobable two-point probability space; it need not be sharp for a narrower fixed law/policy family.",
+    "no_finite_variance_extremizer_claim_for_beta_positive": true
+  },
+  "preserved_boundaries": {
+    "pocket_complete_return_coupling_available": false,
+    "true_market_ndu_qualification": false,
+    "inference_or_training_permission": false,
+    "raw_or_consumer_quality_status_changed": false,
+    "existing_native_jobs_modified": false,
+    "ref_updates": false
+  },
+  "execution_counters": {
+    "model_forwards": 0,
+    "model_backwards": 0,
+    "consumer_evaluations": 0,
+    "filters": 0,
+    "dp_or_oracle_calls": 0,
+    "seed_generation": 0,
+    "policy_enumerations": 0,
+    "solver_calls": 0,
+    "native_calls": 0,
+    "new_samples": 0,
+    "weight_edits": 0,
+    "qualification_runs": 0
+  }
+}
