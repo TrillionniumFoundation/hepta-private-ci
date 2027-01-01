@@ -72,16 +72,32 @@
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
       "current_identity": {
-        "bytes": 75619,
-        "sha256": "d62ee68954d80f85af5cecc0d23a81a2b19ceaa64994fae461f561bf647aa26b",
-        "git_blob": "40e466013e31552f78ea2becea5df814d9656075"
+        "bytes": 76235,
+        "sha256": "a43d22d596e5b8f6d08e0ba59c5ae137d81bbeb38ed550556ed688693f290553",
+        "git_blob": "f576ec173e21c81dc1c659a5b6a21a4c51dd1db2"
       },
       "predecessor_identity": {
         "bytes": 75619,
         "sha256": "d62ee68954d80f85af5cecc0d23a81a2b19ceaa64994fae461f561bf647aa26b",
         "git_blob": "40e466013e31552f78ea2becea5df814d9656075"
       },
-      "operations": []
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "            .inspect_err(|_error| {\n                #[cfg(windows)]\n                eprintln!(\n                    \"Windows SQLite cognitive bootstrap failed: path={path:?}, error={_error}\"\n                );\n            })\n",
+          "predecessor_text": ""
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        SqliteConfig::prepare_private_recovery_directory(&requested)\n            .inspect_err(|error| {\n                eprintln!(\n                    \"Windows SQLite cognitive directory failed: path={requested:?}, error={error}\"\n                );\n            })\n            .map_err(unavailable)?;\n",
+          "predecessor_text": "        SqliteConfig::prepare_private_recovery_directory(&requested).map_err(unavailable)?;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    SqliteConfig::validate_private_recovery_file(_path)\n        .inspect_err(|error| {\n            eprintln!(\n                \"Windows SQLite cognitive existing file failed: path={_path:?}, error={error}\"\n            );\n        })\n        .map_err(unavailable)?;\n",
+          "predecessor_text": "    SqliteConfig::validate_private_recovery_file(_path).map_err(unavailable)?;\n"
+        }
+      ]
     },
     {
       "path": "codex-rs/hepta-memory/src/lib.rs",

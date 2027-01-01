@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove only the byte-bound canonical module before original digest admission.
+"""Remove byte-bound canonical and reviewed main source layers for admission.
 
 This is a source composition proof.  It does not transfer either component's
 native, Rust consumer, capacity, or full-product qualification.
@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 
 MANIFEST = "hia/memory_projection_digest_composition.json"
-MANIFEST_SHA256 = "a50bc03126e05f5e4a9c754ab2bd46a9e9f05c346dd415b4196d3e5e7f124a10"
+MANIFEST_SHA256 = "061d9cbb4e2184fc9c3b56dbe24d7679c680d79578046bcfd02afb5bff3495bd"
 PREDECESSOR = "d5c767efe11f76e024f3e34d2f54ee8a1cb03a00"
 DIGEST_MODULE = "memory_projection_digest"
 CANONICAL_MODULE = "memory_projection_canonicalize"
@@ -174,7 +174,7 @@ class Composition:
         return lock, roles, composed
 
     def project_production(self, path, content):
-        """Undo the one canonical layer, then verify the complete d5 byte image."""
+        """Undo only registered source layers, then verify the complete d5 image."""
         assert type(path) is str and path in self.production
         assert type(content) is bytes
         row = self.production[path]
