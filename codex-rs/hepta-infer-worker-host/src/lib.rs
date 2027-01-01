@@ -23,6 +23,16 @@ pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 pub mod stopping_comparison;
 
+mod sequence_head_bias_materializer_v1;
+pub use sequence_head_bias_materializer_v1::SEQUENCE_HEAD_BIAS_LAYER_V1;
+pub use sequence_head_bias_materializer_v1::SEQUENCE_HEAD_BIAS_PARAMETER_V1;
+pub use sequence_head_bias_materializer_v1::SEQUENCE_HEAD_BIAS_PROFILE_V1;
+pub use sequence_head_bias_materializer_v1::SequenceHeadBiasMaterializerV1;
+// Keep the shared non-authorizing input/wrapper on the same dependency instance
+// as the host adapter, including callers compiling agentd's own unit-test crate.
+pub use codex_hepta_agentd::ParameterMaterializationInputV1;
+pub use codex_hepta_agentd::materialize_parameter_candidate_v1;
+
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
 pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;

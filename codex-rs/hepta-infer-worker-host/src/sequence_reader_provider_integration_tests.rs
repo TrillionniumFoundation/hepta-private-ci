@@ -145,6 +145,85 @@ impl Host {
 }
 
 #[test]
+fn canonical_artifact_runs_existing_authorized_provider_and_recovers_committed_observation() {
+    let expiry = unix_ms().expect("clock") + 60_000;
+    let source = sequence(
+        identity(FeatureModalityV3::Text),
+        vec![Q, 0, 0, Q],
+        vec![1, 1],
+        vec![FeatureCoordinatesV3::default(); 2],
+        expiry,
+    );
+    let host = Host::new(expiry);
+    let original = loaded(&artifact_bytes(source.identity(), /*width*/ 2));
+    let delta = codex_hepta_types::FixedQ32::from_raw(Q);
+    let baseline_norm = original
+        .head()
+        .whole_head_squared_l2_raw_q64_v1()
+        .expect("real whole-head norm");
+    assert_eq!(baseline_norm, 4_u128 << 64);
+    // This numeric edit fits the original single-layer global norm limit;
+    // the arithmetic check does not replace proposal admission or acceptance.
+    assert!(
+        (delta.raw() as u128).pow(2) * 1_000_000_u128.pow(2) <= baseline_norm * 2_500_u128.pow(2)
+    );
+    let changed = original
+        .head()
+        .materialize_bias_delta_q32_v1(delta)
+        .expect("exact bias parameter edit");
+    let bytes = changed.to_canonical_bytes_v1();
+    let selected = Digest32::of_bytes(&bytes);
+    assert_ne!(selected, original.head().digest());
+    let path = host.root.path().join("selected-canonical-head.bin");
+    fs::write(&path, &bytes).expect("new canonical parameter bytes");
+    let reader = SequenceReaderProviderV1::bind(
+        LoadedSequenceHeadV1::load_canonical(File::open(&path).expect("selected file"), selected)
+            .expect("explicit canonical selection"),
+        source,
+        runtime_profile(),
+        SequenceReaderHostConfigV1 {
+            model_id: id("canonical-reader"),
+            maximum_attention_pairs: 3,
+        },
+    )
+    .expect("original provider");
+    let plan = reader.freeze_plan(&host.context).expect("full plan");
+    let authority = host.authority();
+    let mut worker = host.worker(&authority);
+    let mut control = host.control();
+    host.assign(&mut control, &plan);
+    let signed = host.signed(&plan);
+    let receipt = reader
+        .run_authorized(SequenceReaderDispatchV1 {
+            worker: &mut worker,
+            control: &mut control,
+            context: &host.context,
+            signed: &signed,
+            resources: NeuronHostResourceSampleV1::default(),
+        })
+        .expect("original FinalUse and inference.control owners");
+    assert_eq!(
+        (
+            reader.artifact_digest(),
+            reader.runtime().weights_digest,
+            receipt.head_digest
+        ),
+        (selected, selected, selected),
+    );
+    assert_eq!(receipt.drive_q24, vec![10_551_296]);
+    drop(worker);
+    drop(control);
+    drop(authority);
+    let authority = host.authority();
+    let worker = host.worker(&authority);
+    let control = host.control();
+    assert_eq!(
+        recover_neuron_feature_v2(&control, &worker, &plan).expect("both original WALs reopened"),
+        Some(receipt),
+    );
+}
+
+#[test]
 fn actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals() {
     let runtime = runtime_profile();
     for (values, expected) in [

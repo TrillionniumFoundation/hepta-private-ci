@@ -1004,6 +1004,7 @@ pub use sequence_cpu_v3::SequenceAttentionPolicyV3;
 pub use sequence_cpu_v3::SequenceBatchObservationV3;
 pub use sequence_cpu_v3::SequenceCellHeadV3;
 pub use sequence_cpu_v3::SequenceCellObservationV3;
+pub use sequence_cpu_v3::SequenceHeadBiasErrorV1;
 pub use sequence_cpu_v3::SequenceHeadBindingV3;
 pub use sequence_cpu_v3::SequenceHeadParametersV3;
 pub use sequence_cpu_v3::SequenceReadErrorV3;

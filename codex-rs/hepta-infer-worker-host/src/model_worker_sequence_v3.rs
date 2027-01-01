@@ -25,6 +25,13 @@ const MAX_WIDTH: usize = 512;
 const MAX_ACTIVE_HEADS: usize = 32;
 const MAX_ATTENTION_PAIRS: u64 = 2_000_000;
 
+#[path = "model_worker_sequence_canonical_v1.rs"]
+mod canonical;
+
+#[path = "model_worker_sequence_bias_v1.rs"]
+mod bias;
+pub use bias::SequenceHeadBiasErrorV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum SequenceAttentionPolicyV3 {
     /// A row may consume only itself and preceding, unmasked rows.

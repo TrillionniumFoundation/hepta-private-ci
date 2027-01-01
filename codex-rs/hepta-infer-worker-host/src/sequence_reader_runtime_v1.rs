@@ -88,6 +88,9 @@ impl SequenceReaderRuntimeV1 {
             let source_fingerprint = Digest32::of_parts(&[
                 b"hepta.sequence-reader.sources.v1\0",
                 Digest32::of_bytes(include_bytes!("model_worker_sequence_v3.rs")).as_array(),
+                Digest32::of_bytes(include_bytes!("model_worker_sequence_canonical_v1.rs"))
+                    .as_array(),
+                Digest32::of_bytes(include_bytes!("model_worker_sequence_bias_v1.rs")).as_array(),
                 Digest32::of_bytes(include_bytes!("sequence_reader_artifact_v1.rs")).as_array(),
                 Digest32::of_bytes(include_bytes!("sequence_reader_provider_v1.rs")).as_array(),
                 Digest32::of_bytes(include_bytes!("sequence_reader_runtime_v1.rs")).as_array(),

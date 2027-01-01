@@ -124,6 +124,41 @@ impl LoadedSequenceHeadV1 {
         })
     }
 
+    /// Explicitly select the canonical V3 digest-preimage format. The protected
+    /// host pin still covers the exact bytes read once from offset zero. This
+    /// keeps artifact_digest == head.digest without relabelling a JSON artifact
+    /// or granting selection, source-use, adoption or FinalUse authority.
+    pub fn load_canonical(
+        mut file: File,
+        selected_digest: Digest32,
+    ) -> Result<Self, SequenceArtifactErrorV1> {
+        let metadata = file.metadata()?;
+        if !metadata.is_file() {
+            return Err(SequenceArtifactErrorV1::NotRegular);
+        }
+        if metadata.len() > MAX_ARTIFACT_BYTES {
+            return Err(SequenceArtifactErrorV1::TooLarge);
+        }
+        file.rewind()?;
+        let mut bytes = Vec::with_capacity(metadata.len() as usize);
+        (&mut file)
+            .take(MAX_ARTIFACT_BYTES + 1)
+            .read_to_end(&mut bytes)?;
+        if bytes.len() as u64 > MAX_ARTIFACT_BYTES {
+            return Err(SequenceArtifactErrorV1::TooLarge);
+        }
+        let artifact_digest = Digest32::of_bytes(&bytes);
+        if selected_digest.is_zero() || selected_digest != artifact_digest {
+            return Err(SequenceArtifactErrorV1::ContentMismatch);
+        }
+        let head = SequenceCellHeadV3::from_canonical_bytes_v1(&bytes)
+            .map_err(SequenceArtifactErrorV1::InvalidHead)?;
+        Ok(Self {
+            artifact_digest,
+            head: Arc::new(head),
+        })
+    }
+
     pub fn artifact_digest(&self) -> Digest32 {
         self.artifact_digest
     }
@@ -172,3 +207,7 @@ enum Attention {
 #[cfg(test)]
 #[path = "sequence_reader_artifact_v1_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "sequence_reader_canonical_v1_tests.rs"]
+mod canonical_tests;
