@@ -1,0 +1,32 @@
+--- before
++++ clarified
+@@ -5,6 +5,8 @@
+ ## 1. 已有实现与本轮增量
+ 
+ 已全文读取的 moment_ndu.rs（c51ff48aa0def707e826a12936906587c948046b）从 count/value 求均值与方差；stationary_ndu.rs（79597f413d84cbeb328a6dd00862ffc5ac525a5b）转移只有 count/next_state，确定 reward rate 在风险之外乘 δ。原 outward enclosure、stationary residual/gap、保守策略改进继续复用。十份源码的窄查重报告及全文保存在 blob 1a7b89831b1235e3d4bb459a7f4b3bd8269cddba；该范围不是全仓理论的穷尽不存在证明。
++
++这里3d+2是一组充分坐标，不是所有特殊profile的最小独立维数。
+ 
+ 增量是联合 \((Z,\gamma,c)\) 的 \(3d+2\) 矩接口、两个固定风险偏好下的系数识别、矩误差到控制误差的桥，以及随机费用下 payoff 域与逆根域分开的充分稳定条件。
+ 
+@@ -57,7 +59,7 @@
+ 
+ PSD不充分保证带支持约束的联合可实现性。d=1、γ∈[0,1]、c=0时，取m=1/2、a=3/4、b=c0=d0=0，Σ=diag(1/2,0)满足PSD，但 \(E\gamma^2\le E\gamma\) 被违反。一般 \(0\le a_j\le\Gamma m_j\)、one-hot、费用支持等仍只是必要约束。
+ 
+-最小入口由合法atoms及非负归一权重直接reduce，保留状态索引、γ/c支持和来源。此时
++最小入口拒绝全部count为零；由合法atoms及非负归一权重直接reduce，保留状态索引、γ/c支持和来源。此时
+ \[
+ \Sigma=\sum_i p_i(W_i-u)(W_i-u)^\top
+ \]
+@@ -119,9 +121,9 @@
+ E_k=\max\{\epsilon_{\mathrm{stop},k},
+ \eta_k+(\Gamma_k/m_{H,k})E_{k+1}\}.
+ \]
+-真实历史最优值与抽象最优值相差≤E；抽象最优selector的实际部署损失≤2E。抽象求解器另有全局优化差距εopt时再加εopt。归纳与真实训练目标见 encoder_state_error_r394/ENCODER_STATE_ERROR_AND_POLICY_REGRET_ZH.md，提交cf25f2bc2ae1e8dad364991ddc44fa64bb5f965f。
++真实历史最优值与抽象最优值相差≤E；抽象最优selector的实际部署损失≤2E。抽象求解器另有全局优化差距εopt时再加εopt；这里εopt指该可执行抽象策略相对抽象最优策略的全局价值差距，不能直接填训练loss、梯度范数或未经转换的Bellman residual。归纳与真实训练目标见 encoder_state_error_r394/ENCODER_STATE_ERROR_AND_POLICY_REGRET_ZH.md，提交cf25f2bc2ae1e8dad364991ddc44fa64bb5f965f。
+ 
+-界必须覆盖同一encoder纤维中的全部声明可达历史，不能由一条轨迹上的几个矩推得。此处β/δ是同一评价目标；若模型校准也近似这些参数，使用前文已独立证明的校准项，不能改变目标后宣称收益提高。
++这些界的量词统一覆盖共同合法菜单、continuation值盒和同一encoder纤维中的全部声明可达历史，不能由一条轨迹上的几个矩推得。此处β/δ是同一评价目标；若模型校准也近似这些参数，使用前文已独立证明的校准项，不能改变目标后宣称收益提高。
+ 
+ ## 7. 随机费用下分离两个值域
+ 
