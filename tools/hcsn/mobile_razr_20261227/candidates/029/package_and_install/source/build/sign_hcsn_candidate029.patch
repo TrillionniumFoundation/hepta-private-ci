@@ -1,0 +1,73 @@
+--- sign_hcsn_candidate028.py
++++ sign_hcsn_candidate029.py
+@@ -108,14 +108,16 @@
+     need(args.input.is_relative_to(TASK),'task-owned signing input required')
+     raw=read_regular(args.input,262144); need(sha(raw)==args.input_sha256,'reviewed signing input differs')
+     value=json.loads(raw)
+-    need(value['schema']=='hepta.hcsn.android-signing-input.v1'
+-         and value['version_code']==568766028 and value['version_name']=='0.568766028.0-hcsn-local-bg'
++    need(value['schema']=='hepta.hcsn029.functional-android-signing-input.v1'
++         and value['version_code']==568766029 and value['version_name']=='0.568766029.0-hcsn-local-bg'
+          and value['application_id']=='org.trillionnium.hepta.local'
+-         and value['certificate_sha256']==CERT and value['qualification_ready'] is True,
+-         'reviewed HCSN028 identity required')
++         and value['certificate_sha256']==CERT and value['qualification_ready'] is True
++         and value['package_scope']=='FUNCTIONAL_FLIGHT_ASYNC_READ_SCOPE_FIX'
++         and value['source_restoration_claimed'] is False,
++         'reviewed HCSN029 identity required')
+     output=Path(value['output_dir'])
+-    need(output==TASK/'release568766028-r1/sign-r1' and not output.exists(),
+-         'one new HCSN028 signing output required')
++    need(output==TASK/'release568766029-r1/sign-r1' and not output.exists(),
++         'one new HCSN029 signing output required')
+     need(output.parent.is_dir() and output.parent.resolve()==output.parent,'canonical release root required')
+     key_pin=value['private_key']
+     need(key_pin['bytes']==3534 and key_pin['sha256']==KEY_SHA
+@@ -123,6 +125,15 @@
+     fixed(key_pin,private=True); nodes=credential_nodes()
+     for pin in value['tools'].values(): fixed(pin)
+     for pin in value['evidence'].values(): fixed(pin)
++    functional=json.loads(fixed(value['evidence']['functional_verification']))
++    expected={'schema':'hepta.029.flight-async-independent-verification.v1',
++        'passed':True,'version_code':568766029,'package_scope':'FUNCTIONAL_FLIGHT_ASYNC_READ_SCOPE_FIX',
++        'candidate_apk':value['unsigned_apk'],'source_restoration_claimed':False,
++        'main028_class_preserved':True,'prepared_input_overlays_preserved':True,
++        'prepared_input_overlay_count':8,'native_and_model_payloads_unchanged':True,
++        'strict_abi_or_accessor_exemptions':0}
++    need(all(key in functional and type(functional[key]) is type(want) and functional[key]==want
++             for key,want in expected.items()),'independent functional verification required before signing')
+     fixed(value['unsigned_apk']); payload=inventory(value['unsigned_apk']['path'])
+     need(payload.get('assets/hcsn/hcsn-razr-edit1.weights.bin')=={'bytes':16432,'sha256':WEIGHT_SHA},
+          'edited HCSN asset differs')
+@@ -153,16 +164,18 @@
+     permissions=run('unsigned-permissions',[tools['aapt2'],'dump','permissions',unsigned]).decode()
+     need('android.permission.INTERNET' not in permissions,'unexpected INTERNET permission')
+     if args.check_only:
+-        print(json.dumps({'schema':'hepta.hcsn.signing-preflight.v1','passed':True,'input_sha256':args.input_sha256,
++        print(json.dumps({'schema':'hepta.hcsn029.functional-signing-preflight.v1','passed':True,'input_sha256':args.input_sha256,
+             'signed':False,'signer_invocations':0,'credential_extracted':False,'phone_operations':0,'commands':commands}))
+         return 0
+-    publish(output.parent/'SIGNING-EXECUTION-INTENT.json',{'schema':'hepta.hcsn.signing-once.v1',
++    publish(output.parent/'SIGNING-EXECUTION-INTENT.json',{'schema':'hepta.hcsn029.functional-signing-once.v1',
+         'input_sha256':args.input_sha256,'maximum_signer_invocations':1,'automatic_retry':False,
+         'phone_operations':0,'started_unix_ns':time.time_ns()})
+     output.mkdir(mode=0o700)
+-    report={'schema':'hepta.hcsn.signed-apk.v1','passed':False,'signed':False,'signer_invocations':0,
++    report={'schema':'hepta.hcsn029.functional-signed-apk.v1','passed':False,'signed':False,'signer_invocations':0,
+         'phone_operations':0,'automatic_retry':False,'input_sha256':args.input_sha256,'commands':commands,
+-        'credential_values_exported':False,'source_recipe_executed':False}
++        'credential_values_exported':False,'source_recipe_executed':False,
++        'package_scope':'FUNCTIONAL_FLIGHT_ASYNC_READ_SCOPE_FIX',
++        'functional_verification':value['evidence']['functional_verification']}
+     password=None; source_raw=None
+     try:
+         source_raw=fixed(SOURCE,private=True); scope={'ast':ast}
+@@ -173,7 +186,7 @@
+         certificate=run('key-certificate',[tools['keytool'],'-exportcert','-alias',value['key_alias'],
+             '-keystore',key_pin['path'],'-storepass:env',ENV_NAME],password,output)
+         need(sha(certificate)==CERT,'original certificate differs')
+-        signed=output/'hepta-local-0.568766028.0-hcsn-local-bg.apk'
++        signed=output/'hepta-local-0.568766029.0-hcsn-local-bg.apk'
+         publish(output/'SIGNER-INTENT.json',{'unsigned_apk':value['unsigned_apk'],
+             'certificate_sha256':CERT,'maximum_invocations':1})
+         report['signer_invocations']=1

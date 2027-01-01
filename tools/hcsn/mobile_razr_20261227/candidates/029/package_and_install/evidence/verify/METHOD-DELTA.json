@@ -1,0 +1,94 @@
+{
+  "added_methods": 3,
+  "candidate": {
+    "bytes": 8340281,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+    "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+    "sha256": "92da1ebad495f51325fa10a629474bb04abfd85e753b7ebf16d75eca12885183"
+  },
+  "donor_delivery": {
+    "bytes": 7642,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller028-r1/flight-async-scope-r1/delivery-r2/DELIVERY.json",
+    "sha256": "93cb61257e983c9da395a1da23aa111bf5e834df677644b4d9145bf9d9fa84b4"
+  },
+  "inspector": {
+    "bytes": 2357,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller028-r1/flight-async-scope-r1/ScopeBytecodeAudit.java",
+    "sha256": "ceacf8ebc53effdb159ee8ee6ffbc6c221aef943e685e6f03daaa13be2279479"
+  },
+  "method_delta": [
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Proposal",
+      "method": "requireReadCurrent(Lorg/trillionnium/hepta/local/LocalInference$CurrentTask;Lorg/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request;)V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request",
+      "method": "<init>(Lorg/trillionnium/hepta/local/GeneralAppSession$Run;Lorg/trillionnium/hepta/local/GeneralAppObservation;)V"
+    },
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request",
+      "method": "requireReadScope()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request",
+      "method": "requireScope()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "claimArrivalCity()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "claimCalendar()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "claimFlightQuery()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "publish(Lorg/trillionnium/hepta/local/GeneralAppSession$Run;Lorg/trillionnium/hepta/local/GeneralAppSearchOrigin;)Lorg/trillionnium/hepta/local/GeneralAppSearchOrigin;"
+    },
+    {
+      "after": true,
+      "before": false,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "requireOwnerThread()V"
+    },
+    {
+      "after": true,
+      "before": true,
+      "class": "org/trillionnium/hepta/local/GeneralAppSearchOrigin",
+      "method": "requireSource()V"
+    }
+  ],
+  "parent": {
+    "bytes": 8340406,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product-entry031-r1/package028-build-r1/hepta-028-classes.jar",
+    "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/product-entry031-r1/package028-build-r1/hepta-028-classes.jar",
+    "sha256": "adb6870d8e958b13e21aeeb444abb83a55a722dae7784d81a99d0a20fd6f8314"
+  },
+  "passed": true,
+  "phone_operations": 0,
+  "prepared_input_basis": "all non-allowlisted actual methods are bytecode-semantically equal; exact donor delivery identifies eight later route overlays",
+  "preserved_prepared_input_overlay_count": 8,
+  "removed_methods": 0,
+  "schema": "hepta.029.actual-semantic-method-comparison.v1",
+  "unchanged_existing_methods": 96
+}
