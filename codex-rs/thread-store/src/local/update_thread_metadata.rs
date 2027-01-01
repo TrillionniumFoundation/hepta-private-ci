@@ -29,6 +29,10 @@ use crate::ThreadStoreResult;
 use crate::UpdateThreadMetadataParams;
 use crate::local::read_thread;
 
+#[cfg(test)]
+#[path = "paginated_git_info_patch_tests.rs"]
+mod paginated_git_info_patch_tests;
+
 pub(super) async fn update_thread_metadata(
     store: &LocalThreadStore,
     params: UpdateThreadMetadataParams,
@@ -350,6 +354,7 @@ async fn apply_metadata_update(
                 patch.project_id.clone()
             };
             let advance_recency_at = patch.advance_recency_at;
+            let has_git_info_patch = patch.git_info.is_some();
             if existing.is_none() && rollout_path.is_none() {
                 let resolved = if include_archived {
                     thread_rollout_resolver::resolve_current_including_archived(store, thread_id)
@@ -465,16 +470,23 @@ async fn apply_metadata_update(
             if let Some(project_id) = project_id.as_ref() {
                 metadata.project_id = project_id.clone();
             }
-            let upsert_result = state_db.upsert_thread(&metadata).await;
+            let upsert_result = if has_git_info_patch {
+                state_db.upsert_thread(&metadata).await
+            } else {
+                state_db.upsert_thread_preserving_paginated_git_info(&metadata).await
+            };
             if existing.is_none()
                 && metadata.project_id.is_some()
                 && matches!(&upsert_result, Err(err) if err.to_string().contains("FOREIGN KEY constraint failed"))
             {
                 metadata.project_id = None;
-                state_db.upsert_thread(&metadata).await.map_err(|err| {
-                    ThreadStoreError::Internal {
-                        message: format!("failed to update thread metadata for {thread_id}: {err}"),
-                    }
+                let retry_result = if has_git_info_patch {
+                    state_db.upsert_thread(&metadata).await
+                } else {
+                    state_db.upsert_thread_preserving_paginated_git_info(&metadata).await
+                };
+                retry_result.map_err(|err| ThreadStoreError::Internal {
+                    message: format!("failed to update thread metadata for {thread_id}: {err}"),
                 })?;
             } else {
                 upsert_result.map_err(|err| ThreadStoreError::Internal {

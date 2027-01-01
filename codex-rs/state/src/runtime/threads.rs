@@ -4,6 +4,12 @@ use codex_protocol::protocol::SessionSource;
 use std::sync::atomic::AtomicI64;
 use std::sync::atomic::Ordering;
 
+#[derive(Clone, Copy)]
+enum GitInfoUpsertPolicy {
+    MergeNonNull,
+    PreservePaginated,
+}
+
 impl StateRuntime {
     pub async fn get_thread(&self, id: ThreadId) -> anyhow::Result<Option<crate::ThreadMetadata>> {
         let row = sqlx::query(
@@ -594,8 +600,28 @@ ON CONFLICT(child_thread_id) DO NOTHING
 
     /// Insert or replace thread metadata directly.
     pub async fn upsert_thread(&self, metadata: &crate::ThreadMetadata) -> anyhow::Result<()> {
-        self.upsert_thread_with_creation_memory_mode(metadata, /*creation_memory_mode*/ None)
-            .await
+        self.upsert_thread_with_creation_memory_mode(
+            metadata,
+            /*creation_memory_mode*/ None,
+            GitInfoUpsertPolicy::MergeNonNull,
+        )
+        .await
+    }
+
+    /// Refresh metadata while retaining all current Git fields of a paginated row.
+    ///
+    /// This includes NULL fields cleared explicitly in SQLite. Legacy rows and new
+    /// inserts keep the ordinary upsert behavior; explicit Git patches use that API.
+    pub async fn upsert_thread_preserving_paginated_git_info(
+        &self,
+        metadata: &crate::ThreadMetadata,
+    ) -> anyhow::Result<()> {
+        self.upsert_thread_with_creation_memory_mode(
+            metadata,
+            /*creation_memory_mode*/ None,
+            GitInfoUpsertPolicy::PreservePaginated,
+        )
+        .await
     }
 
     pub async fn insert_thread_if_absent(
@@ -875,13 +901,14 @@ WHERE id = ?
         &self,
         metadata: &crate::ThreadMetadata,
         creation_memory_mode: Option<&str>,
+        git_info_policy: GitInfoUpsertPolicy,
     ) -> anyhow::Result<()> {
         let updated_at = self.allocate_thread_updated_at(metadata.updated_at)?;
         let insert_recency_at = self.allocate_thread_recency_at(metadata.recency_at)?;
         let preview = metadata_preview(metadata);
-        // Backfill/reconcile callers merge existing git info before upserting, but that
-        // read/modify/write is not atomic. Preserve non-null SQLite git fields here so
-        // an explicit metadata update cannot be lost if a stale rollout upsert lands later.
+        // Snapshot refreshes must preserve paginated NULLs as well as non-null values:
+        // an explicit clear can commit after their earlier read. Ordinary upserts retain
+        // their existing fill-missing behavior for callers supplying a literal Git patch.
         sqlx::query(
             r#"
 INSERT INTO threads (
@@ -953,9 +980,18 @@ ON CONFLICT(id) DO UPDATE SET
     first_user_message = excluded.first_user_message,
     archived = excluded.archived,
     archived_at = excluded.archived_at,
-    git_sha = COALESCE(threads.git_sha, excluded.git_sha),
-    git_branch = COALESCE(threads.git_branch, excluded.git_branch),
-    git_origin_url = COALESCE(threads.git_origin_url, excluded.git_origin_url)
+    git_sha = CASE
+        WHEN ? AND threads.history_mode = 'paginated' THEN threads.git_sha
+        ELSE COALESCE(threads.git_sha, excluded.git_sha)
+    END,
+    git_branch = CASE
+        WHEN ? AND threads.history_mode = 'paginated' THEN threads.git_branch
+        ELSE COALESCE(threads.git_branch, excluded.git_branch)
+    END,
+    git_origin_url = CASE
+        WHEN ? AND threads.history_mode = 'paginated' THEN threads.git_origin_url
+        ELSE COALESCE(threads.git_origin_url, excluded.git_origin_url)
+    END
             "#,
         )
         .bind(metadata.id.to_string())
@@ -1004,6 +1040,9 @@ ON CONFLICT(id) DO UPDATE SET
         .bind(metadata.git_origin_url.as_deref())
         .bind(creation_memory_mode.unwrap_or("enabled"))
         .bind(metadata.project_id.as_deref())
+        .bind(matches!(git_info_policy, GitInfoUpsertPolicy::PreservePaginated))
+        .bind(matches!(git_info_policy, GitInfoUpsertPolicy::PreservePaginated))
+        .bind(matches!(git_info_policy, GitInfoUpsertPolicy::PreservePaginated))
         .execute(self.pool.as_ref())
         .await?;
         self.insert_thread_spawn_edge_from_source_if_absent(metadata.id, metadata.source.as_str())
@@ -1041,10 +1080,14 @@ ON CONFLICT(id) DO UPDATE SET
             metadata.updated_at = updated_at;
         }
         let upsert_result = if existing_metadata.is_none() {
-            self.upsert_thread_with_creation_memory_mode(&metadata, new_thread_memory_mode)
-                .await
+            self.upsert_thread_with_creation_memory_mode(
+                &metadata,
+                new_thread_memory_mode,
+                GitInfoUpsertPolicy::PreservePaginated,
+            )
+            .await
         } else {
-            self.upsert_thread(&metadata).await
+            self.upsert_thread_preserving_paginated_git_info(&metadata).await
         };
         upsert_result?;
         if let Some(memory_mode) = extract_memory_mode(items)
@@ -1078,7 +1121,7 @@ ON CONFLICT(id) DO UPDATE SET
                 metadata.id
             );
         }
-        self.upsert_thread(&metadata).await
+        self.upsert_thread_preserving_paginated_git_info(&metadata).await
     }
 
     /// Mark a thread as unarchived using the underlying database.
@@ -1101,7 +1144,7 @@ ON CONFLICT(id) DO UPDATE SET
                 metadata.id
             );
         }
-        self.upsert_thread(&metadata).await
+        self.upsert_thread_preserving_paginated_git_info(&metadata).await
     }
 
     /// Delete a thread and all associated state by id.
@@ -1542,6 +1585,10 @@ fn metadata_preview(metadata: &crate::ThreadMetadata) -> &str {
 }
 
 #[cfg(test)]
+#[path = "thread_git_info_tests.rs"]
+mod git_info_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::Anchor;
@@ -1574,7 +1621,11 @@ mod tests {
         let mut metadata = test_thread_metadata(&codex_home, thread_id, codex_home.clone());
 
         runtime
-            .upsert_thread_with_creation_memory_mode(&metadata, Some("disabled"))
+            .upsert_thread_with_creation_memory_mode(
+                &metadata,
+                Some("disabled"),
+                GitInfoUpsertPolicy::MergeNonNull,
+            )
             .await
             .expect("initial insert should succeed");
 

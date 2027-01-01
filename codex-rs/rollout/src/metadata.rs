@@ -293,7 +293,7 @@ pub(crate) async fn backfill_sessions_with_lease(
                             .await
                             .or(Some(fallback_archived_at));
                     }
-                    if let Err(err) = runtime.upsert_thread(&metadata).await {
+                    if let Err(err) = runtime.upsert_thread_preserving_paginated_git_info(&metadata).await {
                         stats.failed = stats.failed.saturating_add(1);
                         warn!("failed to upsert rollout {}: {err}", rollout.path.display());
                     } else {

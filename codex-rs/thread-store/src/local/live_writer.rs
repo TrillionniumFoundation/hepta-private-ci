@@ -259,7 +259,7 @@ async fn sync_materialized_rollout_path(
         if metadata.rollout_path != rollout_path {
             metadata.rollout_path = rollout_path.to_path_buf();
             state_db
-                .upsert_thread(&metadata)
+                .upsert_thread_preserving_paginated_git_info(&metadata)
                 .await
                 .map_err(|err| ThreadStoreError::Internal {
                     message: format!("failed to update thread metadata for {thread_id}: {err}"),

@@ -581,7 +581,7 @@ pub async fn reconcile_rollout(
         }
         Some(true) | None => {}
     }
-    if let Err(err) = ctx.upsert_thread(&metadata).await {
+    if let Err(err) = ctx.upsert_thread_preserving_paginated_git_info(&metadata).await {
         warn!(
             "state db reconcile_rollout upsert failed {}: {err}",
             rollout_path.display()
@@ -640,7 +640,7 @@ pub async fn read_repair_rollout_path(
             return;
         }
         warn!("state db discrepancy during read_repair_rollout_path: upsert_needed (fast path)");
-        if let Err(err) = ctx.upsert_thread(&repaired).await {
+        if let Err(err) = ctx.upsert_thread_preserving_paginated_git_info(&repaired).await {
             warn!(
                 "state db read-repair upsert failed for {}: {err}",
                 rollout_path.display()
