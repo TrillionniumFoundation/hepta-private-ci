@@ -59,6 +59,9 @@ mod revocation;
 #[path = "owner_service_provenance_restore.rs"]
 mod provenance_restore;
 
+#[path = "owner_service_artifact_read.rs"]
+mod artifact_read;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -821,6 +824,7 @@ const fn phase_rank(phase: ArtifactPublicationPhaseV1) -> u8 {
 
 #[derive(Debug)]
 pub enum LearningArtifactOwnerServiceError {
+    ArtifactManifest(crate::ArtifactClosureError),
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
     InvalidConfiguration,

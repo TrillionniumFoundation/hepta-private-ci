@@ -81,6 +81,9 @@ pub use publication_history::MAX_PUBLICATION_HISTORY_BYTES_V1;
 #[path = "owner_manifest_provenance.rs"]
 mod manifest_provenance;
 
+#[path = "owner_artifact_material.rs"]
+mod artifact_material;
+
 #[path = "owner_manifest_provenance_restore.rs"]
 mod manifest_provenance_restore;
 
