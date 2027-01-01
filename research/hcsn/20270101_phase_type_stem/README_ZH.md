@@ -4,12 +4,14 @@
 
 本轮选定的研发组合为：**共享多尺度 HCSN 连续核、非衰减事实与程序状态、完整 belief 专化、带类型的角色读出及现有 Cell owner**。
 已实际实现一个四相 phase-type belief 组件，直接写入 F32 权重，并通过独立数学基准、因果消融、冷恢复及 HIA 算术执行验证。
-通用语言／视觉／音频基座、真实设备操作和部署系统自行提出并采用编辑，仍是待完成的能力层。
+本轮新基座的通用语言／视觉／音频能力、真实设备操作和部署系统自行提出并采用编辑，仍是待完成的能力层。旧手机控制模型已有一条普通 App Notes NPU 成功记录，新的 316 维干细胞有 Adreno 数值验证，两者与本轮四相模型分别记账。
 
 ## 入口
 
 - [架构、分裂分化、器官和 RSI 验收设计](ARCHITECTURE_ZH.md)
 - [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
+- [独立架构分支、手机 GPU/NPU 与多模态补查](BRANCH_ARCHITECTURE_REVIEW_ZH.md)
+- [WeightCode、Spec2Weights、HAR 与 HiEdit 文献补充](LITERATURE_UPDATE_ZH.md)
 - [Colab CPU、冷进程与格式配方实际结果](CLOUD_VALIDATION_ZH.md)
 - [正式 CellKernel 与 typed journal 接入评估](PRODUCTION_INTEGRATION_REVIEW_ZH.md)
 - [实际模型与数学说明](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)
