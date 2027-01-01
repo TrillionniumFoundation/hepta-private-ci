@@ -117,6 +117,10 @@ class ExactTree:
                 returncode, self.process.args, stderr=errors
             )
 
+    def prepare_reads(self, paths: Iterable[str]) -> None:
+        """Allow specialized readers to admit one discovered source frontier."""
+        return None
+
     def read(self, path: str) -> bytes:
         entry = self.entries.get(path)
         if entry is None or entry[0] != "blob":
@@ -420,17 +424,21 @@ def embedded_inputs(
 
     inputs, opaque, visited = set(source_inputs), set(), set()
     while pending:
-        path, owner = pending.pop()
-        if (path, owner) in visited:
-            continue
-        visited.add((path, owner))
-        targets, rust_sources, unknown = references(path)
-        if unknown:
-            opaque.add(owner)
-        inputs.update((target, owner) for target in targets)
-        # Rust source fragments need not have a .rs suffix. Traverse include!
-        # sources, never include_str!/include_bytes! payloads masquerading as code.
-        pending.extend((target, owner) for target in rust_sources)
+        frontier, pending = pending, []
+        tree.prepare_reads(
+            path for path, owner in frontier if (path, owner) not in visited
+        )
+        for path, owner in frontier:
+            if (path, owner) in visited:
+                continue
+            visited.add((path, owner))
+            targets, rust_sources, unknown = references(path)
+            if unknown:
+                opaque.add(owner)
+            inputs.update((target, owner) for target in targets)
+            # Rust source fragments need not have a .rs suffix. Traverse include!
+            # sources, never include_str!/include_bytes! payloads as Rust code.
+            pending.extend((target, owner) for target in rust_sources)
     return frozenset(inputs), frozenset(opaque)
 
 
