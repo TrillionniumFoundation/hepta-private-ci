@@ -410,9 +410,13 @@ fn child_with_retained_drain_pipes() -> io::Result<(Child, io::PipeWriter, io::P
 
 #[cfg(unix)]
 #[tokio::test(flavor = "current_thread")]
-async fn consume_output_drop_cancels_both_pipe_read_waiters() -> Result<()> {
-    let (child, stdout_writer, stderr_writer) = child_with_retained_drain_pipes()?;
-    let (tx_event, rx_event) = async_channel::bounded(/*cap*/ 1);
+async fn consume_output_drop_cancels_readers_after_both_prefixes_are_delivered() -> Result<()> {
+    let (child, mut stdout_writer, mut stderr_writer) = child_with_retained_drain_pipes()?;
+    let stdout_prefix: &[u8] = b"stdout-prefix";
+    let stderr_prefix: &[u8] = b"stderr-prefix";
+    std::io::Write::write_all(&mut stdout_writer, stdout_prefix)?;
+    std::io::Write::write_all(&mut stderr_writer, stderr_prefix)?;
+    let (tx_event, rx_event) = async_channel::unbounded();
     let mut collecting = Box::pin(consume_output(
         child,
         ExecExpiration::DefaultTimeout,
@@ -424,8 +428,32 @@ async fn consume_output_drop_cancels_both_pipe_read_waiters() -> Result<()> {
         }),
     ));
     assert!(futures::poll!(collecting.as_mut()).is_pending());
-    // Both pipe writers remain alive, so neither reader can finish through EOF.
-    tokio::task::yield_now().await;
+    timeout(Duration::from_secs(/*secs*/ 1), async {
+        let mut stdout = Vec::new();
+        let mut stderr = Vec::new();
+        while stdout.len() < stdout_prefix.len() || stderr.len() < stderr_prefix.len() {
+            let event = rx_event.recv().await.expect("both readers should emit data");
+            assert_eq!(event.id, "drop-read");
+            let EventMsg::ExecCommandOutputDelta(delta) = event.msg else {
+                panic!("unexpected event while observing pipe prefixes");
+            };
+            assert_eq!(delta.call_id, "drop-read-call");
+            match delta.stream {
+                ExecOutputStream::Stdout => stdout.extend_from_slice(&delta.chunk),
+                ExecOutputStream::Stderr => stderr.extend_from_slice(&delta.chunk),
+            }
+            assert!(stdout_prefix.starts_with(&stdout));
+            assert!(stderr_prefix.starts_with(&stderr));
+        }
+        assert_eq!(stdout.as_slice(), stdout_prefix);
+        assert_eq!(stderr.as_slice(), stderr_prefix);
+    })
+    .await
+    .expect("both production readers should deliver their prefixes");
+
+    // Delivered bytes prove both readers have run, without assuming that
+    // either task has already polled its following empty-pipe read.
+    // Both writers remain alive, so neither reader can finish through EOF.
     drop(collecting);
     let closed = timeout(Duration::from_secs(/*secs*/ 1), rx_event.recv()).await;
     drop((stdout_writer, stderr_writer));

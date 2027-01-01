@@ -1,0 +1,37 @@
+{
+  "schema": "r383.exec-drain.r1.normal-gate-plan.v1",
+  "status": "UNRUN",
+  "fixed_source_commit": "1c67c0345046be28b5b5142fa5954ea510959950",
+  "mutations": [
+    "codex-rs/core/src/exec_tests.rs"
+  ],
+  "inherited_rules_packet": "6dba67f2ef798752a070fe8f2937879545f7b2ac",
+  "commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-core"
+    ],
+    [
+      "just",
+      "test"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-core"
+    ],
+    [
+      "just",
+      "fmt"
+    ]
+  ],
+  "ordered_dependencies": true,
+  "post_fix_fmt_tests": false,
+  "source_lock_resource_requalification_by_root_required": true,
+  "no_cargo_test": true,
+  "no_filter_skip_feature_or_lock_changes": true,
+  "H_request_included": false
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "ndu-runtime-drain-r1-root-review-v3",
+  "status": "SOURCE_ACCEPTED_NORMAL_RUST_GATES_UNRUN",
+  "source_parent": "1c67c0345046be28b5b5142fa5954ea510959950",
+  "publication_parent": "2d4e590cb9f8c2e3ed74f7e3279316209f4740e2",
+  "source_packet": {
+    "git_blob": "d14e0973690aeaa35373c048d54b3f0a825691e4",
+    "bytes": 239553,
+    "sha256": "f909d1cb5a79c198966df066c5c28e43afd58aac6fc7491ee963ffbe07b55438"
+  },
+  "root_source_scope": "Complete R1 before/after, patch, helper, observation/readme/apply/normal contracts; complete production source identity verified at publication parent. Prior V2 production/source review retained.",
+  "changed_source": {
+    "path": "codex-rs/core/src/exec_tests.rs",
+    "before": {
+      "bytes": 57903,
+      "sha256": "e30e424af5ec27d073ea6c406342725ca59262e377aba3ac8e8fc4c48618b166"
+    },
+    "after": {
+      "bytes": 59364,
+      "sha256": "3b995f412c7a1df16f5ba568f60c573ad949220cf399954bb2f8613500a2ae00"
+    },
+    "added_lines": 33,
+    "deleted_lines": 5
+  },
+  "text_identity_checks": [
+    {
+      "check": "member_identity",
+      "path": "before/codex-rs/core/src/exec_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "after/codex-rs/core/src/exec_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "unchanged/codex-rs/core/src/exec.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "rules/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "COMPLETE.patch",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "R1_BEFORE.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "R1_AFTER.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "OBSERVATION_CONTRACT_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "TEXT_STATIC_CHECKS.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "PRIMARY_READ_SCOPE.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "support/ExecOutputStream.fragment.rs",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "support/PROTOCOL_SOURCE_IDENTITY.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "observations/PUBLISHED_PARENT_COMMIT.parsed.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "APPLY_GUARDS.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "NORMAL_GATE_PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "EXECUTION_STATUS.json",
+      "passed": true
+    },
+    {
+      "check": "member_identity",
+      "path": "SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "all_17_freeze_members_match",
+      "passed": true
+    },
+    {
+      "check": "whole_after_is_unique_exact_R1_replacement_of_before",
+      "passed": true
+    },
+    {
+      "check": "R1_explicit_two_stream_prefix_handshake_without_yield_dependency",
+      "passed": true
+    },
+    {
+      "check": "owner_drop_after_both_prefixes_and_writers_outlive_close_observation",
+      "passed": true
+    }
+  ],
+  "accepted_observation": "Real consume_output readers deliver both exact 13-byte prefixes with stream and call identities before owner cancellation. Both pipe writers remain alive until channel closure is observed.",
+  "qualification_limit": "The handshake proves both production readers have run and delivered their prefixes. It does not prove either task has already polled its next empty-pipe read.",
+  "production_unchanged": {
+    "ref": "2d4e590cb9f8c2e3ed74f7e3279316209f4740e2",
+    "bytes": 42412,
+    "sha256": "8bf262475302f8820f2529d543b4c84698bf61bebf82deb21dedf2a49993d5f7",
+    "equal": true
+  },
+  "bounded_fixture": "Only 26 input bytes can produce output events; the open event channel is a test fixture, not a change to production capacity.",
+  "root_primary_scope": [
+    "async-channel 2.5.0 source Sender::Drop and close relation",
+    "Tokio 1.53.3 Builder current-thread scheduler contract"
+  ],
+  "remaining_gates": [
+    "just test -p codex-core",
+    "just test",
+    "just fix -p codex-core",
+    "just fmt"
+  ],
+  "post_fix_fmt_tests": false,
+  "new_execution": {
+    "Rust_compile": 0,
+    "Rust_tests": 0,
+    "AST": 0,
+    "H": 0,
+    "model": 0
+  },
+  "canonical_source_audit_credit": 0
+}
