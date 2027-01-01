@@ -1,0 +1,39 @@
+# 44源语义发现、反证与最小后继
+
+## 1. 已闭合真实caller的P1：已提交patch的tracker更新晚于可取消完成事件
+
+来源tool_boundary8的events.rs/apply_patch.rs，control9补读registry/parallel的精确范围。运行器返回真实已提交delta后，handler仍await emitter.finish；旧emit_patch_end先await ItemCompleted，再Track/Invalidate。真正等待点不是“满event队列”：正常Session及fixture均为unbounded，真实TurnTimingState mutex足以产生等待。handler尚未返回，外层仍可取消原dispatch。
+
+后继已封 fd719eab4d7d1a898f042a93a2edb64fa1b70e35，2020063B/0f443a384aca984d1e00f37ca3755950de43f7ccf28084239d7ba930abc4cc0c，固定dfd09ca，3源码245 additions/29 deletions。先记已知delta/invalidation并释放锁，完成事件后重取最新aggregate；三条真实文件/Session/emitter测试源码及全调用闭包已交Root。仍SOURCE_ONLY、正常Rust门UNRUN，未更新ref。最初tracker锁等待、runtime中途和crash不在修复范围。原五审计包不被后继改写，不能称已复现生产事故。
+
+## 2. 描述约束不是已经实现的硬拒绝
+
+request_user_input_spec+handler+protocol完整接合：文字说1–3题、2–3选项，normalizer实际只拒某题缺/空options并设is_other=true。空questions因any为false可通过，四个有非空options的题也无数量拒绝。原tests明确接受单一Yes选项，所以不能为了对齐文字新加2–3拒绝或改旧assert冒充修复。本次无任意新cap；数量/ID合同若收紧须独立兼容设计及真实客户端调用域。
+
+plan_spec说最多一个in_progress，真实UpdatePlanArgs只是Vec+enum，handler仅发送TODO事件。该文字约束未实现，但不是已执行策略或工作完成证明，也没有已知原资源cap遭绕过。本批没有擅自引入步骤上限。
+
+## 3. Hook状态反证：同一字面状态不代表同一物理控制效果
+
+PostToolUse运行于工具成功后；其Blocked反馈不能撤销已经发生的工具效果。continue:false会形成Stopped事件，但should_block仍false，原测试明确该语义。Stop事件的block是阻止结束并请求继续采样，和PreToolUse禁止动作不同；任一should_stop会清block/continuation。SessionStart停止仍保留context，SubagentStart只注入context并忽略continue:false，SessionEnd是best-effort无控制通道。完整原测试定义及notes保留，未以统一“Stopped=整个turn已取消”的误读创造缺陷。
+
+## 4. 实际router关闭了入口层的root疑问
+
+send_user_message_async handler自身没有root-only检查；spec_plan真实注册要求root且model显式支持，并为DirectModelOnly。该新增完整caller反证了“只看handler就认为任意subagent可发消息”的推断。实际handler仍awaitStarted/Completed；accepted:true仅说明代码走完，不等于客户端已收取/已读、持久化或付款确认。ToolCall emitter返回()也不是delivery ACK。
+
+request_permissions在同environment解析/归一化权限并传原取消token；handlers/mod复用存储grant时还保deny/materialization检查。preapproval或foreign路径中间policy值本身不能孤立解释为绕权。以上没有更改批准规则。
+
+## 5. Remote安装已有不同完成合同，不冒称全payload校验
+
+request_plugin_install必须候选匹配、非空reason和真实elicitation Accept。local分支另核installed；remote分支按原合同刷新cache/expected connectors，cache失败warn，空expected的全称谓词为true。原测试明确remote跳过core本地installed验证。因此保留“connector完整可见”这个精确范围，不能改写成全部skills/MCP已独立验证或已证实权限漏洞。本次没有发送安装/费用/认证请求。
+
+## 6. 所谓预算分别属于展示、响应或既有参数界
+
+tool_search来源展示512KiB、schema5000B、plugin参数8000B都是各自说明/压缩范围，部分在输入clone/serialize之后并可能最终仍超预算。它们不是全输入分配cap、全部输出字节cap或共享Session成本账。Direct响应预算取工具cap和host allowance的min；CodeMode只取工具自身cap。ToolExposure Hidden意为注册但不展示，不是权限撤销。不能把schema兼容降级或发现元数据当真实运行验证。
+
+wait_for_environment的host文字边界在clone/serialize前已有预检查，不能误报本路径cap后分配；sleep参数有原1..12h界，watch关闭后等待原sleep，不忙循环。两者都不证明事件排队在该参数时间内完成，也不是已标定物理费用。new_context只设置请求，未立即重建环境。
+
+## 7. 未确认为缺陷的剩余调用域
+
+request_user_input的pending按turn/sub_id保存，覆盖时warning；handler不直接消费invocation token。没有完整并发admission/owner结束域证据前，不把这一局部事实标泄漏或stale-response事故。tool_search正limit未clamp也不单凭这一层推断第三方BM25会巨量分配。这些边界明确留在原notes，不写成已运行反例。
+
+全部判断来自列明完整源和support范围；外置测试未读者不计、原测试定义不作PASS。root负责真实源码发布及normal gates。
