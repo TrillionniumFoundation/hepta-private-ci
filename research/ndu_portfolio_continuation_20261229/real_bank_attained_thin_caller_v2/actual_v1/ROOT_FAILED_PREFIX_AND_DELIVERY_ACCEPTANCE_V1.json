@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.root.bank-v2-real-failed-prefix-review.v1",
+  "status": "ACCEPT_FAILED_ACTUAL_PREFIX_AND_COMPLETE_DECLARED_DATA_DELIVERY",
+  "scientific_pass": false,
+  "execution_gate": "57a8eef2ad5388f6c2fb2017e09ef781fc8eb64c",
+  "authority": {
+    "host": "rog",
+    "job_id": "1a2d0b5f4c0-5600-1e1",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "stdout_bytes": 2245,
+    "stderr_bytes": 775
+  },
+  "originals": {
+    "call_observation": {
+      "git_blob": "c756a497247e7b5101daff67f2f73b5590c89003",
+      "bytes": 6357,
+      "sha256": "e8dd91cc303fa5fddaee92ed9353a2a17529082758e7511cc7476dc4f872cc5f"
+    },
+    "stdout": {
+      "git_blob": "22dc4aec163edbefa6c4727678fc25843152fc62",
+      "bytes": 2245,
+      "sha256": "50e329b10560eae6864a6cd65aa098db5d0fe7ffd0a04897d6582e955235e753",
+      "lines": 1
+    },
+    "stderr": {
+      "git_blob": "3c55deacbe3f39c1f1f3c757d3f8cf9d33241f3e",
+      "bytes": 775,
+      "sha256": "1e152c3f080308adbd8c14e26a6781cc8041041a8bfaf1a14aab4a548a2e869f",
+      "lines": 11
+    },
+    "authority": {
+      "git_blob": "0cb56820f7b0c5c822186b43206e1cec5eccb6fe",
+      "bytes": 678,
+      "sha256": "a1c506ece678fd8bb5762f6ce4b9f833363d3c95d80e541d0de0d5148eed28a9",
+      "lines": 36
+    },
+    "trace_projection": {
+      "git_blob": "47eca0046efb4afbff876c65172f06ae5cb4d695",
+      "bytes": 1032679,
+      "sha256": "773fc69f87025eac5410c3fd9e9fdc2ab7ab97c20a7b2260cf1fdddf98ba983a",
+      "lines": 1
+    },
+    "read_only_zip_report": {
+      "git_blob": "02c70c19db359f77772c6e073d42c9594fcbf9c7",
+      "bytes": 275584,
+      "sha256": "54c10c0d987ab92d70d1b4b1445e3e9539e8b8685aeefe540dae9dd826c5f25c",
+      "lines": 1
+    },
+    "complete_delivery_receipt": {
+      "git_blob": "8bf5039b9d4cea2a00f5d9afc9104130d4a1c245",
+      "bytes": 10256,
+      "sha256": "d109f56765731a542c58568143cf69761807f2076318e81876dafcb34cddab91",
+      "lines": 239
+    }
+  },
+  "actual": {
+    "compose_attempts": 1,
+    "compose_returned": false,
+    "outer_owner_object_created": true,
+    "producer_phase": "PREPARE_MODELS",
+    "producer_owner_run_state": "NOT_CREATED",
+    "four_model_load_operations_returned": [
+      {
+        "index": 92,
+        "kind": "model_load",
+        "returned": true,
+        "reserved_units": 2000000,
+        "wall_ns": 4405925,
+        "cpu_ns": 3414721,
+        "value_type": "image_models.HCSNImage"
+      },
+      {
+        "index": 93,
+        "kind": "model_load",
+        "returned": true,
+        "reserved_units": 2000000,
+        "wall_ns": 3534951,
+        "cpu_ns": 3976435,
+        "value_type": "speech_models.HCSNSpeech"
+      },
+      {
+        "index": 94,
+        "kind": "model_load",
+        "returned": true,
+        "reserved_units": 2000000,
+        "wall_ns": 2163529,
+        "cpu_ns": 2352591,
+        "value_type": "image_models.HCSNImage"
+      },
+      {
+        "index": 95,
+        "kind": "model_load",
+        "returned": true,
+        "reserved_units": 2000000,
+        "wall_ns": 3195203,
+        "cpu_ns": 2631524,
+        "value_type": "speech_models.HCSNSpeech"
+      }
+    ],
+    "decoder_bias_edit_operation": [
+      {
+        "index": 100,
+        "kind": "edit",
+        "returned": true,
+        "reserved_units": 65536,
+        "wall_ns": 303720,
+        "cpu_ns": 999634,
+        "value_type": "builtins.dict"
+      }
+    ],
+    "adapter_forward_attempts": 0,
+    "adapter_forward_returns": 0,
+    "bank_transaction_batches": 0,
+    "first_error": "UNDECLARED_NEW_OR_REMOVED_MODULE",
+    "concrete_added_or_removed_modules": null
+  },
+  "work": {
+    "reserved_units": 20470936,
+    "limit": 100000000,
+    "metered_entries": 121,
+    "expired": false,
+    "elapsed_ns": 84378147,
+    "model_load_reservation_units": 8000000,
+    "scope": "Original non-refundable failed Work prefix; model-load reservation is not adapter-forward count, money or physical FLOPs."
+  },
+  "timing": {
+    "scientific_child_seconds": 2.3954446260031546,
+    "outer_including_retention_and_archive_seconds": 2.8382362390038907,
+    "complete_tree_quiescent": true,
+    "cleanup_complete": true,
+    "scope": "Nested clocks, not additive. This is not full physical task latency or full monetary cost."
+  },
+  "metadata_verification": {
+    "source_428_exact": true,
+    "manifest_535_exact": true,
+    "unique_member_paths": 536,
+    "expanded_bytes": 11408745,
+    "original_groups": {
+      "source": 428,
+      "transport": 7,
+      "inputs": 8,
+      "actual": 92
+    },
+    "checks": {
+      "transport_7_exact": true,
+      "inputs_8_exact": true,
+      "run_original_exact": true,
+      "auth_original_exact": true,
+      "scope_sha_exact": true,
+      "source_generation_exact": true,
+      "bank_generation_exact": true,
+      "work_limit_exact": true,
+      "work_sum_exact": true,
+      "work_no_refund": true,
+      "reported_global_error_unchanged": true
+    }
+  },
+  "delivery": {
+    "archive": {
+      "path": "/home/qian-qi/.local/share/ndu-bank-attained-real-ca8ebade3ce1-v1/host/BANK_COMPOSITION_ORIGINALS.zip",
+      "version": "66306:28389853:4983930:1798797918568575863:1798797918568575863",
+      "bytes": 4983930,
+      "sha256": "8aaffea077002918e38db651926a75ada0640e41b86e983521434ef978f6a1ed",
+      "members": 536,
+      "originals": 535,
+      "expanded_bytes": 11408745,
+      "manifest_sha256": "38b45b9f38b9706ec3340c1d95a43db4f71e2629e9281c11cba7e422e2435efe"
+    },
+    "original_collection_start_ms": 1798798011546,
+    "original_deadline_ms": 1798799811546,
+    "final_receipt_ms": 1798798972053,
+    "within_original_deadline": true,
+    "cumulative_binary_reads": 78,
+    "zip_chunks": 77,
+    "scientific_retries": 0,
+    "root_independent_library_metadata": {
+      "zip": [
+        {
+          "name": "BANK_COMPOSITION_ORIGINALS.zip",
+          "id": "libfile_fde3_f-780d090842408191b77a466020476a27_8da960a3c0b48191a74898256d846263",
+          "version": "0",
+          "bytes": 4983930
+        }
+      ],
+      "private_envelopes": [
+        {
+          "name": "BANK_V2_ACTUAL_PRIVATE_ENVELOPES.json",
+          "id": "libfile_fde3_f-a0d3b2bebe40819191a74fd7c5b6ae3f_8da960a3c0b48191a74898256d846263",
+          "version": "0",
+          "bytes": 14638
+        }
+      ]
+    },
+    "root_read_scope": "ROOT read the exact carrier/observation/projection/manifest/reader-report texts, compared all source/transport/input and manifest identities, and read Library metadata. Runtime performed ZIP CRC and member-byte hashing; ROOT did not repeat ZIP extraction or execute scientific code."
+  },
+  "limitations": [
+    "The complete declared archive does not make the composition successful.",
+    "The projection deliberately omits live/transient objects; it is not a lossless process-memory pickle.",
+    "Only the initial module set is visible in the retained snapshot; the actual guard difference is not recorded and cannot be named from this evidence.",
+    "The model registry completed four original loads and its predeclared edit; adapter forwards and owner-run transactions were not reached.",
+    "Full physical joint law, net NDU advantage, full monetary fee and live owner admission remain unresolved.",
+    "The local receiver UNKNOWN and stdout truncation remain historical transport records; neither triggered a new scientific attempt."
+  ],
+  "root_scientific_executions": 0,
+  "root_ref_writes": 0
+}
