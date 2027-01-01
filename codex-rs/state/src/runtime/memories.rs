@@ -582,6 +582,9 @@ WHERE thread_id IN (
         let page_size_i64 = i64::try_from(page_size).unwrap_or(i64::MAX);
         let mut offset = 0_i64;
         let mut selected_keys = Vec::with_capacity(n);
+        // Keep mutable ranking pages and payload hydration in one memory snapshot.
+        // Thread eligibility remains checked separately against the state DB.
+        let mut snapshot = self.pool.begin().await?;
 
         while selected_keys.len() < n {
             let candidate_rows = sqlx::query(
@@ -607,7 +610,7 @@ LIMIT ? OFFSET ?
             .bind(cutoff)
             .bind(page_size_i64)
             .bind(offset)
-            .fetch_all(self.pool.as_ref())
+            .fetch_all(&mut *snapshot)
             .await?;
 
             if candidate_rows.is_empty() {
@@ -650,7 +653,7 @@ WHERE so.thread_id = ? AND so.source_updated_at = ?
             )
             .bind(thread_id.as_str())
             .bind(source_updated_at)
-            .fetch_optional(self.pool.as_ref())
+            .fetch_optional(&mut *snapshot)
             .await?
             else {
                 continue;
@@ -660,6 +663,7 @@ WHERE so.thread_id = ? AND so.source_updated_at = ?
             }
         }
 
+        snapshot.commit().await?;
         selected.sort_by_key(|entry| entry.thread_id.to_string());
 
         Ok(selected)
@@ -1816,6 +1820,10 @@ impl StateRuntime {
             .await
     }
 }
+
+#[cfg(test)]
+#[path = "memories_selection_snapshot_tests.rs"]
+mod selection_snapshot_tests;
 
 #[cfg(test)]
 mod tests {
