@@ -1,0 +1,85 @@
+{
+  "actual_gate": {
+    "build_jobs": 2,
+    "command_elapsed_seconds": 59.353915231997235,
+    "executed": 604,
+    "failed": 0,
+    "junit_skipped": 0,
+    "nextest_skipped": 1,
+    "nextest_test_reported_seconds": 28.082,
+    "outer_elapsed_before_result_seconds": 92.40825700800269,
+    "outer_exit": 0,
+    "passed": 604,
+    "required_passed": 15,
+    "retries": 0,
+    "test_command_exit": 0,
+    "test_threads": 1
+  },
+  "agentd_owner_adoption_qualified": false,
+  "base_commit": "ead9ea966825e44946bd02c4a7321471037c35fd",
+  "exact_tested_source_sha256": "dc58d0e9a04d11db378af10700cfdf2381c94101cbe527da4438383942e8f3e9",
+  "formal_build": {
+    "fixed_point": true,
+    "modules": 191,
+    "new_HIA_compile_calls": 0,
+    "platforms": 2,
+    "report_sha256": "1828d3eeadd5b4a938d5c7e127c7a7f021523924b1b9116c9dd44f538d7f410c",
+    "reuse_basis": "entire HIA base tree, all overlaid compiler/helper inputs, toolchain lock and all formal artifact hashes match the prior source-bound 3b build"
+  },
+  "frame_field_semantics": {
+    "offset_128": "latest observed conditional normalizer; genesis is 1; not cumulative evidence",
+    "offset_136": "prediction immediately before the last consumed observation; not next forecast after T64"
+  },
+  "gaussian_local_calls": {
+    "cost_scope": "successful native-call wall observations only; excludes rejected calls, other tests, compilation and process lifecycle",
+    "deterministic_replay_successes": 1,
+    "rejection_labels": [
+      "truncated",
+      "reserved",
+      "numeric",
+      "terminal"
+    ],
+    "rejections": 4,
+    "success": 68,
+    "successful_call_wall_nanos_sum": 96314555
+  },
+  "lint_format": {
+    "candidate_bytes_unchanged": true,
+    "fmt_before_fix_exit": 0,
+    "fmt_check_exit": 0,
+    "fmt_exit": 0,
+    "scoped_fix_elapsed_seconds": 22.4466710279994,
+    "scoped_fix_exit": 0,
+    "warning_scope": "5 build-script diagnostics and 5 neuron test diagnostics (3 duplicated for lib), plus an unused existing imbl patch; not a warning-free claim",
+    "warnings_retained": true
+  },
+  "locks": {
+    "Cargo.lock": "4eb8cbb2839eca79d043e7d7b283115122a491fb25f1d13fbff915a2ff9b3b39",
+    "MODULE.bazel.lock": "c7f79fbc5eb3b15d46ef9c7bac7174d19723f8935560da26917cc495fb187f6a"
+  },
+  "oom_recovery_qualified": false,
+  "overlay_files": 24,
+  "previous_3b_578_gate_and_failures_preserved": true,
+  "raw_archive": {
+    "all_payloads_verified": true,
+    "bytes": 526483,
+    "members": 25,
+    "sha256": "71080e730a71b293a328ab3be6dc2f881490c7120429986087723073913acdb8"
+  },
+  "schema": "hepta.gaussian-phase.exact-ead9-rust-r0.public.v1",
+  "scope": "exact base plus 24-file overlay; no claim about later unexamined main revisions",
+  "skip": {
+    "git_blob": "4d3d5a2f3943b19dfd6df5853cfae5b84c83aae3",
+    "name": "saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+    "reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+    "run": false,
+    "source": "codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs",
+    "source_unchanged": true
+  },
+  "source_capsule_git_blob": "a0b5510282b24efc944b8be0e5edcfac925c3d86",
+  "versions": {
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "nextest": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  }
+}

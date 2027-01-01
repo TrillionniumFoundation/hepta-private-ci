@@ -940,3 +940,25 @@ prior-score唯一执行exit0，外层0.7775411829970835秒；两源及固定依�
 continuous-prior-mixture唯一执行exit0，外层2.0874887309983023秒；三源及固定count-history依赖前后不变。11项汇总、127历史、4064分量统计、5462隐路径访问（含初始符号）、28分量/21混合观察归一化、378下一观察/1512导数分量、189模型条件均值、25网格点/225密度比核对通过。完整1496953B原RESULT SHA 3d331ff8d3acc6bfa927c22f662c042ff67a67be60b986c2f667b953a2ca96ac。全域密度界与34×33次数覆盖是带前提的数学推导；网格核对不替代证明，未运行新quadrature/F64/HIA。
 
 两份独立静审全文审阅各自源码、理论和原结果身份/计数，没有导入候选或重跑。第二份明确区分component likelihood平方与连续θ likelihood平方，并确认四个component posterior不能代替joint state。所有原源码、结果、协议、stdout/stderr、理论、审阅及未修改固定依赖进入完整包，逐件CRC/SHA/字节核对。新随机样本、独立科学样本、训练更新、native调用及owner adoption全部0。现有Gaussian/Phase工程门和旧Colab原outer失败保持各自独立身份。
+
+
+## 98. Gaussian 活动源码：578 / 604 / ff52 四项的分层验证
+
+本次发布 24 个真实活动源码/夹具文件；最终 actual source SHA256 为 fb12bda4c876b8dbef4b4e85256b3e78f5c7428292506d464b489a6b8e8b2404。固定 3b 的 R4 实际 578 PASS，固定 ead9 的组合实际 604 PASS，均另有 1 项 E64 私密夹具跳过。ff52 仅引入 Phase build.rs 错误传播，本次保留其全部内容并补 Gaussian getter 语义文档，实际 scoped 4 PASS。原 604 与新 4 的 JUnit、原日志及源码前后身份分别核对；nextest 的 601 未选中/忽略不计为执行。
+
+完整 HIA 构建 191 模块/2 平台/三代固定点按相同 source-bound report 复用，后续新 HIA 编译为 0。当前 604 门内 Gaussian 68 成功/4 正常拒绝；ff52 窄门另有 3 成功含 1 重放。全部实际成本按各自截点保留。主审独立核原 ZIP CRC、逐 payload SHA、最终源码及 JUnit，不新造执行。
+
+原材料入口：[实现与资格边界](gaussian_native_integration_r5/README_ZH.md)、[604 原结果](gaussian_native_integration_r5/PUBLIC_CURRENT_EAD9_RESULT.json)、[ff52 原结果](gaussian_native_integration_r5/PUBLIC_FF52_FOLLOWUP_RESULT.json)、[最终 24 源](gaussian_native_integration_r5/PUBLIC_FF52_FINAL_SOURCE_MANIFEST.json)。没有宣称 OOM/SIGILL 恢复、业务 owner 采用、后续未知主线或自主 RSI 已通过。
+
+
+## 99. Hazard prior R1：固定三先验的真实 native 资格
+
+R0观察器在7次正常返回后误把条件因子当累计证据而exit1，原失败与静审勘误保留。R1仅改观察器/封套版本，kernel、8项其他输入和容差不变。原controller/provider/outer/child均0，402调用、390完整帧、849420槽、4290连续精确比较、384实际前帧边、390 responsibility、384 score/Q24及12拒绝完成。原ZIP15008955B/3b5cf953002486cca5e6d78a75742b12ba988f283fc8db2f42a138bde8d1f8d5，2436成员/2435payload完整保管。根审5454保存件比较通过，无新native。原函数2.402917323s、controller23.635019436s按各自截点记录。完整scalar1221609B/811549b25859ef7f3ce64591f5ebcf1821f3a69515173529d5b58a7ce58d0336保留在[科学ZIP](hazard_prior_native_r1/HAZARD_NATIVE_SCIENTIFIC_RESULT_R1.zip)。生产profile/owner采用未扩展。
+
+## 100. 完整episode精确拟合及HIA整数设计
+
+唯一参考0，六输入前后与冻结pin相同；63历史/126分量、1366路径、38拟合/2070目标、5 Q24、2前缀拟合、2曲率反例和10拒绝通过。原ZIP133600B/7b2dfe800219799f501396b1a9a8702547b3818feac774559efc447d65c245a9，14成员逐SHA/CRC核。原RESULT579493B/1648524f626fe45fc0c44616abc8a8b7153fe1860c05c5851fdaa48e73897a48完整保留。根从原格点核38最大值，0候选重跑。内部根1/2与137/235选word8388608、9780760，各25符号查询。原子进程CPU约0.365497s、封套0.437520s、provider0.627670s不重复相加。新HIA设计给整数Horner、137216位通用目标界、F64同分反例及D5窄域；仅静态设计，未声称VM/native或任务收益。[完整原件和报告](hazard_prior_exact_fit_r0/RESULT_ZH.md)
+
+## 101. 两族新种子完整保存件复核
+
+两族原失败保管ZIP均完整取回并在私密Library持久保管。冻结reader各一次只读0，累计8320帧/20775168状态槽、199680 baseline槽/8320原帧SHA、20480评分、309020比较，最大差3.3306690738754696e−16。原writer的13206B canonical副本与15932B输入分别绑定，原child0/outer1不改。六比较/十四指标/每族16镜像对完整保留；IID中Gaussian对rho_1_128分类−0.005859375、终点−0.0625，high-hazard分类+0.04296875、终点0。bootstrap仅描述性，不重新抽样；未独立重演滤波或oracle，不认证owner或独立样本。新科学调用、candidate导入、RNG、新样本均0。[原件审阅](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)

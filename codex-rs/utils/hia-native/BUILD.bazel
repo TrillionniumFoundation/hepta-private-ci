@@ -15,7 +15,10 @@ codex_rust_crate(
     build_script_env = {
         "CODEX_HIA_TOOLCHAIN_JSON": "$(execpath //hia:toolchain.json)",
     },
-    compile_data = ["fixtures/phase_belief_oracle_v1.tsv"],
+    compile_data = [
+        "//hia:cargo_owned_object.rs",
+        "fixtures/phase_belief_oracle_v1.tsv",
+    ],
     crate_name = "codex_utils_hia_native",
 )
 

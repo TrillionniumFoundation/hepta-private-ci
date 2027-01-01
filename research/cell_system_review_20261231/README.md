@@ -2,6 +2,10 @@
 
 ## 当前综合结论、数值资格与真实 native 历史
 
+本轮 [hazard prior真实原生资格](hazard_prior_native_r1/RESULT_ZH.md)完成402调用/390完整帧；[完整episode精确拟合](hazard_prior_exact_fit_r0/RESULT_ZH.md)完成38个穷举对照及Q24资格；[两族完整保存件审计](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)保留high-hazard改善与IID退化。原R0观察器失败及原新seed outer失败均未改写。HIA整数选择、普通启动冷撤回和业务净收益分别继续验证。
+
+[Gaussian 正式原生接入与活动源码](gaussian_native_integration_r5/README_ZH.md)已完成并保留并发 Phase 修复：固定 3b 的 578 项、固定 ead9 的 604 项均实际全通过；ff52 后续只运行 4 项受影响用例并通过。最终 24 源、独立原件核对和精确差异已保留。OOM 故障恢复与业务 owner 采用继续单独推进。
+
 [PRED解析学习信号](prior_score_eligibility_r0/THEORY_AND_HIA_ELIGIBILITY_ZH.md)已用独立前向tangent核对63条历史/126个下一观察/504个导数分量，10项汇总通过；同时保留Q24零和的1 LSB残差及同历史posterior重装prior的证据重复计数。它补的是具体损失的解析信号，未接入owner采用。
 
 [低维连续先验与HIA开发](continuous_prior_mixture_r0/THEORY_AND_NATIVE_PRIOR_PLAN_ZH.md)用4个归一化非负基密度保持连续参数，11项汇总/127条历史/4064分量统计与独立路径积分一致；378个下一观察的1512个导数分量相同。当前seed仅能初始化两轴乘积，相关prior不能直接塞入旧格式；先研究可分的hazard双分量，再单独资格化34×33的相关prior。两项独立静审与全部原件在[完整包](pred_prior_learning_r0/PRED_PRIOR_LEARNING_R0.zip)，不新增科学样本或HIA调用。

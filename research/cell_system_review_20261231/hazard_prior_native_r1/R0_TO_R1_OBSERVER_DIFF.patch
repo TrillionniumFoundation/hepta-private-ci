@@ -1,0 +1,180 @@
+--- r0/run_qualification.py
++++ r1/run_qualification.py
+@@ -56,7 +56,7 @@
+     records, rejections = [], []
+     native_ns = wall_ns = slots = exact_checks = numeric_checks = 0
+     limits = protocol["tolerances"]
+-    max_mass = max_l1 = max_moment = max_evidence = max_before = 0.0
++    max_mass = max_l1 = max_moment = max_evidence = max_before = max_factor = 0.0
+     max_component = max_score = max_q24 = 0.0
+     score_checks = 0
+     middle = {}
+@@ -66,6 +66,7 @@
+             raise ValueError("exact frozen history")
+         count = count_reference.seed(64)
+         frames, floats, evidences, previous_exact = {}, {}, {}, {}
++        native_evidences = {}
+         previous_component = {}
+         for t in range(65):
+             if t:
+@@ -102,9 +103,16 @@
+                     raise AssertionError("full joint state disagrees with independent float forward")
+                 if abs(math.fsum(state)-1) > limits["mass_l1"]:
+                     raise AssertionError("native normalization")
++                observed_factor = number(output, 128)
++                native_evidences[key] = observed_factor if not t else native_evidences[key]*observed_factor
+                 actual = state_summary(model, state, t)
+-                actual["evidence"] = number(output, 128)
++                actual["evidence"] = native_evidences[key]
+                 exact = exact_summary(component, mix, t)
++                factor_exact = Fraction(1) if not t else exact["evidence"]/previous_exact[key]["evidence"]
++                factor_error = abs(Fraction(observed_factor)/factor_exact-1)
++                if factor_error > Fraction(str(limits["evidence_relative"])):
++                    raise AssertionError("latest observation normalizer disagrees with exact conditional probability")
++                max_factor = max(max_factor, float(factor_error))
+                 high_exact = mix*component[1]["evidence"]/exact["evidence"]
+                 high_actual = component_posterior(model, state, mix)
+                 high_error = abs(Fraction(high_actual)-high_exact)
+@@ -141,6 +149,9 @@
+                     raise AssertionError("independent finite-weight evidence disagreement")
+                 records.append({"family": family["id"], "mixture": [mix.numerator, mix.denominator],
+                     "cursor": t, "call": label, "actual": actual,
++                    "observation_factor": observed_factor,
++                    "exact_observation_factor": [str(factor_exact.numerator), str(factor_exact.denominator)],
++                    "factor_relative_error": float(factor_error),
+                     "exact": {k: [str(v.numerator), str(v.denominator)] for k, v in exact.items()},
+                     "forecast_before_observation": number(output, 136),
+                     "exact_forecast_before": [str(forecast_before.numerator), str(forecast_before.denominator)],
+@@ -158,7 +169,7 @@
+                 if t == 32:
+                     middle[(family["id"], key)] = output
+                 slots += len(state)
+-                exact_checks += len(exact)+1
++                exact_checks += len(exact)+2
+                 numeric_checks += 1
+                 max_mass, max_l1 = max(max_mass, mass_error), max(max_l1, l1_error)
+                 max_moment = max(max_moment, moment_error)
+@@ -184,10 +195,11 @@
+             rejections.append({"call": label, "reason": "model_identity_mismatch",
+                                "source_sha256": rec["source_sha256"], "output_unchanged": True})
+     after = {p: identity(ROOT/p) for p in protocol["inputs"]}
+-    if after != before or (len(records), len(rejections), slots, exact_checks, score_checks) != (390, 12, 849420, 3900, 384):
++    if after != before or (len(records), len(rejections), slots, exact_checks, score_checks) != (390, 12, 849420, 4290, 384):
+         raise AssertionError("frozen source or complete-panel count")
+-    result = {"schema": "hepta.hazard-prior.native-qualification.r0", "status": "passed",
++    result = {"schema": "hepta.hazard-prior.native-qualification.r1", "status": "passed",
+         "scope": "fixed six trajectories under a new research prior profile; no production admission",
++        "evidence_semantics": "frame offset128 is the latest observed conditional factor (seed sentinel1); actual.evidence is its external cumulative product along the original native sequence",
+         "records": records, "rejections": rejections,
+         "counts": {"success_frames": len(records), "native_calls": len(records)+len(rejections),
+                    "full_state_slots_compared": slots, "continuous_exact_scalar_checks": exact_checks,
+@@ -199,6 +211,7 @@
+         "maximum_errors": {"mass_absolute": max_mass, "mass_l1": max_l1,
+                            "moment_absolute": max_moment, "evidence_relative": max_evidence,
+                            "before_forecast_absolute": max_before,
++                           "observation_factor_relative": max_factor,
+                            "component_absolute": max_component, "score_absolute": max_score,
+                            "q24_signal_absolute": max_q24},
+         "cost": {"native_call_elapsed_ns_sum": native_ns, "native_controller_wall_ns_sum": wall_ns,
+@@ -209,20 +222,20 @@
+                        "model_sha256": sha256(v['model']).hexdigest(),
+                        "model_id": v['model'][32:64].hex()} for k, v in models.items()},
+         "inputs_before": before, "inputs_after": after}
+-    (ROOT/"RESULT_R0.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)+"\n")
++    (ROOT/"RESULT_R1.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)+"\n")
+ 
+ 
+ if __name__ == "__main__":
+-    protocol_path = ROOT/"PROTOCOL_R0.json"
++    protocol_path = ROOT/"PROTOCOL_R1.json"
+     protocol = json.loads(protocol_path.read_text())
+     start = time.perf_counter()
+-    with (ROOT/"ATTEMPT_R0.json").open("x") as f:
++    with (ROOT/"ATTEMPT_R1.json").open("x") as f:
+         json.dump({"protocol_sha256": sha256(protocol_path.read_bytes()).hexdigest(),
+                    "start_unix_seconds": time.time(), "automatic_retry": False}, f, sort_keys=True)
+     try:
+         main(protocol)
+     except BaseException as error:
+-        with (ROOT/"FAILURE_R0.json").open("x") as f:
++        with (ROOT/"FAILURE_R1.json").open("x") as f:
+             json.dump({"type": type(error).__name__, "error": str(error),
+                        "traceback": traceback.format_exc(), "wall_seconds": time.perf_counter()-start,
+                        "automatic_retry": False}, f, sort_keys=True, indent=2)
+--- r0/execute_once.py
++++ r1/execute_once.py
+@@ -38,11 +38,11 @@
+ 
+ def main():
+     started = time.monotonic()
+-    protocol = json.loads((ROOT/"PROTOCOL_R0.json").read_text())
++    protocol = json.loads((ROOT/"PROTOCOL_R1.json").read_text())
+     before = {p: digest(ROOT/p) for p in protocol["inputs"]}
+     if before != protocol["inputs"]:
+         raise ValueError("envelope frozen source/input identity")
+-    save("ENVELOPE_ATTEMPT_R0.json", {"protocol": digest(ROOT/"PROTOCOL_R0.json"),
++    save("ENVELOPE_ATTEMPT_R1.json", {"protocol": digest(ROOT/"PROTOCOL_R1.json"),
+          "automatic_retry": False, "start_unix_seconds": time.time(),
+          "inputs": before, "source_execution_attempts": 1})
+     with (ROOT/"ORIGINAL_STDOUT.txt").open("xb") as out, (ROOT/"ORIGINAL_STDERR.txt").open("xb") as err:
+@@ -71,10 +71,10 @@
+         err.flush(); os.fsync(err.fileno())
+     after = {p: digest(ROOT/p) for p in protocol["inputs"]}
+     accepted = not timeout and code == 0 and before == after
+-    result = ROOT/"RESULT_R0.json"
++    result = ROOT/"RESULT_R1.json"
+     accepted = accepted and result.is_file() and json.loads(result.read_text()).get("status") == "passed"
+     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+-    save("EXECUTION_R0.json", {"schema": "hepta.hazard-prior.original-execution.r0",
++    save("EXECUTION_R1.json", {"schema": "hepta.hazard-prior.original-execution.r1",
+          "exit_code": code, "timed_out": timeout, "accepted": accepted,
+          "wall_seconds_before_archiving": time.monotonic()-started,
+          "all_child_user_cpu_seconds": usage.ru_utime, "all_child_system_cpu_seconds": usage.ru_stime,
+@@ -89,28 +89,28 @@
+                 raise ValueError("symlinked archive directory")
+             continue
+         if (not stat.S_ISREG(mode.st_mode) or mode.st_nlink != 1
+-                or path.name in ("MANIFEST_R0.json", "FULL_ORIGINAL_R0.zip", "ENVELOPE_TERMINAL_R0.json")):
++                or path.name in ("MANIFEST_R1.json", "FULL_ORIGINAL_R1.zip", "ENVELOPE_TERMINAL_R1.json")):
+             raise ValueError("unexpected original archive entry")
+         files.append((path, str(path.relative_to(ROOT)), digest(path)))
+     if len(files) > 3000 or sum(info["bytes"] for _, _, info in files) > 32*1024**2:
+         raise ValueError("frozen archive capacity")
+-    save("MANIFEST_R0.json", {"schema": "hepta.hazard-prior.full-original-manifest.r0",
++    save("MANIFEST_R1.json", {"schema": "hepta.hazard-prior.full-original-manifest.r1",
+          "members": [{"path": name, **info} for _, name, info in files],
+          "original_child_accepted": accepted})
+-    with zipfile.ZipFile(ROOT/"FULL_ORIGINAL_R0.zip", "x", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
++    with zipfile.ZipFile(ROOT/"FULL_ORIGINAL_R1.zip", "x", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+         for path, name, info in files:
+             if digest(path) != info:
+                 raise ValueError("original file changed during archiving")
+             z.write(path, name)
+-        z.write(ROOT/"MANIFEST_R0.json", "MANIFEST_R0.json")
+-    with zipfile.ZipFile(ROOT/"FULL_ORIGINAL_R0.zip") as z:
++        z.write(ROOT/"MANIFEST_R1.json", "MANIFEST_R1.json")
++    with zipfile.ZipFile(ROOT/"FULL_ORIGINAL_R1.zip") as z:
+         if z.testzip() is not None:
+             raise ValueError("complete original archive CRC")
+         for _, name, info in files:
+             b = z.read(name)
+             if {"bytes": len(b), "sha256": sha256(b).hexdigest()} != info:
+                 raise ValueError("complete original archive member identity")
+-    with (ROOT/"FULL_ORIGINAL_R0.zip").open("r+b") as f:
++    with (ROOT/"FULL_ORIGINAL_R1.zip").open("r+b") as f:
+         os.fsync(f.fileno())
+     directory = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY)
+     try:
+@@ -118,10 +118,10 @@
+     finally:
+         os.close(directory)
+     terminal = {"accepted": accepted, "scientific_exit_code": code, "timed_out": timeout,
+-                "wall_seconds": time.monotonic()-started, "archive": digest(ROOT/"FULL_ORIGINAL_R0.zip"),
++                "wall_seconds": time.monotonic()-started, "archive": digest(ROOT/"FULL_ORIGINAL_R1.zip"),
+                 "payload_members": len(files), "archive_members": len(files)+1,
+                 "new_native_calls_at_archiving": 0}
+-    save("ENVELOPE_TERMINAL_R0.json", terminal)
++    save("ENVELOPE_TERMINAL_R1.json", terminal)
+     print(json.dumps(terminal, sort_keys=True), flush=True)
+     return 0 if accepted else 1
+ 

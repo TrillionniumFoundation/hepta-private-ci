@@ -41,6 +41,9 @@ mod cell_update;
 mod continuous_time;
 mod deletion;
 mod f32_q24_input;
+mod gaussian_pairwise_frame;
+#[cfg(feature = "gaussian-pairwise-native")]
+mod gaussian_pairwise_native;
 mod hcsn_lattice_stopping;
 mod hcsn_pen_phase;
 pub mod hcsn_qvi;
@@ -72,6 +75,21 @@ mod temporal_trace;
 mod temporal_trace_v2;
 mod weight_edit;
 mod witness;
+
+pub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;
+pub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_MASS_COUNT_V1;
+pub use gaussian_pairwise_frame::GaussianPairwiseFrameErrorV1;
+pub use gaussian_pairwise_frame::GaussianPairwiseFrameV1;
+pub use gaussian_pairwise_frame::GaussianPairwiseObservationV1;
+pub use gaussian_pairwise_frame::GaussianPairwiseRequestV1;
+#[cfg(feature = "gaussian-pairwise-native")]
+pub use gaussian_pairwise_native::GaussianPairwiseLocalAttemptV1;
+#[cfg(feature = "gaussian-pairwise-native")]
+pub use gaussian_pairwise_native::GaussianPairwiseLocalCostV1;
+#[cfg(feature = "gaussian-pairwise-native")]
+pub use gaussian_pairwise_native::GaussianPairwiseLocalPurposeV1;
+#[cfg(feature = "gaussian-pairwise-native")]
+pub use gaussian_pairwise_native::GaussianPairwiseNativeErrorV1;
 
 pub use cell::commit_cell_step;
 pub use cell::decide_cell;

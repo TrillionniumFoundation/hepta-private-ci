@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；主分支已复核到 `57c7b86a93a38bf70923f0cdc548aec957c2a6b6`，其中活动代码包括 `3b7267c608aaf59e5e042518d722d05b912b8384` 的主树增量，保留此前40条研究新增及PR8936合并后的31条净变更；后一组包括Cargo/Bazel锁、若干native adapter和CI。树清单核对不等于对并发改动逐项作语义验证，正在执行的门仍只赋予原冻结源码与锁资格，后续组合须保留并重新核对这些改动。此前`fa4b030e`的Phase HIA接入18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。 发布前主线又合入 `3d7ef8c15f402afd165e5e231f5fb716ffed4c89`（PR8938），保留原 `57c7b86` 作为第一父提交。本次24路径仅发布研究材料，按该新主树追加并保留其他路径。三个既有研究索引已逐字核对与 `57c7b86` 相同；完整Cell研究子树也已检查新增路径碰撞。此次没有把新合并的Rust代码、依赖锁或CI变更视为已通过本轮固定源码测试，最新活动代码仍需自己的组合验证。
+日期按用户时区记为 2026-12-31，原执行 UTC 日期不变。本次研究材料以 `70848273b8eef6ad8b7eb703e152ee7b78374d7a` 为父树，保留全部并发 CI 修复。活动 Gaussian 源已在 `14e9b584625b0605da6a29a997350da7e1569824` 发布，其 578/604/4 项资格各自保持固定源码范围。本轮新增 hazard prior 的 402 次真实 native 资格、完整 episode 精确拟合和两族保存件复核，不把不同执行相加为全仓通过或 RSI 收益。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Perception | shared encoder 一次执行、不可变特征共享及有界投影 | 冻结真实 encoder，比较共享底座加专用 head 与独立编码器；覆盖缺失模态、跨域和端到端成本 |
 | Memory | HMCELL3 int16 两层整数 readout 与冷加载接口 | 真实查询容量、干扰、删除/撤销与长期保持；现有 `prediction_q24=0` 不能当预测能力 |
-| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；生产单入口ABI与静态链接；连续运行与明确迁移 |
+| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；原生单入口已接入；继续闭合业务owner采用、进程故障隔离、连续运行与明确迁移 |
 | Control | native router、margin/uncertainty abstain、选中 child 执行 | 固定总预算的选择性计算、多步预测搜索和 NDU 真实成本收益；不能只看路由分数 |
 | Action | prepare/infer/decide/commit、候选限制、原截止时间和 durable receipt | 原 action owner 的 FinalUse 与实际终态；UNKNOWN 按原 operation 对账 |
 | Verification | 角色与 metric profile、结构核验和独立评价接口 | 对冻结候选的完整覆盖、因果反馈、保持集与强基线；评价规则不由被评候选重写 |
@@ -60,7 +60,7 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 
 原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较。R3原执行现已outer0，全部24阶段成功，Clippy约285.98秒、完整outer约312.34秒；143个原件成员保管完整。此阶段测试仍为0。[原结果](native_current84_fix_r3/RESULT_PUBLIC_R3.json)。固定84源的R0完整门现已完成codex与worker实际构建（约421.14/228.61秒）及五lib、三integration全部编译/list；完整清单有1323非ignored lib、2 ignored和7 integration，73必现lib均找到。外层错误地将3个target当作3个case，在实际测试前exit1，测试数0。[原失败](native_current84_gate_r0/CURRENT84_GATE_R0_REVIEW_ZH.md)完整保留。修订R1只改封套、复用同一源码/锁/flags及10个已核产物，但被原完整编译后实际target大小触发32GiB自设上限，8.21秒退出1，实际测试仍0。根端已据只读stat准入R2有限target容量45GiB：原逻辑42.24GiB、独立inode实际37.63GiB、磁盘余量约185.31GiB，保留80GiB余量底线；不重建、不删旧产物、不改测试范围。[R1原失败与容量依据](native_current84_gate_r0/CURRENT84_GATE_R1_RESULT.json)。
 
-生产Gaussian单入口已修复原自举parser空行问题，并在正式B0/B1/B2/B3固定点构建完成191模块与2个平台组件。新显式`libc-calloc-free-v1` profile检查七节ET_REL和calloc/free重定位，旧六节合同保持不变。首个真实两包Rust门运行530项、529通过、1失败，nextest另报跳过1项，已核为依赖原E64私密整包及其SHA的`saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet`；新65次连续native用例和单独重放用例中的3次调用通过。失败来自拒绝夹具把NaN写在opaque pin的offset96，已改为首个p数值offset160；原失败保存。随后scoped fix改动helper摘要，源绑定正确拒绝旧链接收据；另一次测试文件auto-fix也触发源快照拒绝。R3正式重绑定现已outer0，仍为固定e6d下191模块/2组件，Gaussian机器码与归档字节未变。真实focused恢复仅1/1通过、4次静态拒绝且输出不变，全530未重跑。[分层结果与完整24源](gaussian_owned_allocator_r3/PUBLIC_ALLOCATOR_RECOVERY_R3.json)保留每次失败。当前main含Phase及新锁的三方组合已作父差审查，仍待自身资格；旧e6d通过不能转授该组合。[固定旧版helper独立静审](gaussian_owned_allocator_r2/ROOT_STATIC_REVIEW_R0.json)另记：calloc失败会触发进程trap，生产owner故障隔离和本地成本回执仍需处理。[原构建与失败分层记录](gaussian_owned_allocator_r2/PUBLIC_ALLOCATOR_OBSERVATION_R0.json)。
+Gaussian 单入口现已进入活动源码，并完成正式 191 模块、2 平台固定点构建。显式 allocator profile 保留旧六节合同，新增七节 ELF 与 calloc/free 准入。固定 3b 的真实组合门为 578/578；最新 ead9 组合门为 604/604，均另有 1 项要求原 E64 私密 ZIP 的既有跳过。ead9 门包括 68 次 Gaussian 正常返回和 truncated/reserved/numeric/terminal 四类拒绝。主线随后合入 ff52 的 Phase 构建错误传播修复，最终合并完整保留该修改，另补 evidence getter 文档；实际 4 项受影响用例通过，包含 Gaussian 3 次调用和 Phase 数值/身份/失败拒绝。最终 24 件中 22 件与 604 门逐字相同，未把这 4 项说成重跑全部 604。[实现与分层结果](gaussian_native_integration_r5/README_ZH.md)及完整原件继续保留旧失败、告警与跳过。当前仍需闭合 calloc trap 的进程隔离与原生产 owner 的实际采用；普通输入拒绝不替代该故障资格。
 
 普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。进一步源码审查发现冷启动撤销前沿缺口：Artifact原install只更新内存，原open直接接受config中的withdrawal registry，旧descriptor冷重开可能再次绑定；旧Weak失效只能约束旧实例。原Ledger同writer revalidate可拒绝其自身已撤销源，但不能代替Artifact独立撤销前沿。正在补原owner冷反例、持久前沿方案和真实启动验证。
 
@@ -95,6 +95,18 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 源码同时确认现有eligibility维度上限256，而Gaussian参数节点1089，不能直接逐节点接入。新的[连续四基密度参考](continuous_prior_mixture_r0/THEORY_AND_NATIVE_PRIOR_PLAN_ZH.md)用4混合权重/3自由度表示连续prior；127条历史的4064个统计量与独立路径积分相等，378个下一观察/1512个score分量及189个模型条件均值通过，11项汇总完成。四个混合posterior不能替代完整参数—隐状态joint。两项各执行一次，独立静审不重跑；HIA、训练和owner采用仍为0。
 
 当前已读Gaussian seed只乘两条一维权重数组。相关四分量prior具有可验证的非零p/h covariance，需新seed及明确形状版本，T64所列积分的统一充分节点数为34×33。较小首片只改变hazard的双分量连续prior，仍可分、33×33的理想次数界仍够；F64和原生资格必须另做。该分阶段路线保留原历史、模型身份与owner，不能通过重seed或修改reserved字段省略迁移。[完整原结果与协议](pred_prior_learning_r0/PRED_PRIOR_LEARNING_R0.zip)
+
+### 3.10 可学习 hazard prior 的真实 native 资格
+
+λ=1/4、1/2、3/4 的两条固定64步历史上完成402调用、390完整帧、849420槽及4290连续精确比较；384条下一请求携带上一实际输出，两类拒绝各6项。原ZIP及2435 payload完整保管，根审另读402份原请求、输出、回执与全部joint。score最大误差约2.4231e−16，Q24保持明确误差界。原R0错误解释offset128而在7次正常返回后失败的记录、原静审与勘误保留；R1固定同kernel/同容差，修正条件因子与累计证据的区分。[完整结果](hazard_prior_native_r1/RESULT_ZH.md)
+
+### 3.11 精确候选选择与跨族结果
+
+完整episode混合NLL在λ坐标凸，可用至多25次精确查询定位Q24候选。唯一参考通过63历史/126分量、38拟合/2070完整目标、5 Q24及10拒绝。条件项与logit坐标的负曲率、前缀重复计数翻转最优端点的反例保留。短域D5整数HIA已有位宽/进位/拒绝推导，尚未将参考成绩冒充原生资格。[拟合与HIA](hazard_prior_exact_fit_r0/RESULT_ZH.md)
+
+原新种子两族大归档均完整取回，独立只读核8320帧/20775168连续槽、199680 baseline槽及20480评分，309020比较最大差3.331e−16；原child0/outer1保留。Gaussian对rho_1_128在high-hazard分类提高0.04296875、终点不变；IID分类下降0.005859375、终点下降0.0625，观察预测NLL略变差，不能合称统一收益。[全方法与六比较](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)
+
+这些结果分别闭合有限数值一致性、候选选择参考和原件保管。普通启动/冷撤回实际门、原生故障隔离、HIA选择器及后续独立净收益继续沿各自固定源推进。外部研发提交不等于系统自主递归改进。
 
 ## 4. 对框架的三项增量重构
 
