@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.hcsn-async-read-scope.public.v1",
+  "date": "2027-01-01",
+  "functional_version_required": 568766029,
+  "phone_qualified": false,
+  "installed": false,
+  "source_archive_sha256": "530893bf15bd6536b438a493ae9fb685698e1a07d8bbf851d6a22d50b429fd5c",
+  "failure": {
+    "task": "flight028-cohort031-e1",
+    "error": "HCSN_SEARCH_REQUEST_RETIRED_OR_CHANGED",
+    "business_started": true,
+    "goal_verified": false,
+    "cleanup_known": true,
+    "outer_release_verified": true,
+    "outer_release_state_sha256": "8a8c210f836ca8a7cb12585004147145e45a83d9c69941293cd19410781bef87",
+    "first_failed_calendar_read": true,
+    "original_deadline_not_exhausted": true
+  },
+  "host_tests": [
+    {
+      "passed": true,
+      "variant": "baseline",
+      "checks": 29,
+      "expected_refusals": 11,
+      "synthetic_read_invocations": 0,
+      "phone_operations": 0,
+      "input_operations": 0,
+      "gpu_npu_executed": false
+    },
+    {
+      "passed": true,
+      "variant": "fixed",
+      "checks": 140,
+      "expected_refusals": 47,
+      "synthetic_read_invocations": 2,
+      "phone_operations": 0,
+      "input_operations": 0,
+      "gpu_npu_executed": false
+    }
+  ],
+  "host_regression_sha256": "5ab59696662b0812add184e93eb6437891dcf4c42426fd7e8b6eaa7eba06d93b",
+  "actual027_sha256": "13bc27f0b2a7c7ea55ef6a6989515477974ddf2b4bdd280af1bbdf25697ed178",
+  "actual028_sha256": "adb6870d8e958b13e21aeeb444abb83a55a722dae7784d81a99d0a20fd6f8314",
+  "merged027_sha256": "13a3bcad92b3be2accbaa15eaa681aa8cd1d617908258c18c4740a5524af6be7",
+  "donor": {
+    "bytes": 31877,
+    "sha256": "0b93ebf5a94ec5eacaf5630f84dcccd6f4126049d232f85ba606988b798cc086"
+  },
+  "entries": [
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Proposal.class",
+      "before_bytes": 3084,
+      "before_sha256": "e645ac206a9157d8ed6b9bf36dcfdbffbb19b3abd8b5e0519b74cb68f1e5a2ee",
+      "after_bytes": 3273,
+      "after_sha256": "9e35992fdec664af21451ee1467716fe8376626982405e0b1585c4f833eda1d8",
+      "actual028_before_equal_actual027": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal$Request.class",
+      "before_bytes": 63657,
+      "before_sha256": "f46c8608e96a43bb81ca783c4cd4ba8cdf3dbfd36bd0d147391f2e1a7710d347",
+      "after_bytes": 63687,
+      "after_sha256": "19bf37f0c39c2f8671166327d4e3fcb6a1281c24e7af606a96177b6860bacc39",
+      "actual028_before_equal_actual027": true
+    },
+    {
+      "name": "org/trillionnium/hepta/local/GeneralAppSearchOrigin.class",
+      "before_bytes": 11561,
+      "before_sha256": "225ca7ad6b1915821bcfe11ebafdb9481ef57e2b96acbdfef3b48939c05652e8",
+      "after_bytes": 11681,
+      "after_sha256": "0a5d876706d7bc4fc46fd9d2ab9b89c78d0a76715866a2584c7bf60b0270ab4e",
+      "actual028_before_equal_actual027": true
+    }
+  ],
+  "method_delta": {
+    "modified": 7,
+    "added": 3,
+    "preserved_old_methods": 96,
+    "preserved_route_overlay_methods": 8
+  },
+  "test_fixtures": [
+    "Run.requireCurrent",
+    "TaskAuthorization.Gate.ready",
+    "Spec.parseProposal",
+    "android.os.SystemClock",
+    "android.os.Process",
+    "JSONArray constructor",
+    "concrete fixture subclass of ProfileInstallation"
+  ],
+  "source_files": [
+    {
+      "path": "source/ApplyReadScopeOverlay.java",
+      "bytes": 8516,
+      "sha256": "d99d8f401cebdfbc762f558e40dc332ad81ecae023ccfa39a8f3a17de7af9b7d"
+    },
+    {
+      "path": "source/SOURCE-PINS.json",
+      "bytes": 710,
+      "sha256": "d51619f317b4eff059df59e783211f068fd7e8123f99ebed3a8713f4fc97baac"
+    },
+    {
+      "path": "source/ScopeBytecodeAudit.java",
+      "bytes": 2357,
+      "sha256": "ceacf8ebc53effdb159ee8ee6ffbc6c221aef943e685e6f03daaa13be2279479"
+    },
+    {
+      "path": "source/ScopeTestPlatform.java",
+      "bytes": 2305,
+      "sha256": "744dbb78991f2ab737c0332a65c922fcc42c38a93936f8bffff18c3b74f448e5"
+    },
+    {
+      "path": "source/baseline/GeneralAppHcsnSearchProposal.java",
+      "bytes": 65210,
+      "sha256": "20981464d144077344c6708ab9d6c0f8e491109d815658a745a9f9b0d6b79d1b"
+    },
+    {
+      "path": "source/baseline/GeneralAppSearchOrigin.java",
+      "bytes": 9758,
+      "sha256": "7df1c28a531e4cc6813ee6e24eb228ee939fbc97e0e8562a29eedbf4dd08de6a"
+    },
+    {
+      "path": "source/candidate/org/trillionnium/hepta/local/GeneralAppHcsnSearchProposal.java",
+      "bytes": 65899,
+      "sha256": "0dde34c12dfc9a3169bbaa209c4f88de3ec25f5ef9ee2efb5236830160c75996"
+    },
+    {
+      "path": "source/candidate/org/trillionnium/hepta/local/GeneralAppSearchOrigin.java",
+      "bytes": 9971,
+      "sha256": "4209cc6f9992aedd679f521bcbe1d396b5d4e530fb7976a7a554c799d292b805"
+    },
+    {
+      "path": "source/prepare_candidate.py",
+      "bytes": 5206,
+      "sha256": "12948c1e2fb7ab5da073e6fac02a0ffc08be0c73b93205c695b0b8d580db7905"
+    },
+    {
+      "path": "source/test-src/android/os/Process.java",
+      "bytes": 145,
+      "sha256": "c41187eceb5cb98ad5fb754bb3b545e5364c6f60d69c3463f6f1605e7a2afd6a"
+    },
+    {
+      "path": "source/test-src/android/os/SystemClock.java",
+      "bytes": 265,
+      "sha256": "c7f2bc147bf39ba806075a5e64b2423c790e4c81b2f3ff93b1ca2d135177dd57"
+    },
+    {
+      "path": "source/test-src/org/json/JSONArray.java",
+      "bytes": 149,
+      "sha256": "a0161975526fa051443f8d447b7b5113abc87ee1450a68817f79b8b75dd81d7c"
+    },
+    {
+      "path": "source/test-src/org/trillionnium/hepta/background/ScopeFixtureInstallation.java",
+      "bytes": 331,
+      "sha256": "1c8ff067a23d86d4b41485644617498386df76df52918d6d8012e83d72a05de6"
+    },
+    {
+      "path": "source/test-src/org/trillionnium/hepta/local/ScopeHostEnvironment.java",
+      "bytes": 618,
+      "sha256": "1570475238edc6ee2747d64b421f740f11b3ef01e77b9898ddb9084a32006ddb"
+    },
+    {
+      "path": "source/test-src/org/trillionnium/hepta/local/ScopeHostHarness.java",
+      "bytes": 14697,
+      "sha256": "4eb536c3f5b52a793d25a65c5716af2109c5b64f7837689588f24c944c7eae1c"
+    }
+  ]
+}
