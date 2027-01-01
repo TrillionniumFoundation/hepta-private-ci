@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.pred-count.compile-only-r0.public-result.v1",
+  "status": "failed_during_original_service_initialization",
+  "candidate": {
+    "git_blob": "52dc8f809d41212661585834121233205d527056",
+    "bytes": 22122,
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4",
+    "language": "hepta.hia.program.v9"
+  },
+  "protocol_blob": "d29251129e2a78009080a54acdaca9adfe9f9d0f",
+  "runner": {
+    "git_blob": "76e9ece4a76206bda8ac1ee7d22b4653028c5e19",
+    "bytes": 26702,
+    "sha256": "97fa0c2c4b84729156de46857ee7e876cfad580b62b464ed189905d35958ca42"
+  },
+  "private_manifest_identity": {
+    "bytes": 32060,
+    "sha256": "33c8fc9da4db31e35a3e146705c93a9b5143e5c29e4c7e3e539f92499131d8c7"
+  },
+  "private_envelope_identity": {
+    "bytes": 2092,
+    "sha256": "eb64b572025f29d6830708f2158077bcaebd11cb218e36a3b3ad185241f2b3a2"
+  },
+  "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "outer": {
+    "exit_code": 1,
+    "terminal_publication_confirmed": true,
+    "output_durable": true,
+    "output_complete": true,
+    "automatic_retry": false,
+    "timed_out": false,
+    "created_to_terminal_publication_seconds": 175.87,
+    "time_scope": "job creation to terminal publication; not CPU or exact process elapsed"
+  },
+  "failure": {
+    "type": "BudgetStop",
+    "reason": "wall",
+    "wall_trigger_seconds": 150,
+    "wrapper_elapsed_seconds": 155.89170601300066,
+    "phase": "HIAAgentService.__init__ -> _profiles -> AgentStore.put SQLite artifact INSERT",
+    "sha256": "db7d99a7f6ca9ac04f50b27b2f26180bcc369f53ee9e569e61668c745f88627a"
+  },
+  "actual": {
+    "CoreVM": 0,
+    "compiler_emissions": 0,
+    "models": 0,
+    "native": 0,
+    "official_candidate_parse": 0,
+    "owner": 0,
+    "recorded_tool_calls": 0,
+    "service_constructor_attempts": 1,
+    "service_constructor_returns": 0
+  },
+  "original_store": {
+    "exclusive_new_directory": true,
+    "sqlite": {
+      "bytes": 94208,
+      "sha256": "db84658a0503682b9a5ad4db563649d0e6e64fa66ee49c25ff5dbe30e578d5e8"
+    },
+    "tables": {
+      "artifacts": 14,
+      "contexts": 0,
+      "costs": 0,
+      "cursors": 0,
+      "execution_budgets": 0,
+      "leases": 0,
+      "profiles": 8,
+      "requests": 0,
+      "slots": 0,
+      "versions": 0
+    },
+    "integrity_check": "ok",
+    "artifact_files": 14,
+    "artifact_total_bytes": 497037,
+    "artifact_creation_span_seconds": 124.791,
+    "no_WAL_or_SHM_at_readback": true,
+    "original_bytes_unchanged": true
+  },
+  "guards": {
+    "compiler_source_files": 6341,
+    "compiler_source_errors": 0,
+    "dependency_inventory_entries": 1072,
+    "present_files": 1025,
+    "expected_absent_paths": 47,
+    "dependency_errors": 0
+  },
+  "closure": {
+    "wrapper_service_constructed": false,
+    "wrapper_service_close_attempted": false,
+    "journal_opened": false,
+    "successful_CLOSED_receipt": false,
+    "constructor_cleanup": "Fixed source catches BaseException around _profiles and calls original store.close; no cleanup-failure note is retained. This is source-plus-exception evidence, not a dedicated CLOSED receipt."
+  },
+  "reconciliation": {
+    "collector_exit_code": 0,
+    "elapsed_seconds": 6.571052709998185,
+    "HIA_imports": 0,
+    "reexecution": 0,
+    "sqlite_mode": "ro, immutable=1, query_only",
+    "private_report": {
+      "bytes": 25758,
+      "sha256": "a94bb497578e1dcd2e1bf6c80b501a22cb70f8e887d3f4332d81fb2ad5baf7f3"
+    }
+  },
+  "private_archive": {
+    "bytes": 529732,
+    "sha256": "ad7faff48bd4a91fd2478e9d7e7ded564961000b950a85ae106c0ade481ba631",
+    "members": 38,
+    "hashed_members": 37,
+    "CRC_and_member_hashes_verified": true,
+    "location": "private remote custody"
+  },
+  "diagnostics": {
+    "original_minimum_free_bytes": 48232382464,
+    "post_run_free_bytes": 40141647872,
+    "post_run_IO_PSI_avg60_some_percent": 65.77,
+    "post_run_IO_PSI_avg60_full_percent": 63.22,
+    "post_run_CPU_PSI_avg60_some_percent": 0.58,
+    "caution": "Post-run pressure and object timestamps support I/O stalls but are not per-syscall latency tracing or proof of exclusive physical storage."
+  },
+  "qualification": "Candidate source only. No official parse, core proof, emission/ELF, encoding proof, VM/native numerical result, or owner/adopt qualification.",
+  "next_step": "Separately reviewed tmpfs compile envelope; preserve this failed request and its unchanged budget."
+}

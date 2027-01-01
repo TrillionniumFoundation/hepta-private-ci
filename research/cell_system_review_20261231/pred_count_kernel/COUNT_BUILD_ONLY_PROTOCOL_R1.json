@@ -1,0 +1,512 @@
+{
+  "schema": "hepta.pred-observation-counts.compile-only-protocol.v1",
+  "revision": "R1_tmpfs_compile_only",
+  "status": "materialized_awaiting_root_execution_authorization",
+  "language": "hepta.hia.program.v9",
+  "source_repository": "TrillionniumFoundation/Hepta",
+  "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "candidate": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "path": "tools/hcsn/pred_observation_counts_20261231/count_step_v1.hia",
+    "git_blob": "52dc8f809d41212661585834121233205d527056",
+    "bytes": 22122,
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4"
+  },
+  "runner": {
+    "path": "tools/hcsn/pred_observation_counts_20261231/RUN_COUNT_BUILD_ONLY_R1.py",
+    "git_blob": "e349e7261246dfb17718ac174f77e03db00568e2",
+    "bytes": 32989,
+    "sha256": "1d6d37126a0351b719ecd28b052fa769cefd2ea7b1d5fbf4451311a2a71c8cd3"
+  },
+  "independent_static_reviews": {
+    "author_delivery_index": "05e19919ff1b7901b93c11103dbf9df687912414",
+    "peer_review": "a5c3be79e7b4c80c7859533873dbe7ec0c5661f1",
+    "root_source_review": "28c88c656c022ad7bfb864909a5d581c997e905e"
+  },
+  "private_manifest_identity": {
+    "bytes": 26129,
+    "sha256": "47a643446462dd1fe2086019fada4aa14dd31c996d7271e5d057e3c37c3583f4"
+  },
+  "private_envelope_identity": {
+    "bytes": 1870,
+    "sha256": "0eae21a347452d456513636d20a811d27964cbcca53cf15f06c682356c21d83c"
+  },
+  "installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "complete_compiler_source_inventory": {
+    "bytes": 1321201,
+    "sha256": "2c2d1c8587d60a0c23d95341a07eeac3eba5448057fc6f5cb4d146650d839b80",
+    "files": 6341,
+    "total_source_bytes": 213797314,
+    "verification": "all inventory file bytes checked during preparation, required before and after compilation"
+  },
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": {
+      "binary": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "version": "3.14.4"
+    },
+    "tools": {
+      "git": {
+        "binary": {
+          "bytes": 4551864,
+          "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+        },
+        "version": "git version 2.53.0"
+      },
+      "ld": {
+        "binary": {
+          "bytes": 1890472,
+          "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad"
+        },
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "python_cache_policy": {
+      "dont_write_bytecode": true,
+      "fresh_nonexistent_prefix": true,
+      "user_site_disabled": true,
+      "external_pythonpath_empty": true
+    }
+  },
+  "dependencies": {
+    "scope": "Complete installed file inventories of the declared JSONSchema family and externally loaded distributions in this JSONSchema bootstrap, plus loaded module/cache paths. This is not all OS/stdlib code or every optional Hepta feature.",
+    "inventory": {
+      "bytes": 215547,
+      "sha256": "1698b1ffe593e56e9f38b76fd115a0270970b3929973c7825996b6128071bae1"
+    },
+    "file_count": 1072,
+    "total_file_bytes": 11968928,
+    "distributions": [
+      {
+        "name": "attrs",
+        "version": "25.4.0",
+        "metadata_sha256": "d917abc63eda81c311c62c1d92dea50b682ea870269062821f5de75962bb6684",
+        "requires": [],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "jsonpointer",
+        "version": "2.4",
+        "metadata_sha256": "a1e7529e4b3c9725b9a047beae08685661a13efa0cbd88fedcfbb29ddf7044cd",
+        "requires": [],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.19.2",
+        "metadata_sha256": "aa21bdb8337956b2fe957d4bbfe2153abb8466c97a232943ebc6828ee3fda41c",
+        "requires": [
+          "attrs>=22.2.0",
+          "importlib-resources>=1.4.0; python_version < '3.9'",
+          "jsonschema-specifications>=2023.03.6",
+          "pkgutil-resolve-name>=1.3.10; python_version < '3.9'",
+          "referencing>=0.28.4",
+          "rpds-py>=0.7.1",
+          "fqdn; extra == 'format'",
+          "idna; extra == 'format'",
+          "isoduration; extra == 'format'",
+          "jsonpointer>1.13; extra == 'format'",
+          "rfc3339-validator; extra == 'format'",
+          "rfc3987; extra == 'format'",
+          "uri-template; extra == 'format'",
+          "webcolors>=1.11; extra == 'format'",
+          "fqdn; extra == 'format-nongpl'",
+          "idna; extra == 'format-nongpl'",
+          "isoduration; extra == 'format-nongpl'",
+          "jsonpointer>1.13; extra == 'format-nongpl'",
+          "rfc3339-validator; extra == 'format-nongpl'",
+          "rfc3986-validator>0.1.0; extra == 'format-nongpl'",
+          "uri-template; extra == 'format-nongpl'",
+          "webcolors>=1.11; extra == 'format-nongpl'"
+        ],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2023.12.1",
+        "metadata_sha256": "d3e873af24e4f895fe19ae3dd754c5aa9256736b3244e9040c34e3779fbe34d1",
+        "requires": [
+          "importlib-resources>=1.4.0; python_version < '3.9'",
+          "referencing>=0.31.0"
+        ],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "referencing",
+        "version": "0.36.2",
+        "metadata_sha256": "f1ec8cf77a53d149e03e4370d19c5281753c77f24abc3468d27c614b05bd7206",
+        "requires": [
+          "attrs>=22.2.0",
+          "rpds-py>=0.7.0",
+          "typing-extensions>=4.4.0; python_version < '3.13'"
+        ],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "rpds-py",
+        "version": "0.27.1",
+        "metadata_sha256": "b76fe460f93be155403bdb6a74d01661c967c3e2ae522fe9963c297c7a1faea9",
+        "requires": [],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      },
+      {
+        "name": "setuptools",
+        "version": "78.1.1",
+        "metadata_sha256": "de4e0e28b2ff674604515ca01d046cd7bf2af4982027bb1ab1b4193b46800c76",
+        "requires": [
+          "build[virtualenv]>=1.0.3; extra == \"test\"",
+          "filelock>=3.4.0; extra == \"test\"",
+          "ini2toml[lite]>=0.14; extra == \"test\"",
+          "jaraco.develop>=7.21; (python_version >= \"3.9\" and sys_platform != \"cygwin\") and extra == \"test\"",
+          "jaraco.envs>=2.2; extra == \"test\"",
+          "jaraco.path>=3.7.2; extra == \"test\"",
+          "jaraco.test>=5.5; extra == \"test\"",
+          "packaging>=24.2; extra == \"test\"",
+          "pip>=19.1; extra == \"test\"",
+          "pyproject-hooks!=1.1; extra == \"test\"",
+          "pytest!=8.1.*,>=6; extra == \"test\"",
+          "pytest-home>=0.5; extra == \"test\"",
+          "pytest-perf; sys_platform != \"cygwin\" and extra == \"test\"",
+          "pytest-subprocess; extra == \"test\"",
+          "pytest-timeout; extra == \"test\"",
+          "pytest-xdist>=3; extra == \"test\"",
+          "tomli-w>=1.0.0; extra == \"test\"",
+          "virtualenv>=13.0.0; extra == \"test\"",
+          "wheel>=0.44.0; extra == \"test\"",
+          "furo; extra == \"doc\"",
+          "jaraco.packaging>=9.3; extra == \"doc\"",
+          "jaraco.tidelift>=1.4; extra == \"doc\"",
+          "pygments-github-lexers==0.0.5; extra == \"doc\"",
+          "pyproject-hooks!=1.1; extra == \"doc\"",
+          "rst.linker>=1.9; extra == \"doc\"",
+          "sphinx-favicon; extra == \"doc\"",
+          "sphinx-inline-tabs; extra == \"doc\"",
+          "sphinx-lint; extra == \"doc\"",
+          "sphinx-notfound-page<2,>=1; extra == \"doc\"",
+          "sphinx-reredirects; extra == \"doc\"",
+          "sphinx>=3.5; extra == \"doc\"",
+          "sphinxcontrib-towncrier; extra == \"doc\"",
+          "towncrier<24.7; extra == \"doc\"",
+          "importlib_metadata>=6; python_version < \"3.10\" and extra == \"core\"",
+          "jaraco.functools>=4; extra == \"core\"",
+          "jaraco.text>=3.7; extra == \"core\"",
+          "more_itertools; extra == \"core\"",
+          "more_itertools>=8.8; extra == \"core\"",
+          "packaging>=24.2; extra == \"core\"",
+          "platformdirs>=4.2.2; extra == \"core\"",
+          "tomli>=2.0.1; python_version < \"3.11\" and extra == \"core\"",
+          "wheel>=0.43.0; extra == \"core\"",
+          "pytest-checkdocs>=2.4; extra == \"check\"",
+          "pytest-ruff>=0.2.1; sys_platform != \"cygwin\" and extra == \"check\"",
+          "ruff>=0.8.0; sys_platform != \"cygwin\" and extra == \"check\"",
+          "pytest-cov; extra == \"cover\"",
+          "pytest-enabler>=2.2; extra == \"enabler\"",
+          "importlib_metadata>=7.0.2; python_version < \"3.10\" and extra == \"type\"",
+          "jaraco.develop>=7.21; sys_platform != \"cygwin\" and extra == \"type\"",
+          "mypy==1.14.*; extra == \"type\"",
+          "pytest-mypy; extra == \"type\""
+        ],
+        "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+        "missing_distribution_file_list": true
+      }
+    ],
+    "verification": "full version-pinned inventory readback; exact file bytes and distribution metadata checked before imports and after build",
+    "present_files": 1025,
+    "expected_absent_paths": 47,
+    "cache_path_relocations": 47
+  },
+  "frozen_file_identities": {
+    "COMPILER_SOURCE_INVENTORY.json": {
+      "bytes": 1321201,
+      "sha256": "2c2d1c8587d60a0c23d95341a07eeac3eba5448057fc6f5cb4d146650d839b80"
+    },
+    "COMPILE_INTERFACE_WORKLOAD.json": {
+      "bytes": 133781,
+      "sha256": "1d5a5c0ae0864a036ff6948775c35acd0255a5caf1f32e0153bedd61dd4de74c"
+    },
+    "COUNT_KERNEL_ABI_V1.json": {
+      "bytes": 7783,
+      "sha256": "e56f4c86b57f9f3a7db727d8f6ba06e683cdd357a29614be8500e9eefd174532"
+    },
+    "COUNT_KERNEL_OWNER_BOUNDARY_ZH.md": {
+      "bytes": 8431,
+      "sha256": "0e545630ab773901ec57670491df8ca7aa3c922d1cf954e5706d3462cbb219f8"
+    },
+    "COUNT_KERNEL_PROOF_ZH.md": {
+      "bytes": 9760,
+      "sha256": "eff9a34a0d351b44b55a2ddb13971d9bb1ccea58b87bcd018b9d52e483c4be26"
+    },
+    "COUNT_KERNEL_QUALIFICATION_PLAN.json": {
+      "bytes": 5255,
+      "sha256": "b117991d37e49d4981e98676399bffc37f150a3ade81c828bed1d2f3b375e7f3"
+    },
+    "COUNT_KERNEL_SOURCE_INDEX.json": {
+      "bytes": 10075,
+      "sha256": "0766a80b02181994c8e2f6a5c794e3f4b0f843276bae2a0b4631f9665cf44fdd"
+    },
+    "GENESIS_INPUT.bin": {
+      "bytes": 66688,
+      "sha256": "126d7e9df390867b1d65e9a7bad07ff2b8827739c03d091635d1523e49a879cc"
+    },
+    "OBSERVATION_INPUT.bin": {
+      "bytes": 32,
+      "sha256": "a637c8ce18bbb06dfff724e0d63f851fc054d7ddbf0e7aeb55d03e7baeea8138"
+    },
+    "PYTHON_DEPENDENCY_INVENTORY.private.json": {
+      "bytes": 215547,
+      "sha256": "1698b1ffe593e56e9f38b76fd115a0270970b3929973c7825996b6128071bae1"
+    },
+    "R0_TO_R1.patch": {
+      "bytes": 16934,
+      "sha256": "d4a8e36af1cf92fcb3a16bde8025006bd2c5066f65f2efb8a4a9d9f1b0803299"
+    },
+    "RUN_COUNT_BUILD_ONLY.py": {
+      "bytes": 32989,
+      "sha256": "1d6d37126a0351b719ecd28b052fa769cefd2ea7b1d5fbf4451311a2a71c8cd3"
+    },
+    "count_step_v1.hia": {
+      "bytes": 22122,
+      "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4"
+    }
+  },
+  "materialized_inputs": {
+    "genesis": {
+      "bytes": 66688,
+      "sha256": "126d7e9df390867b1d65e9a7bad07ff2b8827739c03d091635d1523e49a879cc"
+    },
+    "observation": {
+      "bytes": 32,
+      "sha256": "a637c8ce18bbb06dfff724e0d63f851fc054d7ddbf0e7aeb55d03e7baeea8138"
+    },
+    "initial_next": {
+      "bytes": 66688,
+      "sha256": "d1bd54666f92fca4b05b5442fb85e09a53166a23c1eccb5a80e6b2e748b4d5b9"
+    },
+    "workload": {
+      "bytes": 133781,
+      "sha256": "1d5a5c0ae0864a036ff6948775c35acd0255a5caf1f32e0153bedd61dd4de74c"
+    }
+  },
+  "function_inventory": [
+    "pc_add_output",
+    "pc_load32",
+    "pc_seed_first",
+    "pc_store32",
+    "pc_transition",
+    "pc_validate_counts_ro",
+    "pc_validate_counts_rw",
+    "pc_validate_prefix",
+    "pred_count_step_v1"
+  ],
+  "compile_interface_workload": {
+    "synthetic": true,
+    "cases": 1,
+    "t": 0,
+    "next_symbol": 0,
+    "first_step_has_hazard": false,
+    "expected_return": [
+      0
+    ],
+    "expected_is_not_an_observation": true,
+    "numerical_execution_permitted": false,
+    "description": "Frozen genesis bytes select the exact borrowed-buffer export contract only; a later numerical qualification requires a separate frozen protocol."
+  },
+  "methods": {
+    "allowed": [
+      "hia_artifact",
+      "hia_candidate",
+      "hia_context",
+      "hia_describe",
+      "hia_emit",
+      "hia_read",
+      "hia_verify"
+    ],
+    "caps": {
+      "hia_describe": 2,
+      "hia_read": 12,
+      "hia_artifact": 12,
+      "hia_context": 1,
+      "hia_candidate": 1,
+      "hia_verify": 2,
+      "hia_emit": 1
+    }
+  },
+  "planned_execution": {
+    "HIA_service_constructions": 1,
+    "official_import_parse_calls": 1,
+    "explicit_core_verification_calls": 1,
+    "explicit_hia_emit": 1,
+    "encoding_verifications": 1,
+    "encoding_check_reemissions": 1,
+    "total_compiler_emissions": 2,
+    "CoreVM_calls": 0,
+    "native_calls": 0,
+    "hia_evaluate_calls": 0,
+    "hia_adopt_calls": 0,
+    "owned_leases": 0,
+    "model_queries": 0
+  },
+  "service_context_budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_total_wall_ms": 120000,
+    "max_native_wall_ms": 5000,
+    "max_memory_bytes": "536870912",
+    "expected_invocations": "0",
+    "external_costs_complete": false
+  },
+  "original_service_contract": {
+    "unchanged_installation": true,
+    "reference_steps_per_case": 10000000,
+    "reference_calls_in_this_request": 0
+  },
+  "process_limits": {
+    "cpu_seconds": 120,
+    "cpu_hard_seconds": 130,
+    "wall_trigger_seconds": 150,
+    "address_space_bytes": 2147483648,
+    "single_file_bytes": 33554432,
+    "durable_output_trigger_bytes": 67108864,
+    "temporary_output_trigger_bytes": 67108864,
+    "minimum_durable_free_bytes": 536870912,
+    "minimum_temporary_free_bytes": 268435456,
+    "durable_free_abort_bytes": 134217728,
+    "temporary_free_abort_bytes": 67108864,
+    "monitor_interval_seconds": 1
+  },
+  "supervisor": {
+    "timeout_seconds": 180,
+    "nice": 10,
+    "allowed_cpu_count": 1,
+    "affinity": "select one CPU from actual allowed set",
+    "new_directory_required": true,
+    "automatic_retry": false
+  },
+  "budget_scope": {
+    "cpu": "120/130 seconds per process; inherited child limit, not aggregate tree CPU",
+    "address_space": "2 GiB per process; not aggregate RSS or resource reservation",
+    "wall": "150-second elapsed trigger; successful RESULT/stdout/stderr fsync remains monitored; cleanup may exceed trigger; original supervisor 180s",
+    "output": "32MiB per-file hard limit; 64MiB durable and temporary monitor triggers, 1s interval",
+    "free_space": "512MiB durable and 256MiB temporary preflight; abort triggers 128MiB/64MiB",
+    "pin_children": "10s per git command, 2s direct-child reap, 16KiB output limit; no optional index locks; descendants remain in original supervisor group",
+    "temporary": "64MiB monitor applies to the entire private tmpfs runtime, including capture and compiler intermediates; filesystem free space is checked on actual /tmp.",
+    "custody": "150s trigger remains active through closed ZIP publication/readback, RESULT and output fsync; cleanup may exceed trigger and remains bounded by original 180s supervisor."
+  },
+  "result_acceptance": [
+    "outer exit0, confirmed terminal and complete durable output",
+    "RUN_RESULT status passed_compile_only",
+    "CLOSED confirms original service and journal closed",
+    "RUN_FAILURE absent even if RESULT exists",
+    "exact unchanged source/tool/dependency identities and canonical v9 Core/function inventory",
+    "original core_admission and encoding_check claims with exact candidate/context/build/image bindings",
+    "new original ELF x86_64 little-endian shared bytes retained and hashed",
+    "zero reference/native/evaluate/adopt/owner/model calls",
+    "CLOSED_CAPTURE.zip retained on durable filesystem with full member bytes read back, successful original service close and unchanged closed namespace"
+  ],
+  "actual_at_freeze": {
+    "service_constructions": 0,
+    "official_core_parse": 0,
+    "compiler_emissions": 0,
+    "CoreVM": 0,
+    "native": 0,
+    "owner": 0,
+    "model": 0,
+    "Python_AST_of_wrapper_only": true,
+    "archive_stdlib_import_only": true
+  },
+  "preparation_observations": {
+    "R1_status": "succeeded",
+    "R1_exit_code": 0,
+    "elapsed_seconds": 2.797166472999379,
+    "source_files_rechecked": 6341,
+    "dependency_entries_rechecked": 1072,
+    "present_dependency_files": 1025,
+    "absent_dependency_paths": 47,
+    "Python_AST_only": true,
+    "archive_stdlib_import_only": true,
+    "HIA_imports": 0,
+    "service_constructions": 0,
+    "compiler_emissions": 0,
+    "observed_free_durable_bytes": 33033945088,
+    "observed_free_tmpfs_bytes": 64181907456,
+    "scope": "Preparation only; thresholds are rechecked by the exact execution envelope."
+  },
+  "scope": [
+    "Official syntax/core verification and compiler emission for this new Core v9 program only.",
+    "The synthetic genesis workload selects an ABI contract and is not executed.",
+    "No CoreVM reference, native execution, evaluate, adopt, owner lease, model call, or state commit is permitted.",
+    "Old Core v8/R1 numerical or owner qualifications do not transfer to this program.",
+    "A later separate numerical protocol must test genesis, ordinary transitions, t63-to64, t64 rejection, and invalid-input output preservation.",
+    "Integer counts do not establish Beta integration or posterior normalization correctness.",
+    "This new storage envelope does not prove persistence of a tmpfs journal across restart or power loss. Only successfully closed, durably archived original compiler bytes can pass."
+  ],
+  "unknown_policy": "Preserve the one original request identity; reconcile original status/artifacts. Do not launch a new key or silently replay compilation.",
+  "runner_delta": {
+    "git_blob": "d2869f394812950dca1e31e86f578f31064c7e21",
+    "bytes": 16934,
+    "sha256": "d4a8e36af1cf92fcb3a16bde8025006bd2c5066f65f2efb8a4a9d9f1b0803299"
+  },
+  "archive_runtime_sources": [
+    {
+      "module": "io",
+      "bytes": 4736,
+      "sha256": "1b75584d4efcc612dc0db2ae98619408276585a106f0544879edb5e25b55430a"
+    },
+    {
+      "module": "zipfile",
+      "bytes": 92261,
+      "sha256": "2fff1fe450613d94f2df223bcbf9757c1f7fb96245bc09071c6f51bebb963081"
+    },
+    {
+      "module": "zipfile._path",
+      "bytes": 11953,
+      "sha256": "319c002564b7deca9ca9dc913f5d06bc32a2f376d291094afa635558af6e17ff"
+    },
+    {
+      "module": "zipfile._path.glob",
+      "bytes": 3314,
+      "sha256": "d84da9b313d40544a87657a0ea2f9cf719416fd3c3450724c5d2dde5b475d2b5"
+    }
+  ],
+  "storage": {
+    "service_state": "new private tmpfs capture/state with unchanged original HIA initialization",
+    "intermediate_capture": "tmpfs; original bytes kept until final closed archive is verified",
+    "durable_records": "INTENT, TOOL_CALLS with original per-call fsync, stdout, stderr remain on durable filesystem throughout",
+    "completed_custody": "original close -> complete ZIP -> durable fsync -> full CRC/member byte readback -> namespace stability -> RESULT -> output fsync -> final budget monitor",
+    "tmpfs_filesystem_guard": true,
+    "separate_durable_device_guard": true,
+    "private_owner_mode": 448,
+    "capture_max_regular_files": 512,
+    "archive_max_members": 515,
+    "payload_max_bytes": 33554432,
+    "archive_max_bytes": 33554432,
+    "whole_temporary_monitor_bytes": 67108864,
+    "temporary_state_restart_qualification": false,
+    "owner_or_adopt_qualification": false,
+    "old_context_or_receipt_reuse": false
+  },
+  "prior_request": {
+    "public_result_blob": "d3dc7c81295164822e021cf5d1fcbfac55484836",
+    "outer_exit_code": 1,
+    "phase": "original service initialization",
+    "compiler_emissions": 0,
+    "CoreVM": 0,
+    "native": 0,
+    "preserved": true,
+    "reexecuted": false
+  }
+}

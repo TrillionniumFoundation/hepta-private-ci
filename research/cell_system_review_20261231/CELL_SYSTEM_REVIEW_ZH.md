@@ -350,3 +350,16 @@ MEM→ACT连接方面，N2b.2原journal准备核心先处理新生命周期代�
 对干细胞与重构选择，这些结果支持原有结论：统一生命期/版本/成本/权限协议，保留不同状态和学习语义的kernel；PRED的三条表示路线可在同一族内竞争，不需要新增一套Cell分类或全局owner。真正RSI必须在任务完整闭环之后，证明改进器版本对未来多代改进具有可归因、计入成本的收益。
 
 参见[验证记录第66—68节](VALIDATION.md)、[连续参考实际结果](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)及[独立长流参考](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)。
+
+
+## 16. 64 步数值资格与工程集成的当前进展
+
+连续先验PRED已通过真实Colab长流资格：5先验、20条固定常量/交替流、64步，140检查点、280状态、452,440比较，完整保存状态另经只读复核。直接互补候选把该面板最大非零joint相对误差从约6.22e-15降到2.55e-15，两版最大绝对误差相同。这改善同一数学模型的数值实现；任务预测能力仍需同信息、同总成本的独立实验。
+
+条件误差推导保留共同归一化因子，并补齐独审指出的摘要额外乘法下溢余量。它为Gaussian节点表示和HIA实现提供明确比较对象，尚未决定哪一种表示在任务上更优。整数count核取得原compile-only通过：Core admission与两次机器码发射成功，ELF38,720B；VM/native数值资格仍待自身实际输出。
+
+工程连接方面，修复一个摘要Display误用后，57源五库门实跑797项，779通过、18失败；54必现例全部出现，其中14失败。定位已落到配置/运行阶段、V2输入解析和旧路径fixture。保持生产约束的最小修订继续推进，capture与physical consumer未由本门覆盖。
+
+这些结果继续支持共同干细胞协议、多种kernel语义和七个功能族。差异应落在状态表示、学习规则与成本上，由原owner生命期及采用协议组合。决定性工作仍是任务完整消费闭环，以及改进器对未来多代改进的可归因收益。
+
+[验证第69—72节](VALIDATION.md)、[长流原报告](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)、[HIA编译](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md)、[五库实际结果](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。

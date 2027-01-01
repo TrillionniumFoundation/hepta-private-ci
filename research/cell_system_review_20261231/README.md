@@ -243,3 +243,14 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [PRED新固定输入诊断](pred_fresh_diagnostic_r1/README.md)已取得原outer0/child0和完整冻结计数，1,257,728保存数值的独立核对通过，权重未变。root已取回小回执；两家族性能指标和大归档保管仍待原通道恢复，因此没有宣称性能提升或采用，旧诊断UNKNOWN不变。
 
 [完整HIA输出帧接口审查](finite_native_bridge/FULL_FRAME_INTERFACE_REVIEW_ZH.md)确认原owned invocation已有终止后完整buffer保管路径，不能从evaluate摘要反推已读原帧。新bulk数值请求已按[冻结协议](finite_native_bridge/bulk_numeric_v1/PUBLIC_NUMERIC_PROTOCOL_V1.json)提交，终态查询仍失败；不能继承compile-only通过或追加owner调用。
+
+
+## 当前增量：长流数值、HIA 编译与 Rust 实际失败
+
+[连续先验长流](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)通过一次 HeptaRuntime Colab 原执行：5个先验、20条固定观察流、64步，140精确检查点、280实现状态、452,440项比较。完整原始状态另经只读复核。直接互补候选的最大非零joint相对误差由约6.22e-15降至2.55e-15；两版最大绝对误差相同，尚未测试任务收益。
+
+[HIA count编译R1](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md)原outer0，完成Core admission与两次机器码发射；ELF38,720B，CoreVM/native均0。此前R0在原service构造中超预算的失败保留。
+
+[Rust 57源R1](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)实际五库797项：779 PASS、18 FAIL；54必现用例全部出现一次，40 PASS、14 FAIL。另有2项原ignored测量，capture未开始。最小修订正在处理配置/运行阶段、V2摘要输入和旧路径fixture。
+
+[条件误差推导R1](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_THEORY_R1_ZH.md)保留共同归一化因子，并补齐独审指出的额外摘要乘法下溢余量；[精确不等式](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_INEQUALITIES_R1.json)实际通过。详见[验证第69—72节](VALIDATION.md)。
