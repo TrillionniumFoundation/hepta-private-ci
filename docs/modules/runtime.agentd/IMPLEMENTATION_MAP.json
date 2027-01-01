@@ -618,7 +618,7 @@
       ],
       "sourceSemantics": "The real Publish request enters publish_with_history_and_ledger_check. Explicit with_retrieval_history configuration retains exact HRTART01 claims through the existing artifact owner for retrieval candidates; other calls keep publish_with_ledger_check. Current Memory, both Ledgers and admission are checked before retention, after its durable write, and after the actual publication acknowledgement. The original historical preparation time is separate from the fresh clock used for publication. A post-acknowledgement source failure retains the real publication receipt and refuses a usable handle.",
       "sourcePathExists": true,
-      "sourceBlob": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "sourceBlob": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "operation": "load_retrieval_candidate_with_current_owners",
@@ -643,7 +643,7 @@
       ],
       "sourceSemantics": "Rechecks current Memory and both Ledger owners around loading the original artifact-owner snapshot and payload with its current registry. Retaining the in-process publication and lineage objects does not prove a cold process can reconstruct candidate provenance.",
       "sourcePathExists": true,
-      "sourceBlob": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "sourceBlob": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "operation": "predict_retrieval_candidate_with_current_owners",
@@ -668,7 +668,7 @@
       ],
       "sourceSemantics": "Uses the existing read-only terminal prediction path after current Memory, retrieval/learning owner and artifact-registry checks. A failed source check closes loaded state, and the runtime removes resident model state on a failed request. This grants no external effect or activation authority.",
       "sourcePathExists": true,
-      "sourceBlob": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "sourceBlob": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "operation": "decode_retrieval_dataset_history",
@@ -746,7 +746,7 @@
       ],
       "sourceSemantics": "The real bounded request reads current Memory Replay support before acquiring either Ledger lock, then borrows the configured original retrieval and learning owners in the existing order. Every retained relation must match the original source revision, consumer, workspace, policy and scope before fresh Ledger history admission. Time is sampled inside the owner pair. Missing original retrieval ownership, revoked Memory or current trust refuses use; no provider replay, witness repair, replacement writer, candidate/model cold restore or production activation is granted.",
       "sourcePathExists": true,
-      "sourceBlob": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "sourceBlob": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "operation": "decode_retrieval_publication_history",
@@ -1116,7 +1116,7 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "sourceSemantics": "The configured runtime handles the typed stored-history request only after explicit history enablement. It reads the existing artifact owner material, checks agent, policy and operation binding, then enters the original read-only publication restoration path. A historical package supplies no independent CURRENT floor or runtime identity. Restoration retains the actual prior ACK on source refusal and leaves a separate original Load request responsible for reading the current stored payload and creating a fresh model.",
-      "sourceBlob": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "sourceBlob": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "operation": "research_joint_portfolio_v1",
@@ -1224,7 +1224,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+      "object": "f63387c35f512f071e74c5e2f45ee4083e477dc3"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -1236,7 +1236,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "28d17a630481873c6f0a0ee6c839ec29b32aac81"
+      "object": "ae51643fa90d98510587c5f3d4049ea8062d2710"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
@@ -1368,7 +1368,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/main.rs",
-      "object": "7d5b589faaf6d80434f4abb843ba48bf9ad6670e"
+      "object": "758d846d54f35bc213b4f07050180fe7e60af8f0"
     },
     {
       "path": "codex-rs/hepta-agentd/src/memory_request_authority_tests.rs",
@@ -1504,15 +1504,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
-      "object": "b5eff3b2706fd01607a0b2bdcd182051c41b800c"
+      "object": "b113239fb69f3cd0839a4aedf24e687d05a0025a"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
-      "object": "f1a7823382ba5d7c7ab79d8766cc6d7f33765473"
+      "object": "a6f7e5a046ef72bd40f5f07531056473848b6a3d"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "32b8ef8dffcb13f24bbd0450c50298048a091c0c"
+      "object": "4040ce2b169aabab1a016511ec238324654eab80"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
@@ -1652,7 +1652,7 @@
     },
     {
       "path": "codex-rs/hepta-neuron/src/sparse.rs",
-      "object": "59761ef047348cce033fe760ba00bb341367a9ff"
+      "object": "507267dbc8b6fc05a5ee888f5f76be4a5b07ff2d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
@@ -1664,11 +1664,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "ecc17f45b9b8583b00ce9834526197fdc8b5e727"
+      "object": "828b4e5c66bf272b8e32b6079c167ee238e952fa"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "72b90938062ae1ce926e447beecbc0cb600ad79a"
+      "object": "c85623f7cbca3840df8a0fa99b314ed895e3edaf"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
@@ -1684,7 +1684,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "c9852e87dc9d9ed19f021edaa51dfb669171a6af"
+      "object": "d1767de8a9f2e3b7b4d6269900cedafb065c422a"
     },
     {
       "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
@@ -1712,7 +1712,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "fda33defb0a90c081f503ff60b52fc16c1b106ae"
+      "object": "2b2a67e1b36c07111af4b695900a424ed4b30f0f"
     },
     {
       "path": "hia/ndu_pareto.hepta",
@@ -1780,7 +1780,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "7c5a66c709673f09197a8696e650710fc21b85f2"
+      "object": "e58966cb604e8e8355ebb857a7d9d8ab76f40e8d"
     },
     {
       "path": "hia/validate.py",
@@ -1789,8 +1789,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
-    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+    "commit": "19542965c8fa32c5aad30326c37784085097f642",
+    "tree": "7a0489e1b66c1a1e2d54c0b802bae6d2725265aa"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
