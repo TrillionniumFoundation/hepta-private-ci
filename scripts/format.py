@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import os
+import re
 import shlex
 import stat
 import subprocess
@@ -280,10 +281,8 @@ def changed_paths(base: str | None = None) -> list[str]:
     return sorted(values)
 
 
-def rust_file_command(
-    path: str, *, check: bool, editions: dict[Path, str] | None = None
-) -> Command:
-    manifest = next(
+def rust_manifest(path: str) -> Path | None:
+    return next(
         (
             parent / "Cargo.toml"
             for parent in (REPO_ROOT / path).parents
@@ -291,6 +290,365 @@ def rust_file_command(
         ),
         None,
     )
+
+
+@dataclass(frozen=True)
+class ExternalRustContext:
+    manifest: Path
+    edition: str
+    executable: Path
+    configuration: Path | None
+
+    def identity(self) -> tuple[str, Path, Path | None]:
+        return self.edition, self.executable, self.configuration
+
+
+def rustfmt_configuration(source: Path) -> Path | None:
+    for directory in source.parents:
+        if not directory.is_relative_to(REPO_ROOT):
+            break
+        found = [
+            directory / name
+            for name in ("rustfmt.toml", ".rustfmt.toml")
+            if (directory / name).is_file()
+        ]
+        if len(found) > 1:
+            raise ValueError(f"ambiguous rustfmt configuration in {directory}")
+        if found:
+            configuration = found[0].resolve()
+            if not configuration.is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError("rustfmt configuration escapes repository")
+            return configuration
+    return None
+
+
+def rustfmt_discovery_safe_paths() -> None:
+    # The stable formatter exposes a line-oriented discovery transcript. Check
+    # actual directory entries, including ignored files: a hidden module with a
+    # newline in its name must not impersonate a second transcript record.
+    def check(value: str) -> None:
+        if any(ord(char) < 32 or 0xD800 <= ord(char) <= 0xDFFF for char in value):
+            raise ValueError("Rust ownership discovery cannot frame this source path")
+
+    check(str(REPO_ROOT.resolve()))
+
+    def fail(error: OSError) -> None:
+        raise error
+
+    for directory, children, files in os.walk(
+        REPO_ROOT, followlinks=False, onerror=fail
+    ):
+        for name in (*children, *files):
+            check(name)
+        # Git internals cannot be Cargo formatting sources admitted below.
+        children[:] = [name for name in children if name != ".git"]
+
+
+RUSTFMT_IMPORTS_WARNING = (
+    "Warning: can't set `imports_granularity = Item`, unstable features are only "
+    "available in nightly channel.\n"
+)
+
+
+def rustfmt_discovery_blocks(
+    process: subprocess.CompletedProcess[str],
+    sources: tuple[Path, ...],
+    configuration: Path | None,
+    *,
+    executable: Path | None = None,
+) -> tuple[list[set[Path]], set[Path]]:
+    """Parse only the checked stable --files-with-diff transcript, never code."""
+    if not sources:
+        raise ValueError("Rust ownership discovery requires a target")
+    source = sources[0]
+    known_warning = (
+        process.stderr == RUSTFMT_IMPORTS_WARNING
+        and executable is not None
+        and process.args[0] == str(executable)
+        and configuration is not None
+    )
+    if known_warning:
+        parser = tomllib
+        if parser is None:
+            import tomli as parser
+
+        document = parser.loads(configuration.read_text(encoding="utf-8"))
+        known_warning = document.get("imports_granularity") == "Item"
+    if process.returncode not in (0, 1) or (process.stderr and not known_warning):
+        raise ValueError(
+            f"Rust ownership discovery failed for {source}: "
+            f"exit {process.returncode}\n{process.stderr}{process.stdout}"
+        )
+    if not process.stdout.endswith("\n"):
+        raise ValueError(f"incomplete rustfmt discovery transcript for {source}")
+    lines = process.stdout.split("\n")[:-1]
+    explicit_config = "--config-path" in process.args
+    if configuration is not None and explicit_config:
+        index = process.args.index("--config-path")
+        if process.args[index + 1] != str(configuration):
+            raise ValueError(f"unexpected rustfmt configuration for {source}")
+        expected = f"Using rustfmt config file {configuration}"
+        if not lines or lines.pop(0) != expected:
+            raise ValueError(f"unexpected rustfmt configuration for {source}")
+    elif explicit_config:
+        raise ValueError(f"unexpected rustfmt configuration for {source}")
+    completed: list[set[Path]] = []
+    observed: set[Path] = set()
+    differences: set[Path] = set()
+    current = None
+    current_path = None
+    header_seen = configuration is None or explicit_config
+    for line in lines:
+        if len(completed) == len(sources):
+            raise ValueError(f"extra rustfmt discovery record for {source}")
+        target = sources[len(completed)]
+        if not header_seen:
+            if line != f"Using rustfmt config file {configuration} for {target}":
+                raise ValueError(f"unexpected rustfmt configuration for {target}")
+            header_seen = True
+        elif re.fullmatch(
+            r"Spent [0-9]+\.[0-9]+ secs in the parsing phase, and "
+            r"[0-9]+\.[0-9]+ secs in the formatting phase",
+            line,
+        ):
+            if target not in observed:
+                raise ValueError(f"incomplete rustfmt discovery target {target}")
+            completed.append(observed)
+            observed = set()
+            current = current_path = None
+            header_seen = configuration is None or explicit_config
+        elif line.startswith("Formatting "):
+            current = line.removeprefix("Formatting ")
+            path = Path(current)
+            if not path.is_absolute() or any(ord(char) < 32 for char in current):
+                raise ValueError("invalid rustfmt discovery source path")
+            current_path = path.resolve()
+            if (
+                not current_path.is_relative_to(REPO_ROOT.resolve())
+                or ".git" in current_path.relative_to(REPO_ROOT.resolve()).parts
+                or not current_path.is_file()
+            ):
+                raise ValueError(
+                    "rustfmt discovery source escapes repository or is missing"
+                )
+            observed.add(current_path)
+        elif current is not None and line == current:
+            differences.add(current_path)
+            current = current_path = None
+        else:
+            raise ValueError(f"unknown rustfmt discovery record for {source}: {line!r}")
+    if len(completed) != len(sources) or observed:
+        raise ValueError(f"missing rustfmt discovery completion for {source}")
+    if (process.returncode == 1) != bool(differences):
+        raise ValueError(f"inconsistent rustfmt discovery result for {source}")
+    return completed, differences
+
+
+def rustfmt_discovered_files(
+    process: subprocess.CompletedProcess[str],
+    source: Path,
+    configuration: Path | None,
+    *,
+    executable: Path | None = None,
+) -> tuple[set[Path], set[Path]]:
+    observed, differences = rustfmt_discovery_blocks(
+        process, (source,), configuration, executable=executable
+    )
+    return observed[0], differences
+
+
+def external_rust_contexts(paths: list[str]) -> dict[Path, ExternalRustContext]:
+    """Resolve orphan modules reached by the current workspace's own rustfmt.
+
+    This is formatter membership, not macro expansion or a compiler dependency
+    graph. Include-only fragments that rustfmt never visits acquire no owner.
+    Existing manifest-owned files and the full Cargo formatting gate retain
+    their original paths. No result is cached across formatting batches.
+    """
+    selected = {
+        (REPO_ROOT / path).resolve() for path in paths if rust_manifest(path) is None
+    }
+    if not selected:
+        return {}
+    workspace = REPO_ROOT / "codex-rs" / "Cargo.toml"
+    if not workspace.is_file():
+        return {}
+    if any(not path.is_relative_to(REPO_ROOT.resolve()) for path in selected):
+        raise ValueError("Rust formatting source escapes repository")
+    rustfmt_discovery_safe_paths()
+    metadata = json.loads(
+        subprocess.check_output(
+            [
+                "cargo",
+                "metadata",
+                "--no-deps",
+                "--format-version=1",
+                "--locked",
+                "--offline",
+                "--manifest-path",
+                str(workspace),
+            ],
+            cwd=workspace.parent,
+            text=True,
+            encoding="utf-8",
+        )
+    )
+    members = set(metadata["workspace_members"])
+    owners: dict[Path, list[ExternalRustContext]] = {path: [] for path in selected}
+    checked: set[tuple[Path, str, Path, Path | None]] = set()
+    warnings: set[tuple[Path, Path | None]] = set()
+    groups: dict[
+        tuple[str, Path, Path | None, Path | None],
+        list[tuple[Path, ExternalRustContext]],
+    ] = {}
+    for package in metadata["packages"]:
+        if package["id"] not in members:
+            continue
+        manifest = Path(package["manifest_path"]).resolve()
+        if not manifest.is_relative_to(REPO_ROOT.resolve()) or not manifest.is_file():
+            raise ValueError("Cargo formatter owner escapes repository or is missing")
+        tool = subprocess.run(
+            ["rustup", "which", "rustfmt"],
+            cwd=manifest.parent,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        tool_path = tool.stdout.removesuffix("\n")
+        if tool.returncode or tool.stderr or "\n" in tool_path or "\r" in tool_path:
+            raise ValueError(f"cannot identify rustfmt toolchain for {manifest}")
+        executable = Path(tool_path).resolve()
+        if not Path(tool_path).is_absolute() or not executable.is_file():
+            raise ValueError(f"missing rustfmt executable for {manifest}")
+        for target in package["targets"]:
+            source = Path(target["src_path"]).resolve()
+            if not source.is_relative_to(REPO_ROOT.resolve()) or not source.is_file():
+                raise ValueError(
+                    "Cargo formatter target escapes repository or is missing"
+                )
+            edition = target.get("edition", package["edition"])
+            if edition not in {"2015", "2018", "2021", "2024"}:
+                raise ValueError(f"unsupported Rust edition for {source}")
+            configuration = rustfmt_configuration(source)
+            context = ExternalRustContext(manifest, edition, executable, configuration)
+            key = (source, *context.identity())
+            if key in checked:
+                continue
+            checked.add(key)
+            # Explicit configuration and the resolved executable remove package
+            # directory lookup. Unconfigured roots keep their original cwd.
+            group = (
+                *context.identity(),
+                manifest.parent if configuration is None else None,
+            )
+            groups.setdefault(group, []).append((source, context))
+    for targets in groups.values():
+        context = targets[0][1]
+        executable, edition, configuration = (
+            context.executable,
+            context.edition,
+            context.configuration,
+        )
+        prefix = [
+            str(executable),
+            "--edition",
+            edition,
+            "--config",
+            "imports_granularity=Item",
+            "--check",
+            "--files-with-diff",
+            "--verbose",
+        ]
+        if configuration is not None:
+            prefix.extend(["--config-path", str(configuration)])
+        prefix.append("--")
+        batches: list[list[tuple[Path, ExternalRustContext]]] = []
+        batch: list[tuple[Path, ExternalRustContext]] = []
+        fixed_size = sum(2 * len(os.fsencode(arg)) + 3 for arg in prefix)
+        size = fixed_size
+        for target in targets:
+            added = 2 * len(os.fsencode(str(target[0]))) + 3
+            if fixed_size + added > 16000:
+                raise ValueError("Rust ownership discovery argument exceeds safe bound")
+            if batch and size + added > 16000:
+                batches.append(batch)
+                batch, size = [], fixed_size
+            batch.append(target)
+            size += added
+        if batch:
+            batches.append(batch)
+        for batch in batches:
+            sources = tuple(source for source, _ in batch)
+            process = subprocess.run(
+                [*prefix, *(str(source) for source in sources)],
+                cwd=context.manifest.parent,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            blocks, differences = rustfmt_discovery_blocks(
+                process, sources, configuration, executable=executable
+            )
+            warning_identity = (executable, configuration)
+            if process.stderr and warning_identity not in warnings:
+                warnings.add(warning_identity)
+                print(
+                    f"Rust owner discovery recorded the native warning from {executable} "
+                    f"with {configuration}:\n{process.stderr}",
+                    end="",
+                    file=sys.stderr,
+                )
+            if differences:
+                print(
+                    f"Rust owner discovery recorded format differences for {len(batch)} targets: "
+                    + ", ".join(str(path) for path in sorted(differences)),
+                    file=sys.stderr,
+                )
+            for (_, owner), observed in zip(batch, blocks, strict=True):
+                for path in selected & observed:
+                    owners[path].append(owner)
+    result = {}
+    for path, contexts in owners.items():
+        if not contexts:
+            continue
+        if len({context.identity() for context in contexts}) != 1:
+            raise ValueError(f"conflicting Cargo formatting owners for {path}")
+        context = contexts[0]
+        if context.configuration is None and rustfmt_configuration(path) is not None:
+            raise ValueError(
+                f"external module has a different rustfmt configuration: {path}"
+            )
+        result[path] = context
+    return result
+
+
+def rust_file_command(
+    path: str,
+    *,
+    check: bool,
+    editions: dict[Path, str] | None = None,
+    external: dict[Path, ExternalRustContext] | None = None,
+) -> Command:
+    manifest = rust_manifest(path)
+    source = (REPO_ROOT / path).resolve()
+    if not source.is_relative_to(REPO_ROOT.resolve()):
+        raise ValueError("Rust formatting source escapes repository")
+    if manifest is None:
+        contexts = external_rust_contexts([path]) if external is None else external
+        context = contexts.get(source)
+        if context is not None:
+            args = [
+                str(context.executable),
+                "--edition",
+                context.edition,
+                "--config",
+                "imports_granularity=Item,skip_children=true",
+            ]
+            if context.configuration is not None:
+                args.extend(["--config-path", str(context.configuration)])
+            if check:
+                args.append("--check")
+            return Command((*args, "--", str(source)), context.manifest.parent)
     edition = "2021"
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]
@@ -1192,11 +1550,14 @@ def scoped_formatter_groups(
     if rust:
         # Share edition discovery within this batch; the next call rereads edits.
         editions: dict[Path, str] = {}
+        external = external_rust_contexts(rust)
         groups.append(
             FormatterGroup(
                 "Rust",
                 tuple(
-                    rust_file_command(path, check=check, editions=editions)
+                    rust_file_command(
+                        path, check=check, editions=editions, external=external
+                    )
                     for path in rust
                 ),
             )
