@@ -50,10 +50,10 @@ def count_probabilities(law):
     count, model = law.terms, law.model
     tails = [1.0] + [law.count_tail(n) for n in range(1, count+1)] + [0.0]
     survivals = [0.0] + [passage_survival(model, law.x+(n-1)*model.reset,
-        law.time-(n-1)*model.refractory) for n in range(1, count+1)] + [1.0]
+        law._remaining_time(n-1)) for n in range(1, count+1)] + [1.0]
     result = []
     for n in range(count+1):
-        if n and law.time-(n-1)*model.refractory <= 0:
+        if n and law._remaining_time(n-1) <= 0:
             result.append(0.0)
         elif tails[n]+tails[n+1] <= survivals[n]+survivals[n+1]:
             result.append(positive_difference(tails[n], tails[n+1]))
@@ -155,7 +155,7 @@ def evaluate_control(case, *, max_terms=64):
         sign = 1.0 if log_q > 0 else -1.0
         for n in range(1, count+1):
             distance = law.x+(n-1)*model.reset
-            remaining = law.time-(n-1)*model.refractory
+            remaining = law._remaining_time(n-1)
             partials = cdf_derivatives(model, distance, remaining)
             coefficient = sign*math.exp(log_factor+(n-1)*log_q-log_psi)
             derivative_rows.append(tuple(coefficient*x for x in partials))

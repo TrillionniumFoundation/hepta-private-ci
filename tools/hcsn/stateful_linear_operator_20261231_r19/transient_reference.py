@@ -118,6 +118,8 @@ class TransientLaw:
         if type(max_terms) is not int or not 1 <= max_terms <= 65536:
             raise ValueError("max_terms must be an integer in [1,65536]")
         self.model,self.atoms = model,[]
+        self._refractory_exact = Fraction.from_float(model.refractory)
+        self._elapsed_exact = Fraction.from_float(time)
         if state_kind == "active":
             if coordinate <= 0:
                 raise ValueError("active coordinate must be positive; use refractory age 0")
@@ -127,11 +129,10 @@ class TransientLaw:
         elif state_kind == "refractory":
             if not 0 <= coordinate < model.refractory:
                 raise ValueError("age must be in [0,h)")
-            remaining = model.refractory-coordinate
-            self.x,self.time = model.reset,max(0.0,time-remaining)
-            # Classify the exact stored inputs before using rounded elapsed time.
             physical_elapsed = (Fraction.from_float(time) -
-                (Fraction.from_float(model.refractory)-Fraction.from_float(coordinate)))
+                self._refractory_exact + Fraction.from_float(coordinate))
+            self._elapsed_exact = max(Fraction(0),physical_elapsed)
+            self.x,self.time = model.reset,float(self._elapsed_exact)
             if physical_elapsed < 0:
                 new_age = coordinate+time
                 if new_age >= model.refractory:
@@ -143,12 +144,22 @@ class TransientLaw:
                 raise ArithmeticError("positive active duration after refractory exit is not representable")
         else:
             raise ValueError("state_kind must be active or refractory")
-        ratio = self.time/model.refractory
-        if not math.isfinite(ratio) or ratio >= max_terms:
+        ratio = self._elapsed_exact/self._refractory_exact
+        if ratio >= max_terms:
             raise ValueError("complete renewal sum exceeds max_terms")
-        self.terms = 0 if self.atoms else math.floor(ratio)+1
+        self.terms = 0 if self.atoms else ratio.numerator//ratio.denominator+1
         if not math.isfinite(self.x+self.terms*model.reset):
             raise ArithmeticError("renewal distance is not representable")
+
+    def _remaining_time(self, number, age=0.0):
+        """Round once after exact physical waits and target-age subtraction."""
+        if type(number) is not int or not 0 <= number < self.terms:
+            raise ValueError("remaining-time layer must be an admitted nonnegative integer")
+        age = real(age,"target age")
+        if not 0 <= age <= self.model.refractory:
+            raise ValueError("target age must lie in [0,h]")
+        return float(self._elapsed_exact-number*self._refractory_exact
+                     -Fraction.from_float(age))
 
     def reset_density(self, number, target):
         if type(number) is not int or number < 0:
@@ -159,7 +170,7 @@ class TransientLaw:
         if self.atoms or number >= self.terms or target == 0:
             return 0.0
         m,nu,a = self.model.drift,self.model.variance_rate,self.model.reset
-        time = self.time-number*self.model.refractory
+        time = self._remaining_time(number)
         if time <= 0:
             return 0.0
         if number == 0:
@@ -185,15 +196,15 @@ class TransientLaw:
         if not 0 <= age < self.model.refractory:
             raise ValueError("target age must be in [0,h)")
         return math.fsum(passage_density(self.model,self.x+n*self.model.reset,
-            self.time-age-n*self.model.refractory) for n in range(self.terms))
+            self._remaining_time(n,age)) for n in range(self.terms))
 
     def active_mass(self):
         if self.atoms:
             return float(self.atoms[0]["kind"] == "active")
-        m,t,x = self.model,self.time,self.x
-        parts = [1-passage_cdf(m,x,t)]
+        m,x = self.model,self.x
+        parts = [1-passage_cdf(m,x,self._remaining_time(0))]
         for n in range(1,self.terms):
-            d,remaining = x+(n-1)*m.reset,t-n*m.refractory
+            d,remaining = x+(n-1)*m.reset,self._remaining_time(n)
             parts.append(passage_cdf(m,d,remaining)-passage_cdf(m,d+m.reset,remaining))
         return math.fsum(parts)
 
@@ -206,8 +217,8 @@ class TransientLaw:
             atom = self.atoms[0]
             return float(atom["kind"] == "refractory" and lower <= atom["coordinate"] < upper)
         m = self.model
-        return math.fsum(passage_cdf(m,self.x+n*m.reset,self.time-lower-n*m.refractory)
-            -passage_cdf(m,self.x+n*m.reset,self.time-upper-n*m.refractory)
+        return math.fsum(passage_cdf(m,self.x+n*m.reset,self._remaining_time(n,lower))
+            -passage_cdf(m,self.x+n*m.reset,self._remaining_time(n,upper))
             for n in range(self.terms))
 
     def count_tail(self, number):
@@ -216,7 +227,7 @@ class TransientLaw:
         if self.atoms or number > self.terms:
             return 0.0
         m = self.model
-        return passage_cdf(m,self.x+(number-1)*m.reset,self.time-(number-1)*m.refractory)
+        return passage_cdf(m,self.x+(number-1)*m.reset,self._remaining_time(number-1))
 
     def count_moments(self):
         tails = [self.count_tail(n) for n in range(1,self.terms+1)]
