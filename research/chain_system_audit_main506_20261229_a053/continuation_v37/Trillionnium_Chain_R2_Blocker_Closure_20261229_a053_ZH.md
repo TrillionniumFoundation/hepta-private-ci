@@ -1,6 +1,6 @@
-# Trillionnium-Chain / Hepta：持续审计与阻塞项推进 V37
+# Trillionnium-Chain / Hepta：持续审计与阻塞项推进 V37.1
 
-**审计日期：2026-12-29，America/New_York。** 本版分别登记固定源码、条件证明、保存的原执行、本轮新执行和未验收的候选。来源中的20261231、2027-01-01等标识按原值保存，不据此推算工作时长。31项原编号、能力、闭合条件和旧证据前缀保持；文末逐字保留V28历史。此前V36完整增量保存在[固定研究提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2db08159409fbf8a2c14fae73f845982e821308a/research/chain_system_audit_main506_20261229_a053/continuation_v36)。
+**审计日期：2026-12-29，America/New_York。** 本版分别登记固定源码、条件证明、保存的原执行、本轮新执行和未验收的候选。来源中的20261231、2027-01-01等标识按原值保存，不据此推算工作时长。31项原编号、能力、闭合条件和旧证据前缀保持；文末逐字保留V28历史。本版最终固定观察为Hepta be9a15d；原03a的87件V37快照已在[8a3005d提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8a3005d0e5ddbf4886d942ba4c3868c907abf5ee/research/chain_system_audit_main506_20261229_a053/continuation_v37)保留，新增研究结果按后续时点补记。此前V36完整增量保存在[固定研究提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2db08159409fbf8a2c14fae73f845982e821308a/research/chain_system_audit_main506_20261229_a053/continuation_v36)。
 
 ## 1. 当前结论
 
@@ -25,6 +25,8 @@
 
 发布准备时再次核main，Hepta已到 **`03a87690ba42eeaea82d5db907806a641bb57f43`**，根tree `721c3de07044ea2050731af1022f9112c8e86b28`。f1→03a为ahead3/behind0、**18路径（9新增/9修改）**；六个代码变化全是测试fixture，未改生产实现路径。codex-rs树已变为 `5956334cf26dff12bd5ae6147c7516e28838b8f0`，不能继续用f1“树未变”概括当前main。18份全文292,126B及12源受测capsule取得并核身份，完整改动hunk和九份新增记录已读；各范围另列。[03a增量](latest/LATEST_03A_C1_INCREMENT_REVIEW_V37_ZH.md) · [当前来源](latest/LATEST_03A_SOURCE_SCOPE_V37.json)
 
+最后固定观察取得 **`be9a15d0eafdefbe952a3938a3118dbcd52361a9`**，根tree `7623eacb4c03f51de235f49f3ab65189e5d3dc6f`。03a→be9为ahead56/behind0；原compare只返回300条，因此另按完整Git树补齐 **649路径：647新增、2修改、0删除**。唯一变化是research子树，codex-rs、生产实现、Rust测试、tools和构建/CI定义均未变。649份全文13,115,214B、354唯一blob已取得；取得全文和路径完整性不等于649份全部再次语义审完。当前两个push CI仍cancelled，另动态工作流观察为queued，均不计完整树通过。[be9增量](late_be9/BE9_DELTA_REVIEW_PUBLIC_ZH.md) · [完整路径](late_be9/COMPLETE_649_PATHS.csv) · [根审阅范围](late_be9/ROOT_BE9_REVIEW_V37_1.json)
+
 仓库API返回hepta-private-ci的visibility=public。私有运行原文、账户路径和连接元数据保存Library；公开分支保留必要状态、固定源码身份及审阅。仓库名称不能作为私密性的依据。
 
 ## 3. 本轮实际推进
@@ -43,6 +45,8 @@
 | 历史保管 | Chain log20原/脱敏对齐；Stage2原失败终态读回 | 不借历史结果资格化当前候选 |
 | 最新上游C1 | 组合23通过、CLI两项通过、socket独立一项通过的原记录与受测源已核 | 各身份与外层状态独立，不合成全仓通过 |
 | typed sink第一切片 | 原V1六文件+366/-4；V1R1只补同binding双活跃实例测试+17/-1 | V1与R1分别真实git应用、15路径核同；Rust四回归0 |
+| be9后续方法结果 | 四套原普通方法9+11+12+8=40通过；另46项RSI合成算术有保存结果 | 不是新真实模型/普通采用或端到端吞吐 |
+| 两遍P*与原生桥接 | 两遍已有源码接受及九方法准备；HIA R2原失败完整保留 | 两遍九方法未跑；R2有服务/编码活动但native执行0 |
 
 没有建立定时续研任务，也没有用一次长时实验替代持续推导。源码、证明、实际失败、保管核对和发布分别记账。
 
@@ -72,7 +76,7 @@ typed carrier第一段源码已完成：原binding只读getter、构造时保存
 
 固定f1恢复的原Stage2为 **942 run、928 pass、14 fail、7 skip，exit100**。12项与测试父路径未canonicalize有关，2项与旧外部worker缺少profile一致；原环境未完整固定。不能把后续修订加回原928变成全套通过，也不能把旧overlay结果借给新候选。[原执行身份](latest/F1_CORE_AND_EXECUTION_REVIEW_V1_ZH.md)
 
-03a新增记录显示：共享writer/history组合23项通过、test/outer均0；两项CLI通过但原outer1因JUnit收集位置错误，后续只读恢复不重跑；短socket R3独立指定一项通过、test/outer均0。原五处fixture的12项11/1及后续cache preflight零执行仍分别保留。23项受测源与本轮resolved基线仅4/12全文相同，包含五处fmt及两处current_read overlay差异，不能转授新typed片段。03a两个push CI均cancelled，完整当前树资格仍缺。[最新原值与范围](latest/LATEST_03A_C1_INCREMENT_REVIEW_V37_ZH.md)
+03a新增记录显示：共享writer/history组合23项通过、test/outer均0；两项CLI通过但原outer1因JUnit收集位置错误，后续只读恢复不重跑；短socket R3独立指定一项通过、test/outer均0。原五处fixture的12项11/1及后续cache preflight零执行仍分别保留。23项受测源与本轮resolved基线仅4/12全文相同，包含五处fmt及两处current_read overlay差异，不能转授新typed片段。03a两个push CI均cancelled；be9后续观察也未获得完整当前树CI通过，完整树资格仍缺。[最新原值与范围](latest/LATEST_03A_C1_INCREMENT_REVIEW_V37_ZH.md)
 
 ## 5. PoN共识与工程安全
 
@@ -122,13 +126,23 @@ BT式分块、互相上传、断点续传、按需获取和内容核对适合大
 
 上游另一个已知eta、失败无信息的小模型有1,800+1,800次原结果与54组小域完整枚举；根完整核得466,108B结果和五源，并只读完成42,326项一致性核对。它和本轮候选的标签约定、law及动作域不同，资格不互换。自然观察律、真实效用、原Owner授权与净收益继续开放。[保存值核对](latest/UPSTREAM_FINITE_R1_SAVED_RECORD_REVIEW_V1.json) · [原五源](latest/UPSTREAM_FINITE_R1_SOURCE_INDEX_V1.json)
 
-## 9. 最新NDU与质量方法的实际位置
+## 9. 最新NDU、采用判据与原生桥接的实际位置
 
-H36 I/S目标在completion/holding外加入图像784个F32像素MSE及声音有效PCM前缀MSE/4，解决固定完成度下目标缺少内容信号的问题。量化/gap转移依赖同一完整条件模型、同费用和原备份性质；新增host/setup费用不默认为零。原十二项scalar codec测试为准备状态，实际0；新capture、native、模型、训练也均0。
+H36 I/S目标在completion/holding外加入图像784个F32像素MSE及声音有效PCM前缀MSE/4。量化/gap转移依赖同一完整条件模型、同费用和原备份性质，新增host/setup费用不默认为零。f1/03a原材料的十二项scalar方法及原三遍P*八方法当时仅有准备；该历史状态保留。[原研究审阅](latest/F1_RESEARCH_INCREMENT_REVIEW_V1_ZH.md)
 
-完整P*源码保留同一模型的值、梯度及Gap，避免新值与旧梯度拼接；内部误差最小和总Gap最小可对应不同模型。原八项测试仍0，计划调用次数不记实测。两遍路线按方法规定的原语/Interval计数口径给出条件总工作量界78,814,264，其中未实现薄层须≤36,928；它省去本次名义P0支持平面，不保证原双模型最小Gap输出能力不变，没有实测加速或TPS。
+**be9已保存后来四套各一次普通执行：robust9、bridge11、I/S12、原三遍P*8，共9+11+12+8=40个方法通过，四个权威外层退出均0。** 方法包括预期拒绝与失败前缀断言；细API计数仍是源码计划，并非新增动态测量。根从四份保存stdout逐字还原原ZIP，核同325成员、321个manifest原件及全部325份Git正文；这是保存结果核对，没有重跑科学目标。I/S12覆盖标量F32质量/规范证据，未形成真实capture、READY owner、模型、训练或采用；原P*8仍是三遍路线，不能给新两遍路线授予运行资格。[独立结果复核](reviews/INDEPENDENT_BE9_SAVED_RESULTS_REVIEW_V37_ZH.md) · [归档核对](late_be9/ROOT_ARCHIVE_CUSTODY_V37_1.json)
 
-原三遍粗界156,118,384高于100,000,000工作帽，说明现有证明不能保证全域准入形状完成，不等于所有大图已实测失败。真实后继producer、共同四模态语义、当前outbox、P256固定策略续值、完整费用和原自然质量门仍开放。[研究增量](latest/F1_RESEARCH_INCREMENT_REVIEW_V1_ZH.md)
+完整P*须保持同一模型的值、梯度和Gap；内部误差最小与总Gap最小可对应不同模型。两遍路线现在已有源码接受与独立九方法准备，已越过f1“薄层未实现”的观察点；**九方法本批实际0**。其78,814,264为方法规定原语/Interval口径的逻辑预约界，保留100M work帽及原标量/完整inverse预约；它不是墙钟、物理成本或全部准入输入成功保证，也不保证旧双模型最小Gap输出能力不退化。原三遍粗界156,118,384高于100M，与有限八例通过可以同时成立。H36 P256固定续行家族V2已有只读源码接受，原七方法仍待准备/实际，真实新策略dispatch未被I/S12替代。[最新增量范围](late_be9/BE9_DELTA_REVIEW_PUBLIC_ZH.md)
+
+### 9.1 多代采用的统计门
+
+新增RSI方法在每轮新的条件独立评估单位、预先固定n/K/阈值和完整成本尺度下，分配α/[t(t+1)K]，以有理数log上界和正gap检查构造保守采用数值门。未决结果保留合法区间，不删样本或重置失败轮次；已用于选择候选的旧holdout不会重新独立。根全文读理论、三份Python源、INTENT/TERMINAL/stdout并核身份，保存stdout含46项唯一合成算术检查，child exit0。该目录未含原stderr及外层工具回执，因此空stderr/outer0分别只作为原记录声明和作者报告，根不称已重新取得全套原外层证据。
+
+真实Agent任务、HIA调用与采用均0，函数显式authorizes_adoption=false；完整K条约束、轮次/α/单位身份持久化、有限位宽和真实质量门仍须原owner接入。该统计补充不关闭B08/B09/B29，也不为同一长期过程的相关step建立独立性。[根限定审阅](late_be9/ROOT_BE9_REVIEW_V37_1.json)
+
+### 9.2 HIA R2参考预算失败
+
+另一份原HIA桥接R2记录service1、emit1、编码复核重发射1、compiler emissions总2；145,824B原生镜像已生成，但首个CoreVM reference在10,000,001步触及10,000,000步上限。原outer1、正常完成case0；native admission/owned/native总调用均0，owner未取得，服务关闭缺显式回执，完整外部/搜索成本仍false。根读公开原结果和接口审阅，未重新取得其104成员私包或运行任何case。编译/编码活动不能替代原生数值执行，原失败不能被后续其他套件通过覆盖。[be9原结果边界](late_be9/BE9_DELTA_REVIEW_PUBLIC_ZH.md)
 
 CONTROL §5.1/§6.1残留“宽律消费未完成”，与§5.2原十测试通过冲突。已形成两行精确替换，其余401行相同，逆替换还原全文；没有修改上游main或新计数。[文档候选](latest/CONTROL_TV104_STATUS_CORRECTION_V1.patch)
 
@@ -176,7 +190,7 @@ B05 V72首写、P2P V95 V4、Colab d627、R17 collector、PRED诊断及x230原�
 - [Retrieval_Typed_Sink_Stage1_V1R1_Live_Owner_Test_SOURCE_ONLY.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-3fab9626c26c819185b33558328d6bed_8da960a3c0b48191a74898256d846263&account_id=personal)：18成员、377,252B；包含原V1完整91成员包，原件未改。
 - [f1研究与CONTROL修订](https://chatgpt.com/library?file_id=libfile_fde3_f-08dc32b5793c8191808846311b6a60b8_8da960a3c0b48191a74898256d846263&account_id=personal)：35成员、289,613B；18份完整来源与两行文档候选。
 
-本版发布仍为原research分支中的审阅/研究材料，main、HIA分支、workflow及旧未知请求未由本版改写。实际Git发布回执在完成远端逐文件核同后独立保存；源码候选的Library留存不冒称生产合入。
+原03a V37已实际发布6提交/87文件并逐文、SHA256、Git blob、完整compare和最终ref回读；该精确快照的独立发布验收另保留。V37.1补记be9，旧原件与原签核范围不扩大。本版发布仍为原research分支中的审阅/研究材料，main、HIA分支、workflow及旧未知请求未由本版改写。实际Git发布回执在完成远端逐文件核同后独立保存；源码候选的Library留存不冒称生产合入。
 
 ## V28 固定历史观察（完整原文；当前状态以上节为准）
 

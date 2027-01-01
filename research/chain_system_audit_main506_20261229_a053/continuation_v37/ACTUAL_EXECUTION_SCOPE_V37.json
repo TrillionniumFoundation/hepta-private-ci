@@ -172,7 +172,8 @@
     "two_pass_work_upper_bound": 78814264,
     "thin_layer_unimplemented_upper_bound": 36928,
     "bound_is_measurement": false,
-    "old_output_capability_equivalence_claimed": false
+    "old_output_capability_equivalence_claimed": false,
+    "observation_scope": "Historical f1/03a preparation state; later original executions are recorded under latest_be9."
   },
   "control_document_fix": {
     "changed_lines": 2,
@@ -439,6 +440,128 @@
       "bytes": 377252,
       "sha256": "e5338230ec3ba8073abed35c9d923002ef1297846863d88eb2ee1db79e8dc9d2",
       "members": 18
+    }
+  },
+  "revision": "V37.1",
+  "latest_be9": {
+    "source_commit": "be9a15d0eafdefbe952a3938a3118dbcd52361a9",
+    "upstream_saved_actuals": {
+      "ordinary_methods": {
+        "suites": [
+          9,
+          11,
+          12,
+          8
+        ],
+        "total": 40,
+        "original_scientific_invocations": 4,
+        "authoritative_outer_exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pstar_route": "original three-pass",
+        "detailed_api_counts": "source plans, not dynamic traces"
+      },
+      "rsi": {
+        "unique_saved_arithmetic_checks": 46,
+        "child_exit_code": 0,
+        "new_agent_tasks": 0,
+        "adoptions": 0,
+        "native_hia": 0,
+        "source_and_stdout_hashes_reconciled": true,
+        "original_outer_tool_present_in_delta": false,
+        "stderr_file_present_in_delta": false,
+        "outer_zero": "author report only",
+        "empty_stderr": "terminal hash declaration only",
+        "authorizes_adoption": false
+      },
+      "hia_r2": {
+        "qualification_passed": false,
+        "outer_exit": 1,
+        "service_instances": 1,
+        "hia_emit_requests": 1,
+        "encoding_reemissions": 1,
+        "total_compiler_emissions": 2,
+        "reference_steps": 10000001,
+        "reference_max_steps": 10000000,
+        "normal_reference_cases": 0,
+        "native_admission": 0,
+        "owned_native": 0,
+        "total_native": 0,
+        "owner_acquired": false,
+        "service_closure_explicitly_receipted": false,
+        "full_external_or_search_cost": false,
+        "private_104_member_archive_newly_obtained_by_root": false
+      }
+    },
+    "pending": {
+      "two_pass": {
+        "source_accepted": true,
+        "prepared_methods": 9,
+        "actual_methods_run_in_delta": 0,
+        "logical_reservation": 78814264,
+        "physical_speedup_measured": false
+      },
+      "h36_fixed_family": {
+        "source_accepted": true,
+        "source_methods": 7,
+        "actual_methods_run_in_delta": 0
+      },
+      "typed_sink_v1r1": {
+        "rust_builds": 0,
+        "rust_tests": 0,
+        "cross_layer_complete": false
+      }
+    },
+    "root_readonly_archive_reconciliation": {
+      "original_archives": 4,
+      "members": 325,
+      "manifest_originals": 321,
+      "all_325_match_github_bodies": true,
+      "imports_or_target_execution": 0
+    },
+    "root_new_scientific_runs": 0,
+    "current_ci": {
+      "schema": "a053.be9.fixed-ci-observation.v1",
+      "commit": "be9a15d0eafdefbe952a3938a3118dbcd52361a9",
+      "push_runs": [
+        {
+          "name": "postmerge-ci",
+          "id": 53075428915,
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "name": "blocking-ci",
+          "id": 53075428936,
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ],
+      "required_job": {
+        "id": 164357258839,
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      "dynamic": {
+        "id": 53075424195,
+        "status": "queued",
+        "conclusion": null
+      },
+      "jobs_scope": {
+        "postmerge": {
+          "cancelled": 38,
+          "queued": 1
+        },
+        "blocking": {
+          "cancelled": 6,
+          "skipped": 7
+        }
+      },
+      "new_dispatch_or_rerun": 0,
+      "complete_current_tree_ci_qualified": false
     }
   }
 }

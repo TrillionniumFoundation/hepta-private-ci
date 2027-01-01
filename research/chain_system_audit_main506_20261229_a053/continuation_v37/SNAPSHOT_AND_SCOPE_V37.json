@@ -15,40 +15,32 @@
     "status": "HOLD_NO_GO"
   },
   "hepta": {
-    "commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
-    "tree": "721c3de07044ea2050731af1022f9112c8e86b28",
-    "previous": "f1f2880faee67f7d4d65aee897a35acc04cd9211",
+    "commit": "be9a15d0eafdefbe952a3938a3118dbcd52361a9",
+    "tree": "7623eacb4c03f51de235f49f3ab65189e5d3dc6f",
+    "previous": "03a87690ba42eeaea82d5db907806a641bb57f43",
     "compare": {
-      "paths": 18,
-      "added": 9,
-      "modified": 9,
-      "deleted": 0,
-      "ahead": 3,
-      "behind": 0
+      "ahead": 56,
+      "behind": 0,
+      "paths": 649,
+      "added": 647,
+      "modified": 2,
+      "deleted": 0
     },
     "root_entries_each": 56,
     "root_trees_truncated": false,
     "changed_root_paths": [
-      "codex-rs",
       "research"
     ],
     "codex_rs_tree": "5956334cf26dff12bd5ae6147c7516e28838b8f0",
-    "code_changes": "six test fixtures only; no production implementation path change"
+    "code_changes": "No production, codex-rs/Rust test, tools, build or CI definition change in this fixed delta; research source additions are separately identified."
   },
   "coverage": {
-    "previous_0e2_to_8c4_changed_paths": 894,
-    "previous_added": 891,
-    "previous_modified": 3,
-    "current_path_inventory_full": true,
-    "all_179_file_bodies_semantically_reviewed": false,
-    "core_material_target_count": 12,
-    "parallel_research_sources": 17,
-    "parallel_research_source_bytes": 150327,
-    "old_control_source_additionally_read": true,
-    "finite_reference_source_files_pinned": 5,
-    "finite_reference_result_bytes": 466108,
-    "finite_reference_runner_body_semantically_read_by_root": false,
-    "source_semantic_scopes": "Separate source-index and independent-review documents retain per-file read ranges."
+    "current_complete_path_inventory": 649,
+    "all_current_delta_bodies_acquired": true,
+    "all_current_delta_bodies_semantically_reviewed": false,
+    "root_scope": "late_be9/ROOT_BE9_REVIEW_V37_1.json",
+    "author_scope": "late_be9/BE9_DELTA_REVIEW_PUBLIC_ZH.md",
+    "independent_scope": "reviews/INDEPENDENT_BE9_REVIEW_SCOPE_V37.json"
   },
   "prior_research_commit": "2db08159409fbf8a2c14fae73f845982e821308a",
   "repo_visibility": {
@@ -91,64 +83,56 @@
     "unchanged_codex_rs_tree": "443a429225a61ac637260b16b45f29b375b0b4b4"
   },
   "late_delta_scope": {
-    "schema": "a053.latest-03a.late-delta-scope.v1",
-    "before": "f1f2880faee67f7d4d65aee897a35acc04cd9211",
-    "after": "03a87690ba42eeaea82d5db907806a641bb57f43",
-    "tree": "721c3de07044ea2050731af1022f9112c8e86b28",
-    "ahead": 3,
-    "behind": 0,
-    "paths": 18,
-    "status_counts": {
-      "modified": 9,
-      "added": 9
-    },
-    "root_entries_before": 56,
-    "root_entries_after": 56,
-    "truncated": false,
-    "root_changed": [
-      {
-        "path": "codex-rs",
-        "before": "443a429225a61ac637260b16b45f29b375b0b4b4",
-        "after": "5956334cf26dff12bd5ae6147c7516e28838b8f0"
-      },
-      {
-        "path": "research",
-        "before": "de6494bf1092c3955d2861f15a89005cb30c8096",
-        "after": "a765eafbbfc8e6dbd03f99548097ef204d8805fc"
-      }
-    ],
-    "root_unchanged": 54,
-    "code_change_scope": "Six test fixture files only; no production implementation path changed in this 18-path comparison.",
-    "source_semantic_scope": "Six code diff hunks, three changed documentation diffs and nine new documents/results fully read; fetched identities are not all-body semantic review.",
-    "source_files_acquired": 18,
-    "source_total_bytes": 292126,
-    "private_original_junit_or_full_runtime_zip_newly_obtained": false,
-    "new_tests_executed_by_root": 0
+    "commits": 56,
+    "paths": 649,
+    "added": 647,
+    "modified": 2,
+    "deleted": 0,
+    "only_changed_root": "research",
+    "unique_after_blobs": 354,
+    "logical_source_bytes": 13115214,
+    "unique_source_bytes": 10602999,
+    "all_after_text_acquired": true,
+    "all_649_bodies_semantically_reviewed": false
   },
   "current_ci": {
-    "schema": "a053.latest-03a.current-ci-readonly.v1",
-    "commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "schema": "a053.be9.fixed-ci-observation.v1",
+    "commit": "be9a15d0eafdefbe952a3938a3118dbcd52361a9",
     "push_runs": [
       {
-        "id": 53074442898,
-        "name": "blocking-ci",
+        "name": "postmerge-ci",
+        "id": 53075428915,
         "status": "completed",
-        "conclusion": "cancelled",
-        "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
-        "requested_event": "push"
+        "conclusion": "cancelled"
       },
       {
-        "id": 53074442870,
-        "name": "postmerge-ci",
+        "name": "blocking-ci",
+        "id": 53075428936,
         "status": "completed",
-        "conclusion": "cancelled",
-        "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
-        "requested_event": "push"
+        "conclusion": "cancelled"
       }
     ],
-    "combined_status_entries": [],
-    "readonly": true,
-    "new_ci_dispatch_or_rerun": 0,
+    "required_job": {
+      "id": 164357258839,
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    "dynamic": {
+      "id": 53075424195,
+      "status": "queued",
+      "conclusion": null
+    },
+    "jobs_scope": {
+      "postmerge": {
+        "cancelled": 38,
+        "queued": 1
+      },
+      "blocking": {
+        "cancelled": 6,
+        "skipped": 7
+      }
+    },
+    "new_dispatch_or_rerun": 0,
     "complete_current_tree_ci_qualified": false
   },
   "publication_recovery": {
@@ -186,5 +170,104 @@
     "faulty_commit_retained_in_history": true,
     "impact_on_clients_during_faulty_ref_window": null,
     "root_git_writes_for_this_review": 0
-  }
+  },
+  "revision": "V37.1",
+  "historical_03a": {
+    "commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "tree": "721c3de07044ea2050731af1022f9112c8e86b28",
+    "previous": "f1f2880faee67f7d4d65aee897a35acc04cd9211",
+    "compare": {
+      "paths": 18,
+      "added": 9,
+      "modified": 9,
+      "deleted": 0,
+      "ahead": 3,
+      "behind": 0
+    },
+    "root_entries_each": 56,
+    "root_trees_truncated": false,
+    "changed_root_paths": [
+      "codex-rs",
+      "research"
+    ],
+    "codex_rs_tree": "5956334cf26dff12bd5ae6147c7516e28838b8f0",
+    "code_changes": "six test fixtures only; no production implementation path change"
+  },
+  "historical_late_delta_03a": {
+    "schema": "a053.latest-03a.late-delta-scope.v1",
+    "before": "f1f2880faee67f7d4d65aee897a35acc04cd9211",
+    "after": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "tree": "721c3de07044ea2050731af1022f9112c8e86b28",
+    "ahead": 3,
+    "behind": 0,
+    "paths": 18,
+    "status_counts": {
+      "modified": 9,
+      "added": 9
+    },
+    "root_entries_before": 56,
+    "root_entries_after": 56,
+    "truncated": false,
+    "root_changed": [
+      {
+        "path": "codex-rs",
+        "before": "443a429225a61ac637260b16b45f29b375b0b4b4",
+        "after": "5956334cf26dff12bd5ae6147c7516e28838b8f0"
+      },
+      {
+        "path": "research",
+        "before": "de6494bf1092c3955d2861f15a89005cb30c8096",
+        "after": "a765eafbbfc8e6dbd03f99548097ef204d8805fc"
+      }
+    ],
+    "root_unchanged": 54,
+    "code_change_scope": "Six test fixture files only; no production implementation path changed in this 18-path comparison.",
+    "source_semantic_scope": "Six code diff hunks, three changed documentation diffs and nine new documents/results fully read; fetched identities are not all-body semantic review.",
+    "source_files_acquired": 18,
+    "source_total_bytes": 292126,
+    "private_original_junit_or_full_runtime_zip_newly_obtained": false,
+    "new_tests_executed_by_root": 0
+  },
+  "historical_03a_ci": {
+    "schema": "a053.latest-03a.current-ci-readonly.v1",
+    "commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "push_runs": [
+      {
+        "id": 53074442898,
+        "name": "blocking-ci",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
+        "requested_event": "push"
+      },
+      {
+        "id": 53074442870,
+        "name": "postmerge-ci",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
+        "requested_event": "push"
+      }
+    ],
+    "combined_status_entries": [],
+    "readonly": true,
+    "new_ci_dispatch_or_rerun": 0,
+    "complete_current_tree_ci_qualified": false
+  },
+  "historical_coverage_through_03a": {
+    "previous_0e2_to_8c4_changed_paths": 894,
+    "previous_added": 891,
+    "previous_modified": 3,
+    "current_path_inventory_full": true,
+    "all_179_file_bodies_semantically_reviewed": false,
+    "core_material_target_count": 12,
+    "parallel_research_sources": 17,
+    "parallel_research_source_bytes": 150327,
+    "old_control_source_additionally_read": true,
+    "finite_reference_source_files_pinned": 5,
+    "finite_reference_result_bytes": 466108,
+    "finite_reference_runner_body_semantically_read_by_root": false,
+    "source_semantic_scopes": "Separate source-index and independent-review documents retain per-file read ranges."
+  },
+  "previous_frozen_snapshot_commit": "8a3005d0e5ddbf4886d942ba4c3868c907abf5ee"
 }
