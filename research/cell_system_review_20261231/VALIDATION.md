@@ -863,3 +863,36 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 [收益命题](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)给出条件独立有界任务块、冻结候选、跨代可求和错误预算和全部成本下的置信下界。独立审阅指出并修订了评价后G_g部署条件均值桥；仅有相同边际分布的反例保留。此为数学研究，无新任务数据或生产采用。[独立修订记录](RSI_GAIN_CRITERION_REVIEW.json)。
 
 [当前综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)把五个活动内核标签与七功能族/十一角色区分，明确原owner/journal保留、普通任务学习coordinator、typed迁移与cold next-use的缺口，并将2026年树突credit、受保护低秩适应和agent经验因果消融映射为具体实验。没有把新增名字、长时间运行或外部助手代码修补计作RSI。
+
+
+## 91. 原 R2 ELF 的真实 seed→64 状态链完成
+
+唯一原历史门外层exit0，stdout374B/stderr0，输出完整持久，失败文件明确不存在。实际1 seed+64更新+1 T64后拒绝，共66原native进程、65成功帧、263完整buffer/2,424,944B。每次更新只把上一原进程捕获输出作为下一输入，65个旧Fraction前缀只用于比较；原T64状态随后实际再次调用返回10，完整输入和marker=1的输出均不变。
+
+原5,135,474B ZIP共738成员/737payload，总原负载9,620,603B，全CRC/SHA通过。root全文审阅只读checker后独立执行，2,139检查通过，结果107,829B/SHA13d69a2a8540a300031aeb391e3bfcc2e2955b318724e4d31bcc6fed7aca25e9，与此前独立结果逐字一致。核全部原请求、stdout/返回码、完整capture、相邻关系、控制/模型/cursor/sequence/nonce、fsync先后、源码/输入身份及66原进程组结束；此检查新oracle/VM/native调用0。
+
+实际native measured合计64,324,042ns，66 child wall合计5,770,053,169ns；runner结果写入前区间9.795556586s不是完整外层wall。一次进度手工误抄的6,581,416,521ns已明确更正，原件从未改变。固定源Core/ELF保持，未重编译。
+
+该门限于uniform先验的64次负号序列，使用66个一次性原进程；未取得任意序列、持续业务进程、冷恢复owner、当前观察来源或采用资格。T64后只读下一预测不受本HIA图支持。研究ET_DYN图的此项结果也不自动等于生产静态链接profile通过。[实际报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)、[最终索引](pred_continuous_prior/hia_pairwise_r2/native_history_r0/FINAL_DELIVERY_INDEX_R0.json)、[root复核](pred_continuous_prior/hia_pairwise_r2/native_history_r0/ROOT_SAVED_READBACK_R0.json)。
+
+
+## 92. 有限可观测分布与动作价值：数学推导及两个确切反例
+
+[新增推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)按固定被动二元隐状态模型逐路径证明：长度T的likelihood对p/h次数至多T/T−1，精确张量Gaussian规则在对应次数内保持联合与条件未来轨迹概率。t=0单独处理，后验矩增加相应次数。连续参数后验与有限节点参数后验的TV=1，并不与有限可观测轨迹相等矛盾。
+
+对固定行动/continuation/任务合同，若真实任务分布与候选分布TV≤ε、净效用范围R、计算误差≤η，则动作价值误差≤Rε+η；有限argmax regret、严格区间间隔及扣除全部新增成本的改善条件随之成立。这些条件尚未由当前数值面板建立。
+
+配套标准库程序真实exit0、19项Fraction/有理log区间检查通过，结果11,221B/SHA117bfc33ac654d46cd814b7a28680b0d0538382202089d8bf15b5f342bf73b1f。第一例检验单节点保持第一矩但第二矩相差1/48；第二例真实p=.51、baseline=.9、candidate=.49时，NLL/Brier改善但阈值动作奖励由.51降至.49。log比较使用64项atanh级数及精确有理尾界；展示浮点数不参与证明比较。
+
+并行审阅核对推导和脚本，未发现阻断，并补明t=0矩条件。此次模型import、随机样本、训练、候选执行与业务采用均为0；这是明确数学反例及条件命题，不是任务实验成功或无限时域资格。[核验脚本](verify_observable_action_examples.py)、[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)、[审阅范围](OBSERVABLE_ACTION_REVIEW.json)。
+
+
+## 93. 联合状态充分性反例与新种子诊断的完整输入冻结
+
+联合状态推导按条件期望给出下一观察对 E[phS] 的依赖，构造全正的八原子belief：全部一元/二元边缘一致，下一观察概率却为31/64与33/64，最优动作相反。只见共同摘要的确定性规则最坏regret至少1/32，随机规则至少1/64。标准库Fraction检查真实exit0，21项通过，原结果11,947B/SHA b132fa246af778e54e0b8c21fd960e0817390a2e395dd949d580910ac254a937。未声称两种belief均可从本项目固定连续先验到达。
+
+独立静审发现并纠正有限支持例外：此八原子支持的六摘要加三阶矩恰好确定全部质量，高次幂可约化，因而本例确实闭合。该结论不推广到任意连续参数族；当前完整联合状态实现亦未被证明存在投影误用。[推导](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)、[原结果](PRED_JOINT_STATE_SUFFICIENCY_RESULT.json)、[审阅](PRED_JOINT_STATE_SUFFICIENCY_REVIEW.json)。
+
+新种子科学源冻结协议15,932B/SHA c09ad228b649ee8c9844457f60ba35287c4c5c554c9952d7d868f26c1789b85a，完整输入ZIP641,712B/SHA05e614feddb0c08d7204cc9610fd0f220fca9307e61992cc8f13fd7c70e78e5b。root逐字核对18源、19归档负载的SHA/Git身份/CRC和协议/packet等价，完整读取5份新源码及最终verifier。两族各16镜像对、4非特权方法加独立known-law参考；16对的bootstrap区间仅描述性、不作采用门。true p/h及latent不进入非特权actor。两个原权重逐字固定，只在原reset词不同。
+
+容量按新随机流支持重新推导：两族各4,160帧/10,387,584个F64槽，每族完整trace上界92,452,972B，合计184,905,944B；不能沿用旧常值/交替面板容量。单族archive上界120MiB、单文件资源边界128MiB；要求同一原执行两族都完整结束，不能只交小面板或scalar替代状态。源审阅和静态审计没有import actor、生成RNG或运行新科学；实际执行身份、环境、全部成本与终态在后续独立记录。[范围与容量](pred_new_seed_diagnostic_r1/SCOPE_AND_CAPACITY_ZH.md)、[主审完整源校验](pred_new_seed_diagnostic_r1/ROOT_FROZEN_SOURCE_REVIEW_R1.json)。

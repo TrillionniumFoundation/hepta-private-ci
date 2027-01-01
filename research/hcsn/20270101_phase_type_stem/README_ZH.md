@@ -6,6 +6,18 @@
 已实际实现一个四相 phase-type belief 组件，直接写入 F32 权重，并通过独立数学基准、因果消融、冷恢复及 HIA 算术执行验证。
 本轮新基座的通用语言／视觉／音频能力、真实设备操作和部署系统自行提出并采用编辑，仍是待完成的能力层。旧手机控制模型已有一条普通 App Notes NPU 成功记录，新的 316 维干细胞有 Adreno 数值验证，两者与本轮四相模型分别记账。
 
+## 原生与联合状态进展（2027-01-01）
+
+锁定 Hepta 自举 B3 已完成整组 190 个模块的第二次构建，新增完整 17 F32 Phase 核随原构建路径产出。随后 Rust 安全桥的三项实际测试一次通过；179 个数值样例、1,611 个 F64 输出对独立参考的最大绝对差为 `6.772360450213455e-15`，低于原门 `2e-11`。这一步尚不包含整个 Cell 包回归。
+
+原测试记录器未识别存盘输出中已缺失 TAB 的样例行，外层 attempt02 因而保持失败记录。原始字节的独立恢复逐行匹配全部 179 个具名样例及原 JUnit；没有重跑模型或放宽容差。剩余三组原 Rust 门继续单独执行并登记。
+
+多尺度 Pair 候选以六个明确填写的 F32 参数组合快、慢 C4 动力，保存完整 p16，并复用 Program 的持久目标状态。其首份源码与七项有限门已冻结，当前尚未执行。新增[联合 cutoff 证明](pair_joint_math_v1/JOINT_CUTOFF_PROOF_ZH.md)保证快轴均匀化保留慢轴边缘，允许任意相关先验和共同耦合似然；实际浮点累计误差另由数值门检验。
+
+- [完整 B3 首次失败与第二次通过的原始构建记录](evidence/phase_static_b3_v2/README_ZH.md)
+- [控制性能恒等式、共同噪声与动作可实现性审阅](latest_control_gaussian_review/control_performance/REVIEW_ZH.md)
+- [独立 Gaussian／HIA 工作线的固定范围审阅](latest_control_gaussian_review/gaussian_increment/REVIEW_ZH.md)
+
 ## 入口
 
 - [HIA、Phase 子细胞、Gamma、PFT 与 R19 修复的执行更新](INTEGRATION_PROGRESS_ZH.md)

@@ -1,0 +1,2251 @@
+{
+  "actual_test_ids": [
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_budget_is_aggregate_over_seeds_and_failed_attempts",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_complete_fixture_is_consistent_without_training",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_content_only_cannot_retain_active_physical_bypass",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_each_group_leakage_axis_is_rejected",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_episodes_cannot_replace_training_runs",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_gap_and_unclosed_error_block_real_task_entry",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_missing_baseline_or_unmatched_measurement_conditions_reject",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_plain_gate_capacity_is_checked",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_reused_checkpoint_is_not_an_independent_training_seed",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_test_selection_and_training_fitted_frontend_are_required",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_unknown_energy_is_explicit_and_never_an_efficiency_win",
+    "test_benchmark_admission.BenchmarkAdmissionTests.test_zero_filled_energy_and_unknown_compute_are_rejected",
+    "test_encoder.EncoderTests.test_chunk_continuation_uses_exact_previous_clock",
+    "test_encoder.EncoderTests.test_continuation_never_rounds_a_retained_fp64_clock_down_to_fp32",
+    "test_encoder.EncoderTests.test_fp64_absolute_times_differenced_before_model_cast",
+    "test_encoder.EncoderTests.test_invalid_observed_values_and_backward_time_reject",
+    "test_encoder.EncoderTests.test_missing_channels_have_zero_input_gradient",
+    "test_encoder.EncoderTests.test_per_example_time_missingness_and_padding_are_distinct",
+    "test_evidence_chain.EvidenceChainTests.test_current_candidate_files_and_explicit_hold",
+    "test_evidence_chain.EvidenceChainTests.test_hold_cannot_be_labeled_pass",
+    "test_evidence_chain.EvidenceChainTests.test_missing_link_mismatch_and_path_escape_fail_closed",
+    "test_finite_renewal.FiniteRenewalTests.test_all_physical_gradients_against_finite_difference",
+    "test_finite_renewal.FiniteRenewalTests.test_counts_and_occupations_match_independent_integrals",
+    "test_finite_renewal.FiniteRenewalTests.test_delay_boundary_is_continuous",
+    "test_finite_renewal.FiniteRenewalTests.test_instantaneous_rate_is_derivative_of_cumulative_count",
+    "test_finite_renewal.FiniteRenewalTests.test_invalid_and_unresolved_inputs_are_rejected",
+    "test_finite_renewal.FiniteRenewalTests.test_long_horizon_agrees_with_independent_perpetual_solution",
+    "test_finite_renewal.FiniteRenewalTests.test_repeated_counts_are_distinct_from_first_hit_probability",
+    "test_finite_renewal.FiniteRenewalTests.test_second_event_matches_independent_convolution",
+    "test_finite_renewal.FiniteRenewalTests.test_terminal_payment_once_and_zero_horizon",
+    "test_network.NetworkTests.test_actual_dt_batched_mass_and_exactly_one_advance_per_layer_step",
+    "test_network.NetworkTests.test_checkpoint_consumed_next_step_and_adam_match_detached_reference",
+    "test_network.NetworkTests.test_chunk_continuation_preserves_full_layer_content_and_clocks",
+    "test_network.NetworkTests.test_explicit_tbptt_cuts_early_inputs_without_changing_forward_values",
+    "test_network.NetworkTests.test_failed_restoration_preserves_all_model_optimizer_and_rng_values",
+    "test_network.NetworkTests.test_first_layer_content_parameter_reaches_final_task_loss",
+    "test_network.NetworkTests.test_missing_observation_advances_but_padding_preserves_state",
+    "test_network.NetworkTests.test_no_reset_control_and_32_step_unobserved_transport",
+    "test_network.NetworkTests.test_operator_grid_ownership_cannot_differ_at_equal_state_count",
+    "test_network.NetworkTests.test_parameter_update_requires_explicit_new_episode",
+    "test_network.NetworkTests.test_semantic_hyperparameter_and_buffer_changes_reject_continuation",
+    "test_network.NetworkTests.test_sensor_encoder_streaming_and_checkpoint_use_actual_clock",
+    "test_network.NetworkTests.test_tbptt_phase_survives_one_position_chunks",
+    "test_network.NetworkTests.test_two_layers_all_four_physical_parameters_have_task_fd_gradients",
+    "test_operator.OperatorNumericalTests.test_81_state_physical_gradient_fixture_is_new_evidence",
+    "test_operator.OperatorNumericalTests.test_aligned_remaining_time_transport_does_not_use_erlang_release",
+    "test_operator.OperatorNumericalTests.test_all_four_physical_parameter_gradients_against_fd",
+    "test_operator.OperatorNumericalTests.test_call_is_one_interval_reward_with_terminal_paid_once",
+    "test_operator.OperatorNumericalTests.test_conservation_content_transport_and_zero_duration",
+    "test_operator.OperatorNumericalTests.test_contract_and_episode_snapshot_reject_changes",
+    "test_operator.OperatorNumericalTests.test_initial_absolute_mapping_has_real_boundary_derivative",
+    "test_operator.OperatorNumericalTests.test_long_fixed_operator_conserves_mass_and_signed_content",
+    "test_operator.OperatorNumericalTests.test_no_reset_control_is_explicit_permanent_absorption",
+    "test_operator.OperatorNumericalTests.test_phase_projection_early_release_and_refinement_are_disclosed",
+    "test_operator.OperatorNumericalTests.test_point_law_against_independent_first_passage_integrals",
+    "test_operator.OperatorNumericalTests.test_projected_operator_does_not_claim_exact_semigroup",
+    "test_operator.OperatorNumericalTests.test_quadrature_refinement_records_actual_table_discrepancy",
+    "test_operator.OperatorNumericalTests.test_spatial_refinement_against_continuum_first_hit",
+    "test_operator.OperatorNumericalTests.test_stationary_rate_against_negative_drift_renewal_mean",
+    "test_operator.OperatorNumericalTests.test_tail_mass_can_return_and_hit",
+    "test_probability_intervals.ProbabilityIntervalTests.test_full_triggering_space_refinement_preserves_probability",
+    "test_probability_intervals.ProbabilityIntervalTests.test_killed_intervals_and_first_order_gradients",
+    "test_probability_intervals.ProbabilityIntervalTests.test_normal_intervals_cover_cdf_sf_and_extreme_tails",
+    "test_probability_intervals.ProbabilityIntervalTests.test_rare_left_bin_matches_eighty_digit_reference",
+    "test_regenerative.FirstHitRegimeTests.test_boundary_immediate_hit_and_invalid_inputs",
+    "test_regenerative.FirstHitRegimeTests.test_log_rare_hit_survives_probability_underflow",
+    "test_regenerative.FirstHitRegimeTests.test_three_drift_regimes_and_long_run_rate",
+    "test_regenerative.RegenerativeTests.test_declared_extreme_values_remain_resolved",
+    "test_regenerative.RegenerativeTests.test_exact_basis_averages_and_coordinate_invariance",
+    "test_regenerative.RegenerativeTests.test_explicit_cycle_sum_and_killed_control",
+    "test_regenerative.RegenerativeTests.test_invalid_domains_fail_without_silent_repairs",
+    "test_regenerative.RegenerativeTests.test_laplace_matches_independent_first_passage_density_integral",
+    "test_regenerative.RegenerativeTests.test_occupation_matches_independent_survival_integral",
+    "test_regenerative.RegenerativeTests.test_parameter_gradients_against_central_difference",
+    "test_regenerative.RegenerativeTests.test_renewal_boundary_and_generator_equation",
+    "test_regenerative.RegenerativeTests.test_small_root_and_denominator_against_decimal",
+    "test_trained_posterior_visit.TrainedPosteriorVisitTests.test_post_update_posterior_ad_fd_and_signed_drift_stress",
+    "test_value.ValueTests.test_perpetual_continuation_and_terminal_independence",
+    "test_value.ValueTests.test_projected_value_physical_gradient",
+    "test_value.ValueTests.test_terminal_is_paid_once_even_with_zero_duration_padding",
+    "test_value.ValueTests.test_variable_schedule_matches_independent_forward_accounting",
+    "test_value.ValueTests.test_zero_duration_cannot_define_perpetual_chain"
+  ],
+  "archive_complete": true,
+  "archive_failure": null,
+  "archive_parts": [
+    {
+      "bytes": 2222340,
+      "name": "science_bundle.part00",
+      "sha256": "04b9a15993e6b9e6d8431bfc5d1de89ab18d80854648282efd6c90e062f73f69"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part01",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part02",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part03",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part04",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part05",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part06",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "science_bundle.part07",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "assembled_science_bundle": {
+    "bytes": 2222340,
+    "name": "science_bundle.tar.gz",
+    "sha256": "04b9a15993e6b9e6d8431bfc5d1de89ab18d80854648282efd6c90e062f73f69"
+  },
+  "attestation_note": "Raw provider attestations are separate private artifacts; no runtime identity fields copied here.",
+  "automatic_retry": false,
+  "bundle_members": [
+    {
+      "bytes": 3729,
+      "path": "execution_contract/COLAB_EXECUTION_PLAN.json",
+      "sha256": "7caac5a3cb5e060c6ca58c76b63de73c79697b0abeef5225ec77cb18cd8f0ffd"
+    },
+    {
+      "bytes": 222,
+      "path": "execution_contract/CURRENT_CAPACITY_PUBLIC.json",
+      "sha256": "456c4aa5d840e246b6efba8b5a3f511f558eeb44112504673a78b624dfe1fe70"
+    },
+    {
+      "bytes": 22376,
+      "path": "execution_contract/FROZEN_INPUT_MEMBERS.json",
+      "sha256": "c64e2facdd61d91e3f78b22fd0669947b93dd45751fc2f32f4fe0bda04de46fc"
+    },
+    {
+      "bytes": 2019,
+      "path": "execution_contract/ROOT_TARGETED_RESULT_REVIEW.json",
+      "sha256": "22b669a3a8df1f6b5fd103965d283dbb847898813ee6a690482602640df49b3e"
+    },
+    {
+      "bytes": 555,
+      "path": "frozen_input/DELTA_V2.json",
+      "sha256": "ae97cf3c383c64358fa160296dbe2ae9d1fac550c61a313fd1c158789152706e"
+    },
+    {
+      "bytes": 4255,
+      "path": "frozen_input/FULL_82_DEPENDENCY_AND_CONFIGURATION_REVIEW_ZH.md",
+      "sha256": "311db2ff0ac4e200c9ed408af0eaebca51669b3cd2790e33026ef5bc67bd09d0"
+    },
+    {
+      "bytes": 24339,
+      "path": "frozen_input/FULL_QUALIFICATION_CONTRACT.json",
+      "sha256": "c10b08d3958c9472056ceede52df066f229d75584e49e31c21690a1efdf4f8a2"
+    },
+    {
+      "bytes": 34807,
+      "path": "frozen_input/MANIFEST.json",
+      "sha256": "424aed11fdaddccb6984f84fc5255b327a385146ee7191fae350b9046c57a99a"
+    },
+    {
+      "bytes": 10223,
+      "path": "frozen_input/candidate/proposals/localization-v2/PROTOCOL.md",
+      "sha256": "7f785054f4d54a5c51d9229a70f6319eb9c773b70d2daaf25dc5f77182cb8ffa"
+    },
+    {
+      "bytes": 8948,
+      "path": "frozen_input/candidate/proposals/localization-v2/TRAINER.md",
+      "sha256": "aff17f9b5e36bab8de8c92412079a0e5cb83655b6e9ba1c76feccac81a0ff450"
+    },
+    {
+      "bytes": 7635,
+      "path": "frozen_input/candidate/proposals/localization-v2/audit_training.py",
+      "sha256": "2a745a7821d65e3b33c0d81a7b383fe2d1924fa8eedc0759fc71c477a835200d"
+    },
+    {
+      "bytes": 7699,
+      "path": "frozen_input/candidate/proposals/localization-v2/capacity.py",
+      "sha256": "f20dffe0929972ea2f7ca19430be3e86f36c8b258fedcd84ecd89e36c395ec3d"
+    },
+    {
+      "bytes": 6767,
+      "path": "frozen_input/candidate/proposals/localization-v2/data.py",
+      "sha256": "0b0676b7ec22cca17b525da25de9c767c2dd06086b177a1de1e201e235952001"
+    },
+    {
+      "bytes": 3749,
+      "path": "frozen_input/candidate/proposals/localization-v2/dependencies.json",
+      "sha256": "e1c30b2349dac31be5b13a76eb1115911088acdc76903858bbf67f4f2480726f"
+    },
+    {
+      "bytes": 9697,
+      "path": "frozen_input/candidate/proposals/localization-v2/episodes.py",
+      "sha256": "adbb0d370c946c8efa883b19b69507d954da878625455a66678552e0d2e2c95b"
+    },
+    {
+      "bytes": 5721,
+      "path": "frozen_input/candidate/proposals/localization-v2/formal_protocol.json",
+      "sha256": "c9a7e3c4f98a131e9fb639832b413e18c00e25ba6f608a0d97c83d728c0a0465"
+    },
+    {
+      "bytes": 11471,
+      "path": "frozen_input/candidate/proposals/localization-v2/models.py",
+      "sha256": "59ddde881490a1c99572e645f9b6ef31b27b8164175934877de2a87430e8d877"
+    },
+    {
+      "bytes": 16208,
+      "path": "frozen_input/candidate/proposals/localization-v2/run_interface.py",
+      "sha256": "dd3f4c109f2f2d23f1b66b8cb21861a5de995f4c632d7286c22d8ff8e24ab684"
+    },
+    {
+      "bytes": 3589,
+      "path": "frozen_input/candidate/proposals/localization-v2/test_capacity.py",
+      "sha256": "6e09cb95672c961f2804a91624d923d6db6179b2e585aa50ebdf22722806fe6c"
+    },
+    {
+      "bytes": 4688,
+      "path": "frozen_input/candidate/proposals/localization-v2/test_episodes.py",
+      "sha256": "dc1dc47e854c86c833b6fa497ec29d9642808b307b2a8b3a3736acdaaeeec4c2"
+    },
+    {
+      "bytes": 17218,
+      "path": "frozen_input/candidate/proposals/localization-v2/train_development.py",
+      "sha256": "4d081f50a9f11c452990c76adab29610c71d20af8c613fa09ef531c32c8b96e0"
+    },
+    {
+      "bytes": 3064,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/BLOB_POLICY_BACKPORT.json",
+      "sha256": "bd0a7e70d16466737c04d71289799b37f29b233411b7c9dedf2424bb9d59abe6"
+    },
+    {
+      "bytes": 10852,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/FORMATTING.json",
+      "sha256": "6e2df53f77f7745019f8be17030a44490dec4ad3384470d6798f00e40d966c6c"
+    },
+    {
+      "bytes": 4650,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/FUNCTIONAL_COMMITS.json",
+      "sha256": "5ea27455015affd2ff1d42f41fe8a99284c277eb4bbd6f3e2ebeb784e9a39ecb"
+    },
+    {
+      "bytes": 2200,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/MANIFEST.json",
+      "sha256": "9207b835b557bf2eb28a1282bcae2b693b12fec0438f0c20edf3cf1eb896e06e"
+    },
+    {
+      "bytes": 3398,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/NATIVE_AUDIT_SUMMARY.json",
+      "sha256": "eed311caf6e3b97ad37a2c4a5d81b815d52c8b984b0d9c4b83a79845db8ff1db"
+    },
+    {
+      "bytes": 1809,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/README.md",
+      "sha256": "33562fd21e3ee5798b5a5937123064643ae21656b7a83daf9704991fe3e83ae0"
+    },
+    {
+      "bytes": 1843158,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/hcsn-trainer-native-evidence.zip",
+      "sha256": "27d4f684ba9df1b9dec5c518377c50f80239d2a3f4998045f88939593fa01bcc"
+    },
+    {
+      "bytes": 3661,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/FOLLOWUP.json",
+      "sha256": "0a922440f147dbe31fcc361125fba398cf72b9d3095b187e6a69290eab84acac"
+    },
+    {
+      "bytes": 27,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stderr",
+      "sha256": "759fd7af152f586b73f3d37a9119feed05e5d57e829207f60045eaeb024935a8"
+    },
+    {
+      "bytes": 167,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stdout.gz",
+      "sha256": "20cc561c07246d1abe73899d17d4d9fcdd90803c8e3f0c09db8a4f6c5d9f0b29"
+    },
+    {
+      "bytes": 7258,
+      "path": "frozen_input/candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/original-ci.log.gz",
+      "sha256": "ba78833564e0bd8d78e197660a70d7470ccd203aabd4075ac669ce72fc059104"
+    },
+    {
+      "bytes": 10923,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/BENCHMARK.md",
+      "sha256": "bcfbeb4174d834115017d23e4921838c401aa741fd49eef2572776ed633bc969"
+    },
+    {
+      "bytes": 11730,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/CURRENT.md",
+      "sha256": "c1df44f2f6fe4dc860926812c3fbe75df2dd5ac354f868d59c42f2ef0c13ee63"
+    },
+    {
+      "bytes": 7173,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/DATASET.md",
+      "sha256": "820da5ac36a1553346a756eedac57aa9928a97e4e8c566ef5ca8beff01359bbd"
+    },
+    {
+      "bytes": 2389,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/EVIDENCE_CHAIN.json",
+      "sha256": "a1aaea6c51a4995e1a29363e0d603c75c7226e8fa2c6467372fbc54e70c37389"
+    },
+    {
+      "bytes": 23128,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/MODEL.md",
+      "sha256": "059a76bd635f95e6dfc467237f25b661859c61c94a09067aeb9165c28924f5ee"
+    },
+    {
+      "bytes": 11058,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/README.md",
+      "sha256": "04c0380de4ed9f0e9f7322962188d5c2fb95aa5d81193216acb4b51fb8468600"
+    },
+    {
+      "bytes": 237,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/__init__.py",
+      "sha256": "bcde159e1a07a1da1df4b22caccae7f974443d34bbd071a6e845791f3e8b4123"
+    },
+    {
+      "bytes": 5232,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/audit_evidence_chain.py",
+      "sha256": "8394d5363a4125df3224eba00067155fbc9397c0f41dfd327e07ec3978f87e11"
+    },
+    {
+      "bytes": 11635,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/benchmark_admission.py",
+      "sha256": "468f53365852f75d18708b504855ac1b5ad8e982fb4d82a6c5f7ee5bac9eabb0"
+    },
+    {
+      "bytes": 7943,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/checkpoint.py",
+      "sha256": "9565cba284f479bbab7c8ee61ca7a5330ddb9a9c4efed7786d92a37f7a93c793"
+    },
+    {
+      "bytes": 12807,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/ci_baseline.json",
+      "sha256": "9788b360050963ea0aee86fb825335fa45cdb4f32e0db60adfdf25812c9c4db2"
+    },
+    {
+      "bytes": 5122,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/contract.py",
+      "sha256": "79e1127dc126fb8ac97ce7542bac2c9d70c71e0fd2d24416f146d4ec82be099e"
+    },
+    {
+      "bytes": 7996,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/encoder.py",
+      "sha256": "8297a3a994e0ff7b97e4d73b4ac92f8bdc8a691dfdf145fc8fcc45be5cad7b18"
+    },
+    {
+      "bytes": 1686,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/error_budget.json",
+      "sha256": "58581f46eaba0381884665b7b7ca7d191a4d026d7b3866622c5da72702649a86"
+    },
+    {
+      "bytes": 7352,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/error_budget.py",
+      "sha256": "0b378dfea9f72cd946f40248c7573bff324db7fff9570b15cab67d9a2cb78b58"
+    },
+    {
+      "bytes": 8061,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/MANIFEST.json",
+      "sha256": "804150071e9142ff7d8ccd883b060522b241d8595622d25fd3e137d219252dec"
+    },
+    {
+      "bytes": 736,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/PUBLICATION_REDACTIONS.json",
+      "sha256": "6cd6c70e369b933b3078883cafb8d73bd383d388062a5a0cec689c0fafcfd511"
+    },
+    {
+      "bytes": 10824,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/README.md",
+      "sha256": "a3ad5479a04cb6e6e97a882c68034461f2af05b9217af8bbea582a420ad7774a"
+    },
+    {
+      "bytes": 6034,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/STATUS.json",
+      "sha256": "162564d02fcbb9eb11ecf775063960bac464014e9b93ae783390e40434d7df0a"
+    },
+    {
+      "bytes": 2625,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/capsule-manifest.json",
+      "sha256": "2bb86739a9fd05d4abd0a4975b76d34fbe08c67561faae2bdf7b77a0174bb053"
+    },
+    {
+      "bytes": 22571,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/error-budget.json",
+      "sha256": "c2609d02dd8fb075ed026ef7e3f719e90717bbdd3627fc354f43a763e52985b5"
+    },
+    {
+      "bytes": 42606,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/qualification.json",
+      "sha256": "201c3a945672c09dce7521369461ccb42dd8dc56f29f24c47e05eb83bdfdd9ae"
+    },
+    {
+      "bytes": 69620,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/source.zip",
+      "sha256": "2573a514e48ccb32a1d1f28823c1f01769360173f16cc4503ace2cd8715b1df9"
+    },
+    {
+      "bytes": 28489,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-002/error-budget.json",
+      "sha256": "a60eac7a37cc6303e5861fb6baf557df45e14416a68d340bbd0fb2cce576331d"
+    },
+    {
+      "bytes": 509,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-read.json",
+      "sha256": "374a04ee7a988616ed1ae065780f00ee3275653bcc9013c14b63850c6a20c774"
+    },
+    {
+      "bytes": 725,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-status.json",
+      "sha256": "d4e0122d746f2029fa5db2ac8e3c7d6f292a43b4032100517305a14da102f2e6"
+    },
+    {
+      "bytes": 60,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.stdout.json",
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    {
+      "bytes": 1293,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/cleanup-diagnostic.json",
+      "sha256": "1ad3147d6e0662b074e7051434bca200fb41f7a8f22f76e7f6ce865440873e8e"
+    },
+    {
+      "bytes": 1474,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-read.json",
+      "sha256": "6e16cb3e535bd07adbfd5fb06f1593b713490064c01902b7f58b7c354c24d797"
+    },
+    {
+      "bytes": 730,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-status.json",
+      "sha256": "6c37c999f34e6c4916b21f0f08120c50eb76c4dfa5e9abd799c339daf6ac7d6d"
+    },
+    {
+      "bytes": 1180,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.stdout.json",
+      "sha256": "464eab4dd7cda66a618555fa628008de3bd834dd7855751f552aed8664c3573f"
+    },
+    {
+      "bytes": 509,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-read.json",
+      "sha256": "6fd3d9e3a708ef190fac7986aaaa8008a772c94683ab777034045f766a00fec7"
+    },
+    {
+      "bytes": 1087,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-start.json",
+      "sha256": "dfa52daa4bd94f2f4ceeb0ca79761cb7485f7e4f537cb78d5b0a8bd3ef32fb7e"
+    },
+    {
+      "bytes": 725,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-status.json",
+      "sha256": "2acb463fd388c7530bdc88ae4f0bd97e81a14c52c5cc9dce1c65423ca2f04d0e"
+    },
+    {
+      "bytes": 60,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.stdout.json",
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    {
+      "bytes": 569,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-read.json",
+      "sha256": "08ddf6446fa47631c403ff8a16cb9f49552b9ba62ea84d01b36d4f371a1067c9"
+    },
+    {
+      "bytes": 1080,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-start.json",
+      "sha256": "f1ebace2db7154cfea05a35556969fa1c888da6f1e82aaeebb55f25203da121b"
+    },
+    {
+      "bytes": 725,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-status.json",
+      "sha256": "24096b6eface3a669fa46698bd66ed6c8c8bb44f766bd87f01c096b9dbb11051"
+    },
+    {
+      "bytes": 80,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.stdout.json",
+      "sha256": "ff98c2bc059e663ea14831761801b6ceb7ecfbb2e71c24b6a7a699e4fa793216"
+    },
+    {
+      "bytes": 2597,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/summary.json",
+      "sha256": "30dcf934c4ed3719649d458c3e048e44d51099c54bf69aa98d1694215268cfac"
+    },
+    {
+      "bytes": 3638,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/capsule-manifest.json",
+      "sha256": "b5f43a05e49301f8b108161c9eb1dfc971d48b14940b23ca63a9ddd37706f4ff"
+    },
+    {
+      "bytes": 29805,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/error-budget.json",
+      "sha256": "8364e156946204e7c6722e2f3b4a3ee5c371803afb53b820abc75b7d6d98841a"
+    },
+    {
+      "bytes": 180,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/execution.json",
+      "sha256": "843b9163768755d4339fcec6b2bf0f87b18814b6f8170f7893578ddf753a4187"
+    },
+    {
+      "bytes": 731,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/process-status.json",
+      "sha256": "e6b71fe9c186e23970f48f80167ee685a5c38f9f714a9763af97468f630df5ab"
+    },
+    {
+      "bytes": 46265,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/qualification.json",
+      "sha256": "e45f7cc610746ca99a8d5dbc0d9904739f409164285b26806495af3a8078d316"
+    },
+    {
+      "bytes": 3482,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source-manifest.json",
+      "sha256": "494b8718e41106d7b80bd8dd1122fe0dbe8bac737a853cb0c400e13e0e163d03"
+    },
+    {
+      "bytes": 99479,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source.zip",
+      "sha256": "353f7c0f50d187adeccbd1fff0638d1a649fe2c547c03ebf23e3fceafa846ff8"
+    },
+    {
+      "bytes": 17014,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/clock-diagnostic.json",
+      "sha256": "d9b1dfd4c09a4b66961b3fb4fab5828725349a60c168fd9dab5e5a6cdce01654"
+    },
+    {
+      "bytes": 152,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/events.jsonl",
+      "sha256": "f944b4c71f8943f82a6e5126631111618ca4b6d8099428b12413cf5c867fb3fb"
+    },
+    {
+      "bytes": 1949,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/locked-spec.json",
+      "sha256": "be3ed4b30aeaca8e8343b1544dead85f22aaf6f2377ddc0b478692c9c1293046"
+    },
+    {
+      "bytes": 10678,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/report.json",
+      "sha256": "0bcffc424762d3c53df6fd3de4fd251cd2f46ab6943a7584bbf66a1b6ce0d84c"
+    },
+    {
+      "bytes": 16722,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/sql-clock-diagnostic.json",
+      "sha256": "8a8b312b5a3c1e3102849aaedfb114cd3e0bcd62646c0a6d0436f52fe63ac36b"
+    },
+    {
+      "bytes": 3975,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/build_worker.py",
+      "sha256": "903a34e8dbee44c585533c97cd35c11fffa3c5cd321cb1ba3b1101ed074b64d5"
+    },
+    {
+      "bytes": 8182,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/worker_template.py",
+      "sha256": "3a40eacde366693ff30db7d1d4e4db7a5a5fc739af5616564f28eb9bf6c78462"
+    },
+    {
+      "bytes": 4745,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_clock_diagnostic.py",
+      "sha256": "8a022a2472be68f92677d9b6d3428f9772d0897bf83e10f9c4e6e613c07b5086"
+    },
+    {
+      "bytes": 4603,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_sql_clock_diagnostic.py",
+      "sha256": "e8f3cbe1fd61848568e669886177c2d6f2f913192f8594ffb3e19ceb1df3040d"
+    },
+    {
+      "bytes": 13356,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/native_publish.py",
+      "sha256": "df754d13a4841d8127881f91e19823715f5c33337ad4f76a36c4c968f561a88d"
+    },
+    {
+      "bytes": 7278,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/finite_renewal.py",
+      "sha256": "6f582ab64695ba676f5d1b4f47ceb39c6b4f8a70cde85eafe21ab3aaaca823de"
+    },
+    {
+      "bytes": 18604,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/localization_smoke.py",
+      "sha256": "99c214040e1c2bd3057fb77641c2b75faad3c3c61d48c27fda33629d1332e372"
+    },
+    {
+      "bytes": 27553,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/network.py",
+      "sha256": "04726551b6d4a53de2eb0daa1d8f5f30d96c7852bcf3ee769220ff584e56a687"
+    },
+    {
+      "bytes": 26112,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/operator.py",
+      "sha256": "40639e14a32cfd91dafa0f98e68a9312554291881afc3bdc6d9c851be5bcc474"
+    },
+    {
+      "bytes": 10216,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/regenerative.py",
+      "sha256": "3c3df0f5fa28796fd3fd18b468a63ed8e66a7984c0ebc133b76d6ec2cc00f863"
+    },
+    {
+      "bytes": 1989,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/research_protocol.json",
+      "sha256": "27c84c4867f3967e2544639ca188fae865768dfc9d6928074062e027ca2a83e8"
+    },
+    {
+      "bytes": 8166,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/run_qualification.py",
+      "sha256": "d84e5fdac31da852f9e4639899dae3e797ee6c0a4e2dd81772d03eff5e43e4c6"
+    },
+    {
+      "bytes": 6889,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_benchmark_admission.py",
+      "sha256": "f5372a17de53d86f39604f79a137cfa2fc0108b1158c04d52f7056b715d01e55"
+    },
+    {
+      "bytes": 4515,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_encoder.py",
+      "sha256": "8f8235398de00aaefef30b92633e189a451c24ed657858220c352e0b6ce66011"
+    },
+    {
+      "bytes": 3149,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_evidence_chain.py",
+      "sha256": "88247e50776c64a97e8a430b2006a28f254b3deb06ea10cbda5584ab144b90a7"
+    },
+    {
+      "bytes": 8131,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_finite_renewal.py",
+      "sha256": "394014c3c8b569af4436619e3c2a846970c282d5a3ff6d7248c1b091e89038aa"
+    },
+    {
+      "bytes": 24930,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_network.py",
+      "sha256": "0ff492b3068cfcb63925d0b986194d8f1cd26ce0672faf48ddbaba07fcb47759"
+    },
+    {
+      "bytes": 28682,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_operator.py",
+      "sha256": "6887878f132ee6a86423f400aaeeac35ff2a96032ac199534e4932fcf3976779"
+    },
+    {
+      "bytes": 4928,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_probability_intervals.py",
+      "sha256": "14aba48940fbc279532a6a081d708f3a42fc3c94bcfeefad2aaaee09ff945ba9"
+    },
+    {
+      "bytes": 11780,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_regenerative.py",
+      "sha256": "2edad1bd5849c646d8a46dd2e8a032203f4b34cdecff64c9fc64e36ba753846e"
+    },
+    {
+      "bytes": 5613,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_trained_posterior_visit.py",
+      "sha256": "0c10283dfa1f80879651a62643afe075792594e891a90212df7ee8b70709ce42"
+    },
+    {
+      "bytes": 5704,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/tests/test_value.py",
+      "sha256": "ce6d57768ca785d656fdcb1ab7c86d7379d16f47a58540044474d40378e2acf9"
+    },
+    {
+      "bytes": 3174,
+      "path": "frozen_input/candidate/qualification/hcsn_differentiable/value.py",
+      "sha256": "59847f1a39e834e2eb927840ee608b5914b7a61c1ebb4be7fce956b1285b8101"
+    },
+    {
+      "bytes": 52044,
+      "path": "scientific_result/RESULT.json",
+      "sha256": "6062c54138ed7bedf2caa37a5129f1cb0c4eaca6fe877f0c262989f4d20ec899"
+    },
+    {
+      "bytes": 13170,
+      "path": "process/stderr.log",
+      "sha256": "c081ad5f0bef20a1b729c49800b3b4af5223a3d6b3d6fef88c28fca3089fbb8a"
+    },
+    {
+      "bytes": 12065,
+      "path": "process/stdout.log",
+      "sha256": "f2c4e0fc71ec305d66de810efd8ee7995e07e850372d6f2ee5eef5b6d5982f92"
+    }
+  ],
+  "dependency_installations": 0,
+  "driver_completed": true,
+  "driver_panel_verified": true,
+  "driver_summary": {
+    "claim_boundary": "Small CPU mechanism fixtures only; no full-parameter-domain, high-resolution fidelity, large-model, hardware-energy, or formal-study claim.",
+    "cpu_interop_threads": 1,
+    "cpu_threads": 1,
+    "deterministic_algorithms": true,
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "formal_fits_started": 0,
+    "old_s81_completion_credit": 0,
+    "process_cpu_seconds": 29.683267575,
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "schema": "hcsn-differentiable-cpu-qualification-v1",
+    "skipped": 0,
+    "source_unchanged": true,
+    "status": "passed",
+    "tests_run": 82,
+    "torch": "2.14.1+cpu",
+    "wall_seconds": 33.348101891000056
+  },
+  "environment": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "packages": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu"
+    },
+    "python": "3.13.18",
+    "system": "Linux"
+  },
+  "execution_device": "process_local_cpu",
+  "finished_at_utc": "2027-01-01T12:20:12.758058+00:00",
+  "first_failed_test": null,
+  "first_failure": null,
+  "frozen_input_files": 103,
+  "input_files": [
+    {
+      "bytes": 10223,
+      "path": "candidate/proposals/localization-v2/PROTOCOL.md",
+      "sha256": "7f785054f4d54a5c51d9229a70f6319eb9c773b70d2daaf25dc5f77182cb8ffa"
+    },
+    {
+      "bytes": 8948,
+      "path": "candidate/proposals/localization-v2/TRAINER.md",
+      "sha256": "aff17f9b5e36bab8de8c92412079a0e5cb83655b6e9ba1c76feccac81a0ff450"
+    },
+    {
+      "bytes": 7635,
+      "path": "candidate/proposals/localization-v2/audit_training.py",
+      "sha256": "2a745a7821d65e3b33c0d81a7b383fe2d1924fa8eedc0759fc71c477a835200d"
+    },
+    {
+      "bytes": 7699,
+      "path": "candidate/proposals/localization-v2/capacity.py",
+      "sha256": "f20dffe0929972ea2f7ca19430be3e86f36c8b258fedcd84ecd89e36c395ec3d"
+    },
+    {
+      "bytes": 6767,
+      "path": "candidate/proposals/localization-v2/data.py",
+      "sha256": "0b0676b7ec22cca17b525da25de9c767c2dd06086b177a1de1e201e235952001"
+    },
+    {
+      "bytes": 3749,
+      "path": "candidate/proposals/localization-v2/dependencies.json",
+      "sha256": "e1c30b2349dac31be5b13a76eb1115911088acdc76903858bbf67f4f2480726f"
+    },
+    {
+      "bytes": 9697,
+      "path": "candidate/proposals/localization-v2/episodes.py",
+      "sha256": "adbb0d370c946c8efa883b19b69507d954da878625455a66678552e0d2e2c95b"
+    },
+    {
+      "bytes": 5721,
+      "path": "candidate/proposals/localization-v2/formal_protocol.json",
+      "sha256": "c9a7e3c4f98a131e9fb639832b413e18c00e25ba6f608a0d97c83d728c0a0465"
+    },
+    {
+      "bytes": 11471,
+      "path": "candidate/proposals/localization-v2/models.py",
+      "sha256": "59ddde881490a1c99572e645f9b6ef31b27b8164175934877de2a87430e8d877"
+    },
+    {
+      "bytes": 16208,
+      "path": "candidate/proposals/localization-v2/run_interface.py",
+      "sha256": "dd3f4c109f2f2d23f1b66b8cb21861a5de995f4c632d7286c22d8ff8e24ab684"
+    },
+    {
+      "bytes": 3589,
+      "path": "candidate/proposals/localization-v2/test_capacity.py",
+      "sha256": "6e09cb95672c961f2804a91624d923d6db6179b2e585aa50ebdf22722806fe6c"
+    },
+    {
+      "bytes": 4688,
+      "path": "candidate/proposals/localization-v2/test_episodes.py",
+      "sha256": "dc1dc47e854c86c833b6fa497ec29d9642808b307b2a8b3a3736acdaaeeec4c2"
+    },
+    {
+      "bytes": 17218,
+      "path": "candidate/proposals/localization-v2/train_development.py",
+      "sha256": "4d081f50a9f11c452990c76adab29610c71d20af8c613fa09ef531c32c8b96e0"
+    },
+    {
+      "bytes": 3064,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/BLOB_POLICY_BACKPORT.json",
+      "sha256": "bd0a7e70d16466737c04d71289799b37f29b233411b7c9dedf2424bb9d59abe6"
+    },
+    {
+      "bytes": 10852,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/FORMATTING.json",
+      "sha256": "6e2df53f77f7745019f8be17030a44490dec4ad3384470d6798f00e40d966c6c"
+    },
+    {
+      "bytes": 4650,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/FUNCTIONAL_COMMITS.json",
+      "sha256": "5ea27455015affd2ff1d42f41fe8a99284c277eb4bbd6f3e2ebeb784e9a39ecb"
+    },
+    {
+      "bytes": 2200,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/MANIFEST.json",
+      "sha256": "9207b835b557bf2eb28a1282bcae2b693b12fec0438f0c20edf3cf1eb896e06e"
+    },
+    {
+      "bytes": 3398,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/NATIVE_AUDIT_SUMMARY.json",
+      "sha256": "eed311caf6e3b97ad37a2c4a5d81b815d52c8b984b0d9c4b83a79845db8ff1db"
+    },
+    {
+      "bytes": 1809,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/README.md",
+      "sha256": "33562fd21e3ee5798b5a5937123064643ae21656b7a83daf9704991fe3e83ae0"
+    },
+    {
+      "bytes": 1843158,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/hcsn-trainer-native-evidence.zip",
+      "sha256": "27d4f684ba9df1b9dec5c518377c50f80239d2a3f4998045f88939593fa01bcc"
+    },
+    {
+      "bytes": 3661,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/FOLLOWUP.json",
+      "sha256": "0a922440f147dbe31fcc361125fba398cf72b9d3095b187e6a69290eab84acac"
+    },
+    {
+      "bytes": 27,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stderr",
+      "sha256": "759fd7af152f586b73f3d37a9119feed05e5d57e829207f60045eaeb024935a8"
+    },
+    {
+      "bytes": 167,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stdout.gz",
+      "sha256": "20cc561c07246d1abe73899d17d4d9fcdd90803c8e3f0c09db8a4f6c5d9f0b29"
+    },
+    {
+      "bytes": 7258,
+      "path": "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/original-ci.log.gz",
+      "sha256": "ba78833564e0bd8d78e197660a70d7470ccd203aabd4075ac669ce72fc059104"
+    },
+    {
+      "bytes": 10923,
+      "path": "candidate/qualification/hcsn_differentiable/BENCHMARK.md",
+      "sha256": "bcfbeb4174d834115017d23e4921838c401aa741fd49eef2572776ed633bc969"
+    },
+    {
+      "bytes": 11730,
+      "path": "candidate/qualification/hcsn_differentiable/CURRENT.md",
+      "sha256": "c1df44f2f6fe4dc860926812c3fbe75df2dd5ac354f868d59c42f2ef0c13ee63"
+    },
+    {
+      "bytes": 7173,
+      "path": "candidate/qualification/hcsn_differentiable/DATASET.md",
+      "sha256": "820da5ac36a1553346a756eedac57aa9928a97e4e8c566ef5ca8beff01359bbd"
+    },
+    {
+      "bytes": 2389,
+      "path": "candidate/qualification/hcsn_differentiable/EVIDENCE_CHAIN.json",
+      "sha256": "a1aaea6c51a4995e1a29363e0d603c75c7226e8fa2c6467372fbc54e70c37389"
+    },
+    {
+      "bytes": 23128,
+      "path": "candidate/qualification/hcsn_differentiable/MODEL.md",
+      "sha256": "059a76bd635f95e6dfc467237f25b661859c61c94a09067aeb9165c28924f5ee"
+    },
+    {
+      "bytes": 11058,
+      "path": "candidate/qualification/hcsn_differentiable/README.md",
+      "sha256": "04c0380de4ed9f0e9f7322962188d5c2fb95aa5d81193216acb4b51fb8468600"
+    },
+    {
+      "bytes": 237,
+      "path": "candidate/qualification/hcsn_differentiable/__init__.py",
+      "sha256": "bcde159e1a07a1da1df4b22caccae7f974443d34bbd071a6e845791f3e8b4123"
+    },
+    {
+      "bytes": 5232,
+      "path": "candidate/qualification/hcsn_differentiable/audit_evidence_chain.py",
+      "sha256": "8394d5363a4125df3224eba00067155fbc9397c0f41dfd327e07ec3978f87e11"
+    },
+    {
+      "bytes": 11635,
+      "path": "candidate/qualification/hcsn_differentiable/benchmark_admission.py",
+      "sha256": "468f53365852f75d18708b504855ac1b5ad8e982fb4d82a6c5f7ee5bac9eabb0"
+    },
+    {
+      "bytes": 7943,
+      "path": "candidate/qualification/hcsn_differentiable/checkpoint.py",
+      "sha256": "9565cba284f479bbab7c8ee61ca7a5330ddb9a9c4efed7786d92a37f7a93c793"
+    },
+    {
+      "bytes": 12807,
+      "path": "candidate/qualification/hcsn_differentiable/ci_baseline.json",
+      "sha256": "9788b360050963ea0aee86fb825335fa45cdb4f32e0db60adfdf25812c9c4db2"
+    },
+    {
+      "bytes": 5122,
+      "path": "candidate/qualification/hcsn_differentiable/contract.py",
+      "sha256": "79e1127dc126fb8ac97ce7542bac2c9d70c71e0fd2d24416f146d4ec82be099e"
+    },
+    {
+      "bytes": 7996,
+      "path": "candidate/qualification/hcsn_differentiable/encoder.py",
+      "sha256": "8297a3a994e0ff7b97e4d73b4ac92f8bdc8a691dfdf145fc8fcc45be5cad7b18"
+    },
+    {
+      "bytes": 1686,
+      "path": "candidate/qualification/hcsn_differentiable/error_budget.json",
+      "sha256": "58581f46eaba0381884665b7b7ca7d191a4d026d7b3866622c5da72702649a86"
+    },
+    {
+      "bytes": 7352,
+      "path": "candidate/qualification/hcsn_differentiable/error_budget.py",
+      "sha256": "0b378dfea9f72cd946f40248c7573bff324db7fff9570b15cab67d9a2cb78b58"
+    },
+    {
+      "bytes": 8061,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/MANIFEST.json",
+      "sha256": "804150071e9142ff7d8ccd883b060522b241d8595622d25fd3e137d219252dec"
+    },
+    {
+      "bytes": 736,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/PUBLICATION_REDACTIONS.json",
+      "sha256": "6cd6c70e369b933b3078883cafb8d73bd383d388062a5a0cec689c0fafcfd511"
+    },
+    {
+      "bytes": 10824,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/README.md",
+      "sha256": "a3ad5479a04cb6e6e97a882c68034461f2af05b9217af8bbea582a420ad7774a"
+    },
+    {
+      "bytes": 6034,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/STATUS.json",
+      "sha256": "162564d02fcbb9eb11ecf775063960bac464014e9b93ae783390e40434d7df0a"
+    },
+    {
+      "bytes": 2625,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/capsule-manifest.json",
+      "sha256": "2bb86739a9fd05d4abd0a4975b76d34fbe08c67561faae2bdf7b77a0174bb053"
+    },
+    {
+      "bytes": 22571,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/error-budget.json",
+      "sha256": "c2609d02dd8fb075ed026ef7e3f719e90717bbdd3627fc354f43a763e52985b5"
+    },
+    {
+      "bytes": 42606,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/qualification.json",
+      "sha256": "201c3a945672c09dce7521369461ccb42dd8dc56f29f24c47e05eb83bdfdd9ae"
+    },
+    {
+      "bytes": 69620,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/source.zip",
+      "sha256": "2573a514e48ccb32a1d1f28823c1f01769360173f16cc4503ace2cd8715b1df9"
+    },
+    {
+      "bytes": 28489,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-002/error-budget.json",
+      "sha256": "a60eac7a37cc6303e5861fb6baf557df45e14416a68d340bbd0fb2cce576331d"
+    },
+    {
+      "bytes": 509,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-read.json",
+      "sha256": "374a04ee7a988616ed1ae065780f00ee3275653bcc9013c14b63850c6a20c774"
+    },
+    {
+      "bytes": 725,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-status.json",
+      "sha256": "d4e0122d746f2029fa5db2ac8e3c7d6f292a43b4032100517305a14da102f2e6"
+    },
+    {
+      "bytes": 60,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.stdout.json",
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    {
+      "bytes": 1293,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/cleanup-diagnostic.json",
+      "sha256": "1ad3147d6e0662b074e7051434bca200fb41f7a8f22f76e7f6ce865440873e8e"
+    },
+    {
+      "bytes": 1474,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-read.json",
+      "sha256": "6e16cb3e535bd07adbfd5fb06f1593b713490064c01902b7f58b7c354c24d797"
+    },
+    {
+      "bytes": 730,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-status.json",
+      "sha256": "6c37c999f34e6c4916b21f0f08120c50eb76c4dfa5e9abd799c339daf6ac7d6d"
+    },
+    {
+      "bytes": 1180,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.stdout.json",
+      "sha256": "464eab4dd7cda66a618555fa628008de3bd834dd7855751f552aed8664c3573f"
+    },
+    {
+      "bytes": 509,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-read.json",
+      "sha256": "6fd3d9e3a708ef190fac7986aaaa8008a772c94683ab777034045f766a00fec7"
+    },
+    {
+      "bytes": 1087,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-start.json",
+      "sha256": "dfa52daa4bd94f2f4ceeb0ca79761cb7485f7e4f537cb78d5b0a8bd3ef32fb7e"
+    },
+    {
+      "bytes": 725,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-status.json",
+      "sha256": "2acb463fd388c7530bdc88ae4f0bd97e81a14c52c5cc9dce1c65423ca2f04d0e"
+    },
+    {
+      "bytes": 60,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.stdout.json",
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    {
+      "bytes": 569,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-read.json",
+      "sha256": "08ddf6446fa47631c403ff8a16cb9f49552b9ba62ea84d01b36d4f371a1067c9"
+    },
+    {
+      "bytes": 1080,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-start.json",
+      "sha256": "f1ebace2db7154cfea05a35556969fa1c888da6f1e82aaeebb55f25203da121b"
+    },
+    {
+      "bytes": 725,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-status.json",
+      "sha256": "24096b6eface3a669fa46698bd66ed6c8c8bb44f766bd87f01c096b9dbb11051"
+    },
+    {
+      "bytes": 80,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.stdout.json",
+      "sha256": "ff98c2bc059e663ea14831761801b6ceb7ecfbb2e71c24b6a7a699e4fa793216"
+    },
+    {
+      "bytes": 2597,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/summary.json",
+      "sha256": "30dcf934c4ed3719649d458c3e048e44d51099c54bf69aa98d1694215268cfac"
+    },
+    {
+      "bytes": 3638,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/capsule-manifest.json",
+      "sha256": "b5f43a05e49301f8b108161c9eb1dfc971d48b14940b23ca63a9ddd37706f4ff"
+    },
+    {
+      "bytes": 29805,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/error-budget.json",
+      "sha256": "8364e156946204e7c6722e2f3b4a3ee5c371803afb53b820abc75b7d6d98841a"
+    },
+    {
+      "bytes": 180,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/execution.json",
+      "sha256": "843b9163768755d4339fcec6b2bf0f87b18814b6f8170f7893578ddf753a4187"
+    },
+    {
+      "bytes": 731,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/process-status.json",
+      "sha256": "e6b71fe9c186e23970f48f80167ee685a5c38f9f714a9763af97468f630df5ab"
+    },
+    {
+      "bytes": 46265,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/qualification.json",
+      "sha256": "e45f7cc610746ca99a8d5dbc0d9904739f409164285b26806495af3a8078d316"
+    },
+    {
+      "bytes": 3482,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source-manifest.json",
+      "sha256": "494b8718e41106d7b80bd8dd1122fe0dbe8bac737a853cb0c400e13e0e163d03"
+    },
+    {
+      "bytes": 99479,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source.zip",
+      "sha256": "353f7c0f50d187adeccbd1fff0638d1a649fe2c547c03ebf23e3fceafa846ff8"
+    },
+    {
+      "bytes": 17014,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/clock-diagnostic.json",
+      "sha256": "d9b1dfd4c09a4b66961b3fb4fab5828725349a60c168fd9dab5e5a6cdce01654"
+    },
+    {
+      "bytes": 152,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/events.jsonl",
+      "sha256": "f944b4c71f8943f82a6e5126631111618ca4b6d8099428b12413cf5c867fb3fb"
+    },
+    {
+      "bytes": 1949,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/locked-spec.json",
+      "sha256": "be3ed4b30aeaca8e8343b1544dead85f22aaf6f2377ddc0b478692c9c1293046"
+    },
+    {
+      "bytes": 10678,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/report.json",
+      "sha256": "0bcffc424762d3c53df6fd3de4fd251cd2f46ab6943a7584bbf66a1b6ce0d84c"
+    },
+    {
+      "bytes": 16722,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/sql-clock-diagnostic.json",
+      "sha256": "8a8b312b5a3c1e3102849aaedfb114cd3e0bcd62646c0a6d0436f52fe63ac36b"
+    },
+    {
+      "bytes": 3975,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/build_worker.py",
+      "sha256": "903a34e8dbee44c585533c97cd35c11fffa3c5cd321cb1ba3b1101ed074b64d5"
+    },
+    {
+      "bytes": 8182,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/worker_template.py",
+      "sha256": "3a40eacde366693ff30db7d1d4e4db7a5a5fc739af5616564f28eb9bf6c78462"
+    },
+    {
+      "bytes": 4745,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_clock_diagnostic.py",
+      "sha256": "8a022a2472be68f92677d9b6d3428f9772d0897bf83e10f9c4e6e613c07b5086"
+    },
+    {
+      "bytes": 4603,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_sql_clock_diagnostic.py",
+      "sha256": "e8f3cbe1fd61848568e669886177c2d6f2f913192f8594ffb3e19ceb1df3040d"
+    },
+    {
+      "bytes": 13356,
+      "path": "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/native_publish.py",
+      "sha256": "df754d13a4841d8127881f91e19823715f5c33337ad4f76a36c4c968f561a88d"
+    },
+    {
+      "bytes": 7278,
+      "path": "candidate/qualification/hcsn_differentiable/finite_renewal.py",
+      "sha256": "6f582ab64695ba676f5d1b4f47ceb39c6b4f8a70cde85eafe21ab3aaaca823de"
+    },
+    {
+      "bytes": 18604,
+      "path": "candidate/qualification/hcsn_differentiable/localization_smoke.py",
+      "sha256": "99c214040e1c2bd3057fb77641c2b75faad3c3c61d48c27fda33629d1332e372"
+    },
+    {
+      "bytes": 27553,
+      "path": "candidate/qualification/hcsn_differentiable/network.py",
+      "sha256": "04726551b6d4a53de2eb0daa1d8f5f30d96c7852bcf3ee769220ff584e56a687"
+    },
+    {
+      "bytes": 26112,
+      "path": "candidate/qualification/hcsn_differentiable/operator.py",
+      "sha256": "40639e14a32cfd91dafa0f98e68a9312554291881afc3bdc6d9c851be5bcc474"
+    },
+    {
+      "bytes": 10216,
+      "path": "candidate/qualification/hcsn_differentiable/regenerative.py",
+      "sha256": "3c3df0f5fa28796fd3fd18b468a63ed8e66a7984c0ebc133b76d6ec2cc00f863"
+    },
+    {
+      "bytes": 1989,
+      "path": "candidate/qualification/hcsn_differentiable/research_protocol.json",
+      "sha256": "27c84c4867f3967e2544639ca188fae865768dfc9d6928074062e027ca2a83e8"
+    },
+    {
+      "bytes": 8166,
+      "path": "candidate/qualification/hcsn_differentiable/run_qualification.py",
+      "sha256": "d84e5fdac31da852f9e4639899dae3e797ee6c0a4e2dd81772d03eff5e43e4c6"
+    },
+    {
+      "bytes": 6889,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_benchmark_admission.py",
+      "sha256": "f5372a17de53d86f39604f79a137cfa2fc0108b1158c04d52f7056b715d01e55"
+    },
+    {
+      "bytes": 4515,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_encoder.py",
+      "sha256": "8f8235398de00aaefef30b92633e189a451c24ed657858220c352e0b6ce66011"
+    },
+    {
+      "bytes": 3149,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_evidence_chain.py",
+      "sha256": "88247e50776c64a97e8a430b2006a28f254b3deb06ea10cbda5584ab144b90a7"
+    },
+    {
+      "bytes": 8131,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_finite_renewal.py",
+      "sha256": "394014c3c8b569af4436619e3c2a846970c282d5a3ff6d7248c1b091e89038aa"
+    },
+    {
+      "bytes": 24930,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_network.py",
+      "sha256": "0ff492b3068cfcb63925d0b986194d8f1cd26ce0672faf48ddbaba07fcb47759"
+    },
+    {
+      "bytes": 28682,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_operator.py",
+      "sha256": "6887878f132ee6a86423f400aaeeac35ff2a96032ac199534e4932fcf3976779"
+    },
+    {
+      "bytes": 4928,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_probability_intervals.py",
+      "sha256": "14aba48940fbc279532a6a081d708f3a42fc3c94bcfeefad2aaaee09ff945ba9"
+    },
+    {
+      "bytes": 11780,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_regenerative.py",
+      "sha256": "2edad1bd5849c646d8a46dd2e8a032203f4b34cdecff64c9fc64e36ba753846e"
+    },
+    {
+      "bytes": 5613,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_trained_posterior_visit.py",
+      "sha256": "0c10283dfa1f80879651a62643afe075792594e891a90212df7ee8b70709ce42"
+    },
+    {
+      "bytes": 5704,
+      "path": "candidate/qualification/hcsn_differentiable/tests/test_value.py",
+      "sha256": "ce6d57768ca785d656fdcb1ab7c86d7379d16f47a58540044474d40378e2acf9"
+    },
+    {
+      "bytes": 3174,
+      "path": "candidate/qualification/hcsn_differentiable/value.py",
+      "sha256": "59847f1a39e834e2eb927840ee608b5914b7a61c1ebb4be7fce956b1285b8101"
+    },
+    {
+      "bytes": 24339,
+      "path": "FULL_QUALIFICATION_CONTRACT.json",
+      "sha256": "c10b08d3958c9472056ceede52df066f229d75584e49e31c21690a1efdf4f8a2"
+    },
+    {
+      "bytes": 4255,
+      "path": "FULL_82_DEPENDENCY_AND_CONFIGURATION_REVIEW_ZH.md",
+      "sha256": "311db2ff0ac4e200c9ed408af0eaebca51669b3cd2790e33026ef5bc67bd09d0"
+    },
+    {
+      "bytes": 555,
+      "path": "DELTA_V2.json",
+      "sha256": "ae97cf3c383c64358fa160296dbe2ae9d1fac550c61a313fd1c158789152706e"
+    },
+    {
+      "bytes": 34807,
+      "path": "MANIFEST.json",
+      "sha256": "424aed11fdaddccb6984f84fc5255b327a385146ee7191fae350b9046c57a99a"
+    }
+  ],
+  "input_manifest_sha256": "424aed11fdaddccb6984f84fc5255b327a385146ee7191fae350b9046c57a99a",
+  "invocation_note": "Runtime Python and -B select the environment and suppress bytecode; original runner module, arguments, tests and thresholds unchanged.",
+  "original_command": [
+    "python",
+    "-m",
+    "qualification.hcsn_differentiable.run_qualification",
+    "--output",
+    "../result/RESULT.json",
+    "--threads",
+    "1"
+  ],
+  "original_contract_gates": {
+    "errors": true,
+    "every_record_outcome": true,
+    "exact_test_id_set": true,
+    "exit_code": true,
+    "expected_failures": true,
+    "failures": true,
+    "formal_training_zero": true,
+    "no_timeout_or_output_overrun": true,
+    "runner_source_unchanged": true,
+    "runner_status": true,
+    "single_invocation_reaped": true,
+    "skipped": true,
+    "test_record_count": true,
+    "tests_run": true,
+    "threads": true,
+    "unique_test_ids": true
+  },
+  "private_input_attestation_raw_identity": {
+    "bytes": 985,
+    "sha256": "dd0e2893ff7c6a14ec462ccfda54dc163a79624be7c8462812b1dabdffdc8a49"
+  },
+  "process_reaped": true,
+  "provider_job_timeout_seconds": 600,
+  "qualification_entry_invocations": 1,
+  "raw_owned_work_bytes": 2967187,
+  "request_id": "hcsn-f7fe-c34-full82-colab-v2",
+  "requested_provider": "colab",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "result": {
+    "bytes": 52044,
+    "sha256": "6062c54138ed7bedf2caa37a5129f1cb0c4eaca6fe877f0c262989f4d20ec899"
+  },
+  "returncode": 0,
+  "root_targeted_result_review_sha256": "22b669a3a8df1f6b5fd103965d283dbb847898813ee6a690482602640df49b3e",
+  "schema": "hepta.hcsn.c34-full82-colab-execution.v2",
+  "science_elapsed_seconds": 34.60800796299998,
+  "science_wall_limit_seconds": 540,
+  "scientific_output_files": 1,
+  "source_hash_gate_passed": true,
+  "source_hashes_after": {
+    "DELTA_V2.json": {
+      "bytes": 555,
+      "sha256": "ae97cf3c383c64358fa160296dbe2ae9d1fac550c61a313fd1c158789152706e"
+    },
+    "FULL_82_DEPENDENCY_AND_CONFIGURATION_REVIEW_ZH.md": {
+      "bytes": 4255,
+      "sha256": "311db2ff0ac4e200c9ed408af0eaebca51669b3cd2790e33026ef5bc67bd09d0"
+    },
+    "FULL_QUALIFICATION_CONTRACT.json": {
+      "bytes": 24339,
+      "sha256": "c10b08d3958c9472056ceede52df066f229d75584e49e31c21690a1efdf4f8a2"
+    },
+    "MANIFEST.json": {
+      "bytes": 34807,
+      "sha256": "424aed11fdaddccb6984f84fc5255b327a385146ee7191fae350b9046c57a99a"
+    },
+    "candidate/proposals/localization-v2/PROTOCOL.md": {
+      "bytes": 10223,
+      "sha256": "7f785054f4d54a5c51d9229a70f6319eb9c773b70d2daaf25dc5f77182cb8ffa"
+    },
+    "candidate/proposals/localization-v2/TRAINER.md": {
+      "bytes": 8948,
+      "sha256": "aff17f9b5e36bab8de8c92412079a0e5cb83655b6e9ba1c76feccac81a0ff450"
+    },
+    "candidate/proposals/localization-v2/audit_training.py": {
+      "bytes": 7635,
+      "sha256": "2a745a7821d65e3b33c0d81a7b383fe2d1924fa8eedc0759fc71c477a835200d"
+    },
+    "candidate/proposals/localization-v2/capacity.py": {
+      "bytes": 7699,
+      "sha256": "f20dffe0929972ea2f7ca19430be3e86f36c8b258fedcd84ecd89e36c395ec3d"
+    },
+    "candidate/proposals/localization-v2/data.py": {
+      "bytes": 6767,
+      "sha256": "0b0676b7ec22cca17b525da25de9c767c2dd06086b177a1de1e201e235952001"
+    },
+    "candidate/proposals/localization-v2/dependencies.json": {
+      "bytes": 3749,
+      "sha256": "e1c30b2349dac31be5b13a76eb1115911088acdc76903858bbf67f4f2480726f"
+    },
+    "candidate/proposals/localization-v2/episodes.py": {
+      "bytes": 9697,
+      "sha256": "adbb0d370c946c8efa883b19b69507d954da878625455a66678552e0d2e2c95b"
+    },
+    "candidate/proposals/localization-v2/formal_protocol.json": {
+      "bytes": 5721,
+      "sha256": "c9a7e3c4f98a131e9fb639832b413e18c00e25ba6f608a0d97c83d728c0a0465"
+    },
+    "candidate/proposals/localization-v2/models.py": {
+      "bytes": 11471,
+      "sha256": "59ddde881490a1c99572e645f9b6ef31b27b8164175934877de2a87430e8d877"
+    },
+    "candidate/proposals/localization-v2/run_interface.py": {
+      "bytes": 16208,
+      "sha256": "dd3f4c109f2f2d23f1b66b8cb21861a5de995f4c632d7286c22d8ff8e24ab684"
+    },
+    "candidate/proposals/localization-v2/test_capacity.py": {
+      "bytes": 3589,
+      "sha256": "6e09cb95672c961f2804a91624d923d6db6179b2e585aa50ebdf22722806fe6c"
+    },
+    "candidate/proposals/localization-v2/test_episodes.py": {
+      "bytes": 4688,
+      "sha256": "dc1dc47e854c86c833b6fa497ec29d9642808b307b2a8b3a3736acdaaeeec4c2"
+    },
+    "candidate/proposals/localization-v2/train_development.py": {
+      "bytes": 17218,
+      "sha256": "4d081f50a9f11c452990c76adab29610c71d20af8c613fa09ef531c32c8b96e0"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/BLOB_POLICY_BACKPORT.json": {
+      "bytes": 3064,
+      "sha256": "bd0a7e70d16466737c04d71289799b37f29b233411b7c9dedf2424bb9d59abe6"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/FORMATTING.json": {
+      "bytes": 10852,
+      "sha256": "6e2df53f77f7745019f8be17030a44490dec4ad3384470d6798f00e40d966c6c"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/FUNCTIONAL_COMMITS.json": {
+      "bytes": 4650,
+      "sha256": "5ea27455015affd2ff1d42f41fe8a99284c277eb4bbd6f3e2ebeb784e9a39ecb"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/MANIFEST.json": {
+      "bytes": 2200,
+      "sha256": "9207b835b557bf2eb28a1282bcae2b693b12fec0438f0c20edf3cf1eb896e06e"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/NATIVE_AUDIT_SUMMARY.json": {
+      "bytes": 3398,
+      "sha256": "eed311caf6e3b97ad37a2c4a5d81b815d52c8b984b0d9c4b83a79845db8ff1db"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/README.md": {
+      "bytes": 1809,
+      "sha256": "33562fd21e3ee5798b5a5937123064643ae21656b7a83daf9704991fe3e83ae0"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/hcsn-trainer-native-evidence.zip": {
+      "bytes": 1843158,
+      "sha256": "27d4f684ba9df1b9dec5c518377c50f80239d2a3f4998045f88939593fa01bcc"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/FOLLOWUP.json": {
+      "bytes": 3661,
+      "sha256": "0a922440f147dbe31fcc361125fba398cf72b9d3095b187e6a69290eab84acac"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stderr": {
+      "bytes": 27,
+      "sha256": "759fd7af152f586b73f3d37a9119feed05e5d57e829207f60045eaeb024935a8"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stdout.gz": {
+      "bytes": 167,
+      "sha256": "20cc561c07246d1abe73899d17d4d9fcdd90803c8e3f0c09db8a4f6c5d9f0b29"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/original-ci.log.gz": {
+      "bytes": 7258,
+      "sha256": "ba78833564e0bd8d78e197660a70d7470ccd203aabd4075ac669ce72fc059104"
+    },
+    "candidate/qualification/hcsn_differentiable/BENCHMARK.md": {
+      "bytes": 10923,
+      "sha256": "bcfbeb4174d834115017d23e4921838c401aa741fd49eef2572776ed633bc969"
+    },
+    "candidate/qualification/hcsn_differentiable/CURRENT.md": {
+      "bytes": 11730,
+      "sha256": "c1df44f2f6fe4dc860926812c3fbe75df2dd5ac354f868d59c42f2ef0c13ee63"
+    },
+    "candidate/qualification/hcsn_differentiable/DATASET.md": {
+      "bytes": 7173,
+      "sha256": "820da5ac36a1553346a756eedac57aa9928a97e4e8c566ef5ca8beff01359bbd"
+    },
+    "candidate/qualification/hcsn_differentiable/EVIDENCE_CHAIN.json": {
+      "bytes": 2389,
+      "sha256": "a1aaea6c51a4995e1a29363e0d603c75c7226e8fa2c6467372fbc54e70c37389"
+    },
+    "candidate/qualification/hcsn_differentiable/MODEL.md": {
+      "bytes": 23128,
+      "sha256": "059a76bd635f95e6dfc467237f25b661859c61c94a09067aeb9165c28924f5ee"
+    },
+    "candidate/qualification/hcsn_differentiable/README.md": {
+      "bytes": 11058,
+      "sha256": "04c0380de4ed9f0e9f7322962188d5c2fb95aa5d81193216acb4b51fb8468600"
+    },
+    "candidate/qualification/hcsn_differentiable/__init__.py": {
+      "bytes": 237,
+      "sha256": "bcde159e1a07a1da1df4b22caccae7f974443d34bbd071a6e845791f3e8b4123"
+    },
+    "candidate/qualification/hcsn_differentiable/audit_evidence_chain.py": {
+      "bytes": 5232,
+      "sha256": "8394d5363a4125df3224eba00067155fbc9397c0f41dfd327e07ec3978f87e11"
+    },
+    "candidate/qualification/hcsn_differentiable/benchmark_admission.py": {
+      "bytes": 11635,
+      "sha256": "468f53365852f75d18708b504855ac1b5ad8e982fb4d82a6c5f7ee5bac9eabb0"
+    },
+    "candidate/qualification/hcsn_differentiable/checkpoint.py": {
+      "bytes": 7943,
+      "sha256": "9565cba284f479bbab7c8ee61ca7a5330ddb9a9c4efed7786d92a37f7a93c793"
+    },
+    "candidate/qualification/hcsn_differentiable/ci_baseline.json": {
+      "bytes": 12807,
+      "sha256": "9788b360050963ea0aee86fb825335fa45cdb4f32e0db60adfdf25812c9c4db2"
+    },
+    "candidate/qualification/hcsn_differentiable/contract.py": {
+      "bytes": 5122,
+      "sha256": "79e1127dc126fb8ac97ce7542bac2c9d70c71e0fd2d24416f146d4ec82be099e"
+    },
+    "candidate/qualification/hcsn_differentiable/encoder.py": {
+      "bytes": 7996,
+      "sha256": "8297a3a994e0ff7b97e4d73b4ac92f8bdc8a691dfdf145fc8fcc45be5cad7b18"
+    },
+    "candidate/qualification/hcsn_differentiable/error_budget.json": {
+      "bytes": 1686,
+      "sha256": "58581f46eaba0381884665b7b7ca7d191a4d026d7b3866622c5da72702649a86"
+    },
+    "candidate/qualification/hcsn_differentiable/error_budget.py": {
+      "bytes": 7352,
+      "sha256": "0b378dfea9f72cd946f40248c7573bff324db7fff9570b15cab67d9a2cb78b58"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/MANIFEST.json": {
+      "bytes": 8061,
+      "sha256": "804150071e9142ff7d8ccd883b060522b241d8595622d25fd3e137d219252dec"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/PUBLICATION_REDACTIONS.json": {
+      "bytes": 736,
+      "sha256": "6cd6c70e369b933b3078883cafb8d73bd383d388062a5a0cec689c0fafcfd511"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/README.md": {
+      "bytes": 10824,
+      "sha256": "a3ad5479a04cb6e6e97a882c68034461f2af05b9217af8bbea582a420ad7774a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/STATUS.json": {
+      "bytes": 6034,
+      "sha256": "162564d02fcbb9eb11ecf775063960bac464014e9b93ae783390e40434d7df0a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/capsule-manifest.json": {
+      "bytes": 2625,
+      "sha256": "2bb86739a9fd05d4abd0a4975b76d34fbe08c67561faae2bdf7b77a0174bb053"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/error-budget.json": {
+      "bytes": 22571,
+      "sha256": "c2609d02dd8fb075ed026ef7e3f719e90717bbdd3627fc354f43a763e52985b5"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/qualification.json": {
+      "bytes": 42606,
+      "sha256": "201c3a945672c09dce7521369461ccb42dd8dc56f29f24c47e05eb83bdfdd9ae"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/source.zip": {
+      "bytes": 69620,
+      "sha256": "2573a514e48ccb32a1d1f28823c1f01769360173f16cc4503ace2cd8715b1df9"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-002/error-budget.json": {
+      "bytes": 28489,
+      "sha256": "a60eac7a37cc6303e5861fb6baf557df45e14416a68d340bbd0fb2cce576331d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-read.json": {
+      "bytes": 509,
+      "sha256": "374a04ee7a988616ed1ae065780f00ee3275653bcc9013c14b63850c6a20c774"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-status.json": {
+      "bytes": 725,
+      "sha256": "d4e0122d746f2029fa5db2ac8e3c7d6f292a43b4032100517305a14da102f2e6"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.stdout.json": {
+      "bytes": 60,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/cleanup-diagnostic.json": {
+      "bytes": 1293,
+      "sha256": "1ad3147d6e0662b074e7051434bca200fb41f7a8f22f76e7f6ce865440873e8e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-read.json": {
+      "bytes": 1474,
+      "sha256": "6e16cb3e535bd07adbfd5fb06f1593b713490064c01902b7f58b7c354c24d797"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-status.json": {
+      "bytes": 730,
+      "sha256": "6c37c999f34e6c4916b21f0f08120c50eb76c4dfa5e9abd799c339daf6ac7d6d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.stdout.json": {
+      "bytes": 1180,
+      "sha256": "464eab4dd7cda66a618555fa628008de3bd834dd7855751f552aed8664c3573f"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-read.json": {
+      "bytes": 509,
+      "sha256": "6fd3d9e3a708ef190fac7986aaaa8008a772c94683ab777034045f766a00fec7"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-start.json": {
+      "bytes": 1087,
+      "sha256": "dfa52daa4bd94f2f4ceeb0ca79761cb7485f7e4f537cb78d5b0a8bd3ef32fb7e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-status.json": {
+      "bytes": 725,
+      "sha256": "2acb463fd388c7530bdc88ae4f0bd97e81a14c52c5cc9dce1c65423ca2f04d0e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.stdout.json": {
+      "bytes": 60,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-read.json": {
+      "bytes": 569,
+      "sha256": "08ddf6446fa47631c403ff8a16cb9f49552b9ba62ea84d01b36d4f371a1067c9"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-start.json": {
+      "bytes": 1080,
+      "sha256": "f1ebace2db7154cfea05a35556969fa1c888da6f1e82aaeebb55f25203da121b"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-status.json": {
+      "bytes": 725,
+      "sha256": "24096b6eface3a669fa46698bd66ed6c8c8bb44f766bd87f01c096b9dbb11051"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.stdout.json": {
+      "bytes": 80,
+      "sha256": "ff98c2bc059e663ea14831761801b6ceb7ecfbb2e71c24b6a7a699e4fa793216"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/summary.json": {
+      "bytes": 2597,
+      "sha256": "30dcf934c4ed3719649d458c3e048e44d51099c54bf69aa98d1694215268cfac"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/capsule-manifest.json": {
+      "bytes": 3638,
+      "sha256": "b5f43a05e49301f8b108161c9eb1dfc971d48b14940b23ca63a9ddd37706f4ff"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/error-budget.json": {
+      "bytes": 29805,
+      "sha256": "8364e156946204e7c6722e2f3b4a3ee5c371803afb53b820abc75b7d6d98841a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/execution.json": {
+      "bytes": 180,
+      "sha256": "843b9163768755d4339fcec6b2bf0f87b18814b6f8170f7893578ddf753a4187"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/process-status.json": {
+      "bytes": 731,
+      "sha256": "e6b71fe9c186e23970f48f80167ee685a5c38f9f714a9763af97468f630df5ab"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/qualification.json": {
+      "bytes": 46265,
+      "sha256": "e45f7cc610746ca99a8d5dbc0d9904739f409164285b26806495af3a8078d316"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source-manifest.json": {
+      "bytes": 3482,
+      "sha256": "494b8718e41106d7b80bd8dd1122fe0dbe8bac737a853cb0c400e13e0e163d03"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source.zip": {
+      "bytes": 99479,
+      "sha256": "353f7c0f50d187adeccbd1fff0638d1a649fe2c547c03ebf23e3fceafa846ff8"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/clock-diagnostic.json": {
+      "bytes": 17014,
+      "sha256": "d9b1dfd4c09a4b66961b3fb4fab5828725349a60c168fd9dab5e5a6cdce01654"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/events.jsonl": {
+      "bytes": 152,
+      "sha256": "f944b4c71f8943f82a6e5126631111618ca4b6d8099428b12413cf5c867fb3fb"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/locked-spec.json": {
+      "bytes": 1949,
+      "sha256": "be3ed4b30aeaca8e8343b1544dead85f22aaf6f2377ddc0b478692c9c1293046"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/report.json": {
+      "bytes": 10678,
+      "sha256": "0bcffc424762d3c53df6fd3de4fd251cd2f46ab6943a7584bbf66a1b6ce0d84c"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/sql-clock-diagnostic.json": {
+      "bytes": 16722,
+      "sha256": "8a8b312b5a3c1e3102849aaedfb114cd3e0bcd62646c0a6d0436f52fe63ac36b"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/build_worker.py": {
+      "bytes": 3975,
+      "sha256": "903a34e8dbee44c585533c97cd35c11fffa3c5cd321cb1ba3b1101ed074b64d5"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/worker_template.py": {
+      "bytes": 8182,
+      "sha256": "3a40eacde366693ff30db7d1d4e4db7a5a5fc739af5616564f28eb9bf6c78462"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_clock_diagnostic.py": {
+      "bytes": 4745,
+      "sha256": "8a022a2472be68f92677d9b6d3428f9772d0897bf83e10f9c4e6e613c07b5086"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_sql_clock_diagnostic.py": {
+      "bytes": 4603,
+      "sha256": "e8f3cbe1fd61848568e669886177c2d6f2f913192f8594ffb3e19ceb1df3040d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/native_publish.py": {
+      "bytes": 13356,
+      "sha256": "df754d13a4841d8127881f91e19823715f5c33337ad4f76a36c4c968f561a88d"
+    },
+    "candidate/qualification/hcsn_differentiable/finite_renewal.py": {
+      "bytes": 7278,
+      "sha256": "6f582ab64695ba676f5d1b4f47ceb39c6b4f8a70cde85eafe21ab3aaaca823de"
+    },
+    "candidate/qualification/hcsn_differentiable/localization_smoke.py": {
+      "bytes": 18604,
+      "sha256": "99c214040e1c2bd3057fb77641c2b75faad3c3c61d48c27fda33629d1332e372"
+    },
+    "candidate/qualification/hcsn_differentiable/network.py": {
+      "bytes": 27553,
+      "sha256": "04726551b6d4a53de2eb0daa1d8f5f30d96c7852bcf3ee769220ff584e56a687"
+    },
+    "candidate/qualification/hcsn_differentiable/operator.py": {
+      "bytes": 26112,
+      "sha256": "40639e14a32cfd91dafa0f98e68a9312554291881afc3bdc6d9c851be5bcc474"
+    },
+    "candidate/qualification/hcsn_differentiable/regenerative.py": {
+      "bytes": 10216,
+      "sha256": "3c3df0f5fa28796fd3fd18b468a63ed8e66a7984c0ebc133b76d6ec2cc00f863"
+    },
+    "candidate/qualification/hcsn_differentiable/research_protocol.json": {
+      "bytes": 1989,
+      "sha256": "27c84c4867f3967e2544639ca188fae865768dfc9d6928074062e027ca2a83e8"
+    },
+    "candidate/qualification/hcsn_differentiable/run_qualification.py": {
+      "bytes": 8166,
+      "sha256": "d84e5fdac31da852f9e4639899dae3e797ee6c0a4e2dd81772d03eff5e43e4c6"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_benchmark_admission.py": {
+      "bytes": 6889,
+      "sha256": "f5372a17de53d86f39604f79a137cfa2fc0108b1158c04d52f7056b715d01e55"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_encoder.py": {
+      "bytes": 4515,
+      "sha256": "8f8235398de00aaefef30b92633e189a451c24ed657858220c352e0b6ce66011"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_evidence_chain.py": {
+      "bytes": 3149,
+      "sha256": "88247e50776c64a97e8a430b2006a28f254b3deb06ea10cbda5584ab144b90a7"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_finite_renewal.py": {
+      "bytes": 8131,
+      "sha256": "394014c3c8b569af4436619e3c2a846970c282d5a3ff6d7248c1b091e89038aa"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_network.py": {
+      "bytes": 24930,
+      "sha256": "0ff492b3068cfcb63925d0b986194d8f1cd26ce0672faf48ddbaba07fcb47759"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_operator.py": {
+      "bytes": 28682,
+      "sha256": "6887878f132ee6a86423f400aaeeac35ff2a96032ac199534e4932fcf3976779"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_probability_intervals.py": {
+      "bytes": 4928,
+      "sha256": "14aba48940fbc279532a6a081d708f3a42fc3c94bcfeefad2aaaee09ff945ba9"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_regenerative.py": {
+      "bytes": 11780,
+      "sha256": "2edad1bd5849c646d8a46dd2e8a032203f4b34cdecff64c9fc64e36ba753846e"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_trained_posterior_visit.py": {
+      "bytes": 5613,
+      "sha256": "0c10283dfa1f80879651a62643afe075792594e891a90212df7ee8b70709ce42"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_value.py": {
+      "bytes": 5704,
+      "sha256": "ce6d57768ca785d656fdcb1ab7c86d7379d16f47a58540044474d40378e2acf9"
+    },
+    "candidate/qualification/hcsn_differentiable/value.py": {
+      "bytes": 3174,
+      "sha256": "59847f1a39e834e2eb927840ee608b5914b7a61c1ebb4be7fce956b1285b8101"
+    }
+  },
+  "source_hashes_before": {
+    "DELTA_V2.json": {
+      "bytes": 555,
+      "sha256": "ae97cf3c383c64358fa160296dbe2ae9d1fac550c61a313fd1c158789152706e"
+    },
+    "FULL_82_DEPENDENCY_AND_CONFIGURATION_REVIEW_ZH.md": {
+      "bytes": 4255,
+      "sha256": "311db2ff0ac4e200c9ed408af0eaebca51669b3cd2790e33026ef5bc67bd09d0"
+    },
+    "FULL_QUALIFICATION_CONTRACT.json": {
+      "bytes": 24339,
+      "sha256": "c10b08d3958c9472056ceede52df066f229d75584e49e31c21690a1efdf4f8a2"
+    },
+    "MANIFEST.json": {
+      "bytes": 34807,
+      "sha256": "424aed11fdaddccb6984f84fc5255b327a385146ee7191fae350b9046c57a99a"
+    },
+    "candidate/proposals/localization-v2/PROTOCOL.md": {
+      "bytes": 10223,
+      "sha256": "7f785054f4d54a5c51d9229a70f6319eb9c773b70d2daaf25dc5f77182cb8ffa"
+    },
+    "candidate/proposals/localization-v2/TRAINER.md": {
+      "bytes": 8948,
+      "sha256": "aff17f9b5e36bab8de8c92412079a0e5cb83655b6e9ba1c76feccac81a0ff450"
+    },
+    "candidate/proposals/localization-v2/audit_training.py": {
+      "bytes": 7635,
+      "sha256": "2a745a7821d65e3b33c0d81a7b383fe2d1924fa8eedc0759fc71c477a835200d"
+    },
+    "candidate/proposals/localization-v2/capacity.py": {
+      "bytes": 7699,
+      "sha256": "f20dffe0929972ea2f7ca19430be3e86f36c8b258fedcd84ecd89e36c395ec3d"
+    },
+    "candidate/proposals/localization-v2/data.py": {
+      "bytes": 6767,
+      "sha256": "0b0676b7ec22cca17b525da25de9c767c2dd06086b177a1de1e201e235952001"
+    },
+    "candidate/proposals/localization-v2/dependencies.json": {
+      "bytes": 3749,
+      "sha256": "e1c30b2349dac31be5b13a76eb1115911088acdc76903858bbf67f4f2480726f"
+    },
+    "candidate/proposals/localization-v2/episodes.py": {
+      "bytes": 9697,
+      "sha256": "adbb0d370c946c8efa883b19b69507d954da878625455a66678552e0d2e2c95b"
+    },
+    "candidate/proposals/localization-v2/formal_protocol.json": {
+      "bytes": 5721,
+      "sha256": "c9a7e3c4f98a131e9fb639832b413e18c00e25ba6f608a0d97c83d728c0a0465"
+    },
+    "candidate/proposals/localization-v2/models.py": {
+      "bytes": 11471,
+      "sha256": "59ddde881490a1c99572e645f9b6ef31b27b8164175934877de2a87430e8d877"
+    },
+    "candidate/proposals/localization-v2/run_interface.py": {
+      "bytes": 16208,
+      "sha256": "dd3f4c109f2f2d23f1b66b8cb21861a5de995f4c632d7286c22d8ff8e24ab684"
+    },
+    "candidate/proposals/localization-v2/test_capacity.py": {
+      "bytes": 3589,
+      "sha256": "6e09cb95672c961f2804a91624d923d6db6179b2e585aa50ebdf22722806fe6c"
+    },
+    "candidate/proposals/localization-v2/test_episodes.py": {
+      "bytes": 4688,
+      "sha256": "dc1dc47e854c86c833b6fa497ec29d9642808b307b2a8b3a3736acdaaeeec4c2"
+    },
+    "candidate/proposals/localization-v2/train_development.py": {
+      "bytes": 17218,
+      "sha256": "4d081f50a9f11c452990c76adab29610c71d20af8c613fa09ef531c32c8b96e0"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/BLOB_POLICY_BACKPORT.json": {
+      "bytes": 3064,
+      "sha256": "bd0a7e70d16466737c04d71289799b37f29b233411b7c9dedf2424bb9d59abe6"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/FORMATTING.json": {
+      "bytes": 10852,
+      "sha256": "6e2df53f77f7745019f8be17030a44490dec4ad3384470d6798f00e40d966c6c"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/FUNCTIONAL_COMMITS.json": {
+      "bytes": 4650,
+      "sha256": "5ea27455015affd2ff1d42f41fe8a99284c277eb4bbd6f3e2ebeb784e9a39ecb"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/MANIFEST.json": {
+      "bytes": 2200,
+      "sha256": "9207b835b557bf2eb28a1282bcae2b693b12fec0438f0c20edf3cf1eb896e06e"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/NATIVE_AUDIT_SUMMARY.json": {
+      "bytes": 3398,
+      "sha256": "eed311caf6e3b97ad37a2c4a5d81b815d52c8b984b0d9c4b83a79845db8ff1db"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/README.md": {
+      "bytes": 1809,
+      "sha256": "33562fd21e3ee5798b5a5937123064643ae21656b7a83daf9704991fe3e83ae0"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/hcsn-trainer-native-evidence.zip": {
+      "bytes": 1843158,
+      "sha256": "27d4f684ba9df1b9dec5c518377c50f80239d2a3f4998045f88939593fa01bcc"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/FOLLOWUP.json": {
+      "bytes": 3661,
+      "sha256": "0a922440f147dbe31fcc361125fba398cf72b9d3095b187e6a69290eab84acac"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stderr": {
+      "bytes": 27,
+      "sha256": "759fd7af152f586b73f3d37a9119feed05e5d57e829207f60045eaeb024935a8"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stdout.gz": {
+      "bytes": 167,
+      "sha256": "20cc561c07246d1abe73899d17d4d9fcdd90803c8e3f0c09db8a4f6c5d9f0b29"
+    },
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/original-ci.log.gz": {
+      "bytes": 7258,
+      "sha256": "ba78833564e0bd8d78e197660a70d7470ccd203aabd4075ac669ce72fc059104"
+    },
+    "candidate/qualification/hcsn_differentiable/BENCHMARK.md": {
+      "bytes": 10923,
+      "sha256": "bcfbeb4174d834115017d23e4921838c401aa741fd49eef2572776ed633bc969"
+    },
+    "candidate/qualification/hcsn_differentiable/CURRENT.md": {
+      "bytes": 11730,
+      "sha256": "c1df44f2f6fe4dc860926812c3fbe75df2dd5ac354f868d59c42f2ef0c13ee63"
+    },
+    "candidate/qualification/hcsn_differentiable/DATASET.md": {
+      "bytes": 7173,
+      "sha256": "820da5ac36a1553346a756eedac57aa9928a97e4e8c566ef5ca8beff01359bbd"
+    },
+    "candidate/qualification/hcsn_differentiable/EVIDENCE_CHAIN.json": {
+      "bytes": 2389,
+      "sha256": "a1aaea6c51a4995e1a29363e0d603c75c7226e8fa2c6467372fbc54e70c37389"
+    },
+    "candidate/qualification/hcsn_differentiable/MODEL.md": {
+      "bytes": 23128,
+      "sha256": "059a76bd635f95e6dfc467237f25b661859c61c94a09067aeb9165c28924f5ee"
+    },
+    "candidate/qualification/hcsn_differentiable/README.md": {
+      "bytes": 11058,
+      "sha256": "04c0380de4ed9f0e9f7322962188d5c2fb95aa5d81193216acb4b51fb8468600"
+    },
+    "candidate/qualification/hcsn_differentiable/__init__.py": {
+      "bytes": 237,
+      "sha256": "bcde159e1a07a1da1df4b22caccae7f974443d34bbd071a6e845791f3e8b4123"
+    },
+    "candidate/qualification/hcsn_differentiable/audit_evidence_chain.py": {
+      "bytes": 5232,
+      "sha256": "8394d5363a4125df3224eba00067155fbc9397c0f41dfd327e07ec3978f87e11"
+    },
+    "candidate/qualification/hcsn_differentiable/benchmark_admission.py": {
+      "bytes": 11635,
+      "sha256": "468f53365852f75d18708b504855ac1b5ad8e982fb4d82a6c5f7ee5bac9eabb0"
+    },
+    "candidate/qualification/hcsn_differentiable/checkpoint.py": {
+      "bytes": 7943,
+      "sha256": "9565cba284f479bbab7c8ee61ca7a5330ddb9a9c4efed7786d92a37f7a93c793"
+    },
+    "candidate/qualification/hcsn_differentiable/ci_baseline.json": {
+      "bytes": 12807,
+      "sha256": "9788b360050963ea0aee86fb825335fa45cdb4f32e0db60adfdf25812c9c4db2"
+    },
+    "candidate/qualification/hcsn_differentiable/contract.py": {
+      "bytes": 5122,
+      "sha256": "79e1127dc126fb8ac97ce7542bac2c9d70c71e0fd2d24416f146d4ec82be099e"
+    },
+    "candidate/qualification/hcsn_differentiable/encoder.py": {
+      "bytes": 7996,
+      "sha256": "8297a3a994e0ff7b97e4d73b4ac92f8bdc8a691dfdf145fc8fcc45be5cad7b18"
+    },
+    "candidate/qualification/hcsn_differentiable/error_budget.json": {
+      "bytes": 1686,
+      "sha256": "58581f46eaba0381884665b7b7ca7d191a4d026d7b3866622c5da72702649a86"
+    },
+    "candidate/qualification/hcsn_differentiable/error_budget.py": {
+      "bytes": 7352,
+      "sha256": "0b378dfea9f72cd946f40248c7573bff324db7fff9570b15cab67d9a2cb78b58"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/MANIFEST.json": {
+      "bytes": 8061,
+      "sha256": "804150071e9142ff7d8ccd883b060522b241d8595622d25fd3e137d219252dec"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/PUBLICATION_REDACTIONS.json": {
+      "bytes": 736,
+      "sha256": "6cd6c70e369b933b3078883cafb8d73bd383d388062a5a0cec689c0fafcfd511"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/README.md": {
+      "bytes": 10824,
+      "sha256": "a3ad5479a04cb6e6e97a882c68034461f2af05b9217af8bbea582a420ad7774a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/STATUS.json": {
+      "bytes": 6034,
+      "sha256": "162564d02fcbb9eb11ecf775063960bac464014e9b93ae783390e40434d7df0a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/capsule-manifest.json": {
+      "bytes": 2625,
+      "sha256": "2bb86739a9fd05d4abd0a4975b76d34fbe08c67561faae2bdf7b77a0174bb053"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/error-budget.json": {
+      "bytes": 22571,
+      "sha256": "c2609d02dd8fb075ed026ef7e3f719e90717bbdd3627fc354f43a763e52985b5"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/qualification.json": {
+      "bytes": 42606,
+      "sha256": "201c3a945672c09dce7521369461ccb42dd8dc56f29f24c47e05eb83bdfdd9ae"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/source.zip": {
+      "bytes": 69620,
+      "sha256": "2573a514e48ccb32a1d1f28823c1f01769360173f16cc4503ace2cd8715b1df9"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-002/error-budget.json": {
+      "bytes": 28489,
+      "sha256": "a60eac7a37cc6303e5861fb6baf557df45e14416a68d340bbd0fb2cce576331d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-read.json": {
+      "bytes": 509,
+      "sha256": "374a04ee7a988616ed1ae065780f00ee3275653bcc9013c14b63850c6a20c774"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-status.json": {
+      "bytes": 725,
+      "sha256": "d4e0122d746f2029fa5db2ac8e3c7d6f292a43b4032100517305a14da102f2e6"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.stdout.json": {
+      "bytes": 60,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/cleanup-diagnostic.json": {
+      "bytes": 1293,
+      "sha256": "1ad3147d6e0662b074e7051434bca200fb41f7a8f22f76e7f6ce865440873e8e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-read.json": {
+      "bytes": 1474,
+      "sha256": "6e16cb3e535bd07adbfd5fb06f1593b713490064c01902b7f58b7c354c24d797"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-status.json": {
+      "bytes": 730,
+      "sha256": "6c37c999f34e6c4916b21f0f08120c50eb76c4dfa5e9abd799c339daf6ac7d6d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.stdout.json": {
+      "bytes": 1180,
+      "sha256": "464eab4dd7cda66a618555fa628008de3bd834dd7855751f552aed8664c3573f"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-read.json": {
+      "bytes": 509,
+      "sha256": "6fd3d9e3a708ef190fac7986aaaa8008a772c94683ab777034045f766a00fec7"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-start.json": {
+      "bytes": 1087,
+      "sha256": "dfa52daa4bd94f2f4ceeb0ca79761cb7485f7e4f537cb78d5b0a8bd3ef32fb7e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-status.json": {
+      "bytes": 725,
+      "sha256": "2acb463fd388c7530bdc88ae4f0bd97e81a14c52c5cc9dce1c65423ca2f04d0e"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.stdout.json": {
+      "bytes": 60,
+      "sha256": "6cde861f9c5c41bf48f3e99fd24a58cdaef5526f52f3899d5eeda618aaa0e300"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-read.json": {
+      "bytes": 569,
+      "sha256": "08ddf6446fa47631c403ff8a16cb9f49552b9ba62ea84d01b36d4f371a1067c9"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-start.json": {
+      "bytes": 1080,
+      "sha256": "f1ebace2db7154cfea05a35556969fa1c888da6f1e82aaeebb55f25203da121b"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-status.json": {
+      "bytes": 725,
+      "sha256": "24096b6eface3a669fa46698bd66ed6c8c8bb44f766bd87f01c096b9dbb11051"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.stdout.json": {
+      "bytes": 80,
+      "sha256": "ff98c2bc059e663ea14831761801b6ceb7ecfbb2e71c24b6a7a699e4fa793216"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/summary.json": {
+      "bytes": 2597,
+      "sha256": "30dcf934c4ed3719649d458c3e048e44d51099c54bf69aa98d1694215268cfac"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/capsule-manifest.json": {
+      "bytes": 3638,
+      "sha256": "b5f43a05e49301f8b108161c9eb1dfc971d48b14940b23ca63a9ddd37706f4ff"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/error-budget.json": {
+      "bytes": 29805,
+      "sha256": "8364e156946204e7c6722e2f3b4a3ee5c371803afb53b820abc75b7d6d98841a"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/execution.json": {
+      "bytes": 180,
+      "sha256": "843b9163768755d4339fcec6b2bf0f87b18814b6f8170f7893578ddf753a4187"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/process-status.json": {
+      "bytes": 731,
+      "sha256": "e6b71fe9c186e23970f48f80167ee685a5c38f9f714a9763af97468f630df5ab"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/qualification.json": {
+      "bytes": 46265,
+      "sha256": "e45f7cc610746ca99a8d5dbc0d9904739f409164285b26806495af3a8078d316"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source-manifest.json": {
+      "bytes": 3482,
+      "sha256": "494b8718e41106d7b80bd8dd1122fe0dbe8bac737a853cb0c400e13e0e163d03"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source.zip": {
+      "bytes": 99479,
+      "sha256": "353f7c0f50d187adeccbd1fff0638d1a649fe2c547c03ebf23e3fceafa846ff8"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/clock-diagnostic.json": {
+      "bytes": 17014,
+      "sha256": "d9b1dfd4c09a4b66961b3fb4fab5828725349a60c168fd9dab5e5a6cdce01654"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/events.jsonl": {
+      "bytes": 152,
+      "sha256": "f944b4c71f8943f82a6e5126631111618ca4b6d8099428b12413cf5c867fb3fb"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/locked-spec.json": {
+      "bytes": 1949,
+      "sha256": "be3ed4b30aeaca8e8343b1544dead85f22aaf6f2377ddc0b478692c9c1293046"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/report.json": {
+      "bytes": 10678,
+      "sha256": "0bcffc424762d3c53df6fd3de4fd251cd2f46ab6943a7584bbf66a1b6ce0d84c"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/sql-clock-diagnostic.json": {
+      "bytes": 16722,
+      "sha256": "8a8b312b5a3c1e3102849aaedfb114cd3e0bcd62646c0a6d0436f52fe63ac36b"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/build_worker.py": {
+      "bytes": 3975,
+      "sha256": "903a34e8dbee44c585533c97cd35c11fffa3c5cd321cb1ba3b1101ed074b64d5"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/worker_template.py": {
+      "bytes": 8182,
+      "sha256": "3a40eacde366693ff30db7d1d4e4db7a5a5fc739af5616564f28eb9bf6c78462"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_clock_diagnostic.py": {
+      "bytes": 4745,
+      "sha256": "8a022a2472be68f92677d9b6d3428f9772d0897bf83e10f9c4e6e613c07b5086"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_sql_clock_diagnostic.py": {
+      "bytes": 4603,
+      "sha256": "e8f3cbe1fd61848568e669886177c2d6f2f913192f8594ffb3e19ceb1df3040d"
+    },
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/native_publish.py": {
+      "bytes": 13356,
+      "sha256": "df754d13a4841d8127881f91e19823715f5c33337ad4f76a36c4c968f561a88d"
+    },
+    "candidate/qualification/hcsn_differentiable/finite_renewal.py": {
+      "bytes": 7278,
+      "sha256": "6f582ab64695ba676f5d1b4f47ceb39c6b4f8a70cde85eafe21ab3aaaca823de"
+    },
+    "candidate/qualification/hcsn_differentiable/localization_smoke.py": {
+      "bytes": 18604,
+      "sha256": "99c214040e1c2bd3057fb77641c2b75faad3c3c61d48c27fda33629d1332e372"
+    },
+    "candidate/qualification/hcsn_differentiable/network.py": {
+      "bytes": 27553,
+      "sha256": "04726551b6d4a53de2eb0daa1d8f5f30d96c7852bcf3ee769220ff584e56a687"
+    },
+    "candidate/qualification/hcsn_differentiable/operator.py": {
+      "bytes": 26112,
+      "sha256": "40639e14a32cfd91dafa0f98e68a9312554291881afc3bdc6d9c851be5bcc474"
+    },
+    "candidate/qualification/hcsn_differentiable/regenerative.py": {
+      "bytes": 10216,
+      "sha256": "3c3df0f5fa28796fd3fd18b468a63ed8e66a7984c0ebc133b76d6ec2cc00f863"
+    },
+    "candidate/qualification/hcsn_differentiable/research_protocol.json": {
+      "bytes": 1989,
+      "sha256": "27c84c4867f3967e2544639ca188fae865768dfc9d6928074062e027ca2a83e8"
+    },
+    "candidate/qualification/hcsn_differentiable/run_qualification.py": {
+      "bytes": 8166,
+      "sha256": "d84e5fdac31da852f9e4639899dae3e797ee6c0a4e2dd81772d03eff5e43e4c6"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_benchmark_admission.py": {
+      "bytes": 6889,
+      "sha256": "f5372a17de53d86f39604f79a137cfa2fc0108b1158c04d52f7056b715d01e55"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_encoder.py": {
+      "bytes": 4515,
+      "sha256": "8f8235398de00aaefef30b92633e189a451c24ed657858220c352e0b6ce66011"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_evidence_chain.py": {
+      "bytes": 3149,
+      "sha256": "88247e50776c64a97e8a430b2006a28f254b3deb06ea10cbda5584ab144b90a7"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_finite_renewal.py": {
+      "bytes": 8131,
+      "sha256": "394014c3c8b569af4436619e3c2a846970c282d5a3ff6d7248c1b091e89038aa"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_network.py": {
+      "bytes": 24930,
+      "sha256": "0ff492b3068cfcb63925d0b986194d8f1cd26ce0672faf48ddbaba07fcb47759"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_operator.py": {
+      "bytes": 28682,
+      "sha256": "6887878f132ee6a86423f400aaeeac35ff2a96032ac199534e4932fcf3976779"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_probability_intervals.py": {
+      "bytes": 4928,
+      "sha256": "14aba48940fbc279532a6a081d708f3a42fc3c94bcfeefad2aaaee09ff945ba9"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_regenerative.py": {
+      "bytes": 11780,
+      "sha256": "2edad1bd5849c646d8a46dd2e8a032203f4b34cdecff64c9fc64e36ba753846e"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_trained_posterior_visit.py": {
+      "bytes": 5613,
+      "sha256": "0c10283dfa1f80879651a62643afe075792594e891a90212df7ee8b70709ce42"
+    },
+    "candidate/qualification/hcsn_differentiable/tests/test_value.py": {
+      "bytes": 5704,
+      "sha256": "ce6d57768ca785d656fdcb1ab7c86d7379d16f47a58540044474d40378e2acf9"
+    },
+    "candidate/qualification/hcsn_differentiable/value.py": {
+      "bytes": 3174,
+      "sha256": "59847f1a39e834e2eb927840ee608b5914b7a61c1ebb4be7fce956b1285b8101"
+    }
+  },
+  "source_namespace_after": [
+    "DELTA_V2.json",
+    "FULL_82_DEPENDENCY_AND_CONFIGURATION_REVIEW_ZH.md",
+    "FULL_QUALIFICATION_CONTRACT.json",
+    "MANIFEST.json",
+    "candidate/proposals/localization-v2/PROTOCOL.md",
+    "candidate/proposals/localization-v2/TRAINER.md",
+    "candidate/proposals/localization-v2/audit_training.py",
+    "candidate/proposals/localization-v2/capacity.py",
+    "candidate/proposals/localization-v2/data.py",
+    "candidate/proposals/localization-v2/dependencies.json",
+    "candidate/proposals/localization-v2/episodes.py",
+    "candidate/proposals/localization-v2/formal_protocol.json",
+    "candidate/proposals/localization-v2/models.py",
+    "candidate/proposals/localization-v2/run_interface.py",
+    "candidate/proposals/localization-v2/test_capacity.py",
+    "candidate/proposals/localization-v2/test_episodes.py",
+    "candidate/proposals/localization-v2/train_development.py",
+    "candidate/qualification/hcsn-localization-trainer-20261108/BLOB_POLICY_BACKPORT.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/FORMATTING.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/FUNCTIONAL_COMMITS.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/MANIFEST.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/NATIVE_AUDIT_SUMMARY.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/README.md",
+    "candidate/qualification/hcsn-localization-trainer-20261108/hcsn-trainer-native-evidence.zip",
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/FOLLOWUP.json",
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stderr",
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/local-scope-failure.stdout.gz",
+    "candidate/qualification/hcsn-localization-trainer-20261108/lint-followup/original-ci.log.gz",
+    "candidate/qualification/hcsn_differentiable/BENCHMARK.md",
+    "candidate/qualification/hcsn_differentiable/CURRENT.md",
+    "candidate/qualification/hcsn_differentiable/DATASET.md",
+    "candidate/qualification/hcsn_differentiable/EVIDENCE_CHAIN.json",
+    "candidate/qualification/hcsn_differentiable/MODEL.md",
+    "candidate/qualification/hcsn_differentiable/README.md",
+    "candidate/qualification/hcsn_differentiable/__init__.py",
+    "candidate/qualification/hcsn_differentiable/audit_evidence_chain.py",
+    "candidate/qualification/hcsn_differentiable/benchmark_admission.py",
+    "candidate/qualification/hcsn_differentiable/checkpoint.py",
+    "candidate/qualification/hcsn_differentiable/ci_baseline.json",
+    "candidate/qualification/hcsn_differentiable/contract.py",
+    "candidate/qualification/hcsn_differentiable/encoder.py",
+    "candidate/qualification/hcsn_differentiable/error_budget.json",
+    "candidate/qualification/hcsn_differentiable/error_budget.py",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/MANIFEST.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/PUBLICATION_REDACTIONS.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/README.md",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/STATUS.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/capsule-manifest.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/error-budget.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/qualification.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-001/source.zip",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/attempt-002/error-budget.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-read.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.process-status.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/bind.stdout.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/cleanup-diagnostic.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-read.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.process-status.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/create.stdout.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-read.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-start.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.process-status.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/reconcile.stdout.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-read.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-start.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.process-status.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/release.stdout.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/colab-v1/summary.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/capsule-manifest.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/error-budget.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/execution.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/process-status.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/qualification.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source-manifest.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/final-native/source.zip",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/clock-diagnostic.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/events.jsonl",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/locked-spec.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/report.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/localization-v1/sql-clock-diagnostic.json",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/build_worker.py",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/colab/worker_template.py",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_clock_diagnostic.py",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/localization_sql_clock_diagnostic.py",
+    "candidate/qualification/hcsn_differentiable/evidence/math-closure-20261108/reproduction/native_publish.py",
+    "candidate/qualification/hcsn_differentiable/finite_renewal.py",
+    "candidate/qualification/hcsn_differentiable/localization_smoke.py",
+    "candidate/qualification/hcsn_differentiable/network.py",
+    "candidate/qualification/hcsn_differentiable/operator.py",
+    "candidate/qualification/hcsn_differentiable/regenerative.py",
+    "candidate/qualification/hcsn_differentiable/research_protocol.json",
+    "candidate/qualification/hcsn_differentiable/run_qualification.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_benchmark_admission.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_encoder.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_evidence_chain.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_finite_renewal.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_network.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_operator.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_probability_intervals.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_regenerative.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_trained_posterior_visit.py",
+    "candidate/qualification/hcsn_differentiable/tests/test_value.py",
+    "candidate/qualification/hcsn_differentiable/value.py"
+  ],
+  "source_namespace_gate_passed": true,
+  "started_at_utc": "2027-01-01T12:19:37.943766+00:00",
+  "test_record_count": 82,
+  "timed_out": false,
+  "transport_archive_after": {
+    "bytes": 2196037,
+    "sha256": "5c7cab2672edc70127af214ad5aa19c50c361853bc54761b2c1d103b75800481"
+  },
+  "transport_archive_before": {
+    "bytes": 2196037,
+    "sha256": "5c7cab2672edc70127af214ad5aa19c50c361853bc54761b2c1d103b75800481"
+  },
+  "transport_archive_expected": {
+    "bytes": 2196037,
+    "name": "full82-frozen-inputs.tar.gz",
+    "sha256": "5c7cab2672edc70127af214ad5aa19c50c361853bc54761b2c1d103b75800481"
+  },
+  "transport_archive_unchanged": true,
+  "wrapper_imported_candidate_or_tests": false,
+  "wrapper_status": "passed",
+  "wrapper_wall_seconds_including_packaging": 34.81386752699996
+}

@@ -1,0 +1,770 @@
+--- original_numeric_r0/run_original_numeric.py
++++ native_history_r0/run_native_history.py
+@@ -1,11 +1,12 @@
+-"""Independent finite VM/native gate over the original closed R2 Core and ELF.
+-
+-No compilation, service, adoption or business-owner construction. Expected
+-files must already be fixed by a separately completed Fraction preparation.
+-Actual native frames come from the original post-exit buffer capture API.
++"""One real serial native seed-to-64 history over the original R2 ELF.
++
++Only previous original captured output supplies the next state. The 65
++existing oracle prefixes are immutable comparisons, never state inputs.
++No VM, recompilation, new oracle, service, adoption or business owner.
+ """
+ from __future__ import annotations
+ import hashlib
++import io
+ import json
+ import math
+ import os
+@@ -29,27 +30,15 @@
+ BUFFER_PROFILE = 'hepta.hia.agent.borrowed-byte-snapshots.v1'
+ SCALAR_EXPORTS = frozenset(('add64', 'gp_div_normal', 'gp_predict_minus',
+     'mish_log32_shrjam_r46_v1', 'mul64', 'multiply_high', 'pack64', 'shrjam'))
+-EXPECTED_LIMITS = {
+-    'wall_trigger_seconds': 620, 'supervisor_seconds': 720,
+-    'reference_batch_wall_ms': 480000,
+-    'native_child_wall_ms': 5000, 'native_child_wall_total_ms': 100000,
+-    'measured_native_calls_total_ns': 5000000000,
+-    'reference_scalar_steps_per_case': 1000000,
+-    'reference_buffer_steps_per_case': 10000000,
+-    'core_heap_bytes': 16777216, 'child_address_space_bytes': 536870912,
+-    'parent_address_space_bytes': 2147483648,
+-    'parent_cpu_soft_seconds': 600, 'parent_cpu_hard_seconds': 610,
+-    'file_bytes': 67108864, 'evidence_bytes': 134217728,
+-    'runtime_bytes': 67108864, 'closed_payload_bytes': 67108864,
+-    'minimum_durable_free_bytes': 536870912, 'minimum_runtime_free_bytes': 268435456,
+-    'durable_free_abort_bytes': 134217728, 'runtime_free_abort_bytes': 67108864,
+-}
++EXPECTED_LIMITS = {'wall_trigger_seconds': 620, 'supervisor_seconds': 720, 'native_child_wall_ms': 5000, 'native_child_wall_total_ms': 330000, 'measured_native_calls_total_ns': 5000000000, 'child_address_space_bytes': 536870912, 'parent_address_space_bytes': 2147483648, 'parent_cpu_soft_seconds': 600, 'parent_cpu_hard_seconds': 610, 'file_bytes': 67108864, 'runtime_bytes': 67108864, 'evidence_bytes': 134217728, 'closed_payload_bytes': 67108864, 'closed_member_limit': 1024, 'minimum_durable_free_bytes': 536870912, 'minimum_runtime_free_bytes': 268435456, 'durable_free_abort_bytes': 134217728, 'runtime_free_abort_bytes': 67108864}
++
+ EVIDENCE = RUNTIME = SOURCE = PHASE = None
+ EXPIRED = SUCCESS = False
+ EVIDENCE_CREATED = RUNTIME_CREATED = False
+ PROCESSES, EVENTS, CALLS = [], [], []
+ COMMUNICATIONS = {}
+-REFERENCE_OBSERVED = NATIVE_OBSERVED = CAPTURES_OBSERVED = 0
++NATIVE_OBSERVED = CAPTURES_OBSERVED = 0
++HISTORY_FRAMES_OBSERVED = HISTORY_STEPS_OBSERVED = 0
+ NATIVE_CALL_NS = NATIVE_WALL_NS = 0
+ 
+ 
+@@ -253,7 +242,7 @@
+         executable, argv, cwd, env = args
+         require(argv == expected_process_args() and executable == sys.executable
+                 and Path(cwd) == SOURCE and env is None, 'only original fixed HIA runner allowed')
+-        require(not EXPIRED and len(PROCESSES) <= 21, 'child count or expired request')
++        require(not EXPIRED and len(PROCESSES) <= 66, 'child count or expired request')
+ 
+ 
+ def observe_request(data):
+@@ -287,7 +276,7 @@
+ def observer(frame, event, arg):
+     code = frame.f_code
+     if code is subprocess.Popen.__init__.__code__ and event == 'call':
+-        require(PHASE is not None and len(PROCESSES) < 21, 'unexpected child construction')
++        require(PHASE is not None and len(PROCESSES) < 66, 'unexpected child construction')
+         local = frame.f_locals
+         require(local['args'] == expected_process_args() and local['start_new_session'] is True
+                 and local['stdin'] == subprocess.PIPE and local['stdout'] == subprocess.PIPE
+@@ -306,7 +295,9 @@
+                 observe_request(data)
+                 require(row['index'] not in COMMUNICATIONS, 'no replay of child payload')
+                 COMMUNICATIONS[row['index']] = 1
+-                write_file(RUNTIME / 'processes' / f"{row['index']:02d}.request.json", data)
++                row['request_observed_monotonic_ns'] = str(time.monotonic_ns())
++                row['request'] = write_file(RUNTIME / 'processes' / f"{row['index']:02d}.request.json", data)
++                row['request_persisted_monotonic_ns'] = str(time.monotonic_ns())
+         elif event == 'return' and type(arg) is tuple and len(arg) == 2:
+             stdout, stderr = arg
+             require(type(stdout) is bytes and type(stderr) is bytes and len(stdout) <= 8 * MIB
+@@ -323,7 +314,7 @@
+             and frame.f_globals.get('__name__') == 'hepta.hia_agent_runner'):
+         EVENTS.append({'method': code.co_name, 'event': event, 'phase': PHASE['label'],
+                        'elapsed_seconds': time.monotonic() - START})
+-        require(len(EVENTS) <= 128, 'method event bound')
++        require(len(EVENTS) <= 256, 'method event bound')
+ 
+ 
+ def process_records():
+@@ -355,37 +346,6 @@
+     require(json.loads(read_file(RUNTIME / 'processes' / f'{process_index:02d}.stdout')) == report,
+             'raw stdout must equal original returned report')
+     return report
+-
+-
+-def check_vm_observation(row, case, *, borrowed):
+-    require(row['status'] == 'returned' and row['values'] == case['expected']['values'],
+-            'VM result differs from independent exact oracle')
+-    ledger = row['ledger']
+-    limit = 10000000 if borrowed else 1000000
+-    require(ledger['schema'] == 'hepta.hia.program-execution.v1'
+-            and ledger['status'] == 'returned' and ledger['program_sha256'] == CORE_SHA
+-            and ledger['function'] == case['function'] and ledger['input_sha256'] == CORE_SHA
+-            and ledger['values'] == case['expected']['values'] and ledger['word_bits'] == 64
+-            and ledger['source_used'] is False and type(ledger['steps']) is int
+-            and 0 < ledger['steps'] <= limit, 'original Core VM ledger binding')
+-    resources = ledger['resources']
+-    require(resources['live_owners'] == resources['live_bytes'] == resources['live_local_loans'] == 0
+-            and resources['allocations'] == resources['frees']
+-            and resources['owners_created'] == resources['owners_dropped']
+-            and resources['loans_started'] == resources['loans_ended']
+-            and resources['peak_bytes'] <= 16 * MIB, 'original VM resources not closed')
+-    if borrowed:
+-        require(row['buffers'] == case['expected']['buffers'], 'VM full-buffer digest mismatch')
+-        require(ledger['external_buffers'] == {
+-            'profile': BUFFER_PROFILE,
+-            'byte_length': sum(b['byte_length'] for b in case['expected']['buffers']),
+-            'distinct_roots': len(case['arguments']), 'included_in_core_heap_ledger': False},
+-            'original VM external-root extent')
+-        bound = 2606801 if case['function'] == 'gp_seed' else 7328998
+-        require(ledger['steps'] <= bound, 'published source-level static bound exceeded')
+-    return {'function': case['function'], 'steps': ledger['steps'], 'resources': resources,
+-            'values_decimal': [str(value) for value in row['values']],
+-            'buffers': row.get('buffers'), 'scope': 'VM exact scalars and original full-buffer digests'}
+ 
+ 
+ def load_panel(preparation, manifest):
+@@ -442,98 +402,282 @@
+     return references
+ 
+ 
+-def reference_phase(program, scalar, buffers, api):
+-    global PHASE, REFERENCE_OBSERVED
+-    cases = scalar + buffers
+-    PHASE = {'label': 'reference', 'mode': 'reference', 'timeout_ms': 480000,
+-             'artifact_sha256': CORE_SHA, 'cases': cases, 'signatures': {}}
+-    write_json(RUNTIME / 'REFERENCE_INTENT.json', {
+-        'cases': len(cases), 'scalar_cases': 16, 'borrowed_cases': 20,
+-        'workload_sha256': digest(canonical(cases)), 'timeout_ms': 480000,
+-        'scalar_step_limit': 1000000, 'borrowed_step_limit': 10000000,
+-        'automatic_retry': False})
+-    call = {'kind': 'reference', 'entered': True, 'returned': False, 'expected_cases': 36}
+-    CALLS.append(call)
+-    result = api(program, cases, timeout_ms=480000, memory_bytes=512 * MIB,
+-                 foreign_buffer_exports=EXPORTS, _temporary_root=RUNTIME / 'scratch')
+-    call['returned'] = True
+-    write_json(RUNTIME / 'REFERENCE_RESULT.json', result)
+-    report = observe_library_result(result, 0)
+-    require(report['schema'] == 'hepta.hia.agent.reference-observation.v1'
+-            and report['artifact_sha256'] == CORE_SHA and report['native_code_executed'] is False
+-            and report['planned_cases'] == report['completed_cases'] == 36
+-            and len(report['observations']) == 36, 'complete original 36-case reference batch')
+-    checks = []
+-    for index, (row, case) in enumerate(zip(report['observations'], cases)):
+-        checks.append(check_vm_observation(row, case, borrowed=index >= 16))
+-        REFERENCE_OBSERVED += 1
+-    write_json(RUNTIME / 'REFERENCE_CHECKS.json', {'checks': checks, 'passed': len(checks)})
+-    PHASE = None
+-    return checks
+-
+-
+-def native_phases(elf, signatures, panel, buffers, contents, api):
++def word(raw, offset):
++    return int.from_bytes(raw[offset:offset + 8], 'little')
++
++
++def assert_previous_numeric(manifest):
++    root = Path(manifest['original_numeric_evidence'])
++    result = json.loads(guard_file(root / 'RUN_RESULT.json', manifest['original_numeric_result']))
++    require(result['status'] == 'passed' and result['Core_VM_cases'] == 36
++            and result['native_calls'] == 20 and result['native_complete_captured_buffers'] == 75
++            and result['canonical_core_sha256'] == CORE_SHA and result['compiled_elf_sha256'] == ELF_SHA,
++            'original finite numerical prerequisite')
++    require(not os.path.lexists(root / 'FAILURE.json'), 'original numeric failure appeared')
++    archive = guard_file(root / 'CLOSED_RAW.zip', manifest['original_numeric_archive'])
++    with zipfile.ZipFile(io.BytesIO(archive)) as saved:
++        require(saved.testzip() is None and len(saved.namelist()) == 197, 'original numeric archive CRC/count')
++        raw_abi = saved.read('VERIFIED_ABI.json')
++        require(len(raw_abi) == manifest['original_verified_abi']['bytes']
++                and digest(raw_abi) == manifest['original_verified_abi']['sha256'], 'original verified ABI exact bytes')
++        abi = json.loads(raw_abi)
++        require(abi['canonical_sha256'] == CORE_SHA and abi['Core_schema'] == 'hepta.hia.program.v9'
++                and frozenset(abi['Core_scalar_entries']) == SCALAR_EXPORTS
++                and abi['native_scalar_division'] is False, 'original verification scope')
++        signatures = abi['native_signatures']
++        require(signatures == {
++            'gp_seed': {'params': ['readbuf', 'readbuf', 'mutbuf'], 'returns': ['u32'],
++                        'abi': BUFFER_PROFILE, 'max_buffer_bytes': 17584},
++            'gp_step': {'params': ['readbuf', 'readbuf', 'readbuf', 'mutbuf'], 'returns': ['u32'],
++                        'abi': BUFFER_PROFILE, 'max_buffer_bytes': 17584}}, 'original two ELF signatures')
++        require(digest(saved.read('FROZEN_CORE.json')) == CORE_SHA
++                and digest(saved.read('FROZEN_ELF.so')) == ELF_SHA, 'original actual artifact custody')
++    return signatures
++
++
++def load_history_inputs(contents, manifest):
++    raw = guard_file(Path(sys.argv[1]).parent / 'HISTORY_INPUTS_R0.json', manifest['history_inputs'])
++    spec = json.loads(raw)
++    require(spec['schema'] == 'hepta.gaussian-pairwise.native-history-inputs.r0'
++            and spec['original_panel_sha256'] == manifest['panel']['sha256']
++            and spec['original_prepared_archive_sha256'] == manifest['prepared_archive']['sha256'],
++            'history input source identity')
++    require(spec['trajectory'] == {'prior': 'uniform', 'observations': [0] * 64,
++            'synthetic_generation': 7, 'seed_sequence': 0, 'final_sequence': 64,
++            'new_random_samples': 0, 'business_observation_authority': False}, 'one frozen existing trajectory')
++    require(spec['planned'] == {'native_seed': 1, 'native_successful_steps': 64,
++            'native_exhaustion_rejection': 1, 'native_calls': 66, 'original_capture_buffers': 263,
++            'successful_native_frames': 65, 'full_capture_bytes': 2424944,
++            'VM': 0, 'new_compiler': 0, 'new_oracle_generation': 0}, 'finite history count contract')
++
++    def retained(row):
++        data = contents[row['path']]
++        require(len(data) == row['bytes'] and digest(data) == row['sha256'], 'original history input bytes')
++        return data
++
++    model = retained(spec['model'])
++    output = retained(spec['initial_output'])
++    seed_control = retained(spec['seed_control'])
++    last_control = retained(spec['post_limit_control'])
++    require(model == contents['models/uniform.bin'] and len(model) == 1712
++            and model[32:64].hex() == spec['model']['model_id_hex'], 'original uniform model')
++    require(len(output) == 17584 and word(output, 120) == 1, 'original output with prior marker1')
++    require(seed_control.hex() == spec['seed_control']['bytes_hex']
++            and last_control.hex() == spec['post_limit_control']['bytes_hex'], 'original seed/exhaustion controls')
++    expected, controls = [], []
++    require(len(spec['expected_frames']) == 65 and len(spec['step_controls']) == 64, '65 existing prefixes/64 controls')
++    for cursor, row in enumerate(spec['expected_frames']):
++        require(row['cursor'] == row['sequence'] == cursor, 'expected prefix index')
++        frame = retained(row)
++        validate_frame_header(frame, model, cursor, bytes.fromhex(row['nonce_hex']))
++        expected.append(frame)
++    for cursor, row in enumerate(spec['step_controls']):
++        data = bytes.fromhex(row['bytes_hex'])
++        require(len(data) == row['bytes'] == 128 and digest(data) == row['sha256']
++                and row['cursor'] == row['sequence'] == cursor and row['observation'] == 0,
++                'frozen packed control bytes')
++        require(data[:8] == b'GPOBSR00'
++                and [word(data, at) for at in (8, 16, 24, 32, 40)] == [1, cursor, 0, 7, cursor]
++                and data[48:80] == model[32:64] and data[112:] == bytes(16)
++                and data[80:112] == expected[cursor + 1][88:120], 'control header and original prefix nonce')
++        controls.append(data)
++    require(last_control[:8] == b'GPOBSR00'
++            and [word(last_control, at) for at in (8, 16, 24, 32, 40)] == [1, 64, 0, 7, 64]
++            and last_control[48:80] == model[32:64] and last_control[112:] == bytes(16), 'post-limit control')
++    return spec, model, output, seed_control, controls, last_control, expected
++
++
++def validate_frame_header(raw, model, cursor, nonce):
++    require(type(raw) is bytes and len(raw) == 17584 and raw[:8] == b'GPSTATR0'
++            and [word(raw, at) for at in (8, 16, 24, 64, 72, 80, 120, 152)]
++                == [1, cursor, 64, 0, 7, cursor, 1, 0]
++            and raw[32:64] == model[32:64] and raw[88:120] == nonce,
++            'exact actual frame cursor/sequence/model/history/generation/nonce')
++
++
++def make_native_case(function, arguments, expected_return, expected_output):
++    # The caller supplies state ONLY from an earlier original native capture.
++    # The oracle bytes enter the expected-output field, never arguments.
++    kinds = ['readbuf'] * (len(arguments) - 1) + ['mutbuf']
++    expected_buffers = []
++    for index, (kind, data) in enumerate(zip(kinds, arguments)):
++        wanted = expected_output if kind == 'mutbuf' else data
++        expected_buffers.append({'argument': index, 'kind': kind, 'byte_length': len(wanted), 'sha256': digest(wanted)})
++    return {'function': function, 'arguments': [{'bytes_hex': data.hex()} for data in arguments],
++            'expected': {'status': 'returned', 'values': [expected_return], 'buffers': expected_buffers}}
++
++
++def native_history(elf, signatures, spec, model, initial_output, seed_control, controls, last_control, expected, api):
+     global PHASE, NATIVE_OBSERVED, CAPTURES_OBSERVED, NATIVE_CALL_NS, NATIVE_WALL_NS
+-    checks = []
+-    for index, (panel_case, case) in enumerate(zip(panel['buffer_cases'], buffers)):
++    global HISTORY_FRAMES_OBSERVED, HISTORY_STEPS_OBSERVED
++    current_native = None
++    previous_capture = None
++    previous_edge_sha = None
++    previous_persisted_ns = None
++    audit_chain = bytes(32)
++    edges, native_frames = [], []
++    for index in range(66):
+         monitor()
+-        require(NATIVE_CALL_NS < 5000000000 and NATIVE_WALL_NS < 100000000000,
+-                'cumulative native measured-call or subprocess wall budget exhausted')
+-        PHASE = {'label': 'native_' + panel_case['id'], 'mode': 'native', 'timeout_ms': 5000,
++        require(NATIVE_CALL_NS < 5000000000 and NATIVE_WALL_NS < 330000000000,
++                'native cumulative measured-call or child wall exhausted')
++        prior_native = current_native
++        if index == 0:
++            require(current_native is None, 'seed has no numerical state input')
++            function, label, cursor, target, code = 'gp_seed', 'native_seed_uniform', None, 0, 0
++            ctl, expected_output = seed_control, expected[0]
++            arguments = [model, ctl, initial_output]
++        elif index <= 64:
++            cursor, target, code = index - 1, index, 0
++            function, label = 'gp_step', f'native_step_{index:02d}'
++            ctl, expected_output = controls[cursor], expected[target]
++            require(type(current_native) is bytes and len(current_native) == 17584
++                    and word(current_native, 16) == word(current_native, 80) == cursor,
++                    'next state is an earlier actual native frame')
++            arguments = [model, current_native, ctl, initial_output]
++        else:
++            function, label, cursor, target, code = 'gp_step', 'native_t64_exhausted_rejection', 64, 64, 10
++            ctl, expected_output = last_control, initial_output
++            require(word(current_native, 16) == word(current_native, 80) == 64, 'actual history reached t64')
++            arguments = [model, current_native, ctl, initial_output]
++        if index > 0:
++            require(previous_capture is not None and current_native == read_file(RUNTIME / previous_capture),
++                    'state variable must match previous original captured-output file')
++        case = make_native_case(function, arguments, code, expected_output)
++        PHASE = {'label': label, 'mode': 'native', 'timeout_ms': 5000,
+                  'artifact_sha256': ELF_SHA, 'cases': [case], 'signatures': signatures}
+         write_json(RUNTIME / f'NATIVE_INTENT_{index:02d}.json', {
+-            'case': panel_case['id'], 'case_sha256': digest(canonical(case)),
+-            'image_sha256': ELF_SHA, 'timeout_ms': 5000, 'repetitions': 1, 'warmup': 0,
+-            'measured_call_ns_remaining': 5000000000 - NATIVE_CALL_NS,
+-            'subprocess_wall_ns_remaining': 100000000000 - NATIVE_WALL_NS,
+-            'capture_source': 'original parent backing after confirmed child termination',
+-            'automatic_retry': False})
+-        call = {'kind': 'native', 'case': panel_case['id'], 'entered': True,
++            'index': index, 'case': label, 'input_cursor': cursor, 'target_cursor': target,
++            'previous_actual_capture_file': previous_capture,
++            'previous_actual_frame_sha256': None if prior_native is None else digest(prior_native),
++            'previous_edge_sha256': previous_edge_sha,
++            'case_sha256': digest(canonical(case)), 'control_sha256': digest(ctl),
++            'independent_expected_output_sha256': digest(expected_output),
++            'expected_return': code, 'image_sha256': ELF_SHA,
++            'timeout_ms': 5000, 'warmup': 0, 'repetitions': 1, 'automatic_retry': False,
++            'oracle_state_injection': False, 'business_observation_authority': False})
++        intent_persisted_ns = time.monotonic_ns()
++        if previous_persisted_ns is not None:
++            require(previous_persisted_ns <= intent_persisted_ns, 'serial intent ordering')
++        call = {'kind': 'native', 'index': index, 'case': label, 'entered': True,
+                 'returned': False, 'expected_cases': 1}
+         CALLS.append(call)
++        helper_enter_ns = time.monotonic_ns()
+         result = api(elf, signatures, [case], warmup=0, repetitions=1,
+                      timeout_ms=5000, memory_bytes=512 * MIB,
+                      foreign_buffer_exports=EXPORTS, capture_buffers=True,
+                      _temporary_root=RUNTIME / 'scratch')
++        helper_returned_ns = time.monotonic_ns()
+         call['returned'] = True
+         retained = retained_native_result(index, result)
+-        report = observe_library_result(result, index + 1)
++        capture_files_persisted_ns = time.monotonic_ns()
++        report = observe_library_result(result, index)
+         require(report['schema'] == 'hepta.hia.agent.native-observation.v1'
+                 and report['artifact_sha256'] == ELF_SHA
+                 and report['planned_cases'] == report['completed_cases'] == report['measured_calls'] == 1
+-                and len(report['observations']) == 1, 'exactly one native call per capture')
++                and len(report['observations']) == 1, 'one original native call per history edge')
+         row = report['observations'][0]
+         require(row['status'] == 'returned' and row['mismatch'] is False
+-                and row['values'] == case['expected']['values']
+-                and row['buffers'] == case['expected']['buffers'], 'native result differs from oracle')
++                and row['values'] == [code] and row['buffers'] == case['expected']['buffers'],
++                'native history result differs from frozen oracle')
+         require(result['buffer_snapshots'] == [{'case': 0, 'buffers': case['expected']['buffers']}],
+-                'original native post-exit digest equality')
+-        actual_captures = result['captured_buffers']
+-        require(len(actual_captures) == len(panel_case['expected_buffers']), 'complete native capture count')
+-        for position, (actual, expected) in enumerate(zip(actual_captures, panel_case['expected_buffers'])):
+-            expected_bytes = contents[expected['file']['path']]
+-            require(actual['argument'] == position and actual['kind'] == expected['kind']
+-                    and actual['byte_length'] == len(expected_bytes)
+-                    and actual['sha256'] == digest(actual['data'])
+-                    and actual['data'] == expected_bytes, 'complete original native byte mismatch')
++                'post-exit original snapshot binding')
++        captures = result['captured_buffers']
++        require(len(captures) == len(arguments), 'complete history capture count')
++        for position, actual in enumerate(captures):
++            wanted = expected_output if position == len(arguments) - 1 else arguments[position]
++            require(actual['argument'] == position and actual['kind'] == signatures[function]['params'][position]
++                    and actual['byte_length'] == len(wanted)
++                    and actual['sha256'] == digest(actual['data']) and actual['data'] == wanted,
++                    'full actual history buffer bytes')
+             CAPTURES_OBSERVED += 1
+-        ns = int(report['total_native_ns'])
++        if index > 0:
++            require(captures[1]['data'] == prior_native
++                    and digest(captures[1]['data']) == digest(read_file(RUNTIME / previous_capture)),
++                    'wire input is exactly the previous native output')
++        actual_output = captures[-1]['data']
++        if code == 0:
++            validate_frame_header(actual_output, model, target, ctl[80:112])
++        else:
++            require(actual_output == initial_output and word(actual_output, 120) == 1
++                    and captures[1]['data'] == current_native,
++                    'exhausted t64 call must leave complete state and output unchanged')
++        measured = int(report['total_native_ns'])
+         wall = int(result['wall_ns'])
+-        require(0 <= ns == int(row['elapsed_ns']) and 0 < wall <= 5000000000,
+-                'original measured call / entire child wall accounting')
+-        NATIVE_CALL_NS += ns
++        require(0 <= measured == int(row['elapsed_ns']) and 0 < wall <= 5000000000,
++                'native measured-call and complete-child wall accounting')
++        NATIVE_CALL_NS += measured
+         NATIVE_WALL_NS += wall
+-        require(NATIVE_CALL_NS <= 5000000000 and NATIVE_WALL_NS <= 100000000000,
+-                'cumulative native measured-call or subprocess wall limit exceeded')
++        require(NATIVE_CALL_NS <= 5000000000 and NATIVE_WALL_NS <= 330000000000,
++                'cumulative history cost acceptance')
++        process = PROCESSES[index]
++        require(helper_enter_ns <= int(process['request_observed_monotonic_ns'])
++                <= int(process['request_persisted_monotonic_ns']) <= helper_returned_ns
++                <= capture_files_persisted_ns, 'observed original request/capture time order')
++        accepted_ns = time.monotonic_ns()
++        edge = {
++            'schema': 'hepta.gaussian-pairwise.actual-native-history-edge.r0',
++            'index': index, 'case': label, 'function': function, 'return': code,
++            'state_input_source': 'none-seed' if index == 0 else 'previous-original-native-captured-output',
++            'previous_capture_file': previous_capture,
++            'state_input_sha256': None if prior_native is None else digest(prior_native),
++            'original_request_file': f'processes/{index:02d}.request.json',
++            'original_request_sha256': process['request']['sha256'],
++            'original_process_index': index, 'original_pid': process['object'].pid,
++            'control_sha256': digest(ctl), 'model_sha256': digest(model),
++            'model_id_hex': model[32:64].hex(), 'synthetic_generation': 7,
++            'input_cursor': cursor, 'output_cursor': target, 'input_sequence': cursor,
++            'output_sequence': target, 'successful_advance': 1 <= index <= 64,
++            'previous_edge_sha256': previous_edge_sha,
++            'actual_captured_output': retained[-1], 'all_captured_buffers': retained,
++            'independent_expected_output_sha256': digest(expected_output),
++            'post_call_current_frame_sha256': digest(actual_output if code == 0 else current_native),
++            'monotonic_ns': {'previous_edge_persisted': None if previous_persisted_ns is None else str(previous_persisted_ns),
++                             'intent_persisted': str(intent_persisted_ns), 'helper_enter': str(helper_enter_ns),
++                             'request_observed': process['request_observed_monotonic_ns'],
++                             'request_persisted': process['request_persisted_monotonic_ns'],
++                             'helper_returned': str(helper_returned_ns),
++                             'capture_files_persisted': str(capture_files_persisted_ns), 'accepted': str(accepted_ns)},
++            'measured_native_ns': str(measured), 'original_child_wall_ns': str(wall),
++            'time_scope': 'same parent monotonic execution observations; no external observation timestamp',
++            'business_observation_authority': False, 'audit_hash_IS_signature_or_permission': False}
++        edge_file = f'CAUSAL_EDGE_{index:02d}.json'
++        edge_identity = write_json(RUNTIME / edge_file, edge)
++        edge_persisted_ns = time.monotonic_ns()
++        require(accepted_ns <= edge_persisted_ns, 'edge custody order')
++        audit_chain = hashlib.sha256(b'hepta.gaussian.native-history.audit.v1\0' + audit_chain
++                                     + bytes.fromhex(edge_identity['sha256'])).digest()
++        edges.append({'index': index, 'edge_file': edge_file, **edge_identity,
++                      'edge_persisted_monotonic_ns': str(edge_persisted_ns), 'audit_chain_sha256': audit_chain.hex()})
++        previous_edge_sha = edge_identity['sha256']
++        previous_persisted_ns = edge_persisted_ns
++        if code == 0:
++            # Sole state transition: actual original post-exit capture, never expected[target].
++            current_native = actual_output
++            previous_capture = retained[-1]['actual_bytes_file']
++            native_frames.append({'cursor': target, 'sequence': target,
++                                  'captured_output_file': previous_capture, 'sha256': digest(current_native),
++                                  'original_process_index': index, 'edge_sha256': previous_edge_sha})
++            HISTORY_FRAMES_OBSERVED += 1
++            if index > 0:
++                HISTORY_STEPS_OBSERVED += 1
++        else:
++            require(current_native is prior_native, 'rejected call cannot replace accepted native state')
+         NATIVE_OBSERVED += 1
+-        checks.append({'case': panel_case['id'], 'values': row['values'], 'actual_buffers': retained,
+-                       'all_complete_native_bytes_equal': True, 'measured_call_ns': str(ns),
+-                       'original_subprocess_wall_ns': str(wall)})
+         PHASE = None
+-    write_json(RUNTIME / 'NATIVE_CHECKS.json', {'checks': checks, 'cases': len(checks),
+-               'captures': CAPTURES_OBSERVED, 'measured_call_ns': str(NATIVE_CALL_NS),
+-               'original_subprocess_wall_ns': str(NATIVE_WALL_NS)})
+-    return checks
++    require(HISTORY_FRAMES_OBSERVED == 65 and HISTORY_STEPS_OBSERVED == 64
++            and NATIVE_OBSERVED == 66 and CAPTURES_OBSERVED == 263
++            and current_native == expected[64], 'full real history and explicit exhaustion coverage')
++    history = {'schema': 'hepta.gaussian-pairwise.actual-native-history.r0',
++               'source_sha256': SOURCE_SHA, 'ELF_sha256': ELF_SHA, 'model_sha256': digest(model),
++               'observations': [0] * 64, 'frames': native_frames, 'edges': edges,
++               'final_actual_capture_file': previous_capture, 'final_actual_frame_sha256': digest(current_native),
++               'audit_chain_sha256': audit_chain.hex(), 'seed_calls': 1, 'successful_steps': 64,
++               'post_T64_rejection': {'native_calls': 1, 'return': 10, 'state_and_output_unchanged': True},
++               'state_input_oracle_injection': False, 'native_scalar_calls': 0, 'VM_cases': 0,
++               'post_T64_next_forecast_supported': False, 'business_owner_or_observation_authority': False,
++               'causal_scope': 'sequential original native captures within this one frozen synthetic trajectory'}
++    write_json(RUNTIME / 'ACTUAL_NATIVE_HISTORY.private.json', history)
++    return history
+ 
+ 
+ def assert_tmpfs(path):
+@@ -554,14 +698,14 @@
+ 
+ def closed_archive(destination):
+     rows = tree_files(RUNTIME, 64 * MIB)
+-    require(len(rows) <= 512, 'closed member count')
++    require(len(rows) <= 1024, 'closed member count')
+     originals, members = [], []
+     for row in rows:
+         data = read_file(RUNTIME / row['path'])
+         require(len(data) == row['bytes'], 'closed member changed')
+         originals.append((row['path'], data))
+         members.append({**row, 'sha256': digest(data)})
+-    index = canonical({'schema': 'hepta.gaussian-pairwise.original-numeric.closed-members.r0',
++    index = canonical({'schema': 'hepta.gaussian-pairwise.native-history.closed-members.r0',
+                        'files': members})
+     with destination.open('xb') as raw:
+         os.chmod(destination, 0o600)
+@@ -608,21 +752,18 @@
+     global EVIDENCE, RUNTIME, SOURCE, SUCCESS, EVIDENCE_CREATED, RUNTIME_CREATED
+     require(len(sys.argv) == 3, 'exact manifest path and SHA required')
+     raw_manifest = read_file(sys.argv[1], 128 * 1024)
+-    require(digest(raw_manifest) == sys.argv[2], 'numeric manifest identity')
++    require(digest(raw_manifest) == sys.argv[2], 'history manifest identity')
+     manifest = json.loads(raw_manifest)
+-    require(manifest['limits'] == EXPECTED_LIMITS, 'numeric limits differ')
++    require(manifest['limits'] == EXPECTED_LIMITS, 'frozen history limits differ')
+     preparation = Path(manifest['preparation'])
+-    EVIDENCE = Path(manifest['evidence'])
+-    RUNTIME = Path(manifest['runtime'])
+-    SOURCE = Path(manifest['compiler_source'])
++    EVIDENCE, RUNTIME, SOURCE = (Path(manifest[name]) for name in ('evidence', 'runtime', 'compiler_source'))
+     require(all(path.is_absolute() and path.parent.resolve() == path.parent
+                 for path in (preparation, EVIDENCE, RUNTIME, SOURCE)), 'canonical parent paths')
+-    require(not os.path.lexists(EVIDENCE) and not os.path.lexists(RUNTIME), 'create-only numeric attempt')
+-    require(sys.platform == 'linux' and sys.byteorder == 'little'
+-            and platform.machine() == 'x86_64' and platform.python_implementation() == 'CPython'
+-            and tuple(sys.version_info[:3]) == (3, 14, 4)
++    require(not os.path.lexists(EVIDENCE) and not os.path.lexists(RUNTIME), 'create-only history attempt')
++    require(sys.platform == 'linux' and sys.byteorder == 'little' and platform.machine() == 'x86_64'
++            and platform.python_implementation() == 'CPython' and tuple(sys.version_info[:3]) == (3, 14, 4)
+             and (sys.flags.isolated, sys.flags.no_site, sys.flags.dont_write_bytecode) == (1, 1, 1),
+-            'exact isolated numeric Python')
++            'exact original isolated Python')
+     require(not any(key.startswith('HEPTA_HIA_') for key in os.environ), 'inherited HIA selector')
+     require(not os.environ.get('LD_PRELOAD') and not os.environ.get('LD_LIBRARY_PATH'), 'loader override')
+     require(free_bytes(EVIDENCE.parent) >= 512 * MIB and free_bytes(RUNTIME.parent) >= 256 * MIB,
+@@ -640,14 +781,14 @@
+     EVIDENCE_CREATED = True
+     RUNTIME.mkdir(mode=0o700)
+     RUNTIME_CREATED = True
+-    for name in ('scratch', 'processes', 'captured'):
++    for name in ('scratch', 'processes', 'captured', 'expected_prefix'):
+         (RUNTIME / name).mkdir(mode=0o700)
+     signal.signal(signal.SIGALRM, monitor)
+     signal.setitimer(signal.ITIMER_REAL, 1, 1)
+     require(os.environ.get('TMPDIR') == str(RUNTIME), 'private temporary-root binding')
+     guard_file(Path(__file__), manifest['runner'])
+     guard_file(Path(sys.executable).resolve(strict=True), manifest['python'])
+-    guard_file(Path(sys.argv[1]).parent / 'NUMERIC_PROTOCOL_R0.json', manifest['protocol'])
++    guard_file(Path(sys.argv[1]).parent / 'HISTORY_PROTOCOL_R0.json', manifest['protocol'])
+     before_preparation = assert_preparation(preparation, manifest)
+     source_inventory = json.loads(guard_file(manifest['compiler_inventory']['path'], manifest['compiler_inventory']))
+     dependency_inventory = json.loads(guard_file(manifest['dependency_inventory']['path'], manifest['dependency_inventory']))
+@@ -655,134 +796,125 @@
+     dependencies_before = dependency_guard(dependency_inventory)
+     core = guard_file(preparation / 'compiled' / 'CANONICAL_CORE.json', manifest['canonical_core'])
+     elf = guard_file(preparation / 'compiled' / 'gaussian_pairwise_r2.so', manifest['elf'])
+-    require(digest(core) == CORE_SHA and digest(elf) == ELF_SHA, 'original closed Core/image')
+-    panel, scalar, buffers, contents = load_panel(preparation, manifest)
++    require(digest(core) == CORE_SHA and digest(elf) == ELF_SHA, 'original closed artifact identities')
++    panel, old_scalar_cases, old_buffer_cases, contents = load_panel(preparation, manifest)
++    require(len(old_scalar_cases) == 16 and len(old_buffer_cases) == 20,
++            'original prepared panel retained; these old cases are not executed')
++    del old_scalar_cases, old_buffer_cases
++    spec, model, initial_output, seed_control, controls, last_control, expected = load_history_inputs(contents, manifest)
++    signatures = assert_previous_numeric(manifest)
+     write_json(EVIDENCE / 'RUN_INTENT.private.json', {
+         'manifest_sha256': digest(raw_manifest), 'source_before': source_before,
+-        'dependencies_before': dependencies_before, 'panel_manifest': manifest['panel_manifest'],
+-        'scalar_cases': 16, 'buffer_reference_cases': 20, 'native_capture_cases': 20,
+-        'native_scalar_division': 0, 'automatic_retry': False,
++        'dependencies_before': dependencies_before, 'history_inputs': manifest['history_inputs'],
++        'original_numeric_archive': manifest['original_numeric_archive'],
+         'original_affinity': affinity, 'pinned_affinity': [affinity[0]], 'mount': mount,
+-        'scope': 'finite original library VM/native byte qualification; no business owner or native prefix history',
++        'native_seed_calls': 1, 'native_successful_steps': 64, 'native_t64_rejections': 1,
++        'native_calls': 66, 'captures': 263, 'VM': 0, 'new_verification_requests': 0,
++        'new_compiler': 0, 'new_oracle_generation': 0, 'automatic_retry': False,
++        'scope': 'actual serial native synthetic history; no live observation or business owner',
+         'limits': EXPECTED_LIMITS})
+     write_file(RUNTIME / 'FROZEN_CORE.json', core)
+     write_file(RUNTIME / 'FROZEN_ELF.so', elf)
+-    write_json(RUNTIME / 'FROZEN_REFERENCE_CASES.json', scalar + buffers)
+-    write_json(RUNTIME / 'FROZEN_NATIVE_CASES.json', buffers)
+-    write_file(RUNTIME / 'ORIGINAL_PANEL.json', contents['PANEL.json'])
++    write_file(RUNTIME / 'FROZEN_HISTORY_INPUTS.json', guard_file(Path(sys.argv[1]).parent / 'HISTORY_INPUTS_R0.json', manifest['history_inputs']))
++    write_json(RUNTIME / 'ORIGINAL_ABI_REUSE.json', {'original_raw_abi': manifest['original_verified_abi'],
++               'original_numeric_archive': manifest['original_numeric_archive'],
++               'native_signatures': signatures, 'new_verify_program_calls': 0,
++               'native_scalar_exports_used': [], 'Core_VM': 0})
++    for cursor, expected_frame in enumerate(expected):
++        write_file(RUNTIME / 'expected_prefix' / f'frame_{cursor:02d}.bin', expected_frame)
+     sys.addaudithook(audit)
+     sys.path.insert(0, manifest['dependency_site_root'])
+     sys.path.insert(0, str(SOURCE))
+-    from hepta.hia_program import verify_program
+-    from hepta.hia_agent_runner import run_reference_batch, run_native_batch
+-    program = verify_program(core)
+-    document = program.as_dict()
+-    require(program.canonical_bytes == core and program.sha256 == CORE_SHA
+-            and document['schema'] == 'hepta.hia.program.v9' and len(document['functions']) == 16
+-            and program.scalar_entrypoints == SCALAR_EXPORTS, 'original official Core verification and exports')
+-    signatures = {}
+-    for name, extent in EXPORTS:
+-        fn = next(fn for fn in document['functions'] if fn['name'] == name)
+-        params = [param['type'] for param in fn['params']]
+-        require(params == (['readbuf', 'readbuf', 'mutbuf'] if name == 'gp_seed'
+-                           else ['readbuf', 'readbuf', 'readbuf', 'mutbuf'])
+-                and fn['returns'] == ['u32'], 'exact two native buffer ABIs')
+-        signatures[name] = {'params': params, 'returns': fn['returns'],
+-                            'abi': BUFFER_PROFILE, 'max_buffer_bytes': extent}
+-    write_json(RUNTIME / 'VERIFIED_ABI.json', {'Core_schema': document['schema'],
+-               'Core_scalar_entries': sorted(program.scalar_entrypoints), 'native_signatures': signatures,
+-               'canonical_sha256': program.sha256, 'native_scalar_division': False})
++    from hepta.hia_agent_runner import run_native_batch
+     loaded_before = runtime_inventory()
+     write_json(RUNTIME / 'LOADED_RUNTIME_BEFORE.private.json', loaded_before)
+     monitor()
+     sys.setprofile(observer)
+     try:
+-        vm_checks = reference_phase(program, scalar, buffers, run_reference_batch)
+-        native_checks = native_phases(elf, signatures, panel, buffers, contents, run_native_batch)
++        history = native_history(elf, signatures, spec, model, initial_output,
++                                 seed_control, controls, last_control, expected, run_native_batch)
+     finally:
+         sys.setprofile(None)
+     cleanup = cleanup_children()
+-    require(len(cleanup) == len(PROCESSES) == len(COMMUNICATIONS) == 21
++    require(len(cleanup) == len(PROCESSES) == len(COMMUNICATIONS) == 66
+             and all(row.get('returncode') == 0 and row.get('group_absent') is True for row in cleanup),
+-            'all original child processes must be terminal')
+-    require(len(CALLS) == 21 and all(row['returned'] is True for row in CALLS)
+-            and REFERENCE_OBSERVED == 36 and NATIVE_OBSERVED == 20 and CAPTURES_OBSERVED == 75,
+-            'complete finite call/capture coverage')
+-    require(sum(row['method'] == 'run_reference_batch' and row['event'] == 'call' for row in EVENTS) == 1
+-            and sum(row['method'] == 'run_reference_batch' and row['event'] == 'return' for row in EVENTS) == 1
+-            and sum(row['method'] == 'run_native_batch' and row['event'] == 'call' for row in EVENTS) == 21
+-            and sum(row['method'] == 'run_native_batch' and row['event'] == 'return' for row in EVENTS) == 21,
+-            'original library method event balance')
+-    require(not list((RUNTIME / 'scratch').iterdir()), 'original temporary execution directory not released')
++            'all original children and process groups terminal')
++    require(len(CALLS) == 66 and all(row['returned'] is True for row in CALLS)
++            and NATIVE_OBSERVED == 66 and CAPTURES_OBSERVED == 263
++            and HISTORY_FRAMES_OBSERVED == 65 and HISTORY_STEPS_OBSERVED == 64,
++            'complete actual history and exhaustion coverage')
++    require(len(EVENTS) == 132 and all(row['method'] == 'run_native_batch' for row in EVENTS)
++            and sum(row['event'] == 'call' for row in EVENTS) == 66
++            and sum(row['event'] == 'return' for row in EVENTS) == 66, 'original method event balance')
++    require(not list((RUNTIME / 'scratch').iterdir()), 'original temporary execution directories not released')
+     require(not any(key.startswith('HEPTA_HIA_') for key in os.environ)
+             and os.sched_getaffinity(0) == {affinity[0]}, 'selector or affinity changed')
+     source_after = source_guard(SOURCE, source_inventory)
+     dependencies_after = dependency_guard(dependency_inventory)
+     require(source_after == source_before and dependencies_after == dependencies_before,
+             'source/dependency before-after identity')
+-    require(assert_preparation(preparation, manifest) == before_preparation, 'original preparation changed')
+-    after_panel, after_scalar, after_buffers, after_contents = load_panel(preparation, manifest)
+-    require((after_panel, after_scalar, after_buffers, after_contents) == (panel, scalar, buffers, contents),
+-            'original expected/input bytes changed during qualification')
++    require(assert_preparation(preparation, manifest) == before_preparation
++            and assert_previous_numeric(manifest) == signatures, 'original prerequisites changed')
++    after_panel, unused_scalar, unused_buffers, after_contents = load_panel(preparation, manifest)
++    del unused_scalar, unused_buffers
++    require(after_panel == panel and after_contents == contents, 'original panel changed')
++    require(load_history_inputs(after_contents, manifest)
++            == (spec, model, initial_output, seed_control, controls, last_control, expected),
++            'history inputs or comparison snapshots changed')
+     require(guard_file(preparation / 'compiled' / 'CANONICAL_CORE.json', manifest['canonical_core']) == core
+             and guard_file(preparation / 'compiled' / 'gaussian_pairwise_r2.so', manifest['elf']) == elf,
+-            'original compiled artifacts changed')
++            'original artifacts changed')
+     for row in loaded_before['files']:
+         guard_file(row['path'], row)
+-    loaded_after = runtime_inventory()
+-    write_json(RUNTIME / 'LOADED_RUNTIME_AFTER.private.json', loaded_after)
++    write_json(RUNTIME / 'LOADED_RUNTIME_AFTER.private.json', runtime_inventory())
+     write_json(RUNTIME / 'SOURCE_GUARDS.json', {'source_before': source_before, 'source_after': source_after,
+                'dependencies_before': dependencies_before, 'dependencies_after': dependencies_after,
+-               'all_prepared_input_output_files_unchanged': True,
+-               'original_compiled_bytes_unchanged': True,
+-               'scope': 'source guards before and after execution, before closed archive creation'})
++               'all_prepared_inputs_unchanged': True, 'all_history_inputs_unchanged': True,
++               'original_numeric_prerequisite_unchanged': True, 'original_compiled_bytes_unchanged': True,
++               'scope': 'source and input before/after execution, before archive; runtime artifacts rechecked after archive'})
+     write_json(RUNTIME / 'ORIGINAL_PROCESS_RECORDS.private.json', process_records())
+     write_json(RUNTIME / 'ORIGINAL_METHOD_EVENTS.json', EVENTS)
+     write_json(RUNTIME / 'CALLS.json', CALLS)
+-    children_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+-    parent_usage = resource.getrusage(resource.RUSAGE_SELF)
+-    cost = {'parent_user_cpu_seconds': parent_usage.ru_utime,
+-            'parent_system_cpu_seconds': parent_usage.ru_stime,
+-            'child_user_cpu_seconds': children_usage.ru_utime,
+-            'child_system_cpu_seconds': children_usage.ru_stime,
+-            'parent_maxrss_kib_linux': parent_usage.ru_maxrss,
+-            'children_maxrss_kib_linux_not_sum': children_usage.ru_maxrss,
+-            'native_measured_call_ns': str(NATIVE_CALL_NS),
+-            'native_original_child_wall_ns': str(NATIVE_WALL_NS),
+-            'reference_original_child_wall_ns': str(json.loads(read_file(RUNTIME / 'REFERENCE_RESULT.json'))['wall_ns']),
+-            'performance_superiority_claim': False}
+-    write_json(RUNTIME / 'COST_OBSERVATIONS.json', cost)
+-    closed = {'schema': 'hepta.gaussian-pairwise.original-numeric.closed.r0',
+-              'all_21_original_children_reaped': True, 'all_original_groups_absent': True,
+-              'original_scratch_released': True, 'cleanup': cleanup,
+-              'service_instances': 0, 'compiler_emissions': 0, 'adopt': 0,
+-              'business_owner_construction': 0, 'native_capture_IS_business_authority': False}
++    parent_usage, child_usage = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
++    write_json(RUNTIME / 'COST_OBSERVATIONS.json', {
++        'parent_user_cpu_seconds': parent_usage.ru_utime, 'parent_system_cpu_seconds': parent_usage.ru_stime,
++        'child_user_cpu_seconds': child_usage.ru_utime, 'child_system_cpu_seconds': child_usage.ru_stime,
++        'parent_maxrss_kib_linux': parent_usage.ru_maxrss, 'children_maxrss_kib_linux_not_sum': child_usage.ru_maxrss,
++        'native_measured_call_ns': str(NATIVE_CALL_NS), 'native_original_child_wall_ns': str(NATIVE_WALL_NS),
++        'performance_superiority_claim': False})
++    closed = {'schema': 'hepta.gaussian-pairwise.native-history.closed.r0',
++              'all_66_original_children_reaped': True, 'all_original_groups_absent': True,
++              'original_scratch_released': True, 'cleanup': cleanup, 'VM': 0,
++              'compiler_emissions': 0, 'service_instances': 0, 'adopt': 0, 'business_owner': 0,
++              'native_history_IS_business_permission': False}
+     write_json(RUNTIME / 'CLOSED.json', closed)
+     write_json(EVIDENCE / 'CLOSED.json', closed)
+     archive = closed_archive(EVIDENCE / 'CLOSED_RAW.zip')
+     monitor()
+-    result = {'schema': 'hepta.gaussian-pairwise.original-numeric.result.r0', 'status': 'passed',
++    result = {'schema': 'hepta.gaussian-pairwise.native-history.result.r0', 'status': 'passed',
+               'manifest_sha256': digest(raw_manifest), 'source_sha256': SOURCE_SHA,
+               'canonical_core_sha256': CORE_SHA, 'compiled_elf_sha256': ELF_SHA,
+-              'panel_sha256': manifest['panel']['sha256'], 'archive': archive,
+-              'Core_VM_cases': 36, 'Core_VM_scalar_division_cases': 16,
+-              'Core_VM_borrowed_digest_cases': 20, 'native_calls': 20,
+-              'native_scalar_division_calls': 0, 'native_complete_captured_buffers': 75,
+-              'native_positive_cases': 6, 'native_return10_rejections': 13, 'native_return11_rejections': 1,
+-              'reference_processes': 1, 'native_processes': 20,
+-              'whole_backend_refinement_proved': False, 'native_prefix_history_established': False,
+-              'business_owner_or_observation_authority': False, 'post_T64_next_forecast_qualified': False,
+-              'alias_injection_qualified': False, 'compiler_emissions': 0, 'service_instances': 0, 'adopt': 0,
+-              'native_capture_IS_business_authority': False,
+-              'exact_original_VM_step_counts': [row['steps'] for row in vm_checks],
++              'history_inputs_sha256': manifest['history_inputs']['sha256'],
++              'original_panel_sha256': manifest['panel']['sha256'], 'archive': archive,
++              'native_calls': 66, 'native_seed_calls': 1, 'native_successful_steps': 64,
++              'actual_successful_native_frames': 65, 'native_full_captured_buffers': 263,
++              'post_T64_native_rejections': 1, 'post_T64_return': 10,
++              'final_actual_frame_sha256': history['final_actual_frame_sha256'],
++              'audit_chain_sha256': history['audit_chain_sha256'], 'state_oracle_injection': False,
++              'new_oracle_generation': 0, 'new_verify_program_calls': 0, 'Core_VM': 0,
++              'new_compiler_emissions': 0, 'service_instances': 0, 'adopt': 0,
+               'measured_native_call_ns': str(NATIVE_CALL_NS), 'original_native_child_wall_ns': str(NATIVE_WALL_NS),
+               'elapsed_before_result_seconds': time.monotonic() - START,
+-              'full_outer_elapsed_includes_bootstrap_and_final_custody': 'take only from original outer receipt',
+-              'automatic_retry': False}
++              'full_outer_elapsed': 'take only from original outer receipt, not this pre-result interval',
++              'native_prefix_history_scope': 'one frozen uniform-prior all-minus sequence only',
++              'post_T64_next_forecast_qualified': False, 'business_owner_or_observation_authority': False,
++              'arbitrary_history_or_model_qualified': False, 'alias_injection_qualified': False,
++              'whole_backend_refinement_proved': False, 'automatic_retry': False}
+     write_json(EVIDENCE / 'RUN_RESULT.json', result)
+     monitor()
+-    print(json.dumps({'status': result['status'], 'Core_VM_cases': 36, 'native_calls': 20,
+-                      'captured_buffers': 75, 'archive': archive, 'service': 0, 'adopt': 0}), flush=True)
++    print(json.dumps({'status': 'passed', 'native_calls': 66, 'native_steps': 64,
++                      'actual_frames': 65, 'captured_buffers': 263, 'post_T64_return': 10,
++                      'VM': 0, 'compiler': 0, 'archive': archive}), flush=True)
+     fsync_dir(EVIDENCE)
+     monitor()
+     SUCCESS = True
+@@ -797,12 +929,13 @@
+         signal.setitimer(signal.ITIMER_REAL, 0)
+         cleanup = cleanup_children()
+         if EVIDENCE_CREATED:
+-            failure = {'schema': 'hepta.gaussian-pairwise.original-numeric.failure.r0',
++            failure = {'schema': 'hepta.gaussian-pairwise.native-history.failure.r0',
+                        'status': 'failed_or_unresolved', 'type': type(exc).__name__, 'message': str(exc),
+                        'traceback': traceback.format_exc(), 'elapsed_seconds': time.monotonic() - START,
+                        'expired': EXPIRED, 'cleanup': cleanup, 'calls_entered': CALLS,
+                        'original_processes': process_records(), 'method_events': EVENTS,
+-                       'reference_cases_checked_pass': REFERENCE_OBSERVED,
++                       'Core_VM': 0, 'history_frames_checked_pass': HISTORY_FRAMES_OBSERVED,
++                       'history_steps_checked_pass': HISTORY_STEPS_OBSERVED, 'new_oracle_generation': 0,
+                        'native_cases_checked_pass': NATIVE_OBSERVED,
+                        'native_complete_buffers_checked_pass': CAPTURES_OBSERVED,
+                        'native_execution_may_have_occurred': any(row['kind'] == 'native' for row in CALLS),

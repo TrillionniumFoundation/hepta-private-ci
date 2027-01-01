@@ -464,3 +464,8 @@ HIA固定原Core/ELF的36VM/20native/75buffer与Gaussian科学面板的1524对�
 当前适合继续采用共同干细胞协议、多种充分状态内核和七个功能族的分层。整体框架保留原owner、typed journal、预算和恢复；下一关键实现是实际任务outcome→credit→typed参数信号→真实候选payload→独立评价→原采用→不同任务冷使用。原producer/长期owner已存在，上游自迭代coordinator仍未完整产品组合。
 
 新的[完整综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)列出七族当前证据、HIA开发顺序、真实native历史、新seed失败族诊断、84文件构建和最新研究的可检验映射。[条件收益命题](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)同时把改进器自身作为评价对象，显式计全部失败搜索/评价/部署成本，并补上选择后部署条件均值桥。数学命题不保证总能找到更好版本；实证与自主谱系仍需实际运行。
+
+
+### 第25节后续：实际 native 历史已完成
+
+原R2 ELF的独立历史门已完成seed与64次实际更新，再以实际T64帧调用耗尽拒绝。主审保存件复核2,139项通过，完整263 buffer和64条相邻实际状态关系均可追溯。它排除了以独立oracle状态逐次输入冒充连续运行的问题；一个固定合成序列仍不构成业务owner或RSI。下一步以完整typed checkpoint、正确ABI/链接profile和真实本地执行/恢复成本接原owner，保留原journal与外部操作身份。[验证第91节](VALIDATION.md)。

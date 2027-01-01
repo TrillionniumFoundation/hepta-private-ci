@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31。活动源码和已发布回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 为基准；后续读取至 `c89c01b0ddc8184174589f893393fe78ecd78176` 的增量仅涉及其他研究目录，未改变本报告依赖的活动 Cell 源码。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
+日期按用户时区记为 2026-12-31。既有 Rust Cell 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库树增量已核至 `85abeee76c8b0c99043c0035990c6f5679a24ef7`，其中新增研究与 HIA 发布模块分别保留自身资格，不自动继承旧研究图的原生结果。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | Perception | shared encoder 一次执行、不可变特征共享及有界投影 | 冻结真实 encoder，比较共享底座加专用 head 与独立编码器；覆盖缺失模态、跨域和端到端成本 |
 | Memory | HMCELL3 int16 两层整数 readout 与冷加载接口 | 真实查询容量、干扰、删除/撤销与长期保持；现有 `prediction_q24=0` 不能当预测能力 |
-| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；实际 native 历史；连续运行与明确迁移 |
+| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；生产单入口ABI与静态链接；连续运行与明确迁移 |
 | Control | native router、margin/uncertainty abstain、选中 child 执行 | 固定总预算的选择性计算、多步预测搜索和 NDU 真实成本收益；不能只看路由分数 |
 | Action | prepare/infer/decide/commit、候选限制、原截止时间和 durable receipt | 原 action owner 的 FinalUse 与实际终态；UNKNOWN 按原 operation 对账 |
 | Verification | 角色与 metric profile、结构核验和独立评价接口 | 对冻结候选的完整覆盖、因果反馈、保持集与强基线；评价规则不由被评候选重写 |
@@ -46,7 +46,7 @@
 
 固定的原始 Core 与 ELF 经真实执行取得 **36 个 VM cases、20 次 native 调用、75 个完整实际 buffer**。其中 native 正例 6 个、return10 拒绝 13 个、return11 拒绝 1 个；原 21 个子进程全部终止，源码、依赖及 artifact 前后保持一致。完整原始证据由主审只读复核器执行了 560 项检查。[数值报告](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)
 
-该结果针对固定调用面板。真实 seed→64 步历史是单独的后续实验：每一步只允许上一实际 native 输出成为下一状态，原有 65 个 oracle prefix 仅用于比较；第 64 步之后保留明确的耗尽拒绝。本报告冻结时，该原始任务已返回 outer0，报告 66 次 native、65 帧、263 个 buffer；完整因果链的保存后复核仍在进行。不能用 64 个独立 oracle 状态分别调用，冒充连续执行。
+该结果针对固定调用面板。真实 seed→64 步历史是单独的后续实验：每一步只允许上一实际 native 输出成为下一状态，原有 65 个 oracle prefix 仅用于比较；第 64 步之后保留明确的耗尽拒绝。后续原始任务已返回 outer0；完整归档的 737 个负载及全部实际因果链经主审独立保存件复核，2,139 项通过：66 次 native、65 个实际成功帧、263 个完整 buffer、64 条上一实际输出到下一原请求的关系，以及 T64 拒绝后的全状态保持。[实际连续执行报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)。不能用 64 个独立 oracle 状态分别调用，冒充连续执行。
 
 ### 3.3 Gaussian 与 direct-complement 科学面板
 
@@ -58,7 +58,9 @@
 
 ### 3.4 真实执行链仍在推进
 
-原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原 EOF/进程组终止均得到确认；此时不能宣称 84 文件构建通过。后续只补固定锁依赖至独立 cache，保留原失败并建立新执行身份，不更改 Cargo.lock 或旧运行的网络策略。
+原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store；Clippy 已产生的一个夹具 clone 清理也完整保留在新源码中。后继原任务正在验证，尚未取得该84文件集合的构建/测试通过结论。
+
+生产 Gaussian 单入口封装的正式构建已达到 B0/B1/B2/B3 固定点并完成既有190模块，但新模块因 helper 与下一函数间一个空行触发自举 parser 拒绝，原失败保留。Python assembler 的接受不能替代自举后端接受。后续还需处理 owned buffer 产生的 calloc/free 重定位：现有无外部导入的六节 ET_REL 合同不能静默扩大，新 profile 必须明确分配器边界、完整链接与实际调用成本。这些构建进展没有新增 Gaussian 科学调用。
 
 ## 4. 对框架的三项增量重构
 
@@ -102,7 +104,7 @@ Dohare 等的持续学习实验提示：保留旧任务性能与保持继续学�
 
 | 工作 | 具体实现对象 | 完成时应交付的证据 |
 | --- | --- | --- |
-| PRED 原生状态链 | 固定 gp_seed/gp_step 的实际输出连用、每步原请求与全 frame；T64 明确拒绝 | 原执行终态、66 个原调用、65 个实际成功状态、相邻实际输入输出逐字关系；不重算 oracle 替代输入 |
+| PRED 生产 typed 接入 | 研究图真实64步链已完成；新单入口三缓冲区封装承载完整17,584B状态，与现有正式链接器组合 | 新profile自己的解析、固定点编译、ET_REL链接与完整codec/调用结果；原66次研究native不能替代此资格 |
 | PRED 新任务诊断 | 新 seed 的随机 regime；旧失败家族作为显式诊断对象；Gaussian/direct/fixed-hazard 同输入同预算 | 固定源码、模型/基线、seed 不碰撞、完整时间序列与成本；镜像对作为独立单位；不混入 privileged 参数 |
 | ACT/MEM 执行链 | 84 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
 | LEARN 单 head 改进 | 原任务到参数组的 typed eligibility，受约束 exact payload，完整候选评价与采用 | baseline/new bytes、原选择/采用 receipt、不同任务冷加载和回滚；no-change 不计为能力增长 |
@@ -124,6 +126,12 @@ HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 
 同一论证可用于比较更新器本身，但需要新的外层任务数据及真正的版本谱系。该命题既不保证候选生成器总能找到改进，也不推出无限代提升、所有环境普遍优势或任意相关部署下的单调收益。它的作用是把“真正 RSI”变为可失败、可复核的目标，而不是把旧测试通过率改名为 RSI。
 
 当前最重要的开放项是：实际不同任务的 changed-adoption、自然任务上的稳定净收益、typed 非 Sparse 学习信号、生产 split/route handoff、持续 horizon 语义和更强共享表示。已有负结果必须继续参与下一轮设计：数值更准确、NLL 更低或可运行更久，都没有逻辑保证动作收益更高。
+
+新增[可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)进一步给出：精确33阶张量Gaussian规则保持规定次数内的有限未来轨迹概率；任务条件分布TV误差与计算误差共同控制动作价值区间。对连续参数后验本身，有限原子表示的TV仍为1，不能混用两个对象。19项精确数学例子检查还验证了NLL/Brier同时改善而阈值动作收益下降的情形，因此新实验继续同时报告完整分族预测分数、动作收益与全部成本。
+
+[联合状态推导](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)还构造了两种具有相同全部二元边缘但下一观察概率分别为31/64、33/64的belief。这说明通用Cell不能把六项摘要当作完整内部状态；特定八原子支持在补齐三阶矩后能够闭合，故不能误称该有限例子也需要无限矩。实际21项Fraction检查通过，未新增模型或任务样本。
+
+[新种子协议](pred_new_seed_diagnostic_r1/PROTOCOL_R1.json)已冻结：两个已知失败家族、每族16镜像对，Gaussian/direct/original-reset/original-no-reset同输入比较，另列known-law参考；保存8,320帧和20,775,168个完整F64槽，所有正负分数方向都保留。每族完整trace上界92,452,972B，分别封装后满足单文件128MiB资源边界。root完整读取五份新源码、协议及最终保存件验证器，并逐字核18源/19归档负载；本提交的科学执行数仍为0，冻结材料本身不是结果。
 
 ## 8. 审计覆盖与交付口径
 
