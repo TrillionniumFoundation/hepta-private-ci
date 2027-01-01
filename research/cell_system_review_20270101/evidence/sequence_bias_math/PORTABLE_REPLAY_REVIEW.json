@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.sequence-bias.portable-replay.v1",
+  "original_result_sha256": "5e35d37ba69abb2dc77b61bac8c82a7ab425a2867c78e3103dc44caf9e2ee72e",
+  "portable_result_sha256": "61e1fabba0c80855991c31f7dd603576e8314b9e36017791c1ce4064f93b5b68",
+  "result_differing_fields": [
+    "source_identities",
+    "script_sha256"
+  ],
+  "same_mathematical_fixture_results": true,
+  "independent_new_scientific_samples": 0,
+  "score_fixtures": 10,
+  "norm_fixtures": 8,
+  "source_delta": {
+    "frozen_sha256": "33efe070bfead36aa45d4d27392e9fb71ec305a798298c4e02b0ca64c56e0f49",
+    "combined_candidate_sha256": "3d5fa7306ada3097269f645d35f2e5d0522f429c4b511afa7c66d50adb7ba51d",
+    "diff": "--- proof_frozen\n+++ combined_candidate\n@@ -27,6 +27,10 @@\n \n #[path = \"model_worker_sequence_canonical_v1.rs\"]\n mod canonical;\n+\n+#[path = \"model_worker_sequence_bias_v1.rs\"]\n+mod bias;\n+pub use bias::SequenceHeadBiasErrorV1;\n \n #[derive(Clone, Copy, Debug, Eq, PartialEq)]\n pub enum SequenceAttentionPolicyV3 {\n",
+    "arithmetic_body_identical": true
+  },
+  "execution_scope": "Python exact-rational retained-fixture replay only, not Rust or HIA execution"
+}
