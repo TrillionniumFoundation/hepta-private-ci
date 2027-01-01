@@ -1,0 +1,67 @@
+[
+  {
+    "path": "codex-rs/app-server-daemon/src/backend/mod.rs",
+    "read_scope": "full 46 lines",
+    "implementation": "两个工厂分别构造 app-server 与 updater 的 PidBackend。唯一错误上下文入口 append_stderr_log_tail_context 调用真实 stderr tail 读取；读取错误转成附加说明，而不替换调用者已有主错。这里不是 shell/model 执行器，也没有 NDU 质量或费用计量。",
+    "caller_join": "PidBackend.start 的记录失败路径及 Daemon.app_server_not_ready_context 经此追加日志；与 pid.rs、lib.rs 全文同批闭合。",
+    "limits": "工厂本身不提供事务/取消持久性保证。日志诊断 await 仍受被调用 read_log_tail 的资源行为影响。",
+    "tests": "本文件无新增回归；0 tests。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/backend/pid.rs",
+    "read_scope": "full 722 lines; external pid_tests.rs not read",
+    "implementation": "PID 身份为 pid+process_start_time；空 reservation、锁在用 Starting、可解析 Running 分开。start 持 reservation flock，create_new 预留 PID 文件，setsid 后 spawn，查询 start time，再临时文件写入和 rename 发布。明确错误路径保留原错并 best-effort TERM/移除残留。stop 先核 PID 起始身份，50ms 轮询、60s 升级、70s 检查超时；updater 强杀 process group，app-server 强杀 PID。",
+    "finding_primary": {
+      "id": "daemon-tail-metadata-does-not-cap-read",
+      "class": "P1 source-confirmed bounded-read gap; not executed incident",
+      "location": "read_log_tail lines 469–504, especially metadata 478–482 / seek 487–490 / read_to_end 491–494",
+      "mechanism": "4096 只用来计算 stat 时的起始偏移；随后 read_to_end 没有 Take/剩余字节上限。生产 stderr 文件在两者间或读取中继续增长时，读取及 Vec 可超过原 4096 原始字节目标；常量名不能证明实际 cap。",
+      "real_callers": "read_stderr_log_tail → backend::append_stderr_log_tail_context → Daemon.app_server_not_ready_context；start 的 PID start-time 失败诊断也调用。",
+      "minimal_plan": "固定 stat 观察的末端，seek 后用 take(len-start)（其值≤byte_limit）限制物理读取；保持 NotFound/空文本/UTF8 lossy/首行裁剪和原错误上下文。不能声称最终 UTF8 字符串恰≤4096 B，因为替换编码可能膨胀。",
+      "regression_plan": "先读完整既有 pid_tests.rs 和 normal crate 规则；固定 append-after-metadata 的有界握手或分离的已观察窗口读取接口，验证 append 不扩读及普通静态 tail 原样。当前未改源码、未运行。"
+    },
+    "finding_secondary": {
+      "id": "daemon-start-cancel-before-publication",
+      "class": "source-reachable public Future cancellation window; higher-level cancellation fixture pending",
+      "location": "start lines185–231",
+      "mechanism": "子进程 spawn 后仍有读取 start time、写临时 PID、rename 等 await；Child 未配置取消时 kill，也没有 armed 事务 owner。Future 在发布前被丢弃会释放 flock/文件，但可能留下已 spawn 的 detached child 与空 reservation。随后空 reservation 按既有恢复规则视为 stale。",
+      "caller_boundary": "公开 run(Start)、bootstrap → Daemon → backend.start 已接合；本批没有证明某个更高层 timeout 必定取消此 Future，也没有执行。若 socket 已就绪，下一次 start 的 probe 会避免直接重复 spawn；因此不声称每次取消都重复启动。",
+      "minimal_plan": "为 spawn→身份发布建立明确所有者交接，取消时保持准确子进程归属并与恢复规则接合；不能简单在正常成功路径也 kill-on-drop，不能在异步 fs 操作未静止时盲删新 reservation。需真实发布前取消、成功存活与后续恢复测试。"
+    },
+    "other_limits": "PID metadata/start-time 子命令和诊断并无单独硬期限；停止期限在每次 await 后检查，不是不可超越的总墙钟。PID/锁功能性审核不涉及密码分析。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/lib.rs",
+    "read_scope": "full 1037 lines, including inline unit tests; previously only support ranges, now new whole-file semantic read",
+    "implementation": "公开 lifecycle/remote-control/bootstrap 入口 Unix 准入，Daemon 按 CODEX_HOME 形成 socket/PID/settings/operation-lock 路径。run 在 start/restart/stop 外获取一次 operation flock；内部 start 不重取，ensure_remote_control_started 的锁下调用不构成重复加锁。Version 走独立探测。已管理与 unmanaged server 明确区分，后者阻止 restart/remote setting 接管。",
+    "caller_join": "start 先真实 socket probe，随后 backend Starting/Running 检查，必要时 backend.start，再 wait_until_ready。bootstrap 依次持久设置、重启 server、启动 updater、等待可用；updater restart 通过 try-lock Busy 路径串行。",
+    "timeout_scope": "operation lock 的75秒约束是等待锁而非整个操作。wait_until_ready 的10秒在每次已有2秒 probe 返回后检查；之后还会调用诊断。managed_codex_version_best_effort 只把错误转 None，并未给 --version await 加期限。原远程控制逐 read 超时范围在前批单独保留，不把它冒称全事务 clock。",
+    "partial_effects": "set_remote_control 在停止/重启前先保存设置；bootstrap 也有多阶段已生效前缀。后续失败不回滚早先设置/已启动子进程，当前输出不是原子事务回执。",
+    "ndu_relation": "此为真实本地服务/远控生命周期，未把 token 消耗、生成任务联合质量或物理费用事件写入 NDU 备份。",
+    "tests": "inline 状态选择/输出序列化等测试全文读；0执行。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/managed_install.rs",
+    "read_scope": "full 103 lines; managed_install_tests.rs not read",
+    "implementation": "固定 packages/standalone/current/codex 路径，Unix canonicalize 用于解析实际二进制；--version 使用真实子进程 output，再检查退出状态/UTF8，取第二空白分词。ExecutableIdentity 是整文件字节摘要，用于已安装二进制变更比较。",
+    "caller_join": "Daemon 的输出、错误诊断、try_restart_if_running 与 update_loop 的重启/reexec 决策真实消费版本/身份。",
+    "resource_limits": "--version 的 output 没有此函数内的超时或输出字节 cap；整文件 fs::read 也没有此处大小 cap。可信安装来源与上层限定应另证，不能把 best_effort 解释为有界时间。",
+    "scope": "仅验证既有身份比较/功能；不研究摘要算法弱点，不把内容摘要当签名验证或模型质量资格。0执行。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/settings.rs",
+    "read_scope": "full 63 lines including one inline test",
+    "implementation": "缺失设置文件返回 remote_control_enabled=false；其他读取/JSON 解码错误保留。save 创建父目录并以 pretty JSON 直接 fs::write 目标文件。",
+    "caller_join": "Daemon.start/restart/readiness、set_remote_control_locked、bootstrap_locked 全部消费此配置；同一正常 lifecycle 路径有 operation flock。",
+    "limits": "save 没有临时文件原子替换或文件/父目录 fsync，也不把设置发布与子进程重启合为事务。取消/写失败可能留下既有文件的修改前缀；这是源码持久性范围，不是已复现事故。",
+    "tests": "单项 camelCase 兼容测试已读、未跑。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/update_loop.rs",
+    "read_scope": "full 252 lines; update_loop_tests.rs not read",
+    "implementation": "Unix updater 接收 TERM，在初始5分钟/后续1小时等待以及 Busy 重试延迟处观察信号；固定安装脚本来源，经现有 route-aware HTTP 客户端下载，成功时把脚本字节写入正常 shell stdin 并等待。失败记录后按原间隔继续，未运行这些网络/安装操作。",
+    "caller_join": "真实 Daemon.try_restart_if_running 使用 operation flock 并区分 NotRunning/NotReady/AlreadyCurrent/Restarted；仅合适成功结果触发 managed updater reexec，不能从源码推断 daemon stop 会自动重新拉起服务。",
+    "limits": "success HTTP body 用 bytes 全量接收；install/write/wait 这一段没有同一 TERM select 或独立总墙钟。PID backend 的停止升级是外层实际终止手段，不能把本函数说成每个 await 都可立即取消。source copy 与 runner/下载缓存费用不进入 NDU 风险。",
+    "tests": "外部测试声明不计全文，也未执行。"
+  }
+]

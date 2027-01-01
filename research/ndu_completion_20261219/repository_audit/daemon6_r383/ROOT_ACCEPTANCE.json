@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.fixed-canonical-audit.root-acceptance.v1",
+  "canonical_commit": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "canonical_denominator": 3898,
+  "previous_accepted": 1674,
+  "newly_accepted": 6,
+  "accepted_canonical": 1680,
+  "remaining_canonical": 2218,
+  "batch": {
+    "blob": "e5a199c5535f3b88f1b1e4b171f736e2772de7c3",
+    "bytes": 285825,
+    "sha256": "34c8c1df310c1944a9315e14bb1d766b8f32b58fb95321bcd746e1fca0b439db"
+  },
+  "remaining": {
+    "bytes": 375718,
+    "sha256": "ee65e706a221524b0548a5ba8849a055a5eb00695338b235a60dee280734af0a",
+    "order_preserved": true,
+    "only_exact_six_rows_removed": true
+  },
+  "root_identity_and_scope_checks": [
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/backend/mod.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/backend/pid.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/managed_install.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/settings.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "originals/codex-rs/app-server-daemon/src/update_loop.rs",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "FULL_READ_LEDGER.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "SEMANTIC_NOTES.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "CURRENT_MAIN_IDENTITY_JOIN.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "GIT_READ_ORIGINALS.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "MEMBERSHIP_DELTA.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "STATIC_IDENTITY_CHECKS.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "SCOPE.json",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "README_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "full_member_identity",
+      "path": "SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "six_exact_rows_removed_once_from_2224_parent_with_preserved_order",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/backend/mod.rs",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/backend/pid.rs",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/managed_install.rs",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/settings.rs",
+      "passed": true
+    },
+    {
+      "check": "declared_full_semantic_read_matches_entire_source",
+      "path": "codex-rs/app-server-daemon/src/update_loop.rs",
+      "passed": true
+    }
+  ],
+  "semantic_read_scope": "Agent full reads of all six, 72863 source bytes / 2223 lines. Root reviewed notes, contracts, ledgers and identity/delta; does not relabel its partial source reading as an independent six-file full semantic read.",
+  "research_applicability_observed_at": "460bd047012e3c15430fda02d5942c653499093c",
+  "after_observation": {
+    "pid_tail_source_fix_commit": "1eb48c45b982ddf48f0ca3b9e8bfdab1c7d38a25",
+    "normal_rust_gates": "UNRUN",
+    "base_pid_file_no_longer_claimed_identical_after_fix": true
+  },
+  "not_claimed": [
+    "complete audit of moving main",
+    "full repository semantic audit",
+    "tests or build performed",
+    "closure of daemon spawn-to-PID-publication cancellation issue"
+  ],
+  "operation_counts": {
+    "new_scientific_execution": 0,
+    "new_rust_test_execution": 0
+  }
+}
