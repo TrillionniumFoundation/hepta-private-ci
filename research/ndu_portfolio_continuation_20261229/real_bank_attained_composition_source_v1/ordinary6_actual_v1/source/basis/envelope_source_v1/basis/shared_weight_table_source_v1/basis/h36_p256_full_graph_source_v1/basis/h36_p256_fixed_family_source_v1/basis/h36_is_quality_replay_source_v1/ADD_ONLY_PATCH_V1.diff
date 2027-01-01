@@ -1,0 +1,1244 @@
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/__init__.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/__init__.py
+@@ -0,0 +1,12 @@
++"""Versioned I/S quality targets; original online dispatch is unchanged.
++
++Core imports require only the frozen four_contract and the Python standard
++library. Actual capture/controller submodules require the original Torch stack.
++"""
++from .quality_contract import (
++    PURPOSE, QualityEvidence, read_evidence, score_pair, terminal_debit_ticks,
++)
++
++__all__ = (
++    "PURPOSE", "QualityEvidence", "read_evidence", "score_pair", "terminal_debit_ticks",
++)
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_contract.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_contract.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_contract.py
+@@ -0,0 +1,261 @@
++"""Exact reconstruction targets for declared offline H36 replay only."""
++from dataclasses import dataclass
++from fractions import Fraction
++import hashlib
++import json
++import re
++
++from four_modal_joint_v1 import four_contract as original
++
++PURPOSE = "OFFLINE_REPLAY_SUPERVISION_ONLY"
++SCHEMA = "hepta.h36-is-recorded-quality.v1"
++MAX_RECORD_BYTES = 131072
++MAX_SCOPE_BYTES = 16384
++KINDS = ("image", "speech")
++COUNTS = {"image": 784, "speech": 4096}
++SQUARE_SCALE = 1 << 298
++_BINDING = {"model_generation", "objective_digest", "legal_actions_digest",
++            "support_digest", "resource_profile_digest"}
++_TOKEN = object()
++
++
++def need(ok, code):
++    if not ok:
++        raise ValueError(code)
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":"),
++                      ensure_ascii=True, allow_nan=False).encode("ascii")
++
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def sha(value):
++    need(type(value) is str and re.fullmatch("[0-9a-f]{64}", value) is not None, "SHA256")
++    return value
++
++
++def identifier(value):
++    need(type(value) is str and re.fullmatch("[A-Za-z0-9_.:-]{1,96}", value) is not None,
++         "IDENTIFIER")
++    return value
++
++
++def integer(value, low, high, code):
++    need(type(value) is int and low <= value <= high, code)
++    return value
++
++
++def take(work, trace, stage):
++    trace["stage"] = stage
++    work.take("h36_quality." + stage)
++    trace["completed_work_units"] += 1
++    work.check()
++
++
++def begin(work, trace, inputs):
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, stage="entry", completed_work_units=0, inputs=inputs, partial=None,
++                 returned=False, primary=None, primary_traceback=None)
++    try:
++        need(callable(getattr(work, "take", None)) and callable(getattr(work, "check", None)),
++             "CALLER_SHARED_WORK")
++        work.check()
++    except BaseException as error:
++        failed(trace, error)
++        raise
++
++
++def failed(trace, error):
++    trace["primary"], trace["primary_traceback"] = error, error.__traceback__
++
++
++def f32_scaled(word, kind, target):
++    """Return the exact finite F32 value times 2**149, using integers only."""
++    bits = int.from_bytes(word, "little")
++    exponent, fraction = (bits >> 23) & 255, bits & ((1 << 23) - 1)
++    need(exponent < 255, "NONFINITE_F32")
++    value = fraction if exponent == 0 else ((1 << 23) | fraction) << (exponent - 1)
++    if bits >> 31:
++        value = -value
++    limit = 1 << 149
++    need(-limit <= value <= limit, "F32_OUTPUT_DOMAIN")
++    if kind == "image":
++        need(value >= 0, "IMAGE_DOMAIN")
++    elif target:
++        need(value < limit, "PCM_TARGET_DOMAIN")
++    return value
++
++
++def score_pair(kind, target, output, valid_count, *, work, trace):
++    """Score actual rounded F32 elements; this is not a differentiable bit layer."""
++    begin(work, trace, (kind, target, output, valid_count))
++    try:
++        need(type(kind) is str and kind in KINDS, "KIND")
++        size = 4 * COUNTS[kind]
++        need(type(target) is bytes and type(output) is bytes
++             and len(target) == len(output) == size, "EXACT_F32_BYTES")
++        count = integer(valid_count, 1, COUNTS[kind], "VALID_COUNT")
++        need(kind == "speech" or count == 784, "FULL_IMAGE")
++        total = 0
++        trace["partial"] = dict(validated_elements=0, sum_squares_scaled=0)
++        for index in range(COUNTS[kind]):
++            take(work, trace, "pair_element")
++            offset = 4 * index
++            left = f32_scaled(target[offset:offset+4], kind, True)
++            right = f32_scaled(output[offset:offset+4], kind, False)
++            if index < count:
++                total += (right-left) ** 2
++            trace["partial"] = dict(validated_elements=index+1, sum_squares_scaled=total)
++        divisor = SQUARE_SCALE * count * (4 if kind == "speech" else 1)
++        need(total.bit_length() <= 313 and divisor.bit_length() <= 313, "SCORE_INTEGER_BOUND")
++        loss = Fraction(total, divisor)
++        need(0 <= loss <= 1, "NORMALIZED_LOSS")
++        trace["provisional"] = loss
++        take(work, trace, "score_return")
++        trace["returned"] = True
++        return loss
++    except BaseException as error:
++        failed(trace, error)
++        raise
++
++
++@dataclass(frozen=True, init=False)
++class QualityEvidence:
++    _raw: bytes
++    _losses: tuple
++    _digest: str
++
++    def __init__(self, raw, losses, *, token):
++        need(token is _TOKEN, "CHECKED_EVIDENCE_REQUIRED")
++        object.__setattr__(self, "_raw", raw)
++        object.__setattr__(self, "_losses", losses)
++        object.__setattr__(self, "_digest", digest(raw))
++
++    @property
++    def raw(self):
++        return self._raw
++
++    @property
++    def digest(self):
++        return self._digest
++
++    def document(self):
++        return json.loads(self._raw.decode("ascii"))
++
++    def loss(self, kind):
++        need(type(kind) is str and kind in KINDS, "KIND")
++        return self._losses[KINDS.index(kind)]
++
++
++def check_scope(scope):
++    keys = {"purpose", "source_run_id", "registry_generation", "source_objective",
++            "resource_digest", "request_support_digest", "parameter_digests",
++            "native_identity", "source_generation", "basis_generation",
++            "target_visibility", "historical_not_live_snapshot", "upstream_cost_rebased"}
++    need(type(scope) is dict and set(scope) == keys, "SCOPE_FIELDS")
++    need(scope["purpose"] == PURPOSE and scope["target_visibility"] ==
++         "ORIGINAL_OBSERVED_RECONSTRUCTION_INPUTS"
++         and scope["historical_not_live_snapshot"] is True
++         and scope["upstream_cost_rebased"] is False, "OFFLINE_ONLY")
++    identifier(scope["source_run_id"])
++    for key in ("registry_generation", "source_objective", "resource_digest",
++                "request_support_digest", "source_generation", "basis_generation"):
++        sha(scope[key])
++    params = scope["parameter_digests"]
++    need(type(params) is dict and set(params) == set(original.KINDS), "FOUR_MODEL_PARAMETERS")
++    for value in params.values():
++        sha(value)
++    native = scope["native_identity"]
++    need(type(native) is dict and set(native) == {"binary_sha256", "binary_bytes",
++         "source_freeze_sha256", "qualification_sha256", "native_seal_sha256"}, "NATIVE_IDENTITY")
++    integer(native["binary_bytes"], 1, 32*1024*1024, "BINARY_BYTES")
++    for key in set(native) - {"binary_bytes"}:
++        sha(native[key])
++    need(len(canonical(scope)) <= MAX_SCOPE_BYTES, "SCOPE_CAP")
++
++
++def check_row(kind, row, scope):
++    fields = {"operation_id", "batch_id", "source_binding", "ticket", "state_digest",
++              "encoded_emission_digest", "emission_tree_digest", "target_tree_digest",
++              "target_f32_le", "output_f32_le", "valid_count", "loss"}
++    need(type(row) is dict and set(row) == fields, "ROW_FIELDS")
++    operation, batch = identifier(row["operation_id"]), identifier(row["batch_id"])
++    need(re.fullmatch("four-ndu-slot-[0-9]{2}", batch) is not None
++         and 0 <= int(batch[-2:]) < 36 and operation == batch + ":" + kind, "SOURCE_READOUT_ID")
++    binding = row["source_binding"]
++    need(type(binding) is dict and set(binding) == _BINDING, "BINDING_FIELDS")
++    for value in binding.values():
++        sha(value)
++    need(binding["model_generation"] == scope["registry_generation"]
++         and binding["objective_digest"] == scope["source_objective"]
++         and binding["resource_profile_digest"] == scope["resource_digest"], "SOURCE_BINDING")
++    ticket = row["ticket"]
++    need(type(ticket) is dict and set(ticket) == {"frontier", "operation_id", "action", "cost"},
++         "SOURCE_TICKET")
++    frontier = ticket["frontier"]
++    need(type(frontier) is dict and set(frontier) ==
++         {"run_id", "process_id", "epoch", "revision", "state_digest"}, "SOURCE_FRONTIER")
++    need(frontier["run_id"] == scope["source_run_id"] and frontier["process_id"] == kind
++         and ticket["operation_id"] == operation and ticket["action"] == "readout", "SOURCE_MEMBER")
++    for key in ("epoch", "revision"):
++        integer(frontier[key], 0, (1 << 63)-1, "SOURCE_COUNTER")
++    sha(frontier["state_digest"])
++    need(type(ticket["cost"]) is dict and set(ticket["cost"]) == set(original.AXES)
++         and all(type(value) is int for value in ticket["cost"].values())
++         and ticket["cost"] == dict(zip(original.AXES, original.NEXT_COST[kind+".readout"])),
++         "ORIGINAL_READOUT_COST")
++    for key in ("state_digest", "encoded_emission_digest", "emission_tree_digest", "target_tree_digest"):
++        sha(row[key])
++    for key in ("target_f32_le", "output_f32_le"):
++        raw = row[key]
++        need(type(raw) is str and len(raw) == 8*COUNTS[kind]
++             and re.fullmatch("[0-9a-f]+", raw) is not None, "F32_HEX_CAP")
++    loss = row["loss"]
++    need(type(loss) is dict and set(loss) == {"numerator", "denominator"}, "LOSS_FIELDS")
++    integer(loss["numerator"], 0, (1 << 313)-1, "LOSS_NUMERATOR")
++    integer(loss["denominator"], 1, (1 << 313)-1, "LOSS_DENOMINATOR")
++
++
++def read_evidence(raw, *, work, trace):
++    begin(work, trace, raw)
++    try:
++        need(type(raw) is bytes and 0 < len(raw) <= MAX_RECORD_BYTES, "QUALITY_RECORD_CAP")
++        value = json.loads(raw.decode("ascii"))
++        need(type(value) is dict and set(value) == {"schema", "scope", "records"}
++             and value["schema"] == SCHEMA and canonical(value) == raw, "QUALITY_RECORD")
++        check_scope(value["scope"])
++        records = value["records"]
++        need(type(records) is dict and set(records) == set(KINDS), "BOTH_ACTUAL_OUTPUTS")
++        losses, trace["scores"] = [], {}
++        for kind in KINDS:
++            row = records[kind]
++            take(work, trace, "row")
++            check_row(kind, row, value["scope"])
++            score_trace = {}; trace["scores"][kind] = score_trace
++            loss = score_pair(kind, bytes.fromhex(row["target_f32_le"]),
++                bytes.fromhex(row["output_f32_le"]), row["valid_count"], work=work, trace=score_trace)
++            need(row["loss"] == dict(numerator=loss.numerator, denominator=loss.denominator),
++                 "RECOMPUTED_LOSS")
++            losses.append(loss)
++        result = QualityEvidence(raw, tuple(losses), token=_TOKEN)
++        trace["provisional"] = result
++        take(work, trace, "evidence_return")
++        trace["returned"] = True
++        return result
++    except BaseException as error:
++        failed(trace, error)
++        raise
++
++
++def terminal_debit_ticks(progress, quality):
++    need(type(quality) is QualityEvidence, "QUALITY_TYPE")
++    p = original.progress(progress)
++    extra = Fraction(0)
++    for kind, position in (("image", 1), ("speech", 2)):
++        if p[position] == original.MAX_PROGRESS[position]:
++            extra += original.COMPLETION_LOSS_TICKS[position] * quality.loss(kind)
++    return original.terminal_loss(p) - (-extra.numerator // extra.denominator)
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_basis.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_basis.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_basis.py
+@@ -0,0 +1,86 @@
++"""Bound the original imported implementation and this separate source version."""
++import importlib
++from pathlib import Path
++import stat
++
++from .quality_contract import canonical, digest, need, take
++
++SOURCE_FILES = ("__init__.py",
++                "quality_contract.py",
++                "quality_basis.py",
++                "quality_capture.py",
++                "quality_graph.py",
++                "quality_adapter.py",
++                "quality_audit.py",
++                "quality_controller.py")
++BASIS_PINS = {
++    "four_modal_ndu_joint_v1": "8574f5964b9f3321f3e4a83a514df141a808c82f8c406908b4dd2e3a87f0df3f",
++    "four_modal_joint_v1": "70d34594bd08ab529a9209a9c913caf00908605a63ad6d656569e5e877ce96f4",
++    "four_modal_joint_v1.functional_joint": "1e3cb9922790c03b6b5cf9a94adfd15e6fc69308d1a561526106986411414ca6",
++    "joint_real_forward_v1": "fc7cdb233fe838b25f245ad30608498637c03d2c0d2da0c592d85b22547bdd07",
++    "joint_state_v1": "ed00a6b9dd0b99426df90baca0a07ae901f8fea342a8eccc3884e0afef4bd61f",
++    "durable_state_v1": "e6baab3f3d1c4f81c84daa2ae5b39136cb56914791c16d66d0226e0ca561bf3a",
++    "durable_real_forward_v1": "61325b077afc75d21aef1d48180f1b555133c530470b28d5efa94afaba01a969",
++    "four_modal_ndu_joint_v1.controller": "9b28e3e710a62ba313007b8d8c2c1e8f743b3e552d4b27c99c14aed1f0d38d8d",
++    "four_modal_ndu_joint_v1.controller_state": "1729a137899b6c276d06737d087a4b131223585efd9adc174fa5ea601c20b164",
++    "four_modal_ndu_joint_v1.portfolio": "049e600c072846fac46103a41ebf78024b43f7faf3efb4e760aec75613efa39f",
++    "four_modal_ndu_joint_v1.qualified_tail_codec": "0217ca6517df7004b62c6edc40d19a72ff2092b3172a476cf815147f3316a0b3",
++    "four_modal_ndu_joint_v1.native": "bd4df130a299349cacd6ca3a3f825e0f23b78315c21a9c63a441e046b8324e21",
++    "four_modal_joint_v1.four_contract": "accc5801a29e62fbad4872a0b00fbe11d7dcb797063f52e23a0370c17902361f",
++    "four_modal_joint_v1.four_registry": "999402eeb24e14317a46ed2dc7cef8111ff060be448e31e27e9bb68489bacecc",
++    "joint_real_forward_v1.joint_bridge": "fd5521cbe54d61a39e71b2fd38f7c7dfa068aa1bba7efdb0c02df45f4d6cd734",
++    "joint_state_v1.joint_owner": "1e329e0813a0fc386aa61137c19d32e666e6b4093fe31d393c3786317a86e35d",
++    "real_adapters": "1e1bfd763ff259093c9e8bccf50230dfa4c53706335c526059afb7b35fe4000f",
++    "model_store": "35f88418ea27ba8dfe3c3ebb325616ca5f0f8427a1428ad69acefc348aa47825",
++    "video_adapter": "6e00ef92abd2de9d0e09691febfa9e52441ff5fa5e56e078068eb45029f50edf",
++    "video_store": "073c396f79b4f1b79f684685959c5a35a2d0af8275ccaedf25ec805d2afeef2f",
++    "state_codec": "41ddfda5397c239081b800cba5bd2fe51b69182c04ae72e1f287504c180d70e4",
++    "owner_bridge": "7dc9ae8bb9a034ced032e28e1964036f005beec9d467bdfe2389b6db0cffd516",
++    "durable_state_v1.budget_types": "4a308ee94b3f395b576034cca064064761da908b0d647395ea62b7cb96ea94fc",
++    "durable_state_v1.durable_owner": "b37199036511b3d6975214ae8a8d62b40592ed051cdf6473e5e78201116c2220",
++    "durable_state_v1.shared_budget": "1790bc3823c742271185bf0277940d4b0d97d0e95173771143d63ea35e24a9bb",
++    "durable_real_forward_v1.durable_bridge": "2cf30594196dd9ed62cd88af617e28698662923f5189182f54a7f5c069fc4bbd"
++}
++
++
++def _read(path):
++    path = Path(path)
++    need(not path.is_symlink(), "SOURCE_SYMLINK")
++    first = path.stat()
++    need(stat.S_ISREG(first.st_mode) and 0 < first.st_size <= 65536, "SOURCE_SIZE")
++    with path.open("rb") as handle:
++        raw = handle.read(65537)
++    last = path.stat()
++    fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
++    need(len(raw) == first.st_size and all(getattr(first, k) == getattr(last, k)
++         for k in fields), "SOURCE_CHANGED")
++    return raw
++
++
++def source_generation(work, trace):
++    rows = []
++    passes = trace.setdefault("source_read_passes", [])
++    need(len(passes) < 2, "SOURCE_READ_PASS_CAP")
++    passes.append(rows)
++    for name in SOURCE_FILES:
++        take(work, trace, "source_file")
++        raw = _read(Path(__file__).with_name(name))
++        rows.append(dict(path=name, bytes=len(raw), sha256=digest(raw)))
++    need(sum(row["bytes"] for row in rows) <= 1048576, "SOURCE_TOTAL")
++    trace["source_files"] = rows
++    return digest(canonical(dict(schema="hepta.h36-is-quality-source.v1", files=rows)))
++
++
++def verify_basis(work, trace):
++    rows = []
++    passes = trace.setdefault("basis_read_passes", [])
++    need(len(passes) < 2, "BASIS_READ_PASS_CAP")
++    passes.append(rows)
++    for name, expected in BASIS_PINS.items():
++        take(work, trace, "basis_module")
++        module = importlib.import_module(name)
++        raw = _read(module.__file__)
++        need(digest(raw) == expected, "FROZEN_BASIS_" + name)
++        rows.append(dict(module=name, bytes=len(raw), sha256=expected))
++    trace["basis_files"] = rows
++    return digest(canonical(rows))
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_capture.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_capture.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_capture.py
+@@ -0,0 +1,143 @@
++"""Read two real historical owner outputs; no dispatch, restore, ack, or model call."""
++from dataclasses import asdict
++import sys
++
++from .quality_basis import source_generation, verify_basis
++from .quality_contract import (COUNTS, KINDS, MAX_RECORD_BYTES, PURPOSE, SCHEMA,
++    QualityEvidence, _TOKEN, begin, canonical, check_row, check_scope, digest,
++    failed, identifier, integer, need, score_pair, take)
++
++
++def tensor_bytes(value, kind):
++    import torch
++    shape = (1, 28, 28) if kind == "image" else (1, 4096)
++    need(sys.byteorder == "little" and type(value) is torch.Tensor
++         and value.device.type == "cpu" and value.dtype == torch.float32
++         and tuple(value.shape) == shape and bool(torch.isfinite(value).all()),
++         "ORIGINAL_CPU_F32_SHAPE")
++    raw = value.detach().contiguous().numpy().tobytes(order="C")
++    need(len(raw) == 4*COUNTS[kind], "TENSOR_BYTE_COUNT")
++    return raw
++
++
++def _readout_ticket(batch, run_id, batch_id, kind):
++    from four_modal_joint_v1 import four_contract as old
++    need(type(batch) is dict and set(batch) == {"run_id", "batch_id", "outcome", "tickets"}
++         and batch["run_id"] == run_id and batch["batch_id"] == batch_id
++         and batch["outcome"] == "committed", "COMMITTED_SOURCE_BATCH")
++    tickets = batch["tickets"]
++    need(type(tickets) is list and len(tickets) == 2, "ORIGINAL_TWO_TICKETS")
++    control, member = tickets
++    for ticket, process, action in ((control, "controller", "dispatch"), (member, kind, "readout")):
++        need(type(ticket) is dict and set(ticket) == {"frontier", "operation_id", "action", "cost"},
++             "ACTUAL_TICKET")
++        frontier = ticket["frontier"]
++        need(type(frontier) is dict and frontier.get("run_id") == run_id
++             and frontier.get("process_id") == process
++             and ticket["operation_id"] == batch_id+":"+process
++             and ticket["action"] == action, "SOURCE_BATCH_ACTION")
++        expected = (0, 0, 0, 0) if process == "controller" else old.NEXT_COST[kind+".readout"]
++        need(type(ticket["cost"]) is dict and set(ticket["cost"]) == set(old.AXES)
++             and all(type(v) is int for v in ticket["cost"].values())
++             and ticket["cost"] == dict(zip(old.AXES, expected)), "ORIGINAL_TICKET_COST")
++    return member
++
++
++def capture_historical_quality(owner, run_id, slots, registry, native_identity, *, work, trace):
++    """An offline observation. Old paid work is not credited to any new run."""
++    begin(work, trace, (owner, run_id, slots, registry, native_identity))
++    try:
++        from four_modal_joint_v1.four_registry import FourRegistry
++        from four_modal_ndu_joint_v1.native import NativeIdentity
++        from four_modal_ndu_joint_v1 import portfolio as old_portfolio
++        from four_modal_joint_v1 import four_contract as old
++        from joint_state_v1.joint_owner import JointOwner
++        from durable_real_forward_v1.durable_bridge import decode
++        from state_codec import tree_digest
++        need(type(owner) is JointOwner and type(registry) is FourRegistry
++             and type(native_identity) is NativeIdentity, "ORIGINAL_NOMINAL_TYPES")
++        identifier(run_id)
++        trace["source_owner_reads"] = dict(batch=0, committed_output=0)
++        trace["raw_target_reads"] = dict(image=0, speech=0, text=0, video=0)
++        trace["new_model_calls"], trace["native_calls"] = 0, 0
++        trace["online_prepaid_admission_supported"] = False
++        need(type(slots) is tuple and len(slots) == 2, "TWO_SOURCE_SLOTS")
++        for slot in slots:
++            integer(slot, 0, 35, "SOURCE_SLOT")
++        need(slots[0] != slots[1], "DISTINCT_SOURCE_SLOTS")
++        generation = source_generation(work, trace)
++        basis = verify_basis(work, trace)
++        take(work, trace, "original_objective")
++        source_objective = old.digest(old_portfolio.objective(registry, native_identity))
++        adapters = registry.adapters(source_objective)
++        take(work, trace, "parameters_before")
++        parameters = registry.parameter_digests()
++        records, losses, observations = {}, [], []
++        trace["observations"], trace["scores"] = observations, {}
++        for kind, slot in zip(KINDS, slots):
++            adapter, binding = adapters[kind]
++            batch_id = "four-ndu-slot-"+str(slot).zfill(2)
++            operation_id = batch_id+":"+kind
++            take(work, trace, "source_batch")
++            trace["source_owner_reads"]["batch"] += 1
++            batch = owner.inspect_batch(run_id, batch_id)
++            ticket = _readout_ticket(batch, run_id, batch_id, kind)
++            take(work, trace, "source_output")
++            trace["source_owner_reads"]["committed_output"] += 1
++            committed = owner.read_committed(run_id, operation_id, binding)
++            observations.append(dict(kind=kind, batch=batch, committed=committed))
++            need(committed["process_id"] == kind and committed["operation_id"] == operation_id
++                 and committed["outcome"] == "stopped" and committed["acknowledged"] is False
++                 and type(committed["emission"]) is bytes
++                 and 0 < len(committed["emission"]) <= 4194304, "RETAINED_REAL_READOUT")
++            need(digest(committed["emission"]) == committed["emission_digest"], "OUTBOX_BYTES")
++            take(work, trace, "decode_original_output")
++            output = decode(committed["emission"])
++            output_raw = tensor_bytes(output, kind)
++            take(work, trace, "original_target_read")
++            trace["raw_target_reads"][kind] += 1
++            source = registry.raw_input(kind)
++            adapter.validate_raw_input(source)
++            target = source if kind == "image" else source["waveforms"]
++            valid = 784 if kind == "image" else int(source["lengths"].item())
++            target_raw = tensor_bytes(target, kind)
++            row_trace = {}; trace["scores"][kind] = row_trace
++            loss = score_pair(kind, target_raw, output_raw, valid, work=work, trace=row_trace)
++            losses.append(loss)
++            records[kind] = dict(operation_id=operation_id, batch_id=batch_id,
++                source_binding=asdict(binding), ticket=ticket, state_digest=committed["state_digest"],
++                encoded_emission_digest=committed["emission_digest"],
++                emission_tree_digest=tree_digest(output), target_tree_digest=tree_digest(source),
++                target_f32_le=target_raw.hex(), output_f32_le=output_raw.hex(), valid_count=valid,
++                loss=dict(numerator=loss.numerator, denominator=loss.denominator))
++            take(work, trace, "source_batch_after")
++            trace["source_owner_reads"]["batch"] += 1
++            need(owner.inspect_batch(run_id, batch_id) == batch, "SOURCE_BATCH_CHANGED")
++            take(work, trace, "source_output_after")
++            trace["source_owner_reads"]["committed_output"] += 1
++            need(owner.read_committed(run_id, operation_id, binding) == committed,
++                 "SOURCE_OUTPUT_CHANGED")
++        take(work, trace, "parameters_after")
++        need(registry.parameter_digests() == parameters, "SOURCE_PARAMETERS_CHANGED")
++        need(source_generation(work, trace) == generation
++             and verify_basis(work, trace) == basis, "SOURCE_FILES_CHANGED")
++        scope = dict(purpose=PURPOSE, source_run_id=run_id,
++            registry_generation=registry.generation, source_objective=source_objective,
++            resource_digest=registry.resource_digest, request_support_digest=old.digest(registry.support()),
++            parameter_digests=parameters, native_identity=asdict(native_identity),
++            source_generation=generation, basis_generation=basis,
++            target_visibility="ORIGINAL_OBSERVED_RECONSTRUCTION_INPUTS",
++            historical_not_live_snapshot=True, upstream_cost_rebased=False)
++        check_scope(scope)
++        for kind in KINDS:
++            check_row(kind, records[kind], scope)
++        raw = canonical(dict(schema=SCHEMA, scope=scope, records=records))
++        need(len(raw) <= MAX_RECORD_BYTES, "PRIVATE_QUALITY_RECORD_CAP")
++        result = QualityEvidence(raw, tuple(losses), token=_TOKEN)
++        trace["provisional"] = result
++        take(work, trace, "capture_return")
++        trace["returned"] = True
++        return result
++    except BaseException as error:
++        failed(trace, error)
++        raise
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_graph.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_graph.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_graph.py
+@@ -0,0 +1,101 @@
++"""Version the recorded-quality target; retain original services, quotes and solver."""
++from dataclasses import asdict
++
++from .quality_basis import source_generation, verify_basis
++from .quality_contract import (PURPOSE, QualityEvidence, begin,
++    failed, need, read_evidence, take, terminal_debit_ticks)
++
++PROFILE = "hepta.h36-is-content-offline-replay.v1"
++
++
++def build(registry, native_identity, quality, work, trace, adapter_history):
++    begin(work, trace, (registry, native_identity, quality))
++    try:
++        from four_modal_joint_v1 import four_contract as old
++        from four_modal_joint_v1.four_registry import FourRegistry, INPUT_DIGESTS
++        from four_modal_ndu_joint_v1 import portfolio as old_portfolio
++        from four_modal_ndu_joint_v1.native import NativeIdentity
++        from durable_state_v1.budget_types import Binding, action_set_digest
++        from joint_state_v1.joint_owner import CONTROL_ACTIONS
++        from state_codec import tree_digest
++        from .quality_adapter import RecordedOutputAdapter
++        need(type(registry) is FourRegistry and type(native_identity) is NativeIdentity
++             and type(quality) is QualityEvidence, "NOMINAL_REPLAY_INPUTS")
++        need(type(adapter_history) is list and not adapter_history, "FRESH_ADAPTER_HISTORY")
++        trace["quality_readback"] = {}
++        checked = read_evidence(quality.raw, work=work, trace=trace["quality_readback"])
++        need(checked.digest == quality.digest and all(checked.loss(k) == quality.loss(k)
++             for k in ("image", "speech")), "QUALITY_IMMUTABLE")
++        document, scope = checked.document(), checked.document()["scope"]
++        generation, basis = source_generation(work, trace), verify_basis(work, trace)
++        need(scope["purpose"] == PURPOSE and scope["source_generation"] == generation
++             and scope["basis_generation"] == basis, "OFFLINE_SOURCE_SCOPE")
++        take(work, trace, "original_graph_build")
++        previous, graph, ids, _, historical_adapters = old_portfolio.build(registry, native_identity)
++        trace["partial_graph"] = graph
++        trace["completed_terminal_nodes"] = 0
++        work.check()
++        need(scope["registry_generation"] == registry.generation
++             and scope["source_objective"] == old.digest(previous)
++             and scope["resource_digest"] == registry.resource_digest
++             and scope["request_support_digest"] == old.digest(registry.support())
++             and scope["native_identity"] == asdict(native_identity), "SAME_FROZEN_TASK_INPUTS")
++        take(work, trace, "current_parameters")
++        need(registry.parameter_digests() == scope["parameter_digests"], "SAME_RECORDED_PARAMETERS")
++        for kind in ("image", "speech"):
++            need(document["records"][kind]["source_binding"] == asdict(historical_adapters[kind][1])
++                 and document["records"][kind]["target_tree_digest"] == INPUT_DIGESTS[kind],
++                 "SAME_RECONSTRUCTION_INPUT")
++        objective = dict(previous, schema=PROFILE,
++            purpose=PURPOSE, original_h36_objective=scope["source_objective"],
++            quality_record_digest=checked.digest, replay_source_generation=generation,
++            original_basis_generation=basis, content_quality_terms_present=True,
++            no_output_quality_training=True, actual_training_updates=0,
++            terminal_quality_definition=dict(
++                image="completed original F32 output squared error / 784; otherwise 1",
++                speech="completed valid-prefix original F32 squared error / (4*n); otherwise 1",
++                text_video="original completion losses only",
++                coefficients="original 0.6,0.3,0.4,0.5; original cleanup",
++                arithmetic="exact F32 dyadics; floor utility to original integer ticks"),
++            equivalence_scope="declared fixed recorded I/S output model; offline replay only",
++            observed_source_cost_rebased=False, prepaid_online_supported=False,
++            scoring_and_validation_host_work_is_free=False,
++            extra_host_work_in_original_four_axis_tariff=False,
++            full_online_net_value=None, true_natural_conditional_calibration=None,
++            new_policy_dispatch_authority_from_numeric_result=False)
++        original_bindings = list(graph["bindings"])
++        for node in graph["nodes"]:
++            take(work, trace, "terminal_node")
++            node["terminal"] = -terminal_debit_ticks(node["progress"], checked)
++            need(-18005000000 <= node["terminal"] <= 0, "TERMINAL_BOX")
++            trace["completed_terminal_nodes"] += 1
++        objective_digest = old.digest(objective)
++        graph["name"] = "h36_is_content_offline_replay"
++        context = dict(schema=PROFILE, original_graph_bindings=original_bindings,
++            objective_digest=objective_digest, source_generation=generation,
++            quality_record_digest=checked.digest, nodes=graph["nodes"],
++            profile_words=old.profile_words(), action_order=old.KINDS+("wait",),
++            continuation_scope="complete original progress/absorbing-WAIT policy family")
++        graph["bindings"] = [registry.generation, original_bindings[1],
++                             objective_digest, old.digest(context)]
++        binding = Binding(registry.generation, objective_digest,
++            action_set_digest(CONTROL_ACTIONS),
++            old.digest(dict(requests=registry.support(), graph_bindings=graph["bindings"],
++                            quality_record_digest=checked.digest, source_generation=generation)),
++            registry.resource_digest)
++        adapters = registry.adapters(objective_digest)
++        for kind in ("image", "speech"):
++            adapter, member_binding = adapters[kind]
++            adapters[kind] = (RecordedOutputAdapter(adapter, checked, work, adapter_history), member_binding)
++        initial = {kind:tree_digest(adapter.initial_payload()) for kind, (adapter, _) in adapters.items()}
++        result = dict(objective=objective, graph=graph, ids=ids, binding=binding,
++            adapters=adapters, quality=checked, generation=generation, initial_digests=initial)
++        trace["provisional"] = dict(objective_digest=objective_digest,
++            quality_record_digest=checked.digest, graph_bindings=graph["bindings"],
++            native_calls=0, model_calls=0)
++        take(work, trace, "graph_return")
++        trace["returned"] = True
++        return result
++    except BaseException as error:
++        failed(trace, error)
++        raise
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_adapter.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_adapter.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_adapter.py
+@@ -0,0 +1,81 @@
++"""Check replay emissions against paid historical originals before owner completion."""
++from real_adapters import NeuralAdapter
++
++from .quality_capture import tensor_bytes
++from .quality_contract import (KINDS, PURPOSE, QualityEvidence, begin, failed, need, take)
++
++
++class RecordedOutputAdapter:
++    def __init__(self, original, quality, work, history):
++        need(type(original) is NeuralAdapter and original.kind in KINDS
++             and type(quality) is QualityEvidence, "ORIGINAL_IS_ADAPTER")
++        document = quality.document()
++        need(document["scope"]["purpose"] == PURPOSE, "OFFLINE_ONLY")
++        row = document["records"][original.kind]
++        self.original, self.quality, self.work, self.history = original, quality, work, history
++        self.kind, self.model = original.kind, original.model
++        self.binding, self.identity = original.binding, original.identity
++        self._target = bytes.fromhex(row["target_f32_le"])
++        self._output = bytes.fromhex(row["output_f32_le"])
++        self._valid = row["valid_count"]
++
++    @property
++    def physical_calls(self):
++        return self.original.physical_calls
++
++    @property
++    def allowed_actions(self):
++        return self.original.allowed_actions
++
++    def initial_payload(self):
++        return self.original.initial_payload()
++
++    def validate(self, payload):
++        return self.original.validate(payload)
++
++    def legal_actions(self, payload):
++        return self.original.legal_actions(payload)
++
++    def quote(self, action, payload):
++        return self.original.quote(action, payload)
++
++    def validate_raw_input(self, raw):
++        need(type(self.history) is list and len(self.history) < 8, "REPLAY_TRACE_CAP")
++        trace = {}; self.history.append(trace)
++        begin(self.work, trace, (self.kind, "validate_raw_input", raw))
++        try:
++            take(self.work, trace, "replay_target")
++            self.original.validate_raw_input(raw)
++            target = raw if self.kind == "image" else raw["waveforms"]
++            valid = 784 if self.kind == "image" else int(raw["lengths"].item())
++            need(tensor_bytes(target, self.kind) == self._target and valid == self._valid,
++                 "RECORDED_TARGET_CHANGED")
++            self.work.check()
++            trace["returned"] = True
++        except BaseException as error:
++            trace["returned"] = False
++            failed(trace, error)
++            raise
++
++    def execute_admitted(self, action, payload, raw_input=None):
++        need(type(self.history) is list and len(self.history) < 8, "REPLAY_ACTION_TRACE_CAP")
++        trace = {}; self.history.append(trace)
++        begin(self.work, trace, (self.kind, action, payload, raw_input))
++        trace["model_calls_before"] = self.physical_calls
++        try:
++            take(self.work, trace, "before_original_action")
++            result = self.original.execute_admitted(action, payload, raw_input)
++            trace["partial"] = result
++            trace["model_calls_after"] = self.physical_calls
++            if action == "readout":
++                take(self.work, trace, "recorded_output_compare")
++                need(tensor_bytes(result["emission"], self.kind) == self._output,
++                     "RECORDED_OUTPUT_MODEL_MISMATCH")
++            trace["provisional"] = result
++            take(self.work, trace, "action_return")
++            trace["returned"] = True
++            return result
++        except BaseException as error:
++            trace["model_calls_after"] = self.physical_calls
++            failed(trace, error)
++            raise
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_audit.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_audit.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_audit.py
+@@ -0,0 +1,123 @@
++"""Versioned target checks using the unchanged physical-history and owner helpers."""
++from dataclasses import asdict
++import hashlib
++
++from four_modal_joint_v1 import four_contract as contract
++from four_modal_ndu_joint_v1.portfolio import MAX_PLAN_BYTES
++from four_modal_ndu_joint_v1.controller_state import (
++    FIELDS as ORIGINAL_FIELDS, choose, decoded, hex_digest, need, physical,
++)
++
++from .quality_contract import PURPOSE, begin, failed, take, terminal_debit_ticks
++from .quality_graph import PROFILE
++
++FIELDS = ORIGINAL_FIELDS | {"replay_purpose", "quality_source_generation", "quality_evidence_json"}
++
++
++def audit_control(control, registry, native_identity, graph, ids, plan,
++                  initial_digests, quality, generation, *, work, trace):
++    begin(work, trace, (control, graph, plan, quality))
++    try:
++        need(type(control) is dict and set(control) == FIELDS, "exact durable replay controller schema")
++        need(control["replay_purpose"] == PURPOSE
++             and control["quality_source_generation"] == generation
++             and type(control["quality_evidence_json"]) is str
++             and control["quality_evidence_json"].encode("ascii") == quality.raw,
++             "exact private offline quality record")
++        quality_rows = quality.document()["records"]
++        need(control["schema"] == "hepta.joint-controller-state.v1" and control["profile"] == PROFILE
++             and control["phase"] in ("NEW", "READY", "CLEANED", "TERMINAL"), "controller profile and phase")
++        need(all(type(control[k]) is int and control[k] >= 0
++                 for k in ("setup_fee_ticks", "slot_fee_ticks", "terminal_debit_ticks")), "typed nonnegative charges")
++        slot = contract.integer(control["slot"], 0, contract.NDU_HORIZON, "committed slot")
++        p = contract.progress(control["progress"]); phase = control["phase"]
++        need(control["objective_digest"] == graph["bindings"][2]
++             and control["model_generation"] == registry.generation
++             and control["source_digest"] == contract.digest(registry.sources)
++             and control["resource_digest"] == registry.resource_digest
++             and hex_digest(control["input_digest"]), "immutable actual controller binding")
++        need(type(control["tail_mode"]) is bool and type(control["tail_remaining"]) is int
++             and control["tail_remaining"] == (contract.NDU_HORIZON-slot if control["tail_mode"] else 0),
++             "committed tail cursor")
++        need(type(control["slot_records"]) is list and len(control["slot_records"]) == slot
++             and type(control["model_state_digests"]) is dict
++             and set(control["model_state_digests"]) == set(contract.KINDS), "whole committed history and members")
++        if phase == "NEW":
++            need(slot == 0 and p == (0, 0, 0, 0) and not control["tail_mode"]
++                 and all(control[k] is None for k in ("plan_tsv", "plan_digest", "setup_json", "cleanup_json"))
++                 and [control[k] for k in ("setup_fee_ticks", "slot_fee_ticks", "terminal_debit_ticks")] == [0, 0, 0]
++                 and control["model_state_digests"] == initial_digests, "new controller must be empty")
++            trace["provisional"] = (slot, p, phase)
++            take(work, trace, "audit_new_return")
++            trace["returned"] = True
++            return slot, p, phase
++        need(plan is not None and type(control["plan_tsv"]) is str
++             and len(control["plan_tsv"].encode("ascii")) <= MAX_PLAN_BYTES
++             and hashlib.sha256(control["plan_tsv"].encode("ascii")).hexdigest() == control["plan_digest"],
++             "complete original native table must remain committed")
++        receipt = decoded(control["setup_json"], 32768)
++        need(receipt["identity"] == asdict(native_identity) and receipt["launch_attempts"] == 1
++             and receipt["process_started"] is True and receipt["returncode"] == 0
++             and receipt["external_timeout"] is False and receipt["error"] is None
++             and receipt["source_and_binary_rechecked"] is True
++             and receipt["stdin_sha256"] == control["input_digest"]
++             and receipt["files"]["stdout.tsv"]["sha256"] == control["plan_digest"]
++             and receipt["completed_operations"] == plan["work"]
++             and receipt["numerical_gate_passed"] is True
++             and receipt["execution_authority_from_native"] is False
++             and plan["precision"] and 0 <= plan["gap"] <= 1e-8, "committed qualified one-call setup")
++        need(type(control["setup_fee_ticks"]) is int
++             and control["setup_fee_ticks"] == contract.SETUP_TICKS+contract.NATIVE_WORK_PRICE_TICKS*plan["work"],
++             "actual work setup fee")
++        cursor, tail, fee, digests = (0, 0, 0, 0), False, 0, dict(initial_digests)
++        for index, text in enumerate(control["slot_records"]):
++            take(work, trace, "audit_slot")
++            row = decoded(text)
++            label, after, next_tail = choose(graph, ids, plan, index, cursor, tail)
++            expected_fee = contract.slot_fee(cursor, label)
++            need(set(row) == {"slot", "action", "progress_before", "progress_after", "tail_mode",
++                              "tail_remaining", "fee_ticks", "physical_records"}
++                 and row["slot"] == index and row["action"] == label
++                 and row["progress_before"] == list(cursor) and row["progress_after"] == list(after)
++                 and type(row["tail_mode"]) is bool and row["tail_mode"] == next_tail
++                 and row["tail_remaining"] == (contract.NDU_HORIZON-index-1 if next_tail else 0)
++                 and type(row["fee_ticks"]) is int and row["fee_ticks"] == expected_fee,
++                 "history disagrees with the committed policy and charges")
++            terminal = {k for k, x, m in zip(contract.KINDS, after, contract.MAX_PROGRESS) if x == m}
++            physical(row["physical_records"], [] if label == "wait" else [label],
++                     "four-ndu-slot-"+str(index).zfill(2), digests, terminal)
++            if label in ("image.readout", "speech.readout"):
++                kind = label.split(".")[0]
++                need(len(row["physical_records"]) == 1
++                     and row["physical_records"][0]["emission_digest"] ==
++                     quality_rows[kind]["emission_tree_digest"],
++                     "actual replay output differs from recorded-quality model")
++            cursor, tail, fee = after, next_tail, fee+expected_fee
++        need(cursor == p and tail == control["tail_mode"] and type(control["slot_fee_ticks"]) is int
++             and control["slot_fee_ticks"] == fee, "replayed committed slot cursor and total fee")
++        if phase == "READY":
++            need(control["cleanup_json"] is None and control["terminal_debit_ticks"] == 0,
++                 "deadline cleanup has not yet committed")
++        else:
++            need(slot == contract.NDU_HORIZON, "cleanup and close require all actual slots")
++            unfinished = [k for k, x, m in zip(contract.KINDS, p, contract.MAX_PROGRESS) if x < m]
++            need(bool(unfinished), "the fixed 36-slot graph cannot finish 44 service actions")
++            row = decoded(control["cleanup_json"])
++            need(set(row) == {"progress", "unfinished", "fee_ticks", "physical_records"}
++                 and row["progress"] == list(p) and row["unfinished"] == unfinished
++                 and row["fee_ticks"] == len(unfinished)*contract.CLEANUP_TICKS,
++                 "exact deadline cleanup and zero-fee coordinator")
++            physical(row["physical_records"], [k+".stop" for k in unfinished],
++                     "four-ndu-cleanup", digests, set(unfinished))
++            need(type(control["terminal_debit_ticks"]) is int
++                 and control["terminal_debit_ticks"] == terminal_debit_ticks(p, quality)-int(phase == "CLEANED")*contract.CLEANUP_TICKS,
++                 "terminal declared preference plus stops and close")
++        need(control["model_state_digests"] == digests, "all last committed actual model digests")
++        trace["provisional"] = (slot, p, phase)
++        take(work, trace, "audit_return")
++        trace["returned"] = True
++        return slot, p, phase
++
++    except BaseException as error:
++        failed(trace, error)
++        raise
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_controller.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_controller.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_controller.py
+@@ -0,0 +1,207 @@
++"""Separate offline replay; no migration of the original online controller."""
++from dataclasses import asdict
++import hashlib
++
++from durable_state_v1.budget_types import Cost
++from four_modal_joint_v1 import four_contract as old
++from four_modal_joint_v1.four_registry import FourRegistry
++from four_modal_ndu_joint_v1.controller import FourModalNduJoint
++from four_modal_ndu_joint_v1.controller_state import audit_owner, encoded
++from four_modal_ndu_joint_v1.native import NativeIdentity
++from four_modal_ndu_joint_v1.qualified_tail_codec import encode
++from joint_real_forward_v1.joint_bridge import JointForward
++from joint_state_v1.joint_owner import JointOwner
++
++from .quality_audit import audit_control
++from .quality_contract import (PURPOSE, QualityEvidence, begin, failed, identifier,
++    need, take, terminal_debit_ticks)
++from .quality_graph import PROFILE, build
++
++
++class OfflineContentController(FourModalNduJoint):
++    """Original setup, step and close remain inherited; only create/restore are public constructors."""
++    def __init__(self, *args, **kwargs):
++        raise ValueError("USE_VERSIONED_OFFLINE_CREATE_OR_RESTORE")
++
++    @classmethod
++    def _attach(cls, joint, registry, native_identity, prepared, work, trace):
++        value = object.__new__(cls)
++        value.objective, value.graph, value.ids = prepared["objective"], prepared["graph"], prepared["ids"]
++        value.objective_raw = old.canonical(value.objective)
++        need(len(value.objective_raw) <= 65536, "OBJECTIVE_BYTES_CAP")
++        value.joint, value.registry, value.native_identity = joint, registry, native_identity
++        value.quality, value.generation = prepared["quality"], prepared["generation"]
++        value.work, value.trace, value.observations = work, trace, []
++        value.input_raw = encode(value.graph)
++        value.input_digest = hashlib.sha256(value.input_raw).hexdigest()
++        value.initial_digests, value._cache = prepared["initial_digests"], None
++        need(type(joint) is JointForward and asdict(joint.binding) == asdict(prepared["binding"])
++             and set(joint.members) == set(prepared["adapters"]), "NEW_COMPLETE_BINDING_SET")
++        for kind, (adapter, binding) in prepared["adapters"].items():
++            member = joint.members[kind]
++            need(asdict(member.binding) == asdict(binding) and member.adapter is adapter
++                 and member.adapter.model is adapter.model, "NEW_ACTUAL_MEMBER_BINDING")
++        value.observe()
++        return value
++
++    @classmethod
++    def create(cls, owner, run_id, registry, native_identity, quality, *, purpose, work, trace):
++        begin(work, trace, (owner, run_id, registry, native_identity, quality, purpose))
++        try:
++            need(type(purpose) is str and purpose == PURPOSE and type(quality) is QualityEvidence, "OFFLINE_ONLY_NO_PREPAID_MODE")
++            need(type(owner) is JointOwner and type(registry) is FourRegistry
++                 and type(native_identity) is NativeIdentity, "ORIGINAL_OWNER_AND_MODELS")
++            identifier(run_id)
++            need(run_id != quality.document()["scope"]["source_run_id"], "FRESH_RUN_NO_MIGRATION")
++            trace["build"], trace["adapter_calls"] = {}, []
++            prepared = build(registry, native_identity, quality, work, trace["build"], trace["adapter_calls"])
++            binding = prepared["binding"]
++            state = dict(schema="hepta.joint-controller-state.v1", profile=PROFILE,
++                phase="NEW", slot=0, progress=[0, 0, 0, 0], tail_mode=False, tail_remaining=0,
++                objective_digest=binding.objective_digest, model_generation=registry.generation,
++                source_digest=old.digest(registry.sources), resource_digest=registry.resource_digest,
++                input_digest=hashlib.sha256(encode(prepared["graph"])).hexdigest(),
++                plan_tsv=None, plan_digest=None, setup_json=None, setup_fee_ticks=0,
++                slot_fee_ticks=0, terminal_debit_ticks=0, slot_records=[], cleanup_json=None,
++                model_state_digests=prepared["initial_digests"], replay_purpose=PURPOSE,
++                quality_source_generation=prepared["generation"],
++                quality_evidence_json=prepared["quality"].raw.decode("ascii"))
++            take(work, trace, "before_create_run")
++            trace["owner_create_attempted"] = True
++            owner.create_run(run_id, Cost(**dict(zip(old.AXES, old.FULL_PHYSICAL_COST))),
++                binding.objective_digest, maximum_operations=old.MAXIMUM_OWNER_OPERATIONS,
++                maximum_retained_bytes=old.MAXIMUM_RETAINED_BYTES)
++            trace["owner_run_created"] = True
++            trace["joint_registration_attempted"] = True
++            joint = JointForward.register(owner, run_id, binding, state, prepared["adapters"])
++            trace["joint_registered"] = True
++            result = cls._attach(joint, registry, native_identity, prepared, work, trace)
++            trace["provisional"] = dict(frontier=asdict(result.joint.frontier),
++                binding=asdict(result.joint.binding), input_digest=result.input_digest)
++            take(work, trace, "create_return")
++            trace["returned"] = True
++            return result
++        except BaseException as error:
++            failed(trace, error)
++            raise
++
++    @classmethod
++    def restore(cls, owner, run_id, registry, native_identity, quality, *, purpose, work, trace):
++        begin(work, trace, (owner, run_id, registry, native_identity, quality, purpose))
++        try:
++            need(type(purpose) is str and purpose == PURPOSE and type(quality) is QualityEvidence, "OFFLINE_ONLY_NO_PREPAID_MODE")
++            need(type(owner) is JointOwner and type(registry) is FourRegistry
++                 and type(native_identity) is NativeIdentity, "ORIGINAL_OWNER_AND_MODELS")
++            identifier(run_id)
++            need(run_id != quality.document()["scope"]["source_run_id"], "NO_OLD_RUN_REBIND")
++            trace["build"], trace["adapter_calls"] = {}, []
++            prepared = build(registry, native_identity, quality, work, trace["build"], trace["adapter_calls"])
++            take(work, trace, "before_original_restore")
++            trace["restore_attempted"] = True
++            joint = JointForward.restore(owner, run_id, prepared["binding"], prepared["adapters"])
++            trace["restore_returned"] = True
++            result = cls._attach(joint, registry, native_identity, prepared, work, trace)
++            trace["provisional"] = dict(frontier=asdict(result.joint.frontier),
++                binding=asdict(result.joint.binding), input_digest=result.input_digest)
++            take(work, trace, "restore_return")
++            trace["returned"] = True
++            return result
++        except BaseException as error:
++            failed(trace, error)
++            raise
++
++    def observe(self):
++        need(len(self.observations) < 256, "READ_ONLY_OBSERVATION_TRACE_CAP")
++        trace = {}; self.observations.append(trace)
++        begin(self.work, trace, (self.joint.frontier, self.joint.control))
++        try:
++            take(self.work, trace, "verify_local")
++            self.joint.verify_local()
++            need(self.joint.control["input_digest"] == self.input_digest,
++                 "EXACT_NEW_GRAPH_INPUT")
++            take(self.work, trace, "observe_parameters")
++            need(self.registry.parameter_digests() ==
++                 self.quality.document()["scope"]["parameter_digests"], "RECORDED_PARAMETERS_CHANGED")
++            take(self.work, trace, "decode_saved_plan")
++            plan = self._plan()
++            trace["control_audit"] = {}
++            slot, progress, phase = audit_control(
++                self.joint.control, self.registry, self.native_identity,
++                self.graph, self.ids, plan, self.initial_digests, self.quality, self.generation,
++                work=self.work, trace=trace["control_audit"])
++            take(self.work, trace, "original_owner_audit")
++            trace["owner_inspection_attempted"] = True
++            view = audit_owner(self.joint, self.registry, self.graph, slot, progress, phase)
++            trace["provisional"] = view
++            take(self.work, trace, "observe_return")
++            trace["returned"] = True
++            return view
++        except BaseException as error:
++            failed(trace, error)
++            raise
++
++    def cleanup(self):
++        self.observe()
++        state = self.joint.control
++        need(state["phase"] == "READY" and state["slot"] == old.NDU_HORIZON,
++             "ACTUAL_DEADLINE_REQUIRED")
++        progress = tuple(state["progress"])
++        unfinished = [k for k, x, m in zip(old.KINDS, progress, old.MAX_PROGRESS) if x < m]
++        need(bool(unfinished), "FIXED_H36_CANNOT_FINISH_44_STAGES")
++        for kind in unfinished:
++            member = self.joint.members[kind]
++            need(member.adapter.quote("stop", member.payload) == dict(zip(old.AXES, (0, 0, 0, 0))),
++                 "ORIGINAL_ZERO_RESOURCE_STOP")
++        def update(state, successors, records):
++            row = dict(progress=list(progress), unfinished=unfinished,
++                fee_ticks=len(unfinished)*old.CLEANUP_TICKS, physical_records=list(records))
++            return dict(state, phase="CLEANED", cleanup_json=encoded(row),
++                terminal_debit_ticks=terminal_debit_ticks(progress, self.quality)-old.CLEANUP_TICKS,
++                model_state_digests=successors)
++        result = self.joint.execute("four-ndu-cleanup", "cleanup",
++                                   tuple((kind, "stop", None) for kind in unfinished), update)
++        self.observe()
++        return result
++
++    def complete_plan_record(self, *, trace):
++        """Export the exact saved native table, not a P256 fixed-family conversion."""
++        begin(self.work, trace, (self.joint.frontier, self.quality))
++        try:
++            self.observe()
++            control = self.joint.control
++            plan = self._plan()
++            need(plan is not None and control["phase"] != "NEW", "COMMITTED_COMPLETE_PLAN_REQUIRED")
++            before = dict(controller=asdict(self.joint.frontier),
++                members={kind:asdict(member.frontier) for kind, member in self.joint.members.items()})
++            take(self.work, trace, "complete_plan_copy")
++            result = dict(schema="hepta.h36-is-offline-complete-native-plan.v1",
++                purpose=PURPOSE, quality_record=self.quality.raw,
++                quality_record_digest=self.quality.digest, source_generation=self.generation,
++                objective_json=self.objective_raw, graph_bindings=tuple(self.graph["bindings"]),
++                full_input_tsv=self.input_raw, full_output_tsv=control["plan_tsv"].encode("ascii"),
++                setup_receipt_json=control["setup_json"], owner_frontiers=before,
++                owner_binding=asdict(self.joint.binding), slot=control["slot"],
++                progress=tuple(control["progress"]), tail_mode=control["tail_mode"],
++                native_identity=asdict(self.native_identity),
++                root_optimal_interval=tuple(plan["optimal"]), root_policy_interval=tuple(plan["policy"]),
++                root_numerical_gap=plan["gap"], native_completed_work=plan["work"],
++                encoding="ORIGINAL_BINARY64_CODEC_NOT_P256",
++                continuation_family="complete original progress plus absorbing WAIT",
++                initial_state_only_for_root_value=True, current_state_value=None,
++                actual_conditioning="same frozen parameters and recorded I/S outputs; successful execution",
++                terminal_rounding_gap_extra_strict_upper=(2, old.SCALE),
++                p256_action_value_producer=False,
++                action_intervals_are_optimal_child_backups_not_fixed_continuation=True,
++                online_prepaid_supported=False, true_conditional_calibration=None,
++                full_online_net_value=None, authority="DENY_ALL")
++            trace["provisional"] = result
++            self.observe()
++            after = dict(controller=asdict(self.joint.frontier),
++                members={kind:asdict(member.frontier) for kind, member in self.joint.members.items()})
++            need(after == before and self.joint.control is control, "OWNER_CHANGED_DURING_EXPORT")
++            take(self.work, trace, "complete_plan_return")
++            trace["returned"] = True
++            return result
++        except BaseException as error:
++            failed(trace, error)
++            raise
+diff --git a/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/tests/test_quality_contract.py b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/tests/test_quality_contract.py
+new file mode 100644
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/tests/test_quality_contract.py
+@@ -0,0 +1,185 @@
++"""Ordinary exact-codec tests; no Torch, owner, model, native or capture mock."""
++from fractions import Fraction
++import unittest
++
++from four_modal_joint_v1 import four_contract as old
++from h36_is_quality_replay_v1 import (
++    PURPOSE, QualityEvidence, read_evidence, score_pair, terminal_debit_ticks,
++)
++from h36_is_quality_replay_v1.quality_contract import canonical
++
++
++class Stop(Exception):
++    pass
++
++
++class Work:
++    def __init__(self, limit=None, check_at=None):
++        self.count, self.limit, self.check_at = 0, limit, check_at
++        self.error = Stop("ordinary-test caller cancellation")
++
++    def take(self, label):
++        if type(label) is not str:
++            raise TypeError("label")
++        self.count += 1
++        if self.limit is not None and self.count > self.limit:
++            raise self.error
++
++    def check(self):
++        if self.check_at is not None and self.count == self.check_at:
++            raise self.error
++
++
++def words(bits, count):
++    return bits.to_bytes(4, "little") * count
++
++
++def declared_record(image_output=None, speech_output=None, image_loss=Fraction(0),
++                    speech_loss=Fraction(0)):
++    """Synthetic codec input only; these rows do not claim any historical run."""
++    h = "0" * 64
++    scope = dict(purpose=PURPOSE, source_run_id="ordinary-declared-record",
++        registry_generation=h, source_objective=h, resource_digest=h,
++        request_support_digest=h, parameter_digests=dict.fromkeys(old.KINDS, h),
++        native_identity=dict(binary_sha256=h, binary_bytes=1, source_freeze_sha256=h,
++                             qualification_sha256=h, native_seal_sha256=h),
++        source_generation=h, basis_generation=h,
++        target_visibility="ORIGINAL_OBSERVED_RECONSTRUCTION_INPUTS",
++        historical_not_live_snapshot=True, upstream_cost_rebased=False)
++    records = {}
++    for kind, slot, count, output, loss in (
++        ("image", 0, 784, image_output, image_loss),
++        ("speech", 1, 4096, speech_output, speech_loss),
++    ):
++        batch = "four-ndu-slot-" + str(slot).zfill(2)
++        operation = batch + ":" + kind
++        binding = dict.fromkeys(("model_generation", "objective_digest", "legal_actions_digest",
++                                 "support_digest", "resource_profile_digest"), h)
++        frontier = dict(run_id=scope["source_run_id"], process_id=kind, epoch=0, revision=1,
++                        state_digest=h)
++        ticket = dict(frontier=frontier, operation_id=operation, action="readout",
++                      cost=dict(zip(old.AXES, old.NEXT_COST[kind+".readout"])))
++        records[kind] = dict(operation_id=operation, batch_id=batch, source_binding=binding,
++            ticket=ticket, state_digest=h, encoded_emission_digest=h, emission_tree_digest=h,
++            target_tree_digest=h, target_f32_le=words(0, count).hex(),
++            output_f32_le=(words(0, count) if output is None else output).hex(),
++            valid_count=784 if kind == "image" else 1,
++            loss=dict(numerator=loss.numerator, denominator=loss.denominator))
++    return dict(schema="hepta.h36-is-recorded-quality.v1", scope=scope, records=records)
++
++
++class QualityCodecTests(unittest.TestCase):
++    def test_image_extreme_and_complete_work(self):
++        trace, work = {}, Work()
++        value = score_pair("image", words(0, 784), words(0x3f800000, 784), 784,
++                           work=work, trace=trace)
++        self.assertEqual(value, 1)
++        self.assertEqual(work.count, 785)
++        self.assertEqual(trace["partial"]["validated_elements"], 784)
++        self.assertTrue(trace["returned"])
++
++    def test_speech_extreme_uses_313_bit_bound(self):
++        trace = {}
++        value = score_pair("speech", words(0xbf800000, 4096), words(0x3f800000, 4096),
++                           4096, work=Work(), trace=trace)
++        self.assertEqual(value, 1)
++        self.assertEqual(trace["partial"]["sum_squares_scaled"].bit_length(), 313)
++
++    def test_subnormal_is_not_rounded_to_zero(self):
++        output = words(1, 1) + words(0, 783)
++        value = score_pair("image", words(0, 784), output, 784, work=Work(), trace={})
++        self.assertEqual(value, Fraction(1, 784 * (1 << 298)))
++
++    def test_mask_excludes_validated_padding(self):
++        output = words(0, 1) + words(0x3f800000, 4095)
++        self.assertEqual(score_pair("speech", words(0, 4096), output, 1,
++                                   work=Work(), trace={}), 0)
++
++    def test_nonfinite_padding_is_rejected(self):
++        output = words(0, 4095) + words(0x7f800000, 1)
++        trace = {}
++        with self.assertRaisesRegex(ValueError, "NONFINITE"):
++            score_pair("speech", words(0, 4096), output, 1, work=Work(), trace=trace)
++        self.assertEqual(trace["partial"]["validated_elements"], 4095)
++        self.assertFalse(trace["returned"])
++
++    def test_types_shapes_counts_and_ranges(self):
++        cases = [
++            ("image", words(0, 784), words(0, 784), True),
++            ("image", words(0, 784), words(0, 784), 783),
++            ("image", bytearray(words(0, 784)), words(0, 784), 784),
++            ("image", words(0, 784), words(0, 783), 784),
++            ("image", words(0xbf800000, 784), words(0, 784), 784),
++            ("speech", words(0x3f800000, 4096), words(0, 4096), 1),
++            ("speech", words(0, 4096), words(0x40000000, 4096), 1),
++        ]
++        for args in cases:
++            with self.subTest(args=(args[0], args[3])):
++                with self.assertRaises(ValueError):
++                    score_pair(*args, work=Work(), trace={})
++
++    def test_shared_work_is_not_restarted(self):
++        work = Work()
++        for _ in range(2):
++            trace = {}
++            score_pair("image", words(0, 784), words(0, 784), 784, work=work, trace=trace)
++            self.assertIs(trace["work"], work)
++            self.assertEqual(trace["completed_work_units"], 785)
++        self.assertEqual(work.count, 1570)
++
++    def test_partial_and_final_cancellation_keep_original_error(self):
++        for work in (Work(limit=3), Work(check_at=785), Work(check_at=0)):
++            trace = {}
++            with self.assertRaises(Stop) as caught:
++                score_pair("image", words(0, 784), words(0, 784), 784, work=work, trace=trace)
++            self.assertIs(caught.exception, work.error)
++            self.assertIs(trace["primary"], work.error)
++            self.assertFalse(trace["returned"])
++            if work.limit == 3:
++                self.assertEqual(trace["partial"]["validated_elements"], 3)
++            if work.check_at == 785:
++                self.assertEqual(trace["provisional"], 0)
++
++    def test_evidence_canonical_recomputation_and_immutability(self):
++        raw, work, trace = canonical(declared_record()), Work(), {}
++        quality = read_evidence(raw, work=work, trace=trace)
++        self.assertIs(type(quality), QualityEvidence)
++        self.assertEqual(quality.raw, raw)
++        self.assertEqual(work.count, 4885)
++        changed = quality.document()
++        changed["scope"]["purpose"] = "PREPAID_ONLINE"
++        self.assertEqual(quality.document()["scope"]["purpose"], PURPOSE)
++        with self.assertRaises(AttributeError):
++            quality._raw = b"x"
++        with self.assertRaises(ValueError):
++            read_evidence(raw+b" ", work=Work(), trace={})
++
++    def test_record_refuses_online_wrong_binding_and_wrong_loss(self):
++        for change in (
++            lambda d: d["scope"].update(purpose="PREPAID_ONLINE"),
++            lambda d: d["records"]["image"]["source_binding"].update(objective_digest="1"*64),
++            lambda d: d["records"]["image"]["loss"].update(numerator=1),
++            lambda d: d["records"]["image"]["ticket"]["cost"].update(neural_calls=True),
++        ):
++            record = declared_record(); change(record)
++            with self.assertRaises(ValueError):
++                read_evidence(canonical(record), work=Work(), trace={})
++
++    def test_terminal_quality_and_exact_aggregate_rounding(self):
++        image = words(0x3f800000, 1) + words(0, 783)
++        speech = words(0x3f000000, 1) + words(0, 4095)
++        quality = read_evidence(canonical(declared_record(
++            image, speech, Fraction(1, 784), Fraction(1, 16))), work=Work(), trace={})
++        p = (0, 2, 2, 0)
++        extra = Fraction(3_000_000_000, 784) + Fraction(4_000_000_000, 16)
++        ticks = terminal_debit_ticks(p, quality)
++        self.assertEqual(ticks, old.terminal_loss(p) - (-extra.numerator // extra.denominator))
++        exact = old.terminal_loss(p) + extra
++        self.assertLessEqual(exact, ticks)
++        self.assertLess(ticks-exact, 1)
++        self.assertEqual(terminal_debit_ticks((0, 0, 0, 0), quality), 18_005_000_000)
++
++    def test_absent_completion_does_not_receive_quality_credit(self):
++        quality = read_evidence(canonical(declared_record()), work=Work(), trace={})
++        self.assertEqual(terminal_debit_ticks((32, 2, 2, 0), quality), 5_002_000_000)
++        self.assertEqual(terminal_debit_ticks((0, 1, 1, 0), quality), 18_005_000_000)

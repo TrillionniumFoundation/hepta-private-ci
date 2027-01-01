@@ -1,0 +1,93 @@
+--- preview/science_repo/h36_weight_terminal_v1/topology.py
++++ final/science_repo/h36_weight_terminal_v1/topology.py
+@@ -18,41 +18,49 @@
+-        holding_margin=old.HOLDING_MARGIN_TICKS, horizon=36, ticks_per_unit=T,
+-        purpose="fixed original successful graph; external bank costs unproved")
+-
+-
+-def check_profile():
+-    need(f.BITS == 256 and f.SCALE == S and f.PROFILE_WORDS == WORDS
+-         and f.DELTA.lo == f.DELTA.hi == S and f.M.lo == f.M.hi == 4*S
+-         and f.RHO.lo == f.RHO.hi == 4*f.LAMBDA.lo
+-         and f.LAMBDA.lo == f.LAMBDA.hi > S//256
+-         and f.RATE.lo == f.RATE.hi == S//32, "PINNED_INTEGER_PROFILE")
+-    need(old.KINDS == ("text", "image", "speech", "video")
+-         and old.MAX_PROGRESS == (32, 2, 2, 8) and old.NDU_HORIZON == 36
+-         and old.SCALE == T, "PINNED_H36_AXES")
+-
+-
+-def build_topology(m):
+-    m.step("profile", 65536, check_profile)
+-    def axis():
+-        states = [p for p in product(range(33), range(3), range(3), range(9))
+-                  if sum(p) <= 36]
+-        states.sort(key=lambda p: (sum(p), p))
+-        need(len(states) == 2478, "COMPLETE_PROGRESS_COUNT")
+-        ids = {p: i for i, p in enumerate(states)}
+-        prices = {a: old.resource_price(a) for a in old.NEXT_COST}
+-        suffixes = []
+-        for kind, maximum in zip(old.KINDS, old.MAX_PROGRESS):
+-            rows = [0] * (maximum + 1)
+-            for i in range(maximum-1, -1, -1):
+-                a = old.next_action(kind, i)
+-                rows[i] = rows[i+1] + ceildiv(prices[a]*f.RHO.lo, S) + 256
+-            suffixes.append(tuple(rows))
+-        return tuple(states), ids, prices, tuple(suffixes)
+-    states, ids, prices, suffixes = m.step("topology_axis", 65536, axis)
+-    nodes, recorded = [], []
+-    m.p["topology_prefix"] = nodes
+-    for index, p in enumerate(states):
+-        m.group("topology_fee_conversion")
+-        def one():
+-            holding = sum(row[x] for row, x in zip(suffixes, p))
+-            def fee(action):
+-                ticks = 1_000_000 + holding + prices[action]
++        holding_margin=old.HOLDING_MARGIN_TICKS,
++        completion_ticks=old.COMPLETION_LOSS_TICKS, maximum_progress=old.MAX_PROGRESS,
++        max_operations=old.MAXIMUM_OWNER_OPERATIONS, full_physical_cost=old.FULL_PHYSICAL_COST,
++        horizon=36, ticks_per_unit=T,
++        purpose="fixed original successful graph; external bank costs unproved")
++
++
++def check_profile():
++    need(f.BITS == 256 and f.SCALE == S and f.PROFILE_WORDS == WORDS
++         and f.DELTA.lo == f.DELTA.hi == S and f.M.lo == f.M.hi == 4*S
++         and f.RHO.lo == f.RHO.hi == 4*f.LAMBDA.lo
++         and f.LAMBDA.lo == f.LAMBDA.hi > S//256
++         and f.RATE.lo == f.RATE.hi == S//32, "PINNED_INTEGER_PROFILE")
++    need(old.KINDS == ("text", "image", "speech", "video")
++         and old.MAX_PROGRESS == (32, 2, 2, 8) and old.NDU_HORIZON == 36
++         and old.SCALE == T, "PINNED_H36_AXES")
++    need(old.DISPATCH_TICKS == old.CLEANUP_TICKS == 1_000_000
++         and old.HOLDING_MARGIN_TICKS == 256
++         and old.COMPLETION_LOSS_TICKS ==
++             (6_000_000_000, 3_000_000_000, 4_000_000_000, 5_000_000_000),
++         "PINNED_TERMINAL_AND_SLOT_CONSTANTS")
++
++
++def build_topology(m):
++    m.step("profile", 65536, check_profile)
++    def axis():
++        states = [p for p in product(range(33), range(3), range(3), range(9))
++                  if sum(p) <= 36]
++        states.sort(key=lambda p: (sum(p), p))
++        need(len(states) == 2478, "COMPLETE_PROGRESS_COUNT")
++        ids = {p: i for i, p in enumerate(states)}
++        prices = {a: old.resource_price(a) for a in old.NEXT_COST}
++        suffixes = []
++        for kind, maximum in zip(old.KINDS, old.MAX_PROGRESS):
++            rows = [0] * (maximum + 1)
++            for i in range(maximum-1, -1, -1):
++                a = old.next_action(kind, i)
++                rows[i] = rows[i+1] + ceildiv(prices[a]*f.RHO.lo, S) + old.HOLDING_MARGIN_TICKS
++            suffixes.append(tuple(rows))
++        return tuple(states), ids, prices, tuple(suffixes)
++    states, ids, prices, suffixes = m.step("topology_axis", 65536, axis)
++    nodes, recorded = [], []
++    m.p["topology_prefix"] = nodes
++    for index, p in enumerate(states):
++        m.group("topology_fee_conversion")
++        def one():
++            holding = sum(row[x] for row, x in zip(suffixes, p))
++            def fee(action):
++                ticks = old.DISPATCH_TICKS + holding + prices[action]

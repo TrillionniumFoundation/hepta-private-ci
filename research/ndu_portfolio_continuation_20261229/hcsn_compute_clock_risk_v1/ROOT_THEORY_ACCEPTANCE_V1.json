@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.root-review.compute-clock-risk.v1",
+  "status": "SOURCE_THEORY_ACCEPTED_WITH_DECLARED_MODEL_CONDITIONS",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "06bd3a6b356f5027329b050ea0a1c2a24da4f2c6",
+  "paper": {
+    "git_blob": "56f1b8c250223ad5be4f634a739de4da0b184153",
+    "bytes": 13334,
+    "sha256": "092cc535e3924889ef6a8382bef29b80b04737c2c83ad2ffde102cc98df7bf93",
+    "lines": 197
+  },
+  "independent_peer": {
+    "blob": "e4faed8caf590cdb2175466f40097ee475128229",
+    "bytes": 7484,
+    "sha256": "cda47278ed689e07df1476e678291a1dfd9c6ccd421a24f7cfd6dc3e25caeb11",
+    "lines": 229
+  },
+  "peer_checks": {
+    "total": 32,
+    "conditional_pass": 32,
+    "mandatory_findings": []
+  },
+  "root_read_scope": [
+    "197-line original paper, complete; author and subsequent full read",
+    "229-line independent peer, complete, exact original bytes",
+    "Canonical DEVELOPMENT section 7; NDU_FBSDE_SPEC sections read through line 308",
+    "Four-phase model 335 lines; architecture 303 lines; clock-memory ABI 119 lines, complete",
+    "Existing RESULT and ACCOUNTING JSON originals read; no underlying numerical ZIP reexecution"
+  ],
+  "accepted_results": [
+    "Service-clock diffusion scales as sqrt(alpha), giving a generator linear in service share under the stated orthogonal-noise assumptions.",
+    "The specified quadratic-Z local driver is also linear in service share. A pure simplex optimum exists; additional linear constraints may require a mixed extreme point.",
+    "A simultaneous common-noise exposure model yields the stated symmetric curvature matrix R; gamma>=0 and a negative-semidefinite value Hessian suffice for R to be positive semidefinite.",
+    "Physical environment time, internal generation service time, leased renewal and contiguous integer memory ticks require separate model contracts.",
+    "Existing finite moment-NDU, continuous BSDE driver and output renderer weights are not automatically interchangeable."
+  ],
+  "preserved_conditions": [
+    "局部Hamiltonian优化把V及其一二阶导数固定；全局控制验证与BSDE存在性独立。",
+    "有限模式生成元需同一物理dt下P_m(dt)=I+dt L_m+o(dt)，alpha为合法概率。",
+    "未补偿jump和适用于有限活动或足够绝对可积；无限活动需相应补偿/domain。",
+    "额外预算多面体应非空；simplex模态集合有限非空。",
+    "原件身份并不证明物理rate、Markov充分性、真实联合law或未来收益。",
+    "Active preview V1的R1/R2实施缺口仍由独立源码报告保留，本数学接受不清除其门。"
+  ],
+  "implementation_disposition": {
+    "target_mutation": false,
+    "new_NDU_subject": false,
+    "new_owner": false,
+    "active_source_revision": "Paper cites V1 as historical interface scope. Its R1/R2 and later source revisions require their own final review.",
+    "execution_authorization": "This review authorizes publication of the exact theory and review only; no unbound scientific run."
+  },
+  "execution": {
+    "models": 0,
+    "providers": 0,
+    "oracles": 0,
+    "fixtures": 0,
+    "tests": 0,
+    "native": 0,
+    "GPU": 0,
+    "AST": 0,
+    "imports": 0,
+    "refs": 0
+  },
+  "publication": "Runtime may publish the exact paper, independent peer and this ROOT closure under the existing NDU research namespace using a fresh lease. Preserve prior theory versions and original experiment records."
+}

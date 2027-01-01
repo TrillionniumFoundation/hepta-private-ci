@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.real-is-bank.source-candidate.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_FINAL_ACCEPTANCE",
+  "publication_prefix": "research/ndu_portfolio_continuation_20261229/real_is_output_bank_source_v1",
+  "source_generation": "6548c09d4f97e4b20a9a9757e4471f2cc6377acd784601d4c7dffddc9870f33b",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "git_blob": "46e5d88d3e45922e4406bead99d5b2c9be05fd31",
+    "bytes": 130685,
+    "sha256": "256713ba389ec4e6b72ae32c3bbf51d1ac6b7c33db51498bb1b96bf136daf2bf"
+  },
+  "source_payload_count": 158,
+  "new_production_modules": 13,
+  "new_production_lines": 1655,
+  "original_parent_files_exact": 129,
+  "namespace": "real_is_output_bank_v1",
+  "public_api": [
+    "BankRequest(run_id, repo, private_inputs, expected_source_generation)",
+    "acquire_bank(owner, request, *, work, trace)",
+    "read_sealed_bank(owner, run_id, *, expected_objective, expected_source_generation, work, trace)",
+    "SealedBank(bank_raw, edit_raw, receipt_raw)"
+  ],
+  "workflow": "One fresh original JointOwner run; setup1 + initialize5 + readout5 + close1; actual original NeuralAdapter delegates.",
+  "identity_and_atomicity": "Same owner; all 5 bindings, 12 tickets, 38 events, snapshots and outboxes checked. Preclose bank does not contain its future close digest; postclose receipt binds actual commit.",
+  "ordinary": {
+    "path": "tests/test_real_is_bank_units.py",
+    "class_name": "RealISBankUnits",
+    "methods": 6,
+    "invocation_mode": "FILE_MAIN",
+    "actual_bank_calls": 0,
+    "models": 0,
+    "forwards": 0,
+    "requires_torch_imports": true,
+    "transport": "PENDING_RUNTIME_BINDING"
+  },
+  "finite_bounds": {
+    "caller_work_limit": 100000000,
+    "original_horizon_seconds": 300,
+    "acquire_logical_units": 93248532,
+    "meter_steps": 408,
+    "work_take_entries": 19936,
+    "trace_normal_files": 29,
+    "trace_normal_bytes": 14131988,
+    "trace_hard_bytes": 16777216
+  },
+  "scope": {
+    "source_implementation": "REAL_ORIGINAL_ADAPTER_AND_OWNER_PATH",
+    "current_private_inputs": "UNKNOWN",
+    "actual_bank_generated": false,
+    "installed_runtime_identity_verified": false,
+    "old_h36_objective_admission": false,
+    "natural_joint_law": null,
+    "quality_improvement": null,
+    "full_monetary_fee": null,
+    "generated_private_bank_publication": "DENY"
+  },
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "models": 0,
+    "checkpoint_loads": 0,
+    "forwards": 0,
+    "training": 0,
+    "tests": 0,
+    "owner_reads": 0,
+    "owner_writes": 0,
+    "provider": 0,
+    "ref_writes": 0
+  },
+  "sole_actual_executor": "runtime_compute"
+}

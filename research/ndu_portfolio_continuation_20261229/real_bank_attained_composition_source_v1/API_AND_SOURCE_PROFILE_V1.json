@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.bank-attained.public-api.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "new_namespaces": [
+    "h36_bank_attained_v1",
+    "real_is_output_bank_optimized_v2"
+  ],
+  "bank_expected_source_generation": "767d0cd8a8e142b0b2ed513adb32d1bd5415d3905e50ee4fd858df57446a9012",
+  "bank_generation_input_encoding": "ASCII sorted keys, compact separators, OWN_FILES order, no final LF",
+  "bank_own_files": [
+    {
+      "bytes": 264,
+      "path": "__init__.py",
+      "sha256": "4a906d72a3381e2bac57ffa5132a191408790a2ac77cf680acbadf9529edb4b4"
+    },
+    {
+      "bytes": 4002,
+      "path": "contract.py",
+      "sha256": "87065647814ef2af550a3bbc0d5c8094ff013a9efed1671eda507f6163644792"
+    },
+    {
+      "bytes": 9781,
+      "path": "common.py",
+      "sha256": "1a8d1d4a8e2267b2b11bd5db96f32969b1c88a17b9d93c76d20fdce47d83ac73"
+    },
+    {
+      "bytes": 7924,
+      "path": "source_pins.py",
+      "sha256": "cec2be3ed60bdbc0599f4e0ec7f19b071f27a1330fe77d5a0bc51acaae17c602"
+    },
+    {
+      "bytes": 6624,
+      "path": "sources.py",
+      "sha256": "308c331d925591268ba578cda1253fa4be2413e31c4afc8e1a6dafad08c031fa"
+    },
+    {
+      "bytes": 4443,
+      "path": "private_inputs.py",
+      "sha256": "cc11688c2e3172b848460bd8b2b2659404033fa2e4dd22b332cbfa76bc6a1d9f"
+    },
+    {
+      "bytes": 9036,
+      "path": "registry.py",
+      "sha256": "f9f0df3492bbc34ceb3085b310e39db800000f82b486be44b41179be99ca6466"
+    },
+    {
+      "bytes": 3543,
+      "path": "model_words.py",
+      "sha256": "553d88e6bb49de61b2f37037c07daf4c2cf44f71835c612d54bd28326a85b4ba"
+    },
+    {
+      "bytes": 14768,
+      "path": "evidence.py",
+      "sha256": "b38131312c07707962c04343cddd235c26d2468fdf38464e84feb67070f57aee"
+    },
+    {
+      "bytes": 6634,
+      "path": "owner_query.py",
+      "sha256": "9753e798b5dd44b550732f53c99385902409ab3addf71303dd6b9e05efee0c39"
+    },
+    {
+      "bytes": 12518,
+      "path": "owner_validate.py",
+      "sha256": "be12e02de4af5afd400d9050631e8e4f0be2faacc642f18cbdbd97aa4abaafcf"
+    },
+    {
+      "bytes": 4231,
+      "path": "owner_readback.py",
+      "sha256": "875ae3baadb370fddc663e7c7ce2017031116f5a203db74415a514e9b3d8151f"
+    },
+    {
+      "bytes": 8717,
+      "path": "controller.py",
+      "sha256": "0948af4a373433ff2e81a6a9ba29cfeed58e56c4b5516a73cf0182c7303c3b3e"
+    },
+    {
+      "bytes": 1334,
+      "path": "input_profile.py",
+      "sha256": "90316df112f8e9bf946c1ba03c4998bd610c3d7b4e5f1591827242d1f95d4eab"
+    },
+    {
+      "bytes": 3109,
+      "path": "continuity.py",
+      "sha256": "d2db870c5114d2c829eeb2268d23ff666373dda69b221b9e737089b39379e69b"
+    },
+    {
+      "bytes": 3872,
+      "path": "lifecycle_guard.py",
+      "sha256": "61fe7ac65ba2c403ed515bb8cba9123532ae6f492833e632ca53756a91ccaa8b"
+    }
+  ],
+  "bank_own_bytes": 100800,
+  "source_generation_is_runtime_attestation": false,
+  "original_work": {
+    "same_caller_object": true,
+    "max_units": 100000000,
+    "max_absolute_horizon_seconds": 300,
+    "new_internal_work_objects": 0
+  },
+  "entrypoints": [
+    {
+      "name": "compose_bank_arithmetic",
+      "arguments": "owner, request, scope_raw, expected_scope_digest, work, trace",
+      "genuine_bank_acquire_calls": 1,
+      "shared_table_calls": 1,
+      "complete_graph_calls": 1,
+      "renderer_calls": 2,
+      "status_on_success": "ARITHMETIC_COMPLETE_LIVE_ADMISSION_REFUSED",
+      "future_owner_dispatch_calls": 0,
+      "output": "CompositionEvidence, exact bank/source/selected path/renderer byte references and conditional bound"
+    },
+    {
+      "name": "acquire_optimized_bank_family",
+      "arguments": "owner, request, scope_raw, expected_scope_digest, work, trace",
+      "output": "new BankFamily",
+      "not": "old PreparedFamily or an active H36 controller"
+    },
+    {
+      "name": "read_optimized_bank_family",
+      "arguments": "owner, run_id, scope_raw, expected_scope_digest, expected_bank_digest, expected_objective, expected_source_generation, owner_bytes_cap, work, trace",
+      "output": "new BankFamily",
+      "bank_reexecution": 0,
+      "historical_acquisition_work_reconstructed": false
+    },
+    {
+      "name": "prepare_bank_table",
+      "arguments": "new BankFamily, expected_family_digest, work, trace",
+      "original_h1_calls": 33,
+      "output": "new BankTableSession"
+    },
+    {
+      "name": "solve_attained",
+      "arguments": "old SharedTableSession or new BankTableSession, expected_session_digest, work, trace",
+      "output": "new AttainedPathEvidence",
+      "first_graph_nodes": 2478,
+      "fixed_weight_second_graph_calls": 0,
+      "extra_path_inverse_calls": 0
+    },
+    {
+      "name": "renderer_arguments",
+      "arguments": "AttainedPathEvidence from real BankFamily, kind, work, trace",
+      "output": "RendererArguments with complete original words and Q127 numerator",
+      "renderer_calls": 0
+    },
+    {
+      "name": "require_live_owner_admission",
+      "arguments": "AttainedPathEvidence, work, trace",
+      "success_possible": false,
+      "output": "retained LiveCompositionDenied",
+      "owner_calls": 0
+    }
+  ],
+  "new_request_fields": {
+    "pre_owner_bytes_cap": "exact int 1..2359296",
+    "post_owner_bytes_cap": "exact int 1..2359296",
+    "whole_entry_constraint": "entry_units_before+96904614+5*(pre+post)<=work.limit"
+  },
+  "domains": {
+    "K": 2,
+    "image_words": 784,
+    "speech_words": 4096,
+    "weight_denominator": "2^127",
+    "epsilon_bits": 512,
+    "complete_G_box": "[-4,0]",
+    "same_context_multimodal": false,
+    "conditional_law": "fixed deterministic-success graph",
+    "bank_owner": "same original owner, original new bank schema, terminal after close",
+    "new_h36_objective_owner_admission": null,
+    "full_physical_cost_paid_by_bank": false,
+    "full_monetary_fee": null
+  },
+  "unfinished": [
+    "current exact private files/access and installed runtime identity",
+    "two actual owner byte sums within new caps",
+    "strict no-forward and module/thread profile in actual environment",
+    "same-objective acquisition prefix slots/fee clock and active future H36 owner",
+    "complete monetary cost and delivery admission"
+  ],
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "tests": 0,
+    "models": 0,
+    "owner": 0,
+    "provider": 0,
+    "refs": 0
+  }
+}

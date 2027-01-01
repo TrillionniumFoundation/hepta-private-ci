@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.h36-weight-terminal-pre-execution-revision.v1",
+  "old_proposal": "c8cb84f7fca9f59d824a4f011214bde14f992189",
+  "old_preview": "1f64112e463ddfd259f9aded3627bd28c90cd40b",
+  "old_source129": "f81fa6baca4288e7707be115bb09089b935d0cda",
+  "all_old_objects_unchanged": true,
+  "changes": [
+    "Move topology constants and finite fee suffix computation inside prepaid topology_axis.",
+    "Reserve raw-terminal computation before executing it, then separately retain each compiled node: 32+8+8 per node.",
+    "Point result cap enlarged from initial 65536 proposal to 262144 to preserve two original bounded Work snapshots without narrowing existing Work input.",
+    "Point final return reserve changed from design128 to32768 to explicitly cover complete policy tuple and final Work/log snapshot; same100M, point31M target unchanged.",
+    "Private constructors named _issue; no owner/dispatch authority exists.",
+    "Every public entry now reserves98304 before original entry snapshot:65536 snapshot allowance plus32768 bounded boundary bookkeeping; entry_units_before separately retained, no refund.",
+    "new_cover epsilon bounds creation explicitly charged1024 at cover_start.",
+    "PreparedFamily freezes Work(limit, deadline_ns, started_ns); later point/cover entry rejects mutation even if the same Work object is supplied.",
+    "Family and cover final return reserve4096 (rather than128), including an original Work snapshot retained before last check. Point result records the pre-entry unit counter to avoid omitting its prepaid entry charge.",
+    "ROOT preview finding: exact empty child certificates retained, empty status excluded from global upper while all unresolved/pruned uppers remain. Cover record cap163840, nonpoint update upper458752; total82 records64503808B stays below64MiB.",
+    "ROOT preview finding: use bound DISPATCH/HOLDING constants in arithmetic and check completion/cleanup fixed constants; fee-clock record includes completion/axes/full physical quotas."
+  ],
+  "root_findings": [
+    {
+      "id": "P1_EMPTY_BOX",
+      "closure": "Exact normalized rational endpoint-sum certificate; only proved empty status excluded from global upper; source and ordinary assertion."
+    },
+    {
+      "id": "P2_FEE_CLOCK",
+      "closure": "Bound DISPATCH/HOLDING values used by arithmetic; profile checks original completion/cleanup; recorded fee clock expanded."
+    },
+    {
+      "id": "P3_ENTRY_ACCOUNTING",
+      "closure": "Result preserves entry_units_before; work_before explicitly documented after98,304 reservation."
+    }
+  ],
+  "deltas": [
+    {
+      "path": "science_repo/h36_weight_terminal_v1/contract.py",
+      "before_blob": "581cbab75f8b472a8e5ab7215896833d4e8dea16",
+      "after_blob": "e2b26b888b50d1c11ffa1b5aee6a87925b5d13b8",
+      "first_line": 38,
+      "removed_lines": 66,
+      "added_lines": 70
+    },
+    {
+      "path": "science_repo/h36_weight_terminal_v1/topology.py",
+      "before_blob": "bf46c6b1edba9503670e5c1d6b67e0e1f3c50344",
+      "after_blob": "84d7f40ff603ed36fc3da7102a0247d9358798f8",
+      "first_line": 18,
+      "removed_lines": 41,
+      "added_lines": 49
+    },
+    {
+      "path": "science_repo/h36_weight_terminal_v1/family.py",
+      "before_blob": "93c2061930bb1ca4330c5e727cb8768bb0501017",
+      "after_blob": "2d4c6f3360ba0121dbcd7716c63414371ddd6464",
+      "first_line": 102,
+      "removed_lines": 11,
+      "added_lines": 14
+    },
+    {
+      "path": "science_repo/h36_weight_terminal_v1/point_binding.py",
+      "before_blob": "58cef1f399a8af1f83cc3fd6659c513b80d6fa3d",
+      "after_blob": "a2d1012c76090ee107b32de64db9b5d7f8f9b8bf",
+      "first_line": 130,
+      "removed_lines": 0,
+      "added_lines": 1
+    },
+    {
+      "path": "science_repo/h36_weight_terminal_v1/cover_state.py",
+      "before_blob": "3169754250752e965c2fa2245da9d4b7af414542",
+      "after_blob": "8933b9e6f8390d8672b17cd52d2840c67504a24d",
+      "first_line": 25,
+      "removed_lines": 146,
+      "added_lines": 175
+    }
+  ],
+  "actual_executions": 0
+}
