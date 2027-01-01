@@ -1,0 +1,444 @@
+{
+  "schema": "a053.master-v37.actual-execution-and-prepared-work.v1",
+  "distinction": "Actual executions, saved-record checks, source-only candidates and mathematical proofs are separate. Counts of checks or policy trees do not measure TPS, quality or production readiness.",
+  "source_patch_application": {
+    "actual_tools_executed": true,
+    "tool_chunk": "8a8299",
+    "outer_exit": 0,
+    "patches": 2,
+    "git_check_each": true,
+    "git_apply_each": true,
+    "after_files_verified": [
+      6,
+      5
+    ],
+    "source_version": "our shared and historical V1R1 candidates",
+    "rust_builds": 0,
+    "rust_tests": 0,
+    "remote_source_writes": 0,
+    "qualification_transferred_to_f011_efb_basis": false,
+    "public_projection": "latest/PATCH_APPLICATION_PUBLIC_RESULT_V1.json",
+    "private_archive": {
+      "library_file_id": "libfile_fde3_f-539bd5f0de4c8191942c731961121196_8da960a3c0b48191a74898256d846263",
+      "bytes": 454759,
+      "sha256": "14dd2c9ff70933dd4e56e8fb1d6413f88e99cf7b36db75d21006a9cf73ab15ab",
+      "members": 108
+    }
+  },
+  "failure_qualification": {
+    "scientific_dispatches": 1,
+    "original_tool_chunk": "a83dc4",
+    "original_exit": 1,
+    "whole_qualification_passed": false,
+    "candidate_calls": 104,
+    "candidate_returns": 84,
+    "candidate_expected_errors": 20,
+    "reference_calls": 15,
+    "named_checks": 220,
+    "saved_policies": 2204,
+    "saved_leaf_records": 16360,
+    "saved_outputs": 24,
+    "missing_terminals": [
+      "OUTPUT_MANIFEST.json",
+      "POST_FINAL.json",
+      "RUNNER_RESULT.json"
+    ],
+    "source_and_selected_runtime_pins_unchanged": true,
+    "full_terminal_state_available": false,
+    "complete_scientific_elapsed": null,
+    "collector_scientific_calls": 0,
+    "saved_data_checks": 65344,
+    "archive_checks_included_total": 65608,
+    "old_run_replayed": false,
+    "private_archive": {
+      "library_file_id": "libfile_fde3_f-4d38a7068630819192ae2ae4e46a0483_8da960a3c0b48191a74898256d846263",
+      "bytes": 133533,
+      "sha256": "bbb456c18df73916e1b471f13bbd5ad9b5f79c04be3aba663c095b7c8e3e8810",
+      "members": 53
+    }
+  },
+  "terminal_observation_fix": {
+    "diff_added_lines": 27,
+    "diff_removed_lines": 3,
+    "metadata_only_function_calls": 1,
+    "actual_tool_chunk": "24b6ff",
+    "tool_exit": 0,
+    "observation_available": false,
+    "children": null,
+    "children_exception": "FileNotFoundError",
+    "errno": 2,
+    "strict_terminal_gate": false,
+    "full_supervisor_executions": 0,
+    "scientific_calls": 0,
+    "old_terminal_files_created": 0,
+    "private_archive": {
+      "library_file_id": "libfile_fde3_f-e8fd758c6b5c81919a813c3f6e7a4b38_8da960a3c0b48191a74898256d846263",
+      "bytes": 38179,
+      "sha256": "9d2a85cf7aa0adebf3e64581e9686ec17c693afebf1f24f4135c8b9dd0495a34",
+      "members": 22
+    }
+  },
+  "proof": {
+    "revision": "V61R1",
+    "conditional_full_finite_domain": true,
+    "independent_static_review": true,
+    "mechanized_proof": false,
+    "new_scientific_calls": 0,
+    "root_acceptance": "failure_qualification/PROOF_V61R1_ROOT_ACCEPTANCE.json",
+    "original_execution_status_changed": false
+  },
+  "upstream_finite_r1": {
+    "source_commit": "f1f2880faee67f7d4d65aee897a35acc04cd9211",
+    "original_saved_run_exit": 0,
+    "original_scientific_runs": 1,
+    "new_root_scientific_runs": 0,
+    "dp_rows": 1800,
+    "joint_history_rows": 1800,
+    "complete_policy_queries": 54,
+    "saved_policies": 18972,
+    "saved_record_checks": 42326,
+    "result": {
+      "bytes": 466108,
+      "sha256": "b1be6a177c3972c4b3f2fd139ebc18591dd35523ea520b7786cfbcfb5c20dc70"
+    },
+    "source_pins": 5,
+    "private_runtime_archive_newly_fetched_by_root": false,
+    "scope": "Known label-independent eta; h<=3 and a<=4; complete policy sets only within the separately smaller reference domain.",
+    "qualification_transferred_to_informative_failure_model": false
+  },
+  "upstream_stage2": {
+    "original_exit": 100,
+    "recorded_run": 942,
+    "recorded_pass": 928,
+    "recorded_fail": 14,
+    "recorded_skip": 7,
+    "source_suggested_fixture_path_failures": 12,
+    "old_worker_profile_failures": 2,
+    "original_environment_complete": false,
+    "new_root_test_runs": 0,
+    "old_result_promoted": false
+  },
+  "single_baseline": {
+    "resolved_source_paths": 12,
+    "shared_source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+    "history_source_commit": "efb0264b69a792a16ed1e86c64c652ae34dbe606",
+    "common_base": "8baf4a9d8d9867770b44947a9149796a4412a8d6",
+    "history_test_patch": {
+      "added": 55,
+      "removed": 1,
+      "before_tests": 4,
+      "after_tests": 5
+    },
+    "rust_executions": 0,
+    "merged_production_head": false
+  },
+  "colab_original_saved_row": {
+    "original_job_id": "d6274ae5-16fd-4f44-bc77-5d26193f0a6a",
+    "state": "unknown",
+    "submit_attempts": 1,
+    "receipt": null,
+    "manifest": null,
+    "distinct_pages": 14,
+    "bytes_observed": 57544,
+    "header_equal": true,
+    "postcheck_passed": false,
+    "terminal_sidecars": "WAL and SHM explicit FileNotFoundError",
+    "provider_observed": false,
+    "transaction_snapshot": false,
+    "stop_or_recovery_proven": false,
+    "new_provider_allocations": 0,
+    "new_key_replay": false,
+    "private_archive": {
+      "library_file_id": "libfile_fde3_f-55434bb2c4248191a0588c9b7ed8368f_8da960a3c0b48191a74898256d846263",
+      "bytes": 104110,
+      "sha256": "c49bc75cd9f0228980a55c91518050b8372ceb6c311fa6ef8ba57da42982a655",
+      "members": 66
+    }
+  },
+  "x230_original_status": {
+    "original_job_id": "1a2cebb3a31-13a23-5faf",
+    "readonly_status_result": "original job directory FileNotFoundError / INVALID_ARGUMENT",
+    "execution_absence_proven": false,
+    "terminal_or_custody_closed": false,
+    "new_dispatch": 0
+  },
+  "f1_new_science": {
+    "h36_scalar_codec_tests_executed": 0,
+    "pstar_eight_tests_executed": 0,
+    "new_capture_executions": 0,
+    "new_native_executions": 0,
+    "new_models": 0,
+    "new_training": 0,
+    "two_pass_work_upper_bound": 78814264,
+    "thin_layer_unimplemented_upper_bound": 36928,
+    "bound_is_measurement": false,
+    "old_output_capability_equivalence_claimed": false
+  },
+  "control_document_fix": {
+    "changed_lines": 2,
+    "unchanged_lines": 401,
+    "before_bytes": 50933,
+    "after_bytes": 51374,
+    "upstream_main_modified": false
+  },
+  "pq_current": {
+    "native_controls": 49,
+    "native_controls_executed": 0,
+    "whole_chain_migration_qualified": false,
+    "defensive_integration_only": true
+  },
+  "new_ordinary_business_end_to_end_tps": null,
+  "new_wan_throughput": null,
+  "new_real_model_net_gain": null,
+  "previous_actual_results": "All V36 prior NPZ14, ingest failed, typed R0/R1 and finite component identities remain in the fixed V36 publication; not counted again as V37 executions.",
+  "latest_03a": {
+    "source_commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "actual_record_scope": "Published upstream original results plus exact tested-source capsule/manifest; private raw JUnit not newly fetched by root.",
+    "shared_history": {
+      "passed": 23,
+      "selected_failed": 0,
+      "selected_skip": 0,
+      "filtered": 444,
+      "test_exit": 0,
+      "outer_exit": 0,
+      "run_id": "73d66a48-d773-449f-a56b-7b33accf4bcc",
+      "test_environment": "composed macOS workspace; five formatted sources and two retained current_read overlays",
+      "same_files_in_root_selected_baseline": 5,
+      "same_files_in_root_resolved_with_test_complement": 4,
+      "total_files": 12
+    },
+    "cli": {
+      "passed": 2,
+      "selected_failed": 0,
+      "selected_skip": 0,
+      "filtered": 314,
+      "test_exit": 0,
+      "outer_exit": 1,
+      "collector_readonly_recovery": true,
+      "test_reexecutions_during_recovery": 0
+    },
+    "canonical_followup": {
+      "run": 12,
+      "passed": 11,
+      "failed": 1,
+      "test_exit": 100,
+      "outer_exit": 1
+    },
+    "socket_r3": {
+      "selected_passed": 1,
+      "selected_failed": 0,
+      "selected_skip": 0,
+      "filtered": 315,
+      "test_exit": 0,
+      "outer_exit": 0,
+      "current_main_matching_source_files": 6
+    },
+    "source_field_identity_checks_by_root": 61,
+    "new_tests_by_root": 0,
+    "current_ci": {
+      "schema": "a053.latest-03a.current-ci-readonly.v1",
+      "commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+      "push_runs": [
+        {
+          "id": 53074442898,
+          "name": "blocking-ci",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
+          "requested_event": "push"
+        },
+        {
+          "id": 53074442870,
+          "name": "postmerge-ci",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "requested_head": "03a87690ba42eeaea82d5db907806a641bb57f43",
+          "requested_event": "push"
+        }
+      ],
+      "combined_status_entries": [],
+      "readonly": true,
+      "new_ci_dispatch_or_rerun": 0,
+      "complete_current_tree_ci_qualified": false
+    },
+    "scoped_lint": "Original preflight had zero execution; later README reports new target execution but no terminal result acquired in selected delta."
+  },
+  "typed_sink_original_v1": {
+    "source_changes": {
+      "files": 6,
+      "added": 366,
+      "removed": 4
+    },
+    "mechanical_patch_application": {
+      "schema": "a053.typed-sink-stage1.patch-application-public.v1",
+      "scope": "Original V1 mechanical patch application only; later R1 test changes require separate identity.",
+      "original_tool_chunk": "8039f2",
+      "outer_exit": 0,
+      "status": "PATCH_APPLIED_EXACT_BYTES_ONLY",
+      "patch": {
+        "bytes": 19193,
+        "sha256": "812c229e99896c1faf351ecaab918e4dcead360dfa662a9895530e521771488e"
+      },
+      "git_binary": {
+        "bytes": 21104352,
+        "sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755"
+      },
+      "commands": [
+        {
+          "label": "git_init",
+          "exit_code": 0,
+          "elapsed_seconds": 0.009584536001057131,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "label": "git_check",
+          "exit_code": 0,
+          "elapsed_seconds": 0.005033592999097891,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "label": "git_apply",
+          "exit_code": 0,
+          "elapsed_seconds": 0.005358906000765273,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "resolved_path_count": 15,
+      "resolved_after": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+          "bytes": 15202,
+          "sha256": "11c6180c6204acfa29952948eb675c7c466cfc30f9c2165edfa1ab4233a2956d"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+          "bytes": 8755,
+          "sha256": "434ae1bd4dcbb52d21a2d12508fc6b511e55156f3f082d59eafb683bdeab2d2f"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed.rs",
+          "bytes": 4717,
+          "sha256": "708f32d6fdf498623d28f855106849e3dfc9c777f97c9a501e469c3b26d1c2f5"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+          "bytes": 5390,
+          "sha256": "0ef75d5dbd3cfc2c288cf1285d0fdd99803887d826f96220a92af5ddbce25d17"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "bytes": 28390,
+          "sha256": "9a0a374d42dece9c00f370a63bd4fc36b406c574c3a50d83b6ffbd4a978594a1"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+          "bytes": 46121,
+          "sha256": "5ee0d11873e6fd74b8070e3db4e8a02c65b3d14e48c02cff1ed7788b083ff8cb"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+          "bytes": 8822,
+          "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+          "bytes": 7431,
+          "sha256": "451014fa9028b4c10ef24fa7226a12eb5de6359fc68bdb958458b88411d69c98"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_test_support.rs",
+          "bytes": 7315,
+          "sha256": "c54ab84db2fdb292affd4e5ee1410f6db7adb15eaee38926d061b09e100aab97"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+          "bytes": 13279,
+          "sha256": "4a277e90a6090e76810f09f7394b1a63cde0b13bb8c84a6f918114e2f1aaa789"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+          "bytes": 18663,
+          "sha256": "4a0a9b58be5eaec360273db4c1446f11f3ce8743f5430de9fe84bb07f3c7ad4c"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "bytes": 15613,
+          "sha256": "373b06bfa8f87a66ef2423ae2b0d7634a49bf485ab6deabff66328663798efc8"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_tests.rs",
+          "bytes": 11725,
+          "sha256": "82f5cc6f6c97e7bb8beb1ec422d19be029a17a79758e09297b7f658ba91b79f0"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+          "bytes": 8419,
+          "sha256": "0f015b527506952bd999ad1f875f12636fb2a382e3262b3812b6181c45fa39bb"
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "bytes": 48484,
+          "sha256": "e7600805774cb92e1f43caeeada8e3bc33f1e5e5d2932ee15da49eef04f5ed86"
+        }
+      ],
+      "original_bundle_files_unchanged": 58,
+      "retained_history_complement_unchanged": true,
+      "rust_builds": 0,
+      "rust_tests": 0,
+      "network_calls": 0,
+      "provider_owner_calls": 0,
+      "remote_source_writes": 0,
+      "full_workspace_qualification": false
+    },
+    "new_source_tests": 4,
+    "rust_builds": 0,
+    "rust_tests": 0,
+    "cross_layer_capture_or_ack_implemented": false
+  },
+  "typed_sink_v1r1": {
+    "test_only_files": 1,
+    "added_lines": 17,
+    "removed_lines": 1,
+    "new_tests_declared": 0,
+    "total_typed_test_functions": 4,
+    "production_source_bytes_unchanged_from_v1": true,
+    "live_allocations_same_binding_coverage_added": true,
+    "mechanical_application_tool": "6e5855",
+    "git_init_check_apply_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "resolved_files_exact": 15,
+    "rust_builds": 0,
+    "rust_tests": 0,
+    "full_workspace_qualified": false,
+    "source_archive": {
+      "library_file_id": "libfile_fde3_f-3fab9626c26c819185b33558328d6bed_8da960a3c0b48191a74898256d846263",
+      "bytes": 377252,
+      "sha256": "e5338230ec3ba8073abed35c9d923002ef1297846863d88eb2ee1db79e8dc9d2",
+      "members": 18
+    }
+  }
+}
