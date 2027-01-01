@@ -1,0 +1,121 @@
+{
+  "schema": "pft.provider-controls.resource-ledger.v1",
+  "status": "SOURCE_ONLY",
+  "objects": {
+    "wheel_count": 39,
+    "wheel_bytes": 252711020,
+    "python_source_count": 1,
+    "python_source_bytes": 23243936,
+    "total_count": 40,
+    "total_bytes": 275954956,
+    "body_get_attempts": 40,
+    "http_open_attempts": 40,
+    "redirect_hops": 0,
+    "total_body_cap": 335544320,
+    "max_individual_body": 209715200,
+    "model_asset_count": 0,
+    "setup_python_prebuilt_download_count": null
+  },
+  "supply_phases": [
+    {
+      "name": "A",
+      "wall": 600,
+      "worker_deadline": 585,
+      "cpu": [
+        60,
+        90
+      ],
+      "AS_bytes": 536870912
+    },
+    {
+      "name": "B",
+      "wall": 60,
+      "worker_deadline": 50,
+      "cpu": [
+        30,
+        45
+      ],
+      "AS_bytes": 536870912
+    },
+    {
+      "name": "venv/install/pip_check/installed_metadata",
+      "shared_wall": 180,
+      "reserve_tail": 10,
+      "count": 4,
+      "per_child_cpu": [
+        120,
+        150
+      ],
+      "per_child_AS_bytes": 2147483648
+    }
+  ],
+  "supply": {
+    "maximum_direct_children": 6,
+    "cleanup_per_phase_seconds": 5,
+    "source_before_seconds": 30,
+    "source_after_seconds": 30,
+    "oneCPU": true,
+    "minimum_nice": 15,
+    "logical_disk_cap": 4294967296,
+    "logical_disk_entry_cap": 150000,
+    "disk_cap_is_hard_quota": false,
+    "logs_per_file_and_total": 4194304,
+    "artifact_cap": 33554432,
+    "final_receipt_cap": 524288,
+    "requires_initial_free_space": 6442450944
+  },
+  "qualification": {
+    "samePID_exec_transitions": 1,
+    "one_forked_child": 1,
+    "cpu": [
+      30,
+      35
+    ],
+    "AS_bytes": 8589934592,
+    "alarm": 60,
+    "owner_wall": 65,
+    "cleanup_shared_seconds": 5,
+    "stdout": 262144,
+    "stderr": 262144,
+    "owner_stdout": 16384,
+    "owner_report": 131072,
+    "child_output_file_cap": 8388608,
+    "child_output_entries": 256,
+    "child_output_total_post_admission": 25165824,
+    "whole_child_cost_source": "one authoritative wait4 record; null if incomplete/no-handle/unknown"
+  },
+  "sealer": {
+    "calls_control_API": 0,
+    "cpu": [
+      15,
+      20
+    ],
+    "AS_bytes": 268435456,
+    "wall": 30,
+    "entries": 512,
+    "per_file": 8388608,
+    "aggregate_including_reservation": 67108864,
+    "reservation": 262144,
+    "receipt": 131072,
+    "source_postcheck_count": 43,
+    "failed_download_files": 1,
+    "failed_download_file_bytes": 209715200
+  },
+  "workflow": {
+    "job_minutes": 36,
+    "supply_and_qualification_step_minutes": 20,
+    "automatic_rerun_allowed": false,
+    "run_attempt": 1,
+    "upload_stages": 3,
+    "overall_GitHub_CPU_seconds": null,
+    "overall_GitHub_RSS_bytes": null,
+    "provider_or_monetary_cost": null
+  },
+  "separate_parser_controls": {
+    "requirements": 12,
+    "tags": 12,
+    "metadata_roster": 8,
+    "provider_groups": 8
+  },
+  "scope": "No claim that per-phase direct-child RSS peaks add to whole-tree peak, or that setup/action service work is covered by Python wait4."
+}

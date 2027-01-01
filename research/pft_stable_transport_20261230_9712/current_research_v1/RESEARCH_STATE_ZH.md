@@ -1,3 +1,15 @@
+# 最新状态：Native88 V5 负结果、F32 V2 实际通过与 Runtime 接口控制准入
+
+Native88 V5 run53131664879 完成全部88前向/1136输入位置，路由88/88正确、四条递归到EOS；12个teacher仅9个margin≥1，三处不足在teacher/free中重复。7科学门2通过/5失败。历史hidden与未编辑坐标88/88字节不同；64保护argmax保持，但exact max difference全null，因outside身份门先失败，不能写成64数值误差越界。六次76字段状态与最终父恢复通过。Root已从原NPZ独立核88行及24目标margin，共492项保存记录检查；未重跑模型。科学内childCPU12.660027s，已含于Actions science阶段12.841415s；七阶段30.619201s，不重复累计。完整V4/V5原件已保存Library，详见rank_one_actions_native88_v5_actual/ROOT_ACTUAL_V5_ZH.md。下一步同进程父/候选配对与带余量的新构造，原margin1/保护1/5000及历史负结果保留。
+
+F32 raw sidecar V2 run53132102668 使用原Rust1.96、完整lock和补齐的原HIA fixture，实际offline build成功、12父控制通过、4受控SIGKILL恢复符合状态、0旧suite/模型/native。文件63355B回执与stdout标记中唯一JSON逐字相等；锁/工作区postcheck均matched。独立2268项原件核验覆盖131外ZIP/125内ZIP/130seal、14prepared/22有效源/8fixture。控制CPU0.049491s，编译20.530256s；真实模型adoption/生产lease/断电证明仍false。详见f32_raw_sidecar_actions_v2_actual/ROOT_ACTUAL_V2_ZH.md。
+
+新的runtime_provider_controls_actions_v1在Root源码审查后准入一次：52文件完整Git身份，43freeze，原35 Provider文件及31KB owner保持；18worker+27supply替换逐字重建，29AST、0准备期产品执行。固定40供应对象275954956B，六供应child后同PID exec原owner，再唯一child执行八组合成控制（4 synthetic body+1 InterfaceDouble）；0模型资产/真实forward。实际成败待新run终态，不预写为通过。详见该目录ROOT_ADMISSION_REVIEW_V1_ZH.md。正常HeptaRuntime/Colab/Kaggle旧UNKNOWN或未就绪不重放，当前为独立Actions后备路径。
+
+私人NDU固定风险约束射线实际构造完成，31件源码/推导/完整261科学文件归档已推hepta-papers/journal/jmlr的8a27a850。新候选alpha约1.9396720909351754e−7，是待评估提案；正在执行前源码审阅和原始4×48 native-head/128world pooled J验证准备。未把可行射线或原abstract动作表收益写成新真实权重净效用。
+
+---
+
 # 最新状态：F32 raw sidecar V2实际编译准入
 
 V1 run53127722531 exact Rust1.96安装/原完整lock fetch成功，build因原HIA fixture未在sparse checkout而exit101，0控制/模型。Root已完整保全原55外ZIP成员、54项seal、50个内ZIP对应原件，7阶段明终态，UNKNOWN=false。阶段CPU合计48.715222s，owner前缀CPU3.821211052s、包含阶段wall65.91962846s；checkout/upload成本未知。

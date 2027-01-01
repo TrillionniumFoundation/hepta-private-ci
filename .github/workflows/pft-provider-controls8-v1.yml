@@ -1,0 +1,127 @@
+name: PFT Provider eight synthetic groups exact environment V1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_provider_controls_actions_v1/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-runtime-provider-controls8-v1
+  cancel-in-progress: false
+jobs:
+  once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_provider_controls_actions_v1
+      PFT_ADMISSION_SHA: 1f478d5cfecb15ffd45acb7789ce8c768363a52f8ea31acc4aa816e35ea5bb07
+      PFT_FREEZE_SHA: fbc7d8f3b2ca7a5b9dbe9a223b37ebd50677d3f8eeb5288dd8df756e109edc8c
+    steps:
+      - name: Sparse checkout the admitted immutable package
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_provider_controls_actions_v1/
+          sparse-checkout-cone-mode: false
+      - name: Check exact Root admission before any provisioning
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S - <<'PY'
+          import hashlib,json,os,pathlib
+          p=pathlib.Path(os.environ["PACKAGE"])
+          a_path=p/"ADMISSION.json"
+          assert a_path.stat().st_size<=65536
+          raw=a_path.read_bytes()
+          assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==os.environ["PFT_ADMISSION_SHA"]
+          a=json.loads(raw)
+          ep=pathlib.Path(os.environ["GITHUB_EVENT_PATH"])
+          assert ep.stat().st_size<=1048576
+          e=json.loads(ep.read_bytes())
+          assert a["schema"]=="pft.provider-controls.actions-admission.v1" and a["root_admitted"] is True
+          assert a["namespace"]=="pft971240-runtime-provider-controls8-v1"
+          assert a["repository"]==os.environ["GITHUB_REPOSITORY"]=="TrillionniumFoundation/hepta-private-ci"
+          assert a["ref"]==os.environ["GITHUB_REF"]=="refs/heads/research/pft-joint-transport-20261229-9712"
+          assert os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          assert e["before"]==a["expected_before"] and e["after"]==os.environ["GITHUB_SHA"] and e["deleted"] is False
+          f_path=p/"source/SOURCE_FREEZE_PROVIDER_ACTIONS_V1.json"
+          assert f_path.stat().st_size<=65536
+          f=f_path.read_bytes()
+          assert hashlib.sha256(f).hexdigest()==a["source_freeze_sha256"]==os.environ["PFT_FREEZE_SHA"]
+          print(json.dumps({"admission_verified":True,"qualification_executions":0,"model_assets":0},sort_keys=True))
+          PY
+      - name: Set up the exact official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Supply40 offline install then exec the frozen control owner once
+        id: once
+        timeout-minutes: 20
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_supply_once.py" \
+            --admission "$PACKAGE/ADMISSION.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" \
+            --freeze-sha256 "$PFT_FREEZE_SHA" \
+            --out "$RUNNER_TEMP/pft971240-runtime-provider-controls8-v1-$GITHUB_RUN_ID"
+      - name: Seal raw supply and control records without repeating controls
+        id: delivery
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S "$PACKAGE/source/seal_delivery.py"
+      - name: Preserve complete bounded raw supply and qualification records
+        if: always() && steps.delivery.outputs.artifact_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-provider-controls8-raw-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/artifacts/
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/qualification/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve delivery status and all small failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 1
+        with:
+          name: pft971240-provider-controls8-delivery-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}.DELIVERY_SEAL.json
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/artifacts/RUN_RECEIPT.json
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/artifacts/FINALIZATION_FAILURE.json
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/artifacts/QUALIFICATION_EXEC_INTENT.json
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/artifacts/QUALIFICATION_EXEC_FAILURE.json
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/qualification/OWNER_RESULT_V1.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Preserve the sole failed environment download prefix
+        if: always() && steps.delivery.outputs.partials_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-provider-controls8-environment-partial-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/environment/pft971240-provider-controls-exact-env-v1/downloads/*.part
+            ${{ runner.temp }}/pft971240-runtime-provider-controls8-v1-${{ github.run_id }}/environment/pft971240-provider-controls-exact-env-v1/wheelhouse/*.part
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

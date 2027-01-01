@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.research.pythia-owner-profile-template.v1",
+  "status": "SOURCE_ONLY_NOT_INSTALLED",
+  "runtime_parent": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "9524d53c1e885dc73cfe247a4ec5753f4298582a"
+  },
+  "owner_must_replace_only_location_placeholders": true,
+  "permissions_modified": false,
+  "administrator_profile_template": {
+    "host": "OWNER_SELECTED_CONFIGURED_HOST",
+    "python_executable": "/OWNER_QUALIFIED_PYTHON_3_13_18",
+    "worker_path": "/OWNER_FROZEN_WORKER_ROOT/worker.py",
+    "worker_sha256": "10c09efcb24d65ce850ccbee61f3034262fa026ee5d19adab90bc9eda67049c0",
+    "worker_package_sha256": "7ab1562baaaf307ba7fe6407259543e922a20a5ed13590cba8f1ff2c533faafc",
+    "session_root": "/OWNER_PRIVATE_SESSION_ROOT",
+    "input_roots": [
+      "/OWNER_FIXED_PYTHIA_ASSETS"
+    ],
+    "allowed_providers": [
+      "pythia14m_field_bool_v1"
+    ],
+    "max_memory_bytes": 8589934592,
+    "max_cpu_threads": 1,
+    "max_lifetime_seconds": 600,
+    "max_request_ms": 120000,
+    "max_active_sessions": 1,
+    "max_requests_per_session": 128
+  },
+  "open_request_template": {
+    "profile": "OWNER_ADMITTED_PROFILE_NAME",
+    "idempotency_key": "OWNER_FRESH_STABLE_KEY",
+    "params": {
+      "provider": "pythia14m_field_bool_v1",
+      "cpu_threads": 1,
+      "max_memory_bytes": 8589934592,
+      "timeout_ms": 120000,
+      "idle_timeout_s": 300,
+      "limits": {
+        "max_forward_examples": 88,
+        "max_patch_candidates": 1,
+        "max_artifact_bytes": 1048576,
+        "max_artifacts_bytes": 67108864,
+        "max_capture_elements": 50304,
+        "max_patch_elements": 1
+      },
+      "model": {
+        "profile": "pythia14m_field_bool_v1",
+        "generation": "1",
+        "worker_package_sha256": "7ab1562baaaf307ba7fe6407259543e922a20a5ed13590cba8f1ff2c533faafc",
+        "assets": {
+          "config.json": "/OWNER_FIXED_PYTHIA_ASSETS/config.json",
+          "model.safetensors": "/OWNER_FIXED_PYTHIA_ASSETS/model.safetensors",
+          "tokenizer.json": "/OWNER_FIXED_PYTHIA_ASSETS/tokenizer.json",
+          "tokenizer_config.json": "/OWNER_FIXED_PYTHIA_ASSETS/tokenizer_config.json",
+          "gate_body.bin": "/OWNER_FIXED_PYTHIA_ASSETS/gate_body.bin"
+        }
+      }
+    }
+  },
+  "probe_request_shape": {
+    "session_id": "OWNER_RETURNED_SESSION_ID",
+    "request_id": "OWNER_FRESH_STABLE_REQUEST_ID",
+    "op": "probe",
+    "params": {
+      "inputs": {
+        "generation": "1",
+        "tokenizer_sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+        "input_ids": "REPLACE_WITH_PREDECLARED_LIST_OF_1_TO_64_VALID_TOKEN_IDS"
+      }
+    }
+  },
+  "non_authoritative_notes": [
+    "Template only. No profile installation, host discovery, permission change or request dispatch occurred.",
+    "Use the existing administrator-owned allowlist; all actual paths must satisfy that host policy and the Unix socket length cap.",
+    "max_active_sessions is a legacy identity field in the fixed Runtime, not a concurrency enforcement claim.",
+    "max_requests_per_session counts actual call-intent records. Forward attempt and token-position caps are distinct.",
+    "The frozen worker entry is unchanged; its package digest binds all 18 prepared Python files.",
+    "Rust owner injects input_roots/output_root/timeout_ms; a caller must not supply owner-managed roots.",
+    "No real prompt fixture is authorized by this structural template."
+  ]
+}

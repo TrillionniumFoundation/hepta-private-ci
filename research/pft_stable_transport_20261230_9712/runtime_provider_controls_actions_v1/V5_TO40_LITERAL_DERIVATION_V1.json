@@ -1,0 +1,281 @@
+{
+  "schema": "pft.provider-controls.v5-literal-derivation.v1",
+  "source_v5_commit": "679bf66f98afc4201b6b7090b564e41a021923b9",
+  "original_sources": [
+    {
+      "path": "env_supply_worker.py",
+      "blob": "e17acd7e5ea967153dce27bb56930400a9efcaf2",
+      "bytes": 41418,
+      "sha256": "12efab04e0538152629d1eb57ac2fb8cb135e7615c3d3854af64c68edb505362",
+      "local_read_same": true
+    },
+    {
+      "path": "actions_once.py",
+      "blob": "c8aca5e8a9075850f3678e0dab0d05ed84478fa7",
+      "bytes": 40334,
+      "sha256": "abe184749d06d93a76ec4a47ae1b00c071e57153434687bcbbe74a046e152ff3",
+      "local_read_same": true
+    },
+    {
+      "path": "actions_metadata.py",
+      "blob": "5bae330108ac540bd60a178671ab09f6b69e2bf6",
+      "bytes": 11544,
+      "sha256": "fd4186ac23c6b4ee79fce6e10f4f6d6fb691bd5e8743abb1dc3e47959d99dcfa",
+      "local_read_same": true
+    },
+    {
+      "path": "SOURCE_FREEZE_ACTIONS_V5.json",
+      "blob": "368e8ace672599fb6999bc068796a1d6e71bed05",
+      "bytes": 3711,
+      "sha256": "d894584ff4907667020c2eee372c884fb2c930bd4cdfb7a8a388965326d1f293",
+      "local_read_same": null
+    }
+  ],
+  "worker_exact_replacements": [
+    {
+      "old": "SCHEMA = \"pft.rankone.environment-worker.v4\"",
+      "new": "SCHEMA = \"pft.provider-controls.environment-worker.v1\"",
+      "count": 1
+    },
+    {
+      "old": "ROOT_NAME = \"pft971240-rankone-exact-env-v1\"",
+      "new": "ROOT_NAME = \"pft971240-provider-controls-exact-env-v1\"",
+      "count": 1
+    },
+    {
+      "old": "TOTAL_BYTES = 335617260",
+      "new": "TOTAL_BYTES = 275954956",
+      "count": 1
+    },
+    {
+      "old": "BODY_CAP = 384 << 20",
+      "new": "BODY_CAP = 320 << 20",
+      "count": 1
+    },
+    {
+      "old": "    need(lock[\"wheel_count\"] == len(lock[\"wheels\"]) == 39 and\n         lock[\"asset_count\"] == len(lock[\"assets\"]) == 12, \"LOCK_ROSTER\")",
+      "new": "    need(lock[\"schema\"] == \"pft.provider-controls.environment-supply-lock.v1\" and\n         lock[\"wheel_count\"] == len(lock[\"wheels\"]) == 39 and\n         lock[\"asset_count\"] == len(lock[\"assets\"]) == 0 and lock[\"assets\"] == [] and\n         lock[\"total_objects\"] == 40 and lock[\"total_download_body_bytes\"] == TOTAL_BYTES,\n         \"LOCK_ROSTER\")",
+      "count": 1
+    },
+    {
+      "old": "    for asset in lock[\"assets\"]:\n        objects.append({\"id\": \"asset:\" + asset[\"name\"], \"kind\": \"asset\",\n                        \"relative\": \"assets/\" + asset[\"name\"], \"url\": asset[\"url\"],\n                        \"bytes\": asset[\"bytes\"], \"sha256\": asset[\"sha256\"],\n                        \"maximum_redirects\": asset[\"maximum_redirects\"]})\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "len(objects) == 52",
+      "new": "len(objects) == 40",
+      "count": 1
+    },
+    {
+      "old": "len({x[\"id\"] for x in objects}) == 52",
+      "new": "len({x[\"id\"] for x in objects}) == 40",
+      "count": 1
+    },
+    {
+      "old": "len({x[\"relative\"] for x in objects}) == 52",
+      "new": "len({x[\"relative\"] for x in objects}) == 40",
+      "count": 1
+    },
+    {
+      "old": "need(RESULT[\"body_get_attempts\"] <= 52, \"GET_CAP\")",
+      "new": "need(RESULT[\"body_get_attempts\"] <= 40, \"GET_CAP\")",
+      "count": 1
+    },
+    {
+      "old": "        model = obj[\"id\"] == \"asset:model\"",
+      "new": "        need(obj[\"kind\"] in (\"wheel\", \"source\"), \"MODEL_ASSET_NOT_ADMITTED\")\n        model = False",
+      "count": 1
+    },
+    {
+      "old": "need(RESULT[\"http_open_attempted\"] <= 56, \"HTTP_OPEN_CAP\")",
+      "new": "need(RESULT[\"http_open_attempted\"] <= 40, \"HTTP_OPEN_CAP\")",
+      "count": 1
+    },
+    {
+      "old": "    for name in (\"downloads\", \"wheelhouse\", \"assets\"):",
+      "new": "    for name in (\"downloads\", \"wheelhouse\"):",
+      "count": 1
+    },
+    {
+      "old": "len(RESULT[\"objects\"]) == 52",
+      "new": "len(RESULT[\"objects\"]) == 40",
+      "count": 1
+    },
+    {
+      "old": "pft.rankone.acquired-objects.v1",
+      "new": "pft.provider-controls.acquired-objects.v1",
+      "count": 2
+    },
+    {
+      "old": "pft.rankone.python-extracted-source.v1",
+      "new": "pft.provider-controls.python-extracted-source.v1",
+      "count": 1
+    },
+    {
+      "old": "RESULT[\"actual_class_alias_resolution\"] = \"pending unchanged scientific pre-model gate\"",
+      "new": "RESULT[\"actual_class_alias_resolution\"] = \"not exercised by synthetic Provider controls; future real loader is separate\"",
+      "count": 1
+    },
+    {
+      "reason": "truthful40objectdocstring",
+      "before": "\"\"\"Fixed 52-object supply; pinned packaging parses dependency metadata, no model execution.\"\"\"",
+      "after": "\"\"\"Fixed 40-object supply; pinned packaging parses dependency metadata, no model execution.\"\"\""
+    }
+  ],
+  "supply_base_exact_replacements": [
+    {
+      "old": "\"\"\"One new Actions provider run: exact supply, offline install, unchanged native outer once.\"\"\"",
+      "new": "\"\"\"Exact40-object supply, then same-PID exec into the frozen synthetic-control owner.\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "NAMESPACE = \"pft971240-rankone-actions-native88-v5\"",
+      "new": "NAMESPACE = \"pft971240-runtime-provider-controls8-v1\"",
+      "count": 1
+    },
+    {
+      "old": "LOCK_SHA = \"49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059\"",
+      "new": "LOCK_SHA = \"d4e45b1330ed291296b11022f53cc91507c57a78b39190d86005beecf159010c\"",
+      "count": 1
+    },
+    {
+      "old": "LOCK_BYTES = 69357",
+      "new": "LOCK_BYTES = 64363",
+      "count": 1
+    },
+    {
+      "old": "SCIENCE_FREEZE_SHA = \"3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46\"",
+      "new": "OWNER_PIN = {\"bytes\": 31803, \"sha256\": \"9bd137ef19ebd18162834d486d092b6d39529e8e8d9d2158c10e39ecf7fab769\"}\nPROVIDER_FREEZE_PIN = {\"bytes\": 6501, \"sha256\": \"c069a971a15209ad1f85ec3a71976d66bdbe75d0bf04b125882d58499b9e3555\"}\nEXPECTED_SOURCE_COUNT = __SOURCE_COUNT__",
+      "count": 1
+    },
+    {
+      "old": "SCIENCE_ARCHIVE_CAP = 26 << 20\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "RESULT = {\"schema\": \"pft.rankone.actions-native88.owner.v5\", \"completed\": False,\n          \"scientific_completed\": False, \"scientific_gates_passed\": False, \"errors\": [],",
+      "new": "RESULT = {\"schema\": \"pft.provider-controls.supply-owner.v1\", \"completed\": False,\n          \"qualification_executed_by_supply_phase\": False, \"model_assets\": 0, \"errors\": [],",
+      "count": 1
+    },
+    {
+      "old": "\"provisioning_outside_scientific_600_seconds\": True",
+      "new": "\"provisioning_separate_from_qualification\": True",
+      "count": 1
+    },
+    {
+      "old": "SCIENTIFIC_DEADLINE = None\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "    items.extend({\"id\": \"asset:\" + x[\"name\"], \"path\": ROOT / \"assets\" / x[\"name\"],\n                  \"bytes\": x[\"bytes\"], \"sha256\": x[\"sha256\"]} for x in lock[\"assets\"])\n    need(len(items) == 52 and sum(x[\"bytes\"] for x in items) == 335617260, \"52_OBJECTS\")",
+      "new": "    need(lock[\"assets\"] == [] and lock[\"asset_count\"] == 0, \"NO_MODEL_ASSETS\")\n    need(len(items) == 40 and sum(x[\"bytes\"] for x in items) == 275954956, \"40_OBJECTS\")",
+      "count": 1
+    },
+    {
+      "old": "need(len(RESULT[\"phases\"]) < 7 and not OWN.children(), \"PHASE_OR_CHILD_COUNT\")",
+      "new": "need(len(RESULT[\"phases\"]) < 6 and not OWN.children(), \"PHASE_OR_CHILD_COUNT\")",
+      "count": 1
+    },
+    {
+      "old": "def list_native(native):\n    items, pending, count, total = [], [(\"\", native)], 0, 0\n    if not native.exists():\n        return items\n    need(native.is_dir() and not native.is_symlink(), \"NATIVE_DIRECTORY\")\n    while pending:\n        rel, directory = pending.pop()\n        with os.scandir(directory) as entries:\n            for e in entries:\n                count += 1\n                need(count <= 128, \"NATIVE_ENTRY_CAP\")\n                name = str(Path(rel) / e.name)\n                need(not e.is_symlink(), \"NATIVE_SYMLINK\")\n                if e.is_dir(follow_symlinks=False):\n                    pending.append((name, Path(e.path)))\n                else:\n                    st = e.stat(follow_symlinks=False)\n                    need(stat.S_ISREG(st.st_mode) and st.st_size <= 32 << 20, \"NATIVE_FILE\")\n                    total += st.st_size\n                    need(total <= (24 << 20) + 131072, \"NATIVE_TOTAL\")\n                    items.append((\"native/\" + name, Path(e.path), st.st_size))\n    return sorted(items)\n\nclass CapFile:\n    def __init__(self, stream, cap):\n        self.stream, self.cap = stream, cap\n        self.bytes_returned = 0\n    def write(self, data):\n        need(self.stream.tell() + len(data) <= self.cap, \"ARCHIVE_CAP\")\n        n = self.stream.write(data)\n        self.bytes_returned += n\n        bump(\"archive_write_bytes_returned\", n)\n        return n\n    def tell(self):\n        return self.stream.tell()\n    def seek(self, *args):\n        return self.stream.seek(*args)\n    def flush(self):\n        return self.stream.flush()\n\ndef archive_science(native, source_pins, deadline):\n    target, part = ART / \"NATIVE_RESULTS_ARCHIVE.zip\", ART / \"NATIVE_RESULTS_ARCHIVE.zip.part\"\n    need(not target.exists(), \"ARCHIVE_TARGET_EXISTS\")\n    items = list_native(native)\n    for rel in sorted(source_pins):\n        if rel.startswith(\"science/\"):\n            p = SOURCE / rel\n            items.append((\"source/\" + rel.removeprefix(\"science/\"), p, source_pins[rel][\"bytes\"]))\n    for name in (\"science.stdout\", \"science.stderr\"):\n        p = ART / \"logs\" / name\n        if p.is_file() and not p.is_symlink():\n            items.append((\"provider/\" + name, p, p.stat().st_size))\n    manifest_path = ART / \"INPUT_PATHS.json\"\n    if manifest_path.is_file():\n        items.append((\"provider/INPUT_PATHS.json\", manifest_path, manifest_path.stat().st_size))\n    need(len(items) <= 64 and len({x[0] for x in items}) == len(items), \"ARCHIVE_ROSTER\")\n    record = {\"schema\": \"pft.rankone.actions-archive-manifest.v1\", \"completed\": False,\n              \"members\": [], \"models_or_arrays_decoded\": 0, \"source_of_bytes\": \"this run only\"}\n    RESULT[\"archive\"] = record\n    fd = os.open(part, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\n    with os.fdopen(fd, \"w+b\") as rawout:\n        sink = CapFile(rawout, SCIENCE_ARCHIVE_CAP)\n        with zipfile.ZipFile(sink, \"w\", compression=zipfile.ZIP_STORED, allowZip64=False) as z:\n            for rel, path, expected_size in items:\n                tick(deadline)\n                srcfd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)\n                digest, count = hashlib.sha256(), 0\n                try:\n                    before = os.fstat(srcfd)\n                    need(stat.S_ISREG(before.st_mode) and before.st_size == expected_size,\n                         \"ARCHIVE_SOURCE_SIZE\")\n                    info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))\n                    info.compress_type, info.external_attr = zipfile.ZIP_STORED, 0o100600 << 16\n                    with z.open(info, \"w\") as member:\n                        while True:\n                            tick(deadline)\n                            block = os.read(srcfd, 65536)\n                            bump(\"archive_read_bytes_returned\", len(block))\n                            if not block:\n                                break\n                            count += len(block)\n                            need(count <= expected_size, \"ARCHIVE_SOURCE_GROWTH\")\n                            digest.update(block)\n                            member.write(block)\n                    after = os.fstat(srcfd)\n                    key = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n                    need(key(before) == key(after) and count == expected_size, \"ARCHIVE_SOURCE_CHANGED\")\n                finally:\n                    os.close(srcfd)\n                record[\"members\"].append({\"path\": rel, \"bytes\": count, \"sha256\": digest.hexdigest()})\n            record[\"completed\"] = True\n            content = encoded(record)\n            need(len(content) <= 65536, \"ARCHIVE_MANIFEST_CAP\")\n            z.writestr(\"ARCHIVE_MANIFEST.json\", content)\n        rawout.flush()\n        os.fsync(rawout.fileno())\n        record[\"zip_write_bytes_returned\"] = sink.bytes_returned\n    tick(deadline)\n    _, pin = read(part, SCIENCE_ARCHIVE_CAP, keep=False, deadline=deadline)\n    os.link(part, target, follow_symlinks=False)\n    os.unlink(part)\n    directory = os.open(ART, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n    try:\n        os.fsync(directory)\n    finally:\n        os.close(directory)\n    record[\"archive_identity\"] = pin\n    record[\"promoted_fsynced\"] = True\n\ndef scientific(base_env, venv_python, lock, freeze, source_before):\n    global SCIENTIFIC_DEADLINE\n    begun = time.monotonic()\n    end = begun + 600.0\n    SCIENTIFIC_DEADLINE = end\n    RESULT[\"scientific_envelope\"] = {\"wall_cap_seconds\": 600, \"started_monotonic\": begun,\n        \"environment_provisioning_included\": False, \"preparation_cap_seconds\": 30,\n        \"original_outer_alarm_seconds\": 550, \"outer_observation_cap_seconds\": 550,\n        \"cleanup_cap_seconds\": 5, \"archive_cap_seconds\": 10}\n    native = OUT / \"native\"\n    science_error = None\n    try:\n        prep_deadline = begun + 30\n        RESULT[\"science_sources_before\"] = source_check(freeze, prep_deadline)\n        need(RESULT[\"science_sources_before\"] == source_before, \"PRE_SCIENCE_SOURCE_CHANGED\")\n        for asset in lock[\"assets\"]:\n            read(ROOT / \"assets\" / asset[\"name\"], asset[\"bytes\"],\n                 {\"bytes\": asset[\"bytes\"], \"sha256\": asset[\"sha256\"]}, False, prep_deadline)\n        manifest = {\"schema\": \"pft.cell.disjoint-rank-one-native88.input-paths.v1\",\n                    \"paths\": {a[\"name\"]: str(ROOT / \"assets\" / a[\"name\"]) for a in lock[\"assets\"]}}\n        mp = write_new(ART / \"INPUT_PATHS.json\", encoded(manifest), 65536)\n        RESULT[\"scientific_input_manifest\"] = mp\n        tick(prep_deadline)\n        record = phase(\"science\", [str(venv_python), \"-I\", \"-B\",\n            str(SOURCE / \"science/gated_native_outer.py\"), \"--inputs\", str(ART / \"INPUT_PATHS.json\"),\n            \"--inputs-sha256\", mp[\"sha256\"], \"--freeze-sha256\", SCIENCE_FREEZE_SHA,\n            \"--out\", str(native)], base_env, min(time.monotonic() + 550, end - 20),\n            (500, 510), 8 << 30, 32 << 20, 131072, 1048576)\n        raw, pin = read(ART / \"logs/science.stdout\", 131072, record[\"stdout\"], deadline=end - 10)\n        file_raw, _ = read(native / \"OUTER_RECEIPT.json\", 131072, pin, deadline=end - 10)\n        need(raw == file_raw, \"ORIGINAL_OUTER_STDOUT_FILE\")\n        outer = parse(raw)\n        need(outer[\"completed\"] is True and outer[\"scientific_completed\"] is True and\n             outer[\"status\"] == \"accepted_scientific_terminal\" and\n             outer[\"complete_child_cost_available\"] is True and\n             outer[\"inventory_complete\"] is True and not outer[\"terminal_unknown\"] and\n             not outer[\"errors\"] and not outer[\"cleanup_errors\"], \"ORIGINAL_OUTER_COMPLETION\")\n        RESULT[\"original_outer_receipt_identity\"] = pin\n        RESULT[\"scientific_completed\"] = True\n        RESULT[\"scientific_gates_passed\"] = outer[\"scientific_gates_passed\"]\n        RESULT[\"scientific_outcome\"] = (\"completed_passed\" if outer[\"scientific_gates_passed\"]\n                                         else \"completed_with_failed_scientific_gates\")\n    except BaseException as error:\n        science_error = error\n        failure(\"scientific_envelope\", error)\n    finally:\n        try:\n            archive_science(native, source_before, min(end - 5, time.monotonic() + 10))\n        except BaseException as error:\n            failure(\"scientific_archive\", error)\n        RESULT[\"scientific_envelope\"][\"wall_seconds_through_archive\"] = time.monotonic() - begun\n        if time.monotonic() >= end:\n            failure(\"scientific_600_seconds\", ValueError(\"SCIENTIFIC_TOTAL_DEADLINE\"))\n        if science_error is not None:\n            RESULT[\"scientific_completed\"] = False\n\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "ROOT = OUT / \"environment/pft971240-rankone-exact-env-v1\"",
+      "new": "ROOT = OUT / \"environment/pft971240-provider-controls-exact-env-v1\"",
+      "count": 1
+    },
+    {
+      "old": "pft.rankone.actions-native88.admission.v5",
+      "new": "pft.provider-controls.actions-admission.v1",
+      "count": 1
+    },
+    {
+      "old": "SOURCE_FREEZE_ACTIONS_V5.json",
+      "new": "SOURCE_FREEZE_PROVIDER_ACTIONS_V1.json",
+      "count": 2
+    },
+    {
+      "old": "pft.rankone.actions-native88.source-freeze.v5",
+      "new": "pft.provider-controls.actions-source-freeze.v1",
+      "count": 1
+    },
+    {
+      "old": "len(freeze[\"files\"]) == 24",
+      "new": "len(freeze[\"files\"]) == EXPECTED_SOURCE_COUNT",
+      "count": 1
+    },
+    {
+      "old": "pft.rankone.actions-native88.intent.v1",
+      "new": "pft.provider-controls.supply-intent.v1",
+      "count": 1
+    },
+    {
+      "old": "\"supply_count\": 52, \"supply_bytes\": 335617260, \"max_direct_processes\": 7,\n            \"max_original_scientific_children\": 1, \"scientific_total_seconds\": 600,",
+      "new": "\"supply_count\": 40, \"supply_bytes\": 275954956, \"max_direct_supply_processes\": 6,\n            \"model_assets\": 0, \"qualification_owner_exec_transitions\": 1,\n            \"qualification_owned_children\": 1, \"qualification_groups\": 8,",
+      "count": 1
+    },
+    {
+      "old": "        scientific(env, vp, lock, freeze, source_before)",
+      "new": "        read(SOURCE / \"run_provider_controls_once.py\", 65536, OWNER_PIN, False, install_end)\n        read(SOURCE / \"provider/SOURCE_FREEZE_V1.json\", 65536, PROVIDER_FREEZE_PIN, False, install_end)\n        _, vp_pin = read(vp, 64 << 20, keep=False, deadline=install_end)\n        RESULT[\"qualified_executable\"] = {\"path\": str(vp), **vp_pin}\n        RESULT[\"qualified_environment_ready\"] = True",
+      "count": 1
+    },
+    {
+      "old": "                    final_deadline = min(time.monotonic() + 30, SCIENTIFIC_DEADLINE - 2) if SCIENTIFIC_DEADLINE else time.monotonic() + 30",
+      "new": "                    final_deadline = time.monotonic() + 30",
+      "count": 1
+    },
+    {
+      "old": "        if SCIENTIFIC_DEADLINE is not None and time.monotonic() >= SCIENTIFIC_DEADLINE:\n            failure(\"final_scientific_deadline\", ValueError(\"SCIENTIFIC_600_SECOND_FINALIZATION\"))\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "        RESULT[\"completed\"] = (not RESULT[\"errors\"] and RESULT[\"scientific_completed\"] and\n            RESULT[\"source_unchanged\"] and RESULT[\"inventory_complete\"] and not RESULT[\"terminal_unknown\"] and\n            RESULT.get(\"archive\", {}).get(\"promoted_fsynced\") is True)\n        RESULT[\"status\"] = (\"completed_passed\" if RESULT[\"completed\"] and RESULT[\"scientific_gates_passed\"]\n            else \"completed_with_failed_scientific_gates\" if RESULT[\"completed\"]\n            else \"terminal_unknown\" if RESULT[\"terminal_unknown\"] else \"failed\")",
+      "new": "        RESULT[\"completed\"] = (not RESULT[\"errors\"] and RESULT.get(\"qualified_environment_ready\") is True and\n            RESULT[\"source_unchanged\"] and RESULT[\"inventory_complete\"] and not RESULT[\"terminal_unknown\"])\n        RESULT[\"status\"] = (\"environment_ready_before_qualification\" if RESULT[\"completed\"]\n            else \"terminal_unknown\" if RESULT[\"terminal_unknown\"] else \"failed\")",
+      "count": 1
+    },
+    {
+      "old": "            if SCIENTIFIC_DEADLINE is not None and time.monotonic() >= SCIENTIFIC_DEADLINE:\n                raise ValueError(\"RECEIPT_PUBLISHED_AFTER_SCIENTIFIC_DEADLINE\")\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "old": "PFT_RANKONE_ACTIONS_RUN_RECEIPT_BEGIN",
+      "new": "PFT_PROVIDER_SUPPLY_RECEIPT_BEGIN",
+      "count": 1
+    },
+    {
+      "old": "PFT_RANKONE_ACTIONS_RUN_RECEIPT_END",
+      "new": "PFT_PROVIDER_SUPPLY_RECEIPT_END",
+      "count": 1
+    },
+    {
+      "old": "    return 0 if RESULT[\"completed\"] else 1\n\nif __name__ == \"__main__\":",
+      "new": "    if not RESULT[\"completed\"]:\n        return 1\n    return exec_qualification(env, vp, RESULT[\"qualified_executable\"])\n\nif __name__ == \"__main__\":",
+      "count": 1
+    }
+  ],
+  "supply_addition": "def retain_environment_records():\n    directory = ART / \"environment\"\n    directory.mkdir(mode=0o700)\n    records = {}\n    for name, cap in ((\"ACQUISITION_MANIFEST.json\", 262144),\n                      (\"SOURCE_EXTRACT_MANIFEST.json\", 8 << 20)):\n        raw, pin = read(ROOT / name, cap)\n        observed = write_new(directory / name, raw, cap)\n        need(observed == pin, \"ENVIRONMENT_RECORD_COPY\")\n        records[name] = pin\n    RESULT[\"retained_environment_manifests\"] = records\n\n\ndef exec_qualification(env, python, executable_pin):\n    \"\"\"Same PID transition. Supply is already terminal; no second control attempt.\"\"\"\n    record = {\"schema\": \"pft.provider-controls.exec-intent.v1\", \"attempted\": False,\n              \"returned\": False, \"exec_replaced_image_observable_only_from_owner\": True,\n              \"qualification_groups\": 8, \"synthetic_body_invocations_expected\": 4,\n              \"interface_double_invocations_expected\": 1, \"model_assets\": 0,\n              \"qualification_dispatch_retry\": False, \"real_model_loads\": 0, \"real_gate_queries\": 0}\n    outfd = errfd = None\n    exec_attempted = False\n    try:\n        need(not OWN.children(), \"PRE_EXEC_OWNED_CHILDREN\")\n        raw, pin = read(ART / \"RUN_RECEIPT.json\", RECEIPT_CAP)\n        supplied = parse(raw)\n        need(supplied[\"completed\"] is True and\n             supplied[\"status\"] == \"environment_ready_before_qualification\" and\n             supplied[\"source_unchanged\"] is True and supplied[\"inventory_complete\"] is True and\n             supplied[\"terminal_unknown\"] is False and\n             supplied[\"actions_context\"] == RESULT[\"actions_context\"],\n             \"FINAL_SUPPLY_RECEIPT\")\n        need(not (ART / \"FINALIZATION_FAILURE.json\").exists(), \"SUPPLY_FINALIZATION_FAILED\")\n        need(python.is_absolute() and python.resolve(strict=True) == python, \"QUALIFIED_EXECUTABLE_PATH\")\n        read(python, 64 << 20, {\"bytes\": executable_pin[\"bytes\"],\n                               \"sha256\": executable_pin[\"sha256\"]}, False)\n        owner = SOURCE / \"run_provider_controls_once.py\"\n        read(owner, 65536, OWNER_PIN, False)\n        read(SOURCE / \"provider/SOURCE_FREEZE_V1.json\", 65536, PROVIDER_FREEZE_PIN, False)\n        qualification_out = OUT / \"qualification\"\n        need(not qualification_out.exists() and not qualification_out.is_symlink(), \"QUALIFICATION_CREATE_ONLY\")\n        argv = [str(python), \"-I\", \"-B\", str(owner),\n                \"--source-root\", str(SOURCE / \"provider\"), \"--out\", str(qualification_out),\n                \"--python\", str(python), \"--python-bytes\", str(executable_pin[\"bytes\"]),\n                \"--python-sha256\", executable_pin[\"sha256\"],\n                \"--owner-sha256\", OWNER_PIN[\"sha256\"]]\n        record.update(pid=os.getpid(), actions_context=RESULT[\"actions_context\"],\n                      supply_receipt=pin, owner=OWNER_PIN, executable=executable_pin,\n                      provider_freeze=PROVIDER_FREEZE_PIN, argv=argv,\n                      note=\"Six supply children are already reaped. The new image owns one qualification child.\")\n        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW\n        outfd = os.open(ART / \"logs/qualification-owner.stdout\", flags, 0o600)\n        errfd = os.open(ART / \"logs/qualification-owner.stderr\", flags, 0o600)\n        record[\"intent_ready\"] = True\n        usage = resource.getrusage(resource.RUSAGE_SELF)\n        record[\"supply_parent_cost_before_exec_intent\"] = {\n            \"wall_seconds\": time.monotonic() - START,\n            \"cpu_user_seconds\": usage.ru_utime, \"cpu_system_seconds\": usage.ru_stime,\n            \"maxrss_kib\": usage.ru_maxrss,\n            \"cutoff\": \"Before intent serialization/fsync/exec; not the future qualification child cost.\"}\n        write_new(ART / \"QUALIFICATION_EXEC_INTENT.json\", encoded(record), 65536)\n        sys.stdout.flush()\n        sys.stderr.flush()\n        os.dup2(outfd, 1)\n        os.dup2(errfd, 2)\n        os.close(outfd)\n        os.close(errfd)\n        outfd = errfd = None\n        exec_attempted = True\n        os.execve(str(python), argv, env)\n        raise RuntimeError(\"EXECVE_RETURNED\")\n    except BaseException as error:\n        record.update(attempted=exec_attempted, returned=exec_attempted, replacement_completed=False,\n                      error={\"type\": type(error).__name__,\n                             \"code\": str(error)[:128] if isinstance(error, ValueError) else None})\n        raw = encoded(record)\n        try:\n            write_new(ART / \"QUALIFICATION_EXEC_FAILURE.json\", raw, 65536)\n        except BaseException:\n            pass\n        try:\n            os.write(2, raw)\n        except BaseException:\n            pass\n        return 1\n    finally:\n        for fd in (outfd, errfd):\n            if fd is not None:\n                try:\n                    os.close(fd)\n                except OSError:\n                    pass\n\n\n",
+  "supply_additional_statement": "        retain_environment_records()\n",
+  "supply_count_placeholder_replacement": {
+    "from": "__SOURCE_COUNT__",
+    "to": "43"
+  },
+  "verification": {
+    "worker_all_literal_changes_verified": true,
+    "supply_base_all_literal_changes_verified": true,
+    "worker_changed_operations": 18,
+    "supply_base_changed_operations": 27,
+    "metadata_unchanged": true,
+    "original_owner_unchanged": true,
+    "supply_final_exact_insert_remove_verified": true
+  },
+  "metadata_note": "actions_metadata.py is unchanged V5 bytes, including root-only bundled-pip metadata selection. actions_owned_children.py and original owner are unchanged.",
+  "sealer_note": "New independent saved-output sealer; no Provider/control/model imports. Final 43-source identity postcheck runs after qualification, unlike the supply-only intermediate source_after.",
+  "no_python_import_or_execution": true
+}

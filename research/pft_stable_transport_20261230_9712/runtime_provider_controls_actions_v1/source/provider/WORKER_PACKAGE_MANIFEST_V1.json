@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.research.worker-package-manifest.v1",
+  "runtime_parent_commit": "9524d53c1e885dc73cfe247a4ec5753f4298582a",
+  "package_root": "prepared/workers/weight",
+  "digest_rule": "SHA256 of UTF-8 json.dumps(map,sort_keys=True,separators=(',',':')); keys are relative Python file paths",
+  "python_files": {
+    "weight_runtime/__init__.py": "862d339000dbd89612c26972f2bad73fc2b3159a1db22e0146a5e4771a537ba1",
+    "weight_runtime/analysis.py": "450f6ec1e3dab8c50a0cce38679c73690ecf3c37cdb1ae12f48c4e9b56638ff3",
+    "weight_runtime/artifacts.py": "325744aa7532d86a27958a966cbafdbc7685ac3d4e3fec29ac80bfb6854ce130",
+    "weight_runtime/current100k.py": "e30e0a52d548b3b81da8af2ea797fc729194a24102df43c8a499fda85630fe44",
+    "weight_runtime/errors.py": "cde878a11012eab19c706749433057e44ceaddc4c9984befabd39fdb6fec4a77",
+    "weight_runtime/frozen_cell_router.py": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c",
+    "weight_runtime/hooks.py": "630d23ddeb172e1e19a0e50db3f4e3e134534eb6bed5a3959e69ad56d4dfde7c",
+    "weight_runtime/mechanism.py": "00e15a66851884e84e5c9825093252a9181ab05807a940266a93a38ec2db56fb",
+    "weight_runtime/patches.py": "e2a9b31d986b3ca25531e5cef413e803e46b51f0efc64eb55c873ea54a20a1e2",
+    "weight_runtime/providers.py": "2aecb3560c0df9e146114b482fa2245142d61cf7d375ffc7bb1ff3ff725e84fb",
+    "weight_runtime/pythia_field.py": "5e642033eac934d34b4f2056b51d0cf6a11bc950582fe99dd94f7c82eb9a7101",
+    "weight_runtime/pythia_field_contract.py": "c3cb27289344032ecd72803d1d91e8d96df537baeef28f33e7317caf10c4ae35",
+    "weight_runtime/pythia_field_engine.py": "300b38976145c9d5750d2239b416e5bb9bf9e3b76470697cb8c22a8c30ab6afd",
+    "weight_runtime/pythia_field_loader.py": "986da25f8e344118c2d30b57faf75c600d5a168730e51879d7112a9cf0e62ccd",
+    "weight_runtime/qwen.py": "8bb10b307c19ff80269cad9db0a5b941d29793ea703dbbe8e06acb2db06e8ad0",
+    "weight_runtime/session.py": "074aea28d0db25aa21df22dc25f3e0181e42991dba244e7146d7e1d9dcfe5250",
+    "weight_runtime/transport.py": "e0fc5d24dc87f5aec79f787958e86c5441e0e733002b4921671a50a4be0f8fb3",
+    "worker.py": "10c09efcb24d65ce850ccbee61f3034262fa026ee5d19adab90bc9eda67049c0"
+  },
+  "worker_package_sha256": "7ab1562baaaf307ba7fe6407259543e922a20a5ed13590cba8f1ff2c533faafc",
+  "separate_profile": {
+    "path": "weight_runtime/PYTHIA_FIELD_PROFILE_V1.json",
+    "bytes": 21824,
+    "sha256": "a4bab45de3e252b5e841002dfd3f9500f54d3f07b1154e85a96dfb04427b65df"
+  }
+}

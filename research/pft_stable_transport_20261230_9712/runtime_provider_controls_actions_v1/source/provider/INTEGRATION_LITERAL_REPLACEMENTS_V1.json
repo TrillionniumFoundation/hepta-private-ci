@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.research.literal-source-amendments.v1",
+  "runtime_commit": "9524d53c1e885dc73cfe247a4ec5753f4298582a",
+  "ordered_replacements": [
+    {
+      "file": "providers.py",
+      "before": "    raise WeightError(\"UNSUPPORTED_PROVIDER\", \"Provider is not implemented\", {\"provider\": name})",
+      "after": "    if name == \"pythia14m_field_bool_v1\":\n        from .pythia_field_loader import load_pythia_field\n        return load_pythia_field(config, policy, store)\n    raise WeightError(\"UNSUPPORTED_PROVIDER\", \"Provider is not implemented\", {\"provider\": name})"
+    },
+    {
+      "file": "artifacts.py",
+      "before": "    def put_json(self, value, kind=\"evidence\"):\n",
+      "after": "    def put_bytes(self, data, kind, metadata, extension=\".bin\"):\n        \"\"\"Retain exact output bytes using the existing immutable artifact store.\"\"\"\n        need(type(data) is bytes and extension in (\".bin\", \".f32le\"),\n             \"INVALID_ARGUMENT\", \"Expected immutable bytes and a fixed raw extension\")\n        need(len(data) <= self.max_artifact_bytes, \"ARTIFACT_LIMIT\", \"Raw artifact too large\")\n        fd, name = tempfile.mkstemp(prefix=\".pending-\", dir=self.root)\n        temporary = Path(name)\n        try:\n            with os.fdopen(fd, \"wb\") as stream:\n                need(stream.write(data) == len(data), \"ARTIFACT_WRITE\", \"Short raw artifact write\")\n                stream.flush()\n                os.fsync(stream.fileno())\n            return self._commit(temporary, extension, kind, metadata)\n        finally:\n            temporary.unlink(missing_ok=True)\n\n    def put_json(self, value, kind=\"evidence\"):\n"
+    },
+    {
+      "file": "session.py",
+      "before": "    def probe(self, params, intervention=False):\n        self._active()\n",
+      "after": "    def probe(self, params, intervention=False):\n        self._active()\n        context = getattr(self.provider, \"request_context\", None)\n        if context is None:\n            return self._probe(params, intervention)\n        with context(params, intervention) as lease:\n            result = self._probe(params, intervention)\n            lease[\"session_evidence\"] = result[\"evidence\"]\n        result[\"generation_receipt\"] = lease[\"receipt\"]\n        return result\n\n    def _probe(self, params, intervention=False):\n        self._active()\n"
+    },
+    {
+      "file": "session.py",
+      "before": "        self.limits = dict(DEFAULT_LIMITS)\n",
+      "after": "        self.limits = dict(DEFAULT_LIMITS)\n        self.retained_provider_budget = None\n"
+    },
+    {
+      "file": "session.py",
+      "before": "            need(math.isfinite(provider.global_squared_norm), \"NONFINITE\", \"Non-finite base norm\")\n",
+      "after": "            need(math.isfinite(provider.global_squared_norm), \"NONFINITE\", \"Non-finite base norm\")\n            if self.retained_provider_budget is not None:\n                need(hasattr(provider, \"restore_budget\"), \"FIELD_RETAINED_BUDGET\",\n                     \"Retained provider budget cannot be applied to another provider\")\n                provider.restore_budget(self.retained_provider_budget)\n"
+    },
+    {
+      "file": "transport.py",
+      "before": "            response = entry.get(\"response\", {})\n",
+      "after": "            retained = counts.get(\"provider_budget\")\n            if retained is not None:\n                from .pythia_field_contract import merge_retained_budget\n                self.session.retained_provider_budget = merge_retained_budget(\n                    self.session.retained_provider_budget, retained)\n            response = entry.get(\"response\", {})\n"
+    },
+    {
+      "file": "transport.py",
+      "before": "                                                     \"patch_candidates\": self.session.patch_candidates},\n",
+      "after": "                                                     \"patch_candidates\": self.session.patch_candidates,\n                                                     \"provider_budget\": (\n                                                         self.session.provider.retained_budget()\n                                                         if self.session.provider is not None and\n                                                         hasattr(self.session.provider, \"retained_budget\")\n                                                         else self.session.retained_provider_budget)},\n"
+    },
+    {
+      "file": "session.py",
+      "before": "        return handlers[op](params)\n",
+      "after": "        if self.provider is not None and hasattr(self.provider, \"session_ops\"):\n            need(op in self.provider.session_ops, \"FIELD_OPERATION_SCOPE\",\n                 \"Operation is outside the fixed field provider contract\", operation=op)\n        return handlers[op](params)\n"
+    },
+    {
+      "file": "session.py",
+      "before": "                \"supported_ops\": [\"inspect\", \"probe\", \"intervene\", \"analyze\", \"patch\", \"seal\", \"query\", \"close\"]}",
+      "after": "                \"supported_ops\": list(getattr(provider, \"session_ops\",\n                    [\"inspect\", \"probe\", \"intervene\", \"analyze\", \"patch\", \"seal\", \"query\", \"close\"]))}"
+    },
+    {
+      "file": "session.py",
+      "before": "        if self.provider is not None:\n            self.provider.close()\n            self.provider = None\n",
+      "after": "        if self.provider is not None:\n            self.provider.close()\n            if hasattr(self.provider, \"retained_budget\"):\n                self.retained_provider_budget = self.provider.retained_budget()\n            self.provider = None\n"
+    },
+    {
+      "file": "providers.py",
+      "before": "\"\"\"Explicit model adapters. Loading declarations alone never claims inference support.\"\"\"\n",
+      "after": "\"\"\"Explicit model adapters. Loading declarations alone never claims inference support.\"\"\"\n# Modified research copy: fixed Pythia field Provider integration, SOURCE_ONLY V1.\n"
+    },
+    {
+      "file": "artifacts.py",
+      "before": "\"\"\"Content-addressed artifacts and explicit input/output path authority.\"\"\"\n",
+      "after": "\"\"\"Content-addressed artifacts and explicit input/output path authority.\"\"\"\n# Modified research copy: fixed Pythia field Provider integration, SOURCE_ONLY V1.\n"
+    },
+    {
+      "file": "session.py",
+      "before": "\"\"\"Stateful no-gradient experiments, retained evidence and bounded typed operations.\"\"\"\n",
+      "after": "\"\"\"Stateful no-gradient experiments, retained evidence and bounded typed operations.\"\"\"\n# Modified research copy: fixed Pythia field Provider integration, SOURCE_ONLY V1.\n"
+    },
+    {
+      "file": "transport.py",
+      "before": "\"\"\"JSONL transports, owner-bounded lifetime and durable request idempotency.\"\"\"\n",
+      "after": "\"\"\"JSONL transports, owner-bounded lifetime and durable request idempotency.\"\"\"\n# Modified research copy: fixed Pythia field Provider integration, SOURCE_ONLY V1.\n"
+    }
+  ],
+  "metadata_only_reconstruction_matches_all_four_prepared_files": true,
+  "no_python_execution": true
+}
