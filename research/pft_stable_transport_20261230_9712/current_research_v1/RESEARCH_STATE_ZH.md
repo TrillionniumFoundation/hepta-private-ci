@@ -2,7 +2,23 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
-## 最新完成：同一运行时的逐条与批量原生路由对照
+## 新完成：四主机单轮精确归约与私有207路由候选
+
+固定186个已保存概率原子的四主机归约，邻近原子V2实际用1轮、4次worker取得规范结果，8个精确指标与先前参考值一致；V1为6轮、24次worker。独立保存记录审阅通过23,539项身份、终止及成本检查；独立BigInt数学审阅完成9,775次具名运算、6,941,630步最大公约数计算，从原始原子重新求尾部并核对全部8指标。原审阅器的编码错误和2,000,000步预算退出均保留在历史中。详见[实际结果与测量范围](../pooled186_neighbor_v2_public_v1/RESULTS_V2_ZH.md)。
+
+完整worker wait4 CPU合计从1.439133秒变为0.244071秒，stdout从746130字节变为126208字节；整体owner CPU和端到端训练成本尚未完整测得。四台主机均由同一用户控制。原集中分布仅15090字节，仍需与集中传输和处理作匹配比较；本次没有生成新模型前向或概率分布。
+
+私有NDU的207路由候选已完成115,270次真实Actor前向，并保留完整400字节输出和参数恢复记录。它在冻结TRAIN有限状态下满足191/377个目标，原60,607个保护别名均保持。独立保存记录审阅14,027,204个谓词通过，属于对原件的检查次数。净效用相对父策略提高，来源是带价格的调用数下降；平均收益下降的负结果一并保留。完整数值、原始记录与当前仍为负的净效用见[私有实际提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/e4930f7b9425498f461f3823cc5f98235c0df537)和[独立审阅提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/eb109ad12a3e4966c330a7a8d5f5b21996970ee3)。
+
+多tick联合非负优势选择已有证明与保存数据逻辑计划：原205路由加91或95个新类，拟形成296或300路由。目标覆盖280或284是当前逻辑计划的预期数，尚待联合新头的真实前向与完整策略分布验证，不能记为实际已达成。完整原始状态、零占用别名和原205路由优先权仍是物化与实际验收的约束。
+
+## 进行中：逐条到达请求的持久原生helper
+
+[已冻结并全文审阅的实现](../native_persistent_sequential_helper_prepared_v1/README.md)保持一个helper和一个未完成请求，逐条保留原始帧及两份readbuf。各次回复一直处于临时状态，父进程仅在真实wait4成功、176个完整退出后快照一致、源/输入/运行时身份一致及完整留存后接受整批结果。该版本正在执行源码部署及16组纯协议控制；此处尚未宣告88次持久原生调用成功。
+
+新准备修正了原设计的CPU硬限额继承冲突，并给owner增加115秒主截止和5秒后硬退出边界。此前设计、逐条/批量实际运行、原339件Hepta源和ELF/body均保留。当前仍未实现生产Runtime generation lease与adoption，后续须接入真实body和逐步产生的hidden。
+
+## 已完成：同一运行时的逐条与批量原生路由对照
 
 固定88条已保存query、generation 2的6272 B body和原HIA ELF，在同一精确CPython 3.14.4运行时完成single88与batch88两组：88个helper对1个helper，每组88次真实原生路由。完整176个u32结果、readbuf身份、前后源/输入身份全部匹配；独立保存字节审阅1730项通过，完整原始275件实际文件与642成员源/输入归档已保全。[完整结果、原件身份与成本范围](../native_saved88_runtime314_actual_v1/RESULTS_V1_ZH.md)。
 
@@ -77,6 +93,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-当前继续推进私有策略的完整head验收、可观察目标冲突分析和多tick联合非负优势编辑；原生前向与真实净效用尚须按新候选逐次验证。公开运行时已完成88条保存查询的逐条/批量对照，继续研究可处理逐步到达请求的驻留调用与真实body接线，并保留独立轨迹、多运营商和生产部署义务。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
+私有207路由候选及其独立原件审阅已经完成，当前继续物化并验证296/300路由联合编辑；每个新候选都须完成原生前向、完整策略分布与净效用验收。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper已进入已审源码的远程部署及协议控制；真实body接线、独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
