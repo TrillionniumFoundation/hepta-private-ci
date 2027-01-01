@@ -149,7 +149,10 @@ def run(protocol, rows):
         lambda:TransientLaw(model,'refractory',h,1),lambda:TransientLaw(model,'active',1,-1),
         lambda:TransientLaw(model,'active',1,1024),lambda:TransientLaw(model,'unknown',1,1),
         lambda:direct.age_density(h),lambda:direct.active_density(-1),lambda:direct.count_tail(True),
-        lambda:direct.age_mass(0,h+1),lambda:TransientLaw(model,'active',1,1,max_terms=False)]
+        lambda:direct.age_mass(0,h+1),lambda:TransientLaw(model,'active',1,1,max_terms=False),
+        lambda:ConstantClockModel(-1e-162,5e-324,1,0.5,0.25),
+        lambda:TransientLaw(ConstantClockModel(1,.5,1,.5,1),'refractory',
+            math.nextafter(1,0),(1-math.nextafter(1,0))*0.75)]
     for i,fn in enumerate(bad):
         try:
             fn()

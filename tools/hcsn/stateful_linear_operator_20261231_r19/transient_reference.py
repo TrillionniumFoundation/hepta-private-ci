@@ -6,6 +6,7 @@ bounded over all parameters. No time stepping or phase replacement.
 """
 from dataclasses import dataclass
 import math
+import sys
 from scipy.special import erfcx, ndtr
 
 
@@ -35,6 +36,8 @@ class ConstantClockModel:
         if (not math.isfinite(self.drift) or not math.isfinite(self.variance_rate)
                 or self.variance_rate <= 0):
             raise ArithmeticError("physical coefficients are not representable")
+        if self.variance_rate < sys.float_info.min:
+            raise ArithmeticError("subnormal physical diffusion is outside this binary64 reference")
 
     @property
     def drift(self):
@@ -126,7 +129,10 @@ class TransientLaw:
             remaining = model.refractory-coordinate
             self.x,self.time = model.reset,max(0.0,time-remaining)
             if time < remaining:
-                self.atoms = [{"kind":"refractory","coordinate":coordinate+time,"mass":1.0}]
+                new_age = coordinate+time
+                if new_age >= model.refractory:
+                    raise ArithmeticError("remaining refractory age is not representable")
+                self.atoms = [{"kind":"refractory","coordinate":new_age,"mass":1.0}]
             elif time == remaining:
                 self.atoms = [{"kind":"active","coordinate":model.reset,"mass":1.0}]
         else:

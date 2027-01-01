@@ -5,23 +5,29 @@
   "theory_base": "7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
   "candidate": "transient_reference.py",
   "protocol": "TRANSIENT_PROTOCOL.json",
-  "local_result": "transient_results/local_review_v3.json",
-  "local_result_sha256": "e2eafabc710edbccf4a155cf5586a46c1be887be1320229d3c0fcace44cbf9f5",
-  "local_checks": 724,
+  "local_result": "transient_results/local_review_v4.json",
+  "local_result_sha256": "fa6b7df4cf4c4168c4da5d8908446b0cbb1e8a70128eb9c94b13d06031b04453",
+  "local_checks": 726,
   "local_status": "passed",
   "source_hashes": {
-    "stateful_linear_operator_20261231_r19/qualify_transient.py": "df74c985b4ad62c6c908dc155d0f186c053a697f370871a3fff6c2d212f4be15",
-    "stateful_linear_operator_20261231_r19/transient_reference.py": "a0be9c98a98d846e05787010d6dec30fd80c8502e96c1f163f8b732e7b4c42ba",
-    "stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "f5715651a66c45e5f5bf02719706f4eed1aef5310d08a077af8c7b6b48e76ec4",
+    "stateful_linear_operator_20261231_r19/qualify_transient.py": "23a037a4ac08e8066db057b2767677481dff76002f942fb3251e09a7f2eeeab3",
+    "stateful_linear_operator_20261231_r19/transient_reference.py": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "5cc14b399f6abab9a465491f4ef88a70592ae20b907fb0c60e9fee4f094d6583",
     "stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md": "9b1a652e0e4d7c32b5d143ad2d94cb98975fc6667d53c8cc2c101fad51320338",
     "stateful_resolvent_20261231_r18/resolvent_reference.py": "ae1026944c52c4189e46301555c80a70f171aca8152f21327428508f7b083c5c"
   },
-  "cloud_status": "pending_original_r19_v3_request",
-  "independent_review": "pending",
+  "cloud_status": "v3 collected and owned resource released; v4 qualification requested, execution evidence pending",
+  "independent_review": "v4 targeted independent review: 20 checks passed; source and inputs unchanged",
   "constant_clock_only": true,
   "floating_reference": true,
   "strict_uniform_error_bound": false,
   "original_semiseparable_scan_gate_closed": false,
   "native_runtime_adopted": false,
-  "real_task_improvement_demonstrated": false
+  "real_task_improvement_demonstrated": false,
+  "historical_v3_commit": "113ce6ccd88c53acb3b031809e3c2e0ff3c735f0",
+  "known_numerical_limits": [
+    "subnormal D/s rejected",
+    "pre-exit age rounding to h rejected; no implicit early release"
+  ],
+  "independent_review_result": "independent_review/fix_v4/RESULTS.json"
 }
