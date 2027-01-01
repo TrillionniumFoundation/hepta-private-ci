@@ -19,6 +19,7 @@
 - [可忽略自适应采样的证明与观察API边界](gamma_adaptive_sampling_v1/PROOF_ZH.md)
 - [forecast/readout原接口边界及后继实现](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)
 - [真实预测目标分化与512项包回归原件](evidence/rust_phase_forecast_v1/README_ZH.md)
+- [HIA数值核接入既有owner的安全桥、ABI和恢复合同](HIA_OWNER_ADAPTER_REVIEW_ZH.md)
 - [严格Gamma入口、Gaussian编译失败与NDU控制的固定增量](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)
 - [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
 - [独立架构分支、手机 GPU/NPU 与多模态补查](BRANCH_ARCHITECTURE_REVIEW_ZH.md)
