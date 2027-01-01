@@ -1,0 +1,280 @@
+{
+  "schema": "a053.retrieval.typed-sink-stage1.callsites.v1",
+  "source_only": true,
+  "changed_scope": "sink/owner binding/ledger getter only",
+  "later_cross_layer_implementation": false,
+  "originals": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "45a439fa9d909a44981de7d4f5fd0412a3ac2e90",
+      "utf8_bytes": 4212,
+      "sha256": "b3ec4a496f96801b2cb6868c0aa7ebf7c8cdc4fa4b3d221c7a68be6ad5fe9265",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "anchors": [
+        {
+          "pattern": "pub fn new(",
+          "lines": [
+            28
+          ]
+        },
+        {
+          "pattern": "pub(crate) fn from_shared(",
+          "lines": [
+            32
+          ]
+        },
+        {
+          "pattern": "pub(crate) fn append_with_delivery_policy(",
+          "lines": [
+            60
+          ]
+        },
+        {
+          "pattern": "append_retrieval_assignment_current",
+          "lines": [
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "utf8_bytes": 45847,
+      "sha256": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "anchors": [
+        {
+          "pattern": "pub struct IntuitionPolicyLearningSink",
+          "lines": [
+            83
+          ]
+        },
+        {
+          "pattern": "pub(crate) fn with_writer<T>",
+          "lines": [
+            101
+          ]
+        },
+        {
+          "pattern": "pub enum AgentdIntuitionPolicyError",
+          "lines": [
+            212
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "source_commit": "efb0264b69a792a16ed1e86c64c652ae34dbe606",
+      "git_blob_sha": "0f6d93d77184cf3c8c943c3705015a77cf3dae7d",
+      "utf8_bytes": 15343,
+      "sha256": "f7891ac05f95dba27f189b9bd9d3be89439d4531703c00eebb8a0b7ce14685eb",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb0264b69a792a16ed1e86c64c652ae34dbe606/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "anchors": [
+        {
+          "pattern": "pub fn historical_retrieval_assignment(",
+          "lines": [
+            74
+          ]
+        },
+        {
+          "pattern": "fn historical_record",
+          "lines": [
+            279
+          ]
+        },
+        {
+          "pattern": "fn historical_receipt",
+          "lines": [
+            295
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "source_commit": "efb0264b69a792a16ed1e86c64c652ae34dbe606",
+      "git_blob_sha": "9cb665cde3c2a4c4d5ddebfc8e6118219dcfcc86",
+      "utf8_bytes": 48484,
+      "sha256": "e7600805774cb92e1f43caeeada8e3bc33f1e5e5d2932ee15da49eef04f5ed86",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/efb0264b69a792a16ed1e86c64c652ae34dbe606/codex-rs/hepta-learning-ledger/src/production.rs",
+      "anchors": [
+        {
+          "pattern": "pub fn append_retrieval_assignment_current",
+          "lines": [
+            570
+          ]
+        },
+        {
+          "pattern": "fn commit(",
+          "lines": [
+            660
+          ]
+        },
+        {
+          "pattern": "pub enum ProductionLedgerError",
+          "lines": [
+            1191
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "4e3d21695929f1459d96df6f22355e532ed03806",
+      "utf8_bytes": 28223,
+      "sha256": "59003660f96603ac9d416e89fddf12ff5596155661e9f94a795ab36284f91a9d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "anchors": [
+        {
+          "pattern": "pub(super) async fn read_with_retrieval_context_and_learning",
+          "lines": [
+            107
+          ]
+        },
+        {
+          "pattern": "tokio::task::spawn_blocking",
+          "lines": [
+            283,
+            407,
+            460,
+            625,
+            721
+          ]
+        },
+        {
+          "pattern": "append_with_delivery_policy",
+          "lines": [
+            461
+          ]
+        },
+        {
+          "pattern": "RetrievalLearningUnavailable",
+          "lines": [
+            47,
+            135,
+            425,
+            426,
+            447,
+            474,
+            475
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "3fc00b99c1f4a63e35712b4307f782179c815471",
+      "utf8_bytes": 20664,
+      "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "anchors": [
+        {
+          "pattern": "pub(crate) async fn read_with_retrieval_context_and_learning",
+          "lines": [
+            128
+          ]
+        },
+        {
+          "pattern": "core::read_with_retrieval_context_and_learning",
+          "lines": [
+            140
+          ]
+        },
+        {
+          "pattern": "current_retrieval_digest",
+          "lines": [
+            154,
+            274,
+            474
+          ]
+        },
+        {
+          "pattern": "revalidate_owner_cut",
+          "lines": [
+            211
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "c9bd9de5c5747b8aabee43d9ee45aed2771e3e2c",
+      "utf8_bytes": 58178,
+      "sha256": "f5ce2460262b189d8f47e38bd46602549667e05754fc339772ea38de74a42aca",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/state_control.rs",
+      "anchors": [
+        {
+          "pattern": "pub(crate) async fn response",
+          "lines": [
+            45
+          ]
+        },
+        {
+          "pattern": "crate::AgentdMethod::CognitiveContext",
+          "lines": [
+            253,
+            330
+          ]
+        },
+        {
+          "pattern": "read_with_retrieval_context_and_learning",
+          "lines": [
+            272
+          ]
+        },
+        {
+          "pattern": "self.refresh_generation()?",
+          "lines": [
+            57,
+            285,
+            367
+          ]
+        },
+        {
+          "pattern": "RetrievalLearningUnavailable",
+          "lines": [
+            322,
+            410
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control.rs",
+      "source_commit": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+      "git_blob_sha": "7042273c675606b9a3cb478737234ec43aaa62a1",
+      "utf8_bytes": 10141,
+      "sha256": "cac1d5b5436e9bc2b2755d234c1baac288b96f15d284d2a8ffc4cf84366b0cfe",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f011f614ad0b60f0bea0e71ac86bfcc0fab27747/codex-rs/hepta-agentd/src/control.rs",
+      "anchors": [
+        {
+          "pattern": ".response(",
+          "lines": [
+            125
+          ]
+        },
+        {
+          "pattern": "write_all",
+          "lines": [
+            76,
+            145
+          ]
+        },
+        {
+          "pattern": "shutdown",
+          "lines": [
+            77,
+            146
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "a053.typed-stage1.independent-v1r1-addendum.scope.v1",
+  "reviewer": "/root/latest_f1_scope",
+  "date": "2026-12-29",
+  "timezone": "America/New_York",
+  "status": "TS1-T01_STATIC_COVERAGE_GAP_ADDRESSED; SOURCE_ONLY",
+  "prior_review": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_independent_review_v1/INDEPENDENT_TYPED_SINK_STAGE1_REVIEW_V1_ZH.md",
+  "prior_review_sha256": "00969928f88b84828a2e44cd40e9399236ff99d1dd643cff1e7c3c64cbc45c1f",
+  "narrow_checks": {
+    "one_changed_file": true,
+    "added": 17,
+    "removed": 1,
+    "changed_0based_line_interval": [
+      [
+        "replace",
+        76,
+        77,
+        76,
+        93
+      ]
+    ],
+    "hunk_rebuild_exact": true,
+    "reverse_full_v1_exact": true,
+    "unchanged_candidates": 5,
+    "unchanged_production_candidates": 4,
+    "same_four_named_regressions": [
+      "typed_prepare_is_read_only_and_success_keeps_original_identity_and_receipt",
+      "typed_identity_rejections_and_invalid_delivery_do_not_enter_append",
+      "typed_mutex_poison_retains_the_error_and_legacy_projection",
+      "typed_worker_return_keeps_real_commit_and_original_witness_error"
+    ],
+    "prefix_before_old_line77_unchanged": true,
+    "suffix_after_old_line77_unchanged": true
+  },
+  "static_case": {
+    "two_live_allocations": true,
+    "explicit_allocation_inequality": true,
+    "explicit_same_binding": true,
+    "legitimate_prepare_from_A": true,
+    "unmodified_A_intent_passed_to_B": true,
+    "exact_owner_mismatch_assertion": true,
+    "both_original_file_pairs_unchanged_asserted": true,
+    "old_empty_weak_binding_invalid_delivery_controls_retained": true,
+    "super_sink_avoids_local_name_shadowing": true,
+    "hypothetical_weak_upgrade_only_guard_would_be_distinguished": "Analytical source reasoning only; no incorrect variant constructed or executed."
+  },
+  "qualification_not_transferred": {
+    "v1_git_apply_to_v1r1": false,
+    "new_03a_23_tests_to_this_candidate": false,
+    "source_fix_is_test_execution": false,
+    "core_wrapper_state_added": false
+  },
+  "actions": {
+    "rust_formatter": 0,
+    "rust_compile": 0,
+    "rust_tests": 0,
+    "candidate_imports_or_calls": 0,
+    "scientific_runs": 0,
+    "owner": 0,
+    "provider": 0,
+    "h": 0,
+    "git_commands": 0,
+    "git_writes": 0,
+    "original_file_edits": 0,
+    "full_original_source_reread": false,
+    "metadata_only_operations": "Full byte/hash comparisons, exact common-line comparison, literal one-hunk reconstruction and separate addendum output."
+  },
+  "pins": [
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/V1_TO_V1R1_TEST_ONLY.patch",
+      "bytes": 1792,
+      "sha256": "f4176df41ec8cc27db4c2a833baec228f77f98f38d3dec2fba5c8c4a53dd4ddc",
+      "lines": 28,
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+      "bytes": 9634,
+      "sha256": "6d236af66730485af252058db2fb24a1af35036dfe8984d82e6f660b47f7e514",
+      "lines": 205,
+      "read_scope": "LINES_66_126_AND_EXACT_COMMON_TEXT_IDENTITY"
+    },
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+      "bytes": 8755,
+      "sha256": "434ae1bd4dcbb52d21a2d12508fc6b511e55156f3f082d59eafb683bdeab2d2f",
+      "lines": 189,
+      "read_scope": "PRIOR_REVIEWED_BASELINE_IDENTITY_AND_CHANGED_CONTEXT"
+    },
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/BEFORE_AFTER_V1R1.json",
+      "bytes": 1734,
+      "sha256": "fddcedc86d32b75a4e2813eac8a95313efbc0c2043798db69cf7f725113bb1c6",
+      "lines": 53,
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/V1R1_REVIEW_ZH.md",
+      "bytes": 4786,
+      "sha256": "722928094e202f0cb101a82caeaada03c212c5c4306a136074ddb16f8ddb0d00",
+      "lines": 42,
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/PARENT_CUSTODY_V1R1.json",
+      "bytes": 1597,
+      "sha256": "b9eca7e7e8e80ff6c6685403f8cf500fb263b7e41614ca2d06ddabde81eb8781",
+      "lines": 50,
+      "read_scope": "FULL_TEXT_METADATA_NOT_ARCHIVE_RETRIEVAL"
+    }
+  ],
+  "candidate_identity_comparison": [
+    {
+      "relative_path": "candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "bytes": 5390,
+      "sha256": "0ef75d5dbd3cfc2c288cf1285d0fdd99803887d826f96220a92af5ddbce25d17",
+      "unchanged_from_v1": true,
+      "read_scope": "Complete identity equality only; no repeated semantic full-source reading"
+    },
+    {
+      "relative_path": "candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "bytes": 15202,
+      "sha256": "11c6180c6204acfa29952948eb675c7c466cfc30f9c2165edfa1ab4233a2956d",
+      "unchanged_from_v1": true,
+      "read_scope": "Complete identity equality only; no repeated semantic full-source reading"
+    },
+    {
+      "relative_path": "candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed.rs",
+      "bytes": 4717,
+      "sha256": "708f32d6fdf498623d28f855106849e3dfc9c777f97c9a501e469c3b26d1c2f5",
+      "unchanged_from_v1": true,
+      "read_scope": "Complete identity equality only; no repeated semantic full-source reading"
+    },
+    {
+      "relative_path": "candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_typed_tests.rs",
+      "bytes": 9634,
+      "sha256": "6d236af66730485af252058db2fb24a1af35036dfe8984d82e6f660b47f7e514",
+      "unchanged_from_v1": false,
+      "read_scope": "Only lines 66-126 and full narrow patch read semantically; remainder exact unchanged text"
+    },
+    {
+      "relative_path": "candidate/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "bytes": 46121,
+      "sha256": "5ee0d11873e6fd74b8070e3db4e8a02c65b3d14e48c02cff1ed7788b083ff8cb",
+      "unchanged_from_v1": true,
+      "read_scope": "Complete identity equality only; no repeated semantic full-source reading"
+    },
+    {
+      "relative_path": "candidate/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "v1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1_source_only/candidate/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "v1r1_path": "/workspace/scratch/a05362eb1284/retrieval_typed_sink_stage1_v1r1_source_only/candidate/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "bytes": 15613,
+      "sha256": "373b06bfa8f87a66ef2423ae2b0d7634a49bf485ab6deabff66328663798efc8",
+      "unchanged_from_v1": true,
+      "read_scope": "Complete identity equality only; no repeated semantic full-source reading"
+    }
+  ],
+  "not_reviewed": [
+    "Full original source again",
+    "V1R1 archive member or Library custody requalification",
+    "Actual Rust execution/type/formatter results",
+    "V1R1 Git application result",
+    "Later cross-layer capture/cancellation/recovery"
+  ]
+}

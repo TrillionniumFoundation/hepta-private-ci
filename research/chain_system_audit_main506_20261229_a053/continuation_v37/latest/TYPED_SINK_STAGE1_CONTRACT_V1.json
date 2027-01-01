@@ -1,0 +1,202 @@
+{
+  "schema": "a053.retrieval.typed-sink-stage1.contract.v1",
+  "phase": "SOURCE_ONLY",
+  "rust_compilation": 0,
+  "rust_tests": 0,
+  "formatter_runs": 0,
+  "provider_or_owner_execution": 0,
+  "remote_job_dispatch": 0,
+  "git_writes": 0,
+  "baseline": {
+    "shared_head": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+    "history_head": "efb0264b69a792a16ed1e86c64c652ae34dbe606",
+    "relationship": "siblings, explicitly combined by path; neither head is the complete integrated baseline",
+    "merge_base": "8baf4a9d8d9867770b44947a9149796a4412a8d6",
+    "previous_combination_page": "https://chatgpt.com/space/page_28e8de194290819191c7cff12b1464e6",
+    "retained_history_test": {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_tests.rs",
+      "utf8_bytes": 11725,
+      "sha256": "82f5cc6f6c97e7bb8beb1ec422d19be029a17a79758e09297b7f658ba91b79f0",
+      "changed_here": false
+    }
+  },
+  "scope": [
+    "public copy-only LedgerWriter binding getter",
+    "original IntuitionPolicyLearningSink caches original binding at construction",
+    "crate-local canonical intent and original return types",
+    "prepare/append_prepared/explicit legacy projection",
+    "four original-file regression sources"
+  ],
+  "api": [
+    {
+      "symbol": "LedgerWriter::ledger_binding_digest",
+      "visibility": "public across existing ledger/agentd boundary",
+      "input": "&self",
+      "output": "Digest32 by copy",
+      "effect": "reads retained backend binding; no I/O, append, witness advance or readiness validation",
+      "grant": false
+    },
+    {
+      "symbol": "IntuitionPolicyLearningSink::ledger_binding_digest",
+      "visibility": "pub(crate)",
+      "input": "&self",
+      "output": "Digest32 by copy",
+      "effect": "reads private construction-time retained binding, even if writer mutex is poisoned",
+      "grant": false
+    },
+    {
+      "symbol": "CognitiveRetrievalLearningSink::prepare_append_with_delivery_policy",
+      "visibility": "pub(crate)",
+      "input": "same original owner/generation/request and complete observation/delivery policy arguments",
+      "output": "Result<Arc<RetrievalAppendIntentV1>, String>",
+      "effect": "runs original exact identity construction and canonical bridge; no lock or writer call; stores original writer Weak",
+      "grant": false
+    },
+    {
+      "symbol": "CognitiveRetrievalLearningSink::append_prepared",
+      "visibility": "pub(crate)",
+      "input": "Arc<RetrievalAppendIntentV1>",
+      "output": "RetrievalAppendOutcomeV1 with original Arc and owned Result<AppendReceipt, RetrievalAppendFailureV1>",
+      "effect": "Weak allocation equality first; one original with_writer borrow contains binding equality and original append call; no second writer",
+      "grant": false
+    },
+    {
+      "symbol": "RetrievalAppendOutcomeV1::into_legacy_result",
+      "visibility": "pub(super)",
+      "input": "owned outcome",
+      "output": "original Result<AppendReceipt,String>",
+      "effect": "explicit compatibility boundary drops retained intent and projects error using original messages/ProductionLedgerError Display",
+      "grant": false
+    }
+  ],
+  "identity_limits": [
+    "OwnerMismatch means original shared-writer allocation differs; it does not authenticate original_owner AgentId.",
+    "AgentId/body_generation/request_id are the exact original canonical input identity, not fresh current-owner evidence.",
+    "Weak does not retain a strong writer reference or allow cold-open rebinding; it is not disk inode/path identity.",
+    "Construction-time binding does not assert latest witness, active epoch, revoked status, capability, generation, readiness, source currentness, or context delivery.",
+    "The canonical assignment includes original context_exposed and delivery fields; these are stored facts from the original caller, not independent proof of external provider consumption."
+  ],
+  "error_semantics": [
+    {
+      "return_kind": "prepare String error",
+      "meaning": "original identity or canonical bridge rejected before this API attempted an append",
+      "does_not_imply": "anything about older requests with similar caller text"
+    },
+    {
+      "return_kind": "OwnerMismatch",
+      "meaning": "this append_prepared invocation returns before borrowing writer",
+      "does_not_imply": "no historical commit or permission to retry"
+    },
+    {
+      "return_kind": "WriterBindingMismatch",
+      "meaning": "this invocation returns inside original borrow before append",
+      "does_not_imply": "no prior commit, authenticated disk equality, or grant"
+    },
+    {
+      "return_kind": "WriterUnavailable(error)",
+      "meaning": "owned original with_writer failure retained, currently LearningLockPoisoned",
+      "does_not_imply": "writer never committed in a prior invocation"
+    },
+    {
+      "return_kind": "Ledger(error)",
+      "meaning": "entire original ProductionLedgerError retained without classification",
+      "does_not_imply": "absence of commit; backend append can precede a later error"
+    },
+    {
+      "return_kind": "Ledger(IndeterminateAfterLedgerCommit{receipt,witness_error})",
+      "meaning": "original receipt and original witness error both retained",
+      "does_not_imply": "client ACK, successful witness sync, or historical query state after reopen"
+    },
+    {
+      "return_kind": "Ok(receipt)",
+      "meaning": "original AppendReceipt including Appended/IdempotentReplay preserved",
+      "does_not_imply": "external delivery, current authorization, or downstream utility"
+    }
+  ],
+  "important_non_claims": [
+    "No existing core/wrapper/State String error erasure is repaired by this first slice.",
+    "Legacy production callers immediately project the typed result back to their original API.",
+    "No caller-owned capture, cancellation retention, join-error resolution, durable capture format, typed response wire, external ACK, or cold-history recovery carrier is added.",
+    "No assignment/run lineage or independent utility producer is added.",
+    "No benchmark/throughput claim; new Arc/Weak operations and bounded assignment clone have real cost.",
+    "No changed solver, observer, model, training, signature payload, authority posture, budget or opt-in policy."
+  ],
+  "regression_sources": [
+    {
+      "name": "typed_prepare_is_read_only_and_success_keeps_original_identity_and_receipt",
+      "purpose": "same original files/strong-owner count during prepare; full assignment and full original receipt after append; exact legacy replay leaves file bytes unchanged",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "typed_identity_rejections_and_invalid_delivery_do_not_enter_append",
+      "purpose": "private test intent allocation/binding corruption and original canonical invalid delivered revision rejected; original files and ledger snapshot unchanged",
+      "execution": "NOT_RUN",
+      "fixture_limit": "private fields changed only in descendant unit test; no externally forgeable grant or second writer"
+    },
+    {
+      "name": "typed_mutex_poison_retains_the_error_and_legacy_projection",
+      "purpose": "real original Mutex poison via caught panic; retained typed error and exact legacy String; original durable bytes unchanged",
+      "execution": "NOT_RUN",
+      "runtime_requirement": "test unwind profile; no production panic profile change"
+    },
+    {
+      "name": "typed_worker_return_keeps_real_commit_and_original_witness_error",
+      "purpose": "original ReadOnly witness fixture and same original Arc; awaited spawn_blocking returns owned typed error/receipt; committed record equality and bytes; poisoned history unavailable, subsequent append remains rejected",
+      "execution": "NOT_RUN",
+      "scope": "no Fixture::start, Owner::run, App Server or Provider; this is not cancellation testing"
+    }
+  ],
+  "engineering_obligations": [
+    {
+      "id": "G1",
+      "status": "OPEN",
+      "requirement": "Materialize the reviewed sibling combination and unchanged history complement; confirm all before/after pins before applying this patch."
+    },
+    {
+      "id": "G2",
+      "status": "OPEN",
+      "requirement": "Run the original just fmt and scoped repo test gates on an available authorized Rust environment; no cargo-test bypass, no borrowed prior execution result."
+    },
+    {
+      "id": "G3",
+      "status": "OPEN",
+      "requirement": "Compiler/type/lint verification, including Send+'static across spawn_blocking and actual visibility/path resolution; static source reading is insufficient."
+    },
+    {
+      "id": "G4",
+      "status": "OPEN",
+      "requirement": "Execute all four new regressions and preserve all existing upstream retrieval/history/shared-writer cases, including source drift/poison/cold reopen."
+    },
+    {
+      "id": "G5",
+      "status": "OPEN",
+      "requirement": "Later core capture must retain intent before dispatch and actual return before further awaits, under the caller's lifetime, while preserving all original currentness/FinalUse gates."
+    },
+    {
+      "id": "G6",
+      "status": "OPEN",
+      "requirement": "Later cancellation must drop the actual future and distinguish worker-not-consumed from no commit; no auto replay or inferred durable result."
+    },
+    {
+      "id": "G7",
+      "status": "OPEN",
+      "requirement": "Later wrapper/State post-commit failures must not erase receipt; keep generation/readiness/revocation/expiry semantics and avoid duplicating dispatch."
+    },
+    {
+      "id": "G8",
+      "status": "OPEN",
+      "requirement": "External ACK, historical lookup and current use authorization remain distinct; no public carrier/wire/schema adopted in this slice."
+    }
+  ],
+  "source_size": {
+    "changed_files": 6,
+    "added_lines": 366,
+    "removed_lines": 4,
+    "existing_intuition_policy_large_module_reason": "Only the private original binding field, constructor capture and copy getter belong to the existing owning type; all nontrivial new behavior is isolated in a new 121-line module."
+  },
+  "actual_checks": {
+    "mechanical_text_checks": 36,
+    "failures": 0,
+    "classification": "source and hunk equality only; no Rust compiler, no test, no new science"
+  }
+}

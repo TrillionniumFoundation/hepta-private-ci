@@ -1,0 +1,18 @@
+{
+  "schema": "a053.typed-sink-stage1.root-review.v1",
+  "source_basis": {
+    "shared": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+    "history": "efb0264b69a792a16ed1e86c64c652ae34dbe606",
+    "retained_history_test": "82f5cc6f6c97e7bb8beb1ec422d19be029a17a79758e09297b7f658ba91b79f0"
+  },
+  "root_read_scope": "Full six-file patch; complete new module and four tests through full added hunks; complete author report/API/callsite documents; prior original-callsite review retained. Remaining unchanged candidate bodies independently reviewed by peer, not a new root full reread.",
+  "root_found_production_defect": false,
+  "identity_semantics": "Weak equality is allocation identity; binding is checked under original borrow. Neither grants authority or authenticates disk/current caller state.",
+  "result_semantics": "Entire original Ledger error and returned receipt preserved; ordinary errors do not establish no commit. Crate-visible outcome is trusted-module data, not an unforgeable credential.",
+  "remaining": "Core still uses legacy String API; capture/cancellation/wrapper/State/socket/ACK/ordinary next request not implemented.",
+  "regression_gap": "TS1-T01: empty-Weak test does not distinguish two live allocations with the same binding. Separate V1R1 test-only correction requires its own review.",
+  "mechanical_application": "Original V1 git init/check/apply exit0, all15 resolved bytes exact; not Rust compilation.",
+  "rust_builds": 0,
+  "rust_tests": 0,
+  "production_source_published": false
+}

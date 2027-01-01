@@ -1,0 +1,42 @@
+{
+  "schema": "a053.typed-append-design.root-review.v1",
+  "design_read_complete": true,
+  "design_pin": {
+    "bytes": 19100,
+    "sha256": "1c0ae23a4bb6098fdde32a3cfa1b3297b005e2ae710be1fb3d42e22d66c416a4"
+  },
+  "originals_pins_verified": 22,
+  "originals_bytes": 526023,
+  "source_semantic_ranges": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "first_line": 1,
+      "last_line": 130
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "first_line": 418,
+      "last_line": 481
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "first_line": 135,
+      "last_line": 230
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "first_line": 265,
+      "last_line": 333
+    }
+  ],
+  "confirmed_gaps": [
+    "original append error is stringified at the sink",
+    "successful receipt discarded by the core semicolon",
+    "wrapper may reject after successful append",
+    "State post-await generation/readiness errors may hide known append result"
+  ],
+  "design_status": "SOURCE_ONLY; no implemented typed API or tests",
+  "qualification_transfer_allowed": false,
+  "root_selected_future_basis": "compose fixed shared f011 seven paths plus history efb five paths; sibling commits, not an ancestry chain",
+  "remaining": "complete typed implementation, mandatory Rust formatting/build/tests, external ACK and durable caller identity"
+}
