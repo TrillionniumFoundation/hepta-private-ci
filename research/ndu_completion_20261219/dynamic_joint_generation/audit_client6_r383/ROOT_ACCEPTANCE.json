@@ -1,0 +1,78 @@
+{
+  "checks": 55,
+  "current_readbacks": [
+    {
+      "path": "codex-rs/app-server-client/src/lib.rs",
+      "commit": "1f4b36e10492642234e8a1e828376612c6e3c65a",
+      "bytes": 82980,
+      "sha256": "e96eb4becc6d1a8c9a3b36d8586fe568d0894b37e3e87ff2c06048edc4b6496d",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/app-server-client/src/remote.rs",
+      "commit": "1f4b36e10492642234e8a1e828376612c6e3c65a",
+      "bytes": 57963,
+      "sha256": "15cb779b92d2f828d99b1dff58060d6072505c9038780e1745ff375186ca5afb",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/app-server-daemon/src/client.rs",
+      "commit": "1f4b36e10492642234e8a1e828376612c6e3c65a",
+      "bytes": 5840,
+      "sha256": "7b80275ce790bc9ff0754141dd33edfb753dbd123e1622bd9270d3d37324ff37",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/app-server-daemon/src/remote_control_client.rs",
+      "commit": "1f4b36e10492642234e8a1e828376612c6e3c65a",
+      "bytes": 27479,
+      "sha256": "72f962478ed979d1d7c02d948f264056aabb8e8725b367eb20b4e0d45a897c75",
+      "equal": true
+    }
+  ],
+  "schema": "root-fixed85-client6-audit-acceptance-v1",
+  "status": "ACCEPTED_SOURCE_FULL_READ_SCOPE",
+  "packet": {
+    "blob": "f81ea4e46c87c0818cb8d1bb1ebce14061a0dd18",
+    "bytes": 340952,
+    "sha256": "a4921e18e23e05893da74ddc1e061d66e1af902fdef9a8911fa3fe1a77d85dd9"
+  },
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "coverage": {
+    "canonical_scope": 3898,
+    "parent_accepted": 1668,
+    "new_unique_full_read": 6,
+    "accepted": 1674,
+    "remaining": 2224,
+    "new_full_source_bytes": 182365,
+    "new_full_source_lines": 4859,
+    "support_credit": 0,
+    "current_identity_only_credit": 0,
+    "current_whole_repo_complete": false
+  },
+  "root_review": "Complete delegated read ledger and semantic notes; root inspected original initialization/worker/shutdown control flow, all source pins, canonical set delta and four full current readbacks. Whole six-file human source reading performed by repository_audit_v3.",
+  "remaining_pin": {
+    "bytes": 376721,
+    "sha256": "572954b026eecba82334803299351d4047a5f846842da196b1607b3f3d5821ff"
+  },
+  "accepted_paths": [
+    "codex-rs/app-server-client/src/path.rs",
+    "codex-rs/app-server-client/src/lib.rs",
+    "codex-rs/app-server-client/src/remote.rs",
+    "codex-rs/app-server-daemon/src/client.rs",
+    "codex-rs/app-server-daemon/src/remote_control_client.rs",
+    "codex-rs/app-server-protocol/src/protocol/v2/remote_control.rs"
+  ],
+  "open_findings": [
+    "Bounded initialization stores events in Vec before checking the requested capacity",
+    "Remote shutdown enqueue is outside its response/join timeouts; caller outer deadlines are separately preserved",
+    "Daemon probe has a real whole-operation 2s bound; remote-control per-message waits do not by themselves provide a whole-RPC deadline"
+  ],
+  "actual": {
+    "Rust": 0,
+    "AST": 0,
+    "new_runtime_tests": 0,
+    "production_incidents_observed": 0
+  },
+  "note": "This is six-source coverage acceptance, not closure of these unexecuted behavior candidates."
+}

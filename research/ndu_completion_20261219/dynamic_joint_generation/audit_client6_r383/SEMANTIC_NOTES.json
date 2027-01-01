@@ -1,0 +1,101 @@
+[
+  {
+    "path": "codex-rs/app-server-client/src/path.rs",
+    "full_read_lines": 58,
+    "summary": "AppServerPath 只保存按远端平台语义解释的字符串。from_absolute_str识别Unix根、盘符根和UNC；components按识别出的平台拆分；join拼接远端separator。",
+    "details": [
+      "from_app_server本来就是从服务端接收原文；join不做归一化、不拒绝..、不提供文件系统访问授权。该类型不能当本机canonical路径或权限边界。",
+      "Display仅回显字符串。完整58行已读；这不是模型encoder或内容decoder，也没有费用账本。"
+    ],
+    "findings": [],
+    "tests": "本文件无内联测试；未新增/运行测试。"
+  },
+  {
+    "path": "codex-rs/app-server-client/src/lib.rs",
+    "full_read_lines": 2114,
+    "summary": "完整2114行（含全部内联测试）读取。InProcess与Remote共享typed/raw请求、通知、server-request回复和event门面；TypedRequestError分 transport/server/deserialize。",
+    "details": [
+      "InProcess command/runtime容量至少1，foreground request转到独立task等待以继续排空需用户响应的事件。消费侧通知队列故意unbounded，避免response被未读notification阻塞；这是已写明兼容策略，不能只凭unbounded关键字定性生产泄漏。",
+      "request handle只持command sender；caller取消等待不构成取消远端效果。AppServerClient各方法只是转发，既不做新的NDU决策也不把token/cost变成统一质量。",
+      "InProcess shutdown先drop event receiver，再发Shutdown命令，再等45s回复/45s join；这两个timeout不包前面的command.send。InProcess worker普通command处理是同步notify/respond或spawn request，不能直接把远端blocked-write反例无差别套过来。",
+      "完整测试含tiny-channel、未消费通知下request正常、duplicate远端ID保原waiter、WebSocket+UDS/auth范围、大17MiB单帧响应、有界溢出终态、初始化server request及30s嵌入排空。所有是已读测试源码，不是本轮PASS。"
+    ],
+    "findings": [
+      "远端shutdown具体先发送后计时的问题在remote.rs，而不是门面enum dispatch；需保真实worker及caller约束。"
+    ],
+    "tests": "完整inline tests已读；0运行。"
+  },
+  {
+    "path": "codex-rs/app-server-client/src/remote.rs",
+    "full_read_lines": 1532,
+    "summary": "完整1532行。WebSocket URL/UDS共同JSON-RPC连接；有10s connect/initialize读响应界、128MiB帧及message帽；常规connect保留无界event兼容入口，connect_with_bounded_events额外给1..65536事件容量。",
+    "details": [
+      "worker通过pending_requests按RequestId关联响应；重复ID在插入前拒绝，保原waiter。连接退出对仍pending请求逐一给错误；普通caller取消oneshot不会自动撤销已发的请求，也不能解释为未发生效果。",
+      "有界deliver_event用try_send。满队列先把disconnect reason存OnceLock再退出；receiver先排完已保存队列，再交付一次Disconnected。未静默变成成功，也没有把错误搬进新的无界队列。",
+      "observed response/event把connection_id、method、request_id与initialize元数据私有绑定，test-support构造单列。这是进程内来源证明，不是物理cost、内容质量或自然joint-law证据。",
+      "当前main1f4b36e10492642234e8a1e828376612c6e3c65a逐字等于85f。初始化先write initialize；只读响应循环套10s，结束后write initialized也在该timeout之外。",
+      "两个已补读真实当前caller：HmiConnectionV1::connect把整个connect套调用方deadline；AppServerModelDriver新run与reconcile分别用5s RPC deadline和256/64事件容量。不能忽略这些外层timer或把局部pending map等同global admission缺失。"
+    ],
+    "findings": [
+      {
+        "classification": "P1 source candidate; no execution",
+        "location": "connect_with_stream 574–590 / initialize_remote_connection 1282–1415",
+        "fact": "有界event capacity只在initialize完成后对pending_events.len()检查；initialize期间每个合法notification/server request已push进Vec。容量参数没有传入该函数。",
+        "counterexample": "指定capacity=1，peer在initialize response之前发送2个合法小event；旧实现会保存两项，若peer继续延迟response则仍处于读循环。外层时间界不让Vec在任何时刻维持该容量。128MiB是单帧界，非累计事件界。",
+        "minimal_closure": "把已有可选event capacity传入initialize；每个可保留event入Vec前按已有cap拒绝，并保留原错误分类/最终check。普通unbounded入口不改；不发明新global阈值。",
+        "regression": "真实WebSocket/UDS握手后capacity1先送2个合法event且不送initialize response，断言立即明确容量失败；合法capacity内初始化保留顺序。UNRUN。"
+      },
+      {
+        "classification": "P1 API lifecycle candidate; callers with outer deadline separately scoped",
+        "location": "worker 630–645, write_jsonrpc_message1477–1493; shutdown1076–1102",
+        "fact": "shutdown的command_tx.send.await发生在5s响应/join timeout之前。worker可在stream.send.await等待不读socket的peer；bounded command queue满时shutdown不能到达abort fallback。",
+        "counterexample": "worker在第一条request write挂起，第二条填满容量1 command queue，随后shutdown send等待；peer不读且不关闭时原内层5s timeout未开始。",
+        "minimal_closure": "把enqueue纳入既有shutdown总体期限，并让超时/取消时owner仍能abort+join原worker；保留原首错/close结果与pending request收尾。不要只加外层timeout后drop JoinHandle宣称任务静止。",
+        "regression": "实际WebSocketStream+有界duplex/生产worker，明确阻断writer并填满queue，再调用真实shutdown，检查原worker被结束、pending receivers拒绝；不靠孤立计数或延长timeout。UNRUN。"
+      }
+    ],
+    "tests": "本文件最后22行shutdown worker-exit回归全文已读；其它remote真实测试位于同批lib.rs，均0运行。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/client.rs",
+    "full_read_lines": 181,
+    "summary": "完整181行。Unix控制socket上的WebSocket probe/initialize/send/read适配。",
+    "details": [
+      "probe对整个probe_inner套2s，包含connect、initialize、initialized和close；不能因为内层read循环按消息renew timeout，就说此probe对外无总期限。",
+      "connect本身没有独立deadline；initialize对每次read_message套2s并过滤非对应response。send_message/close的await也没有自身deadline；调用方决定总界。",
+      "read_message跳过非text帧，再解析完整JSON-RPC；正确Error response不会在initialize被直接识别，可能继续等待到超时或EOF。此处是错误分类范围观察，不声称现场已错。",
+      "只解析userAgent/version，不验证模型/权重/费用。"
+    ],
+    "findings": [
+      "被remote_control_client直接复用时无probe的外层总timeout，因此其timer范围须按真实caller区别。"
+    ],
+    "tests": "2个version parser内联测试已读；0运行。"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/remote_control_client.rs",
+    "full_read_lines": 770,
+    "summary": "完整770行（含Unix真实socket测试）。enable/disable/start_pairing经控制socket初始化，enable/disable仅遇-32602才一次性退回无params旧协议。",
+    "details": [
+      "状态Connecting之后的wait_for_remote_control_status使用固定absolute10sdeadline，每次只用remaining；这是实在的有限等待，与read_remote_control_response的每消息2s不同。",
+      "read_remote_control_response对不匹配ID、notification等继续循环并重新给2s，因此这是inactivity界，不是完整RPC wall界。connect_with_retry仅在connect返回失败后检查deadline，不能声称一个挂起connect也由它计时结束。",
+      "固定当前main源码原字同85f。补读当前daemon lib的完整入口/相关块：enable_remote_control_on_socket、start_remote_control_pairing、ensure_remote_control_ready与set_remote_control_locked直接await该链；后者可持operation lock。未将该support lib1037行说成全文审计。",
+      "正常ephemeral/manualCode参数及无params兼容分支保留，错误code/响应ID按具体方法匹配；没有访问真实账户或配对资源。"
+    ],
+    "findings": [
+      "SOURCE范围缺口：控制RPC等待可由持续无关消息延长，且connect/write不属于状态ready10s界。最小后继应把既有请求timeout定义成固定deadline并保留兼容fallback；需先固定整个daemon正常合同，不能把ready状态超时事后当总操作时限。尚未改源/复现。"
+    ],
+    "tests": "全部现有Unix tests/scenario helpers全文读；0运行。"
+  },
+  {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/remote_control.rs",
+    "full_read_lines": 204,
+    "summary": "完整204行。remoteControl enable/disable、status、pairing、client-list/revoke的Serde/TS DTO与状态枚举。",
+    "details": [
+      "ephemeral/manual_code默认false并按原规则省略；nullable aliases、manual pairing字段、list cursor/limit/order与status变换仅描述协议，不执行权限判定或provider操作。",
+      "状态notification→enable/disable response复制所有身份字段；remote_control_client把其中installation_id从本地ReadyStatus表示中有意省掉，不可把该窄状态对象当完整identity evidence。",
+      "单靠这些schema不能证明连续law、NDU费用或媒体生成生产接合；本文件无encoder或学习代码。"
+    ],
+    "findings": [],
+    "tests": "外置remote_control_tests.rs只见声明，本批未读取/执行，明确不计全文覆盖。"
+  }
+]
