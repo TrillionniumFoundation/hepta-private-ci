@@ -21,6 +21,7 @@ use crate::LedgerEvent;
 use crate::LedgerRecord;
 use crate::LedgerWitnessFrontier;
 use crate::OutcomeTerminalityV1;
+use crate::RetrievalAssignmentFact;
 use crate::SignedLearningEvidenceV1;
 use crate::causal_v2::historical_credit_digest;
 
@@ -49,7 +50,57 @@ pub struct HistoricalAppendReceiptV1 {
     pub witness: LedgerWitnessFrontier,
 }
 
+/// Complete stored retrieval fact and its historical acknowledgement state.
+///
+/// This is historical data, not a current context, learning grant or proof of
+/// provider/model attachment. It does not recover a missing external request.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct HistoricalRetrievalAssignmentV1 {
+    pub assignment: RetrievalAssignmentFact,
+    pub predecessor: Digest32,
+    pub receipt: HistoricalAppendReceiptV1,
+}
+
 impl LedgerWriter {
+    /// Read an original retrieval assignment from this ledger and witness.
+    ///
+    /// The expected binding, record and episode identify the original ledger
+    /// event. Complete content comes only from that owner's verified history;
+    /// no caller snapshot or reconstructed assignment is accepted.
+    ///
+    /// None means not observed at this read, not permission to replay a write.
+    /// A poisoned witness is an error. A valid one-record witness lag preserves
+    /// LedgerCommittedUnacknowledged and never advances the witness.
+    pub fn historical_retrieval_assignment(
+        &self,
+        expected_ledger_binding: Digest32,
+        record_id: &StableId,
+        expected_episode_id: &StableId,
+    ) -> Result<Option<HistoricalRetrievalAssignmentV1>, ProductionLedgerError> {
+        if self.backend.binding() != expected_ledger_binding {
+            return Err(ProductionLedgerError::Binding(
+                "historical retrieval ledger binding",
+            ));
+        }
+        let Some((record, witness)) = self.historical_record(record_id)? else {
+            return Ok(None);
+        };
+        let LedgerEvent::RetrievalAssignment(assignment) = &record.event else {
+            return Err(ProductionLedgerError::Binding("historical retrieval type"));
+        };
+        if &assignment.episode_id != expected_episode_id {
+            return Err(ProductionLedgerError::Binding(
+                "historical retrieval episode",
+            ));
+        }
+        let receipt = self.historical_receipt(record, witness, record.event.clone())?;
+        Ok(Some(HistoricalRetrievalAssignmentV1 {
+            assignment: assignment.clone(),
+            predecessor: record.predecessor_chain_digest,
+            receipt,
+        }))
+    }
+
     /// Inspect the exact original Decision and evidence without admitting it.
     ///
     /// Current evidence expiry/revocation is deliberately irrelevant. The

@@ -60,6 +60,7 @@ use crate::verify_dataset_snapshot_receipt_v3;
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
+pub use historical_append::HistoricalRetrievalAssignmentV1;
 
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
