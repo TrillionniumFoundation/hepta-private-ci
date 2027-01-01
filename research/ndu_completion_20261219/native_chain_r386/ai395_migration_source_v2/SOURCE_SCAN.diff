@@ -1,0 +1,14 @@
+--- source_scan_v1/SOURCE_SCAN.py
++++ source_scan_v2/SOURCE_SCAN.py
+@@ -163,7 +163,10 @@
+    for key,_ in sel.select(min(remaining,.2)):
+     data=os.read(key.fileobj.fileno(),65536)
+     if not data:sel.unregister(key.fileobj);continue
+-    i=key.data;room=(8<<20)-counts[i];prefix=memoryview(data[:room])
++    i=key.data;stream_remaining=(8<<20)-counts[i]
++    shared_remaining=MAX_EVIDENCE-result['evidence_write_bytes']
++    need(stream_remaining>=0 and shared_remaining>=0,'nonnegative stream/shared remaining budget')
++    room=min(stream_remaining,shared_remaining);prefix=memoryview(data[:room])
+     while prefix:
+      n=os.write(streams[i],prefix);need(n>0,'Git stream write progress')
+      counts[i]+=n;result['evidence_write_bytes']+=n;prefix=prefix[n:]
