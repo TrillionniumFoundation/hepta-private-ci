@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.ndu-planner-author-scope-review.v1",
+  "review_kind": "AUTHOR_STATIC_SCOPE_CHECK_NOT_INDEPENDENT_REVIEW",
+  "math_and_source_status": "READY_FOR_INDEPENDENT_REVIEW",
+  "source_parse_calls": 0,
+  "source_import_calls": 0,
+  "source_function_calls": 0,
+  "numerical_experiments": 0,
+  "H_or_SDK_calls": 0,
+  "checks": [
+    "Bellman terminal error counted with T+1 residuals; policy loss 2sum(delta)+sum(2zeta+xi).",
+    "Gamma upper never subtracted from full upper; zero lower basis is inclusion only.",
+    "Uniform class payoff error kept distinct from candidate error.",
+    "Coverage gaps or unknown cell bounds prevent a dual global upper.",
+    "True support-only upper explicitly independent of unknown model transfer.",
+    "Joint event required for stop/gain; no automatic adaptive-selection validity.",
+    "Both optimization gap and strict gain reported separately; all authority flags false.",
+    "Source nominal_initial_value includes C_theta as specified in contract.",
+    "Input rational 256-bit limit not reused as a native intermediate-width claim."
+  ],
+  "actual_missing_premises": [
+    "True complete-payoff support and objective values",
+    "Uniform environment/law error",
+    "All-reachable Bellman error",
+    "Protected neural-family implementation gap",
+    "Simultaneous actual payoff intervals"
+  ],
+  "finite_counterexamples_analytical_only": 8,
+  "future_interface_case_specifications": 24,
+  "independent_review_pending": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}

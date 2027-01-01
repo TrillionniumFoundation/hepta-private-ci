@@ -1,0 +1,735 @@
+{
+  "schema": "hepta.affine-projection.fixed-cases.v1",
+  "source_only_not_run": true,
+  "projection": [
+    {
+      "id": "P01_rectangle",
+      "extra": [
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "2",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "0",
+          "1"
+        ],
+        "gamma": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "P02_direct_rational",
+      "extra": [
+        {
+          "name": "alpha_lower",
+          "constant": [
+            "-1",
+            "4"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-1",
+            "2"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "2",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "1",
+          "4"
+        ],
+        "gamma": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "P03_crossed_slopes",
+      "extra": [
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-1",
+            "1"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "0",
+            "1"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "1",
+          "2"
+        ],
+        "gamma": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "P04_impossible_gamma",
+      "extra": [
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-2",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "1",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_INFEASIBLE"
+      }
+    },
+    {
+      "id": "P05_impossible_alpha",
+      "extra": [
+        {
+          "name": "alpha_lower",
+          "constant": [
+            "-3",
+            "4"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "alpha_upper",
+          "constant": [
+            "1",
+            "4"
+          ],
+          "alpha": [
+            "-1",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "1",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_INFEASIBLE"
+      }
+    },
+    {
+      "id": "P06_negative_constant",
+      "extra": [
+        {
+          "name": "impossible",
+          "constant": [
+            "-1",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "1",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_INFEASIBLE"
+      }
+    },
+    {
+      "id": "P07_singleton",
+      "extra": [
+        {
+          "name": "alpha_lower",
+          "constant": [
+            "-1",
+            "1"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-2",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "2",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "1",
+          "1"
+        ],
+        "gamma": [
+          "2",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "P08_empty_axis_nonempty_family",
+      "extra": [
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-2",
+            "1"
+          ],
+          "alpha": [
+            "2",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "1",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "1",
+          "2"
+        ],
+        "gamma": [
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "P09_nonbinary_rational",
+      "extra": [
+        {
+          "name": "gamma_lower",
+          "constant": [
+            "-1",
+            "4"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "-1",
+            "4"
+          ],
+          "alpha": [
+            "3",
+            "2"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "1",
+          "3"
+        ],
+        "gamma": [
+          "1",
+          "4"
+        ]
+      }
+    },
+    {
+      "id": "P10_zero_gamma_face",
+      "extra": [
+        {
+          "name": "alpha_lower",
+          "constant": [
+            "-2",
+            "3"
+          ],
+          "alpha": [
+            "1",
+            "1"
+          ],
+          "gamma": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "name": "gamma_upper",
+          "constant": [
+            "0",
+            "1"
+          ],
+          "alpha": [
+            "0",
+            "1"
+          ],
+          "gamma": [
+            "-1",
+            "1"
+          ]
+        }
+      ],
+      "expected": {
+        "status": "CONTINUOUS_LEXICOGRAPHIC_POINT",
+        "alpha": [
+          "2",
+          "3"
+        ],
+        "gamma": [
+          "0",
+          "1"
+        ]
+      }
+    }
+  ],
+  "projection_rejections": [
+    {
+      "id": "J01_no_upper",
+      "mutation": "no_upper",
+      "error": "FINITE_GAMMA_LOWER_AND_UPPER_REQUIRED"
+    },
+    {
+      "id": "J02_duplicate_name",
+      "mutation": "duplicate_name",
+      "error": "UNIQUE_BOUNDED_ROW_NAME"
+    },
+    {
+      "id": "J03_missing_domain",
+      "mutation": "missing_domain",
+      "error": "EXPLICIT_FIXED_DOMAIN"
+    },
+    {
+      "id": "J04_wrong_domain",
+      "mutation": "wrong_domain",
+      "error": "EXPLICIT_FIXED_DOMAIN"
+    },
+    {
+      "id": "J05_plain_int",
+      "mutation": "plain_int",
+      "error": "EXACT_RATIONAL_COEFFICIENTS"
+    },
+    {
+      "id": "J06_371_rows",
+      "mutation": "too_many",
+      "error": "BOUNDED_ORIGINAL_HALFSPACES"
+    }
+  ],
+  "rounding": [
+    {
+      "id": "R01_zero",
+      "dyadic": [
+        "0",
+        0
+      ],
+      "word": "00000000",
+      "tie": false
+    },
+    {
+      "id": "R02_zero_min_tie",
+      "dyadic": [
+        "1",
+        -150
+      ],
+      "word": "00000000",
+      "tie": true
+    },
+    {
+      "id": "R03_min_subnormal",
+      "dyadic": [
+        "1",
+        -149
+      ],
+      "word": "00000001",
+      "tie": false
+    },
+    {
+      "id": "R04_odd_even_tie",
+      "dyadic": [
+        "3",
+        -150
+      ],
+      "word": "00000002",
+      "tie": true
+    },
+    {
+      "id": "R05_max_subnormal",
+      "dyadic": [
+        "8388607",
+        -149
+      ],
+      "word": "007fffff",
+      "tie": false
+    },
+    {
+      "id": "R06_normal_boundary_tie",
+      "dyadic": [
+        "16777215",
+        -150
+      ],
+      "word": "00800000",
+      "tie": true
+    },
+    {
+      "id": "R07_min_normal",
+      "dyadic": [
+        "1",
+        -126
+      ],
+      "word": "00800000",
+      "tie": false
+    },
+    {
+      "id": "R08_one",
+      "dyadic": [
+        "1",
+        0
+      ],
+      "word": "3f800000",
+      "tie": false
+    },
+    {
+      "id": "R09_one_lower_tie",
+      "dyadic": [
+        "33554431",
+        -25
+      ],
+      "word": "3f800000",
+      "tie": true
+    },
+    {
+      "id": "R10_one_upper_tie",
+      "dyadic": [
+        "16777217",
+        -24
+      ],
+      "word": "3f800000",
+      "tie": true
+    },
+    {
+      "id": "R11_one_second_tie",
+      "dyadic": [
+        "16777219",
+        -24
+      ],
+      "word": "3f800002",
+      "tie": true
+    },
+    {
+      "id": "R12_two_boundary_tie",
+      "dyadic": [
+        "33554431",
+        -24
+      ],
+      "word": "40000000",
+      "tie": true
+    },
+    {
+      "id": "R13_max_finite",
+      "dyadic": [
+        "16777215",
+        104
+      ],
+      "word": "7f7fffff",
+      "tie": false
+    }
+  ],
+  "rounding_rejections": [
+    {
+      "id": "R14_negative",
+      "kind": "negative",
+      "error": "BOUNDED_NONNEGATIVE_HALF_VALUE"
+    },
+    {
+      "id": "R15_above_max",
+      "kind": "above_max",
+      "error": "BOUNDED_NONNEGATIVE_HALF_VALUE"
+    },
+    {
+      "id": "R16_bool",
+      "kind": "bool",
+      "error": "BOUNDED_NONNEGATIVE_HALF_VALUE"
+    },
+    {
+      "id": "R17_plain_int",
+      "kind": "plain_int",
+      "error": "BOUNDED_NONNEGATIVE_HALF_VALUE"
+    }
+  ],
+  "synthetic_proposals": [
+    {
+      "id": "W01_common_half",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "gamma": [
+        "1",
+        "1"
+      ],
+      "u": "zero",
+      "halfwords": [
+        "3f000000"
+      ],
+      "nearest_even_calls": 1
+    },
+    {
+      "id": "W02_two_values",
+      "alpha": [
+        "1",
+        "1"
+      ],
+      "gamma": [
+        "1",
+        "1"
+      ],
+      "u": "alternating_half",
+      "halfwords": [
+        "3e800000",
+        "3f400000"
+      ],
+      "nearest_even_calls": 12
+    },
+    {
+      "id": "W03_signed_zero_offsets",
+      "alpha": [
+        "0",
+        "1"
+      ],
+      "gamma": [
+        "0",
+        "1"
+      ],
+      "u": "zero",
+      "halfwords": [
+        "00000000"
+      ],
+      "nearest_even_calls": 1
+    }
+  ],
+  "proposal_rejections": [
+    {
+      "id": "W04_negative_alpha",
+      "kind": "negative_alpha",
+      "error": "FIXED_PARAMETER_DOMAIN"
+    },
+    {
+      "id": "W05_alpha_above_one",
+      "kind": "above_alpha",
+      "error": "FIXED_PARAMETER_DOMAIN"
+    },
+    {
+      "id": "W06_noncentered_u",
+      "kind": "noncentered",
+      "error": "TWELVE_CENTERED_EXACT_COEFFICIENTS"
+    },
+    {
+      "id": "W07_negative_coefficient",
+      "kind": "negative_coefficient",
+      "error": "NONNEGATIVE_PRIMARY"
+    }
+  ],
+  "patch_rejections": [
+    {
+      "id": "W08_11_words",
+      "kind": "short",
+      "error": "TWELVE_NONNEGATIVE_FINITE_WORDS"
+    },
+    {
+      "id": "W09_inf_word",
+      "kind": "inf",
+      "error": "TWELVE_NONNEGATIVE_FINITE_WORDS"
+    }
+  ],
+  "planned_cases": 42,
+  "actual_parameter_candidates_generated": 0,
+  "actual_checkpoint_bytes_written": 0,
+  "expectations": "Hand-declared exact algebra and IEEE word identities; no tested function generated these expected values."
+}
+

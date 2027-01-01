@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.stage-a-saved-projection.local-owner.v1",
+  "execution_id": "wsp-bd719729-stage-a-saved-projection-once-v1",
+  "route": "local-executor-bounded-CPU",
+  "route_reason": "Short saved-input exact audit runs alongside normal HeptaRuntime Colab83 preparation; protocol allows a separately reviewed equivalent outer owner.",
+  "cloud_execution_claimed": false,
+  "independent_timeout": {
+    "path": "/usr/bin/timeout",
+    "bytes": 47984,
+    "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1",
+    "observed_version": "GNU coreutils9.7 Debian9.7-3",
+    "signal": "TERM",
+    "seconds": 55,
+    "kill_after_seconds": 1,
+    "declared_outer_envelope_seconds": 60,
+    "whole_provider_cgroup_claimed": false
+  },
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "/dev/shm/bd719729_wsp/stage_a_saved_projection_v1/source/run_once.py",
+    "--config",
+    "/workspace/scratch/bd719729a748/wsp_active_20270101/stage_a_projection_actual_v1/RUN_CONFIG.private.json"
+  ],
+  "collection": "Keep authoritative exec exit, raw stdout/stderr, entire actual_once, internal terminal and complete ZIP if present; missing ZIP is failure and never a replay trigger.",
+  "scientific_limits": {
+    "seconds": 55,
+    "kill_after_seconds": 1,
+    "provider_seconds": 60
+  },
+  "automatic_retry": false,
+  "created_before_scientific_execution": true
+}

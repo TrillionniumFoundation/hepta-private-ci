@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.saved-normal-release-audit.v1",
+  "original_exit_code": 3,
+  "preserved": true,
+  "old_required_field": "outcome.resource_released",
+  "actual_outcome_keys": [
+    "accelerator_execution_verification",
+    "accelerator_requested",
+    "compute_succeeded",
+    "provider_terminal_state"
+  ],
+  "observed": {
+    "state": "COLLECTED",
+    "key_matches": true,
+    "phase": "released",
+    "effect_status": "confirmed",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "reference": {
+    "file": "hepta_compute_base.py",
+    "bytes": 144607,
+    "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f",
+    "blob": "ec78af931218877be94cad23dfe62d6d4b09f9c2",
+    "functions": [
+      "release_after_colab_collection",
+      "finish_collection"
+    ]
+  },
+  "scope": "Saved receipt interpretation against current fixed source. Does not rewrite original exit or prove a full execution-time runtime image.",
+  "new_scientific_executions": 0,
+  "manual_release_attempts": 0
+}

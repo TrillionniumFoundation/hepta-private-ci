@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.two-parameter-stage-a.inputs.v1",
+  "execution_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+  "data": {
+    "TRAIN_EPISODES.jsonl.gz": {
+      "bytes": 183544,
+      "sha256": "4f06e81ffe4c62de086f221de7f798c85d52a02d20a2042b98f2abbcb98cb9ea"
+    },
+    "TRAIN_FIELDS.npz": {
+      "bytes": 5691,
+      "sha256": "4c0ebc1168033f79994a5dafa733b144a79ce05af2444027c3cdfbc3073f0c06"
+    },
+    "ORIGINAL_CONSTRAINTS.json": {
+      "bytes": 95551,
+      "sha256": "9298b6233fffa46069e07d7472144e0fb31ed06711acde3805318e3cd9a8fcc4"
+    },
+    "ORIGINAL_FIELDS.npz": {
+      "bytes": 1798,
+      "sha256": "e74696c55170d88fe2bbf6de8f4940ef2e6dedb7f22a44fbf0e123bf9d8c5ec5"
+    },
+    "POSTERIOR_FIT_RESULT.json": {
+      "bytes": 113446,
+      "sha256": "2294fa3cbd23cae51cb60d1e656257a19daff9b738d0ab6b1902273482501718"
+    },
+    "POSTERIOR_FIELDS.npz": {
+      "bytes": 2606,
+      "sha256": "b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade"
+    },
+    "POSTERIOR_JOINT.npy": {
+      "bytes": 73856,
+      "sha256": "d3cd33ec3d5aeb726b67a1b59d3289c70b98925156cb44878460880c31949358"
+    },
+    "HCSN_FIELDS.npz": {
+      "bytes": 1314,
+      "sha256": "2a688d9d69d057ec253fb463a53f78b13e4acbc901ac25621c754c309b2797ee"
+    },
+    "EWMA_FIELDS.npz": {
+      "bytes": 1314,
+      "sha256": "22be685859e7083ba52e1b1249a5eb13367a005aeeef067a2d070cab119d9261"
+    }
+  },
+  "data_total_bytes": 479120,
+  "data_origin_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-interval-bd719729-20261231-r1/input_transport_once/original_inputs",
+  "data_origin_binding": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "e3fd3b68d71094842e322c03644d0d2d8e68c97e",
+    "bytes": 5368,
+    "sha256": "b4454acd3d0a9803db295cd7e267bfe97764e6f780bb30550612cac5c6e73ea7"
+  },
+  "roles": {
+    "TRAIN_EPISODES": "Original 384 TRAIN rows; mixed labels/latent paths decoded by JSON parser but unused for construction. No exposed64/1536 evaluation input.",
+    "protected": "Original 354 row indices, IDs, signs, roles and required margins per representation; overlapping TRAIN constraints, not holdout.",
+    "parent": "Original zero-q parent, same old24 provenance in TRAIN_FIELDS and ORIGINAL_FIELDS; never reset anchor to current.",
+    "current": "Original nonnegative primary HCSN/EWMA joint candidate. No mixed-sign control or Pocket Laya adapter.",
+    "q": "Original saved 384x24 F64 joint values; no filter or q reconstruction."
+  },
+  "fixed_payload_sha256": {
+    "q": "e6807c20d377c5b8417056df2a90205b1be6e2219e8d7146f6c83d89b59c3b2d",
+    "hcsn_parent": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+    "ewma_parent": "34ab9a89305be149b0f6ef73bc2b65a68261d66ffa68f72c11f96aa89fb22e6c",
+    "hcsn_current": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+    "ewma_current": "8bbe7ec9ea32734e398ac07b72245404aad479d8d9bb73e0c20f7aa3d4da8a2e"
+  },
+  "metadata_claimed_by_root": "Current ROG file_info matched all9 before this source freeze; driver/stager independently require exact bytes.",
+  "numerical_read_performed_while_preparing": false
+}

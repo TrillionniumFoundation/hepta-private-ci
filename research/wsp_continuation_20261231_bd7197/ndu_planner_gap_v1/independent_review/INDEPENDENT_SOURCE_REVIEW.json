@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.ndu-planner-independent-source-review.v1",
+  "reviewer": "hia_resume",
+  "review_pass": true,
+  "scope": "Composite source-only review: original 19-file tree plus the explicitly identified section-5 proof replacement; original theorem bytes are retained and are not silently marked corrected.",
+  "source_freeze_sha256": "5ae0523f9560459eeacd2ec6b00211d4f36c5abc270e988df3f36eadfefb69c7",
+  "original_tree": "05b198be024533c22ec6bdb0b35a7f08ea33f13e",
+  "accepted_proof": {
+    "blob": "bbc5c5529ebc2d8d7213f7ebdd779cd2c445bbf4",
+    "bytes": 26332,
+    "sha256": "6389fdb0af7b7ea771656b89b0456c8af8bb9fe9a1f7db07586ab0cd9bc3b6cb"
+  },
+  "original_proof": {
+    "blob": "a97e48eec6d8d0aa7ed08efc1416042e5265a0d8",
+    "bytes": 26121,
+    "sha256": "49d142922ad3e93e4b246a982e9f88b899d1e829049161df78f0818aa43b7d1c",
+    "retained": true,
+    "section5_requires_explicit_probability_domain": true
+  },
+  "arithmetic_source": {
+    "blob": "2a4cfff802ca58d6a0dbe00b429ebc6ace1b1ddd",
+    "bytes": 18020,
+    "sha256": "7caeb8b0cecaef93890ec169b6b091857a37571826dac7e1e6980288f81c772d",
+    "unchanged": true
+  },
+  "interface_contract": {
+    "blob": "b066d026c454f212fc488617141c0ce25dea4078",
+    "bytes": 6387,
+    "sha256": "855657d9ff170624bf1f47d31041043772ae61278f77b62e9a98d50695a03b78"
+  },
+  "mathematical_scope_reviewed": true,
+  "unknown_error_propagation_reviewed": true,
+  "source_identity_reviewed": true,
+  "identity_checks": {
+    "original_git_files_read": 19,
+    "original_freeze_bindings": 16,
+    "original_bound_bytes": 232481,
+    "all_original_lengths_sha_and_blobs_match": true,
+    "revised_proof_single_paragraph_only": true,
+    "reference_text_fully_read": true,
+    "original_reference_and_48_map_payloads_identity_only_not_new_empirical_validation": true
+  },
+  "findings": [
+    {
+      "id": "FINITE_OUTER_DOMAIN",
+      "status": "PASS",
+      "detail": "The fixed policy class is independent of lambda,b. The common support gives the compact dual domain and uniform derivatives R^2 and beta R. A full cover, valid representative points and appropriate outward treatment of irrational lambda_min are necessary. Unvisited cells cannot be omitted."
+    },
+    {
+      "id": "BELLMAN_VALUE_AND_GREEDY_LOSS",
+      "status": "PASS",
+      "detail": "Sup-norm nonexpansiveness gives the sum of T+1 residuals including terminal error. The action inequality adds 2*zeta_t+xi_t. Telescoping under the same feasible policy and proxy transition then gives 2*sum(delta)+sum(2*zeta+xi); no additional factor T or error independence is needed. All reachable states and admissible actions, full information/budget state and the same terminal utility must be covered."
+    },
+    {
+      "id": "CONSTANT_TERM",
+      "status": "PASS",
+      "detail": "The contract explicitly defines nominal_initial_value as the reported initial expectation plus C_theta. The reference adds residual, initial-expectation and outward numerical padding, so it does not omit the dual constant."
+    },
+    {
+      "id": "RELAXATION_DIRECTION",
+      "status": "PASS",
+      "detail": "Only a lower bound on gamma=V_full-V_family can be subtracted from a full upper bound. A gamma upper bound supplies an existence lower bound, not an attained candidate. The global gamma upper envelope uses twice the per-cell radius. Missing gamma_upper remains null; set inclusion supplies only gamma>=0."
+    },
+    {
+      "id": "COMPILED_POLICY_SCOPE",
+      "status": "PASS",
+      "detail": "The candidate class includes actual F32 fields, the original parent budget, actions and information. The pointwise implementation loss chi is separate. Neither a successful native roundtrip nor small weights/logits proves a complete-payoff loss bound. Finite ideal parameter cells do not prove F32 action equality near a tie."
+    },
+    {
+      "id": "COUPLING_PROBABILITY_DOMAIN",
+      "status": "RESOLVED_IN_REVISED_PROOF_ONLY",
+      "detail": "A generic upper bound on a probability need not be <=1; inserting two coarse upper bounds equal to 2 would make the product bound incorrectly zero. The replacement requires nonnegative pbar and clips p=min(1,pbar) before the product. All other original proof characters are byte-identical. The resulting survival product, R*sqrt(p_div) L2 bound and point-utility oscillation bound are valid."
+    },
+    {
+      "id": "PAYOFF_MODEL_TRANSFER",
+      "status": "PASS",
+      "detail": "A candidate-specific epsilon cannot bound an unsearched optimum. Full-feedback and protected-family uniform errors are distinct. Full uniform bounds may restrict to a subset; the reverse is invalid. A local variance-dependent kappa needs both endpoint laws to satisfy the same variance cap."
+    },
+    {
+      "id": "CLUSTER_AND_SELECTION",
+      "status": "PASS",
+      "detail": "The independent units are whole clusters. First and second moments average Y and Y^2 separately with fixed nonnegative weights; unequal cluster sizes change the target mixture unless weights compensate. The stated Hoeffding radius is simultaneous over 2K moments. Post-selection within the frozen finite set is covered; adaptive candidates need a different simultaneous or split-sample guarantee."
+    },
+    {
+      "id": "STOPPING_VERSUS_ACCEPTANCE",
+      "status": "PASS",
+      "detail": "The best valid candidate lower bound can close an optimization gap using a genuine global upper bound. SUPPORT_ONLY uses J<=U from a true uniform support premise and does not set an unknown model error to zero. Strict acceptance separately compares the designated child lower bound with the original parent upper bound. Inconsistent negative gaps are rejected, not clipped to zero."
+    },
+    {
+      "id": "EXACT_RATIONAL_SOURCE",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The module rejects bool/float encodings through exact type and canonical reduced-hex checks, requires matching scope identities, preserves null through required sums and complete maxima, and keeps all production/execution fields false. It is an implication calculator conditional on supplied mathematical premises, not an authority validating those premises."
+    },
+    {
+      "id": "RESOURCE_AND_BIT_WIDTH",
+      "status": "LIMITATION",
+      "detail": "4096 cells with up to 4096 residuals and 256-bit input components do not bound intermediate Fraction denominator size, runtime or native u512 width. No arbitrary-input resource or native-refinement claim is approved. A future fixed 24-case runner requires its own small frozen input closure, output bounds, deadline and actual environment review."
+    }
+  ],
+  "performed": {
+    "git_original_byte_readback": true,
+    "sha256_and_text_diff": true,
+    "source_text_review": true,
+    "target_python_parse": 0,
+    "target_python_compile": 0,
+    "target_module_import": 0,
+    "reference_function_calls": 0,
+    "finite_cases_executed": 0,
+    "model_or_array_reads": 0,
+    "H_process_calls": 0,
+    "SDK_VM_native_calls": 0,
+    "Git_ref_mutations": 0
+  },
+  "authorization": {
+    "mathematical_source_pass": true,
+    "finite_runner_admission": false,
+    "scientific_execution_admitted": false,
+    "actual_payoff_error_issued": false,
+    "production_adoption_admitted": false,
+    "AlwaysRestore_changed": false
+  },
+  "scientific_execution_admitted": false,
+  "actual_payoff_error_issued": false,
+  "production_adoption_admitted": false,
+  "required_publication_binding": "Keep the original freeze and theorem; bind the revised proof SHA explicitly. This review must not be consumed as approval of the uncorrected section-5 product quantifier or of an as-yet-unreviewed execution wrapper."
+}

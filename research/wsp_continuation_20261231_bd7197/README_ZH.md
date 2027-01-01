@@ -1,6 +1,6 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01 16:33 America/New_York（21:33 UTC）。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
+更新：2027-01-01 17:18 America/New_York（22:18 UTC）；精确快照见机器状态。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
 
 **已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全；实际 48 维五设计消融与独审；正常 Colab WSP 编译器有限复现、最小修补与独审。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
 
@@ -8,10 +8,17 @@
 
 新增 R26：联合 587 项原结果的独立保存字节重算通过；原 587/NDU 及新独审三个完整原包均已入 Library。Pocket4 v11 已读到执行校验失败与事件就绪超时，具体执行分支继续定位。二维有理投影及 F32 词提案、83 个固定 NDU 数学病例的源码均通过独立审查，后两者尚未执行。
 
+新增R27：Stage A正常Colab科学结果完成，alpha0两组为空且原二维锚点可行，原控制exit3保留。独立740条约束/708行重算和42病例通过，原冲突行已定位；随后本地ENOSPC使完整投影未完成，失败全包已入Library。NDU gap修正稿独审通过，量化锚路径和仿射完整支付规划继续核验。
+
 ## 当前入口
 
 | 内容 | 入口 |
 |---|---|
+| Stage A 正常Colab实际结果 | [源码与原终态](two_parameter_stage_a_v2/README_ZH.md) |
+| 独立重算、42病例及投影存储失败 | [完整范围](stage_a_saved_projection_v1/README_ZH.md) |
+| NDU gap修正稿与规划接口 | [证明和独审](ndu_planner_gap_v1/README_ZH.md) |
+| 量化锚点有限路径 | [源与证明](quantized_anchor_path_v1/THEOREM_ZH.md) |
+| 仿射完整支付直接NDU规划 | [R2数学稿](ndu_affine_payoff_v1/THEOREM_ZH.md) |
 | 联合 587 独立保存字节重算 | [完整源与实际结果](owner587_saved_audit_v1/README_ZH.md) |
 | 二维精确参数与 F32 词规划 | [证明](affine_cell_planner_v1/PROOF_ZH.md)；[独审](affine_cell_planner_v1/independent_review) |
 | 83 例 NDU 固定核验的已审源 | [协议](ndu_moment_control_finite_v2/source/PROTOCOL_ZH.md)；[独审](ndu_moment_control_finite_v2/independent_review) |

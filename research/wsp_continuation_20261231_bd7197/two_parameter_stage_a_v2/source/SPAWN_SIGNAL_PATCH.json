@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.stage-a-v2.spawn-mask-patch.v1",
+  "old_source": {
+    "bytes": 31184,
+    "sha256": "40deeb446033e35ff06d31c494321f212fe5aa10c718614d2a74b492d4a81cbf"
+  },
+  "new_source": {
+    "bytes": 31849,
+    "sha256": "bc1ed7049ad25d886b6b0b8ea8600208b4ee28dcd1186229f943870aa8a315db"
+  },
+  "old": "        process = subprocess.Popen([CLI, *argv], cwd=\"/home/qian-qi\", stdin=subprocess.DEVNULL,\n            stdout=files[0], stderr=files[1], shell=False, close_fds=True, start_new_session=True)\n        COUNTS[\"cli_popen_created\"] += 1\n        record.update({\"popen_created\":True, \"pid\":process.pid, \"pgid\":process.pid})\n",
+  "new": "        spawn_signals = {signal.SIGALRM, signal.SIGTERM, signal.SIGXCPU}\n        spawn_mask = signal.pthread_sigmask(signal.SIG_BLOCK, spawn_signals)\n        try:\n            need(not spawn_mask.intersection(spawn_signals), \"Original deadline signals must be unblocked\")\n            def child_restore_mask():\n                signal.pthread_sigmask(signal.SIG_SETMASK, spawn_mask)\n            process = subprocess.Popen([CLI, *argv], cwd=\"/home/qian-qi\", stdin=subprocess.DEVNULL,\n                stdout=files[0], stderr=files[1], shell=False, close_fds=True, start_new_session=True,\n                preexec_fn=child_restore_mask)\n            COUNTS[\"cli_popen_created\"] += 1\n            record.update({\"popen_created\":True, \"pid\":process.pid, \"pgid\":process.pid,\n                           \"spawn_signal_mask_window_closed\":True,\n                           \"child_restores_original_signal_mask\":True})\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, spawn_mask)\n",
+  "old_control_executed": false,
+  "new_control_executed": false,
+  "only_changed_top_level_function": "run_cli"
+}

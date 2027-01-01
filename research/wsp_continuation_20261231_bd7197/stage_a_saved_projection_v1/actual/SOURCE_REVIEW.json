@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.stage-a-saved-projection.source-review.v1",
+  "review_pass": true,
+  "source_freeze_sha256": "3f426f8efca7cd93134caaf51e3a3288758b8927b4ddb1820c81deafa9e5077a",
+  "reviewer": "root-independent-of-source-author",
+  "source_scope": "SOURCE_ONLY_FROZEN_FIXED_FIXTURES_SAVED_RECOUNT_CONTINUOUS_PROJECTION",
+  "scientific_execution_performed": false,
+  "root_execution_admission_required": true,
+  "source_tree": "a0496f2e625448c9fbf3e35b7e8150f6d4b61d3e",
+  "delivery_tree": "4a8155a14927f004dd278760482230262ecc37ae",
+  "reviewed_files": [
+    "source/run_once.py",
+    "source/bounded_io.py",
+    "source/saved_stage_a_audit.py",
+    "source/exact_affine_planner.py",
+    "source/planner_checks.py",
+    "FIXED_CASES.json",
+    "PROTOCOL.json",
+    "CONFIG.template.json",
+    "ROOT_ADMISSION.template.json",
+    "ROOT_EXECUTION_REQUEST.template.json",
+    "SOURCE_FREEZE.json"
+  ],
+  "findings": [
+    {
+      "id": "RECONSTRUCTION",
+      "pass": true,
+      "detail": "Independent stdlib IEEE decoding reconstructs740 original halfspaces and708 full48-column margins, using the frozen nine training inputs without importing the original helper. All alpha0 bound attainers and minimal1/2-row restricted-axis conflicts retain original role provenance."
+    },
+    {
+      "id": "PROJECTION",
+      "pass": true,
+      "detail": "Exact Fourier-Motzkin elimination constructs at most34225 pairs per representation. Returned point is checked against all original rows, with independent positive active-row combinations proving minimum alpha and an active lower-gamma row proving the secondary optimum."
+    },
+    {
+      "id": "FIXTURES",
+      "pass": true,
+      "detail": "42 hand-declared cases cover bounded feasible/infeasible polygons, explicit domain rejection, rational boundaries, F32 subnormal/normal/tie/MAX cases, fixed48 offset signs and malformed inputs. Expected values are independent handwritten algebra; no target functions were called during this review."
+    },
+    {
+      "id": "LIFECYCLE",
+      "pass": true,
+      "detail": "Sources, interpreter, review, admission and original archive bind before task arithmetic imports; create-only intent precedes imports. No subprocess, model, SDK, optimizer, new sample or actual word proposal is created by the worker. Finite CPU/AS/FSIZE bounds and independent GNU timeout apply."
+    },
+    {
+      "id": "RESULT_SCOPE",
+      "pass": true,
+      "detail": "Alpha0 emptiness does not imply full-family emptiness: original alpha1/gamma mean anchor passes. Lexicographic continuous projection does not establish F32 feasibility, model improvement or NDU optimum. Original external exit3 remains unchanged."
+    }
+  ],
+  "limits": [
+    "Full runtime image is not pinned; executable/version are pinned.",
+    "4096-bit input and262144-bit serialization limits are not per-operation peak-memory proofs; external CPU/wall/AS bounds govern this fixed run.",
+    "Each successful Fraction operation is not exhaustively counted; durable prefixes bound interrupted work.",
+    "Local CPU result will not be described as a Colab execution."
+  ]
+}

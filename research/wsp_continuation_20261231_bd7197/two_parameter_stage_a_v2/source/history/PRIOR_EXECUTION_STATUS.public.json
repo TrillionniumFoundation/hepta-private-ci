@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.two-parameter-stage-a.prior-execution-preservation.v2",
+  "source": "Explicit safe-field projection of original Root JSON-serialized tool observations; not original wire bytes",
+  "original_private_document": {
+    "bytes": 229778,
+    "sha256": "d53db0a6e6912120354e36675e334b584e63ff65b10c1575c9c0643f4d9da163"
+  },
+  "steps": {
+    "selected_plan": {
+      "job_id": "1a2d2ea2e3d-5600-1f5c",
+      "exit_code": 0,
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "cli_result_state": "PLANNED",
+      "request_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+      "provider": "colab",
+      "account": "sunfo",
+      "digest": "1c190392a9d1a574acd3031c377972b3a4e092fd7d620acbdf8bd61cff776159",
+      "observed_receipts": {}
+    },
+    "execute": {
+      "job_id": "1a2d2eb48e1-5600-1f6d",
+      "exit_code": 0,
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "cli_result_state": "REJECTED",
+      "request_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+      "provider": "colab",
+      "account": "sunfo",
+      "digest": "1c190392a9d1a574acd3031c377972b3a4e092fd7d620acbdf8bd61cff776159",
+      "outcome": {
+        "compute_succeeded": false,
+        "provider_terminal_state": "not_dispatched",
+        "resource_released": false
+      },
+      "observed_receipts": {
+        "allocate": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        },
+        "ownership_observation": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        }
+      }
+    },
+    "inspect": {
+      "job_id": "1a2d2ee2b27-5600-1f99",
+      "exit_code": 0,
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "cli_result_state": "REJECTED",
+      "request_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+      "provider": "colab",
+      "account": "sunfo",
+      "digest": "1c190392a9d1a574acd3031c377972b3a4e092fd7d620acbdf8bd61cff776159",
+      "outcome": {
+        "compute_succeeded": false,
+        "provider_terminal_state": "not_dispatched",
+        "resource_released": false
+      },
+      "observed_receipts": {
+        "allocate": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        },
+        "ownership_observation": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        }
+      }
+    },
+    "collect": {
+      "job_id": "1a2d2efad68-5600-1fc6",
+      "exit_code": 0,
+      "state": "succeeded",
+      "timed_out": false,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "cli_result_state": "REJECTED",
+      "request_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+      "provider": "colab",
+      "account": "sunfo",
+      "digest": "1c190392a9d1a574acd3031c377972b3a4e092fd7d620acbdf8bd61cff776159",
+      "outcome": {
+        "compute_succeeded": false,
+        "provider_terminal_state": "not_dispatched",
+        "resource_released": false
+      },
+      "observed_receipts": {
+        "allocate": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        },
+        "ownership_observation": {
+          "phase": "runtime_ready",
+          "owned_runtime": false,
+          "owned_kernel": false,
+          "runtime_submit_attempts": 0,
+          "kernel_submit_attempts": 0
+        }
+      }
+    }
+  },
+  "interpretation": "The original v1 normal route remains REJECTED. Actual zero runtime/kernel submits are preserved as observed. v2 is a new task identity; v1 is never replayed or overwritten. Normal runtime ownership checks remain authoritative.",
+  "capability_values_included": false,
+  "new_science_executed": 0
+}

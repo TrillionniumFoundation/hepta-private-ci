@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.ndu-planner-gap.reviewed-proof-delta.v1",
+  "original": {
+    "bytes": 26121,
+    "sha256": "49d142922ad3e93e4b246a982e9f88b899d1e829049161df78f0818aa43b7d1c"
+  },
+  "revised": {
+    "bytes": 26332,
+    "sha256": "6389fdb0af7b7ea771656b89b0456c8af8bb9fe9a1f7db07586ab0cd9bc3b6cb"
+  },
+  "changed_region": "Section 5 trajectory-coupling probability bound",
+  "old_text": "**轨迹耦合路线。** 在相同环境随机性、完整支付与费用下比较 pi 与 pi_w。若匹配历史时两策略相同，且条件于此前未分歧，第 t 步分歧概率≤p_t，则\np_div≤1−Π_t(1−p_t)≤Σ_t p_t。\n",
+  "new_text": "**轨迹耦合路线。** 在相同环境随机性、完整支付与费用下比较 pi 与 pi_w。若匹配历史时两策略相同，且条件于此前未分歧，第 t 步分歧概率的一个非负上界为 pbar_t，先定义 p_t=min(1,pbar_t)∈[0,1]，再取乘积。于是\np_div≤1−Π_t(1−p_t)≤Σ_t p_t。\n非负性必须先成立；不能把任意粗上界直接放入乘积。若原上界已经属于 [0,1]，此截断不改变它。\n",
+  "all_other_characters_byte_identical": true,
+  "source_interface_unchanged": {
+    "bytes": 18020,
+    "sha256": "7caeb8b0cecaef93890ec169b6b091857a37571826dac7e1e6980288f81c772d"
+  },
+  "performed": "Pure text comparison and SHA256; no target import, arithmetic-interface execution or cases."
+}
