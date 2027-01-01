@@ -1,0 +1,29 @@
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
+@@ -155,6 +155,14 @@
+         startup: Startup,
+         objective: codex_hepta_types::Digest32,
+     ) -> Self {
++        // A real daemon binds Fleet sockets beneath this canonical root. Keep
++        // that root short on Unix without changing the process-wide TMPDIR.
++        #[cfg(unix)]
++        let root = tempfile::Builder::new()
++            .prefix("hepta-st-")
++            .tempdir_in("/tmp")
++            .expect("short Unix fixture root");
++        #[cfg(not(unix))]
+         let root = tempfile::tempdir().expect("temporary root");
+         let canonical = root.path().canonicalize().expect("canonical root");
+         let fleet_path = canonical.join("fleet");
+@@ -187,6 +195,11 @@
+         )
+         .expect("real config");
+         let identity = config.identity().clone();
++        #[cfg(unix)]
++        for path in [&identity.control_socket, &identity.app_server_socket] {
++            std::os::unix::net::SocketAddr::from_pathname(path)
++                .expect("canonical fixture socket fits the platform path limit");
++        }
+         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
+         let (writer, signing) =
+             owners::learning_for_objective(&canonical.join("learning"), mode, now, objective)

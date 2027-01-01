@@ -433,3 +433,12 @@ Gaussian HIA候选的官方assembly则实际拒绝无输出store的文本语法�
 原云投影任务的当前runtime已不可在原账户分配中找到，但原科学终态继续UNKNOWN。保持原作业与未派发后继的身份分离，并为后继重新核当前资源，使研究能够继续而不复制未知原执行。共同干细胞协议、多种动力核与七功能族的架构结论保持；系统级RSI需要独立任务结果、归因、版本采用和未来多代净收益。
 
 [验证第80—82节](VALIDATION.md)、[Gamma实际报告](gamma_phase_cli_v2/default_entry_r1/DEFAULT_ENTRY_RESULT_R1_ZH.md)、[HIA实际拒绝](pred_continuous_prior/hia_pairwise_r1/COMPILER_ONLY_FAILURE_R1.json)。
+
+
+## 23. 共同干细胞协议的具体组合依据
+
+Mixed候选以带类型和类型组织Program、PhaseBelief及原三核，保留各自充分状态与转移规律。条件保持引理及独审支持固定配置、同一完整输入下的组合；跨分区、原journal/deadline、外部操作和版本采用仍需各自合同。6个新增真实文件用例的首次Rust资格继续推进。
+
+HIA Gaussian R2已通过正式解析、验证、发射和链接，原Core/ELF另经root复核；下一层是数值执行、完整帧和真实消费。原三项CLI失败修补及两capture也已实际通过。这些结果支持保留现有owner/journal与HIA整图框架，逐项扩展。
+
+七功能族、十一角色与kernel表示保持分层。系统RSI仍需改进器产生新版本，经独立任务评价、原owner采用与回滚，在未来多代取得含探索/部署成本的可归因净收益；外部开发修补尚不构成自主递归改进证明。[验证第83—85节](VALIDATION.md)。

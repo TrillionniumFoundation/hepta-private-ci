@@ -802,3 +802,22 @@ offset136是本次观察前forecast。T64消费后的next-forecast不由当前�
 原身份只读定位保留原账户、dispatcher、adapter、launcher和原job，取得静态错误码fixed_cloud_runtime_no_longer_exists：原guarded provider在当前云分配中找不到固定endpoint。该观察控制本身实际退出0；科学submit/run调用均0，原提交尝试次数仍1，科学退出码、结果、终态回执和已停止证明仍缺失。
 
 runtime当前缺失不能推出原实验从未启动，也不能推出成功、失败或取消。原UNKNOWN历史和初始HTTPError、后续IntegrityError均保留；没有换key重投原科学。后续未派发node属于另一候选，旧runtime绑定已不适用，需重新核可用资源、源码和环境后才能执行。[去操作标识原状态摘要](pred_continuous_prior/gaussian_projection_r1/PROJECTION_UNRESOLVED_RUNTIME_OBSERVATION_R1.json)。
+
+
+## 83. Gaussian HIA R2：正式编译与完整产物复核
+
+原outer0，assembly6/6、verifier14/14、emit2/2、compile1/1，共46方法事件、2个ld退出0。Core16函数/147块，ELF67,816B，SHA256 ae8bb3b9e9fb3597aeb64a5063799e50e4d8ca1f030a19a0b942422d9d81d7c1。root直接读原终态/流，核77,169B归档全部12payload、CRC、调用嵌套及ELF真实导出gp_seed/gp_step。8个Core隐式标量入口单列；VM/native/model/owner/采用0。另一独立执行的verifier12与不同归档不计入本次。[实际结果](pred_continuous_prior/hia_pairwise_r2/PUBLIC_COMPILER_RESULT_R2.json)、[root复核](pred_continuous_prior/hia_pairwise_r2/ROOT_SAVED_ARTIFACT_REVIEW.json)。
+
+六份原33点规则公开包1,911,413B也已完整Git回读相等，6原成员及8文本全核；单次工具输出截断改用4个连续区间比较。提交3f0a37f05ceb6ed5f5e95aae0551450eb965054c仅交付数据/源，新增filter科学执行0。[回读记录](pred_continuous_prior/gaussian_node_r2_inputs/ROOT_FIXED_GIT_READBACK.json)。
+
+## 84. 原3项CLI失败及2完整capture实际通过
+
+唯一后继outer0，无重试/取消/超时。短Unix socket测试fixture保持canonicalize及实际SocketAddr校验；原59源逐字不变。3库用例通过、340项未选；两完整capture目标各1通过。两JUnit合计5例，无failure/error/skipped元素。原797项仍794通过/3失败，另2原ignored测量及旧缓存保管失败保留。
+
+完整128原件含22阶段全流/回执。root从Library核外层39payload、内层128件和原59源，运行保存数据审查器得到与公开RESULT逐字相同的6459B结果。新Rust/模型/provider执行0；未合并为797全绿，未覆盖current-main84/新consumer。原R3缓存全部元数据及所选字节不变，未选文件全字节哈希未核。[结果](native_readiness_targeted_3p2_r1/TARGETED_3P2_R1_RESULT.json)、[root复核](native_readiness_targeted_3p2_r1/ROOT_LIBRARY_READBACK_REVIEW.json)。
+
+## 85. Mixed组合的条件证明与冻结源码
+
+固定940591e5基线上新增Program/PhaseBelief分派，保留原三核。8文件实际格式化并完整回读；6新例覆盖交错文件恢复、错误状态/配置拒绝和pending原deadline晚到读回。候选首次Rust测试0，Clippy在依赖解析处失败，依赖准备继续。
+
+组合引理在固定配置、完整同输入和正常执行条件下证明分派保持及有限序列归纳；跨分区、journal、原owner/deadline和版本迁移另列前提。接口encoded-byte相等不证明RSS/Box成本相同。独立静审接受限定论证，不替代运行资格。[来源清单](mixed_kernel_r1/FORMATTED_SOURCE_CANDIDATE.json)、[引理](mixed_kernel_r1/MIXED_KERNEL_COMPOSITION_LEMMA_ZH.md)、[独审](mixed_kernel_r1/MIXED_KERNEL_COMPOSITION_INDEPENDENT_REVIEW_ZH.md)。

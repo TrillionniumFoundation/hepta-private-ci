@@ -306,3 +306,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [Gaussian HIA R1 实际失败](pred_continuous_prior/hia_pairwise_r1/COMPILER_ONLY_FAILURE_R1.json)发生在官方assembly：第518行的无输出store缺少 `_ =`。原外层退出1，assembly进入1次、成功0次，后续verifier、发射、链接、VM及native均未进入。原失败完整保留，正在据原parser修正生成器；静态预算和数学界不替代实际编译。
 
 [原投影任务的只读观察](pred_continuous_prior/gaussian_projection_r1/PROJECTION_UNRESOLVED_RUNTIME_OBSERVATION_R1.json)进一步取得固定runtime已不在原账户当前分配中的静态错误码。原科学终态仍未知、未重投；未派发的后续候选将重新核当前资源与环境绑定，不能套用已经消失的运行时。详见[验证第80—82节](VALIDATION.md)。
+
+
+## 当前增量：HIA R2、3+2回归与Mixed组合
+
+[Gaussian HIA R2](pred_continuous_prior/hia_pairwise_r2/README.md)已实际通过正式编译：assembly/verifier/emit/compile成功次数为6/14/2/1，46条事件，ELF67,816B；VM/native/owner仍0。相邻另一独立执行的verifier12另记，不合并计数。
+
+[原3项失败及2项完整capture](native_readiness_targeted_3p2_r1/TARGETED_3P2_R1_REVIEW_ZH.md)实际5项全通过。root从Library独立核128原件及原59源，重算公开结果逐字相等；原797项的794通过/3失败保持。
+
+[Mixed候选](mixed_kernel_r1/README.md)已冻结8源码、6个新增真实文件用例与条件组合引理，完成实际格式化；首次Rust测试仍等待锁定依赖及Clippy。[六规则固定输入](pred_continuous_prior/gaussian_node_r2_inputs/README.md)已按提交3f0a37f完整回读，新增科学执行0。详见[验证第83—85节](VALIDATION.md)。

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.gaussian-pairwise.compiler-only.actual.r1",
+  "status": "failed_official_assembly",
+  "core": {
+    "bytes": 62619,
+    "sha256": "23044f6892a52839f698a848b07a6e490e63433667003d37b284b381a537c1f5",
+    "git_blob": "3e48fd60867ea5c3945c2dfa6a1da8c3b86a876a"
+  },
+  "runner": {
+    "bytes": 28834,
+    "sha256": "356e30dc757516956f46a1c5ac2dc40aad62948f151431c5a9b403cc918a8554",
+    "git_blob": "766b87098ff99d1bcad1b480a0acbb56ef1aa674"
+  },
+  "manifest_sha256": "41eeff0eaa8aa2a680dbf42d3d27e188e160bfca48e670aacd14e7db3c9eea7a",
+  "preparation": {
+    "outer": 0,
+    "base_files": 6341,
+    "candidate_files": 6343,
+    "candidate_bytes": 213870193,
+    "dependencies_present": 1025,
+    "expected_absent": 47,
+    "source_guards_passed": true
+  },
+  "outer": {
+    "exit_code": 1,
+    "timed_out": false,
+    "cancelled": false,
+    "complete": true,
+    "durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 0,
+    "stderr_bytes": 364
+  },
+  "failure": {
+    "type": "HIAAssemblyRejected",
+    "message": "E_HIA_ASSEMBLY: line 518: expected typed instruction or explicit terminator",
+    "elapsed_at_failure_handler_seconds": 0.7003364399997736,
+    "time_scope": "Failure-handler observation, not complete outer elapsed time.",
+    "termination_trigger_seen": false,
+    "report_sha256": "4b14014e1b317e77b646f66056a55f5f6c737407c4237d2f2eb270a136b65bf3"
+  },
+  "actual": {
+    "assembly_entries": 1,
+    "assembly_successful_returns": 0,
+    "core_verifier_entries": 0,
+    "emissions": 0,
+    "compile_entries": 0,
+    "linker_processes": 0,
+    "service": 0,
+    "vm": 0,
+    "native": 0,
+    "model": 0,
+    "evaluate": 0,
+    "adopt": 0,
+    "owner": 0,
+    "retries": 0
+  },
+  "diagnosis": {
+    "line": 518,
+    "source": "  buffer.store.u64.le(write_buf,v19,write_value)",
+    "parser_blob": "e197a77670b72a37b5e2ec34b8f8b7f76f8c06fa",
+    "rule": "An instruction always requires an output assignment. An empty output-list is spelled _ = .",
+    "scope": "Renderer omits the empty-output prefix. This failure occurs before Core verification; later graph/type/link validity remains untested."
+  },
+  "post_source_guards_reached": false,
+  "success_archive_or_result_reached": false,
+  "original_r0_preparation_remains_unknown": true,
+  "compiler_and_numeric_qualification": false,
+  "custody": "Original requests, start/status/read texts, failure/intent/call trace/empty command list and frozen inputs are retained privately."
+}
