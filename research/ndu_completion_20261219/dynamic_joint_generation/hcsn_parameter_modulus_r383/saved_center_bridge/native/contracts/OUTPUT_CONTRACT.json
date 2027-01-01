@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.raw32.saved-center-native-output-contract.v1",
+  "status": "SOURCE_ONLY",
+  "root_fixed_files": [
+    "RUN_FREEZE.original.json",
+    "OWNER_START.json",
+    "SOURCES_BEFORE.json",
+    "INPUTS_BEFORE.private.json",
+    "WORKER_LAUNCH.json",
+    "WORKER_STDOUT.original.txt",
+    "WORKER_STDERR.original.txt",
+    "SOURCES_AFTER.json",
+    "INPUTS_AFTER.private.json",
+    "OWNER_RESULT.private.json"
+  ],
+  "root_failure_optional": [
+    "OWNER_RETENTION_FAILURE.private.json"
+  ],
+  "work_fixed_files": [
+    "WORKER_START.private.json",
+    "START_T0.private.json",
+    "START_T1.private.json",
+    "START_T2.private.json",
+    "WORKER_RESULT.private.json"
+  ],
+  "work_failure_optional": [
+    "WORKER_RETENTION_FAILURE.private.json"
+  ],
+  "source_before_copy_count": 18,
+  "source_after_copy_count": 18,
+  "input_before_copy_count": 22,
+  "input_after_copy_count": 22,
+  "stream_labels": [
+    "INPUT_JOIN",
+    "CASE_T0",
+    "LOCAL_INPUT_T0_1",
+    "LOCAL_INPUT_T0_2",
+    "LOCAL_INPUT_T0_3",
+    "CASE_T1",
+    "LOCAL_INPUT_T1_1",
+    "LOCAL_INPUT_T1_2",
+    "LOCAL_INPUT_T1_3",
+    "CASE_T2",
+    "LOCAL_INPUT_T2_1",
+    "LOCAL_INPUT_T2_2",
+    "LOCAL_INPUT_T2_3",
+    "SOURCE_MODEL"
+  ],
+  "stream_part_pattern": "LABEL.NNNN.private.json.gzpart",
+  "stream_part_count_maximum": 528,
+  "stream_part_size_maximum": 4194304,
+  "successful_non_part_payload_files": 95,
+  "failure_state": "Every created file remains; COMPLETE assertions require actual exact writes, file+directory fsync, close and post-terminal whole-byte joins. Failed or open parts are not full gzip members.",
+  "report_scope": "Small reports keep complete actual segment receipts and counters; full mathematical journals occur only in segmented streams. No repeated whole journal is embedded in owner stdout.",
+  "exact_values": "Fractions use reduced signed numerator_hex and positive denominator_hex; >53-bit integers use integer_hex; bytes use bytes_hex. Floats are not accepted by journal serialization.",
+  "after_checks": "all staged sources, all original inputs, interpreter and frozen request checked after; bytes and full metadata excluding atime must match observed-before",
+  "missing_normal_cloud_source_not_reconstructed": true
+}
