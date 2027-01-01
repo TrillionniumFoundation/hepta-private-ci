@@ -186,3 +186,7 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 ## 成功观察与尝试额度：一次真实精确资格
 
 [h/a参考R1原结果](finite_attempt_reference_r1_results/RESULTS_ZH.md)已在HeptaRuntime AI395执行一次：1800 posterior与1800独立joint-history查询、54组完整枚举/18972策略全部完成，原outer exit0及完整原件保留。Root另对全部保存状态与枚举做[精确只读复核](finite_attempt_reference_r1_results/ROOT_SAVED_RESULT_REVIEW_ZH.md)，未重跑候选。固定已知、标签独立η和每次已解析尝试收费模型下，忽略η会把17/40的观察Q错写为11/20，翻转动作。真实UNKNOWN、余额、decoder、校准和时钟仍须原owner绑定；Python参考不继承HIA或RSI资格。
+
+### h/a R1 公开材料修正
+
+仓库为 public。当前版本以 [公开运行摘要](finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json) 代替 7 份原始主机环境记录；原始字节已私密保管，数学源码与全部原始数值结果不变。旧 Git 历史未改写，原元数据仍可能存在于旧对象。此修正新增科学执行 0 次；详见 [结果说明](finite_attempt_reference_r1_results/RESULTS_ZH.md)。

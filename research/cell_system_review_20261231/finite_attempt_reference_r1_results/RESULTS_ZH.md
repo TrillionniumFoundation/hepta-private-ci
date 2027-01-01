@@ -12,7 +12,7 @@
 | Stable key | a77714-finite-attempt-r1-ai395-qualification-20270101-v1 |
 | Request digest | 77fa03508f257f31dba6a5f7aa6abe7a042025be11784fb18cbc1f7650581a2e |
 | Source transport | c0c44213b9b290d4041e767f346fc36d59bdd9be |
-| Execution transport | 752e2830a8b60b38c52b1df3258d1284400627e3 |
+| 执行记录 | [公开运行摘要](PUBLIC_RUNTIME_RECEIPT.json)；原始环境记录完整私密保管 |
 | Protocol SHA256 | 253b30adde8e30c63fcca671a5b9d25e8d1557336985a76b50c59996082d93b2 |
 | 原终态 | succeeded、exit 0，未超时、未取消、未重派 |
 | 日志 | stdout 659 B、stderr 0 B；两流 EOF，output_complete / output_durable 均为 true |
@@ -21,7 +21,7 @@
 | 实际源码 | 四 Python 源和 PROTOCOL.json 逐字与冻结 R1 相同 |
 | 未完成工作 | inflight=null，started 与 completed 全部一致 |
 
-RESULT 经八个同一 immutable-read version 的分块取回，每块与完整文件 SHA256 均吻合。[原结果](RESULT.json)、[完整运行时返回](RAW_HEPTA_RUNTIME.json)、[接受记录](ACCEPTANCE.json)、[原 INTENT](INTENT.json)、[原 materialization](MATERIALIZATION.json) 与 [完整 stdout](STDOUT.txt) 一并保留。
+RESULT 经八个同一 immutable-read version 的分块取回，每块与完整文件 SHA256 均吻合。[原结果](RESULT.json)、[公开运行摘要](PUBLIC_RUNTIME_RECEIPT.json)、[接受记录](ACCEPTANCE.json)、[原 INTENT](INTENT.json) 与 [完整 stdout](STDOUT.txt) 保留在当前公开树。7 份原始环境、启动与完整运行时记录已逐字私密保管；其字节数和 SHA256 可由公开摘要核对。
 
 接受同时要求原进程 exit 0、RESULT 存在、FAILURE 不存在及原源码/协议/计数一致；单独看到 RESULT 的 passed 字段不能接受。此次无 FAILURE 是终态后的具体文件观察，不是对任意未来写入的承诺。
 
@@ -87,3 +87,9 @@ R1 的 75 秒 timer 保持到 RESULT 保管和 stdout flush 后，并复核同�
 实际系统仍需提供 observation 内容、decoder、eta/p 校准及 label-independence；将原 owner 的成功槽、尝试预留、实际已付费用、未知 terminality 与原绝对 deadline 绑定后，才可合法消费数学头。未知 physical attempt 不能变成已解析 failure，也不能退款、恢复 a、清 pending 或重新派发。单个自适应策略流还需保留一个未决观察，避免在应停止后继续为并行观察付费。
 
 本次没有创建第二 writer、全局预算 owner、信任源或 effect receipt，也没有取得持续 RSI 或任务收益结论。
+
+## 公开材料修正 R2
+
+实际查询、数值结果和执行资格仍为唯一一次 R1。GitHub 的仓库属性确认为 public 后，当前树去除了 7 份带有不必要主机账户路径的原始环境记录，替换为公开运行摘要；数学源码、协议、RESULT、INTENT、stdout、stderr 和接受记录的字节保持不变。原始私密 ZIP 为 34,634 B，SHA256 为 693b45eb842d33e99f6c7e54087eba468d77850f2471186af53516d72d29d6cf，已在原授权主机保管，尚未上传 Library。
+
+本次没有改写已有 Git 历史，旧提交和旧对象仍可能保留原元数据。公开摘要不是原始运行时返回的逐字替代件，私密原件仍用于完整追溯。本修正不产生新的科学查询或扩大任何资格范围。

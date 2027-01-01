@@ -455,3 +455,9 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 RESULT前0.801341363秒、出版后0.815738139秒、runtime创建至终态1.342秒分列。R1保持原timer贯穿结果fsync与stdout flush；本次无超时故障注入。冻结源码中科学0为冻结时历史，实际执行另记为1。全部h/a保存态由root在V8做73673项精确字段/代数检查（含形状检查），全部通过；新solver/model/native/physical调用0。完整策略枚举仅三个小状态，H3A4不是全策略穷举。
 
 指定收费失败反例：b1/2、p3/4、c1/5、h=a1，η1/2时Q17/40应停止，错误η1时Q11/20会观察。理论要求已知标签独立η、已解析尝试；未知physical attempt不进入失败分支。真实source/decoder/费用/额度/deadline及HIA/owner采用未由该数学资格成立。
+
+## 44. h/a R1 当前公开视图修正
+
+确认仓库 `private=false, visibility=public`。7 份环境/启动/完整运行时原记录经逐字 SHA256 核对后保存在授权主机的私密 ZIP（34,634 B；SHA256 `693b45eb842d33e99f6c7e54087eba468d77850f2471186af53516d72d29d6cf`）。当前树用 `finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json` 保留原执行身份、环境二进制哈希、预算、终态、计数、时间和接受条件。未改写 Git 历史；旧对象中的原元数据并未因此消失。Library 上传尚未完成。
+
+数学源码、协议、RESULT、INTENT、STDOUT、STDERR 和 ACCEPTANCE 的对象身份不变。此操作仅修正公开记录，新增数学/Python/HIA/native/生产任务调用均为 0。第 43 节的实际 R1 资格、73,673 项原结果只读核对及其范围均不改变。
