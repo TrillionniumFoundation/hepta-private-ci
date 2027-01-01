@@ -140,7 +140,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
-        unix_capacity = "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
+        unix_capacity = (
+            "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
+        )
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
             f"{unit}\n{retrieval}\n{gnu_owner}\n{other_package}\n"
