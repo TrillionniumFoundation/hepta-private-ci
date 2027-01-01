@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.dyadic.root-custody-readback.v1",
+  "archive": "Hepta_Normalized_Dyadic_Original_Custody001.zip",
+  "archive_bytes": 151981,
+  "archive_sha256": "399d5e636edfc2c00071dbb9969e1cfa216f4727859974e91ebd6b329e6c92b1",
+  "members": 43,
+  "payload_sha256_matches": 42,
+  "all_source_before_after_seal_equal": true,
+  "primary_files_sealed_before_reference": true,
+  "root_read_full_source": [
+    "dyadic_core.py",
+    "primary_controls.py",
+    "fraction_reference.py",
+    "reference_assessment.py",
+    "DRIVER.py"
+  ],
+  "primary_checks": 1157,
+  "reference_checks": 29218,
+  "actual_streams": [
+    {
+      "id": "positive_trial1",
+      "consumed": 10,
+      "status": "accepted"
+    },
+    {
+      "id": "positive_trial64",
+      "consumed": 21,
+      "status": "accepted"
+    },
+    {
+      "id": "negative_64",
+      "consumed": 64,
+      "status": "budget_exhausted"
+    },
+    {
+      "id": "neutral_32",
+      "consumed": 32,
+      "status": "budget_exhausted"
+    },
+    {
+      "id": "negative49_recovery",
+      "consumed": 141,
+      "status": "accepted"
+    },
+    {
+      "id": "alternating_64",
+      "consumed": 64,
+      "status": "budget_exhausted"
+    },
+    {
+      "id": "max_gain_neutral8",
+      "consumed": 8,
+      "status": "budget_exhausted"
+    },
+    {
+      "id": "mixed16",
+      "consumed": 16,
+      "status": "budget_exhausted"
+    }
+  ],
+  "actual_consumed": 356,
+  "outer_terminal": {
+    "schema": "hepta-dyadic-original-tool-terminal-v1",
+    "scientific_dispatches": 1,
+    "retries": 0,
+    "request": {
+      "cmd": "exec /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -B -S /workspace/scratch/ed6d7ac40131/recovery/pouw_normalized_dyadic_impl001/DRIVER.py /workspace/scratch/ed6d7ac40131/recovery/pouw_normalized_dyadic_impl001 /tmp/pouw_normalized_dyadic_ed6d_execution001 90156ff9d3dee39d7040eb8fc4bf8d7fcdee26efe9b81a0aa5e740c276a4d492",
+      "shell": "/bin/bash",
+      "login": false,
+      "workdir": "/tmp",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 3000
+    },
+    "result": {
+      "chunk_id": "c45604",
+      "wall_time_seconds": 0.896553667,
+      "exit_code": 0,
+      "original_token_count": 57,
+      "output": "{\"status\": \"passed\", \"out\": \"/tmp/pouw_normalized_dyadic_ed6d_execution001\", \"final\": {\"bytes\": 6064, \"sha256\": \"1526371e25f3d8d484766e301e9a0d0f93c5787968e8d7317f4fadc0040ac521\"}, \"primary_entries\": 1, \"reference_entries\": 1}\n"
+    }
+  },
+  "qualification": "Finite local arithmetic and lifecycle controls only; no authenticated resume, model, HIA, owner, payment or real-user evidence.",
+  "new_scientific_execution_in_this_readback": 0
+}

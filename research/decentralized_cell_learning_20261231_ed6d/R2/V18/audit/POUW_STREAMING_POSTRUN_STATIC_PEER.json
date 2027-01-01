@@ -1,0 +1,78 @@
+{
+  "schema": "q16-stream-floor-postrun-static-peer-v1",
+  "review": "# Q16 stream-floor 控制源码：独立事后静审\n\n固定完整11件包：53a66bcbaf7339137a0447dcb24b087e7667061e。此次全文静读primary_integer.py、fraction_reference.py、RUN.py、37字面输入、METHOD、PLAN、request、manifest/readiness；原ROOT_THEORY 1e595全文在此前独审中已读，包内身份逐字相符。11件bytes/SHA256全部核对。0AST、0import、0候选/参考调用、0模型、0native、0新执行。\n\n本审是在root批准的原唯一Python运行完成以后进行，不能回写成首跑前peer许可；179原件edac63ebc638135e065a279be4ae07198a380991未在本审重新全件验收。root/hepta报告的37+9+7实际结果仍归原执行与独立验收身份。\n\n## 数值和有限范围\n\nprimary先验证trial1..64、r0..Q、counter cap1..2^31−1，bool不当整数。每步从旧五财富同时计算非负factor numerator，再floor除正d，最后比较总和。hit优先于同条counter exhaustion；hit或budget后不读取后续反馈。probe仅算术状态，不伪造可达owner历史。活跃总和<A、现金分量S及非负wealth结合a/d≤2支撑每项产品与下次总和界；Python整数实算不是一次native i64执行。\n\nFraction参考不import整数模块；以1+(b/4)*(z-r)/(Q+r)及精确分数重建factor。保留单步floor损失[0,1)和同停止时刻未舍入ideal支配。独立性是另一表达/实现，不是不同作者双盲。两边共有的域分类不构成对任意输入的形式验证。\n\n9组源码的固定展开一致：245 factor点、140两点分布条件null局部检查、向上舍入和无资金补零反例、49/64负前缀吸收、三个整数幂的负log增长判断、深度8完整零假设树(256叶/510边)、35定向量化点、64trial预算16/325、停止前机器范围。完整路径树冻结hit分支、按实际概率质量聚合，不把各时刻首达当独立。有限对称树和两点分布检查不替代任意相关历史的supermartingale证明。\n\n37输入确为18stream+5probe+14invalid，最长128条。7跨例控制逐项对应吸收/零不可复活/首次hit冻结/4与7counter顺序/阈值等号/非法前缀/等收益现金。多个测试重用trial=1只是隔离算术例，不能说明production允许同ordinal重复分配alpha。原37数据没有认证新用户、独立簇或真实条件null。\n\n## 外层\n\n固定原源与解释器/libc在进入前检查；37个primary各intent→return持久化，完整PRIMARY_SEAL写出后才load Fraction源码。异常走失败结果，不进入后续reference。单进程，不fork/exec/Popen；CORE0和non-dumpable0、CPU8/10s、AS256MiB、FSIZE1MiB、默认且解屏蔽的15s SIGALRM、单CPU和前后回读。启动前校验不冒称处于guard内。没有网络/cgroup全组隔离声明。\n\n每件xb+file/parent fsync，常规输出为最终回执留64KiB和2个文件。固定路径源可信，未将Writer作为任意不可信路径sandbox。完整成功文件计数静态为159：REQUEST/START/INPUTS3、primary74、seal1、reference74、两类control intent/result4、comparison1、RESULT/MANIFEST2。179件交付包还含源/外部回执等，不与159科学目录文件数混同。硬信号可仅留partial，完整成功仍须外部exit0与所有原件读回；末尾final receipt写入费用未冒充此前cost字段覆盖。\n\n未见该冻结有限控制需追溯宣布无效的静态数学或控制流错误。range检查不是状态来源证明，试验/epoch预算、parent CAS、全局反馈唯一性和完整history null属于未来owner合同。\n\n## 理论原件与修订\n\n原运行包准确绑定1e595，不换成后来的b741。最终理论b741a05d3cb8179c218ac665cb726f7211a05683增加单次全局ordinal、每更新前全局history、omega0禁用及wealth乘法外因子成本；三段最小delta独审ea8f43b15488b2f460c13d21fee8ea90a6692ea5。它们不改变原37字面数值源，也不是新的科学运行。此前“本peer尚未全文审控制”的记录保留时间范围，不追改。\n",
+  "identities": [
+    {
+      "path": "primary_integer.py",
+      "bytes": 3727,
+      "hash": "d3387b2e33342a4329a95afb1e7e5a58f0fd3c76302e7f3569bd894e1c3f3505",
+      "ok": true
+    },
+    {
+      "path": "fraction_reference.py",
+      "bytes": 13576,
+      "hash": "5f78ec2f60b890d5bcfad858d15d287db1e61bed180294e960008dc370ae648b",
+      "ok": true
+    },
+    {
+      "path": "RUN.py",
+      "bytes": 15122,
+      "hash": "4e13b4f601ccfea83c65be4eedc5ae2df00c6bf311a8b6c48c1bf21f850bfadd",
+      "ok": true
+    },
+    {
+      "path": "CASES.json",
+      "bytes": 22386,
+      "hash": "57e0e9ef623f1fc4bfc19b6527f608ddd0d0c74d8d4d1ccaf2ef3c34af76f3fe",
+      "ok": true
+    },
+    {
+      "path": "METHOD_ZH.md",
+      "bytes": 5085,
+      "hash": "ab2b91fb1f4bc7b8f0e3c329df4a4fcef16bec65ada3a0af5172253a86dfb50c",
+      "ok": true
+    },
+    {
+      "path": "THEORY_REVIEW_ZH.md",
+      "bytes": 1662,
+      "hash": "2312f233e0897ecae5bf44c5893068b154f799c1d461363aa0d317a48b453925",
+      "ok": true
+    },
+    {
+      "path": "ROOT_THEORY_ZH.md",
+      "bytes": 9156,
+      "hash": "e57b6da564e611e888609594e7e1dc12c66703020d78ddd4e79a355dfd3db667",
+      "ok": true
+    },
+    {
+      "path": "READINESS.json",
+      "bytes": 919,
+      "hash": "6a1765da39fca8aa86a2c307c32c95c8cfe5c210c45aec20aba819b35ded12e9",
+      "ok": true
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 4642,
+      "hash": "ad2aa16c788d59e3d571ce9cfc869fe249c3fecca647983c23c0015ee528eafd",
+      "ok": true
+    },
+    {
+      "path": "EXECUTION_REQUEST.json",
+      "bytes": 1125,
+      "hash": "1205249090b6d2a1955f370a33a69a0fd1111f03f818d375379b88e504c39a38",
+      "ok": true
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 2273,
+      "hash": "dabb56701732b17671ae67765d102858775121a9f7bc4cfbf662f29bd1a6e5d2",
+      "ok": true
+    }
+  ],
+  "execution_count": 0,
+  "ast_count": 0,
+  "imports": 0,
+  "source_bundle": "53a66bcbaf7339137a0447dcb24b087e7667061e",
+  "existing_execution_reported_by_other_agents": "edac63ebc638135e065a279be4ae07198a380991",
+  "full_execution_custody_reverified_here": false
+}

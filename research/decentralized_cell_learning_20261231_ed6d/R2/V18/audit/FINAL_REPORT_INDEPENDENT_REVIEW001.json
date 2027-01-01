@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.v18.independent-report-review.v1",
+  "review_blob": "cce28bcb6e4a2648c0bba93fb6c63adc2f1ebca3",
+  "review_text": "# V18 阶段报告独立只读审阅\n\n## 结论\n\n已全文读完指定报告的 424 行及 79 项交付索引。未发现核心库存数、已核实跑数相互矛盾，未发现把 Chain UNKNOWN、作者历史成绩或当前待完成 CI 提升为最终通过。建议封版前补足下列两处数学摘要条件，并消除一处截断阶数歧义。问题在摘要表述范围，未发现相应完整理论的新证明错误，也不要求重跑任何原实验。\n\n本次为只读文稿、索引及指定证明核对；新科学执行、测试重跑、原生构建和 ref 修改均为 0。没有重新取得或逐字验收索引全部 79 个 payload，不将引用存在性检查当作全包验收。\n\n## 审阅身份\n\n- 报告：`V18_Report_Review_Snapshot001_ZH.md`，51,080 B，SHA256 `9b6086f313baf1d2036bd07706f9ff213b974a49f3b48de3ec48a861eaf7ecd8`。\n- 索引：`V18_Report_Review_Payload_Index001.json`，19,575 B，SHA256 `09784c08eee0c0dd5fef4302ad394580b780151c8a64a022636b3e40668d98cb`，状态 `INTEGRATION_IN_PROGRESS`。\n- 行号仅针对上述冻结报告，不代表后续整合版本。\n- 本轮另全文核对 Phase CTMC 证明 `d16484d9ce46c05a8b12d5d7a78d49e7e337673b` 和 Cell 成本分配证明 `878826a3ffa6e73485c1d4100dd733fc70528134`；异步定理沿用本线程此前全文独审及已核更正版 `2d4bbfe3696abd5832e0a897a86296a8e799a0b4`，不声称本次重审其所有实验。\n\n## 封版前应补足的两处条件\n\n### 1. 第 255–262 行：连续和整数预算式的适用域\n\n连续式含 `sqrt(v_j/c_j)` 与 `L_m` 分母，完整证明限定固定有限 m、`v_j>0、c_j>0、C>0`。若允许全零方差，报告当前写法产生 0/0；零成本也不在该式的域内。摘要应明确正值情形，零方差、至少保留一次观测等边界按完整定理另处理。\n\n同质整数式还应明确 `c_j=1、v_j=V>0`（其他共同成本须先折算预算），使用整数预算 `C_int=floor(C)>=m`、`C_int=km+r、k>=1、0<=r<m`。否则当前未限定的 k=0 会导致除零，非单位共同成本也不能直接使用 C 的这个分解。\n\n第 262 行的规模和量级界应注明 `B,V,s>0`，并落在完整证明要求的可实施规模范围内，例如 `2<=m*<=C/2` 及相应可行取整；边界比较可行整数，不能无条件代入内点解。原完整证明已经包含这些条件，建议摘要追加一句即可。\n\n### 2. 第 312–316 行：不变积域、自映射及同一加权范数\n\n压缩存在唯一固定点和残差界需要共同不变积域 `X=product_i X_i`，各分量完备且 `F:X->X`，所用 C 确实在整个该域支配差分。只有“闭的完备有限维状态空间、rho(C)<1”不足以推出自映射。例：在 X=[0,1] 上 F(x)=x/2+1 的差分常数为 1/2，却不是 X 的自映射。\n\n建议把第 312 行开头补成“在共同不变的完备积域 X 上，F:X→X，非负 Lipschitz 矩阵 C 在该域有效……”。第 314–316 行的误差、eta、E0 以及快照残差 r 应在同一由 v 定义的加权范数下；可明确 `r=||F(x)-x||_v`。输入 decode/adapter 后仍在域内的原限制应保留。完整异步证明已有这些前提，噪声球与精确收敛的区分正确。\n\n## 一处表述消歧\n\n第 143 行“正 Taylor n≤32”建议写为“保留 n=0,…,32 的全部非负 Taylor 项，0≤b≤1/2，至多 7 次卷积平方”。完整证明的尾项从第 33 项开始；任意更低阶、仅满足阶数≤32的截断不能借用同一个小于 2^-96 的界。此处更像求和索引的简写歧义，不是已保存证明的算术错误。a≥40 的理想转移偏差界与机器舍入、Rust cutoff资格的分离正确。\n\n## 数字、资格与引用核对\n\n1. c35、7026、650 三行库存均满足 blob+tree路径−1=非根条目；650 的六类变更数合计 186。全文枚举与关键源码全文审读分开，没有把路径清点称为全仓语义审计。\n2. Chain main660e、历史 ee994、已发布 C30/PR1120 与 C32 本地来源及 UNKNOWN metadata 分开；18/24 方法未替代 44/242 来源门；缺少此次恢复的完整旧日志也有明示。16 worker/4 秒 HOLD_NO_GO 没被改写成吞吐资格。\n3. 两状态 EM、HIA、async EM、旧 Q16、规范化 dyadic 的来源和运行次数分开。dyadic 的 8/1157/47、参考 7/29218/15、356 次 score、10/21/141 首次接受、256 次正半因子后的非零态及成本，与本线程已独立保存的原件一致。200000 是单候选理论预算，不是本轮实际样本数或 64 候选联合功效。\n4. PFT 的原作者运行、已有 AD/adjoint、非本轮新跑和没有 BP 成本基线均已限定。PhaseBelief 新 Rust 的 1e-12 域与旧 Python/native 的 64eps 修复也已分开。\n5. PR8906 两 lane 通过但最终 freshness 拒绝、PR8937 当前 source-head 和其他门未完成、旧 Mac59 的 795 pass/3 fail/2 skip，都没有合并为“全绿”。本审阅不把阶段截点视为最终 CI 终态；最终批次需根代理另追加原件。\n6. 79 个索引路径无重复，Git SHA/SHA256/字节数字段格式有效。报告的 26 个不同 V18 相对目标全部在当前索引中；22 个 V17 目标属于继承交付，本次未重新取整棵已发布树，不能因为不在 V18-only 索引而称其不存在。最终发布时仍须保留正确相对目录布局。\n7. 10 个论文/作者资料 URL 已只读打开：PMLR 的 Ross、StableEdit、M-ORE、Theseus、NoProp，M-ORE 作者 PDF，三篇 arXiv HTML，以及 betting 论文 DOI。标题/来源可以对应，没有发现不存在的文献。该项仅为引用存在性与相关摘要核对，不是再次完整审读全部论文或独立复现其中数值。两个私有 PR 链接已有原 GitHub 回读来源，本次未重派任何运行。\n8. 72003 秒确为声明起点后 20 小时 3 秒；报告明确这不是 CPU 时间，未用按小时自动任务声称连续研究。\n\n## 处置建议\n\n保留本阶段快照不改写；在最终报告中追加上述两处条件与 Taylor 消歧，再单独更新最后 CI 批次及发布回执。没有理由据此次文稿检查重跑已保存科学实验、补造缺失成绩或弱化任何门。\n\n独立审阅者：chain_audit。源与结果均未修改。\n",
+  "readonly_checks": {
+    "schema": "hepta.v18.report-peer-readonly-checks.v1",
+    "review_mode": "read-only report/index and selected referenced proof review",
+    "report": {
+      "path": "/workspace/scratch/ed6d7ac40131/deliverables/V18_Report_Review_Snapshot001_ZH.md",
+      "bytes": 51080,
+      "sha256": "9b6086f313baf1d2036bd07706f9ff213b974a49f3b48de3ec48a861eaf7ecd8",
+      "lines": 424
+    },
+    "index": {
+      "path": "/workspace/scratch/ed6d7ac40131/deliverables/V18_Report_Review_Payload_Index001.json",
+      "bytes": 19575,
+      "sha256": "09784c08eee0c0dd5fef4302ad394580b780151c8a64a022636b3e40668d98cb",
+      "status": "INTEGRATION_IN_PROGRESS",
+      "entries": 79,
+      "unique_paths": 79,
+      "malformed_entries": []
+    },
+    "relative_links": {
+      "v18_count": 26,
+      "v18_missing_from_index": [],
+      "v18": [
+        "R2/V18/CHAIN_FINAL_AUDIT_ZH.md",
+        "R2/V18/actual/POUW_HIA_QUALIFICATION001_COMPLETE.json.gz",
+        "R2/V18/actual/POUW_HIA_QUALIFICATION001_REPORT_ZH.md",
+        "R2/V18/actual/POUW_NORMALIZED_DYADIC_ACTUAL001_COMPLETE.json",
+        "R2/V18/actual/POUW_STREAMING_FLOOR_ACTUAL001_COMPLETE.json.gz",
+        "R2/V18/actual/POUW_STREAMING_FLOOR_ACTUAL001_REPORT_ZH.md",
+        "R2/V18/audit/CHAIN_COMPLETE_INVENTORIES_INDEPENDENT_READBACK.json",
+        "R2/V18/audit/LATEST650_COMPLETE_METADATA_RECEIPT.json",
+        "R2/V18/audit/LATEST_7026_COMPLETE_METADATA_RECEIPT.json",
+        "R2/V18/audit/MAIN650_HEPTA_INDEPENDENT_REVIEW_ZH.md",
+        "R2/V18/audit/MAIN650_PFT_INDEPENDENT_REVIEW_ZH.md",
+        "R2/V18/audit/MAIN650_ROOT_LATEST_REVIEW_ZH.md",
+        "R2/V18/audit/PHASE_BELIEF_7026_COMPLETE_SOURCES.json",
+        "R2/V18/audit/PHASE_BELIEF_7026_REVIEW_ZH.md",
+        "R2/V18/audit/POUW_HIA_ROOT_READBACK.json",
+        "R2/V18/audit/POUW_NORMALIZED_DYADIC_INDEPENDENT_REVIEW_ZH.md",
+        "R2/V18/audit/POUW_NORMALIZED_DYADIC_ROOT_READBACK.json",
+        "R2/V18/audit/POUW_STREAMING_FLOOR_ROOT_READBACK.json",
+        "R2/V18/audit/PR8937_B38_CI_FAILURE_LOGS.json.gz",
+        "R2/V18/custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json",
+        "R2/V18/source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz",
+        "R2/V18/source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz",
+        "R2/V18/theory/CELL_GROWTH_COST_ALLOCATION_THEOREM_ZH.md",
+        "R2/V18/theory/PHASE_BELIEF_CTMC_EM_AND_NUMERIC_BOUNDS_ZH.md",
+        "R2/V18/theory/POUW_NORMALIZED_DYADIC_WEALTH_THEOREM_ZH.md",
+        "R2/V18/theory/POUW_STREAMING_Q16_FLOOR_THEOREM_ZH.md"
+      ],
+      "v17_count": 22,
+      "v17_inherited_not_declared_missing": [
+        "R2/V17/MANIFEST.json",
+        "R2/V17/PUBLICATION_RECEIPT.json",
+        "R2/V17/actual/ASYNC_EM_CONTROL001_COMPLETE.json",
+        "R2/V17/actual/EM003_ACTUAL_BUNDLE.json",
+        "R2/V17/actual/EM003_REPORT_ZH.md",
+        "R2/V17/actual/EM_SHARD_HIA_REPORT_ZH.md",
+        "R2/V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json",
+        "R2/V17/actual/PHASE_PROBABILITY_REPORT_ZH.md",
+        "R2/V17/actual/POUW_ANYTIME_ACTUAL_REPORT_ZH.md",
+        "R2/V17/audit/C35_SOURCE_AUDIT_ZH.md",
+        "R2/V17/audit/CI_PR8906_REQUIRED_FINAL_FAILURE.json",
+        "R2/V17/audit/PR8935_C35_CANDIDATE002_HANDOFF.json",
+        "R2/V17/audit/PR8935_C35_COMPLETE_ROOT_REVIEW001_ZH.md",
+        "R2/V17/audit/WSP_LATEST_INDEPENDENT_REVIEW_ZH.md",
+        "R2/V17/history/V16_CURRENT_STATUS.json",
+        "R2/V17/history/V16_REPORT_ZH.md",
+        "R2/V17/theory/ASYNC_CELL_EM_ACCEPTANCE_ZH.md",
+        "R2/V17/theory/ASYNC_NEURAL_CIRCUIT_CONVERGENCE_ZH.md",
+        "R2/V17/theory/DISTRIBUTED_EM_STATISTICS_AND_HIA_MERGE_ZH.md",
+        "R2/V17/theory/POUW_ADAPTIVE_ACCEPTANCE_AND_CREDIT_ZH.md",
+        "R2/V17/theory/POUW_ANYTIME_MIXTURE_TEST_ZH.md",
+        "R2/V17/theory/TRAJECTORY_IDENTIFIABILITY_ROUTING_AND_GROWTH_R2_ZH.md"
+      ]
+    },
+    "scope": {
+      "new_scientific_execution": 0,
+      "tests_rerun": 0,
+      "native_builds": 0,
+      "refs_changed": 0,
+      "all_79_payload_bytes_retrieved": false,
+      "v17_full_published_tree_refetched": false
+    },
+    "inventory_arithmetic": [
+      {
+        "cut": "c35",
+        "sum_matches": true
+      },
+      {
+        "cut": "7026",
+        "sum_matches": true
+      },
+      {
+        "cut": "650",
+        "sum_matches": true
+      }
+    ],
+    "current_delta_category_sum": 186,
+    "comments": [
+      "Current CI batch is explicitly unfinished; these snapshot states are not promoted to final qualification.",
+      "External linked source existence is independently checked in official publisher/author/arXiv pages; not a repeat of all-paper technical review."
+    ]
+  },
+  "review_readback": {
+    "bytes": 6218,
+    "sha256": "031454ee3a454a77adad8346000a743105b52433a9e5ebcfc367d68290ad7f34",
+    "git_blob_sha": "cce28bcb6e4a2648c0bba93fb6c63adc2f1ebca3"
+  },
+  "local_review": {
+    "bytes": 6218,
+    "sha256": "031454ee3a454a77adad8346000a743105b52433a9e5ebcfc367d68290ad7f34",
+    "exact_to_immutable_review": true
+  },
+  "underlying_proofs_read": [
+    "d16484d9ce46c05a8b12d5d7a78d49e7e337673b",
+    "878826a3ffa6e73485c1d4100dd733fc70528134"
+  ],
+  "prior_async_reviewed_version": "2d4bbfe3696abd5832e0a897a86296a8e799a0b4",
+  "external_reference_presence_urls": [
+    "https://doi.org/10.1093/jrsssb/qkad009",
+    "https://proceedings.mlr.press/v15/ross11a.html",
+    "https://proceedings.mlr.press/v306/ma26f.html",
+    "https://proceedings.mlr.press/v306/li26ji.html",
+    "https://fangmingliu.github.io/files/icml26-mllm.pdf",
+    "https://proceedings.mlr.press/v306/rinaldi26a.html",
+    "https://proceedings.mlr.press/v330/li26a.html",
+    "https://arxiv.org/html/2611.25476v2",
+    "https://arxiv.org/html/2612.48142v1",
+    "https://arxiv.org/html/2604.21428v1"
+  ],
+  "no_new_science": true,
+  "no_source_changes": true,
+  "no_ref_changes": true,
+  "previous_bundle_with_initial_local_receipt": "0816378813515a810ca807961e6acba3b1918125",
+  "local_review_initial": {
+    "bytes": 6219,
+    "sha256": "79f12bb16e8b1fc2964a684a3de96ab35c688fd4bbe14b62ac5d7cbc4ff63a04"
+  },
+  "local_artifact_adjustment": "Removed exactly one apply_patch-added final LF after verifying the candidate minus that LF equals the immutable Git review SHA256. This changes no audited input."
+}

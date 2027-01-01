@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.codespell.root-candidate-review.v1",
+  "candidate_blob": "aa3f1ac5a5f6dcc4706ee649a5acf7621b5da7c7",
+  "source_head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "full_after_payload_identities": 8,
+  "full_b38_before_reads": [
+    {
+      "path": "research/source_score_composition_20270101_ed6d/README_ZH.md",
+      "sha": "ce2d7c45f07e98c7693042ea4e433667931b2d00",
+      "bytes": 5045,
+      "sha256": "55708dc150076ffc01e32a8e0da8377e2c9128a03249a3f76a7bed066729d68a"
+    },
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "sha": "8041922061a411d57d6efeef127df51209cf6521",
+      "bytes": 21859,
+      "sha256": "82b9ab62e58d4db68b1245b56f8a4b5c36317b0a3f7da6a1f5d578cc54f1a942"
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "sha": "a138d038e9818e86b2969299b72230fbfc5be4e1",
+      "bytes": 22574,
+      "sha256": "4b89d4fb716f4241eb6db8b3d80becd435ec8d9e5f7345a700e1dc23d6dd8ef2"
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log",
+      "sha": "a6ecd3bfea3caf24728501b2232bc54dd40046a6",
+      "bytes": 34233,
+      "sha256": "917b951d9c4b84db738bcaa242418f19c74e3e629299f6175c6ac7bdb467c1b8"
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log",
+      "sha": "dd72307146fba2d19cd57bd226206a101813ef5c",
+      "bytes": 122173,
+      "sha256": "8b385b1ed81a801dd0e6015d9571487becd6108c2dc2b02a392d4963981d884f"
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log",
+      "sha": "cba369f570907a121f117d4a6b7cbe8bf6fae1c7",
+      "bytes": 100204,
+      "sha256": "9976965995a752c681fed4e00625a8563dfd50b83e6d442e510f2bd898369f62"
+    }
+  ],
+  "semantic_scope": "Full final checker and six new test methods; exact preservation of 11 prior nonmain guard functions, fixed configuration and old ledgers; source-context classification remains separately attributed to original reviewer.",
+  "readonly_result": {
+    "lossless_logs": [
+      {
+        "before": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log",
+        "after": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log.gz",
+        "gzip_bytes": 5389,
+        "original_bytes": 34233,
+        "full_original_equal": true
+      },
+      {
+        "before": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log",
+        "after": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log.gz",
+        "gzip_bytes": 22615,
+        "original_bytes": 122173,
+        "full_original_equal": true
+      },
+      {
+        "before": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log",
+        "after": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log.gz",
+        "gzip_bytes": 18182,
+        "original_bytes": 100204,
+        "full_original_equal": true
+      }
+    ],
+    "preserved_original_nonmain_functions": [
+      "canonical_path",
+      "diagnostic_digest",
+      "load_ledger",
+      "actual_blob",
+      "load_current_review",
+      "load_frozen_addendum",
+      "verify_frozen_bindings",
+      "verify_files",
+      "parse_output",
+      "verify_findings",
+      "verify_reviewed_findings"
+    ],
+    "changed_original_nonmain_functions": [],
+    "fixed_config_constants_equal": {
+      "SKIP": true,
+      "CONFIG_BLOB": true,
+      "IGNORE_BLOB": true,
+      "LEDGER_DIGEST": true,
+      "CURRENT_REVIEW_DIGEST": true,
+      "ADDENDUM_DIGEST": true
+    },
+    "new_project_or_test_execution": 0
+  },
+  "readback_limitation": "Generic GitHub blob Fetch refused non-UTF8 gzip reads; those failures do not alter validated local payload. Dedicated original Git JSON readback is tracked separately.",
+  "new_test_or_scientific_execution": 0,
+  "qualified_for_batch_source_integration": true,
+  "all_ci_passed": false
+}

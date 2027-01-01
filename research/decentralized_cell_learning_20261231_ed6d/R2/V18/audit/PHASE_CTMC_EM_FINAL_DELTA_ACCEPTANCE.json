@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.phase-belief.ctmc-em.final-delta-acceptance.v1",
+  "status": "ACCEPTED_STATIC_DELTA_ONLY",
+  "original_theory": {
+    "bytes": 8409,
+    "sha256": "2ba814b7230c13571516f93063bad7ae2c4ad882f2343abc889ed8e6cb0fa99b",
+    "git_blob": "06bad9d23236e82d3e4bbe59737cc2e13d95e0c9"
+  },
+  "final_theory": {
+    "bytes": 8739,
+    "sha256": "7d64d568a8e602b103f2075a13aeac1966344f68dbf72e2bf3076f6e4dba0cc7",
+    "git_blob": "d16484d9ce46c05a8b12d5d7a78d49e7e337673b"
+  },
+  "prior_full_static_review_git": "4b5f5a5f924f04549b21fe549a691531e924d268",
+  "fixed_source_commit": "7026d578211b64b042a3f3f02b930129f1b0693f",
+  "fixed_source_blob": "bc3725afb1c61390913a7df9aafb7b0d2d975569",
+  "checks": {
+    "exactly_two_unique_insertion_anchors": true,
+    "strict_reconstruction_equals_final_utf8": true,
+    "all_other_text_byte_identical": true,
+    "original_displayed_formulas_unchanged": true,
+    "other_sources_reread_or_modified": false
+  },
+  "delta": {
+    "hunks": 2,
+    "added_lines": 2,
+    "removed_lines": 2,
+    "net_utf8_bytes": 330,
+    "insertions": [
+      {
+        "after": "省去公共exp(−b)是合法的归一化操作。",
+        "inserted": "若输入非负先验的实际总质量为m>0而非精确1，源码最后normalize(prediction)在理想算术中给出(p/m)P；本节概率向量误差界应用于p/m，不能从1e−12质量检查直接假定机器输入质量精确为1。",
+        "accepted_reason": "理想normalize(pP)=(p/m)P，以p/m概率向量应用界；没有把质量容差当作精确归一。"
+      },
+      {
+        "after": "所有下标按mod4处理。",
+        "inserted": "多episode时只累加各episode内部的间隔和后验，不跨episode边界制造gap。",
+        "accepted_reason": "仅使用各episode内部真实间隔及后验，避免添加不存在的跨episode转移/暴露时间。"
+      }
+    ],
+    "patch": "--- a/theory-06bad9.md\n+++ b/theory-d16484.md\n@@ -38,7 +38,7 @@\n u_k=\\sum_{\\substack{0\\le n\\le32\\\\n\\bmod4=k}}b^n/n!,\n \\quad Z=\\sum_k u_k,\\quad \\tilde w_k=u_k/Z.\n \\]\n-省去公共exp(−b)是合法的归一化操作。\n+省去公共exp(−b)是合法的归一化操作。若输入非负先验的实际总质量为m>0而非精确1，源码最后normalize(prediction)在理想算术中给出(p/m)P；本节概率向量误差界应用于p/m，不能从1e−12质量检查直接假定机器输入质量精确为1。\n \n 记Taylor尾\n \\[\n@@ -75,7 +75,7 @@\n \\frac{a_t w_{j-i-1}(a_t)}{w_{j-i}(a_t)},\n \\quad a_t=\\lambda_{\\rm old}\\Delta_t.\n \\]\n-所有下标按mod4处理。ξ来自普通有限状态前向/后向动态规划，不是对模型参数做反向传播。边界转移比率虽然数学上有限，实际程序须稳定计算；不能以0/0替代小概率条件项。\n+所有下标按mod4处理。多episode时只累加各episode内部的间隔和后验，不跨episode边界制造gap。ξ来自普通有限状态前向/后向动态规划，不是对模型参数做反向传播。边界转移比率虽然数学上有限，实际程序须稳定计算；不能以0/0替代小概率条件项。\n \n ## 5. 连续参数的完整M步\n \n"
+  },
+  "scope_separation": {
+    "old_two_state_hmm_experiments": "历史实验身份和结果保持原样，不授予本四相位CTMC资格。",
+    "new_four_cycle_ctmc_theory": "本次只有最终文本delta的静态接受；原完整理论/源静审另保留。",
+    "production_machine_objective": "Rust的Taylor截断、均匀cutoff、F64运算与实际likelihood仍需独立机器目标重评，不能从实数EM单调性自动推出。",
+    "parameter_adoption_or_owner_authority_granted": false
+  },
+  "execution_counts": {
+    "new_derivation_branches": 0,
+    "mathematical_controls": 0,
+    "kernel": 0,
+    "model": 0,
+    "training": 0,
+    "compiler": 0,
+    "vm": 0,
+    "native": 0,
+    "tests": 0
+  },
+  "decision_zh": "接受最终两句精确化。无需改动其他已冻结源，不重跑任何旧实验或新模型。"
+}

@@ -1,21 +1,49 @@
 {
-  "schema": "hepta.decentral-learning.current.v17",
-  "state": "ACTIVE_RESEARCH_AND_INTEGRATION",
-  "cutoff_utc": "2027-01-01 08:52:28 UTC",
+  "schema": "hepta.decentral-learning.current.v18",
+  "state": "ACTIVE_FINAL_CI_REPAIR",
+  "cutoff_utc": "2027-01-01 10:52:53 UTC",
   "active_started_utc": "2026-12-31 13:33:04 UTC",
   "twenty_hour_point_utc": "2027-01-01 09:33:04 UTC",
-  "twenty_hours_completed": false,
+  "twenty_hours_completed": true,
   "all_blockers_closed": false,
   "scheduled_continuations": 0,
   "hepta": {
-    "full_inventory_commit": "c35d156a427628d229815809c625285c86841741",
-    "root_tree": "16fb3b9a2335ec6dab1c71e10f86d6ed629f71c6",
-    "blob_paths": 52348,
-    "tree_paths_including_root": 8598,
-    "unique_trees": 7124,
-    "logical_blob_bytes": 1250580076,
-    "observed_later_main": "0faf5f2713a1fa845a246a5730f6d2c406752b36",
-    "all_blob_semantic_review_claim": false
+    "full_inventory_commit": "65034801a8272cc693b9fe8046a85ed397252dda",
+    "root_tree": "305b998f25d440f7bbb19eb474f4135a06319e31",
+    "blob_paths": 53707,
+    "tree_paths_including_root": 8934,
+    "unique_trees": 7234,
+    "logical_blob_bytes": 1294571039,
+    "c35_integration_base": "c35d156a427628d229815809c625285c86841741",
+    "all_blob_semantic_review_claim": false,
+    "latest_delta_rust_full_peer_read": 14,
+    "latest_delta_original_files": 21,
+    "root_full_latest_production_files": 3,
+    "previous_full_inventory_commit": "7026d578211b64b042a3f3f02b930129f1b0693f",
+    "delta_from_7026": {
+      "all_paths": 235,
+      "blob_paths": 186,
+      "added": 169,
+      "modified": 17,
+      "deleted": 0,
+      "new_tree_objects_verified": 49,
+      "all_postimages_fetched": 186,
+      "all_modified_preimages_fetched": 17,
+      "postimage_bytes": 2736791,
+      "codex_rs_changed": 0,
+      "root_full_text_files": 13,
+      "root_complete_diff_files": 2
+    },
+    "delta_c35_to_7026": {
+      "all_paths": 1531,
+      "blob_paths": 1208,
+      "added": 1190,
+      "modified": 18,
+      "deleted": 0,
+      "new_tree_objects_verified": 99
+    },
+    "intermediate_main_observed_before_650": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+    "latest_delta_rust_full_peer_read_scope": "c35 to 7026; zero codex-rs changes 7026 to 650"
   },
   "chain": {
     "main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
@@ -24,7 +52,22 @@
     "metadata_request": "UNKNOWN_NO_JOB_ID",
     "reissued": false,
     "worker16_4second_goal": "HOLD_NO_GO",
-    "complete_multi_operator_loop": false
+    "complete_multi_operator_loop": false,
+    "main_blob_paths": 41872,
+    "main_logical_blob_bytes": 3981513006,
+    "pr": 1120,
+    "branch": "feature/chain-native-cluster-review-20261227-f83",
+    "head": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "base": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "base_is_main": false,
+    "latest_head_new_qualification_claim": false,
+    "c32_later_44_242_original_logs_fully_recovered": false,
+    "main_tree_paths_including_root": 4538,
+    "main_tree_identity_mismatches": 0,
+    "historical_branch_tree_paths_including_root": 4657,
+    "historical_branch_tree_identity_mismatches": 0,
+    "final_report_blob": "ff7b0bb27471058fab8ba4a1af65f61246c9061f",
+    "final_evidence_library": "libfile_fde3_f-8cc73be507ac81919ac4ff971ca6375f_8da960a3c0b48191a74898256d846263"
   },
   "actual": {
     "em003": {
@@ -73,9 +116,43 @@
       "build_blob": "6301a4d551c54ba2aec85178276f0190166aa636",
       "shared_bytes": 46536,
       "shared_sha256": "f404e29a8febc9570a5b2396464ca88af25369ebe34201e14f8fbc3c140fa0ca",
-      "qualification": "AUTHORIZED_SINGLE_FIXED_ROSTER_NOT_YET_RECORDED",
+      "qualification": "PASSED_FIXED_ROSTER",
       "source": "74cdd203d1e6a5080362870a9517ad293d041d19",
-      "aggregate_cgroup_claim": false
+      "aggregate_cgroup_claim": false,
+      "qualification_blob": "d196b8a6a287e368cee9e4fc6ea84708d5a965af",
+      "vm_numeric_calls": 37,
+      "native_numeric_calls": 37,
+      "native_abi_calls": 8,
+      "comparisons_passed": 750,
+      "comparisons_failed": 0,
+      "original_files": 327,
+      "wall_seconds": 11.607394013,
+      "cpu_seconds": 7.92059196,
+      "maximum_rss_kib": 35176,
+      "production_owner_integration": false
+    },
+    "pouw_streaming_floor": {
+      "request": "hepta-pouw-stream-floor-controls001-once001-ed6d",
+      "source": "53a66bcbaf7339137a0447dcb24b087e7667061e",
+      "actual": "edac63ebc638135e065a279be4ae07198a380991",
+      "root_readback": "8a9cf0ce9f215fecd525f127c4332557952e95b6",
+      "dispatches": 1,
+      "external_exit": 0,
+      "primary_cases": 37,
+      "reference_cases": 37,
+      "rational_groups": 9,
+      "cross_case_groups": 7,
+      "input_readonly_checks": 74,
+      "original_files": 179,
+      "run_files": 159,
+      "run_bytes": 707348,
+      "external_wall_seconds": 0.946251419,
+      "process_cpu_window_seconds": 0.476695424,
+      "peak_rss_kib": 28736,
+      "all_declared_controls_passed": true,
+      "model_or_training_calls": 0,
+      "hia_or_native_calls": 0,
+      "fixed_grid_absorption_and_small_effect_power_limit_preserved": true
     }
   },
   "engineering": {
@@ -93,17 +170,60 @@
       "failed_tests": "three CLI readiness cancellation methods",
       "capture_fix_fmt": "NOT_STARTED",
       "terminal_blob": "37736acaf36ecf361d7c77fb1a92b5d220190bb3",
-      "repair": "ACTIVE_DIAGNOSTIC_SOURCE"
+      "repair": "ERROR_PRESERVATION_SOURCE_AND_UNRUN_DARWIN_FIXTURE_CANDIDATE",
+      "complete_archive": {
+        "custody_job": "1a2d0724e49-17916-d2b",
+        "state": "succeeded",
+        "payload_files": 98,
+        "zip_members": 99,
+        "bytes": 2833464,
+        "sha256": "6bc9b02c9dcdfabeebee02b3d1ec7b1a05d8407825f169ea97781fcba862a12c",
+        "library_id": "libfile_fde3_f-4ab74578356c81918aa2c0af6cb6fa1a_8da960a3c0b48191a74898256d846263",
+        "old_gate_still_failed": true
+      }
     },
     "c35_candidate": {
       "files": 64,
       "revision": "002",
       "blob": "b54d9d0c8c9b8bb5c6d7d3166a96b808b2c75104",
       "duplicate_ready_repaired": true,
-      "new_builds": 0,
       "old_qualification_inherited": false,
       "remote_probe_state": "UNKNOWN_TIMEOUT",
-      "github_ci_fallback": "PREPARING_FIXED_BASE_DRAFT"
+      "github_ci_fallback": "PUBLISHED_DRAFT_PR8937_NORMAL_EVENT",
+      "pr": 8937,
+      "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "base": "c35d156a427628d229815809c625285c86841741",
+      "merge_commit": "c5385469cedb3799e292140c4ec5abbaac24042e",
+      "publication_blob": "751bfd91e5e05347ebdd4d54b8fa667c5a83bcb4",
+      "current_main_path_conflicts": [
+        "codex-rs/hepta-neuron/BUILD.bazel"
+      ],
+      "resolve_conflict_requirement": "Preserve both current Phase fixture and proposed Cell test-support export.",
+      "integrated_source_head": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+      "ci_repair001": {
+        "commit": "d87eaa1322cce022c5a15dcdfe265c1d236f4b92",
+        "receipt_blob": "204fe93c8c93bfeea20fec184c0d10fb7214d67b",
+        "normal_push_readback": true,
+        "changed_tree_paths": 7,
+        "rust_sources_changed": 0,
+        "codespell_scope": "LOCAL_29_TESTS_AND_TWO_TARGET_SCAN_PASS; D87_FULL_CI_FAILED_ON_UNREVIEWED_BASELINE_DIAGNOSTICS",
+        "blob_storage": "LOSSLESS_GZIP_134918_BYTES"
+      },
+      "ci_repair002": {
+        "commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+        "tree": "6c766a0311b3c8a532adee3293530fd3ddff79f0",
+        "source_paths": 3,
+        "normal_push_readback": true,
+        "hia_original_refresh_before_exit": 1,
+        "hia_original_refresh_write_exit": 0,
+        "hia_original_refresh_after_exit": 0,
+        "hia_refresh_tests_passed": 9,
+        "rust_new_compile_test_qualification": "B38_ARCHITECTURE_SOURCE_HEAD_SUCCESS; OTHER_REQUIRED_LANES_NOT_ALL_PASS",
+        "rust_fmt": "NOT_YET_EXECUTED",
+        "receipt_blob": "e67e422079c410250848e6b29c3ff6a044c38a17",
+        "architecture_source_job": 164500088402
+      },
+      "local_new_builds_at_candidate_freeze": 0
     },
     "ci8906": {
       "run": 53106882029,
@@ -113,6 +233,3390 @@
       "required_job": 164458980078,
       "reason": "freshness: event base changed",
       "blob": "58d90eaa9470eb66c39da21c32579e9979b6c932"
+    },
+    "readiness_diagnostic": {
+      "request": "hepta-n2b59-readiness-diagnostic001-ed6d",
+      "state": "UNKNOWN",
+      "job_id": null,
+      "restarted": false,
+      "latest_readback": "expected directory absent and complete inventory refused its own time budget without partial output",
+      "nonexecution_inferred": false
+    },
+    "pr8937_ci": {
+      "time": "2027-01-01 10:50:43 UTC",
+      "scope": "RUN_SUMMARY_FULL_SEVEN_LISTED_RUNS_AT_B38; PER_JOB_DETAILS_SEPARATELY_BOUND",
+      "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "runs": [
+        {
+          "id": 53122278111,
+          "name": "Hepta architecture convergence",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:46:27Z"
+        },
+        {
+          "id": 53122278184,
+          "name": "blocking-ci",
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:21:26Z"
+        },
+        {
+          "id": 53122278049,
+          "name": "HIA native owners",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:17:15Z"
+        },
+        {
+          "id": 53122278050,
+          "name": "HIA native NDU bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:02:05Z"
+        },
+        {
+          "id": 53122278102,
+          "name": "Hepta typed YAML lockfile reconciliation (research only)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:14:49Z"
+        },
+        {
+          "id": 53122278149,
+          "name": "v8-canary",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request",
+          "updated_at": "2027-01-01T10:02:32Z"
+        },
+        {
+          "id": 53122275095,
+          "name": "CLA Assistant",
+          "status": "completed",
+          "conclusion": "startup_failure",
+          "head_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+          "run_attempt": 1,
+          "event": "pull_request_target",
+          "updated_at": "2027-01-01T09:56:11Z"
+        }
+      ]
+    },
+    "pr8937_original_ci_latest": {
+      "head": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+      "native_job": 164479450451,
+      "native_conclusion": "failure",
+      "native_cause": "TWO_STALE_GENERATED_BUFFER_CONTRACTS; SANDBOX_OWNER_STEPS_SKIPPED",
+      "architecture_source_job": 164479450775,
+      "architecture_source_conclusion": "failure",
+      "architecture_source_cause": "E0425_RECORD_AND_PUBLISHED_OUT_OF_SCOPE; ZERO_TESTS",
+      "architecture_required_job": 164493503763,
+      "architecture_required_conclusion": "failure",
+      "cargo_deny_job": 164488870799,
+      "cargo_deny_conclusion": "failure",
+      "cargo_deny_cause": "RUSTSEC-2026-0752_ZBUS_6.10.0_DEADLOCK; PATCHED_^5.19.3_OR_>=6.12.0",
+      "other_deny_sections": "bans, licenses, sources ok"
+    },
+    "root_timestamp_binding001": {
+      "state": "LOCAL_ORIGINAL_TESTS_PASS_PENDING_BATCH_PUBLICATION",
+      "candidate_blob": "daaa622e291ade820cc80472a87c0f5564911558",
+      "changed_paths": 1,
+      "changed_rows": 1,
+      "before_test_count": 24,
+      "before_errors": 3,
+      "after_passed": 24,
+      "after_exit": 0,
+      "wall_seconds": 1.67787326799953,
+      "native_or_model_calls": 0,
+      "independent_review_blob": "e3a283f8c382fc81ad7f70356806dd0b3d4c5bde"
+    },
+    "root_ndu_exact_closure001": {
+      "state": "FIVE_LOCAL_GUARD_CONTROLS_PASS_PENDING_BATCH_PUBLICATION",
+      "candidate_blob": "2beff01fbc8e666f128b7ff2fc419addcc6a1a17",
+      "reviewed_added_features": 4,
+      "controls": 5,
+      "all_controls_expected": true,
+      "exact_set_and_owner_checks_preserved": true,
+      "metadata_recomputed": false,
+      "new_rust_or_native_calls": 0,
+      "artifact_id": 18394457647,
+      "artifact_library_id": "libfile_fde3_f-d1abdbf609948191a5a39452eb61178c_8da960a3c0b48191a74898256d846263",
+      "independent_review_blob": "e3a283f8c382fc81ad7f70356806dd0b3d4c5bde"
+    },
+    "pr8937_b38_partial_observation": {
+      "observed_utc": "2027-01-01 10:28:06 UTC",
+      "scope": "FIRST_PAGE_OF_TWO_JOB_LISTS; NOT_COMPLETE_CI_SNAPSHOT",
+      "architecture": [
+        {
+          "id": 164500088402,
+          "name": "Architecture convergence (source-head)",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278111,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Freeze pull-request base from the exact event merge",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Fetch exact qualification history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prospective merge identity regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify GitHub prospective merge ref matches this exact candidate",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Construct the canonical prospective merge",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Bind tested identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Select exact-tree native execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Select affected architecture boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Test execution-record rejection and retained diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Repository-control rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Prepare native prerequisites",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Expose DotSlash for existing integration tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Resolve verified V8 artifacts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Verify Cargo lock resolution and print exact resolver drift",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Inference owner regressions and streaming digest",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Durable operation and external-effect recovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Module lifecycle generations and migration rollback",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            },
+            {
+              "name": "Objective and prompt policy convergence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Converged authority and browser semantics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Selected-artifact adoption and explicit rollback",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 24
+            },
+            {
+              "name": "Compiled service lifecycle and actual process restart",
+              "status": "pending",
+              "conclusion": null,
+              "number": 25
+            },
+            {
+              "name": "Derived-view drift",
+              "status": "pending",
+              "conclusion": null,
+              "number": 26
+            },
+            {
+              "name": "Retain advisory candidate Git transport observation",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Verify unchanged reviewed source",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            },
+            {
+              "name": "Retain exact source input on failure for reproducible diagnosis",
+              "status": "pending",
+              "conclusion": null,
+              "number": 29
+            },
+            {
+              "name": "Retain command records and bounded stdout stderr",
+              "status": "pending",
+              "conclusion": null,
+              "number": 30
+            },
+            {
+              "name": "Post Check out exact candidate",
+              "status": "pending",
+              "conclusion": null,
+              "number": 60
+            }
+          ]
+        },
+        {
+          "id": 164500088677,
+          "name": "Architecture convergence (base-merge)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278111,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Freeze pull-request base from the exact event merge",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Fetch exact qualification history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prospective merge identity regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify GitHub prospective merge ref matches this exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Construct the canonical prospective merge",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Bind tested identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Select exact-tree native execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Select affected architecture boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Test execution-record rejection and retained diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Repository-control rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Prepare native prerequisites",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 13
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 14
+            },
+            {
+              "name": "Expose DotSlash for existing integration tests",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16
+            },
+            {
+              "name": "Resolve verified V8 artifacts",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17
+            },
+            {
+              "name": "Verify Cargo lock resolution and print exact resolver drift",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 18
+            },
+            {
+              "name": "Inference owner regressions and streaming digest",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 19
+            },
+            {
+              "name": "Durable operation and external-effect recovery",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 20
+            },
+            {
+              "name": "Module lifecycle generations and migration rollback",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 21
+            },
+            {
+              "name": "Objective and prompt policy convergence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Converged authority and browser semantics",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 23
+            },
+            {
+              "name": "Selected-artifact adoption and explicit rollback",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 24
+            },
+            {
+              "name": "Compiled service lifecycle and actual process restart",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 25
+            },
+            {
+              "name": "Derived-view drift",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26
+            },
+            {
+              "name": "Retain advisory candidate Git transport observation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27
+            },
+            {
+              "name": "Verify unchanged reviewed source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 28
+            },
+            {
+              "name": "Retain exact source input on failure for reproducible diagnosis",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 29
+            },
+            {
+              "name": "Retain command records and bounded stdout stderr",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Post Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 60
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 61
+            }
+          ]
+        }
+      ],
+      "blocking_first_page": [
+        {
+          "id": 164500172296,
+          "name": "Select blocking CI scope",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Prepare exact dependency-scope blobs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Select dependency impact",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Regression-test scoped fan-in policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 164500172454,
+          "name": "Codespell / Check for spelling errors",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Annotate locations with typos",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Admit immutable probability audit",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Codespell",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 5
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 164500172560,
+          "name": "Blob size policy / Blob size policy",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run openai/fence@64ad96a236390c25e7d2c37b512a7a0bbeb4a3a0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify comparison-range behavior",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Determine exact checked-out comparison range",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Check changed blob sizes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Retain exact comparison identity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run openai/fence@64ad96a236390c25e7d2c37b512a7a0bbeb4a3a0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 164502197816,
+          "name": "Hepta scoped native checks / shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Fetch exact base snapshot for native dependency planning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Reclaim unused SDKs and verify runner disk capacity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prepare native test prerequisites before compilation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run sudo install -m 0755 \"$(command -v dotslash)\" /usr/local/bin/dotslash",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Resolve verified V8 artifacts for affected host crates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Plan this shard before preparing owner inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Prepare actual Agentd qualification inputs for the selected shard",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Test this shard of the exact affected owners and reverse consumers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Record disk and target usage after native checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Retain dependency plan and real command output",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Verify generated projections when applicable",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        },
+        {
+          "id": 164502197843,
+          "name": "Hepta scoped native checks / shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Fetch exact base snapshot for native dependency planning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Reclaim unused SDKs and verify runner disk capacity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prepare native test prerequisites before compilation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run sudo install -m 0755 \"$(command -v dotslash)\" /usr/local/bin/dotslash",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Resolve verified V8 artifacts for affected host crates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Plan this shard before preparing owner inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Prepare actual Agentd qualification inputs for the selected shard",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Test this shard of the exact affected owners and reverse consumers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Record disk and target usage after native checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Retain dependency plan and real command output",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Verify generated projections when applicable",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        },
+        {
+          "id": 164502197871,
+          "name": "Hepta scoped native checks / shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Fetch exact base snapshot for native dependency planning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Reclaim unused SDKs and verify runner disk capacity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prepare native test prerequisites before compilation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run sudo install -m 0755 \"$(command -v dotslash)\" /usr/local/bin/dotslash",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Resolve verified V8 artifacts for affected host crates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Plan this shard before preparing owner inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Prepare actual Agentd qualification inputs for the selected shard",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11
+            },
+            {
+              "name": "Test this shard of the exact affected owners and reverse consumers",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Record disk and target usage after native checks",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Retain dependency plan and real command output",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Verify generated projections when applicable",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 15
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 30
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 31
+            }
+          ]
+        },
+        {
+          "id": 164502197880,
+          "name": "Hepta scoped native checks / shard 0",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Fetch exact base snapshot for native dependency planning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Reclaim unused SDKs and verify runner disk capacity",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prepare native test prerequisites before compilation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run sudo install -m 0755 \"$(command -v dotslash)\" /usr/local/bin/dotslash",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Resolve verified V8 artifacts for affected host crates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Plan this shard before preparing owner inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Prepare actual Agentd qualification inputs for the selected shard",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Test this shard of the exact affected owners and reverse consumers",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Record disk and target usage after native checks",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Retain dependency plan and real command output",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Verify generated projections when applicable",
+              "status": "pending",
+              "conclusion": null,
+              "number": 15
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "pending",
+              "conclusion": null,
+              "number": 30
+            }
+          ]
+        },
+        {
+          "id": 164502197898,
+          "name": "repo-checks / build-test",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify codex-rs Cargo manifests inherit workspace settings",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Test Cargo manifest migration boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify Hepta privileged caller closed set",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Verify codex-tui does not import codex-core directly",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Verify Bazel clippy flags match Cargo workspace lints",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Test Bazel wrapper regression suite",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Test macOS Bazelisk installer boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Test hosted runner disk boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Test Codex package builder",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Test standalone installer",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            },
+            {
+              "name": "Test macOS notarization",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Ensure root README.md contains only ASCII and certain Unicode code points",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Check root README ToC",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            },
+            {
+              "name": "Install uv",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Check formatting (run `just fmt` to fix)",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 21
+            },
+            {
+              "name": "Prettier (run `pnpm run format:fix` to fix)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 22
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            },
+            {
+              "name": "Post Install uv",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 43
+            },
+            {
+              "name": "Post Setup Node.js",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 44
+            },
+            {
+              "name": "Post Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 45
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 46
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 47
+            }
+          ]
+        },
+        {
+          "id": 164502197911,
+          "name": "rust-ci / Detect changed areas",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Fetch exact pull request comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test fast-feedback failure semantics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Detect changed paths (no external action)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        },
+        {
+          "id": 164502197913,
+          "name": "repo-checks / Native Hepta paths on ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 2
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test wrappers on the native host",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Test PowerShell installer contents on Windows",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Test host-native state and fleet roots",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 164502197918,
+          "name": "cargo-deny / cargo-deny",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Build EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run ./.github/actions/setup-ci-build",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Check tracked RustSec advisory policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run cargo-deny",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 7
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 164502197926,
+          "name": "Hepta contract gate / Validate canonical branch and contract metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Construct exact contract merge",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Validate branch policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Validate canonical contract and readiness documents",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 164502197949,
+          "name": "repo-checks / Native Hepta paths on xcode-27",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 164502197986,
+          "name": "repo-checks / Native Hepta paths on windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test wrappers on the native host",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Test PowerShell installer contents on Windows",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Test host-native state and fleet roots",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 164502198090,
+          "name": "sdk / sdks",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Install Linux bwrap build dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Set up Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Restore bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Build codex and code-mode host with Bazel",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Warm up Bazel-built SDK executables",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Install dependencies",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Build SDK packages",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Lint SDK packages",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Test SDK packages",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 15
+            },
+            {
+              "name": "Post Set up Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Post Setup Node.js",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            },
+            {
+              "name": "Post Setup pnpm",
+              "status": "pending",
+              "conclusion": null,
+              "number": 29
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "pending",
+              "conclusion": null,
+              "number": 30
+            }
+          ]
+        },
+        {
+          "id": 164502198115,
+          "name": "sdk / python-sdk",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Test Python SDK",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 164502198219,
+          "name": "Bazel / Verify release build on xcode-27 for aarch64-apple-darwin",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 164502198228,
+          "name": "Bazel / Bazel clippy on xcode-27 for aarch64-apple-darwin",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 164502198236,
+          "name": "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "bazel build --config=clippy lint targets",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 5
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 6
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 18
+            }
+          ]
+        },
+        {
+          "id": 164502198249,
+          "name": "Native Windows scope-lane WAL / windows-crash-tail",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Install pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Install pinned nextest",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Verify immutable checkout and Cargo graph",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Run native Windows scope-lane WAL recovery",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Check control-plane source formatting",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 9
+            },
+            {
+              "name": "Confirm checkout unchanged",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21
+            }
+          ]
+        },
+        {
+          "id": 164502198250,
+          "name": "Bazel / Verify release build on windows-latest for x86_64-pc-windows-msvc",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "bazel build verify-release-build targets",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 5
+            },
+            {
+              "name": "Verify Bazel builds bwrap",
+              "status": "pending",
+              "conclusion": null,
+              "number": 6
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 20
+            }
+          ]
+        },
+        {
+          "id": 164502198259,
+          "name": "Bazel / Verify release build on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "bazel build verify-release-build targets",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 5
+            },
+            {
+              "name": "Verify Bazel builds bwrap",
+              "status": "pending",
+              "conclusion": null,
+              "number": 6
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 19
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 20
+            }
+          ]
+        },
+        {
+          "id": 164502198290,
+          "name": "Bazel / Bazel clippy on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "bazel build --config=clippy lint targets",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 5
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 6
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 17
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 18
+            }
+          ]
+        },
+        {
+          "id": 164502198341,
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-musl",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Install native Linux test tools",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "bazel test //...",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Run Core, App Server, and Exec Server integration tests with native user namespaces",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            }
+          ]
+        },
+        {
+          "id": 164502198392,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 4/4",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "bazel test shard",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Report Windows loader fault modules",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            }
+          ]
+        },
+        {
+          "id": 164502198412,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 2/4",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "bazel test shard",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Report Windows loader fault modules",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            }
+          ]
+        },
+        {
+          "id": 164502198422,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 1/4",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "bazel test shard",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Report Windows loader fault modules",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            }
+          ]
+        },
+        {
+          "id": 164502198437,
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Install native Linux test tools",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "bazel test //...",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Run Core, App Server, and Exec Server integration tests with native user namespaces",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            }
+          ]
+        },
+        {
+          "id": 164502198454,
+          "name": "Bazel / Bazel test on macos-15-intel for x86_64-apple-darwin",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 5
+            },
+            {
+              "name": "Install native Linux test tools",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "bazel test //...",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Run Core, App Server, and Exec Server integration tests with native user namespaces",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Save bazel repository cache",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            }
+          ]
+        },
+        {
+          "id": 164502198472,
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 53122278184,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Enable Git long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 4
+            },
+            {
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "bazel test shard",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Report Windows loader fault modules",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Capture unverified MODULE.bazel.lock evidence",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Capture existing Bazel test logs and XML",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Upload Bazel execution logs",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Check for a clean worktree",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Post Prepare Bazel CI",
+              "status": "pending",
+              "conclusion": null,
+              "number": 23
+            },
+            {
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "pending",
+              "conclusion": null,
+              "number": 24
+            }
+          ]
+        }
+      ]
+    },
+    "pr8937_b38_step_observation": {
+      "observed_utc": "2027-01-01 10:32:42 UTC",
+      "architecture_source_job": 164500088402,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Check out exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Freeze pull-request base from the exact event merge",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Fetch exact qualification history",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Prospective merge identity regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify GitHub prospective merge ref matches this exact candidate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Construct the canonical prospective merge",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Bind tested identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Select exact-tree native execution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Select affected architecture boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Test execution-record rejection and retained diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Repository-control rejection regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Prepare native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Expose DotSlash for existing integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Resolve verified V8 artifacts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Verify Cargo lock resolution and print exact resolver drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Inference owner regressions and streaming digest",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Durable operation and external-effect recovery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Module lifecycle generations and migration rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Objective and prompt policy convergence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Converged authority and browser semantics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Selected-artifact adoption and explicit rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Compiled service lifecycle and actual process restart",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 25
+        },
+        {
+          "name": "Derived-view drift",
+          "status": "pending",
+          "conclusion": null,
+          "number": 26
+        },
+        {
+          "name": "Retain advisory candidate Git transport observation",
+          "status": "pending",
+          "conclusion": null,
+          "number": 27
+        },
+        {
+          "name": "Verify unchanged reviewed source",
+          "status": "pending",
+          "conclusion": null,
+          "number": 28
+        },
+        {
+          "name": "Retain exact source input on failure for reproducible diagnosis",
+          "status": "pending",
+          "conclusion": null,
+          "number": 29
+        },
+        {
+          "name": "Retain command records and bounded stdout stderr",
+          "status": "pending",
+          "conclusion": null,
+          "number": 30
+        },
+        {
+          "name": "Post Check out exact candidate",
+          "status": "pending",
+          "conclusion": null,
+          "number": 60
+        }
+      ],
+      "native_shard0_job": 164502197880,
+      "native_shard0_steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout exact candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Fetch exact base snapshot for native dependency planning",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Reclaim unused SDKs and verify runner disk capacity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Prepare native test prerequisites before compilation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run sudo install -m 0755 \"$(command -v dotslash)\" /usr/local/bin/dotslash",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Resolve verified V8 artifacts for affected host crates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Plan this shard before preparing owner inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Prepare actual Agentd qualification inputs for the selected shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Test this shard of the exact affected owners and reverse consumers",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 12
+        },
+        {
+          "name": "Record disk and target usage after native checks",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13
+        },
+        {
+          "name": "Retain dependency plan and real command output",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14
+        },
+        {
+          "name": "Verify generated projections when applicable",
+          "status": "pending",
+          "conclusion": null,
+          "number": 15
+        },
+        {
+          "name": "Post Checkout exact candidate",
+          "status": "pending",
+          "conclusion": null,
+          "number": 30
+        }
+      ],
+      "complete_job_success_claimed": false
+    },
+    "codespell_remaining001": {
+      "state": "SOURCE_REVIEW_AND_LIMITED_VALIDATION_PASS_PENDING_BATCH",
+      "handoff": "79d121740bac8dc41582295f9a2b5f64ac891b4d",
+      "candidate": "aa3f1ac5a5f6dcc4706ee649a5acf7621b5da7c7",
+      "new_paths": 8,
+      "deleted_uncompressed_paths": 3,
+      "original_log_bytes_preserved": 256610,
+      "tests_before_fmt": 35,
+      "new_test_methods": 6,
+      "skip": 0,
+      "limited_scan_paths": 135,
+      "raw_scan_exit": 65,
+      "actual_expected_diagnostics": 428,
+      "actual_warning_pairs": 13,
+      "full_repo_scan": false,
+      "format_exit": 0,
+      "tests_after_format": 0,
+      "root_review": "ad95933d55ad05bc1fc047d3f3ed0d7f7358398d",
+      "all_ci_passed": false
+    },
+    "zbus_update002": {
+      "state": "CARGO_UPDATE_EXIT0_BAZEL_PENDING",
+      "cargo_job": "1a2d0c4f58d-5600-2ec",
+      "cargo_exit": 0,
+      "cargo_wall_seconds": 520.4709062576294,
+      "cargo_lock_blob": "1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5",
+      "cargo_lock_bytes": 426623,
+      "manifests_changed": 0,
+      "version_after": "6.12.0",
+      "same_identity_dependency_edges_changed_packages": 13,
+      "bazel_job": "1a2d0d0b61f-5600-3a3",
+      "bazel_success_claimed": false,
+      "new_native_project_tests": 0,
+      "checkpoint_blob": "be113a784a120576eac5c2c6bcf886740f5dc0e4"
+    },
+    "pr8937_b38_architecture_source": {
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "workflow_run_id": 53122278111,
+      "job_id": 164500088402,
+      "conclusion": "success",
+      "completed_at": "2027-01-01T10:40:43Z",
+      "original_log_blob": "696224023c6c014630698a16712e57992490dd09",
+      "original_log_bytes": 1413690,
+      "log_command_records": 32,
+      "observed_passed_test_invocations_sum": 1103,
+      "failed_test_invocations_sum": 0,
+      "counts_are_invocations_not_deduplicated_test_names": true,
+      "before_after_clean": true,
+      "qualification_transferred_to_pending_repairs": false,
+      "artifact_id": 18395109990
+    },
+    "hia_current_binding_dag_peer": {
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "complete_blob": "748b6b6f196e4c0f22b2f01e6745e7696a19e844",
+      "current_inventories": 74,
+      "projection_nodes": 8,
+      "derived_nodes": 82,
+      "toolchain_modules": 189,
+      "direct_hits_estimate": 47,
+      "transitive_estimate": 55,
+      "actual_changed_paths": null,
+      "cycle_nodes": 0,
+      "generator_execution_by_peer": 0,
+      "whole_batch_atomicity": false,
+      "historical_qualification_transferred": false
+    },
+    "pr8937_ci_original80bcd_observation": {
+      "time": "2027-01-01 09:18:29 UTC",
+      "runs": [
+        {
+          "id": 53115734838,
+          "name": "HIA native owners",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+          "run_attempt": 1,
+          "updated_at": "2027-01-01T08:53:29Z",
+          "event": "pull_request"
+        },
+        {
+          "id": 53115734947,
+          "name": "blocking-ci",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+          "run_attempt": 1,
+          "updated_at": "2027-01-01T08:53:29Z",
+          "event": "pull_request"
+        },
+        {
+          "id": 53115734878,
+          "name": "Hepta architecture convergence",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+          "run_attempt": 1,
+          "updated_at": "2027-01-01T08:53:29Z",
+          "event": "pull_request"
+        },
+        {
+          "id": 53115734855,
+          "name": "Hepta typed YAML lockfile reconciliation (research only)",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+          "run_attempt": 1,
+          "updated_at": "2027-01-01T08:53:29Z",
+          "event": "pull_request"
+        },
+        {
+          "id": 53115734904,
+          "name": "v8-canary",
+          "status": "in_progress",
+          "conclusion": null,
+          "head_sha": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+          "run_attempt": 1,
+          "updated_at": "2027-01-01T09:15:05Z",
+          "event": "pull_request"
+        }
+      ]
     }
   },
   "general_bp_replacement_proved": false,
@@ -120,8 +3624,112 @@
   "teacher_disabled_natural_task_qualification": false,
   "publication": {
     "branch": "feature/hepta-decentral-learning-20261231-ed6d",
-    "prior_head": "1a10d672ae324905c734de6e0f1aa9ece1b2e185",
+    "prior_head": "c840f50616ed5045290a6b5c0daf3e498cd86868",
     "force": false,
-    "other_branches_modified": false
-  }
+    "main_or_hia_branches_modified": false,
+    "stage": "V18_PROGRESS_PUBLICATION_BEFORE_DEPENDENCY_FORMAT_BINDING_BATCH"
+  },
+  "new_theory": {
+    "cell_budget": {
+      "blob": "878826a3ffa6e73485c1d4100dd733fc70528134",
+      "peer": "18d13e97077c785fb6265a3cdc8317516b7343e7",
+      "finite_control_plan_executed": false
+    },
+    "phase_ctmc_em": {
+      "blob": "d16484d9ce46c05a8b12d5d7a78d49e7e337673b",
+      "peer": "4b5f5a5f924f04549b21fe549a691531e924d268",
+      "implementation_runs": 0,
+      "old_hmm_qualification_inherited": false,
+      "full_float_machine_error_proof": false,
+      "final_delta_peer": "64ba95b52fe558aba738007f17fcd86d194e326b"
+    },
+    "stream_q16": {
+      "blob": "b741a05d3cb8179c218ac665cb726f7211a05683",
+      "execution_frozen_theory": "1e595874635ba26c35435fd1f9a6cea0245fe3c2",
+      "production_global_trial_ledger_implemented": false
+    }
+  },
+  "twenty_hour_observation": {
+    "schema": "hepta.r2.active-interval-observation.v1",
+    "task_started_utc": "2026-12-31 13:33:04 UTC",
+    "observed_utc": "2027-01-01 09:33:07 UTC",
+    "elapsed_wall_seconds": 72003,
+    "twenty_hour_threshold_seconds": 72000,
+    "threshold_reached": true,
+    "scheduled_continuation_tasks_created": 0,
+    "interpretation": "Observed task wall-clock interval; not CPU time and not a padded experiment.",
+    "all_blockers_closed": false
+  },
+  "latest_main650_phase_ci": {
+    "run": 53121079421,
+    "job": 164496271149,
+    "artifact": 18394701141,
+    "artifact_sha256": "f2f68d5758824fcabed63826d832850f81eea29ef806d82277d6676d091e1c6c",
+    "targeted_pass": 1,
+    "crate_pass": 507,
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "final_bytes_tested": false,
+    "review_blob": "d15e56f208c06e21dadb3faf87bee498e3a42ac7"
+  },
+  "latest_main650_pft_review": {
+    "files": 49,
+    "bytes": 344593,
+    "new_science_runs": 0,
+    "existing_exact_checks": 174,
+    "existing_phase_hybrid": 7,
+    "existing_phase_flow": 3384,
+    "gradient_max_abs": 8.193445921733655e-13,
+    "review_blob": "d92016fa34462651e6af607f44b79007a7c3b1fa"
+  },
+  "pouw_normalized_dyadic": {
+    "theory_blob": "5375b477e68ea1e8ea4c1379641544a83a0e5b71",
+    "peer_blob": "aa4ebc20382a5d241b171f9ec84fc07de1e8f2f3",
+    "qualification": "THEORY_REVIEWED_IMPLEMENTATION_PENDING",
+    "scientific_runs": 0,
+    "hia_runs": 0,
+    "vm_native_runs": 0,
+    "state": "FINITE_PRIMARY_AND_INDEPENDENT_REFERENCE_PASSED",
+    "actual_blob": "098caf04cfe9250244ef38bd04e6adddaeb4159a",
+    "source_blob": "ae48c9b8666192f7f97430aed05ff3e5195d4800",
+    "new_scientific_dispatches": 1,
+    "exit_code": 0,
+    "external_wall_seconds": 0.896553667,
+    "primary_groups": 8,
+    "primary_checks": 1157,
+    "primary_expected_refusals": 47,
+    "reference_groups": 7,
+    "reference_checks": 29218,
+    "reference_expected_refusals": 15,
+    "actual_streams": 8,
+    "stream_observations_consumed": 356,
+    "negative49_recovery_first_hit": 141,
+    "positive_t1_first_hit": 10,
+    "positive_t64_first_hit": 21,
+    "half_factor_256_final": {
+      "m": 134217728,
+      "e": -283,
+      "zero": false
+    },
+    "new_power_samples": 0,
+    "new_native_or_hia": 0,
+    "new_model_calls": 0,
+    "new_owner_or_payment_calls": 0,
+    "library_id": "libfile_fde3_f-e8a6cf325b8c8191902aabc86d85cd30_8da960a3c0b48191a74898256d846263",
+    "root_readback_blob": "29496e7d17c296633063d90343965f8f7fff69f4",
+    "original_custody_blob": "0f85c9a32a95a31410f1081c4c0f58d7bdabe845",
+    "final_report_blob": "30b0194e8280fc2e0c215581cc7f8581da83412b",
+    "postrun_readonly_record_checks": 1399
+  },
+  "final_report_independent_review": {
+    "blob": "0570acee9eaf7c296aa9ca09b4157d83f067e20c",
+    "fixes_applied": [
+      "strictly positive costs and variances",
+      "floor(C) integer budget and interior feasibility",
+      "common invariant complete product domain and same weighted norm",
+      "Taylor terms zero through 32 inclusive"
+    ],
+    "scientific_reruns": 0
+  },
+  "elapsed_wall_seconds": 76789
 }

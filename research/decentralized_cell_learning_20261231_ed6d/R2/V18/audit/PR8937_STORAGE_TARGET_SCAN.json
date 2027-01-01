@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.pr8937.compressed-delivery-targeted-scan.review.v1",
+  "result": "PASS_LIMITED_SCAN",
+  "scanner_calls": 1,
+  "selected_paths": [
+    "research/source_score_composition_20270101_ed6d/FINAL_SOURCE_BUNDLE.json.gz",
+    "research/source_score_composition_20270101_ed6d/README_ZH.md"
+  ],
+  "actual_exit_code": 0,
+  "actual_wall_ns": 1420830535,
+  "reported_spelling_findings": 0,
+  "reported_encoding_diagnostics": 0,
+  "source_inputs_unchanged": true,
+  "fixture_inputs_unchanged": true,
+  "configuration_unchanged": true,
+  "raw_evidence_directory": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_ci_repairs/target_scan001",
+  "original_evidence": {
+    "REQUEST.json": {
+      "bytes": 2230,
+      "sha256": "fc832a4a7e00565831b4d08b90f048f37dded6119edce42a939c0ed4d2cd24de",
+      "git_blob": "02cc24d946a09e00e5d4b34c0a3d105f880b2c80",
+      "content": "{\n  \"argv\": [\n    \"/workspace/scratch/ed6d7ac40131/recovery/pr8937_codespell_fix001/env/bin/python\",\n    \"-I\",\n    \"-B\",\n    \"-m\",\n    \"codespell_lib\",\n    \"--count\",\n    \"--ignore-words\",\n    \".codespellignore\",\n    \"--skip\",\n    \"./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704\",\n    \"research/source_score_composition_20270101_ed6d/FINAL_SOURCE_BUNDLE.json.gz\",\n    \"research/source_score_composition_20270101_ed6d/README_ZH.md\"\n  ],\n  \"cwd\": \"/workspace/scratch/ed6d7ac40131/recovery/pr8937_ci_repairs/target_scan001/fixture\",\n  \"version_argv\": [\n    \"/workspace/scratch/ed6d7ac40131/recovery/pr8937_codespell_fix001/env/bin/python\",\n    \"-I\",\n    \"-B\",\n    \"-m\",\n    \"codespell_lib\",\n    \"--version\"\n  ],\n  \"inputs_before\": {\n    \"research/source_score_composition_20270101_ed6d/FINAL_SOURCE_BUNDLE.json.gz\": {\n      \"bytes\": 134918,\n      \"sha256\": \"b6c7b56162cf96a6516b665724ca08d062c804944316f1442214f9de8648ea86\",\n      \"git_blob\": \"d6b69b4485e72b032a838da45707c684af21f227\"\n    },\n    \"research/source_score_composition_20270101_ed6d/README_ZH.md\": {\n      \"bytes\": 5045,\n      \"sha256\": \"55708dc150076ffc01e32a8e0da8377e2c9128a03249a3f76a7bed066729d68a\",\n      \"git_blob\": \"ce2d7c45f07e98c7693042ea4e433667931b2d00\"\n    }\n  },\n  \"configuration_before\": {\n    \".codespellrc\": {\n      \"bytes\": 1492,\n      \"sha256\": \"cf106408c226153db5c848949e8be1989e7f9a62dc1a3f9a7cfb752f8c0f418e\",\n      \"git_blob\": \"93e11ad4de5e6101c298abea6cb424a162414eac\"\n    },\n    \".codespellignore\": {\n      \"bytes\": 78,\n      \"sha256\": \"f9f6383f6f15cfb48c2b230afbcec3126f3dae48baf4b04977b981282431187b\",\n      \"git_blob\": \"f9df6d14f1031619e19ed04b4418236e5769a64f\"\n    },\n    \".codespell-exclude-lines\": {\n      \"bytes\": 182661,\n      \"sha256\": \"05fb8cafd7cba1b9d8b19111b81dd4a0f1a4eeeaa2eef01cceea59a53b4520b5\",\n      \"git_blob\": \"d9601b19f4cf19fbe1990f71727eb4e68948e6ff\"\n    }\n  },\n  \"source_only_fixture\": true,\n  \"full_repository_scan\": false\n}\n"
+    },
+    "RESULT.json": {
+      "bytes": 1255,
+      "sha256": "891ba662a9c86567774fe6a2c8244997d2a139d252106e15903db1a8c1986316",
+      "git_blob": "5bdb124c7b22766e9d0c56582a6c2a58a6bc4660",
+      "content": "{\n  \"schema\": \"hepta.pr8937.compressed-delivery-targeted-codespell.v1\",\n  \"scanner_version\": \"2.4.3\",\n  \"exit_code\": 0,\n  \"wall_ns\": 1420830535,\n  \"stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n  },\n  \"stderr\": {\n    \"bytes\": 2,\n    \"sha256\": \"9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa\",\n    \"git_blob\": \"573541ac9702dd3969c9bc859d2b91ec1f7e6e56\"\n  },\n  \"stdout_text\": \"\",\n  \"stderr_text\": \"0\\n\",\n  \"source_inputs_unchanged\": true,\n  \"fixture_inputs_unchanged\": true,\n  \"configuration_unchanged\": true,\n  \"inputs_after\": {\n    \"research/source_score_composition_20270101_ed6d/FINAL_SOURCE_BUNDLE.json.gz\": {\n      \"bytes\": 134918,\n      \"sha256\": \"b6c7b56162cf96a6516b665724ca08d062c804944316f1442214f9de8648ea86\",\n      \"git_blob\": \"d6b69b4485e72b032a838da45707c684af21f227\"\n    },\n    \"research/source_score_composition_20270101_ed6d/README_ZH.md\": {\n      \"bytes\": 5045,\n      \"sha256\": \"55708dc150076ffc01e32a8e0da8377e2c9128a03249a3f76a7bed066729d68a\",\n      \"git_blob\": \"ce2d7c45f07e98c7693042ea4e433667931b2d00\"\n    }\n  },\n  \"full_repository_scan\": false,\n  \"scans_executed\": 1,\n  \"files_selected\": 2\n}\n"
+    },
+    "VERSION.stdout": {
+      "bytes": 6,
+      "sha256": "e4cf0f13257be2accc4bcb9613548624c13b7f1857229ed43e967fce34171b9a",
+      "git_blob": "35cee72dcbf498e180718336516112fda9d8b3c8",
+      "content": "2.4.3\n"
+    },
+    "VERSION.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    },
+    "SCAN.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    },
+    "SCAN.stderr": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "content": "0\n"
+    }
+  },
+  "gzip_scope": {
+    "first_1024_contains_nul": true,
+    "first_nul_offset_in_first_1024": 3,
+    "scanner_source": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_codespell_fix001/env/lib/python3.12/site-packages/codespell_lib/_codespell.py",
+    "scanner_source_identity": {
+      "bytes": 51447,
+      "sha256": "c7d51df2fad3ea830080abb9d9bd258a24c4375b5913a948db5fe816e1409821",
+      "git_blob": "994c5c4a662950b9eaf51ae2fb1ca2831d7dc59d"
+    },
+    "source_anchors": {
+      "803-806": "is_text_file reads the first 1024 bytes and returns false if a NUL is present.",
+      "1204-1215": "parse_file returns without text decoding for a binary file.",
+      "596-614": "default quiet_level is 34; bit 2 suppresses binary-file warnings, while bit 1 for encoding warnings is unset."
+    },
+    "decompressed_json_scanned": false,
+    "explanation": "The exact gzip is classified as binary under the unchanged Codespell 2.4.3 implementation. No added skip or allowlist is used. An exit of zero with no encoding warning is not qualification of the decompressed JSON text."
+  },
+  "full_repository_scan": false,
+  "tests_reexecuted": false,
+  "config_or_skip_changes": false,
+  "ref_changes": false,
+  "scan_reexecuted_for_review": false
+}

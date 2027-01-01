@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.n2b59.readiness-and-custody.status.v2",
+  "observed_at": "2027-01-01 09:05:17 UTC",
+  "originalGate": {
+    "job": "1a2d045d597-17916-bb2",
+    "terminal": "failed",
+    "actual": 798,
+    "passed": 795,
+    "failed": 3,
+    "skipped": 2,
+    "immutableCore": "37736acaf36ecf361d7c77fb1a92b5d220190bb3"
+  },
+  "diagnostic": {
+    "key": "hepta-n2b59-readiness-diagnostic001-ed6d",
+    "source": "c94a709b3487ff68a77c63a7b8e377bf996319c5",
+    "runnerBundle": "b8a3d3a133f60afe5626f0b1ca5e638ae9f9e4ab",
+    "status": "UNKNOWN",
+    "job_id": null,
+    "launch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    },
+    "single_controller_local_lookup": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.process_list_page`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    },
+    "repeat_launches": 0,
+    "confirmed_native_started": null,
+    "confirmed_test_outcome": null
+  },
+  "originalEvidenceArchive": {
+    "key": "hepta-n2b59-ed6d-gate001-custody001",
+    "knownJob": "1a2d0724e49-17916-d2b",
+    "scope": "copy/archive only",
+    "status": "UNKNOWN_after_status_read_and_binary_read_tool_timeouts",
+    "new_builds_or_tests": 0,
+    "repeat_launches": 0,
+    "read_attempts": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/h.process_status`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+            }
+          ],
+          "isError": true
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/h.process_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+            }
+          ],
+          "isError": true
+        }
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.binary_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+          }
+        ],
+        "isError": true
+      }
+    ]
+  },
+  "independentFixtureCandidate": {
+    "blob": "fa9f7a7b23e2d42fd39b918ac08004d50f09fe9a",
+    "status": "source_only_not_applied",
+    "observed_original_long_path": false,
+    "compile_calls": 0,
+    "test_calls": 0
+  }
+}

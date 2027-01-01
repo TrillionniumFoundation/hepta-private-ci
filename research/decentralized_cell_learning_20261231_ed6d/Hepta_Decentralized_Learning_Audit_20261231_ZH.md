@@ -1,6 +1,6 @@
 # Hepta 去中心化轨迹学习、Neural Circuit 与 PoUW：双仓审计和实际推进
 
-R2 / V17 工作版。固定审计基线：Hepta main c35d156a427628d229815809c625285c86841741；Trillionnium-Chain main 660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点及后续运行以 R2/CURRENT_STATUS.json 为准。
+R2 / V18。最新完整清单固定到 Hepta main 65034801a8272cc693b9fe8046a85ed397252dda；当前集成候选的固定基线仍为 c35d156a427628d229815809c625285c86841741。Trillionnium-Chain main 为 660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点、审读范围和运行状态以 R2/CURRENT_STATUS.json 为准。
 
 ## 1. 结论
 
@@ -14,21 +14,20 @@ R2 / V17 工作版。固定审计基线：Hepta main c35d156a427628d229815809c62
 
 ### 2.1 Hepta 全路径重建
 
-本轮从旧基线继续重建到固定 c35，避免把 GitHub compare 的截断文件表当全仓。
+本轮依次闭合c35、7026，并继续重建2027-01-01 09:50:26 UTC固定观察到的main650全部路径与对象身份，未把GitHub compare的截断文件表当全仓。
 
-| 对象 | c35 结果 |
-| --- | ---: |
-| 非根条目 | 60,945 |
-| blob 路径 | 52,348 |
-| tree 路径含根 | 8,598 |
-| 唯一 tree 对象 | 7,124 |
-| 逻辑 blob 总字节 | 1,250,580,076 |
-| 相对 1510 基线变化的 blob 路径 | 7,384 |
-| 新增 / 修改 / 删除 blob 路径 | 5,609 / 814 / 961 |
-| 全类型变化路径 | 8,579 |
-| 完整 tree 身份不匹配 | 0 |
+| 对象 | 固定 c35 | 完整 7026 | 最新固定 main650 |
+| --- | ---: | ---: | ---: |
+| 非根条目 | 60,945 | 62,436 | 62,640 |
+| blob 路径 | 52,348 | 53,538 | 53,707 |
+| tree 路径含根 | 8,598 | 8,899 | 8,934 |
+| 唯一 tree 对象 | 7,124 | 7,200 | 7,234 |
+| 逻辑 blob 总字节 | 1,250,580,076 | 1,292,231,137 | 1,294,571,039 |
+| 完整 tree 身份不匹配 | 0 | 0 | 0 |
 
-本次核对了 733 个新增 tree 与既有缓存的完整对象身份。完整清单、重建程序、原 API 数据及所选源文件已保存于 Hepta_C35_Metadata_And_Selected_Sources_20270101.zip。以上是完整路径和对象身份审计，不是对 12.5 亿字节逐行进行语义证明。08:44:26 UTC 另观察到后续 main 0faf5f2713a1fa845a246a5730f6d2c406752b36；它与本次完整 c35 身份和语义范围分开记录。
+c35 相对 1510 的 blob 变化为 7,384（新增5,609、修改814、删除961）。7026 相对 c35 的完整变化为1,531条路径，其中blob变化1,208（新增1,190、修改18、删除0）；变更分布为codex-rs 14、docs 1、research 1,015、tools 178。99个新tree对象和8,598条既有tree路径重新计算身份；无truncation或未展开tree。
+
+完整清单、重建程序、原API、8899项tree核验、差异及metadata程序的一次路径错误和修正终态已保存于 Hepta_C35_to_7026_Complete_Metadata_20270101.zip；metadata重建不是科学运行。以上是完整路径和对象身份审计，不是对12.9亿字节逐行进行语义证明。后继c163及main650另按完整增量审查：7026→650为235条全部路径变化、186个blob变化（169新增、17修改、0删除），49个新tree及最终8934条tree路径全部重建一致。186份后像2736791B、17份前像和五个变更压缩包的全部成员均已取回核验；7026→650增量没有改动codex-rs。前一段c35→7026的14份Rust变化均属于hepta-neuron的PhaseBelief owner/clone/journal/recovery相关实现；其内容审读与c35集成资格分开记录。见[7026完整清单回执](R2/V18/audit/LATEST_7026_COMPLETE_METADATA_RECEIPT.json)。
 
 根代理另外全文读了 26 份 Cell role 源文件/清单/测试，三个 Circuit 实现文件，以及当前关键集成接缝。17 份研究文档完整取得；已区分全文审阅、局部章节审阅和仅保全。仓内“199 模块审计”文档绑定历史 7ef 基线；作者的阅读计数不能充当本次根代理已逐行阅读 199 模块的证据。详见 [c35 源码审计](R2/V17/audit/C35_SOURCE_AUDIT_ZH.md)。
 
@@ -44,11 +43,40 @@ R2 / V17 工作版。固定审计基线：Hepta main c35d156a427628d229815809c62
 
 Circuit V2 当前有界、顺序推进单个后继：256 节点、1024 边、64 端口、1024 轮、65536 激活等边界。预算耗尽保证拒绝或停止资源消耗，不等于数学收敛或任务成功。不同 owner ID 不能单独证明独立运营商。
 
+最新7026的14份Rust变化已由子代理全文审读，保留7个c35前像，共21份原件253857B；root逐件核对身份，并全文读phase_belief_cell、phase_belief_clone和cell_journal_phase_clone三个生产文件31688B。新增的是双传感器、四相Erlang-2后验owner与真实journal/witness恢复，17个F32参数、完整四项F64后验、整数时钟和只读forecast。
+
+双子shadow clone必须从live writable owner的当前witnessed checkpoint准备；恰好两个同agent/run/principal目标，generation加1，但numeric/model/runtime/clock不变，保留父后验、sequence和观测时间。它不切断父owner、不产生新观测、也不授权权重发布。复制后验不能计为两份独立训练数据。
+
+新Rust的sum tolerance仍为1e−12，属于不同算法/模块；没有公开Checkpoint注入入口，不能把假设可构造的超质量状态写成已复现外部漏洞，也不能借用另一Python/native的64eps修复资格。保存的503/506上游门有自己的源码和格式后边界，不计作本轮最新main的新执行。完整范围见[7026源码审阅](R2/V18/audit/PHASE_BELIEF_7026_REVIEW_ZH.md)和[21原件](R2/V18/audit/PHASE_BELIEF_7026_COMPLETE_SOURCES.json)。
+
+
+### 2.2.1 main650的最新研究增量
+
+最新186变更包含Cell研究39份、HCSN研究19份、PFT研究49份、Gamma工具4份、R19工具74份及一个新workflow。根全文读13份关键文档/源码、完整审两个物理时钟文件的修改hunk；独立代理另审PFT与Cell/Gamma/HIA分支。完整取得内容与对象核验不等于每个blob均已完成语义证明。
+
+新增的单事件rate_edit在已知物理律、固定初态、计数支持{0,1}及内部目标m下直接提出κ=λ[log p−log s+log(1−m)−log m]，不用迭代；仍是owner_committed=false的局部研究提案。仓内原21案/753检查与本次原件读取分开，公开118成员包中的两份元数据是事后公开版本，不能冒充原执行冻结输入。
+
+R19的两个物理释放边界修复用已存F64数的Fraction精确差分类，避免舍入制造虚假reset原子；保留后续F64时间近似。已保存的299/341有限检查不自动覆盖旧全域资格，resolved-tiny窗口仍有明确20%近似差的结构性边界。
+
+Gamma CLI v2新增严格九bool门与来源/进程退出合同；13子进程工程控制没有重执行原6708数值比较，默认正向科学加载路径仍待实际资格。Gaussian HIA pairwise R1是完整16函数源码候选及静态预算，正式compiler/VM/native计数仍0；它不能借原标量/计数内核的运行成绩。
+
+新Phase跨进程workflow的实际run53121079421/job164496271149已于09:53:17 UTC成功。原110927B artifact和42件634115B内容全部读回；定向1 passed/507 skipped，完整crate507 passed/1 skipped，随后fix/fmt exit0。两次同一合成case各有不同producer/consumer PID，before/after、4份replay及后继sequence=4逐项一致。固定d10与650生产codex-rs树相同，覆盖正常退出后同平台、同二进制的跨进程恢复；最终格式化fixture由15447B到17748B且final_bytes_tested=false，未重测。该资格不自动覆盖crash、跨权重迁移或Agentd采用。见[最新原CI与Cell独审](R2/V18/audit/MAIN650_HEPTA_INDEPENDENT_REVIEW_ZH.md)。
+
+PFT本次49件344593B已独立全文审阅，确定性单事件的盐跃矩阵、参数跳变、运行/junction成本与反向伴随符号一致。原有理控制18组174/174通过；实际Phase4桥接7条hybrid、16次DOP853、3384次flow，16维前向/反向最大差8.193445921733655e-13，3个冻结有限差分方向约1.84e-10、2.42e-10、1.06e-9。完整子进程wall22.7551秒、CPU19.9291秒，外层完整生命周期仍null。这补齐事件敏感度接口，仍用Dual与伴随，没有优化迭代、实际权重更新或同精度BP成本对照。guard恰为零来自z0坐标终点，不是轨迹/事件时间误差为零。见[49件独立审阅](R2/V18/audit/MAIN650_PFT_INDEPENDENT_REVIEW_ZH.md)。
+
+跨参数分化合同明确：追溯改模须有足够历史重放或可证明的充分统计量运输；复制父p4和更换generation不自动成立。
+
+见[main650完整增量审阅](R2/V18/audit/MAIN650_ROOT_LATEST_REVIEW_ZH.md)及[完整清单与原件回执](R2/V18/audit/LATEST650_COMPLETE_METADATA_RECEIPT.json)。这些主干新增结果与本轮下节的新执行分别记账。
+
 ### 2.3 Trillionnium-Chain
 
-固定 main 660e56d 的 C32 合法本地源已有 44/44 源身份、242/242 边界、fmt/graph 门记录。原 metadata 唯一请求仍 UNKNOWN，未取得 job ID，不能换 key 重新派发后把两者混为一件成功请求。
+固定 main 660e56d 的完整树覆盖41,872个blob路径、逻辑3,981,513,006字节；另一个固定ee994分支覆盖42,715个blob路径、逻辑4,053,849,903字节。两份精确库存已从R2 Checkpoint v7原压缩包恢复，原member身份与库文件SHA一致；独立重建main 4,538个、历史分支4,657个tree路径全部0 mismatch，并比对真实Git commit/root。保存的424/435次非截断查询是原库存记录，未冒称本次重新执行这些查询。见[独立完整树复核](R2/V18/audit/CHAIN_COMPLETE_INVENTORIES_INDEPENDENT_READBACK.json)。这是对象清单覆盖，不是4GB源码的全部语义证明。C29/C30/C32相关源、真实门与关键接口另有具体审读和原件范围。
 
-**16 worker、4 秒目标仍是 HOLD_NO_GO。** 多运营商权重保管、发现、按需加载、授权/撤销、真实 Hepta 消费、后继采用与结算尚需在同一实际链路闭合。现有接口和局部数值通过不能替代端到端资格。当前研究继续在既有共识和成熟密码库边界内做功能、恢复、资源与互操作验证。
+C32合法本地源有44/44源身份、242/242边界及fmt/graph门的既有记录；此次最终回收没有找回后续44/242的全部原日志，原18新增与24回归的完整原件不能替代它们。原metadata唯一请求仍UNKNOWN、未取得job ID，没有重派或把旧门搬到新提交。
+
+本轮Chain源码已正常推送为[draft PR1120](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)，head720d318ed183b0fd8cc5da7d19731a9f8021a954，base是fix/chain-owned-paired-readback-v12-20261227@7036395693dc3d8512d6fe15b41281c0254c8afe，而非main。保留C30同编码器Q24、prospective provenance及34+44实际门的各自身份；不把旧57项资格冒充新提交验证。
+
+**16 worker、4秒目标仍是HOLD_NO_GO。** 当前原配置仍为18个null参数、13个open义务、production_activation=false；原disabled压力组PUBLIC_REQUEST_DEADLINE、确认0。enabled和disabled来自不同CI VM，不能据此声称observer提速。完整[C30/C32与压力专属审计](R2/V18/CHAIN_FINAL_AUDIT_ZH.md)及其原件包已保存。 多运营商权重保管、发现、按需加载、授权/撤销、真实Hepta消费、后继采用与结算尚需在同一实际链路闭合。现有接口和局部数值通过不能替代端到端资格。当前研究在既有共识和成熟密码库边界内做功能、恢复、资源与互操作验证。
 
 ## 3. 本轮新增的实验
 
@@ -102,6 +130,20 @@ EM 相对 BP 的配对 NLL 差约 -1.8663e-5、-9.3527e-5；64 对中改善/退�
 
 旧统计仅用于产生候选；实际采用时冻结 current parent，按明确目标和新评价判断，并通过 CAS 串行采用。见[异步 EM](R2/V17/theory/ASYNC_CELL_EM_ACCEPTANCE_ZH.md)、[精确控制](R2/V17/actual/ASYNC_EM_CONTROL001_COMPLETE.json)。
 
+### 3.4 最新四相PhaseBelief：专用EM及正算子误差界
+
+在固定四循环CTMC、同一跳转速率λ、外生观测时刻及可忽略缺失机制下，令w_k(a)=P(Poisson(a) mod4=k)、a=λΔ。已推得
+\[
+E[N\mid i,j]=a\,w_{j-i-1}(a)/w_{j-i}(a),
+\]
+下标按mod4。按全序列端点平滑后验加权得到期望总跳转数，连续M步为λ_new=clip(E N/ΣΔ)；每个传感器的对称错误率由后验加权错误数/非缺失观测数更新，无观测或无间隔的项保持。
+
+当前F32发射对转为F64后要求严格互补，实际合法ε是j/2^24网格。离散M步应比较连续最优两侧的合法邻点并保留旧值；任意舍入不能直接继承EM单调性。速率也需按实际F32可表示集合处理。这是新四相模型的推导，未冒用旧两状态EM003的运行成绩。
+
+另给出理想四循环转移分量到均匀分布的偏差≤0.5e^{-a}+0.25e^{-2a}；a≥40时小于2^{-56}。正Taylor保留n=0,…,32的全部项、b≤0.5、至多7次卷积平方的纯截断L1误差保守小于2^{-96}。机器舍入误差、源码的均匀cutoff与精确模型差异分开；实际Rust目标仍必须对真实parent/candidate重评。
+
+完整证明见[Phase CTMC EM与误差界](R2/V18/theory/PHASE_BELIEF_CTMC_EM_AND_NUMERIC_BOUNDS_ZH.md)。这是新增理论和源码对照，专用新E步/M步、Rust/HIA资格及自然任务验证尚未执行。
+
 ## 4. PoUW：从“训练发生”到“可验证的净改进”
 
 ### 4.1 评价对象
@@ -138,7 +180,7 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 已写 pouw_anytime16.hepta、固定 Core、机械作者程序和预先冻结的 Fraction 参考。仅支持上述 g=0、二元收益、16 步、64 候选的有界域，用精确 i64 比较阈值，最大中间界小于 2^51。
 
-37 个数值案和 8 个 ABI 案在执行前冻结，包括首次越界后回落、lambda=1 零财富吸收、边界长度及拒绝不写输出。新本地 build/link001 已唯一执行成功：实际外层 exit0、2.1656秒，生成46536B的新共享库，两个真实ld命令均成功；335编译器源前后相同，47原件全部核验。尚未执行VM/native数值资格，不能把Python控制或构建成功借作数值通过。见[新构建原件](R2/V17/actual/POUW_HIA_BUILD_LINK001_COMPLETE.json)。
+37 个数值案和 8 个 ABI 案在执行前冻结，包括首次越界后回落、lambda=1 零财富吸收、边界长度及拒绝不写输出。新本地 build/link001 已唯一执行成功：实际外层 exit0、2.1656秒，生成46536B的新共享库，两个真实ld命令均成功；335编译器源前后相同，47原件全部核验。随后新唯一数值请求实际 exit0：37 VM、37 native数值、8 native ABI，750/750比较通过、0失败；完整327原件均核对长度/SHA256/Git对象身份，293条结果ledger与294个run文件集合相符。主资格窗口wall 11.607394013秒、CPU 7.920591960秒、peak RSS 35176KiB；不构成跨平台加速结论。P19实际first_hit=7、ever=1、accepted_now=0，验证历史越界与当前回落分别保留。见[新资格报告](R2/V18/actual/POUW_HIA_QUALIFICATION001_REPORT_ZH.md)、[327原件](R2/V18/actual/POUW_HIA_QUALIFICATION001_COMPLETE.json.gz)与[根回读](R2/V18/audit/POUW_HIA_ROOT_READBACK.json)。
 
 它是纯数值检查器；宿主仍须绑定候选/epoch/父权重、反馈顺序、去重、授权和当前性。输入“胜利 bit”不自行产生有意义的 PoUW。
 
@@ -147,6 +189,30 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 两个编辑分别对同父模型有益，合起来可无益。V(w)=1-(w-1)^2，从 w=0 单独加 1 都好；两个增量相加变成 w=2，总收益回到 0。
 
 以实际串行采用边记增益；并行提议在最终组合上评价。给组件分信用需要预定义随机插入/移除试验、共同费用及交互项；没有观测覆盖，不能生成准确反事实信用。链结算符合合同的采用与消费事实，不是本地 loss 改善的算术和。见[采用与信用](R2/V17/theory/POUW_ADAPTIVE_ACCEPTANCE_AND_CREDIT_ZH.md)。
+
+### 4.6 新推进：连续 Q16 收益与流式整数检验
+
+新的独立推导令Q=2^16、S=2^20、固定r∈[0,Q]、每条收益z∈[-Q,Q]。五个财富从S开始，以d=4(Q+r)、a_b=d+b(z-r)作W'_b=floor(W_b·a_b/d)，五项全部更新后判断sumW≥100St(t+1)，首次命中即冻结。全局每个t只初始化一次，不能各Cell自行重置试验预算。
+
+在相对于更新前全部并发历史的条件均值零假设E[z|past]≤r下，向下取整保留非负supermartingale。任意停止下单试验误接受率≤1/[20t(t+1)]，64个全局试验并集≤16/325。活跃sumW<A，故财富乘积<228698418577408000<2^58，更新后总和<872415232000<2^40，范围不随前缀长度增长。真实收益向下量化、阈值向上量化保守；epoch预算改变需重审机器范围。
+
+这增加了连续收益和长流的数学路线，同时明确功效限制：即使IID二元反馈正概率为0.51，固定quarter-grid也没有正的长期对数漂移保证；最初49次全负以正概率将全部有风险的整数财富归零，此后永远不能命中。不能通过无成本补充最小财富修复。证明已独立全文审阅并采纳全局ordinal、并发history、零epoch预算和运算计数修正。新控制实际状态另列，不能继承旧binary HIA成绩。见[完整证明](R2/V18/theory/POUW_STREAMING_Q16_FLOOR_THEOREM_ZH.md)。
+
+唯一流式Python控制已实际完成，外层exit0/wall0.946251419秒：37个整数主案例先封存，再调用37个Fraction参考，9组有理控制和7组跨案例关系全部通过；74次输入不变检查通过。179份原件逐件字节/SHA/Git核对，run目录159文件707348字节，158条ledger与完整文件集合一致。root独立复核了封存与参考加载顺序。
+
+正例t=1连续正反馈第7条首次命中，t=64第19条首次命中；49/64负前缀后接64条正反馈仍不能恢复，负例完整保留。主程序776次向量/3880次分量更新，最大实际乘积228697868821069824；深度8零假设树256叶/510边，命中概率1/128≤1/40。CPU窗口0.476695424秒，峰RSS28736KiB；当前恢复环境重新核对Python/libc/timeout，不继承旧容器身份。这是Python有限控制，0HIA/VM/native、0模型/训练；Fraction参考与主程序是同一作者，不能称双盲。见[完整原件](R2/V18/actual/POUW_STREAMING_FLOOR_ACTUAL001_COMPLETE.json.gz)、[结果](R2/V18/actual/POUW_STREAMING_FLOOR_ACTUAL001_REPORT_ZH.md)、[root回读](R2/V18/audit/POUW_STREAMING_FLOOR_ROOT_READBACK.json)。
+
+### 4.7 规范化财富：针对吸收归零的新推导
+
+旧流式整数实际控制暴露正财富被绝对精度截成零的问题。本轮进一步推导W=m·2^e，27位规范化尾数与向下舍入，18个下注含1/64。每次更新满足(1−2^−27)Wf≤W′≤Wf，因此正乘子不人工归零，存储过程本身仍是非负超鞅；真正零乘子仍吸收。用二进制位长和至多33步长除法实现归一化，通用乘积<2^62、实际评分k≥−17；不直接左移大乘积。Q20保守验收读出、首次接受后停止、全局唯一候选预算和指数边界均有明确条件。
+
+在额外IID二元备择、正向概率0.51下，下注1/64的舍入后对数增长下界>0.00018；Hoeffding给单个合法候选在200000次评分内至少95%检出的充分预算。这是理论界，不是已经执行的20万样本，也不是64候选同时95%保证。全局历史必须包括其他候选、任务揭露、调度和共享来源；不能只用每个Cell本地历史。
+
+唯一冻结有限原型现已实际完成，原外层exit0、wall0.896553667秒：8个整数主组1157检查、47预期拒绝；主结果全部封存后才加载独立作者的Fraction参考，7组29218检查、15预期拒绝通过。8条流共实际消费356条固定评分；连续正向t1/t64分别第10/21条首次命中，49条负前缀后的恢复流在总第141条命中。256次正的1/2因子后仍为m=2^27、e=−283、zero=false，即使Q20读出已为0，内部正财富仍被保存。真正零乘子继续吸收。
+
+entry窗口wall0.712852895秒、CPU0.710942370秒；self usage user0.768391/sys0.092903秒、peak RSS24576KiB，计时口径分别保留。21份原运行文件1053321B、43成员原包及所有源码/封存身份已由根代理逐件回读；不重跑原实验。Work计数包含拒绝边界、最大见到的整数含I64_MAX，不能把它当合法score乘积的最大值。Python Candidate无持久化授权/恢复接口，不能据此声称生产owner或链验证通过。见[实际完整原件](R2/V18/actual/POUW_NORMALIZED_DYADIC_ACTUAL001_COMPLETE.json)和[根回读](R2/V18/audit/POUW_NORMALIZED_DYADIC_ROOT_READBACK.json)。
+
+完整[新定理](R2/V18/theory/POUW_NORMALIZED_DYADIC_WEALTH_THEOREM_ZH.md)及[独立审阅](R2/V18/audit/POUW_NORMALIZED_DYADIC_INDEPENDENT_REVIEW_ZH.md)已冻结。新实现与有限控制资格单独记录；旧37向量/3880检查及旧HIA750比较不转记给它。该改进没有凭空增加初始财富，也不替代真实反馈来源、评价费用或采用结算。
 
 ## 5. 其他 Agent / MCP 的轨迹如何接入
 
@@ -157,6 +223,23 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 5. 候选冻结后，用未参与该候选选择的新反馈评价，绑定基线与费用；通过后由单一采用 owner 更新，保留回滚和后继消费事实。
 6. Chain 接收紧凑版本引用、采用、授权及结算事实；大权重、逐 token 激活及 Cell 热路径通信放在链外。
 
+以下是建议的系统接口关系，不代表所有连接已经在生产运行：
+
+```mermaid
+flowchart TB
+  T["授权 Agent / MCP 轨迹"] --> D["去重、授权与版本"]
+  D --> E["共享表示与状态"]
+  E --> C["稀疏 Cell Circuit"]
+  C --> P["候选权重与拓扑"]
+  P --> V["冻结后新反馈验证"]
+  V -->|通过| A["采用与回滚记录"]
+  V -->|拒绝| C
+  A --> C
+  A --> L["链上授权与结算"]
+  C -->|低频巩固| F["共享基础模型"]
+  F --> C
+```
+
 教师未暴露的内部推理和权重不属于输入。教师拥有额外隐藏信息时，公开动作分布相同也可产生不同任务表现：隐藏公平 bit Z，教师看见 Z 并选择 A=Z，学生独立随机选 A。公开动作边缘分布完全相同，教师却总正确、学生只有一半正确。动作频率模仿无法补出信息缺口。
 
 ## 6. 用户更多、Cell 更多，何时提升能力
@@ -165,9 +248,22 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 此前已证明：对概率 p 的未覆盖区域，两个在已见数据上完全一样的教师，至少一个总体风险有 p(1-p)^N/4 下界。重复轨迹不能恢复未见区域的正确行为。
 
-固定正交表示下，风险分解为估计方差和表示尾项。总样本 C、m 个 Cell、k=floor(C/m)、r=C-mk 时，均衡上界为 V[(m-r)/k+r/(k+1)]；Vm^2/C 只在可整除时直接成立。还需每个活跃 Cell 获足够样本；总预算增大而某 Cell 永远只有一个样本，误差可不消失。
+本轮补齐固定表示下的预算分配定理。对共同分布上的正交归一特征，独立新观测的无偏系数均值满足
+\[
+E\|\hat f_m-f\|^2=T_m+\sum_jv_j/n_j.
+\]
+在vⱼ>0、cⱼ>0、C>0且真实观测成本可加、预算为Σcⱼnⱼ≤C时，记Lₘ=Σ√(vⱼcⱼ)，连续最优配额为
+\[
+n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
+\min\sum_jv_j/n_j=L_m^2/C.
+\]
+当全部n*≥2，向下取整给出成本不超C、方差至多2Lₘ²/C的可实施界。同质整数式要求cⱼ=1、vⱼ=V>0、⌊C⌋=km+r、k≥1、0≤r<m；均衡分配精确方差为V[(m−r)/k+r/(k+1)]，只有C本身为可整除整数时才等于Vm²/C。
 
-增长依据应是新覆盖、预测残差、独立增益、遗忘和总费用，决定分化、合并、休眠或删除；不是每个用户固定新开同样数量 Cell。
+若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}，在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。新增Cell的连续收益条件是θ_new²>(2Lₘ√(vc)+vc)/C；同质整数扩容还要求m+1≤⌊C⌋。因此扩容必须支付重新分配预算的方差代价。
+
+严格反例：总预算12、两个方差/成本均为1的Cell，第二个没有新信号时，扩容使方差从1/12升到1/3。配额依赖同批数据的停止规则还可造成偏差；复制轨迹也不能降低原观测方差。定理要求固定配额或独立pilot后用新数据、固定表示与真实方差合同；方差上界只可优化代理上界。共享前向和R轮有向通信成本单独核算；稀疏通信κRdm不自动证明特征正交。
+
+增长依据应是新覆盖、预测残差、独立增益、遗忘和总费用，决定分化、合并、休眠或删除。完整证明见[Cell扩容与成本定理](R2/V18/theory/CELL_GROWTH_COST_ALLOCATION_THEOREM_ZH.md)，原独立审阅与未执行的9项有限控制计划一并保留。
 
 ### 6.2 模仿误差传播
 
@@ -189,6 +285,14 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 见[轨迹—路由—增长证明](R2/V17/theory/TRAJECTORY_IDENTIFIABILITY_ROUTING_AND_GROWTH_R2_ZH.md)，含独立审阅后的隐藏信息与主动采集修正。
 
+### 6.4 从专家网络到基础模型的巩固条件
+
+运行许多专家并进行路由，可以先得到可扩展的组合系统。要进一步形成新的foundation model，还须把共享表示、长期知识和可迁移技能沉淀到可独立运行的参数与状态中。不同教师的tokenizer、隐藏空间、架构和训练目标不同；统一轨迹格式不能使其权重直接相加。
+
+可实施路径是：保留来源与任务条件的多教师数据，训练共同encoder和结果预测；用稀疏专家承担局部技能；周期性将已通过新反馈验证的能力蒸馏或巩固到共享模型，再重新评估专家、路由和表示。表示版本改变会使旧充分统计失效，需运输证明、合法重放或新epoch。旧教师用于标注和交叉验证的费用也进入总成本。
+
+晋级依据应包括：关闭教师后的自然任务质量；未见任务和未见来源的迁移；长期遗忘；拒绝与恢复；真实延迟、内存、通信及学习费用。训练数据和基准都来自同一教师时，只能量出对该教师的模仿，不能单独证明广泛的基础能力。不同任务偏好冲突时，应明示条件目标或Pareto取舍，不存在无条件同时实现全部教师所有指标最优的保证。
+
 ## 7. 高效、稳定的 Neural Circuit
 
 ### 7.1 统一接口，容纳不同动力学
@@ -205,7 +309,7 @@ Cell 合同至少绑定 schema、单位、表示/时间 epoch、内部状态、�
 
 ### 7.3 异步收敛条件
 
-新证明对闭的完备有限维状态空间、非负 Lipschitz 矩阵 C、rho(C)<1 建立加权压缩。v=(I-C)^(-1)1，q=max_i(Cv)_i/v_i<1；最大延迟 D、每 B 步公平更新所有坐标、每次扰动≤eta。
+新证明要求共同不变的完备有限维积域X、自映射F:X→X、非负Lipschitz矩阵C及rho(C)<1，建立加权压缩。v=(I-C)^(-1)1，q=max_i(Cv)_i/v_i<1；最大延迟D、每B步公平更新所有坐标；误差、每次扰动eta及固定快照残差均在同一个v加权范数中度量。
 
 令 a=eta/(1-q)、M0=max(E0,a)。在 t_k=k(B+D) 后，误差≤a+q^k(M0-a)。eta>0 时是噪声球，不是精确固定点。量化输入须仍在已证明状态域，或先作非扩张投影。
 
@@ -229,17 +333,19 @@ HIA 不替代 encoder 学习、目标识别、数据覆盖、反馈、独立评�
 | M-ORE，ICML 2026 | 模态统计、低秩更新 | 闭式步骤仍使用损失梯度 |
 | Theseus，ICML 2026 | 跨模型功能变化运输 | 需要校准激活、对应关系及权重访问 |
 | NoProp，CoLLAs 2026 | 分块与局部学习 | 块内仍有 BP |
-| WeightCode，2611.25476v2 | LLM 辅助定位、有限预算编辑 | 少数任务；附录有探索性有限差分 |
-| A Systematic Study of WSP，2612.48142v1 | WSP 与 BP 比较 | 预印本、单 writer/单次运行，CIFAR 选择口径不对称 |
+| WeightCode，2611.25476v2 | LLM 辅助定位、有限预算编辑 | 有限任务；主实验排除有限差分，附录三项探索另列 |
+| A Systematic Study into Weight-Space Programming，2612.48142v1 | WSP 与 BP 比较 | 预印本、单 writer/单次运行，CIFAR 选择口径不对称 |
 | Decoupled DiLoCo，2604.21428v1 | 异步局部训练、分片同步、掉线处理 | learner 仍用 AdamW，有 syncer |
 
 Systematic Study 的 CNN/ViT WSP 与 BP 准确率分别为 66.62/72.08、56.28/74.94，10.64M 语言模型困惑度 183.03/31.68。CIFAR 的 BP 在官方 test 上选最佳 epoch，而 WSP 使用 validation；语言模型不是同一问题。因此不能把差距当无偏精确幅度，更不能据此声称 WSP 全面胜过 BP。
 
 WeightCode 的少量 ViT 编辑和有限 label 查询成果可作为局部机制线索，不是全部大模型优势的并集。Decoupled DiLoCo 的百万芯片可靠性部分是模拟，真实规模与无许可多运营商条件应分开。
 
+闭式训练的收益还取决于维度与条件数。固定d维特征的线性读出可以积累Gram矩阵并求解，但统计存储通常为O(d²)，稠密求解为O(d³)，并需考虑病态矩阵；它在小而有结构的Cell内有吸引力，并不自动比所有批次和维度下的梯度法便宜。神经算子前向解析、参数逆问题可解和任务效用最优，是三个不同命题。NDU的全局价值目标若依赖未知环境、隐藏状态或不完整反事实，前向解析式本身也不能提供缺失的监督信息。
+
 采用分层可塑性：解析闭式、EM、统计合并优先用于匹配的局部目标；经验证的权重编辑修复明确缺陷；encoder、表示和复杂非凸任务保留局部 BP 或经过比较的其他方法。总成本包含候选生成、失败提议、验证和回滚，不能只比写一次权重的时间。
 
-原始来源：[StableEdit](https://proceedings.mlr.press/v306/ma26f.html)、[M-ORE](https://proceedings.mlr.press/v306/li26ji.html)、[Theseus](https://proceedings.mlr.press/v306/rinaldi26a.html)、[NoProp](https://proceedings.mlr.press/v330/li26a.html)、[WeightCode v2](https://arxiv.org/html/2611.25476v2)、[Systematic Study v1](https://arxiv.org/html/2612.48142v1)、[Decoupled DiLoCo](https://arxiv.org/html/2604.21428v1)。[独立口径审阅](R2/V17/audit/WSP_LATEST_INDEPENDENT_REVIEW_ZH.md)保留版本及限制。
+原始来源：[StableEdit](https://proceedings.mlr.press/v306/ma26f.html)、[M-ORE正式目录](https://proceedings.mlr.press/v306/li26ji.html)及[作者公开稿第4节梯度定义](https://fangmingliu.github.io/files/icml26-mllm.pdf)、[Theseus](https://proceedings.mlr.press/v306/rinaldi26a.html)、[NoProp](https://proceedings.mlr.press/v330/li26a.html)、[WeightCode v2](https://arxiv.org/html/2611.25476v2)、[Systematic Study v1](https://arxiv.org/html/2612.48142v1)、[Decoupled DiLoCo](https://arxiv.org/html/2604.21428v1)。[独立口径审阅](R2/V17/audit/WSP_LATEST_INDEPENDENT_REVIEW_ZH.md)保留版本及限制。
 
 ## 10. 工程修复与真实执行门
 
@@ -253,15 +359,42 @@ model.py hash 改变 runtime ID，旧状态按原门拒绝。该功能通过不�
 
 ### 10.2 PR 8935 与 c35 的集成
 
-旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是 CLI readiness cancellation：authored、query、comparison。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。正在定位修复，不重派旧请求。见[完整终态与日志](R2/V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。
+旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是普通CLI的readiness cancellation：authored、lattice、stopping。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。正在定位修复，不重派旧请求。见[完整终态与日志](R2/V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。完整原始归档随后由原custody job成功生成并取回：98份payload加manifest共99个ZIP成员，2833464B，44段固定version/SHA和全部成员CRC、原件长度/SHA核对通过，已保存Library。一次把payload数误当ZIP成员数的验收失败保留；没有修改原ZIP或重跑测试。见[归档与最终诊断状态](R2/V18/custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json)。
 
 c35 完整集成候选有 64 份源，保留 current Memory/Context/NDU、同一预算 permit 与原 deadline；selected Cells 不覆盖 current owner；真实 intuition request 在评分成功后才传给 State。native 侧补齐 source/objective/handoff 保留字节费用与 replay 比较，沿用真实 durable settle。
 
 根审候选001发现同一 impl 重复 ready()；候选002仅删除后加的方法，其余63文件不变。旧候选完整保留，002仍需正常依赖解析、Bazel 锁更新、五项目默认门和 Linux hia-native 门。词法扫描不是编译。
 
-ROG、pocket4 的轻量只读 provider 探测超时且无 job ID；原 key 与参数保全，不重复派发。本地没有 Rust/just/Bazel，Colab/Kaggle 未发现可调用插件。因此这一截点没有假称 c35 已 checkout 或已执行新 build。见[根审阅](R2/V17/audit/PR8935_C35_COMPLETE_ROOT_REVIEW001_ZH.md)和[候选002](R2/V17/audit/PR8935_C35_CANDIDATE002_HANDOFF.json)。
+ROG、pocket4 的轻量只读 provider 探测超时且无 job ID；原 key 与参数保全，不重复派发。本地没有 Rust/just/Bazel，Colab/Kaggle 未发现可调用插件。这些直接provider路径未返回有效执行资格；随后使用下节固定base PR的正常CI作为独立构建路径，仍以其真实状态为准。见[根审阅](R2/V17/audit/PR8935_C35_COMPLETE_ROOT_REVIEW001_ZH.md)和[候选002](R2/V17/audit/PR8935_C35_CANDIDATE002_HANDOFF.json)。
 
-### 10.3 PR 8906 平台 required
+### 10.3 固定 c35 集成 PR、实际失败与修复
+
+64源集成候选002已发布为[draft PR8937](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8937)，固定base为c35d156a427628d229815809c625285c86841741。最初head 80bcd725e6f63c47dd23ec49f16b568b643adb12保留原20个研究文件，64源全部Git全文回读相等；双父顺序为22940bfe6ee9ab914c33a94c11805de6321b708e、c35。平台原merge tree等于候选；mergeable不表示测试通过。main、原PR8935和HIA分支未被改写。
+
+原事件实际揭示了归档体积、Codespell、zbus依赖、Objective作用域和HIA源码绑定失败。保留完整日志后已普通推送两次修复：
+
+| 修复提交 | 具体内容 | 已有验证 |
+| --- | --- | --- |
+| d87eaa1322cce022c5a15dcdfe265c1d236f4b92 | 681997B完整源容器无损压缩至134918B；修正现有Codespell精确来源清单 | 7个树路径，64个Rust源不变；29项原测试通过；后续实际Blob size门成功 |
+| b38ef5db4647304d0163ad4d409d0e9b76a8cbdf | 修正Objective三个实际E0425表达式；按原生成器更新两份当前HIA绑定 | 3个树路径全文回读；原绑定刷新先失败、写入后通过，9项原测试通过 |
+
+当前b38正常事件包含HIA owners、blocking-ci、architecture、NDU bridge、typed YAML和v8-canary六个工作流，另有CLA启动失败。typed YAML、v8元数据、architecture base、canonical contract和三个原生分片已实际成功；两个v8 build跳过。source-head job164500088402已于10:40:43 UTC完成success，涵盖inference owner、持久操作恢复、模块生命周期、Objective/Prompt策略、权限语义、采用与显式回滚、compiled service lifecycle及真实进程重启。完整1413690B原日志与164674B、68成员原artifact均已取回，32份命令回执的日志长度/摘要及前后clean源码身份逐一核对；通过测试调用数合计1103、失败0，这不是去重后的测试名数量。该资格仅属于b38，不转记给下一次锁/格式/绑定修复。见[原始日志](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_LOG.json.gz)、[完整artifact](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_ARTIFACT.json)和[回读](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_READBACK.json)。其他构建在该回读截点仍有运行项。Codespell、cargo-deny、Rustfmt、NDU特征闭包和Objective时间戳当前绑定仍有真实失败；这些状态不被已通过的局部门覆盖。前一head的工作流由新PR事件自动取消，未手工重跑旧事件。最终job级截点以CURRENT_STATUS为准。
+
+Codespell剩余440条诊断和13对新增编码警告已经逐项审阅：426条UTF-8上下文与真实行匹配，另两条属于PDF压缩流；12条新日志诊断以三份原stderr无损压缩保存。现有29文件/130条/3对台账及11个旧校验函数不变，新115路径/428条/13对通过单独精确表绑定，不扩大词表或skip。实际35/35方法通过，135路径限定扫描原exit65并被严格核验为恰好428条/13对；缺失或注入诊断均拒绝。原just fmt exit0、两份Python后像AST相同，格式化后未补测。下次全仓严格期望558条/16对，仍须由真实CI观测，不能把限定扫描写成全仓通过。根已全文复核checker、新六方法、b38六份前像及三份日志解压等于原字节。见[完整审阅](R2/V18/audit/PR8937_CODESPELL_REMAINING001_REVIEW_ZH.md)、[候选后像](R2/V18/source/PR8937_CODESPELL_REMAINING001_CANDIDATE.json)和[实际验证原件](R2/V18/actual/PR8937_CODESPELL_REMAINING001_VALIDATION.json.gz)。
+
+cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，修复版本为^5.19.3或>=6.12.0；其他bans/licenses/sources部分通过。已在固定d87完整12715文件工作区执行原cargo update -p zbus --precise 6.12.0，实际exit0、520.470906秒，新Cargo.lock为1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5、426623B，全部Cargo.toml不变。原生成同时升级zbus_macros/zbus_utils、去除旧zocket，并改变13个同版本包的依赖引用；Windows及tempfile的变化完整保留，未称只有单一版本号变化。原just bazel-lock-update正在执行，结果另列；无手写锁或忽略规则。见[原Cargo终态](R2/V18/actual/PR8937_CARGO_UPDATE002_CHECKPOINT.json)。
+
+Rustfmt完整日志明确列出20个文件，按原模块和原just fmt对真实变更进行格式化。锁和这些源变化会直接触及47份当前HIA合同，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](R2/V18/PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
+
+根代理另已完成两项有完整前后原件的候选修复。Objective时间戳仅将qualification_sources中objective_runtime.rs一行绑定到已发布b38的20472B后像；11个路径中的其他10行、原算法source_authority、历史资格隔离和校验器均不变。原24测试先复现3个错误，更新后24/24通过、exit0、wall1.677873268秒。NDU bridge仅在精确集合中加入已由现有依赖启用的四个模块：joint-action-table-owner、world-model-probabilities、neuron-multimodal-affine和ndu-coefficient-profile。来自实际失败job的460308B Cargo metadata保持原样；原检查失败、新检查通过、缺模块/额外模块/缺owner原生特性三项负控制均仍拒绝，五项结果符合预期。没有重算Cargo图，也没有把这些元数据控制写成Rust编译或HIA执行通过。见[时间戳完整原件](R2/V18/source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz)、[NDU完整原件](R2/V18/source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz)及[五份失败日志](R2/V18/audit/PR8937_B38_CI_FAILURE_LOGS.json.gz)。它们与剩余已审阅修复的最终提交、独立审阅及实际门状态另列。
+
+c35→7026→650完整差异与64源/20原研究文件逐路径比对，唯一交集仍是hepta-neuron/BUILD.bazel：main新增Phase numeric fixture，本候选新增Cell测试支持导出，位于不同块，普通整合须同时保留。当前PR固定c35，未把新main身份转作旧候选资格。
+
+对59源实际失败，原CLI先返回work取消错误，可能掩盖daemon先失败的原因。候选002保存first_completed并显式处理两侧成功/失败的四种组合；双错同时输出owner与work原始Display，保留原取消、await、timeout、owner约束。已冻结独立APFS COW源与cache的唯一三方法诊断：两条正常locked/offline build、原3个失败方法、0retry。远端启动调用及一次原key列表恢复超时，尚无jobID，故状态UNKNOWN，不宣称已经或尚未运行，不重复启动。完整源码与调用原件随V18保存。
+
+另发现Darwin共享fixture默认临时目录可能导致超过103字节的Unix socket路径。已保全fixed57/c35各自before/after，macOS改用短/tmp目录并断言实际长度，其余平台不变。这是尚待真实owner错误/实际路径支持的独立候选，未改UNKNOWN运行树，未宣称3项失败已修复。
+
+### 10.4 PR 8906 平台 required
 
 离线 37/37 已实际通过。平台 run 53106882029 的 base/source 两 job 成功；最终 required 在 08:13:59 UTC **失败**：事件 base 113ce6c，实际 main 已变为 e367716，freshness 正确拒绝。两个子 job 成功不能写成 PR 当前可合并。
 
@@ -272,24 +405,24 @@ ROG、pocket4 的轻量只读 provider 探测超时且无 job ID；原 key 与�
 | blocker | 本轮推进 | 仍需的实际闭合 |
 | --- | --- | --- |
 | 轨迹可识别性 | 覆盖下界、隐藏信息反例、模仿误差界 | 允许的数据接口、共同历史和反馈覆盖 |
-| 可编辑表示 | 读出、HMM、EM 原模型实际运行 | 真实 encoder、多模态表示及同预算对照 |
+| 可编辑表示 | 读出、两状态HMM/EM实际运行，最新四相CTMC专用EM推导 | 真实 encoder、多模态表示及同预算对照 |
 | 异步合并 | 同 E 步统计可加、旧统计反例、CAS 条件 | 多运营商丢包/延迟/版本变化端到端验证 |
 | Circuit 收敛 | 延迟/公平调度/压缩条件证明 | 真实 Cell 的域与常数、reset/switch 条件 |
-| PoUW 统计 | 候选预算、随时检验、精确控制 | fresh feedback、去重、费用和采用绑定 |
-| PoUW HIA | 整数源、独立参考冻结 | 新 VM/native/ABI 原资格及宿主接入 |
+| PoUW 统计 | 候选预算、随时检验、流式控制、归零反例及规范化财富新证明 | fresh feedback、去重、费用、采用绑定；新原型资格单列 |
+| PoUW HIA | 37 VM + 37 native + 8 ABI，750比较全过 | fresh反馈、宿主owner及链状态接入 |
 | 组件信用 | 同父相加反例、串行采用规则 | 交互贡献试验、实际合同结算 |
 | Phase 概率域 | 19/19 功能修复 | 普通发布和新 runtime 任务资格 |
-| 最新 Rust 集成 | c35 64 源、重复方法修复 | 该源实际 build/test/fix/fmt/native |
-| CI 当前资格 | 子 job 成功、正确 freshness failure | 当前事件 base 新实际资格 |
+| 最新 Rust 集成 | c35 64源、重复方法修复、draft PR8937发布 | 新平台实际build/test/fix/fmt/native及3项CLI诊断 |
+| CI 当前资格 | 已发布d87/b38修复；Blob size及多个实际门通过；两项新元数据修复有红绿控制 | 最终源码的build/test/format/dependency/owner门；运行或跳过不算通过 |
 | Chain C32 / 吞吐 | 局部门记录 | 原 UNKNOWN 请求终态、16 worker/4 秒 |
 | 多运营商闭环 | 接口与局部事实 | 保管/发现/加载/撤销/消费/结算连续原件 |
-| foundation model | 条件融合与增长理论 | 教师关闭后的自然任务、遗忘、总费用、长期增长 |
+| foundation model | 条件融合、精确成本分配与整数扩容定理 | 教师关闭后的自然任务、遗忘、总费用、长期增长 |
 | RSI | 局部编辑器/验证器 | 多代改进器更新的实际持久净收益 |
 
 没有把所有状态统一改成“全部闭合”。已完成的有限门直接交付源码与原件；开放项明确到真实验收，避免将计划、作者声称、旧成绩和当前运行混在一起。
 
 ## 12. 持续工作与交付
 
-连续主动工作起点 2026-12-31 13:33:04 UTC，20 小时点 2027-01-01 09:33:04 UTC。本 V17 是到达该点之前的检查点，继续推进实际构建和新内核资格；没有按小时续研任务，没有人为延长实验替代推导开发。
+连续主动工作起点 2026-12-31 13:33:04 UTC，20 小时点 2027-01-01 09:33:04 UTC。本轮在2027-01-01 09:33:07 UTC实际读回时已跨72003秒，随后继续双仓原件核验、CI失败定位、整理与发布；最终截点由CURRENT_STATUS记录。工作包含持续的推导、独立审阅、源码修改与真实实验；未创建按小时续研任务，未用人为延长的单个实验代替研究。这个跨度不是20小时CPU计算量。
 
-发布采用普通父提交与预期 head 校验，保留其他分支、HIA 分支、原失败和历史证据。源码、证明、控制案、日志和 Library 索引由 [V17 manifest](R2/V17/MANIFEST.json) 绑定；[V16 报告](R2/V17/history/V16_REPORT_ZH.md)、[V16 状态](R2/V17/history/V16_CURRENT_STATUS.json)保留。推送与归档不计新增科学实验。
+发布采用普通父提交与预期 head 校验，保留其他分支、HIA 分支、原失败和历史证据。源码、证明、控制案、日志和 Library 索引V17由[原manifest](R2/V17/MANIFEST.json)和[发布回读](R2/V17/PUBLICATION_RECEIPT.json)绑定，新交付由V18 manifest绑定；[V16 报告](R2/V17/history/V16_REPORT_ZH.md)、[V16 状态](R2/V17/history/V16_CURRENT_STATUS.json)保留。推送与归档不计新增科学实验。

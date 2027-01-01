@@ -1,0 +1,74 @@
+{
+  "schema": "chain-final-audit-delivery-index-v1",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "observation_cut_utc": "2027-01-01T09:33:04Z",
+  "report": {
+    "name": "TRILLIONNIUM_CHAIN_FINAL_AUDIT_20270101_ZH.md",
+    "git_repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "ff7b0bb27471058fab8ba4a1af65f61246c9061f",
+    "bytes": 24788,
+    "sha256": "2a6e794706a86c1db6af0cbf85d8e4c1757278e89600c36602f696fcb604a227",
+    "git_blob": "ff7b0bb27471058fab8ba4a1af65f61246c9061f",
+    "full_readback_equal": true
+  },
+  "archive": {
+    "path": "/tmp/Trillionnium_Chain_Final_Audit_20270101_Evidence.zip",
+    "bytes": 8382059,
+    "sha256": "6d4c381af56a6f1150acfe60d9f2776c23e5edc4f210af83b1839a9f7424c523",
+    "members": 41,
+    "content_members_verified": 40,
+    "mismatches": 0
+  },
+  "main": {
+    "sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+    "inventory_blob_paths": 41872,
+    "tree_paths_verified": 4538,
+    "tree_mismatches": 0
+  },
+  "published": {
+    "pr": 1120,
+    "branch": "feature/chain-native-cluster-review-20261227-f83",
+    "source": "e415a434daf35d42f0e1a63e5c94e6c169b36250",
+    "metadata": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "base": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "merged_into_main": false
+  },
+  "c32": {
+    "source": "0fea373f5c66b154f1e7977231d20d06a69913e9",
+    "base": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "metadata_state": "UNKNOWN",
+    "raw_observation_blob": "cb58e4576ff7b62769cb22f88c6916935651f2e4",
+    "new_methods": 18,
+    "existing_regressions": 24,
+    "later_source_gate_recorded": 44,
+    "later_boundary_gate_recorded": 242,
+    "later_44_242_full_raw_restored_in_this_bundle": false
+  },
+  "external_git_evidence": {
+    "current_pr1120": "f0fbb5e80318343dc944488dca4defc6a4d1526c",
+    "independent_chain_tree_reconstruction": "e15184bed527f62b7b0616cf7cc0105190831e7b",
+    "cross_repo_pr8937_snapshot": "b7be828c7500142804551076cc361fd25605ecae",
+    "cross_repo_blob_size_original_log": "6ca00b1aa85dae538bb48d1420a9b4d255af2cf6",
+    "cross_repo_codespell_original_log": "909efdd2d7ffdbbf2cac0b0af953efb5ef4f554d"
+  },
+  "status": {
+    "qualification": "HOLD_NO_GO",
+    "production_activation": false,
+    "unknown_parameters": 18,
+    "open_obligations": 13,
+    "all_blockers_closed": false,
+    "new_scientific_runs_in_packaging": 0,
+    "unknown_jobs_restarted": 0
+  },
+  "scope_notes": [
+    "Complete Git tree path/mode/object inventory is not a line-by-line review of every blob.",
+    "Historical ee994 inventory is not a full current720d inventory.",
+    "C30 57 methods belong to the original precommit run; exact four learning bytes match final source.",
+    "C32 18 plus24 original logs are restored; later44/242 full logs remain not restored in this final pass.",
+    "Original16worker4s failure remains; no new pressure run.",
+    "Owner report included as Library line-text export26737B, not claimed identical to the26738B original file.",
+    "C30tar preserves original ZIP member bytes, not original ZIP container bytes.",
+    "Root owns final Library save and continuing actual CI fixes."
+  ]
+}
