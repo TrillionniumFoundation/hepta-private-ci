@@ -177,7 +177,12 @@ impl CellInputEncoderV1<CellMixedKernelV1> for MixedV2Encoder {
     ) -> Result<CellEncodedInputV1, CellExecutionError> {
         let checkpoint = match query.checkpoint {
             Some(CellMixedCheckpointV1::TemporalV2(value)) => Some(value.as_ref()),
-            Some(CellMixedCheckpointV1::Sparse(_) | CellMixedCheckpointV1::Temporal(_)) => {
+            Some(
+                CellMixedCheckpointV1::Sparse(_)
+                | CellMixedCheckpointV1::Temporal(_)
+                | CellMixedCheckpointV1::Program(_)
+                | CellMixedCheckpointV1::PhaseBelief(_),
+            ) => {
                 return Err(CellExecutionError::StateTransitionRejected);
             }
             None => None,

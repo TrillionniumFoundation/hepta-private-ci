@@ -1,5 +1,13 @@
 # Hepta Cell系统审计与研究索引
 
+## 当前进度：Mixed 五核进入活动源码
+
+[Mixed R6](mixed_kernel_r1/README.md)已在当前 neuron 源码和固定依赖闭包上实际通过 **516 项测试，1 项忽略**，随后 Clippy/fmt 均退出0且所有已测源码字节不变。本提交激活8文件，Program与PhaseBelief加入原三核；完整状态、冷恢复、原回执和原截止时间都有真实文件用例。[实际结果](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)、[验证第86节](VALIDATION.md)。
+
+[状态流 codec R2](pred_continuous_prior/trace_codec_r2/DELIVERY_R2.json)另有实际450项检查通过：完整保存1,560帧的3,895,344个原始F64位槽；其固定面板容量上界25,496,920B低于26MiB。这里只更新序列化的有限资格。连续滤波科学执行与HIA数值执行各用自己的原终态和归档，见后续验证记录。
+
+下列“当前增量”标题保留各次发布时点；本节及验证记录末尾给出新的完成状态。全局开发计划仍是 `docs/DEVELOPMENT.md`。
+
 ## 本次追加的实际验证
 
 [连续先验短流数学门](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)已完成唯一原执行：outer/child均0，765个前缀、73,686次比较、196,602个精确隐路径权重，最大绝对误差2.983724378680108e-16，低于固定2e-12。root完整读取231,143B原结果并核全部前缀与聚合；公有原件、执行封套和独立归档检查一并保存。归档collector的outer125保留，后续只读ZIP核验outer0；未重跑数学。
@@ -315,3 +323,4 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [原3项失败及2项完整capture](native_readiness_targeted_3p2_r1/TARGETED_3P2_R1_REVIEW_ZH.md)实际5项全通过。root从Library独立核128原件及原59源，重算公开结果逐字相等；原797项的794通过/3失败保持。
 
 [Mixed候选](mixed_kernel_r1/README.md)已冻结8源码、6个新增真实文件用例与条件组合引理，完成实际格式化；首次Rust测试仍等待锁定依赖及Clippy。[六规则固定输入](pred_continuous_prior/gaussian_node_r2_inputs/README.md)已按提交3f0a37f完整回读，新增科学执行0。详见[验证第83—85节](VALIDATION.md)。
+

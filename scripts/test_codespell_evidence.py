@@ -958,6 +958,132 @@ class CurrentMainSyncReviewTests(unittest.TestCase):
             gate.combine_main_sync_review(self.base, (config, *self.main[1:]))
 
 
+class CurrentMainContinuationReviewTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).parent
+        self.data = (root / Path(gate.CURRENT_MAIN_CONTINUATION_PATH).name).read_bytes()
+        self.review = gate.load_main_continuation_review(
+            self.data, gate.CURRENT_MAIN_CONTINUATION_DIGEST
+        )
+        self.prior = gate.combine_current_reviews(
+            gate.load_current_review(
+                (root / Path(gate.CURRENT_REVIEW_PATH).name).read_bytes(),
+                gate.CURRENT_REVIEW_DIGEST,
+            ),
+            gate.load_current_supplement(
+                (root / Path(gate.CURRENT_SUPPLEMENT_PATH).name).read_bytes(),
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+            ),
+        )
+        if hasattr(gate, "load_integration_review"):
+            self.prior = gate.combine_current_reviews(
+                self.prior,
+                gate.load_integration_review(
+                    (root / Path(gate.CURRENT_INTEGRATION_PATH).name).read_bytes(),
+                    gate.CURRENT_INTEGRATION_DIGEST,
+                ),
+            )
+        self.prior = gate.combine_main_sync_review(
+            self.prior,
+            gate.load_main_sync_review(
+                (root / Path(gate.CURRENT_MAIN_SYNC_PATH).name).read_bytes(),
+                gate.CURRENT_MAIN_SYNC_DIGEST,
+            ),
+        )
+
+    def test_continuation_preserves_all_prior_multisets_and_source_bindings(self):
+        self.assertEqual(len(self.review[0]), 39)
+        self.assertEqual(len(self.review[1]), 109)
+        self.assertEqual(sum(self.review[1].values()), 120)
+        self.assertFalse(self.review[2])
+        before = tuple(dict(part) for part in self.prior)
+        combined = gate.combine_current_reviews(self.prior, self.review)
+        previous_count = 754 if hasattr(gate, "load_integration_review") else 692
+        self.assertEqual(sum(self.prior[1].values()), previous_count)
+        self.assertEqual(sum(combined[1].values()), previous_count + 120)
+        self.assertEqual(tuple(dict(part) for part in self.prior), before)
+        for path, blob in self.prior[0].items():
+            self.assertEqual(combined[0][path], blob)
+        self.assertEqual(combined[2], self.prior[2])
+
+    def test_continuation_seal_identity_review_and_scope_cannot_expand(self):
+        with self.assertRaises(ValueError):
+            gate.load_main_continuation_review(
+                self.data + b" ", gate.CURRENT_MAIN_CONTINUATION_DIGEST
+            )
+        variants = []
+        for field in (
+            "source_commit",
+            "source_tree",
+            "base_review_sha256",
+            "base_supplement_sha256",
+            "prior_main_review_sha256",
+            "integration_review_sha256",
+        ):
+            value = json.loads(self.data)
+            value[field] = "0" * len(value[field])
+            variants.append(value)
+        for field, replacement in (
+            ("review_note", ""),
+            ("review_basis", "unreviewed prose"),
+            ("path", "../outside.md"),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"][0]["count"] += 1
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"].pop()
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][1] = dict(value["entries"][0])
+        variants.append(value)
+        for value in variants:
+            data = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_main_continuation_review(
+                    data, hashlib.sha256(data).hexdigest()
+                )
+
+    def test_continuation_accepts_only_the_exact_reviewed_coordinate(self):
+        first = json.loads(self.data)["entries"][0]
+        expected = Counter(
+            {
+                key: count
+                for key, count in self.review[1].items()
+                if key[0] == first["path"]
+            }
+        )
+        finding = (first["path"], 15, "TR" + "u", "through, true")
+        gate.verify_findings([finding], expected)
+        for findings in (
+            [],
+            [finding, finding],
+            [(finding[0], 16, *finding[2:])],
+            [("unreviewed.md", *finding[1:])],
+            [(finding[0], finding[1], finding[2], "another suggestion")],
+        ):
+            with self.subTest(findings=findings), self.assertRaises(ValueError):
+                gate.verify_findings(findings, expected)
+
+    def test_continuation_rejects_overlap_and_different_scanner_configuration(self):
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            gate.combine_current_reviews(self.review, self.review)
+        files = dict(self.review[0])
+        files[".codespellignore"] = "0" * 40
+        with self.assertRaisesRegex(ValueError, "different configuration"):
+            gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
+        files = dict(self.review[0])
+        prior_path = next(
+            path for path in self.prior[0] if path not in gate.CURRENT_CONFIG_PATHS
+        )
+        files[prior_path] = self.prior[0][prior_path]
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
+
+
 class HistoricalReplayTests(unittest.TestCase):
     @staticmethod
     def blob(data):
