@@ -169,3 +169,10 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [PRED终端风险](pred_terminal_conditional_risk/README.md)发布完整标准库只读消费者及三项条件超额风险恒等式。实际动作保留plus-minus>0；逐行/逐对0–1和单坐标Brier精确，KL高精度双表达式仅为数值一致性。原成功R1数据缺失，consumer imports/executions均0；原件null pins拒绝，未重放。
 
 [共享writer设计](shared_retrieval_writer/SHARED_RETRIEVAL_WRITER_DESIGN_R0_ZH.md)给出3生产文件的明确组合：保留standalone构造，借原Arc<IntuitionPolicyLearningSink>，原identity/pointer校验后显式opt-in。12源本地重算Git身份一致；现已转入独立候选实现，文中R0仍是未实施设计快照。检索String错误丢失完整已提交receipt的消费问题另列，不能由同writer组合宣称闭合。
+
+
+## 检索提交事实的原 owner 恢复路径
+
+[Retrieval ACK 恢复审查](RETRIEVAL_ACK_RECOVERY_REVIEW_ZH.md)沿24个固定来源核到 core、context wrapper、State 和 socket 的提交后失败边界。既有历史接口可恢复完整的原学习事件、原前驱及 witness 状态；拟新增 retrieval 专属只读入口，不能用 append_current 代替查询。暂未找到记录只表示 NotObserved，不能授权重派仍可能晚完成的 blocking worker。
+
+新合同须保留外层 control schema=2 与旧方法形状，分别处理 typed 内部提交知识和版本化外部查询。原 ledger 未保存的 query/limit、上下文正文和进程 lease 无法由旧事实追溯补齐。该报告仍为源码审计，生产修改与新 Rust 执行均0；共享 writer 实现和此恢复接口分片审阅。[验证第39节](VALIDATION.md)记录审查边界。

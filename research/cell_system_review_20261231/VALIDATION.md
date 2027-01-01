@@ -426,3 +426,12 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 设计R0三件全文回读，5个拟改父+7个原依赖已本地重算Git blob共12/12。Root独立读原retrieval sink、process bootstrap全文及config/with_writer/pointer关键块。现有runtime顺序可用，拟改3生产文件；旧两侧互斥保留，只允许已有bootstrap派生原Arc的显式启用。原5tests需迁移，另有8组真实链/SQLite/互斥/身份/精确重试/源漂移/重开/witness失败义务。此设计发布时production候选及测试尚在后续独立实现，无Rust/fmt通过。
 
 原retrieval sink将IndeterminateAfterLedgerCommit的typed receipt转String，上层再折Unavailable；同writer不解决这个消费者事实缺口。后续恢复设计须追原ledger历史入口和原协议，不增旁路owner，不重append/dispatch，不悄改V1 wire。
+
+
+## 39. Retrieval 历史提交与 ACK 的恢复合同
+
+[报告](RETRIEVAL_ACK_RECOVERY_REVIEW_ZH.md)、[24源索引](RETRIEVAL_ACK_RECOVERY_SOURCE_INDEX.json)及[交付manifest](RETRIEVAL_ACK_RECOVERY_MANIFEST.json)固定4a5867e，5关键来源与d951相同。作者3件共46,275B已逐字远端回读；root全文读报告/manifest及原historical_append.rs、retrieval_assignment.rs，并核共享writer候选的原调用结构。此处不把作者24源范围描述为root逐行重审全部24件。
+
+原historical_record经同一backend的索引、frontier与validate_witness_state；historical_receipt仅作纯prepare并要求原IdempotentReplay，不写ledger/witness。拟议retrieval查询先核expected ledger binding、record/episode，再返回完整原RetrievalAssignmentFact、原predecessor和既有HistoricalAppendReceiptV1。poison拒绝，合法落后一条保持LedgerCommittedUnacknowledged；已有A后的B不替换A身份。
+
+现有String错误、成功receipt丢弃，以及core之后wrapper/State/socket失败均仍是实际缺口。原V1持久事件压缩候选身份且未保存原query/limit/上下文正文/完整request-binding；历史查询不补造这些内容、不恢复lease或当前使用权。spawn_blocking的接收future丢失不代表工作已取消，NotObserved不得当作未提交或重试授权。新wire方法需遵守当前外层schema2、严格未知字段和64KiB frame；六组测试义务尚待实现。本片生产修改、Rust测试、模型、provider均0。
