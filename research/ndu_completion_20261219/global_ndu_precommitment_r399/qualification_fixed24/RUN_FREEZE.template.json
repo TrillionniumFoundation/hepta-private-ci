@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.global-embedding.fixed24.native-run-freeze.v1",
+  "status": "SOURCE_ONLY_TEMPLATE_NOT_ADMITTED",
+  "operation_key": "ndu-global-embedding24-282018-r399-ai395-v1",
+  "execution_root": "/home/qq/ndu-global-embedding24-282018-r399-ai395-v1",
+  "interpreter": {
+    "path": null,
+    "pin": null
+  },
+  "files": {
+    "source/joint_moment_state.py": {
+      "bytes": 11423,
+      "sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db"
+    },
+    "source/global_ndu_embedding.py": {
+      "bytes": 7665,
+      "sha256": "32a6ee97fa5073e332711003953eaeb74aee3085c917d5d4fe542bd910af4ae8"
+    },
+    "source/embedding_reference.py": {
+      "bytes": 5682,
+      "sha256": "8b75b110b3a6b55ce7f2b6940886f16cd407b865f1d074a03cc4b92554b475e4"
+    },
+    "source/qualify_global_embedding.py": {
+      "bytes": 17413,
+      "sha256": "5668630de7964cef6cab51e17e7142269d42c5cffbb8d740a359793f90c6c862"
+    },
+    "FIXED24_SPEC.md": {
+      "bytes": 9119,
+      "sha256": "d0699ccea1aacf2f9764cb3cd0f3925aa5e844d518330d45d63a0f2ef614dd85"
+    },
+    "WORK_AND_OUTPUT_BUDGET.md": {
+      "bytes": 2594,
+      "sha256": "375ccf89306de1ac76f2cef1a547785a1a82618cd05d4c54973e0641a00fbd3e"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 14529,
+      "sha256": "3f557a34156f93a2527d3e2aa1eb75e701c41e4c9e0449efe56184086630df13"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 9148,
+      "sha256": "2ac12c51f5945517c0d90d2caee56679738daf588392df8e6362b22a4c123777"
+    },
+    "EXECUTION_CONTRACT_SOURCE_ONLY.md": {
+      "bytes": 5987,
+      "sha256": "7e02fb9aa0527e397b9f5f0b4c1425aab092b3f2793f241fbb3202cddee08739"
+    }
+  },
+  "required_before_execution": [
+    "Root acceptance of the complete fixed24 source and owner delta",
+    "Fresh exclusive native execution root and exact materialization of all declared files",
+    "Fresh actual interpreter path and whole-byte pin, never inferred from the parent run",
+    "Original normal ancestor, platform, environment and resource admission",
+    "At least 268435456 available bytes before transport creation",
+    "Separately sealed complete RUN_FREEZE.json and exact argv SHA256"
+  ]
+}

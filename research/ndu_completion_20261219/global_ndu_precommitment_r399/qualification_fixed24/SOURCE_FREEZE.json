@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.global-embedding.fixed24.source-freeze.v1",
+  "status": "SOURCE_ONLY_REQUIRES_ROOT_REVIEW",
+  "entry": "qualify_global_embedding.qualify(report)",
+  "module_order": [
+    "joint_moment_state",
+    "global_ndu_embedding",
+    "embedding_reference",
+    "qualify_global_embedding"
+  ],
+  "runtime": [
+    {
+      "filename": "source/joint_moment_state.py",
+      "bytes": 11423,
+      "sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db",
+      "lines": 267
+    },
+    {
+      "filename": "source/global_ndu_embedding.py",
+      "bytes": 7665,
+      "sha256": "32a6ee97fa5073e332711003953eaeb74aee3085c917d5d4fe542bd910af4ae8",
+      "lines": 164
+    },
+    {
+      "filename": "source/embedding_reference.py",
+      "bytes": 5682,
+      "sha256": "8b75b110b3a6b55ce7f2b6940886f16cd407b865f1d074a03cc4b92554b475e4",
+      "lines": 99
+    },
+    {
+      "filename": "source/qualify_global_embedding.py",
+      "bytes": 17413,
+      "sha256": "5668630de7964cef6cab51e17e7142269d42c5cffbb8d740a359793f90c6c862",
+      "lines": 298
+    }
+  ],
+  "expected": {
+    "calls_entered": 24,
+    "calls_returned": 12,
+    "expected_refusals": 12,
+    "embedding_calls": 16,
+    "grid_calls": 8,
+    "reference_entered": 15,
+    "reference_returned": 15,
+    "reference_atomic_rows": 12,
+    "checked_operations": 274,
+    "maximum_fraction_bits": 259
+  },
+  "runtime_bytes": 42183,
+  "source_cap_bytes": 1048576,
+  "combined_output_upper_bytes": 3346432,
+  "existing_result_cap_bytes": 8388608,
+  "preserved_Work": {
+    "result_bits": 256,
+    "checked_operations": 8192
+  },
+  "candidate_kernel_blob": "b3d01288a41cc1e590d05aea0f3e41819787d51d",
+  "review_packet": "5dccc7f2d266d59a1e26d93412a81159c9024a15",
+  "candidate_calls_performed": 0,
+  "ast_calls": 0,
+  "imports": 0,
+  "H_calls": 0,
+  "ordinary_ref_mutations": 0
+}
