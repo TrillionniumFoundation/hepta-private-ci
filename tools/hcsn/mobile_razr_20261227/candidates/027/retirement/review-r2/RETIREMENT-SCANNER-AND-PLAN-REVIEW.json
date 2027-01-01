@@ -1,0 +1,62 @@
+{
+  "actual026_scanner_executed_by_reviewer": false,
+  "actual027_graph_verified": false,
+  "actual_r6_class_gate_proved_by_this_review": false,
+  "deletion_authorized_by_this_review": false,
+  "device_or_remote_operations": 0,
+  "existing_host_checks_observed": 5,
+  "existing_host_tests_rerun": 0,
+  "finding": "Usable as a pinned, read-only fixed026 metadata collector and explicit pending-evidence plan. Its output must not be upgraded to current027 or native dependency closure.",
+  "mandatory_scope_limits": [
+    "The scanner hardcodes the original 026 artifact identities. It is not a scanner for the current or final 027 JAR/APK and cannot establish their graph by proxy.",
+    "No ELF parser/readelf/native dependency walk exists. plan stage 1 wording class/native/string-reference collector must be read as class metadata plus APK native-file identities, not ELF DT_NEEDED or JNI dependency closure.",
+    "LITERAL-PAYLOAD-REFERENCES maps explicit lib*.so / .gguf / .litertlm strings. Bare System.loadLibrary names, computed names, reflection and native dlopen edges are not fully resolved by that report.",
+    "Constant-pool references include unexecuted code and do not establish liveness. DEX is hashed but not parsed; absence from selected regex matches is not an exhaustive dependency-absence proof.",
+    "The source inventory and existing HOST fixture result neither observe current app-private weights nor authorize removal of cleanup/recovery components."
+  ],
+  "old_three_jni_elfs_observed": false,
+  "plan_evidence_input_identities_verified": 8,
+  "plan_source_findings": [
+    "Provided LocalModelReceiveProvider source rejects new begin/import and openFile operations; owned status/cancel/recovery paths remain.",
+    "Provided LiteRt021Service source rejects ordinary new bindings and inference; bounded cleanup-only Binder operations remain.",
+    "The current HCSN adapter calls LocalModelEngine.reserveTaskExternal; shared task lease/cancellation infrastructure must remain.",
+    "The r2 plan records retirement as unqualified, lists required actual final graph/private-state evidence and does not modify production source or delete files."
+  ],
+  "retirement_qualified": false,
+  "reviewed_inputs": [
+    {
+      "bytes": 21832,
+      "path": "continuation028/retirement-r2/RETIREMENT-EVIDENCE-PLAN-r2.json",
+      "sha256": "88db0ae7211eb5052e90616c8dd4fd66a29a2b0e0d8b82fc8785f389d873754f"
+    },
+    {
+      "bytes": 10365,
+      "path": "continuation028/retirement-r1/inspect_retirement026.py",
+      "sha256": "a87658e901da08ad98a2e602b1e6e332d43626a59a644097f86ce4bbd18afc5e"
+    },
+    {
+      "bytes": 4766,
+      "path": "continuation028/retirement-r1/qualify_inspector.py",
+      "sha256": "62fe312c488245fbe07bb073fa18ddc50981ad2ed4ee8689be1bec7118303be2"
+    },
+    {
+      "bytes": 2246,
+      "path": "continuation028/retirement-r1/host-qualification-r1/RESULT.json",
+      "sha256": "3299cdf5066945bd933e57f9d9d3a879016a2de17049bb070b87c112f60af3f1"
+    },
+    {
+      "bytes": 2066,
+      "path": "continuation028/retirement-r1/host-qualification-r1/CLASS-READBACK.json",
+      "sha256": "f121a1170342fbca9279856f3b448d3cc2c7c8483aa942d8b291ad6763609770"
+    }
+  ],
+  "scanner_approved_scope": [
+    "The exact pinned 026 build result, JAR and APK are read as bounded regular files and rechecked after collection.",
+    "ZIP inventories reject duplicate, escaping, encrypted and symlink member cases.",
+    "Every class entry is parsed for constant-pool member/class references, field/method descriptors and selected string matches; APK entries are hashed.",
+    "Fresh isolated output and non-mutating input access are enforced; no model, native library, DEX, phone task or deletion is executed."
+  ],
+  "schema": "hepta.retirement-independent-source-review.v1",
+  "scope": "FROZEN_FIXED026_SCANNER_AND_R2_PLAN_ONLY",
+  "source_and_existing_host_artifacts_verified": true
+}

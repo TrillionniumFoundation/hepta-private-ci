@@ -1,0 +1,1 @@
+package fixture; public final class Keep { public Legacy[] field; public java.util.function.IntSupplier lambda() { return () -> new Legacy().value(); } public String metadata() { return "libhepta_model_import.so 中"; } }

@@ -1,5 +1,5 @@
 {
-  "actual_apk_built": false,
+  "actual_apk_built": null,
   "actual_native_build_passed": true,
   "apk_builder": {
     "bytes": 51687,
@@ -21,7 +21,7 @@
     "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r2/generate_controller027.py",
     "sha256": "2194bb79472110ef7efdacbd15693df51ab6deb239ef9cbac52bd571e8cd9155"
   },
-  "current_java_result_scope": "SOURCE_R7_PENDING_ACTUAL_R6_CLASS_ABI_GATE",
+  "current_java_result_scope": "ACTUAL_R6_COMPILE_AND_UNCHANGED_ORIGINAL_ABI_ACCESSOR_GATE_PASSED",
   "excluded": [
     "93-file private native capture",
     "SDK headers and libraries",
@@ -29,7 +29,8 @@
     "phone private logs and device IDs",
     "signing material",
     "withdrawn tracejoin candidates",
-    "unadopted performance and edited-head experiments"
+    "unadopted performance and edited-head experiments",
+    "original phone Start STATE, journal contents and recovery subject documents"
   ],
   "history": "Original source manifests and actual failed build/gate records remain immutable. The API21 builder, Java recipe r5, APK packager r3 and controller027-r1 are not current entries.",
   "independent_jni_bytes_audit_passed": true,
@@ -59,7 +60,7 @@
   },
   "old_llm_retirement_complete": false,
   "schema": "hepta.027.current-integration-selection.v1",
-  "scope": "ACTUAL_API31_NATIVE_BUILD_WITH_PENDING_APP_INTEGRATION",
+  "scope": "ACTUAL_API31_NATIVE_AND_R6_JAVA_BUILD_WITH_APP_RUNTIME_UNQUALIFIED",
   "signed_or_installed": false,
   "tensor_npu_utilization_proved": false,
   "typed_consumer_manifest": {
@@ -67,5 +68,73 @@
     "git_blob": "36b31baceec21e80f85a7cde29e3bfd216a6e993",
     "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/htp-consumer-r1/CONSUMER-SOURCE-MANIFEST-r3.json",
     "sha256": "16165ea50c30f2911f3e4355bec35f50fc99b404bd58d89316894c3584762664"
-  }
+  },
+  "actual_java_build_passed": true,
+  "actual_original_class_gate_passed": true,
+  "actual_java_build": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r6/actual-java/RESULT.json",
+    "bytes": 54607,
+    "sha256": "28000d74c87a69ceb1d8241a8d8544c0f8ac285439b71d972ead25860732cab2",
+    "git_blob": "fb021c94e9ff9269b1926afb40bd07a17fe547b7"
+  },
+  "actual_java_build_complete": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r6/actual-java/BUILD-COMPLETE.json",
+    "bytes": 212,
+    "sha256": "aacaaab2cea8891c2b61046138427d8a2ecc0641524c70e2874acfa3d98d15c5",
+    "git_blob": "a7ffaa2f78d1f761295f2d7c3dd28461a1ffac20"
+  },
+  "actual_original_class_gate": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r6/actual-class-gate/RESULT.json",
+    "bytes": 21271,
+    "sha256": "829e593c2aacb141a6d1824116897c5a3d03569fcc8fcf32f0a5e074bfcb35d7",
+    "git_blob": "d5153b717a4d06474b7bc326750c197afe9f0bd1"
+  },
+  "actual_original_class_closure": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r6/actual-class-gate/CLASS-ABI-CLOSURE.json",
+    "bytes": 414582,
+    "sha256": "867abad80d4a100e963dfca98acb770e7d765f17cd6f83223da38f4755d53f91",
+    "git_blob": "af75b87890a5af7ff4dbca318dbdd45c86d65ce9"
+  },
+  "independent_full_closure_record_review": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r6/reviews/ACTUAL-JAVA-R6-FULL-CLOSURE-REVIEW.json",
+    "bytes": 5124,
+    "sha256": "c4bedad6f485761816817cc1b3184a9edfe5773a0bd81f716afc5cd684d43758",
+    "git_blob": "f87dd8eca65a6f455da40f7d975f3d55846809b8"
+  },
+  "java_gate_scope": {
+    "actual_ai_max_commands": true,
+    "java_command_count": 9,
+    "changed_class_abi_rows": 39,
+    "old_accessor_mappings": 138,
+    "member_or_field_exemptions": 0,
+    "removed_classes": 0,
+    "actual_jar_bytes_independently_unzipped_by_this_review": false,
+    "android_runtime_execution_claimed": false
+  },
+  "actual_apk_build_reported_exit_code": 0,
+  "actual_apk_build_evidence_scope": "PARENT_REPORTED_EXIT_0; ACTUAL_APK_RESULT_AND_BYTES_NOT_INCLUDED_IN_THIS_INCREMENT",
+  "independent_apk_audit_status": "UNKNOWN",
+  "recovery_only_entry": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/recovery026-r1/recover_existing_task026.py",
+    "bytes": 28431,
+    "sha256": "aad15cf0d90aaa53062be4572738a5e5842eb9129f5733dd95d28dd0e2cea99d",
+    "git_blob": "933f285e5d741cfd517c697c1c21fc4a5e21dffd"
+  },
+  "recovery_only_host_qualification": {
+    "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/recovery026-r1/qualification-a1/checks/RESULT.json",
+    "bytes": 8954,
+    "sha256": "5be2af2e072878af57245eaf121f461c0bbaaf3a23f3470a70e295a8581a1acf",
+    "git_blob": "fa0e47e4c4cfb689728e85990198d804f02e17b7"
+  },
+  "recovery_scope": {
+    "host_checks_passed": 5,
+    "actual_helper_created": false,
+    "ordinary_app_recovery_qualified": false,
+    "new_business_start_allowed": false,
+    "historical_cleanup_rewritten": false
+  },
+  "unresolved_runtime_blockers": [
+    "Inherited PublicOwnGroupPhysicalFence recents parser failure; no production parser repair is included in this increment.",
+    "No signed or installed 027 App UID inference and protected virtual-display business acceptance is established by these build records."
+  ]
 }

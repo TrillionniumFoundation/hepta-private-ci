@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.recovery026-focused-host-qualification.v1",
+  "scope": "HOST_GATES_WITH_EXPLICIT_WIRE_FIXTURE",
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual_frozen_start_and_journal_join_without_device_claim",
+      "passed": true,
+      "duration_ns": 1535533377,
+      "detail": {
+        "actual_origin_state": {
+          "bytes": 26032,
+          "sha256": "697cbca6aa03a8d9d3d19a1dd11fe7492a588ab3f46879c3fed66200ec9b3918"
+        },
+        "journal_input": {
+          "bytes": 3522,
+          "sha256": "90fac2c51d5c90db6d11f0a9a786b41d449a2ec00b60cff4e6318146a9ba5077"
+        },
+        "typed_old_scope_joined": true,
+        "fresh_phone_observation_claimed": false
+      }
+    },
+    {
+      "name": "helper_budget_fixed_without_changing_original_start_fact",
+      "passed": true,
+      "duration_ns": 836691,
+      "detail": {
+        "original_refusal_reproduced": "deadline is not this original fresh helper creation",
+        "fixed_host_wire_calls": 1,
+        "original_start_fact_preserved": true,
+        "bad_deadline": "deadline is not this original fresh helper creation",
+        "bad_label": "helper receipt deadline cannot authorize another command",
+        "new_start_flag": "RECOVERY026_RECOVERY_ONLY_NEW_UI_DOMAIN",
+        "phone_wire_is_host_stub": true,
+        "actual_helper_created": false
+      }
+    },
+    {
+      "name": "one_exact_present_recovery_marker_never_becomes_absence",
+      "passed": true,
+      "duration_ns": 1751196,
+      "detail": {
+        "accepted_marker_reported_present": true,
+        "wrong_user": "RECOVERY026_ONLY_EXACT_ORIGINAL_USER0_RECOVERY_MARKER",
+        "foreign_marker": "RECOVERY026_ONLY_EXACT_ORIGINAL_USER0_RECOVERY_MARKER",
+        "changed_bytes": "RECOVERY026_ONLY_EXACT_ORIGINAL_USER0_RECOVERY_MARKER",
+        "missing_subject": "RECOVERY026_EXACT_RECOVERY_MARKER_SET_AND_OTHER_USER_ABSENCE",
+        "phone_absence_observed": false
+      }
+    },
+    {
+      "name": "closed_cli_and_immutable_old_epoch_deadline_provenance",
+      "passed": true,
+      "duration_ns": 3448181,
+      "detail": {
+        "unavailable_start_operation": "RECOVERY026_NO_OTHER_OPERATION",
+        "start_flag_refused_by_parser": true,
+        "tap_targets_only_original_cleanup_label": true,
+        "new_ui_epoch_is_host_fixture": true,
+        "old_host_epoch_retained_as_source": true,
+        "original_deadline_mutation": "RECOVERY026_RECOVERY_ONLY_NEW_UI_DOMAIN",
+        "wire_context_does_not_alias_original_binding": true
+      }
+    },
+    {
+      "name": "only_declared_marker_exception_and_report_domain_replace_original_guard_functions",
+      "passed": true,
+      "duration_ns": 132166717,
+      "detail": {
+        "original_guard_source": {
+          "bytes": 29368,
+          "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+        },
+        "changed_functions": [
+          "active_absent",
+          "readonly_census"
+        ],
+        "all_other_original_guard_functions_same_objects": true,
+        "physical_worker_service_algorithms_changed": false,
+        "live_census_executed": false,
+        "transforms": [
+          {
+            "name": "create",
+            "original": {
+              "bytes": 5834,
+              "sha256": "b858e02062bd1d94f14583977d859b489cb894d1204a9868fa1dceba027057a5"
+            },
+            "recovery": {
+              "bytes": 5915,
+              "sha256": "4fe4d4db7dd63de10be314e457eae241ee2edbf69b72d9851c50f5de113b78c1"
+            }
+          },
+          {
+            "name": "precreate_busy_domain_census",
+            "original": {
+              "bytes": 4618,
+              "sha256": "9bf5fe34df217fa437fdd6ac0da1051a93f906dea2aa19b6f58d090b90d5bc06"
+            },
+            "recovery": {
+              "bytes": 4916,
+              "sha256": "e1041cf043670610abaa895f22c707678690957696d10adfef25cd2d810ad035"
+            }
+          },
+          {
+            "name": "main",
+            "original": {
+              "bytes": 13356,
+              "sha256": "4e0dce4853fd1d894cb64d9563e8eebe922dfeaac73a711e7e6c7b2de9c878c5"
+            },
+            "recovery": {
+              "bytes": 13380,
+              "sha256": "46045dfab0189a6a1997e90a5d5187f6c34e76f491e14e482bfbda2a0ee2a156"
+            }
+          },
+          {
+            "name": "Phone.command",
+            "original": {
+              "bytes": 2265,
+              "sha256": "a78d0d88126a5c3e1a0a55d1e797f6c8b444dec4dd5d347de6ad9bdbdb69536e"
+            },
+            "recovery": {
+              "bytes": 2272,
+              "sha256": "06647663ee276436deb3a04b6183dd53f279cf099d25a71d80226e0d7b85d59c"
+            },
+            "change": "Only new-UI-no-Start predicate; all original 25-second and exact helper command gates preserved"
+          },
+          {
+            "name": "shared_guard.active_absent",
+            "original": {
+              "bytes": 765,
+              "sha256": "60f16fc0ef0333532716fa5329f2eaaebe7d94f1b2dca3a61a018d7032bae4ba"
+            },
+            "recovery": {
+              "bytes": 708,
+              "sha256": "d52463604e078202162fc54ff5263c12fef522157e708cc1be57119a89e78294"
+            },
+            "change": "Only fixed user0 old-task journal admitted as present; all other markers and control checks retained"
+          },
+          {
+            "name": "shared_guard.readonly_census",
+            "original": {
+              "bytes": 2667,
+              "sha256": "1b95f915aa99346ef50b0ee3f27419addeee532f0ec2c993f1ce8271f7531711"
+            },
+            "recovery": {
+              "bytes": 2821,
+              "sha256": "067d01bcd0a6ac77fea3dfde0a946be15ce1639194afd24ea32bcd0374015aa6"
+            },
+            "change": "Report domain and explicit no-Start/no-historical-cleanup fields only"
+          }
+        ]
+      }
+    }
+  ],
+  "source_before": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/recover_existing_task026.py": {
+      "bytes": 28431,
+      "sha256": "aad15cf0d90aaa53062be4572738a5e5842eb9129f5733dd95d28dd0e2cea99d"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/ordinary_task_driver026.original.py": {
+      "bytes": 423090,
+      "sha256": "c5ba1d95e8e2de71bff64bc80fd4b76b879af3a718f726602e86ce942ee79a6f"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/controller-originals-r1/ordinary_activation_consumer.py": {
+      "bytes": 33939,
+      "sha256": "f7a7b59e3bc17d9f2ee1040f08166a0421ce56a8e26fbbc305c1f351167e5f91"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/STATE-AT-START.original.private.json": {
+      "bytes": 26032,
+      "sha256": "697cbca6aa03a8d9d3d19a1dd11fe7492a588ab3f46879c3fed66200ec9b3918"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/post-host-reboot-originals/active-journal.stdout": {
+      "bytes": 3522,
+      "sha256": "90fac2c51d5c90db6d11f0a9a786b41d449a2ec00b60cff4e6318146a9ba5077"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/protocol/CURRENT_DOMAIN_GUARD.py": {
+      "bytes": 29368,
+      "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+    }
+  },
+  "source_after": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/recovery026-r1/recover_existing_task026.py": {
+      "bytes": 28431,
+      "sha256": "aad15cf0d90aaa53062be4572738a5e5842eb9129f5733dd95d28dd0e2cea99d"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/ordinary_task_driver026.original.py": {
+      "bytes": 423090,
+      "sha256": "c5ba1d95e8e2de71bff64bc80fd4b76b879af3a718f726602e86ce942ee79a6f"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/controller-originals-r1/ordinary_activation_consumer.py": {
+      "bytes": 33939,
+      "sha256": "f7a7b59e3bc17d9f2ee1040f08166a0421ce56a8e26fbbc305c1f351167e5f91"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/STATE-AT-START.original.private.json": {
+      "bytes": 26032,
+      "sha256": "697cbca6aa03a8d9d3d19a1dd11fe7492a588ab3f46879c3fed66200ec9b3918"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/gpu-b1-diagnostics/post-host-reboot-originals/active-journal.stdout": {
+      "bytes": 3522,
+      "sha256": "90fac2c51d5c90db6d11f0a9a786b41d449a2ec00b60cff4e6318146a9ba5077"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/root-inputs/protocol/CURRENT_DOMAIN_GUARD.py": {
+      "bytes": 29368,
+      "sha256": "fba419256355db3b1d76796ae233bf35f7c4a871f945e247f5df1a73bd6ec502"
+    }
+  },
+  "error": null,
+  "subprocess_attempts": 0,
+  "phone_operations": 0,
+  "actual_helper_created": false,
+  "fresh_device_absence_qualified": false,
+  "ordinary_app_recovery_qualified": false,
+  "historical_cleanup_rewritten": false,
+  "private_state_or_journal_contents_in_report": false
+}

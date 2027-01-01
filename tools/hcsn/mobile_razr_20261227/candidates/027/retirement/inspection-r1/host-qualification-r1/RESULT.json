@@ -1,0 +1,81 @@
+{
+  "actual026_inspected": false,
+  "checks": [
+    {
+      "detail": {
+        "class": {
+          "bytes": 1010,
+          "sha256": "e9471635fd6cc59059561c06a229293ccc25ff052c7872d4f0dbd17f72bb8db3"
+        },
+        "lambda_and_descriptor_edges": true,
+        "matched_original_reader": true
+      },
+      "duration_ns": 15637621,
+      "name": "actual_java8_metadata_and_original_reader_agree",
+      "passed": true
+    },
+    {
+      "detail": "truncated class",
+      "duration_ns": 104894,
+      "name": "truncated_class_is_rejected",
+      "passed": true
+    },
+    {
+      "detail": "duplicate ZIP member",
+      "duration_ns": 938069,
+      "name": "duplicate_zip_is_rejected",
+      "passed": true
+    },
+    {
+      "detail": "unsafe ZIP name",
+      "duration_ns": 98074,
+      "name": "escaping_zip_is_rejected",
+      "passed": true
+    },
+    {
+      "detail": null,
+      "duration_ns": 144803,
+      "name": "exact_zip_bytes_preserved",
+      "passed": true
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx128m",
+        "--module",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "/workspace/scratch/daf91a501abb/continuation028/retirement-r1/host-qualification-r1/classes",
+        "/workspace/scratch/daf91a501abb/continuation028/retirement-r1/host-qualification-r1/source/fixture/Legacy.java",
+        "/workspace/scratch/daf91a501abb/continuation028/retirement-r1/host-qualification-r1/source/fixture/Keep.java"
+      ],
+      "duration_ns": 2782930504,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 346,
+        "sha256": "06379e2ae52eb01fa43f911cb1b8c6e73022716b5626b6ce32026167ead29658"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "old_llm_retirement_qualified": false,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.retirement-inspector-host-qualification.v1",
+  "scope": "HOST_FIXTURE_ONLY",
+  "source": {
+    "bytes": 10365,
+    "sha256": "a87658e901da08ad98a2e602b1e6e332d43626a59a644097f86ce4bbd18afc5e"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "actual_new_jni_DT_NEEDED": [
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "actual_new_jni_bytes_rechecked": true,
+  "actual_new_jni_identity": {
+    "bytes": 229560,
+    "sha256": "5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca"
+  },
+  "closed_observations": [
+    "All three candidate payload names, byte lengths and SHA256 match the actual fixed026 preservation record.",
+    "The actual new API31 HTP JNI has no direct DT_NEEDED edge to any of the three candidates. This uses the actual previously audited ELF and original readelf output, not a replacement fixture.",
+    "New import and ordinary LiteRT inference entry refusals are present in the provided original Java source; cleanup paths remain."
+  ],
+  "files_deleted": 0,
+  "independent_native_audit": {
+    "bytes": 5677,
+    "path": "continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/VERIFICATION.json",
+    "sha256": "f5d532d0e6387e7ed328dc9d8b393a28cd1e202bdc006866d9f67096c8ecaa7b"
+  },
+  "legacy_jni": [
+    {
+      "actual_legacy_elf_available_in_workspace": false,
+      "bytes": 7576,
+      "complete_current_java_native_incoming_reference_closure": "NOT_OBSERVED",
+      "direct_DT_NEEDED_from_actual_new_HTP_JNI": false,
+      "entry": "lib/arm64-v8a/libhepta_model_import.so",
+      "fixed026_payload_identity_matches_original_preservation_record": true,
+      "historical_cleanup_absence_or_owned_close": "NOT_OBSERVED",
+      "legacy_own_DT_NEEDED_SONAME_exports_and_JNI_registration": "NOT_OBSERVED",
+      "physical_removal_ready": false,
+      "sha256": "56aa0a9b2d993c37e84aae9586369efaf2830d678f6e15bad3fcfe8a51d82908"
+    },
+    {
+      "actual_legacy_elf_available_in_workspace": false,
+      "bytes": 33480,
+      "complete_current_java_native_incoming_reference_closure": "NOT_OBSERVED",
+      "direct_DT_NEEDED_from_actual_new_HTP_JNI": false,
+      "entry": "lib/arm64-v8a/libhepta_mini47_lease_probe.so",
+      "fixed026_payload_identity_matches_original_preservation_record": true,
+      "historical_cleanup_absence_or_owned_close": "NOT_OBSERVED",
+      "legacy_own_DT_NEEDED_SONAME_exports_and_JNI_registration": "NOT_OBSERVED",
+      "physical_removal_ready": false,
+      "sha256": "147653ad86bc17314d093e9d78a860893867d231f79b77ddc95b500909eb7c34"
+    },
+    {
+      "actual_legacy_elf_available_in_workspace": false,
+      "bytes": 64656,
+      "complete_current_java_native_incoming_reference_closure": "NOT_OBSERVED",
+      "direct_DT_NEEDED_from_actual_new_HTP_JNI": false,
+      "entry": "lib/arm64-v8a/libhepta_mini47_retire.so",
+      "fixed026_payload_identity_matches_original_preservation_record": true,
+      "historical_cleanup_absence_or_owned_close": "NOT_OBSERVED",
+      "legacy_own_DT_NEEDED_SONAME_exports_and_JNI_registration": "NOT_OBSERVED",
+      "physical_removal_ready": false,
+      "sha256": "5d3071d10245e63121242ef8f1c94b5174a848561fcbfe3d18442d53e0233a2b"
+    }
+  ],
+  "new_static_tool_runs": 0,
+  "no_transitive_or_dynamic_dependency_absence_inferred": true,
+  "old_elf_or_dependency_evidence_synthesized": false,
+  "original_independent_readelf_output": {
+    "bytes": 9577,
+    "path": "continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-readelf-jni.stdout",
+    "sha256": "503287fb5460eab40cd5159ec73513b0c09fc6c9bf3188e0e415eaa1ba0bfbee"
+  },
+  "original_payload_inventory": {
+    "bytes": 7528,
+    "path": "continuation028/root-inputs/controller-originals-r1/APK-PAYLOAD-PRESERVATION.json",
+    "sha256": "7a6ccc87c1f2e0b73254be0965a31dd1539a3bf26a118c0b89501defab41868b"
+  },
+  "phone_operations": 0,
+  "remaining_required_observations": [
+    "Actual bytes of each old JNI and relevant retained native libraries, bound to current APK inventory, for ELF dependencies and exports/JNI registration review.",
+    "Actual current/final JAR plus DEX reference review, including library loader names, dynamic/reflective/native callers and preserved shared dependencies.",
+    "Current owned import/process/Binder cleanup absence or closure and exact final packaging/removal contract."
+  ],
+  "removal_or_retirement_qualified": false,
+  "schema": "hepta.legacy-jni-retirement-evidence-boundary.v1",
+  "scope": "ORIGINAL_PAYLOAD_IDENTITIES_AND_ACTUAL_NEW_HTP_JNI_DIRECT_LINK_ONLY",
+  "source_plan": {
+    "bytes": 21832,
+    "path": "continuation028/retirement-r2/RETIREMENT-EVIDENCE-PLAN-r2.json",
+    "sha256": "88db0ae7211eb5052e90616c8dd4fd66a29a2b0e0d8b82fc8785f389d873754f"
+  }
+}
