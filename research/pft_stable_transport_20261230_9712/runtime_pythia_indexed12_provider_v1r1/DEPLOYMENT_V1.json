@@ -1,0 +1,101 @@
+{
+  "schema": "pft.indexed12-deployment.v1",
+  "status": "PROPOSED_PATHS_NOT_READY",
+  "source_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1",
+  "hepta_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1/vendor/Hepta",
+  "output_root": "/home/agent/hepta-research-9712401570d1/indexed12_combination_actual_v1",
+  "assets": {
+    "config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/config.json",
+      "ready": false
+    },
+    "tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/tokenizer.json",
+      "ready": false
+    },
+    "tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/tokenizer_config.json",
+      "ready": false
+    },
+    "model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/model.safetensors",
+      "ready": false
+    },
+    "geometry.bin": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/geometry.bin",
+      "ready": false
+    },
+    "candidate_rows.bin": {
+      "bytes": 18432,
+      "sha256": "b7b9ad7b51183facad448d451d29adc5bbbc4b47ac9f0f72e030af43eded924a",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/candidate_rows.bin",
+      "ready": false
+    },
+    "router.so": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2",
+      "proposed_path": "/home/agent/hepta-research-9712401570d1/indexed12_inputs_v1/router.so",
+      "ready": false
+    }
+  },
+  "python": {
+    "version": "3.13.18",
+    "canonical_path": null,
+    "bytes": null,
+    "sha256": null,
+    "ready": false
+  },
+  "software": {
+    "machine": "x86_64",
+    "official_class_source_sha256": {
+      "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2",
+      "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+      "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+    },
+    "packages": {
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "python": "3.13.18",
+    "requested_official_aliases": {
+      "transformers.GPTNeoXConfig": {
+        "resolved_class": "transformers.models.gpt_neox.configuration_gpt_neox.GPTNeoXConfig",
+        "source_sha256": "96d4f38cdbf4ecfcde2efe4b9268fac045cf47172e5f9166db55e99cef064ba2"
+      },
+      "transformers.GPTNeoXForCausalLM": {
+        "resolved_class": "transformers.models.gpt_neox.modeling_gpt_neox.GPTNeoXForCausalLM",
+        "source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae"
+      },
+      "transformers.GPTNeoXTokenizerFast": {
+        "resolved_class": "transformers.models.gpt_neox.tokenization_gpt_neox.GPTNeoXTokenizer",
+        "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+      }
+    }
+  },
+  "known_origins": {
+    "geometry_blob": "3b4c6e313755c533244d5a57871878f2e600de91",
+    "ELF_blob": "c58c86760a43fbaf142b01b919343562e051caee",
+    "Native176_commit": "581196b68135359984db7028c2ce8c397344eb97",
+    "bridge_controls_commit": "805bb461b470637aee82de99686868ffa5b88814",
+    "model_repository": "EleutherAI/pythia-14m",
+    "model_revision": "f1545025bb394553a7f4e547db0874886f05ef9c"
+  },
+  "candidate_warning": "Native176 b7b9...18432B is required, not previous65e92...bundle",
+  "copying_expected_pins_is_not_verification": true,
+  "no_download_install_or_provider_auth": true,
+  "readiness_for_new_run_observed": false,
+  "old_status_scope": "Prior Colab task ownership refusal, Kaggle401/remote_effect_unknown and old H UNKNOWN remain. Host health alone is not quota or provider readiness."
+}

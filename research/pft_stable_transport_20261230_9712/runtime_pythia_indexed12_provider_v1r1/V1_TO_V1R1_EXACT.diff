@@ -1,0 +1,136 @@
+--- runtime_pythia_indexed12_provider_v1/DEPLOYMENT_V1.json
++++ runtime_pythia_indexed12_provider_v1r1/DEPLOYMENT_V1.json
+@@ -1,8 +1,8 @@
+ {
+   "schema": "pft.indexed12-deployment.v1",
+   "status": "PROPOSED_PATHS_NOT_READY",
+-  "source_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1",
+-  "hepta_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1/vendor/Hepta",
++  "source_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1",
++  "hepta_root": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1/vendor/Hepta",
+   "output_root": "/home/agent/hepta-research-9712401570d1/indexed12_combination_actual_v1",
+   "assets": {
+     "config.json": {
+--- runtime_pythia_indexed12_provider_v1/PROTOCOL_V1.json
++++ runtime_pythia_indexed12_provider_v1r1/PROTOCOL_V1.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "pft.runtime-indexed12-combination-protocol.v1",
+   "status": "SOURCE_ONLY_NOT_EXECUTED",
+-  "namespace": "runtime_pythia_indexed12_provider_v1",
++  "namespace": "runtime_pythia_indexed12_provider_v1r1",
+   "generation": "2",
+   "publication_parent": "805bb461b470637aee82de99686868ffa5b88814",
+   "authorization": {
+@@ -174,5 +174,23 @@
+     "allowed": "Read original retained identities only until a separate Root admission"
+   },
+   "resource_document": "RESOURCE_BOUNDS_V1.json",
+-  "deployment_document": "DEPLOYMENT_V1.json"
++  "deployment_document": "DEPLOYMENT_V1.json",
++  "revision_r1": {
++    "status": "SOURCE_ONLY",
++    "original_run": 53157088861,
++    "original_failure": "INDEX_CLOSURE_ROSTER before helper import/geometry/model",
++    "only_executable_change": "prepared/workers/weight/weight_runtime/pythia_indexed12_hia.py",
++    "fixed_roster": {
++      "python_files": 337,
++      "exact_resources": [
++        "hia_binary64_gemm2x128_reference.hepta",
++        "hia_binary64_r50_reference.hepta"
++      ],
++      "total_files": 339,
++      "manifest_unchanged": true,
++      "all_file_byte_and_SHA_checks_unchanged": true
++    },
++    "old_run_rerun": false,
++    "new_run_requires_separate_root_admission": true
++  }
+ }
+--- runtime_pythia_indexed12_provider_v1/README_V1_ZH.md
++++ runtime_pythia_indexed12_provider_v1r1/README_V1_ZH.md
+@@ -1,3 +1,7 @@
++# V1R1 最小闭包 roster 修复（SOURCE_ONLY）
++
++V1 的 run 53157088861 已在首次 Session.open 以 INDEX_CLOSURE_ROSTER 明确失败，模型/HIA 调用均为零；原证据不改。本目录唯一可执行修改是 pythia_indexed12_hia.py 的名单谓词：337 个平面 .py 加两个精确命名的原 .hepta 资源，全部 339 件原 SHA、ownership/origin/loaded-module 核验仍保留。原 manifest、固定模型/7资产/fixture/generation2/152与88预算均不变。下文上游历史仍指其原实际或 source-only 状态；新运行须另行 Root 准入，不继承旧 run 成功。新准入字段以本目录新 freeze 与 worker map 为准。
++
+ # Indexed12 Runtime / Pythia / sealed ELF 联合候选 V1
+ 
+ **SOURCE_ONLY：新增联合 Provider、owner、接口控制与模型组合均未执行。** 没有 H/HIA 服务注册、编译、VM、ELF、模型、下载或安装调用，没有 ref 更新。此前 Native176 / Variable24 / bridge40 的实际记录是输入来源，不是本包联合验收。
+@@ -57,7 +61,7 @@
+ 
+ ## 部署与执行前缺口
+ 
+-SOURCE_ONLY源码已改存独立卷 /home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1。此前workspace ENOSPC后的旧in_progress/半写文件没有覆盖或删除，不进入本freeze。未来输出同独立卷的新create-only目录，源和输出分开。
++SOURCE_ONLY源码已改存独立卷 /home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1。此前workspace ENOSPC后的旧in_progress/半写文件没有覆盖或删除，不进入本freeze。未来输出同独立卷的新create-only目录，源和输出分开。
+ 
+ Root仍需核定：精确Python3.13.18普通文件路径/bytes/SHA和成功供应来源；7资产canonical现有路径；input_roots、run_id、output_root和authorized=true；实际主机/外层启动路径。模板给预定目标但ready=false，不下载/安装，不把当前3.12解释器作模型环境。正确bootstrap在 EXACT_INVOCATION_V1.json，不能直接 python -I owner_once.py丢失owning模块路径。
+ 
+--- runtime_pythia_indexed12_provider_v1/SOURCE_BINDINGS_V1.json
++++ runtime_pythia_indexed12_provider_v1r1/SOURCE_BINDINGS_V1.json
+@@ -306,7 +306,24 @@
+   },
+   "local_history": {
+     "workspace_copy_incomplete_and_preserved": true,
+-    "complete_home_source": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1",
++    "complete_home_source": "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1r1",
+     "no_others_files_deleted": true
++  },
++  "revision_r1": {
++    "original_source_freeze": {
++      "bytes": 87614,
++      "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
++    },
++    "changed_executable": {
++      "prepared/workers/weight/weight_runtime/pythia_indexed12_hia.py": {
++        "bytes": 15129,
++        "sha256": "4fa286fd8ed54caca24b4fafd994dea991d9193d9c885017ef495cf849c2a4a1",
++        "git_blob": "edb0f36eed76e4bb3589626163ead6b821b9b3c7"
++      }
++    },
++    "worker_package_sha256": "77d23201609315f1e6e4488761758266d5c037fda47ae7541bfeeb7617eefb1d",
++    "upstream_339_files_unchanged": true,
++    "model_candidate_profile_fixture_ELF_unchanged": true,
++    "original_local_history_is_not_new_execution": true
+   }
+ }
+--- runtime_pythia_indexed12_provider_v1/WORKER_PACKAGE_MAP_V1.json
++++ runtime_pythia_indexed12_provider_v1r1/WORKER_PACKAGE_MAP_V1.json
+@@ -20,14 +20,14 @@
+     "weight_runtime/pythia_indexed12.py": "8649f6c451367151bff034aa8bc155f2e14330a2cda6a80d01bc0e24265fbf89",
+     "weight_runtime/pythia_indexed12_contract.py": "3767af9dab422e943e3fcdea2c215a5dfdd3d652fe61f263c5fa78c7cf63c598",
+     "weight_runtime/pythia_indexed12_engine.py": "41f5690b250928c372ba78d908db2dd69e7bf718487d7d49c4d74999ae9238fe",
+-    "weight_runtime/pythia_indexed12_hia.py": "f3fd3e9ddf9ad24ef8bbe96f80c5732796a2fdcac09d3889020cddd52a3c492a",
++    "weight_runtime/pythia_indexed12_hia.py": "4fa286fd8ed54caca24b4fafd994dea991d9193d9c885017ef495cf849c2a4a1",
+     "weight_runtime/pythia_indexed12_loader.py": "a89fdb51a582869bb0b2bd24893eeb0b919609b0ab8de9caca2b940cc77d9c37",
+     "weight_runtime/qwen.py": "8bb10b307c19ff80269cad9db0a5b941d29793ea703dbbe8e06acb2db06e8ad0",
+     "weight_runtime/session.py": "074aea28d0db25aa21df22dc25f3e0181e42991dba244e7146d7e1d9dcfe5250",
+     "weight_runtime/transport.py": "ba226da5885c2840207fa7ee835a6f60bfd5b48158a19b7df1d01ff2414e550f",
+     "worker.py": "10c09efcb24d65ce850ccbee61f3034262fa026ee5d19adab90bc9eda67049c0"
+   },
+-  "canonical_map_sha256": "373813b987f01b9b4a9a3cf3d60adadabbb1bed8d2ad9985b575eb1c0c509aac",
++  "canonical_map_sha256": "77d23201609315f1e6e4488761758266d5c037fda47ae7541bfeeb7617eefb1d",
+   "definition": "SHA256 Python json.dumps(files,sort_keys=True,separators=(',',':'),allow_nan=False).encode(),no LF; matches real package_snapshot/TorchProvider",
+   "profile_pin": {
+     "bytes": 25560,
+--- runtime_pythia_indexed12_provider_v1/prepared/workers/weight/weight_runtime/pythia_indexed12_hia.py
++++ runtime_pythia_indexed12_provider_v1r1/prepared/workers/weight/weight_runtime/pythia_indexed12_hia.py
+@@ -40,9 +40,15 @@
+              sum(item["bytes"] for item in self.manifest["files"]) == 5242035,
+              "INDEX_CLOSURE_MANIFEST", "Hepta source closure differs")
+         self.files = {item["path"]: item for item in self.manifest["files"]}
+-        need(len(self.files) == 339 and all(re.fullmatch(r"[A-Za-z0-9_]+\.py", n)
+-                                          for n in self.files),
+-             "INDEX_CLOSURE_ROSTER", "Only the complete flat Python package is admitted")
++        # The pinned upstream package has 337 Python modules and two .hepta
++        # resources. Both resources remain in the full directory/hash checks.
++        resources = {"hia_binary64_gemm2x128_reference.hepta",
++                     "hia_binary64_r50_reference.hepta"}
++        python_names = {n for n in self.files
++                        if re.fullmatch(r"[A-Za-z0-9_]+\.py", n)}
++        need(len(self.files) == 339 and len(python_names) == 337 and
++             set(self.files) == python_names | resources,
++             "INDEX_CLOSURE_ROSTER", "Only the 337 Python files and two pinned resources are admitted")
+         self.check()
+         # The child starts with cwd=root and -E -s -B. The parent uses the same
+         # exact source package; no installation or search for an alternate helper.
