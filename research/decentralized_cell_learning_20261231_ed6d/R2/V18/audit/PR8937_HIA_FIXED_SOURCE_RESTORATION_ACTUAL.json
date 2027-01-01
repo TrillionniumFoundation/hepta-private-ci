@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.hia.fixed-source-restoration.actual-summary.v1",
+  "baseline": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "repo": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+  "steps": [
+    {
+      "name": "recovery002",
+      "job": "1a2d0f13441-5600-524",
+      "exit": 1,
+      "wall_ns": 703849643292,
+      "successful_batches": 22,
+      "batches": 25,
+      "remaining": 288,
+      "note": "Batches15/17/22 timed out at240s; TERM/reap; no automatic retry."
+    },
+    {
+      "name": "API text retrieval",
+      "root96": "f72b5da323a09c4c1878dd5b301e7a4293cd1e62",
+      "agent187": "6f88d86367c6eddc84174fb4776d40b8aedc56d7",
+      "text_objects": 283,
+      "binary_objects": 5,
+      "total_source_bytes": 3972758
+    },
+    {
+      "name": "gh transport003",
+      "job": "1a2d1029699-5600-639",
+      "exit": 1,
+      "wall_ns": 69063104709,
+      "verified": 6,
+      "requested": 7,
+      "note": "root96 HTTP/2 CANCEL retained as failure; not accepted. The already-verified local gzip was delivered via a distinct stdin transfer."
+    },
+    {
+      "name": "import004",
+      "job": "1a2d105b2c0-5600-66e",
+      "exit": 0,
+      "wall_ns": 3550201333,
+      "imported": 288,
+      "required_unique_blobs": 3355,
+      "remaining": 0,
+      "git_control_files_unchanged": true
+    },
+    {
+      "name": "checkout005",
+      "job": "1a2d10740f6-5600-68b",
+      "exit": 1,
+      "wall_ns": 87863833,
+      "note": "Guard omitted the already-existing primary donor from eight additional donors; stopped before sparse-set/checkout. Empty stale index.lock preserved."
+    },
+    {
+      "name": "checkout006",
+      "job": "1a2d108fc2a-5600-6a8",
+      "exit": 0,
+      "wall_ns": 2304064541,
+      "source_paths": 4655,
+      "source_bytes": 117594423,
+      "hia_paths": 3883,
+      "hia_bytes": 106770018,
+      "outside_hia_paths": 772,
+      "identity_failures": 0,
+      "tracked_diff_empty": true,
+      "untracked_empty": true,
+      "detached_head": true,
+      "named_refs_changed": false
+    }
+  ],
+  "scope": {
+    "source_restoration_only": true,
+    "generator_runs": 0,
+    "tests": 0,
+    "native_runs": 0,
+    "remote_ref_changes": 0,
+    "final_fmt_and_locks_pending": true
+  },
+  "preservation": "All original failed prefixes remain. Source transport/restoration is not project/native qualification.",
+  "evidence_directories": [
+    "source-object-recovery002",
+    "source-blob-api-transport003",
+    "source-object-import004",
+    "source-checkout005",
+    "source-checkout006"
+  ]
+}

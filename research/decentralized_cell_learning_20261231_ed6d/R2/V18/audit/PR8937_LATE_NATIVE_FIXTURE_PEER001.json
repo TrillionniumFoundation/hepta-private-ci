@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.pr8937.root-late-two-fixtures.peer.v1",
+  "baseline": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "candidate_blob": "f5b41655c1f9311cd4169e090469a2c820bca811",
+  "result": "NO_STATIC_BLOCKER_IDENTIFIED",
+  "source_identities": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_authored_tests.rs",
+      "before": {
+        "bytes": 1746,
+        "sha256": "f707d5b492f3bd9b0082ae0f707680045f79161f4704431057a66a2048aa9006",
+        "git_blob": "9990edc26524301edc1c1847d93a767d259b8ed2"
+      },
+      "after": {
+        "bytes": 1965,
+        "sha256": "baf4270491fa3ffdf3842aae983d56955d3c5af8d3f76ed626b9a69fc689dc6b",
+        "git_blob": "cd01a3f23286bb127272964a5f9c457dbbad5163"
+      },
+      "declared_bytes_equal": true,
+      "declared_hash_equal": true,
+      "declared_git_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_memory_canonical_runtime.rs",
+      "before": {
+        "bytes": 7134,
+        "sha256": "02cacebba33a5f2322c1b73ba160d0b26cc34aebd0e581bc4ec1e6ae69bd9461",
+        "git_blob": "13c614fe05d45bf3b8884741a666745b4c425a75"
+      },
+      "after": {
+        "bytes": 7341,
+        "sha256": "3c85435df5715ba9e2030cefc07451ed293893a1d58448cdacfddc642e9334d4",
+        "git_blob": "f4fdb6a99014e329ef1df178bed68ff88b0fa78c"
+      },
+      "declared_bytes_equal": true,
+      "declared_hash_equal": true,
+      "declared_git_equal": true
+    }
+  ],
+  "readset": {
+    "full": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cli_authored_tests.rs",
+        "git_blob": "9990edc26524301edc1c1847d93a767d259b8ed2",
+        "bytes": 1746,
+        "sha256": "f707d5b492f3bd9b0082ae0f707680045f79161f4704431057a66a2048aa9006"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+        "git_blob": "cfe863cbb894da9742ff06d5240823bdb303e6a3",
+        "bytes": 12062,
+        "sha256": "d537f1f06f7d80a4cb301f2cd55137f7b0c6425256ad4daebfbc19f146bcd096"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs",
+        "git_blob": "9dd3b79d8c03bb9bbee9d59c3cb28eeeb97c9413",
+        "bytes": 7637,
+        "sha256": "99af2f62d9803cd5a3acfcc24b2c2c4e503c42e92abc0c9843625c5c5f6773ee"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/objective_memory_canonical_runtime.rs",
+        "git_blob": "13c614fe05d45bf3b8884741a666745b4c425a75",
+        "bytes": 7134,
+        "sha256": "02cacebba33a5f2322c1b73ba160d0b26cc34aebd0e581bc4ec1e6ae69bd9461"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/Cargo.toml",
+        "git_blob": "331c5037bd033d58a8d3d7b02a98976f1a5a887e",
+        "bytes": 6624,
+        "sha256": "dbdbad6ff8a7a2f9e0161f0015279f58db89f1390e8915ac1bb0d7f1e5ba35cf"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/BUILD.bazel",
+        "git_blob": "f10f2d6777824de6deca2d25e78f35738dcdaebf",
+        "bytes": 10106,
+        "sha256": "73a2f2298020d40acbfc83c17af3b1abad89b423741f3475d2e012818e1b2042"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "git_blob": "10b2bf6ea20dea2b1f588cf52b437c3c8773bbb1",
+        "bytes": 8366,
+        "sha256": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395"
+      },
+      {
+        "path": "codex-rs/exec-server/src/runtime_paths.rs",
+        "git_blob": "1d3713b1c1e49e6d2ccd6a106826b05d0535630f",
+        "bytes": 1524,
+        "sha256": "46d00fb8fd1f312c99b631b745d72b4ea359740caada28d7fefb86a52857116f"
+      }
+    ],
+    "ranges": [
+      {
+        "path": "codex-rs/exec-server/src/environment.rs",
+        "lines": "create_for_tests/from_snapshot and Environment::local runtime-path transfer"
+      },
+      {
+        "path": "codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs",
+        "lines": "Turn 353–377 and TurnError 392–397"
+      }
+    ]
+  },
+  "findings": [
+    "Authored parser rejects a duplicate flag in the seen set before reading its value. Reusing the same valid absolute config in the duplicate negative control preserves the duplicate-flag check; relative path, zero/missing digest and mixed-profile controls remain. The Windows drive-qualified path is a parser-only fixture and is not opened.",
+    "ExecServerRuntimePaths explicitly requires the Codex executable for hidden helper modes. A Rust libtest current_exe is not that binary. Existing cargo_bin(\"codex\") uses declared Bazel runfiles or Cargo's bounded binary location and fails when absent; it does not fall back to arbitrary PATH binaries.",
+    "Agentd Cargo already declares codex-utils-cargo-bin as a dev dependency. Agentd BUILD already provides the Codex CLI in extra_binaries_non_windows. No new dependency, permission, cfg exemption or production runtime path was added.",
+    "The added Turn.error diagnostic borrows the existing optional error, then returns the same original turn id. The original thread match, timeout, event/EOF errors and higher-layer assertions are unchanged. The diagnostic is not a conversion of failed status into a successful result.",
+    "Both changed source paths have zero direct intersection with the complete fixed 74 current HIA inventory graph. This does not exempt the eventual merged batch from refresh/check."
+  ],
+  "limits": {
+    "rust_compile": 0,
+    "tests": 0,
+    "fmt": 0,
+    "ref_change": 0,
+    "actual_ci_failure_fixed": false,
+    "all_17_linux_failures_attributed": false
+  },
+  "scope": "This review verifies source/API compatibility and unchanged failure assertions. The real succeeding project/CI runs remain necessary."
+}

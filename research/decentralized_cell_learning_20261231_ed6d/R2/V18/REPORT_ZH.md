@@ -1,6 +1,6 @@
 # Hepta 去中心化轨迹学习、Neural Circuit 与 PoUW：双仓审计和实际推进
 
-R2 / V18。最新完整清单固定到 Hepta main 65034801a8272cc693b9fe8046a85ed397252dda；当前集成候选的固定基线仍为 c35d156a427628d229815809c625285c86841741。Trillionnium-Chain main 为 660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点、审读范围和运行状态以 ../CURRENT_STATUS.json 为准。
+R2 / V18。最新完整清单固定到 Hepta main b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc（2027-01-01 11:32:55 UTC观察）；当前集成候选的固定基线仍为 c35d156a427628d229815809c625285c86841741。Trillionnium-Chain main 为 660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点、审读范围和运行状态以 ../CURRENT_STATUS.json 为准。
 
 ## 1. 结论
 
@@ -16,20 +16,22 @@ R2 / V18。最新完整清单固定到 Hepta main 65034801a8272cc693b9fe8046a85e
 
 本轮依次闭合c35、7026，并继续重建2027-01-01 09:50:26 UTC固定观察到的main650全部路径与对象身份，未把GitHub compare的截断文件表当全仓。
 
-| 对象 | 固定 c35 | 完整 7026 | 最新固定 main650 |
-| --- | ---: | ---: | ---: |
-| 非根条目 | 60,945 | 62,436 | 62,640 |
-| blob 路径 | 52,348 | 53,538 | 53,707 |
-| tree 路径含根 | 8,598 | 8,899 | 8,934 |
-| 唯一 tree 对象 | 7,124 | 7,200 | 7,234 |
-| 逻辑 blob 总字节 | 1,250,580,076 | 1,292,231,137 | 1,294,571,039 |
-| 完整 tree 身份不匹配 | 0 | 0 | 0 |
+| 对象 | 固定 c35 | 完整 7026 | main650 | 最新固定 b522 |
+| --- | ---: | ---: | ---: | ---: |
+| 非根条目 | 60,945 | 62,436 | 62,640 | 63,106 |
+| blob 路径 | 52,348 | 53,538 | 53,707 | 54,112 |
+| tree 路径含根 | 8,598 | 8,899 | 8,934 | 8,995 |
+| 唯一 tree 对象 | 7,124 | 7,200 | 7,234 | 7,295 |
+| 逻辑 blob 总字节 | 1,250,580,076 | 1,292,231,137 | 1,294,571,039 | 1,309,235,730 |
+| 完整 tree 身份不匹配 | 0 | 0 | 0 | 0 |
 
 c35 相对 1510 的 blob 变化为 7,384（新增5,609、修改814、删除961）。7026 相对 c35 的完整变化为1,531条路径，其中blob变化1,208（新增1,190、修改18、删除0）；变更分布为codex-rs 14、docs 1、research 1,015、tools 178。99个新tree对象和8,598条既有tree路径重新计算身份；无truncation或未展开tree。
 
-完整清单、重建程序、原API、8899项tree核验、差异及metadata程序的一次路径错误和修正终态已保存于 Hepta_C35_to_7026_Complete_Metadata_20270101.zip；metadata重建不是科学运行。以上是完整路径和对象身份审计，不是对12.9亿字节逐行进行语义证明。后继c163及main650另按完整增量审查：7026→650为235条全部路径变化、186个blob变化（169新增、17修改、0删除），49个新tree及最终8934条tree路径全部重建一致。186份后像2736791B、17份前像和五个变更压缩包的全部成员均已取回核验；7026→650增量没有改动codex-rs。前一段c35→7026的14份Rust变化均属于hepta-neuron的PhaseBelief owner/clone/journal/recovery相关实现；其内容审读与c35集成资格分开记录。见[7026完整清单回执](./audit/LATEST_7026_COMPLETE_METADATA_RECEIPT.json)。
+完整清单、重建程序、原API、8899项tree核验、差异及metadata程序的一次路径错误和修正终态已保存于 Hepta_C35_to_7026_Complete_Metadata_20270101.zip；metadata重建不是科学运行。以上是完整路径和对象身份审计，不是对12.9亿字节逐行进行语义证明。后继c163及main650另按完整增量审查：7026→650为235条全部路径变化、186个blob变化（169新增、17修改、0删除），49个新tree及最终8934条tree路径全部重建一致。186份后像2736791B、17份前像和五个变更压缩包的全部成员均已取回核验；7026→650增量没有改动codex-rs。前一段c35→7026的14份Rust变化均属于hepta-neuron的PhaseBelief owner/clone/journal/recovery相关实现；其内容审读与c35集成资格分开记录。见[7026完整清单回执](audit/LATEST_7026_COMPLETE_METADATA_RECEIPT.json)。
 
 根代理另外全文读了 26 份 Cell role 源文件/清单/测试，三个 Circuit 实现文件，以及当前关键集成接缝。17 份研究文档完整取得；已区分全文审阅、局部章节审阅和仅保全。仓内“199 模块审计”文档绑定历史 7ef 基线；作者的阅读计数不能充当本次根代理已逐行阅读 199 模块的证据。详见 [c35 源码审计](../V17/audit/C35_SOURCE_AUDIT_ZH.md)。
+
+最后一次固定增量650→b522包含71个提交。compare只返回300个文件；完整重建实际得到517条路径变化、432个blob变化（405新增、27修改、0删除），其中codex-rs恰为17（7新增、10修改），全仓24个.rs变化为codex14份及research10份（codex另含BUILD与两份JSON）。旧8934条tree路径及86个新tree对象全部重新计算身份，最终无缺失、重复或摘要不一致。新/改blob元数据合计15273435B；源码内容与语义审读范围另列，不能把完整对象清单等同于全文语义证明。完整元数据见[固定b522回执](audit/MAINB522_COMPLETE_METADATA_RECEIPT.json)；根已取回17份codex后像及10份修改前像并逐字核Git身份，见[完整源码原件](audit/MAINB522_CODEX_COMPLETE_SOURCES.json)。
 
 ### 2.2 Cell、Circuit 与原生执行
 
@@ -47,7 +49,7 @@ Circuit V2 当前有界、顺序推进单个后继：256 节点、1024 边、64 
 
 双子shadow clone必须从live writable owner的当前witnessed checkpoint准备；恰好两个同agent/run/principal目标，generation加1，但numeric/model/runtime/clock不变，保留父后验、sequence和观测时间。它不切断父owner、不产生新观测、也不授权权重发布。复制后验不能计为两份独立训练数据。
 
-新Rust的sum tolerance仍为1e−12，属于不同算法/模块；没有公开Checkpoint注入入口，不能把假设可构造的超质量状态写成已复现外部漏洞，也不能借用另一Python/native的64eps修复资格。保存的503/506上游门有自己的源码和格式后边界，不计作本轮最新main的新执行。完整范围见[7026源码审阅](./audit/PHASE_BELIEF_7026_REVIEW_ZH.md)和[21原件](./audit/PHASE_BELIEF_7026_COMPLETE_SOURCES.json)。
+新Rust的sum tolerance仍为1e−12，属于不同算法/模块；没有公开Checkpoint注入入口，不能把假设可构造的超质量状态写成已复现外部漏洞，也不能借用另一Python/native的64eps修复资格。保存的503/506上游门有自己的源码和格式后边界，不计作本轮最新main的新执行。完整范围见[7026源码审阅](audit/PHASE_BELIEF_7026_REVIEW_ZH.md)和[21原件](audit/PHASE_BELIEF_7026_COMPLETE_SOURCES.json)。
 
 
 ### 2.2.1 main650的最新研究增量
@@ -60,23 +62,65 @@ R19的两个物理释放边界修复用已存F64数的Fraction精确差分类，
 
 Gamma CLI v2新增严格九bool门与来源/进程退出合同；13子进程工程控制没有重执行原6708数值比较，默认正向科学加载路径仍待实际资格。Gaussian HIA pairwise R1是完整16函数源码候选及静态预算，正式compiler/VM/native计数仍0；它不能借原标量/计数内核的运行成绩。
 
-新Phase跨进程workflow的实际run53121079421/job164496271149已于09:53:17 UTC成功。原110927B artifact和42件634115B内容全部读回；定向1 passed/507 skipped，完整crate507 passed/1 skipped，随后fix/fmt exit0。两次同一合成case各有不同producer/consumer PID，before/after、4份replay及后继sequence=4逐项一致。固定d10与650生产codex-rs树相同，覆盖正常退出后同平台、同二进制的跨进程恢复；最终格式化fixture由15447B到17748B且final_bytes_tested=false，未重测。该资格不自动覆盖crash、跨权重迁移或Agentd采用。见[最新原CI与Cell独审](./audit/MAIN650_HEPTA_INDEPENDENT_REVIEW_ZH.md)。
+新Phase跨进程workflow的实际run53121079421/job164496271149已于09:53:17 UTC成功。原110927B artifact和42件634115B内容全部读回；定向1 passed/507 skipped，完整crate507 passed/1 skipped，随后fix/fmt exit0。两次同一合成case各有不同producer/consumer PID，before/after、4份replay及后继sequence=4逐项一致。固定d10与650生产codex-rs树相同，覆盖正常退出后同平台、同二进制的跨进程恢复；最终格式化fixture由15447B到17748B且final_bytes_tested=false，未重测。该资格不自动覆盖crash、跨权重迁移或Agentd采用。见[最新原CI与Cell独审](audit/MAIN650_HEPTA_INDEPENDENT_REVIEW_ZH.md)。
 
-PFT本次49件344593B已独立全文审阅，确定性单事件的盐跃矩阵、参数跳变、运行/junction成本与反向伴随符号一致。原有理控制18组174/174通过；实际Phase4桥接7条hybrid、16次DOP853、3384次flow，16维前向/反向最大差8.193445921733655e-13，3个冻结有限差分方向约1.84e-10、2.42e-10、1.06e-9。完整子进程wall22.7551秒、CPU19.9291秒，外层完整生命周期仍null。这补齐事件敏感度接口，仍用Dual与伴随，没有优化迭代、实际权重更新或同精度BP成本对照。guard恰为零来自z0坐标终点，不是轨迹/事件时间误差为零。见[49件独立审阅](./audit/MAIN650_PFT_INDEPENDENT_REVIEW_ZH.md)。
+PFT本次49件344593B已独立全文审阅，确定性单事件的盐跃矩阵、参数跳变、运行/junction成本与反向伴随符号一致。原有理控制18组174/174通过；实际Phase4桥接7条hybrid、16次DOP853、3384次flow，16维前向/反向最大差8.193445921733655e-13，3个冻结有限差分方向约1.84e-10、2.42e-10、1.06e-9。完整子进程wall22.7551秒、CPU19.9291秒，外层完整生命周期仍null。这补齐事件敏感度接口，仍用Dual与伴随，没有优化迭代、实际权重更新或同精度BP成本对照。guard恰为零来自z0坐标终点，不是轨迹/事件时间误差为零。见[49件独立审阅](audit/MAIN650_PFT_INDEPENDENT_REVIEW_ZH.md)。
 
 跨参数分化合同明确：追溯改模须有足够历史重放或可证明的充分统计量运输；复制父p4和更换generation不自动成立。
 
-见[main650完整增量审阅](./audit/MAIN650_ROOT_LATEST_REVIEW_ZH.md)及[完整清单与原件回执](./audit/LATEST650_COMPLETE_METADATA_RECEIPT.json)。这些主干新增结果与本轮下节的新执行分别记账。
+见[main650完整增量审阅](audit/MAIN650_ROOT_LATEST_REVIEW_ZH.md)及[完整清单与原件回执](audit/LATEST650_COMPLETE_METADATA_RECEIPT.json)。这些主干新增结果与本轮下节的新执行分别记账。
+
+### 2.2.2 b522：真实预测目标分化与最新资格
+
+这段并发主干增量不是本轮重新运行或重新认领的实验。根全文审阅新forecast生产接口、严格clone兼容检查的关键段、目标绑定修复、四项新测试与相关生产差分，并从固定b522读取原122成员归档；13份tested/final源码逐字核对，最终13份与主干一致，原权威job、完整日志、JUnit和实际u64数值另行复核。
+
+最新forecast genesis保留同一个17 F32过滤模型和完整四相后验，让两个子Cell分别预测H=0及H=1.6秒。原strict clone仍拒绝这种目标更改；新接口只在私有验证投影中消去读出差异，真实子代的header/checkpoint/receipt重新绑定实际target、horizon和canonical objective，投影不进入推理或提交。普通CJ03、原owner/witness及scope/fence边界延续。
+
+| 原运行读出 | 当前预测 | 1.6秒预测 |
+| --- | ---: | ---: |
+| positive Q24 | 16037362 | 7957834 |
+| negative Q24 | 739854 | 8819382 |
+| 普通owner选择 | a | b |
+
+两子代posterior位、时刻9223372036854775826和sequence=2相同；同H但不同标签对照的数值与选择相同。每条trace包含一次同tick额外只读kernel复算，不冒称零额外数值成本。新增F32权重为0，这是有实际行为作用的读出分化。
+
+原V1因assert_eq宏歧义exit101、0测试；V2固定475bae8f加候选，定向4通过/509过滤，包512通过/1默认跳过，0retry。四个新case各执行两次，不是八个独立设计。原fix/fmt均exit0，fmt改变4文件，测试与格式后身份分开；根仅检查原件、没有重跑项目。新forecast恢复本身是同进程drop/reopen，不能借包内两套旧Phase进程测试称新格式已有跨进程资格。见[原报告](audit/MAINB522_PHASE_FORECAST_ORIGINAL_README_ZH.md)、[根原件核验](audit/MAINB522_PHASE_FORECAST_ROOT_ORIGINAL_REVIEW.json)。
+
+角色资格Harness还补齐objective与evaluation-profile精确绑定，并在每次owner操作前重新校验可变公共配置。父代仍可写，新目标校准、真实收益、异过滤权重迁移、采用、父fence/cutover和foundation/RSI闭环仍开放。源码另显示Phase测试用第二路径句柄读取live owner文件，注册没有Unix限定，而底层锁明确记录Windows排斥；这是一项待验证/修复的Windows平台义务，不能把Linux512通过推广，也不能冒称已经观察到b522 Windows失败。见[静态来源](audit/MAINB522_PHASE_WINDOWS_STATIC_OBSERVATION.json)。该义务与旧b38实际六项Agentd Os33失败分开记账。
+
+
+### 2.2.3 b522：事件合流、异构组织、控制与 Gaussian/Gamma
+
+最新432份后像与27份前像共459件、15882179B已完整取回并核对长度、Git和SHA256；全部原件归档另存Library。独立代理进一步全文审阅44件关键理论、源与执行说明，共260960B。根已全文读其最终报告并逐项核13件审阅原件；这里的数值成绩属于并发主干原运行，不计本轮新增执行。见[完整语义审阅](audit/MAINB522_KEY_RESEARCH_INDEPENDENT_REVIEW_ZH.md)及[13件原件](audit/MAINB522_KEY_RESEARCH_INDEPENDENT_COMPLETE.json)。
+
+事件合流在固定先验、转移/动作历史与真实条件观测模型下成立：按不可变observation origin去重，相同key的冲突载荷拒绝，clone不创造新信息，同一最终事件集合canonical replay得到同一后验。但不同到达顺序下已经发出的动作可以不同，末端posterior也不能一般地补出晚到证据所需的历史。最新原反例中，1微秒正时间更新使TV从1/8增至约0.1999996133；所以不能从“都是Bayesian Cell”推出逐边TV收缩。Hilbert距离的条件结果、正转移与固定量化实现仍须分别核定。
+
+合流HIA小核已有作者408个固定案例、同artifact的baseline/candidate各调用一次，共816 native calls，输出相同；它检验的是限定整数域中的TV不等式，不能把两次同程序的时间差称作权重编辑加速。五内核mixed候选确有Sparse、Temporal、TemporalV2、Program、PhaseBelief类型化委派和变体不符拒绝，但仍是source-only，编译/Clippy/crate tests未完成。五内核、七功能族、十一角色属于不同分类。
+
+| 最新研究 | 已保存的实际结果 | 当前资格边界 |
+| --- | --- | --- |
+| R19旧common-core四面板 | 56989条检查记录，285 entered calls；446成员原包身份全核 | 固定旧4bdada…/a3d967…两源，不转给当前核心 |
+| R19精确物理时长 | 当前8cb114…/241a63…两源与原包一致；16配置、820检查，34 entered/30 returned/4指定拒绝 | 参考至多两层；不是任意层数/参数误差界 |
+| Gaussian R2编译 | assemble6、verifier12、emit2、compile1原门通过 | 此compiler-only阶段VM/native均0 |
+| Gaussian R2后继数值 | 仓内小回执记793 native与23 VM | 29,269,170B/2395成员完整原包正在固定version只读取回，尚不称完整取得 |
+| Gamma strict default | 原确定性面板重放208records、12 NPY逐字一致、9gates、6708 Fraction坐标比较 | 同源重放；无新增随机数据、HIA/native或owner采用 |
+| Gamma adaptive NDU | 可预见动作、合法观测模型、有限控制与误差传播的条件推导 | 实际adaptive policy/在线编辑/owner仍未验收 |
+
+R19新修复保留精确物理时长，在每层先算E−n·h−z再转换一次binary64，修复严格正窗口被提前舍入吞掉的问题。原缺陷复现的35个流程检查通过，同时85个保存数值差中69个超新门限；这个旧PASS不能解释成旧核心数值正确。新820门的最大规定尺度误差约1.0648e−15，不是绝对误差；最坏age density绝对差约4.63。旧四面板、HIA、Rust与业务owner资格均不自动继承。
+
+已知模型下的计数势、配分函数与Doob控制有完整条件推导；一般部分观测问题仍受可见信息与可实施控制约束。隐藏环境参数的全混合Gibbs倾斜可能改变参数先验或依赖不可见模式；该反例针对不合法的策略捷径，不是“所有直接权重编辑不可能”的证明。
+
+新HIA renderer只完成context worker后即因客户端读取null结构结果失败，新增candidate/VM/native/adopt均0；thin caller完成四次材料加载，在首个adapter forward前被未声明模块变化拒绝，owner transaction0。失败费用和未知任务都保留。b522 Codespell ledger又引用旧12620B输入身份；实际旧scan用的是多一个末尾LF的12621B副本，原addendum保留，不能写成逐字同源；该LF未改变第147行或该URL诊断。
 
 ### 2.3 Trillionnium-Chain
 
-固定 main 660e56d 的完整树覆盖41,872个blob路径、逻辑3,981,513,006字节；另一个固定ee994分支覆盖42,715个blob路径、逻辑4,053,849,903字节。两份精确库存已从R2 Checkpoint v7原压缩包恢复，原member身份与库文件SHA一致；独立重建main 4,538个、历史分支4,657个tree路径全部0 mismatch，并比对真实Git commit/root。保存的424/435次非截断查询是原库存记录，未冒称本次重新执行这些查询。见[独立完整树复核](./audit/CHAIN_COMPLETE_INVENTORIES_INDEPENDENT_READBACK.json)。这是对象清单覆盖，不是4GB源码的全部语义证明。C29/C30/C32相关源、真实门与关键接口另有具体审读和原件范围。
+固定 main 660e56d 的完整树覆盖41,872个blob路径、逻辑3,981,513,006字节；另一个固定ee994分支覆盖42,715个blob路径、逻辑4,053,849,903字节。两份精确库存已从R2 Checkpoint v7原压缩包恢复，原member身份与库文件SHA一致；独立重建main 4,538个、历史分支4,657个tree路径全部0 mismatch，并比对真实Git commit/root。保存的424/435次非截断查询是原库存记录，未冒称本次重新执行这些查询。见[独立完整树复核](audit/CHAIN_COMPLETE_INVENTORIES_INDEPENDENT_READBACK.json)。这是对象清单覆盖，不是4GB源码的全部语义证明。C29/C30/C32相关源、真实门与关键接口另有具体审读和原件范围。
 
 C32合法本地源有44/44源身份、242/242边界及fmt/graph门的既有记录；此次最终回收没有找回后续44/242的全部原日志，原18新增与24回归的完整原件不能替代它们。原metadata唯一请求仍UNKNOWN、未取得job ID，没有重派或把旧门搬到新提交。
 
 本轮Chain源码已正常推送为[draft PR1120](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)，head720d318ed183b0fd8cc5da7d19731a9f8021a954，base是fix/chain-owned-paired-readback-v12-20261227@7036395693dc3d8512d6fe15b41281c0254c8afe，而非main。保留C30同编码器Q24、prospective provenance及34+44实际门的各自身份；不把旧57项资格冒充新提交验证。
 
-**16 worker、4秒目标仍是HOLD_NO_GO。** 当前原配置仍为18个null参数、13个open义务、production_activation=false；原disabled压力组PUBLIC_REQUEST_DEADLINE、确认0。enabled和disabled来自不同CI VM，不能据此声称observer提速。完整[C30/C32与压力专属审计](./CHAIN_FINAL_AUDIT_ZH.md)及其原件包已保存。 多运营商权重保管、发现、按需加载、授权/撤销、真实Hepta消费、后继采用与结算尚需在同一实际链路闭合。现有接口和局部数值通过不能替代端到端资格。当前研究在既有共识和成熟密码库边界内做功能、恢复、资源与互操作验证。
+**16 worker、4秒目标仍是HOLD_NO_GO。** 当前原配置仍为18个null参数、13个open义务、production_activation=false；原disabled压力组PUBLIC_REQUEST_DEADLINE、确认0。enabled和disabled来自不同CI VM，不能据此声称observer提速。完整[C30/C32与压力专属审计](CHAIN_FINAL_AUDIT_ZH.md)及其原件包已保存。 多运营商权重保管、发现、按需加载、授权/撤销、真实Hepta消费、后继采用与结算尚需在同一实际链路闭合。现有接口和局部数值通过不能替代端到端资格。当前研究在既有共识和成熟密码库边界内做功能、恢复、资源与互操作验证。
 
 ## 3. 本轮新增的实验
 
@@ -142,7 +186,7 @@ E[N\mid i,j]=a\,w_{j-i-1}(a)/w_{j-i}(a),
 
 另给出理想四循环转移分量到均匀分布的偏差≤0.5e^{-a}+0.25e^{-2a}；a≥40时小于2^{-56}。正Taylor保留n=0,…,32的全部项、b≤0.5、至多7次卷积平方的纯截断L1误差保守小于2^{-96}。机器舍入误差、源码的均匀cutoff与精确模型差异分开；实际Rust目标仍必须对真实parent/candidate重评。
 
-完整证明见[Phase CTMC EM与误差界](./theory/PHASE_BELIEF_CTMC_EM_AND_NUMERIC_BOUNDS_ZH.md)。这是新增理论和源码对照，专用新E步/M步、Rust/HIA资格及自然任务验证尚未执行。
+完整证明见[Phase CTMC EM与误差界](theory/PHASE_BELIEF_CTMC_EM_AND_NUMERIC_BOUNDS_ZH.md)。这是新增理论和源码对照，专用新E步/M步、Rust/HIA资格及自然任务验证尚未执行。
 
 ## 4. PoUW：从“训练发生”到“可验证的净改进”
 
@@ -180,7 +224,7 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 已写 pouw_anytime16.hepta、固定 Core、机械作者程序和预先冻结的 Fraction 参考。仅支持上述 g=0、二元收益、16 步、64 候选的有界域，用精确 i64 比较阈值，最大中间界小于 2^51。
 
-37 个数值案和 8 个 ABI 案在执行前冻结，包括首次越界后回落、lambda=1 零财富吸收、边界长度及拒绝不写输出。新本地 build/link001 已唯一执行成功：实际外层 exit0、2.1656秒，生成46536B的新共享库，两个真实ld命令均成功；335编译器源前后相同，47原件全部核验。随后新唯一数值请求实际 exit0：37 VM、37 native数值、8 native ABI，750/750比较通过、0失败；完整327原件均核对长度/SHA256/Git对象身份，293条结果ledger与294个run文件集合相符。主资格窗口wall 11.607394013秒、CPU 7.920591960秒、peak RSS 35176KiB；不构成跨平台加速结论。P19实际first_hit=7、ever=1、accepted_now=0，验证历史越界与当前回落分别保留。见[新资格报告](./actual/POUW_HIA_QUALIFICATION001_REPORT_ZH.md)、[327原件](./actual/POUW_HIA_QUALIFICATION001_COMPLETE.json.gz)与[根回读](./audit/POUW_HIA_ROOT_READBACK.json)。
+37 个数值案和 8 个 ABI 案在执行前冻结，包括首次越界后回落、lambda=1 零财富吸收、边界长度及拒绝不写输出。新本地 build/link001 已唯一执行成功：实际外层 exit0、2.1656秒，生成46536B的新共享库，两个真实ld命令均成功；335编译器源前后相同，47原件全部核验。随后新唯一数值请求实际 exit0：37 VM、37 native数值、8 native ABI，750/750比较通过、0失败；完整327原件均核对长度/SHA256/Git对象身份，293条结果ledger与294个run文件集合相符。主资格窗口wall 11.607394013秒、CPU 7.920591960秒、peak RSS 35176KiB；不构成跨平台加速结论。P19实际first_hit=7、ever=1、accepted_now=0，验证历史越界与当前回落分别保留。见[新资格报告](actual/POUW_HIA_QUALIFICATION001_REPORT_ZH.md)、[327原件](actual/POUW_HIA_QUALIFICATION001_COMPLETE.json.gz)与[根回读](audit/POUW_HIA_ROOT_READBACK.json)。
 
 它是纯数值检查器；宿主仍须绑定候选/epoch/父权重、反馈顺序、去重、授权和当前性。输入“胜利 bit”不自行产生有意义的 PoUW。
 
@@ -196,11 +240,11 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 在相对于更新前全部并发历史的条件均值零假设E[z|past]≤r下，向下取整保留非负supermartingale。任意停止下单试验误接受率≤1/[20t(t+1)]，64个全局试验并集≤16/325。活跃sumW<A，故财富乘积<228698418577408000<2^58，更新后总和<872415232000<2^40，范围不随前缀长度增长。真实收益向下量化、阈值向上量化保守；epoch预算改变需重审机器范围。
 
-这增加了连续收益和长流的数学路线，同时明确功效限制：即使IID二元反馈正概率为0.51，固定quarter-grid也没有正的长期对数漂移保证；最初49次全负以正概率将全部有风险的整数财富归零，此后永远不能命中。不能通过无成本补充最小财富修复。证明已独立全文审阅并采纳全局ordinal、并发history、零epoch预算和运算计数修正。新控制实际状态另列，不能继承旧binary HIA成绩。见[完整证明](./theory/POUW_STREAMING_Q16_FLOOR_THEOREM_ZH.md)。
+这增加了连续收益和长流的数学路线，同时明确功效限制：即使IID二元反馈正概率为0.51，固定quarter-grid也没有正的长期对数漂移保证；最初49次全负以正概率将全部有风险的整数财富归零，此后永远不能命中。不能通过无成本补充最小财富修复。证明已独立全文审阅并采纳全局ordinal、并发history、零epoch预算和运算计数修正。新控制实际状态另列，不能继承旧binary HIA成绩。见[完整证明](theory/POUW_STREAMING_Q16_FLOOR_THEOREM_ZH.md)。
 
 唯一流式Python控制已实际完成，外层exit0/wall0.946251419秒：37个整数主案例先封存，再调用37个Fraction参考，9组有理控制和7组跨案例关系全部通过；74次输入不变检查通过。179份原件逐件字节/SHA/Git核对，run目录159文件707348字节，158条ledger与完整文件集合一致。root独立复核了封存与参考加载顺序。
 
-正例t=1连续正反馈第7条首次命中，t=64第19条首次命中；49/64负前缀后接64条正反馈仍不能恢复，负例完整保留。主程序776次向量/3880次分量更新，最大实际乘积228697868821069824；深度8零假设树256叶/510边，命中概率1/128≤1/40。CPU窗口0.476695424秒，峰RSS28736KiB；当前恢复环境重新核对Python/libc/timeout，不继承旧容器身份。这是Python有限控制，0HIA/VM/native、0模型/训练；Fraction参考与主程序是同一作者，不能称双盲。见[完整原件](./actual/POUW_STREAMING_FLOOR_ACTUAL001_COMPLETE.json.gz)、[结果](./actual/POUW_STREAMING_FLOOR_ACTUAL001_REPORT_ZH.md)、[root回读](./audit/POUW_STREAMING_FLOOR_ROOT_READBACK.json)。
+正例t=1连续正反馈第7条首次命中，t=64第19条首次命中；49/64负前缀后接64条正反馈仍不能恢复，负例完整保留。主程序776次向量/3880次分量更新，最大实际乘积228697868821069824；深度8零假设树256叶/510边，命中概率1/128≤1/40。CPU窗口0.476695424秒，峰RSS28736KiB；当前恢复环境重新核对Python/libc/timeout，不继承旧容器身份。这是Python有限控制，0HIA/VM/native、0模型/训练；Fraction参考与主程序是同一作者，不能称双盲。见[完整原件](actual/POUW_STREAMING_FLOOR_ACTUAL001_COMPLETE.json.gz)、[结果](actual/POUW_STREAMING_FLOOR_ACTUAL001_REPORT_ZH.md)、[root回读](audit/POUW_STREAMING_FLOOR_ROOT_READBACK.json)。
 
 ### 4.7 规范化财富：针对吸收归零的新推导
 
@@ -210,9 +254,9 @@ mixture 在本案比逐时间 Bonferroni 更有检出能力，没有全面支配
 
 唯一冻结有限原型现已实际完成，原外层exit0、wall0.896553667秒：8个整数主组1157检查、47预期拒绝；主结果全部封存后才加载独立作者的Fraction参考，7组29218检查、15预期拒绝通过。8条流共实际消费356条固定评分；连续正向t1/t64分别第10/21条首次命中，49条负前缀后的恢复流在总第141条命中。256次正的1/2因子后仍为m=2^27、e=−283、zero=false，即使Q20读出已为0，内部正财富仍被保存。真正零乘子继续吸收。
 
-entry窗口wall0.712852895秒、CPU0.710942370秒；self usage user0.768391/sys0.092903秒、peak RSS24576KiB，计时口径分别保留。21份原运行文件1053321B、43成员原包及所有源码/封存身份已由根代理逐件回读；不重跑原实验。Work计数包含拒绝边界、最大见到的整数含I64_MAX，不能把它当合法score乘积的最大值。Python Candidate无持久化授权/恢复接口，不能据此声称生产owner或链验证通过。见[实际完整原件](./actual/POUW_NORMALIZED_DYADIC_ACTUAL001_COMPLETE.json)和[根回读](./audit/POUW_NORMALIZED_DYADIC_ROOT_READBACK.json)。
+entry窗口wall0.712852895秒、CPU0.710942370秒；self usage user0.768391/sys0.092903秒、peak RSS24576KiB，计时口径分别保留。21份原运行文件1053321B、43成员原包及所有源码/封存身份已由根代理逐件回读；不重跑原实验。Work计数包含拒绝边界、最大见到的整数含I64_MAX，不能把它当合法score乘积的最大值。Python Candidate无持久化授权/恢复接口，不能据此声称生产owner或链验证通过。见[实际完整原件](actual/POUW_NORMALIZED_DYADIC_ACTUAL001_COMPLETE.json)和[根回读](audit/POUW_NORMALIZED_DYADIC_ROOT_READBACK.json)。
 
-完整[新定理](./theory/POUW_NORMALIZED_DYADIC_WEALTH_THEOREM_ZH.md)及[独立审阅](./audit/POUW_NORMALIZED_DYADIC_INDEPENDENT_REVIEW_ZH.md)已冻结。新实现与有限控制资格单独记录；旧37向量/3880检查及旧HIA750比较不转记给它。该改进没有凭空增加初始财富，也不替代真实反馈来源、评价费用或采用结算。
+完整[新定理](theory/POUW_NORMALIZED_DYADIC_WEALTH_THEOREM_ZH.md)及[独立审阅](audit/POUW_NORMALIZED_DYADIC_INDEPENDENT_REVIEW_ZH.md)已冻结。新实现与有限控制资格单独记录；旧37向量/3880检查及旧HIA750比较不转记给它。该改进没有凭空增加初始财富，也不替代真实反馈来源、评价费用或采用结算。
 
 ## 5. 其他 Agent / MCP 的轨迹如何接入
 
@@ -263,7 +307,22 @@ n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
 
 严格反例：总预算12、两个方差/成本均为1的Cell，第二个没有新信号时，扩容使方差从1/12升到1/3。配额依赖同批数据的停止规则还可造成偏差；复制轨迹也不能降低原观测方差。定理要求固定配额或独立pilot后用新数据、固定表示与真实方差合同；方差上界只可优化代理上界。共享前向和R轮有向通信成本单独核算；稀疏通信κRdm不自动证明特征正交。
 
-增长依据应是新覆盖、预测残差、独立增益、遗忘和总费用，决定分化、合并、休眠或删除。完整证明见[Cell扩容与成本定理](./theory/CELL_GROWTH_COST_ALLOCATION_THEOREM_ZH.md)，原独立审阅与未执行的9项有限控制计划一并保留。
+增长依据应是新覆盖、预测残差、独立增益、遗忘和总费用，决定分化、合并、休眠或删除。完整证明见[Cell扩容与成本定理](theory/CELL_GROWTH_COST_ALLOCATION_THEOREM_ZH.md)。原独立审阅和当时尚未执行的九项计划保持原字节；后续已完成唯一一次精确控制，九组全部通过。
+
+| 精确控制 | 实际结果 |
+| --- | --- |
+| 异质成本分配 | v=(1,4), c=(1,4), C=10；n=(2,2)，风险5/2达到连续下界，整数枚举唯一最优 |
+| 向下取整 | (10/3,20/3)→(3,6)，费用9、余量1；风险1≤二倍界9/5，未声称取整本身整数最优 |
+| 同质整数配额 | C=11,m=3；(4,4,3)及排列风险5/6，连续界9/11，差1/66 |
+| 无用与有用扩容 | 无用Cell使1/12→1/3；新系数为1时13/12→1/3 |
+| 同批自适应停止 | 均值11/32、MSE3/16，错误随机配额代入15/128不成立 |
+| 复制同一观测 | 风险仍1；两独立观测均值为1/2 |
+| 代理方差上界 | 实际风险0，代理“下界”1/4不能解释成真实风险下界 |
+| 整数包络取等 | 总体尾1/4＋估计方差1/4＝风险1/2 |
+
+实际完成58项主断言与77项比较，共135项显式断言；参考程序枚举12个固定实例、8671条完整训练历史、34684次四点总体损失，配额网格1351个向量、173个可行。第一组保留非零跨Cell协方差，参考风险直接由逐点预测平方误差积分得到。主程序先封存、参考随后导入，参考不导入主算法；二者仍由同一作者编写，算法独立不冒称独立作者。
+
+外部chunk b655f3、exit0，唯一科学调用、自动重试0；入口墙时1.320576867秒，进程累计user/system CPU1.185356/0.083387秒，峰值RSS34048KiB。真实资源门和全部原件均保存，root对56件索引原件、10件源码及封存顺序复核相等，没有再执行实验。这是固定正交表示、冻结预算和合成计价下的精确控制，0模型、0原生、0真实用户和0网络实验；共享编码器、通信、验证和持久化的生产成本仍须实测。见[实际报告](actual/CELL_BUDGET_CONTROL001_REPORT_ZH.md)、[完整原件索引](actual/CELL_BUDGET_CONTROL001_COMPLETE_INDEX.json)、[根复核](audit/CELL_BUDGET_CONTROL001_ROOT_REVIEW.json)。
 
 ### 6.2 模仿误差传播
 
@@ -359,7 +418,7 @@ model.py hash 改变 runtime ID，旧状态按原门拒绝。该功能通过不�
 
 ### 10.2 PR 8935 与 c35 的集成
 
-旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是普通CLI的readiness cancellation：authored、lattice、stopping。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。正在定位修复，不重派旧请求。见[完整终态与日志](../V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。完整原始归档随后由原custody job成功生成并取回：98份payload加manifest共99个ZIP成员，2833464B，44段固定version/SHA和全部成员CRC、原件长度/SHA核对通过，已保存Library。一次把payload数误当ZIP成员数的验收失败保留；没有修改原ZIP或重跑测试。见[归档与最终诊断状态](./custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json)。
+旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是普通CLI的readiness cancellation：authored、lattice、stopping。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。正在定位修复，不重派旧请求。见[完整终态与日志](../V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。完整原始归档随后由原custody job成功生成并取回：98份payload加manifest共99个ZIP成员，2833464B，44段固定version/SHA和全部成员CRC、原件长度/SHA核对通过，已保存Library。一次把payload数误当ZIP成员数的验收失败保留；没有修改原ZIP或重跑测试。见[归档与最终诊断状态](custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json)。
 
 c35 完整集成候选有 64 份源，保留 current Memory/Context/NDU、同一预算 permit 与原 deadline；selected Cells 不覆盖 current owner；真实 intuition request 在评分成功后才传给 State。native 侧补齐 source/objective/handoff 保留字节费用与 replay 比较，沿用真实 durable settle。
 
@@ -378,27 +437,34 @@ ROG、pocket4 的轻量只读 provider 探测超时且无 job ID；原 key 与�
 | d87eaa1322cce022c5a15dcdfe265c1d236f4b92 | 681997B完整源容器无损压缩至134918B；修正现有Codespell精确来源清单 | 7个树路径，64个Rust源不变；29项原测试通过；后续实际Blob size门成功 |
 | b38ef5db4647304d0163ad4d409d0e9b76a8cbdf | 修正Objective三个实际E0425表达式；按原生成器更新两份当前HIA绑定 | 3个树路径全文回读；原绑定刷新先失败、写入后通过，9项原测试通过 |
 
-当前b38正常事件包含HIA owners、blocking-ci、architecture、NDU bridge、typed YAML和v8-canary六个工作流，另有CLA启动失败。typed YAML、v8元数据、architecture base、canonical contract和三个原生分片已实际成功；两个v8 build跳过。source-head job164500088402已于10:40:43 UTC完成success，涵盖inference owner、持久操作恢复、模块生命周期、Objective/Prompt策略、权限语义、采用与显式回滚、compiled service lifecycle及真实进程重启。完整1413690B原日志与164674B、68成员原artifact均已取回，32份命令回执的日志长度/摘要及前后clean源码身份逐一核对；通过测试调用数合计1103、失败0，这不是去重后的测试名数量。该资格仅属于b38，不转记给下一次锁/格式/绑定修复。见[原始日志](./PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_LOG.json.gz)、[完整artifact](./PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_ARTIFACT.json)和[回读](./PR8937_B38_ARCHITECTURE_SOURCE_READBACK.json)。其他构建在该回读截点仍有运行项。Codespell、cargo-deny、Rustfmt、NDU特征闭包和Objective时间戳当前绑定仍有真实失败；这些状态不被已通过的局部门覆盖。前一head的工作流由新PR事件自动取消，未手工重跑旧事件。最终job级截点以CURRENT_STATUS为准。
+当前b38正常事件包含HIA owners、blocking-ci、architecture、NDU bridge、typed YAML和v8-canary六个工作流，另有CLA启动失败。typed YAML、v8元数据、architecture base、canonical contract和三个原生分片已实际成功；两个v8 build跳过。source-head job164500088402已于10:40:43 UTC完成success，涵盖inference owner、持久操作恢复、模块生命周期、Objective/Prompt策略、权限语义、采用与显式回滚、compiled service lifecycle及真实进程重启。完整1413690B原日志与164674B、68成员原artifact均已取回，32份命令回执的日志长度/摘要及前后clean源码身份逐一核对；通过测试调用数合计1103、失败0，这不是去重后的测试名数量。该资格仅属于b38，不转记给下一次锁/格式/绑定修复。见[原始日志](PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_LOG.json.gz)、[完整artifact](PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_ARTIFACT.json)和[回读](PR8937_B38_ARCHITECTURE_SOURCE_READBACK.json)。其他构建在该回读截点仍有运行项。Codespell、cargo-deny、Rustfmt、NDU特征闭包和Objective时间戳当前绑定仍有真实失败；这些状态不被已通过的局部门覆盖。前一head的工作流由新PR事件自动取消，未手工重跑旧事件。最终job级截点以CURRENT_STATUS为准。
 
-Codespell剩余440条诊断和13对新增编码警告已经逐项审阅：426条UTF-8上下文与真实行匹配，另两条属于PDF压缩流；12条新日志诊断以三份原stderr无损压缩保存。现有29文件/130条/3对台账及11个旧校验函数不变，新115路径/428条/13对通过单独精确表绑定，不扩大词表或skip。实际35/35方法通过，135路径限定扫描原exit65并被严格核验为恰好428条/13对；缺失或注入诊断均拒绝。原just fmt exit0、两份Python后像AST相同，格式化后未补测。下次全仓严格期望558条/16对，仍须由真实CI观测，不能把限定扫描写成全仓通过。根已全文复核checker、新六方法、b38六份前像及三份日志解压等于原字节。见[完整审阅](./audit/PR8937_CODESPELL_REMAINING001_REVIEW_ZH.md)、[候选后像](./source/PR8937_CODESPELL_REMAINING001_CANDIDATE.json)和[实际验证原件](./actual/PR8937_CODESPELL_REMAINING001_VALIDATION.json.gz)。
+Codespell剩余440条诊断和13对新增编码警告已经逐项审阅：426条UTF-8上下文与真实行匹配，另两条属于PDF压缩流；12条新日志诊断以三份原stderr无损压缩保存。现有29文件/130条/3对台账及11个旧校验函数不变，新115路径/428条/13对通过单独精确表绑定，不扩大词表或skip。实际35/35方法通过，135路径限定扫描原exit65并被严格核验为恰好428条/13对；缺失或注入诊断均拒绝。原just fmt exit0、两份Python后像AST相同，格式化后未补测。下次全仓严格期望558条/16对，仍须由真实CI观测，不能把限定扫描写成全仓通过。根已全文复核checker、新六方法、b38六份前像及三份日志解压等于原字节。见[完整审阅](audit/PR8937_CODESPELL_REMAINING001_REVIEW_ZH.md)、[候选后像](source/PR8937_CODESPELL_REMAINING001_CANDIDATE.json)和[实际验证原件](actual/PR8937_CODESPELL_REMAINING001_VALIDATION.json.gz)。
 
-cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，修复版本为^5.19.3或>=6.12.0；其他bans/licenses/sources部分通过。已在固定d87完整12715文件工作区执行原cargo update -p zbus --precise 6.12.0，实际exit0、520.470906秒，新Cargo.lock为1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5、426623B，全部Cargo.toml不变。原生成同时升级zbus_macros/zbus_utils、去除旧zocket，并改变13个同版本包的依赖引用；Windows及tempfile的变化完整保留，未称只有单一版本号变化。原just bazel-lock-update在Bazel 9.2.0官方二进制下载阶段达到1800秒命令限时，returncode−9、timed_out=true，尚未得到mod deps或新Bazel锁。原finally中的bazel shutdown也在下载包装器中超时120秒，returncode−9；外层权威终态failed/exit1、output_complete=true，cleanup_qualified=false；新Windows测试依赖改变后，后继使用明确的新输入集合正常同步锁。随后独立取得同版本官方Bazel：原单次Range响应206、补8889312B，完整60465184B的SHA256与官方release一致，实际--version为bazel 9.2.0、exit0、外层succeeded/0。传输601.152秒，原600秒守卫在阻塞read前检查而非硬外墙上限；原720秒外门未超，实际费用保留。这只是工具取得，尚不是Bazel锁生成通过。见[完整工具原件](./actual/PR8937_OFFICIAL_BAZEL003_TOOL_ACQUISITION.json)。无手写锁或忽略规则。见[原Cargo终态](./actual/PR8937_CARGO_UPDATE002_CHECKPOINT.json)。
+cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，修复版本为^5.19.3或>=6.12.0；其他bans/licenses/sources部分通过。已在固定d87完整12715文件工作区执行原cargo update -p zbus --precise 6.12.0，实际exit0、520.470906秒，新Cargo.lock为1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5、426623B，全部Cargo.toml不变。原生成同时升级zbus_macros/zbus_utils、去除旧zocket，并改变13个同版本包的依赖引用；Windows及tempfile的变化完整保留，未称只有单一版本号变化。原just bazel-lock-update在Bazel 9.2.0官方二进制下载阶段达到1800秒命令限时，returncode−9、timed_out=true，尚未得到mod deps或新Bazel锁。原finally中的bazel shutdown也在下载包装器中超时120秒，returncode−9；外层权威终态failed/exit1、output_complete=true，cleanup_qualified=false；新Windows测试依赖改变后，后继使用明确的新输入集合正常同步锁。随后独立取得同版本官方Bazel：原单次Range响应206、补8889312B，完整60465184B的SHA256与官方release一致，实际--version为bazel 9.2.0、exit0、外层succeeded/0。传输601.152秒，原600秒守卫在阻塞read前检查而非硬外墙上限；原720秒外门未超，实际费用保留。这只是工具取得，尚不是Bazel锁生成通过。见[完整工具原件](actual/PR8937_OFFICIAL_BAZEL003_TOOL_ACQUISITION.json)。无手写锁或忽略规则。见[原Cargo终态](actual/PR8937_CARGO_UPDATE002_CHECKPOINT.json)。
 
-Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，目前该最终过程尚未执行。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](./PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
 
-根代理另已完成两项有完整前后原件的候选修复。Objective时间戳仅将qualification_sources中objective_runtime.rs一行绑定到已发布b38的20472B后像；11个路径中的其他10行、原算法source_authority、历史资格隔离和校验器均不变。原24测试先复现3个错误，更新后24/24通过、exit0、wall1.677873268秒。NDU bridge仅在精确集合中加入已由现有依赖启用的四个模块：joint-action-table-owner、world-model-probabilities、neuron-multimodal-affine和ndu-coefficient-profile。来自实际失败job的460308B Cargo metadata保持原样；原检查失败、新检查通过、缺模块/额外模块/缺owner原生特性三项负控制均仍拒绝，五项结果符合预期。没有重算Cargo图，也没有把这些元数据控制写成Rust编译或HIA执行通过。见[时间戳完整原件](./source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz)、[NDU完整原件](./source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz)及[五份失败日志](./audit/PR8937_B38_CI_FAILURE_LOGS.json.gz)。它们与剩余已审阅修复的最终提交、独立审阅及实际门状态另列。
+官方Bazel 9.2.0工具恢复后，原just bazel-lock-update的004运行实际于973.071秒后exit37，外层failed/1，原因是固定V8 15.0.245.2官方源码归档Premature EOF；并未触及1800秒上限。所属workspace的bazel shutdown实际exit0，cleanup_qualified=true。没有可接受的新MODULE.bazel.lock。原日志、完整终态与原输入身份保存在[004失败原件](actual/PR8937_BAZEL_LOCK004_FAILED_COMPLETE.json)。针对已定位的传输问题，后继005仅恢复同一官方URL和MODULE固定SHA256的完整归档；先核两个已知精确缓存，再限定一次600秒/128MiB传输，完整摘要相同才接受。原HEAD最终200没有Content-Length，未编造归档长度；新锁仍须由原Bazel流程生成。见[冻结恢复源码](source/PR8937_V8_OFFICIAL_RECOVERY005_SOURCE.json)及[原HEAD与缓存观测](actual/PR8937_V8_OFFICIAL_PREFLIGHT005.json)。恢复是否成功由后继真实终态记录，不能从下载计划推断依赖门通过。
 
-c35→7026→650完整差异与64源/20原研究文件逐路径比对，唯一交集仍是hepta-neuron/BUILD.bazel：main新增Phase numeric fixture，本候选新增Cell测试支持导出，位于不同块，普通整合须同时保留。当前PR固定c35，未把新main身份转作旧候选资格。
+Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，目前该最终过程尚未执行。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
 
-Windows Bazel shard2随后于10:50:10 UTC返回真实失败：129/176目标已执行，128通过、2编译失败、1 Memory目标失败、45跳过。两个编译目标在Worker测试库报告2个E0053及8个E0308，明确来自Ledger/Intelligence的两套workspace crate身份。已完整审读十份相关源，候选只给Worker的Agentd测试变体补两条原有类型依赖映射，prod target、crate_features、aliases/deps规则不变；独立审阅通过，实际新构建另计。见[源与候选](./source/PR8937_BAZEL_SHARED_CRATE_IDENTITY001.json)及[独立审阅](./audit/PR8937_BAZEL_SHARED_CRATE_INDEPENDENT_REVIEW.json)。
+根代理另已完成两项有完整前后原件的候选修复。Objective时间戳仅将qualification_sources中objective_runtime.rs一行绑定到已发布b38的20472B后像；11个路径中的其他10行、原算法source_authority、历史资格隔离和校验器均不变。原24测试先复现3个错误，更新后24/24通过、exit0、wall1.677873268秒。NDU bridge仅在精确集合中加入已由现有依赖启用的四个模块：joint-action-table-owner、world-model-probabilities、neuron-multimodal-affine和ndu-coefficient-profile。来自实际失败job的460308B Cargo metadata保持原样；原检查失败、新检查通过、缺模块/额外模块/缺owner原生特性三项负控制均仍拒绝，五项结果符合预期。没有重算Cargo图，也没有把这些元数据控制写成Rust编译或HIA执行通过。见[时间戳完整原件](source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz)、[NDU完整原件](source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz)及[五份失败日志](audit/PR8937_B38_CI_FAILURE_LOGS.json.gz)。它们与剩余已审阅修复的最终提交、独立审阅及实际门状态另列。
 
-同一Windows日志中的243个不同Memory失败块都先命中既有SQLite ACL拒绝：242个经过公共fleet测试目录，另1个直接使用TempDir作fleet。不能把重复日志尾部另算测试，也不能从未记录SID推断具体宽权限主体。原检查保留；三文件修复候选已由独立代理冻结、根代理复核：Windows使用现有私有目录接口，两个local_outcome构造复用公共layout，明确新增cfg(windows)的dev-dependency。公共layout非Windows创建规则不变，但local_outcome两处的非Windows测试路径也改为temp/fleet。35份保全载荷身份全部吻合，243块中的1426原日志行独立逐项匹配。见[完整候选](./source/PR8937_WINDOWS_MEMORY_PRIVATE_FIXTURE_CANDIDATE.json)、[原失败正文](./audit/PR8937_WINDOWS_MEMORY_ORIGINAL_FAILURES.json)和[根复核](./audit/PR8937_WINDOWS_MEMORY_ROOT_REVIEW.json)。原8,158,499B日志完整无损保存Library，未把受限尾部摘录当全日志。锁生成、格式化与当前绑定须包含这一实际新输入集合；当前仍不将Windows资格记为通过。
+截至650，c35→7026→650差异与本候选64源/20原研究文件逐路径比对的交集是hepta-neuron/BUILD.bazel：main新增Phase numeric fixture，本候选新增Cell测试支持导出。最新b522还更新了scripts/check_codespell_evidence.py及相关通用审阅账本，合并时须按这些新前像重新比对，不能沿用“只有一个交集”的旧观察。当前PR仍固定c35，保留为普通候选分支；未覆盖main，也未把新main身份转作旧候选资格。
 
-新的Cargo004实际在解析该候选时exit101（外层failed/exit1）：原候选误将目录path-utils当作workspace包名，codex-utils-path-utils不存在。按根Cargo实际映射和原helper导出，仅更正依赖键为codex-utils-path及Rust引用为codex_utils_path，两份纠正后像已全文核对，原候选、原静态审阅和失败日志保留。后继Cargo005已独立成功：原命令cargo update -p codex-hepta-memory --offline实际exit0、1.254935秒，外层succeeded/0，生成426644B锁45b81f181aeff697d6b35e8070ae0880f9a2cf36。根逐字比较整份锁与此前Cargo002锁，只有Memory增加codex-utils-path这一条边，其他解析不变；期间全部manifest身份不变。见[005完整原件](./actual/PR8937_CARGO_SYNC005_COMPLETE.json)。旧Cargo004失败仍保留，Bazel生成另计。见[实际失败](./actual/PR8937_CARGO_SYNC004_FAILED.json)及[两行修正](./source/PR8937_MEMORY_WORKSPACE_NAME_CORRECTION005.json)。
+Windows Bazel shard2随后于10:50:10 UTC返回真实失败：129/176目标已执行，128通过、2编译失败、1 Memory目标失败、45跳过。两个编译目标在Worker测试库报告2个E0053及8个E0308，明确来自Ledger/Intelligence的两套workspace crate身份。已完整审读十份相关源，候选只给Worker的Agentd测试变体补两条原有类型依赖映射，prod target、crate_features、aliases/deps规则不变；独立审阅通过，实际新构建另计。见[源与候选](source/PR8937_BAZEL_SHARED_CRATE_IDENTITY001.json)及[独立审阅](audit/PR8937_BAZEL_SHARED_CRATE_INDEPENDENT_REVIEW.json)。
+
+同一Windows日志中的243个不同Memory失败块都先命中既有SQLite ACL拒绝：242个经过公共fleet测试目录，另1个直接使用TempDir作fleet。不能把重复日志尾部另算测试，也不能从未记录SID推断具体宽权限主体。原检查保留；三文件修复候选已由独立代理冻结、根代理复核：Windows使用现有私有目录接口，两个local_outcome构造复用公共layout，明确新增cfg(windows)的dev-dependency。公共layout非Windows创建规则不变，但local_outcome两处的非Windows测试路径也改为temp/fleet。35份保全载荷身份全部吻合，243块中的1426原日志行独立逐项匹配。见[完整候选](source/PR8937_WINDOWS_MEMORY_PRIVATE_FIXTURE_CANDIDATE.json)、[原失败正文](audit/PR8937_WINDOWS_MEMORY_ORIGINAL_FAILURES.json)和[根复核](audit/PR8937_WINDOWS_MEMORY_ROOT_REVIEW.json)。原8,158,499B日志完整无损保存Library，未把受限尾部摘录当全日志。锁生成、格式化与当前绑定须包含这一实际新输入集合；当前仍不将Windows资格记为通过。
+
+新的Cargo004实际在解析该候选时exit101（外层failed/exit1）：原候选误将目录path-utils当作workspace包名，codex-utils-path-utils不存在。按根Cargo实际映射和原helper导出，仅更正依赖键为codex-utils-path及Rust引用为codex_utils_path，两份纠正后像已全文核对，原候选、原静态审阅和失败日志保留。后继Cargo005已独立成功：原命令cargo update -p codex-hepta-memory --offline实际exit0、1.254935秒，外层succeeded/0，生成426644B锁45b81f181aeff697d6b35e8070ae0880f9a2cf36。根逐字比较整份锁与此前Cargo002锁，只有Memory增加codex-utils-path这一条边，其他解析不变；期间全部manifest身份不变。见[005完整原件](actual/PR8937_CARGO_SYNC005_COMPLETE.json)。旧Cargo004失败仍保留，Bazel生成另计。见[实际失败](actual/PR8937_CARGO_SYNC004_FAILED.json)及[两行修正](source/PR8937_MEMORY_WORKSPACE_NAME_CORRECTION005.json)。
 
 11:12:42 UTC回读的晚CI已有40个job。原Linux native shard0完成22,862项：22,845通过、17失败、64跳过；17个失败各有框架原两次尝试，共34个panic记录，根没有重跑。均集中在canonical Agent/HTTP路径的零HTTP、未达proof回调或实际turn为failed。原Windows shard3另有6个Hepta测试直接读取owner仍持有锁的文件，返回Os33；shard4的authored CLI正例因无盘符/tmp路径被原绝对路径门拒绝，Worker编译仍是既有两套crate身份问题。Core/TUI的flaky目标单独保留，没有归因给Hepta修复。四份完整日志共24,398,549B已无损保存Library。
 
-根已冻结另外两份最小source-only候选：CLI测试采用现有测试约定的Windows带盘符绝对路径；canonical Runtime把libtest自身current_exe改为已有cargo_bin("codex")，并在失败终态输出原error供诊断，返回行为与业务断言保持。根对实际helper路径类型、既有Cargo依赖和Bazel CLI运行数据做了来源复核。这证明一个具体夹具错误已定位，尚不能断言17项均由同一原因造成或已通过；Windows锁夹具的实际修复另列。见[两文件候选](./source/PR8937_LATE_NATIVE_FIXTURE_CANDIDATE001.json)、[完整源与晚CI审阅](./audit/PR8937_LATE_CI_ROOT_REVIEW001.json)及[原日志库回执](./custody/PR8937_B38_LATE_CI_LIBRARY.json)。
+根已冻结另外两份最小source-only候选：CLI测试采用现有测试约定的Windows带盘符绝对路径；canonical Runtime把libtest自身current_exe改为已有cargo_bin("codex")，并在失败终态输出原error供诊断，返回行为与业务断言保持。根对实际helper路径类型、既有Cargo依赖和Bazel CLI运行数据做了来源复核。这证明一个具体夹具错误已定位，尚不能断言17项均由同一原因造成或已通过；Windows锁夹具的实际修复另列。见[两文件候选](source/PR8937_LATE_NATIVE_FIXTURE_CANDIDATE001.json)、[完整源与晚CI审阅](audit/PR8937_LATE_CI_ROOT_REVIEW001.json)及[原日志库回执](custody/PR8937_B38_LATE_CI_LIBRARY.json)。
+
+Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件；共享参数夹具在owner生命周期之间保存完整字节，再经已有resume/reopen接口恢复同scope/fence；原runtime cancel→join→drop后保留完整字节比较。空writer/owner.lock仍保留为文件图条目，并严格要求普通非symlink零长度文件，其余payload逐字读取不变。生产锁、权限、签名、scope/fence与负控未修改。根已完整读四份后像及patch，独立审阅重放11 hunk、核10个原方法不变。夹具确实在两段owner生命周期之间释放锁，最终比较为退出后的净字节不变，不是live原子快照；这是source-only候选，真实Windows运行尚待新提交。见[四文件原件](source/PR8937_WINDOWS_RANGE_LOCK_FIXTURE001.json)、[根复核](audit/PR8937_WINDOWS_RANGE_LOCK_ROOT_REVIEW001.json)、[完整独审](audit/PR8937_WINDOWS_RANGE_LOCK_PEER001_ZH.md)及[另两文件独审](audit/PR8937_LATE_NATIVE_FIXTURE_PEER001.json)。
+
+原b38 Windows Clippy于11:26:00 UTC终态failure，完整日志2940901B，SHA256 2cc2d0780bbec24f8eb2a8c5ec2f552e6efc007a0fd2dd2011437f17e37bf2ec。具体编译错误仍为Worker build方法依赖类型身份不一致的E0053，已纳入现有BUILD候选；该原失败不因候选存在而转为通过。最终格式输入为原20 Rust、Objective1、Memory2和晚到6份，共29 Rust，另Worker BUILD、Memory Cargo和两份实际生成锁；最终实际changed数量以原formatter结果为准。
 
 对59源实际失败，原CLI先返回work取消错误，可能掩盖daemon先失败的原因。候选002保存first_completed并显式处理两侧成功/失败的四种组合；双错同时输出owner与work原始Display，保留原取消、await、timeout、owner约束。已冻结独立APFS COW源与cache的唯一三方法诊断：两条正常locked/offline build、原3个失败方法、0retry。远端启动调用及一次原key列表恢复超时，尚无jobID，故状态UNKNOWN，不宣称已经或尚未运行，不重复启动。完整源码与调用原件随V18保存。
 
