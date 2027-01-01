@@ -337,3 +337,16 @@ N2b.1 源码把成功的 retrieval reply append/fsync 与不可克隆、不可�
 数学工作的作用是缩小需要凭经验搜索的空间，同时把可计算条件写成实际接口。它没有改变第1节对RSI的判断：整体方向可行，当前仍需普通任务完整闭环和改进器多代因果收益，而不是以局部公式、节点数量或新代码行数宣布全面超越。
 
 具体源码、原格式终态和各项资格见[验证记录第64—65节](VALIDATION.md)、[连续先验理论](pred_continuous_prior/THEORY_ZH.md)、[计数核证明](pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md)及[先验Gaussian附加命题](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)。
+
+
+## 15. 数学参考开始取得执行证据，生产闭环继续按原owner推进
+
+连续先验参考的第一个小规模资格现已实际通过：三个先验、完整短前缀与独立有理隐路径oracle共73,686次比较，最大误差约2.98e-16；原执行和全部逐案结果已保存。这把PRED的一项源阶段候选推进到明确的短流数值资格。64步浮点完整轨迹、四千余先验组合和自然任务优势仍须各自检验，不能按局部通过推算系统完成率。
+
+另一个独立BigInt参考以游程组合数直接生成长计数帧，包含真实63→64转移与超过2^53的计数。它给HIA整数实现提供了不同算法来源的期望输出：公式、字节和新内核实跑成为可逐项比较的对象，而非递推与自身互证。有限求积的两份理论也已由另一审查者逐式核对，节点构造及浮点运行仍待实际结果。
+
+MEM→ACT连接方面，N2b.2原journal准备核心先处理新生命周期代码的分配前限界，再保留原native状态机、当前writer及一次proof。它并不赋予历史receipt新的执行权；physical send消费者、原deadline/currentness与独立Outcome继续是核心工作。57源原组合门中两同源binary构建成功，但lib --no-run发现新fixture误用摘要Display接口，实际测试仍0；最小修复与新门分版本推进。N2b.2后继研究源另行保管，不将不同版本成绩拼成生产通过。
+
+对干细胞与重构选择，这些结果支持原有结论：统一生命期/版本/成本/权限协议，保留不同状态和学习语义的kernel；PRED的三条表示路线可在同一族内竞争，不需要新增一套Cell分类或全局owner。真正RSI必须在任务完整闭环之后，证明改进器版本对未来多代改进具有可归因、计入成本的收益。
+
+参见[验证记录第66—68节](VALIDATION.md)、[连续参考实际结果](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)及[独立长流参考](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)。

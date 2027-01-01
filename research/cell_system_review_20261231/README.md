@@ -1,6 +1,16 @@
 # Hepta Cell系统审计与研究索引
 
-## 当前新增结果
+## 本次追加的实际验证
+
+[连续先验短流数学门](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)已完成唯一原执行：outer/child均0，765个前缀、73,686次比较、196,602个精确隐路径权重，最大绝对误差2.983724378680108e-16，低于固定2e-12。root完整读取231,143B原结果并核全部前缀与聚合；公有原件、执行封套和独立归档检查一并保存。归档collector的outer125保留，后续只读ZIP核验outer0；未重跑数学。
+
+[独立长流组合参考](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)直接按游程分拆计数，实际V8 BigInt检查通过：65,520条隐路径、798,720个逐格对照，长度1—64面板的85,760项边缘恒等式，以及74,880个u64字节读回。8例完整输入/期望已冻结，含四个真实63→64转移及超过2^53的计数；HIA/VM/native执行仍须新内核自身的原结果。
+
+[N2b.2准备核心R1](native_retrieval_prepared_dispatch_r1/REVIEW_ZH.md)已修复生命周期校验晚于克隆/序列化的问题，两份独审核对原状态规则和全部补丁。研究交付含完整10源、9个尚未编译的用例和三方合并前提；没有覆盖正在验证的57源或安装成生产consumer。57源格式差异的[另一份独立审查](canonical_rust_materialization/NATIVE_N2B57_FORMAT_INDEPENDENT_REVIEW_ZH.md)也已保存。五库原门现已outer1：同源Codex和worker构建通过，lib --no-run因新增fixture对Sha256Digest误用Display转换报E0599，实际测试0；最小修复与新版本门继续推进。
+
+以下保留上次发布时点的源阶段描述；新增实际资格见[验证记录第66—68节](VALIDATION.md)。
+
+## 上次发布的源阶段与既有结果
 
 新增[连续先验联合参考](pred_continuous_prior/THEORY_ZH.md)与[Core v9 整数计数核](pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md)，两者均保留首观察无 hazard、完整参数–状态相关和 64 步上限。三份 Python 源已 AST 检查，HIA 的九函数已独立静审且生成器逐字复现；此处发布时的新候选 import、forward、官方 HIA 解析、编译与 native 均为 0。[有限求积推导](pred_continuous_prior/FINITE_QUADRATURE_THEORY_ZH.md)及[33×33 先验 Gaussian 附加命题](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)给出另一种有限积分表示，尚无节点构造、机器精度或速度成绩。真实参数不在节点集内，本身不是有限积分错误的充分证据。
 
