@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 7,
+  "sequence": 8,
   "created_ms": 1798810276165,
-  "previous_commit": "8e5edb91d4cae3beab8280b219e55e3bf54c67b9",
-  "phase": "COLLECTION_STARTED",
+  "previous_commit": "cb3d2056896703da80194dd810904917eed3c740",
+  "phase": "SCIENCE_LOG_READ_RESERVED",
   "science": {
     "reserved": true,
     "job": {
@@ -59,7 +59,7 @@
     "reserved_ms": 1798810281018,
     "observation_deadline_ms": 1798811181018,
     "wait_attempts": 2,
-    "log_read_attempts": 0,
+    "log_read_attempts": 1,
     "invocation": {
       "bytes": 917,
       "sha256": "01610d4d15ad4479463ac5a191ed9692c90075bebe3675733b3667a4ef2195d0",
@@ -71,12 +71,18 @@
       "sha256": "88a8df1c7d67c4c7acf46561687fabdf2eb1c5559264d6b46d36702dd5597967",
       "git_blob": "28a4830ffb36162f3b3508a962d38f1625424c0b",
       "lines": 108
+    },
+    "pending_log_read": {
+      "number": 0,
+      "stdout_offset": 0,
+      "stderr_offset": 0,
+      "limit": 16384
     }
   },
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810372734,
+    "last_clock_ms": 1798810376546,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -170,5 +176,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810372734
+  "updated_ms": 1798810376546
 }
