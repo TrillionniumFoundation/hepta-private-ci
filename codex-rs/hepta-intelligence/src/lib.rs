@@ -97,12 +97,16 @@ pub use plasticity_product::ParameterPlasticityDispositionV1;
 pub use plasticity_product::ParameterPlasticityProductErrorV1;
 pub use plasticity_product::ParameterPlasticityProductReceiptV1;
 pub use plasticity_product::ParameterPlasticityProductRequestV1;
+pub use plasticity_product::PlasticityAcknowledgedAnchorReaderV1;
 pub use plasticity_product::PlasticityAdmissionEvidenceV1;
 pub use plasticity_product::PlasticityAnchorCommitterV1;
+pub use plasticity_product::PlasticityProposalReadErrorV1;
 pub use plasticity_product::PlasticityWriterStateV1;
+pub use plasticity_product::VerifiedParameterPlasticityRequestV1;
 pub use plasticity_product::no_change_disposition_signing_payload_v1;
 pub use plasticity_product::plasticity_admission_signing_payload_v1;
 pub use plasticity_product::propose_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::verify_authenticated_parameter_plasticity_request_v1;
 
 mod topology_canary_product;
 mod topology_product;

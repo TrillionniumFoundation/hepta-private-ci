@@ -655,3 +655,6 @@ fn anchor_commit_failure_poison_writer_after_durable_append() {
         Err(DurableProposalRegistryError::Poisoned)
     );
 }
+
+#[path = "plasticity_verification_tests.rs"]
+mod verification_tests;
