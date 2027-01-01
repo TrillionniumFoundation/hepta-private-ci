@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 27,
+  "sequence": 28,
   "created_ms": 1798810276165,
-  "previous_commit": "0d3c512181185381d9bdf3c7e96b42ae2b5be0e2",
-  "phase": "VOLUME_GIT_BYTES_RETAINED",
+  "previous_commit": "cf81b30f3945e6d5aa0af923a808e34c7fa9f2f9",
+  "phase": "VOLUME_LIBRARY_SAVE_RESERVED",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810555578,
+    "last_clock_ms": 1798810566682,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -318,7 +318,7 @@
     "volumes": [],
     "active": {
       "index": 0,
-      "phase": "GIT_BYTES_RETAINED",
+      "phase": "LIBRARY_SAVE_RESERVED",
       "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
       "local_prepare": {
         "authority": {
@@ -665,6 +665,78 @@
         "bytes": 2300228,
         "sha256": "67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0",
         "git_blob": "8455ace92814329b19cd5c38d368afd0de723cd9"
+      },
+      "materialized": {
+        "authority": {
+          "exit_code": 0,
+          "session_id": null,
+          "observations": [
+            {
+              "chunk_id": "a599ac",
+              "wall_time_seconds": 0.252265837,
+              "exit_code": 0,
+              "original_token_count": 309,
+              "output": "{\"binding\":{\"branch\":\"runtime-gamma95-collection-ca8ebade3ce1-v1\",\"contract_sha256\":\"fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040\",\"request_key\":\"ndu-gamma-history-ordinary-ca8ebade3ce1-v1\",\"run_sha256\":\"13c64a2804465804658966040646eadcd90cbe0610be6bbcfd2e0ffb4b4b4e05\",\"schema\":\"hepta.gamma95.durable-volume-binding.v1\"},\"complete_volume\":true,\"files\":[{\"bytes\":1718746,\"git_blob\":\"73b926314a13535ca34a20d08501c584186fc5e4\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin\",\"sha256\":\"4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844\"},{\"bytes\":2317535,\"git_blob\":\"4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json\",\"sha256\":\"d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9\"}],\"index\":0,\"input\":{\"bytes\":2300228,\"git_blob\":\"8455ace92814329b19cd5c38d368afd0de723cd9\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json\",\"sha256\":\"67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0\"},\"local_census\":{\"bytes\":6350424,\"entries\":8},\"schema\":\"hepta.gamma95.local-volume-materialization.v1\",\"secondary\":[]}\n"
+            }
+          ]
+        },
+        "result": {
+          "binding": {
+            "branch": "runtime-gamma95-collection-ca8ebade3ce1-v1",
+            "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040",
+            "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
+            "run_sha256": "13c64a2804465804658966040646eadcd90cbe0610be6bbcfd2e0ffb4b4b4e05",
+            "schema": "hepta.gamma95.durable-volume-binding.v1"
+          },
+          "complete_volume": true,
+          "files": [
+            {
+              "bytes": 1718746,
+              "git_blob": "73b926314a13535ca34a20d08501c584186fc5e4",
+              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
+              "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+            },
+            {
+              "bytes": 2317535,
+              "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e",
+              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json",
+              "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
+            }
+          ],
+          "index": 0,
+          "input": {
+            "bytes": 2300228,
+            "git_blob": "8455ace92814329b19cd5c38d368afd0de723cd9",
+            "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
+            "sha256": "67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0"
+          },
+          "local_census": {
+            "bytes": 6350424,
+            "entries": 8
+          },
+          "schema": "hepta.gamma95.local-volume-materialization.v1",
+          "secondary": []
+        }
+      },
+      "library_intent": {
+        "attempts": 1,
+        "paths": [
+          "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
+          "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json"
+        ],
+        "expected": [
+          {
+            "bytes": 1718746,
+            "git_blob": "73b926314a13535ca34a20d08501c584186fc5e4",
+            "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+          },
+          {
+            "bytes": 2317535,
+            "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e",
+            "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
+          }
+        ],
+        "reserved_ms": 1798810566682
       }
     },
     "info": {
@@ -763,5 +835,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810555578
+  "updated_ms": 1798810566682
 }
