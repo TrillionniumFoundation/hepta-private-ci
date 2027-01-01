@@ -16,7 +16,7 @@ can remain equal when a runtime input contract changes.
 ## Initial runs
 
 `frozen_v1_runs.tar.gz` contains both original output directories, including
-all per-episode probability records, parameter artifacts, manifests and results.
+all per-episode outputs and input summaries, parameter artifacts, manifests and results.
 Its SHA-256 is
 `3320f0ef4aa487e84f376be67cf6acf7ee0fde8b5ade2456c18965315fb9ac90`.
 
@@ -29,6 +29,8 @@ Both use the same three episode seeds. They are one 6,000-episode task panel
 executed through two numerical paths. The HIA run executes native scalar
 arithmetic for posterior propagation, emission multiplication and normalization;
 Python supplies matrix coefficients, loops, validation and observation data.
+Final delayed forecasts use Python/NumPy `Model.forecast`; the native path covers
+observation-update arithmetic, not complete-model execution.
 These elapsed times are complete qualification-loop durations, with oracle and
 multiple baselines. They are not isolated kernel latency benchmarks.
 
@@ -36,12 +38,19 @@ All parameters come directly from the declared synthetic process: rate 1 and
 three F32 sensor accuracies. The half-rate parent is an intentionally
 misspecified control, not an existing deployed checkpoint recovered from a
 device. No optimizer, gradient or GPU was used. The exact four-state Bayesian
-oracle ties the candidate as expected. Paired normal intervals are descriptive
-and are not corrected into one simultaneous multi-comparison guarantee.
+oracle ties the candidate as expected. Log-loss uses natural logarithms after
+clipping probabilities to `[1e-12, 1-1e-12]`, as specified by the frozen scorer.
+Paired 95% intervals use the mean per-episode loss difference plus or minus
+`1.96 * SE`, with the sample standard deviation divided by the square root of
+the episode count. These normal-approximation intervals are descriptive and
+are not corrected into one simultaneous multi-comparison guarantee.
 
 The original protocol and results are also exposed as uncompressed JSON files
-for inspection. The archived `episodes.jsonl` records preserve actual outputs;
-input trajectories can be regenerated from the declared seeds and environment.
+for inspection. The archived `episodes.jsonl` preserves each episode's input
+hash, observation count, remaining time, delay, target and predicted
+probabilities. It does not store every observation or hidden phase along the
+trajectory. Inputs can be regenerated with the frozen generator, declared
+seeds and environment.
 
 ## Native arithmetic controls
 

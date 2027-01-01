@@ -1,0 +1,870 @@
+{
+  "event_file": {
+    "bytes": 203885,
+    "sha256": "ee1a5a726cee6d63563115b8f79aebd71560aef33c52df069ac5edb6f3d83e76"
+  },
+  "events": 385,
+  "outcome": {
+    "error": null,
+    "result": {
+      "accepted_updates": 128,
+      "baseline_is_zero_residual": true,
+      "baseline_objective": 2.315215348747181,
+      "calibration_error_bound": null,
+      "feature_identity": {
+        "bytes": 4325376,
+        "canonical_dtype": "<f8",
+        "sha256": "c0621ab90a6be2c61a5f5cf14222d0714693b96df80ee3c5730240ee52e39374",
+        "shape": [
+          16384,
+          33
+        ]
+      },
+      "feature_producer_gradient_calls": 0,
+      "gradient_gap_diagnostic": 0.03561564998881898,
+      "label_identity": {
+        "bytes": 131072,
+        "canonical_dtype": "<i8",
+        "sha256": "750c63611ba68ed49819c13f569648225c876789edb93e3ef3c91c19f559c3d0",
+        "shape": [
+          16384
+        ]
+      },
+      "objective": 2.307466105778803,
+      "offset_identity": {
+        "bytes": 33554432,
+        "canonical_dtype": "<f8",
+        "sha256": "bd4a96498bb2abb5c43dcaa56515217f6a1c0dd329242d7077d787f6cc2cda2a",
+        "shape": [
+          16384,
+          256
+        ]
+      },
+      "regularization": 0.01,
+      "retained_weight": {
+        "bytes": 67712,
+        "path": "weights/step_128.npy",
+        "sha256": "50d1ac6ec4876fddcbc442e15c3f56e6c1f21e32783ced3c1e4b450ca787b127",
+        "step": 128
+      },
+      "schema": "hcsn.proper-categorical-residual-readout.v1",
+      "stop_reason": "ITERATION_BUDGET",
+      "strict_real_optimality_gap": null,
+      "train_cross_entropy_diagnostic": 2.3071790154508918,
+      "training_target_positions": 16384,
+      "weight_array": {
+        "bytes": 67584,
+        "canonical_dtype": "<f8",
+        "sha256": "fcdcbdd95b41e1a65d6fb05e77ce8c777288ad0bcaad01e4c11a05d5a7f98eda",
+        "shape": [
+          256,
+          33
+        ]
+      },
+      "work": {
+        "dense_call_failed_partial_work_unknown": false,
+        "dense_mac_completed": 53427044352,
+        "dense_mac_reserved": 53427044352,
+        "gradient_attempts": 129,
+        "gradient_blocks_attempted": 8256,
+        "gradient_blocks_completed": 8256,
+        "gradient_completions": 129,
+        "objective_attempts": 257,
+        "objective_completions": 257,
+        "score_blocks_attempted": 16448,
+        "score_blocks_completed": 16448
+      }
+    },
+    "status": "COMPLETED"
+  },
+  "preceding_cleanup_complete": true,
+  "weights": [
+    {
+      "bytes": 67712,
+      "path": "weights/step_000.npy",
+      "sha256": "c22f9765af6d3bb1ab164169b9b7e4ac14f03538dcd8262630092b1a0d1d05c5",
+      "step": 0
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_001.npy",
+      "sha256": "7a04c2e9b9c1042c2d10a1ac4f202a4fdf157a9f0f7d9b8f222577b46462de38",
+      "step": 1
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_002.npy",
+      "sha256": "1ea5cbb8a456f60c220a2d26ebf539dfb5dc62fa8c510aa6238e1a0252b2468d",
+      "step": 2
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_003.npy",
+      "sha256": "0cf2157fd83ddfc985478e8bdabb6f73cba7615b42ec44aaf090a4bf972a8cb9",
+      "step": 3
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_004.npy",
+      "sha256": "73a3d4280d366305667ca32301dcb66edf49ff600b493e2036bc0041d6a0ddf4",
+      "step": 4
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_005.npy",
+      "sha256": "458643650a5fa7d476ef7c14f8b1e0407faac9e328c81440b584824e696fe8f3",
+      "step": 5
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_006.npy",
+      "sha256": "862fc3e61b495b3ba20cb4386467953286e54bd890e1c08139ba847305f2490d",
+      "step": 6
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_007.npy",
+      "sha256": "0f0f16bcfc566e0d5b3d53b5c5c132bb733b4de42eee1e9b796090d678c7e125",
+      "step": 7
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_008.npy",
+      "sha256": "02411e6bb93cbe7d110044e4a00ac75487083e80b34229ea4ca087b60b03bc4e",
+      "step": 8
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_009.npy",
+      "sha256": "9f4218bb60ff41a1776f90af4c5895bd3a7b53970f12f01ea36e910b9c909ab7",
+      "step": 9
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_010.npy",
+      "sha256": "a32cd127767cf26e62c50791266dbe6d13f9f40250cd44f3402d03a31a7ff02c",
+      "step": 10
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_011.npy",
+      "sha256": "181086c4c5c399d3609f1b235647965304adf6ce8bf91255a0ebb7fd3939a9ab",
+      "step": 11
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_012.npy",
+      "sha256": "14c214c43e3bfb77953ff737c76e821cd07d67dc1f06f0ca90ea3151416c854c",
+      "step": 12
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_013.npy",
+      "sha256": "a8f9c3b0ae5f89b4395c473e1960b53eb11156f46a109676c3d8b83581de52ab",
+      "step": 13
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_014.npy",
+      "sha256": "e0aabaf4971fca5252fbfc79744a6344861ce0248f1212e25f748093b49481eb",
+      "step": 14
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_015.npy",
+      "sha256": "92ef0c3f4827349f662df58fe823d71a2018435d5d1864664a028c9d8fc634c6",
+      "step": 15
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_016.npy",
+      "sha256": "8863b479236116b80a82ae85c0e8d1188ecd6cf5753caade09443a4db09fe998",
+      "step": 16
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_017.npy",
+      "sha256": "3425e0564214dc969b0c7e25465e1384f4caf461bdb2d902487065890b0b3dd3",
+      "step": 17
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_018.npy",
+      "sha256": "a28ce60875a86a02d3ffb03649afea62afedd9e069151d7fd805a190a39044c4",
+      "step": 18
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_019.npy",
+      "sha256": "b3d3294b28f6106fe39a498c12ec3d33899e62b2d783f0af0404ae6dec07cac2",
+      "step": 19
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_020.npy",
+      "sha256": "86f561f24e8d79c53d337c097c671b53b4916a6d47abaa6d07e643d001e1fab0",
+      "step": 20
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_021.npy",
+      "sha256": "507cb4141b5306bd90f1e4dab62a88bc5754a2cb97656f8b92402968b2948fde",
+      "step": 21
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_022.npy",
+      "sha256": "0cfec03037a6c448de9e9362dc160d12460be9e3eb924ad9f7650785779d7fb2",
+      "step": 22
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_023.npy",
+      "sha256": "3958c4df660582de8e7645c5276666cafd9004c2402a9560b145d1743ff59050",
+      "step": 23
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_024.npy",
+      "sha256": "ccd03f0d1386867b3bda6af11678a780504ce52438500f10c7ca5318b8c5b8b3",
+      "step": 24
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_025.npy",
+      "sha256": "8ef0fe29cec86f0a6340de67a2bcc4a50ec75706c5045167e12c11e7ed318a62",
+      "step": 25
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_026.npy",
+      "sha256": "36d6707d259f4a98dd04e4b4510de2fa8776abee1126fc28cd8462d19226974c",
+      "step": 26
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_027.npy",
+      "sha256": "cd4398c036802f473d8dc34c9f4b9cf10db5f33510f148897dbfea00609928b9",
+      "step": 27
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_028.npy",
+      "sha256": "8fea6c76a7c5ce219aa504741051afe4592bd65d65e8216899e0294fd337682e",
+      "step": 28
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_029.npy",
+      "sha256": "2cd9b20d087f9220c26122c18d2222e8e7ba1fa3344a45aacc7fbf27c965f813",
+      "step": 29
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_030.npy",
+      "sha256": "ebbc0276443fbabb4d6500e8ed6bcc4ae827e2659223b9eda7f3abf59d7ad875",
+      "step": 30
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_031.npy",
+      "sha256": "b315d5be264915ec83f5f70fd53e82ab7d0c4fdcd4ac461257b36359d5cf725a",
+      "step": 31
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_032.npy",
+      "sha256": "add4f8dd9fc76d6297cd469644febbcae13b8ee57888bf3a7f43666e68245dbb",
+      "step": 32
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_033.npy",
+      "sha256": "76e53db472819b7a20b0d914a0301476f90e03efbc60c92727e2301f38d9b4d6",
+      "step": 33
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_034.npy",
+      "sha256": "c8082be61a733fd790a9f8172458fd63404aabccc27f8157ac51800c029c9af4",
+      "step": 34
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_035.npy",
+      "sha256": "05becd6018a9774494cbab36147eca512ddcf7a2a5cd829cefd52d261d7027af",
+      "step": 35
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_036.npy",
+      "sha256": "a4dd83f289506419fe6818c84f64a896fc1828fa42b67a462e74afab7cfe0f1a",
+      "step": 36
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_037.npy",
+      "sha256": "bf5a38c9257a87afd2ef128115714b1a047a1b3d0d266cdb694548bcba8b37d8",
+      "step": 37
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_038.npy",
+      "sha256": "27606ef8ffe6c672642ccedcfc2808effaf1b388527dda37f91414881c800394",
+      "step": 38
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_039.npy",
+      "sha256": "35ee5787dcd4199c6abbfe38cc09913e15968bed89305ff55a3962ab6e690c06",
+      "step": 39
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_040.npy",
+      "sha256": "6c0832089e52cf94f80b3f3adfb44c1b37f00052b57a032a65bc8988e83f5f51",
+      "step": 40
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_041.npy",
+      "sha256": "7be03e8b92cdec36ecf0bc84605ea55f53f240d3f11ed6f13000d680651df702",
+      "step": 41
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_042.npy",
+      "sha256": "280f177ab676c0ab245797bd8525c26840f82d3cc70b284c24b6242f09fca019",
+      "step": 42
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_043.npy",
+      "sha256": "0431e75e43935d98dfff1505845348dc796cfc45b86653eedb45f397ae16fd92",
+      "step": 43
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_044.npy",
+      "sha256": "5fda11340c184e332c3e28ee45f854f7d5c75f9543aea69484e8e1a975c4d0d6",
+      "step": 44
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_045.npy",
+      "sha256": "ee00d86b9c748eb1e8394e70751ddf83214fcdb311aef94d73f128073ce95dee",
+      "step": 45
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_046.npy",
+      "sha256": "a03c425bcb28c40d36ba93385396b0a119288790a502da03409184028e001eac",
+      "step": 46
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_047.npy",
+      "sha256": "772be7f3cf7d10e374934ca95a607352bbff7ac948ffec099f06e8b38e80dbf0",
+      "step": 47
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_048.npy",
+      "sha256": "0c49011f504b9fe64b267006f1a107be51ff4d1ce4b65f337a5fecfa6bfc4b01",
+      "step": 48
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_049.npy",
+      "sha256": "dd34ed7ce46698c8c78e4c75cb06acb7d38395ef8cb044c2345838d13ad8c082",
+      "step": 49
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_050.npy",
+      "sha256": "1b57ae467dbdcbb7dbf0ee3acd9626cfc1600b9199694187b2fe300d32b0d36c",
+      "step": 50
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_051.npy",
+      "sha256": "b8606036e7095f03d47b54d2a1ab5617ed19df38af36e15e6b1a0317807970ef",
+      "step": 51
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_052.npy",
+      "sha256": "8360dc025ca6d27eb231796337f397f64c357042a66fa8b52e9e14248e86a668",
+      "step": 52
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_053.npy",
+      "sha256": "1f0ed138aa23a54686cba96729301a3573c80227c3cc868cc9775bff50a47245",
+      "step": 53
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_054.npy",
+      "sha256": "ab6cb3e01081339101f906cda40e0756c7bf6f6a82f110837e05516b9db6c203",
+      "step": 54
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_055.npy",
+      "sha256": "5bf07cafced36ae3894f8c8dcae44bfb9a14457fdd091631d4a2ac1c9117dd02",
+      "step": 55
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_056.npy",
+      "sha256": "8ec4e9eda21001bcd1a373afbef7604d1ccafc30dde5939b7bcb16d630fc893f",
+      "step": 56
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_057.npy",
+      "sha256": "98f3ee7976162df5412fdbb5a675c180c450349e47557a96ddfaa3af359c6cea",
+      "step": 57
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_058.npy",
+      "sha256": "54ec0d65fccd773cda40091c65a4b40cdf64b0e2ee61d2ab4af60b23d26f30b1",
+      "step": 58
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_059.npy",
+      "sha256": "2cd96837e62fda7ecd404101cb89dfb02ca6706142a1eaa9e66dcfa5ac36883f",
+      "step": 59
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_060.npy",
+      "sha256": "2a1e389025b27d02fad43fc56195cee7ee303a3e53bcb18151c606d1a9340583",
+      "step": 60
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_061.npy",
+      "sha256": "bb03961f7ccbf3643693b6e6d74f45fa249d01697375963ee39a47bb0f72a196",
+      "step": 61
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_062.npy",
+      "sha256": "23281a22f7fa080b15b756fcbfaa1edc1dfd0463dcb8aeb11d0497ff6075704d",
+      "step": 62
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_063.npy",
+      "sha256": "f5e130b2a404f6d084bd4bfb889290be8247190c39731df6ec6797601703c53e",
+      "step": 63
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_064.npy",
+      "sha256": "dec06832c9b21ea38e255ddd26b8567f047a6bb72bdd2621e217b6c95c1eab62",
+      "step": 64
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_065.npy",
+      "sha256": "fe98bd9724c51e0996791a4aaaca77c2cf619d5aa7a28122119f1f86e3bb3e3a",
+      "step": 65
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_066.npy",
+      "sha256": "31f16a76e5105fb593846ee520ea80ecfb22a7f7c7eb9dcb44ed47b86545a65b",
+      "step": 66
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_067.npy",
+      "sha256": "b3befcf79f214f17cc0c9dcada0d8c702a3c771b8c3b83d746124db11e39aa85",
+      "step": 67
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_068.npy",
+      "sha256": "cc6bd0e44c95b88b3890e5961c93ffac2944a63f041ac5bfa9d9730113806d71",
+      "step": 68
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_069.npy",
+      "sha256": "01d81d838261b6d7cddb3c2ca55b24a2637f561f00160cf280f77b75c8544d86",
+      "step": 69
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_070.npy",
+      "sha256": "27956be8f96da90b70dab18bfe0e8c7cb4c53e3e9005bd03f42b052888b9e5da",
+      "step": 70
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_071.npy",
+      "sha256": "49440057a8c8c4c0ae395eaeea1e2501613d3680d8cab1e4590322d8d1becacb",
+      "step": 71
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_072.npy",
+      "sha256": "96fbf198661cf2a493d3d1501565bd9a7f058a381468f747d80471d112709c4f",
+      "step": 72
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_073.npy",
+      "sha256": "16006313f6625130f69e333d8125697b09ac16abf39cc27126d33e793532d131",
+      "step": 73
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_074.npy",
+      "sha256": "0df7c71acdb466b3519be4207e4228d54d8184840f3074649c53336237b7a56c",
+      "step": 74
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_075.npy",
+      "sha256": "64227a0b9488bd1253e8298b71d686094db0edde2a8bb062f287278f6e6e5cf9",
+      "step": 75
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_076.npy",
+      "sha256": "612b0568dbf91b47883fc9d01faa620b983c8ead1922c82f126f0288c7f17ba0",
+      "step": 76
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_077.npy",
+      "sha256": "268f98c8fe99ea58d10853f88155e4998735e59bb1ad11bcecc434f580f10b34",
+      "step": 77
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_078.npy",
+      "sha256": "6ea71914b4c87474d7521c9eff85a1d0507927f738b7b1c0a4d917a8eba80e35",
+      "step": 78
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_079.npy",
+      "sha256": "e4833793a5e575b20538dea7bab27edbd3336a716e7fdf4f4bfa9fc7128a32db",
+      "step": 79
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_080.npy",
+      "sha256": "d7f6c24bfd654d6b2af015456c21dd9095ae99e16d80b498dd0ebfc4d7bd17de",
+      "step": 80
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_081.npy",
+      "sha256": "06125bacd4eca7b2d97fc69930f5aa4a6c5a009e7d6cbab24ef164177a69751f",
+      "step": 81
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_082.npy",
+      "sha256": "047300dee5b91813bf6764cbbf66e9e0a5c5b67f586da7c2d9f1cbd5edf30f33",
+      "step": 82
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_083.npy",
+      "sha256": "7c07ce073d4aac0feb88f213e1d04e18a17c428a3e1c3ea60bc9f298dbff7518",
+      "step": 83
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_084.npy",
+      "sha256": "a8a22af0e149fe87bb6945b1442d3099c21e9bc260c82c71727965cf178b99c7",
+      "step": 84
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_085.npy",
+      "sha256": "80d223ac22069e479a1335f97ce827761dcb30773980297c623e55d8a88bb728",
+      "step": 85
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_086.npy",
+      "sha256": "5420219d9b5ad1950f23a143f05afc54236f2ce1e086efce5f9e9d64b9287d36",
+      "step": 86
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_087.npy",
+      "sha256": "6582ed5e9cb316212225e42baa8711b56fd83a5896f539d33f7e7002eb570388",
+      "step": 87
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_088.npy",
+      "sha256": "98eb82a6f4a24f086666c35cde0273cac2d543ff77ad5578bd2bf6e14e505074",
+      "step": 88
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_089.npy",
+      "sha256": "b42d354166aa1a9697d54a042c2e39618ca4071ae5a75a92f56d2df4f4fe130f",
+      "step": 89
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_090.npy",
+      "sha256": "602eb551c675c3e4329f065b582cc0b297ead0a922d064d73327c9a96ef4c458",
+      "step": 90
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_091.npy",
+      "sha256": "561e9b4622762dac593dc9b929fa784bd43561bc3293d94f92fdb967d14f855f",
+      "step": 91
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_092.npy",
+      "sha256": "6623b924ff4d0add3b6d457710731551faba3e620e68d59744f27dc2651a7f0d",
+      "step": 92
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_093.npy",
+      "sha256": "6b5d19d309d9c691fdeb186155db6f2ec958d541b87336438e894b937a61a362",
+      "step": 93
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_094.npy",
+      "sha256": "f6fc840932c4a5a71e15ca875cf13d19b6d2cbe68c8c844b973c1ffa73074059",
+      "step": 94
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_095.npy",
+      "sha256": "3874fd6ed955b9407cb28adcbedc27ec502a8fd02ad0fe59622d1968d0f70907",
+      "step": 95
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_096.npy",
+      "sha256": "0a2ec528cef7bacd79f777d4949416c943864f13c569f8ac69cb444418ed4a77",
+      "step": 96
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_097.npy",
+      "sha256": "6d153c407061bbacfdfa1d26f0d0eb44512cbb1058b3fb7b2d521dd1eb1ab6d6",
+      "step": 97
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_098.npy",
+      "sha256": "ac93295e2d8c583135ea471d351f46239e659d9c96738c79fb58807e4d730673",
+      "step": 98
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_099.npy",
+      "sha256": "e836cfe6b2fc8f965d953bd726936b3f31666905dd8ba4e94a909a764b602672",
+      "step": 99
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_100.npy",
+      "sha256": "face9433291ec3e69b991af04020fab44e104861ed1b5eaaa1fba89cdc20e071",
+      "step": 100
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_101.npy",
+      "sha256": "295e93aa0791033f3286af2cdf3e7d08976b96158e124f05d05bd9e4b6a67418",
+      "step": 101
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_102.npy",
+      "sha256": "75eaa1241286db2d35de782194efbb2ec629a6d2d4d862195b61fd4cd876df60",
+      "step": 102
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_103.npy",
+      "sha256": "eef051112c7cfbc536655964f066303caca281e06959a85ca63f25d8e36015b1",
+      "step": 103
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_104.npy",
+      "sha256": "4e88fd8a721ef25ab6084ce8b305f7d485fdb404d7f09de108719e24ec3970b4",
+      "step": 104
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_105.npy",
+      "sha256": "4871e0b4c91fc71b221cf669197dc623fd0de0515f7d282e03470cd0d0f06adc",
+      "step": 105
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_106.npy",
+      "sha256": "3a45dbc369af5b4f56c8e74995922bf8eb8e08f4c1ad1efaab905f13106a4482",
+      "step": 106
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_107.npy",
+      "sha256": "9ac5aacedc77c3706523e44fb73c81eb07907dfa0bba297ff91ba0dba28af789",
+      "step": 107
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_108.npy",
+      "sha256": "ac02873756c7cbe8517cee8e6191f412fc74f195c57565806801485afdc69ee7",
+      "step": 108
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_109.npy",
+      "sha256": "dab4168fe9782a677d8ec6f23e6c33094677926c194c41ba1b556720850ff6b7",
+      "step": 109
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_110.npy",
+      "sha256": "041206be644dd89089c9b778216b9e356d2ada7ed56b3821585c492c11f676da",
+      "step": 110
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_111.npy",
+      "sha256": "54e2fbe9cfaa283fe504e5b979b1db873006dc1f72fb67bd3201ca358b5453ed",
+      "step": 111
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_112.npy",
+      "sha256": "8a80b962caf89b0d5ffd1bd4e02399d408c13c165e404ab9ef5bd101a17aebea",
+      "step": 112
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_113.npy",
+      "sha256": "6bbb77a0fc90272a66cac3c25cbd7ddc3601a7018440acc8b6456db062c46f98",
+      "step": 113
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_114.npy",
+      "sha256": "36d371287688a1d41ca15001f7ed5f41d6ef83781e393a0e31f8bf18c26e3282",
+      "step": 114
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_115.npy",
+      "sha256": "2628b8b9c0f1bbcf8430d0af056180abf44328d2dd8079244bae795cc56ba8b4",
+      "step": 115
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_116.npy",
+      "sha256": "4e40e03a9009e14e8fa14bbaa4414e9d290d2dd4b135cdf2d7daaa414e2fe56a",
+      "step": 116
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_117.npy",
+      "sha256": "016455a2cf5a4b6072c63b58d7202961920447477da16ea8fb0f20dee5d1f3b3",
+      "step": 117
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_118.npy",
+      "sha256": "db591bcab368249bbd7f4c433190857048f1b372c12d22c869b5bb95222c0a26",
+      "step": 118
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_119.npy",
+      "sha256": "0f51e1c57b072726d43891abb5de26a804015528ed4e61c73578f708ad3fdd74",
+      "step": 119
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_120.npy",
+      "sha256": "d9950fb7b0bdab45bd65b613ea432ad755f697b9bf74db6b2b99096bdefedace",
+      "step": 120
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_121.npy",
+      "sha256": "9d561fe9ee82704e4a5d3102ee508c67469e9c402b8a9937ad4f2314c5c103cd",
+      "step": 121
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_122.npy",
+      "sha256": "c7ec47e6704dc154d87c8e4d8d18652a288bbeb103c1e725605a219f904479ba",
+      "step": 122
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_123.npy",
+      "sha256": "c99ba439149a35af247f7a3b86056adb620f808d5cb8aea418b120c8b03ee011",
+      "step": 123
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_124.npy",
+      "sha256": "404d39e5abdb7f99274218fe73535b19d354fcdfe0394ea2d0c6c22abf052f53",
+      "step": 124
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_125.npy",
+      "sha256": "c7e48a5c9f5c4dd3922d8ce11100e9ef357222738c3bc55f736a83c7f81a048e",
+      "step": 125
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_126.npy",
+      "sha256": "12c1c771e5461dfb3b8c1b1c9d322a0abb5be4c57d67f43522b731b21e531cef",
+      "step": 126
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_127.npy",
+      "sha256": "68a822ef59befce61cd1ce0f864e3cfb081e65912da231aa75f4bdadeb472334",
+      "step": 127
+    },
+    {
+      "bytes": 67712,
+      "path": "weights/step_128.npy",
+      "sha256": "50d1ac6ec4876fddcbc442e15c3f56e6c1f21e32783ced3c1e4b450ca787b127",
+      "step": 128
+    }
+  ],
+  "work": {
+    "dense_call_failed_partial_work_unknown": false,
+    "dense_mac_completed": 53427044352,
+    "dense_mac_reserved": 53427044352,
+    "gradient_attempts": 129,
+    "gradient_blocks_attempted": 8256,
+    "gradient_blocks_completed": 8256,
+    "gradient_completions": 129,
+    "objective_attempts": 257,
+    "objective_completions": 257,
+    "score_blocks_attempted": 16448,
+    "score_blocks_completed": 16448
+  }
+}
