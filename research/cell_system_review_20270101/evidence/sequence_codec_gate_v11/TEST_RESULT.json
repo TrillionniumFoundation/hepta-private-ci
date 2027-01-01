@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.current-publication-worker.gate.v11",
+  "state": "five_crate_tests_passed",
+  "packages": [
+    "codex-hepta-infer-worker-host",
+    "codex-hepta-agentd",
+    "codex-hepta-intelligence",
+    "codex-hepta-neuron",
+    "codex-hepta-learning-artifacts"
+  ],
+  "commands": [
+    {
+      "name": "initial_format",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798828602.545583,
+      "exit_code": 0,
+      "elapsed_seconds": 18.494903326034546,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/initial_format.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/initial_format.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "matching_cli",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/original_recipe_worker.py"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798828628.597293,
+      "exit_code": 0,
+      "elapsed_seconds": 31.35920214653015,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/matching_cli.stdout",
+        "bytes": 1124897,
+        "sha256": "76630da81657ceaf5279518c4d83b4842a23ceff05f100d32ec0a7345495c2b6"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/matching_cli.stderr",
+        "bytes": 35237,
+        "sha256": "0352bbcda9c591552ea9fe153eda2274d24640e8bee0f7ea5f41d6c3d576e994"
+      }
+    },
+    {
+      "name": "combined_crates",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--test-threads",
+        "4",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798828665.2891335,
+      "exit_code": 0,
+      "elapsed_seconds": 794.885041475296,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/combined_crates.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v11_current_publication_worker/combined_crates.stderr",
+        "bytes": 1112575,
+        "sha256": "2bbf9193596e4378628d044ef6ceb0632121c673ec086d8602ec1fc94de41940"
+      }
+    }
+  ],
+  "junit": {
+    "available": true,
+    "source_path": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 512170,
+    "sha256": "ff909968a743b8d29053ea96f2f43a43b33fe98ec978fcb346accf60201f5255",
+    "cases": 2091,
+    "failed": 0,
+    "skipped_nodes": 0,
+    "failed_cases": []
+  },
+  "source_manifest_sha256": "bdbdbd2370e6886136e9bd92f6055f1f4c990d1d4ed200b3fa85f3e147b8eb0e",
+  "source_changes_during_tests": [],
+  "history_retention_enabled": false,
+  "synthetic_composed_adoption_qualification_not_default_production_route": true,
+  "fix_or_final_format_executed": false
+}

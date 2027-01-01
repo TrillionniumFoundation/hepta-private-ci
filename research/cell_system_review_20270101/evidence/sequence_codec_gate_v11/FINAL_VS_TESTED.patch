@@ -1,0 +1,33 @@
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_parameter_adoption_tests.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_parameter_adoption_tests.rs
+@@ -52,7 +52,7 @@
+             |full, _, _| full.manifest.clone(),
+         )
+         .expect("original complete baseline body, not a V1 reconstruction");
+-    let mut manifest = full.clone();
++    let mut manifest = full;
+     manifest.artifact_id = native::id("artifact:exact-bias-successor");
+     manifest.generation = case.output_generation;
+     manifest.provenance_mode = artifacts::ProvenanceModeV1::DatasetDerived;
+--- tested/codex-rs/hepta-agentd/src/shared_terminal_parameter_update_source.rs
++++ final/codex-rs/hepta-agentd/src/shared_terminal_parameter_update_source.rs
+@@ -141,7 +141,7 @@
+     .expect("original Cell prepare");
+     let mut control = NumericalControl {
+         head: selected.clone(),
+-        runtime: definition.runtime.clone(),
++        runtime: definition.runtime,
+         calls: 0,
+     };
+     let inferred = infer_cell(prepared, &mut owner, &mut control, /*now_micros*/ 11)
+--- tested/codex-rs/hepta-agentd/tests/parameter_materialization_v1.rs
++++ final/codex-rs/hepta-agentd/tests/parameter_materialization_v1.rs
+@@ -554,7 +554,7 @@
+             .expect_err("payload limit"),
+         Error::InputLimit
+     );
+-    let mut manifest = fixture.clone();
++    let mut manifest = fixture;
+     manifest.v2.manifest.lineage_digests = vec![digest("lineage"); 1025];
+     assert_eq!(
+         manifest
