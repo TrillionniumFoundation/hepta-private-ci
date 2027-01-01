@@ -41,7 +41,7 @@ jobs:
     # Match the existing Linux Bazel cold-job ceiling. No test deadline changes.
     timeout-minutes: 180
     env:
-      EVIDENCE_DIR: ${{ runner.temp }}/rust-integration-locks
+      EVIDENCE_DIR: ${{ github.workspace }}/../rust-integration-locks
       CARGO_INCREMENTAL: "0"
     steps:
       - name: Checkout the exact pushed commit without persisted credentials
@@ -222,7 +222,7 @@ jobs:
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: rust-integration-locks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/rust-integration-locks/
+          path: ${{ env.EVIDENCE_DIR }}/
           if-no-files-found: error
           retention-days: 14
 
