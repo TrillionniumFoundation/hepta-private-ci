@@ -1,0 +1,69 @@
+--- ORIGINAL_PROVIDER_V1.py.txt
++++ pythia_indexed12_hia.py
+@@ -40,9 +40,15 @@
+              sum(item["bytes"] for item in self.manifest["files"]) == 5242035,
+              "INDEX_CLOSURE_MANIFEST", "Hepta source closure differs")
+         self.files = {item["path"]: item for item in self.manifest["files"]}
+-        need(len(self.files) == 339 and all(re.fullmatch(r"[A-Za-z0-9_]+\.py", n)
+-                                          for n in self.files),
+-             "INDEX_CLOSURE_ROSTER", "Only the complete flat Python package is admitted")
++        # The pinned upstream package has 337 Python modules and two .hepta
++        # resources. Both resources remain in the full directory/hash checks.
++        resources = {"hia_binary64_gemm2x128_reference.hepta",
++                     "hia_binary64_r50_reference.hepta"}
++        python_names = {n for n in self.files
++                        if re.fullmatch(r"[A-Za-z0-9_]+\.py", n)}
++        need(len(self.files) == 339 and len(python_names) == 337 and
++             set(self.files) == python_names | resources,
++             "INDEX_CLOSURE_ROSTER", "Only the 337 Python files and two pinned resources are admitted")
+         self.check()
+         # The child starts with cwd=root and -E -s -B. The parent uses the same
+         # exact source package; no installation or search for an alternate helper.
+
+--- ORIGINAL_ACTIONS_ONCE_V1.py.txt
++++ actions_once.py
+@@ -22,10 +22,10 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
+ LOCK_SHA = "4eed8ab761f9b974b0bee2801a75a559b8d932912b73fc98b0f53d034dbebc3a"
+ LOCK_BYTES = 65707
+-INDEXED_FREEZE = {'bytes': 87614, 'sha256': '8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a'}
++INDEXED_FREEZE = {'bytes': 87967, 'sha256': 'ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'}
+ LOG_CAP = 4 << 20
+ LOG_TOTAL = 4 << 20
+ SCIENCE_ARCHIVE_CAP = 153 << 20
+@@ -387,7 +387,7 @@
+     return files[0], pin
+ 
+ def indexed_root():
+-    root = SOURCE.parent.parent / "runtime_pythia_indexed12_provider_v1"
++    root = SOURCE.parent.parent / "runtime_pythia_indexed12_provider_v1r1"
+     need(root.is_dir() and not root.is_symlink() and root.resolve(strict=True) == root,
+          "FIXED_INDEXED_SOURCE_ROOT")
+     return root
+@@ -413,7 +413,9 @@
+     _, fixture = read(root / "FIXTURES_V1.json", 65536, binding["fixture_pin"], False, deadline)
+     summary = {"freeze": fp, "bound_count": len(seen),
+                "observed_identity_map_sha256": hashlib.sha256(encoded(seen)).hexdigest(),
+-               "fixture": fixture, "unchanged_from_original_381": True}
++               "fixture": fixture, "unchanged_from_original_381": False,
++               "unchanged_from_admitted_v1r1_381": True,
++               "provider_revision": "V1R1 fixed roster predicate"}
+     return binding, summary
+ 
+ 
+
+--- ORIGINAL_SEAL_DELIVERY_V1.py.txt
++++ seal_delivery.py
+@@ -10,7 +10,7 @@
+ import sys
+ import time
+ 
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
+ CAP = 160 << 20
+ 
+ def need(ok, code):

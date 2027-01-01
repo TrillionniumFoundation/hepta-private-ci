@@ -1,0 +1,229 @@
+--- runtime_indexed152_actions_v1/source/INDEXED_SOURCE_BINDING_V1.json
++++ runtime_indexed152_actions_v1r1/source/INDEXED_SOURCE_BINDING_V1.json
+@@ -1,11 +1,11 @@
+ {
+   "schema": "pft.indexed152-actions-source-binding.v1",
+   "status": "SOURCE_ONLY",
+-  "source_relative_to_actions_parent": "../runtime_pythia_indexed12_provider_v1",
+-  "source_tree": "9234208c802b6920574d4946cfd55a8a3795a3bc",
++  "source_relative_to_actions_parent": "../runtime_pythia_indexed12_provider_v1r1",
++  "source_tree": "2a473bb2af5efc18f388e6bafec4add6f4dddbe4",
+   "source_freeze": {
+-    "bytes": 87614,
+-    "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
++    "bytes": 87967,
++    "sha256": "ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f"
+   },
+   "source_bound_files": 381,
+   "fixture_pin": {
+@@ -16,7 +16,7 @@
+     "bytes": 25560,
+     "sha256": "9845ae0c5af26a2e704e1d46e25bfef05184393094425ddd64a7e734d7bde570"
+   },
+-  "worker_package_sha256": "373813b987f01b9b4a9a3cf3d60adadabbb1bed8d2ad9985b575eb1c0c509aac",
++  "worker_package_sha256": "77d23201609315f1e6e4488761758266d5c037fda47ae7541bfeeb7617eefb1d",
+   "generation": "2",
+   "packed_body_identity": {
+     "bytes": 6272,
+@@ -138,5 +138,15 @@
+     "sha256": "843ab40aca4de703c5158228bcf896d6be2ef312e9f95bb407973ea25de824ee",
+     "library_file_id": "libfile_fde3_f-d7788d79f64c8191bce5c2521405a160_8da960a3c0b48191a74898256d846263",
+     "version": 0
++  },
++  "revision_r1": {
++    "original_run_id": 53157088861,
++    "original_commit": "76ab1c46c9f78384dea45fc57408f3daef85afcf",
++    "original_known_terminal": "failed before helper import / geometry / model",
++    "original_failure": "INDEX_CLOSURE_ROSTER",
++    "only_provider_executable_change": "pythia_indexed12_hia.py accepts original 337 .py and two pinned .hepta resources",
++    "full_339_file_and_origin_checks_retained": true,
++    "fixture_profile_weights_ELF_software_and_budgets_unchanged": true,
++    "new_run_not_authorized_by_this_source_file": true
+   }
+ }
+--- runtime_indexed152_actions_v1/source/actions_once.py
++++ runtime_indexed152_actions_v1r1/source/actions_once.py
+@@ -22,10 +22,10 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
+ LOCK_SHA = "4eed8ab761f9b974b0bee2801a75a559b8d932912b73fc98b0f53d034dbebc3a"
+ LOCK_BYTES = 65707
+-INDEXED_FREEZE = {'bytes': 87614, 'sha256': '8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a'}
++INDEXED_FREEZE = {'bytes': 87967, 'sha256': 'ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'}
+ LOG_CAP = 4 << 20
+ LOG_TOTAL = 4 << 20
+ SCIENCE_ARCHIVE_CAP = 153 << 20
+@@ -387,7 +387,7 @@
+     return files[0], pin
+ 
+ def indexed_root():
+-    root = SOURCE.parent.parent / "runtime_pythia_indexed12_provider_v1"
++    root = SOURCE.parent.parent / "runtime_pythia_indexed12_provider_v1r1"
+     need(root.is_dir() and not root.is_symlink() and root.resolve(strict=True) == root,
+          "FIXED_INDEXED_SOURCE_ROOT")
+     return root
+@@ -413,7 +413,9 @@
+     _, fixture = read(root / "FIXTURES_V1.json", 65536, binding["fixture_pin"], False, deadline)
+     summary = {"freeze": fp, "bound_count": len(seen),
+                "observed_identity_map_sha256": hashlib.sha256(encoded(seen)).hexdigest(),
+-               "fixture": fixture, "unchanged_from_original_381": True}
++               "fixture": fixture, "unchanged_from_original_381": False,
++               "unchanged_from_admitted_v1r1_381": True,
++               "provider_revision": "V1R1 fixed roster predicate"}
+     return binding, summary
+ 
+ 
+--- runtime_indexed152_actions_v1/source/seal_delivery.py
++++ runtime_indexed152_actions_v1r1/source/seal_delivery.py
+@@ -10,7 +10,7 @@
+ import sys
+ import time
+ 
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
+ CAP = 160 << 20
+ 
+ def need(ok, code):
+--- V1/workflow.template
++++ V1R1/workflow.template
+@@ -1,13 +1,13 @@
+-name: PFT runtime indexed12 interfaces then model152 V1
++name: PFT runtime indexed12 interfaces then model152 V1R1
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1/ADMISSION.json
++      - research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/ADMISSION.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: pft971240-runtime-indexed152-actions-v1
++  group: pft971240-runtime-indexed152-actions-v1r1
+   cancel-in-progress: false
+ jobs:
+   once:
+@@ -15,19 +15,19 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 44
+     env:
+-      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1
++      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1
+       PFT_ADMISSION_SHA: __ROOT_ADMITTED_JSON_SHA256__
+-      PFT_FREEZE_SHA: 5662431ea25f27a2fc473354497380321896e4bf84ec976996a8e6784254cd46
++      PFT_FREEZE_SHA: 21b9765f5fa1f4376fbc3287490588a252a90c08e7d00a3d7fb6b2c69db745cc
+     steps:
+-      - name: Sparse checkout new supply and unchanged indexed12 source
++      - name: Sparse checkout new supply and fixed roster indexed12 source
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         timeout-minutes: 2
+         with:
+           fetch-depth: 1
+           persist-credentials: false
+           sparse-checkout: |
+-            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1/
+-            /research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1/
++            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/
++            /research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1r1/
+           sparse-checkout-cone-mode: false
+       - name: Check independent Root admission before provisioning
+         timeout-minutes: 1
+@@ -43,7 +43,7 @@
+           assert ep.stat().st_size<=1048576
+           e=json.loads(ep.read_bytes())
+           assert a['schema']=='pft.runtime-indexed152-actions.admission.v1' and a['root_admitted'] is True
+-          assert a['namespace']=='pft971240-runtime-indexed152-actions-v1'
++          assert a['namespace']=='pft971240-runtime-indexed152-actions-v1r1'
+           assert a['interfaces8_authorized'] is True and a['model152_authorized'] is True
+           assert a['repository']==os.environ['GITHUB_REPOSITORY']=='TrillionniumFoundation/hepta-private-ci'
+           assert a['ref']==os.environ['GITHUB_REF']=='refs/heads/research/pft-joint-transport-20261229-9712'
+@@ -51,9 +51,9 @@
+           assert e['before']==a['expected_before'] and e['after']==os.environ['GITHUB_SHA'] and e['deleted'] is False
+           f=(p/'source/SOURCE_FREEZE_ACTIONS_V1.json').read_bytes()
+           assert hashlib.sha256(f).hexdigest()==a['source_freeze_sha256']==os.environ['PFT_FREEZE_SHA']
+-          q=p.parent/'runtime_pythia_indexed12_provider_v1/SOURCE_FREEZE_V1.json'
++          q=p.parent/'runtime_pythia_indexed12_provider_v1r1/SOURCE_FREEZE_V1.json'
+           b=q.read_bytes()
+-          assert len(b)==87614 and hashlib.sha256(b).hexdigest()=='8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a'
++          assert len(b)==87967 and hashlib.sha256(b).hexdigest()=='ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'
+           print(json.dumps({'root_admission_verified':True,'scientific_calls':0,'old_admissions_unchanged':True}))
+           PY
+       - name: Set up exact official CPython 3.13.18
+@@ -77,7 +77,7 @@
+           "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+             --mode interfaces --admission "$PACKAGE/ADMISSION.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+-            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1-$GITHUB_RUN_ID-interfaces"
++            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-interfaces"
+       - name: Seal interface raw records before any model supply
+         id: interfaces_delivery
+         if: always() && steps.interfaces.outcome != 'skipped'
+@@ -92,7 +92,7 @@
+         timeout-minutes: 2
+         with:
+           name: pft971240-indexed12-interfaces-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-interfaces/artifacts/
++          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
+@@ -103,9 +103,9 @@
+         with:
+           name: pft971240-indexed12-interfaces-delivery-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-interfaces/DELIVERY_SEAL.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-interfaces/artifacts/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-interfaces/artifacts/FINALIZATION_FAILURE.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/DELIVERY_SEAL.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/FINALIZATION_FAILURE.json
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: warn
+@@ -120,7 +120,7 @@
+           "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+             --mode model --admission "$PACKAGE/ADMISSION.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+-            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1-$GITHUB_RUN_ID-model"
++            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-model"
+       - name: Seal all model owner records without rerunning science
+         id: model_delivery
+         if: always() && steps.model.outcome != 'skipped'
+@@ -134,7 +134,7 @@
+         timeout-minutes: 3
+         with:
+           name: pft971240-indexed152-combination-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/artifacts/
++          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
+@@ -145,9 +145,9 @@
+         with:
+           name: pft971240-indexed152-delivery-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/DELIVERY_SEAL.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/artifacts/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/artifacts/FINALIZATION_FAILURE.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/DELIVERY_SEAL.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/FINALIZATION_FAILURE.json
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: warn
+@@ -158,9 +158,9 @@
+         with:
+           name: pft971240-indexed152-environment-prefix-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/downloads/*.part
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/wheelhouse/*.part
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/assets/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/downloads/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/wheelhouse/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/assets/*.part
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error

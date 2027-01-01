@@ -1,0 +1,166 @@
+name: PFT runtime indexed12 interfaces then model152 V1R1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-runtime-indexed152-actions-v1r1
+  cancel-in-progress: false
+jobs:
+  once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 44
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1
+      PFT_ADMISSION_SHA: 42a0c2cafbb7897b36b5bdc69ffdacffde58f7b869f822fcede13f348ea0b775
+      PFT_FREEZE_SHA: 21b9765f5fa1f4376fbc3287490588a252a90c08e7d00a3d7fb6b2c69db745cc
+    steps:
+      - name: Sparse checkout new supply and fixed roster indexed12 source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/
+            /research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1r1/
+          sparse-checkout-cone-mode: false
+      - name: Check independent Root admission before provisioning
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S - <<'PY'
+          import hashlib,json,os,pathlib
+          p=pathlib.Path(os.environ['PACKAGE'])
+          raw=(p/'ADMISSION.json').read_bytes()
+          assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==os.environ['PFT_ADMISSION_SHA']
+          a=json.loads(raw)
+          ep=pathlib.Path(os.environ['GITHUB_EVENT_PATH'])
+          assert ep.stat().st_size<=1048576
+          e=json.loads(ep.read_bytes())
+          assert a['schema']=='pft.runtime-indexed152-actions.admission.v1' and a['root_admitted'] is True
+          assert a['namespace']=='pft971240-runtime-indexed152-actions-v1r1'
+          assert a['interfaces8_authorized'] is True and a['model152_authorized'] is True
+          assert a['repository']==os.environ['GITHUB_REPOSITORY']=='TrillionniumFoundation/hepta-private-ci'
+          assert a['ref']==os.environ['GITHUB_REF']=='refs/heads/research/pft-joint-transport-20261229-9712'
+          assert os.environ['GITHUB_EVENT_NAME']=='push' and os.environ['GITHUB_RUN_ATTEMPT']=='1'
+          assert e['before']==a['expected_before'] and e['after']==os.environ['GITHUB_SHA'] and e['deleted'] is False
+          f=(p/'source/SOURCE_FREEZE_ACTIONS_V1.json').read_bytes()
+          assert hashlib.sha256(f).hexdigest()==a['source_freeze_sha256']==os.environ['PFT_FREEZE_SHA']
+          q=p.parent/'runtime_pythia_indexed12_provider_v1r1/SOURCE_FREEZE_V1.json'
+          b=q.read_bytes()
+          assert len(b)==87967 and hashlib.sha256(b).hexdigest()=='ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'
+          print(json.dumps({'root_admission_verified':True,'scientific_calls':0,'old_admissions_unchanged':True}))
+          PY
+      - name: Set up exact official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Admit and run interfaces8 once under the real Linux owner
+        id: interfaces
+        timeout-minutes: 2
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+            --mode interfaces --admission "$PACKAGE/ADMISSION.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-interfaces"
+      - name: Seal interface raw records before any model supply
+        id: interfaces_delivery
+        if: always() && steps.interfaces.outcome != 'skipped'
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S "$PACKAGE/source/seal_delivery.py" --mode interfaces --freeze-sha256 "$PFT_FREEZE_SHA"
+      - name: Preserve complete interface results or known failure prefix
+        id: interfaces_upload
+        if: always() && steps.interfaces_delivery.outputs.artifact_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-indexed12-interfaces-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve interface delivery status
+        if: always() && steps.interfaces.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 1
+        with:
+          name: pft971240-indexed12-interfaces-delivery-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/DELIVERY_SEAL.json
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/RUN_RECEIPT.json
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/FINALIZATION_FAILURE.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Supply exact environment and run model152 once after accepted interfaces
+        id: model
+        if: success() && steps.interfaces.outcome == 'success' && steps.interfaces_delivery.outputs.owner_completed == 'true' && steps.interfaces_upload.outcome == 'success'
+        timeout-minutes: 26
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+            --mode model --admission "$PACKAGE/ADMISSION.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-model"
+      - name: Seal all model owner records without rerunning science
+        id: model_delivery
+        if: always() && steps.model.outcome != 'skipped'
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S "$PACKAGE/source/seal_delivery.py" --mode model --freeze-sha256 "$PFT_FREEZE_SHA"
+      - name: Preserve full model results and supply receipts
+        if: always() && steps.model_delivery.outputs.artifact_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 3
+        with:
+          name: pft971240-indexed152-combination-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve model delivery and bounded failure receipts
+        if: always() && steps.model.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 1
+        with:
+          name: pft971240-indexed152-delivery-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/DELIVERY_SEAL.json
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/RUN_RECEIPT.json
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/FINALIZATION_FAILURE.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Preserve the sole bounded environment download prefix
+        if: always() && steps.model_delivery.outputs.partials_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 3
+        with:
+          name: pft971240-indexed152-environment-prefix-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/downloads/*.part
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/wheelhouse/*.part
+            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/assets/*.part
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
