@@ -58,7 +58,7 @@ V_t(s,r,b)=
 
 对固定模型与encoder版本theta，原策略类Pi须对可观测历史的可行后继拼接封闭；增广状态须充分；
 递推采用的可测选择须属于Pi。有限时域下，条件期望与反向归纳给出该同一Pi的内层sup。
-再由逐策略两参数间隙恒等式，
+对确定初态（或已明确条件于固定 context 的目标），逐策略两参数间隙恒等式给出
 \[
 \sup_{\pi\in\Pi}J(\pi)
 =\sup_{\eta\in[L,U],\,1\le\lambda\le\Lambda}
@@ -66,6 +66,15 @@ V_t(s,r,b)=
 \quad
 \Lambda\ge\sqrt{1+(U-L)^2/(4\delta)}.
 \]
+若初始输入本身也属于总体随机性，令nu0为固定输入分布经encoder得到的共同初态law，则正确公式为
+\[
+\sup_{\pi\in\Pi}J(\pi)
+=\sup_{\eta\in[L,U],\,1\le\lambda\le\Lambda}
+ \left[\mathbb E_{\nu_0}V_0^{\eta,\lambda}(S_0,R_0,B_0)+c_\lambda\right].
+\]
+同一eta/lambda在初态期望之外；内层策略可以使用实际已观察初态，但不能逐input重选外层参数后把平均条件NDU称为总体J。
+例如无控制Y公平取-1,+1、beta=delta=1，总体J=1-sqrt(2)<0，而逐input确定law的条件J平均为0。
+
 受限共享神经网络类不满足拼接时，自由状态DP只是它的放松上界。
 该式只优化此theta下的控制策略；改变encoder、动力学或decoder权重还需另解共同评价问题上的外层训练，不能由状态DP的全局解推成全权重全局解。
 
@@ -97,7 +106,14 @@ dR_t=(q_\theta-c_\theta)dt,\quad dB_t=-k_\theta dt,
 \mathcal IV(t,z,r,b)=\sup_{\xi\in\Xi(t,z,b)}
  V(t,\mathcal R_\theta(z,\xi),r-\kappa_{\rm value}(\xi),b-\kappa_{\rm resource}(\xi)).
 \]
-h是实际STOP净终值经u变换后的值。采用明确干预次数上限，或有限预算加每次干预严格为正的资源消耗下界，以排除无限瞬时干预。
+h是实际STOP净终值经u变换后的值。若采用明确干预次数上限，须把剩余次数n加入状态或预算b=(b_phys,n)；干预算子相应为
+\[
+\mathcal IV(t,z,r,b_{\rm phys},n)=\sup_{\xi\in\Xi(t,z,b_{\rm phys},n)}
+ V(t,\mathcal R_\theta(z,\xi),r-\kappa_{\rm value}(\xi),
+ b_{\rm phys}-\kappa_{\rm resource}(\xi),n-1),
+\]
+且n=0时禁止reset。次数余额在连续段不变，不能仅在文档声明次数限制而保留不读取该状态的动作集。
+另一种排除无限瞬时干预的方法是有限预算加每次干预严格为正的资源消耗下界，并逐次真实扣减、保持预算非负。
 外生跳跃可另加跳跃生成元，不能和主动reset的费用/信息事件混用。
 
 条件验证命题：假定受控过程存在且不爆炸、终值有界、V足够光滑，
