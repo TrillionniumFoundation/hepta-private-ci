@@ -162,3 +162,10 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 Bao派发后事实保留已推[PR8920](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8920)，head6a9eb0e3b810037dfa9868760386a1775bd3467d。三处错误分支修复、三项TLS回归源码、独审和root实际git apply结果共7件全读回。Rust/fmt未执行，draft未合并。
 
 PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新观察](pred_old_panel_diagnostic/RECOVERY_STATUS_R1.json)保持actual counts/exit=null，不重投、不改冻结预算。
+
+
+## 终端条件风险与共享 writer 最小实现路线
+
+[PRED终端风险](pred_terminal_conditional_risk/README.md)发布完整标准库只读消费者及三项条件超额风险恒等式。实际动作保留plus-minus>0；逐行/逐对0–1和单坐标Brier精确，KL高精度双表达式仅为数值一致性。原成功R1数据缺失，consumer imports/executions均0；原件null pins拒绝，未重放。
+
+[共享writer设计](shared_retrieval_writer/SHARED_RETRIEVAL_WRITER_DESIGN_R0_ZH.md)给出3生产文件的明确组合：保留standalone构造，借原Arc<IntuitionPolicyLearningSink>，原identity/pointer校验后显式opt-in。12源本地重算Git身份一致；现已转入独立候选实现，文中R0仍是未实施设计快照。检索String错误丢失完整已提交receipt的消费问题另列，不能由同writer组合宣称闭合。

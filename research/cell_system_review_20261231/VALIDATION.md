@@ -413,3 +413,16 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 ## 36. PRED 原 invocation 恢复只读结果
 
 2026-12-31 23:59:27 UTC原session为unknown_process_id，原output/wrapper/prepared目录不存在。唯一调用曾running，恢复结果不能判定success/failure/timeout或科学调用数。EXECUTION_OBSERVATION_R1保留全部启动字段并追加custody；protocol未改，replacement/retry0。后验consumer缺原outer0与512完整记录不得实证汇总。该缺失与bridge R1 host原件缺失分别记录，不互换资格。
+
+
+## 37. 原保存终端的条件风险源码
+
+[8件作者交付](pred_terminal_conditional_risk/DELIVERY_MANIFEST.json)共50,749B；源87e42e8、协议0adb493，原R1协议119ec91保持不变。作者仅实际Python3.12.16 AST与静态导入/字节回读；consumer imports/executions、模型/过滤器/provider均0。Root全文读505行consumer、理论和全部合同，核原wrapper字段及其原换行AST；没有调用consumer。
+
+0–1、单坐标Brier和KL恒等式成立于冻结参考律，p保留binary64标量、d保留原plus-minus>0；原生成器有限精度不升级为参考律真实性证明。q区间/位宽与镜像对精确算术有界；400/440位KL不是误差区间。缺原outer0、完整23成员ZIP、512记录/七数组、原独立check时拒绝。512/256/6144与60秒CPU/90秒main/4MiB均为未来上限，非已耗成本。无新holdout、标签、因果/总体结论或adoption。
+
+## 38. 共享 retrieval writer 的固定源码设计
+
+设计R0三件全文回读，5个拟改父+7个原依赖已本地重算Git blob共12/12。Root独立读原retrieval sink、process bootstrap全文及config/with_writer/pointer关键块。现有runtime顺序可用，拟改3生产文件；旧两侧互斥保留，只允许已有bootstrap派生原Arc的显式启用。原5tests需迁移，另有8组真实链/SQLite/互斥/身份/精确重试/源漂移/重开/witness失败义务。此设计发布时production候选及测试尚在后续独立实现，无Rust/fmt通过。
+
+原retrieval sink将IndeterminateAfterLedgerCommit的typed receipt转String，上层再折Unavailable；同writer不解决这个消费者事实缺口。后续恢复设计须追原ledger历史入口和原协议，不增旁路owner，不重append/dispatch，不悄改V1 wire。
