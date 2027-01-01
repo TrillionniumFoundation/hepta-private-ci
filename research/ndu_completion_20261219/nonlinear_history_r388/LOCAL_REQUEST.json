@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.nonlinear-history.fixed16.local-request.v1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "operation_key": "ndu-nonlinear-history-fixed16-282018-r388-v2",
+  "execution_root": "/workspace/scratch/282018167c22/r388_nonlinear_history_execution_v2",
+  "freeze": {
+    "bytes": 5153,
+    "sha256": "ded575d793756d62edda99d906ac857e9274dfdee2d474ccb3e0b076a8466412"
+  },
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "argv": [
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/282018167c22/r388_nonlinear_history_execution_v2/RUN_ONCE.py",
+    "ded575d793756d62edda99d906ac857e9274dfdee2d474ccb3e0b076a8466412"
+  ],
+  "cwd": "/workspace/scratch/282018167c22/r388_nonlinear_history_execution_v2",
+  "fresh_outer_directory": "/workspace/scratch/282018167c22/r388_nonlinear_history_execution_v2_external",
+  "outer_capture": {
+    "stdout": "LAUNCHER.stdout.original",
+    "stderr": "LAUNCHER.stderr.original",
+    "create_only": true,
+    "each_maximum_retained_bytes": 2097152,
+    "truncate_is_not_complete": true
+  },
+  "result_paths": [
+    "actual_v1/START.json",
+    "actual_v1/RESULT.json",
+    "transport_v1/REQUEST.json",
+    "transport_v1/STDOUT.original",
+    "transport_v1/STDERR.original",
+    "transport_v1/RESULT.json"
+  ],
+  "wait_and_capture": "Capture the original launcher streams and actual terminal status; launcher itself captures the one child streams. Do not start if any prior run directories exist.",
+  "materialization": "Create only the frozen root, source/ and the 22 named files plus RUN_FREEZE.json from exact text members; no code append, recomputation of recipes, or runtime substitutions.",
+  "resource_precondition": "At least 256 MiB available before transport creation; candidate caps are limits, not completion guarantees.",
+  "no_replay": "If any attempted launch is failed or unknown, preserve it and do not rerun this identity."
+}
